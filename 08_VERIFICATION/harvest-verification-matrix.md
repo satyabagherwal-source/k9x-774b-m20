@@ -17043,3 +17043,7 @@
 | `CYCLE-20261208-LHDA` | `2026-12-08T04:38:33.262Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12884` | Yes (`6b07119d...`) |
 | `CYCLE-20261208-LI5I` | `2026-12-08T04:38:34.278Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11585` | Yes (`b59cfa5c...`) |
 | `CYCLE-20261208-LKXP` | `2026-12-08T04:38:37.885Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12885` | Yes (`8f410539...`) |
+| `CYCLE-20261208-YOUN` | `2026-12-08T04:48:49.487Z` | `GensPI/Vidu-S3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md` | Yes (`90d915c3...`) |
+| `CYCLE-20261208-YQU9` | `2026-12-08T04:48:52.065Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`619af291...`) |
+| `CYCLE-20261208-Z3IK` | `2026-12-08T04:49:08.492Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12886` | Yes (`a93c23f3...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T04:49:40.719Z` | `hf-genspi-vidu-s3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4F59D72F` [Domain D] | Yes (`303daecb...`) |

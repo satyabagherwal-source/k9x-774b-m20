@@ -23557,5 +23557,17 @@
     "qualityScore": 4456,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-08T00:07:40.061Z"
+  },
+  {
+    "name": "GensPI/Vidu-S3",
+    "fullName": "GensPI/Vidu-S3",
+    "url": "https://huggingface.co/GensPI/Vidu-S3",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: GensPI/Vidu-S3 (135 likes, 0 downloads)",
+    "likes": 135,
+    "downloads": 0,
+    "qualityScore": 1350,
+    "discoveredAt": "2026-12-08T04:46:34.609Z"
   }
 ]

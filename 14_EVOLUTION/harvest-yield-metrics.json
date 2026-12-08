@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T04:38:37.894Z",
-  "total_cycles_completed": 16104,
-  "total_learnings_persisted": 16104,
-  "total_rules_promoted": 13951,
+  "last_updated": "2026-12-08T04:49:08.502Z",
+  "total_cycles_completed": 16107,
+  "total_learnings_persisted": 16107,
+  "total_rules_promoted": 13952,
   "history": [
-    {
-      "timestamp": "2026-12-07T07:50:50.707Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T08:17:26.900Z",
-      "repository": "cheeriojs/dom-serializer",
-      "learningId": "learn-github-cheeriojs-dom-serializer",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T08:17:41.119Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T08:43:53.398Z",
       "repository": "goss-org/goss",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T04:38:37.894Z",
       "repository": "tursodatabase/libsql",
       "learningId": "learn-github-tursodatabase-libsql",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:48:49.499Z",
+      "repository": "GensPI/Vidu-S3",
+      "learningId": "learn-huggingface-genspi-vidu-s3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:48:52.076Z",
+      "repository": "orcarouter/OrcaCyber-Nano-1.0",
+      "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:49:08.502Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

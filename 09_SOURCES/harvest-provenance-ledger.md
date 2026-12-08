@@ -17076,3 +17076,7 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `a5f86643` | Multi-dimensional audit evidence | 2026-12-08T04:38:33.266Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7e6aad1e` | Multi-dimensional audit evidence | 2026-12-08T04:38:34.282Z |
 | `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `bb96e508` | Multi-dimensional audit evidence | 2026-12-08T04:38:37.889Z |
+| `learn-huggingface-genspi-vidu-s3` | `https://huggingface.co/GensPI/Vidu-S3` | `hf-genspi-` | Multi-dimensional audit evidence | 2026-12-08T04:48:49.492Z |
+| `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-08T04:48:52.070Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `b5910e5e` | Multi-dimensional audit evidence | 2026-12-08T04:49:08.497Z |
+| `learn-dom-d-4f59d72f` | `project://hf-genspi-vidu-s3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md` | 2026-12-08T04:49:40.719Z |

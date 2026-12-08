@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T04:38:45.121Z",
-  "total_records": 3612,
+  "last_updated": "2026-12-08T04:49:42.905Z",
+  "total_records": 3615,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1263,
+      "total": 1266,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1367,7 +1367,10 @@
         "DOM-D-0E94562D",
         "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co",
         "DOM-D-FAC3FF28",
-        "DOM-D-27271614"
+        "DOM-D-27271614",
+        "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants",
+        "DOM-D-4F59D72F",
+        "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants"
       ]
     },
     "E": {
@@ -9821,10 +9824,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "2d35ec9b97689061d9d5ee9f9779ca576ac1f6b7bb82143d8be15a69208f169c",
-      "created_at": "2026-12-07T05:32:46.005Z"
+      "content_hash": "2931466abc4b0056533dbfb08c013543a92e10d6f25b40b429cf59d49894bce0",
+      "created_at": "2026-12-08T04:49:09.045Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -25284,8 +25287,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "28b1577f6313d62a97ff3c6499c387712d580b300196efc9b453ef63f7f8b1e9",
-      "created_at": "2026-12-07T00:32:10.407Z"
+      "content_hash": "cec2a9f0c7589c69885165ba11b5c9e7639ad226e31da394ff3d31da44165f77",
+      "created_at": "2026-12-08T04:49:42.905Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -29565,8 +29568,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-research-knowledge-intelligence-orcarouter-orca.md",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
-      "content_hash": "f42db784a0251176b1a59784982d0704b3063a2c57db5503cdaaeb42bc266215",
-      "created_at": "2026-12-03T17:33:54.464Z"
+      "content_hash": "cf8a1830f5ade09333776c73c4d8f0d39f0e315a1f58f7355a60912aec159b99",
+      "created_at": "2026-12-08T04:48:52.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcacyber-nano-1-0-learnings-core-",
@@ -29574,8 +29577,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcacyber-nano-1-0-learnings-research-knowledge-intelligence-hf-or.md",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
-      "content_hash": "7ef40eb2eece15a9291c34d097920290be471caed898dcba9969d11bf940c2b7",
-      "created_at": "2026-12-03T17:34:13.894Z"
+      "content_hash": "2be5b145b8fb990235646d80f9c251d52bd899eed5facd065a09f71d69fe9794",
+      "created_at": "2026-12-08T04:49:41.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-recursivesi-flint-core-invariants",
@@ -62974,6 +62977,66 @@
       "repository": "tursodatabase/libsql",
       "content_hash": "fa074da2c8b8326d674ef4393952a41ff63c1d48685922400d381d31a53e09c5",
       "created_at": "2026-12-08T04:38:38.422Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: GensPI/Vidu-S3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-research-knowledge-intelligence-genspi-vidu-s3-core-invariants.md",
+      "repository": "GensPI/Vidu-S3",
+      "content_hash": "9c1f985cce613900f8882fec0ac5531a5f8bc02eba68f0abac44c5323e86ca20",
+      "created_at": "2026-12-08T04:48:49.771Z"
+    },
+    "DOM-D-4F59D72F": {
+      "record_id": "DOM-D-4F59D72F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): GensPI/Vidu-S3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/GensPI/Vidu-S3](https://huggingface.co/GensPI/Vidu-S3))  \n> **Source Version**: `hf-genspi-vi`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "303daecbaf61a61d67614a526bea01e90933220877bb05aa85faeb707a266be5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co",
+      "provenance": {
+        "source_uri": "project://hf-genspi-vidu-s3/hf-genspi-vidu-s3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T04:49:12.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-genspi-vidu-s3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-genspi-vidu-s3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T04:49:40.671Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-genspi-vidu-s3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-learnings-research-knowledge-intelligence-hf-genspi-vidu-s3-le.md",
+      "repository": "hf-genspi-vidu-s3-learnings",
+      "content_hash": "a138d6028583901223f126eaf3b59fab24a9655bedd7340f01812145a522544d",
+      "created_at": "2026-12-08T04:49:41.141Z"
     }
   }
 }

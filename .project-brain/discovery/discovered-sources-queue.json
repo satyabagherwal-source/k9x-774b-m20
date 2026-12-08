@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T04:38:44.321Z",
+  "updated_at": "2026-12-08T04:49:42.246Z",
   "stats": {
-    "total_discovered": 15663,
-    "approved_pending_harvest": 14895,
+    "total_discovered": 15665,
+    "approved_pending_harvest": 14897,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14890,
+      "COMMUNITY_AND_EXPERT": 14892,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -339240,6 +339240,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
         "fileName": "sigstore-cosign-learnings.md"
+      }
+    },
+    "SRC-125D883B78BC": {
+      "id": "SRC-125D883B78BC",
+      "url": "https://huggingface.co/GensPI/Vidu-S3",
+      "title": "https://huggingface.co/GensPI/Vidu-S3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T04:49:40.783Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md",
+        "fileName": "hf-genspi-vidu-s3-learnings.md"
+      }
+    },
+    "SRC-4CE033A2656A": {
+      "id": "SRC-4CE033A2656A",
+      "url": "https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB",
+      "title": "https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T04:49:42.246Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
       }
     }
   }

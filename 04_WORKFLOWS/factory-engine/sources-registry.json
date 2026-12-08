@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T04:38:41.438Z",
-    "lastVerified": "2026-12-08T04:38:41.438Z",
+    "lastChecked": "2026-12-08T04:49:12.043Z",
+    "lastVerified": "2026-12-08T04:49:12.043Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T04:07:54.587Z",
-    "lastVerified": "2026-12-08T04:07:54.587Z",
+    "lastChecked": "2026-12-08T04:49:03.467Z",
+    "lastVerified": "2026-12-08T04:49:03.467Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1951,12 +1951,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T23:33:39.755Z",
-    "lastVerified": "2026-12-07T23:33:39.755Z",
+    "lastChecked": "2026-12-08T04:48:58.733Z",
+    "lastVerified": "2026-12-08T04:48:58.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1965,7 +1965,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f4ab5c84"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -3830,9 +3831,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-07T02:14:08.498Z",
+    "lastChecked": "2026-12-08T04:48:55.892Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-07T02:14:08.498Z"
+    "lastVerified": "2026-12-08T04:48:55.892Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -7367,14 +7368,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T00:31:39.109Z",
-    "lastVerified": "2026-12-07T00:31:39.109Z",
+    "lastChecked": "2026-12-08T04:49:07.033Z",
+    "lastVerified": "2026-12-08T04:49:07.033Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "430ed870b5af99e6a34644201853521adb9f627b423e7d2111dada990f40d2f6",
+    "contentHash": "a93c23f3ed37998a840319806dfdf8383e672f4157b6c7eedfab9a07b99d948d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9995,9 +9996,9 @@
   "touchlab-skie": {
     "name": "SKIE",
     "officialUrl": "https://github.com/touchlab/SKIE",
-    "lastChecked": "2026-12-05T06:40:42.053Z",
+    "lastChecked": "2026-12-08T04:48:53.556Z",
     "revisionIdentifier": "25bb2b91",
-    "lastVerified": "2026-12-05T06:40:42.053Z"
+    "lastVerified": "2026-12-08T04:48:53.556Z"
   },
   "pas7-studio-nextjs-sitemap-hreflang": {
     "name": "nextjs-sitemap-hreflang",
@@ -13031,12 +13032,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T17:33:53.363Z",
-    "lastVerified": "2026-12-03T17:33:53.363Z",
+    "lastChecked": "2026-12-08T04:48:51.375Z",
+    "lastVerified": "2026-12-08T04:48:51.375Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-    "contentHash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
+    "contentHash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16517,6 +16518,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 13,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-genspi-vidu-s3": {
+    "name": "GensPI/Vidu-S3",
+    "officialUrl": "https://huggingface.co/GensPI/Vidu-S3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-08T04:48:48.687Z",
+    "lastVerified": "2026-12-08T04:48:48.687Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-genspi-vidu-s3",
+    "contentHash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

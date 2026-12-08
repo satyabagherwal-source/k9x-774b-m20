@@ -993090,3 +993090,84 @@ source = "r
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fa1ed329` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12886. Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "b5910e5e",
+  "license": "MIT",
+  "extracted_at": "2026-12-08T04:49:07.761Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `b5910e5e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `067371d1`: Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
+  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
+  no fallbacks: declare a new method without a body, and implement it explicitly in
+  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
+  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
+  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
+  check written as a `bool`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  method to the `Dialect` trait in `core/dialect/`. The default implementation
+  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
+  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
+  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
+  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
+  privilege methods of `Dialect` are older and still have defaults; do not copy them.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `067371d1` are properly handled with clean fallback behavior.

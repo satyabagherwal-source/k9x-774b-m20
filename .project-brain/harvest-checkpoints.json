@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T04:38:37.897Z",
+  "last_updated": "2026-12-08T04:49:08.506Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
-      "verified_at": "2026-12-07T05:32:45.251Z",
+      "content_hash": "a93c23f3ed37998a840319806dfdf8383e672f4157b6c7eedfab9a07b99d948d",
+      "verified_at": "2026-12-08T04:49:08.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T05:32:45.251Z"
+      "last_updated": "2026-12-08T04:49:08.505Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -15681,14 +15681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
-      "content_hash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
-      "verified_at": "2026-12-03T17:33:54.187Z",
+      "content_hash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
+      "verified_at": "2026-12-08T04:48:52.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:33:54.187Z"
+      "last_updated": "2026-12-08T04:48:52.078Z"
     },
     "Ryder-Sun/Meldwork": {
       "repository": "Ryder-Sun/Meldwork",
@@ -21809,6 +21809,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T00:11:23.328Z"
+    },
+    "GensPI/Vidu-S3": {
+      "repository": "GensPI/Vidu-S3",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-genspi-vidu-s3",
+      "content_hash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
+      "verified_at": "2026-12-08T04:48:49.502Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T04:48:49.502Z"
     }
   },
   "repos": {

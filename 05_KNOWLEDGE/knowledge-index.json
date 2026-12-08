@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T04:38:45.352Z",
-  "total_verified_learnings": 9258,
+  "last_updated": "2026-12-08T04:49:43.152Z",
+  "total_verified_learnings": 9259,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32297,
+  "total_items": 32302,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "84e77999",
-      "content_hash": "2d35ec9b97689061d9d5ee9f9779ca576ac1f6b7bb82143d8be15a69208f169c",
+      "source_version": "b5910e5e",
+      "content_hash": "2931466abc4b0056533dbfb08c013543a92e10d6f25b40b429cf59d49894bce0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T05:32:46.005Z"
+      "persisted_at": "2026-12-08T04:49:09.045Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "84e77999",
-      "content_hash": "b6a9d340d8338eb38f8375f6381adb67c32caece4eecf7ea71d157f2a0e68a86",
+      "source_version": "b5910e5e",
+      "content_hash": "2033f0ac5feed91e7b9ac3e475a8c3bb26f0bd777c7d637379779cf852a7f290",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T05:32:46.329Z"
+      "persisted_at": "2026-12-08T04:49:09.286Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214116,13 +214116,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "84e77999",
-      "content_hash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "b5910e5e",
+      "content_hash": "a93c23f3ed37998a840319806dfdf8383e672f4157b6c7eedfab9a07b99d948d",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214273,6 +214273,11 @@
           "number": 12678,
           "title": "Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12886,
+          "title": "Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214280,7 +214285,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T05:32:44.858Z",
+      "verified_at": "2026-12-08T04:49:08.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267821,9 +267826,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "28b1577f6313d62a97ff3c6499c387712d580b300196efc9b453ef63f7f8b1e9",
+      "content_hash": "cec2a9f0c7589c69885165ba11b5c9e7639ad226e31da394ff3d31da44165f77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T00:32:10.407Z"
+      "persisted_at": "2026-12-08T04:49:42.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -267833,9 +267838,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "1886205fcca7deb9638f2aea7d866bb03da10ab8cf948d9ad0c8f3d2252a6daa",
+      "content_hash": "66a0df0f71e867e11035748f6db4727c185fd7a022a23bd4ee3667e384bca0ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:32:10.652Z"
+      "persisted_at": "2026-12-08T04:49:43.152Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -289465,7 +289470,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
+      "content_hash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md",
       "promoted_rules": [],
@@ -289474,7 +289479,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:33:53.854Z",
+      "verified_at": "2026-12-08T04:48:51.767Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289491,9 +289496,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaCyber-Nano-1.0 Core Invariants",
       "repository": "orcarouter/OrcaCyber-Nano-1.0",
       "source_version": "hf-orcarouter-orcacyber-nano-1.0",
-      "content_hash": "f42db784a0251176b1a59784982d0704b3063a2c57db5503cdaaeb42bc266215",
+      "content_hash": "cf8a1830f5ade09333776c73c4d8f0d39f0e315a1f58f7355a60912aec159b99",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:33:54.464Z"
+      "persisted_at": "2026-12-08T04:48:52.363Z"
     },
     "rule-8998": {
       "learning_id": "rule-8998",
@@ -289567,9 +289572,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcacyber-nano-1.0-learnings Core Invariants",
       "repository": "hf-orcarouter-orcacyber-nano-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ef40eb2eece15a9291c34d097920290be471caed898dcba9969d11bf940c2b7",
+      "content_hash": "2be5b145b8fb990235646d80f9c251d52bd899eed5facd065a09f71d69fe9794",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:34:13.894Z"
+      "persisted_at": "2026-12-08T04:49:41.754Z"
     },
     "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits": {
       "item_id": "candidate_directive-test-deflake-quicinplaceldsintegrationtest-drain-waits",
@@ -449203,6 +449208,83 @@
       "content_hash": "018be64a9f543f3a8fee782e3b5ab3482845bfcb6355c5c9fe1dd3641364d1f6",
       "domain_letter": "I",
       "persisted_at": "2026-12-08T04:38:44.814Z"
+    },
+    "learn-huggingface-genspi-vidu-s3": {
+      "learning_id": "learn-huggingface-genspi-vidu-s3",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "GensPI/Vidu-S3",
+      "repository": "GensPI/Vidu-S3",
+      "slug": "hf-genspi-vidu-s3",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/GensPI/Vidu-S3",
+      "source_version": "hf-genspi-vidu-s3",
+      "content_hash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
+      "dossier_path": "07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T04:48:49.183Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-genspi-vidu-s3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-research-knowledge-intelligence-genspi-vidu-s3-core-invariants.md",
+      "title": "Research & Knowledge Intelligence: GensPI/Vidu-S3 Core Invariants",
+      "repository": "GensPI/Vidu-S3",
+      "source_version": "hf-genspi-vidu-s3",
+      "content_hash": "9c1f985cce613900f8882fec0ac5531a5f8bc02eba68f0abac44c5323e86ca20",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T04:48:49.771Z"
+    },
+    "rule-12886": {
+      "learning_id": "rule-12886",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12886,
+      "title": "Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "b5910e5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T04:49:08.183Z"
+    },
+    "candidate_directive-merge-agents-require-an-explicit-dialect-method-in-each-dialect-from-pedro-mu": {
+      "item_id": "candidate_directive-merge-agents-require-an-explicit-dialect-method-in-each-dialect-from-pedro-mu",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZTVD-merge-agents-require-an-explicit-dialect-method-in-each-dialect-from-pedro-mu.md",
+      "title": "Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e0c91765c7bde517bb0b3546bf945f419b5f35f6987626250c11a1dca8f6cc5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T04:49:42.649Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-genspi-vidu-s3-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-learnings-research-knowledge-intelligence-hf-genspi-vidu-s3-le.md",
+      "title": "Research & Knowledge Intelligence: hf-genspi-vidu-s3-learnings Core Invariants",
+      "repository": "hf-genspi-vidu-s3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a138d6028583901223f126eaf3b59fab24a9655bedd7340f01812145a522544d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T04:49:41.141Z"
     }
   },
   "ai-builder-brain": {

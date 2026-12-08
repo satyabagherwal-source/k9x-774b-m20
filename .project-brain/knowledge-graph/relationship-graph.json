@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T03:57:08.974Z",
+  "updated_at": "2026-12-08T04:49:40.715Z",
   "statistics": {
-    "total_nodes": 817,
-    "total_edges": 305,
+    "total_nodes": 818,
+    "total_edges": 306,
     "domain_distribution": {
-      "D": 450,
+      "D": 451,
       "M": 1,
       "H": 180,
       "J": 27,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 297,
+      "CONSTRAINED_BY_ARCHITECTURE": 298,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -18225,6 +18225,29 @@
       ],
       "created_at": "2026-12-08T03:57:08.974Z",
       "updated_at": "2026-12-08T03:57:08.974Z"
+    },
+    "DOM-D-4F59D72F": {
+      "id": "DOM-D-4F59D72F",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): GensPI/Vidu-S3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-genspi-vidu-s3/hf-genspi-vidu-s3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T04:49:12.208Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-genspi-vidu-s3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-08T04:49:40.714Z",
+      "updated_at": "2026-12-08T04:49:40.714Z"
     }
   },
   "edges": [
@@ -21277,6 +21300,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-E64933D3 [K] with Domain G",
       "created_at": "2026-12-07T18:02:35.404Z"
+    },
+    {
+      "id": "EDGE-382286FDD749",
+      "sourceId": "DOM-D-4F59D72F",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-4F59D72F [D] with Domain M",
+      "created_at": "2026-12-08T04:49:40.715Z"
     }
   ]
 }

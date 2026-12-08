@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "84e77999",
+    "sourceVersion": "b5910e5e",
     "license": "MIT",
-    "contentHash": "430ed870b5af99e6a34644201853521adb9f627b423e7d2111dada990f40d2f6",
-    "lastHarvestedAt": "2026-12-07T00:31:40.346Z",
+    "contentHash": "a93c23f3ed37998a840319806dfdf8383e672f4157b6c7eedfab9a07b99d948d",
+    "lastHarvestedAt": "2026-12-08T04:49:08.497Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -10435,8 +10435,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0",
     "sourceVersion": "hf-orcarouter-orcacyber-nano-1.0",
     "license": "Open-Source",
-    "contentHash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
-    "lastHarvestedAt": "2026-12-03T17:33:54.179Z",
+    "contentHash": "619af29136d7320e26c412619789035e77e43270b877b9c039faac007a0deec6",
+    "lastHarvestedAt": "2026-12-08T04:48:52.070Z",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0"
   },
   "ryder-sun-meldwork": {
@@ -14408,5 +14408,15 @@
     "contentHash": "4f76d7d3ee2f77f9c9a8b6245ceb9472aa6e06fcce7acfdda3f824058fb539d2",
     "lastHarvestedAt": "2026-12-08T00:11:23.314Z",
     "learningId": "learn-github-arnasdon-wacrm"
+  },
+  "hf-genspi-vidu-s3": {
+    "repository": "GensPI/Vidu-S3",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/GensPI/Vidu-S3",
+    "sourceVersion": "hf-genspi-vidu-s3",
+    "license": "Open-Source",
+    "contentHash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
+    "lastHarvestedAt": "2026-12-08T04:48:49.492Z",
+    "learningId": "learn-huggingface-genspi-vidu-s3"
   }
 }

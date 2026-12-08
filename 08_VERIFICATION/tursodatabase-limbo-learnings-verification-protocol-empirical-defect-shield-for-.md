@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T00:32:10.025Z",
+  "timestamp": "2026-12-08T04:49:42.503Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T00:32:10.025Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T04:49:42.503Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `84e77999`  
+> **Source Version**: `b5910e5e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:31:39.113Z  
+> **Timestamp**: 2026-12-08T04:49:07.038Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:31:39.109Z  
+> **Harvest Timestamp**: 2026-12-08T04:49:07.033Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25466 stars
+- **Stars / Engagement**: 25478 stars
 
 ---
 
@@ -1457,11 +1457,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13263** (2026-12-06): **ci/javascript: avoid sync and wasm test fixture name collisions**
-  *Symptoms*: ## Background  Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name collisions`) replaced four-digit `Math.random()` database filenames in `bindings/javascript/packages/native/{compat,promise}.test.ts` with `randomUUID()`.  The JS sync tests (`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and browser WASM database tests (`bindings/javascript/packages/wasm/promise.test.ts`) still generated fixture filenames from `(Math.random() * 10000) | 0`.  ## Problem  In `bindings/javascript/sync/packages/native/promise.test.ts`, `persistence-pull-push` creates two local databases in the same test:  ```ts const path1 = `test-${(Math.random() * 10000) | 0}.db`; const path2 = `test-${(Math.random() * 10000) | 0}.db`; ```  With only 10,000 possible names, `path1` and `path2` collide with probability 1 in 10,000 per run (and other tests in the native sync and WASM suites share the same small namespace). When `path1 === path2` (observed in CI run [47616970192 / job 145980167345](https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both connections open the same database file, assertions pass, `cleanup(path1)` unlinks the files, and `cleanup(path2)` fails with `ENOENT`.  In addition, `cleanup(path)` in `bindings/javascript/sync/packages/native/promise.test.ts` called bare `unlinkSync`, which throws `ENOENT` in `finally` and masks any error thrown earlier in `try` before all files exist. `persistence-pull-push` also left `db1` and 
+- **Issue #13339** (2026-12-08): **postgres: keep a dot in a name out of the split of a sequence name**
+  *Symptoms*: This is based on #13327, so the diff shows its commits until that one merges. The change itself is the last commit.  ### The bug  With the PostgreSQL frontend, a serial or identity column of a table in a schema failed on INSERT when the schema or the table name had a dot in it:  ```sql CREATE SCHEMA "x.y"; CREATE TABLE "x.y"."a.b" (id serial, v int); INSERT INTO "x.y"."a.b" (v) VALUES (1); -- ERROR: sequence "__turso_ns2_a.b_id_seq" does not exist ```  The CREATE TABLE worked. The stored text names the sequence by the mangled name of its table, `__turso_ns2_a.b_id_seq`, and the code that wrote the sequence into the text cut the name at its first dot, as if the part before the dot were a schema. PostgreSQL accepts the statements. main fails in the same way.  ### The fix  The name of a sequence is passed as its parts, `[name]` or `[schema, name]`, and each part is quoted by itself. A dot in a part stays in the part.  ### Testing  `quoted-identifiers.sqltest` has three new tests: a serial column and an identity column of a table in a schema with dots, and a serial column of a public table with dots. The first two fail without the change. The whole PG sqltest suite passes (6634 tests), and workspace clippy is clean.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #13259** (2026-12-06): **postgres: make user types belong to a schema**
-  *Symptoms*: ## What was wrong  The types made by `CREATE TYPE` and `CREATE DOMAIN` were global. The PostgreSQL frontend dropped the schema of a type name and refused every schema but `public`. The registry of types was one map by bare name, so `s.color` and `public.color` could not both exist. Registering the pseudo-types made this visible: `CREATE TYPE public.void` clashed with the built-in.  ## What this does  A type belongs to a schema, as in PostgreSQL.  - A user type is stored under a key that says its schema (`__turso_ns<N>_<name>`, `TypeKey`), like every other object of a namespace. Core needs no change to tell two types apart. The registry keeps built-in and user types apart. - One function in the frontend finds the type that a name means: `pg_catalog` first, then the search path, or only the schema in the name. The translator asks it for each type a statement uses. The keys are written into the text of a `CREATE TABLE` and into statements prepared again from text. - `pg_type`, `format_type`, table definitions and messages show the name the user wrote. - `DROP SCHEMA` handles the types of the schema (2BP01 without `CASCADE`, dependency order with it). - A duplicate type now fails with 42710.  Not in this PR: temp-schema types (temp tables are unsupported), `pg_typeof`, oid allocation.  ## Tests  - `types/schema-types.sqltest`: two enums of one name in two schemas, search path, views, CHECK, arrays, domains, rollback, long names, `DROP SCHEMA`. It passes on PostgreSQL 18 too. - `t
+- **Issue #13329** (2026-12-08): **agents: require an explicit Dialect method in each dialect**
+  *Symptoms*: ## Background AGENTS.md (and `CLAUDE.md`, which links to it) tells agents how to add a method to the `Dialect` trait in `core/dialect/`. The rule said that the default implementation of a new method matches SQLite, and that `PostgresDialect` overrides it. `DialectChecks` already has no defaults.  ## Problem An agent followed this rule and added a `Dialect` method with a SQLite default body. A default gives each dialect the SQLite behavior without a decision, and the compiler does not make anyone check each dialect. The maintainers prefer no default implementations on the trait.  ## Solution Change only the rule in AGENTS.md. Methods of `Dialect` and `DialectChecks` have no default implementations and no fallbacks. A new method is declared without a body and is implemented explicitly in every dialect. The defaults that `Dialect` still has are older, and agents must not copy them. This PR does not change code.  ## Results This PR changes documentation only. No code changes and no tests.  https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB  --- _Generated by [Claude Code](https://claude.ai/code)_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1478,457 +1478,107 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b63a4eb9` (2026-12-06)
-**Commit Message**: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen
+### Incident Patch 1: `067371d1` (2026-12-08)
+**Commit Message**: Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Muniz
 
 ## Background
-
-Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name
-collisions`) replaced four-digit `Math.random()` database filenames in
-`bindings/javascript/packages/native/{compat,promise}.test.ts` with
-`randomUUID()`.
-
-The JS sync tests
-(`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and
-browser WASM database tests
-(`bindings/javascript/packages/wasm/promise.test.ts`) still generated
-fixture filenames from `(Math.random() * 10000) | 0`.
+AGENTS.md (and `CLAUDE.md`, which links to it) tells agents how to add a
+method to the `Dialect` trait in `core/dialect/`. The rule said that the
+default implementation of a new method matches SQLite, and that
+`PostgresDialect` overrides it. `DialectChecks` already has no defaults.
 
 ## Problem
+An agent followed this rule and added a `Dialect` method with a SQLite
+default body. A default gives each dialect the SQLite behavior without a
+decision, and the compiler does not make anyone check each dialect. The
+maintainers prefer no default implementations on the trait.
 
-In `bindings/javascript/sync/packages/native/promise.test.ts`,
-`persistence-pull-push` creates two local databases in the same test:
+## Solution
+Change only the rule in AGENTS.md. Methods of `Dialect` and
+`DialectChecks` have no default implementations and no fallbacks. A new
+method is declared without a body and is implemented explicitly in every
+dialect. The defaults that `Dialect` still has are older, and agents
+must not copy them. This PR does not change code.
 
-```ts
-const path1 = `test-${(Math.random() * 10000) | 0}.db`;
-const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-```
+## Results
+This PR changes documentation only. No code changes and no tests.
 
-With only 10,000 possible names, `path1` and `path2` collide with
-probability 1 in 10,000 per run (and other tests in the native sync and
-WASM suites share the same small namespace). When `path1 === path2`
-(observed in CI run [47616970192 / job 145980167345](https://github.com/
-tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both
-connect
+https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB
 
-**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+--- _Generated by [Claude Code](https://claude.ai/code)_
+
+
+**File**: `AGENTS.md` (modified, +7/-6)
 ```diff
-@@ -133,7 +133,7 @@ test('implicit connect', async () => {
- })
- 
- test('on-disk db large inserts', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await (await db1.prepare("CREATE TABLE t(x)")).run();
-     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
-@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
- // the cache can hold. While the bug is present it hangs and fails via the
- // per-test timeout; it passes once the spill write becomes non-blocking.
- test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
--    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-+    const path = `spill-${crypto.randomUUID()}.db`;
-     const db = await connect(path);
-     await db.exec("PRAGMA cache_size=200");
-     await db.exec("PRAGMA cache_spill=ON");
-@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
- })
- 
- test('on-disk db', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await db1.exec("CREATE TABLE t(x)");
-     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
-```
-
-**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
-```diff
-@@ -1,4 +1,5 @@
--import { statSync, unlinkSync } from "node:fs";
-+import { randomUUID } from "node:crypto";
-+import { rmSync, statSync } from "node:fs";
- import { test as baseTest, expect } from 'vitest'
- import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
- import { TursoServer } from './turso-server.js'
-@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
- });
- 
- function cleanup(path: string) {
--    unlinkSync(path);
--    unlinkSync(`${path}-wal`);
--    unlinkSync(`${path}-info`);
--    unlinkSync(`${path}-changes`);
--    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
-+    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
-+        rmSync(`${path}${suffix}`, { force: true });
-+    }
- }
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
-@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
-         await db.close();
-     }
- 
--    const dbs = [];
--    for (let i = 0; i < 16; i++) {
--        dbs.push(await connect({
--            path: 'partial-1.db',
--            url: server.dbUrl(),
--            longPollTimeoutMs: 100,
--            partialSyncExperimental: {
--                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
--                segmentSize: 128 * 1024,
--            },
--        }));
--    }
--    const qs = [];
--    for (const db of dbs) {
--        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+    const path = `partial-1-${randomUUID()}.db`;
-+    const dbs: Database[] = [];
-+    try {
-+        for (let i = 0; i < 16; i++) {
-+            dbs.push(await connect({
-+                path,
-+                url: server.dbUrl(),
-+                longPollTimeoutMs: 100,
-+                partialSyncExperimental: {
-+                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
-+                    segmentSize: 128 * 1024,
-+                },
-+            }));
-+        }
-+        const qs = [];
-+        for (const db of dbs) {
-+            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+        }
-+        const values = await Promise.all(qs);
-+        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
-+    } finally {
-+        try {
-+            await Promise.all(dbs.map(db => db.close()));
-+        } finally {
-+            cleanup(path);
-+        }
-     }
--    const values = await Promise.all(qs);
--    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
- })
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
-@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
-         await db.close();
-     }
- 
--    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
-+    const path = `partial-checkpoint-${randomUUID()}.db`;
-     try {
-         const db = await connect({
-             path,
-@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db1 = await connect({ path: path, url: server.dbUrl() });
-@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
- })
- 
- test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${randomUUID()}.db`;
-+    const path2 = `test-${randomUUID()}.db`;
-+    let db1: Database | undefined;
-+    let db2: Database | undefined;
-     try {
--        const db1 = await connect({ path: path1, url: server.dbUrl() });
-+        db1 = await connect({ path: path1, url: server.dbUrl() });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
-         const stats1 = await db1.stats();
- 
--        const db2 = await connect({ path: path2, url: server.dbUrl() });
-+        db2 = await connect({ pat
-```
-
-**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
-```diff
-@@ -464,7 +464,7 @@ test('persistence-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${crypto.randomUUID()}.db`;
-+    const path2 = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
-     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+@@ -45,13 +45,14 @@ A release build takes several times longer than a debug build and doubles the si
+ - `bindings/rust` and `serverless/rust` have the same public API. When you change the API
+   of one, make the same change to the other in the same commit.
+ - When behavior differs between the SQLite frontend and the PostgreSQL frontend, add a
+-  method to the `Dialect` trait in `core/dialect/`. The default implementation
+-  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
++  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
+   statement goes in the `DialectChecks` trait instead and returns `Result<()>`, not a
+-  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
+-  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
+-  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
+-  privilege methods of `Dialect` are older and still have defaults; do not copy them.
++  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
++  no fallbacks: declare a new method without a body, and implement it explicitly in
++  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
++  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
++  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
++  check written as a `bool`.
+ - Put PostgreSQL code in `postgres/`.
+ - If the PostgreSQL frontend cannot execute a statement exactly as PostgreSQL does,
+   return an error with SQLSTATE 0A000 (feature_not_supported).
 ```
 
 ---
 
-### Incident Patch 2: `76d52e26` (2026-12-06)
-**Commit Message**: ci/javascript: avoid sync and wasm test fixture name collisions
+### Incident Patch 2: `f04d7dc1` (2026-12-08)
+**Commit Message**: agents: require an explicit Dialect method in each dialect
 
-The native sync, wasm sync, and wasm database tests still built
-database paths from four-digit Math.random() integers (0..9999), leaving
-a 1-in-10,000 chance of colliding within a single test.
+The rule said that a new Dialect method has a default implementation that
+matches SQLite, and that PostgresDialect overrides it. A default gives each
+dialect the SQLite behavior without a decision, and the compiler does not
+make anyone check each dialect. The rule now says that a new method has no
+default and no fallback, and that each dialect implements it explicitly.
 
-In native sync persistence-pull-push, when path1 and path2 roll the same
-name, both connections open the same file, assertions pass, cleanup(path1)
-unlinks the files, and cleanup(path2) fails with ENOENT.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_019cgs5YtmxqWQL88QYnZrnB
 
-Use UUIDs for all remaining JS test fixture paths (matching commit
-1d3e5c82af for native database tests), replace unlinkSync with
-rmSync(..., { force: true }) in cleanup so a failure in try is not masked
-by ENOENT in finally, and close database handles before cleanup in
-persistence-pull-push and partial sync concurrency.
-
-**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+**File**: `AGENTS.md` (modified, +7/-6)
 ```diff
-@@ -133,7 +133,7 @@ test('implicit connect', async () => {
- })
- 
- test('on-disk db large inserts', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await (await db1.prepare("CREATE TABLE t(x)")).run();
-     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
-@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
- // the cache can hold. While the bug is present it hangs and fails via the
- // per-test timeout; it passes once the spill write becomes non-blocking.
- test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
--    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-+    const path = `spill-${crypto.randomUUID()}.db`;
-     const db = await connect(path);
-     await db.exec("PRAGMA cache_size=200");
-     await db.exec("PRAGMA cache_spill=ON");
-@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
- })
- 
- test('on-disk db', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await db1.exec("CREATE TABLE t(x)");
-     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
-```
-
-**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
-```diff
-@@ -1,4 +1,5 @@
--import { statSync, unlinkSync } from "node:fs";
-+import { randomUUID } from "node:crypto";
-+import { rmSync, statSync } from "node:fs";
- import { test as baseTest, expect } from 'vitest'
- import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
- import { TursoServer } from './turso-server.js'
-@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
- });
- 
- function cleanup(path: string) {
--    unlinkSync(path);
--    unlinkSync(`${path}-wal`);
--    unlinkSync(`${path}-info`);
--    unlinkSync(`${path}-changes`);
--    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
-+    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
-+        rmSync(`${path}${suffix}`, { force: true });
-+    }
- }
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
-@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
-         await db.close();
-     }
- 
--    const dbs = [];
--    for (let i = 0; i < 16; i++) {
--        dbs.push(await connect({
--            path: 'partial-1.db',
--            url: server.dbUrl(),
--            longPollTimeoutMs: 100,
--            partialSyncExperimental: {
--                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
--                segmentSize: 128 * 1024,
--            },
--        }));
--    }
--    const qs = [];
--    for (const db of dbs) {
--        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+    const path = `partial-1-${randomUUID()}.db`;
-+    const dbs: Database[] = [];
-+    try {
-+        for (let i = 0; i < 16; i++) {
-+            dbs.push(await connect({
-+                path,
-+                url: server.dbUrl(),
-+                longPollTimeoutMs: 100,
-+                partialSyncExperimental: {
-+                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
-+                    segmentSize: 128 * 1024,
-+                },
-+            }));
-+        }
-+        const qs = [];
-+        for (const db of dbs) {
-+            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+        }
-+        const values = await Promise.all(qs);
-+        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
-+    } finally {
-+        try {
-+            await Promise.all(dbs.map(db => db.close()));
-+        } finally {
-+            cleanup(path);
-+        }
-     }
--    const values = await Promise.all(qs);
--    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
- })
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
-@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
-         await db.close();
-     }
- 
--    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
-+    const path = `partial-checkpoint-${randomUUID()}.db`;
-     try {
-         const db = await connect({
-             path,
-@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db1 = await connect({ path: path, url: server.dbUrl() });
-@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
- })
- 
- test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${randomUUID()}.db`;
-+    const path2 = `test-${randomUUID()}.db`;
-+    let db1: Database | undefined;
-+    let db2: Database | undefined;
-     try {
--        const db1 = await connect({ path: path1, url: server.dbUrl() });
-+        db1 = await connect({ path: path1, url: server.dbUrl() });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
-         const stats1 = await db1.stats();
- 
--        const db2 = await connect({ path: path2, url: server.dbUrl() });
-+        db2 = await connect({ pat
-```
-
-**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
-```diff
-@@ -464,7 +464,7 @@ test('persistence-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${crypto.randomUUID()}.db`;
-+    const path2 = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
-     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+@@ -45,13 +45,14 @@ A release build takes several times longer than a debug build and doubles the si
+ - `bindings/rust` and `serverless/rust` have the same public API. When you change the API
+   of one, make the same change to the other in the same commit.
+ - When behavior differs between the SQLite frontend and the PostgreSQL frontend, add a
+-  method to the `Dialect` trait in `core/dialect/`. The default implementation
+-  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
++  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
+   statement goes in the `DialectChecks` trait instead and returns `Result<()>`, not a
+-  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
+-  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
+-  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
+-  privilege methods of `Dialect` are older and still have defaults; do not copy them.
++  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
++  no fallbacks: declare a new method without a body, and implement it explicitly in
++  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
++  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
++  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
++  check written as a `bool`.
+ - Put PostgreSQL code in `postgres/`.
+ - If the PostgreSQL frontend cannot execute a statement exactly as PostgreSQL does,
+   return an error with SQLSTATE 0A000 (feature_not_supported).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13263** (2026-12-06): ci/javascript: avoid sync and wasm test fixture name collisions (@jmqd)
-- **PR #13259** (2026-12-06): postgres: make user types belong to a schema (@glommer)
-- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
-- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
-- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
-- **PR #13246** (2026-12-06): benches/core: add in-memory hash table benchmarks and adversarial hash tests (@jmqd)
+- **PR #13339** (2026-12-08): postgres: keep a dot in a name out of the split of a sequence name (@glommer)
+- **PR #13329** (2026-12-08): agents: require an explicit Dialect method in each dialect (@pedrocarlo)
+- **PR #13327** (2026-12-08): core, postgres: let the dialect choose how names compare (@glommer)
+- **PR #13321** (2026-12-08): core: move the storage of the namespaces to the catalog of the dialect (@pedrocarlo)
+- **PR #13318** (2026-12-07): sync: apply remote column type changes in a schema refresh (@sivukhin)
+- **PR #13315** (2026-12-07): core/translate/optimizer: plan the access method of a table from one struct (@LeMikaelF)
 
 ---
 
@@ -1948,35 +1598,42 @@ persistence-pull-push and partial sync concurrency.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor
+## X. Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Mu
 
 **RULE**:
-When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `067371d1`: Merge 'agents: require an explicit Dialect method in each dialect' from Pedro Muniz. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const path = `test-${crypto.randomUUID()}.db`;
-    const path = `spill-${crypto.randomUUID()}.db`;
-    const path = `test-${crypto.randomUUID()}.db`;
+  method to the `Dialect` trait in `core/dialect/`. A method that accepts or refuses a
+  `bool`. Methods of `Dialect` and `DialectChecks` have no default implementations and
+  no fallbacks: declare a new method without a body, and implement it explicitly in
+  every dialect, so that each dialect decides it. The defaults that `Dialect` still has
+  are older; do not copy them. `scripts/lint/run.sh` refuses a default in
+  `DialectChecks` and a `Dialect` default that only returns `Ok(())`. It cannot see a
+  check written as a `bool`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    const path = `test-${(Math.random() * 10000) | 0}.db`;
-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-    const path = `test-${(Math.random() * 10000) | 0}.db`;
+  method to the `Dialect` trait in `core/dialect/`. The default implementation
+  matches SQLite. `PostgresDialect` overrides it. A method that accepts or refuses a
+  `bool`. `DialectChecks` has no defaults, so each dialect decides each check.
+  `scripts/lint/run.sh` refuses a default in `DialectChecks` and a `Dialect` default
+  that only returns `Ok(())`. It cannot see a check written as a `bool`. The role and
+  privilege methods of `Dialect` are older and still have defaults; do not copy them.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `067371d1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
