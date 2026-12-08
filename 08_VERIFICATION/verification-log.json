@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-S85I",
-    "timestamp": "2026-12-05T18:52:35.526Z",
-    "repository": "Tongyi-MAI/Z-Image-Turbo",
-    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "a6f7c334c7e24c0e552639a680d5a1cf35b27fa9a5a13af5f1bf8c7a9885688e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-SMKA",
-    "timestamp": "2026-12-05T18:52:54.202Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "5c8fde57b73eb8aa666dbcb32c3dbd5ba5708ad70f86f0cb0cd7119d1781c257",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-8TS5",
     "timestamp": "2026-12-05T19:05:30.053Z",
     "repository": "openai/gpt-oss-120b",
@@ -7490,6 +7460,36 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "25952b163955a52d328eb4e0ae7fcabae46866276590650ac1e78c6ef1b25150",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-WO2B",
+    "timestamp": "2026-12-08T03:23:16.307Z",
+    "repository": "mistralai/Timestral-209M",
+    "learningId": "learn-huggingface-mistralai-timestral-209m",
+    "contentHash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-WZKR",
+    "timestamp": "2026-12-08T03:23:31.227Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "25d7ca1fb3c227ac874054a024e25645fdcf112f3b75d1dc523bc64d05a05337",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

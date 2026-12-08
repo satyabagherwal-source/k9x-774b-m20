@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T03:11:42.750Z",
+  "last_updated": "2026-12-08T03:23:31.244Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
-      "verified_at": "2026-12-06T22:56:53.563Z",
+      "content_hash": "25d7ca1fb3c227ac874054a024e25645fdcf112f3b75d1dc523bc64d05a05337",
+      "verified_at": "2026-12-08T03:23:31.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:56:53.563Z"
+      "last_updated": "2026-12-08T03:23:31.243Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -12726,14 +12726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
-      "content_hash": "a92b8a8394fb165dab820931f5d18f2929f0fc7c4db770957a2dafcebaaa1a2f",
-      "verified_at": "2026-12-03T16:13:18.571Z",
+      "content_hash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
+      "verified_at": "2026-12-08T03:23:16.324Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T16:13:18.571Z"
+      "last_updated": "2026-12-08T03:23:16.324Z"
     },
     "software-mansion/react-native-screens": {
       "repository": "software-mansion/react-native-screens",

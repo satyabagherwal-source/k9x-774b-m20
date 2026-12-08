@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T03:11:46.865Z",
-    "lastVerified": "2026-12-08T03:11:46.865Z",
+    "lastChecked": "2026-12-08T03:23:35.517Z",
+    "lastVerified": "2026-12-08T03:23:35.517Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T02:33:28.886Z",
-    "lastVerified": "2026-12-08T02:33:28.886Z",
+    "lastChecked": "2026-12-08T03:23:27.730Z",
+    "lastVerified": "2026-12-08T03:23:27.730Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1352,9 +1352,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-07T17:50:51.105Z",
+    "lastChecked": "2026-12-08T03:23:22.714Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-07T17:50:51.105Z"
+    "lastVerified": "2026-12-08T03:23:22.714Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3130,12 +3130,12 @@
     "revisionIdentifier": "6dc137b1"
   },
   "clementtsang-bottom": {
-    "name": "ClementTsang/bottom",
+    "name": "bottom",
     "officialUrl": "https://github.com/ClementTsang/bottom",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T14:39:44.273Z",
-    "lastVerified": "2026-12-06T14:39:44.273Z",
+    "lastChecked": "2026-12-08T03:23:12.687Z",
+    "lastVerified": "2026-12-08T03:23:12.687Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clementtsang-bottom",
@@ -3144,7 +3144,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e77a6352"
   },
   "hf-psrben-visionhope": {
     "name": "PSRben/VisionHOPE",
@@ -3294,9 +3295,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-07T00:45:33.893Z",
+    "lastChecked": "2026-12-08T03:23:20.236Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-07T00:45:33.893Z"
+    "lastVerified": "2026-12-08T03:23:20.236Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -6824,14 +6825,14 @@
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-06T22:56:52.509Z",
-    "lastVerified": "2026-12-06T22:56:52.509Z",
+    "lastChecked": "2026-12-08T03:23:29.416Z",
+    "lastVerified": "2026-12-08T03:23:29.416Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
+    "contentHash": "25d7ca1fb3c227ac874054a024e25645fdcf112f3b75d1dc523bc64d05a05337",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9866,9 +9867,9 @@
   "emergetools-pow": {
     "name": "Pow",
     "officialUrl": "https://github.com/EmergeTools/Pow",
-    "lastChecked": "2026-12-05T05:04:57.777Z",
+    "lastChecked": "2026-12-08T03:23:17.862Z",
     "revisionIdentifier": "1b4b1dda",
-    "lastVerified": "2026-12-05T05:04:57.777Z"
+    "lastVerified": "2026-12-08T03:23:17.862Z"
   },
   "codetot-web-schema-test": {
     "name": "schema-test",
@@ -12823,12 +12824,12 @@
     "officialUrl": "https://huggingface.co/mistralai/Timestral-209M",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T16:13:16.877Z",
-    "lastVerified": "2026-12-03T16:13:16.877Z",
+    "lastChecked": "2026-12-08T03:23:15.250Z",
+    "lastVerified": "2026-12-08T03:23:15.250Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-timestral-209m",
-    "contentHash": "a92b8a8394fb165dab820931f5d18f2929f0fc7c4db770957a2dafcebaaa1a2f",
+    "contentHash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

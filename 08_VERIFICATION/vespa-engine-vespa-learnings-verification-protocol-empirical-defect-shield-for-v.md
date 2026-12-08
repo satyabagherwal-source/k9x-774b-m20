@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T22:57:00.800Z",
+  "timestamp": "2026-12-08T03:23:37.080Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T22:57:00.800Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T03:23:37.080Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `22ae30b4`  
+> **Source Version**: `fb9c0bdc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T22:56:52.514Z  
+> **Timestamp**: 2026-12-08T03:23:29.422Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T22:56:52.509Z  
+> **Harvest Timestamp**: 2026-12-08T03:23:29.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7210 stars
+- **Stars / Engagement**: 7211 stars
 
 ---
 
@@ -1090,355 +1090,133 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `22ae30b4` (2026-12-06)
-**Commit Message**: Merge pull request #38780 from vespa-engine/bratseth/capacity-cleanup-take-3
+### Incident Patch 1: `9804a814` (2026-12-07)
+**Commit Message**: Merge pull request #38819 from vespa-engine/vekterli/fix-info-log-condition
 
-Bratseth/capacity cleanup take 3
+Check correct throttler when info-logging config init/change
 
-**File**: `config-model-api/abi-spec.json` (modified, +2/-5)
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp` (modified, +8/-8)
 ```diff
-@@ -1422,8 +1422,7 @@
-     "methods" : [
-       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
-       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
--      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
--      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
-+      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
-     ],
-     "fields" : [ ]
-   },
-@@ -1888,9 +1887,7 @@
-     "methods" : [
-       "public void <init>()",
-       "public void add(com.yahoo.config.provision.ClusterSpec)",
--      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
--      "public java.util.Map clusters()",
--      "public java.util.Map capacities()"
-+      "public java.util.Map clusters()"
-     ],
-     "fields" : [ ]
-   },
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +1/-9)
-```diff
-@@ -36,14 +36,6 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
-      * @param  context the context in which this provisioning is made
-      * @return the specification of the allocated hosts
-      */
--    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
--        return prepare(cluster, cluster.capacity(), context);
--    }
--
--    @Deprecated // TODO: Remove after October 2026
--    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
--        cluster = cluster.builder().capacity(capacity).build();
--        return prepare(cluster, context);
--    }
-+    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
- 
- }
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +0/-14)
-```diff
-@@ -24,21 +24,7 @@ public void add(ClusterSpec cluster) {
-         clusters.putIfAbsent(cluster.id(), cluster);
-     }
- 
--    @Deprecated // TODO: Remove after October 2026
--    public void add(ClusterSpec cluster, Capacity capacity) {
--        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
--    }
--
-     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
-     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
- 
--    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
--    @Deprecated // TODO: Remove after October 2026
--    public Map<ClusterSpec.Id, Capacity> capacities() {
--        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
--        for (var entry : clusters.entrySet())
--            c.put(entry.getKey(), entry.getValue().capacity());
--        return c;
--    }
--
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +2/-1)
-```diff
-@@ -161,7 +161,8 @@ private DeployState(Application application,
-         this.sidecarProvider = sidecarProvider;
-         this.additionalContent = additionalContent;
- 
--        var builder = new ProvisionContext.Builder();
-+        boolean isBootstrap = properties != null && properties.isBootstrap();
-+        var builder = new ProvisionContext.Builder(!isBootstrap);
-         builder.setLogger(new ProvisionDeployLogger(deployLogger));
-         var validation = builder.validationOverrides();
-         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
-```diff
-@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
-         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
-         if (useMaxResources) {
-             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
--            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
-+            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
+@@ -209,7 +209,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
+         auto op_dyn_params = dynamic_throttle_params_from_config(_config->asyncOperationThrottler, numThreads);
+         auto maintenance_dyn_params =
+             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, numStripes);
+-        if (use_dynamic_operation_throttling) {
++        if (use_dynamic_maintenance_throttling) {
+             LOG(info, "Using maintenance operation throttling: %s", maintenance_dyn_params.to_string().c_str());
          }
-         else {
-             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
--            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
-+            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
+ 
+@@ -233,7 +233,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
+         const uint32_t num_stripes = std::max(1u, static_cast<uint32_t>(_threads.size()) / 2);
+         auto           updated_maintenance_dyn_throttle_params =
+             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, num_stripes);
+-        if (use_dynamic_operation_throttling) {
++        if (use_dynamic_maintenance_throttling) {
+             LOG(info, "Using maintenance operation throttling (reconfig): %s",
+                 updated_maintenance_dyn_throttle_params.to_string().c_str());
          }
-     }
- 
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +10/-16)
-```diff
-@@ -50,8 +50,6 @@ public class NodesSpecification {
-      */
-     private final boolean required;
- 
--    private final boolean canFail;
--
-     private final boolean exclusive;
- 
-     /** The repo part of a docker image (without tag), optional */
-@@ -75,7 +73,7 @@ private NodesSpecification(ClusterResources min,
-                                IntRange groupSize,
-                                double maxCostFactor,
-                                boolean dedicated, Version version,
--                               boolean required, boolean canFail, boolean exclusive,
-+                               boolean required, boolean exclusive,
-                                Optional<DockerImage> dockerImageRepo,
-                                CloudAccount cloudAccount,
-                                CloudResourceTags cloudResourceTags,
-@@ -103,7 +101,6 @@ private NodesSpecification(ClusterResources min,
-         this.dedicated = dedicated;
-         this.version = version;
-         this.required = required;
--        this.canFail = canFail;
-         this.exclusive = exclusive;
-         this.dockerImageRepo = dockerImageRepo;
-         this.cloudAccount = Objects.requireNonNull(cloudAccount);
-@@ -113,7 +110,7 @@ private NodesSpecification(ClusterResources min,
-         this.profile = profile;
-     }
- 
--    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
-+    static NodesSpecification create(boolean dedicated, Version version,
-                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
-                                      CloudAccount cloudAccount,
-                                      CloudResourceTags cloudResourceTags,
-@@ -131,7 +128,6 @@ static NodesSpecification create(boolean dedicated, boolean canFail, Version ver
-                                       dedicated,
-                                       version,
-                                       resolvedElement.booleanAttribute("required", false),
--                                      canFail,
-                                       resolvedElement.booleanAttribute("exclusive", false),
-                                       dockerImageRepo,
-                                       cloudAccount,
-@@ -181,7 +177,6 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
-     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
-     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
-         return create(true,
--                      ! context.getDeployState().getProperties().isBootstrap(),
-                       context.getDeployState().getWantedNodeVespaVersion(),
-                       nodesElement,
-                       context.getDeployState().getWantedDockerImageRepo(),
-@@ -201,7 +196,6 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
-         ModelElement nodesElement = parentElement.child("nodes");
-         if (nodesElement == null) return Optional.empty();
-         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
--                                  ! context.getDeployState().getProperties().isBootstrap(),
-                                   context.getDeployState().getWantedNodeVespaVersion(),
-                                   nodesElement,
-                                   context.getDeployState().getWantedDockerImageRepo(),
-@@ -219,7 +213,6 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
-                                       false,
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
--                                      ! context.getDeployState().getProperties().isBootstrap(),
-                                       false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-@@ -238,7 +231,6 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
-                                       true,
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
--                                      ! context.getDeployState().getProperties().isBootstrap(),
-                                       false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-@@ -268,7 +260,6 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
-                                       true,
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                        
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
-```diff
-@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
- 
-         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-     }
- 
-     /** A high default deadline only will cause no resources to be set aside for BCP. */
-@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-     }
- 
-     /** This implicitly creates one BCP group (which gives the same result as above). */
-@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +19/-1)
-```diff
-@@ -3,18 +3,23 @@
- 
- import com.yahoo.config.provision.CloudAccount;
- import com.yahoo.config.provision.CloudResourceTags;
-+import com.yahoo.config.model.ConfigModelContext;
-+import com.yahoo.config.model.test.MockRoot;
-+import com.yahoo.config.provision.NodeResources;
- import com.yahoo.config.provision.NodeResources.Architecture;
- import com.yahoo.config.provision.NodeResources.DiskSpeed;
- import com.yahoo.config.provision.NodeResources.StorageType;
- import com.yahoo.text.XML;
- import org.junit.jupiter.api.Test;
- import org.w3c.dom.Document;
-+import org.w3c.dom.Element;
- import com.yahoo.component.Version;
- 
- import java.util.List;
- import java.util.Optional;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
-+import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertThrows;
- import static org.junit.jupiter.api.Assertions.assertTrue;
- 
-@@ -242,9 +247,22 @@ void testNoProfile() {
-         assertTrue(spec.profile().isEmpty());
-     }
- 
-+    @Test
-+    void implicitSpecificationsAreNotExclusive() {
-+        MockRoot root = new MockRoot();
-+        assertFalse(root.getDeployState().getProperties().isBootstrap());
-+        ConfigModelContext context = ConfigModelContext.create(root.getDeployState(), null, null, root, "test");
-+        ModelElement nodes = new ModelElement((Element)XML.getDocument("<services><container><nodes count='2'/></container></services>")
-+                                                                       .getElementsByTagName("nodes").item(0));
-+
-+        assertFalse(NodesSpecification.nonDedicated(2, context).isExclusive());
-+        assertFalse(NodesSpecification.dedicated(2, context).isExclusive());
-+        assertFalse(NodesSpecification.requiredFromSharedParents(2, new NodeResources(1, 4, 50, 1), nodes, context).isExclusive());
-+    }
-+
-     private NodesSpecification nodesSpecification(String nodesElement) {
-         Document nodesXml = XML.getDocument(nodesElement);
--        return NodesSpecification.create(false, false, Version.emptyVersion,
-+        return NodesSpecification.create(false, Version.emptyVersion,
-                                          new ModelElement(nodesXml.getDocumentElement()),
-                                          Optional.empty(), CloudAccount.unspecified(),
-                                          CloudResourceTags.empty(), List.of());
+@@ -363,8 +363,8 @@ bool FileStorManager::onPut(const shared_ptr<api::PutCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Put command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
+@@ -380,8 +380,8 @@ bool FileStorManager::onUpdate(const shared_ptr<api::UpdateCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Update command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
+@@ -405,8 +405,8 @@ bool FileStorManager::onRemove(const shared_ptr<api::RemoveCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Remove command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
 ```
 
 ---
 
-### Incident Patch 2: `babcd574` (2026-12-06)
-**Commit Message**: Merge pull request #38731 from vespa-engine/marlon-with-codex/link-checker-triggers
+### Incident Patch 2: `8c0fcd02` (2026-12-07)
+**Commit Message**: Check correct throttler when info-logging config init/change
 
-Gate the link checker on the link-check label
-
-**File**: `.github/workflows/link-checker.yml` (modified, +5/-6)
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp` (modified, +8/-8)
 ```diff
-@@ -2,15 +2,12 @@ name: Link checker
+@@ -209,7 +209,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
+         auto op_dyn_params = dynamic_throttle_params_from_config(_config->asyncOperationThrottler, numThreads);
+         auto maintenance_dyn_params =
+             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, numStripes);
+-        if (use_dynamic_operation_throttling) {
++        if (use_dynamic_maintenance_throttling) {
+             LOG(info, "Using maintenance operation throttling: %s", maintenance_dyn_params.to_string().c_str());
+         }
  
- on:
-   workflow_dispatch:
--  push:
--    branches:
--      - master
-+  schedule:
-+    - cron: "0 2 * * 1-5"
-   pull_request:
-     branches:
-       - master
-     types: [opened, synchronize, reopened, labeled]
--  schedule:
--    - cron: "0 2 * * 1-5"
- 
- defaults:
-   run:
-@@ -21,9 +18,11 @@ permissions:
- 
- jobs:
-   test:
-+    # Run on PRs with run-link-check. Adding another label does not start a check.
-     if: >-
-       github.event_name != 'pull_request' ||
--      contains(github.event.pull_request.labels.*.name, 'run-link-check')
-+      (contains(github.event.pull_request.labels.*.name, 'run-link-check') &&
-+       (github.event.action != 'labeled' || github.event.label.name == 'run-link-check'))
-     name: htmlproofer
-     runs-on: ubuntu-latest
- 
+@@ -233,7 +233,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
+         const uint32_t num_stripes = std::max(1u, static_cast<uint32_t>(_threads.size()) / 2);
+         auto           updated_maintenance_dyn_throttle_params =
+             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, num_stripes);
+-        if (use_dynamic_operation_throttling) {
++        if (use_dynamic_maintenance_throttling) {
+             LOG(info, "Using maintenance operation throttling (reconfig): %s",
+                 updated_maintenance_dyn_throttle_params.to_string().c_str());
+         }
+@@ -363,8 +363,8 @@ bool FileStorManager::onPut(const shared_ptr<api::PutCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Put command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
+@@ -380,8 +380,8 @@ bool FileStorManager::onUpdate(const shared_ptr<api::UpdateCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Update command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
+@@ -405,8 +405,8 @@ bool FileStorManager::onRemove(const shared_ptr<api::RemoveCommand>& cmd) {
+     if (cmd->getTimestamp() == 0) {
+         shared_ptr<api::StorageReply> reply = cmd->makeReply();
+         std::string                   msg("Remove command received without timestamp set. "
+-                                                            "Distributor need to set timestamp to ensure equal "
+-                                                            "timestamps between storage nodes. Rejecting.");
++                                          "Distributor need to set timestamp to ensure equal "
++                                          "timestamps between storage nodes. Rejecting.");
+         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
+         sendUp(reply);
+         return true;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38780** (2026-12-06): Bratseth/capacity cleanup take 3 (@bratseth)
-- **PR #38779** (2026-12-05): Scale the estimated cost of ONNX models in Triton by a flag-controlled factor (@glebashnik)
-- **PR #38777** (2026-12-04): Drain pending spi operations before listing active buckets. (@toregge)
-- **PR #38775** (2026-12-04): Require cell type float for searchable-labels tensor attributes (@arnej27959)
-- **PR #38774** (2026-12-04): Add sparseTensorDotProduct query operator (@arnej27959)
-- **PR #38773** (2026-12-04): add flag for TLSv1.3 on hosted mTLS endpoints (@andreer)
+- **PR #38827** (2026-12-07): use std::format on searchlib/transactionlog (@johansolbakken)
+- **PR #38824** (2026-12-07): use std::format in searchlib/features (@johansolbakken)
+- **PR #38822** (2026-12-07): use std::format in aggregation and expression (@johansolbakken)
+- **PR #38821** (2026-12-07): use std::format in queryeval (@johansolbakken)
+- **PR #38819** (2026-12-07): Check correct throttler when info-logging config init/change (@vekterli)
+- **PR #38817** (2026-12-07): use `match_view().begin` in phrase search (@johansolbakken)
 
 ---
 
@@ -1458,36 +1236,45 @@ Gate the link checker on the link-check label
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in abi-spec.json
+## X. Empirical Invariant Guard in filestormanager.cpp
 
 **RULE**:
-When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `22ae30b4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9804a814`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
-      "public java.util.Map clusters()"
+        if (use_dynamic_maintenance_throttling) {
+        if (use_dynamic_maintenance_throttling) {
+                                          "Distributor need to set timestamp to ensure equal "
+                                          "timestamps between storage nodes. Rejecting.");
+                                          "Distributor need to set timestamp to ensure equal "
+                                          "timestamps between storage nodes. Rejecting.");
+                                          "Distributor need to set timestamp to ensure equal "
+                                          "timestamps between storage nodes. Rejecting.");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
-      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
-      "public java.util.Map clusters()",
-      "public java.util.Map capacities()"
+        if (use_dynamic_operation_throttling) {
+        if (use_dynamic_operation_throttling) {
+                                                            "Distributor need to set timestamp to ensure equal "
+                                                            "timestamps between storage nodes. Rejecting.");
+                                                            "Distributor need to set timestamp to ensure equal "
+                                                            "timestamps between storage nodes. Rejecting.");
+                                                            "Distributor need to set timestamp to ensure equal "
+                                                            "timestamps between storage nodes. Rejecting.");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `22ae30b4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9804a814` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T03:11:42.746Z",
-  "total_cycles_completed": 16079,
-  "total_learnings_persisted": 16079,
-  "total_rules_promoted": 13936,
+  "last_updated": "2026-12-08T03:23:31.239Z",
+  "total_cycles_completed": 16081,
+  "total_learnings_persisted": 16081,
+  "total_rules_promoted": 13937,
   "history": [
-    {
-      "timestamp": "2026-12-07T05:32:45.247Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T05:54:31.074Z",
-      "repository": "zvec-ai/zvec-grep",
-      "learningId": "learn-github-zvec-ai-zvec-grep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T05:54:44.468Z",
       "repository": "t8y2/dbx",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T03:11:42.746Z",
       "repository": "MariaDB/server",
       "learningId": "learn-github-mariadb-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:23:16.320Z",
+      "repository": "mistralai/Timestral-209M",
+      "learningId": "learn-huggingface-mistralai-timestral-209m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T03:23:31.239Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

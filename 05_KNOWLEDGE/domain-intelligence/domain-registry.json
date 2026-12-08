@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T03:11:50.699Z",
+  "last_updated": "2026-12-08T03:23:39.977Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -19293,8 +19293,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "0d387badbb2835e42d0d1acc3df2da1d356a2d270078033c74b695c7bbdc6dfd",
-      "created_at": "2026-12-06T22:56:54.105Z"
+      "content_hash": "aecdb2ee2810ced3ceddf5dea33980fae3258ecf96076b67efd0a17060aa3fe3",
+      "created_at": "2026-12-08T03:23:31.992Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -19363,8 +19363,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "fe4af7e30d3e79ff1334252bd185cd03139f54ff65c06cec1c8a90b001150e55",
-      "created_at": "2026-12-06T22:57:01.218Z"
+      "content_hash": "ed17e984b8240395e37ab5027cc8ab6bda77f32bfd9962e747e2917188aeb01d",
+      "created_at": "2026-12-08T03:23:37.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -29299,8 +29299,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-research-knowledge-intelligence-mistralai-timestral-.md",
       "repository": "mistralai/Timestral-209M",
-      "content_hash": "f40e99bed9c692c0c85e5af352450a53a03134454063f5983b79d1aba470d2ba",
-      "created_at": "2026-12-03T16:13:18.936Z"
+      "content_hash": "d5b248d1d9609f0050a78037b36649425acf2401937a9ad94fcbe83ca6d11e10",
+      "created_at": "2026-12-08T03:23:16.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar",
@@ -29308,8 +29308,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-learnings-research-knowledge-intelligence-hf-mistral.md",
       "repository": "hf-mistralai-timestral-209m-learnings",
-      "content_hash": "b47b4953ea760e20c597c52e1d18d597b450a3ddec91ed0bc472c08335738425",
-      "created_at": "2026-12-03T16:13:31.706Z"
+      "content_hash": "4448dd6c7503b6f465f4a71f0397ff54b31bbd15c138549871df8245f03a4b53",
+      "created_at": "2026-12-08T03:23:36.219Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants",
@@ -34737,8 +34737,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d5f4ff28db9c7cee0b4e14b22b00830fe4a3cbb3842f54fe256acef1083cfa20",
-      "created_at": "2026-12-08T02:02:08.674Z"
+      "content_hash": "ca01fc27acc5b7702517154a48e92a826ebdb75c5b94ebb32e078c6313559353",
+      "created_at": "2026-12-08T03:23:39.977Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

@@ -17050,3 +17050,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T03:11:25.975Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `90d7f7ec` | Multi-dimensional audit evidence | 2026-12-08T03:11:40.027Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `faeba1da` | Multi-dimensional audit evidence | 2026-12-08T03:11:42.737Z |
+| `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-08T03:23:16.313Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `fb9c0bdc` | Multi-dimensional audit evidence | 2026-12-08T03:23:31.232Z |

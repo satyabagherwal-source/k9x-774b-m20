@@ -17017,3 +17017,5 @@
 | `CYCLE-20261208-HFYO` | `2026-12-08T03:11:25.968Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`947e1e49...`) |
 | `CYCLE-20261208-HQT0` | `2026-12-08T03:11:40.020Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12870` | Yes (`33d7b832...`) |
 | `CYCLE-20261208-HSWB` | `2026-12-08T03:11:42.731Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12871` | Yes (`25952b16...`) |
+| `CYCLE-20261208-WO2B` | `2026-12-08T03:23:16.307Z` | `mistralai/Timestral-209M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md` | Yes (`ad9ae402...`) |
+| `CYCLE-20261208-WZKR` | `2026-12-08T03:23:31.227Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12872` | Yes (`25d7ca1f...`) |

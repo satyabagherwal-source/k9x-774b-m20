@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "22ae30b4",
+    "sourceVersion": "fb9c0bdc",
     "license": "Apache-2.0",
-    "contentHash": "d8e5b682fba6cecc0997e444a7bafd8a43b73bae743dd4dfc4338d73b57dc66e",
-    "lastHarvestedAt": "2026-12-06T22:56:53.554Z",
+    "contentHash": "25d7ca1fb3c227ac874054a024e25645fdcf112f3b75d1dc523bc64d05a05337",
+    "lastHarvestedAt": "2026-12-08T03:23:31.232Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -8455,8 +8455,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
     "sourceVersion": "hf-mistralai-timestral-209m",
     "license": "Open-Source",
-    "contentHash": "a92b8a8394fb165dab820931f5d18f2929f0fc7c4db770957a2dafcebaaa1a2f",
-    "lastHarvestedAt": "2026-12-03T16:13:18.559Z",
+    "contentHash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
+    "lastHarvestedAt": "2026-12-08T03:23:16.313Z",
     "learningId": "learn-huggingface-mistralai-timestral-209m"
   },
   "software-mansion-react-native-screens": {
