@@ -4,17 +4,17 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "65405331",
+  "source_version": "29c7cc2c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T15:46:03.149Z",
+  "timestamp": "2026-12-08T19:03:30.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `65405331`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T15:46:03.149Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `29c7cc2c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T19:03:30.662Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
@@ -30,7 +30,7 @@ During deep inspection of matrixorigin/matrixone, modular boundaries, performanc
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:46:00.928Z  
+> **Harvest Timestamp**: 2026-12-08T19:03:28.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of matrixorigin/matrixone, modular boundaries, performanc
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2069 stars
+- **Stars / Engagement**: 2070 stars
 
 ---
 
@@ -856,7 +856,7 @@ def get_table_name(table: Union[str, Type], *, quoted=False) -> str:
     if isinstance(table, str):
         return sql_object_name(table, qualified=True) if quoted else table
     if SQLALCHEMY_AVAILABLE:
-        mapped_table = getattr(table, '__table__', None)
+        mapped_table = table if isinstance(table, Table) else getattr(table, '__table__', None)
         if isinstance(mapped_table, Table):
             if quoted:
                 name = sql_identifier(mapped_table.name)
@@ -957,6 +957,27 @@ def _read_word(sql: str, pos: int) -> tuple:
     while end < n and (sql[end].isalnum() or sql[end] in "_$"):
         end += 1
     return sql[pos:end], end
+
+
+def reject_unscoped_transaction(sql):
+    """Reject transaction control on pooled Client calls, which cannot own a transaction."""
+    from sqlalchemy.sql.elements import TextClause
+
+    if isinstance(sql, TextClause):
+        sql = sql.text
+    if not isinstance(sql, str):
+        return
+    pos = _skip_space_and_comments(sql, 0)
+    first, pos = _read_word(sql, pos)
+    pos = _skip_space_and_comments(sql, pos)
+    second, _ = _read_word(sql, pos)
+    first, second = first.lower(), second.lower()
+    if (
+        first in ('begin', 'commit', 'rollback', 'savepoint')
+        or (first == 'start' and second == 'transaction')
+        or (first == 'release' and second == 'savepoint')
+    ):
+        raise ValueError('Transaction control requires client.session(); Client.execute uses pooled connections')
 
 
 def is_non_transactional_statement(sql: Optional[str]) -> bool:
@@ -2366,11 +2387,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33451** (2026-11-29): **[4.2-dev] Wait for CDC task storage in the role-policy test**
-  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744.  ## What this PR does / why we need it:  On 4.2-dev, the embedded SQL endpoint can accept connections while the CN is still waiting for its task service to be published. In the failed Coverage job, the role-policy test sent its unrestricted CDC resume request during that window. The handler took its nil-service path and returned success before the test reached the real missing-task check. [Failed coverage worker](https://github.com/matrixorigin/matrixone/actions/runs/46271125009/job/141372049250).  Before the existing CDC assertions, wait for the admin CN's published task service and a successful read from its backing store. The readiness probe uses the test context, retries the store's existing not-ready result and does not mutate CDC state. The same fixture still checks the expected missing-task error and the active-policy rejection.  ### Validation  - Go 1.26.4, Linux/amd64. The exact `TestMandatoryRoleRulesAcrossConnections` passed with `-race -short -tags matrixone_test -count=1` and with set-mode coverage over the startup and CDC owners. - Incremental formatting, vet, pinned molint and golangci-lint for `./pkg/tests/issues/isolated` passed. - A local run of the original test reproduced the nil-service assertion. With a local test overlay holding the first four CN0 task-service publication attempts, the fixed test waited for publication and passed both missing-task checks
+- **Issue #34105** (2026-12-08): **ci: roll out coverage selector liveness fix**
+  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  matrixorigin/CI#531  ## What this PR does / why we need it:  Roll out matrixorigin/CI#530, merged as `7fd858f2c3cd75bf896c5836644cb7d1bec57ee1`. GitHub can report a parent run as queued or expose incomplete selector steps while its Coverage selector is already running. The fix avoids failing that selector solely because its own job metadata is late.  All selector, worker, merge and identity-contract pins move together to the merged CI commit. Workers still require the matching grant, current PR authorization and positive final selector/parent evidence before running PR code. If selector evidence remains incomplete, an assigned worker can wait longer than before, within its existing 19-minute admission budget. The `main` pull-request-target entrypoint serves eligible PRs targeting both `main` and `4.2-dev`.  ## Validation  - Confirmed the merged CI commit has the same tree as the reviewed and tested #530 head. - Passed the pinned cross-repository dispatch, retry and cleanup contract against the merged commit. - Passed the nine Coverage identity metadata contract tests, actionlint for the changed workflows, and `git diff --check`. - The merged CI code passed its GitHub workflow checks and 240 related Linux tests.  The Coverage jobs triggered by this PR use the base branch's existing workflow pins. Verify an actual selector and worker run after this rollout is merged. 
 
-- **Issue #33448** (2026-11-29): **ci: pin Coverage to the fixture admission fix**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to issue #33429.  ## What this PR does / why we need it:  Pin the Coverage entrypoint, CS worker, Shanghai worker and identity contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can use the existing CS queue again. The protected entrypoint serves both `main` and `4.2-dev`. [CI fix](https://github.com/matrixorigin/CI/pull/507)  Validated with 141 Coverage companion tests and 49 MatrixOne contract tests, including failed-group retry, pinned worker identity and superseded-run cleanup. A fresh MatrixOne PR run after merge will exercise the updated production entrypoint.
+- **Issue #34101** (2026-12-08): **test: avoid disk-bound metric collector drain timeout**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33256.  ## What this PR does / why we need it:  The saturated metric collector test creates hundreds of local files and requires all uploads to drain in three seconds. Under race and disk contention the test can time out while writes are still making progress, as in [CI run 48064994168](https://github.com/matrixorigin/matrixone/actions/runs/48064994168/job/147475913001).  Use the existing in-memory file service for this queue-isolation test and make its waits bounded hang guards. Keep the saturation, CU isolation, recovery, original-key, and persisted-content assertions. The existing pending-upload recovery tests continue to exercise LocalETLFS.  Validation on macOS/arm64, Go 1.27.1: - Target test: `-race -count=30` passed; about 0.32s per run. - Both LocalETLFS pending-upload tests and the slow-upload drain test passed with `-race -count=1`. - Incremental golangci-lint for `pkg/util/metric/mometric`: 0 issues; `git diff --check` passed.  The baseline test timed out twice in 10 locally instrumented race runs while file creation and directory sync were still active. Linux CI validation remains pending. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2387,749 +2408,1532 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bdce5ff` (2026-11-28)
-**Commit Message**: fix: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch. (#33349)
-
-## What type of PR is this?
-
-- [x] BUG
-- [x] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-issue #10181
-
-## What this PR does / why we need it:
-
-`DECIMAL(p > 38)` columns are stored as `decimal256`, and DDL accepts
-them as primary keys. Step 7's decimal family found 138 switches that
-list decimal64 and decimal128 but not decimal256, and many of them crash
-or give wrong results on a decimal256 column.
-
-The first version of this PR added `decimal256` to each switch. That
-fixed the bugs, but the next new type would need the same 138 edits.
-This version removes the general switches instead and routes them
-through shared operations, one place per operation, so a new type is
-added once and every caller gets it. Switches that pick a per-type
-overload (a time function choosing its year, month or date variant) and
-per-row fast paths for a subset of types stay; their `default` now goes
-to the shared code instead of panicking.
-
-### The shared operations
-
-In `types`, each is one switch, so adding a type means adding one case:
-- `ValueText` / `AppendValueText`: the one text 
-
-**File**: `.agents/skills/mo-dev/SKILL.md` (modified, +9/-1)
-```diff
-@@ -62,6 +62,7 @@ Read a reference when its trigger applies:
- | `colexec`/`process`/pipeline lifecycle, typed terminal signals, distributed dispatch/receiver hangs | [references/operator-pipeline.md](references/operator-pipeline.md) |
- | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
- | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
-+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
- | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
- | Planner/explain/rewrite correctness or a credible overfit in product behavior | [references/counterexample-testing.md](references/counterexample-testing.md) |
- | Vector/fulltext algorithm registry, build-tag registration, ISCP/CDC and index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
-@@ -81,7 +82,7 @@ Read a reference when its trigger applies:
- | **G-VECTOR** | Any change to the `vector.Vector` struct; code that creates, modifies, windows or frees a `Vector`, or passes one through an operator | Read [vector-memory.md](references/vector-memory.md). **Never add a field to `Vector` on your own decision: stop and get a human developer's careful review and confirmation first.** One owner per vector, one exact pool (nil = read-only), free only what you created, never modify an input in place. |
- | **G-COUNTEREXAMPLE** | Planner/explain/rewrite correctness or a credible overfit in product behavior | Read the counterexample reference. Define invariant/negation/reachability and use independent public and typed oracles where each proves a distinct claim. Use the shared evidence checks for test or CI selection, assertions, and execution mode. |
- | **G-INDEXPLUGIN** | Index algorithm dispatch/plugin/registry/ISCP paths change | Read the index-plugin reference and its review section. New SQL/catalog per-algorithm dispatch is forbidden. |
--| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
-+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
- | **G-STATIC-INCREMENTAL** | Any Go source/test edit or SCA failure | Derive the changed package closure from the merge base (including local staged/unstaged files), run gofmt/vet/lint only for that closure first, and escalate to the full repository scan only under the rules below. |
- | **G-CI-TRIAGE** | A CI job fails, hangs, is cancelled, or is unexpectedly skipped | Capture the exact job step, SHA, platform/toolchain, and terminal result; classify code/static/test failure separately from network/cache/quota/disk/runner failure before changing code or deciding to rerun. |
- | **G-EVIDENCE** | Before claiming pass/done or attributing a failure | Apply semantic evidence validity. Pending/empty selection/partial output is not a pass; a “pre-existing” claim requires the same failure at the verified clean baseline. |
-@@ -109,6 +110,13 @@ Read a reference when its trigger applies:
- 7. Preserve user scope and permissions. Read-only review/diagnosis does not
-    authorize production changes, GitHub review submission, or other external
-    mutations.
-
-```
-
-**File**: `.agents/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+# Type dispatch
-+
-+How code that behaves differently per data type is structured. The goal: adding
-+a type means one change in one place, and every caller is correct.
-+
-+## Two kinds of switch
-+
-+| Kind | What it does | Where it lives |
-+|------|--------------|----------------|
-+| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
-+| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
-+
-+If a switch at a call site is growing toward "every type", it is a general
-+switch in the wrong place. Do not extend it, even to add the one type it misses.
-+Delete it and use the shared operation. If the shared operation lacks something,
-+add it once in `types`/`vector`, with its case for every type.
-+
-+## Where the shared operations are
-+
-+- `pkg/container/types/traits_table.go`: per-type static facts (size, family
-+  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
-+  re-list the ids.
-+- `pkg/container/types`: one switch per value operation. `ValueText` /
-+  `AppendValueText` (the one text form, for logs, dumps and error messages),
-+  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
-+  to value), `RawToFloat64` (order-preserving float64 for statistics).
-+- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
-+  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
-+  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
-+  (values for CDC and index maintenance), `SetConstValue`. A new per-type
-+  vector operation is a new column on this table, not a switch at the caller.
-+  `TestValueTextCoversTypeOps` checks every type id against them.
-+- Design: `docs/design/20261126-type-vft.md`.
-+
-+Prefer function pointers: resolve the type once to a function (from the table,
-+or one switch that returns a closure or a generic instance), then call it.
-+
-+## Never dispatch inside a vector loop
-+
-+Every decision that depends on the type, the scale/width, or a constant argument
-+(is the vector const, null-free, the same type as another, ...) is made **once,
-+before the loop**. Then the loop calls one function, or runs one specialized
-+loop, with no per-row `switch`, type assertion, or `if` on those facts.
-+
-+```go
-+// wrong: decides the type for every row
-+for i := 0; i < n; i++ {
-+    switch typ.Oid {
-+    case types.T_int64: ...
-+    case types.T_decimal128: ...
-+    }
-+}
-+
-+// right: decide once, then loop
-+fn := opsFor(typ)          // or a switch that picks a generic instance
-+for i := 0; i < n; i++ {
-+    fn(vec, i)
-+}
-+```
-+
-+The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
-+branch once into separate loops, don't test on every row.
-+
-+## Checks
-+
-+- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
-+  that names some members of a family must name all of them, or exactly one
-+  subfamily. `typeswitch_baseline.txt` may only shrink.
-+- When the test reports a missing member at a general switch outside
-+  `types`/`vector`, the fix is to remove that switch and route through the
-+  shared operation, not to add the member.
-+- When outputs differ between the site switches being merged (error text,
-+  number of fraction digits, quoting), pick one form and update the UT/BVT
-+  expected results.
-```
-
-**File**: `.agents/skills/mo-self-review/SKILL.md` (modified, +4/-0)
-```diff
-@@ -48,6 +48,10 @@ the reachable artifact/input, and the consequence or missing required proof.
- - Check authority during failure and recovery when two paths coexist. Count
-   steady-state and failure costs, including background work, compatibility
-   branches and operator burden. Tie each material cost to a concrete benefit.
-+- Type dispatch: a switch or `if` chain over (almost) all type ids outside
-+  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
-+  the shared operation. So is any type, scale or constness branch inside a
-+  per-row vector loop; it must be resolved once before the loop.
- - Check implementation, tests and docs independently. Count maintained
-   responsibilities and distinct oracles. A line-count change helps locate work
-   for review. It cannot establish improvement or bloat by itself.
-```
-
-**File**: `.claude/skills/mo-dev/SKILL.md` (modified, +4/-1)
-```diff
-@@ -20,6 +20,7 @@ Load only the reference needed for the task:
- | `colexec` operator edits, `process` signal types, pipeline spools, Call/Reset cleanup, hung tests, distributed pipeline hangs, remote dispatch/receiver registration | [references/operator-pipeline.md](references/operator-pipeline.md) |
- | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks or use-after-free; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
- | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
-+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
- | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
- | Systematic regression design, counterexamples, white-box/black-box validation, planner/explain/rewrite correctness, avoiding scenario overfit | [references/counterexample-testing.md](references/counterexample-testing.md) |
- | Vector/fulltext index algorithm work, plugin registry, GPU-only algorithm registration, index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
-@@ -40,7 +41,7 @@ Consult the referenced material before acting:
- | **G-GPU** | Before a GPU build/test (`MO_CL_CUDA=1`), or on CUDA/cuVS errors (missing Pixi activation, `gmake` jobserver, `nvcc`, `-lcuvs`/`-lcudart`, `unsupported index type: ivfpq\|cagra`) | Read [cgo-build-test.md](references/cgo-build-test.md) section 6. |
- | **G-IDXPLUGIN** | Before adding/editing an index-algorithm plugin, OR adding any `switch`/`if` on an index **algo** name in `pkg/sql/{compile,plan}` or `pkg/catalog` | Read [index-plugin.md](references/index-plugin.md). Route through `pkg/indexplugin`; new algo switches are forbidden. |
- | **G-IDXREVIEW** | Reviewing a diff that touches index-algorithm dispatch, `pkg/vectorindex/<algo>/plugin/`, `pkg/fulltext/plugin`, or `pkg/indexplugin` | Read [index-plugin.md](references/index-plugin.md) section 9 and run its greps. |
--| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
-+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
- | **G-DONE** | Before declaring "done"/"complete"/"passes" | Apply the completion gate below. |
- | **G-TEST-FAIL** | `go test` returns non-zero or hangs >10s | Route by evidence: module/header/link/load errors → [cgo-build-test.md](references/cgo-build-test.md); operator/lifecycle/channel hangs → [operator-pipeline.md](references/operator-pipeline.md); ordinary assertion/panic failures → trace the owning code and test directly. Do not load unrelated references by default. |
- | **G-TEST-EVIDENCE** | A test command yields no final PASS/FAIL, returns a session/process identifier, or leaves a test process alive | Treat it as still running or failed; poll, inspect the process, and capture its real exit status/stack. |
-@@ -223,3 +224,5 @@ Hard rule: never claim a failure is "pre-existing" without reproducing it at the
- 11. Never introduce a framework, generic abstraction, subsystem, background worker, cache, or retry layer merely because a small/local defect could be generalized. Require multiple independent recurring needs, a stable shared contract, and lower total complexity after incl
-```
-
-**File**: `.claude/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+# Type dispatch
-+
-+How code that behaves differently per data type is structured. The goal: adding
-+a type means one change in one place, and every caller is correct.
-+
-+## Two kinds of switch
-+
-+| Kind | What it does | Where it lives |
-+|------|--------------|----------------|
-+| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
-+| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
-+
-+If a switch at a call site is growing toward "every type", it is a general
-+switch in the wrong place. Do not extend it, even to add the one type it misses.
-+Delete it and use the shared operation. If the shared operation lacks something,
-+add it once in `types`/`vector`, with its case for every type.
-+
-+## Where the shared operations are
-+
-+- `pkg/container/types/traits_table.go`: per-type static facts (size, family
-+  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
-+  re-list the ids.
-+- `pkg/container/types`: one switch per value operation. `ValueText` /
-+  `AppendValueText` (the one text form, for logs, dumps and error messages),
-+  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
-+  to value), `RawToFloat64` (order-preserving float64 for statistics).
-+- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
-+  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
-+  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
-+  (values for CDC and index maintenance), `SetConstValue`. A new per-type
-+  vector operation is a new column on this table, not a switch at the caller.
-+  `TestValueTextCoversTypeOps` checks every type id against them.
-+- Design: `docs/design/20261126-type-vft.md`.
-+
-+Prefer function pointers: resolve the type once to a function (from the table,
-+or one switch that returns a closure or a generic instance), then call it.
-+
-+## Never dispatch inside a vector loop
-+
-+Every decision that depends on the type, the scale/width, or a constant argument
-+(is the vector const, null-free, the same type as another, ...) is made **once,
-+before the loop**. Then the loop calls one function, or runs one specialized
-+loop, with no per-row `switch`, type assertion, or `if` on those facts.
-+
-+```go
-+// wrong: decides the type for every row
-+for i := 0; i < n; i++ {
-+    switch typ.Oid {
-+    case types.T_int64: ...
-+    case types.T_decimal128: ...
-+    }
-+}
-+
-+// right: decide once, then loop
-+fn := opsFor(typ)          // or a switch that picks a generic instance
-+for i := 0; i < n; i++ {
-+    fn(vec, i)
-+}
-+```
-+
-+The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
-+branch once into separate loops, don't test on every row.
-+
-+## Checks
-+
-+- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
-+  that names some members of a family must name all of them, or exactly one
-+  subfamily. `typeswitch_baseline.txt` may only shrink.
-+- When the test reports a missing member at a general switch outside
-+  `types`/`vector`, the fix is to remove that switch and route through the
-+  shared operation, not to add the member.
-+- When outputs differ between the site switches being merged (error text,
-+  number of fraction digits, quoting), pick one form and update the UT/BVT
-+  expected results.
-```
-
-**File**: `.claude/skills/mo-self-review/SKILL.md` (modified, +4/-0)
-```diff
-@@ -49,6 +49,10 @@ These rules apply to Codex, Claude, and every other compatible reviewing agent.
-   abstractions without useful callers. Added complexity must earn its runtime
-   and maintenance cost through concrete functionality, correctness, robustness
-   or performance; avoid speculative generality and over-engineering.
-+- Type dispatch: a switch or `if` chain over (almost) all type ids outside
-+  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
-+  the shared operation. So is any type, scale or constness branch inside a
-+  per-row vector loop; it must be resolved once before the loop.
- - Test real entry points, boundaries and reachable unhappy paths with independent
-   oracles and minimal fixtures. Reject duplicated setup, implementation-mirroring
-   assertions and test volume that adds no distinct behavioral proof.
-```
-
-**File**: `docs/design/20261126-type-vft.md` (modified, +1/-1)
-```diff
-@@ -317,7 +317,7 @@ Each step is a separate PR and leaves the build green.
- | 6 | **Done; one area worth it.** Each candidate from `oidscan -loops -invariant` was measured first. **Hash keys:** `fillNullableStr`, the general loop of nullable key encoding (key vectors with NULLs, or const), now resolves the vector once and runs a typed loop: fixed-size keys are 23–30% faster (decimal128 1865 → 1305 ns per 256 rows), varchar unchanged; an oracle test compares the encoded keys. **Not worth changing**, because the per-row work dwarfs a ~1 ns switch: `castToJSON` (42 ns/row for int64; 25 ns/row even for the json-to-json append, so hoisting would save about 2–3%), `jsonToNumeric` (decodes JSON per row), `NormalizeL2Array` (vector math per row), the prepared-cursor size estimators (formatting per row, or a rare path), and `timewin`, `ivf_create`, `productl2` (heavy per-row bodies). | medium |
- | 6b | **Measured; not worth it.** MySQL result-row encoding (`appendResultSetTextRow2` / `BinaryRow2`) switches per row and column. `BenchmarkColumnSlicesRows` (1024 rows × 8 columns): 37 ns/cell text and 27 ns/cell binary for int64, 107–124 ns/cell for mixed columns. A CPU profile puts all type dispatch (the getters, `IsConst`, the switches) under 4%. The cost is elsewhere: writing to the connection buffer (`Conn.Append`, 18%), `IsNull` per cell (11%), and `fmt.Sprintf` inside `Datetime.String2` and `Decimal64.Format` (15% of the mixed case), plus per-cell allocations. Per-column encoders would remove at most the 4%. The formatting cost has since been removed by #33345, which formats dates, times and decimals without `fmt`; the buffer and per-cell allocation costs are worth a separate performance change, outside this design. | — |
- | 7 | **Done (first part).** Two families added to `TestTypeSwitchFamilies`, defined by traits table flags: **decimal** (`IsDecimal`) and **temporal** (`IsDateRelate`). Candidates were measured first. 137 of the 155 decimal switches flagged miss exactly `T_decimal256`, and 81 temporal ones miss exactly `T_year`, both types added after the others: the forgotten-type pattern. **Integer** and **string** were left out: their flagged switches follow deliberate width and charset groupings (for example 54 handle only `int64`/`uint64`), so they would be noise. **The baseline now records the members each listed switch misses**, and the test fails when a listed switch misses another one. Before, it only stored counts, so a new type in a family went unnoticed in every switch already listed; adding a fake `T_decimal512` now fails 154 old switches. The "all types" rule is left out: the dispatch switches it targets moved onto tables in steps 3–5. | medium |
--| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **Known gap, not fixed here:** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admits `year` and seeds its first partial from the zone map before its type switch, while `EncodeMergeGroup`/`DecodeMergeGroup` in `remoterun.go` have no `year` case, so a `year` partial result is not carried to a remote merge. This predates step 8. | medium |
-+| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **A gap found here, fixed after step 8 (#33349):** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admitted `year` and
-```
-
-**File**: `pkg/catalog/tuplesParse.go` (modified, +4/-129)
-```diff
-@@ -415,137 +415,12 @@ func GenRows(bat *batch.Batch) [][]any {
- 	}
- 	for i := 0; i < bat.VectorCount(); i++ {
- 		vec := bat.GetVector(int32(i))
--		switch vec.GetType().Oid {
--		case types.T_bool:
--			col := vector.MustFixedColNoTypeCheck[bool](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_bit:
--			col := vector.MustFixedColNoTypeCheck[uint64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int8:
--			col := vector.MustFixedColNoTypeCheck[int8](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int16:
--			col := vector.MustFixedColNoTypeCheck[int16](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int32:
--			col := vector.MustFixedColNoTypeCheck[int32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int64:
--			col := vector.MustFixedColNoTypeCheck[int64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint8:
--			col := vector.MustFixedColNoTypeCheck[uint8](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint16:
--			col := vector.MustFixedColNoTypeCheck[uint16](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint32:
--			col := vector.MustFixedColNoTypeCheck[uint32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint64:
--			col := vector.MustFixedColNoTypeCheck[uint64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_float32:
--			col := vector.MustFixedColNoTypeCheck[float32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_float64:
--			col := vector.MustFixedColNoTypeCheck[float64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_date:
--			col := vector.MustFixedColNoTypeCheck[types.Date](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_time:
--			col := vector.MustFixedColNoTypeCheck[types.Time](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_datetime:
--			col := vector.MustFixedColNoTypeCheck[types.Datetime](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_timestamp:
--			col := vector.MustFixedColNoTypeCheck[types.Timestamp](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_enum:
--			col := vector.MustFixedColNoTypeCheck[types.Enum](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_decimal64:
--			col := vector.MustFixedColNoTypeCheck[types.Decimal64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_decimal128:
--			col := vector.MustFixedColNoTypeCheck[types.Decimal128](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uuid:
--			col := vector.MustFixedColNoTypeCheck[types.Uuid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_TS:
--			col := vector.MustFixedColNoTypeCheck[types.TS](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_Rowid:
--			col := vector.MustFixedColNoTypeCheck[types.Rowid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_Blockid:
--			col := vector.MustFixedColNoTypeCheck[types.Blockid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_char, types.T_varchar, types.T_binary, types.T_varbinary, types.T_blob, types.T_json, types.T_text, types.T_datalink, types.T_geometry:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vec.GetBytesAt(j)
--			}
--		case types.T_array_float32:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vector.GetArrayAt[float32](vec, j)
--			}
--		case types.T_array_float64:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vector.GetArrayAt[float64](vec, j)
--			}
--		default:
-+		if !vector.SupportsAny(vec.GetType().Oid) {
- 			panic(fmt.Sprintf("unspported type: %v", vec.GetType()))
- 		}
-+		for j := 0; j < vec.Length(); j++ {
-+			rows[j][i] = vector.GetAny(vec, j, false)
-+		}
- 	}
- 	return rows
- }
-```
-
----
-
-### Incident Patch 2: `65405331` (2026-11-29)
-**Commit Message**: ci: pin Coverage to the fixture admission fix (#33448)
+### Incident Patch 1: `ef189645` (2026-12-08)
+**Commit Message**: fix(export): make metric batch replay idempotent (#33327)
 
 ## What type of PR is this?
 
 - [ ] API-change
-- [ ] BUG
+- [x] BUG
 - [ ] Improvement
 - [ ] Documentation
 - [ ] Feature
-- [x] Test and CI
+- [ ] Test and CI
 - [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Related to issue #33429.
+issue #33256
 
 ## What this PR does / why we need it:
 
-Pin the Coverage entrypoint, CS worker, Shanghai worker and identity
-contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up
-the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can
-use the existing CS queue again. The protected entrypoint serves both
-`main` and `4.2-dev`. [CI
-fix](https://github.com/matrixorigin/CI/pull/507)
+When a metric write commits but its response is lost, the producer can
+publish the same payload as a fallback CSV. Replaying that file can
+duplicate rows in system_metrics.metric and
+system_metrics.sql_statement_cu.
 
-Validated with 141 Coverage companion tests and 49 MatrixOne contract
-tests, including failed-group retry, pinned worker identity and
-superseded-run cleanup. A fresh MatrixOne PR run after merge will
-exercise the updated production entrypoint.
+Assign each batch one UUID. The first write and CSV replay insert its
+receipt and data in the same transaction. Replay records the delivered
+publication and retires the UUID receipt before deleting a sequenced
+file. Different UUIDs can store identical samples. During a stopped
+upgrade, the importer can replay a verified undelivered legacy CSV at
+its original key using a sibling approval bound to its content digest.
+Files with ambiguous delivery stay available for reconciliation. The
+catalog bootstrap and 4.0.7 upgrade create the receipt and file-progress
+tables.
 
-**File**: `.github/workflows/coverage-identity-contract.yml` (modified, +1/-1)
+Replay sizes LOAD statements for the current connection and keeps all
+chunks in the same transaction. Wide rows use 
+
+**File**: `docs/design/20261028-catalog-upgrade-407.md` (modified, +1/-1)
 ```diff
-@@ -94,7 +94,7 @@ jobs:
-       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
-         with:
-           repository: matrixorigin/CI
--          ref: 70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+          ref: 51450fbf782e8b502de1482ff7398fffefc2ba14
-           path: .coverage-companion
-           persist-credentials: false
-           sparse-checkout: |
+@@ -6,7 +6,7 @@ Status: design reviewed; validation is required for the final change before deli
+ 
+ The original #31490 design considered stopped, intact 4.1 and 4.2 deployments. For the #32278 follow-up, the supported source is a stopped 4.2 release upgraded directly to current main; intermediate main versions, mixed-version operation and downgrade are out of scope. References to a 4.1 source below describe the earlier design, not an additional acceptance target for this follow-up. This boundary does not erase older data: a 4.2 source can contain snapshots created before that release. The migration must preserve data, existing snapshot records and retention. Ambiguous historical snapshot ownership must follow the user's explicit decision: pause and obtain administrator confirmation by snapshot UUID; do not guess from the snapshot name alone.
+ 
+-The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 27 tenant entries and 17 cluster entries, offset 44 after the three SQL-task ownership entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
++The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 36 tenant entries and 19 cluster entries, offset 55 including the metric batch receipt and file progress entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
+ 
+ On a v4.2.6 source, unmodified main reached 4.0.17 and retained the sampled user rows, but lacked foreign-key metadata columns and UDF `arg_types`: main had appended them to the already-consumed 4.0.6 handler. On a freshly initialized v4.1.0 source, first startup on PR head timed out waiting for query-ready CN inventory while the older upgrade route had not yet created `mo_view_refresh`. On one unmodified restart, the route created that table and the CN appeared in query-ready inventory about two seconds later. The source fixture had working indexed/FK tables, a function, a procedure and account snapshots. After the resumed upgrade, table/tenant rows and FK enforcement remained, but the function, procedure and restoring the 4.1 account snapshot all failed because `sql_mode` was missing; historical table reads still worked.
+ 
 ```
 
-**File**: `.github/workflows/coverage-standby-worker.yaml` (modified, +2/-2)
+**File**: `docs/design/20261126-metric-batch-delivery.md` (added, +184/-0)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-     uses: ./.github/workflows/coverage-standby-identity.yaml
-   cs:
-     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'cs'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       group: ${{ fromJSON(inputs.ticket).group }}
-       source: ${{ fromJSON(inputs.ticket).source }}
-@@ -37,7 +37,7 @@ jobs:
-       CS_S3_RUH_CONFIG: ${{ secrets.CS_S3_RUH_CONFIG }}
-   idc:
-     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'idc'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       group: ${{ fromJSON(inputs.ticket).group }}
-       source: ${{ fromJSON(inputs.ticket).source }}
+@@ -0,0 +1,184 @@
++# Metric batch delivery after an unknown commit outcome
++
++The metrics exporter can receive a MySQL error or lose its connection after
++sending a write. The TN may still commit that write. The exporter then saves
++the same CSV payload, and the ETL job can insert the batch again. Both metric
++tables accept duplicate rows. The problem affects the initial SQL write and
++every subsequent attempt to replay a retained file.
++[Issue #33256](https://github.com/matrixorigin/matrixone/issues/33256)
++
++## Batch identity and transaction
++
++The writer factory assigns one random UUID to a batch for either
++system_metrics.metric or system_metrics.sql_statement_cu. The SQL writer and
++the CSV filename carry this UUID. SQL-disabled writers also name their CSV
++with a batch UUID. The table directory and CSV body layout stay the same.
++New files use `@<uuid>.csv`, with the full 16-byte UUID encoded as 22
++unpadded URL-safe Base64 characters. The 27-byte name avoids growing the
++object key and leaves room for the disk-cache suffix. Each new file starts
++with a 16-byte publisher UUID and an 8-byte big-endian sequence, followed
++by the original CSV. The publisher assigns a positive sequence when it
++takes ownership of the upload, including in file-only mode. It admits up to three
++first writes or confirmations and one retry per account and table.
++After the publisher admits a collector CSV, it owns a copy of the payload
++and the collector worker can take another batch. Other write callers and
++receipt confirmations wait for the result. Concurrent callers for the same
++key join the existing upload. The storage call keeps ownership of the key,
++capacity, and payload until it returns, even when the backend ignores
++cancellation. A retry reuses the original key, sequence, and bytes. An
++existing object at that key also acknowledges the upload.
++
++The pending queue holds up to 16 files and 4 MiB of payload per account and
++table, with an exception for one oversized batch. A queued upload continues
++to count toward this limit while in flight. In normal operation the publisher
++schedules retries in its reserved slot, including when no new batches arrive.
++The ten-second retry deadline applies during normal operation. At shutdown,
++the drain watchdog takes over for queued and already-running collector uploads.
++If a new upload fails while the queue is full, it retains its
++key, sequence, and buffer while retrying or until cancellation. Other keys
++can use the remaining in-flight capacity.
++
++The collector gives each table at least two workers, an independent queue
++for 256 metric families, and two constructed batches. Each batch holds
++up to 64 families, with the existing row-based flush thresholds still applied.
++A full family queue rejects new families for that table and counts the drops.
++The other table continues accepting families.
++
++On graceful shutdown, each table stops accepting metrics and hands the
++remaining batches to the pending queue, including fallbacks from in-flight
++SQL. The drain uses all free upload slots. Each table has a ten-second
++inactivity window while there are uploads to finish. A successful upload
++renews it, so slow storage can drain across multiple windows. If the window
++expires, the collector logs the stalled drain and cancels that table's
++workers and uploads. A storage call
++that ignores cancellation retains ownership until it returns.
++Each writer factory uses a separate publisher identity per account and
++table. A restart uses a new identity, and a missing upload can leave
++a gap in the retired publisher's delivered ranges.
++
++Both write paths insert the UUID into the primary key of
++system_metrics.metric_batch_receipt and load the rows in the same transaction.
++Replay splits LOAD statements at CSV record boundaries using the connection's
++packet limit. A record too wide for a single inline LOAD uses a prepared
++INSERT in that same transaction. Large field values are split at UTF-8
++boundaries and concatenated in SQL when a single parameter would exceed
++the connection limit. Inline LOAD encodes backslashes according to the
++writer connection's SQL mode. Replay reads that mode with the packet
++limit and uses it to size each statement. Partial loads are rolled back
++with the receipt.
++Replay observes task cancellation throughout the transaction. CN discovery,
++connection acquisition, each SQL statement and COMMIT each get a fresh
++10-second deadline, so a large file can finish while its statements make
++progress. Each exporter process admits one file replay at a time and allows
++two connections in its shared pool, leaving capacity for foreground writes.
++The synchronous first write retains its 10-second total budget.
++An interrupted COMMIT leaves the file available for receipt-based
++adjudication. A connection error, operation timeout or rolling-restart
++refusal marks the pool for CN reselection even if the next replay runs
++minutes later.
++A rollback removes both effects. When the
 ```
 
-**File**: `.github/workflows/entrypoint.yaml` (modified, +1/-1)
+**File**: `docs/guides/upgrade-4.2-to-main.md` (modified, +18/-2)
 ```diff
-@@ -140,7 +140,7 @@ jobs:
-     permissions:
-       contents: read
-       actions: write
--    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       bvt_generation: ${{ needs.preflight.outputs.generation }}
-       enable_4_2_dev: ${{ github.base_ref == '4.2-dev' }}
+@@ -22,8 +22,9 @@ own account and run `DROP CDC TASK <name>` there; a system-account session does
+ not drop another account's task. `DROP CDC` removes task metadata and
+ watermarks. Return to the system account and confirm the query above is empty.
+ Complete the snapshot preflight below while the 4.2 system account is still
+-accessible, then stop and drain every old CN and take a verified backup of the
+-complete stopped deployment before starting the new version. Recreate CDC after upgrading against a clean or independent
++accessible. Then stop and drain every old CN, complete the legacy metric CSV
++preflight below, and take a verified backup of the complete stopped deployment
++before starting the new version. Recreate CDC after upgrading against a clean or independent
+ target; the old watermark does not prove that target is safe to resume.
+ 
+ Enable automatic catalog upgrade for this stopped migration. If it was disabled,
+@@ -59,6 +60,21 @@ any commits with an unknown outcome have resolved; a network error can leave a
+ remote commit pending after its local operation exits. Do not treat an empty
+ metadata or job table as proof that remote writes have finished.
+ 
++## Legacy metric CSV preflight
++
++After stopping the 4.2 metric importer and draining the old producers, record
++the storage keys and SHA-256 digests of the remaining legacy metric CSV files.
++Keep this inventory with the stopped deployment backup. Check whether each file
++was already imported. A file produced after an uncertain SQL outcome, or left
++behind after a failed deletion, may already be present in the database.
++
++For every file verified as undelivered, place a digest-bound replay approval
++beside the original object using the
++[legacy metric CSV recovery procedure](../design/20261126-metric-batch-delivery.md#legacy-csv-during-a-shutdown-upgrade).
++Keep files with uncertain delivery outcomes and their inventory entries for
++reconciliation. The upgraded importer retains legacy CSV files without a
++matching approval. Use the original key and bytes for approved replays.
++
+ ## Floating-point `BIT_COUNT` after upgrade
+ 
+ Existing generated columns keep their v4.2.8 `BIT_COUNT` bindings on later
+```
+
+**File**: `pkg/bootstrap/versions/v4_0_7/catalog_upgrade_entries_test.go` (modified, +44/-2)
+```diff
+@@ -28,15 +28,16 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/util/executor"
++	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
+ 	"github.com/matrixorigin/matrixone/pkg/util/sysview"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestConsolidatedTenantEntriesKeepWriterProtocolGates(t *testing.T) {
+ 	require.Equal(t, "4.0.7", Handler.Metadata().Version)
+-	require.Equal(t, uint32(53), Handler.Metadata().VersionOffset)
++	require.Equal(t, uint32(55), Handler.Metadata().VersionOffset)
+ 	require.Len(t, tenantUpgEntries, 36)
+-	require.Len(t, clusterUpgEntries, 17)
++	require.Len(t, clusterUpgEntries, 19)
+ 	require.Contains(t, upgradeInformationSchemaStatistics().UpgSql, "sub_part")
+ 	for _, tc := range []struct {
+ 		table   string
+@@ -1249,3 +1250,44 @@ func TestCleanupLegacyOrphanSQLTaskChildren(t *testing.T) {
+ 		}, executed)
+ 	})
+ }
++
++func TestMetricBatchReceiptUpgradeIsIdempotent(t *testing.T) {
++	for _, tc := range []struct{ table, ddl string }{
++		{dbholder.MetricBatchReceiptTable, dbholder.CreateMetricBatchReceipt},
++		{dbholder.MetricFileProgressTable, dbholder.CreateMetricFileProgress},
++	} {
++		t.Run(tc.table, func(t *testing.T) {
++			testMetricTableUpgrade(t, tc.table, tc.ddl)
++		})
++	}
++}
++
++func testMetricTableUpgrade(t *testing.T, table, ddl string) {
++	t.Helper()
++	var receiptEntry *versions.UpgradeEntry
++	for i := range clusterUpgEntries {
++		if clusterUpgEntries[i].TableName == table {
++			receiptEntry = &clusterUpgEntries[i]
++			break
++		}
++	}
++	require.NotNil(t, receiptEntry)
++	require.Equal(t, int64(0), receiptEntry.RequiredProtocolVersion)
++	created := false
++	ddlCount := 0
++	txn := newVersionTxnExecutor(t, func(sql string) (executor.Result, error) {
++		if sql == ddl {
++			created = true
++			ddlCount++
++			return executor.Result{}, nil
++		}
++		require.Contains(t, sql, table)
++		if created {
++			return newProtocolVersionResultValue(t, table), nil
++		}
++		return executor.Result{}, nil
++	})
++	require.NoError(t, receiptEntry.Upgrade(txn, catalog.System_Account))
++	require.NoError(t, receiptEntry.Upgrade(txn, catalog.System_Account))
++	require.Equal(t, 1, ddlCount)
++}
+```
+
+**File**: `pkg/bootstrap/versions/v4_0_7/cluster_upgrade_list.go` (modified, +19/-0)
+```diff
+@@ -20,6 +20,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/frontend"
+ 	"github.com/matrixorigin/matrixone/pkg/util/executor"
++	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
+ )
+ 
+ var clusterUpgEntries = []versions.UpgradeEntry{
+@@ -40,6 +41,24 @@ var clusterUpgEntries = []versions.UpgradeEntry{
+ 	addSQLTaskRunClaim,
+ 	addSQLTaskScheduleGeneration,
+ 	addSQLTaskRunningIndex,
++	{
++		Schema:    "system_metrics",
++		TableName: dbholder.MetricBatchReceiptTable,
++		UpgType:   versions.CREATE_NEW_TABLE,
++		UpgSql:    dbholder.CreateMetricBatchReceipt,
++		CheckFunc: func(txn executor.TxnExecutor, accountID uint32) (bool, error) {
++			return versions.CheckTableDefinition(txn, accountID, "system_metrics", dbholder.MetricBatchReceiptTable)
++		},
++	},
++	{
++		Schema:    "system_metrics",
++		TableName: dbholder.MetricFileProgressTable,
++		UpgType:   versions.CREATE_NEW_TABLE,
++		UpgSql:    dbholder.CreateMetricFileProgress,
++		CheckFunc: func(txn executor.TxnExecutor, accountID uint32) (bool, error) {
++			return versions.CheckTableDefinition(txn, accountID, "system_metrics", dbholder.MetricFileProgressTable)
++		},
++	},
+ }
+ 
+ // EnsureViewMetadataCatalogs prepares the metadata required by CN admission.
+```
+
+**File**: `pkg/embed/metric_batch_receipt_test.go` (added, +785/-0)
+```diff
+@@ -0,0 +1,785 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package embed
++
++import (
++	"bytes"
++	"context"
++	"crypto/sha256"
++	"database/sql"
++	"encoding/base64"
++	"encoding/binary"
++	"encoding/hex"
++	"fmt"
++	"math"
++	"os"
++	"path"
++	"regexp"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/DATA-DOG/go-sqlmock"
++	"github.com/go-sql-driver/mysql"
++	"github.com/google/uuid"
++	"github.com/stretchr/testify/require"
++
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/fileservice"
++	"github.com/matrixorigin/matrixone/pkg/lockservice"
++	"github.com/matrixorigin/matrixone/pkg/pb/lock"
++	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
++	"github.com/matrixorigin/matrixone/pkg/pb/txn"
++	"github.com/matrixorigin/matrixone/pkg/util/export"
++	"github.com/matrixorigin/matrixone/pkg/util/export/etl"
++	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
++	"github.com/matrixorigin/matrixone/pkg/util/export/table"
++	"github.com/matrixorigin/matrixone/pkg/util/metric/mometric"
++)
++
++func TestMetricBatchReceiptSQL(t *testing.T) {
++	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
++		ctx, cancel := context.WithTimeoutCause(context.Background(), 45*time.Second, moerr.CauseWriteRowRecords)
++		defer cancel()
++		cn, err := cluster.GetCNService(0)
++		require.NoError(t, err)
++		user, err := dbholder.GetSQLWriterDBUser()
++		require.NoError(t, err)
++		require.Equal(t, dbholder.MOLoggerUser, user.UserName)
++		cfg := mysql.NewConfig()
++		cfg.User = user.UserName
++		cfg.Passwd = user.Password
++		cfg.Net = "tcp"
++		cfg.Addr = fmt.Sprintf("127.0.0.1:%d", cn.GetServiceConfig().CN.Frontend.Port)
++		pool, err := sql.Open("mysql", cfg.FormatDSN())
++		require.NoError(t, err)
++		defer pool.Close()
++
++		var receiptTableID uint64
++		require.NoError(t, pool.QueryRowContext(ctx, "select rel_id from mo_catalog.mo_tables where account_id=0 and reldatabase='system_metrics' and relname='metric_batch_receipt'").Scan(&receiptTableID))
++		locks := lockservice.GetLockServiceByServiceID(cn.ServiceID())
++		require.NotNil(t, locks)
++
++		for _, fixture := range []struct {
++			name string
++			csv  func(string) string
++		}{
++			{"metric", func(node string) string {
++				return fmt.Sprintf("test_receipt,2026-11-25 09:36:01.123456,1,%s,CN,sys,0,select\n"+
++					"test_receipt,2026-11-25 09:36:01.123456,2,%s,TN,tenant,1,insert\n", node, node)
++			}},
++			{"sql_statement_cu", func(node string) string {
++				return fmt.Sprintf("sys,2026-11-25 09:36:01.123456,1,%s,CN,internal_sql\n"+
++					"sys,2026-11-25 09:36:01.123456,2,%s,TN,external_sql\n", node, node)
++			}},
++		} {
++			t.Run(fixture.name, func(t *testing.T) {
++				relation := "system_metrics." + fixture.name
++				node := uuid.NewString()
++				batchID := uuid.New()
++				otherID := uuid.New()
++				packer := types.NewPacker()
++				packer.EncodeStringType([]byte(batchID.String()))
++				receiptKey := bytes.Clone(packer.Bytes())
++				packer.Close()
++				t.Cleanup(func() {
++					cleanup, stop := context.WithTimeoutCause(context.Background(), 5*time.Second, moerr.CauseWriteRowRecords)
++					defer stop()
++					_, err := pool.ExecContext(cleanup, "delete from "+relation+" where node = ?", node)
++					require.NoError(t, err)
++					for _, id := range []uuid.UUID{batchID, otherID} {
++						require.NoError(t, dbholder.DeleteMetricBatchReceipt(cleanup, pool, id))
++					}
++				})
++				loadSQL := fmt.Sprintf("LOAD DATA INLINE FORMAT='csv', DATA='%s' INTO TABLE %s FIELDS TERMINATED BY ','", fixture.csv(node), relation)
++				load := func(query string) func(*sql.Conn) error {
++					return func(conn *sql.Conn) error {
++						_, err := conn.ExecContext(ctx, query)
++						return err
++					}
++				}
++				count := func(want int) {
++					t.Helper()
++					var rows int
++					require.NoError(t, pool.QueryRowContext(ctx, "select count(*) from "+relation+" where node = ?", node).Scan(&rows))
++					require.Equal(t, want, rows)
++				}
++
++				// A failed LOAD must roll back its receipt as well.
++				require.Error(t, dbholder.CommitMetricBatch(ctx, pool, batchID, load("LOAD DATA bad syntax")))
++				count(0)
++				var receiptCount int
++				require.NoError(t, pool.QueryRowContext(ctx, "select count(*) from system_metrics.metric_batch_receipt where batch_id = ?", batchID.String()).Scan(&receiptCount))
++				require.Zero(t, receiptCount)
++
++				// Hold a real first
+```
+
+**File**: `pkg/embed/sql_task_ownership_upgrade_test.go` (modified, +3/-2)
+```diff
+@@ -165,7 +165,8 @@ func TestSQLTaskOwnershipUpgradeFromReleasedCatalog(t *testing.T) {
+ 			return err
+ 		}, executor.Options{}.WithDatabase(catalog.MO_CATALOG).WithWaitCommittedLogApplied())
+ 	}
+-	ownershipStart := v4_0_7.Handler.ClusterUpgradeEntryCount() - 3
++	// The 4.0.7 cluster upgrade list assigns entries 14 through 16 to task ownership.
++	const ownershipStart, ownershipEnd = 14, 17
+ 	_, err = taskDB.ExecContext(ctx, "alter table mo_task.sql_task add column schedule_generation bigint not null default 2")
+ 	require.NoError(t, err)
+ 	require.ErrorContains(t, applyEntry(ownershipStart+1), "incompatible definition")
+@@ -196,7 +197,7 @@ func TestSQLTaskOwnershipUpgradeFromReleasedCatalog(t *testing.T) {
+ 		require.Equal(t, "4.0.6", steps[0].FromVersion)
+ 		require.Equal(t, "4.0.7", steps[0].ToVersion)
+ 		require.Equal(t, versions.StateReady, steps[0].State)
+-		for index := ownershipStart; index < v4_0_7.Handler.ClusterUpgradeEntryCount(); index++ {
++		for index := ownershipStart; index < ownershipEnd; index++ {
+ 			require.NoError(t, applyEntry(index), "replaying a completed migration must be idempotent")
+ 		}
+ 
+```
+
+**File**: `pkg/util/batchpipe/batch_pipe.go` (modified, +37/-11)
+```diff
+@@ -30,6 +30,8 @@ import (
+ 
+ const chanCapConst = 10000
+ 
++var ErrItemQueueFull = moerr.NewInvalidStateNoCtx("collector item queue is full")
++
+ // HasName decides which table the owner will go to
+ type HasName interface {
+ 	GetName() string
+@@ -147,7 +149,9 @@ type baseBatchPipeOpts struct {
+ 	// the number of goroutines to merge items into a buffer, default is 1
+ 	BufferWorkerNum int
+ 	// ItemNameFormatter
+-	ItemNameFormatter func(HasName) string
++	ItemNameFormatter  func(HasName) string
++	ItemQueueCapacity  int
++	BatchQueueCapacity int
+ }
+ 
+ type BaseBatchPipeOpt interface {
+@@ -172,6 +176,16 @@ func (x PipeWithItemNameFormatter) ApplyTo(o *baseBatchPipeOpts) {
+ 	o.ItemNameFormatter = x
+ }
+ 
++// PipeWithBoundedQueues caps both stages and reports rejected items to the sender.
++type PipeWithBoundedQueues struct {
++	Items, Batches int
++}
++
++func (x PipeWithBoundedQueues) ApplyTo(o *baseBatchPipeOpts) {
++	o.ItemQueueCapacity = x.Items
++	o.BatchQueueCapacity = x.Batches
++}
++
+ func defaultBaseBatchPipeOpts() baseBatchPipeOpts {
+ 	return baseBatchPipeOpts{
+ 		BatchWorkerNum:  runtime.NumCPU(),
+@@ -199,26 +213,34 @@ func NewBaseBatchPipe[T HasName, B any](impl PipeImpl[T, B], opts ...BaseBatchPi
+ 	for _, o := range opts {
+ 		o.ApplyTo(&initOpts)
+ 	}
++	itemCapacity, batchCapacity := chanCapConst, chanCapConst
++	if initOpts.ItemQueueCapacity > 0 {
++		itemCapacity, batchCapacity = initOpts.ItemQueueCapacity, initOpts.BatchQueueCapacity
++	}
+ 	return &BaseBatchPipe[T, B]{
+ 		impl:    impl,
+ 		opts:    initOpts,
+-		itemCh:  make(chan T, chanCapConst),
+-		batchCh: make(chan B, chanCapConst),
++		itemCh:  make(chan T, itemCapacity),
++		batchCh: make(chan B, batchCapacity),
+ 	}
+ }
+ 
+-// SendItem returns error when pipe is closed
++// SendItem reports a closed pipe or overflow on a bounded pipe. On overflow,
++// items before the first rejected item have already been queued.
+ func (bc *BaseBatchPipe[T, B]) SendItem(ctx context.Context, items ...T) error {
++	// Recheck while holding the lock shared with channel closure.
++	bc.sendingLock.RLock()
++	defer bc.sendingLock.RUnlock()
+ 	if atomic.LoadInt32(&bc.isRunning) == 0 {
+ 		return moerr.NewWarn(ctx, "Collector has been stopped")
+ 	}
+-	// avoid data race on itemCh between concurrent sending and closing
+-	bc.sendingLock.RLock()
+-	defer bc.sendingLock.RUnlock()
+ 	for _, item := range items {
+ 		select {
+ 		case bc.itemCh <- item:
+ 		default:
++			if bc.opts.ItemQueueCapacity > 0 {
++				return ErrItemQueueFull
++			}
+ 		}
+ 	}
+ 	return nil
+@@ -235,7 +257,8 @@ func (bc *BaseBatchPipe[T, B]) Start(ctx context.Context) bool {
+ }
+ 
+ // Stop terminates all workers. If graceful asked, wait until all items are processed,
+-// otherwise, quit immediately. Caller can use the returned channel to wait Stop finish
++// unless the context passed to Start is canceled. A non-graceful stop cancels
++// workers immediately. The returned channel closes after the workers exit.
+ func (bc *BaseBatchPipe[T, B]) Stop(graceful bool) (<-chan struct{}, bool) {
+ 	if atomic.SwapInt32(&bc.isRunning, 0) == 0 {
+ 		return nil, false
+@@ -325,8 +348,11 @@ func (bc *BaseBatchPipe[T, B]) mergeWorker(ctx context.Context) {
+ 
+ 	doFlush := func(name string, itembuf ItemBuffer[T, B]) {
+ 		batch := itembuf.GetBatch(ctx, batchbuf)
+-		bc.batchCh <- batch
+-		v2.TraceCollectorMetricQueueLength.Set(float64(len(bc.batchCh)))
++		select {
++		case bc.batchCh <- batch:
++			v2.TraceCollectorMetricQueueLength.Set(float64(len(bc.batchCh)))
++		case <-ctx.Done():
++		}
+ 		itembuf.Reset()
+ 		itembuf.RemindReset()
+ 		registry.Reset(name, itembuf.RemindNextAfter())
+@@ -340,7 +366,7 @@ func (bc *BaseBatchPipe[T, B]) mergeWorker(ctx context.Context) {
+ 		case item, ok := <-bc.itemCh:
+ 			if !ok {
+ 				for name, buf := range bufByNames {
+-					if !buf.IsEmpty() {
++					if ctx.Err() == nil && !buf.IsEmpty() {
+ 						doFlush(name, buf)
+ 					}
+ 				}
 ```
 
 ---
 
-### Incident Patch 3: `2237bb09` (2026-11-29)
-**Commit Message**: fix(colexec): preserve the COALESCE selection row domain (#33441)
+### Incident Patch 2: `4ff99d78` (2026-12-08)
+**Commit Message**: fix(aggexec): return the error when AVG's NULL bitmap cannot grow (#34048)
 
 ## What type of PR is this?
 
 - [ ] API-change
 - [x] BUG
-- [x] Improvement
+- [ ] Improvement
 - [ ] Documentation
 - [ ] Feature
-- [x] Test and CI
+- [ ] Test and CI
 - [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Related to #33181
+Fixes #34047
 
 ## What this PR does / why we need it:
 
-Follow-up to the review of #33266. A reused nullable vector can retain a
-NULL bitmap longer than the current batch. Intersecting it with the
-remaining rows in `COALESCE` grew the selection and caused a later typed
-Python routine to reject the batch.
+This addresses a review finding on the derived-AVG change (commit
+2a479c1c14), raised after that change merged.
 
-Use a read-only prefix view for the longer NULL bitmap. This keeps the
-current selection length and avoids an allocation. Shorter and
-equal-length bitmaps use the existing word-wise intersection. The
-external routine keeps checking its input row domain.
+`aggexec.AvgFromSum` finishes AVG from SUM and COUNT. A group with no
+values is NULL, and `avgFromSumRows` marked it with `GetNulls().Add(i)`.
+That call grows the NULL bitmap and panics when the memory pool refuses
+the allocation. On the new-result path it also left the already
+allocated result outside the error cleanup.
 
-The Decimal mul/sub and OR-LIKE reuse benchmarks now construct their
-partial mask once before timing and release it at subbenchmark teardown.
-The expression selection benchmark also releases its existing hoisted
-mask.
+NULLs are now marked with `Vector.TrySetNull`, which grows the bitmap
+and returns the pool's error (it also refuses a read-only vector). On
+that error:
+- a new result is freed;
+- a reused SUM vector is left to the caller, as `AvgFromSum` documents.
 
-Validation
+`GroupAggregates.Outputs` and the group operator's final flush already
+free everything when this function returns an error
+(`TestGroupOutputsFreesEverythingOnError`).
 
-- The new bound expression regression fails on the base with a 128-row
-selection on a 3-row batch. On the fix, it returns the expected values
-before and 
+Cost: one pool check and one bo
 
-**File**: `pkg/sql/colexec/evalExpression.go` (modified, +8/-1)
+**File**: `pkg/sql/colexec/aggexec/avg_finish.go` (modified, +8/-2)
 ```diff
-@@ -1630,7 +1630,14 @@ func (expr *FunctionExpressionExecutor) EvalCoalesce(proc *process.Process, batc
- 		case result.IsConst() || result.GetNulls().IsEmpty():
- 			remaining.Clear()
- 		default:
--			remaining.And(result.GetNulls().GetBitmap())
-+			nullRows := result.GetNulls().GetBitmap()
-+			if nullRows.Len() > remaining.Len() {
-+				// A reused result can retain a NULL bitmap longer than this batch.
-+				var currentRows bitmap.Bitmap
-+				currentRows.InitView(nullRows, 0, remaining.Len())
-+				nullRows = &currentRows
+@@ -183,7 +183,10 @@ func avgFromSumRows[S, R any](
+ 		// A failure leaves some rows finished; the caller frees the vector.
+ 		for i, sum := range sumValues {
+ 			if counts[i] == 0 {
+-				sums.GetNulls().Add(uint64(i))
++				// Growing the NULL bitmap can be refused by the pool.
++				if err := sums.TrySetNull(uint64(i)); err != nil {
++					return nil, err
++				}
+ 				continue
+ 			}
+ 			var err error
+@@ -203,7 +206,10 @@ func avgFromSumRows[S, R any](
+ 	values := vector.MustFixedColNoTypeCheck[R](result)
+ 	for i, sum := range sumValues {
+ 		if counts[i] == 0 {
+-			result.GetNulls().Add(uint64(i))
++			if err := result.TrySetNull(uint64(i)); err != nil {
++				result.Free(mp)
++				return nil, err
 +			}
-+			remaining.And(nullRows)
+ 			continue
  		}
+ 		var err error
+```
+
+**File**: `pkg/sql/colexec/aggexec/avg_finish_alloc_test.go` (added, +119/-0)
+```diff
+@@ -0,0 +1,119 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package aggexec
++
++import (
++	"fmt"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/stretchr/testify/require"
++)
++
++const (
++	avgNullBitmapPool    = "avg-null-bitmap"
++	avgNullBitmapSumPool = "avg-null-bitmap-sums"
++)
++
++// TestAvgFromSumNullBitmapRefused: a group with no values is NULL, and
++// marking it can need a larger NULL bitmap. When the pool refuses that
++// allocation, AvgFromSum returns the error, never panics, and leaves nothing
++// behind: a new result is freed, a reused SUM vector stays the caller's. The
++// SUM vector nearly fills a 1 MiB pool, and the pool's cap grows in steps
++// until the bitmap fits, so the steps cover a refused bitmap after the values
++// were placed.
++//
++// The pools are NoLock pools, whose deletion frees every block still
++// allocated from them and returns it to the global accounting. A panic or a
++// failed assertion therefore leaks nothing past the step, while the CurrNB
++// checks, made before the pools are deleted, still catch a leak in AvgFromSum.
++func TestAvgFromSumNullBitmapRefused(t *testing.T) {
++	const capacity = 1 << 20
++	// Every pool the test makes is deleted again.
++	defer func() {
++		for _, tag := range []string{avgNullBitmapPool, avgNullBitmapSumPool} {
++			require.Equal(t, "[]", mpool.ReportMemUsage(tag), "pools tagged %s left behind", tag)
++		}
++	}()
++	arg := types.T_float64.ToType()
++	for _, reuse := range []bool{false, true} {
++		t.Run(fmt.Sprintf("reuse=%v", reuse), func(t *testing.T) {
++			// float64 values, 8 bytes a row, leave 4 KiB of the pool for the
++			// NULL bitmap, which needs 1 bit a row. AVG is as wide as SUM, so
++			// with reuse it is written over the sums.
++			rows := (capacity - 4096) / 8
++			counts := make([]int64, rows)
++			for i := range counts {
++				if i%2 == 1 {
++					counts[i] = 1
++				}
++			}
++			refused, finished := 0, 0
++			// step runs one cap. Its pools are deleted on every exit, a panic
++			// or an assertion failure included, and deleting them frees what
++			// is still allocated.
++			step := func(extra int64) {
++				// The capped pool takes the result, and with reuse the SUM
++				// vector too. Without reuse the SUM vector comes from a pool
++				// of its own, made only for that case.
++				pool, err := mpool.NewMPool(avgNullBitmapPool, capacity+extra, mpool.NoLock)
++				require.NoError(t, err)
++				defer mpool.DeleteMPool(pool)
++				sumPool := pool
++				if !reuse {
++					sumPool, err = mpool.NewMPool(avgNullBitmapSumPool, 0, mpool.NoLock)
++					require.NoError(t, err)
++					defer mpool.DeleteMPool(sumPool)
++				}
++				sums := vector.NewVec(arg, sumPool)
++				if err := sums.PreExtend(rows, sumPool); err != nil {
++					sums.Free(sumPool)
++					return
++				}
++				sums.SetLength(rows)
++				var avg *vector.Vector
++				require.NotPanics(t, func() {
++					avg, err = AvgFromSum(pool, arg, sums, counts, reuse)
++				})
++				if err != nil {
++					refused++
++					// The caller still owns sums; nothing else is left.
++					sums.Free(sumPool)
++					require.Zero(t, pool.CurrNB(), "cap +%d", extra)
++				} else {
++					finished++
++					require.Equal(t, rows, avg.Length())
++					require.True(t, avg.IsNull(0))
++					require.False(t, avg.IsNull(1))
++					avg.Free(pool)
++					if !reuse {
++						sums.Free(sumPool)
++					}
++					require.Zero(t, pool.CurrNB())
++				}
++				require.Zero(t, sumPool.CurrNB())
++			}
++			for extra := int64(0); extra <= 64<<10 && finished == 0; extra += 256 {
++				step(extra)
++			}
++			// Some caps refused the bitmap after placing the values, and a
++			// larger one finished.
++			require.Positive(t, refused)
++			require.Positive(t, finished)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `ee9a904d` (2026-12-08)
+**Commit Message**: fix(cdc): preserve generated column values in SQL sinks (#33252)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Fixes #33138
+
+## What this PR does / why we need it:
+
+SQL CDC now copies the source materialized value when the target column
+is writable. It omits a generated target column only when guarded
+metadata proves compatible generation and the expression can be
+reproduced without writer-session state. Unverifiable or incompatible
+mappings fail before writing or acknowledging the affected range.
+Ordinary MatrixOne targets retain guarded admission, including
+mixed-case field names. Generated target primary keys are now rejected
+at guarded admission if they would need recomputation, before any row
+writes or range acknowledgement. Pre-created ordinary writable targets
+can still receive a source-generated key. Mappings with any recomputed
+target generated column are also rejected if a source secondary unique
+index selects REPLACE, regardless of which column is indexed. The
+original issue's generated non-key case remains supported with a
+writable p
+
+**File**: `pkg/cdc/enum_sink_integration_test.go` (modified, +3/-3)
+```diff
+@@ -67,7 +67,7 @@ func TestCDCEnumSinkIntegration(t *testing.T) {
+ 		},
+ 		Pkey: &plan.PrimaryKeyDef{Names: []string{"id"}}, Name2ColIndex: map[string]int32{"id": 0},
  	}
- 	return nil
+-	builder, err := NewCDCStatementBuilder(database, name, def, 4096, false)
++	builder, err := NewCDCStatementBuilder(database, name, def, 4096, false, omitGeneratedContractFor(def))
+ 	require.NoError(t, err)
+ 	info := &DbTableInfo{SinkDbName: database, SinkTblName: name, SourceTblId: 1}
+ 	sinkType := CDCSinkType_MySQL
+@@ -222,7 +222,7 @@ func TestCDCEnumSinkIntegration(t *testing.T) {
+ 		Cols: []*plan.ColDef{{Name: "e", Typ: enumType([]string{"", "a"})}},
+ 		Pkey: &plan.PrimaryKeyDef{Names: []string{"e"}}, Name2ColIndex: map[string]int32{"e": 0},
+ 	}
+-	pkBuilder, err := NewCDCStatementBuilder(database, "cdc_enum_pk_test", pkDef, 4096, false)
++	pkBuilder, err := NewCDCStatementBuilder(database, "cdc_enum_pk_test", pkDef, 4096, false, omitGeneratedContractFor(pkDef))
+ 	require.NoError(t, err)
+ 	key, err := pkBuilder.formatDeleteRow(ctx, types.Enum(0))
+ 	require.NoError(t, err)
+@@ -284,7 +284,7 @@ func TestCDCEnumSinkNonStrictRestrictedUser(t *testing.T) {
+ 		},
+ 		Pkey: &plan.PrimaryKeyDef{Names: []string{"id"}}, Name2ColIndex: map[string]int32{"id": 0},
+ 	}
+-	builder, err := NewCDCStatementBuilder(database, "cdc_enum_restricted_test", def, 4096, false)
++	builder, err := NewCDCStatementBuilder(database, "cdc_enum_restricted_test", def, 4096, false, omitGeneratedContractFor(def))
+ 	require.NoError(t, err)
+ 	mp, err := mpool.NewMPool("cdc-enum-restricted", 0, mpool.NoFixed)
+ 	require.NoError(t, err)
 ```
 
-**File**: `pkg/sql/colexec/evalExpressionDecimalMulSub_test.go` (modified, +5/-2)
+**File**: `pkg/cdc/generation_revalidation_retry_test.go` (added, +104/-0)
 ```diff
-@@ -269,12 +269,15 @@ func BenchmarkDecimalMulSubExpression(b *testing.B) {
- 				if strings.HasPrefix(mode, "generic") {
- 					executor = root
- 				}
--				_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
-+				sel := boolSelection(mask)
-+				b.Cleanup(sel.Free)
-+				batches := []*batch.Batch{input}
-+				_, err = executor.Eval(p, batches, sel)
- 				require.NoError(b, err)
- 				b.ReportAllocs()
- 				b.ResetTimer()
- 				for b.Loop() {
--					_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
-+					_, err = executor.Eval(p, batches, sel)
- 					if err != nil {
- 						b.Fatal(err)
- 					}
-```
-
-**File**: `pkg/sql/colexec/evalExpressionSubjectReuse_test.go` (modified, +4/-2)
-```diff
-@@ -878,13 +878,15 @@ func BenchmarkORLikeSubjectReuseBatch(b *testing.B) {
- 							mask[i] = i%2 == 0
- 						}
- 					}
--					_, err = executor.Eval(proc, batches, boolSelection(mask))
-+					sel := boolSelection(mask)
-+					b.Cleanup(sel.Free)
-+					_, err = executor.Eval(proc, batches, sel)
- 					require.NoError(b, err)
- 					b.ReportAllocs()
- 					b.SetBytes(int64(len(values[0]) * rows))
- 					b.ResetTimer()
- 					for range b.N {
--						if _, err := executor.Eval(proc, batches, boolSelection(mask)); err != nil {
-+						if _, err := executor.Eval(proc, batches, sel); err != nil {
- 							b.Fatal(err)
- 						}
- 					}
-```
-
-**File**: `pkg/sql/colexec/eval_selection_bench_test.go` (modified, +1/-0)
-```diff
-@@ -91,6 +91,7 @@ func BenchmarkEvalSelection(b *testing.B) {
- 					}
- 				}
- 				sel := boolSelection(bools)
-+				b.Cleanup(sel.Free)
- 				executor, err := NewExpressionExecutor(proc, e.expr())
- 				require.NoError(b, err)
- 				defer executor.Free()
-```
-
-**File**: `pkg/sql/colexec/external_routine_eval_test.go` (modified, +64/-0)
-```diff
-@@ -228,6 +228,70 @@ func TestExternalRoutineEvalRejectsSelectionForEmptyRowDomain(t *testing.T) {
- 	require.ErrorContains(t, err, "selection has 1 rows, expected 0")
- }
- 
-+func TestCoalesceKeepsSelectionInBatchRowDomain(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	defer proc.Free()
-+	proc.SetQueryId("coalesce-row-domain")
-+	proc.GetSessionInfo().TimeZone = time.UTC
-+	proc.GetSessionInfo().User = "root"
-+	proc.Base.StmtProfile = &process.StmtProfile{}
-+	proc.GetStmtProfile().SetQueryStart(time.Date(2026, 9, 10, 1, 2, 3, 4000, time.UTC))
+@@ -0,0 +1,104 @@
++// Copyright 2024 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+	runtime := &externalRoutineCaptureRuntime{}
-+	proc.Base.UdfService = runtime
-+	column := func(pos int32) *planpb.Expr {
-+		return &planpb.Expr{
-+			Typ:  planpb.Type{Id: int32(types.T_int64)},
-+			Expr: &planpb.Expr_Col{Col: &planpb.ColRef{ColPos: pos}},
-+		}
-+	}
-+	first := bindTestFunction(t, proc, "+", column(0), makePlan2Int64ConstExprWithType(1))
-+	call := testExternalRoutineCall(t, "SCALAR", udf.NullCallHandler)
-+	fallback := &planpb.Expr{
-+		Typ: call.ReturnType,
-+		Expr: &planpb.Expr_F{F: &planpb.Function{
-+			Args:        []*planpb.Expr{column(1)},
-+			RoutineCall: call,
-+		}},
-+	}
-+	executor, err := NewExpressionExecutor(proc, bindTestFunction(t, proc, "coalesce", first, fallback))
-+	require.NoError(t, err)
-+	defer executor.Free()
++package cdc
 +
-+	const largeRows = 128
-+	a, b := make([]int64, largeRows), make([]int64, largeRows)
-+	for i := range a {
-+		a[i] = int64(i + 1)
-+		b[i] = 10 * a[i]
-+	}
-+	makeBatch := func(rows int, nullRows []uint64) *batch.Batch {
-+		input := batch.NewWithSize(2)
-+		input.Vecs[0] = testutil.MakeInt64Vector(a[:rows], nullRows, proc.Mp())
-+		input.Vecs[1] = testutil.MakeInt64Vector(b[:rows], nil, proc.Mp())
-+		input.SetRowCount(rows)
-+		return input
-+	}
++import (
++	"context"
++	"database/sql"
++	"errors"
++	"testing"
 +
-+	small := makeBatch(3, []uint64{1})
-+	defer small.Clean(proc.Mp())
-+	// The late NULL extends the reusable arithmetic result's NULL bitmap.
-+	large := makeBatch(largeRows, []uint64{1, largeRows - 1})
-+	defer large.Clean(proc.Mp())
-+	for _, input := range []*batch.Batch{small, large, small} {
-+		result, err := executor.Eval(proc, []*batch.Batch{input}, nil)
++	"github.com/DATA-DOG/go-sqlmock"
++	"github.com/go-sql-driver/mysql"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/stretchr/testify/require"
++)
++
++// TestCDCRevalidationWrapsPreserveTransientCause proves the generation
++// revalidation error wraps keep the typed backend cause discoverable: an
++// injected MO transient (txn-need-retry) and a MySQL deadlock stay retryable
++// through ClassifyRetryableError, while the permission-equivalent MySQL code
++// stays classified and non-retryable. Losing the cause would flip a
++// replayable unacknowledged range into a permanent stream stop.
++func TestCDCRevalidationWrapsPreserveTransientCause(t *testing.T) {
++	tblDef := &plan.TableDef{Cols: []*plan.ColDef{{Name: "id"}, {Name: "a"}}}
++	contract := CDCOmitGeneratedContractFor(tblDef)
++	// The revalidation fence short-circuits contracts that are provably not
++	// projection-sensitive (no generated slot on either side), so the oracle
++	// pins a projection-sensitive mapping: one omitted generated column.
++	contract.Copy = []bool{true, false}
++	contract.GeneratedOrdinals = []int32{1}
++	contract.ProjectionSensitive = true
++	info := &DbTableInfo{
++		SinkDbName:         "d",
++		SinkTblName:        "t",
++		TargetSinkType:     CDCSinkType_MO,
++		GenerationContract: contract,
++	}
++	ctx := context.Background()
++
++	newMockTx := func(t *testing.T) (*sql.Tx, sqlmock.Sqlmock) {
++		db, mock, err := sqlmock.New()
 +		require.NoError(t, err)
-+		require.Equal(t, input.RowCount(), result.Length())
-+		if input == small {
-+			require.True(t, result.GetNulls().IsEmpty())
-+			require.Equal(t, []int64{2, 21, 4}, vector.MustFixedColNoTypeCheck[int64](result))
-+		}
++		t.Cleanup(func() { _ = db.Close() })
++		mock.ExpectBegin()
++		tx, err := db.BeginTx(ctx, nil)
++		require.NoError(t, err)
++		return tx, mock
 +	}
-+	require.Len(t, runtime.invocations, 3)
-+	require.Equal(t, 1, runtime.invocations[0].Length)
-+	require.Equal(t, 2, runtime.invocations[1].Length)
-+	require.Equal(t, 1, runtime.invocations[2].Length)
++
++	// MO native transient: the wrapped error must stay classified retryable.
++	tx, mock := newMockTx(t)
++	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(moerr.NewTxnNeedRetryNoCtx())
++	err := revalidateCDCTargetGeneration(ctx, tx, info)
++	require.Error(t, err, "a transient revalidation failure must return an error, not a silent pass")
++	require.Contains(t, err.Error(), "generation signature revalidation failed", "the wrap keeps its operator context")
++	var native *moerr.Error
++	require.True(t, errors.As(err, &native), "the MO typed cause survives the wrap")
++	nativeRetryable, nativeClassified := ClassifyRetryableError(err)
++	require.True(t, nativeClassified, "the wrapped MO error stays classified by the retry policy")
++	require.True(t, nativeRetryable, "an MO txn-need-retry transient must replay the unacknowledged range")
++	mock.ExpectRollback()
++	require.NoError(t, tx.Rollback())
++	require.NoError(t, mock.ExpectationsWereMet())
++
++	// MySQL backend transient: the same contract across the wire protocol.
++	tx, mock = newMockTx(t)
++	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(
++		&mysql.MySQLError{Number: 1213, Message: "Deadlock found when trying to get lock"})
++	err = revalidateCDCTargetGeneration(ctx, tx, info)
++	require.Error(t, err)
++	var wireErr *mysql.MySQLError
++	require.True(t, errors.As(err, &wireErr), "the MySQL typed cause survives the wrap")
++	wireRetryable, wireClassified := ClassifyRetryableError(err)
++	require.True(t, wireClassified, "the wrapped MySQL error stays classified by the retry policy")
++	require.True(t, wireRetryable, "a MySQL deadlock transient must replay the unacknowledged range")
++	mock.ExpectRollback()
++	require.NoError(t, tx.Rollback())
++	require.NoError(t, mock.ExpectationsWereMet())
++
++	// Non-retryable permission code: typed, classified, and never replayed.
++	tx, mock = newMockTx(t)
++	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(
++		&mysql.MySQLError{Number: 1142, Message: "SELECT command denied"})
++	err = revalidateCDCTargetGeneration(ctx, tx, info)
++	permRetryable, permClassified := ClassifyRetryableError(err)
++	require.True(t, permClassified, "a permission denial is classified")
++	require.False(t, permRetryable, "a permission denial must never replay")
++	mock.ExpectRollback()
++	require.NoError(t, tx.Rollback())
++	require.NoError(t, mock.ExpectationsWereMet())
++}
+```
+
+**File**: `pkg/cdc/generation_signature.go` (added, +783/-0)
+```diff
+@@ -0,0 +1,783 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cdc
++
++import (
++	"context"
++	"database/sql"
++	"encoding/binary"
++	"fmt"
++	"hash/fnv"
++	"reflect"
++	"sort"
++	"strings"
++
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++)
++
++// CDC generation classification for one visible target column. The stored
++// variants never expose the bound expression: the CALL handlers digest the
++// typed tree and return only the classification plus the digest, so an
++// INSERT-only role learns whether a column is writable (ordinary) or
++// generated, and - for generated columns - only a fully canonical digest of
++// the value-relevant typed semantics.
++const (
++	CDCColumnOrdinary        byte = 'O'
++	CDCColumnGeneratedStored byte = 'S'
++	CDCColumnGeneratedVirt   byte = 'V'
++)
++
++// CDCGenerationColumnSignature is the minimal scoped classification row the
++// guarded metadata call returns per visible ordinal column.
++type CDCGenerationColumnSignature struct {
++	Ordinal             int32
++	Class               byte
++	NullabilityMismatch bool
++	TypedDigest         uint64
++	SrcDigest           uint64 // digest of the raw types.Type for the column
 +}
 +
- func TestNewExpressionExecutorDispatchesTypedRoutineCall(t *testing.T) {
- 	proc := testutil.NewProcess(t)
- 	defer proc.Free()
-```
-
-**File**: `test/distributed/cases/udf_python/control_flow.result` (modified, +7/-0)
-```diff
-@@ -44,6 +44,13 @@ from control_values order by id;
- 1  ¦  99  𝄀
- 2  ¦  99  𝄀
- 3  ¦  99
-+select cast(sum(coalesce(
-+(case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
-+python_bvt_add_one(cast(result * 10 as int))
-+)) as bigint) as coalesce_sum
-+from generate_series(1, 8195) g;
-+➤ coalesce_sum[-5,64,0]  𝄀
-+33738797
- select python_bvt_empty_input(value) as never_returned
- from control_values where 1 = 0;
- ➤ never_returned[4,32,0]
-```
-
-**File**: `test/distributed/cases/udf_python/control_flow.sql` (modified, +7/-0)
-```diff
-@@ -39,6 +39,13 @@ select id,
-             else 99 end as guarded
- from control_values order by id;
- 
-+-- COALESCE keeps the fallback selection within each batch, including the three-row tail.
-+select cast(sum(coalesce(
-+    (case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
-+    python_bvt_add_one(cast(result * 10 as int))
-+)) as bigint) as coalesce_sum
-+from generate_series(1, 8195) g;
++// safeFunctionNames lists the resolved overload names the CDC generated
++// recompute admission may trust: session-context-free, server-implementation
++// proven in review 6058670243. Anything not listed is unknown and therefore
++// rejected before acknowledgement. This set is positively proved: DATE in any
++// overload, FROM_UNIXTIME, CONVERT_TZ and all clock/env/session readers are
++// deliberately absent (see design-v3 section 2).
++var safeFunctionNames = map[string]struct{}{
++	"+":               {},
++	"-":               {},
++	"*":               {},
++	"~":               {}, // unary int minus
++	"abs":             {},
++	"st_geomfromtext": {},
++}
 +
- -- An empty input batch must finish without opening a worker invocation.
- select python_bvt_empty_input(value) as never_returned
- from control_values where 1 = 0;
++// intFamily reports whether the encoded type is an integer family value the
++// int arithmetic path has proven session-free (and that integer scaling casts
++// cannot observe session context). Time-derived decimal/dates are excluded.
++func intFamily(t types.T) bool {
++	switch t {
++	case types.T_int8, types.T_int16, types.T_int32, types.T_int64,
++		types.T_uint8, types.T_uint16, types.T_uint32, types.T_uint64:
++		return true
++	}
++	return false
++}
++
++// geometryFamily reports the only non-int stored result admitted for
++// recompute: the constant-WKT geometry constructor case pinned by the
++// committed fixture (ST_GeomFromText over a literal).
++func geometryFamily(t types.T) bool {
++	return t == types.T_geometry
++}
++
++// literalExpr extracts a constant literal, or nil when the node is not a
++// compile-time constant.
++func literalExpr(e *plan.Expr) (interface{}, bool) {
++	if e == nil || e.Expr == nil {
++		return nil, false
++	}
++	switch n := e.Expr.(type) {
++	case *plan.Expr_Lit:
++		if n == nil || n.Lit == nil || n.Lit.GetIsnull() {
++			return nil, false
++		}
++		switch v := n.Lit.Value.(type) {
++		case *plan.Literal_I64Val:
++			return v.I64Val, true
++		case *plan.Literal_U64Val:
++			return v.U64Val, true
++		case *plan.Literal_I32Val:
++			return v.I32Val, true
++		case *plan.Literal_U32Val:
++			return v.U32Val, true
++		case *plan.Literal_Sval:
++			return v.Sval, true
++		default:
++			return nil, true // constant, but not one of the trusted shapes
++		}
++	case *plan.Expr_F:
++		if n == nil || n.F.Func == nil {
++			return nil, false
++		}
++		name := strings.ToLower(n.F.Func.GetObjName())
++		// Fold-stage constants: trust an explicit constant fold of an int
++		// literal only. St_ct functions inside vector overlays keep the
++		// signature walk bounded: anything else is rejected.
++		if name == "cast" || name == "decimal" {
++			return nil, false
++		}
++	}
++	return nil, false
++}
++
++// columnOrdinalOf returns the absolute ordinal referenced by a column expr.
++func columnOrdinalOf(e *plan.Expr) (int32, string, bool) {
++	if e == nil || e.Expr == nil {
++		return 0, "", false
++	}
++	if c, ok := e.Expr.(*plan.Expr_Col); ok && c != nil && c.Col != nil {
++		return c.Col.GetColPos(), c.Col.GetName(), true
++	}
++	return 0, "", false
++}
++
++// safeGeneratedExpr walks the typed bound expression tree and verifies the
++// session-free closure: each node must be one of the allowed function
++// overloads, a reference to an ordinary repl
+```
+
+**File**: `pkg/cdc/generation_signature_oracle_test.go` (added, +1281/-0)
+```diff
+@@ -0,0 +1,1281 @@
++// Copyright 2025 MatrixOne
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cdc
++
++import (
++	"context"
++	"database/sql"
++	"regexp"
++	"strings"
++	"testing"
++
++	sqlmock "github.com/DATA-DOG/go-sqlmock"
++	"github.com/go-sql-driver/mysql"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/stretchr/testify/require"
++)
++
++// --------------------------------------------------------------------------------
++// Bound-tree builders matching the persisted generated-expression shapes that
++// the real binder produces (proven by the instrumented e2e fence dump):
++//
++//	int g AS (a + 1):
++//	  Cast(result=int32, funcid-cast, argc=2) {
++//	    Plus(result=int64, funcid-+, argc=2) {
++//	      Cast(result=int64) { ColRef(pos of a, typ=int32) ; Expr_T(typ=int64) }
++//	    ,
++//	      Lit(I64Val 1, typ=int64) ... wrapped entries below follow the same shapes }
++//	    , Expr_T(typ=int32) }
++//
++// The positive pins here keep the real persisted layout: explicit cast nodes,
++// pos-only column references (empty names), int64 literals and Expr_T markers.
++// --------------------------------------------------------------------------------
++
++func genSigColRef(pos int32, typ int32) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_Col{
++			Col: &plan.ColRef{ColPos: pos},
++		},
++		Typ: plan.Type{Id: typ},
++	}
++}
++
++func genSigI64(v int64) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_Lit{
++			Lit: &plan.Literal{
++				Value: &plan.Literal_I64Val{I64Val: v},
++			},
++		},
++		Typ: plan.Type{Id: int32(types.T_int64)},
++	}
++}
++
++func genSigTargetType(typ int32) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_T{T: &plan.TargetType{}},
++		Typ:  plan.Type{Id: typ},
++	}
++}
++
++func genSigCast(resultTyp int32, args ...*plan.Expr) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_F{
++			F: &plan.Function{
++				Func: &plan.ObjectRef{ObjName: "cast", Obj: 90194313216},
++				Args: args,
++			},
++		},
++		Typ: plan.Type{Id: resultTyp},
++	}
++}
++
++func genSigFunc(name string, resultTyp int32, args ...*plan.Expr) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_F{
++			F: &plan.Function{
++				Func: &plan.ObjectRef{ObjName: name},
++				Args: args,
++			},
++		},
++		Typ: plan.Type{Id: resultTyp},
++	}
++}
++
++func genSigStrLit(v string, typ int32) *plan.Expr {
++	return &plan.Expr{
++		Expr: &plan.Expr_Lit{
++			Lit: &plan.Literal{
++				Value: &plan.Literal_Sval{Sval: v},
++			},
++		},
++		Typ: plan.Type{Id: typ},
++	}
++}
++
++// genSigOrdinaryBelow is the actual-class predicate for a layout whose
++// ordinary replicated base columns are exactly the ordinals below the first
++// generated column: every ordinal at or past it is a generated slot.
++func genSigOrdinaryBelow(firstGenerated int32) func(int32) bool {
++	return func(ordinal int32) bool { return ordinal >= 0 && ordinal < firstGenerated }
++}
++
++// genSigOrdinaryAt is the actual-class predicate for a concrete visible
++// layout: exactly the listed ordinals are ordinary replicated base columns,
++// at any position - including ordinary columns declared AFTER the first
++// generated column (MatrixOne supports forward references to them).
++func genSigOrdinaryAt(ordinary ...int32) func(int32) bool {
++	return func(ordinal int32) bool {
++		for _, o := range ordinary {
++			if ordinal == o {
++				return true
++			}
++		}
++		return false
++	}
++}
++
++// genSigOrdinaryAll is the actual-class predicate for a generated-free
++// visible layout: every visible ordinal is an ordinary replicated base
++// column.
++func genSigOrdinaryAll() func(int32) bool {
++	return func(ordinal int32) bool { return ordinal >= 0 }
++}
++
++// genSigPersistedAPlusOne reproduces the persisted shape of int g AS (a+1).
++func genSigPersistedAPlusOne(aPos int32) *plan.Expr {
++	innerPlus := genSigFunc("+", int32(types.T_int64),
++		genSigCast(int32(types.T_int64), genSigColRef(aPos, int32(types.T_int32)), genSigTargetType(int32(types.T_int64))),
++		genSigI64(1))
++	return genSigCast(int32(types.T_int32), innerPlus, genSigTargetType(int32(types.T_int32)))
++}
++
++func TestCDCGeneratedExprSafePersistedShapes(t *testing.T) {
++	int32ID := int32(types.T_int32)
++	int64ID := int32(types.T_int64)
++
++	// Positive: persisted int arithmetic (a + 1)Stored real layout.
++	require.True(t, CDCGeneratedExprSafe(
++		&plan.GeneratedCol{Expr: genSigPersistedAPlusOne(1), IsStored: true},
++		genS
+```
+
+**File**: `pkg/cdc/lowprec_float_test.go` (modified, +23/-1)
+```diff
+@@ -57,10 +57,32 @@ func TestLowPrecisionFloatColumnSQL(t *testing.T) {
+ 			row := make([]any, 1)
+ 			require.NoError(t, extractRowFromVector(ctx, vec, 0, row, r))
+ 			require.Equal(t, []any{vector.GetAny(vec, r, false)}, row, oid.String())
+-			sql, err := convertColIntoSql(ctx, row[0], vec.GetType(), nil)
++			sql, err := convertColIntoSql(ctx, row[0], vec.GetType(), nil, false)
+ 			require.NoError(t, err)
+ 			require.Equal(t, want, string(sql), oid.String())
+ 		}
+ 		vec.Free(mp)
+ 	}
+ }
++
++// TestCopyDecodePinsTheWholeFloatFamily records the admission pin's float
++// family truth table: every member of the family the type-switch auditor
++// guards is decodable for replication by the proven pipeline above, while
++// the fence stays closed for types outside the supported set.
++func TestCopyDecodePinsTheWholeFloatFamily(t *testing.T) {
++	for _, oid := range append([]types.T{types.T_float32, types.T_float64,
++		types.T_binary, types.T_varbinary, types.T_blob, types.T_time, types.T_enum}, lowPrecTypes...) {
++		require.True(t, CopyDecodeSupported(oid),
++			"%s is decoded and rendered by the CDC copy pipeline and must stay admitted", oid)
++	}
++	for _, unsupported := range []types.T{
++		types.T_geometry,
++		types.T_json,
++		types.T_array_float32,
++		types.T_decimal256,
++		types.T_year,
++	} {
++		require.False(t, CopyDecodeSupported(unsupported),
++			"%s still fails closed at admission", unsupported)
++	}
++}
+```
+
+**File**: `pkg/cdc/mysql_target_keys_test.go` (added, +275/-0)
+```diff
+@@ -0,0 +1,275 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cdc
++
++import (
++	"context"
++	"database/sql"
++	"database/sql/driver"
++	"os"
++	"testing"
++	"time"
++
++	"github.com/DATA-DOG/go-sqlmock"
++	gomysql "github.com/go-sql-driver/mysql"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	mysql "github.com/matrixorigin/mysql"
++	"github.com/stretchr/testify/require"
++)
++
++func TestCDCTargetKeyRevalidation(t *testing.T) {
++	pk := func(column string, seq int64) []driver.Value {
++		return []driver.Value{"PRIMARY", int64(0), seq, column, nil}
++	}
++	uk := func(name, column string, seq int64) []driver.Value {
++		return []driver.Value{name, int64(0), seq, column, nil}
++	}
++	primary := [][]driver.Value{pk("id", 1), pk("part", 2)}
++	original := append(append([][]driver.Value{}, primary...), uk("u", "g", 1), uk("u", "part", 2))
++	for _, tc := range []struct {
++		name     string
++		keys     [][]driver.Value
++		queryErr error
++		rowErr   error
++		wantErr  string
++		retry    bool
++	}{
++		{name: "same", keys: original},
++		{name: "rename and ordinary index", keys: append(append([][]driver.Value{}, primary...), uk("renamed", "g", 1), uk("renamed", "part", 2), []driver.Value{"nonunique", int64(1), int64(1), "g", nil})},
++		{name: "removed primary part", keys: original[1:], wantErr: "primary key order is invalid"},
++		{name: "reordered primary", keys: append([][]driver.Value{pk("part", 1), pk("id", 2)}, original[2:]...), wantErr: "changed key definition"},
++		{name: "missing unique", keys: primary, wantErr: "changed key definition"},
++		{name: "additional unique", keys: append(append([][]driver.Value{}, original...), uk("extra", "g", 1)), wantErr: "changed key definition"},
++		{name: "duplicate unique definition", keys: append(append([][]driver.Value{}, original...), uk("extra", "g", 1), uk("extra", "part", 2)), wantErr: "changed key definition"},
++		{name: "different unique order", keys: append(append([][]driver.Value{}, primary...), uk("u", "part", 1), uk("u", "g", 2)), wantErr: "changed key definition"},
++		{name: "prefix", keys: append(append([][]driver.Value{}, primary...), []driver.Value{"u", int64(0), int64(1), "g", int64(1)}), wantErr: "prefix unique key"},
++		{name: "unavailable keys", wantErr: "changed key definition"},
++		{name: "query denied", queryErr: &gomysql.MySQLError{Number: 1142}, wantErr: "key definition revalidation failed"},
++		{name: "query transient", queryErr: &gomysql.MySQLError{Number: 1213}, wantErr: "key definition revalidation failed", retry: true},
++		{name: "row transient", keys: original, rowErr: &gomysql.MySQLError{Number: 1213}, wantErr: "key definition revalidation failed", retry: true},
++	} {
++		for _, sinkType := range []string{CDCSinkType_MO, CDCSinkType_MySQL} {
++			t.Run(sinkType+"/"+tc.name, func(t *testing.T) {
++				ctx := t.Context()
++				db, mock, err := sqlmock.New()
++				require.NoError(t, err)
++				defer db.Close()
++				info := &DbTableInfo{SinkDbName: "dst", SinkTblName: "t", TargetSinkType: sinkType,
++					GenerationContract: &CDCTargetGenerationContract{
++						Copy: []bool{true, true, true}, TargetNames: []string{"id", "part", "g"},
++						TargetClass:         []byte{CDCColumnOrdinary, CDCColumnOrdinary, CDCColumnOrdinary},
++						TargetDigest:        []uint64{7, 8, 9},
++						ProjectionSensitive: true,
++						targetKeys:          &cdcTargetKeys{primary: []string{"id", "part"}, unique: map[string]int{"g\x00part": 1}},
++					}}
++				mock.ExpectBegin()
++				tx, err := db.BeginTx(ctx, nil)
++				require.NoError(t, err)
++				if sinkType == CDCSinkType_MO {
++					mock.ExpectQuery("CALL mo_cdc_target_generation_signature").WillReturnRows(
++						sqlmock.NewRows([]string{"column_ordinal", "column_name", "generation_class", "not_null", "typed_digest"}).
++							AddRow(0, "id", "O", 1, 7).AddRow(1, "part", "O", 1, 8).AddRow(2, "g", "O", 0, 9))
++				} else {
++					mock.ExpectQuery("SELECT column_name, extra FROM information_schema.columns").WithArgs("dst", "t").
++						WillReturnRows(sqlmock.NewRows([]string{"column_name", "extra"}).AddRow("id", "").AddRow("part", "").AddRow("g", ""))
++				}
++
++				var q *sqlmock.ExpectedQuery
++				headers := []string{"index_name", "non_unique", "seq_in_index", "column_name", "sub_part"}
++				if sinkType == CDCSinkType
+```
+
+**File**: `pkg/cdc/reader_v2_txn_manager_test.go` (modified, +5/-0)
+```diff
+@@ -212,6 +212,8 @@ type mockWatermarkUpdater struct {
+ 	updateOwnerFence       *OwnerFence
+ 	updateSourceGeneration uint64
+ 	getFromCacheErr        error
++
++	onPublish func()
+ }
+ 
+ func newMockWatermarkUpdater() *mockWatermarkUpdater {
+@@ -256,6 +258,9 @@ func (m *mockWatermarkUpdater) UpdateWatermarkOnly(ctx context.Context, key *Wat
+ 	m.updateOwnerFence, _ = ctx.Value(watermarkOwnerFenceContextKey{}).(*OwnerFence)
+ 	m.updateSourceGeneration, _ = ctx.Value(watermarkSourceTableIDContextKey{}).(uint64)
+ 	m.watermarks[m.keyString(key)] = *watermark
++	if m.onPublish != nil {
++		m.onPublish()
++	}
+ 	return nil
+ }
+ 
+```
+
+**File**: `pkg/cdc/sinker_v2.go` (modified, +715/-51)
+```diff
+@@ -19,7 +19,9 @@ import (
+ 	"database/sql"
+ 	"errors"
+ 	"fmt"
++	"maps"
+ 	"regexp"
++	"slices"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -296,9 +298,25 @@ func createMysqlSinker2(
+ 				executor.Close()
+ 				return nil, rollbackErr
+ 			}
+-		} else if err = verifyCDCTargetTable(ctx, executor, dbTblInfo, tableDef, sinkUri.SinkTyp); err != nil {
+-			executor.Close()
+-			return nil, err
++		} else {
++			// The guarded metadata reads - including the generation
++			// signature call - require an explicit transaction on the lock
++			// connection, never an autocommit pool.
++			verifyTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
++			if beginErr != nil {
++				executor.Close()
++				return nil, beginErr
++			}
++			err = verifyCDCTargetTableWithQuery(ctx, verifyTx, dbTblInfo, tableDef, sinkUri.SinkTyp)
++			verifyRollbackErr := verifyTx.Rollback()
++			if err != nil {
++				executor.Close()
++				return nil, err
++			}
++			if verifyRollbackErr != nil {
++				executor.Close()
++				return nil, verifyRollbackErr
++			}
+ 		}
+ 	}
+ 
+@@ -339,10 +357,21 @@ func createMysqlSinker2(
+ 			}
+ 		}
+ 		if ownerFence != nil && dbTblInfo.targetIdentityAck == nil {
+-			if err = verifyCDCTargetTable(ctx, executor, dbTblInfo, tableDef, sinkUri.SinkTyp); err != nil {
++			verifyTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
++			if beginErr != nil {
++				executor.Close()
++				return nil, beginErr
++			}
++			err = verifyCDCTargetTableWithQuery(ctx, verifyTx, dbTblInfo, tableDef, sinkUri.SinkTyp)
++			verifyRollbackErr := verifyTx.Rollback()
++			if err != nil {
+ 				executor.Close()
+ 				return nil, err
+ 			}
++			if verifyRollbackErr != nil {
++				executor.Close()
++				return nil, verifyRollbackErr
++			}
+ 		}
+ 		if dbTblInfo.targetIdentityAck != nil {
+ 			guardTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
+@@ -380,12 +409,27 @@ func createMysqlSinker2(
+ 	}
+ 
+ 	// 4. Create SQL Statement Builder
++	builderContract := dbTblInfo.GenerationContract
++	if builderContract == nil {
++		// Legacy unverified creation may proceed without a target observation
++		// only when the projection provably uses no generated source slot. An
++		// unobserved generated slot has no value-copy proof and fails closed
++		// before any write or acknowledgement, never silently omitted.
++		if CDCSourceHasGeneratedColumn(tableDef.Cols) {
++			executor.Close()
++			return nil, moerr.NewInternalErrorf(ctx,
++				"CDC target %s.%s has no observed generation contract while the source defines generated columns: explicit target verification or a generated-free mapping is required",
++				dbTblInfo.SinkDbName, dbTblInfo.SinkTblName)
++		}
++		builderContract = CDCOmitGeneratedContractFor(tableDef)
++	}
+ 	builder, err := NewCDCStatementBuilder(
+ 		dbTblInfo.SinkDbName,
+ 		dbTblInfo.SinkTblName,
+ 		tableDef,
+ 		maxSqlLength,
+ 		sinkUri.SinkTyp == CDCSinkType_MO,
++		builderContract,
+ 	)
+ 	if err != nil {
+ 		executor.Close()
+@@ -421,6 +465,503 @@ func createMysqlSinker2(
+ 	return sinker, nil
+ }
+ 
++// CopyDecodeSupported pins the typed conversions the row extractor and SQL
++// renderer supports for a replicated source value written into an ordinary
++// writable target column. Generated slots outside this type set are fenced
++// at admission. Value-dependent domains are checked by the SQL writer:
++// non-finite FLOAT/DOUBLE are copied only to MatrixOne non-key columns;
++// portable targets, key values and narrow-float values must remain finite.
++func CopyDecodeSupported(t types.T) bool {
++	// typeswitch:partial T_decimal256 and T_year stay fenced at admission.
++	// The admitted conversions are covered by CDC copy-decode oracles.
++	switch t {
++	case types.T_int8, types.T_int16, types.T_int32, types.T_int64,
++		types.T_uint8, types.T_uint16, types.T_uint32, types.T_uint64,
++		types.T_decimal64, types.T_decimal128,
++		types.T_bool, types.T_enum,
++		types.T_char, types.T_varchar, types.T_text,
++		types.T_date, types.T_time, types.T_datetime, types.T_timestamp:
++		return true
++	// The binary-string family is named explicitly: extractRowFromEveryVector
++	// decodes all of it through vec.GetBytesAt and convertColIntoSql renders
++	// it as a hexadecimal literal, so a generated payload of any of these
++	// types copies byte-exactly (proven by the NoFull VARBINARY fixture).
++	// Naming the whole family keeps a later binary type from hiding behind
++	// another entry here.
++	case types.T_binary, types.T_varbinary, types.T_blob:
++		return true
++	// The whole float family is named explicitly. The low-precision members
++	// complete the same proven pipeline the ordinary floats use: the row
++	// extractor exports their physical scalar types, and the SQL renderer
++	// emits their exact finite float text, both witnessed by
++	// TestLowPrecisionFloatColumnSQL. Given the last member its own case
++	// keeps a later float type from being read as another entry here.
++	case types.T_float32, types.T_float64,
++		types.T_bf16, types.T_float16, types.T_float8:
++		return true
++	case types.T_float4:
++		retu
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33451** (2026-11-29): [4.2-dev] Wait for CDC task storage in the role-policy test (@XuPeng-SH)
-- **PR #33448** (2026-11-29): ci: pin Coverage to the fixture admission fix (@XuPeng-SH)
-- **PR #33445** (2026-11-29): perf(storage): storage search results are bitmaps; faster mask gather (#33444) (@fengttt)
-- **PR #33443** (2026-11-29): test(fileservice): batch CS S3 fixture cleanup (@Ariznawlll)
-- **PR #33442** (2026-11-29): test(fileservice): reduce tree fixture I/O (@XuPeng-SH)
-- **PR #33441** (2026-11-29): fix(colexec): preserve the COALESCE selection row domain (@XuPeng-SH)
+- **PR #34105** (2026-12-08): ci: roll out coverage selector liveness fix (@XuPeng-SH)
+- **PR #34101** (2026-12-08): test: avoid disk-bound metric collector drain timeout (@XuPeng-SH)
+- **PR #34098** (2026-12-08): perf(plan): remove derived DISTINCT below scalar MIN/MAX (@XuPeng-SH)
+- **PR #34088** (2026-12-08): [4.2-dev] fix(malloc): aggregate shared offheap inuse gauge with signed deltas (@VioletQwQ-0)
+- **PR #34085** (2026-12-08): fix: avoid restore cancellation factory race (@XuPeng-SH)
+- **PR #34084** (2026-12-08): perf(group): count the rows once for two or more COUNTs (@zuyu)
 
 ---
 
@@ -3149,32 +3953,31 @@ before and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle decimal256 in switches that left it out (#10181 Step 9), consolidate all 
+## X. export): make metric batch replay idempotent
 
 **RULE**:
-When implementing operations in `.agents/skills/mo-dev/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design/20261028-catalog-upgrade-407.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bdce5ff`: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef189645`: export): make metric batch replay idempotent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mo-dev/SKILL.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design/20261028-catalog-upgrade-407.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 36 tenant entries and 19 cluster entries, offset 55 including the metric batch receipt and file progress entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 27 tenant entries and 17 cluster entries, offset 44 after the three SQL-task ownership entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bdce5ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef189645` are properly handled with clean fallback behavior.
 
 
 ## Consequences

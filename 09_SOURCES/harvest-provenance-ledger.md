@@ -17246,3 +17246,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-08T18:47:12.294Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `49d32e54` | Multi-dimensional audit evidence | 2026-12-08T18:47:24.734Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `e335d8ca` | Multi-dimensional audit evidence | 2026-12-08T18:47:27.265Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-08T19:03:13.767Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `282a1186` | Multi-dimensional audit evidence | 2026-12-08T19:03:27.626Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `29c7cc2c` | Multi-dimensional audit evidence | 2026-12-08T19:03:30.262Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `abbfa029` | Multi-dimensional audit evidence | 2026-12-08T19:03:31.850Z |

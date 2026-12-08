@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T18:47:34.078Z",
+  "last_updated": "2026-12-08T19:03:39.872Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32519,
+  "total_items": 32526,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "eda85dc0",
-      "content_hash": "b768069e5859a1779415a3234146628f68b8ded0e6376df2b5d812280318a033",
+      "source_version": "282a1186",
+      "content_hash": "36c423ad482511b8f690be79a92e19b806456618ee432b32920698fc58018fd2",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T13:07:00.456Z"
+      "persisted_at": "2026-12-08T19:03:28.315Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "eda85dc0",
-      "content_hash": "c64d5e041a2cf4e64c0fb59b2d215682894ef314bd1f71784308c38db46cd01b",
+      "source_version": "282a1186",
+      "content_hash": "f79654ec314b3d2b67ddeceb11d1a85a97533e3092d6011b381f187f2b9e4b83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:07:00.763Z"
+      "persisted_at": "2026-12-08T19:03:28.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a34644cc108b254dc14013adf38f7b5774ef40d90c8572a42e9519ade79206b",
+      "content_hash": "25f33fefadbe7d8dd081b20e69c4b2e260e5a10c4bc46204f71e01e42800488e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-07T14:08:16.498Z"
+      "persisted_at": "2026-12-08T19:03:37.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbd23f4f99a3d4690eec8527e94e93ecc46ffad374a882638b565b9cfc1eb4a6",
+      "content_hash": "5d387e1d1d6591fb04f62b7a3af5f197819e42c9333fb61afe5e99a8dc6c4f32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:08:16.754Z"
+      "persisted_at": "2026-12-08T19:03:37.887Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -214953,8 +214953,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "eda85dc0",
-      "content_hash": "7a192b614e06e56af4938b9b2794f961a3affe9411ffec58913fe522159601be",
+      "source_version": "282a1186",
+      "content_hash": "04244d8b1279f0ea1f74d686f9aca52d4889361d820b02932103769ea791173e",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215232,6 +215232,11 @@
           "number": 12930,
           "title": "Fix error matching in unit test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12966,
+          "title": "require matching nonces for ADS ACKs and NACKs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215239,7 +215244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:06:59.338Z",
+      "verified_at": "2026-12-08T19:03:27.216Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226535,8 +226540,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "cc985a5b",
-      "content_hash": "1919e0b5cc6837f3e739d2ad302603a76373d9c6284a76c0c0c3ee1a2d804069",
+      "source_version": "29c7cc2c",
+      "content_hash": "8fb44ec3175fce9b06ce20156d26837969c89a3925f99262595ab5c972705138",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -226649,6 +226654,11 @@
           "number": 12761,
           "title": "preserve newer snapshot exports during interrupted cleanup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12967,
+          "title": "make metric batch replay idempotent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226656,7 +226666,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T13:29:52.191Z",
+      "verified_at": "2026-12-08T19:03:29.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226710,10 +226720,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "cc985a5b",
-      "content_hash": "ce2725d2bc2b734a532ac8432dc5ac7b0cc10a391d32b26487ac12fb9660ee61",
+      "source_version": "29c7cc2c",
+      "content_hash": "48bb284999c7ac18580d1736526abd9b2c803149fa9c0e88ae436eae6b5ada0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:29:53.225Z"
+      "persisted_at": "2026-12-08T19:03:31.684Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -235432,10 +235442,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0cca9ae5",
-      "content_hash": "7b58a3b3ef2c785e0570a83e3261d8ab6c8ab3020fa5c43b214b15aab98a8441",
+      "source_version": "abbfa029",
+      "content_hash": "59d3dd5199162604d53a789f6affa459c07f32aa8fee9ec6f9796dc770919329",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T17:18:50.976Z"
+      "persisted_at": "2026-12-08T19:03:32.560Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -235444,10 +235454,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0cca9ae5",
-      "content_hash": "00ba01a69400e06403ff74a0f360645f1c540369d2746a41ff7394a84869a8ea",
+      "source_version": "abbfa029",
+      "content_hash": "7955c8730b6ada7419f3562f086b4f1908c25ae14367e3fcdd3d2069bddfd742",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:18:51.308Z"
+      "persisted_at": "2026-12-08T19:03:32.844Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -248421,13 +248431,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "ba5a5b5f2ac9ed45a8a6497c6d44199dd3028282e09ad30c7d81dd3284a08387",
+      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
+      "content_hash": "fb6ed3965df3431494485f409ddf93bbe3e67ae4ec892c25e0de161432fff192",
       "domain_letter": "D",
-      "persisted_at": "2026-12-06T06:31:12.797Z"
+      "persisted_at": "2026-12-08T19:03:14.129Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -259368,10 +259378,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "cc985a5b",
-      "content_hash": "8014e7827947f158e6302136be6ff74a3165aad0d8cd35c43e36abc6306d9390",
+      "source_version": "29c7cc2c",
+      "content_hash": "7e206525183fc72ccb3a2b4cb440de8a841e015647b1938621ce3a8e92ee37eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:29:53.000Z"
+      "persisted_at": "2026-12-08T19:03:30.976Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -259380,10 +259390,10 @@
       "relative_path": "12_DECISIONS/ADR-matrixorigin-matrixone-adr-subsystem-boundary-modular-decoupling-in-matrixorigin.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "65405331",
-      "content_hash": "bc8a59207038b063914bc772d7642813e6dba0763cb7f4c3a13cfbde6ee40d34",
+      "source_version": "29c7cc2c",
+      "content_hash": "56734cd53c90e4e12c8f0315968ebeb58a9272b776dddb0bf9479905b0e522ca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:46:03.714Z"
+      "persisted_at": "2026-12-08T19:03:31.338Z"
     },
     "candidate_directive-ci-automate-releases-with-release-plz": {
       "item_id": "candidate_directive-ci-automate-releases-with-release-plz",
@@ -259417,9 +259427,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "36315399c68e3966e6312477fb73805f0099404a2e3a2abc29d91fface030db3",
+      "content_hash": "4f67160404bc9b719d78f3339cbffbb51854e6a7cc686bc03f4f496e842bf0d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:30:01.814Z"
+      "persisted_at": "2026-12-08T19:03:39.314Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -259429,9 +259439,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd8370ca78f45d89188f8d921caa64aef37e7ecfeaacdc98fb4eec6628a58ef8",
+      "content_hash": "d46091560c4a303c15143288895002076c3e2f101a885ccab23d294c452b193b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:51:28.348Z"
+      "persisted_at": "2026-12-08T19:03:39.617Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone-learnin",
@@ -259441,9 +259451,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "02e274e1dcaad06536b59742b187f2ea6c152210338973a0b5d8800127eccdd9",
+      "content_hash": "e3f01dd318bef81cc90b06bd1995236fac1875a09a18af616b7a1c9095cc4145",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T13:30:02.055Z"
+      "persisted_at": "2026-12-08T19:03:39.872Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -274871,7 +274881,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "d159f4fe7d67898db2d2838c92c00519046b9bc5d074f9005e9f43d87df34672",
+      "content_hash": "4c2bdd5e42b56ccec7685427140a8db9ac07d71e57ad158db3ca25256fbf4af5",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md",
       "promoted_rules": [],
@@ -274880,7 +274890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:52:58.369Z",
+      "verified_at": "2026-12-08T19:03:13.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275074,9 +275084,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "6048c5ed1422b4df9beb571791021bb3f36495de32e69651baccb2e25b2d2535",
+      "content_hash": "27ad3af4a1892460481e3774cf2764c4e294570e073bb2245eee3a03476f74fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:53:19.186Z"
+      "persisted_at": "2026-12-08T19:03:36.271Z"
     },
     "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue": {
       "item_id": "candidate_directive-queue-make-native-up-next-injection-work-in-localized-uis-and-with-stale-queue",
@@ -452522,6 +452532,94 @@
       "content_hash": "c390093e0a871d1dccaae681b49087da91beea0402c67c5ee4a2c743f738f8c0",
       "domain_letter": "B",
       "persisted_at": "2026-12-08T18:47:33.568Z"
+    },
+    "rule-12966": {
+      "learning_id": "rule-12966",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12966,
+      "title": "require matching nonces for ADS ACKs and NACKs",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "282a1186",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:03:27.216Z"
+    },
+    "candidate_directive-require-matching-nonces-for-ads-acks-and-nacks": {
+      "item_id": "candidate_directive-require-matching-nonces-for-ads-acks-and-nacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HRL9-require-matching-nonces-for-ads-acks-and-nacks.md",
+      "title": "require matching nonces for ADS ACKs and NACKs",
+      "repository": "cilium/cilium",
+      "source_version": "282a1186",
+      "content_hash": "6ba9eebf971de1888057f6223856044e38466708594f148392a9f60285819fe3",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T19:03:27.982Z"
+    },
+    "rule-12967": {
+      "learning_id": "rule-12967",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12967,
+      "title": "make metric batch replay idempotent",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "29c7cc2c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T19:03:29.872Z"
+    },
+    "candidate_directive-make-metric-batch-replay-idempotent": {
+      "item_id": "candidate_directive-make-metric-batch-replay-idempotent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HTNG-make-metric-batch-replay-idempotent.md",
+      "title": "make metric batch replay idempotent",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "29c7cc2c",
+      "content_hash": "93b4140063abc068eaffb8d43cc29280bf6e4fd4e98f99a96ec19f034709c04f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T19:03:30.664Z"
+    },
+    "candidate_directive-draft-nuc-199-semicolon-separated-list-rows": {
+      "item_id": "candidate_directive-draft-nuc-199-semicolon-separated-list-rows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HUUY-draft-nuc-199-semicolon-separated-list-rows.md",
+      "title": "Draft NUC 199 Semicolon-Separated List Rows",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "abbfa029",
+      "content_hash": "f0dbdf8aba397b7982bf2aa92206e1a5be808d950d4b9db0a7c0f898dac15bf8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T19:03:32.225Z"
+    },
+    "candidate_directive-envoy-require-matching-nonces-for-ads-acks-and-nacks": {
+      "item_id": "candidate_directive-envoy-require-matching-nonces-for-ads-acks-and-nacks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HYPB-envoy-require-matching-nonces-for-ads-acks-and-nacks.md",
+      "title": "envoy: require matching nonces for ADS ACKs and NACKs",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c451d68185654469dbfe33fc1c2f4db60950cf8230712fcac57fd53bb5738f4",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-08T19:03:37.199Z"
+    },
+    "candidate_directive-export-make-metric-batch-replay-idempotent": {
+      "item_id": "candidate_directive-export-make-metric-batch-replay-idempotent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I020-export-make-metric-batch-replay-idempotent.md",
+      "title": "export): make metric batch replay idempotent",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4240d3e69b82c2c25c2bec61e86d5a8ef589bb53bd4fa121d0891976116aec53",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T19:03:38.960Z"
     }
   },
   "ai-builder-brain": {

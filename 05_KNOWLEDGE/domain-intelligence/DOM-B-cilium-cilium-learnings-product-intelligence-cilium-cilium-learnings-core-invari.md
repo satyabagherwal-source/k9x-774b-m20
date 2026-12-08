@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:08:16.055Z",
+  "timestamp": "2026-12-08T19:03:37.045Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:08:16.055Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T19:03:37.045Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `1ceef9dd`  
+> **Source Version**: `282a1186`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:08:08.352Z  
+> **Timestamp**: 2026-12-08T19:03:25.883Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:08:08.347Z  
+> **Harvest Timestamp**: 2026-12-08T19:03:25.878Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25966 stars
+- **Stars / Engagement**: 25968 stars
 
 ---
 
@@ -1285,11 +1285,14 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50539** (2026-12-07): **Test/pr/bkrasko/ubuntu 2404 runners v1 18**
-  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [ ] All commits are signed off. See the section [Developer’s Certificate of Origin] - [ ] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Disclose use of machine learning models (including LLMs and other generative AI)       in accordance with the [Cilium AI Policy], and indicate the rating using       [AI Influence Level].       Example: "This PR was prepared with AIL:N. I personally checked X." - [ ] Thanks for contributing!  <!-- Description of change -->  Fixes: #issue-number  ```release-note <!-- Enter the release note text here or remove this release-note section from your PR description. Do NOT put an "empty" release note here --> ```  [AI Influence Level]: https://danielmiessler.com/blog/ai-influence-level-ail [Cilium AI Policy]: https://github.com/cilium/community/blob/main/AI-POLICY.md [Developer’s Certificate o
+- **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
+  *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
+  **Post-Mortem & Fix Analysis**:
+  > /test
+  > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
 
-- **Issue #50535** (2026-12-07): **ci: Retry pulls of the pinned builder image**
-  *Symptoms*: Transient registry download failures can abort CI before builds or code generation start. Pull the pinned image explicitly when it is missing locally and retry up to three times.  Disable implicit pulls during container creation so only image downloads are retried. This covers all `builder.sh` callers without duplicating retry logic in workflows.  Failing runs from CI on main:  * https://github.com/cilium/cilium/actions/runs/47712697878 (build golang caches) * https://github.com/cilium/cilium/actions/runs/47712697990 (generate k8s api) 
+- **Issue #50562** (2026-12-08): **v1.20 Backports 2026-12-08**
+  *Symptoms*:  * [x] #47589 (@kaworu) :warning: resolved conflicts  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  47589 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1308,316 +1311,188 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18b51157` (2026-12-07)
-**Commit Message**: ci: Retry pulls of the pinned builder image
+### Incident Patch 1: `12fa0e53` (2026-10-19)
+**Commit Message**: envoy: require matching nonces for ADS ACKs and NACKs
 
-Transient registry download failures can abort CI before builds or code
-generation start. Pull the pinned image explicitly when it is missing
-locally and retry up to three times.
+go-control-plane invokes request callbacks before validating the response
+nonce. Our callbacks allowed requests without a nonce to acknowledge an
+outstanding response or trigger its rollback, even though go-control-plane
+would subsequently discard those requests.
 
-Disable implicit pulls during container creation so only image downloads
-are retried. This covers all builder.sh callers without duplicating retry
-logic in workflows.
+Require ACKs and NACKs to echo the outstanding response's nonempty nonce.
+Preserve initial subscriptions and first-response NACKs with an empty
+accepted version. A matching response supplies the rejected version, so
+remove the unreachable fallback to the request's last accepted version.
 
-Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+Extend regression coverage to verify that missing and stale nonces leave
+waits and rollback state untouched. Update existing callback fixtures to
+supply valid response nonces.
 
-**File**: `contrib/scripts/builder.sh` (modified, +18/-1)
+Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
+
+**File**: `pkg/envoy/xdsnew/callbacks/completion_callbacks.go` (modified, +5/-5)
 ```diff
-@@ -64,8 +64,25 @@ elif [ -d "$LOCAL_CCACHE_DIR" ]; then
- 	MOUNT_CCACHE_DIR=(-v "$LOCAL_CCACHE_DIR:$USER_PATH/.cache/ccache")
- fi
- 
-+# Docker create normally pulls a missing image implicitly. Pull it explicitly
-+# to retry transient download failures, then disable pulling during creation.
-+if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
-+	for attempt in 1 2 3; do
-+		if docker pull "$CILIUM_BUILDER_IMAGE"; then
-+			break
-+		fi
-+		if [ "$attempt" -eq 3 ]; then
-+			echo "Builder image pull failed after $attempt attempts" >&2
-+			exit 1
-+		fi
-+		delay=$((attempt * 5))
-+		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
-+		sleep "$delay"
-+	done
-+fi
-+
- set +u # Workaround for macOS and BASH 3.2 that treats an empty array as "unbound variable".
--CONTAINER=$(docker create \
-+CONTAINER=$(docker create --pull=never \
- 	"${MOUNT_GOCACHE_DIR[@]}" \
- 	"${MOUNT_GOMODCACHE_DIR[@]}" \
- 	"${MOUNT_CCACHE_DIR[@]}" \
-```
-
----
-
-### Incident Patch 2: `90c87b43` (2026-12-06)
-**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.12
-
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/config v1.33.24
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
--	github.com/aws/smithy-go v1.28.11
-+	github.com/aws/smithy-go v1.28.12
- 	github.com/blang/semver/v4 v4.0.0
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1b
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
--github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/smithy-go v1.28.12 h1:2+hqOlyaUqYU4wir7T32ILL4+Gl7yBvVQOLawjbhcSs=
-+github.com/aws/smithy-go v1.28.12/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
-```
-
-**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
-```diff
-@@ -1,3 +1,14 @@
-+# Release (2026-12-01)
-+
-+## General Highlights
-+* **Dependency Update**: Updated to the latest SDK module versions
-+
-+## Module Highlights
-+* `github.com/aws/smithy-go`: v1.28.12
-+  * **Bug Fix**: Fix a panic in rpcv2 when a response for an operation with no output has a non-empty body.
-+  * **Bug Fix**: Fix rpcv2Cbor deserialization of indefinite-length byte strings.
-+  * **Bug Fix**: Fix testing.CompareCBOR rejecting floats and epoch timestamps that use a different but equivalent numeric encoding.
-+
- # Release (2026-11-27)
- 
- ## General Highlights
-```
-
-**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
-```diff
-@@ -3,4 +3,4 @@
- package smithy
- 
- // goModuleVersion is the tagged release for this module
--const goModuleVersion = "1.28.11"
-+const goModuleVersion = "1.28.12"
-```
-
-**File**: `vendor/github.com/aws/smithy-go/internal/sync/singleflight/LICENSE` (modified, +1/-2)
-```diff
-@@ -14,7 +14,7 @@ distribution.
- contributors may be used to endorse or promote products derived from
- this software without specific prior written permission.
- 
--THIS SOFTWARE IS PROVIDED BY THE COPYIGHT HOLDERS AND CONTRIBUTORS
-+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-@@ -25,4 +25,3 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
--
-```
-
-**File**: `vendor/modules.txt` (modified, +1/-1)
-```diff
-@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
- github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
- github.com/aws/aws-sdk-go-v2/service/sts/schemas
- github.com/aws/aws-sdk-go-v2/service/sts/types
--# github.com/aws/smithy-go v1.28.11
-+# github.com/aws/smithy-go v1.28.12
- ## explicit; go 1.24
- github.com/aws/smithy-go
- github.com/aws/smithy-go/auth
-```
-
----
-
-### Incident Patch 3: `85f2dea9` (2026-11-28)
-**Commit Message**: allocator: Remove prefix mask
-
-The identity allocator is configured with a [min, max] range computed
-from the cluster ID, so every ID leased from the pool already carries
-the cluster ID prefix. ORing the prefix mask into the leased ID is
-then redundant for in-range IDs. For out-of-range IDs it was even
-problematic: it didn't clear the existing prefix, so it could produce
-IDs belonging to another cluster ID's range, and it caused the pool
-to track a different ID (unmasked) than the one actually allocated
-(masked).
-
-Remove the prefix mask altogether, so that the ID leased from the pool
-is the ID that gets allocated.
-
-Suggested-by: Marco Iorio <[REDACTED_EMAIL]>
-Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
-
-**File**: `pkg/allocator/allocator.go` (modified, +8/-23)
-```diff
-@@ -103,10 +103,6 @@ type Allocator struct {
- 	// allocate an ID greater than this value.
- 	max idpool.ID
- 
--	// prefixMask if set, will be ORed to all selected IDs prior to
--	// allocation
--	prefixMask idpool.ID
--
- 	// localKeys contains all keys including their reference count for keys
- 	// which have been allocated and are in local use
- 	localKeys *localKeys
-@@ -393,14 +389,6 @@ func WithMax(id idpool.ID) AllocatorOption {
- 	return func(a *Allocator) { a.max = id }
- }
- 
--// WithPrefixMask sets the prefix used for all ID allocations. If set, the mask
--// will be ORed to all selected IDs prior to allocation. It is the
--// responsibility of the caller to ensure that the mask is not conflicting with
--// min..max.
--func WithPrefixMask(mask idpool.ID) AllocatorOption {
--	return func(a *Allocator) { a.prefixMask = mask }
--}
--
- // WithMasterKeyProtection will watch for delete events on master keys and
- // re-created them if local usage suggests that the key is still in use
- func WithMasterKeyProtection() AllocatorOption {
-@@ -480,16 +468,13 @@ func (a *Allocator) ForeachCache(cb RangeFunc) {
- }
- 
- // selectAvailableID selects an available ID.
--// Returns a triple of the selected ID ORed with prefixMask, the ID string and
--// the originally selected ID.
--func (a *Allocator) selectAvailableID() (idpool.ID, string, idpool.ID) {
-+// Returns the selected ID and its string representation.
-+func (a *Allocator) selectAvailableID() (idpool.ID, string) {
- 	if id := a.idPool.LeaseAvailableID(); id != idpool.NoID {
--		unmaskedID := id
--		id |= a.prefixMask
--		return id, id.String(), unmaskedID
-+		return id, id.String()
+@@ -715,8 +715,9 @@ func (cb *CompletionCallbacks) OnStreamRequest(streamID int64, req *discovery.Di
+ 		return nil
  	}
  
--	return 0, "", 0
-+	return 0, ""
- }
- 
- // AllocatorKey is the interface to implement in order for a type to be used as
-@@ -592,7 +577,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 	}
- 
- 	a.logger.Debug("Allocating new master ID", logfields.Key, k)
--	id, strID, unmaskedID := a.selectAvailableID()
-+	id, strID := a.selectAvailableID()
- 	if id == 0 {
- 		return 0, false, false, fmt.Errorf("no more available IDs in configured space")
- 	}
-@@ -601,12 +586,12 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 
- 	releaseKeyAndID := func() {
- 		a.localKeys.release(k)
--		a.idPool.Release(unmaskedID) // This returns this ID to be re-used for other keys
-+		a.idPool.Release(id) // This returns this ID to be re-used for other keys
- 	}
- 
- 	oldID, firstUse, err := a.localKeys.allocate(k, key, id)
- 	if err != nil {
--		a.idPool.Release(unmaskedID)
-+		a.idPool.Release(id)
- 		return 0, false, false, fmt.Errorf("unable to reserve local key '%s': %w", k, err)
- 	}
- 
-@@ -641,7 +626,7 @@ func (a *Allocator) lockedAllocate(ctx context.Context, key AllocatorKey) (idpoo
- 	}
- 
- 	// Notify pool that leased ID is now in-use.
--	a.idPool.Use(unmaskedID)
-+	a.idPool.Use(id)
- 
- 	if err = a.backend.AcquireReference(ctx, id, key, lock); err != nil {
- 		// We will leak the master key here as the key has already been
-```
-
-**File**: `pkg/allocator/allocator_test.go` (modified, +2/-23)
-```diff
-@@ -263,41 +263,20 @@ func TestSelectID(t *testing.T) {
- 
- 	// allocate all available IDs
- 	for i := minID; i <= maxID; i++ {
--		id, val, unmaskedID := a.selectAvailableID()
-+		id, val := a.selectAvailableID()
- 		require.NotEqual(t, idpool.NoID, id)
- 		require.Equal(t, id.String(), val)
--		require.Equal(t, unmaskedID, id)
- 		a.mainCache.mutex.Lock()
- 		a.mainCache.cache[id] = TestAllocatorKey(fmt.Sprintf("key-%d", i))
- 		a.mainCache.mutex.Unlock()
- 	}
- 
- 	// we should be out of IDs
--	id, val, unmaskedID := a.selectAvailableID()
-+	id, val := a.selectAvailableID()
- 	require.Equal(t, idpool.ID(0), id)
--	require.Equal(t, unmaskedID, id)
- 	require.Empty(t, val)
- }
- 
--func TestPrefixMask(t *testing.T) {
--	minID, maxID := idpool.ID(1), idpool.ID(5)
--	backend := newDummyBackend()
--	a, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMin(minID), WithMax(maxID), WithPrefixMask(1<<16))
--	require.NoError(t, err)
--	require.NotNil(t, a)
--
--	// allocate all available IDs
--	for i := minID; i <= maxID; i++ {
--		id, val, unmaskedID := a.selectAvailableID()
--		require.NotEqual(t, idpool.NoID, id)
--		require.Equal(t, idpool.ID(1), id>>16)
--		require.NotEqual(t, unmaskedID, id)
--		require.Equal(t, id.String(), val)
+-	if req.GetResponseNonce() != "" &&
+-		(response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce()) {
++	// go-control-plane checks nonces after invoking callbacks. Require the
++	// outstanding response's nonce before resolving waits or recording acceptance.
++	if response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce() {
+ 		cb.Log.Debug("Ignoring stale xDS ACK/NACK",
+ 			logfields.XDSTypeURL, typeURL,
+ 			logfields.Version, req.GetVersionInfo(),
+@@ -830,11 +831,10 @@ func (cb *CompletionCallbacks) handleNACKLocked(streamID int64, req *discovery.D
+ 	coverage := response.coverage
+ 	var completed []*completion.Completion
+ 	var generationReverts []generationRevert
++	// Nonce validation guarantees a recorded response with a nonempty version.
++	// The request reports the last accepted version, which may be empty.
+ 	rejectedVersion := response.pendingVersion
+ 	rejectedGeneration := response.pendingGeneration
+-	if rejectedVersion == "" {
+-		rejectedVersion = req.GetVersionInfo()
 -	}
--
--	a.Delete()
--}
--
- func testAllocator(t *testing.T, maxID idpool.ID) {
- 	backend := newDummyBackend()
- 	allocator, err := NewAllocator(hivetest.Logger(t), TestAllocatorKey(""), backend, WithMax(maxID), WithoutGC())
+ 	nackErr := fmt.Errorf("%w from %s for %s version %s: %s",
+ 		xds.ErrNackReceived, nodeID, typeURL, rejectedVersion, req.GetErrorDetail().GetMessage())
+ 	*response = pendingResponse{}
 ```
 
-**File**: `pkg/identity/cache/allocator.go` (modified, +0/-1)
+**File**: `pkg/envoy/xdsnew/callbacks/completion_callbacks_test.go` (modified, +76/-59)
 ```diff
-@@ -309,7 +309,6 @@ func (m *CachingIdentityAllocator) InitIdentityAllocator(client clientset.Interf
- 		allocOptions := []allocator.AllocatorOption{
- 			allocator.WithMax(maxID), allocator.WithMin(minID),
- 			allocator.WithEvents(events), allocator.WithSyncInterval(m.syncInterval),
--			allocator.WithPrefixMask(idpool.ID(m.clusterInfo.ID << m.clusterInfo.GetClusterIDShift())),
+@@ -596,12 +596,13 @@ func TestCompletionCallbacksUseStreamNodeIDWhenACKOmitsNode(t *testing.T) {
+ 
+ 	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 1), 1,
+ 		&discovery.DiscoveryRequest{TypeUrl: listenerTypeURL.URL()},
+-		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL()},
++		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-1"},
+ 	)
+ 
+ 	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
+-		VersionInfo: "version-1",
+-		TypeUrl:     listenerTypeURL.URL(),
++		VersionInfo:   "version-1",
++		TypeUrl:       listenerTypeURL.URL(),
++		ResponseNonce: "nonce-1",
+ 	}))
+ 	require.NoError(t, wg.Wait())
+ 	require.Zero(t, cb.PendingCompletionCount())
+@@ -789,53 +790,74 @@ func TestNACKRevertsUntrackedGeneration(t *testing.T) {
+ 
+ 	sendTypeGenerationResponse(cb, listenerTypeURL, 2, "version-2")
+ 	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
+-		Node:        &core.Node{Id: "node-1"},
+-		TypeUrl:     listenerTypeURL.URL(),
+-		VersionInfo: "version-0",
+-		ErrorDetail: &status.Status{Message: "rejected listener"},
++		Node:          &core.Node{Id: "node-1"},
++		TypeUrl:       listenerTypeURL.URL(),
++		VersionInfo:   "version-0",
++		ResponseNonce: "nonce-version-2",
++		ErrorDetail:   &status.Status{Message: "rejected listener"},
+ 	}))
+ 
+ 	require.Equal(t, []string{"version-2", "version-1"}, reverted)
+ 	require.Zero(t, cb.PendingCompletionCount())
+ }
+ 
+-func TestStaleNACKDoesNotAffectNewerResponse(t *testing.T) {
+-	cb := newTestCompletionCallbacks()
+-	wg1, comp1, pending1 := cb.newTestCompletion(t, listenerTypeURL, 1)
+-	wg2, comp2, pending2 := cb.newTestCompletion(t, listenerTypeURL, 2)
+-
+-	registerTypeGenerationCompletion(t, cb, comp1, pending1, "version-1")
+-	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 1), 1,
+-		&discovery.DiscoveryRequest{Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL()},
+-		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-1"})
+-
+-	registerTypeGenerationCompletion(t, cb, comp2, pending2, "version-2")
+-	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 2), 1,
+-		&discovery.DiscoveryRequest{Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL()},
+-		&discovery.DiscoveryResponse{VersionInfo: "version-2", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-2"})
+-
+-	// go-control-plane invokes callbacks before its stale-nonce check. Ignore
+-	// this request rather than applying it to the newer pending generation.
+-	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
+-		Node:          &core.Node{Id: "node-1"},
+-		TypeUrl:       listenerTypeURL.URL(),
+-		VersionInfo:   "version-0",
+-		ResponseNonce: "nonce-1",
+-		ErrorDetail:   &status.Status{Message: "stale rejection"},
+-	}))
+-	require.Equal(t, 2, cb.PendingCompletionCount())
+-	requireCompletionPending(t, comp1)
+-	requireCompletionPending(t, comp2)
++func TestUnmatchedNonceDoesNotAffectPendingResponses(t *testing.T) {
++	for _, tt := range []struct {
++		name       string
++		version    string
++		nonce      string
++		rejection  string
++		noResponse bool
++	}{
++		{name: "stale-ack", version: "version-2", nonce: "nonce-version-1"},
++		{name: "stale-nack", version: "version-0", nonce: "nonce-version-1", rejection: "stale rejection"},
++		{name: "missing-nonce-ack", version: "version-2"},
++		{name: "missing-nonce-nack", version: "version-0", rejection: "nonce-less rejection"},
++		{name: "missing-nonce-first-nack", rejection: "nonce-less first rejection"},
++		{name: "nack-before-response", rejection: "rejection before response", noResponse: true},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			cb := newTestCompletionCallbacks()
++			var waits []*completion.WaitGroup
++			var completions []*completion.Completion
++			reverted := false
++			for generation := Generation(1); generation <= 2; generation++ {
++				wg, comp, pending := cb.newTestCompletion(t, listenerTypeURL, generation)
++				waits, completions = append(waits, wg), append(completions, comp)
++				version := fmt.Sprintf("version-%d", generation)
++				registerTypeGenerationCompletion(t, cb, comp, pending, version)
++				registerTypeGenerationRollback(t, cb, generation, listenerTypeURL, func() error { reverted = true; return nil })
++				if !tt.noResponse {
++					sendTypeGenerationResponse(cb, listenerTypeURL, generation, version)
++				}
++			}
++			var detail *status.Status
++			if tt.rejection != "" {
++				detail = &status.Status{Message: tt.rejection}
++			}
++			// go-control-plane invokes callbacks before checking the nonce. An
++			// unmatched request must not complete waits or consume rollback state.
++			require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
++				Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL(),
++				VersionInfo: tt.version, ResponseNonce: tt.nonce, ErrorDetail: detail,
++			}))
++			require.Equal(t, 2, cb.Pending
+```
+
+**File**: `pkg/envoy/xdsnew/callbacks/nack.go` (modified, +4/-2)
+```diff
+@@ -67,9 +67,11 @@ func (cb *CompletionCallbacks) handleNACK(streamID int64, req *discovery.Discove
+ 		cb.mutex.Lock()
+ 		// The stream may have closed or progressed while acquiring the cache
+ 		// lock. Revalidate instead of acting on an earlier response identity.
++		// A NACK must echo the outstanding nonempty nonce, even if its accepted
++		// version is empty because Envoy rejected its first response.
+ 		stream := cb.streams[streamKey{streamID: streamID, mode: StreamModeSotW}]
+-		if stream == nil || stream.nodeID != nodeID || (req.GetResponseNonce() != "" &&
+-			(stream.responses[typeURL].pendingNonce == "" || stream.responses[typeURL].pendingNonce != req.GetResponseNonce())) {
++		if stream == nil || stream.nodeID != nodeID || stream.responses[typeURL].pendingNonce == "" ||
++			stream.responses[typeURL].pendingNonce != req.GetResponseNonce() {
+ 			cb.mutex.Unlock()
+ 			return nil
  		}
- 		if m.operatorIDManagement {
- 			allocOptions = append(allocOptions, allocator.WithOperatorIDManagement())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50539** (closed): Test/pr/bkrasko/ubuntu 2404 runners v1 18 (@viktor-kurchenko)
-- **PR #50535** (2026-12-07): ci: Retry pulls of the pinned builder image (@mhofstetter)
-- **PR #50533** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.3 (main) (@cilium-renovate[bot])
-- **PR #50531** (2026-12-06): chore(deps): update ghcr.io/renovatebot/renovate docker tag to v45.16.2 (main) (@cilium-renovate[bot])
-- **PR #50528** (2026-12-07): fix(deps): update module github.com/aws/smithy-go to v1.28.12 (main) (@cilium-renovate[bot])
-- **PR #50526** (2026-12-06): fix(deps): update all go dependencies main (main) (@cilium-renovate[bot])
+- **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
+- **PR #50562** (2026-12-08): v1.20 Backports 2026-12-08 (@kaworu)
+- **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
+- **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
+- **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
+- **PR #50552** (closed): ci: Update Go test formatters and track their pins in Renovate (@mhofstetter)
 
 ---
 
@@ -1637,48 +1512,39 @@ Signed-off-by: Hadrien Patte <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: Retry pulls of the pinned builder image
+## X. envoy: require matching nonces for ADS ACKs and NACKs
 
 **RULE**:
-When implementing operations in `contrib/scripts/builder.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/envoy/xdsnew/callbacks/completion_callbacks.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18b51157`: ci: Retry pulls of the pinned builder image. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12fa0e53`: envoy: require matching nonces for ADS ACKs and NACKs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/scripts/builder.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/xdsnew/callbacks/completion_callbacks.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Docker create normally pulls a missing image implicitly. Pull it explicitly
-# to retry transient download failures, then disable pulling during creation.
-if ! docker image inspect "$CILIUM_BUILDER_IMAGE" >/dev/null 2>&1; then
-	for attempt in 1 2 3; do
-		if docker pull "$CILIUM_BUILDER_IMAGE"; then
-			break
-		fi
-		if [ "$attempt" -eq 3 ]; then
-			echo "Builder image pull failed after $attempt attempts" >&2
-			exit 1
-		fi
-		delay=$((attempt * 5))
-		echo "Builder image pull attempt $attempt/3 failed; retrying in ${delay}s..." >&2
-		sleep "$delay"
-	done
-fi
-
-CONTAINER=$(docker create --pull=never \
+	// go-control-plane checks nonces after invoking callbacks. Require the
+	// outstanding response's nonce before resolving waits or recording acceptance.
+	if response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce() {
+	// Nonce validation guarantees a recorded response with a nonempty version.
+	// The request reports the last accepted version, which may be empty.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-CONTAINER=$(docker create \
+	if req.GetResponseNonce() != "" &&
+		(response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce()) {
+	if rejectedVersion == "" {
+		rejectedVersion = req.GetVersionInfo()
+	}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18b51157` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12fa0e53` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

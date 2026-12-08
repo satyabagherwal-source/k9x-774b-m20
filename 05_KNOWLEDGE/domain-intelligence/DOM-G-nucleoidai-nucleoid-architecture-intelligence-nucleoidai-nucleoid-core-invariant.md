@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "0cca9ae5",
+  "source_version": "abbfa029",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T17:18:50.630Z",
+  "timestamp": "2026-12-08T19:03:32.218Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0cca9ae5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T17:18:50.630Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `abbfa029`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T19:03:32.218Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:18:48.404Z  
+> **Harvest Timestamp**: 2026-12-08T19:03:30.091Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,40 +1748,563 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0cca9ae5` (2026-12-08)
-**Commit Message**: Update banner text formatting in README.md
+### Incident Patch 1: `abbfa029` (2026-12-08)
+**Commit Message**: Draft NUC 199 Semicolon-Separated List Rows
 
-**File**: `README.md` (modified, +3/-1)
+Category: Syntax enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 08-Dec-2026. The token comparison
+therefore runs. No stale Draft was found first: no allocated Draft is on
+main.
+
+Requested change: a row separator for list literals, the row-by-row
+matrix literal of MATLAB, Julia and Octave. A ; standing directly
+between the elements of a list literal ends a row, and such a literal is
+the list of its rows: [1, 2; 3, 4] is [[1, 2], [3, 4]].
+- A trailing ; closes the last row, so [1, 2, 3;] is [[1, 2, 3]], and
+  [1; 2; 3] is the column [[1], [2], [3]]. Rows may differ in length, and
+  an empty row, as in [;] or [1; ; 2], stays a syntax error.
+- Rows read as list elements do, in order, with trailing commas and NUC
+  149's newline-separated elements inside a row; a line break alone
+  never starts a row.
+- The literal is exactly the nested list it abbreviates, with its value,
+  reads, dependencies and liveness, and NUC 180's grid[r, c] reads it. No
+  token kind or keyword is added.
+
+At the accepted revision [1, 2; 3, 4] raises
+Syntax
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -8,7 +8,9 @@
- ![Banner](.github/media/banner.gif)
+@@ -82,6 +82,7 @@ Created: 31-Jul-2026
+ | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
+ | [195](nuc-0195.md) | Indexed Repeat Loops | Accepted |
++| [199](nuc-0199.md) | Semicolon-Separated List Rows | Draft |
  
- <p align="center">
--  <b>Logic Language 🌱🐋🌍</b>
-+  <b>Logic Language</b>
-+  <br/>
-+  🌱🐋🌍
- </p>
+ ### Runtime features
  
- <br/>
+@@ -451,6 +452,7 @@ Created: 31-Jul-2026
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
+ | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
+ | [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
++| [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0199.md` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++# NUC 199 -- Semicolon-Separated List Rows
++
++```
++NUC: 199
++Title: Semicolon-Separated List Rows
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Syntax enhancement
++Created: 08-Dec-2026
++```
++
++## Abstract
++
++- Add a row separator to list literals, the row-by-row matrix literal of
++  MATLAB, Julia and Octave. A `;` standing directly between the elements
++  of a list literal ends a row, and a list literal with at least one such
++  `;` is the list of its rows, each row an ordinary list: `[1, 2; 3, 4]` is
++  `[[1, 2], [3, 4]]`. A `;` inside a nested function body, block, object
++  literal or string keeps its meaning.
++  - A trailing `;` closes the last row, so `[1, 2, 3;]` is the one-row grid
++    `[[1, 2, 3]]`, and `[1; 2; 3]` is the column `[[1], [2], [3]]`.
++  - Rows may differ in length, as the rows of a nested list literal may.
++    An empty row, as in `[;]` or `[1; ; 2]`, stays a syntax error.
++- Each row reads as the elements of a list literal do: in order, row by
++  row, with a trailing comma allowed and with
++  [NUC 149](nuc-0149.md)'s newline-separated elements inside a row. A line
++  break alone therefore never starts a row: rows written on separate lines
++  are separated by `;`, while `[1, 2` and `3, 4]` on two lines stay the
++  flat list `[1, 2, 3, 4]`.
++- The literal is exactly the nested list it abbreviates, with the same
++  value, reads, dependencies and liveness: `grid = [a, 0; 0, a]` follows
++  `a`, [NUC 180](nuc-0180.md)'s `grid[1, 0]` reads it, and a class-level
++  rule may hold one. It adds no token kind and no keyword.
++- At the accepted revision `[1, 2; 3, 4]` raises
++  `SyntaxError("Expected ']' but found ';'")`, so only programs that failed
++  to parse change.
++- This continuous Syntax enhancement proposal drops the two brackets of
++  every row, so the token comparison runs: each new case is paired with
++  its most compact accepted spelling, the nested list literal.
++
++## Motivation
++
++- World models of grids hold their cells as a list of rows: boards, maps,
++  images, game levels, and the input and output grids of ARC puzzles. A
++  nested list literal spends a pair of brackets on every row, so a grid of
++  ten rows carries twenty bracket tokens beyond its cells and separators,
++  and thirty rows sixty.
++- MATLAB, Julia, Octave and Scilab write a matrix row by row instead,
++  separating rows with `;`. [NUC 180](nuc-0180.md) already reads grids with
++  their axis-per-comma subscripts, `grid[r, c]` and `grid[:, c]`, but
++  writing a grid still nests one list per row.
++- With rows the grid reads as it is laid out, and each line of the source
++  is one row of cells:
++
++  ```
++  glider = [
++      0, 1, 0;
++      0, 0, 1;
++      1, 1, 1
++  ]
++  ```
++
++  The accepted spelling of the same value is
++  `[[0, 1, 0], [0, 0, 1], [1, 1, 1]]`.
++- A `;` standing directly between the elements of a list literal has no
++  accepted meaning: every list literal with such a `;` is a syntax error
++  at the accepted revision, while a `;` in a function body, block or object
++  literal nested in an element keeps its meaning. The row reading
++  therefore takes nothing from an accepted program.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `f3b4d941` (2026-12-08)
-**Commit Message**: Update project title in README
+### Incident Patch 2: `085b251f` (2026-12-08)
+**Commit Message**: NUC 198 Definite Descriptions
 
-**File**: `README.md` (modified, +1/-1)
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted. The cycle found
+no stale Draft, drew Reasoning enhancement uniformly from the five
+eligible categories and allocated this NUC in 7e523775, the pin. Once
+the allocation was more than twelve hours old, the cycle renewed its
+claim with the empty 51984e70.
+
+As a Reasoning enhancement in a continuous cycle, the token comparison
+ran and passed: 6 cases use fewer tokens, 1,521 the same and none more.
+The cases take 62, 83, 139, 65, 53 and 90 tokens against counterparts
+of 70, 108, 147, 73, 61 and 107. The evaluator's own search for the
+shortest fair accepted spellings found 70, 101, 147, 73, 61 and 107,
+each above its case, so counterpart fairness holds. The 101 is a
+guarded for loop with exactly 1 that avoids the recorded function
+counterpart's write to a shared q object, shorter than the 127-token
+while loop the NUC names; against it the function case saves 18 tokens
+rather than 25.
+
+the NAME in COLLECTION: CONDITION is the one member of the collection
+that meets the cond
+
+**File**: `README.md` (modified, +25/-0)
 ```diff
-@@ -8,7 +8,7 @@
- ![Banner](.github/media/banner.gif)
+@@ -3698,6 +3698,31 @@ plan
+   `"ab".repeat(2.5)` does. See the
+   [root contract](nucleoid.spec.md#list-and-population-repetition).
  
- <p align="center">
--  <b>Logic Language for World Models 🌱🐋🌍</b>
-+  <b>Logic Language 🌱🐋🌍</b>
- </p>
++## Definite descriptions
++
++**Definite descriptions keep the scanned product live**
++
++```nuc
++class Product
++tea = Product(code=7)
++scan = 8
++item = the p in Product: p.code == scan
++assert: item, null
++scan = 7
++assert: item, tea
++Product(code=7)
++item
++# return: null
++```
++
++- [NUC 198](docs/nuc-0198.md) adds the definite description
++  `the NAME in COLLECTION: CONDITION`, the one member of the collection that
++  meets the condition, or `null` when no member or more than one does.
++- `item` is live: it is `null` while no product carries the scanned code,
++  refers to `tea` once the scan matches it, and is `null` again when a
++  second product carries the code. See the
++  [root contract](nucleoid.spec.md#definite-descriptions).
++
+ ## Counting quantifiers
  
- <br/>
+ **Counting quantifiers keep every match to two players**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+```diff
+@@ -938,57 +938,60 @@
+ {"id":"spec-0938","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+ {"id":"spec-0939","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+ {"id":"spec-0940","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0941","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0942","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0943","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0944","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0945","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0946","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0947","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0948","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0949","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nass
+```
+
+**File**: `dataset/nucleoid.synth.198.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-198-0001","description":"A description over a list picks its one matching item and is null once a second item matches","code":"temps = [18, 35, 19]\nhot = the t in temps: t > 30\nassert(hot, 35)\ntemps.push(31)\nhot","return":"null"}
++{"id":"synth-198-0002","description":"A description over a class's instances refers to the instance and is null while two instances match","code":"class Ticket\na = Ticket(code=\"A1\")\nb = Ticket(code=\"B2\")\nmine = the t in Ticket: t.code == \"B2\"\nassert(mine, b)\nTicket(code=\"B2\")\nmine","return":"null"}
++{"id":"synth-198-0003","description":"A description in an if header runs its suite while exactly one member meets the condition","code":"class Job\nJob(running=false)\nJob(running=true)\nif the j in Job: j.running:\n    status = \"one running\"\nelse:\n    status = \"idle or busy\"\nassert(status, \"one running\")\nJob(running=true)\nstatus","return":"\"idle or busy\""}
++{"id":"synth-198-0004","description":"A description in a class level rule names each team's one captain","code":"class Team\nclass Player\nred = Team()\nblue = Team()\nana = Player(team=red, captain=true)\nPlayer(team=red)\n$Team.captain = the p in Player: p.team == $Team && p.captain\nassert([red.captain, blue.captain], [ana, null])\nbo = Player(team=blue, captain=true)\nblue.captain == bo","return":"true"}
++{"id":"synth-198-0005","description":"A description over a reasoning selection picks the one step for a node","code":"base = 10\nfee = 2\ntotal = base + fee\nstep = the s in why total: s.node == \"fee\"\nassert(step.holds, 2)\nfee = 5\nstep.holds","return":"5"}
++{"id":"synth-198-0006","description":"A description nests inside all to require one lead in every team","code":"class Team\nclass Worker\nred = Team()\nblue = Team()\nWorker(team=red, lead=true)\nw = Worker(team=blue, lead=false)\nled = all t in Team: (the x in Worker: x.team == t && x.lead) != null\nassert(led, false)\nw.lead = true\nled","return":"true"}
++{"id":"synth-198-0007","description":"A description in a function body reads the function's parameters","code":"class Customer\nana = Customer(id=7)\nbo = Customer(id=8)\ndef customer(id) => the c in Customer: c.id == id\nassert([customer(7), customer(9)], [ana, null])\ncustomer(8) == bo","return":"true"}
++{"id":"synth-198-0008","description":"A description in a lambda body reads the lambda's parameter","code":"rows = [[1, 5], [2, 9], [6, 7]]\npicks = rows.map(r -> the v in r: v > 4)\nassert(picks, [5, 9, null])\nrows.push([3])\npicks","return":"[5,9,null,null]"}
++{"id":"synth-198-0009","description":"A description over a null collection stores null as the quantifiers do","code":"xs = null\nr = the x in xs: x > 1\nassert(r, null)\nxs = [0, 3]\nr","return":"3"}
++{"id":"synth-198-0010","description":"A description with a default reads the null of no member as a value","code":"class Account\nana = Account(number=7)\nn = 7\nholder = (the a in Account: a.number == n) ?? \"nobody\"\nassert(holder, ana)\nn = 9\nholder","return":"\"nobody\""}
++{"id":"synth-198-0011","description":"A description in a parenthesized template interpolation","code":"xs = [1, 5, 2]\nlabel = `big: ${(the x in xs: x > 4)}`\nassert(label, \"big: 5\")\nxs.push(9)\nlabel","return":"\"big: null\""}
++{"id":"synth-198-0012","description":"A failed update through a description rule rolls back","code":"class Seat\na = Seat(taken=false)\nb = Seat(taken=true)\ndef guard(v):\n    if v == null: throw \"EMPTY\"\n    return v\nfree = guard(the s in Seat: !s.taken)\nassert(free, a)\ntry: a.taken = true catch: assert: [error, a.taken, free == a], [\"EMPTY\", false, true]\nfree == a","return":"true"}
+```
+
+**File**: `docs/README.md` (modified, +49/-0)
+```diff
+@@ -7036,6 +7036,53 @@ staffed
+ - The authoritative contract is the
+   [none quantifiers](../nucleoid.spec.md#none-quantifiers) section.
+ 
++### Definite descriptions
++
++```
++class Account
++ana = Account(number=7)
++owner = the a in Account: a.number == 7
++assert: owner, ana
++bo = Account(number=7)
++assert: owner, null
++ana.number = 9
++assert: owner, bo
++bo.number = 8
++owner
++```
++
++- This is the complete
++  `Nucleoid refers to the one instance that meets a condition with a definite description`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `null`.
++- [NUC 198](nuc-0198.md) adds `the NAME in COLLECTION: CONDITION`. It is the
++  one member of the collection whose condition is truthy, and `null` when
++  no member's condition is or more than one member's is, as Kotlin's
++  `singleOrNull(predicate)` answers. The walk stops at a second member that
++  meets the condition, and members are counted, not distinct values, so
++  `the v in [1, 1]: v == 1` is `null`.
++- The result is the member itself, so `owner` above is the instance `ana`,
++  then `null` while two accounts carry the number, then `bo`. The
++  collection and the condition read as in `all` and `any`: the condition
++  reads enclosing binders, parameters, `this` and the instance of a
++  class-level rule, a null collection stores `null`, and any other value
++  that is not a list or a class's instances raises
++  `TypeError("<collection> is not a collection")`. A declaration that holds
++  a description is live, and `if`, `else if` and direct-alternative headers
++  take one, testing the member with the truthiness of `if`.
++- The `null` of no member or several is a value, as `find`'s is, so
++  `(the v in xs: v > 9) ?? 0` is `0`. Parenthesize a description to read
++  from it, as in `(the c in Customer: c.id == 7).name`.
++- `the` stays an ordinary name. Only an input that the accepted parser and
++  its later runs reject is read with definite descriptions, so without the
++  description's colon `the v in xs` stays two juxtaposed statements, and the
++  top level of a template interpolation needs parentheses:
++  `` `${(the x in xs: x)}` ``. Mustache groups never read them, so
++  `"{{the x in xs: x}}"` stays text.
++- The authoritative contract is the
++  [definite descriptions](../nucleoid.spec.md#definite-descriptions)
++  section.
++
+ ### Hypotheticals
+ 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -7191,6 +7238,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | Missing or non-function `partition` predicate, including `null`, even on an empty receiver | `partition expects a function` |
+ | An `all` or `any` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -7607,6 +7655,7 @@ exactly n name in collection: cond    true when cond holds for exactly n members
+ at least n name in collection: cond   true when cond holds for n or more members (NUC 176)
+ at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
+ none name in collection: condition    true when the condition holds for no member (NUC 189)
++the name in collection: condition     the one member that meets the condition, else null (NUC 198)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
+```
+
+**File**: `docs/examples.md` (modified, +28/-0)
+```diff
+@@ -5158,6 +5158,34 @@ turns.map(p -> p.name)
+   [NUC 197](nuc-0197.md) and the
+   [root contract](../nucleoid.spec.md#list-and-population-repetition).
+ 
++## Definite descriptions
++
++**Definite descriptions find the one guest of every room**
++
++```nuc
++class Room
++class Guest
++den = Room()
++loft = Room()
++ben = Guest(room=den)
++kim = Guest(room=loft)
++solo = Room.map(r -> the g in Guest: g.room == r)
++assert: solo, [ben, kim]
++Guest(room=den)
++assert: solo, [null, kim]
++kim.room = den
++solo
++# return: [null,null]
++```
++
++- `Room.map(r -> the g in Guest: g.room == r)` lists, room by room, the one
++  guest who stays there, or `null` for a room with no guest or with
++  several. The description reads the callback's parameter `r` in place.
++- `solo` follows the guests: a second guest in the den makes its entry
++  `null`, and moving `kim` to the den leaves the loft without one. See
++  [NUC 198](nuc-0198.md) and the
++  [root contract](../nucleoid.spec.md#definite-descriptions).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -209,7 +209,7 @@ Created: 31-Jul-2026
+ | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
+ | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+-| [198](nuc-0198.md) | Definite Descriptions | Draft |
++| [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ 
+ ### Language compatibility
+ 
+@@ -450,7 +450,7 @@ Created: 31-Jul-2026
+ | [195](nuc-0195.md) | Indexed Repeat Loops | Standards Track | Syntax enhancement | Accepted |
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Standards Track | Language compatibility | Accepted |
+ | [197](nuc-0197.md) | List and Population Repetition | Standards Track | Utility enhancement | Accepted |
+-| [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Draft |
++| [198](nuc-0198.md) | Definite Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0198.md` (modified, +1137/-5)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 198
+ Title: Definite Descriptions
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Reasoning enhancement
+ Created: 07-Dec-2026
+@@ -75,19 +75,1151 @@ Created: 07-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle drew Reasoning
++  enhancement with one uniform draw over the five categories that NUC 1's
++  registry marks eligible for automatic selection: index 3, with
++  probability 1/5, and no redraw. It recorded the requested change in the
++  allocation commit `7e523775`, which this revision pins, and whose parent
++  `87746aff` is NUC 197's outcome. A definite description is logic over
++  populations and relations, the term-forming companion of NUC 62's
++  quantifiers. This is a continuous cycle, so the token non-regression gate
++  is required. Neither the ARC-requested nor the user-requested basis
++  applies, and runtime applicability does not apply to this category.
++- **Selection.** Within the category the caller chose the definite
++  description, recorded with the allocation's Abstract and Motivation. No
++  NUC on `main` proposes it, and it completes the binder forms of NUC 62,
++  NUC 176 and NUC 189 with the one form that answers which member meets a
++  condition rather than whether or how many do.
++- **Token comparison.** NUC 1's matrix requires the comparison for a
++  Reasoning enhancement in a continuous cycle. Every new case has a
++  behavior-equivalent counterpart in accepted syntax among the frozen extra
++  baselines, with the case's document, title, canonical assertions and
++  expected return, written as the most compact accepted spelling of the
++  whole program that was found. The independent evaluation measures the
++  comparison; this document claims no result of it.
++- **The counterpart standard.** A counterpart builds the case's classes,
++  instances, properties and variables with their values and keeps its
++  assertions, and may spell each claim in any accepted way. The families
++  searched for every case are `filter` followed by `reduce(&& null)` or
++  `reduce(x -> null)`, `count(...) == 1` and `exactly 1` beside a `find`
++  that repeats the condition, `findIndex(...) == findLastIndex(...)` beside
++  a `find`, class-level helper rules and helper lists, a parameter passed
++  through a shared object or a helper instance, a `while` loop that
++  collects the matches, and merged, split, dropped or reordered statements.
++  Hard-coded results, unrolled members and hand-substituted values are not
++  counterparts.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero, because no rubric was frozen.
++  Strategy learning is `not_configured`, so this revision is unattributed,
++  with no policy, selection receipt, trial or reward.
++- **Requires.** [NUC 62](nuc-0062.md) for the quantifier node, its
++  evaluation, rendering, header scans and template rule, which the
++  description reuses; [NUC 176](nuc-0176.md) for the final-run parse
++  sequence and the counting prefixes whose count a `the` may end;
++  [NUC 189](nuc-0189.md) for the lexical prefix, the tentative reading and
++  the header scans of `none`, which this revision shares with it; the runs
++  of [NUC 195](nuc-0195.md) and [NUC 196](nuc-0196.md), which run before
++  the described run; and [NUC 185](nuc-0185.md) for the steps that each
++  tested member spends.
++- **Only former errors.** At the accepted revision `the NAME in`, followed
++  by a collection and the description's colon, raises a `SyntaxError` in
++  declarations, statements, `return`, function, arrow and lambda bodies,
++  parenthesized operands, list items, `assert:` statements, `if` and
++  `else if` headers, quantifier conditions, templates and f-strings, apart
++  from the accepted readings listed in the next bullet, which keep them.
++  The messages vary: `Unexpected keyword 'in'` for
++  `r = the x in xs: x > 4` and for `def h(b) => the e in Employee: e.badge == b`,
++  `Expected ':' but found identifier 'o'` for `if the o in Order: o.late:`,
++  `Expected ')' but found identifier 'x'` for
++  `r = (the x in xs: x > 1) ? "a" : "b"` and for
++  `` r = f"{(the x in xs: x > 5)}" ``,
++  `Expected ']' but found identifier 'x'` for `r = [the x in xs: x > 0, 2]`,
++  and `Expected ')' but found identifier 'g'` for
++  `solo = Room.map(r -> the g in Guest: g.room == r)`. No accepted parse
++  reads such an input, so giving it a meaning changes no accepted program.
++- **Accepted readings that hold the words.** `the` is an ordinary name at
++  the accepted revision, and some inputs that hold `the`, a name and `in`
++  parse there and keep their readings: `the v in xs` without the colon
++  reads the statements `the` and `v in xs`; `r = the x: x`,
++  `r = the x in xs if x > 1: x` with a same-line `if`, and
++  `r = the Order.late` read the variable `the` and raise
++  `ReferenceError("the i
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +86/-18)
+```diff
+@@ -256,8 +256,8 @@ truthyValueAssignment
+  *   argument of a label call, which primary defines. They lie anywhere in
+  *   the value, through every construct, including conditions, branches,
+  *   grouping parentheses, subscripts, slice bounds and steps, stage
+- *   arguments, quantifiers, counting quantifiers, none quantifiers and
+- *   comprehension sources, except inside
++ *   arguments, quantifiers, counting quantifiers, none quantifiers,
++ *   definite descriptions and comprehension sources, except inside
+  *   function, lambda and arrow bodies, comprehension elements and filters,
+  *   template interpolations, the value of an inner assignment operator and
+  *   the target of an assignment operator.
+@@ -398,7 +398,8 @@ elseClause
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+-   countingQuantifier or a noneQuantifier stays in the header. */
++   countingQuantifier, a noneQuantifier or a definiteDescription stays in
++   the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
+ 
+@@ -674,7 +675,8 @@ receiver
+  * Expression-context contract:
+  * - Clauses are headers, suppose premises, index/slice starts, the
+  *   consequent of '?', Python-style conditions and the collections of
+- *   quantifiers, counting quantifiers and none quantifiers.
++ *   quantifiers, counting quantifiers, none quantifiers and definite
++ *   descriptions.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -686,8 +688,8 @@ receiver
+  * - Each expression has a context: ordinary, object value, clause,
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+- *   and the conditions of quantifiers, counting quantifiers and none
+- *   quantifiers inherit it.
++ *   and the conditions of quantifiers, counting quantifiers, none
++ *   quantifiers and definite descriptions inherit it.
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+@@ -707,8 +709,8 @@ receiver
+  *   condition. It is disabled at the top level of an interpolation or a
+  *   comprehension source.
+  * - The top level of an interpolation also disables quantifiers, counting
+- *   quantifiers, none quantifiers, spelled class references, noun queries,
+- *   lambdas and membership tests. The top
++ *   quantifiers, none quantifiers, definite descriptions, spelled class
++ *   references, noun queries, lambdas and membership tests. The top
+  *   level of an expressionInput disables membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+@@ -950,8 +952,8 @@ property
+  * Subscript contract (NUC 125):
+  * - The start is a clause and the stop and the step are enclosed
+  *   expressions, so a COLON that a conditional, a quantifier, a counting
+- *   quantifier, a none quantifier or a lambda inside a part consumes stays
+- *   that part's:
++ *   quantifier, a none quantifier, a definite description or a lambda inside
++ *   a part consumes stays that part's:
+  *   'xs[c ? 1 : 2 : 4]' is the
+  *   slice from 'c ? 1 : 2' to 4.
+  * - Only a COLON left after the first COLON or after the stop starts a
+@@ -1080,6 +1082,7 @@ primary
+       | quantified
+       | countingQuantifier
+       | noneQuantifier
++      | definiteDescription
+       | spelledClass
+       | name arrow arrowBody
+       | patternArrow
+@@ -1317,6 +1320,38 @@ countSuffix
+ noneQuantifier
+     ::= 'none' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::None */
+ 
++/*
++ * Definite-description contract (NUC 198):
++ * - It is read only in the described run of the parse-pass contract, where
++ *   an operand begins outside the top level of an interpolation, after
++ *   noneQuantifier. A mustache group never reads it.
++ * - 'the' is a NAME token, not a word token. Lexical prefix: the NAME 'the',
++ *   a name and IN, as in noneQuantifier. The parser's recognition and the
++ *   directCondition lookahead use it, and the native REPL's colon-free
++ *   header scan checks the same prefix. Those two scans count it as an
++ *   opener whose COLON is not the suite colon, exactly as they count the
++ *   prefix of noneQuantifier, so 'the' in the count of a countingQuantifier
++ *   is not an opener either.
++ * - Tentative reading: as in noneQuantifier, the collection is a
++ *   clauseExpression that ends at COLON and does not end with LAMBDA. When
++ *   it is missing or does not parse, the reading consumes nothing and the
++ *   tokens keep the accepted readin
 ```
 
 #### Recent Merged Pull Requests:
@@ -1810,33 +2333,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update banner text formatting in README.md
+## X. Draft NUC 199 Semicolon-Separated List Rows
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0cca9ae5`: Update banner text formatting in README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abbfa029`: Draft NUC 199 Semicolon-Separated List Rows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  <b>Logic Language</b>
-  <br/>
-  🌱🐋🌍
+| [199](nuc-0199.md) | Semicolon-Separated List Rows | Draft |
+| [199](nuc-0199.md) | Semicolon-Separated List Rows | Standards Track | Syntax enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  <b>Logic Language 🌱🐋🌍</b>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0cca9ae5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abbfa029` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

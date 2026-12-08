@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T18:47:33.838Z",
+  "last_updated": "2026-12-08T19:03:39.314Z",
   "total_records": 3639,
   "domains": {
     "A": {
@@ -9382,8 +9382,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "b768069e5859a1779415a3234146628f68b8ded0e6376df2b5d812280318a033",
-      "created_at": "2026-12-08T13:07:00.456Z"
+      "content_hash": "36c423ad482511b8f690be79a92e19b806456618ee432b32920698fc58018fd2",
+      "created_at": "2026-12-08T19:03:28.315Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9400,8 +9400,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "5a34644cc108b254dc14013adf38f7b5774ef40d90c8572a42e9519ade79206b",
-      "created_at": "2026-12-07T14:08:16.498Z"
+      "content_hash": "25f33fefadbe7d8dd081b20e69c4b2e260e5a10c4bc46204f71e01e42800488e",
+      "created_at": "2026-12-08T19:03:37.585Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -16718,8 +16718,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "7b58a3b3ef2c785e0570a83e3261d8ab6c8ab3020fa5c43b214b15aab98a8441",
-      "created_at": "2026-12-08T17:18:50.976Z"
+      "content_hash": "59d3dd5199162604d53a789f6affa459c07f32aa8fee9ec6f9796dc770919329",
+      "created_at": "2026-12-08T19:03:32.560Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -20038,10 +20038,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "ba5a5b5f2ac9ed45a8a6497c6d44199dd3028282e09ad30c7d81dd3284a08387",
-      "created_at": "2026-12-06T06:31:12.797Z"
+      "content_hash": "fb6ed3965df3431494485f409ddf93bbe3e67ae4ec892c25e0de161432fff192",
+      "created_at": "2026-12-08T19:03:14.129Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -23209,8 +23209,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "8014e7827947f158e6302136be6ff74a3165aad0d8cd35c43e36abc6306d9390",
-      "created_at": "2026-12-07T13:29:53.000Z"
+      "content_hash": "7e206525183fc72ccb3a2b4cb440de8a841e015647b1938621ce3a8e92ee37eb",
+      "created_at": "2026-12-08T19:03:30.976Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -23218,8 +23218,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-learnings-quality-verification-intelligence-matrixorigin-.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "36315399c68e3966e6312477fb73805f0099404a2e3a2abc29d91fface030db3",
-      "created_at": "2026-12-07T13:30:01.814Z"
+      "content_hash": "4f67160404bc9b719d78f3339cbffbb51854e6a7cc686bc03f4f496e842bf0d6",
+      "created_at": "2026-12-08T19:03:39.314Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-large-4-1t-a52b-core-invariant",
@@ -26398,8 +26398,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "6048c5ed1422b4df9beb571791021bb3f36495de32e69651baccb2e25b2d2535",
-      "created_at": "2026-12-04T02:53:19.186Z"
+      "content_hash": "27ad3af4a1892460481e3774cf2764c4e294570e073bb2245eee3a03476f74fe",
+      "created_at": "2026-12-08T19:03:36.271Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T18:16:07.394Z",
+  "updated_at": "2026-12-08T19:03:38.530Z",
   "stats": {
-    "total_discovered": 15907,
-    "approved_pending_harvest": 15128,
+    "total_discovered": 15910,
+    "approved_pending_harvest": 15131,
     "harvested_count": 0,
     "rejected_count": 779,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15124,
+      "COMMUNITY_AND_EXPERT": 15127,
       "OFFICIAL_DOCUMENTATION": 446,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -344531,6 +344531,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
         "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-2191B56408D2": {
+      "id": "SRC-2191B56408D2",
+      "url": "https://github.com/cilium/cilium/pull/50555",
+      "title": "https://github.com/cilium/cilium/pull/50555",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:03:36.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-4E92A5D01F72": {
+      "id": "SRC-4E92A5D01F72",
+      "url": "https://github.com/matrixorigin/matrixone/actions/runs/48064994168/job/147475913001",
+      "title": "https://github.com/matrixorigin/matrixone/actions/runs/48064994168/job/147475913001",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:03:38.369Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-21D5973FFEF4": {
+      "id": "SRC-21D5973FFEF4",
+      "url": "https://github.com/matrixorigin/matrixone/issues/33256",
+      "title": "https://github.com/matrixorigin/matrixone/issues/33256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T19:03:38.530Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
       }
     }
   }

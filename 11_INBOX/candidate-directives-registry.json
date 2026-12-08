@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T18:47:33.568Z",
+  "last_updated": "2026-12-08T19:03:38.960Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123512,6 +123512,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-42C52C-realpath-cache-to-respect-filesystem-too.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-HRL9",
+      "directive_title": "require matching nonces for ADS ACKs and NACKs",
+      "source_repo": "cilium/cilium",
+      "source_commit": "282a1186",
+      "staged_file": "11_INBOX/candidate-directives/CD-HRL9-require-matching-nonces-for-ads-acks-and-nacks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-HTNG",
+      "directive_title": "make metric batch replay idempotent",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "29c7cc2c",
+      "staged_file": "11_INBOX/candidate-directives/CD-HTNG-make-metric-batch-replay-idempotent.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-HUUY",
+      "directive_title": "Draft NUC 199 Semicolon-Separated List Rows",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "abbfa029",
+      "staged_file": "11_INBOX/candidate-directives/CD-HUUY-draft-nuc-199-semicolon-separated-list-rows.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HYPB",
+      "directive_title": "envoy: require matching nonces for ADS ACKs and NACKs",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HYPB-envoy-require-matching-nonces-for-ads-acks-and-nacks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-I020",
+      "directive_title": "export): make metric batch replay idempotent",
+      "source_repo": "matrixorigin-matrixone-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I020-export-make-metric-batch-replay-idempotent.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
     }
   ]
 }

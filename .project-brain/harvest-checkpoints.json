@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T18:47:27.274Z",
+  "last_updated": "2026-12-08T19:03:31.861Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ee5bebe6abb6c6aeab7171df4298bc2d6c684042a1f633093b58dc3db5f62784",
-      "verified_at": "2026-12-08T17:18:50.227Z",
+      "content_hash": "1d73728f59c9873fe02b6af72b4f67dd733e24bf2f0e6e2d0a192dfff747d821",
+      "verified_at": "2026-12-08T19:03:31.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:18:50.227Z"
+      "last_updated": "2026-12-08T19:03:31.861Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "1919e0b5cc6837f3e739d2ad302603a76373d9c6284a76c0c0c3ee1a2d804069",
-      "verified_at": "2026-12-07T13:29:52.479Z",
+      "content_hash": "8fb44ec3175fce9b06ce20156d26837969c89a3925f99262595ab5c972705138",
+      "verified_at": "2026-12-08T19:03:30.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T13:29:52.479Z"
+      "last_updated": "2026-12-08T19:03:30.272Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "7a192b614e06e56af4938b9b2794f961a3affe9411ffec58913fe522159601be",
-      "verified_at": "2026-12-08T13:06:59.784Z",
+      "content_hash": "04244d8b1279f0ea1f74d686f9aca52d4889361d820b02932103769ea791173e",
+      "verified_at": "2026-12-08T19:03:27.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:06:59.784Z"
+      "last_updated": "2026-12-08T19:03:27.636Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-      "content_hash": "09d9aca9db0436f2d0942b279c27cdb774d2e2cee4dd2bc3c9bd3aaccf3cc136",
-      "verified_at": "2026-12-06T06:31:12.520Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "content_hash": "4c2bdd5e42b56ccec7685427140a8db9ac07d71e57ad158db3ca25256fbf4af5",
+      "verified_at": "2026-12-08T19:03:13.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:31:12.520Z"
+      "last_updated": "2026-12-08T19:03:13.776Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

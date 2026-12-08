@@ -17213,3 +17213,7 @@
 | `CYCLE-20261208-WUQP` | `2026-12-08T18:47:12.289Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`2bbe3cd5...`) |
 | `CYCLE-20261208-X4C9` | `2026-12-08T18:47:24.729Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12964` | Yes (`161e1ad0...`) |
 | `CYCLE-20261208-X6AK` | `2026-12-08T18:47:27.260Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12965` | Yes (`c4a0a9b9...`) |
+| `CYCLE-20261208-HGMA` | `2026-12-08T19:03:13.762Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`4c2bdd5e...`) |
+| `CYCLE-20261208-HRBA` | `2026-12-08T19:03:27.622Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12966` | Yes (`04244d8b...`) |
+| `CYCLE-20261208-HTCH` | `2026-12-08T19:03:30.257Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12967` | Yes (`8fb44ec3...`) |
+| `CYCLE-20261208-HUKL` | `2026-12-08T19:03:31.845Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12968` | Yes (`1d73728f...`) |
