@@ -17209,3 +17209,4 @@
 | `CYCLE-20261208-ET07` | `2026-12-08T18:05:10.615Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12962` | Yes (`a24af8db...`) |
 | `CYCLE-20261208-SJDF` | `2026-12-08T18:15:51.315Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`17a0b282...`) |
 | `CYCLE-20261208-SRV1` | `2026-12-08T18:16:02.317Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12963` | Yes (`92e195c4...`) |
+| `CYCLE-20261208-6H5S` | `2026-12-08T18:26:41.632Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`0b060622...`) |

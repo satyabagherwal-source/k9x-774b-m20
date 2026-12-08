@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-TSGP",
-    "timestamp": "2026-12-06T08:25:37.369Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "e358d1efda14b3829bb0f080f0977526c5d0c0bd5cc0d7b253cfb5a382ee7330",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-GT55",
     "timestamp": "2026-12-06T08:43:31.337Z",
     "repository": "pyannote/speaker-diarization-community-1",
@@ -7492,6 +7477,21 @@
     "contentHash": "92e195c403a6e5c1c65a1b9877f7dca9aa01df0b2390096f88875e6a06d6ab78",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-6H5S",
+    "timestamp": "2026-12-08T18:26:41.632Z",
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+    "contentHash": "0b06062203fdf3b90354d0f3af1595893ba7381f8edf94f5f084c060e01f1828",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

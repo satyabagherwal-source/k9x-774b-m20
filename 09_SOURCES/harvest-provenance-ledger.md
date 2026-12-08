@@ -17242,3 +17242,4 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `fd6e8821` | Multi-dimensional audit evidence | 2026-12-08T18:05:10.621Z |
 | `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T18:15:51.320Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `80ae3092` | Multi-dimensional audit evidence | 2026-12-08T18:16:02.322Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T18:26:41.638Z |
