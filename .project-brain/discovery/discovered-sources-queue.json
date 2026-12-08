@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T03:57:09.887Z",
+  "updated_at": "2026-12-08T04:18:30.275Z",
   "stats": {
-    "total_discovered": 15650,
-    "approved_pending_harvest": 14882,
+    "total_discovered": 15651,
+    "approved_pending_harvest": 14883,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14877,
+      "COMMUNITY_AND_EXPERT": 14878,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -338954,6 +338954,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
         "fileName": "jellyfin-swiftfin-learnings.md"
+      }
+    },
+    "SRC-D4088DF5619D": {
+      "id": "SRC-D4088DF5619D",
+      "url": "https://github.com/exyte/PopupView",
+      "title": "https://github.com/exyte/PopupView",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T04:18:30.275Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/exyte-popupview-learnings.md",
+        "fileName": "exyte-popupview-learnings.md"
       }
     }
   }

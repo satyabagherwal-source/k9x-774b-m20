@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "eae2e09b",
+    "sourceVersion": "5ee7b1ae",
     "license": "AGPL-3.0",
-    "contentHash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
-    "lastHarvestedAt": "2026-12-05T03:46:03.283Z",
+    "contentHash": "f63d4e3b889c9e4e6e6a00c61535668d97ae6304c54c3fc460521fad28946a37",
+    "lastHarvestedAt": "2026-12-08T04:18:19.191Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "604c21e7",
+    "sourceVersion": "47c9bd25",
     "license": "MIT",
-    "contentHash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
-    "lastHarvestedAt": "2026-12-06T23:56:39.339Z",
+    "contentHash": "906e2eaa4e8035b99b389bbe1386b13564f73587d259901d92d9d9b968d67e85",
+    "lastHarvestedAt": "2026-12-08T04:18:25.838Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -8353,10 +8353,10 @@
     "repository": "exyte/PopupView",
     "platform": "github",
     "sourceUrl": "https://github.com/exyte/PopupView",
-    "sourceVersion": "f8769ffd",
+    "sourceVersion": "6cd75162",
     "license": "MIT",
-    "contentHash": "9e41ea7da501a370710effa179510d9ff0c022d656aa271b0b17f77bebe085c7",
-    "lastHarvestedAt": "2026-11-08T10:22:14.789Z",
+    "contentHash": "9704b1ab6857f239d9e2a78f8e92de73d02f39b625172014fd51a1975b5b08de",
+    "lastHarvestedAt": "2026-12-08T04:18:17.350Z",
     "learningId": "learn-github-exyte-popupview"
   },
   "sayaka-sh-spmp": {
@@ -10375,8 +10375,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "075becfb2b05654780305cae3b8ce8ddca138aa58f4261de616976c5119f631a",
-    "lastHarvestedAt": "2026-12-03T17:01:13.148Z",
+    "contentHash": "47e2872fcd1200ac0e716711ae8be36ac4be3c8845e928e253919e019f565ee0",
+    "lastHarvestedAt": "2026-12-08T04:18:09.439Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8"
   },
   "hf-lodestones-moss-image-sft-8-steps-dmd": {

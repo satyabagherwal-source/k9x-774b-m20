@@ -17032,3 +17032,7 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T03:57:08.979Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-27271614` [Domain D] | Yes (`89c550e1...`) |
 | `CYCLE-20261208-HTWK` | `2026-12-08T04:07:43.268Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`b0152eea...`) |
 | `CYCLE-20261208-I4S6` | `2026-12-08T04:07:57.366Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12879` | Yes (`bf8e982f...`) |
+| `CYCLE-20261208-V922` | `2026-12-08T04:18:09.434Z` | `dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings.md` | Yes (`47e2872f...`) |
+| `CYCLE-20261208-VF5S` | `2026-12-08T04:18:17.344Z` | `exyte/PopupView` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12880` | Yes (`9704b1ab...`) |
+| `CYCLE-20261208-VGKX` | `2026-12-08T04:18:19.185Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12881` | Yes (`f63d4e3b...`) |
+| `CYCLE-20261208-VLPL` | `2026-12-08T04:18:25.833Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12882` | Yes (`906e2eaa...`) |

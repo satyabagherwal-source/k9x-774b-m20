@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T04:07:57.381Z",
+  "last_updated": "2026-12-08T04:18:25.847Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "ca9b91399374693fd5be63d5bf4475b4b1dd0d347cf2434534a77f22c5dae1ad",
-      "verified_at": "2026-12-05T03:46:03.296Z",
+      "content_hash": "f63d4e3b889c9e4e6e6a00c61535668d97ae6304c54c3fc460521fad28946a37",
+      "verified_at": "2026-12-08T04:18:19.199Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:46:03.296Z"
+      "last_updated": "2026-12-08T04:18:19.199Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "ec70eaec160076ce7b236dddc2759de016ccdae063688665fe9efd0e66ad6106",
-      "verified_at": "2026-12-06T23:56:39.350Z",
+      "content_hash": "906e2eaa4e8035b99b389bbe1386b13564f73587d259901d92d9d9b968d67e85",
+      "verified_at": "2026-12-08T04:18:25.847Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T23:56:39.350Z"
+      "last_updated": "2026-12-08T04:18:25.847Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -12576,14 +12576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-exyte-popupview",
-      "content_hash": "9e41ea7da501a370710effa179510d9ff0c022d656aa271b0b17f77bebe085c7",
-      "verified_at": "2026-11-08T10:22:14.797Z",
+      "content_hash": "9704b1ab6857f239d9e2a78f8e92de73d02f39b625172014fd51a1975b5b08de",
+      "verified_at": "2026-12-08T04:18:17.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T10:22:14.797Z"
+      "last_updated": "2026-12-08T04:18:17.358Z"
     },
     "sayaka-sh/spmp": {
       "repository": "sayaka-sh/spmp",
@@ -15576,14 +15576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "content_hash": "075becfb2b05654780305cae3b8ce8ddca138aa58f4261de616976c5119f631a",
-      "verified_at": "2026-12-03T17:01:13.158Z",
+      "content_hash": "47e2872fcd1200ac0e716711ae8be36ac4be3c8845e928e253919e019f565ee0",
+      "verified_at": "2026-12-08T04:18:09.448Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:01:13.158Z"
+      "last_updated": "2026-12-08T04:18:09.448Z"
     },
     "lodestones/MOSS-Image-SFT-8-steps-dmd": {
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",

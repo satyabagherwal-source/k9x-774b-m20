@@ -17065,3 +17065,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-27271614` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-08T03:57:08.979Z |
 | `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-08T04:07:43.273Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `b63a082b` | Multi-dimensional audit evidence | 2026-12-08T04:07:57.371Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-08T04:18:09.439Z |
+| `learn-github-exyte-popupview` | `https://github.com/exyte/PopupView` | `6cd75162` | Multi-dimensional audit evidence | 2026-12-08T04:18:17.350Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `5ee7b1ae` | Multi-dimensional audit evidence | 2026-12-08T04:18:19.191Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `47c9bd25` | Multi-dimensional audit evidence | 2026-12-08T04:18:25.838Z |

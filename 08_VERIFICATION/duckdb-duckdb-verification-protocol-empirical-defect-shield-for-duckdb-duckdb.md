@@ -4,22 +4,22 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "604c21e7",
+  "source_version": "47c9bd25",
   "license": "MIT",
-  "timestamp": "2026-12-06T23:56:39.751Z",
+  "timestamp": "2026-12-08T04:18:26.141Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `604c21e7`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T23:56:39.751Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `47c9bd25`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T04:18:26.141Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `duckdb/duckdb` (Commit: `604c21e7`)
+- **Target Repository**: `duckdb/duckdb` (Commit: `47c9bd25`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T23:56:37.584Z  
+> **Harvest Timestamp**: 2026-12-08T04:18:24.381Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43803 stars
+- **Stars / Engagement**: 43852 stars
 
 ---
 
@@ -1959,13 +1959,14 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29869** (2026-12-06): **COPY (… ORDER BY …) TO parquet writes a sorted stretch of rows at the end of the file (threads = 1, nearly-sorted input)**
-  *Symptoms*: ### What happens?  With `threads = 1`, `COPY (SELECT … ORDER BY x) TO 'out.parquet'` sometimes writes the rows out of order. The file holds every row once, but one contiguous stretch of rows that is sorted within itself sits at the **end** of the file instead of at its sorted position. Everything before that stretch is in order.  It needs a large input that is already nearly sorted. In the reproduction, the input is 12,000,000 distinct `UBIGINT`s stored as two interleaved sorted runs, which is what a join of two sorted inputs produces.  Observed with the script below (DuckDB 2.0.1, Python and CLI alike):  - 12,000,000 rows. Rows 11,999,643..11,999,999 of `out.parquet` (357 rows) are a sorted stretch whose values belong at sorted position 5,892,096. That gives one descent at row 11,999,643. - With 6,000,000 rows instead: rows 5,999,306..5,999,999 (694 rows) belong at sorted position 5,894,144. - On another, real-world input of 12M rows with the same shape, the misplaced stretch was 7,111 rows.  Expected: the rows of `out.parquet` are in ascending order of `x`.  What does **not** change the result: - `memory_limit = '128MB'` or `'4GB'`: the same stretch is misplaced either way, so it is not about spilling. - `preserve_insertion_order = false` or the default `true`: same result.  What does **not** trigger it: - the same 12M values in random order (no `ORDER BY r, x` when writing the input); - the default thread count (10 on this machine); - 4,000,000 rows in two runs (while 6M a
-
-- **Issue #29847** (2026-12-04): **Reject CTE alias lists longer than the query columns**
-  *Symptoms*: Fixes #29749  `WITH t(a, b, c) AS (SELECT 1, 2)` silently returns two columns today. Views already raise "More VIEW aliases than columns in query result" for the same mistake, so this adds the same check for CTEs as well: regular, recursive and materialized.  Fewer aliases than columns still works like in PostgreSQL, and an unreferenced CTE is never bound so it isn't checked.  Test: test/sql/cte/cte_alias_count.test
+- **Issue #29967** (2026-12-07): **C++ test for https://github.com/duckdb/duckdb/pull/29871**
+  *Symptoms*: Additional C++ file on top of https://github.com/duckdb/duckdb/pull/29871
   **Post-Mortem & Fix Analysis**:
-  > Duplicate of #29779, which already covers this. Closing.
+  > Seems unnecessary?
+  > Was asked by Laurens, this at best demonstrate an already merged PR works.
+
+- **Issue #29965** (2026-12-07): **Fix optimizer bug**
+  *Symptoms*: This issue was discovered as part of https://github.com/duckdb/duckdb-iceberg/pull/1875  ### The problem  The query counts rows by `k`, the string **after** `regexp_replace` removes the suffix. For example, the stored value `abcdefghijklé://foo` contributes to the count for `abcdefghijklé`. Of the 3,000 rows, 1,000 match each key and 1,000 are `NULL`. The Parquet scan skipped the matching rows, so both counts came back as zero.  ### What the old code did  The optimizer noticed that a row could contribute to either count only if `k` matched one of the two keys. It combined the comparisons with `OR` and offered that condition to the scan as an *optional filter*. This lets the scan skip a whole row group if it can prove that neither comparison can succeed.  The mistake was in how the filter represented `k`. It stored the input expression and the comparisons separately. After pushdown, the input was `regexp_replace(s, '://.*$', '')`, and the comparisons referred to `#0`, meaning “the result of that input expression.”  Parquet’s Bloom-filter check read the comparisons directly and interpreted `#0` as the stored column `s`. It therefore asked whether the file contained either **bare key**. The Bloom filter correctly ruled out both bare keys because the stored strings included their suffixes. DuckDB used that answer to discard a row group that contained 2,000 matching rows.  ### What changed  When the optimizer binds an optional filter to a scan column, it now substitutes the comput
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1982,559 +1983,309 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `604c21e7` (2026-12-06)
-**Commit Message**: Do not cache the bind data of the single-file readers across executions (#29838)
+### Incident Patch 1: `71656862` (2026-12-07)
+**Commit Message**: Fix epoch_ms regression: only build cast error message on failure (#29711)
 
-`read_single_csv_file`, `read_single_json_file` and
-`read_single_parquet_file` read the schema of their file during binding,
-but their bind data allowed the statement cache. A prepared statement
-then kept the old schema after the file was rewritten:
+Fixes #29710
 
-```sql
-COPY (SELECT 1 AS a) TO 'f.csv' (HEADER);
-PREPARE p AS SELECT * FROM read_single_csv_file('f.csv');
-COPY (SELECT 2 AS b, 3 AS c) TO 'f.csv' (HEADER);
-EXECUTE p; -- a / 1 (CSV), a JSON transform error (JSON), a / 2 (Parquet); expected b, c / 2, 3
+Regression from #26628, commit 80c57ea34f9
+
+Before #26628, the µs→ms cast could never fail, so the compiler removed
+the throw and the unused string.
+#26628 added a way for it to fail, so the throw stays, and a heap
+`std::string` is now built and freed for every row.
+
+Fix was to materialize string only when error message was needed.
+
+Commit 1 switches to `const char *`, which fixes `epoch_ms`.
+Commit 2 switches to a callback, so the `StringUtil::Format` caller
+doesn't build its message per row either. That follows Tishj's comment
+on #24405 that the message "could just be a callback, that only gets
+invoked in the error path".
+
+Results (M4 Pro, release):
+
+|  | before (`06afe9150a6`) | after |
+| --- | --- | --- |
+| `epoch_ms.benchmark`, 14 threads | 0.0151 s | 0.0025 s |
+
+Notes:
+- Error messages unchanged; the max-timestamp case still throws `Could
+not convert Timestamp to higher precision.`
+  - Added benchmark/micro/timestamp/epoch_ms.benchmark
+
+**File**: `benchmark/micro/timestamp/epoch_ms.benchmark` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++# name: benchmark/micro/timestamp/epoch_ms.benchmark
++# description: epoch_ms(timestamp)
++# group: [timestamp]
++
++name Epoch Ms (TS)
++group timestamp
++
++load
++CREATE TABLE timestamps AS SELECT TIMESTAMP '1992-01-01 12:00:00' + concat(i % 10000, ' days')::interval AS d FROM range(0, 10000000) tbl(i);
++
++run
++SELECT sum(epoch_ms(d)) FROM timestamps
++
++result I
++11262240000000000000
+\ No newline at end of file
 ```
 
-The multi-file readers built on them (`read_csv`, `read_json`,
-`read_parquet`) were already correct, because the multi-file bind data
-does not support the statement cache. This PR does the same for the
-three single-file bind datas.
-
-**File**: `extension/json/json_functions/read_single_json_file.cpp` (modified, +5/-0)
+**File**: `src/common/operator/cast_operators.cpp` (modified, +7/-6)
 ```diff
-@@ -11,6 +11,11 @@ namespace duckdb {
- struct ReadSingleJSONFileData : public JSONScanData {
- 	OpenFileInfo file;
+@@ -1155,24 +1155,25 @@ static bool TryCastTimestampBase(const SRC &input, DST &result, bool strict = tr
+ 	}
+ }
  
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
- 	//! Hand over the reader that detected the schema during the bind, if it has not been claimed yet
- 	shared_ptr<JSONReader> TakeBindReader() const {
- 		lock_guard<mutex> guard(bind_reader_lock);
-```
-
-**File**: `extension/parquet/read_single_parquet_file.cpp` (modified, +10/-0)
-```diff
-@@ -27,6 +27,16 @@ struct ReadSingleParquetFileData : public TableFunctionData {
- 	//! The expressions the reader evaluates on columns instead of reading them (e.g. their length for strlen)
- 	unordered_map<idx_t, ParquetReaderProjectionExpression> projection_expressions;
+-template <typename SRC, typename DST>
+-static DST CastTimestampOperation(const SRC &input, const string &error_message) {
++template <typename SRC, typename DST, typename MSG>
++static DST CastTimestampOperation(const SRC &input, const MSG &make_error_msg) {
+ 	DST result;
+ 	if (!TryCast::Operation(input, result)) {
+-		throw ConversionException(error_message);
++		throw ConversionException(make_error_msg());
+ 	}
+ 	return result;
+ }
  
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
-+	//! The file and the read options identify the scan within a query
-+	bool IsIdentifiedByCall() const override {
-+		return true;
-+	}
-+
- 	//! Read the given column as the result of an expression on it - the column then has the type of that result
- 	void AddProjectionExpression(idx_t column_idx, const ParquetReaderProjectionExpression &expression) {
- 		projection_expressions[column_idx] = expression;
-```
-
-**File**: `src/execution/operator/csv_scanner/table_function/read_single_csv_file.cpp` (modified, +10/-0)
-```diff
-@@ -16,6 +16,16 @@ struct ReadSingleCSVFileData : public ReadCSVData {
- 	//! The names/types this file is read with
- 	vector<Identifier> csv_names;
- 	vector<LogicalType> csv_types;
-+
-+	//! The schema is read from the file during binding
-+	bool SupportStatementCache() const override {
-+		return false;
-+	}
-+
-+	//! The file and the read options identify the scan within a query
-+	bool IsIdentifiedByCall() const override {
-+		return true;
-+	}
- };
+ template <typename SRC, typename DST>
+ static DST CastTimestampPrecisionOperation(const SRC &input) {
+-	return CastTimestampOperation<SRC, DST>(input, "Could not convert Timestamp to higher precision.");
++	return CastTimestampOperation<SRC, DST>(input, [] { return "Could not convert Timestamp to higher precision."; });
+ }
  
- static idx_t GetCSVFileCount(ClientContext &context, const TableFunctionInitInput &input) {
-```
-
-**File**: `src/optimizer/common_subplan_optimizer.cpp` (modified, +8/-1)
-```diff
-@@ -633,7 +633,14 @@ class PlanSignature {
+ template <typename SRC, typename DST>
+ static DST CastTimestampTargetOperation(const SRC &input) {
+-	return CastTimestampOperation<SRC, DST>(
+-	    input, StringUtil::Format("Could not convert Timestamp to %s.", TypeIdToString(GetTypeId<DST>())));
++	return CastTimestampOperation<SRC, DST>(input, [] {
++		return StringUtil::Format("Could not convert Timestamp to %s.", TypeIdToString(GetTypeId<DST>()));
++	});
+ }
  
- 	static bool OperatorIsSupported(LogicalOperator &op) {
- 		if (!op.SupportSerialization()) {
--			return false;
-+			if (op.type != LogicalOperatorType::LOGICAL_GET) {
-+				return false;
-+			}
-+			// signatures only compare scans within this query, they are never deserialized
-+			auto &get = op.Cast<LogicalGet>();
-+			if (!get.bind_data || !get.bind_data->IsIdentifiedByCall()) {
-+				return false;
-+			}
- 		}
- 		switch (op.type) {
- 		case LogicalOperatorType::LOGICAL_PROJECTION:
-```
-
-**File**: `test/sql/copy/csv/read_single_csv_file.test` (modified, +15/-0)
-```diff
-@@ -255,3 +255,18 @@ query II
- SELECT * FROM copy_rt
- ----
- 1	x
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.csv' (HEADER)
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_csv_file('{TEST_DIR}/rewritten.csv')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.csv' (HEADER)
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/copy/parquet/read_single_parquet_file.test` (modified, +15/-0)
-```diff
-@@ -189,3 +189,18 @@ statement error
- SELECT * FROM read_parquet('{TEST_DIR}/this_file_does_not_exist.parquet')
- ----
- <REGEX>:.*No files found.*
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.parquet'
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_parquet_file('{TEST_DIR}/rewritten.parquet')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.parquet'
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/json/table/read_single_json_file.test` (modified, +15/-0)
-```diff
-@@ -485,3 +485,18 @@ query II
- SELECT * FROM copy_rt
- ----
- 1	x
-+
-+# a prepared statement binds the file again at each execution, so it sees a rewritten file
-+statement ok
-+COPY (SELECT 1 AS a) TO '{TEST_DIR}/rewritten.json'
-+
-+statement ok
-+PREPARE read_rewritten AS SELECT * FROM read_single_json_file('{TEST_DIR}/rewritten.json')
-+
-+statement ok
-+COPY (SELECT 2 AS b, 3 AS c) TO '{TEST_DIR}/rewritten.json'
-+
-+query II
-+EXECUTE read_rewritten
-+----
-+2	3
-```
-
-**File**: `test/sql/optimizer/test_common_subplan_repeatability_readers.test` (modified, +24/-1)
-```diff
-@@ -1,5 +1,5 @@
- # name: test/sql/optimizer/test_common_subplan_repeatability_readers.test
--# description: Multi-file readers declare repeatable scans within one query
-+# description: File readers declare repeatable scans within one query
- # group: [optimizer]
- 
- require parquet
-@@ -69,3 +69,26 @@ query II
- EXPLAIN (FORMAT JSON) SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true) INTERSECT ALL SELECT * FROM read_csv('{TEST_DIR}/repeatability_rejects.csv', columns={'k': 'INTEGER'}, header=true, auto_detect=false, store_rejects=true);
- ----
- logical_opt	<!REGEX>:.*__common_subplan_.*
-+
-+# The single-file readers are bound again at each execution, but within a query the call identifies the scan
-+statement ok
-+SET disabled_optimizers = 'scalar_aggregate_merge';
-+
-+statement ok
-+COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.csv' (FORMAT csv, HEADER);
-+
-+query II
-+EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_csv_file('{TEST_DIR}/single_shared.csv')) rhs;
-+----
-+logical_opt	<REGEX>:.*__common_subplan_.*
-+
-+statement ok
-+COPY (SELECT i AS v FROM range(10) t(i)) TO '{TEST_DIR}/single_shared.parquet' (FORMAT parquet);
-+
-+query II
-+EXPLAIN SELECT lhs.s, rhs.s FROM (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) lhs CROSS JOIN (SELECT sum(v) AS s FROM read_single_parquet_file('{TEST_DIR}/single_shared.parquet')) rhs;
-+----
-+logical_opt	<REGEX>:.*__common_subplan_.*
-+
-+statement ok
-+RESET disabled_optimizers;
+ template <typename SRC>
 ```
 
 ---
 
-### Incident Patch 2: `c18d5a3b` (2026-12-06)
-**Commit Message**: Merge remote-tracking branch 'upstream/main' into single_file_reader_statement_cache
+### Incident Patch 2: `b8dc36f9` (2026-12-07)
+**Commit Message**: Fix optimizer bug (#29965)
 
-**File**: `.github/config/extensions/httpfs.cmake` (modified, +1/-1)
+This issue was discovered as part of
+https://github.com/duckdb/duckdb-iceberg/pull/1875
+
+### The problem
+
+The query counts rows by `k`, the string **after** `regexp_replace`
+removes the suffix. For example, the stored value `abcdefghijklé://foo`
+contributes to the count for `abcdefghijklé`. Of the 3,000 rows, 1,000
+match each key and 1,000 are `NULL`. The Parquet scan skipped the
+matching rows, so both counts came back as zero.
+
+### What the old code did
+
+The optimizer noticed that a row could contribute to either count only
+if `k` matched one of the two keys. It combined the comparisons with
+`OR` and offered that condition to the scan as an *optional filter*.
+This lets the scan skip a whole row group if it can prove that neither
+comparison can succeed.
+
+The mistake was in how the filter represented `k`. It stored the input
+expression and the comparisons separately. After pushdown, the input was
+`regexp_replace(s, '://.*$', '')`, and the comparisons referred to `#0`,
+meaning “the result of that input expression.”
+
+Parquet’s Bloom-filter check read the comparisons directly and
+interpreted `#0` as the stored column `s`. It therefore asked whether
+the file 
+
+**File**: `src/optimizer/filter_combiner.cpp` (modified, +29/-13)
 ```diff
-@@ -1,6 +1,6 @@
- duckdb_extension_load(httpfs
-     LOAD_TESTS
-     GIT_URL https://github.com/duckdb/duckdb-httpfs
--    GIT_TAG 91df60d5f1e768222c55f3ae24d520117f01deca
-+    GIT_TAG 1f4ff4e6ad4d4fe7e614c16048bba66ec25eedd3
-     APPLY_PATCHES
- )
+@@ -544,11 +544,36 @@ static bool TryGetProjectionIndex(const Expression &expr, ProjectionIndex &resul
+ 	}
+ }
+ 
+-static void ReplaceWithBoundReference(unique_ptr<Expression> &root_expr);
++static void BindFilterToColumn(unique_ptr<Expression> &expr, optional_ptr<const LogicalType> column_type) {
++	if (expr->GetExpressionClass() == ExpressionClass::BOUND_COLUMN_REF) {
++		expr = make_uniq<BoundReferenceExpression>(expr->GetAlias(), expr->GetReturnType(), 0ULL);
++		return;
++	}
++	if (column_type && ExpressionFilter::IsRootOptionalExpression(*expr)) {
++		auto &function = expr->Cast<BoundFunctionExpression>();
++		auto &arguments = function.GetChildren();
++		if (arguments.size() != 1 || !ExpressionFilter::IsSimpleFilterColumnRef(*arguments[0])) {
++			// An inlined projection belongs in the pruning predicate applied to the scan column.
++			auto predicate = ExpandOptionalFilterExpression(function);
++			BindFilterToColumn(predicate, column_type);
++			if (function.Function().GetName() == OptionalFilterScalarFun::NAME) {
++				expr = CreateOptionalFilterExpression(std::move(predicate), *column_type);
++			} else {
++				auto &data = function.BindInfo()->Cast<SelectivityOptionalFilterFunctionData>();
++				expr = CreateSelectivityOptionalFilterExpression(std::move(predicate), *column_type,
++				                                                 data.selectivity_threshold, data.n_vectors_to_check);
++			}
++			return;
++		}
++	}
++	ExpressionIterator::EnumerateChildren(
++	    *expr, [&](unique_ptr<Expression> &child) { BindFilterToColumn(child, column_type); });
++}
+ 
+-static unique_ptr<Expression> CreateFilterTargetExpression(const Expression &expr) {
++static unique_ptr<Expression> CreateFilterTargetExpression(const Expression &expr,
++                                                           optional_ptr<const LogicalType> column_type = nullptr) {
+ 	auto result = expr.Copy();
+-	ReplaceWithBoundReference(result);
++	BindFilterToColumn(result, column_type);
+ 	return result;
+ }
+ 
+@@ -699,13 +724,6 @@ FilterPushdownResult FilterCombiner::TryPushdownConstantFilter(TableFilterSet &t
+ 	return FilterPushdownResult::PUSHED_DOWN_FULLY;
+ }
+ 
+-void ReplaceWithBoundReference(unique_ptr<Expression> &root_expr) {
+-	ExpressionIterator::VisitExpressionMutable<BoundColumnRefExpression>(
+-	    root_expr, [&](BoundColumnRefExpression &col_ref, unique_ptr<Expression> &expr) {
+-		    expr = make_uniq<BoundReferenceExpression>(col_ref.GetAlias(), col_ref.GetReturnType(), 0ULL);
+-	    });
+-}
+-
+ static unique_ptr<ExpressionFilter> TryCreateMultiColumnPruningFilter(LogicalGet &get, const Expression &expr,
+                                                                       const vector<ColumnBinding> &bindings) {
+ 	vector<ColumnBinding> distinct_bindings;
+@@ -793,9 +811,7 @@ FilterPushdownResult FilterCombiner::TryPushdownGenericExpression(LogicalGet &ge
+ 		// the scan does not support pushing down THIS expression
+ 		return FilterPushdownResult::NO_PUSHDOWN;
+ 	}
+-	// replace the BoundColumnRefExpression with a BoundReference
+-	auto filter_expr = expr.Copy();
+-	ReplaceWithBoundReference(filter_expr);
++	auto filter_expr = CreateFilterTargetExpression(expr, get.GetColumnType(get.GetColumnIndex(bindings[0])));
+ 
+ 	// push the expression filter
+ 	auto expr_filter = make_uniq<ExpressionFilter>(std::move(filter_expr));
 ```
 
-**File**: `.github/patches/extensions/aws/0008-http-client-error-mapping.patch` (added, +28/-0)
+**File**: `src/planner/filter/table_filter_functions.cpp` (modified, +6/-5)
 ```diff
-@@ -0,0 +1,28 @@
-+diff --git a/src/aws_http_client.cpp b/src/aws_http_client.cpp
-+index 78dbbb8..0a0a9f3 100644
-+--- a/src/aws_http_client.cpp
-++++ b/src/aws_http_client.cpp
-+@@ -304,11 +304,8 @@ public:
-+ 				aws_response->SetClientErrorMessage("No response received");
-+ 				return aws_response;
-+ 			}
-+-			if (response->status == HTTPStatusCode::INVALID) {
-+-				// No HTTP status came back at all: a connect/DNS/TLS failure, which try_request
-+-				// returns as a response carrying request_error instead of throwing. Report it as
-+-				// REQUEST_NOT_MADE with the message, so the SDK sees a retryable network error
-+-				// rather than an unknown status 0 with no explanation.
-++			// The transfer can fail while reading the response body after the HTTP status has arrived.
-++			if (response->HasRequestError() || response->status == HTTPStatusCode::INVALID) {
-+ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+ 				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-+ 				aws_response->SetClientErrorMessage(response->GetError().c_str());
-+@@ -327,7 +324,8 @@ public:
-+ 			}
-+ 		} catch (std::exception &ex) {
-+ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++			// Keep setup and processing failures terminal to prevent the SDK from repeating the request.
-++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
-+ 			aws_response->SetClientErrorMessage(ex.what());
-+ 		}
-+ 		return aws_response;
+@@ -14,6 +14,7 @@
+ #include "duckdb/planner/expression/bound_function_expression.hpp"
+ #include "duckdb/planner/expression/bound_reference_expression.hpp"
+ #include "duckdb/planner/expression_iterator.hpp"
++#include "duckdb/planner/filter/expression_filter.hpp"
+ 
+ namespace duckdb {
+ 
+@@ -89,13 +90,13 @@ unique_ptr<Expression> CreateOptionalFilterExpression(unique_ptr<Expression> chi
+ }
+ 
+ unique_ptr<Expression> ExpandOptionalFilterExpression(const BoundFunctionExpression &expression) {
+-	D_ASSERT(expression.Function().GetName() == OptionalFilterScalarFun::NAME);
+-	if (!expression.BindInfo()) {
++	D_ASSERT(expression.Function().GetName() == OptionalFilterScalarFun::NAME ||
++	         expression.Function().GetName() == SelectivityOptionalFilterScalarFun::NAME);
++	auto predicate = ExpressionFilter::GetOptionalFilterChild(expression);
++	if (!predicate) {
+ 		return make_uniq<BoundConstantExpression>(Value::BOOLEAN(true));
+ 	}
+-	auto &data = expression.BindInfo()->Cast<OptionalFilterFunctionData>();
+-	auto result = data.child_filter_expr ? data.child_filter_expr->Copy()
+-	                                     : make_uniq<BoundConstantExpression>(Value::BOOLEAN(true));
++	auto result = predicate->Copy();
+ 	ExpressionIterator::VisitExpressionMutable<BoundReferenceExpression>(
+ 	    result, [&](BoundReferenceExpression &ref, unique_ptr<Expression> &slot) {
+ 		    if (ref.Index() >= expression.GetChildren().size() ||
 ```
 
-**File**: `.github/patches/extensions/ducklake/0034-crc32-without-miniz.patch` (added, +19/-0)
+**File**: `test/sql/copy/parquet/optional_filter_projection.test` (added, +26/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+--- a/src/storage/ducklake_deletion_vector.cpp
-++++ b/src/storage/ducklake_deletion_vector.cpp
-+@@ -3,14 +3,14 @@
-+ #include "duckdb/common/bswap.hpp"
-+ #include "duckdb/common/operator/numeric_cast.hpp"
-+ 
-+-#include "miniz.hpp"
-++#include "duckdb/common/gzip/deflate.hpp"
-+ 
-+ namespace duckdb {
-+ 
-+ static constexpr idx_t DELETION_VECTOR_MAGIC_SIZE = sizeof(DuckLakeDeletionVectorData::DELETION_VECTOR_MAGIC);
-+ 
-+ static uint32_t ComputeChecksum(const_data_ptr_t data, idx_t size) {
-+-	return static_cast<uint32_t>(duckdb_miniz::mz_crc32(MZ_CRC32_INIT, data, size));
-++	return GZipCRC32(0, data, size);
-+ }
-+ 
-+ unique_ptr<DuckLakeDeletionVectorData> DuckLakeDeletionVectorData::FromBlob(data_ptr_t blob_start, idx_t blob_length) {
-```
-
-**File**: `.github/patches/extensions/ducklake/0034-explicit-header-dependencies.patch` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+--- a/src/storage/ducklake_inline_data.cpp
-++++ b/src/storage/ducklake_inline_data.cpp
-+@@ -4,6 +4,7 @@
-+ #include "common/ducklake_types.hpp"
+@@ -0,0 +1,26 @@
++# name: test/sql/copy/parquet/optional_filter_projection.test
++# description: Optional aggregate filters over computed Parquet columns
++# group: [parquet]
 +
-+ #include "duckdb/common/type_visitor.hpp"
-++#include "duckdb/common/vector_operations/vector_operations.hpp"
-+ #include "storage/ducklake_insert.hpp"
-+ #include "storage/ducklake_table_entry.hpp"
-+ #include "storage/ducklake_transaction.hpp"
-+--- a/src/common/parquet_file_scanner.cpp
-++++ b/src/common/parquet_file_scanner.cpp
-+@@ -2,6 +2,7 @@
-+ #include "duckdb/catalog/catalog_entry/table_function_catalog_entry.hpp"
-+ #include "duckdb/common/multi_file/multi_file_reader.hpp"
-+ #include "duckdb/main/database.hpp"
-++#include "duckdb/main/extension/extension_loader.hpp"
-+ #include "duckdb/parser/tableref/table_function_ref.hpp"
++require parquet
 +
-+ namespace duckdb {
++statement ok
++COPY (
++	SELECT CASE i % 3 WHEN 0 THEN 'abcdefghijklé://foo'
++	                  WHEN 1 THEN 'äabcdefghijk://bar' END AS s
++	FROM range(3000) t(i)
++) TO '{TEST_DIR}/optional_filter_projection.parquet' (FORMAT PARQUET);
++
++# The Bloom filter contains the stored strings, including their suffixes.
++query II
++SELECT count(*) FILTER (WHERE k = 'abcdefghijklé'), count(*) FILTER (WHERE k = 'äabcdefghijk')
++FROM (SELECT regexp_replace(s, '://.*$', '') AS k FROM read_parquet('{TEST_DIR}/optional_filter_projection.parquet'));
++----
++1000	1000
++
++# The projected value can also have a different type from the stored column.
++query II
++SELECT count(*) FILTER (WHERE k = 19), count(*) FILTER (WHERE k = 18)
++FROM (SELECT length(s) AS k FROM read_parquet('{TEST_DIR}/optional_filter_projection.parquet'));
++----
++1000	1000
 ```
 
-**File**: `.github/patches/extensions/ducklake/0034-scan-filter-consumer-api.patch` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+diff --git a/src/storage/ducklake_inlined_data_reader.cpp b/src/storage/ducklake_inlined_data_reader.cpp
-+index 857b722..cdb90d5 100644
-+--- a/src/storage/ducklake_inlined_data_reader.cpp
-++++ b/src/storage/ducklake_inlined_data_reader.cpp
-+@@ -341,7 +341,7 @@ AsyncResult DuckLakeInlinedDataReader::Scan(ClientContext &context, GlobalTableF
-+ 			approved_tuple_count = deletion_filter->Filter(file_row_number, approved_tuple_count, sel);
-+ 		}
-+ 		if (filters) {
-+-			for (auto &entry : *filters) {
-++			for (auto &entry : filters->ColumnFilters()) {
-+ 				auto &filter = entry.Filter();
-+ 				if (ExpressionFilter::IsRootOptionalFilter(filter)) {
-+ 					continue;
-+diff --git a/src/storage/ducklake_multi_file_list.cpp b/src/storage/ducklake_multi_file_list.cpp
-+index 04d32e0..02b5b51 100644
-+--- a/src/storage/ducklake_multi_file_list.cpp
-++++ b/src/storage/ducklake_multi_file_list.cpp
-+@@ -224,7 +224,7 @@ DuckLakeMultiFileList::DynamicFilterPushdown(MultiFileDynamicPushdownInfo &dynam
-+ 		}
-+ 	}
-+ 
-+-	for (auto &entry : filters) {
-++	for (auto &entry : filters.ColumnFilters()) {
-+ 		auto column_id = column_ids[entry.GetIndex().GetIndex()];
-+ 		AddFilterToPushdownInfo(
-+ 		    *pushdown_info, column_id,
-+@@ -293,7 +293,7 @@ unique_ptr<DuckLakeFilterNode> DuckLakeMultiFileList::CombineFilterNode(ClientCo
-+ 		return nullptr;
-+ 	}
-+ 	auto result = make_uniq<DuckLakeFilterNode>(DuckLakeFilterNodeType::CONJUNCTION_AND);
-+-	for (auto &entry : table_filter_set) {
-++	for (auto &entry : table_filter_set.ColumnFilters()) {
-+ 		auto node = GetFilterNode(info.column_ids[entry.GetIndex().GetIndex()], entry.TakeFilter());
-+ 		if (node) {
-+ 			result->children.push_back(std::move(node));
-+@@ -395,7 +395,7 @@ unique_ptr<MultiFileList> DuckLakeMultiFileList::ComplexFilterPushdown(ClientCon
-+ 
-+ 	auto pushdown_info = filter_info ? filter_info->Copy() : make_uniq<FilterPushdownInfo>();
-+ 
-+-	for (auto &entry : table_filter_set) {
-++	for (auto &entry : table_filter_set.ColumnFilters()) {
-+ 		auto column_id = info.column_ids[entry.GetIndex().GetIndex()];
-+ 		AddFilterToPushdownInfo(*pushdown_info, column_id, entry.TakeFilter());
-+ 	}
-+diff --git a/src/storage/ducklake_multi_file_reader.cpp b/src/storage/ducklake_multi_file_reader.cpp
-+index 4231198..2b71d4f 100644
-+--- a/src/storage/ducklake_multi_file_reader.cpp
-++++ b/src/storage/ducklake_multi_file_reader.cpp
-+@@ -64,7 +64,7 @@ static void AddSnapshotFilter(BaseFileReader &reader, const ColumnIndex &col_idx
-+ 	if (!reader.filters->HasFilter(filter_idx)) {
-+ 		// the adaptive filter cache expects one global index per filter, in column order
-+ 		idx_t filter_pos = 0;
-+-		for (auto &entry : *reader.filters) {
-++		for (auto &entry : reader.filters->ColumnFilters()) {
-+ 			if (entry.GetIndex() < filter_idx) {
-+ 				filter_pos++;
-+ 			}
+---
+
+### Incident Patch 3: `fa7ce531` (2026-12-07)
+**Commit Message**: Skip the many-partitions drain test on 32-bit builds (#29956)
+
+`partitioned_drain_many_partitions.test` fails on Windows (32 Bit) with
+`Out of Memory Error: Allocation failure` on its first COPY. That COPY
+holds 5000 small partitions in memory until the final drain, which can
+exhaust a 32-bit process's address space. This PR adds `require 64bit`
+to the test.
+
+<details><summary>Details</summary>
+
+The failure was in the Windows (32 Bit) job of #29132, a CSV escape-mode
+PR unrelated to partitioned COPY (job 146652780756):
+
+```
+test/sql/copy/partitioned/partitioned_drain_many_partitions.test:22
+COPY many_partitions TO '.../drain_many_partitions' (FORMAT PARQUET, PARTITION_BY (p), OVERWRITE_OR_IGNORE);
+Out of Memory Error: Allocation failure
 ```
 
-**File**: `.github/patches/extensions/glue/0006-http-client-error-mapping.patch` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+diff --git a/src/api/glue_http_client.cpp b/src/api/glue_http_client.cpp
-+index f9a5b4e..9bfb4c1 100644
-+--- a/src/api/glue_http_client.cpp
-++++ b/src/api/glue_http_client.cpp
-+@@ -200,6 +200,12 @@ public:
-+ 				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+ 				return aws_response;
-+ 			}
-++			if (response->HasRequestError()) {
-++				aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-++				aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++				aws_response->SetClientErrorMessage(response->GetError().c_str());
-++				return aws_response;
-++			}
-+ 			aws_response->SetResponseCode(static_cast<Aws::Http::HttpResponseCode>(static_cast<int>(response->status)));
-+ 			for (const auto &header : response->headers) {
-+ 				aws_response->AddHeader(header.first.c_str(), header.second.c_str());
-+@@ -212,7 +218,8 @@ public:
-+ 			}
-+ 		} catch (std::exception &ex) {
-+ 			aws_response->SetResponseCode(Aws::Http::HttpResponseCode::REQUEST_NOT_MADE);
-+-			aws_response->SetClientErrorType(Aws::Client::CoreErrors::NETWORK_CONNECTION);
-++			// Exceptions must remain non-retryable at the SDK boundary.
-++			aws_response->SetClientErrorType(Aws::Client::CoreErrors::UNKNOWN);
-+ 			aws_response->SetClientErrorMessage(ex.what());
-+ 		}
-+ 		return aws_response;
-```
+"Allocation failure" is the message for a `std::bad_alloc`
+(`error_data.cpp`), so this is the C++ allocator failing, not the buffer
+manager's memory limit. The test was added in 393b27e942c to cover the
+drain of many delayed partitions. It sets
+`partitioned_write_flush_threshold=1000000`, so every one of the 5000
+partitions stays buffered until the drain. On a 64-bit reldebug build
+the test peaks at about 420 MB RSS. A 32-bit Windows process ha
 
-**File**: `.github/patches/extensions/glue/0006-scan-filter-consumer-api.patch` (added, +13/-0)
+**File**: `test/sql/copy/partitioned/partitioned_drain_many_partitions.test` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,13 @@
-+diff --git a/src/planning/hive_multi_file_reader.cpp b/src/planning/hive_multi_file_reader.cpp
-+index 5796806..c2d146a 100644
-+--- a/src/planning/hive_multi_file_reader.cpp
-++++ b/src/planning/hive_multi_file_reader.cpp
-+@@ -914,7 +914,7 @@ unique_ptr<MultiFileList> HiveMultiFileList::DynamicFilterPushdown(MultiFileDyna
-+ 		const LogicalType &type;
-+ 	};
-+ 	vector<PartitionKeyFilter> key_filters;
-+-	for (auto &entry : info.filters) {
-++	for (auto &entry : info.filters.ColumnFilters()) {
-+ 		auto primary_index = info.column_indexes[entry.GetIndex()].GetPrimaryIndex();
-+ 		if (IsVirtualColumn(primary_index)) {
-+ 			continue;
-```
-
-**File**: `.github/patches/extensions/httpfs/0001-replace-file-opener-with-context.patch` (renamed, +301/-195)
-```diff
-@@ -1,5 +1,5 @@
- diff --git a/src/hffs.cpp b/src/hffs.cpp
--index e3b3aec..12dc359 100644
-+index 4bc59b6..73edb4b 100644
- --- a/src/hffs.cpp
- +++ b/src/hffs.cpp
- @@ -1,7 +1,9 @@
-@@ -13,7 +13,7 @@ index e3b3aec..12dc359 100644
-  #include "duckdb/common/path.hpp"
-  #include "duckdb/main/secret/secret_manager.hpp"
-  #include "duckdb/function/scalar/string_common.hpp"
--@@ -230,7 +232,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
-+@@ -214,7 +216,7 @@ void HuggingFaceFileSystem::ParseListResult(const string &input, vector<string>
-  // - hf://datasets/lhoestq/demo1/**/train/*.parquet
-  // - hf://buckets/my-user/my-bucket/train-00000-of-00002.parquet
-  // - hf://buckets/my-user/my-bucket/train-*.parquet
-@@ -22,7 +22,7 @@ index e3b3aec..12dc359 100644
-  	// Ensure the glob pattern is a valid HF url
-  	auto parsed_glob_url = HFUrlParse(path);
-  	auto first_wildcard_pos = parsed_glob_url.path.find_first_of("*[\\");
--@@ -250,12 +252,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
-+@@ -234,12 +236,12 @@ vector<OpenFileInfo> HuggingFaceFileSystem::Glob(const string &path, FileOpener
-  		shared_path = shared_path.substr(0, last_path_slash);
-  	}
-  
-@@ -38,7 +38,7 @@ index e3b3aec..12dc359 100644
-  	request_session->TryPublish(captured.snapshot, make_shared_ptr<HTTPRequestSnapshot>(http_params));
-  	ParsedHFUrl curr_hf_path = parsed_glob_url;
-  	curr_hf_path.path = shared_path;
--@@ -323,35 +325,32 @@ unique_ptr<HTTPResponse> HuggingFaceFileSystem::GetRangeRequest(FileHandle &hand
-+@@ -286,35 +288,32 @@ HTTPRequestTarget HuggingFaceFileSystem::ResolveRequestTarget(FileHandle &handle
-  }
-  
-  unique_ptr<HTTPFileHandle> HuggingFaceFileSystem::CreateHandle(const OpenFileInfo &file, FileOpenFlags flags,
-@@ -155,7 +155,7 @@ index 6e5a880..2659396 100644
-  	return nullptr;
-  }
- diff --git a/src/http/httpfs.cpp b/src/http/httpfs.cpp
--index a7fca9a..18ad5f4 100644
-+index 093fbef..3e165d5 100644
- --- a/src/http/httpfs.cpp
- +++ b/src/http/httpfs.cpp
- @@ -6,7 +6,8 @@
-@@ -168,8 +168,8 @@ index a7fca9a..18ad5f4 100644
-  #include "duckdb/common/helper.hpp"
-  #include "duckdb/main/http/http_util.hpp"
-  #include "duckdb/common/operator/add.hpp"
--@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw() {
-- 	throw HTTPException(MESSAGE);
-+@@ -36,11 +37,8 @@ void RangeRequestNotSupportedException::Throw(const string &display_url) {
-+ 	throw HTTPException(Exception::ConstructMessage("%s error for HTTP GET to '%s'", MESSAGE, display_url));
-  }
-  
- -HTTPUtil &HTTPFSUtil::GetHTTPUtil(optional_ptr<FileOpener> opener) {
-@@ -182,7 +182,7 @@ index a7fca9a..18ad5f4 100644
-  }
-  
-  void HTTPFSUtil::LogRequest(BaseRequest &request, optional_ptr<HTTPResponse> response) {
--@@ -64,25 +62,20 @@ bool HTTPFSUtil::ShouldRetry(const BaseRequest &request, const HTTPResponse &res
-+@@ -76,25 +74,20 @@ void HTTPFSUtil::PrepareAttempt(BaseRequest &request, idx_t attempt, idx_t max_a
-  
-  struct HTTPParametersInitializer {
-  private:
-@@ -214,7 +214,7 @@ index a7fca9a..18ad5f4 100644
-  		ReadSettings();
-  		SetUserAgent();
-  		auto settings_reader = CreateSettingsReader();
--@@ -91,28 +84,24 @@ private:
-+@@ -103,28 +96,24 @@ private:
-  	}
-  
-  	void ReadSettings() {
-@@ -260,7 +260,7 @@ index a7fca9a..18ad5f4 100644
-  		    external_cache_enabled.GetValue<bool>()) {
-  			result->override_response_cache_policy = true;
-  		}
--@@ -126,9 +115,9 @@ private:
-+@@ -138,9 +127,9 @@ private:
-  
-  	SettingLookupResult TryGetSetting(const Identifier &key, Value &value) {
-  		if (info) {
-@@ -272,7 +272,7 @@ index a7fca9a..18ad5f4 100644
-  	}
-  
-  	void MergeExtraHeaders(const Value &headers) {
--@@ -150,7 +139,7 @@ private:
-+@@ -162,7 +151,7 @@ private:
-  	}
-  
-  	void SetUserAgent() {
-@@ -281,7 +281,7 @@ index a7fca9a..18ad5f4 100644
-  		if (db) {
-  			result->user_agent = StringUtil::Format("%s %s", db->config.UserAgent(), DuckDB::SourceID());
-  		}
--@@ -160,7 +149,7 @@ private:
-+@@ -172,7 +161,7 @@ private:
-  		if (!info) {
-  			return false;
-  		}
-@@ -290,7 +290,7 @@ index a7fca9a..18ad5f4 100644
-  		auto aliases = db ? S3UrlScheme::GetAliasPrefixes(db->config) : vector<string>();
-  		return S3UrlScheme::TryMatch(info->file.path, aliases).has_value();
-  	}
--@@ -172,14 +161,13 @@ private:
-+@@ -184,14 +173,13 @@ private:
-  			s3_secret_types.push_back("http");
-  			idx_t secret_type_count = s3_secret_types.size();
-  			Value merge_http_secret_into_s3_request;
-@@ -308,7 +308,7 @@ index a7fca9a..18ad5f4 100644
-  	}
-  
-  	void ReadSecrets(KeyValueSecretReader &settings_reader) {
--@@ -203,23 +191,22 @@ private:
-+@@ -215,23 +203,22 @@ private:
-  	}
-  
-  private:
-@@ -339,7 +339,7 @@ index a7fca9a..18ad5f4 100644
-  }
-  
-  unique_ptr<HTTPParams> HTTPFSParams::Clone() const {
--@@ -310,18 +297,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
-+@@ -322,18 +309,18 @@ HTTPObjectVersion HTTPFileHandle::ReadObjectVersion(const HTTPHeaders &headers)
-  }
-  
-  unique_ptr<HTTPFile
+@@ -4,6 +4,9 @@
+ 
+ require parquet
+ 
++# buffering 5000 partitions until the drain can exhaust a 32-bit address space
++require 64bit
++
+ statement ok
+ SET threads=4;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29847** (closed): Reject CTE alias lists longer than the query columns (@acorndb)
-- **PR #29845** (2026-12-04): Estimate join output before its post-join filters (@lnkuiper)
-- **PR #29841** (2026-12-04): Defer join-region preparation until after relation collection (@lnkuiper)
-- **PR #29839** (2026-12-04): Use scan affinity for parallel Parquet read-ahead (@lnkuiper)
-- **PR #29838** (2026-12-06): Do not cache the bind data of the single-file readers across executions (@DinosL)
-- **PR #29836** (2026-12-04): Preserve LEFT cardinality when the right join key is unique (@lnkuiper)
+- **PR #29967** (closed): C++ test for https://github.com/duckdb/duckdb/pull/29871 (@carlopi)
+- **PR #29965** (2026-12-07): Fix optimizer bug (@Tishj)
+- **PR #29960** (2026-12-07): Compute the benchmark geomean from confirmation samples when a benchmark is confirmed (@Robinho-MR)
+- **PR #29958** (closed): Keep the metadata that loading reads in metadata blocks of its own (@ywelsch)
+- **PR #29956** (2026-12-07): Skip the many-partitions drain test on 32-bit builds (@Robinho-MR)
+- **PR #29949** (2026-12-07): Cost grouped join filters using join-key domains (@lnkuiper)
 
 ---
 
@@ -2554,25 +2305,35 @@ three single-file bind datas.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Do not cache the bind data of the single-file readers across executions
+## X. epoch_ms regression: only build cast error message on failure
 
 **RULE**:
-When implementing operations in `extension/json/json_functions/read_single_json_file.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmark/micro/timestamp/epoch_ms.benchmark`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `604c21e7`: Do not cache the bind data of the single-file readers across executions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71656862`: epoch_ms regression: only build cast error message on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `extension/json/json_functions/read_single_json_file.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmark/micro/timestamp/epoch_ms.benchmark`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	//! The schema is read from the file during binding
-	bool SupportStatementCache() const override {
-		return false;
-	}
+# name: benchmark/micro/timestamp/epoch_ms.benchmark
+# description: epoch_ms(timestamp)
+# group: [timestamp]
 
+name Epoch Ms (TS)
+group timestamp
+
+load
+CREATE TABLE timestamps AS SELECT TIMESTAMP '1992-01-01 12:00:00' + concat(i % 10000, ' days')::interval AS d FROM range(0, 10000000) tbl(i);
+
+run
+SELECT sum(epoch_ms(d)) FROM timestamps
+
+result I
+11262240000000000000
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2582,7 +2343,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `604c21e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71656862` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

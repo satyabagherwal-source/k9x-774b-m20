@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T04:08:04.936Z",
-  "total_records": 3609,
+  "last_updated": "2026-12-08T04:18:32.025Z",
+  "total_records": 3611,
   "domains": {
     "A": {
       "total": 34,
@@ -3047,7 +3047,7 @@
       ]
     },
     "I": {
-      "total": 213,
+      "total": 215,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3261,7 +3261,9 @@
         "domain_intelligence-content-information-intelligence-seo-skills-seo-audit-skill-learnings-core-invar",
         "domain_intelligence-content-information-intelligence-goose3-goose3-core-invariants",
         "domain_intelligence-content-information-intelligence-goose3-goose3-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants"
+        "domain_intelligence-content-information-intelligence-genkit-ai-genkit-core-invariants",
+        "domain_intelligence-content-information-intelligence-exyte-popupview-core-invariants",
+        "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants"
       ]
     },
     "J": {
@@ -9505,8 +9507,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "d13e46efe1a042e079e4e7eae970729db6daffb7f348c19196e438f9a7446d5c",
-      "created_at": "2026-12-06T23:56:40.079Z"
+      "content_hash": "e3940cb450b8fa456e91bdc138e5139a697068ea280f571e4ea938ea98422c0a",
+      "created_at": "2026-12-08T04:18:26.397Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -29481,8 +29483,8 @@
       "title": "Research & Knowledge Intelligence: dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-research-knowledge-intellig.md",
       "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "content_hash": "5de0bc84bae45a7879b1e450529de07ba83938be4dfa9a7fd82ad4733668e0cb",
-      "created_at": "2026-12-03T17:01:13.513Z"
+      "content_hash": "eac1a25720e431440d694c5d47ffbb531b409bf6a5ca58b7d2fbc812b4c351df",
+      "created_at": "2026-12-08T04:18:09.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-1017-uncensored",
@@ -29490,8 +29492,8 @@
       "title": "Research & Knowledge Intelligence: hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8-learnings-research-knowledg.md",
       "repository": "hf-dealignai-deepseek-v4.1-flash-1017-uncensored-fp8-learnings",
-      "content_hash": "6a64aa37d4b5bedc0d1e17b19cf153296367649d1e05da250c5469ca91269c28",
-      "created_at": "2026-12-03T17:01:37.077Z"
+      "content_hash": "bb9da17ccb6bbbdbd23b2fcbfe321beb0a5e53862fa121450e94a7215efa95c3",
+      "created_at": "2026-12-08T04:18:29.940Z"
     },
     "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian": {
       "record_id": "domain_intelligence-architecture-intelligence-bitterbot-ai-bitterbot-desktop-learnings-core-invarian",
@@ -31147,8 +31149,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "d0312e3d0ac13b3fbf7fcad656d64647f7f289f3da0569617cd0b7bd53cb51f1",
-      "created_at": "2026-12-05T03:46:04.083Z"
+      "content_hash": "6fcad50d2ed0776b146ffc1c224eb89a4af8ccd658f82bc771691ae68f254145",
+      "created_at": "2026-12-08T04:18:19.763Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31156,8 +31158,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "832144c8320ad906bd3d256f29ec257caaa8502b3ce0094faa70905c716c02f1",
-      "created_at": "2026-12-05T03:46:14.621Z"
+      "content_hash": "c890fe567ff11a13b3d146cc4e9506bcbc43950d73cabc8caac08ef1398343e0",
+      "created_at": "2026-12-08T04:18:32.025Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -62944,6 +62946,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T03:57:08.915Z"
+    },
+    "domain_intelligence-content-information-intelligence-exyte-popupview-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-exyte-popupview-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: exyte/PopupView Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-exyte-popupview-content-information-intelligence-exyte-popupview-core-invariants.md",
+      "repository": "exyte/PopupView",
+      "content_hash": "35e943871a33a5b96d140f48b958533aac0b859f870990fffa26c0a5d50cf9b4",
+      "created_at": "2026-12-08T04:18:17.956Z"
+    },
+    "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-exyte-popupview-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: exyte-popupview-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-exyte-popupview-learnings-content-information-intelligence-exyte-popupview-learn.md",
+      "repository": "exyte-popupview-learnings",
+      "content_hash": "e428c1cfd26bda94de65b796b478202517968f545b13c46c942bee10df4ef4d2",
+      "created_at": "2026-12-08T04:18:30.859Z"
     }
   }
 }

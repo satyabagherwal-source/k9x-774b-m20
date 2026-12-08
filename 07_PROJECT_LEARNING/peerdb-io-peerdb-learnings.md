@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `eae2e09b`  
+> **Source Version**: `5ee7b1ae`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:46:01.559Z  
+> **Timestamp**: 2026-12-08T04:18:17.584Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:46:01.553Z  
+> **Harvest Timestamp**: 2026-12-08T04:18:17.578Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3333 stars
+- **Stars / Engagement**: 3335 stars
 
 ---
 
@@ -1879,80 +1879,445 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eae2e09b` (2026-12-04)
-**Commit Message**: fix(flow): classify mongodb code 50 MaxTimeMsExpired as recoverable (#5186)
+### Incident Patch 1: `5ee7b1ae` (2026-12-07)
+**Commit Message**: PG-PG: replicate TRUNCATE to the destination (#5143)
 
-This change classifies mongodb code 60 errors with a message denoting
-that the replica we're reading from timed out in catching up to the
-document we're trying to read from it, as a retryable error as these
-errors regularly happen when there are major operations ongoing on a
-cluster, like a resharding.
+PeerDB ignores TRUNCATE on a Postgres source. The CDC loop has no case
+for pgoutput's `TruncateMessage`, so it logs "Unhandled message type"
+once and moves on, and the destination keeps every row the source
+truncated.
 
-**File**: `flow/alerting/classifier.go` (modified, +6/-0)
+### What changes
+
+TRUNCATE is applied only when the mirror's destination is Postgres. The
+source reports facts, and the Postgres destination decides what to do
+with them.
+
+- **Source:**
+- If the destination isn't Postgres, TRUNCATE is ignored as before, so
+no other destination receives the new record. The source connector
+already knows the CDC destination type and now keeps it.
+- Otherwise, a TRUNCATE becomes one `TruncateRecord` with the
+destination tables of every mirrored table the statement emptied,
+including tables it cascaded to. A batch can't split a record, so all of
+a statement's tables reach the same batch.
+- It also lists the parents of which the TRUNCATE emptied only a
+partition or inheritance child.
+- **Destination, in `postgres_truncate.go`:**
+- Mirrors created before the new `InternalVersion_PostgresTruncate`
+ignore TRUNCATE, as they always did.
+- A TRUNCATE of only a partition or child fails with a
+
+**File**: `flow/connectors/postgres/cdc.go` (modified, +44/-0)
 ```diff
-@@ -52,6 +52,7 @@ const (
- 	MongoInvalidResumeToken              = "Invalid resume token"
- 	MongoTooManyCursorsOpened            = "Cannot open a new cursor since too many cursors are already opened"
- 	MongoSocketIOError                   = "Socket IO error"
-+	MongoWaitingForSnapshot              = "Error waiting for snapshot not less than"
+@@ -1043,6 +1043,11 @@ func PullCdcRecords[Items model.Items](
+ 							}
+ 						}
  
- 	// mysqlGeometryLinearRingNotClosedError is the specific WKB parse failure raised by the
- 	// go-geos library when a LinearRing's points do not close. Used to give a more specific code
-@@ -1059,6 +1060,11 @@ func GetErrorClass(ctx context.Context, err error) (ErrorClass, ErrorInfo) {
- 			return ErrorRetryRecoverable, mongoErrorInfo
- 		case 43: // CursorNotFound
- 			return ErrorRetryRecoverable, mongoErrorInfo
-+		case 50: // MaxTimeMSExpired
-+			if mongoCmdErr.HasErrorMessage(MongoWaitingForSnapshot) {
-+				return ErrorRetryRecoverable, mongoErrorInfo
-+			}
-+			return ErrorOther, mongoErrorInfo
- 		case 91: // ShutdownInProgress
- 			return ErrorIgnoreConnTemporary, mongoErrorInfo
- 		case 202: // NetworkInterfaceExceededTimeLimit
-```
-
-**File**: `flow/alerting/classifier_test.go` (modified, +32/-0)
-```diff
-@@ -1496,6 +1496,38 @@ func TestMongoNonExistentPathWithoutSocketIOErrorStaysOther(t *testing.T) {
- 	}, errInfo, "Unexpected error info")
++					case *model.TruncateRecord[Items]:
++						if err := addRecordWithKey(model.TableWithPkey{}, rec); err != nil {
++							return err
++						}
++
+ 					case *model.RelationRecord[Items]:
+ 						tableSchemaDelta := r.TableSchemaDelta
+ 						if len(tableSchemaDelta.AddedColumns) > 0 {
+@@ -1181,6 +1186,8 @@ func processMessage[Items model.Items](
+ 			slog.Any("Columns", msg.Columns))
+ 
+ 		return processRelationMessage[Items](ctx, p, currentClientXlogPos, msg, mappedRelID)
++	case *pglogrepl.TruncateMessage:
++		return processTruncateMessage[Items](p, xld.WALStart, msg), nil
+ 	case *pglogrepl.LogicalDecodingMessage:
+ 		logger.Debug("LogicalDecodingMessage",
+ 			slog.Bool("Transactional", msg.Transactional),
+@@ -1325,6 +1332,43 @@ func processUpdateMessage[Items model.Items](
+ 	}, nil
  }
  
-+func TestMongoMaxTimeMSExpiredWaitingForSnapshotShouldBeRecoverable(t *testing.T) {
-+	// the driver wraps every MaxTimeMSExpired error with context.DeadlineExceeded
-+	err := mongo.CommandError{
-+		Code: 50,
-+		Name: "MaxTimeMSExpired",
-+		Message: "Error waiting for snapshot not less than { ts: Timestamp(1794773779, 657), t: -1 }, " +
-+			"current relevant optime is { ts: Timestamp(1794773689, 892), t: 85 }. :: caused by :: operation exceeded time limit",
-+		Wrapped: context.DeadlineExceeded,
++/*
++processTruncateMessage returns a TruncateRecord of the mirrored tables a TRUNCATE emptied, or nil when it emptied none.
++Only Postgres destinations apply TRUNCATE, so it's ignored for the others; the destination decides what to do with it.
++
++A message lists every table the statement truncated, including those it cascaded to. A partition or inheritance child
++is part of its parent's destination table, so truncating it is reported separately, unless the parent is truncated too.
++*/
++func processTruncateMessage[Items model.Items](
++	p *PostgresCDCSource,
++	lsn pglogrepl.LSN,
++	msg *pglogrepl.TruncateMessage,
++) model.Record[Items] {
++	if p.cdcDestinationType != protos.DBType_POSTGRES {
++		return nil
 +	}
-+	errorClass, errInfo := GetErrorClass(t.Context(), fmt.Errorf("client-side update lookup failed: %w", err))
-+	require.Equal(t, ErrorRetryRecoverable, errorClass)
-+	require.Equal(t, ErrorInfo{
-+		Source: ErrorSourceMongoDB,
-+		Code:   "50",
-+	}, errInfo)
++	truncated := make(map[uint32]struct{}, len(msg.RelationIDs))
++	for _, relID := range msg.RelationIDs {
++		truncated[relID] = struct{}{}
++	}
++	record := &model.TruncateRecord[Items]{BaseRecord: p.baseRecord(lsn)}
++	for _, relID := range msg.RelationIDs {
++		if tableName, ok := p.srcTableIDNameMapping[relID]; ok {
++			record.DestinationTableNames = append(record.DestinationTableNames, p.tableNameMapping[tableName].Name)
++			continue
++		}
++		parentRelID := p.getParentRelIDIfPartitioned(relID)
++		parentName, parentMirrored := p.srcTableIDNameMapping[parentRelID]
++		if _, parentTruncated := truncated[parentRelID]; parentMirrored && !parentTruncated {
++			record.ChildOnlyDestinationTableNames = append(record.ChildOnlyDestinationTableNames, p.tableNameMapping[parentName].Name)
++		}
++	}
++	if len(record.DestinationTableNames) == 0 && len(record.ChildOnlyDestinationTableNames) == 0 {
++		return nil
++	}
++	return record
 +}
 +
-+func TestMongoMaxTimeMSExpiredOtherwiseStaysOther(t *testing.T) {
-+	err := mongo.CommandError{
-+		Code:    50,
-+		Name:    "MaxTimeMSExpired",
-+		Message: "operation exceeded time limit",
-+		Wrapped: context.DeadlineExceeded,
-+	}
-+	errorClass, errInfo := GetErrorClass(t.Context(), fmt.Errorf("change stream error: %w", err))
-+	require.Equal(t, ErrorOther, errorClass)
-+	require.Equal(t, ErrorInfo{
-+		Source: ErrorSourceMongoDB,
-+		Code:   "50",
-+	}, errInfo)
-+}
+ // processDeleteMessage processes a delete message and returns a DeleteRecord
+ func processDeleteMessage[Items model.Items](
+ 	p *PostgresCDCSource,
+```
+
+**File**: `flow/connectors/postgres/cdc_truncate_test.go` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++package connpostgres
 +
- func TestMongoTooManyCursorsOpenedShouldNotifyUser(t *testing.T) {
- 	// Name stays empty because DocumentDB sends no codeName
- 	err := mongo.CommandError{
++import (
++	"testing"
++
++	"github.com/jackc/pglogrepl"
++	"github.com/stretchr/testify/require"
++
++	"github.com/PeerDB-io/peerdb/flow/generated/protos"
++	"github.com/PeerDB-io/peerdb/flow/model"
++)
++
++// TestProcessTruncateMessage checks what the source reports for a TRUNCATE: nothing unless the destination is
++// Postgres, else the destination tables of the mirrored tables it emptied, and separately the parents of which it
++// emptied only a partition or child.
++func TestProcessTruncateMessage(t *testing.T) {
++	t.Parallel()
++	const otherRelID, unmirroredRelID uint32 = 200, 400
++	source := func(t *testing.T, destination protos.DBType) *PostgresCDCSource {
++		t.Helper()
++		p := newInheritanceTestCDCSource(t)
++		p.cdcDestinationType = destination
++		p.srcTableIDNameMapping[otherRelID] = "public.other"
++		p.tableNameMapping["public.other"] = model.SourceTableMapping{Name: "other"}
++		return p
++	}
++	truncate := func(t *testing.T, p *PostgresCDCSource, relIDs ...uint32) *model.TruncateRecord[model.RecordItems] {
++		t.Helper()
++		rec := processTruncateMessage[model.RecordItems](p, 1, &pglogrepl.TruncateMessage{RelationIDs: relIDs})
++		if rec == nil {
++			return nil
++		}
++		return rec.(*model.TruncateRecord[model.RecordItems])
++	}
++
++	t.Run("ignored unless the destination is Postgres", func(t *testing.T) {
++		t.Parallel()
++		require.Nil(t, truncate(t, source(t, protos.DBType_CLICKHOUSE), inhParentRelID))
++	})
++
++	t.Run("one record for every mirrored table the statement truncated", func(t *testing.T) {
++		t.Parallel()
++		// a CASCADE truncate lists every table it emptied, mirrored or not
++		rec := truncate(t, source(t, protos.DBType_POSTGRES), inhParentRelID, unmirroredRelID, otherRelID)
++		require.Equal(t, []string{"parent", "other"}, rec.DestinationTableNames)
++		require.Empty(t, rec.ChildOnlyDestinationTableNames)
++	})
++
++	t.Run("nothing mirrored, no record", func(t *testing.T) {
++		t.Parallel()
++		require.Nil(t, truncate(t, source(t, protos.DBType_POSTGRES), unmirroredRelID))
++	})
++
++	t.Run("a parent truncated with its children is the parent alone", func(t *testing.T) {
++		t.Parallel()
++		rec := truncate(t, source(t, protos.DBType_POSTGRES), inhParentRelID, inhChildARelID, inhChildBRelID)
++		require.Equal(t, []string{"parent"}, rec.DestinationTableNames)
++		require.Empty(t, rec.ChildOnlyDestinationTableNames)
++	})
++
++	t.Run("a child truncated without its parent is reported as such", func(t *testing.T) {
++		t.Parallel()
++		rec := truncate(t, source(t, protos.DBType_POSTGRES), inhChildARelID)
++		require.Empty(t, rec.DestinationTableNames)
++		require.Equal(t, []string{"parent"}, rec.ChildOnlyDestinationTableNames)
++	})
++}
+```
+
+**File**: `flow/connectors/postgres/client.go` (modified, +4/-4)
+```diff
+@@ -55,7 +55,7 @@ const (
+ 		SELECT r.*,_peerdb_record_type,_peerdb_unchanged_toast_columns, _peerdb_timestamp,
+ 		RANK() OVER (PARTITION BY %s ORDER BY _peerdb_timestamp DESC) AS _peerdb_rank
+ 		FROM %s.%s, jsonb_to_record(_peerdb_data) AS r(%s)
+-		WHERE _peerdb_batch_id = $1 AND _peerdb_destination_table_name = $2
++		WHERE _peerdb_batch_id = $1 AND _peerdb_destination_table_name = $2%s
+ 	)
+ 	MERGE INTO %s dst
+ 	USING (SELECT %s,_peerdb_record_type,_peerdb_unchanged_toast_columns
+@@ -67,7 +67,7 @@ const (
+ 	mergeStatementSQL = `WITH src_rank AS (
+ 		SELECT _peerdb_data,_peerdb_record_type,_peerdb_unchanged_toast_columns, _peerdb_timestamp,
+ 		RANK() OVER (PARTITION BY %s ORDER BY _peerdb_timestamp DESC) AS _peerdb_rank
+-		FROM %s.%s WHERE _peerdb_batch_id = $1 AND _peerdb_destination_table_name=$2
++		FROM %s.%s WHERE _peerdb_batch_id = $1 AND _peerdb_destination_table_name=$2%s
+ 	)
+ 	MERGE INTO %s dst
+ 	USING (SELECT %s,_peerdb_record_type,_peerdb_unchanged_toast_columns
+@@ -79,14 +79,14 @@ const (
+ 	fallbackUpsertStatementSQL = `WITH src_rank AS (
+ 		SELECT _peerdb_data,_peerdb_record_type,_peerdb_unchanged_toast_columns,
+ 		RANK() OVER (PARTITION BY %s ORDER BY _peerdb_timestamp DESC) AS _peerdb_rank
+-		FROM %s.%s WHERE _peerdb_batch_id=$1 AND _peerdb_destination_table_name=$2
++		FROM %s.%s WHERE _peerdb_batch_id=$1 AND _peerdb_destination_table_name=$2%s
+ 	)
+ 	INSERT INTO %s (%s)%s SELECT %s FROM src_rank WHERE _peerdb_rank=1 AND _peerdb_record_type!=2
+ 	ON CONFLICT (%s) DO %s`
+ 	fallbackDeleteStatementSQL = `WITH src_rank AS (
+ 		SELECT _peerdb_data,_peerdb_record_type,_peerdb_unchanged_toast_columns,
+ 		RANK() OVER (PARTITION BY %s ORDER BY _peerdb_timestamp DESC) AS _peerdb_rank
+-		FROM %s.%s WHERE _peerdb_batch_id=$1 AND _peerdb_destination_table_name=$2
++		FROM %s.%s WHERE _peerdb_batch_id=$1 AND _peerdb_destination_table_name=$2%s
+ 	)
+ 	%s src_rank WHERE %s AND src_rank._peerdb_rank=1 AND src_rank._peerdb_record_type=2`
+ 
+```
+
+**File**: `flow/connectors/postgres/normalize_apply.go` (modified, +13/-3)
+```diff
+@@ -64,6 +64,8 @@ type batchTable struct {
+ 	name string
+ 	// an update in the batch changes the row's primary key, or a delete has no primary key; see batchTablesSQL
+ 	primaryKeyMoves bool
++	// the source truncated the table during the batch
++	truncated bool
+ 	destinationTableIndexInfo
+ }
+ 
+@@ -104,12 +106,13 @@ const batchTablesSQL = `WITH mirror_tables AS (
+ 		bool_or(x._peerdb_record_type = 2 OR x._peerdb_record_type = 1 AND x._peerdb_match_data <> '{}') AS has_old_tuple,
+ 		bool_or(x._peerdb_record_type = 1 AND x._peerdb_match_data IS DISTINCT FROM '{}' AND EXISTS(SELECT FROM unnest(m.keys) k
+ 				WHERE (x._peerdb_data || x._peerdb_match_data)->k IS DISTINCT FROM x._peerdb_data->k)
+-			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved
++			OR x._peerdb_record_type = 2 AND EXISTS(SELECT FROM unnest(m.keys) k WHERE x._peerdb_data->>k IS NULL)) AS key_moved,
++		bool_or(x._peerdb_record_type = 3) AS truncated
+ 	FROM %s.%s x LEFT JOIN mirror_tables m ON m.name = x._peerdb_destination_table_name
+ 	WHERE x._peerdb_batch_id = $1
+ 	GROUP BY 1
+ )
+-SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves,
++SELECT b.name, coalesce(b.has_old_tuple AND b.key_moved, false) AS primary_key_moves, b.truncated,
+ 	coalesce(d.pk_unique, false), coalesce(d.secondary_unique, false)
+ FROM batch_tables b LEFT JOIN mirror_tables m ON m.name = b.name LEFT JOIN LATERAL (
+ 	SELECT bool_or(indisunique AND indpred IS NULL AND keyed = indnkeyatts) AS pk_unique,
+@@ -148,7 +151,7 @@ func (c *PostgresConnector) readBatchTables(
+ 	}
+ 	tables, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (batchTable, error) {
+ 		var t batchTable
+-		return t, row.Scan(&t.name, &t.primaryKeyMoves, &t.isPrimaryKeyUnique, &t.hasSecondaryUniqueIndex)
++		return t, row.Scan(&t.name, &t.primaryKeyMoves, &t.truncated, &t.isPrimaryKeyUnique, &t.hasSecondaryUniqueIndex)
+ 	})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("error while retrieving table names for normalization: %w", err)
+@@ -202,8 +205,15 @@ func (c *PostgresConnector) planBatch(
+ 	}
+ 
+ 	gen.dst = make(map[string]destinationTableIndexInfo, len(tables))
++	gen.truncated = make(map[string]struct{})
+ 	for _, t := range tables {
+ 		gen.dst[t.name] = t.destinationTableIndexInfo
++		if t.truncated {
++			gen.truncated[t.name] = struct{}{}
++		}
++	}
++	statements = append(statements, truncateStatements(tables, gen)...)
++	for _, t := range tables {
+ 		statements = append(statements, tableStatements(batchID, t, gen)...)
+ 	}
+ 
+```
+
+**File**: `flow/connectors/postgres/normalize_apply_test.go` (modified, +107/-0)
+```diff
+@@ -160,6 +160,63 @@ var applyCases = []applyCase{
+ 		},
+ 		expect: "1:2 2:5 3:6",
+ 	},
++	// TRUNCATE on the plain MERGE path: changes before it are dropped, and keys it freed are inserted again
++	{
++		table: "trm", ddl: "create table trm(id int primary key, v text); insert into trm values (1,'a'),(2,'b')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
++		raw: []string{
++			`1|{"id":"1","v":"a1"}|{}|`, `0|{"id":"3","v":"c"}|{}|`, `3|{}|{}|`,
++			`0|{"id":"1","v":"new"}|{}|`, `0|{"id":"4","v":"d"}|{}|`, `1|{"id":"4","v":"d2"}|{}|`,
++		},
++		expect: "1:new 4:d2",
++	},
++	// two TRUNCATEs in a batch: only the changes after the last one remain, and a final TRUNCATE leaves nothing
++	{
++		table: "trt", ddl: "create table trt(id int primary key, v text); insert into trt values (1,'a')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
++		raw:    []string{`0|{"id":"2","v":"b"}|{}|`, `3|{}|{}|`, `0|{"id":"3","v":"c"}|{}|`, `3|{}|{}|`, `0|{"id":"4","v":"d"}|{}|`},
++		expect: "4:d",
++	},
++	{
++		table: "tre", ddl: "create table tre(id int primary key, v text); insert into tre values (1,'a')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
++		raw:    []string{`0|{"id":"2","v":"b"}|{}|`, `3|{}|{}|`},
++		expect: "",
++	},
++	// TRUNCATE on the source order path: a key move before it is dropped, the one after it is applied
++	{
++		table: "trk", ddl: "create table trk(id int primary key, v text); insert into trk values (1,'a')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
++		raw: []string{
++			`1|{"id":"10","v":"a"}|{"id":"1","v":null}|`, `3|{}|{}|`,
++			`0|{"id":"1","v":"x"}|{}|`, `1|{"id":"2","v":"x"}|{"id":"1","v":null}|`,
++		},
++		expect: "2:x",
++	},
++	// TRUNCATE on the MERGE-or-replay path: the DO block's MERGE applies only the swap after it, into an empty table
++	{
++		table: "trs", ddl: "create table trs(id int primary key, code text not null unique); insert into trs values (1,'a'),(2,'b'),(3,'c')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"code", "text"}},
++		raw: []string{
++			`1|{"id":"3","code":"z"}|{}|`, `3|{}|{}|`, `0|{"id":"1","code":"a"}|{}|`, `0|{"id":"2","code":"b"}|{}|`,
++			`1|{"id":"1","code":"tmp"}|{}|`, `1|{"id":"2","code":"a"}|{}|`, `1|{"id":"1","code":"b"}|{}|`,
++		},
++		expect: "1:b 2:a",
++	},
++	// TRUNCATE of a table without a primary key: the whole-row replay keeps duplicates inserted after it
++	{
++		table: "trn", ddl: "create table trn(a int, b text); alter table trn replica identity full; insert into trn values (1,'x'),(1,'x')",
++		full: true, noKeys: true, cols: [][2]string{{"a", "int4"}, {"b", "text"}},
++		raw:    []string{`2|{"a":"1","b":"x"}|{"a":"1","b":"x"}|`, `3|{}|{}|`, `0|{"a":"2","b":"y"}|{}|`, `0|{"a":"2","b":"y"}|{}|`},
++		expect: "2:y 2:y",
++	},
++	// soft delete: TRUNCATE marks the rows deleted, like a DELETE would, and a key inserted again is live
++	{
++		table: "trd", ddl: "create table trd(id int primary key, v text, del bool not null default false, at timestamptz); insert into trd(id, v) values (1,'a'),(2,'b')",
++		soft: true, keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}},
++		raw:    []string{`1|{"id":"1","v":"a1"}|{}|`, `3|{}|{}|`, `0|{"id":"2","v":"b2"}|{}|`},
++		expect: "1:a 2:b2", deleted: "1:true:true 2:false:true",
++	},
+ 	// plain MERGE with unchanged TOAST: updates leaving out big, big and big2, or nothing (distinct toast column sets),
+ 	// and an insert then update whose TOAST value the pull side backfilled from the insert
+ 	{
+@@ -628,3 +685,53 @@ func TestNormalizeThroughput(t *testing.T) {
+ 		t.Logf("BENCH shape=%s rows=%d normalize_s=%.2f", shape, rows, time.Since(start).Seconds())
+ 	}
+ }
++
++// TestNormalizeRecordsTruncateForeignKey truncates a parent and a child that references it in one batch. Truncated
++// one at a time, the parent would fail on the child's foreign key; the source truncated them in one statement.
++func TestNormalizeRecordsTruncateForeignKey(t *testing.T) {
++	c := newApplyConnector(t)
++	job := setupApplyJob(t, c)
++	parent := applyCase{
++		table: "fkp", ddl: "create table fkp(id int primary key, v text); insert into fkp values (1,'a')",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"v", "text"}}, expect: "10:p",
++	}
++	child := applyCase{
++		table: "fkc", ddl: "create table fkc(id int primary key, pid int references fkp(id)); insert into fkc values (1,1)",
++		keys: []string{"id"}, cols: [][2]string{{"id", "int4"}, {"pid", "int4"}}, expect: "1:10",
++	}
++	for _, ac := range []applyCase{parent, child} {
++		_, err := c.conn.Exec(t.Context(), ac.ddl)
++		require.NoError(t, err)
++	}
++	// the sync side writes one TRUNCATE row per table of the statement, with the same timestamp
++	insertRaw(t, c, job, "fkp", 1, 1, []string{`3|{}|{}|`})
++	insertRaw(t, c, job, "fkc", 1, 1, []string{`3|{}|{}|`})
++	insertRaw(t, c, job, "fkp", 1, 2, []string{`0|{"id":"10","v":"p"}|{}|`})
++	insertRaw(t, c, job, "fkc", 1
+```
+
+**File**: `flow/connectors/postgres/normalize_ordered.go` (modified, +3/-2)
+```diff
+@@ -172,8 +172,9 @@ func (n *normalizeStmtGenerator) orderedBlock(dstTable string) string {
+ 	return fmt.Sprintf(`<<_peerdb_apply>> DECLARE r record; batch_id bigint := current_setting('%s')::bigint; BEGIN
+ FOR r IN SELECT %s FROM %s.%s x, jsonb_to_record(x._peerdb_data) n(%s),
+ jsonb_to_record(x._peerdb_data || coalesce(x._peerdb_match_data, '{}')) o(%s)
+-WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = %s ORDER BY x._peerdb_timestamp
++WHERE x._peerdb_batch_id = _peerdb_apply.batch_id AND x._peerdb_destination_table_name = %s%s ORDER BY x._peerdb_timestamp
+ LOOP %s END LOOP; END`, normalizeBatchIDSetting, strings.Join(sel, ","),
+ 		n.metadataSchema, n.rawTableName, strings.Join(newDefs, ","), strings.Join(oldDefs, ","),
+-		utils.QuoteLiteral(dstTable), body)
++		utils.QuoteLiteral(dstTable), n.afterLastTruncate(dstTable, "x._peerdb_", "_peerdb_apply.batch_id", utils.QuoteLiteral(dstTable)),
++		body)
+ }
+```
+
+**File**: `flow/connectors/postgres/normalize_stmt_generator.go` (modified, +7/-2)
+```diff
+@@ -31,6 +31,8 @@ type normalizeStmtGenerator struct {
+ 	alwaysIdentityColumns map[string][]string
+ 	// destination table catalog info, read per batch
+ 	dst map[string]destinationTableIndexInfo
++	// destination tables with a TRUNCATE in the batch
++	truncated map[string]struct{}
+ 	// Postgres metadata schema
+ 	metadataSchema string
+ 	// Postgres version 15 introduced MERGE, fallback statements before that
+@@ -162,11 +164,12 @@ func (n *normalizeStmtGenerator) generateFallbackStatements(
+ 	}
+ 	fallbackUpsertStatement := fmt.Sprintf(fallbackUpsertStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+-		n.rawTableName, parsedDstTable.String(), insertColumnsSQL, n.overridingClause(dstTableName), flattenedCastsSQL,
++		n.rawTableName, n.afterLastTruncate(dstTableName, "_peerdb_", "$1", "$2"), parsedDstTable.String(), insertColumnsSQL,
++		n.overridingClause(dstTableName), flattenedCastsSQL,
+ 		strings.Join(quotedPrimaryKeys, ","), conflictAction)
+ 	fallbackDeleteStatement := fmt.Sprintf(fallbackDeleteStatementSQL,
+ 		strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","), n.metadataSchema,
+-		n.rawTableName, deleteUpdate, deleteWhereClauseSQL)
++		n.rawTableName, n.afterLastTruncate(dstTableName, "_peerdb_", "$1", "$2"), deleteUpdate, deleteWhereClauseSQL)
+ 
+ 	return []string{fallbackUpsertStatement, fallbackDeleteStatement}
+ }
+@@ -283,6 +286,7 @@ func (n *normalizeStmtGenerator) generateMergeStatement(
+ 			n.metadataSchema,
+ 			n.rawTableName,
+ 			strings.Join(recordDefs, ","),
++			n.afterLastTruncate(dstTableName, "_peerdb_", "$1", "$2"),
+ 			parsedDstTable.String(),
+ 			selectExprsSQL,
+ 			strings.Join(primaryKeySelectSQLArray, " AND "),
+@@ -298,6 +302,7 @@ func (n *normalizeStmtGenerator) generateMergeStatement(
+ 			strings.Join(slices.Collect(maps.Values(primaryKeyColumnCasts)), ","),
+ 			n.metadataSchema,
+ 			n.rawTableName,
++			n.afterLastTruncate(dstTableName, "_peerdb_", "$1", "$2"),
+ 			parsedDstTable.String(),
+ 			selectExprsSQL,
+ 			strings.Join(primaryKeySelectSQLArray, " AND "),
+```
+
+**File**: `flow/connectors/postgres/postgres.go` (modified, +4/-1)
+```diff
+@@ -55,7 +55,9 @@ type PostgresConnector struct {
+ 	replLock               sync.Mutex
+ 	closeLock              sync.Mutex
+ 	pgVersion              shared.PGVersion
+-	cdcStoreEnabled        bool
++	// the destination of the mirror this connector pulls CDC for, when it's a source
++	cdcDestinationType protos.DBType
++	cdcStoreEnabled    bool
+ }
+ 
+ func NewPostgresConnectorWithCDCDestination(
+@@ -209,6 +211,7 @@ func newPostgresConnector(
+ 		rdsAuth:                rdsAuth,
+ 		cloudSQLDialer:         cloudSQLDialer,
+ 		cdcStoreEnabled:        cdcStoreEnabled,
++		cdcDestinationType:     destinationType,
+ 	}
+ 
+ 	tunnel.StartKeepalive(context.Background(), func() {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1981,26 +2346,49 @@ cluster, like a resharding.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. flow): classify mongodb code 50 MaxTimeMsExpired as recoverable
+## X. PG-PG: replicate TRUNCATE to the destination
 
 **RULE**:
-When implementing operations in `flow/alerting/classifier.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/cdc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eae2e09b`: flow): classify mongodb code 50 MaxTimeMsExpired as recoverable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ee7b1ae`: PG-PG: replicate TRUNCATE to the destination. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/alerting/classifier.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/cdc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	MongoWaitingForSnapshot              = "Error waiting for snapshot not less than"
-		case 50: // MaxTimeMSExpired
-			if mongoCmdErr.HasErrorMessage(MongoWaitingForSnapshot) {
-				return ErrorRetryRecoverable, mongoErrorInfo
-			}
-			return ErrorOther, mongoErrorInfo
+					case *model.TruncateRecord[Items]:
+						if err := addRecordWithKey(model.TableWithPkey{}, rec); err != nil {
+							return err
+						}
+
+	case *pglogrepl.TruncateMessage:
+		return processTruncateMessage[Items](p, xld.WALStart, msg), nil
+/*
+processTruncateMessage returns a TruncateRecord of the mirrored tables a TRUNCATE emptied, or nil when it emptied none.
+Only Postgres destinations apply TRUNCATE, so it's ignored for the others; the destination decides what to do with it.
+
+A message lists every table the statement truncated, including those it cascaded to. A partition or inheritance child
+is part of its parent's destination table, so truncating it is reported separately, unless the parent is truncated too.
+*/
+func processTruncateMessage[Items model.Items](
+	p *PostgresCDCSource,
+	lsn pglogrepl.LSN,
+	msg *pglogrepl.TruncateMessage,
+) model.Record[Items] {
+	if p.cdcDestinationType != protos.DBType_POSTGRES {
+		return nil
+	}
+	truncated := make(map[uint32]struct{}, len(msg.RelationIDs))
+	for _, relID := range msg.RelationIDs {
+		truncated[relID] = struct{}{}
+	}
+	record := &model.TruncateRecord[Items]{BaseRecord: p.baseRecord(lsn)}
+	for _, relID := range msg.RelationIDs {
+		if ta
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2010,4 +2398,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eae2e09b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ee7b1ae` are properly handled with clean fallback behavior.
