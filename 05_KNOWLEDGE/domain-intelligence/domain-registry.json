@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T15:20:05.897Z",
+  "last_updated": "2026-12-08T15:32:20.488Z",
   "total_records": 3634,
   "domains": {
     "A": {
@@ -10652,8 +10652,8 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-research-knowledge-intelligence-e.md",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "content_hash": "880754213a989b7bb891461d1c29ea71b55c7151b3510dc5e940701e342c5c54",
-      "created_at": "2026-12-04T00:17:52.755Z"
+      "content_hash": "81cbe4ef8f7e37ee64028f9ee3b2c80830b81ebbeef831f23afa8ea1a261cca5",
+      "created_at": "2026-12-08T15:31:57.126Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants",
@@ -10712,8 +10712,8 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-learnings-research-knowledge-inte.md",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
-      "content_hash": "7d611d7a4d28991353a7bf1409ce413d27b69439a665b13c3ec445a514b09df5",
-      "created_at": "2026-12-04T00:18:04.578Z"
+      "content_hash": "42a884e7b3d90b6350ca46e3363ec06941e0f70cf73decef34f1352bebeff0f3",
+      "created_at": "2026-12-08T15:32:16.566Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -16425,8 +16425,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "5f5c4d4ff896ef531c9975d5269e8d5b9f4fc550212e417a1f1e194da0c6055a",
-      "created_at": "2026-12-08T14:35:24.656Z"
+      "content_hash": "3914ccf0e07a06ebe46211f70ea9deabdb2d408270f74009f127add74c44143d",
+      "created_at": "2026-12-08T15:32:20.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -35355,8 +35355,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "67d2144ab763f35c62d71eb4b8de3c7f310d65b4830b0f37f7a49e05347e672c",
-      "created_at": "2026-12-07T09:12:11.252Z"
+      "content_hash": "e2df2b68e5240dd3c871ea3f0aa00450fc49b581a0847f8099ac7f706a04a701",
+      "created_at": "2026-12-08T15:32:12.659Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -40329,8 +40329,8 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-learnings-technical-construction-intelligence-infiniflow-inf.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "eeedbb36c1020ec7ded0320f8b166ec0a224e539f2291d60c8925b7d0c478ba8",
-      "created_at": "2026-12-07T09:12:18.718Z"
+      "content_hash": "87a57b61abfdcc88a39b3d68cc6755a603dbfff5adac49e7569f83976aae2588",
+      "created_at": "2026-12-08T15:32:18.643Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",

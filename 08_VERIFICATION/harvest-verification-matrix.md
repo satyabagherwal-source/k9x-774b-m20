@@ -17166,3 +17166,5 @@
 | `CYCLE-20261208-HQ18` | `2026-12-08T15:19:29.036Z` | `kcl-lang/kcl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12942` | Yes (`259fd391...`) |
 | `CYCLE-20261208-HRXZ` | `2026-12-08T15:19:31.511Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12943` | Yes (`292c0ac9...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T15:20:05.259Z` | `kcl-lang-kcl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-FD9DF955` [Domain I] | Yes (`c12db73c...`) |
+| `CYCLE-20261208-XQY9` | `2026-12-08T15:31:56.721Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`3f0c1551...`) |
+| `CYCLE-20261208-Y2N3` | `2026-12-08T15:32:11.871Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12944` | Yes (`d6ad169e...`) |

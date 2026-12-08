@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T15:08:53.875Z",
+  "updated_at": "2026-12-08T15:32:17.813Z",
   "stats": {
-    "total_discovered": 15835,
-    "approved_pending_harvest": 15057,
+    "total_discovered": 15839,
+    "approved_pending_harvest": 15061,
     "harvested_count": 0,
     "rejected_count": 778,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15053,
-      "OFFICIAL_DOCUMENTATION": 445,
+      "COMMUNITY_AND_EXPERT": 15056,
+      "OFFICIAL_DOCUMENTATION": 446,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
@@ -342954,6 +342954,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/smallstep-cli-learnings.md",
         "fileName": "smallstep-cli-learnings.md"
+      }
+    },
+    "SRC-A3927D8801B2": {
+      "id": "SRC-A3927D8801B2",
+      "url": "https://infiniflow.org/docs/dev/pysdk_api_reference",
+      "title": "https://infiniflow.org/docs/dev/pysdk_api_reference",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T15:32:17.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-943F3D92B11F": {
+      "id": "SRC-943F3D92B11F",
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/systemd",
+      "title": "https://learn.microsoft.com/en-us/windows/wsl/systemd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T15:32:17.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-8D4CFA1FC0FB": {
+      "id": "SRC-8D4CFA1FC0FB",
+      "url": "https://docs.docker.com/engine/install/ubuntu",
+      "title": "https://docs.docker.com/engine/install/ubuntu",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T15:32:17.657Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
+      }
+    },
+    "SRC-103560F74706": {
+      "id": "SRC-103560F74706",
+      "url": "https://github.com/infiniflow/infinity/releases",
+      "title": "https://github.com/infiniflow/infinity/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T15:32:17.813Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
+        "fileName": "infiniflow-infinity-learnings.md"
       }
     }
   }

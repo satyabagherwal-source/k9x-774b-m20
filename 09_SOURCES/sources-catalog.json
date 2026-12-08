@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "e3c907b1",
+    "sourceVersion": "1fb7cf22",
     "license": "Apache-2.0",
-    "contentHash": "4c1144c6a81963aa9c5544bc5f62a39d728d09b18c17469c9c6e75d065053d7a",
-    "lastHarvestedAt": "2026-12-07T09:12:10.440Z",
+    "contentHash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
+    "lastHarvestedAt": "2026-12-08T15:32:11.876Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -11645,8 +11645,8 @@
     "sourceUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
     "sourceVersion": "hf-efficient-large-model-open-h3-regenerate-2k",
     "license": "Open-Source",
-    "contentHash": "299707471593d79576bf5eba80231d4cc6a6689dfc3486536b98c89aa03b07ee",
-    "lastHarvestedAt": "2026-12-04T00:17:52.439Z",
+    "contentHash": "3f0c1551160a7f395cd6ccf5a2d953cd1ca087c11a4fbebb591661c455c777db",
+    "lastHarvestedAt": "2026-12-08T15:31:56.726Z",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k"
   },
   "hf-atomicchat-lfm3-1.7b-uncensored-gguf": {

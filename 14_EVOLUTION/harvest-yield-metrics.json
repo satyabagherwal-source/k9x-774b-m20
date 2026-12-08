@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T15:19:31.522Z",
-  "total_cycles_completed": 16221,
-  "total_learnings_persisted": 16221,
-  "total_rules_promoted": 14018,
+  "last_updated": "2026-12-08T15:32:11.884Z",
+  "total_cycles_completed": 16223,
+  "total_learnings_persisted": 16223,
+  "total_rules_promoted": 14019,
   "history": [
-    {
-      "timestamp": "2026-12-07T19:14:50.606Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T19:14:54.959Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T23:33:29.971Z",
       "repository": "mhss1/MyBrain",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T15:19:31.522Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T15:31:56.734Z",
+      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
+      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T15:32:11.884Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

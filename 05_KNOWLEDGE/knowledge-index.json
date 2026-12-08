@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T15:20:06.161Z",
+  "last_updated": "2026-12-08T15:32:20.843Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32466,
+  "total_items": 32469,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114159,9 +114159,9 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "880754213a989b7bb891461d1c29ea71b55c7151b3510dc5e940701e342c5c54",
+      "content_hash": "81cbe4ef8f7e37ee64028f9ee3b2c80830b81ebbeef831f23afa8ea1a261cca5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:17:52.755Z"
+      "persisted_at": "2026-12-08T15:31:57.126Z"
     },
     "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484": {
       "item_id": "candidate_directive-resolve-azure-germany-regions-and-explicit-storage-authorities-55484",
@@ -114207,9 +114207,9 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d611d7a4d28991353a7bf1409ce413d27b69439a665b13c3ec445a514b09df5",
+      "content_hash": "42a884e7b3d90b6350ca46e3363ec06941e0f70cf73decef34f1352bebeff0f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:18:04.578Z"
+      "persisted_at": "2026-12-08T15:32:16.566Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -220611,8 +220611,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "e3c907b1",
-      "content_hash": "4c1144c6a81963aa9c5544bc5f62a39d728d09b18c17469c9c6e75d065053d7a",
+      "source_version": "1fb7cf22",
+      "content_hash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220720,6 +220720,11 @@
           "number": 12729,
           "title": "keep a table's full-text analyzers as a restart reads them",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12944,
+          "title": "order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220727,7 +220732,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T09:12:10.041Z",
+      "verified_at": "2026-12-08T15:32:11.477Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220781,10 +220786,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "e3c907b1",
-      "content_hash": "b3c1a4783595d61349c78f0f40bf80babcfcf4ce9b6ac8e9ae6425e2dd9f09e9",
+      "source_version": "1fb7cf22",
+      "content_hash": "60265601f4f02f76b0f9bbad06259b977168f80d1cac47730eaa3f03bfee8932",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:12:11.580Z"
+      "persisted_at": "2026-12-08T15:32:12.989Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -220964,9 +220969,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "33722e11835dde1725b24a6fdc9a4ddc97ded550077f6b1204591dfc8f677462",
+      "content_hash": "ed3f9b8cce0bfc0dce7916e24c1de07706d412a32d35d55b9bc66c1376ba27d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T09:12:19.085Z"
+      "persisted_at": "2026-12-08T15:32:18.991Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -233553,9 +233558,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f5c4d4ff896ef531c9975d5269e8d5b9f4fc550212e417a1f1e194da0c6055a",
+      "content_hash": "3914ccf0e07a06ebe46211f70ea9deabdb2d408270f74009f127add74c44143d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:35:24.656Z"
+      "persisted_at": "2026-12-08T15:32:20.488Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233565,9 +233570,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "283c69760e11fe35797f7d1129572be28b470a8814eb07086dece7bfe0f40ca8",
+      "content_hash": "8bb796242f176edea4ea632715d2a07939941188461bd995d0a616fa2bc58042",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T14:35:24.992Z"
+      "persisted_at": "2026-12-08T15:32:20.843Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -298322,7 +298327,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
       "source_version": "hf-efficient-large-model-open-h3-regenerate-2k",
-      "content_hash": "299707471593d79576bf5eba80231d4cc6a6689dfc3486536b98c89aa03b07ee",
+      "content_hash": "3f0c1551160a7f395cd6ccf5a2d953cd1ca087c11a4fbebb591661c455c777db",
       "dossier_path": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md",
       "promoted_rules": [],
@@ -298331,7 +298336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:17:52.079Z",
+      "verified_at": "2026-12-08T15:31:56.307Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312298,10 +312303,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "e3c907b1",
-      "content_hash": "67d2144ab763f35c62d71eb4b8de3c7f310d65b4830b0f37f7a49e05347e672c",
+      "source_version": "1fb7cf22",
+      "content_hash": "e2df2b68e5240dd3c871ea3f0aa00450fc49b581a0847f8099ac7f706a04a701",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:12:11.252Z"
+      "persisted_at": "2026-12-08T15:32:12.659Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -332607,9 +332612,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "eeedbb36c1020ec7ded0320f8b166ec0a224e539f2291d60c8925b7d0c478ba8",
+      "content_hash": "87a57b61abfdcc88a39b3d68cc6755a603dbfff5adac49e7569f83976aae2588",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T09:12:18.718Z"
+      "persisted_at": "2026-12-08T15:32:18.643Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -450060,13 +450065,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X1C5-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y90T-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2720fb4224e9c46c4f9feb7b94ecd54227c7a9edb93ec444488ebf78e75ecc61",
+      "content_hash": "f959469630d4517ebd7ff06e92d63f42216d1053a8ae418758294ac14846238a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:35:24.294Z"
+      "persisted_at": "2026-12-08T15:32:20.141Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -451732,6 +451737,44 @@
       "content_hash": "8a0c4a315b411c3aaafa70b5576437d7dff6ec1bf6c453e383ed50437909d381",
       "domain_letter": "I",
       "persisted_at": "2026-12-08T15:20:05.624Z"
+    },
+    "rule-12944": {
+      "learning_id": "rule-12944",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12944,
+      "title": "order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "1fb7cf22",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:32:11.477Z"
+    },
+    "candidate_directive-order-negative-bigint-datetime-timestamp-secondary-keys-by-value": {
+      "item_id": "candidate_directive-order-negative-bigint-datetime-timestamp-secondary-keys-by-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y2Z4-order-negative-bigint-datetime-timestamp-secondary-keys-by-value.md",
+      "title": "order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value",
+      "repository": "infiniflow/infinity",
+      "source_version": "1fb7cf22",
+      "content_hash": "78496667491cc1c69357b15ef05ba5ec9c3d475ef38ac9f906c3bca6631d6696",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T15:32:12.312Z"
+    },
+    "candidate_directive-rust-engine-order-negative-bigint-datetime-timestamp-secondary-keys-by-value": {
+      "item_id": "candidate_directive-rust-engine-order-negative-bigint-datetime-timestamp-secondary-keys-by-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y7LG-rust-engine-order-negative-bigint-datetime-timestamp-secondary-keys-by-value.md",
+      "title": "rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7d7fac40b96f01e5c1c4875c30cb753110e9943e8b1f5219381dd9640e796e7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T15:32:18.300Z"
     }
   },
   "ai-builder-brain": {

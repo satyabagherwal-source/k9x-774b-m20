@@ -17199,3 +17199,5 @@ Every entry in this ledger must capture:
 | `learn-github-kcl-lang-kcl` | `https://github.com/kcl-lang/kcl` | `ebd6893b` | Multi-dimensional audit evidence | 2026-12-08T15:19:29.040Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `ce723252` | Multi-dimensional audit evidence | 2026-12-08T15:19:31.516Z |
 | `learn-dom-i-fd9df955` | `project://kcl-lang-kcl` | `ebd6893b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md` | 2026-12-08T15:20:05.259Z |
+| `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-08T15:31:56.726Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `1fb7cf22` | Multi-dimensional audit evidence | 2026-12-08T15:32:11.876Z |

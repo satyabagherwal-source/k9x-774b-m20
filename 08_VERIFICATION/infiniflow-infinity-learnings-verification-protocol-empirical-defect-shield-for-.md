@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T09:12:18.200Z",
+  "timestamp": "2026-12-08T15:32:18.109Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T09:12:18.200Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T15:32:18.109Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `e3c907b1`  
+> **Source Version**: `1fb7cf22`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T09:12:08.618Z  
+> **Timestamp**: 2026-12-08T15:32:10.065Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:09:46.093Z  
+> **Harvest Timestamp**: 2026-12-08T15:32:10.058Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4787 stars
+- **Stars / Engagement**: 4790 stars
 
 ---
 
@@ -1408,499 +1408,37 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3c907b1` (2026-12-07)
-**Commit Message**: fix(rust-engine): keep a table's full-text analyzers as a restart reads them (#3628)
+### Incident Patch 1: `42580837` (2026-12-08)
+**Commit Message**: fix(rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value (#3642)
 
-**File**: `rust_engine/crates/executor/src/engine/ddl.rs` (modified, +15/-1)
-```diff
-@@ -388,7 +388,18 @@ impl Engine {
-             // A build that is running right now may target an index being
-             // dropped; the bump keeps it from publishing after the fact.
-             if !text_ids.is_empty() {
--                entry.text_epoch = entry.text_epoch.wrapping_add(1);
-+                let current = entry.text_epoch;
-+                let next = current.wrapping_add(1);
-+                entry.text_epoch = next;
-+                // The caches left index rows a drop does not move, so the ones
-+                // current before it stay current, as a compaction re-stamps the
-+                // ones it keeps. Left on the old epoch, `DROP INDEX` of one
-+                // `FULLTEXT` index made every other one answer "not loaded".
-+                for built in entry.text_built.values_mut() {
-+                    if built.0 == current {
-+                        built.0 = next;
-+                    }
-+                }
-             }
-             for id in &text_ids {
-                 entry.text_built.remove(id);
-@@ -434,6 +445,9 @@ impl Engine {
-                 entry.hnsw_topup = true;
-             }
-         }
-+        // The analyzer maps still name the dropped records, so a query could be
-+        // analyzed with a dropped index's analyzer until a restart.
-+        self.reload_analyzers(table);
-         self.recompute_memindex_total();
-     }
- 
-```
+Fixes #3641
 
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +125/-40)
-```diff
-@@ -150,6 +150,37 @@ impl TailState {
-     }
- }
- 
-+#[cfg(test)]
-+type AnalyzerFillHook = Box<dyn FnOnce(&Engine)>;
-+
-+#[cfg(test)]
-+thread_local! {
-+    /// Runs inside [`Engine::hydrate_analyzers`] after it read the catalog and
-+    /// before it fills the maps. The tests use it to land a DDL in exactly that
-+    /// window, which is otherwise a race.
-+    static ANALYZER_FILL_HOOK: std::cell::RefCell<Option<AnalyzerFillHook>> =
-+        const { std::cell::RefCell::new(None) };
-+}
-+
-+/// Installs [`ANALYZER_FILL_HOOK`] for this thread; it runs once.
-+#[cfg(test)]
-+pub(crate) fn set_analyzer_fill_hook(hook: AnalyzerFillHook) {
-+    ANALYZER_FILL_HOOK.with(|slot| *slot.borrow_mut() = Some(hook));
-+}
-+
-+#[cfg(test)]
-+thread_local! {
-+    /// How many of the next catalog reads of [`Engine::try_hydrate_analyzers`]
-+    /// on this thread fail, as a storage error would.
-+    static ANALYZER_READ_FAILS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
-+}
-+
-+/// Fails the next `count` analyzer fills' catalog reads on this thread.
-+#[cfg(test)]
-+pub(crate) fn fail_analyzer_reads(count: u32) {
-+    ANALYZER_READ_FAILS.with(|fails| fails.set(count));
-+}
-+
- impl Engine {
-     /// Rebuilds all declared indexes from stored rows (called on open).
-     pub(crate) fn rebuild_indexes(&self) -> Result<()> {
-@@ -5227,7 +5258,7 @@ impl Engine {
-         table: &str,
-         columns: &[String],
-         predicate: &expression::Expr,
--    ) -> Vec<planner::index_scan::FulltextTerms> {
-+    ) -> Result<Vec<planner::index_scan::FulltextTerms>> {
-         let mut out = Vec::new();
-         let mut pending = vec![predicate];
-         while let Some(expr) = pending.pop() {
-@@ -5239,16 +5270,21 @@ impl Engine {
-                     // A column with no full-text index is rejected by the
-                     // executor before the evaluator runs; leaving it out keeps
-                     // the words as written rather than inventing an analyzer.
-+                    // A failed read is an error: read as no index, an indexed
-+                    // column kept the words as written too.
-                     let indexed = self
-                         .storage
-                         .catalog
--                        .indexes_of_table(table)
--                        .unwrap_or_default()
-+                        .indexes_of_table(table)?
-                         .iter()
-                         .any(|im| {
-                             im.column == name && im.index_type.eq_ignore_ascii_case("FULLTEXT")
-                         });
-                     if indexed {
-+                        // The analyzer maps, read fallibly: a failed read left
-+                        // them unfilled, and the text was analyzed with the
-+                        // default analyzer.
-+                        self.try_hydrate_analyzers(table)?;
-                         let tokenizer = self.index_tokenizer(table, &name);
-                         out.push(planner::index_scan::FulltextTerms {
-                             column: name,
-@@ -5265,7 +5301,7 @@ impl Engine {
-                 _ => {}
-             }
-         }
--        out
-+        Ok(out)
-     }
- 
-     pub(crate) fn index_name_pairs(&self, table: &str) -> Result<Vec<(String, String)>> {
-@@ -5695,36 +5731,71 @@ impl Engine {
- 
-     /// Fills a table's analyzer maps from the catalog's index records.
-     ///
--    /// `CREATE INDEX … WITH (analyzer=…)` is the only writer of `analyzers`,
--    /// `analyzers_by_index` and `column_index_analyzers`, so a reopened process
--    /// starts with all three empty: `index_tokenizer` then fell back to the
-+    /// A reopened process starts with `analyzers`, `analyzers_by_index` and
-+    /// `column_index_analyzers` empty: `index_tokenizer` then fell back to the
-     /// default analyzer, and an index rebuilt from the persisted rows
-     /// re-tokenised every row with it. That silently changed the answer of a
-     /// `ngram`/`ik`/`rag-chinese` column and dropped the doc payload of a
-     /// `rankfeatures` one. Each `FULLTEXT` record keeps its analyzer in its
--    /// catalog `options`, so the maps are rebuilt from there once per table.
-+    /// catalog `options`, so the maps are rebuilt from there.
-+    ///
-+    /// This is also how a running process sees its own `CREATE INDEX` and
-+    /// `DROP INDEX` ([`Self::reload_analyzers`]), so it holds what a restart
-+    /// would. Those statements used to patch the maps themselves, each with
-+    /// its own rule: an index declared without an analyzer was recorded
-+    /// nowhere, so it was built and queried with the column's other index's
-+    /// analyzer instead of the `standard` its record names, and a dropped
-+    /// index's analyzer stayed the column's, so `regex()` was rewritten
-+    /// against a sparse-gram index that was gone.
-+    ///
-+    /// A catalog read that fails leaves the maps as they were and not marked
-+    /// filled, so the next reader tries again; [`Self::try_hydrate_analyzers`]
-+    /
-```
+## Summary
 
-**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +25/-26)
-```diff
-@@ -2280,29 +2280,10 @@ impl Engine {
-                 // in-memory registry (the reference keys `MemIndex` by
-                 // `(index_id, segment)`); a column may carry several indexes.
-                 let created_index_id = Some(created_meta.id);
--                // remember the analyzer so fulltext matching can tokenise compatibly
--                // The option name is `ANALYZER` in SQL but `analyzer` over the
--                // API (the reference lower-cases every `InitParameter` there),
--                // so match it case-insensitively.
--                if let Some((_, a)) = opts
--                    .iter()
--                    .find(|(k, _)| k.eq_ignore_ascii_case("ANALYZER"))
--                {
--                    // C++ keeps `InitParameter::param_value_` verbatim: the
--                    // name is case sensitive and its suffix carries parameters
--                    // (`whitespace-<delims>`, `ngram-<n>`, `rag-fine-<lang>`).
--                    let a = a.trim().trim_matches(|c| c == '\'' || c == '"').to_string();
--                    let key = self.table_key(table);
--                    let mut tables = self.tables.lock().unwrap();
--                    let entry = tables.entry(key).or_default();
--                    entry.analyzers.insert(column.clone(), a.clone());
--                    entry
--                        .column_index_analyzers
--                        .entry(column.clone())
--                        .or_default()
--                        .insert(name.clone(), a.clone());
--                    entry.analyzers_by_index.insert(name.clone(), a);
--                }
-+                // The next query reads the new record's analyzer back from the
-+                // catalog, as a restart reads it: a record declared without one
-+                // names `standard` there.
-+                self.reload_analyzers(table);
-                 // A functional index is materialised from its base column; the
-                 // expression itself is not a column of the table.
-                 let has_rows = self
-@@ -2352,10 +2333,28 @@ impl Engine {
-                 // moved the cost into the first query and produced an index that
-                 // did not exist on disk until somebody searched.
-                 if has_rows && index_type.eq_ignore_ascii_case("FULLTEXT") {
--                    let tokenizer = self.index_tokenizer(table, column);
-+                    // Built with the analyzer of the record just created, taken
-+                    // from the record rather than from the table's analyzer
-+                    // maps: a fill of those can fail or overlap another DDL,
-+                    // and the index would then hold another analyzer's
-+                    // postings. The name as the catalog stores it, so a
-+                    // restart builds the index the same way: trimmed of spaces
-+                    // and quotes, and `standard` for a record declared without.
-+                    let analyzer = created_meta
-+                        .options
-+                        .iter()
-+                        .find(|(key, _)| key.eq_ignore_ascii_case("ANALYZER"))
-+                        .map_or("standard", |(_, value)| {
-+                            value.trim().trim_matches(|c| c == '\'' || c == '"')
-+                        });
-                     if let Some(index_id) = created_index_id {
--                        self.text_index_with_tokenizer_of_id(table, index_id, column, tokenizer)
--                            .await?;
-+                        self.text_index_for_id(
-+                            table,
-+                            index_id,
-+                            column,
-+                            TextTokenizer::from_analyzer_name(analyzer),
-+                        )
-+                        .await?;
-                     }
-                 }
-                 if index_type.eq_ignore_ascii_case("HNSW") {
-```
+`Key::ordered_bytes` gives the byte order of a secondary index's memory
+tail and of every bitmap build's sort. For `Key::I64` it used
+`ordered_u64_bits`, the float mapping, which flips every bit of a
+negative value, so negative `BIGINT`, `DATETIME` and `TIMESTAMP` keys
+sorted backwards (`-2` after `-1`). A range between two negative values
+became a reversed `BTreeMap` range and panicked while the tail's lock
+was held, so every later query on that index failed with a poisoned lock
+until a restart. Other queries missed rows or returned nothing (the
+table in #3641).
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +11/-4)
-```diff
-@@ -5619,6 +5619,7 @@ impl Default for TableEntry {
-             imports: None,
-             analyzers_by_index: Default::default(),
-             analyzers_loaded: false,
-+            analyzers_epoch: 0,
-             column_index_analyzers: Default::default(),
-             comments: Default::default(),
-             hnsw_mem: Default::default(),
-@@ -6064,7 +6065,8 @@ pub(crate) struct TableEntry {
-     pub(crate) delete_ts: Option<Vec<u64>>,
-     /// Segments allocated by the row-id allocator, by id.
-     pub(crate) segments: std::collections::BTreeMap<u32, SegmentEntry>,
--    /// Full-text analyzer per column (`CREATE INDEX … WITH (analyzer=…)`).
-+    /// Full-text analyzer per column: that of its first `FULLTEXT` record by
-+    /// name (`CREATE INDEX … WITH (analyzer=…)`).
-     pub(crate) analyzers: HashMap<String, String>,
-     /// Import extent per sealed segment `(segment, rows, first create ts)`,
-     /// rebuilt from the block `version` records and the segment's prefilter.
-@@ -6073,10 +6075,15 @@ pub(crate) struct TableEntry {
-     pub(crate) analyzers_by_index: HashMap<String, String>,
-     /// Whether the three analyzer maps above were reconciled with the catalog.
-     ///
--    /// `CREATE INDEX` is their only writer, so a reopened process has them empty
--    /// until the first `CREATE INDEX`; [`Self::hydrate_analyzers`] fills them once
--    /// per table from the index records' `options`.
-+    /// [`Self::hydrate_analyzers`] is their only writer: it fills them from the
-+    /// index records' `options`, and a DDL that creates or drops an index
-+    /// clears this flag so the next reader fills them again, as a restart does.
-     pub(crate) analyzers_loaded: bool,
-+    /// Bumped by every DDL that clears [`Self::analyzers_loaded`].
-+    ///
-+    /// A reader that read the catalog before such a DDL committed must not
-+    /// mark its maps loaded, or they would miss that DDL until the next one.
-+    pub(crate) analyzers_epoch: u64,
-     /// Every full-text index of a column, index name → analyzer, sorted by
-     /// index name (`SearchDriver::GetAnalyzerName` walks exactly this shape).
-     pub(crate) column_index_analyzers: HashMap<String, std::collections::BTreeMap<String, String>>,
-```
+`I64` now flips only its sign bit, as `I32` and the narrower integers
+already do; `from_ordered_bytes` inverts it. `ordered_bytes` is used
+only in memory (tail keys, and the sort and decode between tail keys and
+chunk keys); chunks store raw key bits, so the file format does not
+change.
 
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +48/-67)
-```diff
-@@ -1891,6 +1891,13 @@ impl Engine {
-         columns: &[String],
-     ) -> planner::regex_rewrite::RegexIndexCatalog {
-         use planner::regex_rewrite::RegexIndexCatalog;
-+        // The maps as the catalog has them now: left as they were before a
-+        // `DROP INDEX`, they still named a dropped sparse-gram index, and the
-+        // rewrite then read an index that is gone and admitted no row. When
-+        // they cannot be read, no rewrite: `regex()` stays an exact filter.
-+        if self.try_hydrate_analyzers(table).is_err() {
-+            return RegexIndexCatalog::new();
-+        }
-         let key = self.table_key(table);
-         let mut catalog = RegexIndexCatalog::new();
-         let tables = self.tables.lock().unwrap();
-@@ -2710,27 +2717,6 @@ impl Engine {
-             .and_then(|e| e.analyzers.get(&column).cloned())
-     }
- 
--    /// The analyzer **recorded for the index itself**, never the column's.
--    ///
--    /// [`Self::analyzer_of_index`] falls back to the column's analyzer when the
--    /// record names none, which is right for a query written without `@index`
--    /// but wrong for a cold handle being built *for* a record: a record with
--    /// no analyzer means the default tokeniser, not a loan of the other
--    /// index's delimiters.
--    pub(crate) fn analyzer_recorded_for_index(
--        &self,
--        table: &str,
--        index_name: &str,
--    ) -> Option<String> {
--        self.hydrate_analyzers(table);
--        let key = self.table_key(table);
--        self.tables
--            .lock()
--            .unwrap()
--            .get(&key)
--            .and_then(|e| e.analyzers_by_index.get(index_name).cloned())
--    }
--
-     /// `(column, min_n, max_n, fold)` for every full-text index whose analyzer
-     /// is a sparse gram analyzer. Only these indexes can consume the literal
-     /// runs of a `regex()` predicate (C++ `SparseGramParams`).
-@@ -4040,7 +4026,8 @@ impl Engine {
-                     // (C++ builds a `SearchDriver` from the column's analyzer).
-                     if let Some(pred) = where_pred.as_ref() {
-                         let bound = planner::predicate_expr(pred, scan_columns)?;
--                        catalog.fulltext_terms = self.fulltext_query_terms(t, scan_columns, &bound);
-+                        catalog.fulltext_terms =
-+                            self.fulltext_query_terms(t, scan_columns, &bound)?;
-                     }
-                     scan_catalog = Some(catalog.clone());
-                     unmatchable = planner::index_scan::ApplyFastRoughFilter::build(&plan, &catalog)
-@@ -5400,17 +5387,16 @@ impl Engine {
-         column: &str,
-         tokenizer: TextTokenizer,
-     ) -> Result<(SharedTextIndex, TextTokenizer)> {
--        let index_name = self
-+        let record = self
-             .storage
-             .catalog
-             .indexes_of_table(&self.qualified_table(table))
-             .ok()
--            .and_then(|list| list.into_iter().find(|im| im.id == index_id))
--            .map(|im| im.name);
--        let tokenizer = index_name
--            .as_deref()
--            .and_then(|name| self.index_tokenizer_of(table, name))
--            .unwrap_or(tokenizer);
-+            .and_then(|list| list.into_iter().find(|im| im.id == index_id));
-+        let tokenizer = match &record {
-+            Some(record) => TextTokenizer::of_record(record, tokenizer),
-+            None => tokenizer,
-+        };
-         let index = self
-             .text_index_for_id(table, index_id, column, tokenizer.clone())
-             .await?;
-@@ -5449,30 +5435,6 @@ impl Engine {
-             .cloned()
-     }
- 
--    /// The tokeniser one full-text record was created with.
--    ///
--    /// All three settings come from the **record**, not from the column: a
--    /// column may carry two `FULLTEXT` indexes with different analyzers, and
--    /// taking the delimiters or the stemmer from the column gave the second
--    /// record the first one's tokenisation.
--    fn index_tokenizer_of(&self, table: &str, index_name: &str) -> Option<TextTokenizer> {
--        // A record with no analyzer entry at all keeps the column's tokeniser,
--        // which is what the write path has always used.
--        let fallback = self.index_tokenizer(table, &self.index_column_named(table, index_name)?);
--        Some(self.index_tokenizer_of_name(table, index_name, fallback))
--    }
--
--    /// The column a full-text record named `index_name` covers.
--    fn index_column_named(&self, table: &str, index_name: &str) -> Option<String> {
--        self.storage
--            .catalog
--            .indexes_of_table(&self.qualified_table(table))
--            .ok()?
--            .into_iter()
--            .find(|im| im.name == index_name)
--            .map(|im| im.column)
--    }
--
-     /// The catalog id of the full-text index on `column` - the first one when
-     /// the column has several, which is what the reference's
-     /// `TableIndexMeta::GetIndexBase` resolves for a plain `MATCH TEXT`.
-@@ -
-```
+Directories written by `main` with negative keys (default and
+`cardinality = low`, built over rows or dumped from the tail, `BIGINT`
+and `DATETIME`): `main` panics on reading them back; with this change
+every query matches 
 
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +343/-2)
+**File**: `rust_engine/crates/executor/src/engine/integer_key_order_ut.rs` (added, +140/-0)
 ```diff
-@@ -12139,6 +12139,340 @@ mod tests {
-         assert!((pick(&sealed, "2") - pick(&ranked, "2")).abs() < 1e-4);
-     }
- 
-+    /// An index created while a reader fills the analyzer maps from the
-+    /// catalog is in the maps the next reader sees.
-+    ///
-+    /// The fill read the catalog before the record existed and filled the maps
-+    /// after the `CREATE INDEX` had asked for a refill. Marking them filled
-+    /// anyway left the index without its analyzer until the next DDL or a
-+    /// restart, so it was built and queried with another one.
-+    #[tokio::test]
-+    async fn an_index_created_during_an_analyzer_fill_is_seen_by_the_next_reader() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        e.execute("CREATE TABLE af (id INT, doc VARCHAR);")
-+            .await
-+            .unwrap();
-+        crate::engine::index_build::set_analyzer_fill_hook(Box::new(|engine: &Engine| {
-+            // A concurrent `CREATE INDEX`: its record commits, then it asks
-+            // for a refill.
-+            engine
-+                .storage
-+                .catalog
-+                .create_index_typed(
-+                    "af_kw",
-+                    "af",
-+                    "doc",
-+                    "FULLTEXT",
-+                    &[("ANALYZER".to_string(), "keyword".to_string())],
-+                )
-+                .unwrap();
-+            engine.reload_analyzers("af");
-+        }));
-+        // The fill the hook ran in, then the next reader.
-+        e.hydrate_analyzers("af");
-+        e.hydrate_analyzers("af");
-+        let by_index = e.tables.lock().unwrap()[&e.table_key("af")]
-+            .analyzers_by_index
-+            .get("af_kw")
-+            .cloned();
-+        assert_eq!(by_index.as_deref(), Some("keyword"));
-+    }
-+
-+    /// A catalog read that fails while the analyzer maps are filled leaves
-+    /// them as they were and not marked filled, and the next reader fills them.
-+    ///
-+    /// Read as no records, it cleared maps that were right and marked them
-+    /// filled, so the table's queries went on without their analyzers until
-+    /// the next DDL.
-+    #[tokio::test]
-+    async fn a_failed_analyzer_read_keeps_the_maps_and_is_tried_again() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        for sql in [
-+            "CREATE TABLE ar (id INT, doc VARCHAR);",
-+            "CREATE INDEX ar_kw ON ar (doc) USING FULLTEXT WITH (analyzer='keyword');",
-+        ] {
-+            e.execute(sql).await.unwrap();
-+        }
-+        e.hydrate_analyzers("ar");
-+        let maps = |e: &Engine| {
-+            let tables = e.tables.lock().unwrap();
-+            let entry = tables.get(&e.table_key("ar")).unwrap();
-+            (
-+                entry.analyzers_by_index.get("ar_kw").cloned(),
-+                entry.analyzers_loaded,
-+            )
-+        };
-+        assert_eq!(maps(&e), (Some("keyword".to_string()), true));
-+        e.reload_analyzers("ar");
-+        crate::engine::index_build::fail_analyzer_reads(1);
-+        assert!(e.try_hydrate_analyzers("ar").is_err());
-+        assert_eq!(maps(&e), (Some("keyword".to_string()), false));
-+        e.hydrate_analyzers("ar");
-+        assert_eq!(maps(&e), (Some("keyword".to_string()), true));
-+    }
-+
-+    /// `CREATE INDEX` builds a `FULLTEXT` index with the analyzer its own
-+    /// record names, without reading the table's analyzer maps.
-+    ///
-+    /// The build took its analyzer from the maps, so a failed fill left the
-+    /// new index out of them and it was built with the column's other one.
-+    /// The next fill is set to fail before the statement: a build that read
-+    /// the maps would spend that failure and hold `standard` terms.
-+    #[tokio::test]
-+    async fn create_index_builds_with_its_own_analyzer_not_the_analyzer_maps() {
-+        let dir = tempdir().unwrap();
-+        let e = Engine::open_async(dir.path(), Default::default())
-+            .await
-+            .unwrap();
-+        for sql in [
-+            "CREATE TABLE ac (id INT, doc VARCHAR);",
-+            "INSERT INTO ac VALUES (1, 'Running Families');",
-+            "CREATE INDEX ac_std ON ac (doc) USING FULLTEXT WITH (analyzer='standard');",
-+        ] {
-+            e.execute(sql).await.unwrap();
-+        }
-+        e.hydrate_analyzers("ac");
-+        crate::engine::index_build::fail_analyzer_reads(1);
-+        e.execute("CREATE INDEX ac_kw ON ac (doc) USING FULLTEXT WITH (analyzer='keyword');")
-+            .await
-+            .unwrap();
-+        assert!(
-+            e.try_hydrate_analyzers("ac").is_err(),
-+            "CREATE INDEX read the analyzer maps"
-+        );
-+        e.hydrate_analyzers("ac");
-+        // `keyword` keeps `Running` as written; `standard` would hold `run`.
-+        for (word, want) in [("Running", vec!["1"]), ("run", vec![
-```
-
-**File**: `rust_engine/crates/executor/tests/field_query_column_analyzer.rs` (added, +298/-0)
-```diff
-@@ -0,0 +1,298 @@
+@@ -0,0 +1,140 @@
 +// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1915,280 +1453,708 @@ Observed empirical fixes and code patches:
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+//! A column-less field query, `MATCH TEXT ('', 'doc:<word>', …)`, answers as
-+//! `MATCH TEXT ('doc', '<word>', …)` on a column with two `FULLTEXT` indexes,
-+//! before and after a restart.
++//! Negative 64-bit keys in a secondary index.
 +//!
-+//! Both score against the index a plain `MATCH` resolves to. The field query
-+//! analyzed the word with the column's entry in the analyzer map instead: the
-+//! index created last, or after a restart the first by name.
++//! The memory tail and the bitmap build order keys by `Key::ordered_bytes`.
++//! An `i64` key once took the float mapping, which flips every bit of a
++//! negative value and so reverses the order of negative keys: a range between
++//! two negative values was empty (or panicked inside the tail's map), and a
++//! range reaching below zero lost the negative rows. Every query here runs on
++//! `t`, which carries the index, and on `u`, an unindexed copy holding the same
++//! rows.
 +
-+use executor::{Engine, QueryResult};
++use super::*;
++use tempfile::tempdir;
 +
-+const ROWS: &str = "INSERT INTO t VALUES (1, 'running families run family'), \
-+                    (2, 'la maison bleue'), (3, 'les maisons bleues'), \
-+                    (4, 'harmful chemical reaction');";
++const LAYOUTS: [&str; 2] = ["", " WITH (cardinality = low)"];
 +
-+fn fulltext(name: &str, analyzer: &str) -> String {
-+    format!("CREATE INDEX {name} ON t (doc) USING FULLTEXT WITH (analyzer='{analyzer}');")
-+}
-+
-+async fn scratch_dir() -> tempfile::TempDir {
-+    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
-+    tokio::fs::create_dir_all(&scratch).await.unwrap();
-+    tempfile::tempdir_in(scratch).unwrap()
-+}
-+
-+async fn open(dir: &tempfile::TempDir) -> Engine {
-+    Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap()
-+}
-+
-+/// Each `(id, score)` row `sql` returns, sorted by id.
-+async fn hits(engine: &Engine, sql: &str) -> Vec<(i64, f64)> {
-+    match &engine.execute(sql).await.unwrap()[0] {
-+        QueryResult::Rows { rows, .. } => {
-+            let mut hits: Vec<(i64, f64)> = rows
-+                .iter()
-+                .map(|row| {
-+                    (
-+                        row[0].to_slt_string().parse().unwrap(),
-+                        row[1].to_slt_string().parse().unwrap(),
-+                    )
-+                })
-+                .collect();
-+            hits.sort_by_key(|(id, _)| *id);
-+            hits
++async fn ids(e: &Engine, sql: &str) -> Vec<i64> {
++    let mut out = Vec::new();
++    for result in e.execute(sql).await.unwrap() {
++        if let QueryResult::Rows { .. } = result {
++            out.extend(
++                result
++                    .rows_text()
++                    .iter()
++                    .map(|row| row[0].parse::<i64>().unwrap()),
++            );
 +        }
-+        other => panic!("{sql}: expected rows, got {other:?}"),
++    }
++    out.sort_unstable();
++    out
++}
++
++async fn check(e: &Engine, what: &str, predicates: &[&str]) {
++    for predicate in predicates {
++        let want = ids(e, &format!("SELECT id FROM u WHERE {predicate};")).await;
++        let got = ids(e, &format!("SELECT id FROM t WHERE {predicate};")).await;
++        assert_eq!(got, want, "{what}: `{predicate}`, indexed vs. not");
 +    }
 +}
 +
-+/// The ids of the rows `sql` returns, sorted.
-+async fn ids(engine: &Engine, sql: &str) -> Vec<i64> {
-+    match &engine.execute(sql).await.unwrap()[0] {
-+        QueryResult::Rows { rows, .. } => {
-+            let mut ids: Vec<i64> = rows
-+                .iter()
-+                .map(|row| row[0].to_slt_string().parse().unwrap())
-+                .collect();
-+            ids.sort_unstable();
-+            ids
++/// Rows written after `CREATE INDEX` sit in the memory tail until a dump; the
++/// same queries then run against the dumped chunk and after a reopen.
++async fn check_tail_dump_reopen(ty: &str, values: &[&str], predicates: &[&str]) {
++    for layout in LAYOUTS {
++        let what = |stage: &str| format!("{ty}{layout}, {stage}");
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        for table in ["t", "u"] {
++            e.execute(&format!("CREATE TABLE {table} (id INT, v {ty});"))
++                .await
++                .unwrap();
 +        }
-+        other => panic!("{sql}: expected rows, got {other:?}"),
-+    }
-+}
-+
-+/// `(word, rows)` for [`ROWS`] alone.
-+const ROWS_ANSWERS: [(&str, &[i64]); 3] =
-+    [("famili", &[1]), ("families", &[1]), ("maison", &[2, 3])];
-+
-+/// For each `(word, want)`, the field query and the plain one return the same
-+/// rows with the same scores, and the plain one returns `want`.
-+async fn assert_field_query_answers(engine: &Engine, what: &str, cases: &[(&str, &[i64])]) {
-+    for &(word, want) in cases {
-+        let plain = hits(
-+            engine,
-+            &format!("SELECT id, SCORE() FROM t SEARCH MATCH TEXT ('doc', '{word}', 'topn=10');"),
-+        )
-+        .await;
-+        let field = hits(
-+            engine,
-+            &format!("SELECT id, SCORE() FROM t SEARCH MATCH TEXT ('', 'doc:{word}', 'topn=10');"),
-+        )
-+        .await;
-+        let ids: Vec<i64> = plain.iter().map(|(id, _)| *id).collect();
-+        assert_eq!(ids, want, "{what}: MATCH TEXT ('doc', '{word}')");
-+        let same = plain.len() == field.len()
-+            && plain
-+                .iter()
-+                .zip(&field)
-+                .all(|(a, b)| a.0 == b.0 && (a.1 - b.1).abs() < 1e-4);
-+        assert!(
-+            same,
-+            "{what}: 'doc:{word}' gave {field:?}, 'doc' gave {plain:?}"
-+        );
++        e.execute(&format!("CREATE INDEX i ON t (v){layout};"))
++            .await
++            .unwrap();
++        let rows: Vec<String> = values
++            .iter()
++            .enumerate()
++            .map(|(id, v)| format!("({id}, {v})"))
++            .collect();
++        for table in ["t", "u"] {
++            e.execute(&format!("INSERT INTO {table} VALUES {};", rows.join(", ")))
++                .await
++                .unwrap();
++        }
++        check(&e, &what("in the tail"), predicates).await;
++        e.dump_index_transaction("t", "i").await.unwrap();
++        check(&e, &what("dumped"), predicates).await;
++        e.flush().await.unwrap();
++        drop(e);
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        check(&e, &what("reopened"), predicates).await;
 +    }
 +}
 +
 +#[tokio::test]
-+async fn a_field_query_answers_as_a_plain_match_on_its_column() {
-+    // The column's entry in the analyzer map is not the one a plain `MATCH`
-+    // resolves to (the first index by name that is not sparse-gram): before
-+    // a restart, when another index was created last; after it, when another
-+    // index's name sorts first.
-+    for indexes in [
-+        [
-+            fulltext("ft_b", "standard"),
-+            fulltext("ft_0", "sparsegram-3-12"),
++async fn a_bigint_index_orders_negative_keys() {
++    check_tail_dump_reopen(
++        "BIGINT",
++        &[
++            "-5",
++            "-2",
++            "-1",
++            "0",
++            "3",
++            "-9223372036854775807",
++            "9223372036854775807",
 +        ],
-+        [
-+            fulltext("ft_0", "sparsegram-3-12"),
-+            fulltext("ft_b", "standard"),
++        &[
++            "v > -3 AND v < 0",
++            "v >= -5 AND v <= -2",
++            "v < 3",
++            "v <= -1",
++            "v >= -2",
++            "v = -2",
++            "v < -9223372036854775806",
 +        ],
-+        [fulltext("ft_a", "standard"), fulltext("ft_z", "ngram-
++    )
++    .await;
++}
++
++#[tokio::test]
++async fn a_timestamp_index_orders_dates_before_1970() {
++    for ty in ["DATETIME", "TIMESTAMP"] {
++        check_tail_dump_reopen(
++            ty,
++            &[
++                "'1950-06-01 00:00:00'",
++                "'1960-01-01 12:00:00'",
++                "'1969-12-31 23:59:59'",
++                "'1970-01-01 00:00:00'",
++                "'2001-01-01 00:00:00'",
++            ],
++            &[
++                "v > '1955-01-01 00:00:00' AND v < '1969-12-31 23:59:59'",
++                "v < '1970-01-01 00:00:00'",
++                "v >= '1960-01-01 12:00:00'",
++                "v = '1960-01-01 12:00:00'",
++            ],
++        )
++        .await;
++    }
++}
+```
+
+**File**: `rust_engine/crates/executor/src/engine/mod.rs` (modified, +2/-0)
+```diff
+@@ -62,6 +62,8 @@ pub(crate) mod ddl;
+ pub(crate) mod dml;
+ #[cfg(test)]
+ mod fulltext_big_ut;
++#[cfg(test)]
++mod integer_key_order_ut;
+ pub(crate) mod statements;
+ #[cfg(test)]
+ mod tests_ut;
+```
+
+**File**: `rust_engine/crates/storage/src/secondary_index/secondary_segment_pgm.rs` (modified, +59/-2)
+```diff
+@@ -249,10 +249,14 @@ impl Key {
+     /// slices its ordered `RcuMultiMap`, instead of decoding every key. It is
+     /// **not** the chunk layout - a chunk stores the key's raw little-endian
+     /// `OrderedKeyType` bits, which is what the reference writes.
++    ///
++    /// An `i64` flips only its sign bit, like the narrower integers. The float
++    /// mapping (`ordered_u64_bits`) also flips a negative value's other bits,
++    /// which reverses the order of negative integers.
+     pub fn ordered_bytes(self) -> Vec<u8> {
+         match self {
+             Key::U64(v) => v.to_be_bytes().to_vec(),
+-            Key::I64(v) => ordered_u64_bits(v as u64).to_be_bytes().to_vec(),
++            Key::I64(v) => ((v as u64) ^ (1 << 63)).to_be_bytes().to_vec(),
+             Key::I32(v) => ((v as u32) ^ (1 << 31)).to_be_bytes().to_vec(),
+             Key::F32(v) => ordered_u32_bits(v.to_bits()).to_be_bytes().to_vec(),
+             Key::F64(v) => ordered_u64_bits(v.to_bits()).to_be_bytes().to_vec(),
+@@ -267,7 +271,7 @@ impl Key {
+         Some(match kind {
+             KeyKind::U64 => Key::U64(u64::from_be_bytes(bytes.try_into().ok()?)),
+             KeyKind::I64 => {
+-                Key::I64(unordered_u64_bits(u64::from_be_bytes(bytes.try_into().ok()?)) as i64)
++                Key::I64((u64::from_be_bytes(bytes.try_into().ok()?) ^ (1 << 63)) as i64)
+             }
+             KeyKind::I32 => {
+                 Key::I32(((u32::from_be_bytes(bytes.try_into().ok()?)) ^ (1 << 31)) as i32)
+@@ -3025,4 +3029,57 @@ mod tests {
+         let path = dir.path().join("json.idx");
+         assert!(write_secondary_segment_typed(&path, KeyKind::Bytes, &[]).is_err());
+     }
++
++    /// `ordered_bytes` is the order of the memory tail and of every bitmap
++    /// build, so two keys of one kind compare byte-wise as `Key::order`
++    /// compares them, and decode back to themselves. An `i64` once took the
++    /// float mapping, which flips a negative value's other bits: `-2` sorted
++    /// after `-1`.
++    #[test]
++    fn ordered_bytes_sort_as_keys_compare() {
++        let kinds: [Vec<Key>; 8] = [
++            [
++                i64::MIN,
++                i64::MIN + 1,
++                -(1 << 53) - 1,
++                -(1 << 53),
++                -2,
++                -1,
++                0,
++                1,
++                1 << 53,
++                i64::MAX,
++            ]
++            .map(Key::I64)
++            .to_vec(),
++            [i32::MIN, i32::MIN + 1, -2, -1, 0, 1, i32::MAX]
++                .map(Key::I32)
++                .to_vec(),
++            [i16::MIN, -2, -1, 0, 1, i16::MAX].map(Key::I16).to_vec(),
++            [i8::MIN, -2, -1, 0, 1, i8::MAX].map(Key::I8).to_vec(),
++            [0, 1, 1 << 63, u64::MAX].map(Key::U64).to_vec(),
++            [f64::MIN, -2.5, -1.0, 0.0, 1.0, f64::MAX]
++                .map(Key::F64)
++                .to_vec(),
++            [f32::MIN, -2.5, -1.0, 0.0, 1.0, f32::MAX]
++                .map(Key::F32)
++                .to_vec(),
++            [false, true].map(Key::Bool).to_vec(),
++        ];
++        for keys in kinds {
++            for a in &keys {
++                for b in &keys {
++                    assert_eq!(
++                        a.ordered_bytes().cmp(&b.ordered_bytes()),
++                        a.order(b),
++                        "{a:?} against {b:?}"
++                    );
++                }
++                assert_eq!(
++                    Key::from_ordered_bytes(a.kind(), &a.ordered_bytes()),
++                    Some(*a)
++                );
++            }
++        }
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `2dd0a490` (2026-12-06)
-**Commit Message**: fix(rust-engine): read the sparse-gram index the regex() rewrite names (#3626)
+### Incident Patch 2: `1fb7cf22` (2026-12-08)
+**Commit Message**: fix: package the Rust engine and correct runtime configuration and cleanup (#3623)
 
-Fixes #3625
-
-## Summary
-
-**Problem.** In `rust_engine`, on a column with a sparse-gram `FULLTEXT`
-index and a regular one, `regex()` returns no row for a pattern inside a
-word whenever the rewrite narrows it through the sparse-gram index. That
-happens in-process when that index was created last, and after a restart
-when its name sorts first. Rows for `regex(doc, 'hemic')` over 1
-`harmful chemical reaction`, 2 `chemical processes are harmful`, 3
-`nothing here`, 4 `abcdefgh famil xyz`:
-
-| Indexes on `doc` | `main`, in-process | `main`, after a restart | This
-branch, both |
-|---|---|---|---|
-| `ft_b` (standard), then `ft_s` (sparse-gram) | none | 1, 2 | 1, 2 |
-| `a_sg` (sparse-gram), then `b_std` (standard) | 1, 2 | none | 1, 2 |
-| `ft_s` (sparse-gram), then `ft_b` (standard) | 1, 2 | 1, 2 | 1, 2 |
-
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +37/-0)
+**File**: `.github/workflows/release.yml` (modified, +268/-198)
 ```diff
-@@ -5822,6 +5822,43 @@ impl Engine {
-         analyzer_family(&name)
+@@ -1,5 +1,28 @@
+ name: release
+ 
++# Builds one set of packages per architecture by calling scripts/release.sh on a
++# runner of that architecture, then publishes them to a single GitHub release.
++#
++# The script owns the packaging: it runs `cargo build --release`, assembles
++# `infinity` (binary + unit + config) and `infinity-dev` (static archives +
++# headers + pkg-config) at a dev version and, for official tags, a release
++# version. It links the static C++ runtime on Linux. This workflow only
++# decides *which* arch runs where, and does the one thing the script cannot do
++# per-arch: the multi-arch Docker image.
++#
++# Why one job per architecture rather than one job building all of them:
++#   - `release.sh` packages the host's own architecture only, deliberately. A
++#     cross-compiled Rust binary is a different toolchain problem (workflow 3
++#     of AGENTS.md section 3), and a package whose binary is the wrong machine
++#     code is worse than a missing package.
++#   - `ubuntu-24.04-arm` is a native arm64 runner, so arm64 needs no QEMU.
++#   - macOS is a separate job because it ships a tarball only and needs no
++#     dpkg/rpm.
++#
++# Both Linux runners are pinned to 24.04 rather than `-latest`: the binary links
++# against the runner's glibc, and 24.04 is the documented floor (glibc 2.39).
++# `-latest` would silently raise that floor when GitHub moves it.
++
+ on:
+   schedule:
+     - cron: '0 13 * * *'  # This schedule runs every 13:00:00Z(21:00:00+08:00)
+@@ -21,6 +44,11 @@ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: true
+ 
++env:
++  # Every job builds the same commit; a shallow clone is enough for that and
++  # makes the checkout faster than the C++ pipeline's `submodules: recursive`.
++  RUST_BACKTRACE: "1"
++
+ jobs:
+   prepare:
+     runs-on: ubuntu-latest
+@@ -47,203 +75,266 @@ jobs:
+           echo "release_tag=${RELEASE_TAG}" >> ${GITHUB_OUTPUT}
+           echo "prerelease=${PRERELEASE}" >> ${GITHUB_OUTPUT}
+ 
+-  build:
++  # One job per architecture. `arch` names the runner and the package suffix;
++  # `target_cpu` is what release.sh uses to name an x86-64 microarchitecture
++  # level and is empty for arm64.
++  #
++  # Package sets are uploaded to the same release from every job (gh upload
++  # --clobber merges rather than replaces), so no arch waits for another.
++  packages:
+     needs: prepare
++    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
+     strategy:
++      fail-fast: false
+       matrix:
++        # Only the x86-64-v3 baseline ships: v2 is below what the SIMD kernels
++        # are worth compiling against and v4 excludes every CPU older than
++        # Sapphire Rapids, so neither was ever a level anyone installed.
++        #
++        # `os` is spelled out on every entry, not only on macOS: a `!matrix.os`
++        # condition reading an *undefined* key is not obvious, and two rows
++        # differing only in `runs-on` are what make the job name ambiguous.
++        #
++        # The amd64 runner is pinned to `ubuntu-24.04` rather than
++        # `ubuntu-latest`: the binary is linked against the build host's glibc,
++        # and the documented floor (glibc 2.39) is exactly 24.04's. `-latest`
++        # moves to the next LTS on its own schedule, which would raise the floor
++        # of the published packages without a line changing here.
+         include:
+-          # - target: x64-v1
+-          #   builder_image: infiniflow/infinity-x64-x64-v1-builder:latest
+-          - target: x64-v2
+-            builder_image: infiniflow/infinity-x64-x64-v2-builder:latest
+-          - target: x64-v3
+-            builder_image: infiniflow/infinity-x64-x64-v3-builder:latest
+-          - target: x64-v4
+-            builder_image: infiniflow/infinity-x64-x64-v4-builder:latest
+-          - target: arm64
+-            builder_image: infiniflow/infinity-x64-arm64-builder:latest
+-    runs-on: ubuntu-latest
++          - os: linux
++            arch: amd64
++            runs-on: ubuntu-24.04
++            target_cpu: x86-64-v3
++          - os: linux
++            arch: arm64
++            runs-on: ubuntu-24.04-arm
++            target_cpu: ""
++          - os: darwin
++            arch: arm64
++            runs-on: macos-latest
++            target_cpu: ""
++    runs-on: ${{ matrix.runs-on }}
+     steps:
+-    - name: Check out code
+-      uses: actions/checkout@v6
+-      with:
+-        submodules: recursive
+-
+-    - name: Start builder container
+-      run: |
+-        BUILDER_CONTAINER=infinity_builder
+-        echo "BUILDER_CONTAINER=${BUILDER_CONTAINER}" >> ${GITHUB_ENV}
+-        TZ=$(readlink -f /etc/localtime | awk -F '/zoneinfo/' '{print $2}')
+-        docker run -d --name ${BUILDER_CONTAINER} -e TZ=${TZ} -e UV_INDEX=https://pypi.org/simple/ -v ${PWD}:/infinity ${{ matrix.builder_image }}
+-
+-    - name: Create libstdc++ modules JSON for cross-compilation
+-      run: |
+-        case ${{ matrix
+```
+
+**File**: `.gitignore` (modified, +4/-0)
+```diff
+@@ -167,3 +167,7 @@ vcpkg_installed/
+ # test/data); the C++ CI copies it the same way.
+ python/test/data/
+ .scratch/
++
++# Snapshots written by the crapper/dryer/mutator quality tools
++# (ub-mode), at any depth: <root>/.metrics/crap.edn, dry.edn, mutate/.
++.metrics/
+```
+
+**File**: `AGENTS.md` (modified, +14/-44)
+```diff
+@@ -74,37 +74,12 @@ configure into an hour of compiling ~222 vcpkg ports from source:
+ 3. **Pass the overlay triplet and the chainload toolchain**, because the
+    triplet definition lives in this repository, not in the image's vcpkg tree.
+ 
+-The `ymake` wrapper does all of this (see §3.2). The raw commands it runs, for
+-reference:
+-
+-```bash
+-# $HOME is mounted at the same path, so a checkout under it is visible inside
+-# the container at $PWD. A checkout elsewhere needs `-v "$PWD:$PWD"` as well.
+-docker run -d --privileged --name infinity_build_x64_v3 \
+-    -v $HOME:$HOME -v /boot:/boot -v /var/infinity:/var/infinity \
+-    --network host infiniflow/infinity-x64-x64-v3-builder:latest
+-
+-# Once per container: libstdc++'s C++23 module metadata is not in the image.
+-docker exec infinity_build_x64_v3 bash -c \
+-  "cp $PWD/.github/workflows/x64-x64-libstdc++.modules.json \
+-      /x86_64-linux-gnu/lib/gcc/x86_64-linux-gnu/15.2.0/libstdc++.modules.json"
+-
+-docker exec infinity_build_x64_v3 bash -c "
+-  cd $PWD &&
+-  SYS_ROOT=/x86_64-linux-gnu/x86_64-linux-gnu/sysroot/ GCC_TOOLCHAIN=/x86_64-linux-gnu \
+-  cmake -G Ninja \
+-    -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20 \
+-    -DCMAKE_TOOLCHAIN_FILE=\$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake \
+-    -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=$PWD/cmake/toolchains/x86_64-linux-v3.cmake \
+-    -DVCPKG_OVERLAY_TRIPLETS=$PWD/cmake/triplets \
+-    -DVCPKG_TARGET_TRIPLET=x64-linux-v3 \
+-    -DCMAKE_CXX_STDLIB_MODULES_JSON=/x86_64-linux-gnu/lib/gcc/x86_64-linux-gnu/15.2.0/libstdc++.modules.json \
+-    -DCMAKE_BUILD_TYPE=Debug -S $PWD -B $PWD/cmake-build-debug"
+-```
+-
+-`SYS_ROOT` and `GCC_TOOLCHAIN` are consumed by
++The `ymake` wrapper does all of this (see §3.2); `scripts/ymake.sh` is the
++readable form of the exact `docker run` / `docker exec` / `cmake` invocation,
++including the one-per-container copy of `libstdc++.modules.json` that the image
++lacks. `SYS_ROOT` and `GCC_TOOLCHAIN` are consumed by
+ `cmake/triplets/x64-linux-v3.cmake`, which expands them into the per-port build
+-commands. Without them the vcpkg ports fail to compile.
++commands; without them the vcpkg ports fail to compile.
+ 
+ ### 3.2 `ymake` — the build shortcut
+ 
+@@ -139,11 +114,10 @@ below are root-relative (`./scripts/ymake.sh`); from a subdirectory use
+ - `init` wipes the build directory and reconfigures, so it costs a full rebuild
+   of Infinity. It is applied implicitly when the build directory has no
+   `CMakeCache.txt`. To reconfigure **without** wiping, run `cmake` by hand
+-  inside the container with the same arguments (see §3.1), pointing `-B` at the
+-  build directory you want (`cmake-build-debug`, `cmake-build-reldeb`,
+-  `cmake-build-release`) and `-DCMAKE_BUILD_TYPE` at its matching type
+-  (`Debug`, `RelWithDebInfo`, `Release`) — a Debug invocation against a Release
+-  directory only rewrites the Debug one.
++  inside the container with the same arguments (see §3.1), pointing `-B` and
++  `-DCMAKE_BUILD_TYPE` at the build directory and type you want. CMake always
++  rewrites the directory `-B` names, even when its name does not match the
++  `CMAKE_BUILD_TYPE` you pass.
+ - A configure on a fresh container resolves every vcpkg port from the image's
+   binary cache; there is no compile step. If it starts building ports, the
+   triplet or the cache mount is wrong — see §3.1.
+@@ -469,10 +443,9 @@ so what a job *contains* matters as much as how long it takes. A function that
+ mixes concerns is a poor job even when each part looks cheap:
+ 
+ - **Separate CPU from I/O.** A function that decodes a block (CPU) and then
+-  `fsync`s it (I/O) holds a pool thread through both. Under load the I/O half
+-  sits waiting for the disk while the CPU half sits waiting for a thread,
+-  and the two queues feed each other. Do the I/O in the caller (awaited) and
+-  pool only the CPU, or the reverse.
++  `fsync`s it (I/O) holds a pool thread through both, and under load the two
++  queues feed each other. Do the I/O in the caller (awaited) and pool only the
++  CPU, or the reverse.
+ - **Separate I/O from locks.** A job that takes a lock and then reads a file
+   makes every other waiter queue behind the disk. Take the lock, copy what is
+   needed, release it, then do the I/O.
+@@ -588,11 +561,8 @@ async" wrapper:
+   parked-worker path §7.2 forbids.
+ - Move owned data into the job and return it, instead of cloning; the clone can
+   cost more than the work you moved.
+-- **The leaf must be pure CPU — split it if it is not.** A job that mixes
+-  decoding with `fsync`, or takes a lock and then reads a file, holds a pool
+-  thread through both and can deadlock against another job on the same
+-  saturated pool. §7.5 gives the split rules; the fan-out signature enforces
+-  the shape by taking a synchronous body that cannot await.
++- **The leaf must be pure CPU — split it if it is not** (§7.5). The fan-out
++  signature enforces the shape by taking a synchronous body that cannot await.
+ - `block_in_place` is **not** an a
+```
+
+**File**: `README.md` (modified, +6/-6)
+```diff
+@@ -53,17 +53,17 @@ Supports a wide range of data types including strings, numerics, vectors, and mo
+ 
+ - Intuitive Python API. See the [Python API](https://infiniflow.org/docs/dev/pysdk_api_reference)
+ - A single-binary architecture with no dependencies, making deployment a breeze.
+-- Embedded in Python as a module and friendly to AI developers.  
++- Embedded in Python as a module and friendly to AI developers.
+ 
+ ## 🎮 Get Started
+ 
+-This section provides guidance on deploying the Infinity database using Docker, with the client and server as separate processes. 
++This section provides guidance on deploying the Infinity database using Docker, with the client and server as separate processes.
+ 
+ ### Prerequisites
+ 
+-- CPU: x86_64 with AVX2 support.
++- CPU: x86-64-v3 (AVX2 and BMI2; a VM that exposes AVX2 but not BMI2 will fault with an illegal instruction).
+ - OS:
+-  - Linux with glibc 2.17+.
++  - Linux (the image carries its own glibc; native packages need glibc 2.39+).
+   - Windows 10+ with WSL/WSL2.
+   - MacOS
+ - Python: Python 3.11+.
+@@ -85,7 +85,7 @@ If you are on Windows 10+, you must enable WSL or WSL2 to deploy Infinity using
+ 1. Follow [this](https://learn.microsoft.com/en-us/windows/wsl/systemd) to enable systemd inside WSL2.
+ 2. Install docker-ce according to the [instructions here](https://docs.docker.com/engine/install/ubuntu).
+ 3. If you have installed Docker Desktop version 4.29+ for Windows: **Settings** **>** **Features in development**, then select **Enable host networking**.
+-4. Pull the Docker image and start Infinity: 
++4. Pull the Docker image and start Infinity:
+ 
+    ```bash
+    sudo mkdir -p /var/infinity && sudo chown -R $USER /var/infinity
+@@ -104,7 +104,7 @@ pip install infinity-sdk==0.7.5
+ ```python
+ import infinity
+ 
+-infinity_obj = infinity.connect(infinity.NetworkAddress("<SERVER_IP_ADDRESS>", 23817)) 
++infinity_obj = infinity.connect(infinity.NetworkAddress("<SERVER_IP_ADDRESS>", 23817))
+ db_object = infinity_object.get_database("default_db")
+ table_object = db_object.create_table("my_table", {"num": {"type": "integer"}, "body": {"type": "varchar"}, "vec": {"type": "vector, 4, float"}})
+ table_object.insert([{"num": 1, "body": "unnecessary and harmful", "vec": [1.0, 1.2, 0.8, 0.9]}])
+```
+
+**File**: `conf/postinst` (modified, +6/-0)
+```diff
+@@ -7,3 +7,9 @@ fi
+ mkdir -p /var/infinity && chown -R infinity /var/infinity
+ 
+ mkdir -p /usr/share/infinity/resource && chown -R infinity /usr/share/infinity/resource
++
++# The upgrade script stops the active unit. RPM runs this after removing the
++# old package, and Debian runs it after unpacking the new one.
++if [ -e /run/infinity.was-active ] && systemctl daemon-reload && systemctl start infinity; then
++    rm -f /run/infinity.was-active
++fi
+```
+
+**File**: `docs/getstarted/deploy_infinity_server.mdx` (modified, +14/-3)
+```diff
+@@ -15,14 +15,14 @@ This document provides guidance on deploying the Infinity database using binary,
+ 
+ ## Prerequisites
+ 
+-- CPU: x86_64 with AVX2 support.
++- CPU: x86-64-v3 (AVX2 and BMI2; a VM that exposes AVX2 but not BMI2 will fault with an illegal instruction).
+ - OS: 
+-  - Linux with glibc 2.17+.
++  - Linux with glibc 2.39+ (Ubuntu 24.04, Debian 13, RHEL 10 or later).
+   - Windows 10+ with WSL/WSL2.
+ 
+ ## Install Infinity server
+ 
+-This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages are compatible with Linux distributions based on glibc 2.17 or later, for example, RHEL 7, Debian 8, Ubuntu 14.04.
++This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages require glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, RHEL 10. On a host with an older glibc, `rpm -i` rejects the dependency and `dpkg -i` installs it unconfigured; a tarball installs but the server fails to start with a `GLIBC_2.39 not found` loader error, because the binary is built against the build host's libc.
+ 
+ 
+ <Tabs
+@@ -56,6 +56,17 @@ sudo systemctl start infinity
+   </TabItem>
+ </Tabs>
+ 
++For a Linux runtime tarball, unpack the archive and run `sudo ./install.sh` from its top-level directory. Before starting the systemd unit, create the `infinity` service account if needed and give it ownership of its working directory. For a fresh host:
++
++```bash
++sudo useradd --system --create-home --home-dir /var/infinity infinity
++sudo install -d -o infinity /var/infinity
++sudo systemctl daemon-reload
++sudo systemctl start infinity
++```
++
++On upgrade, the tarball installer keeps your `infinity_conf.toml` and writes the packaged settings beside it as `infinity_conf.toml.default`.
++
+ ## Install Infinity client
+ 
+ ```
+```
+
+**File**: `docs/getstarted/quickstart.mdx` (modified, +2/-2)
+```diff
+@@ -11,9 +11,9 @@ A quickstart guide.
+ 
+ ## Prerequisites
+ 
+-- CPU: x86_64 with AVX2 support.
++- CPU: x86-64-v3 (AVX2 and BMI2; a VM that exposes AVX2 but not BMI2 will fault with an illegal instruction).
+ - OS:
+-  - Linux with glibc 2.17+.
++  - Linux (the image carries its own glibc; native packages need glibc 2.39+).
+   - Windows 10+ with WSL/WSL2.
+   - MacOS
+ - Python: Python 3.10+.
+```
+
+**File**: `rust_engine/.cargo/config.toml` (modified, +3/-4)
+```diff
+@@ -86,10 +86,9 @@ rustflags = [
+ # `std::simd`'s `f32x8` can use 256-bit SVE registers instead of being split
+ # across two 128-bit NEON ones. The default `generic` target has `neon` only.
+ #
+-# This is a bigger commitment than the x86 side: `sve2` is absent from ARMv8
+-# parts, and a binary built this way faults on them. It is pinned because the
+-# release lane and the arm64 test lane both run on that hardware; a build meant
+-# for older ARM servers needs the override changed to `generic`.
++# `sve2` is absent from ARMv8 parts, and a binary built this way faults on them.
++# The ARMv9 test lane runs on that hardware. `scripts/release.sh` instead uses
++# `target-cpu=generic` with `-march=armv8-a` for the published Linux packages.
+ #
+ # The CI also sets `CFLAGS`/`CXXFLAGS_aarch64_unknown_linux_gnu=-mcpu=neoverse-n2`,
+ # for the same reason as on x86_64: the RocksDB build script sees the `native`
+```
+
+---
+
+### Incident Patch 3: `0822f049` (2026-12-08)
+**Commit Message**: fix(rust-engine): read a VARCHAR cell back as its text when an index is built over stored rows (#3644)
+
+**File**: `rust_engine/crates/executor/src/engine/mod.rs` (modified, +2/-0)
+```diff
+@@ -69,6 +69,8 @@ mod integer_key_order_ut;
+ pub(crate) mod statements;
+ #[cfg(test)]
+ mod tests_ut;
++#[cfg(test)]
++mod varchar_readback_ut;
+ 
+ pub(crate) mod export;
+ pub(crate) mod import;
+```
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +41/-12)
+```diff
+@@ -4577,21 +4577,42 @@ impl Engine {
+     /// every row, and a MULTIVECTOR column is rendered float by float - three
+     /// secondary indexes reopening over the full walk cost 1.4 GB of tensor
+     /// text each on rgrep's 62 k-row table.
++    ///
++    /// Each cell is read back with its column's declared type
++    /// ([`decode_owned_cell`]), as a visible scan reads it, so a `VARCHAR` cell
++    /// stays the text it was stored as. Inferring the type from the text gave
++    /// every index built from these rows `'007'` as the integer 7 and `'1e3'`
++    /// as the float 1000: a secondary index keyed the hash of `7`, a full-text
++    /// index the token `7`, and neither found the row by its own text.
+     pub(crate) fn fetch_rows_including_deleted_wanted(
+         &self,
+         table: &str,
+         first: usize,
+         wanted: Option<&[usize]>,
+     ) -> Result<Vec<(usize, Vec<Value>)>> {
+         let name = self.table_key(table);
++        let types = self.column_types(&name).unwrap_or_default();
++        let keeps_text: Vec<bool> = types
++            .iter()
++            .map(|t| crate::blocks::keeps_cell_text(t))
++            .collect();
+         // The blocks hold every row a segment ever held, tombstoned slots
+         // included - which is what the index mirrors count. The append buffer
+         // adds the rows above the last checkpoint, exactly as it does for a
+         // visible scan.
+         let mut rows: Vec<(usize, Vec<Value>)> = self
+             .read_blocks_including_deleted_wanted(&name, first, wanted)
+             .into_iter()
+-            .map(|(seq, cells)| (seq, cells.iter().map(|c| parse_value(c)).collect()))
++            .map(|(seq, cells)| {
++                let row = cells
++                    .into_iter()
++                    .enumerate()
++                    .map(|(col, cell)| {
++                        decode_owned_cell(keeps_text.get(col).copied().unwrap_or(false), cell)
++                    })
++                    .collect();
++                (seq, row)
++            })
+             .collect();
+         let seen: std::collections::HashSet<usize> = rows.iter().map(|(seq, _)| *seq).collect();
+         rows.extend(
+@@ -4869,11 +4890,7 @@ impl Engine {
+         }
      }
  
-+    /// The `FULLTEXT` record of `column` that a `filter_fulltext` names with
-+    /// `index=<name>` in `options`: its catalog id and the tokenizer it was
-+    /// created with. `None` when the options name no index, or one that is
-+    /// not a `FULLTEXT` index of `column`.
-+    ///
-+    /// The `regex()` rewrite names the sparse-gram index this way
-+    /// (`RegexIndexRewrite`). Resolving the column instead gave the record a
-+    /// plain `MATCH` reads, the regular one when the column has both, which
-+    /// holds no n-grams, so the filter admitted no row.
-+    pub(crate) fn fulltext_filter_record(
-+        &self,
-+        table: &str,
-+        column: &str,
-+        options: &str,
-+    ) -> Option<(u64, TextTokenizer)> {
-+        let name = options.split(';').find_map(|part| {
-+            let (key, value) = part.split_once('=')?;
-+            key.trim()
-+                .eq_ignore_ascii_case("index")
-+                .then(|| value.trim())
-+        })?;
-+        let record = self
-+            .storage
-+            .catalog
-+            .indexes_of_table(&self.qualified_table(table))
-+            .ok()?
-+            .into_iter()
-+            .find(|im| {
-+                im.name == name
-+                    && im.column == column
-+                    && im.index_type.eq_ignore_ascii_case("FULLTEXT")
-+            })?;
-+        let tokenizer =
-+            self.index_tokenizer_of_name(table, name, self.index_tokenizer(table, column));
-+        Some((record.id, tokenizer))
+-    /// Decodes one stored cell of column `col`.
+-    ///
+-    /// A cell of a text column (`VARCHAR`/`JSON`) is returned as the text it
+-    /// was stored as; only the other columns go through [`parse_value`], whose
+-    /// inference would otherwise re-read `iNF` as the float `inf`.
++    /// Decodes one stored cell of column `col` ([`decode_owned_cell`]).
+     pub(crate) fn decode_cell(
+         &self,
+         _table: &str,
+@@ -4886,12 +4903,7 @@ impl Engine {
+             .map(|t| crate::blocks::keeps_cell_text(t))
+             .unwrap_or(false)
+         {
+-            // The stored form spells a NULL cell `null` and has no other way to
+-            // say it, so that one spelling still decodes as NULL.
+-            if cell.eq_ignore_ascii_case("null") {
+-                return Ok(Value::Null);
+-            }
+-            return Ok(Value::Str(cell.to_string()));
++            return Ok(decode_owned_cell(true, cell.to_string()));
+         }
+         Ok(parse_value(cell))
+     }
+@@ -14647,6 +14659,23 @@ fn column_of(spec: &str) -> &str {
+         .trim()
+ }
+ 
++/// One stored cell as a value. A cell of a `VARCHAR` column (`keeps_text`,
++/// [`crate::blocks::keeps_cell_text`]) is the text it was stored as; every other
++/// cell goes through [`crate::blocks::parse_owned_value`], whose inference would
++/// read `'007'` as the integer 7 and `iNF` as the float `inf`.
++///
++/// The stored form spells a NULL cell `null` and has no other way to say it, so
++/// that one spelling still decodes as NULL.
++pub(crate) fn decode_owned_cell(keeps_text: bool, cell: String) -> Value {
++    if !keeps_text {
++        return crate::blocks::parse_owned_value(cell);
 +    }
++    if cell.eq_ignore_ascii_case("null") {
++        return Value::Null;
++    }
++    Value::Str(cell)
++}
 +
-     /// The tokeniser **one catalog record** was created with.
-     ///
-     /// All three settings - analyzer family, delimiters, stemmer - come from
+ /// The field qualifiers (`col:term`) a query string names, in order.
+ ///
+ /// Used to tell "the grammar did not parse" apart from "the grammar parsed but
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +49/-7)
+**File**: `rust_engine/crates/executor/src/engine/varchar_readback_ut.rs` (added, +219/-0)
 ```diff
-@@ -1908,10 +1908,20 @@ impl Engine {
-             else {
-                 continue;
-             };
-+            // This column's index with that analyzer: `analyzers_by_index`
-+            // spans every column, and another column's sparse-gram index of
-+            // the same analyzer is not one `fulltext_filter_record` reads for
-+            // this one.
-             let index_name = entry
--                .analyzers_by_index
--                .iter()
--                .find(|(_, a)| *a == analyzer)
-+                .column_index_analyzers
-+                .get(column)
-+                .and_then(|by_index| by_index.iter().find(|(_, a)| *a == analyzer))
-+                .or_else(|| {
-+                    entry
-+                        .analyzers_by_index
-+                        .iter()
-+                        .find(|(_, a)| *a == analyzer)
-+                })
-                 .map(|(name, _)| name.clone())
-                 .unwrap_or_else(|| format!("{column}_ft_index"));
-             catalog = catalog.with_column(i, index_name, min_n, max_n, fold);
-@@ -7368,8 +7378,30 @@ impl Engine {
-         // The analyzed form of the query, as the indexed scan builds it: the
-         // evaluator's query tree must hold the terms the index itself stores,
-         // not the words as written.
-+        //
-+        // An `index=<name>` option names the record to read, and its terms are
-+        // that record's: `fulltext_query_terms` analyzes with the column's
-+        // tokenizer, which the scan pairs with the column's index.
-+        // A text the named record makes no term of, such as one shorter than
-+        // a sparse-gram index's grams, is answered from the column's index, as
-+        // before; the `regex()` rewrite never sends one.
-+        let named = crate::engine::state::fulltext_options(filter)
-+            .and_then(|options| self.fulltext_filter_record(table, &column, options))
-+            .filter(|(_, tokenizer)| match filter {
-+                Expr::FullText(_, text, _) => {
-+                    !crate::engine::state::tokenize_text(text, tokenizer).is_empty()
-+                }
-+                _ => false,
-+            });
-         let mut catalog = self.index_catalog(table, &columns);
-         catalog.fulltext_terms = self.fulltext_query_terms(table, &columns, filter);
-+        if let (Some((_, tokenizer)), Expr::FullText(_, text, _)) = (&named, filter) {
-+            for terms in &mut catalog.fulltext_terms {
-+                if terms.column == column && &terms.text == text {
-+                    terms.terms = crate::engine::state::tokenize_text(text, tokenizer);
-+                }
-+            }
-+        }
-         let pushed = planner::index_scan::FilterExpressionPushDown::push_down_to_index_scan(
-             filter, &catalog,
-         )?;
-@@ -7408,10 +7440,20 @@ impl Engine {
-         // statement when the column has none (`IndexSource`); it never falls back
-         // to reading the text column row by row. Doing that here made a missing
-         // index look like a slow query instead of the schema mistake it is.
--        let tokenizer = self.index_tokenizer(table, &column);
--        let (index, tokenizer) = self
--            .text_index_with_tokenizer(table, &column, tokenizer)
--            .await?;
-+        //
-+        // The record an `index=<name>` option names (above); the column alone
-+        // resolves to the one a plain `MATCH` reads.
-+        let (index, tokenizer) = match named {
-+            Some((id, tokenizer)) => {
-+                self.text_index_with_tokenizer_of_id(table, id, &column, tokenizer)
-+                    .await?
-+            }
-+            None => {
-+                let tokenizer = self.index_tokenizer(table, &column);
-+                self.text_index_with_tokenizer(table, &column, tokenizer)
-+                    .await?
-+            }
-+        };
-         // A writer holding the column invalidates this whole answer, and the
-         // `FulltextIndex` trait cannot report it: `postings` returns positions
-         // only. `RowFulltextProvider` falls back to `local_hit` on a busy index,
-```
-
-**File**: `rust_engine/crates/executor/tests/regex_sparsegram_next_to_regular.rs` (added, +174/-0)
-```diff
-@@ -0,0 +1,174 @@
+@@ -0,0 +1,219 @@
 +// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -2203,134 +2169,130 @@ branch, both |
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+//! `regex()` on a column with a sparse-gram `FULLTEXT` index and a regular one
-+//! returns the rows the pattern matches, before and after a restart.
++//! An index built from rows the table already holds sees each `VARCHAR` cell
++//! as the text it was stored as.
 +//!
-+//! The rewrite narrows `regex()` through the sparse-gram index when the column
-+//! resolves to it: in-process, when it was created last; after a restart, when
-+//! its name sorts first.
++//! The rows an index build, an import or a reopen reads back used to have
++//! their type guessed from the text, so `'007'` came back as the integer 7,
++//! `'1e3'` as the float 1000 and `'-0'` as 0. A secondary index keyed the hash
++//! of that number's text and a full-text index its token, and a lookup of the
++//! cell's own text found nothing. A row the index took from an insert was
++//! keyed by its text, so the answer depended on how the row reached the index.
 +
-+use executor::{Engine, QueryResult};
++use super::*;
++use std::path::Path;
++use tempfile::tempdir;
 +
-+const ROWS: &str = "INSERT INTO t VALUES (1, 'harmful chemical reaction'), \
-+                    (2, 'chemical processes are harmful'), (3, 'nothing here'), \
-+                    (4, 'abcdefgh famil xyz'), (5, 'medical chemicals'), \
-+                    (6, 'the chemist'), (7, 'typical local'), (8, 'go to it');";
++/// Cells that read like a number, a boolean or an empty string - leading
++/// zeros, decimals, an exponent, a negative zero, a negative integer, `iNF`,
++/// `true`, empty text - and one that does not.
++const CELLS: [&str; 10] = [
++    "007",
++    "1.5",
++    "1.50",
++    "1e3",
++    "-0",
++    "-1",
++    "iNF",
++    "true",
++    "",
++    "plain text",
++];
 +
-+fn sparsegram(name: &str) -> String {
-+    format!("CREATE INDEX {name} ON t (doc) USING FULLTEXT WITH (analyzer='sparsegram-3-12');")
++async fn open(dir: &Path) -> Engine {
++    Engine::open_async(dir, Default::default()).await.unwrap()
 +}
 +
-+fn regular(name: &str) -> String {
-+    format!("CREATE INDEX {name} ON t (doc) USING FULLTEXT WITH (analyzer='standard');")
-+}
-+
-+async fn scratch_dir() -> tempfile::TempDir {
-+    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
-+    tokio::fs::create_dir_all(&scratch).await.unwrap();
-+    tempfile::tempdir_in(scratch).unwrap()
-+}
-+
-+async fn open(dir: &tempfile::TempDir) -> Engine {
-+    Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap()
-+}
-+
-+/// The `id` of each row `sql` returns, sorted.
-+async fn ids(engine: &Engine, sql: &str) -> Vec<i64> {
-+    match &engine.execute(sql).await.unwrap()[0] {
-+        QueryResult::Rows { rows, .. } => {
-+            let mut ids: Vec<i64> = rows
-+                .iter()
-+                .map(|row| row[0].to_slt_string().parse().unwrap())
-+                .collect();
-+            ids.sort_unstable();
-+            ids
++async fn ids(e: &Engine, sql: &str) -> Vec<String> {
++    let mut out = Vec::new();
++    for result in e.execute(sql).await.unwrap() {
++        if let QueryResult::Rows { .. } = result {
++            out.extend(result.rows_text().into_iter().map(|row| row[0].clone()));
 +        }
-+        other => panic!("{sql}: expected rows, got {other:?}"),
++    }
++    out.sort_by_key(|id| id.parse::<i64>().unwrap());
++    out
++}
++
++/// Rows `from..to` of `table`, row `i` holding `CELLS[i % CELLS.len()]`.
++async fn insert(e: &Engine, table: &str, from: usize, to: usize) {
++    let values: Vec<String> = (from..to)
++        .map(|i| format!("({i}, '{}')", CELLS[i % CELLS.len()]))
++        .collect();
++    e.execute(&format!(
++        "INSERT INTO {table} VALUES {};",
++        values.join(", ")
++    ))
++    .await
++    .unwrap();
++}
++
++/// `table` answers `v = '<cell>'` for every cell as the unindexed copy `u`
++/// does, and `u` answers with the rows that hold the cell.
++async fn check(e: &Engine, table: &str, rows: usize, context: &str) {
++    for cell in CELLS {
++        let want: Vec<String> = (0..rows)
++            .filter(|i| CELLS[i % CELLS.len()] == cell)
++            .map(|i| i.to_string())
++            .collect();
++        let scan = ids(e, &format!("SELECT id FROM u WHERE v = '{cell}';")).await;
++        assert_eq!(scan, want, "{context}: the unindexed copy, v = '{cell}'");
++        let got = ids(e, &format!("SELECT id FROM {table} WHERE v = '{cell}';")).await;
++        assert_eq!(got, scan, "{context}: {table}, v = '{cell}'");
 +    }
 +}
 +
-+/// Each statement with the rows it must return.
-+fn statements(sparsegram: &str) -> Vec<(String, Vec<i64>)> {
-+    // Substrings inside a word (`hemic`, `armful`, `cdefg`, `ical`), which
-+    // only the sparse-gram index holds; and whole words, which the regular
-+    // index holds too.
-+    let mut statements: Vec<(String, Vec<i64>)> = [
-+        ("hemic", vec![1, 2, 5]),
-+        ("armful", vec![1, 2]),
-+        ("cdefg", vec![4]),
-+        ("ical", vec![1, 2, 5, 7]),
-+        ("chemical (reaction|processes)", vec![1, 2]),
-+        ("abcdefgh", vec![4]),
-+    ]
-+    .into_iter()
-+    .map(|(pattern, want)| {
-+        (
-+            format!("SELECT id FROM t WHERE regex(doc, '{pattern}');"),
-+            want,
-+        )
-+    })
-+    .collect();
-+    // A hand-written filter that names the sparse-gram index: `chemical` is
-+    // in rows 1, 2 and 5, and `to`, shorter than the index's grams, in row 8.
-+    for (text, want) in [("chemical", vec![1, 2, 5]), ("to", vec![8])] {
-+        statements.push((
-+            format!(
-+                "SELECT id FROM t WHERE \
-+                 filter_fulltext('doc', '{text}', 'index={sparsegram};operator=and');"
-+            ),
-+            want,
-+        ));
-+    }
-+    statements
-+}
-+
++/// Both layouts a secondary index is written in: its build over rows the
++/// table holds (`b`), a dump of the rows its memory tail took from inserts
++/// (`d`), and a reopen that maps the chunks or indexes the rows again.
 +#[tokio::test]
-+async fn regex_answers_next_to_a_regular_fulltext_index() {
-+    // The sparse-gram index created last, or first; its name sorting first,
-+    // or last; and the rows written before the indexes, or after. The last
-+    // setup never narrows through the sparse-gram index: a control.
-+    for (setup, sparse) in [
-+        (
-+            vec![ROWS.to_owned(), regular("ft_b"), sparsegram("ft_s")],
-+            "ft_s",
-+        ),
-+        (
-+            vec![regular("ft_b"), sparsegram("ft_s"), ROWS.to_owned()],
-+            "ft_s",
-+        ),
-+        (
-+            vec![ROWS.to_owned(), sparsegram("a_sg"), regular("b_std")],
-+            "a_sg",
-+        ),
-+        (
-+            vec![ROWS.to_owned(), sparsegram("ft_s"), regular("ft_b")],
-+            "ft_s",
-+        ),
-+    ] {
-+        let dir = scratch_dir().await;
-+        {
-+            let engine = open(&dir).await;
-+            engine
-+                .execute("CREATE TABLE t (id INTEGER, doc VARCHAR);")
++async fn a_varchar_index_finds_a_number_like_cell_by_its_text() {
++    for option in ["", " WITH (cardinality = low)"] {
++        let dir = tempdir().unwrap();
++        let e = open(dir.path()).await;
++        for table in ["b", "d", "u"] {
++            e.execute(&format!("CREATE TABLE {table} (id INT, v VARCHAR);"))
 +                .await
 +                .unwrap();
-+            for sql in &setup {
-+                engine.execute(sql).await.unwrap();
-+            }
-+            for (sql, want) in statements(sparse) {
-+               
++        }
++        insert(&e, "b", 0, 36).await;
++        insert(&e, "u", 0, 36).await;
++        e.flush().await.unwrap();
++        e.execute(&format!("CREATE INDEX i ON b (v){option};"))
++            .await
++            .unwrap();
++        check(&e, "b", 36, &format!("build{option}")).await;
++
++        e.execute(&format!("CREATE INDEX i ON d (v){option};"))
++            .await
++            .unwrap();
++        insert(&e, "d", 0, 36).await;
++        e.dump_index_transaction("d", "i").await.unwrap();
++        check(&e, "d", 36, &format!("dump{option}")).await;
++        e.flush().await.unwrap();
++        drop(e);
++
++        let e = open(dir.path()).await;
++        check(&e, "b", 36, &format!("build{option}, reopened")).await;
++        check(&e, "d", 36, &format!("dump{option}, reopened")).await;
++    }
++}
++
++/// `MATCH TEXT` on `b` (indexed over rows it held) and `f` (indexed row by
++/// row) finds each number-like cell by its own text, not by a number's.
++async fn check_fulltext(e: &Engine, context: &str) {
++    let rows_of = |cell: &str| -> Vec<String> {
++        (0..36usize)
++            .filter(|
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3629** (2026-12-07): perf(rust-engine): extend simple literal LIKE fast paths (@zzy1017-crypto)
-- **PR #3628** (2026-12-07): fix(rust-engine): keep a table's full-text analyzers as a restart reads them (@nthuat)
-- **PR #3626** (2026-12-06): fix(rust-engine): read the sparse-gram index the regex() rewrite names (@nthuat)
-- **PR #3624** (2026-12-05): perf: improve plaid performance (@yingfeng)
-- **PR #3622** (2026-12-04): analyzer: port the RAGFlow tokenizer fixes to both engines; sdk: fix the pool lock and add a socket timeout (#3614) (@yuzhichang)
-- **PR #3621** (2026-12-05): fix(rust-engine): load every FULLTEXT index of a column at open (@nthuat)
+- **PR #3645** (closed): fix(rust-engine): keep the rows a compaction races with: claim its segment, keep moved appends, conflict on concurrent changes (@nthuat)
+- **PR #3644** (2026-12-08): fix(rust-engine): read a VARCHAR cell back as its text when an index is built over stored rows (@nthuat)
+- **PR #3642** (2026-12-08): fix(rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value (@nthuat)
+- **PR #3638** (2026-12-08): fix(rust-engine): key a FLOAT/DOUBLE secondary index by its value, and step float bounds as floats (@nthuat)
+- **PR #3636** (2026-12-08): fix(rust-engine): DROP INDEX … ON <table> drops only that table's index (@nthuat)
+- **PR #3634** (2026-12-07): fix(rust-engine): keep each index's options and analyzer through a snapshot restore (@nthuat)
 
 ---
 
@@ -2350,45 +2312,58 @@ branch, both |
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): keep a table's full-text analyzers as a restart reads them
+## X. rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value
 
 **RULE**:
-When implementing operations in `rust_engine/crates/executor/src/engine/ddl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/engine/integer_key_order_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3c907b1`: rust-engine): keep a table's full-text analyzers as a restart reads them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42580837`: rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/ddl.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/integer_key_order_ut.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                let current = entry.text_epoch;
-                let next = current.wrapping_add(1);
-                entry.text_epoch = next;
-                // The caches left index rows a drop does not move, so the ones
-                // current before it stay current, as a compaction re-stamps the
-                // ones it keeps. Left on the old epoch, `DROP INDEX` of one
-                // `FULLTEXT` index made every other one answer "not loaded".
-                for built in entry.text_built.values_mut() {
-                    if built.0 == current {
-                        built.0 = next;
-                    }
-                }
-        // The analyzer maps still name the dropped records, so a query could be
-        // analyzed with a dropped index's analyzer until a restart.
-        self.reload_analyzers(table);
+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     https://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//! Negative 64-bit keys in a secondary index.
+//!
+//! The memory tail and the bitmap build order keys by `Key::ordered_bytes`.
+//! An `i64` key once took the float mapping, which flips every bit of a
+//! negative value and so reverses the order of negative keys: a range between
+//! two negative values was empty (or panicked inside the tail's map), and a
+//! range reaching below zero lost the negative rows. Every query here runs on
+//! `t`, which carries the index, and on `u`, an unindexed copy holding the same
+//! rows.
+
+use super::*;
+use tempfile::tempdir;
+
+const LAYOUTS: 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                entry.text_epoch = entry.text_epoch.wrapping_add(1);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3c907b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42580837` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
