@@ -17004,3 +17004,5 @@
 | `CYCLE-20261208-ZZ32` | `2026-12-08T02:01:51.710Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12863` | Yes (`e5e8e6e0...`) |
 | `CYCLE-20261208-04K2` | `2026-12-08T02:01:58.802Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12864` | Yes (`db142a84...`) |
 | `CYCLE-20261208-DIN3` | `2026-12-08T02:12:23.583Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12865` | Yes (`efae775f...`) |
+| `CYCLE-20261208-QYZ5` | `2026-12-08T02:22:51.281Z` | `meta/docusaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`a596410e...`) |
+| `CYCLE-20261208-R7TJ` | `2026-12-08T02:23:02.743Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12866` | Yes (`9eb64a5c...`) |

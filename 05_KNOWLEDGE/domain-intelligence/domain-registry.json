@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T02:12:35.417Z",
+  "last_updated": "2026-12-08T02:23:12.828Z",
   "total_records": 3607,
   "domains": {
     "A": {
@@ -10340,8 +10340,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "14a928130ad2edb03fd552bec77692f1520ef994bb2d79c47c8da745723e151f",
-      "created_at": "2026-12-08T02:12:34.240Z"
+      "content_hash": "32e80f25fdb38b0685cd20110f6a913b5d25b2f669e62bb65a589ea76d8b756e",
+      "created_at": "2026-12-08T02:23:12.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -24866,8 +24866,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "08e4dc15f630975eef85c7c47700439bd073aa156e5755a0c6d1512d7bee44cc",
-      "created_at": "2026-12-06T21:46:57.903Z"
+      "content_hash": "f37139bb30408773ffa06db03ffc78ee82f48a7917463a0c10b9a7e6e6c9897a",
+      "created_at": "2026-12-08T02:23:03.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -24884,8 +24884,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "a40bb46393df3de5aa5d073127869535aa2d7d22aa4908516b7ccd1d6a2959cd",
-      "created_at": "2026-12-06T21:47:03.939Z"
+      "content_hash": "652104d1a9254608aa3cbc3335923e20013780c47e65ccdb395d0f8538f4063a",
+      "created_at": "2026-12-08T02:23:11.658Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -29131,8 +29131,8 @@
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "repository": "meta/docusaurus",
-      "content_hash": "883e209fa49c2e32612ce2ca80ca9df96b29cb555d6a90946164763175953252",
-      "created_at": "2026-12-03T15:10:46.789Z"
+      "content_hash": "0c1a9bb3d3847938cf193978cb9870304d7fb09c11768137c43a7a5e1bbfb0ed",
+      "created_at": "2026-12-08T02:22:51.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-facebook-docusaurus-learnings-core-invariant",
@@ -29140,8 +29140,8 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-learnings-technical-construction-intelligence-facebook-docus.md",
       "repository": "facebook-docusaurus-learnings",
-      "content_hash": "d0dcafc2a9bd16efffe8a6769a61a7ae7deceb7350fa6d1a194cff79a6e58863",
-      "created_at": "2026-12-03T15:11:00.661Z"
+      "content_hash": "ced25eb008d5fef43f9405e726cdbda7e9098311ddd31e645479f1249978fa52",
+      "created_at": "2026-12-08T02:23:10.337Z"
     },
     "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kcl-lang-kcl-core-invariants",

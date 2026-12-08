@@ -4,22 +4,22 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "fc29a959",
+  "source_version": "af94f10b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T21:46:57.574Z",
+  "timestamp": "2026-12-08T02:23:03.046Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `fc29a959`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T21:46:57.574Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `af94f10b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T02:23:03.046Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `fc29a959`)
+- **Target Repository**: `ytsaurus/ytsaurus` (Commit: `af94f10b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T21:46:55.434Z  
+> **Harvest Timestamp**: 2026-12-08T02:23:01.293Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1203,53 +1203,499 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff59ea01` (2026-12-06)
-**Commit Message**: Fix build with MSVC.
-commit_hash:84df6e556e23a4bc46d44f34a575f6af5bf99826
+### Incident Patch 1: `ebccedfb` (2026-12-07)
+**Commit Message**: Enable DQ in open-source Strawberry controller builds
 
-**File**: `library/cpp/iterator/mapped.h` (modified, +4/-4)
+* Changelog entry
+Type: feature
+Component: strawberry
+
+DQ clique support
+commit_hash:17bf9cb4833c7a774ef334c47be4d61671a946a3
+
+**File**: `yt/chyt/controller/cmd/chyt-controller/dq.go` (renamed, +20/-3)
 ```diff
-@@ -59,10 +59,10 @@ namespace NIteratorPrivate {
-     };
- } // namespace NIteratorPrivate
+@@ -3,26 +3,43 @@ package main
+ import (
+ 	"go.ytsaurus.tech/library/go/core/log"
+ 	"go.ytsaurus.tech/yt/chyt/controller/internal/app"
++	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
+ 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
+ 	"go.ytsaurus.tech/yt/go/ypath"
+ 	"go.ytsaurus.tech/yt/go/yson"
+ 	"go.ytsaurus.tech/yt/go/yt"
+ )
  
--namespace std::ranges {
--    template <class TIterator>
--    inline constexpr bool enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
--} // namespace std::ranges
-+
-+template <class TIterator>
-+inline constexpr bool std::ranges::enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
-+
+-func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
++func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
++	if dqConfig, ok := config.Controllers["dq"]; ok {
++		dqFactory := strawberry.ControllerFactory{
++			Ctor:          dq.NewController,
++			Config:        dqConfig,
++			ExtraCommands: dq.AllCommands,
++		}
++		cfs["dq"] = dqFactory
++	}
++}
  
- template <class TIterator, class TMapper>
- class TMappedIterator {
+ func registerDQClusterInitializer(
+ 	familyToInitializerFactory map[string]strawberry.ClusterInitializerFactory,
+ 	families []string,
+ 	proxy string,
+ 	dqConfig yson.RawValue,
+ ) {
++	for _, family := range families {
++		if family == "dq" {
++			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
++				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
++			}
++		}
++	}
+ }
+ 
+ func dqControllerCtor() func(l log.Logger, ytc yt.Client, root ypath.Path, cluster string, rawConfig yson.RawValue) strawberry.Controller {
+-	return nil
++	return dq.NewController
+ }
+ 
+ func isDQFamily(family string) bool {
+-	return false
++	return family == "dq"
+ }
+```
+
+**File**: `yt/chyt/controller/cmd/chyt-controller/ya.make` (modified, +1/-12)
+```diff
+@@ -3,23 +3,12 @@ GO_PROGRAM()
+ INCLUDE(${ARCADIA_ROOT}/yt/opensource.inc)
+ 
+ SRCS(
++    dq.go
+     helpers.go
+     init_cluster.go
+     main.go
+     one_shot_run.go
+     run.go
+ )
+ 
+-IF (OPENSOURCE)
+-    SRCS(
+-        dq_opensource.go
+-    )
+-ENDIF()
+-
+-IF (NOT OPENSOURCE)
+-    SRCS(
+-        dq_internal.go
+-    )
+-ENDIF()
+-
+ END()
+```
+
+**File**: `yt/chyt/controller/internal/ya.make` (modified, +1/-6)
+```diff
+@@ -5,16 +5,11 @@ RECURSE(
+     auth
+     chyt
+     discovery
++    dq
+     httpserver
+     jupyt
+     livy
+     monitoring
+     sleep
+     strawberry
+ )
+-
+-IF (NOT OPENSOURCE)
+-    RECURSE(
+-        dq
+-    )
+-ENDIF()
+```
+
+**File**: `yt/chyt/controller/test/integration/dq_test.go` (added, +301/-0)
+```diff
+@@ -0,0 +1,301 @@
++package integration
++
++import (
++	"context"
++	"errors"
++	"io"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
++	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
++	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
++	"go.ytsaurus.tech/yt/go/ypath"
++	"go.ytsaurus.tech/yt/go/yson"
++	"go.ytsaurus.tech/yt/go/yt"
++)
++
++var errDQOperationCaptured = errors.New("DQ operation start captured")
++
++// Capture the complete operation spec with the secure vault,
++// without running a DQ service or allocating scheduler resources.
++type dqOperationCaptureClient struct {
++	yt.Client
++	spec map[string]any
++}
++
++func (c *dqOperationCaptureClient) StartOperation(_ context.Context, _ yt.OperationType, spec any, _ *yt.StartOperationOptions) (yt.OperationID, error) {
++	c.spec = spec.(map[string]any)
++	return yt.NullOperationID, errDQOperationCaptured
++}
++
++func TestDQControllerInitializationError(t *testing.T) {
++	env := helpers.PrepareEnv(t, "dq")
++	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
++	controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", yson.RawValue(`{
++		credentials = [{id="testing"; user="robot-dq-test"; token_env="DQ_INTEGRATION_YT_TOKEN"; clusters=["pythia";];};];
++	}`))
++	_, err := controller.UpdateState()
++	require.ErrorContains(t, err, `environment variable "DQ_INTEGRATION_YT_TOKEN" for credentials "testing" is missing or empty`)
++	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
++	changed, err := controller.UpdateState()
++	require.NoError(t, err)
++	require.True(t, changed)
++	snapshot, err := controller.GetControllerSnapshot()
++	require.NoError(t, err)
++	changed, err = controller.UpdateState()
++	require.NoError(t, err)
++	require.False(t, changed)
++	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
++	_, err = controller.UpdateState()
++	require.ErrorContains(t, err, "DQ_INTEGRATION_YT_TOKEN")
++	previousSnapshot, err := controller.GetControllerSnapshot()
++	require.NoError(t, err)
++	require.Equal(t, snapshot, previousSnapshot, "a failed update must preserve the last valid state")
++}
++
++func TestDQOperationCredentials(t *testing.T) {
++	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
++	for _, tc := range []struct {
++		name               string
++		noSecrets          bool
++		missingCredentials bool
++	}{
++		{name: "without secrets document", noSecrets: true},
++		{name: "controller replaces user token"},
++		{name: "no credentials configured", missingCredentials: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			env := helpers.PrepareEnv(t, "dq")
++			alias := helpers.GenerateAlias()
++			root := env.StrawberryRoot.Child(alias)
++			_, err := env.YT.CreateNode(env.Ctx, root, yt.NodeMap, nil)
++			require.NoError(t, err)
++			_, err = env.YT.CreateObject(env.Ctx, yt.NodeAccessControlObject, &yt.CreateObjectOptions{
++				Attributes: map[string]any{"name": alias, "namespace": "dq"},
++			})
++			require.NoError(t, err)
++			speclet := map[string]any{
++				"family": "dq", "stage": "test", "active": true, "pool": "dq",
++				"enable_runtime_data": false,
++			}
++			var secrets map[string]any
++			if !tc.noSecrets {
++				secrets = map[string]any{"OTHER": "other-token", "YT_TOKEN": "user-token"}
++			}
++			for name, value := range map[string]any{"speclet": speclet, "secrets": secrets} {
++				if name == "secrets" && tc.noSecrets {
++					continue
++				}
++				_, err = env.YT.CreateNode(env.Ctx, root.Child(name), yt.NodeDocument, &yt.CreateNodeOptions{
++					Attributes: map[string]any{"value": value},
++				})
++				require.NoError(t, err)
++			}
++
++			var config dq.Config
++			if !tc.missingCredentials {
++				config.Credentials = []dq.CredentialsConfig{{ID: "testing", User: "robot-dq-test", TokenEnv: "DQ_INTEGRATION_YT_TOKEN", Clusters: []string{"pythia"}}}
++			}
++			rawConfig, err := yson.Marshal(config)
++			require.NoError(t, err)
++			controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", rawConfig)
++			_, err = controller.UpdateState()
++			require.NoError(t, err)
++			client := &dqOperationCaptureClient{Client: env.YT}
++			oplet := strawberry.NewOplet(strawberry.OpletOptions{
++				AgentInfo: strawberry.AgentInfo{StrawberryRoot: env.StrawberryRoot, Family: "dq", Stage: "test"},
++				Alias:     alias, Controller: controller, Logger: env.L.Logger(), SystemClient: client,
++			})
++			require.NoError(t, oplet.EnsureUpdatedFromCypress(env.Ctx))
++			snapshot, err := controller.GetControllerSnapshot()
++			require.NoError(t, err)
++			require.NotContains(t, string(snapshot), "controller-token")
++
++			if tc.missingCredentials {
++				require.ErrorContains(t, oplet.EnsureOperationInValidState(env.Ctx), `no credentials configured for DQ cluster "pythia"`)
++				require.Nil(t, client.spec, "a user token must not allow starting without controller credentials")
++				return
++			}
++
++			// Retry without rereading Cypress: the controller's pair must still be used.
++			for range 2 {
++				require.ErrorIs(t, oplet.Ens
+```
+
+**File**: `yt/chyt/controller/test/integration/ya.make` (modified, +1/-1)
+```diff
+@@ -10,6 +10,7 @@ ENDIF()
+ 
+ GO_TEST_SRCS(
+     api_test.go
++    dq_test.go
+     medium_access_test.go
+     monitoring_test.go
+     resource_access_test.go
+@@ -18,7 +19,6 @@ GO_TEST_SRCS(
+ 
+ IF (NOT OPENSOURCE)
+     GO_TEST_SRCS(
+-        dq_test.go
+         metrics_test.go
+     )
+ ENDIF()
 ```
 
 ---
 
-### Incident Patch 2: `7d4bec34` (2026-12-06)
-**Commit Message**: YT-30622: Compress CHYT integration test instance traces
-commit_hash:efc67af85e76501f956941a57262b29dfad69dbd
+### Incident Patch 2: `226ea1f1` (2026-12-07)
+**Commit Message**: DRAFT YTFLOW: Report CMake build and test failures in CI
+commit_hash:b0f0fb6785de51ab800074c8856dff3bad80391b
 
-**File**: `yt/chyt/tests/server/base.py` (modified, +9/-0)
+**File**: `yt/yt/flow/tests/run_tests.sh` (modified, +14/-4)
 ```diff
-@@ -1057,6 +1057,15 @@ def setup_class(cls, test_name=None, run_id=None):
+@@ -267,13 +267,19 @@ export FLOW_EXECUTE_TEST_FLOW_CORE_TARGET=1
+ # python_files additionally matches plain test.py, which several flow test
+ # dirs use (ya-make lists TEST_SRCS explicitly, so the name never mattered).
+ run_pytest() {
++    local session="$1"
++    shift
++    local report_args=()
++    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
++        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-flow-${session}.xml")
++    fi
+     python3 -m pytest -s -v \
+         --rootdir="${SOURCE_ROOT}" \
+         --confcutdir="${FLOW_SRC}" \
+         --import-mode=importlib \
+         -o "python_files=test_*.py test.py" \
+         -p flow_os_test_env \
+-        "$@"
++        "${report_args[@]}" "$@"
+ }
  
-         # We need to inject cluster_connection into yson config.
-         Clique.base_config = get_clickhouse_server_config()
-+        trace_writer = Clique.base_config["logging"]["writers"].get("trace")
-+        if trace_writer is not None:
-+            trace_writer.update(
-+                file_name=trace_writer["file_name"] + ".zst",
-+                enable_compression=True,
-+                compression_method="zstd",
-+                compression_level=1,
-+            )
+ run_cpp_unittests() {
+@@ -297,7 +303,11 @@ run_cpp_unittests() {
+             continue
+         fi
+         binary_name=$(basename "${binary_path}")
+-        "${binary_path}" --gtest_output="xml:${TESTS_SANDBOX}/${binary_name}.xml" || status=$?
++        local report="${TESTS_SANDBOX}/${binary_name}.xml"
++        if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
++            report="${YT_CMAKE_TEST_REPORTS_DIR}/junit-flow-${relative_dir//\//-}-${binary_name}.xml"
++        fi
++        "${binary_path}" --gtest_output="xml:${report}" || status=$?
+     done
+ }
+ 
+@@ -308,7 +318,7 @@ if [ -n "${CPP_UNITTEST_ROOTS}" ]; then
+     run_cpp_unittests
+ fi
+ if [ -n "${PYTHON_UNITTEST_ROOTS}" ]; then
+-    run_pytest ${PYTHON_UNITTEST_ROOTS} || status=$?
++    run_pytest unit ${PYTHON_UNITTEST_ROOTS} || status=$?
+ fi
+ 
+ if [ -n "${INTEGRATION_ROOTS}" ]; then
+@@ -360,7 +370,7 @@ with open(recipe_info_path, "w") as recipe_info_file:
+     json.dump(recipe_info, recipe_info_file)
+ ' "${TESTS_SANDBOX}/yt_recipe_info.json" "${BUILD_ROOT}/yt/python/yt/local/bin/yt_local"
+ 
+-    run_pytest ${INTEGRATION_ROOTS} || status=$?
++    run_pytest integration ${INTEGRATION_ROOTS} || status=$?
+ 
+     flow_recipe stop --cluster-names "${YT_CLUSTER_NAMES}" || true
+ fi
+```
+
+**File**: `yt/yt/scripts/run_tests.sh` (modified, +25/-6)
+```diff
+@@ -25,6 +25,14 @@ retry() {
+     return 0
+ }
+ 
++run_gtest() {
++    local report="$1"
++    shift
++    # A crashed retry must not leave the preceding attempt's failures in the report.
++    rm -f "${report}"
++    "$@" --gtest_output="xml:${report}"
++}
 +
-         # COMPAT(max42): see get_clickhouse_server_config() compats.
-         Clique.base_config["clickhouse"] = Clique.base_config["engine"]
-         del Clique.base_config["engine"]
+ setup_pytest_env() {
+     export SOURCE_ROOT
+     export BUILD_ROOT="$(realpath ../build)"
+@@ -52,7 +60,7 @@ cmd_unittests() {
+             local unittester_binary="./${unittester_name}"
+             echo "Running ${unittester_binary}"
+             if [[ ${unittester_name} =~ ^unittester- ]]; then
+-                retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
++                retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
+             else
+                 retry "${unittester_binary}"
+             fi
+@@ -76,7 +84,7 @@ cmd_unittests() {
+         echo "Running ${unittester_binary}"
+         local unittester_name
+         unittester_name="$(basename "${unittester_binary}")"
+-        retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
++        retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
+     done
+ 
+     for unittester_binary in $(find . -name "*-ut" -type f); do
+@@ -120,7 +128,11 @@ cmd_prepare() {
+ cmd_integration() {
+     cmd_prepare
+     cd "${SOURCE_ROOT}/yt/yt/tests/integration"
+-    ./run_tests.sh -m opensource
++    local report_args=()
++    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
++        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-integration.xml")
++    fi
++    ./run_tests.sh -m opensource "${report_args[@]}"
+ }
+ 
+ cmd_python() {
+@@ -131,13 +143,20 @@ cmd_python() {
+     export YT_BUILD_ROOT="${BUILD_ROOT}"
+     export YT_TESTS_SANDBOX="${TESTS_SANDBOX}"
+ 
++    local core_report_args=()
++    local wrapper_report_args=()
++    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
++        core_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-core.xml")
++        wrapper_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-wrapper.xml")
++    fi
++
+     if [ $# -gt 0 ]; then
+-        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "$@"
++        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}" "$@"
+         return 0
+     fi
+ 
+-    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff"
+-    python3 -m pytest -vs "yt/wrapper/tests" -m opensource
++    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff" "${core_report_args[@]}"
++    python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}"
+ }
+ 
+ cmd_flow() {
+```
+
+---
+
+### Incident Patch 3: `f429044c` (2026-12-07)
+**Commit Message**: YT-30520: fence max document write size 2. fix babenko issues
+
+fix bebenko issues
+commit_hash:446a4ca0fdc97d7572898b3e9fe36b197730659b
+
+**File**: `yt/yt/core/ytree/ypath_detail.cpp` (modified, +8/-0)
+```diff
+@@ -361,6 +361,7 @@ void TSupportsAttributes::TCombinedAttributeDictionary::SetYson(TKeyView key, co
+         if (internedKey != InvalidInternedAttribute) {
+             const auto& builtinKeys = provider->GetBuiltinAttributeKeys();
+             if (builtinKeys.find(internedKey) != builtinKeys.end()) {
++                Owner_->ValidateBuiltinAttributeUpdate(internedKey, value);
+                 if (!provider->SetBuiltinAttribute(internedKey, value, false)) {
+                     ThrowCannotSetBuiltinAttribute(key);
+                 }
+@@ -815,6 +816,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
+ 
+                         permissionValidator.Validate(descriptor.ModifyPermission);
+ 
++                        ValidateBuiltinAttributeUpdate(internedKey, newAttributeYson);
+                         if (!GuardedSetBuiltinAttribute(internedKey, newAttributeYson, force)) {
+                             ThrowCannotSetBuiltinAttribute(key);
+                         }
+@@ -855,6 +857,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
+ 
+                 permissionValidator.Validate(descriptor->ModifyPermission);
+ 
++                ValidateBuiltinAttributeUpdate(internedKey, newYson);
+                 if (tokenizer.Advance() == NYPath::ETokenType::EndOfStream) {
+                     if (!GuardedSetBuiltinAttribute(internedKey, newYson, force)) {
+                         ThrowCannotSetBuiltinAttribute(key);
+@@ -1109,6 +1112,11 @@ ISystemAttributeProvider* TSupportsAttributes::GetBuiltinAttributeProvider()
+     return nullptr;
+ }
+ 
++void TSupportsAttributes::ValidateBuiltinAttributeUpdate(
++    TInternedAttributeKey /*key*/,
++    const TYsonString& /*value*/)
++{ }
++
+ bool TSupportsAttributes::GuardedGetBuiltinAttribute(TInternedAttributeKey key, NYson::IYsonConsumer* consumer)
+ {
+     auto* provider = GetBuiltinAttributeProvider();
+```
+
+**File**: `yt/yt/core/ytree/ypath_detail.h` (modified, +4/-0)
+```diff
+@@ -285,6 +285,10 @@ class TSupportsAttributes
+     //! Can be |nullptr|.
+     virtual ISystemAttributeProvider* GetBuiltinAttributeProvider();
+ 
++    virtual void ValidateBuiltinAttributeUpdate(
++        TInternedAttributeKey key,
++        const NYson::TYsonString& value);
++
+     TResolveResult ResolveAttributes(
+         const NYPath::TYPath& path,
+         const IYPathServiceContextPtr& context) override;
+```
+
+**File**: `yt/yt/server/master/cypress_server/config.h` (modified, +2/-2)
+```diff
+@@ -42,8 +42,8 @@ struct TDynamicCypressManagerConfig
+     //! This limit concerns the binary YSON representation of attributes.
+     int MaxAttributeSize;
+ 
+-    //! Maximum allowed of a fragment being written to a document.
+-    //! This limit concerns the binary YSON representation of attributes.
++    //! Maximum allowed size of a document fragment in bytes.
++    //! This limit concerns the serialized YSON representation of the submitted fragment.
+     std::optional<int> MaxDocumentFragmentSize;
+ 
+     //! Maximum allowed length of keys in map nodes.
+```
+
+**File**: `yt/yt/server/master/cypress_server/document_node_proxy.cpp` (modified, +9/-0)
+```diff
+@@ -175,6 +175,15 @@ class TDocumentNodeProxy
+         return TBase::GetBuiltinAttribute(key, consumer);
+     }
+ 
++    void ValidateBuiltinAttributeUpdate(TInternedAttributeKey key, const TYsonString& value) override
++    {
++        TBase::ValidateBuiltinAttributeUpdate(key, value);
++
++        if (key == EInternedAttributeKey::Value) {
++            ValidateDocumentFragmentSize(value.AsStringBuf());
++        }
++    }
++
+     bool SetBuiltinAttribute(TInternedAttributeKey key, const TYsonString& value, bool force) override
+     {
+         switch (key) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1278,37 +1724,52 @@ commit_hash:efc67af85e76501f956941a57262b29dfad69dbd
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build with MSVC.
+## X. Enable DQ in open-source Strawberry controller builds
 
 **RULE**:
-When implementing operations in `library/cpp/iterator/mapped.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/chyt/controller/cmd/chyt-controller/dq.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff59ea01`: build with MSVC.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebccedfb`: Enable DQ in open-source Strawberry controller builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `library/cpp/iterator/mapped.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/controller/cmd/chyt-controller/dq.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-
-template <class TIterator>
-inline constexpr bool std::ranges::enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
-
+	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
+func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
+	if dqConfig, ok := config.Controllers["dq"]; ok {
+		dqFactory := strawberry.ControllerFactory{
+			Ctor:          dq.NewController,
+			Config:        dqConfig,
+			ExtraCommands: dq.AllCommands,
+		}
+		cfs["dq"] = dqFactory
+	}
+}
+	for _, family := range families {
+		if family == "dq" {
+			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
+				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
+			}
+		}
+	}
+	return dq.NewController
+	return family == "dq"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-namespace std::ranges {
-    template <class TIterator>
-    inline constexpr bool enable_borrowed_range<NIteratorPrivate::TSubrange<TIterator>> = true;
-} // namespace std::ranges
+func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
+	return nil
+	return false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff59ea01` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebccedfb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

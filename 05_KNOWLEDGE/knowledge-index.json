@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T02:12:35.660Z",
+  "last_updated": "2026-12-08T02:23:13.080Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32230,
+  "total_items": 32234,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "14a928130ad2edb03fd552bec77692f1520ef994bb2d79c47c8da745723e151f",
+      "content_hash": "32e80f25fdb38b0685cd20110f6a913b5d25b2f669e62bb65a589ea76d8b756e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:12:34.240Z"
+      "persisted_at": "2026-12-08T02:23:12.828Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d6f56c868bd2e13d23dd9ddb8a5084f6084e2d8f134492368da34351c78e311",
+      "content_hash": "1fbb3beb49a1626b4bd3fb975b78ed33af4bbc027ff51cb1b3f3b83e04b46453",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:12:34.483Z"
+      "persisted_at": "2026-12-08T02:23:13.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -244014,8 +244014,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "fc29a959",
-      "content_hash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
+      "source_version": "af94f10b",
+      "content_hash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -244123,6 +244123,11 @@
           "number": 12663,
           "title": "build with MSVC.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12866,
+          "title": "Enable DQ in open-source Strawberry controller builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244130,7 +244135,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T21:46:56.794Z",
+      "verified_at": "2026-12-08T02:23:02.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244184,10 +244189,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "fc29a959",
-      "content_hash": "d21d949fd7c9c7f16f8ad5896af19a5c42359976827aa601dd588e9b7e51d03f",
+      "source_version": "af94f10b",
+      "content_hash": "91e69b635b810b5840045183371efd0bf98c8ddb782341961f20eed19387155d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:46:58.220Z"
+      "persisted_at": "2026-12-08T02:23:03.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -244245,9 +244250,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "275972b69ec6ba0e7a0b37511321374d3896f063250be6085619ddeb5a460fe7",
+      "content_hash": "ed4057d3780723ab40eaf4ac501358037042297fef7de5cb12ae3135164b9540",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T21:47:04.255Z"
+      "persisted_at": "2026-12-08T02:23:11.890Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -265734,10 +265739,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "fc29a959",
-      "content_hash": "08e4dc15f630975eef85c7c47700439bd073aa156e5755a0c6d1512d7bee44cc",
+      "source_version": "af94f10b",
+      "content_hash": "f37139bb30408773ffa06db03ffc78ee82f48a7917463a0c10b9a7e6e6c9897a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:46:57.903Z"
+      "persisted_at": "2026-12-08T02:23:03.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -265759,9 +265764,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a40bb46393df3de5aa5d073127869535aa2d7d22aa4908516b7ccd1d6a2959cd",
+      "content_hash": "652104d1a9254608aa3cbc3335923e20013780c47e65ccdb395d0f8538f4063a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T21:47:03.939Z"
+      "persisted_at": "2026-12-08T02:23:11.658Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -287303,11 +287308,16 @@
       "slug": "facebook-docusaurus",
       "platform": "github",
       "source_url": "https://github.com/facebook/docusaurus",
-      "source_version": "1272eac2",
-      "content_hash": "db861dc1c712f5d927728e873d86241e8fe8acb357676b7c739aa74378a7f2d3",
+      "source_version": "1223ca77",
+      "content_hash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
       "dossier_path": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "make the media and iframe urls of feed items absolute",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8972,
           "title": "only use our own precache manifest injection when MD5 is not available",
@@ -287329,7 +287339,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:10:46.007Z",
+      "verified_at": "2026-12-08T02:22:50.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287371,10 +287381,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-docusaurus-technical-construction-intelligence-meta-docusaurus-core-inv.md",
       "title": "Technical Construction Intelligence: meta/docusaurus Core Invariants",
       "repository": "meta/docusaurus",
-      "source_version": "1272eac2",
-      "content_hash": "883e209fa49c2e32612ce2ca80ca9df96b29cb555d6a90946164763175953252",
+      "source_version": "1223ca77",
+      "content_hash": "0c1a9bb3d3847938cf193978cb9870304d7fb09c11768137c43a7a5e1bbfb0ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:10:46.789Z"
+      "persisted_at": "2026-12-08T02:22:51.920Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meta-docusaurus",
@@ -287383,10 +287393,10 @@
       "relative_path": "08_VERIFICATION/facebook-docusaurus-verification-protocol-empirical-defect-shield-for-meta-docus.md",
       "title": "Verification Protocol: Empirical Defect Shield for meta/docusaurus",
       "repository": "meta/docusaurus",
-      "source_version": "1272eac2",
-      "content_hash": "1beb23d45874f4035e49d5d2a76494b54aeae3889ee0b10a647879f084ff10cd",
+      "source_version": "1223ca77",
+      "content_hash": "ae0ae8fbb63e4810cc0cda8d603ba96c13f7663564e40a1f3dde618f248f2f17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:10:47.014Z"
+      "persisted_at": "2026-12-08T02:22:52.168Z"
     },
     "candidate_directive-pwa-only-use-our-own-precache-manifest-injection-when-md5-is-not-available": {
       "item_id": "candidate_directive-pwa-only-use-our-own-precache-manifest-injection-when-md5-is-not-available",
@@ -287408,9 +287418,9 @@
       "title": "Technical Construction Intelligence: facebook-docusaurus-learnings Core Invariants",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0dcafc2a9bd16efffe8a6769a61a7ae7deceb7350fa6d1a194cff79a6e58863",
+      "content_hash": "ced25eb008d5fef43f9405e726cdbda7e9098311ddd31e645479f1249978fa52",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:11:00.661Z"
+      "persisted_at": "2026-12-08T02:23:10.337Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-facebook-docusaurus-learnings",
@@ -287420,9 +287430,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for facebook-docusaurus-learnings",
       "repository": "facebook-docusaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "07284ce9a047414e5890958760032d72b7c04bb5934a36ff8d73777dd06b0305",
+      "content_hash": "23ddca9a60cdbf4d6a05cf10fe50b273d9c9fbb2edf671dc1f6fb93dfdc6d2d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:11:00.874Z"
+      "persisted_at": "2026-12-08T02:23:10.589Z"
     },
     "rule-8973": {
       "learning_id": "rule-8973",
@@ -370587,13 +370597,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DQOJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RFEL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d39fb11f15c051e5b6219295dfd4bb8bb14face3248e9fb9609d513cef99e83",
+      "content_hash": "da508e340effa7b341510b8bfe18bc8dad768b026bdbf8ef4f08687bfe940605",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:12:34.006Z"
+      "persisted_at": "2026-12-08T02:23:12.577Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -448238,6 +448248,56 @@
       "content_hash": "0ee9b981bfed7119b88186a488ebcc9ae94a36494716127946826b145a12e060",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T02:12:32.656Z"
+    },
+    "candidate_directive-make-the-media-and-iframe-urls-of-feed-items-absolute": {
+      "item_id": "candidate_directive-make-the-media-and-iframe-urls-of-feed-items-absolute",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QZ9O-make-the-media-and-iframe-urls-of-feed-items-absolute.md",
+      "title": "make the media and iframe urls of feed items absolute",
+      "repository": "meta/docusaurus",
+      "source_version": "1223ca77",
+      "content_hash": "37b830c3d41ddb38cd1edcebd1b42e8056099aa535164d2b908af5b784846d45",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:22:51.661Z"
+    },
+    "rule-12866": {
+      "learning_id": "rule-12866",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12866,
+      "title": "Enable DQ in open-source Strawberry controller builds",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "af94f10b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T02:23:02.442Z"
+    },
+    "candidate_directive-enable-dq-in-open-source-strawberry-controller-builds": {
+      "item_id": "candidate_directive-enable-dq-in-open-source-strawberry-controller-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-REHQ-enable-dq-in-open-source-strawberry-controller-builds.md",
+      "title": "Enable DQ in open-source Strawberry controller builds",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "926cc9ea638f78f928b79ec9177d8fff05f01ad43a83379e905b19b7c7719644",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:23:11.391Z"
+    },
+    "candidate_directive-blog-make-the-media-and-iframe-urls-of-feed-items-absolute": {
+      "item_id": "candidate_directive-blog-make-the-media-and-iframe-urls-of-feed-items-absolute",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RDGZ-blog-make-the-media-and-iframe-urls-of-feed-items-absolute.md",
+      "title": "blog): make the media and iframe urls of feed items absolute",
+      "repository": "facebook-docusaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c02a4c46a25cc5652bcfd9531ac7bff71821b0ef0a2917cee63d77be49cc81d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T02:23:10.068Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T02:12:23.598Z",
+  "last_updated": "2026-12-08T02:23:02.758Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "5f27153a63d0812fcba61dafb7a6c03d8444fe7f8cac263187fac4df1ebefeb5",
-      "verified_at": "2026-12-06T21:46:57.183Z",
+      "content_hash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
+      "verified_at": "2026-12-08T02:23:02.757Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T21:46:57.183Z"
+      "last_updated": "2026-12-08T02:23:02.757Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -17466,14 +17466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-docusaurus",
-      "content_hash": "db861dc1c712f5d927728e873d86241e8fe8acb357676b7c739aa74378a7f2d3",
-      "verified_at": "2026-12-03T15:10:46.304Z",
+      "content_hash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
+      "verified_at": "2026-12-08T02:22:51.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:10:46.304Z"
+      "last_updated": "2026-12-08T02:22:51.368Z"
     },
     "krishhgg/Insomnia": {
       "repository": "krishhgg/Insomnia",

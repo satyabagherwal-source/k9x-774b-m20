@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T02:12:35.171Z",
+  "last_updated": "2026-12-08T02:23:12.577Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-DQOJ",
+      "id": "CD-RFEL",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DQOJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RFEL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -120976,6 +120976,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E57490-tooltips-fix-exception-when-a-hovered-ch.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-QZ9O",
+      "directive_title": "make the media and iframe urls of feed items absolute",
+      "source_repo": "meta/docusaurus",
+      "source_commit": "1223ca77",
+      "staged_file": "11_INBOX/candidate-directives/CD-QZ9O-make-the-media-and-iframe-urls-of-feed-items-absolute.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<iframe src=\"/docs/?theme=dark\">\"",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REHQ",
+      "directive_title": "Enable DQ in open-source Strawberry controller builds",
+      "source_repo": "ytsaurus-ytsaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-REHQ-enable-dq-in-open-source-strawberry-controller-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RDGZ",
+      "directive_title": "blog): make the media and iframe urls of feed items absolute",
+      "source_repo": "facebook-docusaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RDGZ-blog-make-the-media-and-iframe-urls-of-feed-items-absolute.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<iframe src=\"/docs/?theme=dark\">\"",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C4A012",
+      "directive_title": "Enable DQ in open-source Strawberry controller builds",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ytsaurus-ytsaurus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C4A012-enable-dq-in-open-source-strawberry-cont.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-443529",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-443529-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-08"
     }
   ]

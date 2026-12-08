@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-YK12",
-    "timestamp": "2026-12-05T17:33:32.006Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-G68H",
-    "timestamp": "2026-12-05T17:47:13.937Z",
-    "repository": "meta-llama/Meta-Llama-3-8B",
-    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
-    "contentHash": "1d10229f4b0faf3e6566a624c8086c9d06b871f74e4aa595e526ac1602b5e506",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-G8F6",
     "timestamp": "2026-12-05T17:47:16.770Z",
     "repository": "yvgude/lean-ctx",
@@ -7490,6 +7460,36 @@
     "repository": "1jehuang/jcode",
     "learningId": "learn-github-1jehuang-jcode",
     "contentHash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QYZ5",
+    "timestamp": "2026-12-08T02:22:51.281Z",
+    "repository": "meta/docusaurus",
+    "learningId": "learn-github-meta-docusaurus",
+    "contentHash": "a596410e768cf7fc580fbe5d13a8835de97c5c55c32b97302265394a48f005b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-R7TJ",
+    "timestamp": "2026-12-08T02:23:02.743Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

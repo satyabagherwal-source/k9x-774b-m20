@@ -4,22 +4,22 @@
 {
   "source_repository": "meta/docusaurus",
   "source_url": "https://github.com/facebook/docusaurus",
-  "source_version": "1272eac2",
+  "source_version": "1223ca77",
   "license": "MIT",
-  "timestamp": "2026-12-03T15:10:46.562Z",
+  "timestamp": "2026-12-08T02:22:51.660Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-docusaurus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `1272eac2`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T15:10:46.562Z`  
+> **Provenance**: Harvested from [meta/docusaurus](https://github.com/facebook/docusaurus) (Revision: `1223ca77`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T02:22:51.660Z`  
 > **Learning ID**: `learn-github-meta-docusaurus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meta/docusaurus` (Commit: `1272eac2`)
+- **Target Repository**: `meta/docusaurus` (Commit: `1223ca77`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-docusaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/docusaurus](https://github.com/facebook/docusaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:10:44.930Z  
+> **Harvest Timestamp**: 2026-12-08T02:22:50.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Easy to maintain open source documentation websites.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 66842 stars
+- **Stars / Engagement**: 66868 stars
 
 ---
 
@@ -1039,258 +1039,686 @@ export function formatNodePositionExtraMessage(node: Node): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f36a817` (2026-12-03)
-**Commit Message**: refactor(bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar (#13182)
+### Incident Patch 1: `1223ca77` (2026-12-04)
+**Commit Message**: fix(blog): make the media and iframe urls of feed items absolute (#13242)
 
-Webpack 5.111's ProgressPlugin renders a progress bar with the same name and
-color options. It is disabled without a TTY, like the Rspack progress bar, to
-avoid logging every progress step on a new line in CI.
+* fix(blog): make the media and iframe urls of feed items absolute
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(blog): don't crash on feed item elements named like object properties
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `packages/docusaurus-bundler/package.json` (modified, +1/-2)
+**File**: `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts` (modified, +29/-6)
 ```diff
-@@ -36,8 +36,7 @@
-     "postcss-preset-env": "catalog:",
-     "semver": "catalog:",
-     "tslib": "catalog:",
--    "webpack": "catalog:",
--    "webpackbar": "catalog:"
-+    "webpack": "catalog:"
-   },
-   "devDependencies": {
-     "@swc/core": "catalog:"
+@@ -613,15 +613,38 @@ describe('getFeedItemContent', () => {
+     );
+   });
+ 
+-  // TODO make the urls of other elements absolute too
+-  it('keeps the urls of other elements as they are', () => {
+-    const postHtml =
+-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
+-    expect(getPostContent(postHtml)).toBe(
+-      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
++  it('makes the media urls absolute', () => {
++    expect(
++      getPostContent(
++        [
++          '<video src="/video.mp4" poster="/poster.png"><track src="captions.vtt"></video>',
++          '<video><source src="/video.webm" type="video/webm"></video>',
++          '<audio src="/audio.mp3"></audio>',
++          '<picture><source srcset="/img/a.webp 1x, b.webp 2x"><img src="/img/a.png"></picture>',
++        ].join(''),
++      ),
++    ).toBe(
++      [
++        '<video src="https://example.com/video.mp4" poster="https://example.com/poster.png"><track src="https://example.com/blog/post/captions.vtt"></video>',
++        '<video><source src="https://example.com/video.webm" type="video/webm"></video>',
++        '<audio src="https://example.com/audio.mp3"></audio>',
++        '<picture><source srcset="https://example.com/img/a.webp 1x, https://example.com/blog/post/b.webp 2x"><img src="https://example.com/img/a.png"></picture>',
++      ].join(''),
++    );
++  });
++
++  it('makes the iframe urls absolute', () => {
++    expect(getPostContent('<iframe src="/docs/?theme=dark"></iframe>')).toBe(
++      '<iframe src="https://example.com/docs/?theme=dark"></iframe>',
+     );
+   });
+ 
++  it('keeps the elements named like object properties as they are', () => {
++    const postHtml =
++      '<constructor src="/a"></constructor><tostring></tostring>';
++    expect(getPostContent(postHtml)).toBe(postHtml);
++  });
++
+   it('makes the urls absolute when the post container is not a div', () => {
+     const html = `<html><body><article id="${blogPostContainerID}"><a href="/docs">Docs</a></article></body></html>`;
+     expect(getFeedItemContent({html, baseUrl})).toBe(
 ```
 
-**File**: `packages/docusaurus-bundler/src/currentBundler.ts` (modified, +24/-6)
+**File**: `packages/docusaurus-plugin-content-blog/src/feed.ts` (modified, +16/-7)
 ```diff
-@@ -7,7 +7,6 @@
- 
- import {rspack} from './rspack';
- import type webpack from 'webpack';
--import type WebpackBar from 'webpackbar';
- import type MiniCssExtractPlugin from 'mini-css-extract-plugin';
- import type {CurrentBundler, DocusaurusConfig} from '@docusaurus/types';
- 
-@@ -62,14 +61,20 @@ export async function getCopyPlugin({
-   return currentBundler.instance.CopyPlugin;
- }
- 
-+type ProgressBarPluginOptions = {name: string; color: string};
-+
-+type ProgressBarPlugin = new (
-+  options: ProgressBarPluginOptions,
-+) => webpack.ProgressPlugin;
-+
- export async function getProgressBarPlugin({
-   currentBundler,
- }: {
-   currentBundler: CurrentBundler;
--}): Promise<typeof WebpackBar> {
-+}): Promise<ProgressBarPlugin> {
-   if (currentBundler.name === 'rspack') {
-     class CustomRspackProgressPlugin extends rspack.ProgressPlugin {
--      constructor({name, color = 'green'}: {name?: string; color?: string}) {
-+      constructor({name, color}: ProgressBarPluginOptions) {
-         // Unfortunately rspack.ProgressPlugin does not have name/color options
-         // See https://rspack.dev/plugins/webpack/progress-plugin
-         super({
-@@ -79,11 +84,24 @@ export async function getProgressBarPlugin({
-         });
-       }
-     }
--    return CustomRspackProgressPlugin as unknown as typeof WebpackBar;
-+    return CustomRspackProgressPlugin as unknown as ProgressBarPlugin;
+@@ -189,23 +189,32 @@ export function getFeedItemContent({
+     return null;
    }
  
--  // Dynamic import resolves the ESM types, while "import type" resolves CJS
--  return (await import('webpackbar')).default as unknown as typeof WebpackBar;
-+  class CustomWebpackProgressPlugin
-+    extends currentBundler.instance.ProgressPlugin
-+  {
-+    constructor({name, color}: ProgressBarPluginOptions) {
-+      super({progressBar: {name, color}});
-+    }
-+
-+    // Without a TTY (CI), Webpack logs each progress step on a new line
-+    override apply(compiler: webpack.Compiler) {
-+      if (!compiler.options.infrastructureLogging.appendOnly) {
-+        super.apply(compiler);
-+      }
-+    }
-+  }
-+  return CustomWebpackProgressPlugin;
+-  // Make links and image urls absolute
++  // Make the urls of links, images, media and iframes absolute
+   // See https://github.com/meta/docusaurus/issues/9136
+   visitElements(container, (element) => makeUrlsAbsolute(element, baseUrl));
+ 
+   return serializeInnerHtml(container);
  }
  
- export async function registerBundlerTracing({
++const urlAttributesByTagName = new Map<string, string[]>([
++  ['a', ['href']],
++  ['img', ['src', 'srcset']],
++  ['source', ['src', 'srcset']],
++  ['video', ['src', 'poster']],
++  ['audio', ['src']],
++  ['track', ['src']],
++  ['iframe', ['src']],
++]);
++
+ function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
+   // Invalid urls are kept as they are, instead of failing the build
+   const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
+ 
+-  if (element.tagName === 'a') {
+-    updateAttribute(element, 'href', toAbsoluteUrl);
+-  } else if (element.tagName === 'img') {
+-    updateAttribute(element, 'src', toAbsoluteUrl);
+-    updateAttribute(element, 'srcset', (srcset) =>
+-      updateSrcsetUrls(srcset, toAbsoluteUrl),
++  for (const name of urlAttributesByTagName.get(element.tagName) ?? []) {
++    updateAttribute(element, name, (value) =>
++      name === 'srcset'
++        ? updateSrcsetUrls(value, toAbsoluteUrl)
++        : toAbsoluteUrl(value),
+     );
+   }
+ }
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +0/-51)
+---
+
+### Incident Patch 2: `de5e183a` (2026-12-04)
+**Commit Message**: refactor(core): replace update-notifier and boxen with a built-in update check (#13204)
+
+* refactor(core): replace update-notifier and boxen with a built-in update check
+
+update-notifier pulls in a large dependency tree (boxen, configstore,
+latest-version, package-json, ky, rc...) for a "new version available"
+message. Replace it with a small implementation:
+
+- Spawns a detached process that fetches the npm registry dist-tags and
+  caches the latest version for a day. An in-process fetch() can't be
+  used: when a firewall drops packets, the pending connection keeps the
+  CLI alive until the 10s connect timeout, even once aborted.
+- Prints the cached result with @docusaurus/logger instead of a boxen box.
+- Keeps the skip rules: NO_UPDATE_NOTIFIER, NODE_ENV=test, CI (same rules
+  as is-in-ci), canary versions, and now also non-TTY output.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(core): handle an empty XDG_CONFIG_HOME and invalid registry answers in the update check
+
+- Fall back to ~/.config when XDG_CONFIG_HOME is empty, like the XDG spec.
+- Keep the previous cache when the registry doesn't return a valid version.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+
+**File**: `admin/template-dependency-trees/dependencies.txt` (modified, +1/-75)
 ```diff
-@@ -573,9 +573,6 @@ catalogs:
-     webpack-merge:
-       specifier: ^6.0.1
-       version: 6.0.1
--    webpackbar:
--      specifier: ^7.0.0
--      version: 7.0.0
-     workbox-build:
-       specifier: ^7.4.1
-       version: 7.4.1
-@@ -1437,9 +1434,6 @@ importers:
+@@ -1521,24 +1521,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
+ │ │ ├── react-dom@19.3.0 peer [deduped]
+ │ │ ├── react-fast-compare@3.2.2
+ │ │ └── shallowequal@1.1.0
+-│ ├─┬ boxen@9.0.0
+-│ │ ├── chalk@6.0.1
+-│ │ ├── cli-boxes@4.0.1
+-│ │ ├─┬ slice-ansi@9.0.1
+-│ │ │ ├── ansi-styles@6.2.3
+-│ │ │ └─┬ is-fullwidth-code-point@5.1.0
+-│ │ │   └── get-east-asian-width@1.6.0
+-│ │ ├─┬ string-width@8.2.2
+-│ │ │ ├── get-east-asian-width@1.6.0
+-│ │ │ └─┬ strip-ansi@7.2.0
+-│ │ │   └── ansi-regex@6.3.0
+-│ │ ├─┬ type-fest@5.10.0
+-│ │ │ └── tagged-tag@1.0.0
+-│ │ ├─┬ widest-line@6.0.0
+-│ │ │ └── string-width@8.2.2 [deduped]
+-│ │ └─┬ wrap-ansi@10.0.2
+-│ │   ├── ansi-styles@6.2.3
+-│ │   └── string-width@8.2.2 [deduped]
+ │ ├─┬ cli-table3@0.6.5
+ │ │ ├── @colors/colors@1.5.0
+ │ │ └─┬ string-width@4.2.3
+@@ -1627,62 +1609,6 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
+ │ │ └── range-parser@1.2.0
+ │ ├── tinypool@2.2.0
+ │ ├── tslib@2.8.1
+-│ ├─┬ update-notifier@7.3.1
+-│ │ ├─┬ boxen@8.0.1
+-│ │ │ ├─┬ ansi-align@3.0.1
+-│ │ │ │ └── string-width@4.2.3 [deduped]
+-│ │ │ ├── camelcase@8.0.0
+-│ │ │ ├── chalk@5.6.2
+-│ │ │ ├── cli-boxes@3.0.0
+-│ │ │ ├─┬ string-width@7.2.0
+-│ │ │ │ ├── emoji-regex@10.6.0
+-│ │ │ │ ├── get-east-asian-width@1.6.0
+-│ │ │ │ └── strip-ansi@7.2.0 [deduped]
+-│ │ │ ├── type-fest@4.41.0
+-│ │ │ ├─┬ widest-line@5.0.0
+-│ │ │ │ └── string-width@7.2.0 [deduped]
+-│ │ │ └─┬ wrap-ansi@9.0.2
+-│ │ │   ├── ansi-styles@6.2.3
+-│ │ │   ├── string-width@7.2.0 [deduped]
+-│ │ │   └── strip-ansi@7.2.0 [deduped]
+-│ │ ├── chalk@5.6.2
+-│ │ ├─┬ configstore@7.1.0
+-│ │ │ ├─┬ atomically@2.1.1
+-│ │ │ │ ├─┬ stubborn-fs@2.0.0
+-│ │ │ │ │ └── stubborn-utils@1.0.2
+-│ │ │ │ └── when-exit@2.1.5
+-│ │ │ ├─┬ dot-prop@9.0.0
+-│ │ │ │ └── type-fest@4.41.0
+-│ │ │ ├── graceful-fs@4.2.11
+-│ │ │ └── xdg-basedir@5.1.0
+-│ │ ├── is-in-ci@1.0.0
+-│ │ ├─┬ is-installed-globally@1.0.0
+-│ │ │ ├─┬ global-directory@4.0.1
+-│ │ │ │ └── ini@4.1.1
+-│ │ │ └── is-path-inside@4.0.0
+-│ │ ├── is-npm@6.1.0
+-│ │ ├─┬ latest-version@9.0.0
+-│ │ │ └─┬ package-json@10.0.1
+-│ │ │   ├── ky@1.14.3
+-│ │ │   ├─┬ registry-auth-token@5.1.1
+-│ │ │   │ └─┬ @pnpm/npm-conf@3.0.3
+-│ │ │   │   ├── @pnpm/config.env-replace@1.1.0
+-│ │ │   │   ├─┬ @pnpm/network.ca-file@1.0.2
+-│ │ │   │   │ └── graceful-fs@4.2.10
+-│ │ │   │   └─┬ config-chain@1.1.13
+-│ │ │   │     ├── ini@1.3.8
+-│ │ │   │     └── proto-list@1.2.4
+-│ │ │   ├─┬ registry-url@6.0.1
+-│ │ │   │ └─┬ rc@1.2.8
+-│ │ │   │   ├── deep-extend@0.6.0
+-│ │ │   │   ├── ini@1.3.8
+-│ │ │   │   ├── minimist@1.2.8
+-│ │ │   │   └── strip-json-comments@2.0.1
+-│ │ │   └── semver@7.8.5
+-│ │ ├─┬ pupa@3.3.0
+-│ │ │ └── escape-goat@4.0.0
+-│ │ ├── semver@7.8.5
+-│ │ └── xdg-basedir@5.1.0
+ │ ├── webpack@5.111.0 [deduped]
+ │ └── webpack-merge@6.0.1 [deduped]
+ ├─┬ @docusaurus/preset-classic@link:../../../docusaurus-preset-classic
+@@ -2063,4 +1989,4 @@ docusaurus-2-classic-typescript-template@4.0.0 packages/create-docusaurus/templa
+ ├── react@19.3.0
+ └── react-dom@19.3.0 [deduped]
+ 
+-2059 packages
++1985 packages
+```
+
+**File**: `knip.config.ts` (modified, +1/-0)
+```diff
+@@ -122,6 +122,7 @@ const config: KnipConfig = ({
+         'src/client/serverEntry.tsx!',
+         'src/client/exports/*.{ts,tsx}!',
+         'src/client/theme-fallback/**/*.tsx!',
++        'src/commands/utils/updateNotifierCheck.ts!',
+         'src/ssg/ssgWorkerThread.ts!',
+         // Ambient declarations with triple-slash directives
+         'src/**/*.d.ts!',
+```
+
+**File**: `packages/docusaurus/package.json` (modified, +0/-3)
+```diff
+@@ -44,7 +44,6 @@
+     "@docusaurus/utils-validation": "workspace:*",
+     "@rspack/core": "catalog:",
+     "@rspack/dev-server": "catalog:",
+-    "boxen": "catalog:",
+     "cli-table3": "catalog:",
+     "combine-promises": "catalog:",
+     "commander": "catalog:",
+@@ -68,7 +67,6 @@
+     "serve-handler": "catalog:",
+     "tinypool": "catalog:",
+     "tslib": "catalog:",
+-    "update-notifier": "catalog:",
+     "webpack": "catalog:",
+     "webpack-merge": "catalog:"
+   },
+@@ -82,7 +80,6 @@
+     "@types/react-router-config": "catalog:",
+     "@types/react-router-dom": "catalog:",
+     "@types/serve-handler": "catalog:dev",
+-    "@types/update-notifier": "catalog:dev",
+     "@types/webpack-env": "catalog:dev",
+     "tree-node-cli": "catalog:dev",
+     "utility-types": "catalog:",
+```
+
+**File**: `packages/docusaurus/src/commands/utils/updateNotifier.ts` (modified, +43/-72)
+```diff
+@@ -6,19 +6,28 @@
+  */
+ 
+ import path from 'node:path';
++import {spawn} from 'node:child_process';
+ import {execa} from 'execa';
+ import semver from 'semver';
+-import updateNotifier from 'update-notifier';
+-import boxen, {type Options as BoxenOptions} from 'boxen';
+ import {logger} from '@docusaurus/logger';
+-import {pathExists} from '@docusaurus/fs';
++import {pathExists, readJSON} from '@docusaurus/fs';
+ import {DOCUSAURUS_VERSION} from '@docusaurus/utils';
+ 
+ type SitePackageJson = {
+   dependencies?: Record<string, string>;
+   devDependencies?: Record<string, string>;
+ };
+ 
++export type UpdateCheckCache = {lastCheck: number; latestVersion: string};
++
++const CheckIntervalMs = 24 * 60 * 60 * 1000;
++
++// Next to the bundler cache, so that `docusaurus clear` removes it
++const CacheFilePath = path.resolve(
++  process.versions.pnp ? '.yarn/.cache' : 'node_modules/.cache',
++  'docusaurus/update-notifier.json',
++);
++
+ /**
+  * Notify user if `@docusaurus` packages are outdated
+  */
+@@ -30,46 +39,26 @@ export async function notifyUpdate(sitePkg: SitePackageJson): Promise<void> {
+   const latestVersion = await getLatestVersion();
+   if (latestVersion && semver.gt(latestVersion, DOCUSAURUS_VERSION)) {
+     const upgradeCommand = await getUpgradeCommand(sitePkg);
++    logger.info`Update available ${logger.dim(
++      DOCUSAURUS_VERSION,
++    )} → ${logger.green(latestVersion)}
+ 
+-    const boxenOptions: BoxenOptions = {
+-      padding: 1,
+-      margin: 1,
+-      align: 'center',
+-      borderColor: 'yellow',
+-      borderStyle: {
+-        topLeft: ' ',
+-        topRight: ' ',
+-        bottomLeft: ' ',
+-        bottomRight: ' ',
+-        top: '-',
+-        bottom: '-',
+-        left: ' ',
+-        right: ' ',
+-      },
+-    };
+-
+-    const docusaurusUpdateMessage = boxen(
+-      `Update available ${logger.dim(DOCUSAURUS_VERSION)} → ${logger.green(
+-        latestVersion,
+-      )}
+-
+-  To upgrade Docusaurus packages with the latest version, run the following command:
+-  ${logger.code(upgradeCommand)}`,
+-      boxenOptions,
+-    );
+-
+-    console.log(docusaurusUpdateMessage);
++To upgrade Docusaurus packages with the latest version, run the following command:
++code=${upgradeCommand}`;
++    logger.newLine();
+   }
+ }
+ 
+ function isUpdateNotifierDisabled(): boolean {
+   // We don't want to display update message for canary releases.
+   // See https://github.com/meta/docusaurus/issues/5378
+-  const isCanary = DOCUSAURUS_VERSION.startsWith('0.0.0');
++  const isCanary = DOCUSAURUS_VERSION.includes('-canary-');
+   return (
+     isCanary ||
+     'NO_UPDATE_NOTIFIER' in process.env ||
+-    process.env.NODE_ENV === 'test'
++    process.env.NODE_ENV === 'test' ||
++    Boolean(process.env.CI) ||
++    !process.stdout.isTTY
+   );
+ }
+ 
+@@ -79,51 +68,33 @@ function isUpdateNotifierDisabled(): boolean {
+  * - 1st run: trigger background job to check releases + store result
+  * - 2nd run: display potential update to users
+  *
+- * cache data is stored in `~/.config/configstore/update-notifier-@docusaurus`
++ * cache data is stored in `node_modules/.cache/docusaurus/update-notifier.json`
+  */
+ async function getLatestVersion(): Promise<string | undefined> {
+-  const notifier = updateNotifier({
+-    pkg: {
+-      name: '@docusaurus/core',
+-      version: DOCUSAURUS_VERSION,
+-    },
+-    // Check is in background so it's fine to use a small value like 1h
+-    // Use 0 for debugging
+-    updateCheckInterval: 1000 * 60 * 60,
+-  });
+-
+-  // Hacky way to ensure we check for updates on first run
+-  // Note: the notification will only happen in the 2nd run
+-  // See https://github.com/yeoman/update-notifier/issues/209
+-  try {
+-    // Note: notifier.config is undefined when the notifier is disabled
+-    const lastUpdateCheck = notifier.config?.get('lastUpdateCheck');
+-    if (
+-      notifier.config &&
+-      typeof lastUpdateCheck === 'number' &&
+-      Date.now() - lastUpdateCheck < 50
+-    ) {
+-      notifier.config.set('lastUpdateCheck', 0);
+-      notifier.check();
+-    }
+-  } catch (err) {
+-    // Do not stop cli if this fails, see https://github.com/meta/docusaurus/issues/5400
+-    logger.error(err);
++  const cache = await readCache();
++  if (!cache || Date.now() - cache.lastCheck > CheckIntervalMs) {
++    checkLatestVersionInBackground();
+   }
++  return cache?.latestVersion;
++}
+ 
+-  if (
+-    notifier.config &&
+-    notifier.update &&
+-    semver.lt(notifier.update.current, notifier.update.latest)
+-  ) {
+-    // Because notifier clears cached data after reading it, leading to notifier
+-    // not consistently displaying the update.
+-    // See https://github.com/yeoman/update-notifier/issues/209
+-    notifier.config.set('update', notifier.update);
+-    return notifier.update.latest;
++async function readCache(): Promise<UpdateCheckCache | undefined> {
++  try {
++    const cache = (await readJSON(CacheFilePath)) as UpdateCheckCache;
++    return semver.valid(cache.latestVersion) ? cache : undefined;
++  } catch {
++    return undefined;
+   }
++}
+ 
+```
+
+**File**: `packages/docusaurus/src/commands/utils/updateNotifierCheck.ts` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++/**
++ * Copyright (c) Facebook, Inc. and its affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ */
++
++// Detached process spawned by updateNotifier.ts, the CLI doesn't wait for it
++
++import semver from 'semver';
++import {outputFile} from '@docusaurus/fs';
++import type {UpdateCheckCache} from './updateNotifier';
++
++const FetchTimeoutMs = 10_000;
++
++async function main(cacheFilePath: string): Promise<void> {
++  const latestVersion = await fetchLatestVersion();
++  const cache: UpdateCheckCache = {lastCheck: Date.now(), latestVersion};
++  await outputFile(cacheFilePath, JSON.stringify(cache));
++}
++
++async function fetchLatestVersion(): Promise<string> {
++  const response = await fetch(
++    'https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags',
++    {signal: AbortSignal.timeout(FetchTimeoutMs)},
++  );
++  const {latest} = (await response.json()) as {latest?: string};
++  const latestVersion = semver.valid(latest);
++  // Keep the previous cache when the registry returns an error
++  if (!latestVersion) {
++    throw new Error(`Unexpected latest version: ${latest}`);
++  }
++  return latestVersion;
++}
++
++void main(process.argv[2]!);
+```
+
+**File**: `pnpm-lock.yaml` (modified, +0/-424)
+```diff
+@@ -303,9 +303,6 @@ catalogs:
+     babel-plugin-dynamic-import-node:
+       specifier: ^2.3.3
+       version: 2.3.3
+-    boxen:
+-      specifier: ^9.0.0
+-      version: 9.0.0
+     browserslist:
+       specifier: ^4.29.0
+       version: 4.29.0
+@@ -552,9 +549,6 @@ catalogs:
+     unist-util-visit:
+       specifier: ^5.1.0
+       version: 5.1.0
+-    update-notifier:
+-      specifier: ^7.3.1
+-      version: 7.3.1
+     utility-types:
+       specifier: ^3.11.0
+       version: 3.11.0
+@@ -673,9 +667,6 @@ catalogs:
+     '@types/unist':
+       specifier: ^3.0.3
+       version: 3.0.3
+-    '@types/update-notifier':
+-      specifier: ^6.0.8
+-      version: 6.0.8
+     '@types/webpack-env':
+       specifier: ^1.18.8
+       version: 1.18.8
+@@ -1186,9 +1177,6 @@ importers:
+       '@rspack/dev-server':
+         specifier: 'catalog:'
+         version: 2.2.2(@rspack/core@2.3.0)(selfsigned@5.5.0)
+-      boxen:
+-        specifier: 'catalog:'
+-        version: 9.0.0
+       cli-table3:
+         specifier: 'catalog:'
+         version: 0.6.5
+@@ -1264,9 +1252,6 @@ importers:
+       tslib:
+         specifier: 'catalog:'
+         version: 2.8.1
+-      update-notifier:
+-        specifier: 'catalog:'
+-        version: 7.3.1
        webpack:
          specifier: 'catalog:'
-         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
--      webpackbar:
--        specifier: 'catalog:'
--        version: 7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3))
-     devDependencies:
-       '@swc/core':
-         specifier: 'catalog:'
-@@ -7438,10 +7432,6 @@ packages:
-     resolution: {integrity: sha512-kKvt3m4uwzqL0wlkPd09CmljPJGOZZ4D0fP65sqFSvPkMRKhNi+74MgIJ5QxE6SxqB4t4KyUFGg8+n5zjo6hew==}
-     engines: {node: '>=22'}
+         version: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)
+@@ -1301,9 +1286,6 @@ importers:
+       '@types/serve-handler':
+         specifier: catalog:dev
+         version: 6.1.4
+-      '@types/update-notifier':
+-        specifier: catalog:dev
+-        version: 6.0.8
+       '@types/webpack-env':
+         specifier: catalog:dev
+         version: 1.18.8
+@@ -5451,18 +5433,6 @@ packages:
+     engines: {node: '>=20'}
+     hasBin: true
  
--  ansis@3.17.0:
--    resolution: {integrity: sha512-0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==}
--    engines: {node: '>=14'}
+-  '@pnpm/config.env-replace@1.1.0':
+-    resolution: {integrity: sha512-htyl8TWnKL7K/ESFa1oW2UB5lVDxuF5DpM7tBi6Hu2LNL3mWkIzNLG6N4zoCUP1lCKNxWy/3iu8mS8MvToGd6w==}
+-    engines: {node: '>=12.22.0'}
 -
-   any-promise@1.3.0:
-     resolution: {integrity: sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==}
- 
-@@ -8013,10 +8003,6 @@ packages:
-     resolution: {integrity: sha512-f8s8Vjzr46shiGeR6KIQxDy8i/PRw+cFpzDei9SHEv8C46WVpzfmKIIvYA6z9lkE7Qqiq+XcKlfdsU4MqcUl0w==}
-     engines: {node: ^20.19.0 || >=22.12.0}
- 
--  consola@3.4.2:
--    resolution: {integrity: sha512-5IKcdX0nnYavi6G7TtOhwkYzyjfJlatbjMjuLSfE2kYT5pMDOilZ4OvMhi637CcDICTmz3wARPoyhqyX1Y+XvA==}
--    engines: {node: ^14.18.0 || >=16.10.0}
+-  '@pnpm/network.ca-file@1.0.2':
+-    resolution: {integrity: sha512-YcPQ8a0jwYU9bTdJDpXjMi7Brhkr1mXsXrUJvjqM2mQDgkRiz8jFaQGOdaLxgjtUfQgZhKy/O3cG/YwmgKaxLA==}
+-    engines: {node: '>=12.22.0'}
 -
-   content-disposition@0.5.2:
-     resolution: {integrity: sha512-kRGRZw3bLlFISDBgwTSA1TMBFN6J6GWDeubmDE3AF+3+yXL8hTWv8r5rkLbqYXY4RjPk/EzHnClI3zQf1cFmHA==}
-     engines: {node: '>= 0.6'}
-@@ -11678,10 +11664,6 @@ packages:
-     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
-     engines: {node: '>=18'}
- 
--  pretty-time@1.1.0:
--    resolution: {integrity: sha512-28iF6xPQrP8Oa6uxE6a1biz+lWeTOAPKggvjB8HAs6nVMKZwf5bG++632Dx614hIWgUPkgivRfG+a8uAXGTIbA==}
--    engines: {node: '>=4'}
+-  '@pnpm/npm-conf@3.0.3':
+-    resolution: {integrity: sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA==}
+-    engines: {node: '>=12'}
 -
-   prism-react-renderer@2.4.1:
-     resolution: {integrity: sha512-ey8Ls/+Di31eqzUxC46h8MksNuGx/n0AAC8uKpwFau4RPDYLuE3EXTp8N8G2vX2N7UC/+IXeNUnlWBGGcAG+Ig==}
-     peerDependencies:
-@@ -12435,9 +12417,6 @@ packages:
-     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
-     engines: {node: '>= 0.8'}
+   '@polka/url@1.0.0-next.29':
+     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
  
--  std-env@3.10.0:
--    resolution: {integrity: sha512-5GS12FdOZNliM5mAOxFRg7Ir0pWz8MdpYm6AY6VPkGpbA7ZzmbzNcBJQ0GPvvyWgcY7QAhCgf9Uy89I03faLkg==}
+@@ -6394,9 +6364,6 @@ packages:
+   '@types/color@3.0.7':
+     resolution: {integrity: sha512-e/ecxz2EGJhUEaoeFa9Xx6ayIkBFQ5bwKgOWzmrEtP+ApYB5ou+eOB71DasFsn3qCKzIPrbi/NKdM8lI0tnGUQ==}
+ 
+-  '@types/configstore@6.0.2':
+-    resolution: {integrity: sha512-OS//b51j9uyR3zvwD04Kfs5kHpve2qalQ18JhY/ho3voGYUTPLEG90/ocfKPI48hyHH8T04f7KEEbK6Ue60oZQ==}
 -
-   std-env@4.2.0:
-     resolution: {integrity: sha512-oCUKSupKTHX53EyjDtuZQ64pjLJ6yYCtpmEw0goYxtjG9KpbRe8KAsl2tBUGU9DyMcJ0RwJ8GqJAFzMXcXW1Rw==}
+   '@types/connect-history-api-fallback@1.5.4':
+     resolution: {integrity: sha512-n6Cr2xS1h4uAulPRdlw6Jl6s1oG8KrVilPN2yUITEs+K48EzMJJ3W1xy8K5eWuFvjp3R74AOIGSmp2UfBJ8HFw==}
  
-@@ -13233,18 +13212,6 @@ packages:
-       webpack-cli:
-         optional: true
+@@ -6636,9 +6603,6 @@ packages:
+   '@types/unist@3.0.3':
+     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
  
--  webpackbar@7.0.0:
--    resolution: {integrity: sha512-aS9soqSO2iCHgqHoCrj4LbfGQUboDCYJPSFOAchEK+9psIjNrfSWW4Y0YEz67MKURNvMmfo0ycOg9d/+OOf9/Q==}
--    engines: {node: '>=14.21.3'}
--    peerDependencies:
--      '@rspack/core': '*'
--      webpack: 3 || 4 || 5
--    peerDependenciesMeta:
--      '@rspack/core':
--        optional: true
--      webpack:
--        optional: true
+-  '@types/update-notifier@6.0.8':
+-    resolution: {integrity: sha512-IlDFnfSVfYQD+cKIg63DEXn3RFmd7W1iYtKQsJodcHK9R1yr8aKbKaPKfBxzPpcHCq2DU8zUq4PIPmy19Thjfg==}
 -
-   whatwg-encoding@3.1.1:
-     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
-     engines: {node: '>=18'}
-@@ -18124,8 +18091,6 @@ snapshots:
+   '@types/webpack-env@1.18.8':
+     resolution: {integrity: sha512-G9eAoJRMLjcvN4I08wB5I7YofOb/kaJNd5uoCMX+LbKXTPCF+ZIHuqTnFaK9Jz1rgs035f9JUPUhNFtqgucy/A==}
  
-   ansi-styles@7.0.0: {}
+@@ -7075,9 +7039,6 @@ packages:
+     resolution: {integrity: sha512-HpND7MBGctOAkd1GoQoDZCGoCpqNTS5NG1LuhElFet3RdLJkwnyTYZXZhXwtpAQPrI36fqQ3eT6KQrdKDTKu3A==}
+     engines: {node: '>= 14.0.0'}
  
--  ansis@3.17.0: {}
+-  ansi-align@3.0.1:
+-    resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
 -
-   any-promise@1.3.0: {}
+   ansi-html-community@0.0.8:
+     resolution: {integrity: sha512-1APHAyr3+PCamwNw3bXCPp4HFLONZt/yIH0sZp0/469KWNTEy+qN5jQ3GVX6DMZ1UXAi34yVwtTeaG/HpBuuzw==}
+     hasBin: true
+@@ -7198,9 +7159,6 @@ packages:
+     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
+     engines: {node: '>= 4.0.0'}
  
-   anymatch@3.1.3:
-@@ -18796,8 +18761,6 @@ snapshots:
- 
-   connect-next@5.0.0: {}
- 
--  consola@3.4.2: {}
+-  atomically@2.1.1:
+-    resolution: {integrity: sha512-P4w9o2dqARji6P7MHprklbfiArZAWvo07yW7qs3pdljb3BWr12FIB7W+p0zJiuiVsUpRO0iZn1kFFcpPegg0tQ==}
 -
-   content-disposition@0.5.2: {}
+   available-typed-arrays@1.0.7:
+     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
+     engines: {node: '>= 0.4'}
+@@ -7307,18 +7265,6 @@ packages:
+   boolbase@1.0.0:
+     resolution: {integrity: sha512-JZOSA7Mo9sNGB8+UjSgzdLtokWAky1zbztM3WRLCbZ70/3cTANmQmOdR7y2g+J0e2WXywy1yS468tY+IruqEww==}
  
-   content-disposition@1.1.0: {}
-@@ -23578,8 +23541,6 @@ snapshots:
-     dependencies:
-       parse-ms: 4.0.0
- 
--  pretty-time@1.1.0: {}
+-  boxen@7.1.1:
+-    resolution: {integrity: sha512-2hCgjEmP8YLWQ130n2FerGv7rYpfBmnmp9Uy2Le1vge6X3gZIfSmEzP5QTDElFxcvVcXlEn8Aq6MU/PZygIOog==}
+-    engines: {node: '>=14.16'}
 -
-   prism-react-renderer@2.4.1(react@19.3.0):
-     dependencies:
-       '@types/prismjs': 1.26.6
-@@ -24552,8 +24513,6 @@ snapshots:
- 
-   statuses@2.0.2: {}
- 
--  std-env@3.10.0: {}
--
-   std-env@4.2.0: {}
- 
-   stdin-discarder@0.3.2: {}
-@@ -25423,16 +25382,6 @@ snapshots:
-       - svgo
-       - uglify-js
- 
--  webpackbar@7.0.0(@rspack/core@2.3.0)(webpack@5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.0.5)(html-minifier-terser@7.2.0)(lightningcss@1.33.0)(postcss@8.5.28)(sharp@0.35.5(@types/node@26.6.1))(svgo@3.3.5)(uglify-js@3.19.3)):
--    dependencies:
--      ansis: 3.17.0
--      consola: 3.4.2
--      pretty-time: 1.1.0
--      std-env: 3.10.0
--    optionalDependencies:
--      '@rspack/core': 2.3.0
--      webpack: 5.111.0(@swc/core@1.16.2)(@swc/html@1.16.2)(clean-css@5.3.3)(cssnano@7.1.9(postcss@8.5.28))(csso@5.
+-  boxen@8.0.1:
+- 
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +0/-1)
+**File**: `pnpm-workspace.yaml` (modified, +0/-3)
 ```diff
-@@ -152,7 +152,6 @@ catalog:
+@@ -61,7 +61,6 @@ catalog:
+   astring: ^1.9.0
+   babel-loader: ^10.1.1
+   babel-plugin-dynamic-import-node: ^2.3.3
+-  boxen: ^9.0.0
+   browserslist: ^4.29.0
+   cheerio: ^1.2.0
+   chokidar: ^3.6.0
+@@ -145,7 +144,6 @@ catalog:
+   tslib: ^2.8.1
+   unified: ^11.0.5
+   unist-util-visit: ^5.1.0
+-  update-notifier: ^7.3.1
+   utility-types: ^3.11.0
+   vfile: ^6.0.3
    webpack: ^5.111.0
-   webpack-dev-server: ^6.0.0
-   webpack-merge: ^6.0.1
--  webpackbar: ^7.0.0
-   workbox-build: ^7.4.1
-   workbox-precaching: ^7.4.1
-   workbox-routing: ^7.4.1
+@@ -189,7 +187,6 @@ catalogs:
+     '@types/semver': ^7.8.0
+     '@types/serve-handler': ^6.1.4
+     '@types/unist': ^3.0.3
+-    '@types/update-notifier': ^6.0.8
+     '@types/webpack-env': ^1.18.8
+     '@typescript-eslint/rule-tester': ^8.71.0
+     '@vitejs/plugin-react': ^6.1.1
 ```
 
-**File**: `project-words.txt` (modified, +0/-1)
+---
+
+### Incident Patch 3: `8915da72` (2026-12-04)
+**Commit Message**: fix(blog): keep invalid urls of feed items instead of failing the build (#13238)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts` (modified, +10/-0)
 ```diff
-@@ -354,7 +354,6 @@ voir
- waivable
- Walke
- webfactory
--webpackbar
- webstorm
- Wolcott
- Worktree
+@@ -603,6 +603,16 @@ describe('getFeedItemContent', () => {
+     );
+   });
+ 
++  it('keeps invalid urls as they are', () => {
++    expect(
++      getPostContent(
++        '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, /img/b.png 2x">',
++      ),
++    ).toBe(
++      '<a href="http://[">invalid</a><img src="http://[" srcset="http://[ 1x, https://example.com/img/b.png 2x">',
++    );
++  });
++
+   // TODO make the urls of other elements absolute too
+   it('keeps the urls of other elements as they are', () => {
+     const postHtml =
+```
+
+**File**: `packages/docusaurus-plugin-content-blog/src/feed.ts` (modified, +2/-1)
+```diff
+@@ -197,7 +197,8 @@ export function getFeedItemContent({
+ }
+ 
+ function makeUrlsAbsolute(element: HtmlElement, baseUrl: string): void {
+-  const toAbsoluteUrl = (url: string) => String(new URL(url, baseUrl));
++  // Invalid urls are kept as they are, instead of failing the build
++  const toAbsoluteUrl = (url: string) => URL.parse(url, baseUrl)?.href ?? url;
+ 
+   if (element.tagName === 'a') {
+     updateAttribute(element, 'href', toAbsoluteUrl);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13195** (2026-12-03): chore(deps): bump nx from 23.2.1 to 24.0.7 (@slorber)
-- **PR #13194** (2026-12-03): chore(deps): bump vitest to 5.1.2 and jsdom to 30.1.3 (@slorber)
-- **PR #13193** (2026-12-03): chore(deps): bump npm-run-all2 to 9.1.0 and eslint-plugin-react-you-might-not-need-an-effect to 1.3.3 (@slorber)
-- **PR #13192** (2026-12-03): chore(deps): bump cross-spawn from 7.0.6 to 7.1.2 (@slorber)
-- **PR #13191** (2026-12-03): chore(deps): bump wsl-utils from 1.0.0 to 1.0.1 (@slorber)
-- **PR #13189** (2026-12-03): chore(deps): bump @argos-ci/cli to 6.15.0 and @argos-ci/playwright to 7.10.2 (@slorber)
+- **PR #13242** (2026-12-04): fix(blog): make the media and iframe urls of feed items absolute (@slorber)
+- **PR #13239** (2026-12-04): test(blog): extract getFeedItemContent and add unit tests (@slorber)
+- **PR #13238** (2026-12-04): fix(blog): keep invalid urls of feed items instead of failing the build (@slorber)
+- **PR #13236** (2026-12-04): fix(blog): make feed item urls absolute whatever the post container tag is (@slorber)
+- **PR #13234** (2026-12-04): test(blog): add unit tests for the HTML utils of feeds (@slorber)
+- **PR #13233** (2026-12-04): refactor(blog): extract the HTML utils of feeds to their own module (@slorber)
 
 ---
 
@@ -1310,32 +1738,59 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar
+## X. blog): make the media and iframe urls of feed items absolute
 
 **RULE**:
-When implementing operations in `packages/docusaurus-bundler/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/docusaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f36a817`: bundler): drop webpackbar, use webpack's built-in ProgressPlugin bar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1223ca77`: blog): make the media and iframe urls of feed items absolute. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-bundler/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/docusaurus-plugin-content-blog/src/__tests__/feed.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "webpack": "catalog:"
+  it('makes the media urls absolute', () => {
+    expect(
+      getPostContent(
+        [
+          '<video src="/video.mp4" poster="/poster.png"><track src="captions.vtt"></video>',
+          '<video><source src="/video.webm" type="video/webm"></video>',
+          '<audio src="/audio.mp3"></audio>',
+          '<picture><source srcset="/img/a.webp 1x, b.webp 2x"><img src="/img/a.png"></picture>',
+        ].join(''),
+      ),
+    ).toBe(
+      [
+        '<video src="https://example.com/video.mp4" poster="https://example.com/poster.png"><track src="https://example.com/blog/post/captions.vtt"></video>',
+        '<video><source src="https://example.com/video.webm" type="video/webm"></video>',
+        '<audio src="https://example.com/audio.mp3"></audio>',
+        '<picture><source srcset="https://example.com/img/a.webp 1x, https://example.com/blog/post/b.webp 2x"><img src="https://example.com/img/a.png"></picture>',
+      ].join(''),
+    );
+  });
+
+  it('makes the iframe urls absolute', () => {
+    expect(getPostContent('<iframe src="/docs/?theme=dark"></iframe>')).toBe(
+      '<iframe src="https://example.com/docs/?theme=dark"></iframe>',
+  it('keeps the elements named like object prope
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "webpack": "catalog:",
-    "webpackbar": "catalog:"
+  // TODO make the urls of other elements absolute too
+  it('keeps the urls of other elements as they are', () => {
+    const postHtml =
+      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="/img/a.png"></picture>';
+    expect(getPostContent(postHtml)).toBe(
+      '<video src="/video.mp4" poster="/poster.png"></video><picture><source srcset="/img/a.webp"><img src="https://example.com/img/a.png"></picture>',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f36a817` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1223ca77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

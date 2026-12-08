@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T02:02:05.561Z",
+  "updated_at": "2026-12-08T02:23:09.605Z",
   "stats": {
-    "total_discovered": 15608,
-    "approved_pending_harvest": 14841,
+    "total_discovered": 15622,
+    "approved_pending_harvest": 14855,
     "harvested_count": 0,
     "rejected_count": 767,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14835,
+      "COMMUNITY_AND_EXPERT": 14849,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -338037,6 +338037,314 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
         "fileName": "ratatui-ratatui-learnings.md"
+      }
+    },
+    "SRC-AD7AE12135B5": {
+      "id": "SRC-AD7AE12135B5",
+      "url": "https://example.com/img/a.png",
+      "title": "https://example.com/img/a.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:07.840Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-123AE4EB7978": {
+      "id": "SRC-123AE4EB7978",
+      "url": "https://example.com/poster.png",
+      "title": "https://example.com/poster.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.048Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-16F17E3A744E": {
+      "id": "SRC-16F17E3A744E",
+      "url": "https://example.com/blog/post/captions.vtt",
+      "title": "https://example.com/blog/post/captions.vtt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.165Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-DC2EC25C55E8": {
+      "id": "SRC-DC2EC25C55E8",
+      "url": "https://example.com/video.webm",
+      "title": "https://example.com/video.webm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-A0C4F2AD3757": {
+      "id": "SRC-A0C4F2AD3757",
+      "url": "https://example.com/audio.mp3",
+      "title": "https://example.com/audio.mp3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-BCE06C3DF1BD": {
+      "id": "SRC-BCE06C3DF1BD",
+      "url": "https://example.com/img/a.webp",
+      "title": "https://example.com/img/a.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.544Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-15E24A5025E6": {
+      "id": "SRC-15E24A5025E6",
+      "url": "https://example.com/blog/post/b.webp",
+      "title": "https://example.com/blog/post/b.webp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.669Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-CBEC42555276": {
+      "id": "SRC-CBEC42555276",
+      "url": "https://example.com/docs/?theme=dark",
+      "title": "https://example.com/docs/?theme=dark",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-09F5C4F4589F": {
+      "id": "SRC-09F5C4F4589F",
+      "url": "https://github.com/meta/docusaurus/issues/9136",
+      "title": "https://github.com/meta/docusaurus/issues/9136",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:08.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-35A1BA88C7A2": {
+      "id": "SRC-35A1BA88C7A2",
+      "url": "https://github.com/meta/docusaurus/issues/5378",
+      "title": "https://github.com/meta/docusaurus/issues/5378",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:09.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-ED2316593CED": {
+      "id": "SRC-ED2316593CED",
+      "url": "https://github.com/yeoman/update-notifier/issues/209",
+      "title": "https://github.com/yeoman/update-notifier/issues/209",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:09.162Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-7316574CD297": {
+      "id": "SRC-7316574CD297",
+      "url": "https://github.com/meta/docusaurus/issues/5400",
+      "title": "https://github.com/meta/docusaurus/issues/5400",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:09.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-BF6815D9E80F": {
+      "id": "SRC-BF6815D9E80F",
+      "url": "https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags",
+      "title": "https://registry.npmjs.org/-/package/@docusaurus/core/dist-tags",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:09.403Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
+      }
+    },
+    "SRC-8EC7B217F4CF": {
+      "id": "SRC-8EC7B217F4CF",
+      "url": "https://example.com/img/b.png",
+      "title": "https://example.com/img/b.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T02:23:09.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/facebook-docusaurus-learnings.md",
+        "fileName": "facebook-docusaurus-learnings.md"
       }
     }
   }

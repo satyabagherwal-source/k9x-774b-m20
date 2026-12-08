@@ -17037,3 +17037,5 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `236efccd` | Multi-dimensional audit evidence | 2026-12-08T02:01:51.715Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `41d832c1` | Multi-dimensional audit evidence | 2026-12-08T02:01:58.807Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `ac93e870` | Multi-dimensional audit evidence | 2026-12-08T02:12:23.589Z |
+| `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `1223ca77` | Multi-dimensional audit evidence | 2026-12-08T02:22:51.287Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `af94f10b` | Multi-dimensional audit evidence | 2026-12-08T02:23:02.749Z |
