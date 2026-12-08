@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T04:49:42.649Z",
+  "last_updated": "2026-12-08T05:00:21.912Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121511,6 +121511,37 @@
       "source_repo": "tursodatabase-limbo",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-91BA82-merge-agents-require-an-explicit-dialect.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-DJ4N",
+      "directive_title": "Pin first-party packages exactly and guard the rule",
+      "source_repo": "open-source-legal-opencontracts-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DJ4N-pin-first-party-packages-exactly-and-guard-the-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-DHHS",
+      "directive_title": "Add RTL support across free BoardUI components",
+      "source_repo": "boardui-boardui-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DHHS-add-rtl-support-across-free-boardui-components.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-601E3F",
+      "directive_title": "Pin first-party packages exactly and guard the rule",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-source-legal-opencontracts",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-601E3F-pin-first-party-packages-exactly-and-gua.md",
       "staged_date": "2026-12-08"
     }
   ]

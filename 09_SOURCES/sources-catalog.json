@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "c1491a97",
+    "sourceVersion": "849d631e",
     "license": "MIT",
-    "contentHash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
-    "lastHarvestedAt": "2026-12-07T00:45:46.449Z",
+    "contentHash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
+    "lastHarvestedAt": "2026-12-08T05:00:10.903Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -10515,8 +10515,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceVersion": "hf-recursivesi-flint",
     "license": "Open-Source",
-    "contentHash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
-    "lastHarvestedAt": "2026-12-03T17:43:50.816Z",
+    "contentHash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
+    "lastHarvestedAt": "2026-12-08T04:59:55.290Z",
     "learningId": "learn-huggingface-recursivesi-flint"
   },
   "hf-qwen-qwen3-14b": {
@@ -14418,5 +14418,15 @@
     "contentHash": "90d915c3f90fa279407ac509cf51a22a01e972c2ccbf5da0245a2a03a8a2deef",
     "lastHarvestedAt": "2026-12-08T04:48:49.492Z",
     "learningId": "learn-huggingface-genspi-vidu-s3"
+  },
+  "boardui-boardui": {
+    "repository": "BoardUI/boardui",
+    "platform": "github",
+    "sourceUrl": "https://github.com/BoardUI/boardui",
+    "sourceVersion": "c87984b6",
+    "license": "MIT",
+    "contentHash": "54ad680c60217d63396a5abcd66b47e1c6b37c133564abc06759963bc93cfa1c",
+    "lastHarvestedAt": "2026-12-08T04:59:55.808Z",
+    "learningId": "learn-github-boardui-boardui"
   }
 }

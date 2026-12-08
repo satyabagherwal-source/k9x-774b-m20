@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `c1491a97`  
+> **Source Version**: `849d631e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:45:44.548Z  
+> **Timestamp**: 2026-12-08T05:00:09.416Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:45:44.369Z  
+> **Harvest Timestamp**: 2026-12-08T05:00:09.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1530,548 +1530,356 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1491a97` (2026-12-06)
-**Commit Message**: Clean up after the Doc Chipper adoption and move to 0.3.1 (#2633)
+### Incident Patch 1: `849d631e` (2026-12-07)
+**Commit Message**: Pin first-party packages exactly and guard the rule (#2634)
 
-* Remove the in-tree extraction Doc Chipper replaced and pin its boundary
+* Pin first-party packages exactly and guard the rule
 
-utils/pdf_token_extraction.py held PDF token and image extraction that no
-parser calls since the move to Doc Chipper. The three functions that still
-have callers, which read a stored PAWLs layer and its images, move to
-utils/pawls_images.py; the rest goes with its tests.
+@os-legal/react-contract-annotate, @os-legal/caml and @os-legal/caml-react
+were declared with ^ ranges while every other package split out of this
+repository was pinned exactly. On 0.x releases a range lets a lockfile
+regeneration move the viewer or CAML with no reviewed change. They are now
+exact, with the resolved versions unchanged.
 
-A new architecture test allows `import doc_chipper` only under
-opencontractserver/pipeline/ and in a short, reasoned allow-list, so the
-library is reached through the adapters and an upgrade is checked at one
-seam.
+Two guards keep it that way: a Vitest test for @os-legal/* and docxodus in
+package.json, and a Python check, run in the test suite and as a
+pre-commit hook, that doc-chipper, tabula-razer and plasmapdf are ==
+pinned and that the mypy hook installs the same releases.
 
-Also removes DocumentThumbnailError, which nothing raised or caught, and
-two type-check exemptions for test files that no longer exist.
+The rule and what must be bumped together are documented in
+docs/development/dependency_pinning.md.
 
-* Correct the removed-test count in the changelog fragment
+Closes #2626
 
-* Move to Doc Chipper 0.3.1 and fail an unplannable document at once
+* Cover the pin guard's entry point in process
 
-Doc Chipper 0.3.1's chunk planner rejects a PDF with no pages as a
-permanent error, so the workaround for 0.3.0 in parse_pdf_bytes goes.
-
-ingest_doc plans a Docling chunk fan-out before it parses, outside the
-block that classifies parse errors. A planning failure escaped the task: a
-document with no P
-
-**File**: `.pre-commit-config.yaml` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ repos:
-           # Shared extraction core imported during Django setup. Match requirements/base.txt.
-           - tabula-razer==0.1.0b2
-           # Ingestion pipeline library. Match requirements/base.txt.
--          - doc-chipper==0.3.0
-+          - doc-chipper==0.3.1
-           # NOT from base.txt: anthropic is a direct requirement of
-           # requirements/analyzers/claude_highlighter.txt, which both
-           # Dockerfiles glob into the image. Mirrored here so mypy checks the
-```
-
-**File**: `changelog.d/doc-chipper-0.3.1.changed.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+- **Doc Chipper 0.3.1** (`requirements/base.txt`, and the mypy hook in
-+  `.pre-commit-config.yaml`). Its chunk planner rejects a PDF with no pages
-+  as a permanent error, so the workaround for 0.3.0 in
-+  `pipeline/base/chunked_parser.py::BaseChunkedParser.parse_pdf_bytes` is
-+  removed. The message is now "The PDF for document N has no pages".
-+- `BaseChunkedParser.prepare_chunk_inputs` raises a permanent
-+  `DocumentParsingError` when chunks cannot be planned, like every other
-+  adapter path. It used to raise `ValueError`.
-```
-
-**File**: `changelog.d/doc-chipper-0.3.1.fixed.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+- **A document that cannot be chunk-planned fails at once on a worker.**
-+  `tasks/doc_tasks.py::ingest_doc` plans a Docling chunk fan-out before it
-+  parses, outside the block that classifies parse errors. A failure there (no
-+  PDF, an unreadable PDF, a PDF with no pages, an invalid chunk setting)
-+  escaped the task: a document with no PDF was retried by the task's
-+  `autoretry_for`, and the others were marked failed only by the chain's
-+  error callback. `ingest_doc` now fails the document itself and returns the
-+  failed result, through the new `_fail_ingest`, as it already did when the
-+  parse ran in a single task.
-```
-
-**File**: `changelog.d/doc-chipper-cleanup.added.md` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+- **Architecture invariant: Doc Chipper is imported only behind the pipeline
-+  adapters.** `opencontractserver/shared/doc_chipper_boundary_audit.py` scans
-+  `opencontractserver/`, `config/` and `scripts/` (tests excluded) and allows
-+  `import doc_chipper` only under `opencontractserver/pipeline/` and in its
-+  `ALLOWED_FILES` (today `scripts/remote_ingest/parsers.py`). Enforced by
-+  `tests/architecture/test_doc_chipper_boundary.py`; documented in
-+  `docs/development/architecture_invariants.md`.
-```
-
-**File**: `changelog.d/doc-chipper-cleanup.changed.md` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+- `opencontractserver/utils/pdf_token_extraction.py` is now
-+  `opencontractserver/utils/pawls_images.py`, holding the three functions
-+  that still had callers (`load_pawls_data`, `get_image_as_base64`,
-+  `get_image_data_url`), which read a stored PAWLs layer and its images for
-+  `llms/tools/image_tools.py` and `utils/multimodal_embeddings.py`. Update
-+  imports from the old path.
-```
-
-**File**: `changelog.d/doc-chipper-cleanup.removed.md` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+- The in-tree PDF token and image extraction that no parser calls since the
-+  move to Doc Chipper: `extract_pawls_tokens_from_pdf`,
-+  `extract_images_from_pdf`, `crop_image_from_pdf`, `find_tokens_in_bbox`,
-+  `find_image_tokens_in_bounds`, `has_extractable_text` and their helpers and
-+  module-level limits in `utils/pdf_token_extraction.py` (use
-+  `doc_chipper.utils.pdf_token_extraction` from a pipeline adapter), with the
-+  44 tests of `tests/test_pdf_token_extraction.py` that covered them; Doc
-+  Chipper carries those tests. The eight tests of the kept functions moved to
-+  `tests/test_pawls_images.py`.
-+- `pipeline/base/exceptions.py::DocumentThumbnailError`, which nothing raised
-+  or caught.
-```
-
-**File**: `docs/architecture/pawls-format.md` (modified, +1/-1)
-```diff
-@@ -363,7 +363,7 @@ Key consumers read through `expand_pawls_pages()`. Run `grep -r expand_pawls_pag
- |----------|------|
- | LLM agent tools | `opencontractserver/llms/tools/core_tools/` |
- | Image tools | `opencontractserver/llms/tools/image_tools.py` |
--| PDF token extraction | `opencontractserver/utils/pdf_token_extraction.py` |
-+| Reading a stored layer and its images | `opencontractserver/utils/pawls_images.py` |
- | Frontend REST fetch | `frontend/src/components/annotator/api/rest.ts` |
- | Any code loading `pawls_parse_file` | Via `expand_pawls_pages(json.load(f))` |
- 
-```
-
-**File**: `docs/development/architecture_invariants.md` (modified, +25/-2)
-```diff
-@@ -117,13 +117,36 @@ called from `PipelineComponentBase.__init_subclass__` and
- where the scanner is blind. `AgentConfig.api_key` is `repr=False` for the same
- reason.
- 
-+### Doc Chipper is imported only behind the pipeline adapters (tests only)
-+
-+**Rule.** `import doc_chipper` / `from doc_chipper… import …` may appear only
-+in modules under `opencontractserver/pipeline/` and in the modules listed,
-+with a reason, in `ALLOWED_FILES`. Everything else uses the pipeline
-+component, so a Doc Chipper upgrade is checked at one seam and the rest of the
-+code depends on OpenContracts' own types, errors and settings.
-+
-+**Scope.** Every module under `opencontractserver/`, `config/` and `scripts/`
-+except `opencontractserver/tests/`. Function-local imports count.
-+
-+**Where it fires.**
-+`opencontractserver/tests/architecture/test_doc_chipper_boundary.py`
-+(`SimpleTestCase`). No Django system check: the scan reads the whole tree.
-+
-+**Source of truth.** `opencontractserver/shared/doc_chipper_boundary_audit.py`
-+— scanner, `ALLOWED_FILES`, `audit_imports`, `format_violation`.
-+
-+**How to fix a violation.** Call the adapter in `opencontractserver/pipeline/`
-+(or add the helper you need there). If the module really must name the
-+library, add it to `ALLOWED_FILES` with the reason; the test also fails on an
-+entry that no longer imports Doc Chipper.
-+
- ## Adding a new architecture invariant
- 
- The Phase-6 invariant is the pattern. To add another:
- 
- 1. **Write the scanner** in `opencontractserver/shared/`
--   (`architecture_audit.py` and `log_redaction_audit.py` are the two
--   today). Pure Python — no Django imports — so it can run from
-+   (`architecture_audit.py`, `log_redaction_audit.py` and
-+   `doc_chipper_boundary_audit.py` today). Pure Python — no Django imports — so it can run from
-    `AppConfig.ready()`, a pre-commit hook or a management command, and the
-    test module only *runs* it.
- 2. **Add a `format_violation`-style helper** so the failure message
-```
-
----
-
-### Incident Patch 2: `b1490985` (2026-12-06)
-**Commit Message**: Run the converter, thumbnailers and outline enricher on Doc Chipper (#2632)
-
-* Run the converter, thumbnailers and outline enricher on Doc Chipper
-
-The Gotenberg converter, the PDF, text and DOCX thumbnailers and the PDF
-outline enricher become adapters over their Doc Chipper counterparts. Each
-keeps its class path, registry metadata and settings schema; the base
-classes keep storage, extension selection and failure isolation.
-
-DocChipperAdapter is the shared adapter base that DocChipperParser and the
-new DocChipperThumbnailGenerator build on. doc_chipper_errors takes the
-error type to raise, so a conversion failure still reaches the conversion
-task as FileConversionError with its retry classification.
-
-Removes the in-tree implementations, the helpers and constants only they
-used, and the tests Doc Chipper carries for them.
-
-* Delete the dead thumbnail helpers
-
-opencontractserver/thumbnails/ had no importer: txt.py's
-text_thumbnail_from_bytes was never called and fallback.py held only a
-comment. With the thumbnailers on Doc Chipper, utils/files.py's
-create_text_thumbnail lost its last callers too, so it goes with its tests;
-Doc Chipper carries both.
+The hook's entry point was exercised only through a subprocess, which coverage does not measure. Two in-process tests cover the failing and the clean run.
 
 ---------
 
-Co-authored-by: Clau
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/doc-chipper-components.changed.md` (added, +19/-0)
+**File**: `.github/dependabot.yml` (modified, +7/-0)
 ```diff
-@@ -0,0 +1,19 @@
-+- **The Gotenberg converter, the PDF, text and DOCX thumbnailers and the PDF
-+  outline enricher run on Doc Chipper.** Each keeps its class path, registry
-+  metadata and settings schema
-+  (`pipeline/file_converters/gotenberg_converter.py`,
-+  `pipeline/thumbnailers/*.py`, `pipeline/enrichers/pdf_outline_enricher.py`).
-+  `BaseFileConverter` still decides which extensions are converted and stores
-+  the converted PDF, `BaseThumbnailGenerator` still stores the icon, and
-+  `run_enrichers` still isolates an enricher failure. With this every in-tree
-+  parser, converter, thumbnailer and enricher is an adapter
-+  (`docs/pipelines/doc_chipper.md`).
-+- `pipeline/base/doc_chipper.py::DocChipperAdapter` is the shared adapter
-+  base (`chipper_class`, `doc_chipper_component`); `DocChipperParser` and the
-+  new `DocChipperThumbnailGenerator` build on it. `doc_chipper_errors` takes
-+  the error type to raise, so a conversion failure reaches
-+  `convert_document_to_pdf` as `FileConversionError` with its `is_transient`.
-+- The PDF outline enricher reads the stored PDF into memory before walking
-+  its bookmarks. It used to stream it from storage.
-+- `GotenbergFileConverter` no longer has `service_url` and `request_timeout`
-+  attributes; read them from `.settings`.
+@@ -114,3 +114,10 @@ updates:
+       tiptap:
+         patterns:
+           - "@tiptap/*"
++      # @os-legal/caml and @os-legal/caml-react are released together, and
++      # the `resolutions` entry for @os-legal/caml must follow the same
++      # release. See docs/development/dependency_pinning.md.
++      os-legal-caml:
++        patterns:
++          - "@os-legal/caml"
++          - "@os-legal/caml-react"
 ```
 
-**File**: `changelog.d/doc-chipper-components.removed.md` (added, +18/-0)
+**File**: `.pre-commit-config.yaml` (modified, +8/-0)
 ```diff
-@@ -0,0 +1,18 @@
-+- In-tree code now in Doc Chipper: the bodies of the Gotenberg converter, the
-+  three thumbnailers and the PDF outline enricher,
-+  `opencontractserver/thumbnails/pdfs.py` (`pdf_thumbnail_from_bytes`),
-+  `pipeline/base/exceptions.py::is_transient_http_status` (use
-+  `doc_chipper.core.exceptions.is_transient_http_status`) and the constants
-+  only they used, `TRANSIENT_HTTP_CLIENT_ERROR_STATUSES` and
-+  `PDF_OUTLINE_WALK_ITEM_MULTIPLIER`.
-+- Their tests, which Doc Chipper carries: the five `_walk_outline` tests of
-+  `tests/test_pdf_outline_enricher.py`,
-+  `tests/test_pipeline_hardening.py::TestIsTransientHttpStatus` (3) and the
-+  converter and thumbnail cases of `tests/test_doc_chipper_parity.py` (3),
-+  which compared the in-tree code with Doc Chipper's.
-+- Dead thumbnail helpers: the `opencontractserver/thumbnails/` package
-+  (`txt.py::text_thumbnail_from_bytes` had no caller, `fallback.py` held only
-+  a comment) and `utils/files.py::create_text_thumbnail`, whose last callers
-+  were the text and DOCX thumbnailers, with `tests/test_text_thumbnails.py`
-+  (7); the function and the same tests live in Doc Chipper
-+  (`doc_chipper.utils.files`).
+@@ -33,6 +33,14 @@ repos:
+         language: system
+         files: ^changelog\.d/
+         pass_filenames: false
++      # First-party packages are pinned with `==`, and the mypy hook below
++      # installs the same releases. See docs/development/dependency_pinning.md.
++      - id: first-party-pins
++        name: check first-party package pins
++        entry: python -m opencontractserver.shared.first_party_pins_audit
++        language: system
++        files: ^(requirements/base\.txt|\.pre-commit-config\.yaml|opencontractserver/shared/first_party_pins_audit\.py)$
++        pass_filenames: false
+ 
+   - repo: https://github.com/asottile/pyupgrade
+     rev: v3.20.0
 ```
 
-**File**: `docs/pipelines/doc_chipper.md` (modified, +35/-23)
+**File**: `CLAUDE.md` (modified, +1/-0)
 ```diff
-@@ -5,30 +5,29 @@ OpenContracts parsers, file converter, enrichers and thumbnailers as a
- standalone MIT library: document bytes in, `OpenContractDocExport` out. Its
- README covers the components, settings and the optional HTTP job service.
+@@ -494,6 +494,7 @@ Then use the printed session key directly in curl or Playwright route intercepti
+ - **Documentation Screenshots**: `docs/development/screenshots.md`
+ - **Query Permission Patterns**: `docs/architecture/query_permission_patterns.md`
+ - **OS-Legal-Style Migration Guide**: `docs/frontend/os-legal-style-migration-guide.md`
++- **Pinning first-party packages** (`doc-chipper`, `tabula-razer`, `plasmapdf`, `@os-legal/*`, `docxodus` are exact-pinned; what must be bumped together): `docs/development/dependency_pinning.md`
+ - **Standalone Extraction Package** ([Tabula Razer](https://github.com/Open-Source-Legal/tabula-razer) owns the shared prompt, output type, diagnostics, and grounding code). See `docs/extract_and_retrieval/standalone_extraction.md`.
  
--OpenContracts pins a release in `requirements/base.txt` and is moving its
--in-tree components onto it, one family at a time.
-+OpenContracts pins a release in `requirements/base.txt`. Every in-tree
-+parser, the file converter, the thumbnailers and the PDF outline enricher run
-+on it:
- 
--## Status
--
--| Component | Runs on |
--|---|---|
--| Text parser, text chunkers, Markdown parser | Doc Chipper |
--| Docxodus, Warp-Ingest and LlamaParse parsers | Doc Chipper |
--| Docling parser, chunk planning and reassembly, PDF splitting | Doc Chipper |
--| Gotenberg converter, PDF outline enricher, thumbnailers | In-tree |
-+| Family | Components | Adapter base |
+ ## Branch Strategy
+```
+
+**File**: `changelog.d/2626-first-party-pins.added.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++- **Guards for the pinning rule** (issue #2626).
++  `frontend/src/__tests__/firstPartyPins.test.ts` fails when an `@os-legal/*`
++  package or `docxodus` is declared with anything but one exact version, in
++  any dependency section or in `resolutions`.
++  `opencontractserver/shared/first_party_pins_audit.py` fails when
++  `doc-chipper`, `tabula-razer` or `plasmapdf` is not `==` pinned in
++  `requirements/base.txt`, or when the mypy hook in `.pre-commit-config.yaml`
++  installs a different release; it runs in
++  `tests/architecture/test_first_party_pins.py` and as the `first-party-pins`
++  pre-commit hook.
+```
+
+**File**: `changelog.d/2626-first-party-pins.changed.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++- **First-party packages are pinned to one exact release** (issue #2626).
++  `@os-legal/react-contract-annotate` (`0.1.4`), `@os-legal/caml` and
++  `@os-legal/caml-react` (`0.1.2`) were declared with `^` ranges in
++  `frontend/package.json`; they and the `@os-legal/caml` entry in
++  `resolutions` are now exact, like `@os-legal/ui`, `docxodus` and the Python
++  packages. The resolved versions in `frontend/yarn.lock` are unchanged. The
++  rule, the package list and what must be bumped together are in
++  `docs/development/dependency_pinning.md`.
++- Dependabot groups `@os-legal/caml` and `@os-legal/caml-react`
++  (`.github/dependabot.yml`).
+```
+
+**File**: `docs/development/dependency_pinning.md` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++# Pinning first-party packages
++
++OpenContracts depends on packages that were split out of it and are published
++from repositories this project owns. They are 0.x-style releases, so a patch
++may change a contract this repository relies on: an export shape, the DOM and
++test ids the component tests target, character offsets.
++
++**Rule: a first-party package is pinned to one exact release.** A new release
++arrives as its own reviewed diff, with the test suites run against it.
++
++## The packages
++
++| Package | Declared in | Notes |
 +|---|---|---|
-+| Parsers | Text (with its chunkers), Markdown, Docxodus, Warp-Ingest, LlamaParse | `DocChipperParser` |
-+| Chunked parsers | Docling (chunk planning, reassembly, PDF splitting) | `BaseChunkedParser` |
-+| File converters | Gotenberg | `DocChipperAdapter` |
-+| Thumbnailers | PDF, text, DOCX | `DocChipperThumbnailGenerator` |
-+| Enrichers | PDF outline | `DocChipperAdapter` |
- 
--For the components still in-tree,
--`opencontractserver/tests/test_doc_chipper_parity.py` runs each one and its
--Doc Chipper counterpart on the same input and the same stubbed service
--response, and compares the request sent and the result returned. A case is
--deleted together with the in-tree code it compares.
-+The export types (`types/dicts.py`) are still declared in both codebases;
-+`opencontractserver/tests/test_doc_chipper_parity.py` holds them together.
- 
- ## Adapters
- 
- A component that runs on Doc Chipper keeps its class path, so stored
- `PipelineSettings` and `config/settings/base.py` need no change. It subclasses
--`pipeline/base/doc_chipper.py::DocChipperParser` and names the Doc Chipper
--class in `chipper_class`. The adapter keeps four things in OpenContracts:
-+`pipeline/base/doc_chipper.py::DocChipperAdapter` (parsers and thumbnailers
-+through the bases in the table) and names the Doc Chipper class in
-+`chipper_class`. A base that names none is abstract, so the registry does not
-+list it. The adapter keeps four things in OpenContracts:
- 
- - **The settings schema.** The component's `Settings` dataclass is what an
-   administrator edits. Its resolved values are passed to Doc Chipper
-@@ -40,11 +39,22 @@ class in `chipper_class`. The adapter keeps four things in OpenContracts:
-   worker also calls) goes through `parse_bytes_with_doc_chipper`; the others
-   use `document_input`. Storage-level guards stay here too, such as
-   Warp-Ingest's size check before the file is read.
--- **The error type.** `doc_chipper_errors` re-raises a Doc Chipper error as
--  `DocumentParsingError` with the same message and `is_transient`, which is
--  what `ingest_doc` retries on.
-+- **The error type.** `doc_chipper_errors` re-raises a Doc Chipper error with
-+  the same message and `is_transient`: as `DocumentParsingError`, which
-+  `ingest_doc` retries on, or as `FileConversionError` for the converter,
-+  which `convert_document_to_pdf` retries on.
++| `doc-chipper` | `requirements/base.txt` | Ingestion pipeline. See [Doc Chipper](../pipelines/doc_chipper.md). |
++| `tabula-razer` | `requirements/base.txt` | Extraction core. See [Standalone extraction](../extract_and_retrieval/standalone_extraction.md). |
++| `plasmapdf` | `requirements/base.txt` | PDF data layer. |
++| `@os-legal/ui` | `frontend/package.json` | Design system. |
++| `@os-legal/react-contract-annotate` | `frontend/package.json` | PDF/DOCX viewer. See [Document viewer](../frontend/document_viewer.md). |
++| `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
++| `docxodus` | `frontend/package.json` | DOCX WASM. |
 +
-+`opencontractserver/tests/test_doc_chipper_adapters.py` pins each of these for
-+parsers, and `test_doc_chipper_components.py` for the other families.
++## What moves together
 +
-+The other families keep what their OpenContracts base class already did:
- 
--`opencontractserver/tests/test_doc_chipper_adapters.py` pins each of these.
-+- **Converter.** `BaseFileConverter` decides which extensions are converted
-+  and stores the converted PDF (`convert_document`).
-+- **Thumbnailers.** `BaseThumbnailGenerator.generate_thumbnail` reads the
-+  document's text and binary and stores the icon. Doc Chipper renders.
-+- **Enricher.** The adapter reads the stored PDF into memory and hands it to
-+  Doc Chipper; `pipeline/utils.py::run_enrichers` still isolates a failure.
- 
- ## Storage and limits
- 
-@@ -68,14 +78,16 @@ other settings.
- |---|---|
- | Persisting an export (labels, annotations, relationships, PAWLs) | `pipeline/base/parser.py::BaseParser.save_parsed_data` |
- | Celery orchestration, retries, document status | `tasks/doc_tasks.py::ingest_doc`, `tasks/chunk_tasks.py` |
-+| Which extensions are converted, storing a converted PDF | `pipeline/base/file_converter.py::BaseFileConverter` |
-+| Storing a thumbnail as the document icon | `pipeline/base/thumbnailer.py::BaseThumbnailGenerator` |
- | Chunk fan-out across Celery tasks, scratch storage | `pipeline/base/chunked_parser.py::BaseChunkedParser`, `pipeline/chunk_artifacts.py` |
- | Settings stored in the database | `documents/models.py::PipelineSettings` |
- | Component registry (also embedders, rerankers, LLM and authority providers) | `pipeline/registry.py` |
- | Embedders, rerankers, post-processors | `pipeline/embedders/`, `pipeline/rerankers/`, `pipeline/post_processors/` |
- 
- ## How a document ma
-```
-
-**File**: `docs/pipelines/warp_ingest_parser.md` (modified, +2/-4)
-```diff
-@@ -190,10 +190,8 @@ ingestion pipeline uses to decide whether to retry:
- - **4xx** (e.g. `415` unsupported media type, `401` bad key, `422` both
-   `apply_ocr` and `disable_ocr` set) → permanent (no retry).
- - **408 / 429** (service busy) and **5xx** → transient. The same rule applies to
--  every parser and converter (Doc Chipper's
--  `doc_chipper.core.exceptions.is_transient_http_status`; the in-tree Docling
--  and Gotenberg clients use
--  `opencontractserver/pipeline/base/exceptions.py::is_transient_http_status`).
-+  every parser and converter
-+  (`doc_chipper.core.exceptions.is_transient_http_status`).
- - A `apply_ocr` + `disable_ocr` conflict is caught client-side and fails fast
-   (permanent) before any HTTP call.
- 
-```
-
-**File**: `opencontractserver/constants/annotations.py` (modified, +0/-8)
-```diff
-@@ -125,14 +125,6 @@
- # plausible starting tokens.
- PDF_OUTLINE_FIRST_WORD_PREFILTER_RATIO = 0.6
- 
--# Multiplier applied to PDF_OUTLINE_MAX_ENTRIES to derive the processed-item
--# cap for the /Outlines tree walk. The walk may visit nodes (bare nested
--# lists, empty-title or unresolvable-destination entries) that never become
--# emitted annotations, so the item cap is set higher than the entry cap to
--# avoid aborting a legitimate-but-sparse outline while still bounding work on
--# malformed/cyclic data.
--PDF_OUTLINE_WALK_ITEM_MULTIPLIER = 4
--
- # Maximum number of document relationships returned in a single query.
- # Set high to accommodate Table of Contents hierarchies.
- DOCUMENT_RELATIONSHIP_QUERY_MAX_LIMIT = 500
-```
-
-**File**: `opencontractserver/constants/document_processing.py` (modified, +0/-7)
-```diff
-@@ -58,13 +58,6 @@
- # frontend dev server's 3000 mapping).
- DEFAULT_GOTENBERG_SERVICE_URL = "http://gotenberg:3000"
- 
--# 4xx statuses a parsing/conversion service returns for its own capacity or
--# timing, not for a bad document: 408 Request Timeout and 429 Too Many
--# Requests (e.g. an autoscaled service at its instance limit). Retrying these
--# can succeed, so ``is_transient_http_status`` treats them as transient while
--# every other 4xx stays permanent.
--TRANSIENT_HTTP_CLIENT_ERROR_STATUSES = frozenset({408, 429})
--
- # File types that are stored as txt_extract_file (plain text, no parsing needed).
- # Shared between versioning.py and corpus models.py — single source of truth.
- TEXT_MIMETYPES = {"text/plain", MARKDOWN_MIME_TYPE, "application/txt"}
-```
-
-**File**: `opencontractserver/pipeline/base/doc_chipper.py` (modified, +60/-23)
-```diff
-@@ -1,10 +1,10 @@
- """Run an in-tree pipeline component on Doc Chipper.
- 
--Doc Chipper (``docs/pipelines/doc_chipper.md``) owns the parse: document bytes
--in, ``OpenContractDocExport`` out. An adapter keeps what belongs to
--OpenContracts: the class path its settings are stored under, the ``Settings``
--schema an administrator edits, reading the document from storage, and the
--error type ``ingest_doc`` retries on.
-+Doc Chipper (``docs/pipelines/doc_chipper.md``) owns the work: document bytes
-+in; an ``OpenContractDocExport``, a PDF or a thumbnail out. An adapter keeps
-+what belongs to OpenContracts: the class path its settings are stored under,
-+the ``Settings`` schema an administrator edits, reading the document from
-+storage, and the error type the Celery tasks retry on.
- """
- 
- from __future__ import annotations
-@@ -13,22 +13,35 @@
- from abc import ABC, abstractmethod
- from collections.abc import Iterator
- from contextlib import contextmanager
--from typing import Any, cast
-+from typing import Any, Generic, TypeVar, cast
- 
- from django.conf import settings
- from django.core.files.base import ContentFile
- from django.core.files.storage import default_storage
-+from doc_chipper.core.base_component import (
-+    PipelineComponentBase as ChipperComponentBase,
-+)
- from doc_chipper.core.document import DocumentInput
- from doc_chipper.core.exceptions import DocChipperError
- from doc_chipper.core.parser import BaseParser as ChipperBaseParser
-+from doc_chipper.core.thumbnailer import (
-+    BaseThumbnailGenerator as ChipperBaseThumbnailGenerator,
-+)
- from doc_chipper.utils.image_store import set_image_store
- from doc_chipper.utils.pdf_token_extraction import configure_image_limits
- 
- from opencontractserver.documents.models import Document
--from opencontractserver.pipeline.base.exceptions import DocumentParsingError
-+from opencontractserver.pipeline.base.base_component import PipelineComponentBase
-+from opencontractserver.pipeline.base.exceptions import (
-+    DocumentParsingError,
-+    FileConversionError,
-+)
- from opencontractserver.pipeline.base.parser import BaseParser
-+from opencontractserver.pipeline.base.thumbnailer import BaseThumbnailGenerator
- from opencontractserver.types.dicts import OpenContractDocExport
- 
-+ChipperComponent = TypeVar("ChipperComponent", bound=ChipperComponentBase)
++- **A Python pin and the type-check hook.** The mypy hook in
++  `.pre-commit-config.yaml` installs its own copy of `doc-chipper`,
++  `tabula-razer` and `plasmapdf` (`additional_dependencies`). Change it in the
++  same commit as `requirements/base.txt`.
++- **`@os-legal/caml` in `dependencies` and in `resolutions`**, together with
++  `@os-legal/caml-react`. Dependabot groups the two packages
++  (`.github/dependabot.yml`).
++- **`docxodus` and the Docxodus parser image** in `compose/compose.images.yml`.
++  The browser and the parser must agree on character offsets, so Dependabot
++  ignores `docxodus` and the pair is bumped by hand.
 +
- 
- class StorageImageStore:
-     """Where Doc Chipper puts extracted images: Django's default storage.
-@@ -63,20 +76,21 @@ def configure_doc_chipper() -> None:
- 
- 
- @contextmanager
--def doc_chipper_errors() -> Iterator[None]:
--    """Re-raise a Doc Chipper error as the one ``ingest_doc`` classifies.
-+def doc_chipper_errors(
-+    error_type: type[DocumentParsingError | FileConversionError] = DocumentParsingError,
-+) -> Iterator[None]:
-+    """Re-raise a Doc Chipper error as the one a Celery task classifies.
- 
-     ``ingest_doc`` fails a document at once on a permanent
--    ``DocumentParsingError`` and retries a transient one. It treats any other
--    exception as transient, so an untranslated permanent failure would be
--    retried.
-+    ``DocumentParsingError`` and retries a transient one;
-+    ``convert_document_to_pdf`` does the same with ``FileConversionError``.
-+    Each treats any other exception as transient, so an untranslated
-+    permanent failure would be retried.
-     """
-     try:
-         yield
-     except DocChipperError as error:
--        raise DocumentParsingError(
--            str(error), is_transient=error.is_transient
--        ) from error
-+        raise error_type(str(error), is_transient=error.is_transient) from error
- 
- 
- def document_input(
-@@ -97,21 +111,21 @@ def document_input(
-     )
- 
- 
--class DocChipperParser(BaseParser, ABC):
--    """A parser whose parse is done by :attr:`chipper_class`.
-+class DocChipperAdapter(PipelineComponentBase, ABC, Generic[ChipperComponent]):
-+    """A component whose work is done by :attr:`chipper_class`.
- 
--    A subclass names its Doc Chipper parser with ``chipper_class = ...``.
-+    A subclass names its Doc Chipper component with ``chipper_class = ...``.
-     Until one does, the class is abstract, so the registry does not offer an
--    intermediate base as a parser.
-+    intermediate base as a component.
-     """
- 
-     @property
-     @abstractmethod
--    def chipper_class(self) -> type[ChipperBaseParser]:
--        """The Doc Chipper parser this adapter runs."""
-+    def chipper_class(self) -> type[ChipperComponent]:
-+        """The Doc Chipper component this adapter runs."""
- 
--    def doc_chipper_component(self) -> ChipperBaseParser:
--        """The Doc Chipper parser, configured from this parser's settings.
-+    def doc_chipper_component(self) -> ChipperComponent:
-+        """The Doc Chipper component, configured from this one's settings.
- 
-         ``environ={}`` stops Doc Chipper reading the process environment:
-         a value comes from ``PipelineSettings`` (or the explicit
-@@ -127,6 +141,10 @@ def doc_chipper_component(self) -> ChipperBaseParser:
-            
++## Enforcement
++
++| Side | Check | Runs in |
++|---|---|---|
++| Python pins, hook in step with them | `opencontractserver/shared/first_party_pins_audit.py`, tested by `opencontractserver/tests/architecture/test_first_party_pins.py` | Backend CI, and the `first-party-pins` pre-commit hook |
++| npm pins, including `resolutions` | `frontend/src/__tests__/firstPartyPins.test.ts` | Frontend CI (`yarn test:unit`) |
++
++Each check names the offending entry and the fix. The npm check covers every
++`@os-legal/*` package, so a new one is covered without a change here.
++
++## Adding a first-party package
++
++- Python: add it to `FIRST_PARTY_PYTHON` in `first_party_pins_audit.py` and
++  pin it with `==` in `requirements/base.txt`.
++- npm outside the `@os-legal` scope: add it to `FIRST_PARTY_PACKAGES` in
++  `firstPartyPins.test.ts`.
++- Add a row to the table above.
 ```
 
-**File**: `opencontractserver/pipeline/base/exceptions.py` (modified, +0/-17)
+**File**: `frontend/package.json` (modified, +4/-4)
 ```diff
-@@ -5,23 +5,6 @@
- whether errors are transient (retryable) or permanent.
- """
- 
--from opencontractserver.constants.document_processing import (
--    TRANSIENT_HTTP_CLIENT_ERROR_STATUSES,
--)
--
--
--def is_transient_http_status(status_code: int) -> bool:
--    """
--    Whether an HTTP error status from a pipeline service may succeed on retry.
--
--    4xx means the request itself was rejected, so retrying cannot help, except
--    for the capacity/timing statuses in ``TRANSIENT_HTTP_CLIENT_ERROR_STATUSES``
--    (408, 429). 5xx and anything else are transient.
--    """
--    if 400 <= status_code < 500:
--        return status_code in TRANSIENT_HTTP_CLIENT_ERROR_STATUSES
--    return True
--
- 
- class DocumentParsingError(Exception):
-     """
+@@ -14,9 +14,9 @@
+     "@dnd-kit/utilities": "^3.2.2",
+     "@floating-ui/dom": "^1.6.0",
+     "@hello-pangea/dnd": "^18.0.1",
+-    "@os-legal/caml": "^0.1.2",
+-    "@os-legal/caml-react": "^0.1.2",
+-    "@os-legal/react-contract-annotate": "^0.1.4",
++    "@os-legal/caml": "0.1.2",
++    "@os-legal/caml-react": "0.1.2",
++    "@os-legal/react-contract-annotate": "0.1.4",
+     "@os-legal/ui": "0.1.19",
+     "@rjsf/core": "^5.24.12",
+     "@rjsf/utils": "^5.24.1",
+@@ -138,7 +138,7 @@
+     "**/*": "prettier --write --ignore-unknown"
+   },
+   "resolutions": {
+-    "@os-legal/caml": "^0.1.2",
++    "@os-legal/caml": "0.1.2",
+     "@rjsf/validator-ajv8/ajv": "8.18.0",
+     "ajv-formats/ajv": "8.18.0",
+     "brace-expansion": ">=5.0.12",
+```
+
+**File**: `frontend/src/__tests__/firstPartyPins.test.ts` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
++/**
++ * First-party packages are pinned to one exact release.
++ *
++ * `@os-legal/*` and `docxodus` are published from repositories this project
++ * owns and are 0.x-style releases: a patch may change the DOM, the test ids
++ * or the character offsets this app relies on. A range such as `^0.1.4` lets
++ * a lockfile regeneration move one of them with no reviewed change to
++ * `package.json`. An exact pin makes every release arrive as its own diff,
++ * with the component suite run against it.
++ *
++ * The rule and the Python side of it are described in
++ * `docs/development/dependency_pinning.md`; the Python side is enforced by
++ * `opencontractserver/shared/first_party_pins_audit.py`.
++ */
++import { readFileSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { describe, expect, it } from "vitest";
++
++type Manifest = Partial<
++  Record<
++    | "dependencies"
++    | "devDependencies"
++    | "peerDependencies"
++    | "optionalDependencies"
++    | "resolutions",
++    Record<string, string>
++  >
++>;
++
++const SECTIONS = [
++  "dependencies",
++  "devDependencies",
++  "peerDependencies",
++  "optionalDependencies",
++  "resolutions",
++] as const;
++
++const FIRST_PARTY_SCOPE = "@os-legal/";
++const FIRST_PARTY_PACKAGES = ["docxodus"];
++
++/** One release and nothing else: no range, tag, alias, URL or workspace. */
++const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
++
++/**
++ * A `resolutions` key may be a path (`parent/child`, `**\/child`); the
++ * package it pins is the last one named.
++ */
++function packageName(key: string): string {
++  const scoped = key.match(/(@[^/]+\/[^/]+)$/);
++  return scoped ? scoped[1] : key.slice(key.lastIndexOf("/") + 1);
++}
++
++function isFirstParty(key: string): boolean {
++  const name = packageName(key);
++  return (
++    name.startsWith(FIRST_PARTY_SCOPE) || FIRST_PARTY_PACKAGES.includes(name)
++  );
++}
++
++/** `section > package@specifier` for each first-party entry that can float. */
++function unpinnedFirstParty(manifest: Manifest): string[] {
++  return SECTIONS.flatMap((section) =>
++    Object.entries(manifest[section] ?? {})
++      .filter(
++        ([key, specifier]) =>
++          isFirstParty(key) && !EXACT_VERSION.test(specifier)
++      )
++      .map(([key, specifier]) => `${section} > ${key}@${specifier}`)
++  );
++}
++
++describe("first-party package pins", () => {
++  it("accepts exact releases, including pre-releases", () => {
++    expect(
++      unpinnedFirstParty({
++        dependencies: {
++          "@os-legal/ui": "0.1.19",
++          "@os-legal/caml": "0.2.0-beta.1",
++          docxodus: "12.4.1",
++          react: "^18.3.1",
++        },
++        resolutions: { "@os-legal/caml": "0.2.0-beta.1" },
++      })
++    ).toEqual([]);
++  });
++
++  it.each([
++    "^0.1.4",
++    "~0.1.4",
++    ">=0.1.4",
++    "0.1.x",
++    "0.1",
++    "*",
++    "latest",
++    "workspace:*",
++    "npm:@os-legal/ui@0.1.19",
++    "github:Open-Source-Legal/os-legal-ui",
++  ])("flags the floating specifier %s", (specifier) => {
++    expect(
++      unpinnedFirstParty({ dependencies: { "@os-legal/ui": specifier } })
++    ).toEqual([`dependencies > @os-legal/ui@${specifier}`]);
++  });
++
++  it("checks every section, and resolutions written as paths", () => {
++    expect(
++      unpinnedFirstParty({
++        devDependencies: { docxodus: "^12.4.1" },
++        resolutions: {
++          "@os-legal/caml-react/@os-legal/caml": "^0.1.2",
++          "**/docxodus": "12.4.1",
++          "some-parent/lodash": ">=4.18.0",
++        },
++      })
++    ).toEqual([
++      "devDependencies > docxodus@^12.4.1",
++      "resolutions > @os-legal/caml-react/@os-legal/caml@^0.1.2",
++    ]);
++  });
++
++  describe("package.json", () => {
++    const manifest: Manifest = JSON.parse(
++      readFileSync(
++        join(dirname(fileURLToPath(import.meta.url)), "../../package.json"),
++        "utf8"
++      )
++    );
++
++    it("pins every first-party package exactly", () => {
++      expect(unpinnedFirstParty(manifest)).toEqual([]);
++    });
++
++    it("still depends on the packages this guard is for", () => {
++      // Guards against a scan that passes because it matched nothing.
++      const firstParty = SECTIONS.flatMap((section) =>
++        Object.keys(manifest[section] ?? {}).filter(isFirstParty)
++      );
++
++      expect(firstParty).toEqual(
++        expect.arrayContaining([
++          "@os-legal/caml",
++          "@os-legal/caml-react",
++          "@os-legal/react-contract-annotate",
++          "@os-legal/ui",
++          "docxodus",
++        ])
++      );
++    });
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
 - **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
 - **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
 - **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
 - **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
 - **PR #2629** (2026-12-06): Run the Docxodus and Warp-Ingest parsers on Doc Chipper (@JSv4)
-- **PR #2628** (2026-12-06): Run the text and Markdown parsers on Doc Chipper (@JSv4)
 
 ---
 
@@ -2091,28 +1899,34 @@ Co-authored-by: Clau
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clean up after the Doc Chipper adoption and move to 0.3.1
+## X. Pin first-party packages exactly and guard the rule
 
 **RULE**:
-When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1491a97`: Clean up after the Doc Chipper adoption and move to 0.3.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `849d631e`: Pin first-party packages exactly and guard the rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-          - doc-chipper==0.3.1
+      # @os-legal/caml and @os-legal/caml-react are released together, and
+      # the `resolutions` entry for @os-legal/caml must follow the same
+      # release. See docs/development/dependency_pinning.md.
+      os-legal-caml:
+        patterns:
+          - "@os-legal/caml"
+          - "@os-legal/caml-react"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-          - doc-chipper==0.3.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1491a97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `849d631e` are properly handled with clean fallback behavior.

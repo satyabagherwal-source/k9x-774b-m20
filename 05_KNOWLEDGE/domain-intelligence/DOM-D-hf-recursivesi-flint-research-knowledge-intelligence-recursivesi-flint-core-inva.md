@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/RecursiveSI/flint",
   "source_version": "hf-recursivesi-flint",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T17:43:51.089Z",
+  "timestamp": "2026-12-08T04:59:55.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-recursivesi-flint",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [RecursiveSI/flint](https://huggingface.co/RecursiveSI/flint) (Revision: `hf-recursi`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T17:43:51.089Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T04:59:55.608Z`  
 > **Learning ID**: `learn-huggingface-recursivesi-flint`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/RecursiveSI/flint](https://huggingface.co/RecursiveSI/flint))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:43:50.013Z  
+> **Harvest Timestamp**: 2026-12-08T04:59:54.504Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 43855 downloads | 1256 likes
+- **Stars / Engagement**: 37185 downloads | 1258 likes
 
 ---
 

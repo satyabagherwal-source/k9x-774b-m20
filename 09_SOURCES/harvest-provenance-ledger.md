@@ -17080,3 +17080,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcacyber-nano-1-0` | `https://huggingface.co/orcarouter/OrcaCyber-Nano-1.0` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-08T04:48:52.070Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `b5910e5e` | Multi-dimensional audit evidence | 2026-12-08T04:49:08.497Z |
 | `learn-dom-d-4f59d72f` | `project://hf-genspi-vidu-s3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-genspi-vidu-s3-learnings.md` | 2026-12-08T04:49:40.719Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-08T04:59:55.290Z |
+| `learn-github-boardui-boardui` | `https://github.com/BoardUI/boardui` | `c87984b6` | Multi-dimensional audit evidence | 2026-12-08T04:59:55.808Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `849d631e` | Multi-dimensional audit evidence | 2026-12-08T05:00:10.903Z |

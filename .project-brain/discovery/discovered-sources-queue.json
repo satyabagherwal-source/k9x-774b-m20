@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T04:49:42.246Z",
+  "updated_at": "2026-12-08T05:00:21.558Z",
   "stats": {
-    "total_discovered": 15665,
-    "approved_pending_harvest": 14897,
+    "total_discovered": 15702,
+    "approved_pending_harvest": 14934,
     "harvested_count": 0,
     "rejected_count": 768,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14892,
+      "COMMUNITY_AND_EXPERT": 14929,
       "OFFICIAL_DOCUMENTATION": 439,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -339284,6 +339284,820 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
         "fileName": "tursodatabase-limbo-learnings.md"
+      }
+    },
+    "SRC-2F483EC3E6AC": {
+      "id": "SRC-2F483EC3E6AC",
+      "url": "https://github.com/BoardUI/boardui",
+      "title": "https://github.com/BoardUI/boardui",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:14.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-76EF4AD6F0C8": {
+      "id": "SRC-76EF4AD6F0C8",
+      "url": "https://openrouter.ai/api/v1",
+      "title": "https://openrouter.ai/api/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:14.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-BE4E9AA82AD2": {
+      "id": "SRC-BE4E9AA82AD2",
+      "url": "https://api.groq.com/openai/v1",
+      "title": "https://api.groq.com/openai/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-396FBAE1CAE1": {
+      "id": "SRC-396FBAE1CAE1",
+      "url": "https://api.x.ai/v1",
+      "title": "https://api.x.ai/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.202Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-127A626E860C": {
+      "id": "SRC-127A626E860C",
+      "url": "https://www.boardui.com/rtl",
+      "title": "https://www.boardui.com/rtl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.468Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-3AFA5DBC3371": {
+      "id": "SRC-3AFA5DBC3371",
+      "url": "https://www.boardui.com/components/chat-starter",
+      "title": "https://www.boardui.com/components/chat-starter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-11D12C6960BB": {
+      "id": "SRC-11D12C6960BB",
+      "url": "https://www.boardui.com/components/dropdown",
+      "title": "https://www.boardui.com/components/dropdown",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.742Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-FC2E649CB0C7": {
+      "id": "SRC-FC2E649CB0C7",
+      "url": "https://www.boardui.com/components/direction",
+      "title": "https://www.boardui.com/components/direction",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.867Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-BFBBBE356949": {
+      "id": "SRC-BFBBBE356949",
+      "url": "https://www.boardui.com/",
+      "title": "https://www.boardui.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:15.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-A1F78832FED7": {
+      "id": "SRC-A1F78832FED7",
+      "url": "https://vercel.com/button",
+      "title": "https://vercel.com/button",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-D5F31A5611F5": {
+      "id": "SRC-D5F31A5611F5",
+      "url": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBoardUI%2Fboardui&env=AI_API_KEY&envDescription=Your+model+provider+key%3A+OpenAI%2C+Anthropic%2C+Google%2C+OpenRouter%2C+or+Vercel+AI+Gateway.+The+provider+is+read+from+the+key+itself.&envLink=https%3A%2F%2Fwww.boardui.com%2Fcomponents%2Fchat-starter&project-name=boardui-chat-starter&repository-name=boardui-chat-starter",
+      "title": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBoardUI%2Fboardui&env=AI_API_KEY&envDescription=Your+model+provider+key%3A+OpenAI%2C+Anthropic%2C+Google%2C+OpenRouter%2C+or+Vercel+AI+Gateway.+The+provider+is+read+from+the+key+itself.&envLink=https%3A%2F%2Fwww.boardui.com%2Fcomponents%2Fchat-starter&project-name=boardui-chat-starter&repository-name=boardui-chat-starter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.248Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-18CFB724D806": {
+      "id": "SRC-18CFB724D806",
+      "url": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBoardUI%2Fboardui&env=AI_API_KEY&envDescription=Your+model+provider+key%3A+OpenAI%2C+Anthropic%2C+Google%2C+OpenRouter%2C+Groq%2C+xAI+or+Vercel+AI+Gateway.+The+provider+is+read+from+the+key+itself.&envLink=https%3A%2F%2Fwww.boardui.com%2Fcomponents%2Fchat-starter&project-name=boardui-chat-starter&repository-name=boardui-chat-starter",
+      "title": "https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FBoardUI%2Fboardui&env=AI_API_KEY&envDescription=Your+model+provider+key%3A+OpenAI%2C+Anthropic%2C+Google%2C+OpenRouter%2C+Groq%2C+xAI+or+Vercel+AI+Gateway.+The+provider+is+read+from+the+key+itself.&envLink=https%3A%2F%2Fwww.boardui.com%2Fcomponents%2Fchat-starter&project-name=boardui-chat-starter&repository-name=boardui-chat-starter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.374Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-9890023E133D": {
+      "id": "SRC-9890023E133D",
+      "url": "https://www.boardui.com/mcp",
+      "title": "https://www.boardui.com/mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.500Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-CCC567065622": {
+      "id": "SRC-CCC567065622",
+      "url": "https://www.boardui.com/skill",
+      "title": "https://www.boardui.com/skill",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.633Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-DF59CCE6407B": {
+      "id": "SRC-DF59CCE6407B",
+      "url": "https://www.boardui.com/components/accordion",
+      "title": "https://www.boardui.com/components/accordion",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-9ACE9403FD15": {
+      "id": "SRC-9ACE9403FD15",
+      "url": "https://www.boardui.com/components/announcement",
+      "title": "https://www.boardui.com/components/announcement",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:16.886Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-B2DCDA9A9DD2": {
+      "id": "SRC-B2DCDA9A9DD2",
+      "url": "https://www.boardui.com/components/avatar",
+      "title": "https://www.boardui.com/components/avatar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.013Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-16F5B12A463D": {
+      "id": "SRC-16F5B12A463D",
+      "url": "https://www.boardui.com/components/badge",
+      "title": "https://www.boardui.com/components/badge",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.140Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-6F9EE48EC8B2": {
+      "id": "SRC-6F9EE48EC8B2",
+      "url": "https://www.boardui.com/components/counter",
+      "title": "https://www.boardui.com/components/counter",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-B4627FEB1EC5": {
+      "id": "SRC-B4627FEB1EC5",
+      "url": "https://www.boardui.com/components/breadcrumb",
+      "title": "https://www.boardui.com/components/breadcrumb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-4456D60ED657": {
+      "id": "SRC-4456D60ED657",
+      "url": "https://www.boardui.com/components/button",
+      "title": "https://www.boardui.com/components/button",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-C13C222F9E17": {
+      "id": "SRC-C13C222F9E17",
+      "url": "https://www.boardui.com/components/button-group",
+      "title": "https://www.boardui.com/components/button-group",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-1DB38858C495": {
+      "id": "SRC-1DB38858C495",
+      "url": "https://www.boardui.com/components/checkbox",
+      "title": "https://www.boardui.com/components/checkbox",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-24AFE93AE2E5": {
+      "id": "SRC-24AFE93AE2E5",
+      "url": "https://www.boardui.com/components/chip",
+      "title": "https://www.boardui.com/components/chip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:17.903Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-57E4A0A55174": {
+      "id": "SRC-57E4A0A55174",
+      "url": "https://www.boardui.com/components/auth-card",
+      "title": "https://www.boardui.com/components/auth-card",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.031Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-B0F9AD280D9B": {
+      "id": "SRC-B0F9AD280D9B",
+      "url": "https://www.boardui.com/components/composer-loader",
+      "title": "https://www.boardui.com/components/composer-loader",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-D81BB12DC77A": {
+      "id": "SRC-D81BB12DC77A",
+      "url": "https://www.boardui.com/components/data-grid",
+      "title": "https://www.boardui.com/components/data-grid",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.286Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-F55988C24B58": {
+      "id": "SRC-F55988C24B58",
+      "url": "https://www.boardui.com/components/data-table",
+      "title": "https://www.boardui.com/components/data-table",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-F888E13EB66C": {
+      "id": "SRC-F888E13EB66C",
+      "url": "https://www.boardui.com/components/medical-profile",
+      "title": "https://www.boardui.com/components/medical-profile",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-3A66A579A47F": {
+      "id": "SRC-3A66A579A47F",
+      "url": "https://www.boardui.com/components/notification-center",
+      "title": "https://www.boardui.com/components/notification-center",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.668Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-23AF34DCA1FF": {
+      "id": "SRC-23AF34DCA1FF",
+      "url": "https://www.boardui.com/components/switch",
+      "title": "https://www.boardui.com/components/switch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-F7BCA9D5C7ED": {
+      "id": "SRC-F7BCA9D5C7ED",
+      "url": "https://www.boardui.com/components/table",
+      "title": "https://www.boardui.com/components/table",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:18.922Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-17104DB7D648": {
+      "id": "SRC-17104DB7D648",
+      "url": "https://www.boardui.com/components/tabs",
+      "title": "https://www.boardui.com/components/tabs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:19.050Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-319293C434F7": {
+      "id": "SRC-319293C434F7",
+      "url": "https://www.boardui.com/components/textarea",
+      "title": "https://www.boardui.com/components/textarea",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:19.177Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-8D2C32A48071": {
+      "id": "SRC-8D2C32A48071",
+      "url": "https://www.boardui.com/components/tooltip",
+      "title": "https://www.boardui.com/components/tooltip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:19.305Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-FCC06345DE55": {
+      "id": "SRC-FCC06345DE55",
+      "url": "https://www.boardui.com/components/tree-view",
+      "title": "https://www.boardui.com/components/tree-view",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:19.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/boardui-boardui-learnings.md",
+        "fileName": "boardui-boardui-learnings.md"
+      }
+    },
+    "SRC-3FFBEF1FF7A7": {
+      "id": "SRC-3FFBEF1FF7A7",
+      "url": "https://github.com/Open-Source-Legal/tabula-razer",
+      "title": "https://github.com/Open-Source-Legal/tabula-razer",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T05:00:21.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
+        "fileName": "open-source-legal-opencontracts-learnings.md"
       }
     }
   }

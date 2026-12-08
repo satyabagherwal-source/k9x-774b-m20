@@ -17047,3 +17047,6 @@
 | `CYCLE-20261208-YQU9` | `2026-12-08T04:48:52.065Z` | `orcarouter/OrcaCyber-Nano-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcacyber-nano-1.0-learnings.md` | Yes (`619af291...`) |
 | `CYCLE-20261208-Z3IK` | `2026-12-08T04:49:08.492Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12886` | Yes (`a93c23f3...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T04:49:40.719Z` | `hf-genspi-vidu-s3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4F59D72F` [Domain D] | Yes (`303daecb...`) |
+| `CYCLE-20261208-CYL0` | `2026-12-08T04:59:55.284Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`3d599a32...`) |
+| `CYCLE-20261208-CYZF` | `2026-12-08T04:59:55.803Z` | `BoardUI/boardui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12887` | Yes (`54ad680c...`) |
+| `CYCLE-20261208-DAMQ` | `2026-12-08T05:00:10.898Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12888` | Yes (`b5fadbff...`) |

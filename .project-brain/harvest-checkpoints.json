@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T04:49:08.506Z",
+  "last_updated": "2026-12-08T05:00:10.912Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
-      "verified_at": "2026-12-07T00:45:46.459Z",
+      "content_hash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
+      "verified_at": "2026-12-08T05:00:10.912Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T00:45:46.459Z"
+      "last_updated": "2026-12-08T05:00:10.912Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -15801,14 +15801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-recursivesi-flint",
-      "content_hash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
-      "verified_at": "2026-12-03T17:43:50.825Z",
+      "content_hash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
+      "verified_at": "2026-12-08T04:59:55.299Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:43:50.825Z"
+      "last_updated": "2026-12-08T04:59:55.299Z"
     },
     "Qwen/Qwen3-14B": {
       "repository": "Qwen/Qwen3-14B",
@@ -21824,6 +21824,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T04:48:49.502Z"
+    },
+    "BoardUI/boardui": {
+      "repository": "BoardUI/boardui",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-boardui-boardui",
+      "content_hash": "54ad680c60217d63396a5abcd66b47e1c6b37c133564abc06759963bc93cfa1c",
+      "verified_at": "2026-12-08T04:59:55.819Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T04:59:55.819Z"
     }
   },
   "repos": {

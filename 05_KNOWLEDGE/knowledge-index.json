@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T04:49:43.152Z",
+  "last_updated": "2026-12-08T05:00:22.444Z",
   "total_verified_learnings": 9259,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32302,
+  "total_items": 32307,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "b66fd5a465f5852ebab97ad99417e89a564e4196539e49a886b561910c2f56a7",
+      "content_hash": "ebbe43ae24fd01ce22f106aa9a6fc0d7eecbefa2b41f8c1f437c3d3eef9826dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:45:52.670Z"
+      "persisted_at": "2026-12-08T05:00:22.444Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -289597,7 +289597,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RecursiveSI/flint",
       "source_version": "hf-recursivesi-flint",
-      "content_hash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
+      "content_hash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
       "dossier_path": "07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md",
       "promoted_rules": [],
@@ -289606,7 +289606,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:43:50.494Z",
+      "verified_at": "2026-12-08T04:59:54.922Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289623,9 +289623,9 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "repository": "RecursiveSI/flint",
       "source_version": "hf-recursivesi-flint",
-      "content_hash": "156ef6e21a004630495c13cf940d91181e52962a9d38d2e10a2bd51f0bed25f9",
+      "content_hash": "72c6aa8ac2bd8d7334f790f3cb77debea6cb2cfaefe7484002798f86a16e138b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:43:51.090Z"
+      "persisted_at": "2026-12-08T04:59:55.608Z"
     },
     "rule-9000": {
       "learning_id": "rule-9000",
@@ -289725,9 +289725,9 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "repository": "hf-recursivesi-flint-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c8f855a3f61431e30cd66677e658cc2635de9e9a2531aa6de6b404c7e92923f",
+      "content_hash": "ea7e23e4e830a702a3452d95bda5a3c2a6a2bd17c970e05a407527ac20c323fa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:44:11.550Z"
+      "persisted_at": "2026-12-08T05:00:20.922Z"
     },
     "learn-huggingface-xhtoken-spark-x2-6-4b": {
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
@@ -319249,8 +319249,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "c1491a97",
-      "content_hash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
+      "source_version": "849d631e",
+      "content_hash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -319293,6 +319293,11 @@
           "number": 12679,
           "title": "Clean up after the Doc Chipper adoption and move to 0.3.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12888,
+          "title": "Pin first-party packages exactly and guard the rule",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319300,7 +319305,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T00:45:46.055Z",
+      "verified_at": "2026-12-08T05:00:10.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319342,10 +319347,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "86e76534",
-      "content_hash": "690f3106a0fb0bbdd5ae90dedb9c0b27bf7d2117bfde9517fcc89c8ab682e357",
+      "source_version": "849d631e",
+      "content_hash": "63b3fc7a78eafe7a8eb28e57f1a62524076b6a46ba38b8bcb74924f3b3032b57",
       "domain_letter": "J",
-      "persisted_at": "2026-12-05T22:22:19.048Z"
+      "persisted_at": "2026-12-08T05:00:11.471Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -319367,9 +319372,9 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b5dd1667c0c6909a72b543fb5f4a0ea7552e5744ec564dc4dcf7d1f847dfcce",
+      "content_hash": "c4ebbfbbe84d4ec3b69b5aac41af58c095ace359eff122fd2e16bea4a6d3dbef",
       "domain_letter": "J",
-      "persisted_at": "2026-12-05T22:22:28.630Z"
+      "persisted_at": "2026-12-08T05:00:22.193Z"
     },
     "rule-9581": {
       "learning_id": "rule-9581",
@@ -449285,6 +449290,68 @@
       "content_hash": "a138d6028583901223f126eaf3b59fab24a9655bedd7340f01812145a522544d",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T04:49:41.141Z"
+    },
+    "rule-12888": {
+      "learning_id": "rule-12888",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12888,
+      "title": "Pin first-party packages exactly and guard the rule",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "849d631e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T05:00:10.582Z"
+    },
+    "candidate_directive-pin-first-party-packages-exactly-and-guard-the-rule": {
+      "item_id": "candidate_directive-pin-first-party-packages-exactly-and-guard-the-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DJ4N-pin-first-party-packages-exactly-and-guard-the-rule.md",
+      "title": "Pin first-party packages exactly and guard the rule",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c765c81c6354b40f41f9b19fd9468c5a47a84262258d4f5b66393d14602022b",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-08T05:00:21.912Z"
+    },
+    "candidate_directive-add-rtl-support-across-free-boardui-components": {
+      "item_id": "candidate_directive-add-rtl-support-across-free-boardui-components",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DHHS-add-rtl-support-across-free-boardui-components.md",
+      "title": "Add RTL support across free BoardUI components",
+      "repository": "boardui-boardui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "477c9edb59c59e4e61454fd1fbfd129748d25bedee005ccedf467658504e2ccb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T05:00:19.796Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-boardui-boardui-learnings-technical-construction-intelligence-boardui-boardui-le.md",
+      "title": "Technical Construction Intelligence: boardui-boardui-learnings Core Invariants",
+      "repository": "boardui-boardui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb19b2f82ee2d8cfd6cadd6ddfc59d364393788c37f7add7662770de005d16ea",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T05:00:20.073Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-boardui-boardui-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-boardui-boardui-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/boardui-boardui-learnings-verification-protocol-empirical-defect-shield-for-boar.md",
+      "title": "Verification Protocol: Empirical Defect Shield for boardui-boardui-learnings",
+      "repository": "boardui-boardui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "93e4d6c231251fbec4427fa759a695e81e755daa464a1fb084e184240c1e7339",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T05:00:20.329Z"
     }
   },
   "ai-builder-brain": {

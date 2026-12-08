@@ -5784,3 +5784,7 @@ https://github.com/ArnasDon/wacrm
 # --- Automatically Discovered by AI Scout Engine [2026-12-08T04:48:42.795Z] ---
 # [HUGGINGFACE-AI-MODELS] GensPI/Vidu-S3 (1350 score) - Verified Hugging Face Model: GensPI/Vidu-S3 (135 likes, 0 downloads)
 https://huggingface.co/GensPI/Vidu-S3
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-08T04:59:45.976Z] ---
+# [FULLSTACK-UI] BoardUI/boardui (931 score) - React design system for agentic interfaces. Every free BoardUI component as sour
+https://github.com/BoardUI/boardui

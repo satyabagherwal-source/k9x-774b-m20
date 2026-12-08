@@ -23569,5 +23569,20 @@
     "downloads": 0,
     "qualityScore": 1350,
     "discoveredAt": "2026-12-08T04:46:34.609Z"
+  },
+  {
+    "name": "boardui",
+    "fullName": "BoardUI/boardui",
+    "url": "https://github.com/BoardUI/boardui",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "React design system for agentic interfaces. Every free BoardUI component as source, with a working AI chat app on your own model key as the homepage.",
+    "stars": 1501,
+    "forks": 101,
+    "openIssues": 0,
+    "language": "TypeScript",
+    "qualityScore": 931,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T04:56:40.033Z"
   }
 ]

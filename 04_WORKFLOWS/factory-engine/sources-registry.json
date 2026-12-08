@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T04:18:20.786Z",
+    "lastChecked": "2026-12-08T05:00:06.660Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T04:18:20.786Z"
+    "lastVerified": "2026-12-08T05:00:06.660Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T04:49:12.043Z",
-    "lastVerified": "2026-12-08T04:49:12.043Z",
+    "lastChecked": "2026-12-08T05:00:14.492Z",
+    "lastVerified": "2026-12-08T05:00:14.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2045,12 +2045,12 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "projectdiscovery/nuclei",
+    "name": "nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T23:43:07.282Z",
-    "lastVerified": "2026-12-07T23:43:07.282Z",
+    "lastChecked": "2026-12-08T05:00:01.659Z",
+    "lastVerified": "2026-12-08T05:00:01.659Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2059,7 +2059,8 @@
     "recentFixesCount": 17,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d108ccaf"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -3886,9 +3887,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-07T02:29:12.738Z",
+    "lastChecked": "2026-12-08T04:59:59.139Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-07T02:29:12.738Z"
+    "lastVerified": "2026-12-08T04:59:59.139Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -7453,12 +7454,12 @@
     "officialUrl": "https://github.com/Open-Source-Legal/OpenContracts",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T00:45:44.369Z",
-    "lastVerified": "2026-12-07T00:45:44.369Z",
+    "lastChecked": "2026-12-08T05:00:09.411Z",
+    "lastVerified": "2026-12-08T05:00:09.411Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "7afbaad6c6071574d1d3b866baa194e16afcc08aba15a2d892d811c673a35798",
+    "contentHash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -10010,9 +10011,9 @@
   "dimillian-redditos": {
     "name": "RedditOS",
     "officialUrl": "https://github.com/Dimillian/RedditOS",
-    "lastChecked": "2026-12-05T06:52:23.687Z",
+    "lastChecked": "2026-12-08T04:59:56.742Z",
     "revisionIdentifier": "525cd241",
-    "lastVerified": "2026-12-05T06:52:23.687Z"
+    "lastVerified": "2026-12-08T04:59:56.742Z"
   },
   "melbahja-seo": {
     "name": "seo",
@@ -13049,12 +13050,12 @@
     "officialUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T17:43:50.013Z",
-    "lastVerified": "2026-12-03T17:43:50.013Z",
+    "lastChecked": "2026-12-08T04:59:54.504Z",
+    "lastVerified": "2026-12-08T04:59:54.504Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-recursivesi-flint",
-    "contentHash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
+    "contentHash": "3d599a3255aea8e93d4c65d9572178616077cf63358fed7c161470b76347ddd7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

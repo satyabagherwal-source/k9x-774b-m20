@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T04:49:42.905Z",
-  "total_records": 3615,
+  "last_updated": "2026-12-08T05:00:22.193Z",
+  "total_records": 3616,
   "domains": {
     "A": {
       "total": 34,
@@ -2126,7 +2126,7 @@
       ]
     },
     "H": {
-      "total": 920,
+      "total": 921,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3047,7 +3047,8 @@
         "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
         "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor",
-        "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants"
       ]
     },
     "I": {
@@ -29586,8 +29587,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-research-knowledge-intelligence-recursivesi-flint-core-inva.md",
       "repository": "RecursiveSI/flint",
-      "content_hash": "156ef6e21a004630495c13cf940d91181e52962a9d38d2e10a2bd51f0bed25f9",
-      "created_at": "2026-12-03T17:43:51.090Z"
+      "content_hash": "72c6aa8ac2bd8d7334f790f3cb77debea6cb2cfaefe7484002798f86a16e138b",
+      "created_at": "2026-12-08T04:59:55.608Z"
     },
     "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants",
@@ -29604,8 +29605,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-learnings-research-knowledge-intelligence-hf-recursivesi-fl.md",
       "repository": "hf-recursivesi-flint-learnings",
-      "content_hash": "6c8f855a3f61431e30cd66677e658cc2635de9e9a2531aa6de6b404c7e92923f",
-      "created_at": "2026-12-03T17:44:11.550Z"
+      "content_hash": "ea7e23e4e830a702a3452d95bda5a3c2a6a2bd17c970e05a407527ac20c323fa",
+      "created_at": "2026-12-08T05:00:20.922Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants",
@@ -37456,8 +37457,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "690f3106a0fb0bbdd5ae90dedb9c0b27bf7d2117bfde9517fcc89c8ab682e357",
-      "created_at": "2026-12-05T22:22:19.048Z"
+      "content_hash": "63b3fc7a78eafe7a8eb28e57f1a62524076b6a46ba38b8bcb74924f3b3032b57",
+      "created_at": "2026-12-08T05:00:11.471Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -37465,8 +37466,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "1b5dd1667c0c6909a72b543fb5f4a0ea7552e5744ec564dc4dcf7d1f847dfcce",
-      "created_at": "2026-12-05T22:22:28.630Z"
+      "content_hash": "c4ebbfbbe84d4ec3b69b5aac41af58c095ace359eff122fd2e16bea4a6d3dbef",
+      "created_at": "2026-12-08T05:00:22.193Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -63037,6 +63038,15 @@
       "repository": "hf-genspi-vidu-s3-learnings",
       "content_hash": "a138d6028583901223f126eaf3b59fab24a9655bedd7340f01812145a522544d",
       "created_at": "2026-12-08T04:49:41.141Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: boardui-boardui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-boardui-boardui-learnings-technical-construction-intelligence-boardui-boardui-le.md",
+      "repository": "boardui-boardui-learnings",
+      "content_hash": "fb19b2f82ee2d8cfd6cadd6ddfc59d364393788c37f7add7662770de005d16ea",
+      "created_at": "2026-12-08T05:00:20.073Z"
     }
   }
 }
