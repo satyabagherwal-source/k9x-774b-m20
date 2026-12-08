@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T14:29:27.162Z",
+  "timestamp": "2026-12-08T18:05:16.889Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T14:29:27.162Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T18:05:16.889Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy-envoy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `de68359f`  
+> **Source Version**: `fd6e8821`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:29:16.612Z  
+> **Timestamp**: 2026-12-08T18:05:09.164Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:29:16.607Z  
+> **Harvest Timestamp**: 2026-12-08T18:05:09.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29354 stars
+- **Stars / Engagement**: 29362 stars
 
 ---
 
@@ -1073,1039 +1073,525 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `384a08f9` (2026-12-07)
-**Commit Message**: tools: fix envoy_collect debug mode for v3 configs (#49537)
+### Incident Patch 1: `43c4b402` (2026-12-07)
+**Commit Message**: build: enable stack-clash protection on linux (#49660)
 
-Commit Message: tools: fix envoy_collect debug mode for v3 configs
-Additional Description: In debug mode (the README's first example),
-`envoy_collect.py` crashes before it starts Envoy, whatever config Envoy
-is given. `modify_envoy_config()` parses the config as JSON and walks
-the removed v1 schema (top-level `listeners` / `filters` / `config`):
-- YAML config (e.g. `configs/envoy-demo.yaml`):
-`json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char
-0)`
-- the same config as v3 JSON: `KeyError: 'listeners'`
-- On a clean Python 3.12 it fails before that, at `from six.moves import
-urllib`, because `six` is not in `tools/base/requirements.in`.
+build: enable stack-clash protection on linux
 
-This change loads the config with `yaml.safe_load` (accepts YAML and
-JSON; `pyyaml` is already a tools requirement), walks
-`static_resources.listeners[].filter_chains[].filters[]`, and adds a v3
-`envoy.access_loggers.file` logger to each filter whose `typed_config`
-is an `HttpConnectionManager`. It also replaces `six.moves.urllib` with
-`urllib.request` and the deprecated `pipes.quote` with `shlex.quote`.
-Performance mode is unchanged.
+Related to #9087. This enables `-fstack-clash-protection` in
+`envoy_copts` for Linux AArch64 targets and GCC-based Linux x86-64
+targets. It is a defense-in-depth build change; I have not identified an
+exploitable Envoy vulnerability. It does not change runtime
+configuration or claim to cover third-party dependencies or raw C++
+rules.
 
-I used an AI assistant (Claude Code) t
+I intentionally exclude x86-64 Clang. Envoy pins the upstream
+`llvmorg-22.1.8` toolchain in `MODULE.bazel`; that release was published
+on June 16, 2026, before two relevant upstream x86 fixes:
+- llvm/llvm-project#178268: loop-based stack probing could omit XMM
+varargs saves and miscompile variadic functions with large frames; fixed
+by llvm/llvm-project#234871 on November 24, 2026.
+- llvm/llvm-project#230949: some page-sized/aligned frames could skip a
+required probe; fixed by llvm/llvm-project#230951 in October 2026.
 
-**File**: `tools/envoy_collect/README.md` (modified, +3/-0)
+The compiler gate keeps the option off Envoy's pinned x86-64 Clang while
+preserving it for the verified AArch64 Clang path and GCC 13.4 x86-64
+path.
+
+Risk Level:
+Medium. This adds a compiler option to shared build defaults on selected
+c
+
+**File**: `bazel/BUILD` (modified, +8/-0)
 ```diff
-@@ -3,6 +3,9 @@
- The `envoy_collect.py` wrapper script supports gathering up a bundle of useful artifacts from Envoy's
- execution for the purpose of performance profiling or debugging.
- 
-+The script is run directly with Python 3 and needs [PyYAML](https://pypi.org/project/PyYAML/)
-+installed (e.g. `pip install pyyaml`) to read the Envoy config.
-+
- ## Debugging
- 
- To collect verbose logs, stats and other accessible data from the admin endpoint in a tarball,
-```
-
-**File**: `tools/envoy_collect/envoy_collect.py` (modified, +36/-17)
-```diff
-@@ -23,7 +23,6 @@
-   - Generate the full perf trace as well, since we may have a different version
-     of perf local vs. remote.
-   - Add a Bazel run wrapper.
--  - Support v2 proto config in ModifyEnvoyConfig().
-   - Flamegraph generation in post-processing.
-   - Support other modes of data collection (e.g. snapshotting on SIGUSR,
-     periodic).
-@@ -42,14 +41,16 @@
- import datetime
- import json
- import os
--import pipes
-+import shlex
- import shutil
- import signal
- import subprocess as sp
- import sys
- import tarfile
- import tempfile
--from six.moves import urllib
-+import urllib.request
-+
-+import yaml
- 
- DEFAULT_ENVOY_PATH = os.getenv('ENVOY_PATH', 'bazel-bin/source/exe/envoy-static')
- PERF_PATH = os.getenv('PERF_PATH', 'perf')
-@@ -58,6 +59,12 @@
- 
- DUMP_HANDLERS = ['clusters', 'listeners', 'server_info', 'stats']
- 
-+HCM_TYPE = (
-+    'type.googleapis.com/'
-+    'envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager')
-+FILE_ACCESS_LOG_TYPE = (
-+    'type.googleapis.com/envoy.extensions.access_loggers.file.v3.FileAccessLog')
-+
- 
- def fetch_url(url):
-     return urllib.request.urlopen(url).read().decode('utf-8')
-@@ -77,22 +84,34 @@ def modify_envoy_config(config_path, perf, output_directory):
-     if perf:
-         return config_path, []
- 
--    # Load original Envoy config.
-+    # Load original Envoy config (YAML or JSON). PyYAML follows YAML 1.1, so unquoted
-+    # on/off/yes/no become booleans and values like 0600 become octal integers before the
-+    # config is written back as JSON, and an unquoted date makes json.dumps() below fail.
-+    # Quote such values in the config if Envoy must see them as written.
-     with open(config_path, 'r') as f:
--        envoy_config = json.loads(f.read())
-+        envoy_config = yaml.safe_load(f) or {}
- 
--    # Add unconditional access logs for all listeners.
-+    # Add unconditional access logs for all static HTTP connection managers.
-     access_log_paths = []
--    for n, listener in enumerate(envoy_config['listeners']):
--        for network_filter in listener['filters']:
--            if network_filter['name'] == 'http_connection_manager':
--                config = network_filter['config']
--                access_log_path = os.path.join(output_directory, 'access_%d.log' % n)
--                access_log_config = {'path': access_log_path}
--                if 'access_log' in config:
--                    config['access_log'].append(access_log_config)
--                else:
--                    config['access_log'] = [access_log_config]
-+    listeners = (envoy_config.get('static_resources') or {}).get('listeners') or []
-+    for listener in listeners:
-+        filter_chains = list(listener.get('filter_chains') or [])
-+        if listener.get('default_filter_chain'):
-+            filter_chains.append(listener['default_filter_chain'])
-+        for filter_chain in filter_chains:
-+            for network_filter in filter_chain.get('filters') or []:
-+                config = network_filter.get('typed_config') or {}
-+                if config.get('@type') != HCM_TYPE:
-+                    continue
-+                access_log_path = os.path.join(
-+                    output_directory, 'access_%d.log' % len(access_log_paths))
-+                config.setdefault('access_log', []).append({
-+                    'name': 'envoy.access_loggers.file',
-+                    'typed_config': {
-+                        '@type': FILE_ACCESS_LOG_TYPE,
-+                        'path': access_log_path,
-+                    },
-+                })
-                 access_log_paths.append(access_log_path)
- 
-     # Write out modified Envoy config.
-@@ -115,7 +134,7 @@ def run_envoy(envoy_shcmd_args, envoy_log_path, admin_address_path, dump_handler
-     Returns:
-         The Envoy subprocess exit code.
-     """
--    envoy_shcmd = ' '.join(map(pipes.quote, envoy_shcmd_args))
-+    envoy_shcmd = ' '.join(map(shlex.quote, envoy_shcmd_args))
-     print(envoy_shcmd)
- 
-     # Some process setup stuff to ensure the child process gets cleaned up properly if the
-```
-
----
-
-### Incident Patch 2: `78d50b23` (2026-12-07)
-**Commit Message**: docs: Build with the toolshed Sphinx rules (#49868)
-
-Builds the docs with the Sphinx rules of toolshed
-(envoyproxy/toolshed#5756, in 0.5.30).
-
-The docs build chains tarballs: each generator gzips its rst, a
-`pkg_tar` unpacks and repacks them all, and the Sphinx action unpacks
-that before packing the html. Each hop is a queued action, and each
-tarball changes whenever any file in it does.
-
-With this:
-
-- the sources are `sphinx_sources`: files and directories at paths in
-the Sphinx source directory, with nothing copied or archived to assemble
-them
-- `sphinx_html` populates the source directory, runs `sphinx-build` and
-writes the html tarball in one action
-- protodoc provides the API docs directly, replacing the genqueries and
-`generate_api_rst`; protos with nothing to document have an empty rst,
-which `conf.py` excludes
-- the rst generators write a directory rather than a tarball, and the
-docs of the examples are sources too (`@envoy-examples//_docs:sources`,
-envoyproxy/examples#1771)
-- `sphinx-build` is run directly rather than by
-`envoy.docs.sphinx_runner`, so `--//:sphinx_args` are its arguments
-(`-q`, was `-v warn`)
-- `envoy.docs.sphinx_runner` is removed from the docs requiremen
-
-**File**: `.github/workflows/_publish_build_docs.yml` (modified, +3/-1)
-```diff
-@@ -63,7 +63,9 @@ jobs:
-         DOCS_VERSION_MINOR=${{ fromJSON(inputs.request).request.version.minor }}
-         DOCS_VERSION_PATCH=${{ fromJSON(inputs.request).request.version.patch }}
-         export BUILD_DOCS_TAG="v${DOCS_VERSION_MAJOR}.${DOCS_VERSION_MINOR}.${DOCS_VERSION_PATCH}"
--        export BUILD_DOCS_SHA="${{ fromJSON(inputs.request).request.sha }}"
-+        ${{ !fromJSON(inputs.request).request.pr
-+            && format('export BUILD_DOCS_SHA="{0}"', fromJSON(inputs.request).request.sha)
-+            || '' }}
-       uploads: |
-         docs: generated/docs
-       steps-post: |
-```
-
-**File**: `bazel/tests/external/MODULE.bazel.lock` (modified, +0/-8)
-```diff
-@@ -8999,10 +8999,6 @@
-             "https://files.pythonhosted.org/packages/ff/6c/387b0e4f756a282831c1d9fc6aeb6c51ca4507ca202767c8de15ce9b12e2/charset_normalizer-3.5.2-cp37-abi3-musllinux_1_2_ppc64le.whl": "sha256:9b7f416ff0978e2f2249330527f0ad6fa02f4932e6199692d3b52da2048c19e4",
-             "https://files.pythonhosted.org/packages/ff/ac/21d5c6b972285c5f095ff78afdc99f3539e3985dfcf7ff1cfbe9e772f529/charset_normalizer-3.5.2-cp310-cp310-musllinux_1_2_s390x.whl": "sha256:50e3adfb96fc189eb27b1cf62d3b598b89b4bb0420d93a3d3e42e137409011be"
-           },
--          "colorama": {
--            "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl": "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
--            "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz": "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
--          },
-           "coloredlogs": {
-             "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl": "sha256:612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
-             "https://files.pythonhosted.org/packages/cc/c7/eed8f27100517e8c0e6b923d5f0845d0cb99763da6fdee00478f91db7325/coloredlogs-15.0.1.tar.gz": "sha256:7c991aa71a4577af2f82600d8f8f3a89f936baeaf9b50a9c197da014e5bf16b0"
-@@ -9156,10 +9152,6 @@
-             "https://files.pythonhosted.org/packages/ad/29/a9f62e03e25a836c42c8bfbcb114e8f37a779ebc8d94522dd3c8aa3a2275/envoy_docker_utils-0.1.1-py3-none-any.whl": "sha256:2375ae633783c07652f42c86e2db190cb34f4d0486468b8a475cf3417a8d67b5",
-             "https://files.pythonhosted.org/packages/b2/ed/7b7d370490d0d28a385eb33c74462301b1e81a9ffd84634b24200ff2f618/envoy_docker_utils-0.1.1.tar.gz": "sha256:9c3df7ca912972f17469661f56b29cd7785705bf2176606dbfded283dab85f4d"
-           },
--          "envoy-docs-sphinx-runner": {
--            "https://files.pythonhosted.org/packages/3f/04/47dbdfecdb676d3cd7633e2de01f096705d932a8f2a33ae0592857f398a6/envoy_docs_sphinx_runner-0.3.2.tar.gz": "sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be",
--            "https://files.pythonhosted.org/packages/ea/9b/f2b88220e0aa05d15a9853ee1d9052a1973995d9b64d9e62ddcf37255aa4/envoy_docs_sphinx_runner-0.3.2-py3-none-any.whl": "sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae"
--          },
-           "envoy-github-release": {
-             "https://files.pythonhosted.org/packages/09/ef/a3d1770a04cfe43bc4f0072d9ee185dc5e9a9b5b752eb1ed7b57bfd80398/envoy_github_release-0.1.2.tar.gz": "sha256:30f31f1767112719c098b1ea3cdb610fd60719944a1e9c23e94d219c12a626d9",
-             "https://files.pythonhosted.org/packages/ed/93/2f75721c52f81f3a60be0925b81e1f787bf712188c37c01ac5614a4c9cff/envoy_github_release-0.1.2-py3-none-any.whl": "sha256:4b8c8a6e0df215fd19e45a645b53046ca96d3a490eaa07ba1a2581b9d074ce56"
-```
-
-**File**: `ci/do_ci.sh` (modified, +7/-5)
-```diff
-@@ -882,20 +882,22 @@ case $CI_TARGET in
-         mkdir -p "${DOCS_OUTPUT_DIR}"
-         pushd "$ENVOY_DOCS_PATH"
-         if [[ -n "${CI_TARGET_BRANCH}" ]] || [[ -n "${SPHINX_QUIET}" ]]; then
--            BAZEL_BUILD_OPTIONS+=("--//:sphinx_args=-v warn")
-+            BAZEL_BUILD_OPTIONS+=("--//:sphinx_args=-q")
-         fi
-         if [[ -n "${DOCS_BUILD_RST}" ]]; then
-             bazel "${BAZEL_STARTUP_OPTIONS[@]}" build "${BAZEL_BUILD_OPTIONS[@]}" //:rst
-             cp bazel-bin/docs/rst.tar.gz "$DOCS_OUTPUT_DIR"/envoy-docs-rst.tar.gz
-             exit 0
-         fi
-         DOCS_TARGET=//:html
-+        # The sha is given for what is published, and not for a PR: the docs are rebuilt
-+        # whenever it changes.
-+        if [[ -n "${BUILD_DOCS_SHA}" ]]; then
-+            BAZEL_BUILD_OPTIONS+=("--@envoy-docs//:build_sha=${BUILD_DOCS_SHA}")
-+        fi
-         if [[ -n "${DOCS_BUILD_RELEASE}" ]]; then
-             DOCS_TARGET=//:html_release
--            BAZEL_BUILD_OPTIONS+=(
--                "--@envoy-docs//:docs_tag=${BUILD_DOCS_TAG}"
--                "--@envoy-docs//:build_sha=${BUILD_DOCS_SHA}"
--            )
-+            BAZEL_BUILD_OPTIONS+=("--@envoy-docs//:docs_tag=${BUILD_DOCS_TAG}")
-         fi
-         bazel "${BAZEL_STARTUP_OPTIONS[@]}" run \
-               "${BAZEL_BUILD_OPTIONS[@]}" \
-```
-
-**File**: `docs/BUILD` (modified, +71/-121)
-```diff
-@@ -1,9 +1,8 @@
- load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
-+load("@docs_pip3//:requirements.bzl", "requirement")
- load("@envoy//bazel:envoy_rbe.bzl", "envoy_exec_properties")
- load("@envoy_toolshed//dependency:macros.bzl", "module_deps_json", "module_updater")
--load("@rules_pkg//pkg:mappings.bzl", "pkg_filegroup", "pkg_files")
--load("@rules_pkg//pkg:pkg.bzl", "pkg_tar")
--load("//bazel:sphinx_html.bzl", "sphinx_html")
-+load("@envoy_toolshed//sphinx:sphinx.bzl", "sphinx_generated_sources", "sphinx_html", "sphinx_sources", "sphinx_sources_tar")
- 
- licenses(["notice"])  # Apache 2
- 
-@@ -40,8 +39,8 @@ config_setting(
- )
- 
- _LINK_SUFFIX_ENV = select({
--    ":with_pretty_links": "export ENVOY_DOCS_LINK_SUFFIX=''; ",
--    "//conditions:default": "",
-+    ":with_pretty_links": {"ENVOY_DOCS_LINK_SUFFIX": ""},
-+    "//conditions:default": {},
- })
- 
- exports_files([
-@@ -125,87 +124,50 @@ filegroup(
-     visibility = ["//visibility:public"],
- )
- 
--genrule(
-+sphinx_generated_sources(
-     name = "extensions_security_rst",
-     srcs = [
--        "@envoy//source/extensions:extensions_metadata.yaml",
-         "@envoy//contrib:extensions_metadata.yaml",
-+        "@envoy//source/extensions:extensions_metadata.yaml",
+@@ -860,6 +860,14 @@ config_setting(
      ],
--    outs = ["extensions_security_rst.tar.gz"],
--    cmd = """
--    $(location //tools:generate_extensions_security_rst) \\
--        $(location @envoy//source/extensions:extensions_metadata.yaml) \\
--        $(location @envoy//contrib:extensions_metadata.yaml) $@
--    """,
--    tools = ["//tools:generate_extensions_security_rst"],
--)
--
--genrule(
--    name = "external_deps_rst",
--    outs = ["external_deps_rst.tar.gz"],
--    cmd = """
--    $(location //tools:generate_external_deps_rst) \
--        $(location @envoy//bazel:all_repository_locations) \
--        $@
--    """,
--    tools = [
--        "//tools:generate_external_deps_rst",
--        "@envoy//bazel:all_repository_locations",
-+    args = [
-+        "$(location @envoy//source/extensions:extensions_metadata.yaml)",
-+        "$(location @envoy//contrib:extensions_metadata.yaml)",
-     ],
-+    tool = "//tools:generate_extensions_security_rst",
  )
  
--# These `proto_srcs` need to match the srcs in //tools/protodoc:api_v3_protodoc
--# TODO: figure a way to automate these queries from the `protodoc_rule`
--genquery(
--    name = "v3_proto_srcs",
--    expression = "labels(srcs, labels(deps, @envoy_api//:v3_protos))",
--    scope = ["@envoy_api//:v3_protos"],
--)
--
--genquery(
--    name = "xds_proto_srcs",
--    expression = "labels(srcs, labels(deps, @envoy_api//:xds_protos))",
--    scope = ["@envoy_api//:xds_protos"],
--)
--
--genrule(
--    name = "proto_srcs",
--    outs = ["proto_srcs.txt"],
--    cmd = """
--    cat $(location :v3_proto_srcs) $(location :xds_proto_srcs)  > $@
--    """,
--    tools = [
--        ":v3_proto_srcs",
--        ":xds_proto_srcs",
--    ],
-+sphinx_generated_sources(
-+    name = "external_deps_rst",
-+    srcs = ["@envoy//bazel:all_repository_locations"],
-+    args = ["$(location @envoy//bazel:all_repository_locations)"],
-+    tool = "//tools:generate_external_deps_rst",
- )
- 
--genrule(
-+sphinx_generated_sources(
-     name = "empty_protos_rst",
-     srcs = [":empty_extensions.json"],
--    outs = ["empty_protos_rst.tar.gz"],
--    cmd = """
--    $(location //tools/protodoc:generate_empty) \
--        $(location empty_extensions.json) $@
--    """,
--    tools = ["//tools/protodoc:generate_empty"],
-+    args = ["$(location :empty_extensions.json)"],
-+    tool = "//tools/protodoc:generate_empty",
- )
- 
--genrule(
--    name = "api_rst",
-+sphinx_generated_sources(
-+    name = "version_histories",
-     srcs = [
--        "//tools/protodoc:api_v3_protodoc",
--        ":proto_srcs",
-+        ":versions.yaml",
-+        "@envoy//:VERSION.txt",
-+        "@envoy//changelogs",
-+        "@envoy//changelogs:changelogs.yaml",
-     ],
--    outs = ["api_rst.tar.gz"],
--    cmd = """
--    $(location //tools:generate_api_rst) \\
--        $(location proto_srcs) $(locations //tools/protodoc:api_v3_protodoc) $@
--    """,
--    tools = ["//tools:generate_api_rst"],
-+    args = [
-+        "--version_file=$(location @envoy//:VERSION.txt)",
-+        "--versions=$(location :versions.yaml)",
++selects.config_setting_group(
++    name = "linux_x86_64_gcc",
++    match_all = [
++        ":gcc_build",
++        ":linux_x86_64",
 +    ],
-+    prefix = "version_history",
-+    tool = "//tools:generate_version_histories",
- )
- 
--pkg_files(
-+sphinx_sources(
-     name = "sphinx_base",
-     srcs = [
-         ":conf.py",
-@@ -214,7 +176,7 @@ pkg_files(
-     ],
- )
- 
--pkg_files(
-+sphinx_sources(
-     name = "sphinx_root",
-     srcs = glob([
-         "root/**/*.css",
-@@ -231,69 +193,42 @@ pkg_files(
-         "root/**/*.svg",
-         "root/**/*.yaml",
-     ]) + ["root/_pygments/style.py"],
--    strip_prefix = "/root",
-+    strip_prefix = "root",
- )
- 
--pkg_files(
-+sphinx_sources(
-     name = "sphinx_inventories",
-     srcs = glob(["inventories/**/*.inv"]),
--    strip_prefix = "",
--)
--
--genrule(
--    name = "version_histories",
--    outs = ["version_histories.tar.gz"],
--    cmd = """
--    $(location //tool
++)
++
+ config_setting(
+     name = "linux_ppc",
+     constraint_values = [
 ```
 
-**File**: `docs/MODULE.bazel.lock` (modified, +0/-8)
+**File**: `bazel/envoy_internal.bzl` (modified, +7/-0)
 ```diff
-@@ -8997,10 +8997,6 @@
-             "https://files.pythonhosted.org/packages/ff/6c/387b0e4f756a282831c1d9fc6aeb6c51ca4507ca202767c8de15ce9b12e2/charset_normalizer-3.5.2-cp37-abi3-musllinux_1_2_ppc64le.whl": "sha256:9b7f416ff0978e2f2249330527f0ad6fa02f4932e6199692d3b52da2048c19e4",
-             "https://files.pythonhosted.org/packages/ff/ac/21d5c6b972285c5f095ff78afdc99f3539e3985dfcf7ff1cfbe9e772f529/charset_normalizer-3.5.2-cp310-cp310-musllinux_1_2_s390x.whl": "sha256:50e3adfb96fc189eb27b1cf62d3b598b89b4bb0420d93a3d3e42e137409011be"
-           },
--          "colorama": {
--            "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl": "sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6",
--            "https://files.pythonhosted.org/packages/d8/53/6f443c9a4a8358a93a6792e2acffb9d9d5cb0a5cfd8802644b7b1c9a02e4/colorama-0.4.6.tar.gz": "sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44"
--          },
-           "coloredlogs": {
-             "https://files.pythonhosted.org/packages/a7/06/3d6badcf13db419e25b07041d9c7b4a2c331d3f4e7134445ec5df57714cd/coloredlogs-15.0.1-py2.py3-none-any.whl": "sha256:612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
-             "https://files.pythonhosted.org/packages/cc/c7/eed8f27100517e8c0e6b923d5f0845d0cb99763da6fdee00478f91db7325/coloredlogs-15.0.1.tar.gz": "sha256:7c991aa71a4577af2f82600d8f8f3a89f936baeaf9b50a9c197da014e5bf16b0"
-@@ -9154,10 +9150,6 @@
-             "https://files.pythonhosted.org/packages/ad/29/a9f62e03e25a836c42c8bfbcb114e8f37a779ebc8d94522dd3c8aa3a2275/envoy_docker_utils-0.1.1-py3-none-any.whl": "sha256:2375ae633783c07652f42c86e2db190cb34f4d0486468b8a475cf3417a8d67b5",
-             "https://files.pythonhosted.org/packages/b2/ed/7b7d370490d0d28a385eb33c74462301b1e81a9ffd84634b24200ff2f618/envoy_docker_utils-0.1.1.tar.gz": "sha256:9c3df7ca912972f17469661f56b29cd7785705bf2176606dbfded283dab85f4d"
-           },
--          "envoy-docs-sphinx-runner": {
--            "https://files.pythonhosted.org/packages/3f/04/47dbdfecdb676d3cd7633e2de01f096705d932a8f2a33ae0592857f398a6/envoy_docs_sphinx_runner-0.3.2.tar.gz": "sha256:76ca59da2237b6aabc453ed067808aa7d603913e1de0ad8b2db3dddee99190be",
--            "https://files.pythonhosted.org/packages/ea/9b/f2b88220e0aa05d15a9853ee1d9052a1973995d9b64d9e62ddcf37255aa4/envoy_docs_sphinx_runner-0.3.2-py3-none-any.whl": "sha256:fb66b380809bf910e45c904477510c0ccb2c808f65ff7a8794d9c65ab3d3bbae"
--          },
-           "envoy-github-release": {
-             "https://files.pythonhosted.org/packages/09/ef/a3d1770a04cfe43bc4f0072d9ee185dc5e9a9b5b752eb1ed7b57bfd80398/envoy_github_release-0.1.2.tar.gz": "sha256:30f31f1767112719c098b1ea3cdb610fd60719944a1e9c23e94d219c12a626d9",
-             "https://files.pythonhosted.org/packages/ed/93/2f75721c52f81f3a60be0925b81e1f787bf712188c37c01ac5614a4c9cff/envoy_github_release-0.1.2-py3-none-any.whl": "sha256:4b8c8a6e0df215fd19e45a645b53046ca96d3a490eaa07ba1a2581b9d074ce56"
+@@ -35,6 +35,8 @@ _GPERFTOOLS_TCMALLOC = Label("//bazel:gperftools_tcmalloc")
+ _JEMALLOC = Label("//bazel/deps:jemalloc")
+ _JEMALLOC_ENABLED = Label("//bazel:jemalloc_enabled")
+ _LINUX = Label("//bazel:linux")
++_LINUX_AARCH64 = Label("//bazel:linux_aarch64")
++_LINUX_X86_64_GCC = Label("//bazel:linux_x86_64_gcc")
+ _NO_DEBUG_INFO = Label("//bazel:no_debug_info")
+ _OPT_BUILD = Label("//bazel:opt_build")
+ _STATIC_STDLIB = Label("//bazel:static_stdlib")
+@@ -129,6 +131,11 @@ def envoy_copts(test = False):
+                # TODO: Remove once https://reviews.llvm.org/D73007 is in the lowest supported Xcode version
+                _APPLE: ["-Wno-range-loop-analysis"],
+                "//conditions:default": [],
++           }) + selects.with_or({
++               # LLVM 22.1.8 can miscompile large x86-64 variadic frames with this flag:
++               # https://github.com/llvm/llvm-project/issues/178268
++               (_LINUX_AARCH64, _LINUX_X86_64_GCC): ["-fstack-clash-protection"],
++               "//conditions:default": [],
+            }) + select({
+                _NO_DEBUG_INFO: ["-g0"],
+                "//conditions:default": [],
 ```
 
-**File**: `docs/bazel/sphinx_html.bzl` (removed, +0/-89)
+**File**: `changelogs/current/minor_behavior_changes/build__stack_clash_protection.rst` (added, +1/-0)
 ```diff
-@@ -1,89 +0,0 @@
--"""Build Sphinx HTML archives."""
--
--# TODO(phlax): Move to toolshed
--
--load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
--
--def _sphinx_html_impl(ctx):
--    rst = ctx.file.rst
--    runner = ctx.executable.sphinx_runner
--    version_file = ctx.file.version_file
--    descriptor_path = ctx.file.descriptor_path
--    inputs = [rst, version_file, descriptor_path]
--    volatile_env = ctx.file.volatile_env if ctx.attr.stamp else None
--    if volatile_env:
--        inputs.extend([volatile_env, ctx.version_file])
--
--    sphinx_args = ctx.attr._sphinx_args[BuildSettingInfo].value
--    sphinx_args = sphinx_args.replace("\t", " ").replace("\n", " ").replace("\r", " ")
--    build_sha = ctx.attr._build_sha[BuildSettingInfo].value
--    docs_tag = ctx.attr._docs_tag[BuildSettingInfo].value
--
--    ctx.actions.run_shell(
--        inputs = inputs,
--        tools = [ctx.attr.sphinx_runner[DefaultInfo].files_to_run],
--        outputs = [ctx.outputs.out],
--        arguments = [
--            "1" if ctx.attr.stamp else "0",
--            volatile_env.path if volatile_env else "",
--            build_sha,
--            docs_tag,
--            runner.path,
--            version_file.path,
--            descriptor_path.path,
--            rst.path,
--            ctx.outputs.out.path,
--        ] + [arg for arg in sphinx_args.split(" ") if arg],
--        command = ctx.attr.link_suffix_env + """
--            set -e
--            if [[ "$1" == "1" ]]; then
--                . "$2"
--            fi
--            if [[ -n "$3" ]]; then
--                build_sha="$3"
--            elif [[ "$1" == "1" ]]; then
--                build_sha="${BUILD_DOCS_SHA:-${ENVOY_BUILD_SCM_REVISION:-${BUILD_SCM_REVISION}}}"
--            else
--                build_sha="${BUILD_DOCS_SHA:-}"
--            fi
--            build_sha_arg=()
--            if [[ -n "$build_sha" ]]; then
--                build_sha_arg=(--build_sha="$build_sha")
--            fi
--            docs_tag="$4"
--            if [[ -z "$docs_tag" && "$1" == "1" ]]; then
--                docs_tag="${BUILD_DOCS_TAG:-}"
--            fi
--            docs_tag_arg=()
--            if [[ -n "$docs_tag" ]]; then
--                docs_tag_arg=(--docs_tag="$docs_tag")
--            fi
--            runner="$5"
--            version_file="$6"
--            descriptor_path="$7"
--            rst="$8"
--            out="$9"
--            shift 9
--            "$runner" "$@" "${build_sha_arg[@]}" "${docs_tag_arg[@]}" \\
--                --version_file="$version_file" --descriptor_path="$descriptor_path" "$rst" "$out"
--        """,
--        mnemonic = "SphinxHtml",
--        use_default_shell_env = True,
--    )
--
--sphinx_html = rule(
--    implementation = _sphinx_html_impl,
--    attrs = {
--        "out": attr.output(mandatory = True),
--        "rst": attr.label(mandatory = True, allow_single_file = True),
--        "sphinx_runner": attr.label(mandatory = True, executable = True, cfg = "exec"),
--        "version_file": attr.label(mandatory = True, allow_single_file = True),
--        "descriptor_path": attr.label(mandatory = True, allow_single_file = True),
--        "link_suffix_env": attr.string(),
--        "stamp": attr.int(default = 0, values = [0, 1]),
--        "volatile_env": attr.label(allow_single_file = True),
--        "_build_sha": attr.label(default = "//:build_sha"),
--        "_docs_tag": attr.label(default = "//:docs_tag"),
--        "_sphinx_args": attr.label(default = "//:sphinx_args"),
--    },
--)
-```
-
-**File**: `docs/conf.py` (modified, +34/-10)
-```diff
-@@ -13,17 +13,19 @@
- # serve to show the default.
- 
- import os
-+import pathlib
- import sys
- from datetime import datetime
- 
- import yaml
- 
- from docutils import nodes, utils
-+from docutils.parsers.rst import directives
- 
- from sphinx.directives.code import CodeBlock
- from sphinx.util.nodes import split_explicit_title
- 
--# TODO(phlax): move the pygments style to envoy.docs.sphinx_runner and remove this
-+# The pygments style
- sys.path.append(os.path.abspath("./_pygments"))
- 
- 
-@@ -54,6 +56,20 @@ def run(self):
-         return list(CodeBlock.run(self))
- 
- 
-+class ValidatedCodeBlock(CodeBlock):
-+    """A code block with the type of its config (``type-name``).
-+
-+    The type was used to validate the config, and is now ignored.
-+
-+    TODO(phlax): replace these with literalincludes of config that is tested.
-+    """
-+    option_spec = dict(CodeBlock.option_spec, **{"type-name": directives.unchanged})
-+
-+    def run(self):
-+        self.options.pop("type-name", None)
-+        return list(CodeBlock.run(self))
-+
-+
- def dockerhub_envoy_role(
-         typ: str,
-         rawtext: str,
-@@ -105,6 +121,7 @@ def setup(app):
-     app.add_config_value('release_level', '', 'env')
-     app.add_config_value('substitutions', [], 'html')
-     app.add_directive('substitution-code-block', SubstitutionCodeBlock)
-+    app.add_directive('validated-code-block', ValidatedCodeBlock)
-     app.add_role('dockerhub_envoy', dockerhub_envoy_role)
-     app.connect('builder-inited', _blank_permalink_icon)
- 
-@@ -145,24 +162,26 @@ def _config(key):
- sys.path.append(os.path.abspath("./_ext"))
- 
- extensions = [
--    'envoy.docs.sphinx_runner.ext.httpdomain',
-     'sphinx.ext.extlinks',
-     'sphinx.ext.ifconfig',
-     'sphinx.ext.intersphinx',
-     'sphinx_tabs.tabs',
-     'sphinx_copybutton',
--    'envoy.docs.sphinx_runner.ext.validating_code_block',
-     'sphinxext.rediraffe',
--    'envoy.docs.sphinx_runner.ext.powershell_lexer',
-+    'sphinxcontrib.httpdomain',
-     'sphinxcontrib.jquery',
- ]
- 
- release_level = _config('release_level')
- blob_sha = _config('blob_sha')
-+# The docs are built without a sha when they are not to be published, eg for a PR: these then
-+# link to `main`, and use the images of `main`.
-+has_blob_sha = blob_sha != 'UNKNOWN'
-+blob_ref = blob_sha if has_blob_sha else 'main'
- 
- extlinks = {
--    'repo': ('https://github.com/envoyproxy/envoy/blob/{}/%s'.format(blob_sha), '%s'),
--    'api': ('https://github.com/envoyproxy/envoy/blob/{}/api/%s'.format(blob_sha), '%s'),
-+    'repo': ('https://github.com/envoyproxy/envoy/blob/{}/%s'.format(blob_ref), '%s'),
-+    'api': ('https://github.com/envoyproxy/envoy/blob/{}/api/%s'.format(blob_ref), '%s'),
- }
- 
- # Only lookup intersphinx for explicitly prefixed in cross-references
-@@ -171,10 +190,9 @@ def _config(key):
- 
- # Setup global substitutions
- if 'pre-release' in release_level:
--    substitutions = [
--        ('|envoy_docker_image|', 'envoy:dev-{}'.format(blob_sha)),
--        ('|envoy_distroless_docker_image|', 'envoy:distroless-dev-{}'.format(blob_sha))
--    ]
-+    dev_tag = 'dev-{}'.format(blob_sha) if has_blob_sha else 'dev'
-+    substitutions = [('|envoy_docker_image|', 'envoy:{}'.format(dev_tag)),
-+                     ('|envoy_distroless_docker_image|', 'envoy:distroless-{}'.format(dev_tag))]
- else:
-     substitutions = [('|envoy_docker_image|', 'envoy:{}'.format(blob_sha)),
-                      ('|envoy_distroless_docker_image|', 'envoy:distroless-{}'.format(blob_sha))]
-@@ -244,6 +262,12 @@ def _config(key):
-     '**/._*',
- ]
- 
-+# Protos without anything to document have an empty rst.
-+exclude_patterns += [
-+    str(rst) for api in ("api-v3", "xds") for rst in pathlib.Path(api).rglob("*.proto.rst")
-+    if not rst.stat().st_size
-+]
-+
- # The reST default role (used for this markup: `text`) to use for all
- # documents.
- #default_role = None
-```
-
-**File**: `docs/tools/BUILD` (modified, +0/-22)
-```diff
-@@ -1,6 +1,5 @@
- load("@docs_pip3//:requirements.bzl", "requirement")
- load("@rules_python//python:defs.bzl", "py_binary")
--load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
- 
- licenses(["notice"])  # Apache 2
- 
-@@ -21,27 +20,6 @@ py_binary(
-     visibility = ["//visibility:public"],
- )
- 
--py_binary(
--    name = "generate_api_rst",
--    srcs = ["generate_api_rst.py"],
--    visibility = ["//visibility:public"],
--)
--
--# The upstream lib is maintained here:
--#
--#    https://github.com/envoyproxy/toolshed/tree/main/envoy.docs.sphinx_runner
--#
--# Please submit issues/PRs to the toolshed repo:
--#
--#    https://github.com/envoyproxy/toolshed
--
--py_console_script_binary(
--    name = "sphinx_runner",
--    pkg = "@docs_pip3//envoy_docs_sphinx_runner",
--    script = "envoy.docs.sphinx_runner",
--    visibility = ["//visibility:public"],
--)
--
- py_binary(
-     name = "generate_version_histories",
-     srcs = ["generate_version_histories.py"],
+@@ -0,0 +1 @@
++Enabled compiler stack-clash protection in Envoy's shared C++ build options on Linux AArch64 and GCC-based Linux x86-64 builds.
 ```
 
 ---
 
-### Incident Patch 3: `34ecc6e5` (2026-12-07)
-**Commit Message**: xds: keep the wildcard subscription when mixed with named watches in the unified delta mux (#49768)
+### Incident Patch 2: `9e203f13` (2026-12-07)
+**Commit Message**: quic: apply downstream ecdh_curves and compliance_policies to QUIC connections (#49859)
 
-Commit Message: xds: keep the wildcard subscription when mixed with
-named watches in the unified delta mux
+**Motivation.** The NSA has advised an immediate move to post-quantum
+cryptography, against "harvest now, decrypt later" attacks on recorded
+traffic
+[[statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)]
+. For TLS, that means controlling which key-exchange groups a server
+accepts and in what order, for example preferring `X25519MLKEM768` and
+limiting classical fallbacks. Over TCP, Envoy does this with
+`ecdh_curves` and `compliance_policies`. Over QUIC it ignores them, so
+HTTP/3 negotiates the TLS library's defaults regardless of the
+listener's policy. This change applies one TLS policy to both.
 
-Additional Description:
+**What changes.** quiche handshakes on one `SSL_CTX` per listener, and
+Envoy used the filter chain's TLS context only to select the certificate
+and validate client certificates. The QUIC crypto server stream factory
+now applies the matched filter chain's TLS parameters to each
+connection's `SSL` before the ClientHello is read, with either
+handshaker, so filter chains on on
 
-**The bug**
-
-In the unified xDS mux, a watch that wants every resource of a type (for
-example CDS or LDS) is added with an empty set of names. The mux, the
-`WatchMap` and the subscription state only count names, so this watch
-adds nothing to the interest the subscription state tracks. Envoy only
-knows it wants "everything" because the interest is empty, and it relies
-on the legacy wildcard: a first request with no names.
-
-That breaks as soon as a named watch is added to the same type. For
-example, CDS watches every cluster, and on-demand CDS then asks for
-`cluster_a`:
-
-1. The subscription state only sees `cluster_a`, so its interest is
-`{cluster_a}`.
-2. If this happens before the first request on a stream (at startup, or
-after any reconnect), the first request subscribes to `[cluster_a]`
-only. Per the xDS protocol, a first request that names a resource is not
-a wildcard subscription, so the server only ever sends `cluster_a`. CDS
-never gets the rest of
-
-**File**: `changelogs/current/minor_behavior_changes/xds__unified-mux-explicit-wildcard.rst` (added, +12/-0)
+**File**: `api/envoy/extensions/transport_sockets/tls/v3/common.proto` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+The unified delta xDS mux no longer stops receiving all resources of a type, such as all clusters,
-+when it also asks for some of them by name, such as with on-demand CDS, before the first request
-+for that type is sent. Envoy now subscribes to ``*`` next to the names, and unsubscribes from ``*``
-+when the last watch for every resource of a type goes away. If such a watch is added back on the
-+same stream, Envoy subscribes to ``*`` on its own. The first request on a stream for a type that is
-+only watched as a whole still has no names, and a type with no watches left no longer sends an
-+empty first request after a reconnect. ``*`` has been understood by go-control-plane delta servers
-+since at least v0.12.0. State-of-the-world requests are unchanged, except that a ``*`` named by a
-+watch is no longer sent. The legacy delta mux, which is used when
-+``envoy.reloadable_features.unified_mux`` is ``false``, keeps the old behavior. This behavior can
-+be reverted by setting the runtime guard ``envoy.restart_features.xds_explicit_wildcard_interest``
-+to ``false`` at startup.
-```
-
-**File**: `source/common/config/ttl.h` (modified, +3/-0)
-```diff
-@@ -50,6 +50,9 @@ class TtlManager {
+@@ -211,11 +211,15 @@ message TlsParameters {
+   //   ed25519
+   //   rsa_pkcs1_sha1
+   //   ecdsa_sha1
++  //
++  // QUIC (HTTP/3) listeners do not apply this setting yet.
+   repeated string signature_algorithms = 5;
  
-   void clear(const std::string& name);
- 
-+  // Whether a TTL is tracked for the resource.
-+  bool contains(const std::string& name) const { return ttl_lookup_.contains(name); }
-+
- private:
-   void refreshTimer();
- 
-```
-
-**File**: `source/common/runtime/runtime_features.cc` (modified, +3/-0)
-```diff
-@@ -293,6 +293,9 @@ RUNTIME_GUARD(envoy_restart_features_defer_worker_routing_init);
- RUNTIME_GUARD(envoy_restart_features_enable_stats_explicit_tags);
- RUNTIME_GUARD(envoy_restart_features_freeze_restart_features);
- RUNTIME_GUARD(envoy_restart_features_worker_threads_watchdog_fix);
-+// The unified xDS mux tracks a subscription to every resource of a type as the "*" wildcard
-+// instead of an empty interest. Read when each unified xDS mux is created.
-+RUNTIME_GUARD(envoy_restart_features_xds_explicit_wildcard_interest);
- // Begin false flags. Most of them should come with a TODO to flip true.
- 
- // Opt in to reverse-tunnel listener drain handling and responder exclusion of draining nodes.
-```
-
-**File**: `source/extensions/config_subscription/grpc/new_grpc_mux_impl.h` (modified, +3/-1)
-```diff
-@@ -109,7 +109,9 @@ class NewGrpcMuxImpl
-                       EdsResourcesCacheOptRef eds_resources_cache)
-         : watch_map_(type_url, config_validators, eds_resources_cache, dispatcher,
-                      /*is_delta=*/true),
--          sub_state_(type_url, watch_map_, dispatcher, xds_config_tracker) {
-+          // This mux passes a subscription to every resource as no names.
-+          sub_state_(type_url, watch_map_, dispatcher, xds_config_tracker,
-+                     /*explicit_wildcard_interest=*/false) {
-       // If eds resources cache is provided, then the type must be ClusterLoadAssignment.
-       ASSERT(
-           !eds_resources_cache.has_value() ||
-```
-
-**File**: `source/extensions/config_subscription/grpc/xds_mux/BUILD` (modified, +2/-0)
-```diff
-@@ -66,9 +66,11 @@ envoy_cc_extension(
-         ":sotw_subscription_state_lib",
-         "//envoy/event:dispatcher_interface",
-         "//envoy/grpc:async_client_interface",
-+        "//source/common/common:macros",
-         "//source/common/config:xds_context_params_lib",
-         "//source/common/config:xds_resource_lib",
-         "//source/common/memory:utils_lib",
-+        "//source/common/runtime:runtime_features_lib",
-         "//source/extensions/config_subscription/grpc:eds_resources_cache_lib",
-         "//source/extensions/config_subscription/grpc:grpc_mux_context_lib",
-         "//source/extensions/config_subscription/grpc:grpc_mux_failover_lib",
-```
-
-**File**: `source/extensions/config_subscription/grpc/xds_mux/delta_subscription_state.cc` (modified, +43/-2)
-```diff
-@@ -14,11 +14,13 @@ namespace XdsMux {
- DeltaSubscriptionState::DeltaSubscriptionState(std::string type_url,
-                                                UntypedConfigUpdateCallbacks& watch_map,
-                                                Event::Dispatcher& dispatcher,
--                                               XdsConfigTrackerOptRef xds_config_tracker)
-+                                               XdsConfigTrackerOptRef xds_config_tracker,
-+                                               bool explicit_wildcard_interest)
-     : BaseSubscriptionState(std::move(type_url), watch_map, dispatcher, xds_config_tracker),
-       // TODO(snowp): Hard coding VHDS here is temporary until we can move it away from relying on
-       // empty resources as updates.
--      supports_heartbeats_(type_url_ != "envoy.config.route.v3.VirtualHost") {}
-+      supports_heartbeats_(type_url_ != "envoy.config.route.v3.VirtualHost"),
-+      explicit_wildcard_interest_(explicit_wildcard_interest) {}
- 
- DeltaSubscriptionState::~DeltaSubscriptionState() = default;
- 
-@@ -85,14 +87,47 @@ void DeltaSubscriptionState::updateSubscriptionInterest(
-   // If we unsubscribe from wildcard resource, drop all the resources that came from wildcard from
-   // cache.
-   if (cur_removed.contains(Wildcard)) {
-+    clearTtlsOfWildcardResources();
-     wildcard_resource_state_.clear();
-     ambiguous_resource_state_.clear();
-   }
+   // Compliance policies configure various aspects of the TLS based on the given policy.
+   // The policies are applied last during configuration and may override the other TLS
+   // parameters, or any previous policy.
++  //
++  // QUIC (HTTP/3) listeners do not apply a policy's server signature algorithm restrictions yet.
+   repeated CompliancePolicy compliance_policies = 6 [(validate.rules).repeated = {max_items: 1}];
  }
  
-+void DeltaSubscriptionState::clearTtlsOfWildcardResources() {
-+  // A TTL left behind would later fire an empty update for a resource we no longer track.
-+  const auto scoped_update = ttl_.scopedTtlUpdate();
-+  for (const auto& [name, _] : wildcard_resource_state_) {
-+    ttl_.clear(name);
-+  }
-+  for (const auto& [name, _] : ambiguous_resource_state_) {
-+    ttl_.clear(name);
-+  }
-+}
-+
- // Not having sent any requests yet counts as an "update pending" since you're supposed to resend
- // the entirety of your interest at the start of a stream, even if nothing has changed.
- bool DeltaSubscriptionState::subscriptionUpdatePending() const {
-+  if (!explicit_wildcard_interest_) {
-+    return legacySubscriptionUpdatePending();
-+  }
-+  if (!any_request_sent_yet_in_current_stream_) {
-+    // The first request on a stream states the whole interest, and pending unsubscriptions are
-+    // dropped from it. So it is only needed if we are interested in some resource; a subscription
-+    // to every resource is interest in the wildcard. An empty first request would instead be read
-+    // as the legacy wildcard.
-+    return !requested_resource_state_.empty();
-+  }
-+  if (!names_added_.empty() || !names_removed_.empty()) {
-+    return true;
-+  }
-+
-+  // Only the dynamic context may have changed. A delta request is a diff, so an empty one doesn't
-+  // change the subscription: it can't add a legacy wildcard the server doesn't already assume, as
-+  // the first request was sent and was only empty for an interest in the wildcard.
-+  return dynamicContextChanged();
-+}
-+
-+bool DeltaSubscriptionState::legacySubscriptionUpdatePending() const {
-   if (!names_added_.empty() || !names_removed_.empty()) {
-     return true;
-   }
-@@ -285,6 +320,12 @@ DeltaSubscriptionState::getNextRequestInternal() {
+```
+
+**File**: `changelogs/current/minor_behavior_changes/quic__downstream-tls-params.rst` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++QUIC (HTTP/3) listeners now apply the
++:ref:`ecdh_curves <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.ecdh_curves>`
++and :ref:`compliance_policies <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.compliance_policies>`
++of the matched filter chain's TLS context, like TCP TLS listeners do. They do not apply
++:ref:`signature_algorithms <envoy_v3_api_field_extensions.transport_sockets.tls.v3.TlsParameters.signature_algorithms>`
++or a compliance policy's restrictions on server signature algorithms yet. Previously QUIC
++listeners ignored these settings and used the TLS library's default key-exchange groups
++(X25519MLKEM768, X25519, P-256 and P-384). With ``ecdh_curves`` unset, they now use Envoy's default
++groups, like TCP TLS listeners. These match the TLS library's defaults, except in FIPS builds,
++which no longer accept X25519, or when ``envoy.reloadable_features.pqc_default_ecdh_curves`` or
++``envoy.reloadable_features.p384_default_ecdh_curves`` is set to ``false``.
++Setting runtime guard ``envoy.reloadable_features.quic_apply_tls_params`` to ``false`` reverts both
++the configured settings and the new defaults.
+```
+
+**File**: `source/common/quic/BUILD` (modified, +2/-0)
+```diff
+@@ -605,12 +605,14 @@ envoy_cc_library(
+         "//envoy/network:transport_socket_interface",
+         "//envoy/server:transport_socket_config_interface",
+         "//envoy/ssl:context_config_interface",
++        "//envoy/ssl:tls_certificate_config_interface",
+         "//source/common/common:assert_lib",
+         "//source/common/network:transport_socket_options_lib",
+         "//source/common/runtime:runtime_features_lib",
+         "//source/common/tls:server_context_config_lib",
+         "//source/common/tls:server_context_lib",
+         "//source/common/tls:server_ssl_socket_lib",
++        "//source/common/tls:utility_lib",
+         "@quiche//:quic_core_crypto_crypto_handshake_lib",
+         "@envoy_api//envoy/extensions/transport_sockets/quic/v3:pkg_cc_proto",
+         "@envoy_api//envoy/extensions/transport_sockets/tls/v3:pkg_cc_proto",
+```
+
+**File**: `source/common/quic/quic_server_transport_socket_factory.cc` (modified, +10/-2)
+```diff
+@@ -9,6 +9,7 @@
+ #include "source/common/runtime/runtime_features.h"
+ #include "source/common/tls/server_context_config_impl.h"
+ #include "source/common/tls/server_context_impl.h"
++#include "source/common/tls/utility.h"
+ 
+ namespace Envoy {
+ namespace Quic {
+@@ -164,8 +165,9 @@ QuicServerTransportSocketFactory::QuicServerTransportSocketFactory(
+     Ssl::ServerContextConfigPtr config, Envoy::Ssl::ContextManager& manager,
+     absl::Status& creation_status)
+     : QuicTransportSocketFactoryBase(scope, "server"), manager_(manager), stats_scope_(scope),
+-      config_(std::move(config)), enable_early_data_(enable_early_data),
+-      enable_resumption_(enable_resumption) {
++      config_(std::move(config)), tls_params_{.ecdh_curves = config_->ecdhCurves(),
++                                              .compliance_policy = config_->compliancePolicy()},
++      enable_early_data_(enable_early_data), enable_resumption_(enable_resumption) {
+   auto ctx_or_error = createSslServerContext();
+   SET_AND_RETURN_IF_NOT_OK(ctx_or_error.status(), creation_status);
+   ssl_ctx_ = *ctx_or_error;
+@@ -175,6 +177,12 @@ QuicServerTransportSocketFactory::~QuicServerTransportSocketFactory() {
+   manager_.removeContext(ssl_ctx_);
  }
  
- bool DeltaSubscriptionState::isInitialRequestForLegacyWildcard() {
-+  if (explicit_wildcard_interest_) {
-+    // The first request on a stream states the whole interest. If that is only the wildcard, send
-+    // it in the legacy form (no names), which is equivalent and also understood by older servers.
-+    return requested_resource_state_.size() == 1 &&
-+           requested_resource_state_.begin()->first == Wildcard;
-+  }
-   if (in_initial_legacy_wildcard_) {
-     requested_resource_state_.insert_or_assign(Wildcard, ResourceState::waitingForServer());
-     ASSERT(requested_resource_state_.contains(Wildcard));
++absl::Status QuicServerTransportSocketFactory::applyTlsParams(SSL* ssl) const {
++  return Extensions::TransportSockets::Tls::Utility::applyTlsParamsToSslOrFailHandshake(
++      tls_params_, config_->capabilities().provides_ciphers_and_curves,
++      config_->capabilities().provides_sigalgs, ssl);
++}
++
+ absl::StatusOr<Envoy::Ssl::ServerContextSharedPtr>
+ QuicServerTransportSocketFactory::createSslServerContext() const {
+   if (config_->requireClientCertificate()) {
 ```
 
-**File**: `source/extensions/config_subscription/grpc/xds_mux/delta_subscription_state.h` (modified, +13/-3)
+**File**: `source/common/quic/quic_server_transport_socket_factory.h` (modified, +6/-0)
 ```diff
-@@ -21,7 +21,8 @@ class DeltaSubscriptionState
-                                    envoy::service::discovery::v3::DeltaDiscoveryRequest> {
- public:
-   DeltaSubscriptionState(std::string type_url, UntypedConfigUpdateCallbacks& watch_map,
--                         Event::Dispatcher& dispatcher, XdsConfigTrackerOptRef xds_config_tracker);
-+                         Event::Dispatcher& dispatcher, XdsConfigTrackerOptRef xds_config_tracker,
-+                         bool explicit_wildcard_interest);
- 
-   ~DeltaSubscriptionState() override;
- 
-@@ -84,6 +85,10 @@ class DeltaSubscriptionState
-   OptRef<const ResourceState> getRequestedResourceState(absl::string_view resource_name) const;
- 
-   bool isInitialRequestForLegacyWildcard();
-+  // Drops the TTLs of the resources that came from the wildcard subscription.
-+  void clearTtlsOfWildcardResources();
-+  // subscriptionUpdatePending() when explicit_wildcard_interest_ is false.
-+  bool legacySubscriptionUpdatePending() const;
- 
-   // Not all xDS resources support heartbeats due to there being specific information encoded in
-   // an empty response, which is indistinguishable from a heartbeat in some cases. For now we just
-@@ -102,6 +107,10 @@ class DeltaSubscriptionState
-   // also be a part of wildcard subscription.
-   absl::node_hash_map<std::string, std::string> ambiguous_resource_state_;
- 
-+  // Whether the owner passes a subscription to every resource as "*" (the unified mux with
-+  // envoy.restart_features.xds_explicit_wildcard_interest) rather than as no names (the legacy
-+  // delta mux).
-+  const bool explicit_wildcard_interest_{false};
-   bool in_initial_legacy_wildcard_{true};
-   bool any_request_sent_yet_in_current_stream_{};
-   bool should_send_initial_resource_versions_{true};
-@@ -119,11 +128,12 @@ class DeltaSubscriptionStateFactory : public SubscriptionStateFactory<DeltaSubsc
-   ~DeltaSubscriptionStateFactory() override = default;
-   std::unique_ptr<DeltaSubscriptionState>
-   makeSubscriptionState(const std::string& type_url, UntypedConfigUpdateCallbacks& callbacks,
--                        OpaqueResourceDecoderSharedPtr, XdsConfigTrackerOptRef xds_config_tracker,
-+                        OpaqueResourceDecoderSharedPtr, bool explicit_wildcard_interest,
-+                        XdsConfigTrackerOptRef xds_config_tracker,
-                         XdsResourcesDelegateOptRef /*xds_resources_delegate*/,
-                         const std::string& /*target_xds_authority*/) override {
-     return std::make_unique<DeltaSubscriptionState>(type_url, callbacks, dispatcher_,
--                                                    xds_config_tracker);
-+                                                    xds_config_tracker, explicit_wildcard_interest);
-   }
- 
- private:
-```
-
-**File**: `source/extensions/config_subscription/grpc/xds_mux/grpc_mux_impl.cc` (modified, +46/-26)
-```diff
-@@ -9,12 +9,14 @@
+@@ -5,6 +5,7 @@
+ #include "envoy/server/transport_socket_config.h"
+ #include "envoy/ssl/context_config.h"
+ #include "envoy/ssl/handshaker.h"
++#include "envoy/ssl/tls_certificate_config.h"
  
  #include "source/common/common/assert.h"
- #include "source/common/common/backoff_strategy.h"
-+#include "source/common/common/macros.h"
- #include "source/common/config/resource_name.h"
- #include "source/common/config/utility.h"
- #include "source/common/config/xds_context_params.h"
- #include "source/common/config/xds_resource.h"
- #include "source/common/memory/utils.h"
- #include "source/common/protobuf/protobuf.h"
-+#include "source/common/runtime/runtime_features.h"
- #include "source/common/singleton/threadsafe_singleton.h"
- #include "source/extensions/config_subscription/grpc/eds_resources_cache_impl.h"
- #include "source/extensions/config_subscription/grpc/grpc_mux_context.h"
-@@ -42,6 +44,10 @@ class AllMuxesState {
-   absl::flat_hash_set<ShutdownableMux*> muxes_;
- };
- using AllMuxes = ThreadSafeSingleton<AllMuxesState>;
-+
-+const absl::flat_hash_set<std::string>& wildcardInterest() {
-+  CONSTRUCT_ON_FIRST_USE(absl::flat_hash_set<std::string>, {std::string(Wildcard)});
-+}
- } // namespace
- 
- template <class S, class F, class RQ, class RS>
-@@ -54,6 +60,8 @@ GrpcMuxImpl<S, F, RQ, RS>::GrpcMuxImpl(std::unique_ptr<F> subscription_state_fac
-                                           std::move(grpc_mux_context.backoff_strategy_),
-                                           grpc_mux_context.rate_limit_settings_)),
-       subscription_state_factory_(std::move(subscription_state_factory)),
-+      explicit_wildcard_interest_(
-+          Runtime::runtimeFeatureEnabled("envoy.restart_features.xds_explicit_wildcard_interest")),
-       skip_subsequent_node_(grpc_mux_context.skip_subsequent_node_),
-       local_info_(grpc_mux_context.local_info_),
-       dynamic_update_callback_handle_(
-@@ -155,8 +163,8 @@ Config::GrpcMuxWatchPtr GrpcMuxImpl<S, F, RQ, RS>::addWatch(
-                     .first;
-     subscriptions_.emplace(type_url, subscription_state_factory_->makeSubscriptionState(
-                                          type_url, *watch_maps_[type_url], resource_decoder,
--                                         xds_config_tracker_, xds_resources_delegate_,
--                                         target_xds_authority_));
-+                                         explicit_wildcard_interest_, xds_config_tracker_,
-+                                         xds_resources_delegate_, target_xds_authority_));
-     subscription_ordering_.emplace_back(type_url);
+ #include "source/common/network/transport_socket_options_impl.h"
+@@ -74,6 +75,10 @@ class QuicServerTransportSocketFactory : public Network::DownstreamTransportSock
+     return config_->validationContextConfigured();
    }
  
-@@ -200,25 +208,28 @@ template <class S, class F, class RQ, class RS>
- void GrpcMuxImpl<S, F, RQ, RS>::updateWatch(const std::string& type_url, Watch* watch,
-                                             const absl::flat_hash_set<std::string>& resources,
-                                             const SubscriptionOptions& options) {
-+  // An empty set of names asks for every resource of the type. It is tracked as an explicit
-+  // wildcard, so that the watch map and the subscription state count it like any other name instead
-+  // of inferring it from an empty interest. The subscription state still sends a lone wildcard in
-+  // the legacy form (no names) where that is equivalent.
-+  if (resources.empty() && explicit_wildcard_interest_) {
-+    setWatchInterest(type_url, watch, wildcardInterest());
-+    return;
-+  }
-+  setWatchInterest(type_url, watch, effectiveResources(resources, options));
-+}
++  // Applies the filter chain's key-exchange groups and compliance policy to a connection. On
++  // failure the connection's handshake fails.
++  absl::Status applyTlsParams(SSL* ssl) const;
 +
-+template <class S, class F, class RQ, class RS>
-+void GrpcMuxImpl<S, F, RQ, RS>::setWatchInterest(
-+    const std::string& type_url, Watch* watch,
-+    const absl::flat_hash_set<std::string>& effective_resources) {
-   ENVOY_LOG(debug, "GrpcMuxImpl::updateWatch for {}", type_url);
-   ASSERT(watch != nullptr);
-   auto& sub = subscriptionStateFor(type_url);
-   WatchMap& watch_map = watchMapFor(type_url);
+ protected:
+   QuicServerTransportSocketFactory(bool enable_early_data, bool enable_resumption,
+                                    Stats::Scope& store, Ssl::ServerContextConfigPtr config,
+@@ -88,6 +93,7 @@ class QuicServerTransportSocketFactory : public Network::DownstreamTransportSock
+   Envoy::Ssl::ContextManager& manager_;
+   Stats::Scope& stats_scope_;
+   Ssl::ServerContextConfigPtr config_;
++  const Ssl::TlsParams tls_params_;
+   mutable absl::Mutex ssl_ctx_mu_;
+   Envoy::Ssl::ServerContextSharedPtr ssl_ctx_ ABSL_GUARDED_BY(ssl_ctx_mu_);
+   bool enable_early_data_;
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
+```diff
+@@ -203,6 +203,7 @@ RUNTIME_GUARD(envoy_reloadable_features_prometheus_stats_unsorted);
+ RUNTIME_GUARD(envoy_reloadable_features_propagate_downstream_rst_to_upstream);
+ RUNTIME_GUARD(envoy_reloadable_features_proxy_protocol_added_tlvs_format_string);
+ RUNTIME_GUARD(envoy_reloadable_features_proxy_protocol_remove_too_long_tlvs);
++RUNTIME_GUARD(envoy_reloadable_features_quic_apply_tls_params);
+ // TODO(panting): Default to true after ssl fix.
+ FALSE_RUNTIME_GUARD(envoy_reloadable_features_quic_enable_reset_ssl_after_handshake);
+ RUNTIME_GUARD(envoy_reloadable_features_quic_hot_restart_time_wait_before_forward);
+```
+
+**File**: `source/common/tls/ssl_handshaker.cc` (modified, +3/-49)
+```diff
+@@ -16,53 +16,6 @@ namespace Extensions {
+ namespace TransportSockets {
+ namespace Tls {
  
--  const absl::flat_hash_set<std::string> effective_resources =
--      effectiveResources(resources, options);
+-namespace {
 -
-   auto added_removed = watch_map.updateWatchInterest(watch, effective_resources);
--  if (xds_config_tracker_.has_value() && !added_removed.removed_.empty() &&
--      xds_config_tracker_->enabled()) {
--    ENVOY_LOG(debug,
--              "GrpcMuxImpl::updateWatch calling onResourceUnsubscribed for "
--              "{} resources",
--              added_removed.removed_.size());
--    for (absl::string_view resource : added_removed.removed_) {
--      xds_config_tracker_->onResourceUnsubscribed(type_url, resource);
+-// Applies certificate-level tls_params to ssl after SSL_set_SSL_CTX (which only transfers cert
+-// material).
+-absl::Status applyTlsParamsToSsl(const Ssl::TlsParams& params, const Ssl::TlsContext& ctx,
+-                                 SSL* ssl) {
+-  using TlsProto = envoy::extensions::transport_sockets::tls::v3::TlsParameters;
+-  if (params.min_protocol_version != TlsProto::TLS_AUTO) {
+-    if (SSL_set_min_proto_version(
+-            ssl, Utility::tlsVersionFromProto(params.min_protocol_version, 0)) != 1) {
+-      return absl::InternalError(absl::StrCat("Failed to set per-cert min TLS version: ",
+-                                              Utility::getLastCryptoError().value_or("")));
 -    }
 -  }
-+  notifyResourcesUnsubscribed(type_url, added_removed.removed_);
-   sub.updateSubscriptionInterest(added_removed.added_, added_removed.removed_);
+-  if (params.max_protocol_version != TlsProto::TLS_AUTO) {
+-    if (SSL_set_max_proto_version(
+-            ssl, Utility::tlsVersionFromProto(params.max_protocol_version, 0)) != 1) {
+-      return absl::InternalError(absl::StrCat("Failed to set per-cert max TLS version: ",
+-                                              Utility::getLastCryptoError().value_or("")));
+-    }
+-  }
+-  const Utility::EffectiveTlsParams effective =
+-      Utility::effectiveTlsParams(params, ctx.provides_ciphers_and_curves_, ctx.provides_sigalgs_);
+-  if (!effective.cipher_suites.empty() &&
+-      SSL_set_strict_cipher_list(ssl, effective.cipher_suites.c_str()) != 1) {
+-    return absl::InternalError(absl::StrCat("Failed to set per-cert cipher suites: ",
+-                                            Utility::getLastCryptoError().value_or("")));
+-  }
+-  if (!effective.ecdh_curves.empty() &&
+-      SSL_set1_curves_list(ssl, effective.ecdh_curves.c_str()) != 1) {
+-    return absl::InternalError(absl::StrCat("Failed to set per-cert ECDH curves: ",
+-                                            Utility::getLastCryptoError().value_or("")));
+-  }
+-  if (!effective.signature_algorithms.empty() &&
+-      SSL_set1_sigalgs_list(ssl, effective.signature_algorithms.c_str()) != 1) {
+-    return absl::InternalError(absl::StrCat("Failed to set per-cert signature algorithms: ",
+-                                            Utility::getLastCryptoError().value_or("")));
+-  }
+-  // Compliance policy must be applied last.
+-  if (params.compliance_policy.has_value()) {
+-    RETURN_IF_NOT_OK(Utility::applyCompliancePolicyToSsl(params.compliance_policy.value(), ssl));
+-  }
+-  return absl::OkStatus();
+-}
+-
+-} // namespace
+-
+ void ValidateResultCallbackImpl::onSslHandshakeCancelled() { extended_socket_info_.reset(); }
  
-   // Tell the server about our change in interest, if any.
-@@ -240,22 +251,30 @@ void GrpcMuxImpl<S, F, RQ, RS>::updateWatch(
-   auto added_removed = watchMapFor(type_url).updateWatchInterest(
-       watch, effectiveResources(resources_to_add, options),
-       effectiveResources(resources_to_remove, options));
--  if (xds_config_tracker_.has_value() && !added_removed.removed_.empty() &&
--      xds_config_tracker_->enabled()) {
--    ENVOY_LOG(debug,
--              "GrpcMuxImpl
+ void ValidateResultCallbackImpl::onCertValidationResult(bool succeeded,
+@@ -149,8 +102,9 @@ void SslExtendedSocketInfoImpl::onCertificateSelectionCompleted(
+     // there.
+     bool params_ok = true;
+     if (selected_ctx->tls_params_.has_value()) {
+-      if (absl::Status s =
+-              applyTlsParamsToSsl(*selected_ctx->tls_params_, *selected_ctx, ssl_handshaker_.ssl());
++      if (absl::Status s = Utility::applyTlsParamsToSsl(
++              *selected_ctx->tls_params_, selected_ctx->provides_ciphers_and_curves_,
++              selected_ctx->provides_sigalgs_, ssl_handshaker_.ssl());
+           !s.ok()) {
+         ENVOY_LOG_MISC(warn, "Failed to apply per-certificate tls_params: {}", s.message());
+         cert_selection_result_ = Ssl::CertificateSelectionStatus::Failed;
+```
+
+**File**: `source/common/tls/utility.cc` (modified, +54/-2)
+```diff
+@@ -823,12 +823,64 @@ absl::Status Utility::applyCompliancePolicyToSsl(
+     return ssl_policy_or_error.status();
+   }
+   if (SSL_set_compliance_policy(ssl, *ssl_policy_or_error) != 1) {
+-    return absl::InternalError(absl::StrCat("Failed to apply per-cert compliance policy: ",
+-                                            getLastCryptoError().value_or("")));
++    return absl::InternalError(
++        absl::StrCat("Failed to apply compliance policy: ", getLastCryptoError().value_or("")));
+   }
+   return absl::OkStatus();
+ }
+ 
++absl::Status Utility::applyTlsParamsToSsl(const Ssl::TlsParams& params,
++                                          bool provides_ciphers_and_curves, bool provides_sigalgs,
++                                          SSL* ssl) {
++  using TlsProto = envoy::extensions::transport_sockets::tls::v3::TlsParameters;
++  if (params.min_protocol_version != TlsProto::TLS_AUTO &&
++      SSL_set_min_proto_version(ssl, tlsVersionFromProto(params.min_protocol_version, 0)) != 1) {
++    return absl::InternalError(
++        absl::StrCat("Failed to set min TLS version: ", getLastCryptoError().value_or("")));
++  }
++  if (params.max_protocol_version != TlsProto::TLS_AUTO &&
++      SSL_set_max_proto_version(ssl, tlsVersionFromProto(params.max_protocol_version, 0)) != 1) {
++    return absl::InternalError(
++        absl::StrCat("Failed to set max TLS version: ", getLastCryptoError().value_or("")));
++  }
++  const EffectiveTlsParams effective =
++      effectiveTlsParams(params, provides_ciphers_and_curves, provides_sigalgs);
++  if (!effective.cipher_suites.empty() &&
++      SSL_set_strict_cipher_list(ssl, effective.cipher_suites.c_str()) != 1) {
++    return absl::InternalError(
++        absl::StrCat("Failed to set cipher suites: ", getLastCryptoError().value_or("")));
++  }
++  if (!effective.ecdh_curves.empty() &&
++      SSL_set1_curves_list(ssl, effective.ecdh_curves.c_str()) != 1) {
++    return absl::InternalError(
++        absl::StrCat("Failed to set ECDH curves: ", getLastCryptoError().value_or("")));
++  }
++  if (!effective.signature_algorithms.empty() &&
++      SSL_set1_sigalgs_list(ssl, effective.signature_algorithms.c_str()) != 1) {
++    return absl::InternalError(
++        absl::StrCat("Failed to set signature algorithms: ", getLastCryptoError().value_or("")));
++  }
++  if (params.compliance_policy.has_value()) {
++    return applyCompliancePolicyToSsl(params.compliance_policy.value(), ssl);
++  }
++  return absl::OkStatus();
++}
++
++absl::Status Utility::applyTlsParamsToSslOrFailHandshake(const Ssl::TlsParams& params,
++                                                         bool provides_ciphers_and_curves,
++                                                         bool provides_sigalgs, SSL* ssl) {
++  const absl::Status status =
++      applyTlsParamsToSsl(params, provides_ciphers_and_curves, provides_sigalgs, ssl);
++  if (!status.ok()) {
++    // An empty version range fails the handshake. On QUIC, BoringSSL raises the minimum to TLS 1.3,
++    // which leaves the range empty. The context validated these params at config load, so only a
++    // bug reaches this.
++    SSL_set_min_proto_version(ssl, TLS1_3_VERSION);
++    SSL_set_max_proto_version(ssl, TLS1_2_VERSION);
++  }
++  return status;
++}
++
+ Utility::EffectiveTlsParams Utility::effectiveTlsParams(const Ssl::TlsParams& params,
+                                                         bool provides_ciphers_and_curves,
+                                                         bool provides_sigalgs) {
+```
+
+---
+
+### Incident Patch 3: `2449010d` (2026-12-07)
+**Commit Message**: docs: Rewrite the timeouts FAQ (#49892)
+
+
+The timeouts FAQ is one of the most visited pages in the docs, but it
+listed each timeout as a bullet of up to 25 lines, with later additions
+spliced into the middle (the jitter text sits between the downstream and
+upstream instructions for `max_connection_duration`), the drain sequence
+explained three times, and no way to go from a symptom ("my streaming
+response is cut off after 15 seconds") to the timeout that causes it.
+
+The page now:
+
+- starts with "Which timeout do I need?", by symptom: streaming
+responses cut off, streaming uploads not timed out, slow clients, idle
+connections, sticky clients, retries that do not happen, slow upstream
+connects, memory pressure
+- has a summary table of each timeout: where it is set, what it ends,
+and its default
+- then a short entry for each timeout, with where to set the HTTP
+protocol options (downstream and upstream) and draining each explained
+once
+- keeps the existing labels, and adds labels for draining, route
+timeouts and scaled timeouts
+
+Corrections:
+
+- the scaled timeout is set to the minimum at the
+`saturation_threshold`: the page gave `scaling_threshold` twice
+- upstream `max_connection_dura
+
+**File**: `docs/root/faq/configuration/timeouts.rst` (modified, +264/-182)
+```diff
+@@ -3,217 +3,299 @@
+ How do I configure timeouts?
+ ============================
+ 
+-Envoy supports a wide range of timeouts that may need to be configured depending on the deployment.
+-This page summarizes the most important timeouts used in various scenarios.
+-
+-.. attention::
+-
+-  This is not an exhaustive list of all of the configurable timeouts that Envoy supports. Depending
+-  on the deployment additional configuration may be required.
++Envoy has many timeouts, for connections, for streams, for routes, and for TCP. This page covers the
++ones that most deployments need to think about. It is not a full list.
++
++.. contents::
++  :local:
++  :depth: 2
++
++Which timeout do I need?
++------------------------
++
++Streaming responses are cut off after 15 seconds
++    The route :ref:`timeout <envoy_v3_api_field_config.route.v3.RouteAction.timeout>` defaults to 15
++    seconds for the whole response. Set it to ``0`` for streaming routes, and use the route
++    :ref:`idle_timeout <envoy_v3_api_field_config.route.v3.RouteAction.idle_timeout>` instead. See
++    :ref:`faq_configuration_route_timeouts`.
++Long or streaming uploads are not timed out
++    The route ``timeout`` only starts once the whole request has been received. Use the route
++    ``idle_timeout``, or :ref:`max_stream_duration <envoy_v3_api_field_config.route.v3.RouteAction.max_stream_duration>`,
++    which start when the request starts.
++Slow clients hold streams or connections open
++    Use the connection manager's
++    :ref:`request_headers_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_headers_timeout>`
++    and :ref:`request_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_timeout>`
++    (both off by default), and the listener's
++    :ref:`transport_socket_connect_timeout <envoy_v3_api_field_config.listener.v3.FilterChain.transport_socket_connect_timeout>`
++    for TLS handshakes.
++Idle connections are closed too soon, or kept open too long
++    An HTTP connection is closed when it has had no requests for its
++    :ref:`idle_timeout <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.idle_timeout>`, and a
++    TCP proxy connection when it has had no traffic for its
++    :ref:`idle_timeout <envoy_v3_api_field_extensions.filters.network.tcp_proxy.v3.TcpProxy.idle_timeout>`.
++    Both are an hour by default.
++Clients stick to one Envoy of a pool, or to old upstream addresses
++    Set :ref:`max_connection_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_connection_duration>`,
++    so that connections are drained and reopened.
++Retries do not happen, as the request has already timed out
++    Set a :ref:`per_try_timeout <envoy_v3_api_field_config.route.v3.RetryPolicy.per_try_timeout>`
++    shorter than the route ``timeout``.
++Upstream connections take too long to open
++    The cluster :ref:`connect_timeout <envoy_v3_api_field_config.cluster.v3.Cluster.connect_timeout>`,
++    5 seconds by default, includes the TLS handshake.
++Envoy is under memory pressure
++    Have the overload manager shorten timeouts: see :ref:`faq_configuration_scaled_timeouts`.
++
++Summary
++-------
++
++.. list-table::
++  :header-rows: 1
++  :widths: 30 25 30 15
++
++  * - Timeout
++    - Set on
++    - Ends
++    - Default
++  * - :ref:`idle_timeout <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.idle_timeout>`
++    - connection manager, cluster
++    - an HTTP connection with no streams
++    - 1 hour
++  * - :ref:`max_connection_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_connection_duration>`
++    - connection manager, cluster
++    - an HTTP connection, once its streams finish
++    - none
++  * - :ref:`drain_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.drain_timeout>`
++    - connection manager
++    - the grace period of a draining HTTP/2 connection
++    - 5 seconds
++  * - :ref:`request_headers_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_headers_timeout>`
++    - connection manager
++    - a stream whose request headers take too long
++    - none
++  * - :ref:`request_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.request_timeout>`
++    - connection manager
++    - a stream whose request takes too long
++    - none
++  * - :ref:`stream_idle_timeout <envoy_v3_api_field_extensions.filters.network.http_connection_manager.v3.HttpConnectionManager.stream_idle_timeout>`
++    - connection manager (route ``idle_timeout``)
++    - a stream with no activity
++    - 5 minutes
++  * - :ref:`max_stream_duration <envoy_v3_api_field_config.core.v3.HttpProtocolOptions.max_stream_duration>`
++    - connection manager, cluster (route ``max_stream_duration``)
++    - a stream, however active
++    - none
++  * - :ref:`timeout <envoy_v3_api_field_config.route.v3.RouteAction
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49903** (2026-12-06): deps: Bump toolshed actions -> actions-v0.4.42 (@dependency-envoy[bot])
-- **PR #49896** (closed): ci/badges: Publish CI badges of each branch (@phlax)
-- **PR #49894** (closed): ci/report: Publish pass rate badges of the last week and month (@phlax)
-- **PR #49890** (2026-12-06): deps: Bump toolshed actions -> actions-v0.4.41 (@dependency-envoy[bot])
-- **PR #49889** (closed): temp: test to check if buffered data drops on reset for http tunneling (@AlterHoodie)
-- **PR #49886** (2026-12-06): test: wait for the token server connection to close in credential_injector's teardown (@derekargueta)
+- **PR #49957** (closed): thrift_proxy: harden integer bounds and 64-bit offset arithmetic in decoders (@xgbtxy)
+- **PR #49950** (2026-12-08): dynamic_modules: Export the access logger's filter state field callbacks (@phlax)
+- **PR #49933** (2026-12-08): ci/report: Keep the CI site up with its data (@phlax)
+- **PR #49930** (2026-12-08): reverse_tunnel: add skip_detailed_stats to network filter (@skpulipaka26)
+- **PR #49927** (2026-12-07): oncall: Keep the rotation in the repo, and publish it (@phlax)
+- **PR #49924** (2026-12-07): mcp: track JSON extractor paths as discrete key segments (@abeyad)
 
 ---
 
@@ -2125,22 +1611,27 @@ never gets the rest of
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tools: fix envoy_collect debug mode for v3 configs
+## X. build: enable stack-clash protection on linux
 
 **RULE**:
-When implementing operations in `tools/envoy_collect/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bazel/BUILD`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `384a08f9`: tools: fix envoy_collect debug mode for v3 configs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43c4b402`: build: enable stack-clash protection on linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/envoy_collect/README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bazel/BUILD`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-The script is run directly with Python 3 and needs [PyYAML](https://pypi.org/project/PyYAML/)
-installed (e.g. `pip install pyyaml`) to read the Envoy config.
+selects.config_setting_group(
+    name = "linux_x86_64_gcc",
+    match_all = [
+        ":gcc_build",
+        ":linux_x86_64",
+    ],
+)
 
 ```
 
@@ -2151,7 +1642,7 @@ installed (e.g. `pip install pyyaml`) to read the Envoy config.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `384a08f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43c4b402` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

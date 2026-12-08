@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "de68359f",
+    "sourceVersion": "fd6e8821",
     "license": "Apache-2.0",
-    "contentHash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
-    "lastHarvestedAt": "2026-12-07T14:29:17.976Z",
+    "contentHash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
+    "lastHarvestedAt": "2026-12-08T18:05:10.621Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -9353,10 +9353,10 @@
     "repository": "hmlongco/Factory",
     "platform": "github",
     "sourceUrl": "https://github.com/hmlongco/Factory",
-    "sourceVersion": "f5a9f9d6",
+    "sourceVersion": "6c84f8fd",
     "license": "MIT",
-    "contentHash": "a0e47212aa0b8eecb8341bb3e5c52d0b410504d33bbd73ed88432b8414b59e0a",
-    "lastHarvestedAt": "2026-12-05T17:33:24.308Z",
+    "contentHash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
+    "lastHarvestedAt": "2026-12-08T18:05:05.293Z",
     "learningId": "learn-github-hmlongco-factory"
   },
   "fb55-htmlparser2": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
-    "lastHarvestedAt": "2026-12-04T02:22:50.269Z",
+    "contentHash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
+    "lastHarvestedAt": "2026-12-08T18:04:57.975Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {

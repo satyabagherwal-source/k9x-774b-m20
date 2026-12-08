@@ -17237,3 +17237,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-08T17:54:10.450Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `b20f1a9e` | Multi-dimensional audit evidence | 2026-12-08T17:54:20.872Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `83a83e45` | Multi-dimensional audit evidence | 2026-12-08T17:54:29.155Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-08T18:04:57.975Z |
+| `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `6c84f8fd` | Multi-dimensional audit evidence | 2026-12-08T18:05:05.293Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `fd6e8821` | Multi-dimensional audit evidence | 2026-12-08T18:05:10.621Z |

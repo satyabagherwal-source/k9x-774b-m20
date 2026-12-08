@@ -17204,3 +17204,6 @@
 | `CYCLE-20261208-0NM4` | `2026-12-08T17:54:10.444Z` | `pyannote/speaker-diarization-3.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-3.1-learnings.md` | Yes (`8bb5679e...`) |
 | `CYCLE-20261208-0VNM` | `2026-12-08T17:54:20.866Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12960` | Yes (`1a319150...`) |
 | `CYCLE-20261208-121P` | `2026-12-08T17:54:29.149Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12961` | Yes (`4a74a016...`) |
+| `CYCLE-20261208-EJ8X` | `2026-12-08T18:04:57.969Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`e3f236a4...`) |
+| `CYCLE-20261208-EOW7` | `2026-12-08T18:05:05.287Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hmlongco-factory-learnings.md` | Yes (`2b10d18b...`) |
+| `CYCLE-20261208-ET07` | `2026-12-08T18:05:10.615Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12962` | Yes (`a24af8db...`) |

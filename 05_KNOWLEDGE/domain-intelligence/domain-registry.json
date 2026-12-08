@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T17:54:37.113Z",
-  "total_records": 3637,
+  "last_updated": "2026-12-08T18:05:17.319Z",
+  "total_records": 3639,
   "domains": {
     "A": {
       "total": 34,
@@ -3646,7 +3646,7 @@
       ]
     },
     "L": {
-      "total": 50,
+      "total": 52,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3697,7 +3697,9 @@
         "DOM-L-DE9CCAB7",
         "DOM-L-57C26AD4",
         "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-core-invariants",
-        "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants"
+        "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants"
       ]
     },
     "M": {
@@ -12089,8 +12091,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "0c3ece8ded2d2a757f6f08c03a177f8666927ffa107af8b72ba45d464df649d0",
-      "created_at": "2026-12-07T14:29:18.606Z"
+      "content_hash": "60bd0e9ad6e6b89931ee9967f7ec741b781e11644a7700834eabfa9ca4410b07",
+      "created_at": "2026-12-08T18:05:11.170Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -12209,8 +12211,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "ddd358f57b08fdba219bc9f430b84ed1861d0b55dc20c3498a9352436c8d2c44",
-      "created_at": "2026-12-07T14:29:27.529Z"
+      "content_hash": "bca0aeb321c98df03422dfd79c7f0266958e51caf8806a818cbd31d6d314b14b",
+      "created_at": "2026-12-08T18:05:17.319Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -23564,8 +23566,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-research-knowledg.md",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "content_hash": "a9ffbedc9e493c0b799c90d87b008b3302341d99eb2e216bbcd07ef069dbbafc",
-      "created_at": "2026-12-04T02:22:50.525Z"
+      "content_hash": "45762ddf6578a2dc0d04503127fde56195a69132756a9b7aef524b5c0693f882",
+      "created_at": "2026-12-08T18:04:58.266Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1017-uncensore",
@@ -23573,8 +23575,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf-learnings-researc.md",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
-      "content_hash": "682b68ec434bbb27a69621cd420153a2242ad502780309d71289dda7071820ea",
-      "created_at": "2026-12-04T02:23:09.860Z"
+      "content_hash": "70c6699c931870f8d15333adbef6c13503f75a10951f10de029b6839844e531e",
+      "created_at": "2026-12-08T18:05:14.721Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -63521,6 +63523,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T16:32:38.563Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: hmlongco/Factory Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-deployment-operations-intelligence-hmlongco-factory-core-invari.md",
+      "repository": "hmlongco/Factory",
+      "content_hash": "235b2bcc689737c604c1351eb5d03ad88fc81c5ba68035f55e8f71b4f6d09ddc",
+      "created_at": "2026-12-08T18:05:05.966Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: hmlongco-factory-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-learnings-deployment-operations-intelligence-hmlongco-factory-l.md",
+      "repository": "hmlongco-factory-learnings",
+      "content_hash": "bef33fde6169aa8284dd9cfe6ee358cab8a8b1168accd9cd42ccb0c289ed5fdd",
+      "created_at": "2026-12-08T18:05:15.683Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T17:54:29.168Z",
+  "last_updated": "2026-12-08T18:05:10.630Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
-      "verified_at": "2026-12-07T14:29:17.986Z",
+      "content_hash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
+      "verified_at": "2026-12-08T18:05:10.629Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:29:17.986Z"
+      "last_updated": "2026-12-08T18:05:10.629Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -14076,14 +14076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-hmlongco-factory",
-      "content_hash": "a0e47212aa0b8eecb8341bb3e5c52d0b410504d33bbd73ed88432b8414b59e0a",
-      "verified_at": "2026-12-05T17:33:24.316Z",
+      "content_hash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
+      "verified_at": "2026-12-08T18:05:05.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:33:24.316Z"
+      "last_updated": "2026-12-08T18:05:05.371Z"
     },
     "fb55/htmlparser2": {
       "repository": "fb55/htmlparser2",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
-      "verified_at": "2026-12-04T02:22:50.276Z",
+      "content_hash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
+      "verified_at": "2026-12-08T18:04:57.983Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:22:50.276Z"
+      "last_updated": "2026-12-08T18:04:57.983Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T17:54:37.487Z",
+  "last_updated": "2026-12-08T18:05:17.573Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32507,
+  "total_items": 32513,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217074,8 +217074,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "de68359f",
-      "content_hash": "4e4c5af8109e0be966e0a5f3b19b860017c07e08e91b65a3aca54113701dbddf",
+      "source_version": "fd6e8821",
+      "content_hash": "a24af8dbbf2e4b3f5ce9ebc6b6e87ba781dc66b46b2c98c32e0515034d17d384",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -217193,6 +217193,11 @@
           "number": 12770,
           "title": "fix envoy_collect debug mode for v3 configs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12962,
+          "title": "enable stack-clash protection on linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217200,7 +217205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:29:17.670Z",
+      "verified_at": "2026-12-08T18:05:10.314Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217242,10 +217247,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "de68359f",
-      "content_hash": "0c3ece8ded2d2a757f6f08c03a177f8666927ffa107af8b72ba45d464df649d0",
+      "source_version": "fd6e8821",
+      "content_hash": "60bd0e9ad6e6b89931ee9967f7ec741b781e11644a7700834eabfa9ca4410b07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:29:18.606Z"
+      "persisted_at": "2026-12-08T18:05:11.170Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -217254,10 +217259,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "de68359f",
-      "content_hash": "9cc2fcbb91b03b564d5f3fedcb8c769c6d1a29e3f875e062d55dd1a7390e2ec4",
+      "source_version": "fd6e8821",
+      "content_hash": "b475f6f4aab9cdd37399d447102ae714202c6dda7b575702f4a5c7f71ebe2ab5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:29:18.838Z"
+      "persisted_at": "2026-12-08T18:05:11.409Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217713,9 +217718,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddd358f57b08fdba219bc9f430b84ed1861d0b55dc20c3498a9352436c8d2c44",
+      "content_hash": "bca0aeb321c98df03422dfd79c7f0266958e51caf8806a818cbd31d6d314b14b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:29:27.529Z"
+      "persisted_at": "2026-12-08T18:05:17.319Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217725,9 +217730,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7051e7c08f0145ed4dc2a2947852bb47a1fd453ebd13fc6dc1bea6e87fa17ad",
+      "content_hash": "c2f27a71049551ad3bf063bf3c37aa49815730b8815664002a1e9730cd1ec5d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:29:27.756Z"
+      "persisted_at": "2026-12-08T18:05:17.573Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -260513,7 +260518,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "b02319ff5f03a9412aeab067784200b05d6e89b8ba29470c60f9370b88ef149d",
+      "content_hash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -260522,7 +260527,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T02:22:50.002Z",
+      "verified_at": "2026-12-08T18:04:57.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260539,9 +260544,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "a9ffbedc9e493c0b799c90d87b008b3302341d99eb2e216bbcd07ef069dbbafc",
+      "content_hash": "45762ddf6578a2dc0d04503127fde56195a69132756a9b7aef524b5c0693f882",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:22:50.525Z"
+      "persisted_at": "2026-12-08T18:04:58.266Z"
     },
     "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run": {
       "item_id": "candidate_directive-docs-changelog-29-0-0-performance-section-from-the-benchmark-run",
@@ -260563,9 +260568,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "682b68ec434bbb27a69621cd420153a2242ad502780309d71289dda7071820ea",
+      "content_hash": "70c6699c931870f8d15333adbef6c13503f75a10951f10de029b6839844e531e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T02:23:09.860Z"
+      "persisted_at": "2026-12-08T18:05:14.721Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-learnings-core-invariants",
@@ -433260,8 +433265,8 @@
       "slug": "hmlongco-factory",
       "platform": "github",
       "source_url": "https://github.com/hmlongco/Factory",
-      "source_version": "f5a9f9d6",
-      "content_hash": "a0e47212aa0b8eecb8341bb3e5c52d0b410504d33bbd73ed88432b8414b59e0a",
+      "source_version": "6c84f8fd",
+      "content_hash": "2b10d18b09dc0f51d354033a93425bcac82d01718351dca1f2507ccef719abde",
       "dossier_path": "07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmlongco-factory-learnings.md",
       "promoted_rules": [
@@ -433276,7 +433281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:33:24.015Z",
+      "verified_at": "2026-12-08T18:05:04.981Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -433330,10 +433335,10 @@
       "relative_path": "08_VERIFICATION/hmlongco-factory-verification-protocol-empirical-defect-shield-for-hmlongco-fact.md",
       "title": "Verification Protocol: Empirical Defect Shield for hmlongco/Factory",
       "repository": "hmlongco/Factory",
-      "source_version": "f5a9f9d6",
-      "content_hash": "e5ed29b0acc3358f310766712e0c71a768845796370844be3140dc476a81aacc",
+      "source_version": "6c84f8fd",
+      "content_hash": "1ba5ec7ad3890f257bcbf4a0441b5c8b23aaad85157c4d8fb6e1647ebd1cdeab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:33:25.064Z"
+      "persisted_at": "2026-12-08T18:05:06.213Z"
     },
     "rule-12465": {
       "learning_id": "rule-12465",
@@ -433381,9 +433386,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmlongco-factory-learnings",
       "repository": "hmlongco-factory-learnings",
       "source_version": "HEAD",
-      "content_hash": "11604c5b20986e9a1b67358034efe26e0dde5607028c28d74e5b82dd6844bf32",
+      "content_hash": "f0965109f9a29f9847a79c299b3a4931c35ac2af067761ee435a6767ddca5085",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:33:37.432Z"
+      "persisted_at": "2026-12-08T18:05:15.949Z"
     },
     "rule-12466": {
       "learning_id": "rule-12466",
@@ -452350,6 +452355,80 @@
       "content_hash": "518b97dea85e439eba1c6ec5ea449e8acf5841398318b2f544972c12ca1adde2",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T17:54:36.762Z"
+    },
+    "candidate_directive-3-6-0-does-not-build-under-release-configuration-since-globallogger-is-only-avai": {
+      "item_id": "candidate_directive-3-6-0-does-not-build-under-release-configuration-since-globallogger-is-only-avai",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EWPN-3-6-0-does-not-build-under-release-configuration-since-globallogger-is-only-avai.md",
+      "title": "3.6.0 does not build under Release configuration since globalLogger is only avai",
+      "repository": "hmlongco-factory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75533771c691fd39997c156e9f8fb535825cb1a6f9bb8a8926fa8b57127187f7",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T18:05:15.419Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-deployment-operations-intelligence-hmlongco-factory-core-invari.md",
+      "title": "Deployment & Operations Intelligence: hmlongco/Factory Core Invariants",
+      "repository": "hmlongco/Factory",
+      "source_version": "6c84f8fd",
+      "content_hash": "235b2bcc689737c604c1351eb5d03ad88fc81c5ba68035f55e8f71b4f6d09ddc",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T18:05:05.966Z"
+    },
+    "rule-12962": {
+      "learning_id": "rule-12962",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12962,
+      "title": "enable stack-clash protection on linux",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "fd6e8821",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T18:05:10.314Z"
+    },
+    "candidate_directive-enable-stack-clash-protection-on-linux": {
+      "item_id": "candidate_directive-enable-stack-clash-protection-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ET8M-enable-stack-clash-protection-on-linux.md",
+      "title": "enable stack-clash protection on linux",
+      "repository": "envoyproxy/envoy",
+      "source_version": "fd6e8821",
+      "content_hash": "2c10b28b794ba235f48a23df73be0d6f1f243eaa3fd49dbcf8893dbed4570d16",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T18:05:10.922Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-hmlongco-factory-learnings-deployment-operations-intelligence-hmlongco-factory-l.md",
+      "title": "Deployment & Operations Intelligence: hmlongco-factory-learnings Core Invariants",
+      "repository": "hmlongco-factory-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bef33fde6169aa8284dd9cfe6ee358cab8a8b1168accd9cd42ccb0c289ed5fdd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T18:05:15.683Z"
+    },
+    "candidate_directive-build-enable-stack-clash-protection-on-linux": {
+      "item_id": "candidate_directive-build-enable-stack-clash-protection-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EXYT-build-enable-stack-clash-protection-on-linux.md",
+      "title": "build: enable stack-clash protection on linux",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "efd93335d35e065d2460365f23a4d20449c270aec41ba74a42b61c4fec72c611",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T18:05:17.048Z"
     }
   },
   "ai-builder-brain": {
