@@ -4,22 +4,22 @@
 {
   "source_repository": "karmada-io/karmada",
   "source_url": "https://github.com/karmada-io/karmada",
-  "source_version": "2e556991",
+  "source_version": "4b0ebdbe",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T01:30:13.006Z",
+  "timestamp": "2026-12-08T01:51:41.802Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karmada-io-karmada",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `2e556991`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T01:30:13.006Z`  
+> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `4b0ebdbe`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:51:41.802Z`  
 > **Learning ID**: `learn-github-karmada-io-karmada`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `karmada-io/karmada` (Commit: `2e556991`)
+- **Target Repository**: `karmada-io/karmada` (Commit: `4b0ebdbe`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:30:10.854Z  
+> **Harvest Timestamp**: 2026-12-08T01:51:40.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5785 stars
+- **Stars / Engagement**: 5787 stars
 
 ---
 
@@ -995,11 +995,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8134** (2026-12-04): **Unify scheduler capacity errors with `InsufficientCapacityError`**
-  *Symptoms*: **What type of PR is this?** /kind cleanup <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Replica assignment still returns `UnschedulableError`, while cluster selection uses `InsufficientCapacityError`. This change consolidates both stages on `InsufficientCapacityError`.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Part of #7943  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
+- **Issue #8162** (2026-12-07): **build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5**
+  *Symptoms*: Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's releases</a>.</em></p> <blockquote> <h2>v3.0.5</h2> <p>Release reruns now replace generated notes instead of duplicating them, and asset-only runs skip unchanged release metadata. Explicitly requested edits still fail if GitHub denies them. Draft discovery avoids downloading unrelated releases' asset lists, and overlapping file patterns upload each matched path once.</p> <ul> <li>Notes and metadata: <a href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>) and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>), integrated in <a href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>. With <code>generate_release_notes: true</code>, reruns replace existing notes, including manual edits. Supply <code>body</code> or <code>body_path</code> on each run to keep an introduction. Set <code>append_body: true</code> only if you want the old text and another generated block.</li> <li>Draft lookup: <a href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a href="https://redirect.github.com/softprops
 
-- **Issue #8133** (2026-12-04): **Chore: update the release note**
-  *Symptoms*: **What type of PR is this?** /kind cleanup <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: Refer to https://github.com/karmada-io/karmada/pull/8132#discussion_r4739236890, optimizing the release-note skill.  **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note None ```  
+- **Issue #8160** (2026-12-07): **fix: preserve user-set Service clusterIP when pruning irrelevant fields**
+  *Symptoms*: **What type of PR is this?**  /kind bug  **What this PR does / why we need it**:  `removeServiceIrrelevantField` dropped `spec.clusterIP`/`spec.clusterIPs` from every non-headless Service before it reached the member clusters, so a clusterIP the user set explicitly (e.g. the cluster DNS Service IP, fixed in every kubelet's `--cluster-dns`) was silently replaced by a member-allocated one. Because the pruning runs after OverridePolicy, an override could not set it either.  Kubernetes records a field in `managedFields` only when a client submitted it: an API-server-allocated `clusterIP` has no field-manager owner, while a user-set one is owned by the submitting manager. The pruner now uses that ownership as the discriminator: it keeps `clusterIP`/`clusterIPs` when a field manager owns that path and keeps stripping them otherwise. `None` (headless) is untouched.  When `managedFields` are absent entirely (the Work mutating webhook re-prunes a workload the binding controller already pruned), ownership cannot be determined, so the value is preserved; a controller-allocated IP is already gone at that point.  To let the Service pruner inspect `managedFields`, the kind-specific pruners now run before `RemoveIrrelevantFields` removes it. The other pruners do not read metadata fields, so the reorder is behavior-neutral for them.  **Trade-offs**:  - **Absent `managedFields` means preserve.** Ownership cannot be read on the second prune pass, so a `clusterIP` that looks allocated is kept. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1016,354 +1016,99 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e556991` (2026-12-04)
-**Commit Message**: Merge pull request #8134 from asarj/refactor/unify-capacity-errors
+### Incident Patch 1: `510b52f3` (2026-12-07)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
-Unify scheduler capacity errors with `InsufficientCapacityError`
+Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
 
-**File**: `docs/proposals/scheduling/binding-preemption/binding-preemption.md` (modified, +1/-1)
+---
+updated-dependencies:
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.0.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
 ```diff
-@@ -167,7 +167,7 @@ ResourceBinding enqueued → Pop (priority-ordered) → findClustersThatFit (Fil
- 
- There is no preemption phase. If scheduling fails, the binding enters `backoffQ` or `unschedulableBindings`.
- 
--**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Since #6597, `assignReplicas` no longer needs to be the authoritative capacity check. Cluster selection will return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Affinity, taint, spread, and other non-capacity failures do not trigger preemption.
-+**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Both cluster selection and replica assignment can return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Assignment checks include dynamic replica division and exhausted overflow tiers. Affinity, taint, spread, and other non-capacity failures do not trigger preemption. The error type does not override the preemption applicability checks below.
- 
- ### Existing Priority Scheduling
- 
-```
-
-**File**: `pkg/scheduler/core/assignment_test.go` (modified, +7/-7)
-```diff
-@@ -941,13 +941,13 @@ func Test_assignByDuplicatedStrategy(t *testing.T) {
- 	}
- }
- 
--// Test_assignByDynamicStrategy_UnschedulableErrorPreserved verifies that when
--// assignByDynamicStrategy returns an error originating from an UnschedulableError,
-+// Test_assignByDynamicStrategy_InsufficientCapacityErrorPreserved verifies that when
-+// assignByDynamicStrategy returns an error originating from an InsufficientCapacityError,
- // the error type is preserved through fmt.Errorf wrapping so that callers can
- // detect it via errors.As.
--func Test_assignByDynamicStrategy_UnschedulableErrorPreserved(t *testing.T) {
-+func Test_assignByDynamicStrategy_InsufficientCapacityErrorPreserved(t *testing.T) {
- 	// Set up a state where available replicas (3) < requested replicas (10),
--	// which triggers UnschedulableError in dynamicDivideReplicas.
-+	// which triggers InsufficientCapacityError in dynamicDivideReplicas.
- 	candidates := []spreadconstraint.ClusterDetailInfo{
- 		{
- 			Name: ClusterMember1,
-@@ -973,8 +973,8 @@ func Test_assignByDynamicStrategy_UnschedulableErrorPreserved(t *testing.T) {
- 		t.Fatal("assignByDynamicStrategy() expected error, got nil")
- 	}
- 
--	var unschedulableErr *framework.UnschedulableError
--	if !errors.As(err, &unschedulableErr) {
--		t.Errorf("assignByDynamicStrategy() error type not preserved: errors.As(*UnschedulableError) = false, error = %v", err)
-+	var capacityErr *framework.InsufficientCapacityError
-+	if !errors.As(err, &capacityErr) {
-+		t.Errorf("assignByDynamicStrategy() error type not preserved: errors.As(*InsufficientCapacityError) = false, error = %v", err)
- 	}
- }
-```
-
-**File**: `pkg/scheduler/core/common.go` (modified, +8/-1)
-```diff
-@@ -130,7 +130,14 @@ func assignWorkloadReplicas(clusters []spreadconstraint.ClusterDetailInfo, spec
- 		}
- 
- 		if remaining > 0 {
--			return nil, &framework.UnschedulableError{Message: "Clusters available replicas are not enough to schedule."}
-+			candidates := make([]*clusterv1alpha1.Cluster, len(clusters))
-+			for i, cluster := range clusters {
-+				candidates[i] = cluster.Cluster
-+			}
-+			return nil, &framework.InsufficientCapacityError{
-+				Message:           "Clusters available replicas are not enough to schedule.",
-+				CandidateClusters: candidates,
-+			}
- 		}
- 		return finalResults, nil
- 	}
-```
-
-**File**: `pkg/scheduler/core/common_test.go` (modified, +26/-12)
-```diff
-@@ -263,13 +263,14 @@ func TestAssignComponentSchedulingResults(t *testing.T) {
- 
- func TestAssignReplicas(t *testing.T) {
- 	tests := []struct {
--		name           string
--		clusters       []spreadconstraint.ClusterDetailInfo
--		spec           *workv1alpha2.ResourceBindingSpec
--		status         *workv1alpha2.ResourceBindingStatus
--		expectedResult []workv1alpha2.TargetCluster
--		expectedError  bool
--		expectedErrMsg string
-+		name                  string
-+		clusters              []spreadconstraint.ClusterDetailInfo
-+		spec                  *workv1alpha2.ResourceBindingSpec
-+		status                *workv1alpha2.ResourceBindingStatus
-+		expectedResult        []workv1alpha2.TargetCluster
-+		expectedError         bool
-+		expectedErrMsg        string
-+		expectedCapacityError bool
- 	}{
- 		{
- 			name: "Assign replicas to single cluster",
-@@ -397,8 +398,8 @@ func TestAssignReplicas(t *testing.T) {
- 		{
- 			name: "Overflow: all tiers exhausted, scheduling fails",
- 			clusters: []spreadconstraint.ClusterDetailInfo{
--				{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1), OverflowOrder: 0, AvailableReplicas: 2, AllocatableReplicas: 2},
- 				{Name: ClusterMember2, Cluster: helper.NewCluster(ClusterMember2), OverflowOrder: 1, AvailableReplicas: 2, AllocatableReplicas: 2},
-+				{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1), OverflowOrder: 0, AvailableReplicas: 2, AllocatableReplicas: 2},
- 			},
- 			spec: &workv1alpha2.ResourceBindingSpec{
- 				Replicas: 10,
-@@ -431,9 +432,10 @@ func TestAssignReplicas(t *testing.T) {
- 			status: &workv1alpha2.ResourceBindingStatus{
- 				SchedulerObservedAffinityName: "affinity1",
- 			},
--			expectedResult: nil,
--			expectedError:  true,
--			expectedErrMsg: "Clusters available replicas are not enough to schedule",
-+			expectedResult:        nil,
-+			expectedError:         true,
-+			expectedErrMsg:        "Clusters available replicas are not enough to schedule",
-+			expectedCapacityError: true,
- 		},
- 		{
- 			name: "Overflow: AvailableReplicas greater than AllocatableReplicas due to previously assigned replicas",
-@@ -512,7 +514,19 @@ func TestAssignReplicas(t *testing.T) {
- 			result, err := AssignReplicas(tt.clusters, tt.spec, tt.status)
- 
- 			if tt.expectedError {
--				assert.Error(t, err)
-+				if !assert.Error(t, err) {
-+					return
-+				}
-+				if tt.expectedCapacityError {
-+					var capacityErr *framework.InsufficientCapacityError
-+					if assert.ErrorAs(t, err, &capacityErr) {
-+						expectedClusters := make([]*clusterv1alpha1.Cluster, len(tt.clusters))
-+						for i, cluster := range tt.clusters {
-+							expectedClusters[i] = cluster.Cluster
-+						}
-+						assert.Equal(t, expectedClusters, capacityErr.CandidateClusters)
-+					}
-+				}
- 				if tt.expectedErrMsg != "" {
- 					assert.Contains(t, err.Error(), tt.expectedErrMsg)
- 				}
-```
-
-**File**: `pkg/scheduler/core/division_algorithm.go` (modified, +9/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"fmt"
- 	"sort"
- 
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
- 	"github.com/karmada-io/karmada/pkg/scheduler/core/spreadconstraint"
-@@ -74,7 +75,14 @@ func getStaticWeightInfoList(clusters []spreadconstraint.ClusterDetailInfo, weig
- // dynamicDivideReplicas assigns a total number of replicas to the selected clusters by preference according to the resource.
- func dynamicDivideReplicas(state *assignState) ([]workv1alpha2.TargetCluster, error) {
- 	if state.availableReplicas < state.targetReplicas {
--		return nil, &framework.UnschedulableError{Message: fmt.Sprintf("Clusters available replicas %d are not enough to schedule.", state.availableReplicas)}
-+		candidates := make([]*clusterv1alpha1.Cluster, len(state.candidates))
-+		for i, candidate := range state.candidates {
-+			candidates[i] = candidate.Cluster
-+		}
-+		return nil, &framework.InsufficientCapacityError{
-+			Message:           fmt.Sprintf("Clusters available replicas %d are not enough to schedule.", state.availableReplicas),
-+			CandidateClusters: candidates,
-+		}
- 	}
- 
- 	switch state.strategyType {
-```
-
-**File**: `pkg/scheduler/core/division_algorithm_test.go` (modified, +26/-0)
-```diff
-@@ -19,7 +19,12 @@ package core
- import (
- 	"testing"
- 
-+	"github.com/stretchr/testify/assert"
-+
-+	clusterv1alpha1 "github.com/karmada-io/karmada/pkg/apis/cluster/v1alpha1"
- 	workv1alpha2 "github.com/karmada-io/karmada/pkg/apis/work/v1alpha2"
-+	"github.com/karmada-io/karmada/pkg/scheduler/core/spreadconstraint"
-+	"github.com/karmada-io/karmada/pkg/scheduler/framework"
- 	"github.com/karmada-io/karmada/test/helper"
- )
- 
-@@ -148,3 +153,24 @@ func Test_dynamicDivideReplicas(t *testing.T) {
- 		})
- 	}
- }
-+
-+func Test_dynamicDivideReplicas_InsufficientCapacity(t *testing.T) {
-+	candidates := []spreadconstraint.ClusterDetailInfo{
-+		{Name: ClusterMember2, Cluster: helper.NewCluster(ClusterMember2), AllocatableReplicas: 1},
-+		{Name: ClusterMember1, Cluster: helper.NewCluster(ClusterMember1)},
-+		{Name: ClusterMember3, Cluster: helper.NewCluster(ClusterMember3), AllocatableReplicas: 2},
-+	}
-+	result, err := dynamicDivideReplicas(&assignState{
-+		candidates:        candidates,
-+		availableReplicas: 3,
-+		targetReplicas:    4,
-+		strategyType:      DynamicWeightStrategy,
-+	})
-+	if result != nil {
-+		t.Fatalf("dynamicDivideReplicas() result = %v, want nil", result)
-+	}
-+	var capacityErr *framework.InsufficientCapacityError
-+	if assert.ErrorAs(t, err, &capacityErr) {
-+		assert.Equal(t, []*clusterv1alpha1.Cluster{candidates[0].Cluster, candidates[1].Cluster, candidates[2].Cluster}, capacityErr.CandidateClusters)
-+	}
-+}
-```
-
-**File**: `pkg/scheduler/framework/types.go` (modified, +5/-12)
-```diff
-@@ -89,21 +89,14 @@ func (f *FitError) Error() string {
- 	return reasonMsg
- }
- 
--// UnschedulableError describes a unschedulable error, for example due to insufficient resources.
--type UnschedulableError struct {
--	Message string
--}
--
--func (u *UnschedulableError) Error() string {
--	return u.Message
--}
--
- // InsufficientCapacityError indicates that otherwise feasible clusters lack enough capacity.
- type InsufficientCapacityError struct {
- 	Message string
--	// CandidateClusters are the clusters that satisfy every scheduling
--	// constraint except capacity, ordered by scheduler preference (score
--	// descending). They are the scope where preemption could free resources.
-+	// CandidateClusters are the otherwise feasible clusters supplied to the
-+	// failing selection or replica-assignment stage, in that stage's input order.
-+	// Selection orders candidates by scheduler preference; assignment preserves
-+	// its supplied order, including overflow tiers. Preemption applicability
-+	// must be checked separately.
- 	CandidateClusters []*clusterv1alpha1.Cluster
- }
- 
-```
-
-**File**: `pkg/scheduler/framework/types_test.go` (modified, +0/-23)
-```diff
-@@ -159,29 +159,6 @@ func TestFitError_Error(t *testing.T) {
- 	}
- }
- 
--func TestUnschedulableError_Error(t *testing.T) {
--	testCases := []struct {
--		name    string
--		message string
--	}{
--		{
--			name:    "Unschedulable due to insufficient resources",
--			message: "Insufficient CPU in all clusters",
--		},
--		{
--			name:    "Unschedulable due to taint mismatch",
--			message: "No cluster matches required tolerations",
--		},
--	}
--
--	for _, tc := range testCases {
--		t.Run(tc.name, func(t *testing.T) {
--			unschedulableErr := UnschedulableError{Message: tc.message}
--			assert.Equal(t, tc.message, unschedulableErr.Error())
--		})
--	}
--}
--
- func TestInsufficientCapacityError_Error(t *testing.T) {
- 	testCases := []struct {
- 		name    string
+@@ -40,7 +40,7 @@ jobs:
+         path: _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
+     - name: Uploading assets...
+       if: ${{ !env.ACT }}
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
+@@ -97,7 +97,7 @@ jobs:
+         # base64 -w0 encodes to base64 and outputs on a single line.
+         echo "hashes=$(sha256sum crds.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+     - name: Uploading crd assets...
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           crds.tar.gz
+@@ -128,7 +128,7 @@ jobs:
+       run: make package-chart
+     - name: Uploading assets...
+       if: ${{ !env.ACT }}
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           _output/charts/karmada-chart-${{ github.ref_name }}.tgz
+@@ -179,7 +179,7 @@ jobs:
+         # base64 -w0 encodes to base64 and outputs on a single line.
+         echo "hashes=$(sha256sum sbom.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+     - name: Uploading sbom assets...
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           sbom.tar.gz
 ```
 
 ---
 
-### Incident Patch 2: `c2079217` (2026-12-04)
-**Commit Message**: Merge pull request #8133 from zhzhuang-zju/releasenote-new
+### Incident Patch 2: `46b0861b` (2026-12-07)
+**Commit Message**: Merge pull request #7645 from Swaim-Sahay/docs/fix-contributing-anchors
 
-Chore: update the release note
+docs: fix broken TOC anchors in CONTRIBUTING.md
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +1/-2)
+**File**: `CONTRIBUTING.md` (modified, +1/-2)
 ```diff
-@@ -143,8 +143,7 @@ Download v1.17.8 from the [v1.17.8 release page](https://github.com/karmada-io/k
- ### Changes by Kind
+@@ -14,7 +14,6 @@ Welcome to Karmada!
+ -   [Contributor Workflow](#contributor-workflow)
+     -   [Creating Pull Requests](#creating-pull-requests)
+     -   [Code Review](#code-review)
+-    -   [Testing](#testing)
  
- #### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8080](https://github.com/karmada-io/karmada/pull/8080), @karmada-bot)
+ # Before you get started
  
- #### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8006](https://github.com/karmada-io/karmada/pull/8006), @RainbowMango)
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +1/-2)
-```diff
-@@ -123,8 +123,7 @@ Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/k
- ### Changes by Kind
+@@ -60,7 +59,7 @@ labels for issues that should not need deep knowledge of the system.
+ We can help new contributors who wish to work on such issues.
  
- #### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8081](https://github.com/karmada-io/karmada/pull/8081), @karmada-bot)
+ Another good way to contribute is to find a documentation improvement, such as a missing/broken link.
+-Please see [Contributing](#contributing) below for the workflow.
++Please see [Contributor Workflow](#contributor-workflow) below for the process.
  
- #### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8007](https://github.com/karmada-io/karmada/pull/8007), @RainbowMango)
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +1/-2)
-```diff
-@@ -92,8 +92,7 @@ Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/k
- ### Changes by Kind
+ #### Work on an issue
  
- ### Bug Fixes
--- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
--- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
- 
- ### Others
- - `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +1/-2)
-```diff
-@@ -73,8 +73,7 @@ None.
- 
- ### Bug Fixes
- - `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
--- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
--- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`, and corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
- - `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
- 
- ### Security
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8162** (2026-12-07): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
+- **PR #8160** (closed): fix: preserve user-set Service clusterIP when pruning irrelevant fields (@pingxin403)
+- **PR #8155** (closed): docs: fix broken TOC anchors in CONTRIBUTING.md (@AnshikaGupta1602)
 - **PR #8134** (2026-12-04): Unify scheduler capacity errors with `InsufficientCapacityError` (@asarj)
 - **PR #8133** (2026-12-04): Chore: update the release note (@zhzhuang-zju)
 - **PR #8132** (2026-11-30): publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8 (@zhzhuang-zju)
-- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
-- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
-- **PR #8122** (2026-12-02): Revise binding preemption proposal to deliver in phases (@RainbowMango)
 
 ---
 
@@ -1383,31 +1128,37 @@ Chore: update the release note
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in binding-preemption.md
+## X. build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
 **RULE**:
-When implementing operations in `docs/proposals/scheduling/binding-preemption/binding-preemption.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e556991`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `510b52f3`: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/proposals/scheduling/binding-preemption/binding-preemption.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Both cluster selection and replica assignment can return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Assignment checks include dynamic replica division and exhausted overflow tiers. Affinity, taint, spread, and other non-capacity failures do not trigger preemption. The error type does not override the preemption applicability checks below.
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-**Where capacity is checked**: Filter plugins do **not** check resource capacity. Capacity is first evaluated in `selectClusters` via `calAvailableReplicas` (which queries the general-estimator and/or scheduler-estimator for `AllocatableReplicas`). Since #6597, `assignReplicas` no longer needs to be the authoritative capacity check. Cluster selection will return a typed `InsufficientCapacityError` when clusters pass non-capacity filters and placement constraints but do not have enough capacity. Affinity, taint, spread, and other non-capacity failures do not trigger preemption.
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e556991` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `510b52f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

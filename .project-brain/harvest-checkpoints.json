@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T01:41:19.569Z",
+  "last_updated": "2026-12-08T01:51:41.528Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "3190941715457a5d5f210e62e47bb06b1339f121642492eb7604edd122d8b15d",
-      "verified_at": "2026-12-05T01:30:12.617Z",
+      "content_hash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
+      "verified_at": "2026-12-08T01:51:41.527Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:30:12.617Z"
+      "last_updated": "2026-12-08T01:51:41.527Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",

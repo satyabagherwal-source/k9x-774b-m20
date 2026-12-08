@@ -17000,3 +17000,4 @@
 | `CYCLE-20261208-9BAX` | `2026-12-08T01:41:07.833Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12860` | Yes (`765cbce7...`) |
 | `CYCLE-20261208-9F6E` | `2026-12-08T01:41:12.854Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12861` | Yes (`625d329f...`) |
 | `CYCLE-20261208-9KCF` | `2026-12-08T01:41:19.551Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12862` | Yes (`24d16918...`) |
+| `CYCLE-20261208-MW96` | `2026-12-08T01:51:41.514Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12132` | Yes (`0adac5ed...`) |

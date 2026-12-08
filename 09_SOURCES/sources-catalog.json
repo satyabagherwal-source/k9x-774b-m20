@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "2e556991",
+    "sourceVersion": "4b0ebdbe",
     "license": "Apache-2.0",
-    "contentHash": "3190941715457a5d5f210e62e47bb06b1339f121642492eb7604edd122d8b15d",
-    "lastHarvestedAt": "2026-12-05T01:30:12.605Z",
+    "contentHash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
+    "lastHarvestedAt": "2026-12-08T01:51:41.519Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-J9Y1",
-    "timestamp": "2026-12-05T17:21:39.097Z",
-    "repository": "kubernetes-sigs/aws-load-balancer-controller",
-    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "b9d891eee1908fd082d439c799e9ab88cc636a046b3372b2b5efb8fc590fe6ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-JE1A",
     "timestamp": "2026-12-05T17:21:44.398Z",
     "repository": "apple/foundationdb",
@@ -7490,6 +7475,21 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-MW96",
+    "timestamp": "2026-12-08T01:51:41.514Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

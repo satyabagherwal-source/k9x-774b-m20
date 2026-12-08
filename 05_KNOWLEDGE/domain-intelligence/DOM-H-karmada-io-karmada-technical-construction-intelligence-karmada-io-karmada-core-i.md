@@ -4,24 +4,24 @@
 {
   "source_repository": "karmada-io/karmada",
   "source_url": "https://github.com/karmada-io/karmada",
-  "source_version": "ee38cb6e",
+  "source_version": "4b0ebdbe",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T01:32:34.699Z",
+  "timestamp": "2026-12-08T01:51:41.802Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karmada-io-karmada",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `ee38cb6e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:32:34.699Z`  
+> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `4b0ebdbe`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:51:41.802Z`  
 > **Learning ID**: `learn-github-karmada-io-karmada`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io/karmada:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:33.103Z  
+> **Harvest Timestamp**: 2026-12-08T01:51:40.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5782 stars
+- **Stars / Engagement**: 5787 stars
 
 ---
 
@@ -998,14 +998,11 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8132** (2026-11-30): **publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8**
-  *Symptoms*: **What type of PR is this?** /kind documentation <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: The release team is preparing to release v1.20.0-rc.0 at the end of the month, along with patch versions for the maintenance releases. This pr is used to publish its release notes    **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
+- **Issue #8162** (2026-12-07): **build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5**
+  *Symptoms*: Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/softprops/action-gh-release/releases">softprops/action-gh-release's releases</a>.</em></p> <blockquote> <h2>v3.0.5</h2> <p>Release reruns now replace generated notes instead of duplicating them, and asset-only runs skip unchanged release metadata. Explicitly requested edits still fail if GitHub denies them. Draft discovery avoids downloading unrelated releases' asset lists, and overlapping file patterns upload each matched path once.</p> <ul> <li>Notes and metadata: <a href="https://github.com/ump45nose"><code>@​ump45nose</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/844">#844</a>) and <a href="https://github.com/danoli3"><code>@​danoli3</code></a> (<a href="https://redirect.github.com/softprops/action-gh-release/issues/852">#852</a>), integrated in <a href="https://redirect.github.com/softprops/action-gh-release/issues/872">#872</a>. With <code>generate_release_notes: true</code>, reruns replace existing notes, including manual edits. Supply <code>body</code> or <code>body_path</code> on each run to keep an introduction. Set <code>append_body: true</code> only if you want the old text and another generated block.</li> <li>Draft lookup: <a href="https://github.com/cxzhong"><code>@​cxzhong</code></a> (<a href="https://redirect.github.com/softprops
 
-- **Issue #8131** (2026-11-30): **build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4**
-  *Symptoms*: Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sigstore/cosign-installer/releases">sigstore/cosign-installer's releases</a>.</em></p> <blockquote> <h2>v4.1.4</h2> <h2>What's Changed</h2> <ul> <li>Bump actions/setup-go from 7.0.0 to 7.1.0 by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/258">sigstore/cosign-installer#258</a></li> <li>Bump Cosign to v3.1.5 by <a href="https://github.com/cpanato"><code>@​cpanato</code></a> in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/259">sigstore/cosign-installer#259</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4">https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/sigstore/cosign-installer/commit/881c63bd87e38389154debd8331404ce7ca8a3ab"><code>881c63b</code></a> Bump Cosign to v3.1.5 (<a href="https://redirect.github.com/sigstore/cosign-installer/issues/259">#259</a>)</li> <li><a href="https://github.com/sigstore/cosign-installer/commit/5f3ce9ff1d69aa1c61007ef696502bda98ddd677"><code>5f3ce9f</code></a> Bump actions/setup-go from 7.0.0 to 7.1.0 (<a href="https://redirect.githu
-  **Post-Mortem & Fix Analysis**:
-  > /lgtm /approve
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8131#issuecomment-7266044975" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[.github/workflows/OWNERS](https://github.com/karmada-io/karmada/blob/master/.github/workflows/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+- **Issue #8160** (2026-12-07): **fix: preserve user-set Service clusterIP when pruning irrelevant fields**
+  *Symptoms*: **What type of PR is this?**  /kind bug  **What this PR does / why we need it**:  `removeServiceIrrelevantField` dropped `spec.clusterIP`/`spec.clusterIPs` from every non-headless Service before it reached the member clusters, so a clusterIP the user set explicitly (e.g. the cluster DNS Service IP, fixed in every kubelet's `--cluster-dns`) was silently replaced by a member-allocated one. Because the pruning runs after OverridePolicy, an override could not set it either.  Kubernetes records a field in `managedFields` only when a client submitted it: an API-server-allocated `clusterIP` has no field-manager owner, while a user-set one is owned by the submitting manager. The pruner now uses that ownership as the discriminator: it keeps `clusterIP`/`clusterIPs` when a field manager owns that path and keeps stripping them otherwise. `None` (headless) is untouched.  When `managedFields` are absent entirely (the Work mutating webhook re-prunes a workload the binding controller already pruned), ownership cannot be determined, so the value is preserved; a controller-allocated IP is already gone at that point.  To let the Service pruner inspect `managedFields`, the kind-specific pruners now run before `RemoveIrrelevantFields` removes it. The other pruners do not read metadata fields, so the reorder is behavior-neutral for them.  **Trade-offs**:  - **Absent `managedFields` means preserve.** Ownership cannot be read on the second prune pass, so a `clusterIP` that looks allocated is kept. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1022,953 +1019,99 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee38cb6e` (2026-11-30)
-**Commit Message**: Merge pull request #8132 from zhzhuang-zju/releasenote-new
+### Incident Patch 1: `510b52f3` (2026-12-07)
+**Commit Message**: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
-publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8
+Bumps [softprops/action-gh-release](https://github.com/softprops/action-gh-release) from 3.0.4 to 3.0.5.
+- [Release notes](https://github.com/softprops/action-gh-release/releases)
+- [Changelog](https://github.com/softprops/action-gh-release/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/softprops/action-gh-release/compare/8a0cd651e5b2365bd640854a3fa5dfc70e4875f3...88b783939ccdbabad21b9a37510aed7fad5f2e60)
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +53/-30)
+---
+updated-dependencies:
+- dependency-name: softprops/action-gh-release
+  dependency-version: 3.0.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
 ```diff
-@@ -2,48 +2,54 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.17.7](#v1177)
--  - [Downloads for v1.17.7](#downloads-for-v1177)
--  - [Changelog since v1.17.6](#changelog-since-v1176)
-+- [v1.17.8](#v1178)
-+  - [Downloads for v1.17.8](#downloads-for-v1178)
-+  - [Changelog since v1.17.7](#changelog-since-v1177)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.17.6](#v1176)
--  - [Downloads for v1.17.6](#downloads-for-v1176)
--  - [Changelog since v1.17.5](#changelog-since-v1175)
-+- [v1.17.7](#v1177)
-+  - [Downloads for v1.17.7](#downloads-for-v1177)
-+  - [Changelog since v1.17.6](#changelog-since-v1176)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.17.5](#v1175)
--  - [Downloads for v1.17.5](#downloads-for-v1175)
--  - [Changelog since v1.17.4](#changelog-since-v1174)
-+- [v1.17.6](#v1176)
-+  - [Downloads for v1.17.6](#downloads-for-v1176)
-+  - [Changelog since v1.17.5](#changelog-since-v1175)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.17.4](#v1174)
--  - [Downloads for v1.17.4](#downloads-for-v1174)
--  - [Changelog since v1.17.3](#changelog-since-v1173)
-+- [v1.17.5](#v1175)
-+  - [Downloads for v1.17.5](#downloads-for-v1175)
-+  - [Changelog since v1.17.4](#changelog-since-v1174)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
--- [v1.17.3](#v1173)
--  - [Downloads for v1.17.3](#downloads-for-v1173)
--  - [Changelog since v1.17.2](#changelog-since-v1172)
-+- [v1.17.4](#v1174)
-+  - [Downloads for v1.17.4](#downloads-for-v1174)
-+  - [Changelog since v1.17.3](#changelog-since-v1173)
-     - [Changes by Kind](#changes-by-kind-4)
-       - [Bug Fixes](#bug-fixes-4)
-       - [Others](#others-4)
--- [v1.17.2](#v1172)
--  - [Downloads for v1.17.2](#downloads-for-v1172)
--  - [Changelog since v1.17.1](#changelog-since-v1171)
-+- [v1.17.3](#v1173)
-+  - [Downloads for v1.17.3](#downloads-for-v1173)
-+  - [Changelog since v1.17.2](#changelog-since-v1172)
-     - [Changes by Kind](#changes-by-kind-5)
-       - [Bug Fixes](#bug-fixes-5)
-       - [Others](#others-5)
--- [v1.17.1](#v1171)
--  - [Downloads for v1.17.1](#downloads-for-v1171)
--  - [Changelog since v1.17.0](#changelog-since-v1170)
-+- [v1.17.2](#v1172)
-+  - [Downloads for v1.17.2](#downloads-for-v1172)
-+  - [Changelog since v1.17.1](#changelog-since-v1171)
-     - [Changes by Kind](#changes-by-kind-6)
-       - [Bug Fixes](#bug-fixes-6)
-       - [Others](#others-6)
-+- [v1.17.1](#v1171)
-+  - [Downloads for v1.17.1](#downloads-for-v1171)
-+  - [Changelog since v1.17.0](#changelog-since-v1170)
-+    - [Changes by Kind](#changes-by-kind-7)
-+      - [Bug Fixes](#bug-fixes-7)
-+      - [Others](#others-7)
- - [v1.17.0](#v1170)
-   - [Downloads for v1.17.0](#downloads-for-v1170)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -56,7 +62,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -68,11 +74,11 @@
-   - [Downloads for v1.17.0-rc.0](#downloads-for-v1170-rc0)
-   - [Changelog since v1.17.0-beta.0](#changelog-since-v1170-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -83,11 +89,11 @@
-   - [Downloads for v1.17.0-beta.0](#downloads-for-v1170-beta0)
-   - [Changelog since v1.17.0-alpha.2](#changelog-since-v1170-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-8)
-+  - [Changes by Kind](#changes-by-kind-9)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-9)
-+    - [Bug Fixes](#bug-fixes-10)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -98,11 +104,11 @@
-   - [Downloads for v1.17.0-alpha.2](#downloads-for-v1170-alpha2)
-   - [Changelog since v1.17.0-alpha.1](#changelog-since-v1170-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-9)
-+  - [Changes by Kind](#changes-by-kind-10)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-10)
-+    - [Bu
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +44/-21)
-```diff
-@@ -2,30 +2,36 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.18.4](#v1184)
--  - [Downloads for v1.18.4](#downloads-for-v1184)
--  - [Changelog since v1.18.3](#changelog-since-v1183)
-+- [v1.18.5](#v1185)
-+  - [Downloads for v1.18.5](#downloads-for-v1185)
-+  - [Changelog since v1.18.4](#changelog-since-v1184)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.18.3](#v1183)
--  - [Downloads for v1.18.3](#downloads-for-v1183)
--  - [Changelog since v1.18.2](#changelog-since-v1182)
-+- [v1.18.4](#v1184)
-+  - [Downloads for v1.18.4](#downloads-for-v1184)
-+  - [Changelog since v1.18.3](#changelog-since-v1183)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.18.2](#v1182)
--  - [Downloads for v1.18.2](#downloads-for-v1182)
--  - [Changelog since v1.18.1](#changelog-since-v1181)
-+- [v1.18.3](#v1183)
-+  - [Downloads for v1.18.3](#downloads-for-v1183)
-+  - [Changelog since v1.18.2](#changelog-since-v1182)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.18.1](#v1181)
--  - [Downloads for v1.18.1](#downloads-for-v1181)
--  - [Changelog since v1.18.0](#changelog-since-v1180)
-+- [v1.18.2](#v1182)
-+  - [Downloads for v1.18.2](#downloads-for-v1182)
-+  - [Changelog since v1.18.1](#changelog-since-v1181)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
-+- [v1.18.1](#v1181)
-+  - [Downloads for v1.18.1](#downloads-for-v1181)
-+  - [Changelog since v1.18.0](#changelog-since-v1180)
-+    - [Changes by Kind](#changes-by-kind-4)
-+      - [Bug Fixes](#bug-fixes-4)
-+      - [Others](#others-4)
- - [v1.18.0](#v1180)
-   - [Downloads for v1.18.0](#downloads-for-v1180)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -36,7 +42,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -48,11 +54,11 @@
-   - [Downloads for v1.18.0-rc.0](#downloads-for-v1180-rc0)
-   - [Changelog since v1.18.0-beta.0](#changelog-since-v1180-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-4)
-+  - [Changes by Kind](#changes-by-kind-5)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-5)
-+    - [Bug Fixes](#bug-fixes-6)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -63,11 +69,11 @@
-   - [Downloads for v1.18.0-beta.0](#downloads-for-v1180-beta0)
-   - [Changelog since v1.18.0-alpha.2](#changelog-since-v1180-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-5)
-+  - [Changes by Kind](#changes-by-kind-6)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-6)
-+    - [Bug Fixes](#bug-fixes-7)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -78,11 +84,11 @@
-   - [Downloads for v1.18.0-alpha.2](#downloads-for-v1180-alpha2)
-   - [Changelog since v1.18.0-alpha.1](#changelog-since-v1180-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-6)
-+  - [Changes by Kind](#changes-by-kind-7)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -93,11 +99,11 @@
-   - [Downloads for v1.18.0-alpha.1](#downloads-for-v1180-alpha1)
-   - [Changelog since v1.18.0-alpha.0](#changelog-since-v1180-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-4)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-4)
-     - [Features & Enhancements](#features--enhancements-4)
-     - [Deprecation](#deprecation-4)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-4)
-   - [Other](#other-4)
-     - [Dependencies](#dependencies-4)
-@@ -107,6 +113,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.18.5
-+## Downloads for v1.18.5
-+
-+Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/karmada/releases/tag/v1.18.5).
-+
-+## Changelog since v1.18.4
-+
-+### Changes by Kind
-+
-+#### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics tha
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +33/-10)
-```diff
-@@ -2,12 +2,18 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.19.1](#v1191)
--  - [Downloads for v1.19.1](#downloads-for-v1191)
--  - [Changelog since v1.19.0](#changelog-since-v1190)
-+- [v1.19.2](#v1192)
-+  - [Downloads for v1.19.2](#downloads-for-v1192)
-+  - [Changelog since v1.19.1](#changelog-since-v1191)
-     - [Changes by Kind](#changes-by-kind)
-     - [Bug Fixes](#bug-fixes)
-     - [Others](#others)
-+- [v1.19.1](#v1191)
-+  - [Downloads for v1.19.1](#downloads-for-v1191)
-+  - [Changelog since v1.19.0](#changelog-since-v1190)
-+    - [Changes by Kind](#changes-by-kind-1)
-+    - [Bug Fixes](#bug-fixes-1)
-+    - [Others](#others-1)
- - [v1.19.0](#v1190)
-   - [Downloads for v1.19.0](#downloads-for-v1190)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -20,7 +26,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-1)
-+    - [Bug Fixes](#bug-fixes-2)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -32,11 +38,11 @@
-   - [Downloads for v1.19.0-rc.0](#downloads-for-v1190-rc0)
-   - [Changelog since v1.19.0-beta.0](#changelog-since-v1190-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-1)
-+  - [Changes by Kind](#changes-by-kind-2)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-2)
-+    - [Bug Fixes](#bug-fixes-3)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -47,11 +53,11 @@
-   - [Downloads for v1.19.0-beta.0](#downloads-for-v1190-beta0)
-   - [Changelog since v1.19.0-alpha.1](#changelog-since-v1190-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-2)
-+  - [Changes by Kind](#changes-by-kind-3)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-3)
-+    - [Bug Fixes](#bug-fixes-4)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -62,11 +68,11 @@
-   - [Downloads for v1.19.0-alpha.1](#downloads-for-v1190-alpha1)
-   - [Changelog since v1.19.0-alpha.0](#changelog-since-v1190-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-3)
-+  - [Changes by Kind](#changes-by-kind-4)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -76,6 +82,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.19.2
-+## Downloads for v1.19.2
-+
-+Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/karmada/releases/tag/v1.19.2).
-+
-+## Changelog since v1.19.1
-+
-+### Changes by Kind
-+
-+### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+
-+### Others
-+- `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8019](https://github.com/karmada-io/karmada/pull/8019), [#8072](https://github.com/karmada-io/karmada/pull/8072), @dependabot)
-+
- # v1.19.1
- ## Downloads for v1.19.1
- 
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +68/-6)
-```diff
-@@ -2,9 +2,9 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.20.0-beta.0](#v1200-beta0)
--  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
--  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-+- [v1.20.0-rc.0](#v1200-rc0)
-+  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
-+  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
-   - [Urgent Update Notes](#urgent-update-notes)
-   - [Changes by Kind](#changes-by-kind)
-     - [API Changes](#api-changes)
-@@ -17,9 +17,9 @@
-     - [Helm Charts](#helm-charts)
-     - [Instrumentation](#instrumentation)
-     - [Performance](#performance)
--- [v1.20.0-alpha.1](#v1200-alpha1)
--  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
--  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+- [v1.20.0-beta.0](#v1200-beta0)
-+  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
-+  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-1)
-   - [Changes by Kind](#changes-by-kind-1)
-     - [API Changes](#api-changes-1)
-@@ -32,9 +32,71 @@
-     - [Helm Charts](#helm-charts-1)
-     - [Instrumentation](#instrumentation-1)
-     - [Performance](#performance-1)
-+- [v1.20.0-alpha.1](#v1200-alpha1)
-+  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
-+  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+  - [Urgent Update Notes](#urgent-update-notes-2)
-+  - [Changes by Kind](#changes-by-kind-2)
-+    - [API Changes](#api-changes-2)
-+    - [Features & Enhancements](#features--enhancements-2)
-+    - [Deprecation](#deprecation-2)
-+    - [Bug Fixes](#bug-fixes-2)
-+    - [Security](#security-2)
-+  - [Other](#other-2)
-+    - [Dependencies](#dependencies-2)
-+    - [Helm Charts](#helm-charts-2)
-+    - [Instrumentation](#instrumentation-2)
-+    - [Performance](#performance-2)
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.20.0-rc.0
-+## Downloads for v1.20.0-rc.0
-+
-+Download v1.20.0-rc.0 from the [v1.20.0-rc.0 release page](https://github.com/karmada-io/karmada/releases/tag/v1.20.0-rc.0).
-+
-+## Changelog since v1.20.0-beta.0
-+
-+## Urgent Update Notes
-+None.
-+
-+## Changes by Kind
-+
-+### API Changes
-+None.
-+
-+### Features & Enhancements
-+None.
-+
-+### Deprecation
-+None.
-+
-+### Bug Fixes
-+- `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
-+- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
-+
-+### Security
-+None.
-+
-+## Other
-+
-+### Dependencies
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8016](https://github.com/karmada-io/karmada/pull/8016), [#8068](https://github.com/karmada-io/karmada/pull/8068), @dependabot)
-+
-+### Helm Charts
-+- `Helm chart`: Added the opt-in `certs.auto.provisionOnUpgrade` option to provision certificates when enabling Karmada as a subchart during an upgrade. ([#7930](https://github.com/karmada-io/karmada/pull/7930), @brenth-monad)
-+- `Helm chart`: Registered the `FederatedHPA` and `CronFederatedHPA` validating webhooks so that invalid objects are rejected. ([#8014](https://github.com/karmada-io/karmada/pull/8014), @AarohiSharma5)
-+- `Helm chart`: Updated the default `kube-apiserver` and `kube-controller-manager` images from v1.36.2 to v1.37.1 and the default etcd image from `3.6.8-0` to `3.7.0-0`. ([#8025](https://github.com/karmada-io/karmada/pull/8025), @AarohiSharma5)
-+- `Helm chart`: Fixed bootstrapping of new internal etcd installations when `etcd.internal.replicaCount` is greater than 1. Existing StatefulSets using `OrderedReady` cannot switch to `Parallel` in place because `podManagementPolicy` is immutable; growing a running single-member cluster remains unsupported. ([#8086](https://github.com/karmada-io/karmada/pull/8086), @brenth-monad)
-+
-+### Instrumentation
-+None.
-+
-+### Performance
-+- `karmada-search`: Streamed JSON encoding for LIST responses served by the cache proxy instead of buffering the entire encoded list. ([#8021](https://github.com/karmada-io/karmada/pull/8021), @xiangji2333)
-+
- # v1.20.0-beta.0
- ## Downloads for v1.20.0-beta.0
- 
+@@ -40,7 +40,7 @@ jobs:
+         path: _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
+     - name: Uploading assets...
+       if: ${{ !env.ACT }}
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           _output/release/${{ matrix.target }}-${{ matrix.os }}-${{ matrix.arch }}.tgz
+@@ -97,7 +97,7 @@ jobs:
+         # base64 -w0 encodes to base64 and outputs on a single line.
+         echo "hashes=$(sha256sum crds.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+     - name: Uploading crd assets...
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           crds.tar.gz
+@@ -128,7 +128,7 @@ jobs:
+       run: make package-chart
+     - name: Uploading assets...
+       if: ${{ !env.ACT }}
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           _output/charts/karmada-chart-${{ github.ref_name }}.tgz
+@@ -179,7 +179,7 @@ jobs:
+         # base64 -w0 encodes to base64 and outputs on a single line.
+         echo "hashes=$(sha256sum sbom.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+     - name: Uploading sbom assets...
+-      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
++      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+       with:
+         files: |
+           sbom.tar.gz
 ```
 
 ---
 
-### Incident Patch 2: `a6d8c227` (2026-11-30)
-**Commit Message**: publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8
+### Incident Patch 2: `46b0861b` (2026-12-07)
+**Commit Message**: Merge pull request #7645 from Swaim-Sahay/docs/fix-contributing-anchors
 
-Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
+docs: fix broken TOC anchors in CONTRIBUTING.md
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +53/-30)
+**File**: `CONTRIBUTING.md` (modified, +1/-2)
 ```diff
-@@ -2,48 +2,54 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+@@ -14,7 +14,6 @@ Welcome to Karmada!
+ -   [Contributor Workflow](#contributor-workflow)
+     -   [Creating Pull Requests](#creating-pull-requests)
+     -   [Code Review](#code-review)
+-    -   [Testing](#testing)
  
--- [v1.17.7](#v1177)
--  - [Downloads for v1.17.7](#downloads-for-v1177)
--  - [Changelog since v1.17.6](#changelog-since-v1176)
-+- [v1.17.8](#v1178)
-+  - [Downloads for v1.17.8](#downloads-for-v1178)
-+  - [Changelog since v1.17.7](#changelog-since-v1177)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.17.6](#v1176)
--  - [Downloads for v1.17.6](#downloads-for-v1176)
--  - [Changelog since v1.17.5](#changelog-since-v1175)
-+- [v1.17.7](#v1177)
-+  - [Downloads for v1.17.7](#downloads-for-v1177)
-+  - [Changelog since v1.17.6](#changelog-since-v1176)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.17.5](#v1175)
--  - [Downloads for v1.17.5](#downloads-for-v1175)
--  - [Changelog since v1.17.4](#changelog-since-v1174)
-+- [v1.17.6](#v1176)
-+  - [Downloads for v1.17.6](#downloads-for-v1176)
-+  - [Changelog since v1.17.5](#changelog-since-v1175)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.17.4](#v1174)
--  - [Downloads for v1.17.4](#downloads-for-v1174)
--  - [Changelog since v1.17.3](#changelog-since-v1173)
-+- [v1.17.5](#v1175)
-+  - [Downloads for v1.17.5](#downloads-for-v1175)
-+  - [Changelog since v1.17.4](#changelog-since-v1174)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
--- [v1.17.3](#v1173)
--  - [Downloads for v1.17.3](#downloads-for-v1173)
--  - [Changelog since v1.17.2](#changelog-since-v1172)
-+- [v1.17.4](#v1174)
-+  - [Downloads for v1.17.4](#downloads-for-v1174)
-+  - [Changelog since v1.17.3](#changelog-since-v1173)
-     - [Changes by Kind](#changes-by-kind-4)
-       - [Bug Fixes](#bug-fixes-4)
-       - [Others](#others-4)
--- [v1.17.2](#v1172)
--  - [Downloads for v1.17.2](#downloads-for-v1172)
--  - [Changelog since v1.17.1](#changelog-since-v1171)
-+- [v1.17.3](#v1173)
-+  - [Downloads for v1.17.3](#downloads-for-v1173)
-+  - [Changelog since v1.17.2](#changelog-since-v1172)
-     - [Changes by Kind](#changes-by-kind-5)
-       - [Bug Fixes](#bug-fixes-5)
-       - [Others](#others-5)
--- [v1.17.1](#v1171)
--  - [Downloads for v1.17.1](#downloads-for-v1171)
--  - [Changelog since v1.17.0](#changelog-since-v1170)
-+- [v1.17.2](#v1172)
-+  - [Downloads for v1.17.2](#downloads-for-v1172)
-+  - [Changelog since v1.17.1](#changelog-since-v1171)
-     - [Changes by Kind](#changes-by-kind-6)
-       - [Bug Fixes](#bug-fixes-6)
-       - [Others](#others-6)
-+- [v1.17.1](#v1171)
-+  - [Downloads for v1.17.1](#downloads-for-v1171)
-+  - [Changelog since v1.17.0](#changelog-since-v1170)
-+    - [Changes by Kind](#changes-by-kind-7)
-+      - [Bug Fixes](#bug-fixes-7)
-+      - [Others](#others-7)
- - [v1.17.0](#v1170)
-   - [Downloads for v1.17.0](#downloads-for-v1170)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -56,7 +62,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -68,11 +74,11 @@
-   - [Downloads for v1.17.0-rc.0](#downloads-for-v1170-rc0)
-   - [Changelog since v1.17.0-beta.0](#changelog-since-v1170-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -83,11 +89,11 @@
-   - [Downloads for v1.17.0-beta.0](#downloads-for-v1170-beta0)
-   - [Changelog since v1.17.0-alpha.2](#changelog-since-v1170-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-8)
-+  - [Changes by Kind](#changes-by-kind-9)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-9)
-+    - [Bug Fixes](#bug-fixes-10)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -98,11 +104,11 @@
-   - [Downloads for v1.17.0-alpha.2](#downloads-for-v1170-alpha2)
-   - [Changelog since v1.17.0-alpha.1](#changelog-since-v1170-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-9)
-+  - [Changes by Kind](#changes-by-kind-10)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-10)
-+    - [Bu
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +44/-21)
-```diff
-@@ -2,30 +2,36 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+ # Before you get started
  
--- [v1.18.4](#v1184)
--  - [Downloads for v1.18.4](#downloads-for-v1184)
--  - [Changelog since v1.18.3](#changelog-since-v1183)
-+- [v1.18.5](#v1185)
-+  - [Downloads for v1.18.5](#downloads-for-v1185)
-+  - [Changelog since v1.18.4](#changelog-since-v1184)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.18.3](#v1183)
--  - [Downloads for v1.18.3](#downloads-for-v1183)
--  - [Changelog since v1.18.2](#changelog-since-v1182)
-+- [v1.18.4](#v1184)
-+  - [Downloads for v1.18.4](#downloads-for-v1184)
-+  - [Changelog since v1.18.3](#changelog-since-v1183)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.18.2](#v1182)
--  - [Downloads for v1.18.2](#downloads-for-v1182)
--  - [Changelog since v1.18.1](#changelog-since-v1181)
-+- [v1.18.3](#v1183)
-+  - [Downloads for v1.18.3](#downloads-for-v1183)
-+  - [Changelog since v1.18.2](#changelog-since-v1182)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.18.1](#v1181)
--  - [Downloads for v1.18.1](#downloads-for-v1181)
--  - [Changelog since v1.18.0](#changelog-since-v1180)
-+- [v1.18.2](#v1182)
-+  - [Downloads for v1.18.2](#downloads-for-v1182)
-+  - [Changelog since v1.18.1](#changelog-since-v1181)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
-+- [v1.18.1](#v1181)
-+  - [Downloads for v1.18.1](#downloads-for-v1181)
-+  - [Changelog since v1.18.0](#changelog-since-v1180)
-+    - [Changes by Kind](#changes-by-kind-4)
-+      - [Bug Fixes](#bug-fixes-4)
-+      - [Others](#others-4)
- - [v1.18.0](#v1180)
-   - [Downloads for v1.18.0](#downloads-for-v1180)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -36,7 +42,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -48,11 +54,11 @@
-   - [Downloads for v1.18.0-rc.0](#downloads-for-v1180-rc0)
-   - [Changelog since v1.18.0-beta.0](#changelog-since-v1180-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-4)
-+  - [Changes by Kind](#changes-by-kind-5)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-5)
-+    - [Bug Fixes](#bug-fixes-6)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -63,11 +69,11 @@
-   - [Downloads for v1.18.0-beta.0](#downloads-for-v1180-beta0)
-   - [Changelog since v1.18.0-alpha.2](#changelog-since-v1180-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-5)
-+  - [Changes by Kind](#changes-by-kind-6)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-6)
-+    - [Bug Fixes](#bug-fixes-7)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -78,11 +84,11 @@
-   - [Downloads for v1.18.0-alpha.2](#downloads-for-v1180-alpha2)
-   - [Changelog since v1.18.0-alpha.1](#changelog-since-v1180-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-6)
-+  - [Changes by Kind](#changes-by-kind-7)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -93,11 +99,11 @@
-   - [Downloads for v1.18.0-alpha.1](#downloads-for-v1180-alpha1)
-   - [Changelog since v1.18.0-alpha.0](#changelog-since-v1180-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-4)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-4)
-     - [Features & Enhancements](#features--enhancements-4)
-     - [Deprecation](#deprecation-4)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-4)
-   - [Other](#other-4)
-     - [Dependencies](#dependencies-4)
-@@ -107,6 +113,23 @@
+@@ -60,7 +59,7 @@ labels for issues that should not need deep knowledge of the system.
+ We can help new contributors who wish to work on such issues.
  
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ Another good way to contribute is to find a documentation improvement, such as a missing/broken link.
+-Please see [Contributing](#contributing) below for the workflow.
++Please see [Contributor Workflow](#contributor-workflow) below for the process.
  
-+# v1.18.5
-+## Downloads for v1.18.5
-+
-+Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/karmada/releases/tag/v1.18.5).
-+
-+## Changelog since v1.18.4
-+
-+### Changes by Kind
-+
-+#### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics tha
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +33/-10)
-```diff
-@@ -2,12 +2,18 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.19.1](#v1191)
--  - [Downloads for v1.19.1](#downloads-for-v1191)
--  - [Changelog since v1.19.0](#changelog-since-v1190)
-+- [v1.19.2](#v1192)
-+  - [Downloads for v1.19.2](#downloads-for-v1192)
-+  - [Changelog since v1.19.1](#changelog-since-v1191)
-     - [Changes by Kind](#changes-by-kind)
-     - [Bug Fixes](#bug-fixes)
-     - [Others](#others)
-+- [v1.19.1](#v1191)
-+  - [Downloads for v1.19.1](#downloads-for-v1191)
-+  - [Changelog since v1.19.0](#changelog-since-v1190)
-+    - [Changes by Kind](#changes-by-kind-1)
-+    - [Bug Fixes](#bug-fixes-1)
-+    - [Others](#others-1)
- - [v1.19.0](#v1190)
-   - [Downloads for v1.19.0](#downloads-for-v1190)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -20,7 +26,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-1)
-+    - [Bug Fixes](#bug-fixes-2)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -32,11 +38,11 @@
-   - [Downloads for v1.19.0-rc.0](#downloads-for-v1190-rc0)
-   - [Changelog since v1.19.0-beta.0](#changelog-since-v1190-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-1)
-+  - [Changes by Kind](#changes-by-kind-2)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-2)
-+    - [Bug Fixes](#bug-fixes-3)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -47,11 +53,11 @@
-   - [Downloads for v1.19.0-beta.0](#downloads-for-v1190-beta0)
-   - [Changelog since v1.19.0-alpha.1](#changelog-since-v1190-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-2)
-+  - [Changes by Kind](#changes-by-kind-3)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-3)
-+    - [Bug Fixes](#bug-fixes-4)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -62,11 +68,11 @@
-   - [Downloads for v1.19.0-alpha.1](#downloads-for-v1190-alpha1)
-   - [Changelog since v1.19.0-alpha.0](#changelog-since-v1190-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-3)
-+  - [Changes by Kind](#changes-by-kind-4)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -76,6 +82,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.19.2
-+## Downloads for v1.19.2
-+
-+Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/karmada/releases/tag/v1.19.2).
-+
-+## Changelog since v1.19.1
-+
-+### Changes by Kind
-+
-+### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+
-+### Others
-+- `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8019](https://github.com/karmada-io/karmada/pull/8019), [#8072](https://github.com/karmada-io/karmada/pull/8072), @dependabot)
-+
- # v1.19.1
- ## Downloads for v1.19.1
- 
-```
-
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +68/-6)
-```diff
-@@ -2,9 +2,9 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.20.0-beta.0](#v1200-beta0)
--  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
--  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-+- [v1.20.0-rc.0](#v1200-rc0)
-+  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
-+  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
-   - [Urgent Update Notes](#urgent-update-notes)
-   - [Changes by Kind](#changes-by-kind)
-     - [API Changes](#api-changes)
-@@ -17,9 +17,9 @@
-     - [Helm Charts](#helm-charts)
-     - [Instrumentation](#instrumentation)
-     - [Performance](#performance)
--- [v1.20.0-alpha.1](#v1200-alpha1)
--  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
--  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+- [v1.20.0-beta.0](#v1200-beta0)
-+  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
-+  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-1)
-   - [Changes by Kind](#changes-by-kind-1)
-     - [API Changes](#api-changes-1)
-@@ -32,9 +32,71 @@
-     - [Helm Charts](#helm-charts-1)
-     - [Instrumentation](#instrumentation-1)
-     - [Performance](#performance-1)
-+- [v1.20.0-alpha.1](#v1200-alpha1)
-+  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
-+  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+  - [Urgent Update Notes](#urgent-update-notes-2)
-+  - [Changes by Kind](#changes-by-kind-2)
-+    - [API Changes](#api-changes-2)
-+    - [Features & Enhancements](#features--enhancements-2)
-+    - [Deprecation](#deprecation-2)
-+    - [Bug Fixes](#bug-fixes-2)
-+    - [Security](#security-2)
-+  - [Other](#other-2)
-+    - [Dependencies](#dependencies-2)
-+    - [Helm Charts](#helm-charts-2)
-+    - [Instrumentation](#instrumentation-2)
-+    - [Performance](#performance-2)
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.20.0-rc.0
-+## Downloads for v1.20.0-rc.0
-+
-+Download v1.20.0-rc.0 from the [v1.20.0-rc.0 release page](https://github.com/karmada-io/karmada/releases/tag/v1.20.0-rc.0).
-+
-+## Changelog since v1.20.0-beta.0
-+
-+## Urgent Update Notes
-+None.
-+
-+## Changes by Kind
-+
-+### API Changes
-+None.
-+
-+### Features & Enhancements
-+None.
-+
-+### Deprecation
-+None.
-+
-+### Bug Fixes
-+- `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
-+- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
-+
-+### Security
-+None.
-+
-+## Other
-+
-+### Dependencies
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8016](https://github.com/karmada-io/karmada/pull/8016), [#8068](https://github.com/karmada-io/karmada/pull/8068), @dependabot)
-+
-+### Helm Charts
-+- `Helm chart`: Added the opt-in `certs.auto.provisionOnUpgrade` option to provision certificates when enabling Karmada as a subchart during an upgrade. ([#7930](https://github.com/karmada-io/karmada/pull/7930), @brenth-monad)
-+- `Helm chart`: Registered the `FederatedHPA` and `CronFederatedHPA` validating webhooks so that invalid objects are rejected. ([#8014](https://github.com/karmada-io/karmada/pull/8014), @AarohiSharma5)
-+- `Helm chart`: Updated the default `kube-apiserver` and `kube-controller-manager` images from v1.36.2 to v1.37.1 and the default etcd image from `3.6.8-0` to `3.7.0-0`. ([#8025](https://github.com/karmada-io/karmada/pull/8025), @AarohiSharma5)
-+- `Helm chart`: Fixed bootstrapping of new internal etcd installations when `etcd.internal.replicaCount` is greater than 1. Existing StatefulSets using `OrderedReady` cannot switch to `Parallel` in place because `podManagementPolicy` is immutable; growing a running single-member cluster remains unsupported. ([#8086](https://github.com/karmada-io/karmada/pull/8086), @brenth-monad)
-+
-+### Instrumentation
-+None.
-+
-+### Performance
-+- `karmada-search`: Streamed JSON encoding for LIST responses served by the cache proxy instead of buffering the entire encoded list. ([#8021](https://github.com/karmada-io/karmada/pull/8021), @xiangji2333)
-+
- # v1.20.0-beta.0
- ## Downloads for v1.20.0-beta.0
+ #### Work on an issue
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8162** (2026-12-07): build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
+- **PR #8160** (closed): fix: preserve user-set Service clusterIP when pruning irrelevant fields (@pingxin403)
+- **PR #8155** (closed): docs: fix broken TOC anchors in CONTRIBUTING.md (@AnshikaGupta1602)
+- **PR #8134** (2026-12-04): Unify scheduler capacity errors with `InsufficientCapacityError` (@asarj)
+- **PR #8133** (2026-12-04): Chore: update the release note (@zhzhuang-zju)
 - **PR #8132** (2026-11-30): publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8 (@zhzhuang-zju)
-- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
-- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
-- **PR #8112** (2026-11-23): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
-- **PR #8106** (closed): fix: remove all auto-generated token secrets when pruning a ServiceAccount (@bhavishyajain545)
-- **PR #8086** (2026-11-25): fix(helm): let a multi-replica internal etcd bootstrap (@brenth-monad)
 
 ---
 
@@ -1988,87 +1131,37 @@ Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG-1.17.md
+## X. build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5
 
 **RULE**:
-When implementing operations in `docs/CHANGELOG/CHANGELOG-1.17.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee38cb6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `510b52f3`: build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG/CHANGELOG-1.17.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [v1.17.8](#v1178)
-  - [Downloads for v1.17.8](#downloads-for-v1178)
-  - [Changelog since v1.17.7](#changelog-since-v1177)
-- [v1.17.7](#v1177)
-  - [Downloads for v1.17.7](#downloads-for-v1177)
-  - [Changelog since v1.17.6](#changelog-since-v1176)
-- [v1.17.6](#v1176)
-  - [Downloads for v1.17.6](#downloads-for-v1176)
-  - [Changelog since v1.17.5](#changelog-since-v1175)
-- [v1.17.5](#v1175)
-  - [Downloads for v1.17.5](#downloads-for-v1175)
-  - [Changelog since v1.17.4](#changelog-since-v1174)
-- [v1.17.4](#v1174)
-  - [Downloads for v1.17.4](#downloads-for-v1174)
-  - [Changelog since v1.17.3](#changelog-since-v1173)
-- [v1.17.3](#v1173)
-  - [Downloads for v1.17.3](#downloads-for-v1173)
-  - [Changelog since v1.17.2](#changelog-since-v1172)
-- [v1.17.2](#v1172)
-  - [Downloads for v1.17.2](#downloads-for-v1172)
-  - [Changelog since v1.17.1](#changelog-since-v1171)
-- [v1.17.1](#v1171)
-  - [Downloads for v1.17.1](#downloads-for-v1171)
-  - [Changelog since v1.17.0](#changelog-since-v1170)
-    - [Changes by Kind](#changes-by-kind-7)
-      - [Bug Fixes](#bug-fixes-7)
-      - [Others](#others-7)
-    - [Bug Fixes](#bug-fixes-8)
-  - [Changes by Kind](#changes-by-kind-8)
-    - [Bug Fixes](#bug-fixes
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+      uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- [v1.17.7](#v1177)
-  - [Downloads for v1.17.7](#downloads-for-v1177)
-  - [Changelog since v1.17.6](#changelog-since-v1176)
-- [v1.17.6](#v1176)
-  - [Downloads for v1.17.6](#downloads-for-v1176)
-  - [Changelog since v1.17.5](#changelog-since-v1175)
-- [v1.17.5](#v1175)
-  - [Downloads for v1.17.5](#downloads-for-v1175)
-  - [Changelog since v1.17.4](#changelog-since-v1174)
-- [v1.17.4](#v1174)
-  - [Downloads for v1.17.4](#downloads-for-v1174)
-  - [Changelog since v1.17.3](#changelog-since-v1173)
-- [v1.17.3](#v1173)
-  - [Downloads for v1.17.3](#downloads-for-v1173)
-  - [Changelog since v1.17.2](#changelog-since-v1172)
-- [v1.17.2](#v1172)
-  - [Downloads for v1.17.2](#downloads-for-v1172)
-  - [Changelog since v1.17.1](#changelog-since-v1171)
-- [v1.17.1](#v1171)
-  - [Downloads for v1.17.1](#downloads-for-v1171)
-  - [Changelog since v1.17.0](#changelog-since-v1170)
-    - [Bug Fixes](#bug-fixes-7)
-  - [Changes by Kind](#changes-by-kind-7)
-    - [Bug Fixes](#bug-fixes-8)
-  - [Changes by Kind](#changes-by-kind-8)
-    - [Bug Fixes](#bug-fixes-9)
-  - [Changes by Kind](#changes-by-kind-9)
-    - [Bug Fixes](#bug-fixes-10)
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee38cb6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `510b52f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

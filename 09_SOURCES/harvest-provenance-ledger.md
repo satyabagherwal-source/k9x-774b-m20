@@ -17033,3 +17033,4 @@ Every entry in this ledger must capture:
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `74c9bec3` | Multi-dimensional audit evidence | 2026-12-08T01:41:07.839Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `e36593a8` | Multi-dimensional audit evidence | 2026-12-08T01:41:12.860Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `f51c106c` | Multi-dimensional audit evidence | 2026-12-08T01:41:19.556Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `4b0ebdbe` | Multi-dimensional audit evidence | 2026-12-08T01:51:41.519Z |

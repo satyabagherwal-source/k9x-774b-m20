@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T01:41:29.900Z",
+  "last_updated": "2026-12-08T01:51:50.749Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b4354fec4055cf6203c231296c8dd66d3966ca0def8680635a1cb1ee979d7a9",
+      "content_hash": "6742e8594315c5bdc74da97ca241d6603de33ddcae54b8f1c32ca760e5d12df3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:53:20.408Z"
+      "persisted_at": "2026-12-08T01:51:48.817Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd1b49e8e739a2547eb2a79f01c2b10108baee64baf319aaf15e243a4dc9ccbf",
+      "content_hash": "ba230c62623b2edd59c897cdfe67d5d5a2505b07926a55a3e3afae9bd42511fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T18:53:20.794Z"
+      "persisted_at": "2026-12-08T01:51:49.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -244609,9 +244609,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "033352900eb042ebb4c4b60f8245af4074f08a6ceed59cf8a30e1a9e23972732",
+      "content_hash": "bc0bf4aa6a84d223c217cdcc097939173a6050221d91193f1afeb486b054849d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T18:15:02.399Z"
+      "persisted_at": "2026-12-08T01:51:50.749Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -276727,8 +276727,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "2e556991",
-      "content_hash": "3190941715457a5d5f210e62e47bb06b1339f121642492eb7604edd122d8b15d",
+      "source_version": "4b0ebdbe",
+      "content_hash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -276778,6 +276778,11 @@
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
+          "number": 12132,
+          "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
           "number": 12148,
           "title": "Empirical Invariant Guard in karmadactl_register.md",
           "status": "PROMOTED_AND_VERIFIED"
@@ -276793,7 +276798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:30:12.222Z",
+      "verified_at": "2026-12-08T01:51:41.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276847,10 +276852,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "2e556991",
-      "content_hash": "34434fd636dddf52f650734e49664e1378d2e506b235bb3b2c535ac80e940be2",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:30:13.663Z"
+      "source_version": "4b0ebdbe",
+      "content_hash": "5101ec5964b1eccc7c7a48e2e080c2cd167f3954e5ea7747683747667afbfa82",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:51:42.252Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -276859,10 +276864,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "2e556991",
-      "content_hash": "1718037d4895062f8ff3ce160625386ee97b93304c4f6b4401e51ddfae42d0f2",
+      "source_version": "4b0ebdbe",
+      "content_hash": "22c8defaa9cc8cc3a0b231dd85f94d3b437e44c273dc3c127523852817c0b7d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:30:13.954Z"
+      "persisted_at": "2026-12-08T01:51:42.454Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -276910,9 +276915,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bf621c0e11658baf335f94dc8da7dc69640e71b0b97e9851599075784884822",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-05T01:31:00.408Z"
+      "content_hash": "b7ece1da547b14a83a5a5a671efd324750342c4d28326a5ccdc7761cc44129ce",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:51:47.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -276922,9 +276927,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "8690ddfeebba5c347a54b5686969ca586bcb714a2adbd03595eb77d27aa29134",
+      "content_hash": "ff82264325b8f3b707b8aff3fd85cad886eecd0e2bcef4487d90662e7405f045",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T01:31:00.719Z"
+      "persisted_at": "2026-12-08T01:51:47.387Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -309703,9 +309708,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7971b38e7f847d96eb4d9c67447ddf17086be972edff2d6ec401151f4b55c09",
+      "content_hash": "f58e76ba80e152dbd2bbd3064c2f9e34f269dc7957c0d9ba58ff8b0d796a520b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:53:20.000Z"
+      "persisted_at": "2026-12-08T01:51:48.579Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -343540,10 +343545,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karmada-io-karmada-technical-construction-intelligence-karmada-io-karmada-core-i.md",
       "title": "Technical Construction Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "ee38cb6e",
-      "content_hash": "cf8765799537abc5bd6cce878116414b35b23d80a0c5d573842d060db40f0d69",
+      "source_version": "4b0ebdbe",
+      "content_hash": "135ded9b6ecc6b35561f66bb35338d2b1e210a246c4bc95124987a3f40952f1d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:32:34.917Z"
+      "persisted_at": "2026-12-08T01:51:42.030Z"
     },
     "rule-10141": {
       "learning_id": "rule-10141",
@@ -343579,9 +343584,9 @@
       "title": "Technical Construction Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3f3d41c5a7c3352bf8fbe67e323d1ff4073ad051db70a14670394b86103c69d",
+      "content_hash": "0385a08eff52e7a15848eb790e712572f0e961ddd85accdc56dc0c071f4dcf42",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:32:47.549Z"
+      "persisted_at": "2026-12-08T01:51:46.964Z"
     },
     "rule-10142": {
       "learning_id": "rule-10142",
@@ -419906,26 +419911,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 12132,
       "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
-      "source_url": "https://github.com/moby/buildkit",
-      "source_version": "fc4b6bb0",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "4b0ebdbe",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T23:39:54.671Z"
+      "verified_at": "2026-12-08T01:51:41.238Z"
     },
     "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5": {
       "item_id": "candidate_directive-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-64CT-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N09B-build-deps-bump-softprops-action-gh-release-from-3-0-4-to-3-0-5.md",
       "title": "build(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.5",
-      "repository": "moby-buildkit-learnings",
+      "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "564c67c2cbcee6310b7f01a2d79d60987478459bf8325e1a1891ad10f61b0d1f",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-03T23:39:59.504Z"
+      "content_hash": "e8a63589e163d820823358a7a79ee53ae505ca3f7afe8668807db632abf60af4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:51:46.704Z"
     },
     "rule-12133": {
       "learning_id": "rule-12133",
@@ -442044,13 +442049,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OVHR-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-N1IA-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e286e66325a1b1bba5494120253634fe31da0b589f85f15b61bfbe88faf5f63",
+      "content_hash": "1d73ee8c0e6a80cea6ce43388c4256d8e0cb512e24407e867aafd2702962fa36",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:53:19.599Z"
+      "persisted_at": "2026-12-08T01:51:48.323Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
