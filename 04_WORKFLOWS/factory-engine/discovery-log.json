@@ -23542,5 +23542,20 @@
     "downloads": 10,
     "qualityScore": 1870,
     "discoveredAt": "2026-12-07T23:40:37.647Z"
+  },
+  {
+    "name": "wacrm",
+    "fullName": "ArnasDon/wacrm",
+    "url": "https://github.com/ArnasDon/wacrm",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
+    "stars": 3844,
+    "forks": 7613,
+    "openIssues": 50,
+    "language": "TypeScript",
+    "qualityScore": 4456,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-08T00:07:40.061Z"
   }
 ]

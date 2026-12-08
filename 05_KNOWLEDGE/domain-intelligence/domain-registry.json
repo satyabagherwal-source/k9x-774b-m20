@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-07T23:54:35.559Z",
-  "total_records": 3597,
+  "last_updated": "2026-12-08T00:11:52.339Z",
+  "total_records": 3599,
   "domains": {
     "A": {
       "total": 34,
@@ -2116,7 +2116,7 @@
       ]
     },
     "H": {
-      "total": 915,
+      "total": 917,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3032,7 +3032,9 @@
         "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-core-invariants",
         "domain_intelligence-technical-construction-intelligence-vitest-dev-vitest-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-mhss1-mybrain-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants"
       ]
     },
     "I": {
@@ -9484,8 +9486,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "41b4828957f6d1de4d31850e84cca6ab9f2de4bd3654532f801b29e9f5d4b6e7",
-      "created_at": "2026-12-06T19:46:08.484Z"
+      "content_hash": "c0c940a14bddbbdde5a4ca9f4d5e4fee478738fcc7796ca8b22a9ebbc8577268",
+      "created_at": "2026-12-08T00:11:39.366Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14511,8 +14513,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "46b3e5dd453194ed265b8c10d507defe53599fa52dc21358e00cac40eccb0366",
-      "created_at": "2026-12-06T19:46:12.834Z"
+      "content_hash": "d477b0b64dad0426fdf89727d095baccf1377cf0849581fbf9ba036f0cb2365b",
+      "created_at": "2026-12-08T00:11:50.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -17750,8 +17752,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "fdb2aa22182949ec697b115e981ba5e141d0ba17a86bd3043f19908609421b9e",
-      "created_at": "2026-12-05T17:33:32.545Z"
+      "content_hash": "445f1e94faf4dcde707fdf277efb935ff1d206d56b909fcd7d99c6e79e3cb8a1",
+      "created_at": "2026-12-08T00:11:43.759Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17819,8 +17821,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "7b97a8d1f3822b0777bc99cc7ea7b6e3e4af920802f6e6275f507639d32bf14a",
-      "created_at": "2026-12-05T17:33:38.500Z"
+      "content_hash": "eb3e5f4cf596a70620514dba439efeaf2cd4e6a7e8e76b000083ce3bae865092",
+      "created_at": "2026-12-08T00:11:52.339Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -62758,6 +62760,24 @@
       "repository": "hf-coherelabs-cohere-transcribe-2.0-learnings",
       "content_hash": "de44989c19a0ef0dbb613ff6cdb71caeb8ac094b66f1a2649ab1e1f3b8766b0d",
       "created_at": "2026-12-07T23:43:42.453Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ArnasDon/wacrm Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arnasdon-wacrm-technical-construction-intelligence-arnasdon-wacrm-core-invariant.md",
+      "repository": "ArnasDon/wacrm",
+      "content_hash": "f83ecb7c40f559276e93f96f110bae3cc623345bddc86be8ccd138ee45a91a56",
+      "created_at": "2026-12-08T00:11:24.175Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: arnasdon-wacrm-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arnasdon-wacrm-learnings-technical-construction-intelligence-arnasdon-wacrm-lear.md",
+      "repository": "arnasdon-wacrm-learnings",
+      "content_hash": "286c9f22b78bd6675e1ba3d3313b271f07f57f4a62e7838f2d22f18044717fe2",
+      "created_at": "2026-12-08T00:11:48.453Z"
     }
   }
 }

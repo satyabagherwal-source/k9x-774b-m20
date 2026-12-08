@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-07T23:54:25.606Z",
+  "last_updated": "2026-12-08T00:11:42.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
-      "verified_at": "2026-12-07T14:39:56.080Z",
+      "content_hash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
+      "verified_at": "2026-12-08T00:11:38.548Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:39:56.080Z"
+      "last_updated": "2026-12-08T00:11:38.548Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
-      "verified_at": "2026-12-05T17:33:32.020Z",
+      "content_hash": "9442de964d87ba842a52486f3e365ccb9db0703c4ca55f715ff1df89d0b6ef5f",
+      "verified_at": "2026-12-08T00:11:42.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:33:32.020Z"
+      "last_updated": "2026-12-08T00:11:42.960Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -21794,6 +21794,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-07T23:42:52.737Z"
+    },
+    "ArnasDon/wacrm": {
+      "repository": "ArnasDon/wacrm",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-arnasdon-wacrm",
+      "content_hash": "4f76d7d3ee2f77f9c9a8b6245ceb9472aa6e06fcce7acfdda3f824058fb539d2",
+      "verified_at": "2026-12-08T00:11:23.328Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-08T00:11:23.328Z"
     }
   },
   "repos": {

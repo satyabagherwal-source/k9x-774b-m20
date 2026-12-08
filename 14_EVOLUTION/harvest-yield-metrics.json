@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:54:25.602Z",
-  "total_cycles_completed": 16035,
-  "total_learnings_persisted": 16035,
-  "total_rules_promoted": 13897,
+  "last_updated": "2026-12-08T00:11:42.956Z",
+  "total_cycles_completed": 16038,
+  "total_learnings_persisted": 16038,
+  "total_rules_promoted": 13900,
   "history": [
-    {
-      "timestamp": "2026-12-06T21:46:42.678Z",
-      "repository": "embassy-rs/embassy",
-      "learningId": "learn-github-embassy-rs-embassy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T21:46:57.180Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-06T22:17:18.976Z",
-      "repository": "webrtc-rs/webrtc",
-      "learningId": "learn-github-webrtc-rs-webrtc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-06T22:35:51.725Z",
       "repository": "nativewind/nativewind",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-07T23:54:25.602Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T00:11:23.323Z",
+      "repository": "ArnasDon/wacrm",
+      "learningId": "learn-github-arnasdon-wacrm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T00:11:38.544Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T00:11:42.956Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

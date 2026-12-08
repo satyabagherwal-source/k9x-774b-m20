@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-L7W7",
-    "timestamp": "2026-12-05T15:03:11.671Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "697c6b9c62d44a1739123ffc69edf2cfc5eca84fde9ed070f5f3e6406970f0a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-YTOQ",
-    "timestamp": "2026-12-05T15:13:46.442Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
-    "contentHash": "ad8a95ba9831335c2f7a12f75d978fd89dab97c72d69c2e20efb8e2205cff350",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-Z1FJ",
-    "timestamp": "2026-12-05T15:13:56.479Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "fc0a4c1dcbd58aefaad8f144f4c6cb943c006706b52d4f8b81d3f7ca23ecd5f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-Z6J1",
     "timestamp": "2026-12-05T15:14:03.085Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "f1ceac2e5e14153582ab4a663dad7e0d22139746ee03169c9e404523fd55ea62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-1WKS",
+    "timestamp": "2026-12-08T00:11:23.308Z",
+    "repository": "ArnasDon/wacrm",
+    "learningId": "learn-github-arnasdon-wacrm",
+    "contentHash": "4f76d7d3ee2f77f9c9a8b6245ceb9472aa6e06fcce7acfdda3f824058fb539d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-28BN",
+    "timestamp": "2026-12-08T00:11:38.531Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-2BQ7",
+    "timestamp": "2026-12-08T00:11:42.943Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "9442de964d87ba842a52486f3e365ccb9db0703c4ca55f715ff1df89d0b6ef5f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

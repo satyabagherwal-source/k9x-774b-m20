@@ -16972,3 +16972,6 @@
 | `CYCLE-2026-12-07-PROJ-EVOLVE` | `2026-12-07T23:43:41.979Z` | `hf-coherelabs-cohere-transcribe-2.0` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0E94562D` [Domain D] | Yes (`c4aedd65...`) |
 | `CYCLE-20261207-FZVR` | `2026-12-07T23:54:21.159Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12836` | Yes (`bded28c4...`) |
 | `CYCLE-20261207-G3AV` | `2026-12-07T23:54:25.591Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12837` | Yes (`f1ceac2e...`) |
+| `CYCLE-20261208-1WKS` | `2026-12-08T00:11:23.308Z` | `ArnasDon/wacrm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12838` | Yes (`4f76d7d3...`) |
+| `CYCLE-20261208-28BN` | `2026-12-08T00:11:38.531Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12839` | Yes (`83166733...`) |
+| `CYCLE-20261208-2BQ7` | `2026-12-08T00:11:42.943Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12840` | Yes (`9442de96...`) |

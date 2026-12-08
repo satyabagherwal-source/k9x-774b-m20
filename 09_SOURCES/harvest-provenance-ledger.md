@@ -17005,3 +17005,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0e94562d` | `project://hf-coherelabs-cohere-transcribe-2.0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md` | 2026-12-07T23:43:41.979Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `53994e5f` | Multi-dimensional audit evidence | 2026-12-07T23:54:21.163Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `461084dc` | Multi-dimensional audit evidence | 2026-12-07T23:54:25.596Z |
+| `learn-github-arnasdon-wacrm` | `https://github.com/ArnasDon/wacrm` | `97f74e03` | Multi-dimensional audit evidence | 2026-12-08T00:11:23.314Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `6081a920` | Multi-dimensional audit evidence | 2026-12-08T00:11:38.536Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `95384610` | Multi-dimensional audit evidence | 2026-12-08T00:11:42.948Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-07T23:54:35.243Z",
+  "last_updated": "2026-12-08T00:11:51.993Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120334,6 +120334,68 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B110C7-bump-version-number.md",
       "staged_date": "2026-12-07"
+    },
+    {
+      "id": "CD-1WXH",
+      "directive_title": "cap next build workers at 4",
+      "source_repo": "ArnasDon/wacrm",
+      "source_commit": "97f74e03",
+      "staged_file": "11_INBOX/candidate-directives/CD-1WXH-cap-next-build-workers-at-4.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2H7J",
+      "directive_title": "net/dns/resolver: make the TCP query timeout a forwarder field",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2H7J-net-dns-resolver-make-the-tcp-query-timeout-a-forwarder-field.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2IPD",
+      "directive_title": "Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck",
+      "source_repo": "arangodb-arangodb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2IPD-shared-graph-traversal-suite-builder-fix-proto-graph-mutation-3-aql_large-buck.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2FP4",
+      "directive_title": "build): cap next build workers at 4",
+      "source_repo": "arnasdon-wacrm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2FP4-build-cap-next-build-workers-at-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EF0476",
+      "directive_title": "net/dns/resolver: make the TCP query timeout a forwarder field",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF0476-net-dns-resolver-make-the-tcp-query-time.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-9EA6E2",
+      "directive_title": "Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "arangodb-arangodb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9EA6E2-shared-graph-traversal-suite-builder-fix.md",
+      "staged_date": "2026-12-08"
     }
   ]
 }

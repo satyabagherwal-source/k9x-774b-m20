@@ -5776,3 +5776,7 @@ https://github.com/mhss1/MyBrain
 # --- Automatically Discovered by AI Scout Engine [2026-12-07T23:42:46.257Z] ---
 # [HUGGINGFACE-AI-MODELS] CohereLabs/cohere-transcribe-2.0 (1870 score) - Verified Hugging Face Model: CohereLabs/cohere-transcribe-2.0 (186 likes, 10 dow
 https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-08T00:11:15.170Z] ---
+# [AI-AGENTS] ArnasDon/wacrm (4456 score) - Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipeline
+https://github.com/ArnasDon/wacrm

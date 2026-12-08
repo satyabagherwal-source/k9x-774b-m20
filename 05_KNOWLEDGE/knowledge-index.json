@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-07T23:54:35.841Z",
-  "total_verified_learnings": 9255,
+  "last_updated": "2026-12-08T00:11:52.694Z",
+  "total_verified_learnings": 9256,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32150,
+  "total_items": 32162,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "1daa21f5",
-      "content_hash": "41b4828957f6d1de4d31850e84cca6ab9f2de4bd3654532f801b29e9f5d4b6e7",
+      "source_version": "6081a920",
+      "content_hash": "c0c940a14bddbbdde5a4ca9f4d5e4fee478738fcc7796ca8b22a9ebbc8577268",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:46:08.484Z"
+      "persisted_at": "2026-12-08T00:11:39.366Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "55a858e2",
-      "content_hash": "f01a43f5f27b8b7c0dedfb07b4ce26d7cc893b35b3323c7ab95d92886a237904",
+      "source_version": "6081a920",
+      "content_hash": "13d8d70a1c69b8f9b2b2710efc382608403092a090ffc4bf65a3eca8c5721b09",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:39:56.863Z"
+      "persisted_at": "2026-12-08T00:11:39.700Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226966,8 +226966,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "55a858e2",
-      "content_hash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
+      "source_version": "6081a920",
+      "content_hash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227280,6 +227280,11 @@
           "number": 12773,
           "title": "go.mod: bump 7 modules",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12839,
+          "title": "net/dns/resolver: make the TCP query timeout a forwarder field",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227287,7 +227292,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:39:55.763Z",
+      "verified_at": "2026-12-08T00:11:38.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227378,9 +227383,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "46b3e5dd453194ed265b8c10d507defe53599fa52dc21358e00cac40eccb0366",
+      "content_hash": "d477b0b64dad0426fdf89727d095baccf1377cf0849581fbf9ba036f0cb2365b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T19:46:12.834Z"
+      "persisted_at": "2026-12-08T00:11:50.400Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -227390,9 +227395,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "824790935d268b0937cfc0efc2f8db30e24d812d10e04c4765eaf37416c525ad",
+      "content_hash": "7bb0015539dc6c73763d93c32dc48544d04b3c52a11e674ee9cb476f54034934",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:40:02.959Z"
+      "persisted_at": "2026-12-08T00:11:50.755Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -238577,8 +238582,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "7cc5fa31",
-      "content_hash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
+      "source_version": "95384610",
+      "content_hash": "9442de964d87ba842a52486f3e365ccb9db0703c4ca55f715ff1df89d0b6ef5f",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -238676,6 +238681,11 @@
           "number": 12465,
           "title": "[COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12840,
+          "title": "Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238683,7 +238693,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T17:33:31.713Z",
+      "verified_at": "2026-12-08T00:11:42.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238725,10 +238735,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "7cc5fa31",
-      "content_hash": "fdb2aa22182949ec697b115e981ba5e141d0ba17a86bd3043f19908609421b9e",
+      "source_version": "95384610",
+      "content_hash": "445f1e94faf4dcde707fdf277efb935ff1d206d56b909fcd7d99c6e79e3cb8a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:33:32.545Z"
+      "persisted_at": "2026-12-08T00:11:43.759Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -238737,10 +238747,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "7cc5fa31",
-      "content_hash": "57c10767aab9d1a29c9bc4ecee8e41027560a2cebb2c0b0cee661061e590db16",
+      "source_version": "95384610",
+      "content_hash": "19ccd5757c29e5fbec02bb95dd42eae6c9af4bdd70156cd5a72a8223fdb7ba5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:33:32.779Z"
+      "persisted_at": "2026-12-08T00:11:44.095Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -238786,9 +238796,9 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b97a8d1f3822b0777bc99cc7ea7b6e3e4af920802f6e6275f507639d32bf14a",
+      "content_hash": "eb3e5f4cf596a70620514dba439efeaf2cd4e6a7e8e76b000083ce3bae865092",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T17:33:38.500Z"
+      "persisted_at": "2026-12-08T00:11:52.339Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb-learnings",
@@ -238798,9 +238808,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arangodb-arangodb-learnings",
       "repository": "arangodb-arangodb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e03a4d4fff64d6b6888a62a93d9ac75f219ee42d67fffb75e35bcedbd73d576",
+      "content_hash": "a5d2df3f0d55b997831eaa0c78d3f10d4c6bc74dbc24c45acbfa638d78731d50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T17:33:38.733Z"
+      "persisted_at": "2026-12-08T00:11:52.694Z"
     },
     "learn-huggingface-zai-org-glm-5-3": {
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
@@ -447052,6 +447062,177 @@
       "content_hash": "06378cccaf280db198ef2dd773c24354c26a157c36268919ae8e91a3f451c9dc",
       "domain_letter": "G",
       "persisted_at": "2026-12-07T23:54:33.774Z"
+    },
+    "learn-github-arnasdon-wacrm": {
+      "learning_id": "learn-github-arnasdon-wacrm",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ArnasDon/wacrm",
+      "repository": "ArnasDon/wacrm",
+      "slug": "arnasdon-wacrm",
+      "platform": "github",
+      "source_url": "https://github.com/ArnasDon/wacrm",
+      "source_version": "97f74e03",
+      "content_hash": "4f76d7d3ee2f77f9c9a8b6245ceb9472aa6e06fcce7acfdda3f824058fb539d2",
+      "dossier_path": "07_PROJECT_LEARNING/arnasdon-wacrm-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/arnasdon-wacrm-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12838,
+          "title": "cap next build workers at 4",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-08T00:11:22.893Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12838": {
+      "learning_id": "rule-12838",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12838,
+      "title": "cap next build workers at 4",
+      "source_url": "https://github.com/ArnasDon/wacrm",
+      "source_version": "97f74e03",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:11:22.893Z"
+    },
+    "candidate_directive-cap-next-build-workers-at-4": {
+      "item_id": "candidate_directive-cap-next-build-workers-at-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1WXH-cap-next-build-workers-at-4.md",
+      "title": "cap next build workers at 4",
+      "repository": "ArnasDon/wacrm",
+      "source_version": "97f74e03",
+      "content_hash": "ae7bb0efbf36a6300bd9982b2dda17a80a6cf36d15659f40fe9ff15ff50eef74",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:11:23.774Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arnasdon-wacrm-technical-construction-intelligence-arnasdon-wacrm-core-invariant.md",
+      "title": "Technical Construction Intelligence: ArnasDon/wacrm Core Invariants",
+      "repository": "ArnasDon/wacrm",
+      "source_version": "97f74e03",
+      "content_hash": "f83ecb7c40f559276e93f96f110bae3cc623345bddc86be8ccd138ee45a91a56",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:11:24.175Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-arnasdon-wacrm": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arnasdon-wacrm",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/arnasdon-wacrm-verification-protocol-empirical-defect-shield-for-arnasdon-wacrm.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ArnasDon/wacrm",
+      "repository": "ArnasDon/wacrm",
+      "source_version": "97f74e03",
+      "content_hash": "5cd0597ac24150975e4b7e8a3483b78bd57b29ee0efca28d973777207fdb2e71",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T00:11:24.511Z"
+    },
+    "rule-12839": {
+      "learning_id": "rule-12839",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12839,
+      "title": "net/dns/resolver: make the TCP query timeout a forwarder field",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "6081a920",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:11:38.101Z"
+    },
+    "candidate_directive-net-dns-resolver-make-the-tcp-query-timeout-a-forwarder-field": {
+      "item_id": "candidate_directive-net-dns-resolver-make-the-tcp-query-timeout-a-forwarder-field",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2H7J-net-dns-resolver-make-the-tcp-query-timeout-a-forwarder-field.md",
+      "title": "net/dns/resolver: make the TCP query timeout a forwarder field",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "557d7c8c3f08971f3f6ffa70894e4bfe3cef4e9850ec0e76f9225c8907f600a0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T00:11:50.048Z"
+    },
+    "rule-12840": {
+      "learning_id": "rule-12840",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12840,
+      "title": "Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "95384610",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T00:11:42.536Z"
+    },
+    "candidate_directive-shared-graph-traversal-suite-builder-fix-proto-graph-mutation-3-aql_large-buck": {
+      "item_id": "candidate_directive-shared-graph-traversal-suite-builder-fix-proto-graph-mutation-3-aql_large-buck",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IPD-shared-graph-traversal-suite-builder-fix-proto-graph-mutation-3-aql_large-buck.md",
+      "title": "Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck",
+      "repository": "arangodb-arangodb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "840089ba4de09c0671b945ab9d731e9028e956c42f6e7c400d1b621c9f87b5fd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:11:51.993Z"
+    },
+    "candidate_directive-build-cap-next-build-workers-at-4": {
+      "item_id": "candidate_directive-build-cap-next-build-workers-at-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2FP4-build-cap-next-build-workers-at-4.md",
+      "title": "build): cap next build workers at 4",
+      "repository": "arnasdon-wacrm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7fd76c981b157a795e4266607fd0e4fcc43e6efaf19da5e3a72ceedd3d2b1dd8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:11:48.096Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arnasdon-wacrm-learnings-technical-construction-intelligence-arnasdon-wacrm-lear.md",
+      "title": "Technical Construction Intelligence: arnasdon-wacrm-learnings Core Invariants",
+      "repository": "arnasdon-wacrm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "286c9f22b78bd6675e1ba3d3313b271f07f57f4a62e7838f2d22f18044717fe2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T00:11:48.453Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-arnasdon-wacrm-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arnasdon-wacrm-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/arnasdon-wacrm-learnings-verification-protocol-empirical-defect-shield-for-arnas.md",
+      "title": "Verification Protocol: Empirical Defect Shield for arnasdon-wacrm-learnings",
+      "repository": "arnasdon-wacrm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "63d72ce6348dd8cfff21cb0fc950fc0ad4941dcd10d79f010d7e545e7974d412",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T00:11:48.787Z"
     }
   },
   "ai-builder-brain": {

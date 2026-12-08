@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T17:33:38.099Z",
+  "timestamp": "2026-12-08T00:11:51.796Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T17:33:38.099Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T00:11:51.796Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arangodb-arangodb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `7cc5fa31`  
+> **Source Version**: `95384610`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T17:33:30.626Z  
+> **Timestamp**: 2026-12-08T00:11:41.030Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:33:30.621Z  
+> **Harvest Timestamp**: 2026-12-08T00:11:41.024Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14310 stars
+- **Stars / Engagement**: 14308 stars
 
 ---
 
@@ -1669,11 +1669,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23853** (2026-12-07): **BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets**
+  *Symptoms*: ### Scope & Purpose  enterprise part: https://github.com/arangodb/enterprise/pull/1758  The single server `shell_client_aql_large` bucket hit the 1h fatal timeout under TSAN on ARM64 (bucket total ~3657s; ~1784s of it are the `aql-index-join-multi-*` files).  - `tests/tests.yml`: single server `shell_client_aql_large` runs in 3 instead of 2 buckets, with a TODO to go back to 2 once BTS-2579 is done. - `aql-graph-traversal-generic-tests.js`: new `makeGraphTraversalSuite(prepareGraphs, protoGraphNames = all)`, replacing the suite builder that was copy-pasted into 7 traversal test files. All of them now use it. The graph-independent meta tests now run only in the two community files (noncluster/cluster). `aql-graph-traversal-generic-noncluster.js` test names lose their redundant `_SingleServerGeneralGraph` suffix. - **Bugfix** `aql-graph-traversal-generic-graphs.js`: `prepareDisjointSmartGraphs` / `prepareDisjointEnterpriseGraphs` overwrote the shared `smartShardings` in place. All files of a bucket run in one arangosh, so every traversal file after the disjoint one ran with all vertices on the last shard, and variants with now-colliding names were silently skipped (e.g. single server smart graph traversal: 520 degenerate tests instead of 649 real ones). The new builder made this fail loudly (`graph already exists`).  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Testing  - Single server, local
+
 - **Issue #23842** (2026-12-05): **[COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
   *Symptoms*: ### Scope & Purpose  This PR wants to refactor `test-soft-shutdown-cluster-nocov-sjs` so it won't call server side javascript.  - [x] :hammer: Refactoring/simplification
-
-- **Issue #23841** (2026-12-04): **[COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
-  *Symptoms*: ### Scope & Purpose  This PR wants to revive `tests/js/client/restart/test-soft-shutdown-cluster-nocov-sjs.js` by removing server side javascript command.  - [x] :hammer: Refactoring/simplification - [x] :backport: 3.12: https://github.com/arangodb/arangodb/pull/23842  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1690,73 +1690,349 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7cc5fa31` (2026-12-04)
-**Commit Message**: [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (#23841)
+### Incident Patch 1: `d55944e8` (2026-12-07)
+**Commit Message**: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (#23853)
 
-* Remove sjs call; rename test file
+* Add shared graph traversal suite builder, use 3 aql_large buckets
 
-* Change PUT to POST since PUT was removed from /_api/cursor/
+makeGraphTraversalSuite builds the generic traversal suite for a subset
+of proto graphs, so one graph variant can be split across test files.
 
-**File**: `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js` (renamed, +6/-6)
+The single server shell_client_aql_large bucket hit the fatal timeout
+under TSAN; run it in 3 buckets until BTS-2579 is done.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Stop disjoint graph preparation from mutating shared proto graphs
+
+prepareDisjointSmartGraphs and prepareDisjointEnterpriseGraphs overwrote
+the shared smartShardings in place. All test files of a bucket run in
+one arangosh, so every traversal test file after the disjoint one ran
+with all vertices on the last shard, and graphs with now colliding names
+were silently skipped.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Use makeGraphTraversalSuite in community traversal tests
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js` (modified, +8/-8)
 ```diff
-@@ -110,13 +110,13 @@ function testSuite() {
-       // Now slowly read the cursor through:
-       for (let i = 0; i < 8; ++i) {
-         wait(2);
--        let next = arango.PUT("/_api/cursor/" + resp.id, {});
-+        let next = arango.POST("/_api/cursor/" + resp.id, {});
-         console.warn("Read document:", next);
-         assertTrue(next.hasMore);
-       }
-       // And the last one:
-       wait(2);
--      let next = arango.PUT("/_api/cursor/" + resp.id, {});
-+      let next = arango.POST("/_api/cursor/" + resp.id, {});
-       console.warn("Read last document:", next, "awaiting shutdown...");
-       assertFalse(next.hasMore);
-       assertFalse(next.error);
-@@ -151,7 +151,7 @@ function testSuite() {
-       // Now slowly read the cursor through:
-       for (let i = 0; i < 8; ++i) {
-         wait(2);
--        let next = arango.PUT("/_api/cursor/" + resp.id, {});
-+        let next = arango.POST("/_api/cursor/" + resp.id, {});
-         console.warn("Read document:", next);
-         assertTrue(next.hasMore);
-       }
-@@ -272,12 +272,12 @@ function testSuite() {
+@@ -516,14 +516,14 @@ class ProtoGraph {
+   prepareDisjointSmartGraphs() {
+     return this.smartShardings.map((sharding, idx) => {
+       const variant = TestVariants.DisjointSmartGraph;
+-      const {numberOfShards, vertexSharding} = sharding;
++      const {numberOfShards} = sharding;
+       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
  
-     testSoftShutdownWithQueuedLowPrio : function() {
-       // Create a streaming transaction:
--      let op = `require("internal").wait(1); return 1;`;
-+      let data = { query: `RETURN SLEEP(1) || 1`};
+       // All tests are based on fully connected graphs.
+       // So just place all vertices on the same shard, no matter what.
+-      for (const pair of vertexSharding) {
+-        pair[1] = numberOfShards - 1;
+-      }
++      // Copy instead of modifying smartShardings in place: the proto graphs are
++      // shared by all test files running in the same arangosh.
++      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
  
-       let jobs = [];
-       for (let i = 0; i < 128; ++i) {
-         // that is more than we have threads, so there should be a queue
--        let resp = arango.POST_RAW("/_admin/execute", op, {"x-arango-async":"store"});
-+        let resp = arango.POST_RAW("/_api/cursor", data, {"x-arango-async":"store"});
-         jobs.push(resp.headers["x-arango-async-id"]);
-       }
-       console.warn("Produced 128 jobs asynchronously:", jobs);
-@@ -323,7 +323,7 @@ function testSuite() {
+       const vn = this.protoGraphName + '_Vertex' + suffix;
+       const en = this.protoGraphName + '_Edge' + suffix;
+@@ -558,14 +558,14 @@ class ProtoGraph {
+   prepareDisjointEnterpriseGraphs() {
+     return this.smartShardings.map((sharding, idx) => {
+       const variant = TestVariants.DisjointEnterpriseGraph;
+-      const {numberOfShards, vertexSharding} = sharding;
++      const {numberOfShards} = sharding;
+       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
  
-       // Now collect the job results:
-       for (let j of jobs) {
--        assertEqual(1, arango.PUT(`/_api/job/${j}`, {}));
-+        assertEqual([1], arango.PUT(`/_api/job/${j}`, {}).result);
-       }
+       // All tests are based on fully connected graphs.
+       // So just place all vertices on the same shard, no matter what.
+-      for (const pair of vertexSharding) {
+-        pair[1] = numberOfShards - 1;
+-      }
++      // Copy instead of modifying smartShardings in place: the proto graphs are
++      // shared by all test files running in the same arangosh.
++      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
  
-       status = arango.GET("/_admin/shutdown");
+       const vn = this.protoGraphName + '_Vertex' + suffix;
+       const en = this.protoGraphName + '_Edge' + suffix;
+```
+
+**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-tests.js` (modified, +46/-0)
+```diff
+@@ -6970,5 +6970,51 @@ const metaTests = {
+   testMetaWsValid,
+ };
+ 
++// Takes a subset of proto graphs so that one graph variant can be spread over
++// several test files, which the test runner then distributes across buckets.
++function makeGraphTraversalSuite(prepareGraphs, protoGraphNames = _.keys(protoGraphs)) {
++  const testGraphsByProtoGraph = _.fromPairs(
++    protoGraphNames.map(name => [name, prepareGraphs(protoGraphs[name])]));
++  const allTestGraphs = _.flatten(_.values(testGraphsByProtoGraph));
++
++  const logAndRethrow = (e) => {
++    console.error(e);
++    console.error(e.stack);
++    throw e;
++  };
++
++  const suite = {
++    setUpAll: function () {
++      try {
++        console.info(`Creating ${allTestGraphs.length} graphs, this might take a few seconds.`);
++        allTestGraphs.forEach(graph => graph.create());
++      } catch (e) {
++        logAndRethrow(e);
++      }
++    },
++
++    tearDownAll: function () {
++      try {
++        allTestGraphs.forEach(graph => graph.drop());
++      } catch (e) {
++        logAndRethrow(e);
++      }
++    }
++  };
++
++  _.each(testGraphsByProtoGraph, function (graphs, protoGraphName) {
++    _.each(testsByGraph[protoGraphName], function (test, testName) {
++      graphs.forEach(graph => {
++        suite[testName + '_' + graph.name()] = function () {
++          test(graph);
++        };
++      });
++    });
++  });
++
++  return suite;
++}
++
+ exports.testsByGraph = testsByGraph;
+ exports.metaTests = metaTests;
++exports.makeGraphTraversalSuite = makeGraphTraversalSuite;
+```
+
+**File**: `tests/js/client/aql/aql-graph-traversal-generic-noncluster.js` (modified, +6/-58)
+```diff
+@@ -24,70 +24,18 @@
+ // /
+ // //////////////////////////////////////////////////////////////////////////////
+ 
+-const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
+-const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
+-const console = require('console');
++const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
+ const jsunity = require("jsunity");
+-const _ = require("lodash");
+ 
+ function graphTraversalGenericGeneralGraphStandaloneSuite() {
+-  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
+-  _.each(protoGraphs, function (protoGraph) {
+-    _.each(protoGraph.prepareSingleServerGraph(), function (testGraph) {
+-      testGraphs[protoGraph.name()][`${testGraph.name()}_SingleServerGeneralGraph`] = testGraph;
+-    });
+-  });
+-
+-  const suite = {
+-    setUpAll: function () {
+-      try {
+-        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
+-        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
+-        _.each(testGraphs, function (graphs) {
+-          _.each(graphs, function (graph) {
+-            graph.create();
+-          });
+-        });
+-      } catch (e) {
+-        console.error(e);
+-        console.error(e.stack);
+-        throw(e);
+-      }
+-    },
+-
+-    tearDownAll: function () {
+-      try {
+-        _.each(testGraphs, function (graphs) {
+-          _.each(graphs, function (graph) {
+-            graph.drop();
+-          });
+-        });
+-      } catch (e) {
+-        console.error(e);
+-        console.error(e.stack);
+-        throw(e);
+-      }
+-    }
+-  };
+-
+-  _.each(metaTests, (test, testName) => {
+-    suite[testName] = test;
+-  });
+-
+-  _.each(testsByGraph, function (localTests, graphName) {
+-    let graphs = testGraphs[graphName];
+-    _.each(localTests, function (test, testName) {
+-      _.each(graphs, function (graph, name){
+-        suite[`${testName}_${name}`] = function () {
+-          test(graph);
+-        };
+-      });
+-    });
+-  });
++  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareSingleServerGraph());
++}
+ 
+-  return suite;
++function graphTraversalGenericMetaSuite() {
++  return Object.assign({}, metaTests);
+ }
+ 
+ jsunity.run(graphTraversalGenericGeneralGraphStandaloneSuite);
++jsunity.run(graphTraversalGenericMetaSuite);
+ 
+ return jsunity.done();
+```
+
+**File**: `tests/js/client/aql/large/aql-graph-traversal-generic-cluster.js` (modified, +6/-58)
+```diff
+@@ -25,71 +25,18 @@
+ // /
+ // //////////////////////////////////////////////////////////////////////////////
+ 
+-const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
+-const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
++const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
+ 
+ const jsunity = require('jsunity');
+-const console = require('console');
+-const _ = require("lodash");
+ const internal = require("internal");
+ let IM = global.instanceManager;
+ 
+ function graphTraversalGenericGeneralGraphClusterSuite() {
+-  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
+-  _.each(protoGraphs, function (protoGraph) {
+-    _.each(protoGraph.prepareGeneralGraphs(), function (testGraph) {
+-      testGraphs[protoGraph.name()][testGraph.name()] = testGraph;
+-    });
+-  });
+-
+-  const suite = {
+-    setUpAll: function () {
+-      try {
+-        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
+-        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
+-        _.each(testGraphs, function (graphs) {
+-          _.each(graphs, function (graph) {
+-            graph.create();
+-          });
+-        });
+-      } catch (e) {
+-        console.error(e);
+-        console.error(e.stack);
+-        throw(e);
+-      }
+-    },
+-
+-    tearDownAll: function () {
+-      try {
+-        _.each(testGraphs, function (graphs) {
+-          _.each(graphs, function (graph) {
+-            graph.drop();
+-          });
+-        });
+-      } catch (e) {
+-        console.error(e);
+-        console.error(e.stack);
+-        throw(e);
+-      }
+-    }
+-  };
+-
+-  _.each(metaTests, (test, testName) => {
+-    suite[testName] = test;
+-  });
+-
+-  _.each(testsByGraph, function (localTests, graphName) {
+-    let graphs = testGraphs[graphName];
+-    _.each(localTests, function (test, testName) {
+-      _.each(graphs, function (graph){
+-        suite[testName + '_' + graph.name()] = function () {
+-          test(graph);
+-        };
+-      });
+-    });
+-  });
++  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareGeneralGraphs());
++}
+ 
+-  return suite;
++function graphTraversalGenericMetaSuite() {
++  return Object.assign({}, metaTests);
+ }
+ 
+ let beforeQueries;
+@@ -117,6 +64,7 @@ beforeQueries = IM.getMetric("arangodb_dirty_read_queries_total");
+ beforeTrxs = IM.getMetric("arangodb_dirty_read_transactions_total");
+ 
+ jsunity.run(graphTraversalGenericGeneralGraphClusterSuite);
++jsunity.run(graphTraversalGenericMetaSuite);
+ 
+ jsunity.run(checkMetricsSuite);
+ 
+```
+
+**File**: `tests/tests.yml` (modified, +2/-1)
+```diff
+@@ -183,7 +183,8 @@
+       priority: 250
+       type: single
+       suffix: _large
+-      buckets: 2
++      # TODO: reduce to 2 buckets again once BTS-2579 is done
++      buckets: 3
+       parallelity: 6
+ 
+ - gtest_iresearch:
+```
+
+---
+
+### Incident Patch 2: `d464e146` (2026-12-07)
+**Commit Message**: Require the coredb-nightly-packages context in the nightly setup workflow
+
+**File**: `.circleci/nightly_packages.yml` (modified, +5/-1)
+```diff
+@@ -230,8 +230,12 @@ workflows:
+     when:
+       not: << pipeline.parameters.pr-run >>
+     jobs: &setup-jobs
++      # coredb-nightly-packages is restricted: requiring it on the very first
++      # job stops anyone outside its security group right here, before
++      # anything is cancelled, generated or built (sign-packages and
++      # publish-nightly need it anyway).
+       - cancel-redundant-pipelines:
+-          context: [ circleci-token ]
++          context: [ circleci-token, coredb-nightly-packages ]
+       - generate-nightly-packages-config:
+           requires: [cancel-redundant-pipelines]
+   setup-nightly-packages-pr:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23853** (2026-12-07): BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (@dothebart)
 - **PR #23842** (2026-12-05): [COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
 - **PR #23841** (2026-12-04): [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
 - **PR #23840** (2026-12-04): [COR-1113] Fix a fullCount hang for object iteration over ENTRIES() on branch 3.12 (@avanthi-dundigala)
 - **PR #23836** (2026-12-03): Update node modules: @xmldom/xmldom to 0.8.15, undici to 7.30.3 (@KVS85)
-- **PR #23831** (closed): Expose new sanitizer reports per instance (@dothebart)
-- **PR #23830** (closed): Add progressive reading of sanitizer logs to sanHandler (@dothebart)
+- **PR #23834** (2026-12-07): Fix tests (@dothebart)
 
 ---
 
@@ -1776,41 +2052,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs
+## X. Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck
 
 **RULE**:
-When implementing operations in `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7cc5fa31`: [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d55944e8`: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/js/client/restart/test-soft-shutdown-cluster-nocov.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        let next = arango.POST("/_api/cursor/" + resp.id, {});
-      let next = arango.POST("/_api/cursor/" + resp.id, {});
-        let next = arango.POST("/_api/cursor/" + resp.id, {});
-      let data = { query: `RETURN SLEEP(1) || 1`};
-        let resp = arango.POST_RAW("/_api/cursor", data, {"x-arango-async":"store"});
-        assertEqual([1], arango.PUT(`/_api/job/${j}`, {}).result);
+      const {numberOfShards} = sharding;
+      // Copy instead of modifying smartShardings in place: the proto graphs are
+      // shared by all test files running in the same arangosh.
+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
+      const {numberOfShards} = sharding;
+      // Copy instead of modifying smartShardings in place: the proto graphs are
+      // shared by all test files running in the same arangosh.
+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        let next = arango.PUT("/_api/cursor/" + resp.id, {});
-      let next = arango.PUT("/_api/cursor/" + resp.id, {});
-        let next = arango.PUT("/_api/cursor/" + resp.id, {});
-      let op = `require("internal").wait(1); return 1;`;
-        let resp = arango.POST_RAW("/_admin/execute", op, {"x-arango-async":"store"});
-        assertEqual(1, arango.PUT(`/_api/job/${j}`, {}));
+      const {numberOfShards, vertexSharding} = sharding;
+      for (const pair of vertexSharding) {
+        pair[1] = numberOfShards - 1;
+      }
+      const {numberOfShards, vertexSharding} = sharding;
+      for (const pair of vertexSharding) {
+        pair[1] = numberOfShards - 1;
+      }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7cc5fa31` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d55944e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

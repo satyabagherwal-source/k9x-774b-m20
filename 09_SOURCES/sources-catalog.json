@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "55a858e2",
+    "sourceVersion": "6081a920",
     "license": "BSD-3-Clause",
-    "contentHash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
-    "lastHarvestedAt": "2026-12-07T14:39:56.072Z",
+    "contentHash": "8316673354c3e30867829fdab3ade10a824b99932418e751ff30e669a5f2f5bc",
+    "lastHarvestedAt": "2026-12-08T00:11:38.536Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "7cc5fa31",
+    "sourceVersion": "95384610",
     "license": "NOASSERTION",
-    "contentHash": "4ade1d465b37a207c14fb7e4c4018b98277c2c32ce3e27bec841524dd59e9b8d",
-    "lastHarvestedAt": "2026-12-05T17:33:32.011Z",
+    "contentHash": "9442de964d87ba842a52486f3e365ccb9db0703c4ca55f715ff1df89d0b6ef5f",
+    "lastHarvestedAt": "2026-12-08T00:11:42.948Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -14398,5 +14398,15 @@
     "contentHash": "16d472223c57ddceb89e24c439cb26e36290753772e9da3c18124605413c0229",
     "lastHarvestedAt": "2026-12-07T23:42:52.728Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0"
+  },
+  "arnasdon-wacrm": {
+    "repository": "ArnasDon/wacrm",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ArnasDon/wacrm",
+    "sourceVersion": "97f74e03",
+    "license": "MIT",
+    "contentHash": "4f76d7d3ee2f77f9c9a8b6245ceb9472aa6e06fcce7acfdda3f824058fb539d2",
+    "lastHarvestedAt": "2026-12-08T00:11:23.314Z",
+    "learningId": "learn-github-arnasdon-wacrm"
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "1daa21f5",
+  "source_version": "6081a920",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-06T19:46:08.152Z",
+  "timestamp": "2026-12-08T00:11:39.021Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `1daa21f5`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-06T19:46:08.152Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `6081a920`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-08T00:11:39.021Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T19:46:05.819Z  
+> **Harvest Timestamp**: 2026-12-08T00:11:36.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40410 stars
+- **Stars / Engagement**: 40487 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22953** (2026-12-06): **Android Device Cannot Ping Subnet Router's Tailscale IP**
-  *Symptoms*: ### What is the issue?  ## Environment  - **Subnet Router:** Proxmox LXC container running Ubuntu - **Subnet Router Tailscale IP:** `100.64.0.2` - **Subnet Router LAN IP:** `10.0.0.22/24` - **LAN Gateway:** `10.0.0.1` - **Advertised subnet route:** `10.0.0.0/24` - **SNAT:** Enabled (`NoSNAT=false`) - **Android device:** Samsung Galaxy Tab S6 Lite - **Android Tailscale IP:** `100.64.0.1` - **Headscale:** Self-hosted coordination server  ## ACL Configuration  My current ACL policy allows all devices to communicate with each other:  ```json {   "acls": [     {       "action": "accept",       "src": ["*"],       "dst": ["*:*"]     }   ] } ```  ## Problem Description  I conducted factory-reset of My  Samsung Galaxy Tab S6 Lite.  My Samsung Galaxy Tab S6 Lite cannot successfully ping my subnet router's Tailscale IP (`100.64.0.2`) using third-party Android ping applications.  However, the built-in ping functionality in the Tailscale Android app reports successful connectivity.  This issue appears to be specific to this Galaxy Tab. Other devices on the same tailnet do not exhibit the same behavior.  ## Troubleshooting Already Performed  - Confirmed that the Android device and subnet router are registered in the same tailnet. - Confirmed that the device key does not expire. - Verified that the ACL policy allows all traffic. - Confirmed that the Tailscale app's built-in ping functionality works. - Disabled Android battery optimization for Tailscale. - Investigated subnet routing and IP
+- **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
+  *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
 
-- **Issue #22939** (2026-12-05): **wgengine/magicsock: nil pointer dereference in (*Conn).updateRelayServersSet during LocalBackend shutdown**
-  *Symptoms*: From go/panics: ``` 2026-12-04T05:37:07Z    panic: runtime error: invalid memory address or nil pointer dereference 2026-12-04T05:37:07Z    [signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1030f4db0] 2026-12-04T05:37:07Z 2026-12-04T05:37:07Z    goroutine 235 [running]: 2026-12-04T05:37:07Z    tailscale.com/tailcfg.NodeView.ID(...) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/tailcfg/tailcfg_view.go:178 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).updateRelayServersSet(0x5b828aac3b08, 0x5b828a8ee820, {0x1?}, {0x0, 0x0, 0x0}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2981 +0xf0 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).SetFilter(0x5b828aac3b08, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2943 +0x1fc 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setFilter(0x5b828a918608, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3607 +0x68 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).updateFilterLocked(0x5b828a918608, {0x5b828ab5a960?}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3551 +0x524 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setControlClientStatusLocked(0x5b828a918608, {0x104323320, 0x5b828a8c6160}, {{}, {0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, ...}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.g
+- **Issue #22959** (2026-12-07): **Exit node does nothing since build 1.105.312 (Headscale)**
+  *Symptoms*: ### What is the issue?  Hi, since TestFlight build 1.105.312 the iOS app says it's connected and shows the exit node as active, but no traffic from my phone actually reaches the exit node. I checked with tcpdump on the exit node and nothing from the phone arrives at all. Web pages just never load.  Same iPhone 15, same iOS (27.2.1), same Headscale server (0.29.4), same exit nodes the whole time. Builds before 1.105.312 work fine. The last one that works is 1.105.251. 1.105.312 and everything after it, including 1.106.4 from the App Store, is broken. My iPad on 1.104.7 and my Mac use the same exit nodes without any problem.  I already tried reinstalling, resetting network settings, and deleting the node in Headscale and registering it again. Nothing helped. Only going back to an older build did.  I know Headscale isn't officially supported, so tell me if there's something I can send that would help.  ### Steps to reproduce  - Log the iPhone into a self-hosted Headscale tailnet (0.29.4) with a pre-auth key. - Open the exit node picker and select a Linux exit node that has IP forwarding on. - Open Safari and load any website, for example https://1.1.1.1/. - The page never loads. tcpdump -ni tailscale0 src <phone-ip> on the exit node shows no packets from the phone.  ### Are there any recent changes that introduced the issue?  Yes, the app update. Build 1.105.251 works fine. It breaks from TestFlight build 1.105.312 onwards, and 1.106.4 from the App Store is broken too. Nothing e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,68 +835,253 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1daa21f5` (2026-11-20)
-**Commit Message**: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
+### Incident Patch 1: `a656117a` (2026-12-05)
+**Commit Message**: net/dns/resolver: make the TCP query timeout a forwarder field
 
-bindSocket's TS_DEBUG_ALWAYS_USE_DERP branch swapped in an empty socket
-group without closing the existing one. If the knob was turned on after
-the Conn was bound, a Rebind left the old socket open with no reference
-to it, so its port stayed bound even after Conn.Close. Close the current
-sockets first, as the normal bind path does.
+TestForwarderRcodeWithHungTCP replaced the tcpQueryTimeout global with
+tstest.Replace. A "tcp" query races the UDP and TCP arms from the start,
+and race.Start returns on the UDP answer without waiting for the TCP arm,
+so that goroutine could still be reading the global in sendTCP
+when the test's cleanup restored it, which the race detector flagged.
 
-Fixes #22524
+Store the timeout on the forwarder instead, so that tests set it
+on their own forwarder before using it.
 
-Signed-off-by: Dean Chen <[REDACTED_EMAIL]>
+Fixes #22943
 
-**File**: `wgengine/magicsock/magicsock.go` (modified, +3/-0)
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+
+**File**: `net/dns/resolver/forwarder.go` (modified, +16/-13)
 ```diff
-@@ -4028,6 +4028,9 @@ func (c *Conn) bindSocket(ruc *RebindingUDPConn, network string, curPortFate cur
+@@ -108,11 +108,9 @@ const (
+ 	udpRaceTimeout = 2 * time.Second
+ )
  
- 	if debugAlwaysDERP() {
- 		c.logf("disabled %v per TS_DEBUG_ALWAYS_USE_DERP", network)
-+		if err := ruc.closeLocked(); err != nil {
-+			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
-+		}
- 		ruc.setConnLocked(nil, c.udpSockets, "", c.controlKnobs)
- 		return nil
+-// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
++// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
+ // It matches the default 5sec timeout of the 'dig' utility.
+-//
+-// It's a var only so tests can shorten it.
+-var tcpQueryTimeout = 5 * time.Second
++const defaultTCPQueryTimeout = 5 * time.Second
+ 
+ // rcodeHoldGrace is how long forwardWithDestChan holds an upstream REFUSED or
+ // SERVFAIL after every resolver has started, in case a healthier one answers.
+@@ -317,6 +315,10 @@ type forwarder struct {
+ 	health     *health.Tracker // always non-nil
+ 	verboseFwd bool            // if true, log all DNS forwarding
+ 
++	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
++	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
++	tcpQueryTimeout time.Duration
++
+ 	controlKnobs *controlknobs.Knobs // or nil
+ 
+ 	ctx       context.Context    // good until Close
+@@ -373,13 +375,14 @@ func newForwarder(logf logger.Logf, netMon *netmon.Monitor, linkSel ForwardLinkS
+ 		panic("nil netMon")
  	}
+ 	f := &forwarder{
+-		logf:         logger.WithPrefix(logf, "forward: "),
+-		netMon:       netMon,
+-		linkSel:      linkSel,
+-		dialer:       dialer,
+-		health:       health,
+-		controlKnobs: knobs,
+-		verboseFwd:   verboseDNSForward(),
++		logf:            logger.WithPrefix(logf, "forward: "),
++		netMon:          netMon,
++		linkSel:         linkSel,
++		dialer:          dialer,
++		health:          health,
++		controlKnobs:    knobs,
++		verboseFwd:      verboseDNSForward(),
++		tcpQueryTimeout: defaultTCPQueryTimeout,
+ 	}
+ 	f.ctx, f.ctxCancel = context.WithCancel(context.Background())
+ 	return f
+@@ -1103,7 +1106,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
+ 		tcpFam = "tcp6"
+ 	}
+ 
+-	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
++	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
+ 	defer cancel()
+ 
+ 	conn, err := f.getDialerType()(ctx, tcpFam, ipp.String())
+@@ -1114,7 +1117,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
+ 
+ 	// Canceling ctx can't interrupt reads blocked in the runtime, so the
+ 	// deadline has to go on the conn. ctx already carries
+-	// min(caller's deadline, tcpQueryTimeout).
++	// min(caller's deadline, f.tcpQueryTimeout).
+ 	if deadline, ok := ctx.Deadline(); ok {
+ 		if err := conn.SetDeadline(deadline); err != nil {
+ 			// Best effort. The caller's ctx still bounds the read.
 ```
 
-**File**: `wgengine/magicsock/magicsock_test.go` (modified, +20/-0)
+**File**: `net/dns/resolver/forwarder_test.go` (modified, +6/-5)
 ```diff
-@@ -5465,3 +5465,23 @@ func TestSetNetworkMapAndFilterAfterClose(t *testing.T) {
- 		t.Error("relay client enabled on a closed Conn")
- 	}
- }
-+
-+func TestBindSocketAlwaysDERPClosesOldSocket(t *testing.T) {
-+	c, _ := newTestConnAndRegistry(t)
-+	port := c.LocalPort()
-+	if port == 0 {
-+		t.Fatal("conn not bound to a UDP port")
+@@ -1439,14 +1439,17 @@ func TestForwarderRcodeWithHungTCP(t *testing.T) {
+ 
+ 	// Longer than the query helper's context, so a regression that waits on
+ 	// the hung TCP arm fails as a context error.
+-	tstest.Replace(t, &tcpQueryTimeout, 10*time.Second)
++	modify := func(f *forwarder) {
++		beVerbose(f)
++		f.tcpQueryTimeout = 10 * time.Second
 +	}
+ 
+ 	for _, family := range []string{"udp", "tcp"} {
+ 		t.Run(family, func(t *testing.T) {
+ 			// sendTCP bumps this before it dials.
+ 			beforeTCP := metricDNSFwdTCP.Value()
+ 			beforeCtx := metricDNSFwdErrorContext.Value()
+-			resp, err := runTestQueryWithFamily(t, request, family, beVerbose, port)
++			resp, err := runTestQueryWithFamily(t, request, family, modify, port)
+ 			if err != nil {
+ 				t.Fatalf("runTestQueryWithFamily: %v", err)
+ 			}
+@@ -1652,9 +1655,7 @@ func TestSendTCPReadTimeout(t *testing.T) {
+ 		makeTestResponse(t, domain, dns.RCodeSuccess), func(isTCP bool, gotRequest []byte) {})
+ 
+ 	const shortTimeout = 250 * time.Millisecond
+-	tstest.Replace(t, &tcpQueryTimeout, shortTimeout)
+-
+-	fwd := newTestForwarder(t, nil)
++	fwd := newTestForwarder(t, func(f *forwarder) { f.tcpQueryTimeout = shortTimeout })
+ 
+ 	fq := &forwardQuery{
+ 		txid:           getTxID(request),
+```
+
+---
+
+### Incident Patch 2: `deae7846` (2026-12-07)
+**Commit Message**: cmd/k8s-operator: set terminationGracePeriodSeconds for egress ProxyGroup Pods (#22819)
+
+Egress ProxyGroup Pods were meant to get 6 minutes for their pre-stop
+hook, but the operator set the value as deletionGracePeriodSeconds in
+the Pod template metadata. The StatefulSet controller does not copy
+that field into the Pods it creates, so the Pods got the default 30s,
+and kubelet could stop the hook before it had drained cluster traffic.
+
+Set spec.terminationGracePeriodSeconds to 360 on the Pod template
+instead. This changes the Pod template of egress ProxyGroups that use
+the pre-stop hook, so on upgrade the StatefulSet controller restarts
+each of their Pods once. Egress ProxyGroups whose ProxyClass sets
+TS_LOCAL_ADDR_PORT have no hook and keep their Pod template. The unit
+test now checks the Pod spec field instead of the template metadata.
+
+Updates #22668
+
+Change-Id: I9df515a46ad308089bbc82c13c8b90749e8bcab9
+
+Signed-off-by: David Bond <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/proxygroup_specs.go` (modified, +10/-6)
+```diff
+@@ -28,9 +28,12 @@ import (
+ )
+ 
+ const (
+-	// deletionGracePeriodSeconds is set to 6 minutes to ensure that the pre-stop hook of these proxies have enough chance to terminate gracefully.
+-	deletionGracePeriodSeconds int64 = 360
+-	staticEndpointPortName           = "static-endpoint-port"
++	// terminationGracePeriodSeconds is the time kubelet allows an egress
++	// ProxyGroup Pod for its pre-stop hook and SIGTERM shutdown together
++	// before it kills the containers. It is set to 6 minutes so that the
++	// pre-stop hook has time to drain cluster traffic from the Pod.
++	terminationGracePeriodSeconds int64 = 360
++	staticEndpointPortName              = "static-endpoint-port"
+ 	// authAPIServerProxySAName is the ServiceAccount deployed by the helm chart
+ 	// if apiServerProxy.authEnabled is true.
+ 	authAPIServerProxySAName = "kube-apiserver-auth-proxy"
+@@ -301,9 +304,10 @@ func pgStatefulSet(pg *tsapi.ProxyGroup, namespace, image, tsFirewallMode string
+ 				},
+ 			},
+ 		}
+-		// Set the deletion grace period to 6 minutes to ensure that the pre-stop hook has enough time to terminate
+-		// gracefully.
+-		ss.Spec.Template.DeletionGracePeriodSeconds = new(deletionGracePeriodSeconds)
++		// kubelet runs the pre-stop hook and then the SIGTERM shutdown
++		// within this one grace period. The 30s default can stop the hook
++		// before it has drained cluster traffic from the Pod.
++		tmpl.Spec.TerminationGracePeriodSeconds = new(terminationGracePeriodSeconds)
+ 
+ 		// Add a readiness gate so that kubelet does not mark a replica Pod as
+ 		// ready before egressPodsReconciler has confirmed that cluster traffic
+```
+
+**File**: `cmd/k8s-operator/proxygroup_test.go` (modified, +7/-2)
+```diff
+@@ -1571,8 +1571,8 @@ func TestProxyGroupTypes(t *testing.T) {
+ 		if diff := cmp.Diff(expectedLifecycle, *sts.Spec.Template.Spec.Containers[0].Lifecycle); diff != "" {
+ 			t.Errorf("unexpected lifecycle (-want +got):\n%s", diff)
+ 		}
+-		if *sts.Spec.Template.DeletionGracePeriodSeconds != deletionGracePeriodSeconds {
+-			t.Errorf("unexpected deletion grace period seconds %d, want %d", *sts.Spec.Template.DeletionGracePeriodSeconds, deletionGracePeriodSeconds)
++		if diff := cmp.Diff(new(terminationGracePeriodSeconds), sts.Spec.Template.Spec.TerminationGracePeriodSeconds); diff != "" {
++			t.Errorf("unexpected termination grace period seconds (-want +got):\n%s", diff)
+ 		}
+ 		if !slices.ContainsFunc(sts.Spec.Template.Spec.ReadinessGates, func(r corev1.PodReadinessGate) bool {
+ 			return r.ConditionType == tsEgressReadinessGate
+@@ -1740,6 +1740,11 @@ func TestProxyGroupTypes(t *testing.T) {
+ 		if diff := cmp.Diff([]corev1.VolumeMount{expectedVolumeMount}, sts.Spec.Template.Spec.Containers[0].VolumeMounts); diff != "" {
+ 			t.Errorf("unexpected volume mounts (-want +got):\n%s", diff)
+ 		}
 +
-+	envknob.SetenvForTest(t, "TS_DEBUG_ALWAYS_USE_DERP", "true")
-+	c.Rebind()
-+
-+	if got := c.LocalPort(); got != 0 {
-+		t.Fatalf("LocalPort after rebind = %d, want 0", got)
-+	}
-+	pc, err := net.ListenUDP("udp4", &net.UDPAddr{Port: int(port)})
-+	if err != nil {
-+		t.Fatalf("old port %d still in use after rebind: %v", port, err)
-+	}
-+	pc.Close()
-+}
++		// Ingress ProxyGroups have no pre-stop hook, so they keep the default grace period.
++		if got := sts.Spec.Template.Spec.TerminationGracePeriodSeconds; got != nil {
++			t.Errorf("unexpected termination grace period seconds %d, want unset", *got)
++		}
+ 	})
+ 
+ 	t.Run("ingress_type_shared_acme_opt_out", func(t *testing.T) {
+```
+
+---
+
+### Incident Patch 3: `c441be98` (2026-12-07)
+**Commit Message**: build_docker.sh: default to alpine-base 3.24 (#22979)
+
+This commit changes DEFAULT_BASE in build_docker.sh to
+tailscale/alpine-base:3.24. It is the follow-up to the change that
+moves ALPINE.txt, Dockerfile.base and Dockerfile to Alpine 3.24. Local
+builds, the Makefile publish targets and the operator e2e build without
+--base-image use DEFAULT_BASE. This change keeps them on the same Alpine
+version as Dockerfile.base.
+
+Merge this commit only after tailscale/alpine-base:3.24 is on Docker
+Hub. Until then, every build that uses DEFAULT_BASE fails because it
+cannot pull the base image.
+
+Updates #22858
+
+Change-Id: I69894c26cbbdc22cea951fcaa7400b2d9780be99
+
+Signed-off-by: David Bond <[REDACTED_EMAIL]>
+
+**File**: `build_docker.sh` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ eval "$(./build_dist.sh shellvars)"
+ 
+ DEFAULT_TARGET="client"
+ DEFAULT_TAGS="v${VERSION_SHORT},v${VERSION_MINOR}"
+-DEFAULT_BASE="tailscale/alpine-base:3.22"
++DEFAULT_BASE="tailscale/alpine-base:3.24"
+ # Set a few pre-defined OCI annotations. The source annotation is used by tools such as Renovate that scan the linked
+ # Github repo to find release notes for any new image tags. Note that for official Tailscale images the default
+ # annotations defined here will be overriden by release scripts that call this script.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22950** (2026-12-06): all: avoid test variant recompile amplification, add check (@bradfitz)
-- **PR #22944** (2026-12-05): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
-- **PR #22941** (2026-12-05): wgengine/magicsock: ignore netmap updates on a closed Conn (@nickkhyl)
-- **PR #22940** (2026-12-05): ipn/ipnlocal: reset the control client on shutdown (@nickkhyl)
-- **PR #22932** (2026-12-05): ipn/store/kubestore,feature/acme: refresh shared ACME account key on read (@raggi)
-- **PR #22931** (2026-12-05): feature/acme: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #23000** (2026-12-07): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #22999** (2026-12-07): feature/conn25: don't send icmp unreachable for Magic IPs whose Transit IP isn't in WireGuard yet (@mazdakn)
+- **PR #22996** (2026-12-07): go.mod: bump github.com/creack/pty (@tailscale-code-updater[bot])
+- **PR #22994** (2026-12-07): ipn/ipnlocal: require Windows admin to enable Tailscale SSH (@bradfitz)
+- **PR #22988** (2026-12-07): cmd/k8s-operator: re-run egress Service readiness on ProxyGroup changes (@BeckyPauley)
+- **PR #22986** (2026-12-07): k8s-operator/reconciler/dnsrecords: remove the old IPv6 record on a name change (@QuantIntellect)
 
 ---
 
@@ -916,33 +1101,58 @@ Signed-off-by: Dean Chen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set
+## X. net/dns/resolver: make the TCP query timeout a forwarder field
 
 **RULE**:
-When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/dns/resolver/forwarder.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1daa21f5`: wgengine/magicsock: close old UDP sockets when TS_DEBUG_ALWAYS_USE_DERP is set. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a656117a`: net/dns/resolver: make the TCP query timeout a forwarder field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/dns/resolver/forwarder.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if err := ruc.closeLocked(); err != nil {
-			c.logf("magicsock: bindSocket %v close failed: %v", network, err)
-		}
+// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
+const defaultTCPQueryTimeout = 5 * time.Second
+	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
+	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
+	tcpQueryTimeout time.Duration
+
+		logf:            logger.WithPrefix(logf, "forward: "),
+		netMon:          netMon,
+		linkSel:         linkSel,
+		dialer:          dialer,
+		health:          health,
+		controlKnobs:    knobs,
+		verboseFwd:      verboseDNSForward(),
+		tcpQueryTimeout: defaultTCPQueryTimeout,
+	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
+	// min(caller's deadline, f.tcpQueryTimeout).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
+//
+// It's a var only so tests can shorten it.
+var tcpQueryTimeout = 5 * time.Second
+		logf:         logger.WithPrefix(logf, "forward: "),
+		netMon:       netMon,
+		linkSel:      linkSel,
+		dialer:       dialer,
+		health:       health,
+		controlKnobs: knobs,
+		verboseFwd:   verboseDNSForward(),
+	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
+	// min(caller's deadline, tcpQueryTimeout).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1daa21f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a656117a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

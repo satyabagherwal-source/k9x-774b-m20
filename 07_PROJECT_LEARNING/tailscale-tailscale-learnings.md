@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `55a858e2`  
+> **Source Version**: `6081a920`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:39:54.590Z  
+> **Timestamp**: 2026-12-08T00:11:36.587Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:39:54.585Z  
+> **Harvest Timestamp**: 2026-12-08T00:11:36.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40469 stars
+- **Stars / Engagement**: 40487 stars
 
 ---
 
@@ -800,11 +800,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22953** (2026-12-06): **Android Device Cannot Ping Subnet Router's Tailscale IP**
-  *Symptoms*: ### What is the issue?  ## Environment  - **Subnet Router:** Proxmox LXC container running Ubuntu - **Subnet Router Tailscale IP:** `100.64.0.2` - **Subnet Router LAN IP:** `10.0.0.22/24` - **LAN Gateway:** `10.0.0.1` - **Advertised subnet route:** `10.0.0.0/24` - **SNAT:** Enabled (`NoSNAT=false`) - **Android device:** Samsung Galaxy Tab S6 Lite - **Android Tailscale IP:** `100.64.0.1` - **Headscale:** Self-hosted coordination server  ## ACL Configuration  My current ACL policy allows all devices to communicate with each other:  ```json {   "acls": [     {       "action": "accept",       "src": ["*"],       "dst": ["*:*"]     }   ] } ```  ## Problem Description  I conducted factory-reset of My  Samsung Galaxy Tab S6 Lite.  My Samsung Galaxy Tab S6 Lite cannot successfully ping my subnet router's Tailscale IP (`100.64.0.2`) using third-party Android ping applications.  However, the built-in ping functionality in the Tailscale Android app reports successful connectivity.  This issue appears to be specific to this Galaxy Tab. Other devices on the same tailnet do not exhibit the same behavior.  ## Troubleshooting Already Performed  - Confirmed that the Android device and subnet router are registered in the same tailnet. - Confirmed that the device key does not expire. - Verified that the ACL policy allows all traffic. - Confirmed that the Tailscale app's built-in ping functionality works. - Disabled Android battery optimization for Tailscale. - Investigated subnet routing and IP
+- **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
+  *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
 
-- **Issue #22939** (2026-12-05): **wgengine/magicsock: nil pointer dereference in (*Conn).updateRelayServersSet during LocalBackend shutdown**
-  *Symptoms*: From go/panics: ``` 2026-12-04T05:37:07Z    panic: runtime error: invalid memory address or nil pointer dereference 2026-12-04T05:37:07Z    [signal SIGSEGV: segmentation violation code=0x2 addr=0x0 pc=0x1030f4db0] 2026-12-04T05:37:07Z 2026-12-04T05:37:07Z    goroutine 235 [running]: 2026-12-04T05:37:07Z    tailscale.com/tailcfg.NodeView.ID(...) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/tailcfg/tailcfg_view.go:178 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).updateRelayServersSet(0x5b828aac3b08, 0x5b828a8ee820, {0x1?}, {0x0, 0x0, 0x0}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2981 +0xf0 2026-12-04T05:37:07Z    tailscale.com/wgengine/magicsock.(*Conn).SetFilter(0x5b828aac3b08, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/wgengine/magicsock/magicsock.go:2943 +0x1fc 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setFilter(0x5b828a918608, 0x5b828a8ee820) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3607 +0x68 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).updateFilterLocked(0x5b828a918608, {0x5b828ab5a960?}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.go:3551 +0x524 2026-12-04T05:37:07Z    tailscale.com/ipn/ipnlocal.(*LocalBackend).setControlClientStatusLocked(0x5b828a918608, {0x104323320, 0x5b828a8c6160}, {{}, {0x0, 0x0}, {0x0, 0x0}, 0x1, 0x1, ...}) 2026-12-04T05:37:07Z    tailscale.com@v1.104.7/ipn/ipnlocal/local.g
+- **Issue #22959** (2026-12-07): **Exit node does nothing since build 1.105.312 (Headscale)**
+  *Symptoms*: ### What is the issue?  Hi, since TestFlight build 1.105.312 the iOS app says it's connected and shows the exit node as active, but no traffic from my phone actually reaches the exit node. I checked with tcpdump on the exit node and nothing from the phone arrives at all. Web pages just never load.  Same iPhone 15, same iOS (27.2.1), same Headscale server (0.29.4), same exit nodes the whole time. Builds before 1.105.312 work fine. The last one that works is 1.105.251. 1.105.312 and everything after it, including 1.106.4 from the App Store, is broken. My iPad on 1.104.7 and my Mac use the same exit nodes without any problem.  I already tried reinstalling, resetting network settings, and deleting the node in Headscale and registering it again. Nothing helped. Only going back to an older build did.  I know Headscale isn't officially supported, so tell me if there's something I can send that would help.  ### Steps to reproduce  - Log the iPhone into a self-hosted Headscale tailnet (0.29.4) with a pre-auth key. - Open the exit node picker and select a Linux exit node that has IP forwarding on. - Open Safari and load any website, for example https://1.1.1.1/. - The page never loads. tcpdump -ni tailscale0 src <phone-ip> on the exit node shows no packets from the phone.  ### Are there any recent changes that introduced the issue?  Yes, the app update. Build 1.105.251 works fine. It breaks from TestFlight build 1.105.312 onwards, and 1.106.4 from the App Store is broken too. Nothing e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -821,135 +821,253 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55a858e2` (2026-12-07)
-**Commit Message**: go.mod: bump 7 modules
+### Incident Patch 1: `a656117a` (2026-12-05)
+**Commit Message**: net/dns/resolver: make the TCP query timeout a forwarder field
 
-* github.com/gokrazy/breakglass: https://github.com/gokrazy/breakglass/compare/dde5ec3a2b06...6cf2a08c8727
-* github.com/gokrazy/firmware: https://github.com/gokrazy/firmware/compare/fe094a467208...3eaf0652d10a
-* github.com/gokrazy/gokrazy: https://github.com/gokrazy/gokrazy/compare/a7049fa5ff69...ba7da99298fe
-* github.com/gokrazy/kernel.amd64: https://github.com/gokrazy/kernel.amd64/compare/b070e9db2522...1f895a66a2af
-* github.com/gokrazy/kernel.arm64: https://github.com/gokrazy/kernel.arm64/compare/b85bb6b92057...8916e5793656
-* github.com/gokrazy/kernel.rpi: https://github.com/gokrazy/kernel.rpi/compare/306cb2ad08ed...9a48c0a724ab
-* github.com/gokrazy/rpi-eeprom: https://github.com/gokrazy/rpi-eeprom/compare/fb3324aa4fc1...2ad72c875d66
-* github.com/gokrazy/serial-busybox: already current
+TestForwarderRcodeWithHungTCP replaced the tcpQueryTimeout global with
+tstest.Replace. A "tcp" query races the UDP and TCP arms from the start,
+and race.Start returns on the UDP answer without waiting for the TCP arm,
+so that goroutine could still be reading the global in sendTCP
+when the test's cleanup restored it, which the race detector flagged.
 
-Triggered by the gokrazy-bump workflow's schedule.
+Store the timeout on the forwarder instead, so that tests set it
+on their own forwarder before using it.
 
-Updates #1866
+Fixes #22943
 
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-**File**: `flake.nix` (modified, +1/-1)
+**File**: `net/dns/resolver/forwarder.go` (modified, +16/-13)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
- }
--# nix-direnv cache busting line: sha256-vI/pNavK+rfP2jgDPkv4A66wMeLINGu2RgpNOsThfy8=
-+# nix-direnv cache busting line: sha256-1qT4rH4s4KDY4N4z4KqQzQ1aFKJcHt4Y/819ki4d84g=
+@@ -108,11 +108,9 @@ const (
+ 	udpRaceTimeout = 2 * time.Second
+ )
+ 
+-// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
++// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
+ // It matches the default 5sec timeout of the 'dig' utility.
+-//
+-// It's a var only so tests can shorten it.
+-var tcpQueryTimeout = 5 * time.Second
++const defaultTCPQueryTimeout = 5 * time.Second
+ 
+ // rcodeHoldGrace is how long forwardWithDestChan holds an upstream REFUSED or
+ // SERVFAIL after every resolver has started, in case a healthier one answers.
+@@ -317,6 +315,10 @@ type forwarder struct {
+ 	health     *health.Tracker // always non-nil
+ 	verboseFwd bool            // if true, log all DNS forwarding
+ 
++	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
++	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
++	tcpQueryTimeout time.Duration
++
+ 	controlKnobs *controlknobs.Knobs // or nil
+ 
+ 	ctx       context.Context    // good until Close
+@@ -373,13 +375,14 @@ func newForwarder(logf logger.Logf, netMon *netmon.Monitor, linkSel ForwardLinkS
+ 		panic("nil netMon")
+ 	}
+ 	f := &forwarder{
+-		logf:         logger.WithPrefix(logf, "forward: "),
+-		netMon:       netMon,
+-		linkSel:      linkSel,
+-		dialer:       dialer,
+-		health:       health,
+-		controlKnobs: knobs,
+-		verboseFwd:   verboseDNSForward(),
++		logf:            logger.WithPrefix(logf, "forward: "),
++		netMon:          netMon,
++		linkSel:         linkSel,
++		dialer:          dialer,
++		health:          health,
++		controlKnobs:    knobs,
++		verboseFwd:      verboseDNSForward(),
++		tcpQueryTimeout: defaultTCPQueryTimeout,
+ 	}
+ 	f.ctx, f.ctxCancel = context.WithCancel(context.Background())
+ 	return f
+@@ -1103,7 +1106,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
+ 		tcpFam = "tcp6"
+ 	}
+ 
+-	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
++	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
+ 	defer cancel()
+ 
+ 	conn, err := f.getDialerType()(ctx, tcpFam, ipp.String())
+@@ -1114,7 +1117,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
+ 
+ 	// Canceling ctx can't interrupt reads blocked in the runtime, so the
+ 	// deadline has to go on the conn. ctx already carries
+-	// min(caller's deadline, tcpQueryTimeout).
++	// min(caller's deadline, f.tcpQueryTimeout).
+ 	if deadline, ok := ctx.Deadline(); ok {
+ 		if err := conn.SetDeadline(deadline); err != nil {
+ 			// Best effort. The caller's ctx still bounds the read.
 ```
 
-**File**: `flakehashes.json` (modified, +2/-2)
+**File**: `net/dns/resolver/forwarder_test.go` (modified, +6/-5)
 ```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-p9nDA2qdVtXEspOoAsYUwRi1IbLU5L8xl4/eHDlGDc4=",
--    "sri": "sha256-vI/pNavK+rfP2jgDPkv4A66wMeLINGu2RgpNOsThfy8="
-+    "goModSum": "sha256-bBoXLw/17CZhgp7jdqw3+LZ1iBL8UDecWHSZWEZANyc=",
-+    "sri": "sha256-1qT4rH4s4KDY4N4z4KqQzQ1aFKJcHt4Y/819ki4d84g="
-   }
- }
+@@ -1439,14 +1439,17 @@ func TestForwarderRcodeWithHungTCP(t *testing.T) {
+ 
+ 	// Longer than the query helper's context, so a regression that waits on
+ 	// the hung TCP arm fails as a context error.
+-	tstest.Replace(t, &tcpQueryTimeout, 10*time.Second)
++	modify := func(f *forwarder) {
++		beVerbose(f)
++		f.tcpQueryTimeout = 10 * time.Second
++	}
+ 
+ 	for _, family := range []string{"udp", "tcp"} {
+ 		t.Run(family, func(t *testing.T) {
+ 			// sendTCP bumps this before it dials.
+ 			beforeTCP := metricDNSFwdTCP.Value()
+ 			beforeCtx := metricDNSFwdErrorContext.Value()
+-			resp, err := runTestQueryWithFamily(t, request, family, beVerbose, port)
++			resp, err := runTestQueryWithFamily(t, request, family, modify, port)
+ 			if err != nil {
+ 				t.Fatalf("runTestQueryWithFamily: %v", err)
+ 			}
+@@ -1652,9 +1655,7 @@ func TestSendTCPReadTimeout(t *testing.T) {
+ 		makeTestResponse(t, domain, dns.RCodeSuccess), func(isTCP bool, gotRequest []byte) {})
+ 
+ 	const shortTimeout = 250 * time.Millisecond
+-	tstest.Replace(t, &tcpQueryTimeout, shortTimeout)
+-
+-	fwd := newTestForwarder(t, nil)
++	fwd := newTestForwarder(t, func(f *forwarder) { f.tcpQueryTimeout = shortTimeout })
+ 
+ 	fq := &forwardQuery{
+ 		txid:           getTxID(request),
 ```
 
-**File**: `go.mod` (modified, +7/-7)
+---
+
+### Incident Patch 2: `deae7846` (2026-12-07)
+**Commit Message**: cmd/k8s-operator: set terminationGracePeriodSeconds for egress ProxyGroup Pods (#22819)
+
+Egress ProxyGroup Pods were meant to get 6 minutes for their pre-stop
+hook, but the operator set the value as deletionGracePeriodSeconds in
+the Pod template metadata. The StatefulSet controller does not copy
+that field into the Pods it creates, so the Pods got the default 30s,
+and kubelet could stop the hook before it had drained cluster traffic.
+
+Set spec.terminationGracePeriodSeconds to 360 on the Pod template
+instead. This changes the Pod template of egress ProxyGroups that use
+the pre-stop hook, so on upgrade the StatefulSet controller restarts
+each of their Pods once. Egress ProxyGroups whose ProxyClass sets
+TS_LOCAL_ADDR_PORT have no hook and keep their Pod template. The unit
+test now checks the Pod spec field instead of the template metadata.
+
+Updates #22668
+
+Change-Id: I9df515a46ad308089bbc82c13c8b90749e8bcab9
+
+Signed-off-by: David Bond <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/proxygroup_specs.go` (modified, +10/-6)
 ```diff
-@@ -56,13 +56,13 @@ require (
- 	github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9
- 	github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6
- 	github.com/godbus/dbus/v5 v5.2.2
--	github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06
--	github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208
--	github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69
--	github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522
--	github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057
--	github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed
--	github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1
-+	github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727
-+	github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a
-+	github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe
-+	github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af
-+	github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656
-+	github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab
-+	github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66
- 	github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7
- 	github.com/golang/groupcache v0.0.0-20241129210726-2c02b8208cf8
- 	github.com/golang/snappy v1.0.0
+@@ -28,9 +28,12 @@ import (
+ )
+ 
+ const (
+-	// deletionGracePeriodSeconds is set to 6 minutes to ensure that the pre-stop hook of these proxies have enough chance to terminate gracefully.
+-	deletionGracePeriodSeconds int64 = 360
+-	staticEndpointPortName           = "static-endpoint-port"
++	// terminationGracePeriodSeconds is the time kubelet allows an egress
++	// ProxyGroup Pod for its pre-stop hook and SIGTERM shutdown together
++	// before it kills the containers. It is set to 6 minutes so that the
++	// pre-stop hook has time to drain cluster traffic from the Pod.
++	terminationGracePeriodSeconds int64 = 360
++	staticEndpointPortName              = "static-endpoint-port"
+ 	// authAPIServerProxySAName is the ServiceAccount deployed by the helm chart
+ 	// if apiServerProxy.authEnabled is true.
+ 	authAPIServerProxySAName = "kube-apiserver-auth-proxy"
+@@ -301,9 +304,10 @@ func pgStatefulSet(pg *tsapi.ProxyGroup, namespace, image, tsFirewallMode string
+ 				},
+ 			},
+ 		}
+-		// Set the deletion grace period to 6 minutes to ensure that the pre-stop hook has enough time to terminate
+-		// gracefully.
+-		ss.Spec.Template.DeletionGracePeriodSeconds = new(deletionGracePeriodSeconds)
++		// kubelet runs the pre-stop hook and then the SIGTERM shutdown
++		// within this one grace period. The 30s default can stop the hook
++		// before it has drained cluster traffic from the Pod.
++		tmpl.Spec.TerminationGracePeriodSeconds = new(terminationGracePeriodSeconds)
+ 
+ 		// Add a readiness gate so that kubelet does not mark a replica Pod as
+ 		// ready before egressPodsReconciler has confirmed that cluster traffic
 ```
 
-**File**: `go.sum` (modified, +14/-14)
+**File**: `cmd/k8s-operator/proxygroup_test.go` (modified, +7/-2)
 ```diff
-@@ -368,26 +368,26 @@ github.com/godbus/dbus/v5 v5.2.2/go.mod h1:3AAv2+hPq5rdnr5txxxRwiGjPXamgoIHgz9FP
- github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
- github.com/gogo/protobuf v1.3.2 h1:Ov1cvc58UF3b5XjBnZv7+opcTcQFZebYjWzi34vdm4Q=
- github.com/gogo/protobuf v1.3.2/go.mod h1:P1XiOD3dCwIKUDQYPy72D8LYyHL2YPYrpS2s69NZV8Q=
--github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06 h1:VjRDvYAUi7mHpJEc91ajA0Z9nJLRp3M5b6pJzutu+94=
--github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06/go.mod h1:M9ky4HU/P2mQb6uB/C4Jr1LIUIPi8QDQxE4SLRcMNaE=
--github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208 h1:NEjH/4ntYGLjt58ZIJ6lQjuDL6PoreH1E8nDzx1pJZI=
--github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
-+github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727 h1:hW3UANXiMdRlwXhyfoM5hLC1FCo/d5itmqQwTFXBlqk=
-+github.com/gokrazy/breakglass v0.0.0-20261206081926-6cf2a08c8727/go.mod h1:JpkxyUdui5fBTeTLzg0KV3kudIUoIR8BkLhhDZwu71k=
-+github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a h1:tAbAFtVtrsJYeA6pGTKTfadq7eaE0GAk/ljOLt6XRwE=
-+github.com/gokrazy/firmware v0.0.0-20261205152340-3eaf0652d10a/go.mod h1:x8Lwd/ZFqJTBWUGW7yt/qwgxO8/AHh5KGFYJ4yfH+FE=
- github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4 h1:XFo3EqnHUbmAySp7zqms8ee/tU8bM9k+YzT7L4o5CcQ=
- github.com/gokrazy/gokapi v0.0.0-20251205165548-0927bab199d4/go.mod h1:+StofDb/2cMb7vbA2znaNolgp9SadTYeyRIFtdhH1KQ=
- github.com/gokrazy/gokrazy v0.0.0-20200501080617-f3445e01a904/go.mod h1:pq6rGHqxMRPSaTXaCMzIZy0wLDusAJyoVNyNo05RLs0=
--github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69 h1:CyUpLQH9yiRGcCaCsN48S3piRMVWTwU5KSDriHbRmr0=
--github.com/gokrazy/gokrazy v0.0.0-20261129162231-a7049fa5ff69/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
-+github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe h1:B9gkHM2t3RzmoUVnKdBkyrUz/5AZ5eitiHcgvIXZaSc=
-+github.com/gokrazy/gokrazy v0.0.0-20261203123523-ba7da99298fe/go.mod h1:0wkjH6J7OkTbmylZHGkNroLuMzPWdjRoBNePV+vYn6s=
- github.com/gokrazy/internal v0.0.0-20200407075822-660ad467b7c9/go.mod h1:LA5TQy7LcvYGQOy75tkrYkFUhbV2nl5qEBP47PSi2JA=
- github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a h1:/v2IMyEONpxhcgdxj74fgkw3p50v8vmsL1iXIrAwqVY=
- github.com/gokrazy/internal v0.0.0-20261128123317-01432452f84a/go.mod h1:y9mqi+x8HZ1ghbO6l1unXDorDOrlMfF5kzX31SP4LLU=
--github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522 h1:J7L5us+++0HkrG01bsMShAKhYPhmebJwOxjgpmJ5NvU=
--github.com/gokrazy/kernel.amd64 v0.0.0-20261123123548-b070e9db2522/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
--github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057 h1:Q8ezu0oy6d0Xq9Kg+flU+9l/iPxvV/Trq8mw0XhJ7F4=
--github.com/gokrazy/kernel.arm64 v0.0.0-20261123124018-b85bb6b92057/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
--github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed h1:ReX4RgRM17p5k4VBJGr+wB0nklj8JpxKQm64Th5FT3w=
--github.com/gokrazy/kernel.rpi v0.0.0-20261127185013-306cb2ad08ed/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
--github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1 h1:ajf+/PkmxPYnsVFwxXImuK2mov7ZGiYJEkNVkSNvMzA=
--github.com/gokrazy/rpi-eeprom v0.0.0-20261118113622-fb3324aa4fc1/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
-+github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af h1:hsEQ3qn6AEA+n5tK4J1iE1gA4ZZdaKmic970dKuYktw=
-+github.com/gokrazy/kernel.amd64 v0.0.0-20261206115756-1f895a66a2af/go.mod h1:bcNzFtcy9x+l7l4KUqOkVFyIqrtWn8U92Jo9ZEOckbw=
-+github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656 h1:THaBCzLzNLjq0C59drF8NUM68Nc6ucjTeDpeILY0t2U=
-+github.com/gokrazy/kernel.arm64 v0.0.0-20261206121427-8916e5793656/go.mod h1:WWx72LXHEesuJxbopusRfSoKJQ6ffdwkT0DZditdrLo=
-+github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab h1:VF+L0F0saeD75wjeS5Z+rdSY/2r1OqqFMlcLnP6lIU0=
-+github.com/gokrazy/kernel.rpi v0.0.0-20261205152307-9a48c0a724ab/go.mod h1:p5uBeUWKZVv3KJWWD6s9MpAjPjGJUe2CmKDML+5pm6U=
-+github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66 h1:NNI0nMpfEOV/3BU7fFMTLAla2Ox+EpRAWnBxG5Z0qLY=
-+github.com/gokrazy/rpi-eeprom v0.0.0-20261205152436-2ad72c875d66/go.mod h1:vabxV1M+i6S3rGuWoFieHxCJW3jlob3rqe0KV82j+0o=
- github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7 h1:gurTGc4sL7Ik+IKZ29rhGgHNZQTXPtEXLw+aM9E+/HE=
- github.com/gokrazy/serial-busybox v0.0.0-20250119153030-ac58ba7574e7/go.mod h1:OYcG5tSb+QrelmUOO4EZVUFcIHyyZb0QDbEbZFUp1TA=
- github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 h1:DACJavvAHhabrF08vX0COfcOBJRhZ8lUbR+ZWIs0Y5g=
+@@ -1571,8 +1571,8 @@ func TestProxyGroupTypes(t *testing.T) {
+ 		if diff := cmp.Diff(expectedLifecycle, *sts.Spec.Template.Spec.Containers[0].Lifecycle); diff != "" {
+ 			t.Errorf("unexpected lifecycle (-want +got):\n%s", diff)
+ 		}
+-		if *sts.Spec.Template.DeletionGracePeriodSeconds != deletionGracePeriodSeconds {
+-			t.Errorf("unexpected deletion grace period seconds %d, want %d", *sts.Spec.Template.DeletionGracePeriodSeconds, deletionGracePeriodSeconds)
++		if diff := cmp.Diff(new(terminationGracePeriodSeconds), sts.Spec.Template.Spec.TerminationGracePeriodSeconds); diff != "" {
++			t.Errorf("unexpected termination grace period seconds (-want +got):\n%s", diff)
+ 		}
+ 		if !slices.ContainsFunc(sts.Spec.Template.Spec.ReadinessGates, func(r corev1.PodReadinessGate) bool {
+ 			return r.ConditionType == tsEgressReadinessGate
+@@ -1740,6 +1740,11 @@ func TestProxyGroupTypes(t *testing.T) {
+ 		if diff := cmp.Diff([]corev1.VolumeMount{expectedVolumeMount}, sts.Spec.Template.Spec.Containers[0].VolumeMounts); diff != "" {
+ 			t.Errorf("unexpected volume mounts (-want +got):\n%s", diff)
+ 		}
++
++		// Ingress ProxyGroups have no pre-stop hook, so they keep the default grace period.
++		if got := sts.Spec.Template.Spec.TerminationGracePeriodSeconds; got != nil {
++			t.Errorf("unexpected termination grace period seconds %d, want unset", *got)
++		}
+ 	})
+ 
+ 	t.Run("ingress_type_shared_acme_opt_out", func(t *testing.T) {
 ```
 
-**File**: `shell.nix` (modified, +1/-1)
+---
+
+### Incident Patch 3: `c441be98` (2026-12-07)
+**Commit Message**: build_docker.sh: default to alpine-base 3.24 (#22979)
+
+This commit changes DEFAULT_BASE in build_docker.sh to
+tailscale/alpine-base:3.24. It is the follow-up to the change that
+moves ALPINE.txt, Dockerfile.base and Dockerfile to Alpine 3.24. Local
+builds, the Makefile publish targets and the operator e2e build without
+--base-image use DEFAULT_BASE. This change keeps them on the same Alpine
+version as Dockerfile.base.
+
+Merge this commit only after tailscale/alpine-base:3.24 is on Docker
+Hub. Until then, every build that uses DEFAULT_BASE fails because it
+cannot pull the base image.
+
+Updates #22858
+
+Change-Id: I69894c26cbbdc22cea951fcaa7400b2d9780be99
+
+Signed-off-by: David Bond <[REDACTED_EMAIL]>
+
+**File**: `build_docker.sh` (modified, +1/-1)
 ```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-vI/pNavK+rfP2jgDPkv4A66wMeLINGu2RgpNOsThfy8=
-+# nix-direnv cache busting line: sha256-1qT4rH4s4KDY4N4z4KqQzQ1aFKJcHt4Y/819ki4d84g=
+@@ -26,7 +26,7 @@ eval "$(./build_dist.sh shellvars)"
+ 
+ DEFAULT_TARGET="client"
+ DEFAULT_TAGS="v${VERSION_SHORT},v${VERSION_MINOR}"
+-DEFAULT_BASE="tailscale/alpine-base:3.22"
++DEFAULT_BASE="tailscale/alpine-base:3.24"
+ # Set a few pre-defined OCI annotations. The source annotation is used by tools such as Renovate that scan the linked
+ # Github repo to find release notes for any new image tags. Note that for official Tailscale images the default
+ # annotations defined here will be overriden by release scripts that call this script.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22974** (2026-12-07): go.mod: bump 7 modules (@tailscale-code-updater[bot])
-- **PR #22971** (2026-12-07): go.mod: bump github.com/safchain/ethtool (@tailscale-code-updater[bot])
-- **PR #22970** (2026-12-07): wgengine/winnet: call the network list manager directly, drop go-ole (@nickkhyl)
-- **PR #22969** (2026-12-07): go.mod: bump github.com/tailscale/certstore (@tailscale-code-updater[bot])
-- **PR #22964** (2026-12-06): util/winutil: remove unused Restart Manager code (@nickkhyl)
-- **PR #22963** (2026-12-06): control/controlclient: don't use spaces in test names (@nickkhyl)
+- **PR #23000** (2026-12-07): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #22999** (2026-12-07): feature/conn25: don't send icmp unreachable for Magic IPs whose Transit IP isn't in WireGuard yet (@mazdakn)
+- **PR #22996** (2026-12-07): go.mod: bump github.com/creack/pty (@tailscale-code-updater[bot])
+- **PR #22994** (2026-12-07): ipn/ipnlocal: require Windows admin to enable Tailscale SSH (@bradfitz)
+- **PR #22988** (2026-12-07): cmd/k8s-operator: re-run egress Service readiness on ProxyGroup changes (@BeckyPauley)
+- **PR #22986** (2026-12-07): k8s-operator/reconciler/dnsrecords: remove the old IPv6 record on a name change (@QuantIntellect)
 
 ---
 
@@ -969,28 +1087,55 @@ Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go.mod: bump 7 modules
+## X. net/dns/resolver: make the TCP query timeout a forwarder field
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/dns/resolver/forwarder.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55a858e2`: go.mod: bump 7 modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a656117a`: net/dns/resolver: make the TCP query timeout a forwarder field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/dns/resolver/forwarder.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-1qT4rH4s4KDY4N4z4KqQzQ1aFKJcHt4Y/819ki4d84g=
+// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
+const defaultTCPQueryTimeout = 5 * time.Second
+	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
+	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
+	tcpQueryTimeout time.Duration
+
+		logf:            logger.WithPrefix(logf, "forward: "),
+		netMon:          netMon,
+		linkSel:         linkSel,
+		dialer:          dialer,
+		health:          health,
+		controlKnobs:    knobs,
+		verboseFwd:      verboseDNSForward(),
+		tcpQueryTimeout: defaultTCPQueryTimeout,
+	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
+	// min(caller's deadline, f.tcpQueryTimeout).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-vI/pNavK+rfP2jgDPkv4A66wMeLINGu2RgpNOsThfy8=
+// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
+//
+// It's a var only so tests can shorten it.
+var tcpQueryTimeout = 5 * time.Second
+		logf:         logger.WithPrefix(logf, "forward: "),
+		netMon:       netMon,
+		linkSel:      linkSel,
+		dialer:       dialer,
+		health:       health,
+		controlKnobs: knobs,
+		verboseFwd:   verboseDNSForward(),
+	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
+	// min(caller's deadline, tcpQueryTimeout).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55a858e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a656117a` are properly handled with clean fallback behavior.
