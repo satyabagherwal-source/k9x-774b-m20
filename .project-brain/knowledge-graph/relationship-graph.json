@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T16:15:56.503Z",
+  "updated_at": "2026-12-08T16:32:38.599Z",
   "statistics": {
-    "total_nodes": 825,
+    "total_nodes": 826,
     "total_edges": 307,
     "domain_distribution": {
-      "D": 455,
+      "D": 456,
       "M": 1,
       "H": 181,
       "J": 27,
@@ -18403,6 +18403,28 @@
       ],
       "created_at": "2026-12-08T16:15:56.503Z",
       "updated_at": "2026-12-08T16:15:56.503Z"
+    },
+    "DOM-D-C920EAF6": {
+      "id": "DOM-D-C920EAF6",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): rustls/rustls",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  \n> **Source**: github ([https://github.com/rustls/rustl -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  \n> **Source**: github ([https://github.com/rustls/rustl",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://rustls-rustls/rustls-rustls-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T16:32:06.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rustls-rustls)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-08T16:32:38.599Z",
+      "updated_at": "2026-12-08T16:32:38.599Z"
     }
   },
   "edges": [

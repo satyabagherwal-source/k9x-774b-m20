@@ -3,7 +3,7 @@
 > **Source Version**: `hf-burner22-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:55:01.961Z  
+> **Timestamp**: 2026-12-08T16:31:43.530Z  
 > **Learning ID**: `learn-huggingface-burner22-numbat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/burner22/numbat](https://huggingface.co/burner22/numbat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:01.957Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:43.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3804 downloads | 399 likes
+- **Stars / Engagement**: 1401 downloads | 399 likes
 
 ---
 

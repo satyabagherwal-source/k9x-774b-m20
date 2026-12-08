@@ -4,24 +4,24 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "f3572eba",
+  "source_version": "29b0420a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T17:07:51.143Z",
+  "timestamp": "2026-12-08T16:32:01.387Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `f3572eba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T17:07:51.143Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `29b0420a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T16:32:01.387Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustls/rustls:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:07:49.293Z  
+> **Harvest Timestamp**: 2026-12-08T16:32:00.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7956 stars
+- **Stars / Engagement**: 7967 stars
 
 ---
 
@@ -1528,24 +1528,25 @@ use rustls::client::{
 };
 use rustls::crypto::hpke::HpkePublicKey;
 use rustls::crypto::kx::NamedGroup;
-use rustls::crypto::{
-    Credentials, CryptoProvider, Identity, SelectedCredential, SignatureScheme, Signer, SigningKey,
-    VerifiedIdentity,
-};
+use rustls::crypto::{CryptoProvider, SelectedCredential, SignatureScheme, VerifiedIdentity};
 use rustls::enums::{ApplicationProtocol, CertificateType};
 use rustls::error::{ApiMisuse, CertificateError, EncryptedClientHelloError};
-use rustls::pki_types::{ServerName, SubjectPublicKeyInfoDer};
+use rustls::pki_types::ServerName;
 use rustls::server::danger::SignatureVerificationInput;
-use rustls::{ClientConfig, DistinguishedName, Error};
+use rustls::{ClientConfig, Error};
 
 use super::compress::{CompressionAlgs, ExpandingAlgorithm, RandomAlgorithm, ShrinkingAlgorithm};
 use super::opts::Options;
 use super::{
-    ALL_HPKE_SUITES, Credential, GREASE_25519_PUBKEY, GREASE_HPKE_SUITE, KeyLogMemo,
-    load_root_certs, lookup_scheme, quit,
+    ALL_HPKE_SUITES, CredentialChoice, GREASE_25519_PUBKEY, GREASE_HPKE_SUITE, KeyLogMemo,
+    LoadedCredential, certificate_types, check_raw_public_key, load_root_certs, quit,
 };
 
-pub(crate) fn config(opts: &Options, key_log: &Arc<KeyLogMemo>) -> Arc<ClientConfig> {
+pub(crate) fn config(
+    opts: &Options,
+    key_log: &Arc<KeyLogMemo>,
+    choice: &Arc<CredentialChoice>,
+) -> Arc<ClientConfig> {
     let provider = Arc::new(opts.provider());
     let cfg = ClientConfig::builder(provider.clone());
 
@@ -1592,24 +1593,42 @@ pub(crate) fn config(opts: &Options, key_log: &Arc<KeyLogMemo>) -> Arc<ClientCon
             opts.ocsp,
             opts.enable_ocsp_stapling,
             opts.expected_server_names(),
+            opts.verify_fail && opts.verify_peer,
+            opts.accepted_peer_cert_types(),
             &provider,
         )));
 
-    let mut cfg = match opts.credentials.configured() {
+    let mut cfg = match opts.credentials.configured()
+        || !opts
+            .available_client_cert_types
+            .is_empty()
+    {
         true => {
-            let mut resolver = MultipleClientCredentialResolver {
-                expect_selected: opts.credentials.expect_selected,
-                ..Default::default()
+            let default = opts
+                .credentials
+                .default
+                .configured()
+                .then(|| LoadedCredential::new(&opts.credentials.default, &provider));
+            let additional = opts
+                .credentials
+                .additional
+                .iter()
+                .map(|cred| LoadedCredential::new(cred, &provider))
+                .collect::<Vec<_>>();
+            let types = match opts
+                .available_client_cert_types
+                .is_empty()
+            {
+                true => certificate_types(additional.iter().chain(default.iter())),
+                false => Vec::leak(opts.available_client_cert_types.clone()),
             };
 
-            if opts.credentials.default.configured() {
-                let cred = &opts.credentials.default;
-                resolver.set_default(cred.load_from_file(&provider), cred)
-            }
-
-            for cred in opts.credentials.additional.iter() {
-                resolver.add(cred.load_from_file(&provider), cred);
-            }
+            let resolver = MultipleClientCredentialResolver {
+                additional,
+                default,
+                types,
+                choice: choice.clone(),
+            };
 
             cfg.with_client_credential_resolver(Arc::new(resolver))
                 .unwrap()
@@ -1676,6 +1695,8 @@ struct DummyServerAuth {
     enable_ocsp_stapling: bool,
     expect_server_names: Vec<ServerName<'static>>,
     server_name_index: AtomicUsize,
+    fail: bool,
+    accepted_cert_types: &'static [CertificateType],
 }
 
 impl DummyServerAuth {
@@ -1684,6 +1705,8 @@ impl DummyServerAuth {
         ocsp: OcspValidation,
         enable_ocsp_stapling: bool,
         expect_server_names: Vec<ServerName<'static>>,
+        fail: bool,
+        accepted_cert_types: &'static [CertificateType],
         provider: &CryptoProvider,
     ) -> Self {
         Self {
@@ -1696,6 +1719,8 @@ impl DummyServerAuth {
             enable_ocsp_stapling,
             expect_server_names,
             server_name_index: AtomicUsize::new(0),
+            fail,
+            accepted_cert_types,
         }
     }
 }
@@ -1705,11 +1730,15 @@ impl ServerVerifier for DummyServerAuth {
         &self,
         identity: &ServerIdentity<'a, '_>,
     ) -> Result<VerifiedIdentity<'a>, Error> {
+        check_raw_public_key(identity.identity)?;
         if !self.expect_server_names.is_empty() {
             let expect_server_name = &self.expect_server_names[self
                 .server_name_index
                 .fetch_add(1, Ordering::SeqCst)];
             assert_eq!(identity.server_name, expect_server_name);
+        }
+        if self.fail {
+            return Err(CertificateError::ApplicationVerificationFailure.into());
         }
         if let OcspValidation::Reject = self.ocsp {
             return Err(CertificateError::InvalidOcspResponse.into());
@@ -1741,6 +1770,10 @@ impl ServerVerifier for DummyServerAuth {
         self.enable_ocsp_stapling
     }
 
+    fn supported_certificate_types(&self) -> &'static [CertificateType] {
+        self.accepted_cert_types
+    }
+
     fn hash_config(&self, h: &mut dyn Hasher) {
         self.parent.hash_config(h)
     }
@@ -1756,63 +1789,29 @@ pub(crate) enum OcspValidation {
     Reject,
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 struct MultipleClientCredentialResolver {
-    additional: Vec<ClientCert>,
-    default: Option<ClientCert>,
-    expect_selected: Option<isize>,
-}
-
-impl MultipleClientCredentialResolver {
-    fn add(&mut self, key: Credentials, meta: &Credential) {
-        self.additional
-            .push(ClientCert::new(key, meta));
-    }
-
-    fn set_default(&mut self, key: Credentials, meta: &Credential) {
-        self.default = Some(ClientCert::new(key, meta));
-    }
+    additional: Vec<LoadedCredential>,
+    default: Option<LoadedCredential>,
+    types: &'static [CertificateType],
+    choice: Arc<CredentialChoice>,
 }
 
 impl client::ClientCredentialResolver for MultipleClientCredentialResolver {
     fn resolve(&self, request: &CredentialRequest<'_>) -> Option<SelectedCredential> {
+        let usable = |cert: &&LoadedCredential| cert.cert_type() == request.negotiated_type();
+
         // `sig_schemes` is in server preference order, so respect that.
         let sig_schemes = request.signature_schemes();
         let root_hint_subjects = request.root_hint_subjects();
         for sig_scheme in sig_schemes.iter().copied() {
             for (i, cert) in self.additional.iter().enumerate() {
-                // if the server sends any issuer hints, respect them
-                if cert.must_match_issuer && !cert.any_issuer_matches_hints(root_hint_subjects) {
+                if !usable(&cert) {
                     continue;
                 }
 
-                if let Some(signer) = cert.certkey.signer(&[sig_scheme]) {
-                    assert!(
-                        Some(i as isize) == self.expect_selected || self.expect_selected.is_none()
-                    );
-                    return Some(signer);
-                }
-            }
-        }
-
-        if let Some(cert) = &self.default
-            && let Some(signer) = cert.certkey.signer(sig_schemes)
-        {
-            assert!(matches!(self.expect_selected, Some(-1) | None));
-            return Some(signer);
-        }
-
-        assert_eq!(self.expect_selected, None);
-
-        let all_must_match_issuer = self
-            .additional
-            .iter()
-            .chain(self.default.iter())
-            .all(|item| item.must_match_issuer);
-
-        quit(match all_must_match_issuer {
-            true => ":NO_MATCHING_ISSUER:",
-  
+                // if the server sends any issuer hints, respect them
+                if cert.must_match_issuer && !cert.any
 ```
 
 ### Core Architecture Module: `bogo/src/compress.rs`
@@ -1968,6 +1967,7 @@ impl compress::CertCompressor for RandomAlgorithm {
 
 use core::any::Any;
 use core::fmt::Debug;
+use core::sync::atomic::{AtomicIsize, Ordering};
 use std::borrow::Cow;
 use std::io::{self, Read, Write};
 use std::sync::{Arc, Mutex};
@@ -1980,19 +1980,20 @@ use nix::unistd::Pid;
 use rustls::client::{ClientConfig, EchStatus};
 use rustls::crypto::hpke::Hpke;
 use rustls::crypto::{
-    Credentials, CryptoProvider, Identity, SignatureScheme, WebPkiSupportedAlgorithms,
+    Credentials, CryptoProvider, HashAlgorithm, Identity, SignatureScheme, Signer, SigningKey,
+    WebPkiSupportedAlgorithms,
 };
-use rustls::enums::ProtocolVersion;
+use rustls::enums::{CertificateType, ProtocolVersion};
 use rustls::error::{
     AlertDescription, ApiMisuse, CertificateError, Error, InvalidMessage, PeerIncompatible,
     PeerMisbehaved,
 };
 use rustls::pki_types::pem::PemObject;
-use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName};
+use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName, SubjectPublicKeyInfoDer};
 use rustls::server::ServerConfig;
 use rustls::{
-    ClientSide, Connection, HandshakeKind, IoState, RootCertStore, ServerSide, SideData, Tcp,
-    TlsInputBuffer, VecInput,
+    ClientSide, Connection, DistinguishedName, HandshakeKind, IoState, RootCertStore, ServerSide,
+    SideData, Tcp, TlsInputBuffer, VecInput,
 };
 use rustls_aws_lc_rs::{
     ECDSA_P256_SHA256, ECDSA_P256_SHA384, ECDSA_P256_SHA512, ECDSA_P384_SHA256, ECDSA_P384_SHA384,
@@ -2055,9 +2056,10 @@ pub fn main() {
     }
 
     let key_log = Arc::new(KeyLogMemo::default());
+    let choice = Arc::new(CredentialChoice::default());
     let mut config = match opts.side {
-        Side::Client => SideConfig::Client(client::config(&opts, &key_log)),
-        Side::Server => SideConfig::Server(server::config(&opts, &key_log)),
+        Side::Client => SideConfig::Client(client::config(&opts, &key_log, &choice)),
+        Side::Server => SideConfig::Server(server::config(&opts, &key_log, &choice)),
     };
 
     for i in 0..opts.resumes + 1 {
@@ -2077,11 +2079,11 @@ pub fn main() {
                     .connect(server_name)
                     .build(&mut output)
                     .unwrap();
-                exec(&opts, sess, output, &key_log, i);
+                exec(&opts, sess, output, &key_log, &choice, i);
             }
             SideConfig::Server(config) => {
                 let sess = Connection::new(config.clone()).unwrap();
-                exec(&opts, sess, Vec::new(), &key_log, i);
+                exec(&opts, sess, Vec::new(), &key_log, &choice, i);
             }
         }
 
@@ -2089,8 +2091,8 @@ pub fn main() {
             opts.tickets = false;
 
             match &mut config {
-                SideConfig::Server(server) => *server = server::config(&opts, &key_log),
-                SideConfig::Client(client) => *client = client::config(&opts, &key_log),
+                SideConfig::Server(server) => *server = server::config(&opts, &key_log, &choice),
+                SideConfig::Client(client) => *client = client::config(&opts, &key_log, &choice),
             };
         }
 
@@ -2099,7 +2101,7 @@ pub fn main() {
                 .clone_from(&opts.on_resume_ech_config_list);
             opts.expect_ech_accept = opts.on_resume_expect_ech_accept;
             if let SideConfig::Client(client_cfg) = &mut config {
-                *client_cfg = client::config(&opts, &key_log);
+                *client_cfg = client::config(&opts, &key_log, &choice);
             }
         }
 
@@ -2113,8 +2115,10 @@ fn exec(
     mut sess: Connection<impl SideData, Tcp>,
     mut output: Vec<u8>,
     key_log: &KeyLogMemo,
+    choice: &CredentialChoice,
     count: usize,
 ) {
+    choice.reset();
     let mut sent_message = false;
 
     let addrs = [
@@ -2244,16 +2248,7 @@ fn exec(
             .unwrap();
             sess.write((&secrets.server_traffic_secret).into(), &mut output)
                 .unwrap();
-            sess.write((&secrets.client_traffic_secret).into(), &mut output)
-                .unwrap();
-            sent_exporter = true;
-        }
-
-        if opts.send_key_update && !sent_key_update && !sess.is_handshaking() {
-            sess.refresh_traffic_keys(&mut output)
-                .unwrap();
-            sent_key_update = true;
-     
+            sess.write((&se
 ```
 
 
@@ -2262,17 +2257,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3506** (2026-12-07): **Take semver-compatible dependency updates (0.23)**
-  *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
+- **Issue #3511** (2026-12-08): **fix(bogo): Pass AWS-LC dylib paths on macOS**
+  *Symptoms*: BoGo starts the Rustls shim directly to probe for handshake-hint support. On macOS, `dyld` aborts before the shim reaches `main` when it cannot find the AWS-LC dylib. This affects the default FIPS build and non-FIPS builds with `AWS_LC_SYS_STATIC=0`.  Get the shim executable and AWS-LC library directories from the same Cargo build. Pass the directories through `DYLD_FALLBACK_LIBRARY_PATH` and propagate BoGo's exit status for macOS FIPS runs.  On `main`, the BoGo and LLVM coverage jobs run on Ubuntu ARM64. The macOS build-and-test job skips the ignored BoGo tests.  ## Testing  With nightly LLVM branch instrumentation on macOS ARM64, FIPS passed 1,503 cases and both non-FIPS builds passed 1,493 each. The forced-dynamic run used three shards. An invalid runner flag returned status `2` through the FIPS launcher.
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416642 | 2429470 | ⚠️ [12828](https://bench.rustls.dev/comparisons/caa8b108a545eebbb9e7425a501660f464389a82:e476075ed69b86fc5422a69a60370538fdc83ce1/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.53%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client | 2423164 | 2410059 | [-13105](https://bench.rustls.dev/comparisons/caa8b108a545eebbb9e7425a501660f464389a82:e476075ed69b86fc5422a69a60370538fdc83ce1/cachegrind-diff/han
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3506?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.39%. Comparing base ([`caa8b10`](https://app.codecov.io/gh/rustls/rustls/commit/caa8b108a545eebbb9e7425a501660f464389a82?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`e476075`](https://app.codecov.io/gh/rustls/rustls/commit/e476075ed69b86fc5422a69a60370538fdc83ce1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23    #3506   +/-   ## ====================================
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3511?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.97%. Comparing base ([`036a8ee`](https://app.codecov.io/gh/rustls/rustls/commit/036a8eebc899e9d14e97a919873de3f67a9b7cc4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`86d98ba`](https://app.codecov.io/gh/rustls/rustls/commit/86d98bad03bf9572ee383225de1571c1b1a1b1f9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3511   +/-   ## ======================================= 
+  > Sorry this is not of interest. I'd appreciate a little less of this kind of contribution. Thanks!
 
-- **Issue #3505** (2026-12-07): **Take semver-compatible dependency updates**
-  *Symptoms*: In particular, update serde_json past https://rustsec.org/advisories/RUSTSEC-2026-0649.html.
+- **Issue #3508** (2026-12-07): **Deprecate implicit provider config construction**
+  *Symptoms*: On ths plus side:  - Flushes out people who are implicitly using ring without noticing the deprecation - Prepares people for what's coming (hopefully soon) in 0.24, allowing them to give feedback  On the minus side:  - Inflicts additional churn on top of the changes from 0.24 (hopefully soon) and the ring deprecation
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 12356454 | 12440705 | [84251](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (0.68%) | 1.17% | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10924400 | 10861770 | [-62630](https://bench.rustls.dev/comparisons/713a71d3084670a6b098672d6abe4ef84144a58c:9f8052d23770be9cf1d95da7012a59114a4caeeb/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.57%) | 1.15% | | handshake_session_id_aws_lc_rs_1.3_rsa_aes_client | 41796816 | 41860551 | [63735](https:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3505?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`713a71d`](https://app.codecov.io/gh/rustls/rustls/commit/713a71d3084670a6b098672d6abe4ef84144a58c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`9f8052d`](https://app.codecov.io/gh/rustls/rustls/commit/9f8052d23770be9cf1d95da7012a59114a4caeeb?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3505 
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 1389261 | 1384773 | ✅ [-4488](https://bench.rustls.dev/comparisons/eeae774f2532a4659836e2ad4fc694c54a91c65a:ebe3a2c3f4c5aacc3ed42b1aa0bf73b1ae0af6d7/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (-0.32%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2295735 | 2300991 | ⚠️ [5256](https://bench.rustls.dev/comparisons/eeae774f2532a4659836e2ad4fc694c54a91c65a:ebe3a2c3f4c5aacc3ed42b1aa0bf73b1ae0af6d7/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (0.23%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenar
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3508?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.28%. Comparing base ([`eeae774`](https://app.codecov.io/gh/rustls/rustls/commit/eeae774f2532a4659836e2ad4fc694c54a91c65a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`ebe3a2c`](https://app.codecov.io/gh/rustls/rustls/commit/ebe3a2c3f4c5aacc3ed42b1aa0bf73b1ae0af6d7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##           rel-0.23    #3508      +/-   ## ==============================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2289,456 +2284,139 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3572eba` (2026-12-01)
-**Commit Message**: test(quic): Resubmit unconsumed handshake bytes
+### Incident Patch 1: `29b0420a` (2026-12-02)
+**Commit Message**: bogo: fix duplicated `DisabledTests` entry
 
-Follow the read_hs contract by retaining the incomplete message. A
-one-byte-short prefix consumes nothing. Completing the message
-reaches the expected protocol error.
-
-**File**: `rustls-test/tests/api/quic.rs` (modified, +19/-21)
+**File**: `bogo/config.json.in` (modified, +0/-1)
 ```diff
-@@ -1529,28 +1529,26 @@ fn test_fragmented_append() {
-         .build_quic(quic::Version::V1, b"client params"[..].into())
-         .unwrap();
- 
--    // Construct a message that is too large to fit in a single QUIC packet.
--    // We want the partial pieces to be large enough to overflow the deframer's
--    // 4096 byte buffer if mishandled.
--    let mut out = vec![0; 4096];
--    let len_bytes = u32::to_be_bytes(9266_u32);
--    out[1..4].copy_from_slice(&len_bytes[1..]);
--
--    // Read the message - this will put us into a joining handshake message state, buffering
--    // 4096 bytes into the deframer buffer.
--    client
--        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
--        .unwrap();
-+    let fragment_len = 4096;
-+    let body_len = 2 * fragment_len;
-+    let mut message = encoding::handshake_framing(HandshakeType::MessageHash, vec![0; body_len]);
- 
--    // Read the message again - once more it isn't a complete message, so we'll try to
--    // append another 4096 bytes into the deframer buffer.
--    //
--    // If the deframer mishandles writing into the used buffer space this will panic with
--    // an index out of range error:
--    //   range end index 8192 out of range for slice of length 4096
--    client
--        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
--        .unwrap();
-+    // Present two fragments' worth of data, then all but the last byte.
-+    for received in [fragment_len, body_len, message.len() - 1] {
-+        let mut input = SliceInput::new(&mut message[..received]);
-+        client
-+            .read_hs(&mut input, Space::Initial)
-+            .unwrap();
-+        assert_eq!(input.into_used(), 0);
-+    }
-+
-+    // The deframer must see the complete message before rejecting its type.
-+    assert_eq!(
-+        client
-+            .read_hs(&mut SliceInput::new(&mut message), Space::Initial)
-+            .unwrap_err(),
-+        Error::InvalidMessage(InvalidMessage::UnexpectedMessage("MessageHash")),
-+    );
- }
- 
- #[test]
+@@ -47,7 +47,6 @@
+     "CertificateSelection-Server-SignatureAlgorithmImpactsECDHEOnly-TLS-TLS12": "these need the CBC and static-RSA cipher suites, which we do not implement",
+     "CertificateVerificationPassesOnResume-*": "we do not reverify certificates on resumption, so this passes without exercising anything",
+     "CheckClientCertificateTypes": "we don't check TLS1.2 CertificateRequest.certificate_types",
+-    "CheckClientCertificateTypes": "we don't check TLS1.2 CertificateRequest.certificate_types",
+     "CheckECDSACurve-TLS12": "we don't have this check",
+     "CheckLeafCurve": "we don't check this in TLS1.2 (note CheckLeafCurve-TLS13 works)",
+     "CheckRecordVersion-*": "we don't look at record version",
 ```
 
 ---
 
-### Incident Patch 2: `be03d2ec` (2026-12-02)
-**Commit Message**: Introduce `PeerIncompatible::ClientCertificateTypeExtensionRequired`
+### Incident Patch 2: `5cb7bf02` (2026-12-07)
+**Commit Message**: bogo: move `FixedSignatureSchemeSigningKey` to main.rs
 
-This gives a separate, more-specific error when a client can only send an
-RPK, but the server omits `client_certificate_type` (so implicitly stating
-support solely for X.509) and then requests client authentication.
-
-**File**: `bogo/src/main.rs` (modified, +3/-0)
+**File**: `bogo/src/client.rs` (modified, +4/-25)
 ```diff
-@@ -899,6 +899,9 @@ fn handle_err(opts: &Options, err: Error) -> ! {
-         Error::PeerIncompatible(PeerIncompatible::KeyShareExtensionRequired) => {
-             quit(":MISSING_KEY_SHARE:")
-         }
-+        Error::PeerIncompatible(PeerIncompatible::ClientCertificateTypeExtensionRequired) => {
-+            quit(":UNKNOWN_CERTIFICATE_TYPE:")
-+        }
-         Error::PeerIncompatible(PeerIncompatible::IncorrectCertificateTypeExtension) => {
-             quit(":UNSUPPORTED_CERTIFICATE:")
-         }
-```
-
-**File**: `rustls/src/client/test.rs` (modified, +61/-22)
-```diff
-@@ -28,8 +28,9 @@ use crate::enums::{
+@@ -11,20 +11,19 @@ use rustls::client::{
+ use rustls::crypto::hpke::HpkePublicKey;
+ use rustls::crypto::kx::NamedGroup;
+ use rustls::crypto::{
+-    Credentials, CryptoProvider, Identity, SelectedCredential, SignatureScheme, Signer, SigningKey,
+-    VerifiedIdentity,
++    Credentials, CryptoProvider, Identity, SelectedCredential, SignatureScheme, VerifiedIdentity,
  };
- use crate::error::{Error, InvalidMessage, PeerIncompatible, PeerMisbehaved};
- use crate::msgs::{
--    CertificateChain, ChangeCipherSpecPayload, ClientHelloPayload, Codec, Compression, ECCurveType,
--    EcParameters, EncryptedExtensions, ExtensionType, HandshakeMessagePayload, HandshakePayload,
-+    CertificateChain, CertificateRequestExtensions, CertificateRequestPayloadTls13,
-+    ChangeCipherSpecPayload, ClientHelloPayload, Codec, Compression, ECCurveType, EcParameters,
-+    EncryptedExtensions, ExtensionType, HandshakeMessagePayload, HandshakePayload,
-     HelloRetryRequest, HelloRetryRequestExtensions, KeyShareEntry, LengthPrefixedBuffer,
-     ListLength, MaybeEmpty, Message, MessagePayload, NewSessionTicketExtensions,
-     NewSessionTicketPayloadTls13, Random, Reader, ServerEcdhParams, ServerExtensions,
-@@ -992,9 +993,9 @@ fn test_client_requiring_rpk_rejects_server_that_only_offers_x509_id() {
- }
+ use rustls::enums::{ApplicationProtocol, CertificateType};
+ use rustls::error::{ApiMisuse, CertificateError, EncryptedClientHelloError};
+-use rustls::pki_types::{ServerName, SubjectPublicKeyInfoDer};
++use rustls::pki_types::ServerName;
+ use rustls::server::danger::SignatureVerificationInput;
+ use rustls::{ClientConfig, DistinguishedName, Error};
  
- #[test]
--fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission() {
-+fn test_client_requiring_rpk_accepts_server_that_omits_client_type_without_certificate_request() {
-     client_requiring_rpk_receives_server_ee(
--        Err(PeerIncompatible::IncorrectCertificateTypeExtension.into()),
-+        Ok(()),
-         EncryptedExtensions {
-             server_certificate_type: Some(CertificateType::RawPublicKey),
-             ..EncryptedExtensions::default()
-@@ -1003,6 +1004,27 @@ fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission()
-     );
- }
+ use super::compress::{CompressionAlgs, ExpandingAlgorithm, RandomAlgorithm, ShrinkingAlgorithm};
+ use super::opts::Options;
+ use super::{
+-    ALL_HPKE_SUITES, Credential, GREASE_25519_PUBKEY, GREASE_HPKE_SUITE, KeyLogMemo,
+-    load_root_certs, lookup_scheme, quit,
++    ALL_HPKE_SUITES, Credential, FixedSignatureSchemeSigningKey, GREASE_25519_PUBKEY,
++    GREASE_HPKE_SUITE, KeyLogMemo, load_root_certs, lookup_scheme, quit,
+ };
  
-+#[test]
-+fn test_client_requiring_rpk_rejects_server_that_only_demands_x509_by_omission() {
-+    client_requiring_rpk_receives_encrypted(
-+        Err(PeerIncompatible::ClientCertificateTypeExtensionRequired.into()),
-+        vec![
-+            HandshakePayload::EncryptedExtensions(Box::new(EncryptedExtensions {
-+                server_certificate_type: Some(CertificateType::RawPublicKey),
-+                ..EncryptedExtensions::default()
-+            })),
-+            HandshakePayload::CertificateRequestTls13(CertificateRequestPayloadTls13 {
-+                context: SizedPayload::from(Vec::new()),
-+                extensions: CertificateRequestExtensions {
-+                    signature_algorithms: Some(vec![SignatureScheme::ECDSA_NISTP256_SHA256]),
-+                    ..CertificateRequestExtensions::default()
-+                },
-+            }),
-+        ],
-+        &TEST_PROVIDER,
-+    );
-+}
-+
- #[test]
- fn test_client_requiring_rpk_rejects_server_that_only_demands_x509() {
-     client_requiring_rpk_receives_server_ee(
-@@ -1034,6 +1056,23 @@ fn client_requiring_rpk_receives_server_ee(
-     expected: Result<(), Error>,
-     encrypted_extensions: EncryptedExtensions<'_>,
-     provider: &CryptoProvider,
-+) {
-+    client_requiring_rpk_receives_encrypted(
-+        expected,
-+        vec![HandshakePayload::EncryptedExtensions(Box::new(
-+            encrypted_extensions,
-+        ))],
-+        provider,
-+    );
-+}
-+
-+/// Feeds `ServerHello` and then each of `encrypted` to a client requiring RPKs.
-+///
-+/// Every message but the last must be accepted; the last must give `expected`.
-+fn client_requiring_rpk_receives_encrypted(
-+    expected: Result<(), Error>,
-+    encrypted: Vec<HandshakePayload<'_>>,
-+    provider: &CryptoProvider,
- ) {
-     let provider = Arc::new(CryptoProvider {
-         tls12_cipher_suites: Cow::default(),
-@@ -1086,26 +1125,26 @@ fn client_requiring_rpk_receives_server_ee(
-         .unwrap();
-     process(&mut input, &mut conn).unwrap();
- 
--    let ee = Message {
--        version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
--        payload: MessagePayload::handshake(HandshakeMessagePayload(
--            HandshakePayload::EncryptedExtensions(Box::new(encrypted_extensions)),
--        )),
--    };
--
-     let mut encrypter = fake_server_crypto.server_handshake_encrypter();
--    let ee = Record::<Payload<'_>>::from(ee);
--    let ee = ee.borrow_outbound();
--    let mut enc_ee = Vec::new();
--    encrypter
--        .encrypt(ee, 0, &mut enc_ee)
--        .unwrap();
--
--    input
--        .read(&mut enc_ee.as_slice())
--        .unwrap();
-+    let count = encrypted.len();
-+    for (seq, payload) in encrypted.into_iter().enumerate() {
-+        let msg = Message {
-+            version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
-+            payload: MessagePayload::handshake(HandshakeMessagePayload(payload)),
-+        };
-+        let msg = Record::<Payload<'_>>::from(msg);
-+        let mut enc = Vec::new();
-+        encrypter
-+            .encrypt(msg.borrow_outbound(), seq as u64, &mut enc)
-+            .unwrap();
-+        input.read(&mut enc.as_slice()).unwrap();
- 
--    assert_eq!(process(&mut input, &mut conn), expected);
-+        let result = process(&mut input, &mut conn);
-+        match seq + 1 == count {
-+            true => assert_eq!(result, expected),
-+            false => result.unwrap(),
-+        }
-+    }
- }
- 
- #[test]
-```
-
-**File**: `rustls/src/client/tls13.rs` (modified, +24/-9)
-```diff
-@@ -579,13 +579,15 @@ impl State<ClientSide> for ExpectEncryptedExtensions {
-             return Err(Error::NoApplicationProtocol);
-         }
- 
--        check_cert_type(
--            self.hs
--                .config
--                .resolver()
--                .supported_certificate_types(),
--            exts.client_certificate_type,
--        )?;
-+        if exts.client_certificate_type.is_some() {
-+            check_cert_type(
-+                self.hs
-+                    .config
-+                    .resolver()
-+                    .supported_certificate_types(),
-+                exts.client_certificate_type,
-+            )?;
-+        }
- 
-         check_cert_type(
-             self.hs
-@@ -988,9 +990,22 @@ impl ExpectCertificateRequest {
-             })
-             .copied();
- 
-+        let negotiated_client_type = match self.negotiated_client_type {
-+            Some(negotiated) => negotiated,
-+            None => match self
-+                .hs
-+                .config
-+                .resolver()
-+                .supported_certificate_types()
-+            {
-+                [] => CertificateType::X509,
-+                supported if supported.contains(&CertificateType::X509) => CertificateType::X509,
-+                _ => return Err(PeerIncompatible::ClientCertificateTypeExtensionRequired.into()),
-+            },
-+        };
-+
-         let client_auth = ClientAuthDetails::resolve(
--            self.negotiated_client_type
--                .unwrap_or(CertificateType::X509),
-+            negotiated_client_type,
-             self.hs.config.resolver().as_ref(),
-             certreq
-                 .extensions
-```
-
-**File**: `rustls/src/error/mod.rs` (modified, +1/-0)
-```diff
-@@ -1375,6 +1375,7 @@ impl From<PeerMisbehaved> for AlertDescription {
- #[non_exhaustive]
- #[derive(Clone, Copy, Debug, PartialEq)]
- pub enum PeerIncompatible {
-+    ClientCertificateTypeExtensionRequired,
-     EcPointsExtensionRequired,
-     ExtendedMainSecretExtensionRequired,
-     IncorrectCertificateTypeExtension,
-```
-
----
-
-### Incident Patch 3: `7abf9802` (2026-12-02)
-**Commit Message**: Check certificate_type extensions are omitted as required
-
-**File**: `bogo/src/main.rs` (modified, +3/-0)
-```diff
-@@ -873,6 +873,9 @@ fn handle_err(opts: &Options, err: Error) -> ! {
-         Error::InvalidMessage(InvalidMessage::IllegalEmptyCertificateAuthoritiesExtension) => {
-             quit(":ERROR_PARSING_EXTENSION:")
-         }
-+        Error::InvalidMessage(InvalidMessage::IllegalX509OnlyCertificateTypesExtension) => {
-+            quit(":DECODE_ERROR:")
-+        }
-         Error::DecryptError => quit(":DECRYPTION_FAILED_OR_BAD_RECORD_MAC:"),
-         Error::NoApplicationProtocol => quit(":NO_APPLICATION_PROTOCOL:"),
-         Error::PeerIncompatible(
-```
-
-**File**: `rustls/src/error/mod.rs` (modified, +6/-0)
-```diff
-@@ -1194,6 +1194,11 @@ pub enum InvalidMessage {
-     UnknownCertificateExtension,
-     /// A peer sent an empty TLS1.3 `certificate_authorities` extension
-     IllegalEmptyCertificateAuthoritiesExtension,
-+    /// A client sent a `client_certificate_type` or `server_certificate_type` extension
-+    /// containing only X.509, which [RFC 7250 section 4.1] requires it to omit.
-+    ///
-+    /// [RFC 7250 section 4.1]: https://www.rfc-editor.org/info/rfc7250#section-4.1
-+    IllegalX509OnlyCertificateTypesExtension,
- }
- 
- impl From<InvalidMessage> for AlertDescription {
-@@ -1203,6 +1208,7 @@ impl From<InvalidMessage> for AlertDescription {
-             InvalidMessage::DuplicateExtension(_) => Self::IllegalParameter,
-             InvalidMessage::MisplacedExtension(_) => Self::IllegalParameter,
-             InvalidMessage::UnsupportedCompression => Self::IllegalParameter,
-+            InvalidMessage::IllegalX509OnlyCertificateTypesExtension => Self::IllegalParameter,
-             InvalidMessage::UnknownHelloRetryRequestExtension => Self::UnsupportedExtension,
-             InvalidMessage::CertificatePayloadTooLarge => Self::BadCertificate,
-             _ => Self::DecodeError,
-```
-
-**File**: `rustls/src/error/tests.rs` (modified, +4/-0)
-```diff
-@@ -633,6 +633,10 @@ fn alert_mapping() {
-             InvalidMessage::UnsupportedCompression.into(),
-             Ok(AlertDescription::IllegalParameter),
-         ),
-+        (
-+            InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into(),
-+            Ok(AlertDescription::IllegalParameter),
-+        ),
-         (
-             InvalidMessage::UnknownHelloRetryRequestExtension.into(),
-             Ok(AlertDescription::UnsupportedExtension),
-```
-
-**File**: `rustls/src/msgs/client_hello.rs` (modified, +6/-0)
-```diff
-@@ -425,6 +425,12 @@ impl<'a> Codec<'a> for ClientExtensions<'a> {
-             return Err(InvalidMessage::IllegalEmptyCertificateAuthoritiesExtension);
-         }
- 
-+        for types in [&out.client_certificate_types, &out.server_certificate_types] {
-+            if let Some([CertificateType::X509]) = types.as_deref() {
-+                return Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension);
-+            }
-+        }
-+
-         Ok(out)
+ pub(crate) fn config(opts: &Options, key_log: &Arc<KeyLogMemo>) -> Arc<ClientConfig> {
+@@ -356,26 +355,6 @@ impl ClientCert {
      }
  }
+ 
+-#[derive(Debug)]
+-struct FixedSignatureSchemeSigningKey {
+-    key: Box<dyn SigningKey>,
+-    scheme: SignatureScheme,
+-}
+-
+-impl SigningKey for FixedSignatureSchemeSigningKey {
+-    fn choose_scheme(&self, offered: &[SignatureScheme]) -> Option<Box<dyn Signer>> {
+-        if offered.contains(&self.scheme) {
+-            self.key.choose_scheme(&[self.scheme])
+-        } else {
+-            self.key.choose_scheme(&[])
+-        }
+-    }
+-
+-    fn public_key(&self) -> Option<SubjectPublicKeyInfoDer<'_>> {
+-        self.key.public_key()
+-    }
+-}
+-
+ struct ClientCacheWithSpecificKxHints {
+     delay: u32,
+     kx_hint: Option<NamedGroup>,
 ```
 
-**File**: `rustls/src/server/test.rs` (modified, +60/-5)
+**File**: `bogo/src/main.rs` (modified, +23/-2)
 ```diff
-@@ -26,7 +26,7 @@ use crate::crypto::{
-     SingleCredential, TEST_PROVIDER, TLS13_TEST_SUITE, tls12, tls12_only,
+@@ -18,15 +18,16 @@ use nix::unistd::Pid;
+ use rustls::client::{ClientConfig, EchStatus};
+ use rustls::crypto::hpke::Hpke;
+ use rustls::crypto::{
+-    Credentials, CryptoProvider, Identity, SignatureScheme, WebPkiSupportedAlgorithms,
++    Credentials, CryptoProvider, Identity, SignatureScheme, Signer, SigningKey,
++    WebPkiSupportedAlgorithms,
  };
- use crate::enums::{ApplicationProtocol, CertificateType, ProtocolVersion};
--use crate::error::{Error, PeerIncompatible, PeerMisbehaved};
-+use crate::error::{Error, InvalidMessage, PeerIncompatible, PeerMisbehaved};
- use crate::msgs::{
-     ClientExtensions, ClientHelloPayload, Codec, Compression, HEADER_SIZE, HandshakeMessagePayload,
-     HandshakePayload, KeyShareEntry, Message, MessagePayload, NewSessionTicketPayloadTls13,
-@@ -655,8 +655,7 @@ fn resume_with_early_data(ticket: &[u8], index: usize) -> (Option<u16>, bool) {
- fn test_server_requiring_rpk_client_rejects_x509_client() {
-     let server_config = server_config_for_rpk(TEST_PROVIDER.clone());
- 
--    let mut ch = minimal_client_hello();
--    ch.extensions.client_certificate_types = Some(vec![CertificateType::X509]);
-+    let ch = minimal_client_hello();
-     let ch = Message {
-         version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
-         payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
-@@ -679,8 +678,7 @@ fn test_server_requiring_rpk_client_rejects_x509_client() {
- fn test_rpk_only_server_rejects_x509_only_client() {
-     let server_config = server_config_for_rpk(TEST_PROVIDER.clone());
- 
--    let mut ch = minimal_client_hello();
--    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
-+    let ch = minimal_client_hello();
-     let ch = Message {
-         version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
-         payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
-@@ -700,6 +698,63 @@ fn test_rpk_only_server_rejects_x509_only_client() {
-     );
+ use rustls::enums::ProtocolVersion;
+ use rustls::error::{
+     AlertDescription, ApiMisuse, CertificateError, Error, InvalidMessage, PeerIncompatible,
+     PeerMisbehaved,
+ };
+ use rustls::pki_types::pem::PemObject;
+-use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName};
++use rustls::pki_types::{CertificateDer, PrivateKeyDer, ServerName, SubjectPublicKeyInfoDer};
+ use rustls::server::ServerConfig;
+ use rustls::{
+     ClientSide, Connection, HandshakeKind, IoState, RootCertStore, ServerSide, SideData, Tcp,
+@@ -821,6 +822,26 @@ fn load_root_certs(filename: &str) -> Arc<RootCertStore> {
+     Arc::new(roots)
  }
  
-+#[test]
-+fn test_server_rejects_x509_only_client_certificate_types() {
-+    let mut ch = minimal_client_hello();
-+    ch.extensions.client_certificate_types = Some(vec![CertificateType::X509]);
-+    assert_eq!(
-+        process_client_hello(TEST_PROVIDER.clone(), ch),
-+        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
-+    );
++#[derive(Debug)]
++struct FixedSignatureSchemeSigningKey {
++    key: Box<dyn SigningKey>,
++    scheme: SignatureScheme,
 +}
 +
-+#[test]
-+fn test_server_rejects_x509_only_server_certificate_types() {
-+    let mut ch = minimal_client_hello();
-+    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
-+    assert_eq!(
-+        process_client_hello(TEST_PROVIDER.clone(), ch),
-+        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
-+    );
++impl SigningKey for FixedSignatureSchemeSigningKey {
++    fn choose_scheme(&self, offered: &[SignatureScheme]) -> Option<Box<dyn Signer>> {
++        if offered.contains(&self.scheme) {
++            self.key.choose_scheme(&[self.scheme])
++        } else {
++            self.key.choose_scheme(&[])
++        }
++    }
++
++    fn public_key(&self) -> Option<SubjectPublicKeyInfoDer<'_>> {
++        self.key.public_key()
++    }
 +}
 +
-+#[test]
-+fn test_tls12_server_rejects_x509_only_server_certificate_types() {
-+    let mut ch = minimal_client_hello();
-+    ch.extensions.server_certificate_types = Some(vec![CertificateType::X509]);
-+    assert_eq!(
-+        process_client_hello(tls12_only(TEST_PROVIDER.clone()), ch),
-+        Err(InvalidMessage::IllegalX509OnlyCertificateTypesExtension.into()),
-+    );
-+}
-+
-+#[test]
-+fn test_server_accepts_x509_among_other_certificate_types() {
-+    let mut ch = minimal_client_hello();
-+    ch.extensions.server_certificate_types =
-+        Some(vec![CertificateType::X509, CertificateType::RawPublicKey]);
-+    ch.extensions.client_certificate_types =
-+        Some(vec![CertificateType::X509, CertificateType::RawPublicKey]);
-+    assert_eq!(process_client_hello(TEST_PROVIDER.clone(), ch), Ok(()));
-+}
-+
-+fn process_client_hello(provider: CryptoProvider, ch: ClientHelloPayload) -> Result<(), Error> {
-+    let config = server_config_for_rpk(provider);
-+    let ch = Message {
-+        version: EncodableVersion::Legacy(ProtocolVersion::TLSv1_3),
-+        payload: MessagePayload::handshake(HandshakeMessagePayload(HandshakePayload::ClientHello(
-+            ch,
-+        ))),
-+    };
-+
-+    let mut conn = Connection::new(Arc::new(config)).unwrap();
-+    let mut input = VecInput::default();
-+    input
-+        .read(&mut ch.into_wire_bytes().as_slice())
-+        .unwrap();
-+    process(&mut input, &mut conn)
-+}
-+
- fn server_config_for_rpk(provider: CryptoProvider) -> ServerConfig {
-     let credentials = SingleCredential::from(server_credentials(&provider));
-     ServerConfig::builder(Arc::new(provider))
+ fn lookup_scheme(scheme: u16) -> SignatureScheme {
+     match scheme {
+         0x0401 => SignatureScheme::RSA_PKCS1_SHA256,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3511** (closed): fix(bogo): Pass AWS-LC dylib paths on macOS (@reneleonhardt)
+- **PR #3508** (2026-12-07): Deprecate implicit provider config construction (@djc)
 - **PR #3506** (2026-12-07): Take semver-compatible dependency updates (0.23) (@djc)
 - **PR #3505** (2026-12-07): Take semver-compatible dependency updates (@djc)
+- **PR #3503** (closed): send handshake_failure for a missing TLS1.2 client certificate (@oleksii-udovychenko)
 - **PR #3502** (2026-12-06): Update `NamedGroup` with `MLKEM1024X448`, `MLKEM512X25519` etc (@ctz)
-- **PR #3501** (closed): quic: support compatible TLS version selection (@vik-borisov)
-- **PR #3499** (2026-12-07): Drop the ring crypto provider (@djc)
-- **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
 
 ---
 
@@ -2752,75 +2430,6 @@ support solely for X.509) and then requests client authentication.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. test(quic): Resubmit unconsumed handshake bytes
-
-**RULE**:
-When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `f3572eba`: test(quic): Resubmit unconsumed handshake bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-    let fragment_len = 4096;
-    let body_len = 2 * fragment_len;
-    let mut message = encoding::handshake_framing(HandshakeType::MessageHash, vec![0; body_len]);
-    // Present two fragments' worth of data, then all but the last byte.
-    for received in [fragment_len, body_len, message.len() - 1] {
-        let mut input = SliceInput::new(&mut message[..received]);
-        client
-            .read_hs(&mut input, Space::Initial)
-            .unwrap();
-        assert_eq!(input.into_used(), 0);
-    }
-
-    // The deframer must see the complete message before rejecting its type.
-    assert_eq!(
-        client
-            .read_hs(&mut SliceInput::new(&mut message), Space::Initial)
-            .unwrap_err(),
-        Error::InvalidMessage(InvalidMessage::UnexpectedMessage("MessageHash")),
-    );
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-    // Construct a message that is too large to fit in a single QUIC packet.
-    // We want the partial pieces to be large enough to overflow the deframer's
-    // 4096 byte buffer if mishandled.
-    let mut out = vec![0; 4096];
-    let len_bytes = u32::to_be_bytes(9266_u32);
-    out[1..4].copy_from_slice(&len_bytes[1..]);
-
-    // Read the message - this will put us into a joining handshake message state, buffering
-    // 4096 bytes into the deframer buffer.
-    client
-        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
-        .unwrap();
-    // Read the message again - once more it isn't a complete message, so we'll try to
-    // append another 4096 bytes into the deframer buffer.
-    //
-    // If the deframer mishandles writing into the used buffer space this will panic with
-    // an index out of range error:
-    //   range end index 8192 out of range for slice of length 4096
-    client
-        .read_hs(&mut SliceInput::new(&mut out), Space::Initial)
-        .unwrap();
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3572eba` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "bf43c03c",
+  "source_version": "ca9d1310",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-05T17:21:31.247Z",
+  "timestamp": "2026-12-08T16:31:52.604Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `bf43c03c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-05T17:21:31.247Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `ca9d1310`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T16:31:52.604Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Dicklesworthstone/destructive_command_guard:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:21:29.480Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:50.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6400 stars
+- **Stars / Engagement**: 6417 stars
 
 ---
 
@@ -408,6 +408,8 @@ fuzz_target!(|data: &[u8]| {
 //! - Hard timeout: 20ms
 
 use crate::heredoc::ScriptLanguage;
+#[cfg(target_family = "wasm")]
+use crate::perf::inline_worker as thread;
 use ast_grep_core::matcher::{Matcher, MatcherExt};
 use ast_grep_core::{AstGrep, Pattern};
 use ast_grep_language::SupportLang;
@@ -417,6 +419,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, LazyLock, OnceLock, mpsc};
+#[cfg(not(target_family = "wasm"))]
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -630,9 +633,7 @@ pub struct CompiledPattern {
     /// and some loose tokens — a tree that cannot equal a real
     /// `call_expression`, so the pattern matches nothing, anywhere, ever.
     /// `Pattern::try_new` still returns `Ok` for it and
-    /// [`Pattern::has_error`](ast_grep_core::Pattern::has_error) still returns
-    /// `false`, so neither the compile step nor a compile-only test can see the
-    /
+    /// [`Pattern::has_error`](ast_grep_core::Pattern::ha
 ```
 
 ### Core Architecture Module: `src/history/queue_budget.rs`
@@ -2525,392 +2526,520 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf43c03c` (2026-12-05)
-**Commit Message**: fix(heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
+### Incident Patch 1: `91eeaa91` (2026-12-07)
+**Commit Message**: Require human terminal review for DCG approval grants
 
-The program that receives a heredoc through a pipe on its header line is
-read only when that pipeline ends the line. bash reads the body when the
-header line ends, whatever follows the pipeline there, so a subshell or
-command substitution closed on that line, or another statement, list
-operator, background `&` or output redirect after the pipeline, still
-hands the body to the same program. The same holds for a heredoc
-pipeline inside the script of a shell's -c argument, which was split
-into commands before the continuation views could read it.
+Reserve grant issuance for an interactive operator, reject recognized agent sessions, and deny grant-creating invocations in the hook. Keep previews and revocation accessible. Bind redemption to the reviewed pending record.
 
-- heredoc_header_tail_views: for such a header, a view with the closing
-  `)` and the rest of its line moved after the terminator, and with what
-  follows the pipeline left out, so the pipeline ends the header line.
-  A stage that reads another input, and `;;`, are left alone.
-- heredoc_pipeline_views: the continuation views, the header-tail views,
-  and the header-tail view of each header a continuation view rewrote.
-  The evaluator reads all of them, as it read the continuation views:
-  deny or indeterminate wins, past the bound is analysis-bounds.
-- A shell script wi
-
-**File**: `src/evaluator.rs` (modified, +22/-6)
+**File**: `AGENTS.md` (modified, +10/-5)
 ```diff
-@@ -19874,17 +19874,20 @@ fn evaluate_command_with_pack_order_deadline_at_path_inner(
-     // first line, so no pipeline analysis saw the real consumer and the body
-     // kept its `cat` data exemption. Read the command again with each such
-     // continuation moved onto its header line, one header at a time, which
--    // the shell runs the same way. Deny wins, and what the user authorized as
--    // written stays authorized, as for the view above. Headers past the bound
--    // are not read, so they cannot count as checked.
-+    // the shell runs the same way. A subshell or command substitution closed
-+    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
-+    // consumer the same way; it is read again closed after the terminator.
-+    // Deny wins, and what the user authorized as written stays authorized, as
-+    // for the view above. Headers past the bound are not read, so they cannot
-+    // count as checked.
-     if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
-         && result.decision == EvaluationDecision::Allow
-         && result.bypass_method != Some(BypassMethod::AllowOnce)
-         && command.contains("<<")
-         && command.contains('|')
-         && !explicitly_allowed_as_written(command, compiled_overrides, allowlists, project_path)
-     {
--        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
-+        let continuation = crate::heredoc::heredoc_pipeline_views(command);
-         if continuation.truncated {
-             let (pack_id, pattern_name) = split_ast_rule_id(SINK_ANALYSIS_BOUNDS_RULE);
-             if allowlists
-@@ -42284,6 +42287,19 @@ fn evaluate_heredoc(
-                 && (literal_shell_source
-                     || literal_bash_source_range_with_flags(command, &content, &["-lc", "-cl"])
-                         .is_some());
-+            // A heredoc pipeline that the script continues after a terminator,
-+            // or closes on its header line, is visible only in the whole
-+            // script: split into commands, the heredoc and its consumer are
-+            // judged apart. The whole script is read once more, as its text is
-+            // at top level, where the evaluator reads those pipelines' views.
-+            let pipeline_source_context = per_command_pass
-+                && content.content.contains("<<")
-+                && content.content.contains('|')
-+                && {
-+                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
-+                    views.truncated || !views.views.is_empty()
-+                };
-+            let whole_source_first = destination_source_context || pipeline_source_context;
-             let evaluate_source = |source: &str| {
-                 evaluate_command_with_pack_order_deadline_at_path_inner(
-                     source,
-@@ -42329,7 +42345,7 @@ fn evaluate_heredoc(
-                     line_number: 1,
-                 }]
-             };
--            if destination_source_context {
-+            if whole_source_first {
-                 // `f=/etc/sudoers; tee "$f"` requires both statements. Keep
-                 // the existing per-command checks as well: they reach bodies
-                 // of functions and other constructs the outer walk may not
-@@ -42360,7 +42376,7 @@ fn evaluate_heredoc(
-                 // takes the same route, so a denial in it is mapped and
-                 // line-numbered from its span.
-                 let needs_source_context = !per_command_pass
--                    || (destination_source_context && index == 0)
-+                    || (whole_source_first && index == 0)
-                     || first_unquoted_output_redirect(&inner.text, ShellDialect::Posix)
-                         .is_some_and(|operator| {
-                             contextual_redirects.contains(&(inner.start + operator))
-```
-
-**File**: `src/heredoc.rs` (modified, +439/-61)
-```diff
-@@ -14084,48 +14084,91 @@ pub(crate) struct ContinuationViews {
-     pub(crate) truncated: bool,
- }
+@@ -547,7 +547,7 @@ When a command is blocked, dcg outputs JSON to stdout:
+   "hookSpecificOutput": {
+     "hookEventName": "PreToolUse",
+     "permissionDecision": "deny",
+-    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nTo permit this single command once, the user can approve it with: dcg allow-once a1b2c3",
++    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nOnly the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once a1b2c3",
+     "ruleId": "core.git:reset-hard",
+     "packId": "core.git",
+     "severity": "critical",
+@@ -661,17 +661,21 @@ When errors are returned in JSON format, they follow this structure:
  
-+/// A heredoc operator that can start a body: its start, the end of its
-+/// delimiter word, its type, the delimiter, and whether it is quoted.
-+type HeaderOperator = (usize, usize, HeredocType, String, bool);
-+
-+/// The heredoc operators of `command` that can start a body, in order.
-+fn heredoc_header_operators(command: &str) -> Vec<HeaderOperator> {
-+    let bytes = command.as_bytes();
-+    heredoc_operator_captures(command)
-+        .filter_map(|cap| {
-+            let full = cap.get(0)?;
-+            // Both `<<` positions of a `<<<` here-string.
-+            if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
-+                return None;
-+            }
-+            if bytes.get(full.end()).is_some_and(|byte| {
-+                !byte.is_ascii_whitespace()
-+                    && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
-+            }) {
-+                return None;
-+            }
-+            let word = cap.get(2)?.as_str();
-+            let words = shell_words::split(word).ok()?;
-+            let [delimiter] = words.as_slice() else {
-+                return None;
-+            };
-+            let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
-+                Some("-") => HeredocType::TabStripped,
-+                Some("~") => HeredocType::IndentStripped,
-+                _ => HeredocType::Standard,
-+            };
-+            let quoted = word.contains(['\'', '"', '\\']);
-+            Some((
-+                full.start(),
-+                full.end(),
-+                heredoc_type,
-+                delimiter.clone(),
-+                quoted,
-+            ))
-+        })
-+        .collect()
-+}
-+
-+/// Where the last body of one header line's heredocs ends (the end of its
-+/// terminator), reading the bodies in order from the end of the header line:
-+/// `Ok(None)` when a body cannot be read, `Err(())` when the structural budget
-+/// ran out, which is not evidence about the header.
-+fn heredoc_header_group_end(
-+    command: &str,
-+    header_end: usize,
-+    group: &[HeaderOperator],
-+    limits: &ExtractionLimits,
-+    start_time: Instant,
-+    timeout: Duration,
-+) -> Result<Option<usize>, ()> {
-+    let mut cursor = Some(header_end);
-+    for (_, _, heredoc_type, delimiter, quoted) in group {
-+        let Some(from) = cursor else {
-+            break;
-+        };
-+        cursor = match extract_heredoc_body(
-+            command,
-+            from,
-+            delimiter,
-+            *heredoc_type,
-+            !*quoted,
-+            limits,
-+            start_time,
-+            timeout,
-+        ) {
-+            Ok((_, terminator_end, _, _)) => Some(terminator_end),
-+            Err(SkipReason::Timeout { .. }) => return Err(()),
-+            Err(_) => None,
-+        };
-+    }
-+    Ok(cursor)
-+}
-+
- fn collect_heredoc_pipeline_continuations(command: &str, found: &mut ContinuationViews) {
-     const MAX_VIEWS: usize = 16;
-     // The structural budget (#443): which headers continue a pipeline is a
-     // property of the command, not of how busy the host is.
-     let limits = ExtractionLimits::structural_scan();
-     let start_time = Instant::now();
-     let timeout = Duration::from_millis(limits.timeout_ms);
--    let bytes = command.as_bytes();
--    let operators: Vec<(usize, usize, HeredocType, String, bool)> =
--        heredoc_operator_captures(command)
--            .filter_map(|cap| {
--                let full = cap.get(0)?;
--                // Both `<<` positions of a `<<<` here-string.
--                if full.start().checked_sub(1).and_then(|at| bytes.get(at)) == Some(&b'<') {
--                    return None;
--                }
--                if bytes.get(full.end()).is_some_and(|byte| {
--                    !byte.is_ascii_whitespace()
--                        && !matches!(byte, b';' | b'&' | b'|' | b')' | b'<' | b'>')
--                }) {
--                    return None;
--                }
--                let word = cap.get(2)?.as_str();
--                let words = shell_words::split(word).ok()?;
--                let [delimiter] = words.as_slice() else {
--                    return None;
--                };
--                let heredoc_type = match cap.get(1).map(|m| m.as_str()) {
--                    Some("-") => HeredocType::TabStripped,
--                    Some("~") => HeredocType::IndentStripped,
--                    _ => HeredocType::Standard,
--                };
--                let quoted = word.contains(['\'', '"', '\\']);
--                Some((
--                    full.start(),
--                    full.end(),
--                    heredoc_type,
--                    delimiter.clone(),
--                    quoted,
--                ))
--            })
--            .collect();
-+    let operators = heredoc_header_operators(command);
-     let mut index = 0;
-     while index < operators.len() {
-         let (start, end, ..) = operator
+ ### Temporary Bypass (24-hour allow-once)
+ 
+-When a command is blocked, the output includes an `allowOnceCode`. Use it:
++When a command is blocked, give the user the command, directory, reason,
++and `allowOnceCode`. The user reviews the pending request and confirms it
++in their own terminal:
+ 
+ ```bash
+ dcg allow-once <code>
+ ```
+ 
+-This allows the specific command for 24 hours in the current directory scope.
++The default grant allows one matching command in scope and expires after 24 hours.
++The agent can retry after the user confirms.
+ 
+ ### Permanent Allowlist (by rule ID)
+ 
+-Add a rule to the project allowlist:
++Only the user should add a rule to the project allowlist, after reviewing its
++effect on future commands:
+ 
+ ```bash
+ dcg allowlist add <ruleId> --project
+@@ -685,7 +689,8 @@ Allowlist files (in priority order):
+ 
+ ### Bypass Environment Variable
+ 
+-For emergency bypass (use sparingly):
++An operator can disable protection for emergency maintenance. Agents must
++refer blocked requests to the user instead of setting this variable:
+ 
+ ```bash
+ DCG_BYPASS=1 <command>
 ```
 
-**File**: `tests/repro_560_source_boundaries.rs` (modified, +125/-0)
+**File**: `Cargo.lock` (modified, +125/-18)
 ```diff
-@@ -43,6 +43,10 @@ fn assert_decision_with_home_dirs(source: &str, expected: &str, home_dirs: &[&st
-             // separate replay without these test-only timeout overrides.
-             .env("DCG_HOOK_TIMEOUT_MS", "5000")
-             .env("DCG_AST_TIMEOUT_MS", "5000")
-+            // Heredoc extraction has its own 50 ms wall clock. A loaded host
-+            // ran past it and the bounded fallback answered for data bodies
-+            // that mention a destructive command.
-+            .env("DCG_HEREDOC_TIMEOUT_MS", "5000")
-             .current_dir(temp.path())
-             .stdin(Stdio::piped())
-             .stdout(Stdio::piped())
-@@ -441,3 +445,124 @@ fn a_pipeline_continued_after_the_terminator_feeds_the_named_interpreter() {
-         assert_decision(source, "allow");
+@@ -144,7 +144,7 @@ checksum = "2af0513e0a025ce1ebbbdbf00e81ca84c29f26b33a6e1e0dd877945ceef75042"
+ dependencies = [
+  "bit-set 0.11.1",
+  "regex",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tree-sitter",
+ ]
+ 
+@@ -312,7 +312,7 @@ checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+ dependencies = [
+  "borsh-derive",
+  "bytes",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+ ]
+ 
+ [[package]]
+@@ -390,6 +390,12 @@ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+ 
++[[package]]
++name = "cfg_aliases"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
++
+ [[package]]
+ name = "cfg_aliases"
+ version = "0.2.2"
+@@ -794,7 +800,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ dependencies = [
+  "dispatch2",
+- "nix",
++ "nix 0.32.0",
+  "windows-sys 0.61.2",
+ ]
+ 
+@@ -892,7 +898,7 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0"
+ dependencies = [
+- "thiserror",
++ "thiserror 2.0.21",
+ ]
+ 
+ [[package]]
+@@ -951,8 +957,9 @@ dependencies = [
+  "insta",
+  "libc",
+  "memchr",
+- "nix",
++ "nix 0.32.0",
+  "once_cell",
++ "portable-pty",
+  "predicates",
+  "proptest",
+  "rand",
+@@ -1057,6 +1064,12 @@ dependencies = [
+  "litrs",
+ ]
+ 
++[[package]]
++name = "downcast-rs"
++version = "1.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
++
+ [[package]]
+ name = "dua-core"
+ version = "6.1.0"
+@@ -1161,6 +1174,17 @@ version = "2.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
+ 
++[[package]]
++name = "filedescriptor"
++version = "0.8.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e40758ed24c9b2eeb76c35fb0aebc66c626084edd827e07e1552279814c6682d"
++dependencies = [
++ "libc",
++ "thiserror 1.0.69",
++ "winapi",
++]
++
+ [[package]]
+ name = "filetime"
+ version = "0.2.30"
+@@ -1930,7 +1954,7 @@ dependencies = [
+  "gix-error",
+  "gix-trace",
+  "gix-validate",
+- "winreg",
++ "winreg 0.56.0",
+ ]
+ 
+ [[package]]
+@@ -2829,7 +2853,7 @@ dependencies = [
+  "jni-sys",
+  "log",
+  "simd_cesu8",
+- "thiserror",
++ "thiserror 2.0.21",
+  "walkdir",
+  "windows-link",
+ ]
+@@ -2895,7 +2919,7 @@ checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
+ dependencies = [
+  "hashbrown 0.17.2",
+  "portable-atomic",
+- "thiserror",
++ "thiserror 2.0.21",
+ ]
+ 
+ [[package]]
+@@ -3063,6 +3087,18 @@ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+ 
++[[package]]
++name = "nix"
++version = "0.28.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ab2156c4fce2f8df6c499cc1c763e4394b7482525bf2a9701c9d79d215f519e4"
++dependencies = [
++ "bitflags 2.13.2",
++ "cfg-if",
++ "cfg_aliases 0.1.1",
++ "libc",
++]
++
+ [[package]]
+ name = "nix"
+ version = "0.32.0"
+@@ -3071,7 +3107,7 @@ checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+ dependencies = [
+  "bitflags 2.13.2",
+  "cfg-if",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "libc",
+ ]
+ 
+@@ -3354,6 +3390,27 @@ dependencies = [
+  "portable-atomic",
+ ]
+ 
++[[package]]
++name = "portable-pty"
++version = "0.9.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b4a596a2b3d2752d94f51fac2d4a96737b8705dddd311a32b9af47211f08671e"
++dependencies = [
++ "anyhow",
++ "bitflags 1.3.2",
++ "downcast-rs",
++ "filedescriptor",
++ "lazy_static",
++ "libc",
++ "log",
++ "nix 0.28.0",
++ "serial2",
++ "shared_library",
++ "shell-words",
++ "winapi",
++ "winreg 0.10.1",
++]
++
+ [[package]]
+ name = "potential_utf"
+ version = "0.1.6"
+@@ -3488,14 +3545,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+ dependencies = [
+  "bytes",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "pin-project-lite",
+  "quinn-proto",
+  "quinn-udp",
+  "rustc-hash",
+  "rustls",
+  "socket2",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tokio",
+  "tracing",
+  "web-time",
+@@ -3518,7 +3575,7 @@ dependencies = [
+  "rustls",
+  "rustls-pki-types",
+  "slab",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tinyvec",
+  "tracing",
+  "web-time",
+@@ -3530,7 +3587,7 @@ version = "0.5.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016"
+ dependencies = [
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "libc",
+  "once_cell",
+  "socket2",
+@@ -3616,7 +3673,7 @@ dependencies = [
+ 
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -152,6 +152,7 @@ vergen-gix = { version = "10.0.0-beta.8", features = ["build", "cargo", "rustc"]
+ winresource = { version = "0.1.31", default-features = false }
+ 
+ [dev-dependencies]
++portable-pty = "0.9"  # Native terminal input for the approval integration tests
+ assert_cmd = "2.2"
+ insta = { version = "1.40", features = ["yaml"] }
+ predicates = "3.1"
+```
+
+**File**: `README.md` (modified, +6/-7)
+```diff
+@@ -174,8 +174,8 @@ If dcg is blocking something you genuinely need to run:
+ | Method | Scope | How |
+ |--------|-------|-----|
+ | **Env var bypass** | Single command | `DCG_BYPASS=1 <command>` |
+-| **Allow-once code** | Single command | Copy the short code from the block message, run `dcg allow-once <code>` |
+-| **Permanent allowlist** | Rule or command | `dcg allowlist add core.git:reset-hard -r "reason"` |
++| **Allow-once code** | Single command | The user reviews and confirms `dcg allow-once <code>` in their own terminal |
++| **Permanent allowlist** | Rule or command | The user reviews and confirms `dcg allowlist add core.git:reset-hard -r "reason"` in their own terminal |
+ | **Remove the hook** | All commands | Delete or comment out the dcg entry in `~/.claude/settings.json` (or equivalent for your agent) |
+ 
+ `DCG_BYPASS=1` disables all protection for that invocation. Use it sparingly and prefer allowlists for recurring needs.
+@@ -1913,9 +1913,8 @@ Sometimes you need to run a blocked command temporarily without permanently modi
+ # When a command is blocked, dcg outputs a short code
+ # BLOCKED: git reset --hard HEAD
+ # Allow-once code: 123456
+-# To allow this: dcg allow-once 123456
+-
+-# Use the short code to create a temporary exception
++# In your own terminal, preview the request and confirm if appropriate
++dcg allow-once 123456 --dry-run
+ dcg allow-once 123456
+ 
+ # The exception is consumed by the first run. To keep it for repeated runs
+@@ -1927,8 +1926,8 @@ dcg allow-once 123456 --reusable
+ 
+ 1. When dcg blocks a command, it generates a short code (currently 6 numeric digits; collisions are handled via `--pick` / `--hash`)
+ 2. The code is tied to the exact command that was blocked
+-3. Running `dcg allow-once <code>` creates a temporary exception
+-4. The exception is stored in `~/.config/dcg/pending_exceptions.jsonl`
++3. The user reviews the pending request and confirms `dcg allow-once <code>` in their terminal. Supplying `--yes` cannot authorize a grant.
++4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default
+ 5. Exceptions are consumed by their first use, or expire after 24 hours (with `--reusable`, they last until expiry)
+ 6. While active, the exception allows the same command in the same directory scope
+ 
+```
+
+**File**: `docs/allow-once-usage.md` (modified, +16/-2)
+```diff
+@@ -46,9 +46,12 @@ The first line contains the allow-once code (`123456` in this example).
+ 
+ ## Allowing a Blocked Command
+ 
+-To allow the blocked command, run:
++Give the code and the original command to the person reviewing the denial.
++In a separate terminal, the reviewer can inspect the pending request and then
++confirm it:
+ 
+ ```bash
++dcg allow-once 123456 --dry-run
+ dcg allow-once 123456
+ ```
+ 
+@@ -58,6 +61,17 @@ This creates a temporary exception that:
+ - Expires after 24 hours
+ - Is consumed by the first matching command (unless created with `--reusable`)
+ 
++DCG requires an interactive confirmation for new grants, including permanent
++allowlist additions. A code identifies the request to review. Piped input,
++robot mode and detected agent sessions cannot grant approval. The reviewer
++should check the command, directory, and lifetime shown at the prompt.
++Automation can still preview, list, revoke, and clear exceptions.
++
++DCG uses local terminal and agent signals. An agent with full control of the
++reviewer's OS account can also control terminals or modify the grant stores.
++Deployments that need independent authorization must isolate the approval
++interface and protect policy and grant storage from the agent.
++
+ ### Single-Use (Default) and Reusable Exceptions
+ 
+ An allow-once grant is consumed by the first command it allows. To keep it valid
+@@ -252,7 +266,7 @@ Without disambiguation, the CLI will show a list of matching entries to choose f
+ 
+ | Flag | Description |
+ |------|-------------|
+-| `--yes`, `-y` | Auto-confirm (non-interactive) |
++| `--yes`, `-y` | Skip confirmation for revoke and clear. Creating a grant always requires interactive confirmation. |
+ | `--json` | Output JSON for automation |
+ | `--show-raw` | Show unredacted command text |
+ | `--dry-run` | Preview without applying |
+```
+
+**File**: `docs/codex-integration.md` (modified, +1/-1)
+```diff
+@@ -68,7 +68,7 @@ When dcg successfully records a pending exception, `permissionDecisionReason`
+ also includes the existing review instruction:
+ 
+ ```text
+-To permit this single command once, the user can approve it with: dcg allow-once 137527
++Only the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once 137527
+ ```
+ 
+ `137527` is illustrative; use the code from the actual denial. This instruction
+```
+
+**File**: `src/allowlist.rs` (modified, +1/-1)
+```diff
+@@ -853,7 +853,7 @@ fn segment_is_dcg_inspection_call(segment: &str) -> bool {
+ 
+ /// Returns `true` if `arg0` (after stripping any leading path) is the dcg
+ /// binary name.
+-fn is_dcg_binary_name(arg0: &str) -> bool {
++pub(crate) fn is_dcg_binary_name(arg0: &str) -> bool {
+     let base = arg0.rsplit(['/', '\\']).next().unwrap_or(arg0);
+     let stem = base
+         .get(..base.len().saturating_sub(4))
+```
+
+**File**: `src/cli.rs` (modified, +177/-100)
+```diff
+@@ -1492,7 +1492,7 @@ pub struct SuggestAllowlistCommand {
+     #[arg(long)]
+     pub undo: Option<u32>,
+ 
+-    /// Apply suggestions by index (comma-separated, 1-based). Skips interactive prompts.
++    /// Review selected suggestions by index (comma-separated, 1-based) for approval.
+     /// Example: --apply 1,3,5
+     #[arg(long, value_delimiter = ',')]
+     pub apply: Option<Vec<usize>>,
+@@ -2339,7 +2339,7 @@ pub struct AllowOnceCommand {
+     #[arg(value_name = "CODE")]
+     pub code: Option<String>,
+ 
+-    /// Automatically confirm (non-interactive)
++    /// Confirm management actions without a prompt. Grants always require a human.
+     #[arg(long, short = 'y', global = true)]
+     pub yes: bool,
+ 
+@@ -2898,6 +2898,15 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             }
+         },
+         Some(Command::Allowlist { action }) => {
++            if matches!(
++                &action,
++                AllowlistAction::Add { .. } | AllowlistAction::AddCommand { .. }
++            ) {
++                require_approval_terminal(
++                    robot_mode_enabled(cli.robot),
++                    std::io::stdout().is_terminal(),
++                )?;
++            }
+             handle_allowlist_command(action, config.allowlist.auto_prune_expired)?;
+         }
+         Some(Command::Allow {
+@@ -2908,6 +2917,10 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             temporary,
+             expires,
+         }) => {
++            require_approval_terminal(
++                robot_mode_enabled(cli.robot),
++                std::io::stdout().is_terminal(),
++            )?;
+             // Shortcut for `allowlist add`
+             let layer = resolve_layer(project, user);
+ 
+@@ -2953,7 +2966,7 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             allowlist_remove(&rule_id, layer)?;
+         }
+         Some(Command::AllowOnce(cmd)) => {
+-            handle_allow_once_command(&config, &cmd)?;
++            handle_allow_once_command(&config, &cmd, robot_mode_enabled(cli.robot))?;
+         }
+         Some(Command::RebaseRecover { ttl }) => {
+             handle_rebase_recover(ttl, robot_mode_enabled(cli.robot))?;
+@@ -5574,6 +5587,7 @@ fn test_command(
+                     |info| {
+                         let source_str = match info.source {
+                             MatchSource::ConfigOverride => "config_override",
++                            MatchSource::HumanApprovalBoundary => "human_approval_boundary",
+                             MatchSource::LegacyPattern => "legacy_pattern",
+                             MatchSource::Pack => "pack",
+                             MatchSource::HeredocAst => "heredoc_ast",
+@@ -5747,6 +5761,7 @@ fn test_command(
+                 }
+                 let source = match info.source {
+                     MatchSource::ConfigOverride => "config override",
++                    MatchSource::HumanApprovalBoundary => "human_approval_boundary",
+                     MatchSource::LegacyPattern => "legacy pattern",
+                     MatchSource::Pack => "pack",
+                     MatchSource::HeredocAst => "heredoc/inline script (AST)",
+@@ -5772,6 +5787,12 @@ fn test_command(
+                     DecisionMode::Log => {
+                         result_line = "Result: LOG (policy allows)".to_string();
+                     }
++                    DecisionMode::Deny
++                        if require_approval_terminal(
++                            robot_mode,
++                            std::io::stdout().is_terminal(),
++                        )
++                        .is_err() => {}
+                     DecisionMode::Deny => {
+                         // For critical/high severity, use security-aware prompt
+                         // For medium/low severity, use simpler inquire-based prompt
+@@ -9770,6 +9791,13 @@ fn handle_suggest_allowlist_command(
+         return handle_suggest_allowlist_undo(minutes);
      }
- }
-+
-+/// The Python program that the fixtures below hand to `python3`.
-+const PYTHON_RESET: &str = "import os\nos.system('git reset --hard')";
-+
-+/// A continued heredoc pipeline inside a double-quoted `bash -c` script is
-+/// judged as it is at top level. (Allowed in 0.17.2.)
-+#[test]
-+fn a_continued_pipeline_inside_a_double_quoted_shell_script_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("bash -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        "deny",
-+    );
-+}
-+
-+/// The same inside a single-quoted `bash -c` script. (Allowed in 0.17.2.)
-+#[test]
-+fn a_continued_pipeline_inside_a_single_quoted_shell_script_feeds_the_interpreter() {
-+    assert_decision(
-+        "bash -c 'cat <<EOF |\nimport os\nos.system(\"git reset --hard\")\nEOF\npython3'",
-+        "deny",
-+    );
-+}
-+
-+/// A subshell closed on the heredoc's header line still hands the body to
-+/// the pipeline inside it. (Allowed in 0.17.2.)
-+#[test]
-+fn a_subshell_closed_on_the_heredoc_header_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        "deny",
-+    );
-+}
-+
-+/// A pipeline continued into a command that closes the subshell. (Allowed in
-+/// 0.17.2.)
-+#[test]
-+fn a_subshell_continued_and_closed_after_the_terminator_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)"),
-+        "deny",
-+    );
-+}
-+
-+/// A command substitution closed on the heredoc's header line (bash 5 reads
-+/// the body after it). (Allowed in 0.17.2.)
-+#[test]
-+fn a_command_substitution_closed_on_the_heredoc_header_feeds_the_interpreter() {
-+    assert_decision(
-+        &format!("x=$(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        "deny",
-+    );
-+}
-+
-+/// Other spellings of the same pipelines. (Allowed in 0.17.2.)
-+#[test]
-+fn wrapped_heredoc_pipeline_spellings_feed_the_interpreter() {
-+    for source in [
-+        format!("(cat <<'EOF') | python3\n{PYTHON_RESET}\nEOF"),
-+        format!("( cat <<'EOF' | python3 )\n{PYTHON_RESET}\nEOF"),
-+        format!("(\ncat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' | python3; true) && echo done\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' | tee /dev/null | python3)\n{PYTHON_RESET}\nEOF"),
-+        format!("(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3) && echo done"),
-+        "(cat <<'EOF' | node)\nrequire('child_process').execSync('git reset --hard')\nEOF"
-+            .to_string(),
-+        format!("sh -c \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        format!("bash -lc \"cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3\""),
-+        format!("bash -c \"(cat <<'EOF' | python3)\n{PYTHON_RESET}\nEOF\""),
-+        format!("bash -c \"(cat <<'EOF' |\n{PYTHON_RESET}\nEOF\npython3)\""),
-+        format!("bash -c \"cat <<'EOF' | python3; true\n{PYTHON_RESET}\nEOF\""),
-+    ] {
-+        assert_decision(&source, "deny");
+ 
++    if cmd.apply.is_some() {
++        require_approval_terminal(
++            robot_mode || cmd.non_interactive,
++            std::io::stdout().is_terminal(),
++        )?;
 +    }
-+}
 +
-+/// A heredoc pipeline on its header line, followed there by another
-+/// statement, an operator or an output redirect, still feeds the interpreter.
-+/// (Allowed in 0.17.2.)
-+#[test]
-+fn a_heredoc_pipeline_followed_on_its_header_line_feeds_the_interpreter() {
-+    for tail in [
-+        "; true",
-+        ";true",
-+        " && true",
-+        " || true",
-+        " &",
-+        " > /tmp/out.txt",
-+        " -; echo done",
-+    ] {
-+        assert_decision(
-+            &format!("cat <<'EOF' | python3{tail}\n{PYTHON_RESET}\nEOF"),
-+            "deny",
-+        );
-+    }
-+}
-+
-+/// The same shapes into programs that only read their input stay allowed,
-+/// whatever the text says, and so does a harmless program.
-+#[test]
-+fn wrapped_heredoc_pipelines_into_data_readers_stay_allowed() {
-+    let notes = "notes: never run git reset --hard here";
-+    for source in [
-+        format!("(cat <<'EOF' | sort)\n{notes}\nEOF"),
-+        format!("(cat <<'EOF' | tr a-z A-Z)\n{notes}\nEOF"),
-+        format!("n=$(cat <<'EOF' | wc -l)\n{notes}\nEOF"),
-+        format!("x=$(cat <<'EOF' | grep -c reset)\n{notes}\nEOF"),
-+        format!("(cat <<'EOF') | sort\n{notes}\nEOF"),
-+        format!("(cat <<'EOF' | wc -l) && echo ok\n{notes}
-```
-
----
-
-### Incident Patch 2: `df5c4325` (2026-12-04)
-**Commit Message**: fix(lint): state the parsed-heredoc check of 7c042d71 without a negation [skip ci]
-
-7c042d71 wrote the membership test as `!parsed.as_ref().is_some_and(...)`,
-which `cargo clippy --all-targets -- -D warnings` rejects as
-nonminimal_bool (src/heredoc.rs:10556). `is_none_or(... .is_err())` is
-the same condition: no clean parse, or the operator is not one of its
-heredocs, withholds the receiver.
-
-Gates on 7c042d71 plus this change: clippy --all-targets -D warnings
-exit 0 (pinned nightly-2026-08-31); repro_393 13 passed.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/heredoc.rs` (modified, +2/-2)
-```diff
-@@ -10553,9 +10553,9 @@ fn submitted_receivers_are_literal(command: &str) -> bool {
-             continue;
+     // Parse the "since" duration
+     let duration = parse_duration_string(&cmd.since)?;
+     let since_time = Utc::now() - duration;
+@@ -9897,10 +9925,9 @@ fn handle_suggest_allowlist_command(
+         return Ok(());
+     }
+ 
+-    // --apply mode: apply specific suggestions by 1-based index, non-interactively
++    // --apply mode: review specific suggestions by 1-based index.
+     if let Some(ref indices) = cmd.apply {
+-        apply_suggestions_by_index(&suggestions, indices, &db, cmd.accept_risk);
+-        return Ok(());
++        return apply_suggestions_by_index(&suggestions, indices, &db, cmd.accept_risk);
+     }
+ 
+     // Output based on format
+@@ -9909,10 +9936,8 @@ fn handle_suggest_allowlist_command(
+             output_suggestions_json(&suggestions)?;
          }
-         let parsed = parsed_operators.get_or_insert_with(|| parsed_heredoc_operators(command));
--        if !parsed
-+        if parsed
-             .as_ref()
--            .is_some_and(|operators| operators.binary_search(&operator).is_ok())
-+            .is_none_or(|operators| operators.binary_search(&operator).is_err())
-         {
-             return false;
-         }
+         SuggestFormat:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #694** (2026-12-07): deps(deps): bump rust-mcp-sdk from 1.1.0 to 2.1.0 (@dependabot[bot])
+- **PR #693** (2026-12-07): deps(deps): bump fancy-regex from 0.20.2 to 0.21.0 (@dependabot[bot])
+- **PR #692** (2026-12-07): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 - **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
 - **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
 - **PR #678** (closed): feat(cli): guard unhooked shells with PATH shims (@nihal697)
-- **PR #672** (2026-11-23): deps(deps): bump nix from 0.31.4 to 0.32.0 (@dependabot[bot])
-- **PR #659** (2026-11-17): deps(deps): bump rusqlite from 0.41.1 to 0.42.0 (@dependabot[bot])
-- **PR #658** (2026-11-17): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -2930,53 +3059,44 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]
+## X. Require human terminal review for DCG approval grants
 
 **RULE**:
-When implementing operations in `src/evaluator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf43c03c`: heredoc): judge wrapped and header-tail heredoc pipelines [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91eeaa91`: Require human terminal review for DCG approval grants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/evaluator.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // the shell runs the same way. A subshell or command substitution closed
-    // on the header line (`(cat <<'EOF' | python3)`, then the body) loses its
-    // consumer the same way; it is read again closed after the terminator.
-    // Deny wins, and what the user authorized as written stays authorized, as
-    // for the view above. Headers past the bound are not read, so they cannot
-    // count as checked.
-        let continuation = crate::heredoc::heredoc_pipeline_views(command);
-            // A heredoc pipeline that the script continues after a terminator,
-            // or closes on its header line, is visible only in the whole
-            // script: split into commands, the heredoc and its consumer are
-            // judged apart. The whole script is read once more, as its text is
-            // at top level, where the evaluator reads those pipelines' views.
-            let pipeline_source_context = per_command_pass
-                && content.content.contains("<<")
-                && content.content.contains('|')
-                && {
-                    let views = crate::heredoc::heredoc_pipeline_views(&content.content);
-                    views.truncated || !views.vie
+    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nOnly the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once a1b2c3",
+When a command is blocked, give the user the command, directory, reason,
+and `allowOnceCode`. The user reviews the pending request and confirms it
+in their own terminal:
+The default grant allows one matching command in scope and expires after 24 hours.
+The agent can retry after the user confirms.
+Only the user should add a rule to the project allowlist, after reviewing its
+effect on future commands:
+An operator can disable protection for emergency maintenance. Agents must
+refer blocked requests to the user instead of setting this variable:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // the shell runs the same way. Deny wins, and what the user authorized as
-    // written stays authorized, as for the view above. Headers past the bound
-    // are not read, so they cannot count as checked.
-        let continuation = crate::heredoc::heredoc_pipeline_continuation_views(command);
-            if destination_source_context {
-                    || (destination_source_context && index == 0)
+    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nTo permit this single command once, the user can approve it with: dcg allow-once a1b2c3",
+When a command is blocked, the output includes an `allowOnceCode`. Use it:
+This allows the specific command for 24 hours in the current directory scope.
+Add a rule to the project allowlist:
+For emergency bypass (use sparingly):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf43c03c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91eeaa91` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

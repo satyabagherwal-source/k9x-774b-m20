@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `f009650b`  
+> **Source Version**: `ca9d1310`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T01:30:50.080Z  
+> **Timestamp**: 2026-12-08T16:31:50.925Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:30:49.775Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:50.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6406 stars
+- **Stars / Engagement**: 6417 stars
 
 ---
 
@@ -2512,666 +2512,520 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47861a52` (2026-12-06)
-**Commit Message**: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph
+### Incident Patch 1: `91eeaa91` (2026-12-07)
+**Commit Message**: Require human terminal review for DCG approval grants
 
-The library now builds for wasm32-wasip1, so the website can run the real evaluator in the browser. Native builds keep the dependency graph they had. CLI-only crates moved into a target table for everything that is not wasm: async-trait, rust-mcp-sdk, tokio, fs2, rusqlite, ctrlc, self_update, ratatui with crossterm, and inquire. A wasm target table keeps ratatui's Color type with default features off, because the crossterm backend cannot compile there. A target table is not a cargo feature, so a native build does not gain or lose an edge.
+Reserve grant issuance for an interactive operator, reject recognized agent sessions, and deny grant-creating invocations in the hook. Keep previews and revocation accessible. Bind redemption to the reviewed pending record.
 
-src/lib.rs allows dead_code only on wasm, where helpers that exist for the cli module would otherwise look unused. cli, history, mcp, and update are compiled only off wasm, and so are their re-exports. The comment names the website engine as the reason.
-
-Workers. wasm32-wasip1 cannot start a thread, and a failed spawn would report the analysis as unavailable. perf.rs adds inline_worker, a stand-in for the Builder methods those sites use: new, name, and spawn. spawn runs the body on the calling thread and returns Ok. The caller still hands t
-
-**File**: `Cargo.toml` (modified, +23/-10)
+**File**: `AGENTS.md` (modified, +10/-5)
 ```diff
-@@ -59,9 +59,6 @@ once_cell = "1.19"
- # Keep the scalar engine: logs and encoded-command analysis do not justify the
- # default SIMD feature, which is base64's only unsafe-code surface.
- base64 = { version = "0.23", default-features = false, features = ["std"] }
--async-trait = "0.1.89"
--rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
--tokio = { version = "1.52", features = ["rt-multi-thread"] }
- rayon = { version = "1.11", optional = true }
+@@ -547,7 +547,7 @@ When a command is blocked, dcg outputs JSON to stdout:
+   "hookSpecificOutput": {
+     "hookEventName": "PreToolUse",
+     "permissionDecision": "deny",
+-    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nTo permit this single command once, the user can approve it with: dcg allow-once a1b2c3",
++    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nOnly the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once a1b2c3",
+     "ruleId": "core.git:reset-hard",
+     "packId": "core.git",
+     "severity": "critical",
+@@ -661,17 +661,21 @@ When errors are returned in JSON format, they follow this structure:
  
- # AST-based pattern matching for heredoc/inline-script content
-@@ -92,21 +89,15 @@ tracing = "0.1"
- tracing-subscriber = { version = "0.3", features = ["env-filter"] }
- sha2 = "0.11"
- hmac = "0.13"  # HMAC for optional short-code hardening (ksk.1.10)
--fs2 = "0.4"
--rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
--ctrlc = "3.5.1"
- flate2 = "1.0"  # Gzip compression for history export
+ ### Temporary Bypass (24-hour allow-once)
  
- # Update checking dependencies
--self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
- semver = "1.0"  # Semantic version comparison for update checks
+-When a command is blocked, the output includes an `allowOnceCode`. Use it:
++When a command is blocked, give the user the command, directory, reason,
++and `allowOnceCode`. The user reviews the pending request and confirms it
++in their own terminal:
  
- # TUI/CLI visual polish dependencies (advk epic)
--ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
- indicatif = "0.18"
- console = "0.16"
--inquire = "0.9"
--rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
-+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
- # TOON output for `dcg test --format toon`. The library alone (plus serde_json
- # conversions) is all dcg needs; the CLI feature would pull clap twice.
- tru = { version = "0.3.0", default-features = false, features = ["serde"] }
-@@ -116,6 +107,28 @@ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
- # stack and the regex renderer below already has a purpose-built highlighter.
- rich_rust = { version = "0.2.2", features = ["markdown"], optional = true }
+ ```bash
+ dcg allow-once <code>
+ ```
  
-+# Dependencies of the native command line only. The library also builds for
-+# wasm32-wasip1 so the website can run this evaluator in a browser
-+# (web/engine/), and these crates either cannot compile there (it has no
-+# threads, sockets, terminal or file locks) or serve modules that are built
-+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
-+# cargo feature, leaves every native build's dependency graph exactly as it was.
-+[target.'cfg(not(target_family = "wasm"))'.dependencies]
-+async-trait = "0.1.89"
-+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-+tokio = { version = "1.52", features = ["rt-multi-thread"] }
-+fs2 = "0.4"
-+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-+ctrlc = "3.5.1"
-+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-+inquire = "0.9"
+-This allows the specific command for 24 hours in the current directory scope.
++The default grant allows one matching command in scope and expires after 24 hours.
++The agent can retry after the user confirms.
+ 
+ ### Permanent Allowlist (by rule ID)
+ 
+-Add a rule to the project allowlist:
++Only the user should add a rule to the project allowlist, after reviewing its
++effect on future commands:
+ 
+ ```bash
+ dcg allowlist add <ruleId> --project
+@@ -685,7 +689,8 @@ Allowlist files (in priority order):
+ 
+ ### Bypass Environment Variable
+ 
+-For emergency bypass (use sparingly):
++An operator can disable protection for emergency maintenance. Agents must
++refer blocked requests to the user instead of setting this variable:
+ 
+ ```bash
+ DCG_BYPASS=1 <command>
+```
+
+**File**: `Cargo.lock` (modified, +125/-18)
+```diff
+@@ -144,7 +144,7 @@ checksum = "2af0513e0a025ce1ebbbdbf00e81ca84c29f26b33a6e1e0dd877945ceef75042"
+ dependencies = [
+  "bit-set 0.11.1",
+  "regex",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tree-sitter",
+ ]
+ 
+@@ -312,7 +312,7 @@ checksum = "553c5d846a6ba5150c65e3b1b8ec073bcf1abc20f9b7220de384a4443ea4e20a"
+ dependencies = [
+  "borsh-derive",
+  "bytes",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+ ]
+ 
+ [[package]]
+@@ -390,6 +390,12 @@ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+ 
++[[package]]
++name = "cfg_aliases"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 +
-+# The wasm build keeps the `ratatui::style::Color` that the output theme types
-+# use, without the crossterm terminal backend, which cannot compile there.
-+[target.'cfg(target_family = "wasm")'.dependencies]
-+ratatui = { version = "0.30", default-features = false }
+ [[package]]
+ name = "cfg_aliases"
+ version = "0.2.2"
+@@ -794,7 +800,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
+ dependencies = [
+  "dispatch2",
+- "nix",
++ "nix 0.32.0",
+  "windows-sys 0.61.2",
+ ]
+ 
+@@ -892,7 +898,7 @@ version = "1.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0"
+ dependencies = [
+- "thiserror",
++ "thiserror 2.0.21",
+ ]
+ 
+ [[package]]
+@@ -951,8 +957,9 @@ dependencies = [
+  "insta",
+  "libc",
+  "memchr",
+- "nix",
++ "nix 0.32.0",
+  "once_cell",
++ "portable-pty",
+  "predicates",
+  "proptest",
+  "rand",
+@@ -1057,6 +1064,12 @@ dependencies = [
+  "litrs",
+ ]
+ 
++[[package]]
++name = "downcast-rs"
++version = "1.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
 +
- [target.'cfg(unix)'.dependencies]
- # Safe `gethostname()` for the history `hostname` column (#514), and safe
- # `getrusage()` so a deadline miss can report the CPU time the hook got (#571).
-```
-
-**File**: `src/ast_matcher/dynamic_source.rs` (modified, +3/-0)
-```diff
-@@ -18,8 +18,11 @@
- use super::MatchError;
- use super::source_analysis::static_interpreter_literal;
- use crate::heredoc::ScriptLanguage;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use regex::Regex;
- use std::sync::{LazyLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
+ [[package]]
+ name = "dua-core"
+ version = "6.1.0"
+@@ -1161,6 +1174,17 @@ version = "2.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
  
-```
-
-**File**: `src/ast_matcher/tempfile_provenance.rs` (modified, +3/-0)
-```diff
-@@ -6,12 +6,15 @@
- //! new exemption, changes literal-path policy, or resolves the host filesystem.
- 
- use super::{PatternMatch, ScriptLanguage, Severity};
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use ast_grep_core::{AstGrep, Doc, Node};
- use ast_grep_language::SupportLang;
- use std::collections::{HashMap, HashSet};
- use std::ops::Range;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/ast_pattern_engine.rs` (modified, +3/-0)
-```diff
-@@ -33,6 +33,8 @@
- //! - Hard timeout: 20ms
- 
- use crate::heredoc::ScriptLanguage;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use ast_grep_core::matcher::{Matcher, MatcherExt};
- use ast_grep_core::{AstGrep, Pattern};
- use ast_grep_language::SupportLang;
-@@ -42,6 +44,7 @@ use std::borrow::Cow;
- use std::collections::{HashMap, HashSet};
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, LazyLock, OnceLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/ast_source_analysis.rs` (modified, +3/-0)
-```diff
-@@ -15,9 +15,12 @@ pub use pattern_engine::*;
- 
- use crate::heredoc::ScriptLanguage;
- use crate::packs::core::credential_files;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use pattern_engine as engine;
- use std::ops::Deref;
- use std::sync::{LazyLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/config.rs` (modified, +15/-0)
-```diff
-@@ -1054,11 +1054,26 @@ pub(crate) fn system_config_dir() -> PathBuf {
- 
- /// The user's home directory: `HOME` on POSIX, `USERPROFILE` on Windows,
- /// falling back to the platform lookup when the variable is unset.
-+#[cfg(not(target_family = "wasm"))]
- #[must_use]
- pub fn home_dir() -> Option<PathBuf> {
-     std::env::home_dir().filter(|path| !path.as_os_str().is_empty())
- }
- 
-+/// The user's home directory on wasm32-wasip1: `HOME`, as on POSIX.
-+///
-+/// std reports no home directory on WASI at all, which would switch off every
-+/// rule that consults the home tree (the new-file-under-home redirect proof,
-+/// moves into the home Trash). The browser engine (web/engine/) sets `HOME` to
-+/// an empty directory, like the empty home its verdicts are recorded against.
-+#[cfg(target_family = "wasm")]
-+#[must_use]
-+pub fn home_dir() -> Option<PathBuf> {
-+    std::env::var_os("HOME")
-+        .map(PathBuf::from)
-+        .filter(|path| !path.as_os_str().is_empty())
-+}
++[[package]]
++name = "filedescriptor"
++version = "0.8.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e40758ed24c9b2eeb76c35fb0aebc66c626084edd827e07e1552279814c6682d"
++dependencies = [
++ "libc",
++ "thiserror 1.0.69",
++ "winapi",
++]
 +
- /// A Windows AppData directory: the environment variable when set, else the
- /// conventional location under [`home_dir`] (so `USERPROFILE` alone relocates
- /// it, as `HOME` does on POSIX), else `None` for the caller's known-folder
-```
-
-**File**: `src/evaluator.rs` (modified, +6/-1)
-```diff
-@@ -1628,6 +1628,7 @@ impl EvaluationResult {
-     /// `config.history_window`, then apply graduation. On any history
-     /// query error, falls back to session-only graduation (fail-open) so
-     /// the hot path never errors out.
-+    #[cfg(not(target_family = "wasm"))] // SQLite history is native-only
-     pub fn apply_graduation_with_history_db(
-         &mut self,
-         command: &str,
-@@ -21982,7 +21983,11 @@ fn run_documentation_mask_worker<T: Send + 'static>(
-     budget: std::time::Duration,
-     analyze: impl FnOnce() -> Option<T> + Send + 'static,
- ) -> Option<T> {
-+    #[cfg(target_family = "wasm")]
-+    use crate::perf::inline_worker as thread;
-     use std::sync::atomic::Ordering;
-+    #[cfg(not(target_family = "wasm"))]
-+    use std::thread;
-     let _phase = phase(ProfilePhase::AstMatch);
-     let started = std::time::Instant::now();
-     if budget.is_zero()
-@@ -22001,7 +22006,7 @@ fn run_documentation_mask_worker<T: Send + 'static>(
-     let permit = Permit(active);
-     let (sender, receiver) = std::sync::mpsc::sync_channel(1);
-     let profile = crate::perf::capture_profile();
--    let _worker = std::thread::Builder::new()
-+    let _worker = thread::Builder::new()
-         .name("dcg-documentation-proof".into())
-         .spawn(move || {
-             let result = {
-```
-
-**File**: `src/heredoc.rs` (modified, +6/-1)
-```diff
-@@ -14921,6 +14921,11 @@ fn run_file_data_proof(
-     budget: Duration,
-     analyze: impl FnOnce() -> Vec<ProvenFileDataConsumer> + Send + 'static,
- ) -> Vec<ProvenFileDataConsumer> {
-+    #[cfg(target_family = "wasm")]
-+    use crate::perf::inline_worker as thread;
-+    #[cfg(not(target_family = "wasm"))]
-+    use std::thread;
+ [[package]]
+ name = "filetime"
+ version = "0.2.30"
+@@ -1930,7 +1954,7 @@ dependencies = [
+  "gix-error",
+  "gix-trace",
+  "gix-validate",
+- "winreg",
++ "winreg 0.56.0",
+ ]
+ 
+ [[package]]
+@@ -2829,7 +2853,7 @@ dependencies = [
+  "jni-sys",
+  "log",
+  "simd_cesu8",
+- "thiserror",
++ "thiserror 2.0.21",
+  "walkdir",
+  "windows-link",
+ ]
+@@ -2895,7 +2919,7 @@ checksum = "72f14c90e40a6133f4805b83542a7ed7364f56070b447f56e7f4e90297122209"
+ dependencies = [
+  "hashbrown 0.17.2",
+  "portable-atomic",
+- "thiserror",
++ "thiserror 2.0.21",
+ ]
+ 
+ [[package]]
+@@ -3063,6 +3087,18 @@ version = "1.0.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
+ 
++[[package]]
++name = "nix"
++version = "0.28.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ab2156c4fce2f8df6c499cc1c763e4394b7482525bf2a9701c9d79d215f519e4"
++dependencies = [
++ "bitflags 2.13.2",
++ "cfg-if",
++ "cfg_aliases 0.1.1",
++ "libc",
++]
 +
-     if started.elapsed() >= budget
-         || busy
-             .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
-@@ -14930,7 +14935,7 @@ fn run_file_data_proof(
-     }
-     let permit = FileDataProofPermit(busy);
-     let (sender, receiver) = mpsc::sync_channel(1);
--    if std::thread::Builder::new()
-+    if thread::Builder::new()
-         .name("dcg-file-data-proof".into())
-         .spawn(move || {
-             let result = if started.elapsed() < budget {
-```
-
----
-
-### Incident Patch 2: `2eb0503b` (2026-12-06)
-**Commit Message**: Fix what a fresh-eyes review found in the live figures, and keep the console answering during a benchmark
-
-A review of the redesign found and verified these, now fixed:
-- When the engine could not start, figures kept another command's verdict (a Blocked under a harmless query, the Python
-  verdict beside a Go program, a failure note added once per keystroke) and every keystroke fetched the 12 MB module
-  again. Each figure now shows the build's verdict for that exact text or says plainly that there is none, and a
-  failed start waits ten seconds before trying again. A command the engine refuses says so instead of claiming the
-  engine never started.
-- Screen readers heard the whole verdict panel on every keystroke. The panels are no longer live regions; one hidden
-  line says "Blocked by <rule>." only when the verdict changes. The approvals cards say Drawback and Strength in
-  words beside their icons.
-- Nine pack pages scrolled sideways on a 360 px phone; the scan editor and the duel's filter made iPhones zoom on
-  focus; keyboard focus fell to the page after turning a pack on or off; the benchmark's bars animated with reduced
-  motion; the console gave no sign of loading on a slo
-
-**File**: `web/media/share/cards.json` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- {
--  "home": "c893ff6643ce4ee1",
--  "home-x": "23edd9fff96a7cfc",
-+  "home": "db5753d2f1614a4a",
-+  "home-x": "bbe045c7c122094f",
-   "packs": "15d86535e4a34e5a",
-   "packs-x": "16522cdc956963cb",
-   "packs/apigateway.apigee": "58b0137fb18515fa",
-```
-
-**File**: `web/src/build.ts` (modified, +2/-1)
-```diff
-@@ -147,7 +147,8 @@ packs.forEach((p) =>
-   page({
-     path: packUrl(p.id),
-     title: `${p.name} pack (${p.id})`,
--    description: `${sentence(p.description.split("\n")[0]!)} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
-+    // dcg marks code with backticks; a meta description is plain text, so they go.
-+    description: `${sentence(p.description.split("\n")[0]!.replaceAll("`", ""))} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
-     body: packPage(p),
-     // The pack index's script also runs each pack's live tester. It loads the tester's code when the page runs and
-     // the engine itself (src/engine/) only when a reader reaches for the tester.
-```
-
-**File**: `web/src/chapters/packs.ts` (modified, +2/-1)
-```diff
-@@ -86,7 +86,8 @@ function builderFigure() {
- <div class="lt-top"><p class="micro lt-title" id="pk-try-t"><span class="lamp-dot on" aria-hidden="true"></span>Try a command with your packs</p><p class="lt-engine" data-engine>dcg ${escape(release.version)} runs right here, in WebAssembly</p></div>
- <div class="lt-field"><span class="lt-ps1" aria-hidden="true" data-ps1>${PROMPT.posix}</span><div class="lt-edit"><pre class="lt-mirror" aria-hidden="true" data-mirror>${cmd(first.cmd, first.span)}\n</pre><textarea data-t-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command for dcg to judge with the packs you ticked" readonly>${escape(first.cmd)}</textarea></div></div>
- <div class="lt-chips" role="group" aria-label="Examples from the packs you ticked" data-chips>${chips}</div>
--<div class="lt-out" data-t-out aria-live="polite">${out}</div>
-+<div class="lt-out" data-t-out>${out}</div>
-+<p class="sr-only" data-t-said aria-live="polite"></p>
- </div>
- <div class="pk-pick-col"><label class="pk-filter">${icon("search")}<span class="sr-only">Filter packs</span><input type="search" placeholder="Filter: kubectl, terraform, redis…" data-filter autocomplete="off" spellcheck="false"></label><p class="pk-count" data-count aria-live="polite">${fmt(totals.packs)} packs</p><ul class="pk-groups" data-groups>${groups}</ul></div>
- <div class="pk-side"><div class="pk-detail" data-detail>${detailHtml(list.find((p) => p.id === START)!)}</div><p class="sr-only" data-said aria-live="polite"></p>
-```
-
-**File**: `web/src/chapters/precision.ts` (modified, +11/-6)
-```diff
-@@ -48,7 +48,8 @@ function xrayFigure() {
-     body: `<div class="xray">
- <div class="xr-bar try-presets needs-js" role="group" aria-label="Examples">${chips}</div>
- <div class="try-field xr-field"><span class="ps1" aria-hidden="true">$</span><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${escape(first)}\n</pre><textarea data-x-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command to X-ray" readonly>${escape(first)}</textarea></div></div>
--<div class="xr-out" data-x-out aria-live="polite">${xrayHtml(xray(first))}</div>
-+<div class="xr-out" data-x-out>${xrayHtml(xray(first))}</div>
-+<p class="sr-only" data-said aria-live="polite"></p>
- </div>`,
-   });
- }
-@@ -270,12 +271,15 @@ const POLYGLOT: { lang: string; label: string; grammar: string; bad: string; goo
-   {
-     lang: "perl",
-     label: "Perl",
--    grammar: "patterns",
-+    grammar: "Perl patterns",
-     bad: byId.get("perl-rmtree")!.cmd,
-     good: `perl -e 'use File::Path; rmtree("/tmp/build")'`,
-   },
- ];
+ [[package]]
+ name = "nix"
+ version = "0.32.0"
+@@ -3071,7 +3107,7 @@ checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
+ dependencies = [
+  "bitflags 2.13.2",
+  "cfg-if",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "libc",
+ ]
  
-+/** How the bar names the reader: a grammar parses, Perl's patterns only match. src/figures/polyglot.ts says the same. */
-+export const readWith = (grammar: string) => (grammar.startsWith("tree-sitter") ? `Parsed with ${grammar}` : `Matched by ${grammar}`);
+@@ -3354,6 +3390,27 @@ dependencies = [
+  "portable-atomic",
+ ]
+ 
++[[package]]
++name = "portable-pty"
++version = "0.9.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b4a596a2b3d2752d94f51fac2d4a96737b8705dddd311a32b9af47211f08671e"
++dependencies = [
++ "anyhow",
++ "bitflags 1.3.2",
++ "downcast-rs",
++ "filedescriptor",
++ "lazy_static",
++ "libc",
++ "log",
++ "nix 0.28.0",
++ "serial2",
++ "shared_library",
++ "shell-words",
++ "winapi",
++ "winreg 0.10.1",
++]
 +
- function codeFigure() {
-   const judged = POLYGLOT.map((p) => {
-     const bad = judge(p.bad);
-@@ -288,15 +292,16 @@ function codeFigure() {
-   const v = judge(first.bad);
-   return figure({
-     name: "polyglot",
--    todo: "Pick a language, then edit the program. dcg parses it with that language’s grammar on every keystroke.",
-+    todo: "Pick a language, then edit the program. dcg reads it again each time you pause typing.",
-     kind: "live",
-     data: judged.map(({ lang, label, grammar, bad, good }) => ({ lang, label, grammar, bad, good })),
-     body: `<div class="poly">
- <div class="poly-langs">${seg("lang", "Language", judged.map((p): [string, string] => [p.lang, p.label]), first.lang)}</div>
- <div class="poly-main">
--<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>Parsed with ${escape(first.grammar)}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
-+<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>${escape(readWith(first.grammar))}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
- <div class="try-field poly-field"><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${cmd(first.bad, v.matched_span)}\n</pre><textarea data-p-input rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command with a program inside it" readonly>${escape(first.bad)}</textarea></div></div></div>
--<div class="poly-out" data-p-out aria-live="polite">${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
-+<div class="poly-out" data-p-out>${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
-+<p class="sr-only" data-said aria-live="polite"></p>
- </div>
- <p class="poly-langs-note">${judged.length - 1} grammars compiled into dcg, plus Perl by pattern. All of them are running in your browser right now.</p>
- </div>`,
-@@ -307,7 +312,7 @@ function codeFigure() {
- export function polyOut(decision: string, rule: string | undefined, severity: string | undefined, reason: string | undefined, us: number) {
-   return decision === "deny"
-     ? `<div class="try-verdict">${verdict("deny")}${severity ? `<span class="sev ${escape(severity)}">${escape(SEVERITY[severity] ?? severity)}</span>` : ""}</div><code class="rule">${escape(rule ?? "")}</code><p class="try-reason">${escape(reason ?? "")}</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`
--    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">The program was parsed and nothing in it destroys anything outside a temporary directory, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
-+    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">Parsed, and nothing in it destroys work, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
- }
+ [[package]]
+ name = "potential_utf"
+ version = "0.1.6"
+@@ -3488,14 +3545,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+ dependencies = [
+  "bytes",
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "pin-project-lite",
+  "quinn-proto",
+  "quinn-udp",
+  "rustc-hash",
+  "rustls",
+  "socket2",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tokio",
+  "tracing",
+  "web-time",
+@@ -3518,7 +3575,7 @@ dependencies = [
+  "rustls",
+  "rustls-pki-types",
+  "slab",
+- "thiserror",
++ "thiserror 2.0.21",
+  "tinyvec",
+  "tracing",
+  "web-time",
+@@ -3530,7 +3587,7 @@ version = "0.5.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "af66907df18639dcf4db56ca65490cabc4b27a97dbadd96f2926cca73298f016"
+ dependencies = [
+- "cfg_aliases",
++ "cfg_aliases 0.2.2",
+  "libc",
+  "once_cell",
+  "socket2",
+@@ -3616,7 +3673,7 @@ dependencies = [
  
- function windowsFigure() {
 ```
 
-**File**: `web/src/chapters/risk.ts` (modified, +2/-1)
+**File**: `Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -129,7 +129,8 @@ function posturesFigure() {
-       cells: [["dcg, before it runs", "good"], ["Runs", "good"], ["Stops with a reason and a safer command", "good"], ["Attention only when something would be destroyed", "good"], ["Yes", "good"]],
-     },
-   ];
--  const mark = { bad: icon("cross"), good: icon("check") };
-+  // The icons are hidden from assistive technology, so the judgement is also said in words.
-+  const mark = { bad: `${icon("cross")}<span class="sr-only">Drawback: </span>`, good: `${icon("check")}<span class="sr-only">Strength: </span>` };
-   return figure({
-     name: "postures",
-     todo: "The same five questions, under each way of running an agent.",
+@@ -152,6 +152,7 @@ vergen-gix = { version = "10.0.0-beta.8", features = ["build", "cargo", "rustc"]
+ winresource = { version = "0.1.31", default-features = false }
+ 
+ [dev-dependencies]
++portable-pty = "0.9"  # Native terminal input for the approval integration tests
+ assert_cmd = "2.2"
+ insta = { version = "1.40", features = ["yaml"] }
+ predicates = "3.1"
 ```
 
-**File**: `web/src/engine/client.ts` (modified, +23/-8)
+**File**: `README.md` (modified, +6/-7)
 ```diff
-@@ -53,6 +53,12 @@ function deferred<T>(): Deferred<T> {
- let worker: Worker | undefined;
- let starting: Promise<EngineInfo> | undefined;
- let ready = deferred<EngineInfo>();
-+/**
-+ * After a start fails, every request fails at once for this long, with the same error, rather than each one starting
-+ * a worker of its own: a reader typing into a demo would otherwise download and compile the module once a keystroke.
-+ */
-+const RETRY_AFTER_MS = 10_000;
-+let failed: { at: number; error: Error } | undefined;
- const waiting = new Map<number, { resolve(value: unknown): void; reject(error: Error): void; progress?(p: BatchProgress): void }>();
- let lastId = 0;
+@@ -174,8 +174,8 @@ If dcg is blocking something you genuinely need to run:
+ | Method | Scope | How |
+ |--------|-------|-----|
+ | **Env var bypass** | Single command | `DCG_BYPASS=1 <command>` |
+-| **Allow-once code** | Single command | Copy the short code from the block message, run `dcg allow-once <code>` |
+-| **Permanent allowlist** | Rule or command | `dcg allowlist add core.git:reset-hard -r "reason"` |
++| **Allow-once code** | Single command | The user reviews and confirms `dcg allow-once <code>` in their own terminal |
++| **Permanent allowlist** | Rule or command | The user reviews and confirms `dcg allowlist add core.git:reset-hard -r "reason"` in their own terminal |
+ | **Remove the hook** | All commands | Delete or comment out the dcg entry in `~/.claude/settings.json` (or equivalent for your agent) |
  
-@@ -105,10 +111,12 @@ function abandon(error: Error) {
+ `DCG_BYPASS=1` disables all protection for that invocation. Use it sparingly and prefer allowlists for recurring needs.
+@@ -1913,9 +1913,8 @@ Sometimes you need to run a blocked command temporarily without permanently modi
+ # When a command is blocked, dcg outputs a short code
+ # BLOCKED: git reset --hard HEAD
+ # Allow-once code: 123456
+-# To allow this: dcg allow-once 123456
+-
+-# Use the short code to create a temporary exception
++# In your own terminal, preview the request and confirm if appropriate
++dcg allow-once 123456 --dry-run
+ dcg allow-once 123456
  
- /**
-  * Start the engine if it has not started: download, compile, instantiate and warm it, all in the worker. Resolves
-- * with the dcg version and how long each stage took. Safe to call any number of times.
-+ * with the dcg version and how long each stage took. Safe to call any number of times. After a failed start it
-+ * rejects at once until RETRY_AFTER_MS have passed, then tries again.
-  */
- export function warm(): Promise<EngineInfo> {
-   if (starting) return starting;
-+  if (failed && performance.now() - failed.at < RETRY_AFTER_MS) return Promise.reject(failed.error);
-   const { worker: workerUrl, wasm } = __DCG_ENGINE__;
-   worker = new Worker(workerUrl, { type: "module", name: "dcg engine" });
-   worker.onmessage = (e: MessageEvent<Reply>) => {
-@@ -125,12 +133,19 @@ export function warm(): Promise<EngineInfo> {
-   };
-   const attempt = ready;
-   starting = post({ start: new URL(wasm, location.href).href }) as Promise<EngineInfo>;
--  starting.then(attempt.resolve, (error: Error) => {
--    abandon(error);
--    // The next call tries again, with a fresh `ready` for it.
--    ready = deferred();
--    attempt.reject(error);
--  });
-+  starting.then(
-+    (info) => {
-+      failed = undefined;
-+      attempt.resolve(info);
-+    },
-+    (error: Error) => {
-+      abandon(error);
-+      // A call after RETRY_AFTER_MS tries again, with a fresh `ready` for it.
-+      failed = { at: performance.now(), error };
-+      ready = deferred();
-+      attempt.reject(error);
-+    },
-+  );
-   return starting;
- }
+ # The exception is consumed by the first run. To keep it for repeated runs
+@@ -1927,8 +1926,8 @@ dcg allow-once 123456 --reusable
  
-@@ -144,7 +159,7 @@ async function call<T>(request: EngineRequest): Promise<T> {
- export const engine = {
-   /**
-    * Settles when the engine has started, without starting it: a demo can show "live" once someone else (a request,
--   * or `warm()`) has brought it up. Rejects if a start fails; the next request then tries again.
-+   * or `warm()`) has brought it up. Rejects if a start fails; a request after RETRY_AFTER_MS then tries again.
-    */
-   get ready(): Promise<EngineInfo> {
-     return ready.promise;
+ 1. When dcg blocks a command, it generates a short code (currently 6 numeric digits; collisions are handled via `--pick` / `--hash`)
+ 2. The code is tied to the exact command that was blocked
+-3. Running `dcg allow-once <code>` creates a temporary exception
+-4. The exception is stored in `~/.config/dcg/pending_exceptions.jsonl`
++3. The user reviews the pending request and confirms `dcg allow-once <code>` in their terminal. Supplying `--yes` cannot authorize a grant.
++4. DCG writes the approved exception to `~/.config/dcg/allow_once.jsonl` by default
+ 5. Exceptions are consumed by their first use, or expire after 24 hours (with `--reusable`, they last until expiry)
+ 6. While active, the exception allows the same command in the same directory scope
+ 
 ```
 
-**File**: `web/src/engine/worker.ts` (modified, +19/-0)
+**File**: `docs/allow-once-usage.md` (modified, +16/-2)
 ```diff
-@@ -65,6 +65,14 @@ async function batch(engine: EngineHost, id: number, items: BatchItem[], chunk:
-   let done = 0;
-   let elapsed = 0;
-   for (let at = 0; at < items.length || at === 0; at += chunk) {
-+    // A batch in chunks runs beside the queue (see onmessage): before each chunk it lets messages that arrived meanwhile
-+    // be read, then waits for every request already queued, so someone typing in the console during a 3,000-command
-+    // benchmark waits for one chunk at most, not for the whole run. Each call into the engine runs to its end before
-+    // anything else can, so a chunk and a queued request never overlap.
-+    if (streamed) {
-+      await new Promise((resolve) => setTimeout(resolve, 0));
-+      await queue;
-+    }
-     const answer = await engine.call({ op: "batch", items: items.slice(at, at + chunk) });
-     if (typeof answer.error === "string") throw new Error(answer.error);
-     const part = answer.results as BatchResult[];
-@@ -92,6 +100,17 @@ scope.onmessage = (e) => {
-       await host;
-       return info;
-     });
-+  } else if (message.request.op === "batch" && Math.max(1, message.chunk ?? message.request.items.length) < message.request.items.length) {
-+    // A chunked batch does not join the queue, so it never holds up the requests behind it (see batch()).
-+    const { items } = message.request;
-+    const chunk = Math.max(1, message.chunk!);
-+    (async () => {
-+      if (!host) throw new Error("The engine was asked a question before it was started.");
-+      return batch(await host, message.id, items, chunk);
-+    })().then(
-+      (value) => scope.postMessage({ id: message.id, value }),
-+      (error: unknown) => scope.postMessage({ id: message.id, error: error instanceof Error ? error.message : String(error) }),
-+    );
-   } else {
-     reply(async () => {
-       if (!host) throw new Error("The engine was asked a question before it was started.");
-```
-
-**File**: `web/src/figures/bench.ts` (modified, +5/-1)
-```diff
-@@ -6,6 +6,7 @@
- import { benchItems, benchUrl, engine } from "../engine/client";
- import type { BatchResult } from "../engine/types";
- import { ms, summarize } from "./benchView";
-+import { reducedMotion } from "./tabs";
+@@ -46,9 +46,12 @@ The first line contains the allow-once code (`123456` in this example).
  
- export default function mount(root: HTMLElement) {
-   const bars = [...root.querySelectorAll<HTMLElement>(".bn-bar")];
-@@ -14,6 +15,7 @@ export default function mount(root: HTMLElement) {
-   const status = root.querySelector<HTMLElement>("[data-bn-status]")!;
-   const progress = root.querySelector<HTMLElement>(".bn-progress i")!;
-   const again = root.querySelector<HTMLButtonElement>("[data-bn-run]")!;
-+  const reduced = reducedMotion();
-   let running = false;
+ ## Allowing a Blocked Command
  
-   /**
-@@ -22,9 +24,11 @@ export default function mount(root: HTMLElement) {
-    */
-   const draw = (results: Pick<BatchResult, "decision" | "elapsed_us">[], total: number, final: boolean) => {
-     const s = summarize(results);
-+    progress.style.setProperty("--p", (s.n / total).toFixed(4));
-+    // The run starts on its own as the figure scrolls in; with reduced motion only the progress line moves meanwhile.
-+    if (!final && reduced) return;
-     const peak = Math.max(1, ...s.bins);
-     s.bins.forEach((c, i) => bars[i]!.style.setProperty("--h", (c / peak).toFixed(4)));
--    progress.style.setProperty("--p", (s.n / total).toFixed(4));
-     if (!final) return;
-     s.bins.forEach((c, i) => (counts[i]!.textContent = c.toLocaleString("en-US")));
-     stat("n").textContent = s.n.toLocaleString("en-US");
-```
-
----
-
-### Incident Patch 3: `fdf76b56` (2026-12-05)
-**Commit Message**: fix(update): resolve the latest release through /releases/latest [skip ci]
-
-`dcg update` without --version, `dcg update --check` and the background
-update nudge resolved "latest" by reading the whole release listing
-(`/releases?per_page=100`) and picking the newest stable version.
-self_update refuses a listing page over 4 MiB, and this repository's
-page outgrew that when v0.18.0 was published (4,200,125 bytes: every
-release carries its notes and up to 62 assets' metadata). From then on
-every unpinned `dcg update` failed with "listing page body exceeded the
-4194304-byte cap", on every installed version.
-
-Resolution now asks GitHub's single-release `/releases/latest` endpoint,
-which returns one release object (the newest non-draft, non-prerelease
-release), so the answer no longer depends on how large the listing
-grows. The listing is read only if that request fails, which keeps the
-old behaviour where no stable release exists; if both fail, the error
-names both attempts. Explicit `--version` installs are unchanged.
-
-Tests (a loopback stand-in for the releases API, update.rs):
-- latest_version_resolves_when_the_release_listing_exceeds_the_listing_cap:
-  a 4 MiB + 1 KiB listing and a s
-
-**File**: `src/update.rs` (modified, +245/-10)
-```diff
-@@ -925,18 +925,34 @@ pub fn check_for_update(force_refresh: bool) -> Result<VersionCheckResult, Versi
+-To allow the blocked command, run:
++Give the code and the original command to the person reviewing the denial.
++In a separate terminal, the reviewer can inspect the pending request and then
++confirm it:
  
- /// Fetch the latest version from GitHub Releases API.
- fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
-+    fetch_latest_version_from(None)
-+}
+ ```bash
++dcg allow-once 123456 --dry-run
+ dcg allow-once 123456
+ ```
+ 
+@@ -58,6 +61,17 @@ This creates a temporary exception that:
+ - Expires after 24 hours
+ - Is consumed by the first matching command (unless created with `--reusable`)
+ 
++DCG requires an interactive confirmation for new grants, including permanent
++allowlist additions. A code identifies the request to review. Piped input,
++robot mode and detected agent sessions cannot grant approval. The reviewer
++should check the command, directory, and lifetime shown at the prompt.
++Automation can still preview, list, revoke, and clear exceptions.
 +
-+/// Resolve the newest release through GitHub's single-release `/releases/latest`
-+/// endpoint, which returns one release object (the newest non-draft,
-+/// non-prerelease release).
-+///
-+/// The release listing (`/releases?per_page=100`) is consulted only if that
-+/// request fails. The listing carries every release's notes and asset
-+/// metadata, and self_update refuses a listing page over 4 MiB: once the
-+/// repository's page grew past that, every `dcg update` without `--version`
-+/// failed with "listing page body exceeded the 4194304-byte cap".
-+///
-+/// `api_base` overrides `https://api.github.com` for tests.
-+fn fetch_latest_version_from(
-+    api_base: Option<&str>,
-+) -> Result<VersionCheckResult, VersionCheckError> {
-     let current = current_version();
- 
--    // Use self_update crate to fetch release info
--    let releases = self_update::backends::github::ReleaseList::configure()
--        .repo_owner(REPO_OWNER)
--        .repo_name(REPO_NAME)
--        .build()
--        .map_err(|e| {
--            VersionCheckError::NetworkError(format!("Failed to configure release list: {e}"))
--        })?
--        .fetch()
--        .map_err(|e| VersionCheckError::NetworkError(format!("Failed to fetch releases: {e}")))?;
-+    let releases = match fetch_latest_release_object(api_base, current) {
-+        Ok(releases) => releases,
-+        Err(latest_err) => fetch_release_listing(api_base).map_err(|list_err| {
-+            VersionCheckError::NetworkError(format!(
-+                "Failed to fetch the latest release: {latest_err}; \
-+                 the release listing fallback also failed: {list_err}"
-+            ))
-+        })?,
-+    };
- 
-     let latest = select_latest_release(releases.all())
-         .ok_or_else(|| VersionCheckError::ParseError("No releases found".to_string()))?;
-@@ -973,6 +989,44 @@ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
-     Ok(result)
- }
- 
-+/// `GET /repos/{owner}/{name}/releases/latest`: one release object, no listing.
-+fn fetch_latest_release_object(
-+    api_base: Option<&str>,
-+    current: &str,
-+) -> Result<self_update::update::Releases, String> {
-+    let mut builder = self_update::backends::github::Update::configure();
-+    builder
-+        .repo_owner(REPO_OWNER)
-+        .repo_name(REPO_NAME)
-+        .bin_name("dcg")
-+        .current_version(current);
-+    if let Some(base) = api_base {
-+        builder.api_base_url(base);
-+    }
-+    let updater = builder
-+        .build()
-+        .map_err(|e| format!("Failed to configure the latest-release request: {e}"))?;
-+    let releases = updater.get_latest_release().map_err(|e| e.to_string())?;
-+    if releases.all().is_empty() {
-+        return Err("the latest-release endpoint returned no release".to_string());
-+    }
-+    Ok(releases)
-+}
++DCG uses local terminal and agent signals. An agent with full control of the
++reviewer's OS account can also control terminals or modify the grant stores.
++Deployments that need independent authorization must isolate the approval
++interface and protect policy and grant storage from the agent.
 +
-+/// `GET /repos/{owner}/{name}/releases?per_page=100`: the full listing.
-+fn fetch_release_listing(api_base: Option<&str>) -> Result<self_update::update::Releases, String> {
-+    let mut builder = self_update::backends::github::ReleaseList::configure();
-+    builder.repo_owner(REPO_OWNER).repo_name(REPO_NAME);
-+    if let Some(base) = api_base {
-+        builder.api_base_url(base);
-+    }
-+    builder
-+        .build()
-+        .map_err(|e| format!("Failed to configure release list: {e}"))?
-+        .fetch()
-+        .map_err(|e| format!("Failed to fetch releases: {e}"))
-+}
-+
- fn select_latest_release(releases: &[Release]) -> Option<&Release> {
-     let mut best_stable: Option<(&Release, semver::Version)> = None;
-     let mut best_any: Option<(&Release, semver::Version)> = None;
-@@ -2163,4 +2217,185 @@ mod tests {
-             );
+ ### Single-Use (Default) and Reusable Exceptions
+ 
+ An allow-once grant is consumed by the first command it allows. To keep it valid
+@@ -252,7 +266,7 @@ Without disambiguation, the CLI will show a list of matching entries to choose f
+ 
+ | Flag | Description |
+ |------|-------------|
+-| `--yes`, `-y` | Auto-confirm (non-interactive) |
++| `--yes`, `-y` | Skip confirmation for revoke and clear. Creating a grant always requires interactive confirmation. |
+ | `--json` | Output JSON for automation |
+ | `--show-raw` | Show unredacted command text |
+ | `--dry-run` | Preview without applying |
+```
+
+**File**: `docs/codex-integration.md` (modified, +1/-1)
+```diff
+@@ -68,7 +68,7 @@ When dcg successfully records a pending exception, `permissionDecisionReason`
+ also includes the existing review instruction:
+ 
+ ```text
+-To permit this single command once, the user can approve it with: dcg allow-once 137527
++Only the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once 137527
+ ```
+ 
+ `137527` is illustrative; use the code from the actual denial. This instruction
+```
+
+**File**: `src/allowlist.rs` (modified, +1/-1)
+```diff
+@@ -853,7 +853,7 @@ fn segment_is_dcg_inspection_call(segment: &str) -> bool {
+ 
+ /// Returns `true` if `arg0` (after stripping any leading path) is the dcg
+ /// binary name.
+-fn is_dcg_binary_name(arg0: &str) -> bool {
++pub(crate) fn is_dcg_binary_name(arg0: &str) -> bool {
+     let base = arg0.rsplit(['/', '\\']).next().unwrap_or(arg0);
+     let stem = base
+         .get(..base.len().saturating_sub(4))
+```
+
+**File**: `src/cli.rs` (modified, +177/-100)
+```diff
+@@ -1492,7 +1492,7 @@ pub struct SuggestAllowlistCommand {
+     #[arg(long)]
+     pub undo: Option<u32>,
+ 
+-    /// Apply suggestions by index (comma-separated, 1-based). Skips interactive prompts.
++    /// Review selected suggestions by index (comma-separated, 1-based) for approval.
+     /// Example: --apply 1,3,5
+     #[arg(long, value_delimiter = ',')]
+     pub apply: Option<Vec<usize>>,
+@@ -2339,7 +2339,7 @@ pub struct AllowOnceCommand {
+     #[arg(value_name = "CODE")]
+     pub code: Option<String>,
+ 
+-    /// Automatically confirm (non-interactive)
++    /// Confirm management actions without a prompt. Grants always require a human.
+     #[arg(long, short = 'y', global = true)]
+     pub yes: bool,
+ 
+@@ -2898,6 +2898,15 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             }
+         },
+         Some(Command::Allowlist { action }) => {
++            if matches!(
++                &action,
++                AllowlistAction::Add { .. } | AllowlistAction::AddCommand { .. }
++            ) {
++                require_approval_terminal(
++                    robot_mode_enabled(cli.robot),
++                    std::io::stdout().is_terminal(),
++                )?;
++            }
+             handle_allowlist_command(action, config.allowlist.auto_prune_expired)?;
          }
+         Some(Command::Allow {
+@@ -2908,6 +2917,10 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             temporary,
+             expires,
+         }) => {
++            require_approval_terminal(
++                robot_mode_enabled(cli.robot),
++                std::io::stdout().is_terminal(),
++            )?;
+             // Shortcut for `allowlist add`
+             let layer = resolve_layer(project, user);
+ 
+@@ -2953,7 +2966,7 @@ pub fn run_command(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
+             allowlist_remove(&rule_id, layer)?;
+         }
+         Some(Command::AllowOnce(cmd)) => {
+-            handle_allow_once_command(&config, &cmd)?;
++            handle_allow_once_command(&config, &cmd, robot_mode_enabled(cli.robot))?;
+         }
+         Some(Command::RebaseRecover { ttl }) => {
+             handle_rebase_recover(ttl, robot_mode_enabled(cli.robot))?;
+@@ -5574,6 +5587,7 @@ fn test_command(
+                     |info| {
+                         let source_str = match info.source {
+                             MatchSource::ConfigOverride => "config_override",
++                            MatchSource::HumanApprovalBoundary => "human_approval_boundary",
+                             MatchSource::LegacyPattern => "legacy_pattern",
+                             MatchSource::Pack => "pack",
+                             MatchSource::HeredocAst => "heredoc_ast",
+@@ -5747,6 +5761,7 @@ fn test_command(
+                 }
+                 let source = match info.source {
+                     MatchSource::ConfigOverride => "config override",
++                    MatchSource::HumanApprovalBoundary => "human_approval_boundary",
+                     MatchSource::LegacyPattern => "legacy pattern",
+                     MatchSource::Pack => "pack",
+                     MatchSource::HeredocAst => "heredoc/inline script (AST)",
+@@ -5772,6 +5787,12 @@ fn test_command(
+                     DecisionMode::Log => {
+                         result_line = "Result: LOG (policy allows)".to_string();
+                     }
++                    DecisionMode::Deny
++                        if require_approval_terminal(
++                            robot_mode,
++                            std::io::stdout().is_terminal(),
++                        )
++                        .is_err() => {}
+                     DecisionMode::Deny => {
+                         // For critical/high severity, use security-aware prompt
+                         // For medium/low severity, use simpler inquire-based prompt
+@@ -9770,6 +9791,13 @@ fn handle_suggest_allowlist_command(
+         return handle_suggest_allowlist_undo(minutes);
      }
-+
-+    /// A loopback stand-in for the GitHub releases API. `latest` answers
-+    /// `/releases/latest`, `listing` answers `/releases?…`; `None` is a 404.
-+    /// Every requested path is recorded. Serves until `stop` is called.
-+    struct FakeReleasesApi {
-+        base: String,
-+        paths: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
-+        done: std::sync::Arc<std::sync::atomic::AtomicBool>,
-+        handle: Option<thread::JoinHandle<()>>,
+ 
++    if cmd.apply.is_some() {
++        require_approval_terminal(
++            robot_mode || cmd.non_interactive,
++            std::io::stdout().is_terminal(),
++        )?;
 +    }
 +
-+    impl FakeReleasesApi {
-+        fn start(latest: Option<String>, listing: Option<String>) -> Self {
-+            use std::io::Read;
-+            use std::sync::atomic::Ordering;
-+
-+            let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
-+            listener
-+                .set_nonblocking(true)
-+                .expect("nonblocking listener");
-+            let base = format!("http://{}", listener.local_addr().expect("local addr"));
-+            let paths = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-+            let done =
+     // Parse the "since" duration
+     let duration = parse_duration_string(&cmd.since)?;
+     let since_time = Utc::now() - duration;
+@@ -9897,10 +9925,9 @@ fn handle_suggest_allowlist_command(
+         return Ok(());
+     }
+ 
+-    // --apply mode: apply specific suggestions by 1-based index, non-interactively
++    // --apply mode: review specific suggestions by 1-based index.
+     if let Some(ref indices) = cmd.apply {
+-        apply_suggestions_by_index(&suggestions, indices, &db, cmd.accept_risk);
+-        return Ok(());
++        return apply_suggestions_by_index(&suggestions, indices, &db, cmd.accept_risk);
+     }
+ 
+     // Output based on format
+@@ -9909,10 +9936,8 @@ fn handle_suggest_allowlist_command(
+             output_suggestions_json(&suggestions)?;
+         }
+         SuggestFormat:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #694** (2026-12-07): deps(deps): bump rust-mcp-sdk from 1.1.0 to 2.1.0 (@dependabot[bot])
+- **PR #693** (2026-12-07): deps(deps): bump fancy-regex from 0.20.2 to 0.21.0 (@dependabot[bot])
+- **PR #692** (2026-12-07): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 - **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
 - **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
 - **PR #678** (closed): feat(cli): guard unhooked shells with PATH shims (@nihal697)
-- **PR #672** (2026-11-23): deps(deps): bump nix from 0.31.4 to 0.32.0 (@dependabot[bot])
-- **PR #659** (2026-11-17): deps(deps): bump rusqlite from 0.41.1 to 0.42.0 (@dependabot[bot])
-- **PR #658** (2026-11-17): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -3191,55 +3045,41 @@ Tests (a loopback stand-in for the releases API, update.rs):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. destructive_command_guard: compile the evaluator for the website, and keep nativ
+## X. Require human terminal review for DCG approval grants
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91eeaa91`: Require human terminal review for DCG approval grants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
-# Dependencies of the native command line only. The library also builds for
-# wasm32-wasip1 so the website can run this evaluator in a browser
-# (web/engine/), and these crates either cannot compile there (it has no
-# threads, sockets, terminal or file locks) or serve modules that are built
-# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
-# cargo feature, leaves every native build's dependency graph exactly as it was.
-[target.'cfg(not(target_family = "wasm"))'.dependencies]
-async-trait = "0.1.89"
-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-tokio = { version = "1.52", features = ["rt-multi-thread"] }
-fs2 = "0.4"
-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-ctrlc = "3.5.1"
-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-inquire = "0.9"
-
-# The wasm build keeps the `ratatui::style::Color
+    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nOnly the user may grant this approval. Ask them to review the blocked command in their own terminal with: dcg allow-once a1b2c3",
+When a command is blocked, give the user the command, directory, reason,
+and `allowOnceCode`. The user reviews the pending request and confirms it
+in their own terminal:
+The default grant allows one matching command in scope and expires after 24 hours.
+The agent can retry after the user confirms.
+Only the user should add a rule to the project allowlist, after reviewing its
+effect on future commands:
+An operator can disable protection for emergency maintenance. Agents must
+refer blocked requests to the user instead of setting this variable:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-async-trait = "0.1.89"
-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-tokio = { version = "1.52", features = ["rt-multi-thread"] }
-fs2 = "0.4"
-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-ctrlc = "3.5.1"
-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-inquire = "0.9"
-rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+    "permissionDecisionReason": "BLOCKED by dcg\n\nTip: dcg explain \"git reset --hard HEAD~5\"\n\nReason: git reset --hard destroys uncommitted changes\n\nExplanation: Rewrites history and discards uncommitted changes.\n\nRule: core.git:reset-hard\n\nIf a safer alternative reaches the same goal, use it instead. Do not reword, wrap, or split this command to get it past the guard. If no safer path reaches the goal, ask the user to approve this command.\n\nTo permit this single command once, the user can approve it with: dcg allow-once a1b2c3",
+When a command is blocked, the output includes an `allowOnceCode`. Use it:
+This allows the specific command for 24 hours in the current directory scope.
+Add a rule to the project allowlist:
+For emergency bypass (use sparingly):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91eeaa91` are properly handled with clean fallback behavior.

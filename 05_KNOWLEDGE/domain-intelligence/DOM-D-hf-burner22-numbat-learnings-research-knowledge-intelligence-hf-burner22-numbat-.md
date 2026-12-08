@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:55:52.347Z",
+  "timestamp": "2026-12-08T16:32:04.565Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-burner22-numbat-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-burner22-numbat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:55:52.347Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:32:04.565Z`  
 > **Learning ID**: `LEARN-EVO-hf-burner22-numbat-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-burner22-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:55:01.961Z  
+> **Timestamp**: 2026-12-08T16:31:43.530Z  
 > **Learning ID**: `learn-huggingface-burner22-numbat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/burner22/numbat](https://huggingface.co/burner22/numbat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:01.957Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:43.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3804 downloads | 399 likes
+- **Stars / Engagement**: 1401 downloads | 399 likes
 
 ---
 

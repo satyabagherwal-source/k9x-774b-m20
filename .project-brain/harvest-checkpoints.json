@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T16:15:13.241Z",
+  "last_updated": "2026-12-08T16:32:01.096Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
-      "verified_at": "2026-12-07T17:07:50.845Z",
+      "content_hash": "50bdad22ac3be11d26e54e81314672cbb279477508134530fe281df8bf2ccb55",
+      "verified_at": "2026-12-08T16:32:01.096Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:07:50.845Z"
+      "last_updated": "2026-12-08T16:32:01.096Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
-      "verified_at": "2026-12-07T12:55:30.492Z",
+      "content_hash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
+      "verified_at": "2026-12-08T16:31:58.999Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:55:30.492Z"
+      "last_updated": "2026-12-08T16:31:58.999Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "2c0b7e66bf39b2a87e013dba146e132d216b7598b0f8f6933ce40590ead619cc",
-      "verified_at": "2026-12-07T01:30:51.420Z",
+      "content_hash": "db92e3b09518cd03c3af69b775b3c7f238ef42dd1f18f376ecf0b9741e7515b9",
+      "verified_at": "2026-12-08T16:31:52.308Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:30:51.420Z"
+      "last_updated": "2026-12-08T16:31:52.308Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -17616,14 +17616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-burner22-numbat",
-      "content_hash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
-      "verified_at": "2026-12-04T00:55:02.610Z",
+      "content_hash": "0e11c9cdb9f90a9a3b95f0b1ebc164f16894833f267d749655a752f2a27ec8f9",
+      "verified_at": "2026-12-08T16:31:44.225Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:55:02.610Z"
+      "last_updated": "2026-12-08T16:31:44.225Z"
     },
     "FusionCow/Sulphur-3": {
       "repository": "FusionCow/Sulphur-3",

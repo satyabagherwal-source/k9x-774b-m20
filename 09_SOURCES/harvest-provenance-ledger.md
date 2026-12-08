@@ -17211,3 +17211,8 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `d2c3ecad` | Multi-dimensional audit evidence | 2026-12-08T16:15:08.511Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `870cbdbc` | Multi-dimensional audit evidence | 2026-12-08T16:15:13.229Z |
 | `learn-dom-k-cd839050` | `project://argoproj-argo-workflows` | `d2c3ecad` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-08T16:15:56.508Z |
+| `learn-huggingface-burner22-numbat` | `https://huggingface.co/burner22/numbat` | `hf-burner2` | Multi-dimensional audit evidence | 2026-12-08T16:31:44.217Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `ca9d1310` | Multi-dimensional audit evidence | 2026-12-08T16:31:52.299Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `45aa9843` | Multi-dimensional audit evidence | 2026-12-08T16:31:58.991Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `29b0420a` | Multi-dimensional audit evidence | 2026-12-08T16:32:01.087Z |
+| `learn-dom-d-c920eaf6` | `project://rustls-rustls` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md` | 2026-12-08T16:32:38.605Z |

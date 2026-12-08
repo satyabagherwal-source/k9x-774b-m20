@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "f3572eba",
+    "sourceVersion": "29b0420a",
     "license": "NOASSERTION",
-    "contentHash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
-    "lastHarvestedAt": "2026-12-07T17:07:50.837Z",
+    "contentHash": "50bdad22ac3be11d26e54e81314672cbb279477508134530fe281df8bf2ccb55",
+    "lastHarvestedAt": "2026-12-08T16:32:01.087Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "5f2645db",
+    "sourceVersion": "45aa9843",
     "license": "Apache-2.0",
-    "contentHash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
-    "lastHarvestedAt": "2026-12-07T12:55:30.483Z",
+    "contentHash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
+    "lastHarvestedAt": "2026-12-08T16:31:58.991Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "f009650b",
+    "sourceVersion": "ca9d1310",
     "license": "NOASSERTION",
-    "contentHash": "2c0b7e66bf39b2a87e013dba146e132d216b7598b0f8f6933ce40590ead619cc",
-    "lastHarvestedAt": "2026-12-07T01:30:51.412Z",
+    "contentHash": "db92e3b09518cd03c3af69b775b3c7f238ef42dd1f18f376ecf0b9741e7515b9",
+    "lastHarvestedAt": "2026-12-08T16:31:52.299Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -11705,8 +11705,8 @@
     "sourceUrl": "https://huggingface.co/burner22/numbat",
     "sourceVersion": "hf-burner22-numbat",
     "license": "Open-Source",
-    "contentHash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
-    "lastHarvestedAt": "2026-12-04T00:55:02.601Z",
+    "contentHash": "0e11c9cdb9f90a9a3b95f0b1ebc164f16894833f267d749655a752f2a27ec8f9",
+    "lastHarvestedAt": "2026-12-08T16:31:44.217Z",
     "learningId": "learn-huggingface-burner22-numbat"
   },
   "hf-fusioncow-sulphur-3": {

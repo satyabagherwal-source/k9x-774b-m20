@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T16:16:03.163Z",
-  "total_records": 3636,
+  "last_updated": "2026-12-08T16:32:40.150Z",
+  "total_records": 3637,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1276,
+      "total": 1277,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1380,7 +1380,8 @@
         "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar",
         "DOM-D-BCA6A21A",
         "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin",
-        "DOM-D-6D63C97B"
+        "DOM-D-6D63C97B",
+        "DOM-D-C920EAF6"
       ]
     },
     "E": {
@@ -11404,8 +11405,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "a300dac9ccd6a8219632bf4186ae7d7a1673c1ec57b222e017f08c7e77af2f2e",
-      "created_at": "2026-12-07T12:55:31.106Z"
+      "content_hash": "f1533631e459e10003bcf06eb2f80abb6817b222fc1d664312953ed6317fe1f9",
+      "created_at": "2026-12-08T16:31:59.535Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -21816,8 +21817,8 @@
       "title": "Research & Knowledge Intelligence: burner22/numbat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-research-knowledge-intelligence-burner22-numbat-core-invarian.md",
       "repository": "burner22/numbat",
-      "content_hash": "6b2a5b394605039c9e2aa089c4adbb2615dccb6b108f72a1e5810f77746127d2",
-      "created_at": "2026-12-04T00:55:02.868Z"
+      "content_hash": "0ab78ad09052f96ca597d64aadd14f5bd38a79921352dc50f08f5173d9a81750",
+      "created_at": "2026-12-08T16:31:44.512Z"
     },
     "DOM-D-E891AC55": {
       "record_id": "DOM-D-E891AC55",
@@ -21867,8 +21868,8 @@
       "title": "Research & Knowledge Intelligence: hf-burner22-numbat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-burner22-numbat-learnings-research-knowledge-intelligence-hf-burner22-numbat-.md",
       "repository": "hf-burner22-numbat-learnings",
-      "content_hash": "ab108bd376fed4ce03837b7571c230ed9715c79c02053706323f3e42a8c5991b",
-      "created_at": "2026-12-04T00:55:52.471Z"
+      "content_hash": "476d7f7df80f61a7ad4c6f89551892ae6b3ada4a8fef80ee4bb4e701dfba5511",
+      "created_at": "2026-12-08T16:32:04.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -24067,8 +24068,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "bb2d989decda4a67771edcc0b53a5e8519ef01f398b19a86b42f2bf73291c97f",
-      "created_at": "2026-12-05T17:21:31.500Z"
+      "content_hash": "ee2e37bd87c0a2e4fa188db5bb413cb91817f2fc48e43075f151f26142a20d87",
+      "created_at": "2026-12-08T16:31:52.866Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -25371,8 +25372,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "5d0cad01478112272d952f806b8224b258d5f024a95d1c62de208669c31cba09",
-      "created_at": "2026-12-07T12:55:42.788Z"
+      "content_hash": "346661b56b0e0bbd0421b3dd1a0867581630a7472d2b23c2da79402768edbea9",
+      "created_at": "2026-12-08T16:32:05.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -25894,8 +25895,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "aed2af0e114d1238f2eadc139dc5f6754778a18296df803df8fcabe989076039",
-      "created_at": "2026-12-07T17:07:51.409Z"
+      "content_hash": "da7152a84c5849c8ec05cb35199175263b21c1d906306332b3b8b8e54991315d",
+      "created_at": "2026-12-08T16:32:01.394Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25912,8 +25913,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "71a7824b449c21687e824832f403e66aa11b9be1a1483bf8f781f4044cbd5974",
-      "created_at": "2026-12-07T11:32:42.327Z"
+      "content_hash": "945f0b8659bdb19c07a42b74bdbbd3c66727959741ba9547085a116a2f5e678a",
+      "created_at": "2026-12-08T16:32:40.150Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -63478,6 +63479,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T16:15:56.437Z"
+    },
+    "DOM-D-C920EAF6": {
+      "record_id": "DOM-D-C920EAF6",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): rustls/rustls",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  \n> **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  \n> **Source Version**: `29b0420a`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "fa876a2fbc939f25e473c6d218c069706e9bca1689c31252c16a4e2b6de77691",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  \n> **Source**: github ([https://github.com/rustls/rustl -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  \n> **Source**: github ([https://github.com/rustls/rustl",
+      "provenance": {
+        "source_uri": "project://rustls-rustls/rustls-rustls-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T16:32:06.155Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rustls-rustls)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of rustls-rustls"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T16:32:38.563Z"
     }
   }
 }

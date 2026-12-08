@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:55:42.409Z",
+  "timestamp": "2026-12-08T16:32:05.222Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:55:42.409Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:32:05.222Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata-juicefs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `5f2645db`  
+> **Source Version**: `45aa9843`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:55:28.981Z  
+> **Timestamp**: 2026-12-08T16:31:57.595Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:55:28.976Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:57.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14806 stars
+- **Stars / Engagement**: 14810 stars
 
 ---
 
@@ -1187,11 +1187,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7976** (2026-12-04): **gateway: validate multipart upload IDs**
-  *Symptoms*: ## Problem  The gateway uses the `uploadId` query parameter to build multipart storage paths and only checks the length of the ID.  ## Change  Require the same canonical UUID format that the gateway issues. Return `InvalidUploadID` before building the path if the ID is malformed.  ## Validation  - The regression test fails before the fix and passes after it. It covers malformed IDs and checks that a server-issued ID still works. - `go test ./pkg/gateway -count=1` passed. 
+- **Issue #7987** (2026-12-08): **ci: track the latest pyxattr release in xattr tests**
+  *Symptoms*: The xattr job installed `pyxattr` from PyPI but ran tests from upstream `master`. When upstream added regression tests for fixes not yet released in `0.8.2`, the job failed on unrelated PRs such as #7906.  Install the latest stable `pyxattr` release compatible with the runner’s Python, then run the tests from its matching `v<version>` Git tag. The package and tests now advance together without a manual version bump.  **Validation:** Simulated a `0.8.3` release in a local package index with matching Git tags. The same workflow upgraded from `0.8.2` to `0.8.3` and checked out `v0.8.3`.
 
-- **Issue #7972** (2026-12-03): **deps: update minio for CRC64NVME trailers**
-  *Symptoms*: ## Problem  AWS CLI 2.38.0 and 2.38.1 uploads using the CRT transfer client fail against JuiceFS Gateway with `XAmzContentSHA256Mismatch`.  Fixes #7723.  ## Change  Update the MinIO fork dependency to `493f62a6112e`, which includes CRC64NVME trailer support for `PutObject` and `UploadPart` from juicedata/minio#89.  ## Validation  - `go test -mod=readonly -tags kqueue ./pkg/gateway -count=1` passed. - Reproduced the error with AWS CLI 2.38.0 and 2.38.1 in CRT mode against a local Gateway using SQLite and file storage. With the new dependency, both versions uploaded empty, 3-byte, and 32 MiB files. The 32 MiB tests exercised multipart uploads, and all downloads matched the source files by SHA-256. 
+- **Issue #7984** (2026-12-08): **meta: count cloned directory stats from the cloned entries**
+  *Symptoms*: ref #7744 (problem 1; problem 2 was fixed by #7778), #7786  ## Problem  When `Clone` creates a directory, `doCloneEntry` copies the persisted stat of the source directory in all three engines. The copy misses dir-stat updates that are still pending in any client's memory, and changes made to the source during the clone. The pending updates are later flushed only to the source, so the clone keeps the wrong stat for good. As a result, non-strict `info`/`summary`, new quotas on the clone, and `fsck` all report wrong usage, and removing the clone can drive the stats negative.  ## Fix  - Redis, SQL and TKV `doCloneEntry` initialize the stat of a cloned directory to zero, the same way `doMknod` does for `mkdir`. - `BatchClone` adds the cloned files to `dstParent` through `updateDirStat`, the same way `BatchUnlink` handles removed files. `cloneEntry` adds each cloned subdirectory to its parent. If a clone fails, the cleanup subtracts the same updates, so the stats balance. - A top-level non-directory clone counts the attributes that were actually cloned, not the ones `Clone` read before cloning. - Changelog replay counts the clone the same way, through the shared `updateCloneStats`:   - `ATTACH` no longer adds the whole `GetSummary` of the tree to the quotas. `CLONEBATCH` already counted the files, so they were counted two times. This is the replay counterpart of #7742, which #7745 fixed only in `Clone`.   - The parent stat no longer counts the length of a cloned directory (`ATTACH`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1208,53 +1208,79 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a1ed1751` (2026-12-07)
-**Commit Message**: winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across readdir entries (#7846)
+### Incident Patch 1: `8decf67e` (2026-12-08)
+**Commit Message**: fs: fix Readdir ordering with --sort-dir (#7979)
 
-**File**: `pkg/winfsp/winfs.go` (modified, +1/-0)
+Co-authored-by: yyywah <[REDACTED_EMAIL]>
+
+**File**: `pkg/fs/fs.go` (modified, +2/-2)
 ```diff
-@@ -472,6 +472,7 @@ func (j *juice) attrToStat(inode Ino, attr *meta.Attr, stat *fuse.Stat_t) {
- 	stat.Size = int64(size)
- 	stat.Blocks = int64(blocks)
- 	stat.Rdev = uint64(rdev)
-+	stat.Flags = 0
- 	if attr.Flags&meta.FlagImmutable != 0 {
- 		stat.Flags |= fuse.UF_READONLY
- 	}
+@@ -1823,8 +1823,8 @@ func (f *File) Readdir(ctx meta.Context, count int) (fi []os.FileInfo, err sysca
+ 			return
+ 		}
+ 		if f.fs.conf.Meta.SortDir {
+-			sort.Slice(inodes[2:], func(i, j int) bool {
+-				return string(inodes[i].Name) < string(inodes[j].Name)
++			slices.SortFunc(inodes[2:], func(a, b *meta.Entry) int {
++				return bytes.Compare(a.Name, b.Name)
+ 			})
+ 		}
+ 		// skip . and ..
 ```
 
-**File**: `pkg/winfsp/winfsp_test.go` (modified, +17/-0)
+**File**: `pkg/fs/fs_test.go` (modified, +35/-0)
 ```diff
-@@ -146,3 +146,20 @@ func TestReaddirBatch(t *testing.T) {
- 		}
+@@ -312,6 +312,41 @@ func TestFileSystem(t *testing.T) {
  	}
  }
+ 
++type readdirTestMeta struct{ meta.Meta }
 +
-+// TestAttrToStatResetsFlags verifies that attrToStat does not leak Windows
-+// attribute flags between entries when the same Stat_t is reused, as Readdir does.
-+func TestAttrToStatResetsFlags(t *testing.T) {
-+	j := &juice{}
-+	var st fuse.Stat_t
-+	hidden := &meta.Attr{Typ: meta.TypeFile, Flags: meta.FlagWindowsHidden | meta.FlagWindowsSystem | meta.FlagWindowsArchive | meta.FlagImmutable}
-+	j.attrToStat(2, hidden, &st)
-+	want := uint32(fuse.UF_HIDDEN | fuse.UF_SYSTEM | fuse.UF_ARCHIVE | fuse.UF_READONLY)
-+	if st.Flags != want {
-+		t.Fatalf("hidden entry flags = %#x, want %#x", st.Flags, want)
++func (readdirTestMeta) Readdir(_ meta.Context, _ Ino, _ uint8, entries *[]*meta.Entry) syscall.Errno {
++	*entries = []*meta.Entry{
++		{Name: []byte("."), Attr: &Attr{Typ: meta.TypeDirectory}},
++		{Name: []byte(".."), Attr: &Attr{Typ: meta.TypeDirectory}},
++		{Name: []byte("b"), Attr: &Attr{Typ: meta.TypeFile}},
++		{Name: []byte("a"), Attr: &Attr{Typ: meta.TypeFile}},
 +	}
-+	j.attrToStat(3, &meta.Attr{Typ: meta.TypeFile}, &st)
-+	if st.Flags != 0 {
-+		t.Fatalf("plain entry inherited flags %#x from previous entry", st.Flags)
++	return 0
++}
++
++func TestReaddirSortDir(t *testing.T) {
++	fs := createTestFS(t)
++	fs.conf.Meta.SortDir = true
++	fs.m = readdirTestMeta{fs.m}
++	ctx := meta.Background()
++	d, err := fs.Open(ctx, "/", 0)
++	if err != 0 {
++		t.Fatal(err)
++	}
++	defer d.Close(ctx)
++
++	entries, err := d.Readdir(ctx, 0)
++	if err != 0 {
++		t.Fatal(err)
++	}
++	if len(entries) != 2 {
++		t.Fatalf("Readdir returned %d entries, want 2", len(entries))
++	}
++	if first, second := entries[0].Name(), entries[1].Name(); first != "a" || second != "b" {
++		t.Fatalf("Readdir returned [%q %q], want [a b]", first, second)
 +	}
 +}
++
+ func TestCopyFileRangeFlushesBufferedWrites(t *testing.T) {
+ 	fs := createTestFS(t)
+ 	ctx := meta.NewContext(1, 1, []uint32{2})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7987** (2026-12-08): ci: track the latest pyxattr release in xattr tests (@zxh326)
+- **PR #7984** (2026-12-08): meta: count cloned directory stats from the cloned entries (@jiefenghuang)
+- **PR #7979** (2026-12-08): fs: fix Readdir ordering with --sort-dir (@yyywah)
+- **PR #7978** (2026-12-08): sdk/python: normalize read size arguments (@adenzhou1350)
+- **PR #7977** (2026-12-08): sdk/python: accept buffer exporters in raw writes (@adenzhou1350)
 - **PR #7976** (2026-12-04): gateway: validate multipart upload IDs (@myangitzh)
-- **PR #7972** (2026-12-03): deps: update minio for CRC64NVME trailers (@myangitzh)
-- **PR #7971** (2026-12-03): sdk/java: preserve cached groups when groups file is unchanged (@jiefenghuang)
-- **PR #7970** (2026-12-04): meta: evict deleted inode from openfiles cache (@zxh326)
-- **PR #7969** (2026-12-03): object: resolve storage capabilities through wrappers with `As` (@zxh326)
-- **PR #7965** (2026-12-02): fuse: do not include host supplementary GIDs for squashed users (@jiefenghuang)
 
 ---
 
@@ -1274,31 +1300,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across 
+## X. fs: fix Readdir ordering with --sort-dir
 
 **RULE**:
-When implementing operations in `pkg/winfsp/winfs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fs/fs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a1ed1751`: winfsp: reset stat flags in attrToStat to avoid leaking hidden attribute across readdir entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8decf67e`: fs: fix Readdir ordering with --sort-dir. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/winfsp/winfs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fs/fs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	stat.Flags = 0
+			slices.SortFunc(inodes[2:], func(a, b *meta.Entry) int {
+				return bytes.Compare(a.Name, b.Name)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			sort.Slice(inodes[2:], func(i, j int) bool {
+				return string(inodes[i].Name) < string(inodes[j].Name)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a1ed1751` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8decf67e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

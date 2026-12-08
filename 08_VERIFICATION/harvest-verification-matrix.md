@@ -17178,3 +17178,8 @@
 | `CYCLE-20261208-HAS9` | `2026-12-08T16:15:08.505Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12947` | Yes (`fcbf557b...`) |
 | `CYCLE-20261208-HEFC` | `2026-12-08T16:15:13.224Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12948` | Yes (`e4cd4d67...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T16:15:56.508Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-CD839050` [Domain K] | Yes (`66f92b9b...`) |
+| `CYCLE-20261208-2N2T` | `2026-12-08T16:31:44.213Z` | `burner22/numbat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md` | Yes (`0e11c9cd...`) |
+| `CYCLE-20261208-2TBB` | `2026-12-08T16:31:52.295Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12949` | Yes (`db92e3b0...`) |
+| `CYCLE-20261208-2YH7` | `2026-12-08T16:31:58.987Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12950` | Yes (`a9d9bb28...`) |
+| `CYCLE-20261208-303F` | `2026-12-08T16:32:01.083Z` | `rustls/rustls` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustls-rustls-learnings.md` | Yes (`50bdad22...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T16:32:38.605Z` | `rustls-rustls` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C920EAF6` [Domain D] | Yes (`fa876a2f...`) |

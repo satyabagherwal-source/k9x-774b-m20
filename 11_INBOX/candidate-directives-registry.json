@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T16:16:02.757Z",
+  "last_updated": "2026-12-08T16:32:05.377Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123059,6 +123059,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CB9796-empirical-invariant-guard-in-scope-refin.md",
       "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-2TJV",
+      "directive_title": "Require human terminal review for DCG approval grants",
+      "source_repo": "Dicklesworthstone/destructive_command_guard",
+      "source_commit": "ca9d1310",
+      "staged_file": "11_INBOX/candidate-directives/CD-2TJV-require-human-terminal-review-for-dcg-approval-grants.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2YPO",
+      "directive_title": "fix Readdir ordering with --sort-dir",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "45aa9843",
+      "staged_file": "11_INBOX/candidate-directives/CD-2YPO-fix-readdir-ordering-with-sort-dir.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-33EP",
+      "directive_title": "fs: fix Readdir ordering with --sort-dir",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-33EP-fs-fix-readdir-ordering-with-sort-dir.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
     }
   ]
 }

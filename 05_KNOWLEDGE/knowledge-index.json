@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T16:16:03.542Z",
+  "last_updated": "2026-12-08T16:32:40.150Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32477,
+  "total_items": 32482,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212947,8 +212947,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "5f2645db",
-      "content_hash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
+      "source_version": "45aa9843",
+      "content_hash": "a9d9bb28794f35271ae33e29b18f48cf8010f67935be18b9850f2675d6ee3957",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213041,6 +213041,11 @@
           "number": 12756,
           "title": "reset stat flags in attrToStat to avoid leaking hidden attribute across",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12950,
+          "title": "fix Readdir ordering with --sort-dir",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213048,7 +213053,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T12:55:30.161Z",
+      "verified_at": "2026-12-08T16:31:58.653Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213076,10 +213081,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "983abf6e",
-      "content_hash": "c8959b57afd946215c49f285e321b2f60902b7afb14eb64e91bf202fa3bf6a0d",
+      "source_version": "45aa9843",
+      "content_hash": "f1533631e459e10003bcf06eb2f80abb6817b222fc1d664312953ed6317fe1f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T16:06:34.767Z"
+      "persisted_at": "2026-12-08T16:31:59.535Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213100,10 +213105,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "983abf6e",
-      "content_hash": "1aec8b9107a6e9d31a530f20f5627c7a0c1de432e616f14a446a7006f1973752",
+      "source_version": "45aa9843",
+      "content_hash": "2577ed8be4a143421b62088eea1a9aaffb07abc85c408e4f929d8a3597ab9625",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T16:06:34.979Z"
+      "persisted_at": "2026-12-08T16:31:59.768Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -254512,7 +254517,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
+      "content_hash": "0e11c9cdb9f90a9a3b95f0b1ebc164f16894833f267d749655a752f2a27ec8f9",
       "dossier_path": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md",
       "promoted_rules": [],
@@ -254521,7 +254526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:55:02.300Z",
+      "verified_at": "2026-12-08T16:31:43.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254538,9 +254543,9 @@
       "title": "Research & Knowledge Intelligence: burner22/numbat Core Invariants",
       "repository": "burner22/numbat",
       "source_version": "hf-burner22-numbat",
-      "content_hash": "6b2a5b394605039c9e2aa089c4adbb2615dccb6b108f72a1e5810f77746127d2",
+      "content_hash": "0ab78ad09052f96ca597d64aadd14f5bd38a79921352dc50f08f5173d9a81750",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:55:02.868Z"
+      "persisted_at": "2026-12-08T16:31:44.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-burner22-numbat-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-burner22-numbat-learnings-core-invariants",
@@ -254550,9 +254555,9 @@
       "title": "Research & Knowledge Intelligence: hf-burner22-numbat-learnings Core Invariants",
       "repository": "hf-burner22-numbat-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab108bd376fed4ce03837b7571c230ed9715c79c02053706323f3e42a8c5991b",
+      "content_hash": "476d7f7df80f61a7ad4c6f89551892ae6b3ada4a8fef80ee4bb4e701dfba5511",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:55:52.471Z"
+      "persisted_at": "2026-12-08T16:32:04.687Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-air": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-air",
@@ -261933,8 +261938,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "f009650b",
-      "content_hash": "2c0b7e66bf39b2a87e013dba146e132d216b7598b0f8f6933ce40590ead619cc",
+      "source_version": "ca9d1310",
+      "content_hash": "db92e3b09518cd03c3af69b775b3c7f238ef42dd1f18f376ecf0b9741e7515b9",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -262002,6 +262007,11 @@
           "number": 12684,
           "title": "compile the evaluator for the website, and keep nativ",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12949,
+          "title": "Require human terminal review for DCG approval grants",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262009,7 +262019,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:30:51.078Z",
+      "verified_at": "2026-12-08T16:31:52.016Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262051,34 +262061,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "bf43c03c",
-      "content_hash": "bb2d989decda4a67771edcc0b53a5e8519ef01f398b19a86b42f2bf73291c97f",
+      "source_version": "ca9d1310",
+      "content_hash": "ee2e37bd87c0a2e4fa188db5bb413cb91817f2fc48e43075f151f26142a20d87",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T17:21:31.500Z"
+      "persisted_at": "2026-12-08T16:31:52.866Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "26881d880693668efc318890e593cdd8feac35b5d83b758a4777fc7b02c56513",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:31:01.335Z"
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "ca9d1310",
+      "content_hash": "59c0020f30cf81a8e5f2587ffed795c32b85d2936ad44c99bc9b84165f481ca1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T16:31:53.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
-      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "a334e4dca2e9acdd01bee33b3d953763208687d810f7d000bd74426688660f58",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "ca9d1310",
+      "content_hash": "818f928af615f2c482c89a3a99c2dae5911f81cc87b41f8fa0327f48a3185d19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:31:01.564Z"
+      "persisted_at": "2026-12-08T16:31:53.339Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -268535,9 +268545,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d0cad01478112272d952f806b8224b258d5f024a95d1c62de208669c31cba09",
+      "content_hash": "346661b56b0e0bbd0421b3dd1a0867581630a7472d2b23c2da79402768edbea9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T12:55:42.788Z"
+      "persisted_at": "2026-12-08T16:32:05.653Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -268559,9 +268569,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cee1a3983f6c3ad74eea33c91059b88dec68048bdc432a036c178435ea8cfb5",
+      "content_hash": "9a86dd298fe037aea7b7fdb73dccd12b4a73deab6967b69ff145ed8956075445",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T12:55:43.030Z"
+      "persisted_at": "2026-12-08T16:32:05.944Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -271598,8 +271608,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "f3572eba",
-      "content_hash": "d29fd0fca04ca0ca618c14b735712ac308f90c6c00461e376fecbf52b8da0661",
+      "source_version": "29b0420a",
+      "content_hash": "50bdad22ac3be11d26e54e81314672cbb279477508134530fe281df8bf2ccb55",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -271724,7 +271734,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:07:50.510Z",
+      "verified_at": "2026-12-08T16:32:00.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271766,10 +271776,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "f3572eba",
-      "content_hash": "aed2af0e114d1238f2eadc139dc5f6754778a18296df803df8fcabe989076039",
+      "source_version": "29b0420a",
+      "content_hash": "da7152a84c5849c8ec05cb35199175263b21c1d906306332b3b8b8e54991315d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T17:07:51.409Z"
+      "persisted_at": "2026-12-08T16:32:01.394Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -271841,9 +271851,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "71a7824b449c21687e824832f403e66aa11b9be1a1483bf8f781f4044cbd5974",
+      "content_hash": "945f0b8659bdb19c07a42b74bdbbd3c66727959741ba9547085a116a2f5e678a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T11:32:42.327Z"
+      "persisted_at": "2026-12-08T16:32:40.150Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -451899,6 +451909,70 @@
       "content_hash": "7978b198ae0e642d4681a59a4072e20505d6697d1d6e1efb7b08a8d0c0f87b2f",
       "domain_letter": "D",
       "persisted_at": "2026-12-08T16:16:02.757Z"
+    },
+    "rule-12949": {
+      "learning_id": "rule-12949",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12949,
+      "title": "Require human terminal review for DCG approval grants",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "ca9d1310",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T16:31:52.016Z"
+    },
+    "candidate_directive-require-human-terminal-review-for-dcg-approval-grants": {
+      "item_id": "candidate_directive-require-human-terminal-review-for-dcg-approval-grants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2TJV-require-human-terminal-review-for-dcg-approval-grants.md",
+      "title": "Require human terminal review for DCG approval grants",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "ca9d1310",
+      "content_hash": "76396d6f200241cd56fd778f54c6eb5f6385e3e33ad4eb07b2c94a0659d505cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T16:31:52.611Z"
+    },
+    "rule-12950": {
+      "learning_id": "rule-12950",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12950,
+      "title": "fix Readdir ordering with --sort-dir",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "45aa9843",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T16:31:58.653Z"
+    },
+    "candidate_directive-fix-readdir-ordering-with-sort-dir": {
+      "item_id": "candidate_directive-fix-readdir-ordering-with-sort-dir",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2YPO-fix-readdir-ordering-with-sort-dir.md",
+      "title": "fix Readdir ordering with --sort-dir",
+      "repository": "juicedata/juicefs",
+      "source_version": "45aa9843",
+      "content_hash": "7801f3bb6974f457ab9b4e0c3900c76a6c4be5777f1c369e87287084ff0880d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T16:31:59.293Z"
+    },
+    "candidate_directive-fs-fix-readdir-ordering-with-sort-dir": {
+      "item_id": "candidate_directive-fs-fix-readdir-ordering-with-sort-dir",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-33EP-fs-fix-readdir-ordering-with-sort-dir.md",
+      "title": "fs: fix Readdir ordering with --sort-dir",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc53d5c7fbf9d1b3b219a60fba0961d025508d79493071456261f6fc1b48d7ba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T16:32:05.377Z"
     }
   },
   "ai-builder-brain": {

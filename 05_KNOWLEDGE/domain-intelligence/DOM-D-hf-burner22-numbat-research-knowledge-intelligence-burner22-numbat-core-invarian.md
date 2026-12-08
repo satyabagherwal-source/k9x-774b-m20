@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/burner22/numbat",
   "source_version": "hf-burner22-numbat",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:55:02.867Z",
+  "timestamp": "2026-12-08T16:31:44.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-burner22-numbat",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [burner22/numbat](https://huggingface.co/burner22/numbat) (Revision: `hf-burner2`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:55:02.867Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:31:44.511Z`  
 > **Learning ID**: `learn-huggingface-burner22-numbat`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-burner22-numbat-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/burner22/numbat](https://huggingface.co/burner22/numbat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:01.957Z  
+> **Harvest Timestamp**: 2026-12-08T16:31:43.370Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3804 downloads | 399 likes
+- **Stars / Engagement**: 1401 downloads | 399 likes
 
 ---
 
