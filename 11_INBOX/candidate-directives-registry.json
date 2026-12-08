@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:51:58.255Z",
+  "last_updated": "2026-12-08T07:02:23.892Z",
   "directives": [
     {
       "id": "CD-001",
@@ -117091,11 +117091,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-IACU",
+      "id": "CD-QGSZ",
       "directive_title": "models): support EmbeddingGemma 2",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IACU-models-support-embeddinggemma-2.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QGSZ-models-support-embeddinggemma-2.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -121927,6 +121927,44 @@
       "source_repo": "mintplex-labs-anything-llm",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-16C23F-give-a-thread-a-uuid-slug-when-its-custo.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-QFLC",
+      "directive_title": "Empirical Invariant Guard in network.rs",
+      "source_repo": "meilisearch-meilisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QFLC-empirical-invariant-guard-in-network-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-8F5974",
+      "directive_title": "Forensic Learning Record (Deep Inspection): orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8F5974-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-BFA349",
+      "directive_title": "Empirical Invariant Guard in network.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meilisearch-meilisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BFA349-empirical-invariant-guard-in-network-rs.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-63C48F",
+      "directive_title": "models): support EmbeddingGemma 2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-63C48F-models-support-embeddinggemma-2.md",
       "staged_date": "2026-12-08"
     }
   ]

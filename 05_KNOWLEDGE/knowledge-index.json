@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T06:51:58.765Z",
+  "last_updated": "2026-12-08T07:02:24.640Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32356,
+  "total_items": 32358,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7898201a91b09c5a3245ab614151887703c961a6068f35645649b4a3b5f1202d",
+      "content_hash": "9e4bc8e1bf93cc979eaf00cf326c9fccaeb808438e28731242f902f92f7cb29d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:08:05.231Z"
+      "persisted_at": "2026-12-08T07:02:24.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c995f6ef28a9540bfec25b33457eb0223fbd83fe13175f2646f4bf5bc23b9438",
+      "content_hash": "9eef380a385866b7ecbed32f64449ce8daa1c30728361628fc49470a41665c89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:08:05.481Z"
+      "persisted_at": "2026-12-08T07:02:24.640Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "94a613c7",
-      "content_hash": "ed2f47034d5916fba466d9975285c66a0a3facd98b79a25cc3a11b85942d2f96",
+      "source_version": "b368c98c",
+      "content_hash": "0a6075037c69062f9091e1688b3329729d26a6d903869544274d4d2dc51367a2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:08:06.193Z"
+      "persisted_at": "2026-12-08T07:02:17.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "94a613c7",
-      "content_hash": "258a0d05e7e1a1a4150771a189b6b7802f949a7a3aab141c993b19d449dfee54",
+      "source_version": "b368c98c",
+      "content_hash": "df128324b2c2bfb28316efa59f0d8582e3b9e9459b6d18564911628158e88b0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:08:06.419Z"
+      "persisted_at": "2026-12-08T07:02:17.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113895,9 +113895,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b428ac3c30f0eafd9c4612b87c8ad1ee88975fba2ae3e0f7e71ddbe26d85883d",
+      "content_hash": "716feb0294247c26fe0d415b0f7701e34f6f7fd4dfac8010eb3e122b10bcf851",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:08:10.944Z"
+      "persisted_at": "2026-12-08T07:02:22.601Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113907,9 +113907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "e004a919135176c58aadd8039d74c57297da3631ee06aaf3df1df8edbeac0f65",
+      "content_hash": "61aad8f27ee9eb56ddfdeca2e68caa5b0c0ac8b054039fbb3aa8753f1e12e31c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:08:11.169Z"
+      "persisted_at": "2026-12-08T07:02:22.851Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -268212,8 +268212,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "94a613c7",
-      "content_hash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
+      "source_version": "b368c98c",
+      "content_hash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -268261,6 +268261,11 @@
           "number": 11899,
           "title": "Check in CI that no schema property has a null default",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12904,
+          "title": "Empirical Invariant Guard in network.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268268,7 +268273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:08:05.382Z",
+      "verified_at": "2026-12-08T07:02:16.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291362,7 +291367,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "7fdfa3515ee79c0f474b54a50157e7642e8746990e998de5c1ce82b7c33450db",
+      "content_hash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -291371,7 +291376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:41:57.253Z",
+      "verified_at": "2026-12-08T07:02:02.026Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291388,9 +291393,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "1fa81e71a821e582123ffad21ea6ebd0b9ab9d92693aa96c8f1f78fd0114a98b",
+      "content_hash": "f65d2b202c571fbba0edd42df5e5d0c7c7afddd8ac98bd8786ea78d4a8d77a10",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:41:57.837Z"
+      "persisted_at": "2026-12-08T07:02:02.637Z"
     },
     "rule-9026": {
       "learning_id": "rule-9026",
@@ -291426,9 +291431,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "17607f831ec463710f6b9c15094e5754e86bc4fcab6d9a98da980abd5a63d0d4",
+      "content_hash": "e15fcdb469645b13a66d8909632ec9a015daecbf43e7b731a0fd55c527c66cc6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:42:02.331Z"
+      "persisted_at": "2026-12-08T07:02:20.617Z"
     },
     "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf": {
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
@@ -309868,9 +309873,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "016f405613300bed2ed74c9a5708092dae02ff19212f81bd27336ab7d3dd6ccd",
+      "content_hash": "130ce8a1f12ac37f7a6f04fb7e6a3d5715a359b5486554022ea0d947dfd50de5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:08:04.936Z"
+      "persisted_at": "2026-12-08T07:02:24.152Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -442249,13 +442254,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IACU-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QGSZ-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a2130174d1562a692d136adf57fe2276eafebb803428520efd79ad27d15c262",
+      "content_hash": "605103d8b7b000a63b5f21760c8d7a69207f8854866202a577fb95efc523cf86",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:08:04.590Z"
+      "persisted_at": "2026-12-08T07:02:23.892Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",
@@ -450066,6 +450071,32 @@
       "content_hash": "ffddd11b287658fed247c673c1eaf3fb69f4dd044f67a29cfe47370943fe2eca",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T06:51:56.827Z"
+    },
+    "rule-12904": {
+      "learning_id": "rule-12904",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12904,
+      "title": "Empirical Invariant Guard in network.rs",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "b368c98c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T07:02:16.148Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-network-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-network-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFLC-empirical-invariant-guard-in-network-rs.md",
+      "title": "Empirical Invariant Guard in network.rs",
+      "repository": "meilisearch-meilisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb2fbeda4a68d648aac5db00b8c139dcf7c85f7d11b391d0f19b594d52fec78d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T07:02:22.324Z"
     }
   },
   "ai-builder-brain": {

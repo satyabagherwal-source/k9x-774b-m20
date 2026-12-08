@@ -17079,3 +17079,5 @@
 | `CYCLE-20261208-CL4J` | `2026-12-08T06:51:36.307Z` | `ornith-ai/Ornith-1.5-122B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ornith-ai-ornith-1.5-122b-learnings.md` | Yes (`550d2df8...`) |
 | `CYCLE-20261208-CT2F` | `2026-12-08T06:51:46.599Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12902` | Yes (`43b245a6...`) |
 | `CYCLE-20261208-CW2A` | `2026-12-08T06:51:50.482Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12903` | Yes (`910144d1...`) |
+| `CYCLE-20261208-Q06H` | `2026-12-08T07:02:02.345Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`d4668000...`) |
+| `CYCLE-20261208-QB2M` | `2026-12-08T07:02:16.462Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12904` | Yes (`6974e854...`) |

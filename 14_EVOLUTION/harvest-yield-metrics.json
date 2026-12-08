@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T06:51:50.493Z",
-  "total_cycles_completed": 16139,
-  "total_learnings_persisted": 16139,
-  "total_rules_promoted": 13971,
+  "last_updated": "2026-12-08T07:02:16.474Z",
+  "total_cycles_completed": 16141,
+  "total_learnings_persisted": 16141,
+  "total_rules_promoted": 13972,
   "history": [
-    {
-      "timestamp": "2026-12-07T12:55:26.883Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T12:55:30.469Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T12:55:30.489Z",
       "repository": "juicedata/juicefs",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T06:51:50.493Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:02:02.356Z",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:02:16.474Z",
+      "repository": "meilisearch/meilisearch",
+      "learningId": "learn-github-meilisearch-meilisearch",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

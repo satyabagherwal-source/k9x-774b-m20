@@ -17112,3 +17112,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ornith-ai-ornith-1-5-122b` | `https://huggingface.co/ornith-ai/Ornith-1.5-122B` | `hf-ornith-` | Multi-dimensional audit evidence | 2026-12-08T06:51:36.312Z |
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `34733b39` | Multi-dimensional audit evidence | 2026-12-08T06:51:46.605Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `98674b0b` | Multi-dimensional audit evidence | 2026-12-08T06:51:50.488Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-08T07:02:02.351Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `b368c98c` | Multi-dimensional audit evidence | 2026-12-08T07:02:16.467Z |

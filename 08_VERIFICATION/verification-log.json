@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-SBY8",
-    "timestamp": "2026-12-06T00:00:36.224Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "2106ac44d9918f4bd23e1500eb8ecfcdc745550c72453b28e6cdb7afb8f81b62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-9O2X",
-    "timestamp": "2026-12-06T00:14:05.097Z",
-    "repository": "google/gemma-4-26B-A4B-it",
-    "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-    "contentHash": "311b7e2d576b24e615f626e51f7c1a6ec7c0d171eb1f411a2beb2253712b13d7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-9R6Y",
     "timestamp": "2026-12-06T00:14:09.130Z",
     "repository": "oxc-project/oxc",
@@ -7490,6 +7460,36 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-Q06H",
+    "timestamp": "2026-12-08T07:02:02.345Z",
+    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+    "contentHash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-QB2M",
+    "timestamp": "2026-12-08T07:02:16.462Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

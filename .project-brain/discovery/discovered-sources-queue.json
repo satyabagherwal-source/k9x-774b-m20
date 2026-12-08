@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T06:51:56.418Z",
+  "updated_at": "2026-12-08T07:02:21.916Z",
   "stats": {
-    "total_discovered": 15761,
+    "total_discovered": 15766,
     "approved_pending_harvest": 14993,
     "harvested_count": 0,
-    "rejected_count": 768,
+    "rejected_count": 773,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14984,
+      "COMMUNITY_AND_EXPERT": 14989,
       "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -341396,6 +341396,81 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
         "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-282F7AD624DD": {
+      "id": "SRC-282F7AD624DD",
+      "url": "http://localhost:7701/",
+      "title": "http://localhost:7701/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T07:02:21.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-41C330E00D37": {
+      "id": "SRC-41C330E00D37",
+      "url": "http://localhost:7702/",
+      "title": "http://localhost:7702/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T07:02:21.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-845886DA8DFA": {
+      "id": "SRC-845886DA8DFA",
+      "url": "http://localhost:7703/",
+      "title": "http://localhost:7703/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T07:02:21.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-BC3A2F724D3E": {
+      "id": "SRC-BC3A2F724D3E",
+      "url": "http://localhost:7704/",
+      "title": "http://localhost:7704/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T07:02:21.800Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-FB5C48B61A00": {
+      "id": "SRC-FB5C48B61A00",
+      "url": "http://localhost:7705/",
+      "title": "http://localhost:7705/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-08T07:02:21.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
       }
     }
   }

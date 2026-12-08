@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T06:51:58.522Z",
+  "last_updated": "2026-12-08T07:02:24.152Z",
   "total_records": 3621,
   "domains": {
     "A": {
@@ -10381,8 +10381,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "ed2f47034d5916fba466d9975285c66a0a3facd98b79a25cc3a11b85942d2f96",
-      "created_at": "2026-12-04T00:08:06.193Z"
+      "content_hash": "0a6075037c69062f9091e1688b3329729d26a6d903869544274d4d2dc51367a2",
+      "created_at": "2026-12-08T07:02:17.052Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -10450,8 +10450,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "b428ac3c30f0eafd9c4612b87c8ad1ee88975fba2ae3e0f7e71ddbe26d85883d",
-      "created_at": "2026-12-04T00:08:10.944Z"
+      "content_hash": "716feb0294247c26fe0d415b0f7701e34f6f7fd4dfac8010eb3e122b10bcf851",
+      "created_at": "2026-12-08T07:02:22.601Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -29931,8 +29931,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-research-knowledge-intel.md",
       "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "content_hash": "1fa81e71a821e582123ffad21ea6ebd0b9ab9d92693aa96c8f1f78fd0114a98b",
-      "created_at": "2026-12-03T19:41:57.837Z"
+      "content_hash": "f65d2b202c571fbba0edd42df5e5d0c7c7afddd8ac98bd8786ea78d4a8d77a10",
+      "created_at": "2026-12-08T07:02:02.637Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-abliterat",
@@ -29940,8 +29940,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-research-knowl.md",
       "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
-      "content_hash": "17607f831ec463710f6b9c15094e5754e86bc4fcab6d9a98da980abd5a63d0d4",
-      "created_at": "2026-12-03T19:42:02.331Z"
+      "content_hash": "e15fcdb469645b13a66d8909632ec9a015daecbf43e7b731a0fd55c527c66cc6",
+      "created_at": "2026-12-08T07:02:20.617Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-co",
@@ -34751,8 +34751,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "016f405613300bed2ed74c9a5708092dae02ff19212f81bd27336ab7d3dd6ccd",
-      "created_at": "2026-12-08T04:08:04.936Z"
+      "content_hash": "130ce8a1f12ac37f7a6f04fb7e6a3d5715a359b5486554022ea0d947dfd50de5",
+      "created_at": "2026-12-08T07:02:24.152Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

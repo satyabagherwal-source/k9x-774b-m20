@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T06:51:54.049Z",
-    "lastVerified": "2026-12-08T06:51:54.049Z",
+    "lastChecked": "2026-12-08T07:02:20.062Z",
+    "lastVerified": "2026-12-08T07:02:20.062Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -213,22 +213,21 @@
     "lastVerified": "2026-12-08T06:08:18.430Z"
   },
   "meilisearch-meilisearch": {
-    "name": "meilisearch",
+    "name": "meilisearch/meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T02:51:34.221Z",
-    "lastVerified": "2026-12-07T02:51:34.221Z",
+    "lastChecked": "2026-12-08T07:02:14.969Z",
+    "lastVerified": "2026-12-08T07:02:14.969Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
+    "contentHash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "94a613c7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
@@ -325,8 +324,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T06:18:59.103Z",
-    "lastVerified": "2026-12-08T06:18:59.103Z",
+    "lastChecked": "2026-12-08T07:02:14.093Z",
+    "lastVerified": "2026-12-08T07:02:14.093Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -661,9 +660,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-08T01:51:37.939Z",
+    "lastChecked": "2026-12-08T07:02:09.094Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-08T01:51:37.939Z"
+    "lastVerified": "2026-12-08T07:02:09.094Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -4336,9 +4335,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-06T19:23:10.921Z",
+    "lastChecked": "2026-12-08T07:01:59.064Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-06T19:23:10.921Z"
+    "lastVerified": "2026-12-08T07:01:59.064Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -4543,9 +4542,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-07T04:32:13.530Z",
+    "lastChecked": "2026-12-08T07:02:06.570Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-07T04:32:13.530Z"
+    "lastVerified": "2026-12-08T07:02:06.570Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -10226,9 +10225,9 @@
   "android-kotlin-multiplatform-samples": {
     "name": "kotlin-multiplatform-samples",
     "officialUrl": "https://github.com/android/kotlin-multiplatform-samples",
-    "lastChecked": "2026-12-05T08:58:18.915Z",
+    "lastChecked": "2026-12-08T07:02:04.183Z",
     "revisionIdentifier": "6c1890ea",
-    "lastVerified": "2026-12-05T08:58:18.915Z"
+    "lastVerified": "2026-12-08T07:02:04.183Z"
   },
   "aliarifsoydas-sitemap-checker": {
     "name": "sitemap-checker",
@@ -13255,12 +13254,12 @@
     "officialUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T19:41:43.315Z",
-    "lastVerified": "2026-12-03T19:41:43.315Z",
+    "lastChecked": "2026-12-08T07:02:01.564Z",
+    "lastVerified": "2026-12-08T07:02:01.564Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-    "contentHash": "7fdfa3515ee79c0f474b54a50157e7642e8746990e998de5c1ce82b7c33450db",
+    "contentHash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

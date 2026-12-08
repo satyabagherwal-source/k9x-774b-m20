@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:08:10.556Z",
+  "timestamp": "2026-12-08T07:02:22.154Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meilisearch-meilisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meilisearch-meilisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:08:10.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T07:02:22.154Z`  
 > **Learning ID**: `LEARN-EVO-meilisearch-meilisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `94a613c7`  
+> **Source Version**: `b368c98c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:08:04.719Z  
+> **Timestamp**: 2026-12-08T07:02:14.974Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:08:04.713Z  
+> **Harvest Timestamp**: 2026-12-08T07:02:14.969Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60100 stars
+- **Stars / Engagement**: 60161 stars
 
 ---
 
@@ -2082,333 +2082,430 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ab456beb` (2026-12-03)
-**Commit Message**: Merge pull request #6775 from meilisearch/stabilize-render-template
+### Incident Patch 1: `b368c98c` (2026-12-07)
+**Commit Message**: Merge pull request #6771 from meilisearch/debug-redact-api-keys
 
-Stabilize features
+Redact API Keys
 
-**File**: `crates/filter-parser/src/lib.rs` (modified, +19/-0)
+**File**: `crates/meilisearch-types/src/network.rs` (modified, +51/-1)
 ```diff
-@@ -381,6 +381,25 @@ impl FilterCondition {
-         }
-     }
+@@ -1,4 +1,5 @@
+ use std::collections::{BTreeMap, BTreeSet};
++use std::fmt;
+ use std::time::{Duration, Instant};
  
-+    pub fn use_fragment_filter(&self) -> Option<&Token> {
-+        match self {
-+            FilterCondition::Condition { .. } => None,
-+            FilterCondition::Not(this) => this.use_fragment_filter(),
-+            FilterCondition::Or(seq) | FilterCondition::And(seq) => {
-+                seq.iter().find_map(|filter| filter.use_fragment_filter())
-+            }
-+            FilterCondition::GeoLowerThan { .. }
-+            | FilterCondition::GeoBoundingBox { .. }
-+            | FilterCondition::GeoPolygon { .. }
-+            | FilterCondition::In { .. } => None,
-+            FilterCondition::VectorExists { fid, filter, .. } => match &filter {
-+                VectorFilter::Fragment(_) => Some(fid),
-+                _ => None,
-+            },
-+            FilterCondition::Foreign { fid: _, op } => op.use_fragment_filter(),
+ use papaya::HashMap;
+@@ -23,7 +24,17 @@ pub struct Network {
+     pub version: Uuid,
+ }
+ 
+-#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
++impl Network {
++    pub fn hide_secrets(&mut self) {
++        let Network { local: _, remotes, shards: _, leader: _, version: _ } = self;
++
++        for remote in remotes.values_mut() {
++            remote.hide_secrets();
 +        }
 +    }
++}
 +
-     pub fn use_field(&self, field: &str) -> Option<&Token> {
-         match self {
-             FilterCondition::Condition { fid, .. } | FilterCondition::In { fid, .. } => {
-```
-
-**File**: `crates/index-scheduler/src/features.rs` (modified, +0/-17)
-```diff
-@@ -52,10 +52,6 @@ impl RoFeatures {
-         self.runtime.legacy_search.unwrap_or(false)
-     }
- 
--    pub fn queue_documents_fetch(&self) -> bool {
--        !self.runtime.disable_documents_fetch_queue
--    }
--
-     pub fn check_metrics(&self) -> Result<()> {
-         if self.runtime.metrics {
-             Ok(())
-@@ -237,19 +233,6 @@ impl RoFeatures {
-             .into())
-         }
-     }
--
--    pub fn check_render_route(&self, disabled_action: &'static str) -> Result<()> {
--        if self.runtime.render_route {
--            Ok(())
--        } else {
--            Err(FeatureNotEnabledError {
--                disabled_action,
--                feature: "render_route",
--                issue_link: "https://github.com/orgs/meilisearch/discussions/888",
--            }
--            .into())
--        }
--    }
++#[derive(Serialize, Deserialize, Clone, PartialEq, Eq)]
+ #[serde(rename_all = "camelCase")]
+ pub struct Remote {
+     pub url: String,
+@@ -35,6 +46,45 @@ pub struct Remote {
+     pub status: route::Status,
  }
  
- impl<'e> FeatureData<'e> {
++impl Remote {
++    pub fn hide_secrets(&mut self) {
++        let Remote { url: _, search_api_key, write_api_key, status: _ } = self;
++
++        if let Some(search_api_key) = search_api_key.as_mut() {
++            crate::settings::hide_secret(search_api_key, 0);
++        }
++
++        if let Some(write_api_key) = write_api_key.as_mut() {
++            crate::settings::hide_secret(write_api_key, 0);
++        }
++    }
++}
++
++impl fmt::Debug for Remote {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        let Remote { url, search_api_key, write_api_key, status } = self;
++
++        let redacted_search_api_key = search_api_key.as_ref().map(|api_key| {
++            let mut api_key = api_key.to_owned();
++            crate::settings::hide_secret(&mut api_key, 0);
++            api_key
++        });
++
++        let redacted_write_api_key = write_api_key.as_ref().map(|api_key| {
++            let mut api_key = api_key.to_owned();
++            crate::settings::hide_secret(&mut api_key, 0);
++            api_key
++        });
++
++        f.debug_struct("Remote")
++            .field("url", &url)
++            .field("search_api_key", &redacted_search_api_key)
++            .field("write_api_key", &redacted_write_api_key)
++            .field("status", &status)
++            .finish()
++    }
++}
++
+ #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+ #[serde(rename_all = "camelCase")]
+ pub struct Shard {
 ```
 
-**File**: `crates/index-scheduler/src/filter.rs` (modified, +4/-3)
+**File**: `crates/meilisearch/src/routes/export.rs` (modified, +20/-1)
 ```diff
-@@ -61,9 +61,10 @@ fn check_filter_experimental_features(
-             .with_custom_error_code(Code::FeatureNotEnabled));
-         }
+@@ -1,5 +1,6 @@
+ use std::collections::BTreeMap;
+ use std::convert::Infallible;
++use std::fmt;
+ use std::str::FromStr as _;
  
--        // If a vector filter is used while the multi modal feature is not enabled, errors out
--        if let Some((token, error)) =
--            filter.use_vector_filter().zip(features.check_multimodal("using a vector filter").err())
-+        // If a fragment filter is used while the multi modal feature is not enabled, errors out
-+        if let Some((token, error)) = filter
-+            .use_fragment_filter()
-+            .zip(features.check_multimodal("using a vector filter on fragments").err())
-         {
-             return Err(Error::Milli {
-                 error: token.to_external_error(error).into(),
-```
-
-**File**: `crates/meilisearch/src/analytics/segment_analytics.rs` (modified, +0/-6)
-```diff
-@@ -214,11 +214,9 @@ struct Infos {
-     experimental_embedding_cache_entries: usize,
-     experimental_no_edition_2024_for_settings: bool,
-     experimental_foreign_keys: bool,
--    experimental_queue_documents_fetch: bool,
-     experimental_legacy_search: bool,
-     experimental_personalization: bool,
-     experimental_allowed_ip_networks: bool,
--    experimental_render_route: bool,
-     experimental_tasks_streaming_route: bool,
-     experimental_mcp_route: bool,
-     gpu_enabled: bool,
-@@ -331,9 +329,7 @@ impl Infos {
-             chat_completions,
-             multimodal,
-             foreign_keys,
--            disable_documents_fetch_queue,
-             legacy_search,
--            render_route,
-             tasks_streaming_route,
-             mcp_route,
-             ignore_embedder_failure,
-@@ -364,9 +360,7 @@ impl Infos {
-             experimental_embedding_cache_entries,
-             experimental_allowed_ip_networks: !experimental_allowed_ip_networks.is_empty(),
-             experimental_foreign_keys: foreign_keys,
--            experimental_queue_documents_fetch: !disable_documents_fetch_queue,
-             experimental_legacy_search: legacy_search.unwrap_or(experimental_legacy_search_default),
--            experimental_render_route: render_route,
-             experimental_tasks_streaming_route: tasks_streaming_route,
-             experimental_mcp_route: mcp_route,
-             gpu_enabled: meilisearch_types::milli::vector::is_cuda_enabled(),
-```
-
-**File**: `crates/meilisearch/src/routes/features.rs` (modified, +0/-27)
-```diff
-@@ -43,9 +43,7 @@ pub struct ExperimentalFeaturesApi;
-             chat_completions: Some(false),
-             multimodal: Some(false),
-             foreign_keys: Some(false),
--            disable_documents_fetch_queue: Some(false),
-             legacy_search: Some(false),
--            render_route: Some(false),
-             tasks_streaming_route: Some(false),
-             mcp_route: Some(false),
-             ignore_embedder_failure: Some(false),
-@@ -117,15 +115,9 @@ pub struct RuntimeTogglableFeatures {
-     /// Enable foreign key support for document hydration
-     #[request(default)]
-     pub foreign_keys: Option<bool>,
--    /// Disable documents fetch queue
--    #[request(default)]
--    pub disable_documents_fetch_queue: Option<bool>,
-     /// Enable legacy search pipeline
-     #[request(default)]
-     pub legacy_search: Option<bool>,
--    /// Enable the `POST /render-template` route
--    #[request(default)]
--    pub render_route: Option<bool>,
-     /// Enable the `POST /mcp` route
-     #[request(default)]
-     pub mcp_route: Option<bool>,
-@@ -149,9 +141,7 @@ impl From<meilisearch_types::features::RuntimeTogglableFeatures> for RuntimeTogg
-             chat_completions,
-             multimodal,
-             foreign_keys,
--            disable_documents_fetch_queue,
-             legacy_search,
--            render_route,
-             tasks_streaming_route,
-             mcp_route,
-             ignore_embedder_failure,
-@@ -170,9 +160,7 @@ impl From<meilisearch_types::features::RuntimeTogglableFeatures> for RuntimeTogg
-             chat_completions: Some(chat_completions),
-             multimodal: Some(multimodal),
-             foreign_keys: Some(foreign_keys),
--            disable_documents_fetch_queue: Some(disable_documents_fetch_queue),
-             legacy_search,
--            render_route: Some(render_route),
-             tasks_streaming_route: Some(tasks_streaming_route),
-             mcp_route: Some(mcp_route),
-             ignore_embedder_failure: Some(ignore_embedder_failure),
-@@ -195,9 +183,7 @@ pub struct PatchExperimentalFeatureAnalytics {
-     chat_completions: bool,
-     multimodal: bool,
-     foreign_keys: bool,
--    disable_documents_fetch_queue: bool,
-     legacy_search: bool,
--    render_route: bool,
-     mcp_route: bool,
-     ignore_embedder_failure: bool,
+ use actix_web::web::{self, Data};
+@@ -98,7 +99,6 @@ async fn export(
+ 
+ /// Request body for exporting data to a remote Meilisearch instance
+ #[routes::request]
+-#[derive(Debug)]
+ pub struct Export {
+     /// URL of the destination Meilisearch instance
+     #[request(required, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
+@@ -114,6 +114,25 @@ pub struct Export {
+     pub indexes: Option<BTreeMap<IndexUidPattern, ExportIndexSettings>>,
  }
-@@ -222,9 +208,7 @@ impl Aggregate for PatchExperimentalFeatureAnalytics {
-             chat_completions: new.chat_completions,
-             multimodal: new.multimodal,
-             foreign_keys: new.foreign_keys,
--            disable_documents_fetch_queue: new.disable_documents_fetch_queue,
-             legacy_search: new.legacy_search,
--            render_route: new.render_route,
-             mcp_route: new.mcp_route,
-             ignore_embedder_failure: new.ignore_embedder_failure,
+ 
++impl fmt::Debug for Export {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        let Export { url, api_key, payload_size, indexes } = self;
++
++        let redacted_api_key = api_key.as_ref().map(|api_key| {
++            let mut api_key = api_key.to_owned();
++            meilisearch_types::settings::hide_secret(&mut api_key, 0);
++            api_key
++        });
++
++        f.debug_struct("Export")
++            .field("url", &url)
++            .field("api_key", &redacted_api_key)
++            .field("payload_size", &payload_size)
++            .field("indexes", &indexes)
++            .finish()
++    }
++}
++
+ /// A wrapper around the `Byte` type that implements `Deserr`.
+ #[derive(Debug, Serialize)]
+ #[serde(transparent)]
+```
+
+**File**: `crates/meilisearch/src/routes/network/community_edition.rs` (modified, +3/-1)
+```diff
+@@ -38,7 +38,7 @@ pub async fn patch_network(
+         return Err(MeilisearchHttpError::UnexpectedNetworkPreviousRemotes.into());
+     }
+ 
+-    let merged_network = merge_networks(old_network.clone(), new_network)?;
++    let mut merged_network = merge_networks(old_network.clone(), new_network)?;
+     let wtxn = index_scheduler.env.write_txn()?;
+     index_scheduler.put_network(wtxn, merged_network.clone())?;
+ 
+@@ -50,6 +50,8 @@ pub async fn patch_network(
+         &req,
+     );
+ 
++    merged_network.hide_secrets();
++
+     Ok(HttpResponse::Ok().json(merged_network))
+ }
+ 
+```
+
+**File**: `crates/meilisearch/src/routes/network/enterprise_edition.rs` (modified, +4/-1)
+```diff
+@@ -92,7 +92,7 @@ async fn patch_network_without_origin(
+         return Err(MeilisearchHttpError::UnexpectedNetworkPreviousRemotes.into());
+     }
+ 
+-    let merged_network = merge_networks(old_network.clone(), new_network)?;
++    let mut merged_network = merge_networks(old_network.clone(), new_network)?;
+ 
+     // When a network task must be created, perform some sanity checks against common errors:
+     // - missing experimental feature on an host from the network
+@@ -310,6 +310,9 @@ async fn patch_network_without_origin(
+             }
          })
-@@ -256,9 +240,7 @@ impl Aggregate for PatchExperimentalFeatureAnalytics {
-             chat_completions: Some(false),
-             multimodal: Some(false),
-             foreign_keys: Some(false),
--            disable_documents_fetch_queue: Some(false),
-             legacy_search: Some(false),
--            render_route: Some(false),
-             mcp_route: Some(false),
-             ignore_embedder_failure: Some(false),
-          })),
-@@ -313,12 +295,7 @@ async fn patch_features(
-         chat_completions: new_features.0.chat_completions.unwrap_or(old_features.chat_completions),
-         multimodal: new_features.0.multimodal.unwrap_or(old_features.multimodal),
-         foreign_keys: new_features.0.foreign_keys.unwrap_or(old_features.foreign_keys),
--        disable_documents_fetch_queue: new_features
--            .0
--            .disable_documents_fetch_queue
--            .unwrap_or(old_features.disable_documents_fetch_queue),
-         legacy_search: new_features.0.legacy_search.or(old_features.legacy_search),
--        render_route: new_features.0.render_route.unwrap_or(old_features.render_route),
-         tasks_streaming_route: new_features
-             .0
-             .tasks_streaming_route
-@@ -346,9 +323,7 @@ async fn patch_features(
-         chat_completions,
-         multimodal,
-         foreign_keys,
--        disable_documents_fetch_queue,
-         legacy_search,
--        render_route,
-         tasks_streaming_route,
-         mcp_route,
-         ignore_embedder_failure,
-@@ -368,9 +343,7 @@ async fn patch_features(
-             chat_completions,
-             multimodal,
-             foreign_keys,
--            disable_documents_fetch_queue,
-             legacy_search: legacy_search.unwrap_or(false),
--            render_route,
-             tasks_streaming_route,
-             mcp_route,
-             ignore_embedder_failure,
-```
-
-**File**: `crates/meilisearch/src/routes/indexes/documents.rs` (modified, +4/-12)
-```diff
-@@ -806,9 +806,7 @@ pub async fn documents_by_query_post(
-     // Progress is not used, we use the quiet progress to avoid logging any steps.
-     let progress = Progress::quiet();
- 
--    let use_queue = index_scheduler.features().queue_documents_fetch();
--    let permit =
--        if use_queue { Some(search_queue.try_get_search_permit(&progress).await?) } else { None };
-+    let permit = search_queue.try_get_search_permit(&progress).await?;
- 
-     let body = body.into_inner();
-     debug!(parameters = ?body, "Get documents POST");
-@@ -841,9 +839,7 @@ pub async fn documents_by_query_post(
-     let ret =
-         documents_by_query(index_scheduler, index_uid, body, is_proxy, &progress, auth_filter)
-             .await;
--    if let Some(permit) = permit {
--        permit.drop().await;
--    }
-+    permit.drop().await;
-     ret
- }
- 
-@@ -916,9 +912,7 @@ pub async fn get_documents(
-     // Progress is not used, we use the quiet progress to avoid logging any steps.
-     let progress = Progress::quiet();
- 
--    let use_queue = index_scheduler.features().queue_documents_fetch();
--    let permit =
--        if use_queue { Some(search_queue.try_get_search_permit(&progress).await?) } else { None };
-+    let permit = search_queue.try_get_search_permit(&progress).await?;
- 
-     let BrowseQueryGet { limit, offset, fields, retrieve_vectors, filter, ids, sort, use_network } =
-         params.into_inner();
-@@ -964,9 +958,7 @@ pub async fn get_documents(
-     let ret =
-         documents_by_query(index_scheduler, index_uid, query, false, &progress, auth_filter).await;
- 
--    if let Some(permit) = permit {
--        permit.drop().await;
--    }
-+    permit.drop().await;
- 
-     ret
+         .await??;
++
++        merged_network.hide_secrets();
++
+         Ok(HttpResponse::Ok().json(merged_network))
+     }
  }
 ```
 
-**File**: `crates/meilisearch/src/routes/render.rs` (modified, +0/-3)
+**File**: `crates/meilisearch/src/routes/network/mod.rs` (modified, +2/-1)
 ```diff
-@@ -58,8 +58,6 @@ pub fn configure(cfg: &mut web::ServiceConfig) {
- ///
- /// Returns the template and the rendered result, allowing to preview how Meilisearch renders
- /// templates without indexing any document.
--///
--/// This route requires the `renderRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).
- #[routes::path(
-     security(("Bearer" = ["settings.get,documents.get", "*.get", "*"])),
-     request_body = RenderQuery,
-@@ -110,7 +108,6 @@ pub async fn render_post(
-     let mut aggregate = RenderAggregator::from_query(&query);
-     let features = index_scheduler.features();
-     let (index_scheduler, auth_filter) = index_scheduler.into_inner();
--    features.check_render_route("calling the /render-template route")?;
+@@ -75,8 +75,9 @@ async fn get_network(
+ ) -> Result<HttpResponse, ResponseError> {
+     index_scheduler.features().check_network("Using the /network route")?;
  
-     let RenderQuery { template, input } = query;
+-    let network = index_scheduler.network();
++    let mut network = index_scheduler.network();
+     debug!(returns = ?network, "Get network");
++    network.hide_secrets();
+     Ok(HttpResponse::Ok().json(network))
+ }
  
 ```
 
-**File**: `crates/meilisearch/tests/common/mod.rs` (modified, +1/-2)
+**File**: `crates/meilisearch/tests/network/mod.rs` (modified, +16/-16)
 ```diff
-@@ -665,8 +665,7 @@ pub async fn init_fragments_index() -> (Server<Owned>, String, crate::common::Va
-     let server = Server::new().await;
-     let index = server.unique_index();
- 
--    let (_response, code) =
--        server.set_features(json!({"multimodal": true, "renderRoute": true})).await;
-+    let (_response, code) = server.set_features(json!({"multimodal": true})).await;
-     assert_eq!(code, StatusCode::OK);
- 
-     // Configure the index to use our mock embedder
+@@ -603,7 +603,7 @@ async fn get_and_set_network() {
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "foo",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -636,7 +636,7 @@ async fn get_and_set_network() {
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -670,13 +670,13 @@ async fn get_and_set_network() {
+         },
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -701,13 +701,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -728,13 +728,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -755,13 +755,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -782,13 +782,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -809,13 +809,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+@@ -836,13 +836,13 @@ async fn get_and_set_network() {
+       "remotes": {
+         "them": {
+           "url": "http://localhost:7702",
+-          "searchApiKey": "baz",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         },
+         "thy": {
+           "url": "http://localhost:7701",
+-          "searchApiKey": "bar",
++          "searchApiKey": "XXX...",
+           "writeApiKey": null,
+           "status": "available"
+         }
+```
+
+**File**: `workloads/tests/network.json` (modified, +10/-10)
+```diff
+@@ -304,34 +304,34 @@
+         "leader": "prod1",
+         "remotes": {
+           "prod1": {
+-            "searchApiKey": "foo1",
++            "searchApiKey": "XXX...",
+             "status": "available",
+             "url": "http://localhost:7701",
+-            "writeApiKey": "bar1"
++            "writeApiKey": "XXX..."
+           },
+           "prod2": {
+-            "searchApiKey": "foo2",
++            "searchApiKey": "XXX...",
+             "status": "available",
+             "url": "http://localhost:7702",
+-            "writeApiKey": "bar2"
++            "writeApiKey": "XXX..."
+           },
+           "prod3": {
+-            "searchApiKey": "foo3",
++            "searchApiKey": "XXX...",
+             "status": "available",
+             "url": "http://localhost:7703",
+-            "writeApiKey": "bar3"
++            "writeApiKey": "XXX..."
+           },
+           "prod4": {
+-            "searchApiKey": "foo4",
++            "searchApiKey": "XXX...",
+             "status": "available",
+             "url": "http://localhost:7704",
+-            "writeApiKey": "bar4"
++            "writeApiKey": "XXX..."
+           },
+           "prod5": {
+-            "searchApiKey": "foo5",
++            "searchApiKey": "XXX...",
+             "status": "available",
+             "url": "http://localhost:7705",
+-            "writeApiKey": "bar5"
++            "writeApiKey": "XXX..."
+           }
+         },
+         "self": "prod1",
+```
+
+---
+
+### Incident Patch 2: `e9c20446` (2026-12-03)
+**Commit Message**: Fix tests again
+
+**File**: `workloads/tests/network.json` (modified, +10/-10)
+```diff
+@@ -151,29 +151,29 @@
+         "leader": "prod1",
+         "remotes": {
+           "prod1": {
+-            "searchApiKey": "XXX...",
++            "searchApiKey": "foo1",
+             "url": "http://localhost:7701",
+-            "writeApiKey": "XXX..."
++            "writeApiKey": "bar1"
+           },
+           "prod2": {
+-            "searchApiKey": "XXX...",
++            "searchApiKey": "foo2",
+             "url": "http://localhost:7702",
+-            "writeApiKey": "XXX..."
++            "writeApiKey": "bar2"
+           },
+           "prod3": {
+-            "searchApiKey": "XXX...",
++            "searchApiKey": "foo3",
+             "url": "http://localhost:7703",
+-            "writeApiKey": "XXX..."
++            "writeApiKey": "bar3"
+           },
+           "prod4": {
+-            "searchApiKey": "XXX...",
++            "searchApiKey": "foo4",
+             "url": "http://localhost:7704",
+-            "writeApiKey": "XXX..."
++            "writeApiKey": "bar4"
+           },
+           "prod5": {
+-            "searchApiKey": "XXX...",
++            "searchApiKey": "foo5",
+             "url": "http://localhost:7705",
+-            "writeApiKey": "XXX..."
++            "writeApiKey": "bar5"
+           }
+         },
+         "self": "prod1",
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #6779** (2026-12-03): Update version for the next release (v1.60.0) in Cargo.toml (@meili-bot)
 - **PR #6775** (2026-12-03): Stabilize features (@ManyTheFish)
 - **PR #6773** (2026-12-02): Fix `typoTolerance.disableOnNumbers` reindexing (@ManyTheFish)
+- **PR #6771** (2026-12-07): Redact API Keys (@Kerollmops)
 - **PR #6764** (2026-12-02): Make embedder failure modes a runtime feature (@ManyTheFish)
 - **PR #6761** (2026-11-30): Verify rustup-init checksum in the APT publish workflow (@curquiza)
-- **PR #6758** (2026-11-30): Check authorization to rename an index into the targeted uid (@Kerollmops)
 
 ---
 
@@ -2428,49 +2525,68 @@ Stabilize features
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in lib.rs
+## X. Empirical Invariant Guard in network.rs
 
 **RULE**:
-When implementing operations in `crates/filter-parser/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/meilisearch-types/src/network.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ab456beb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b368c98c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/filter-parser/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/meilisearch-types/src/network.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    pub fn use_fragment_filter(&self) -> Option<&Token> {
-        match self {
-            FilterCondition::Condition { .. } => None,
-            FilterCondition::Not(this) => this.use_fragment_filter(),
-            FilterCondition::Or(seq) | FilterCondition::And(seq) => {
-                seq.iter().find_map(|filter| filter.use_fragment_filter())
-            }
-            FilterCondition::GeoLowerThan { .. }
-            | FilterCondition::GeoBoundingBox { .. }
-            | FilterCondition::GeoPolygon { .. }
-            | FilterCondition::In { .. } => None,
-            FilterCondition::VectorExists { fid, filter, .. } => match &filter {
-                VectorFilter::Fragment(_) => Some(fid),
-                _ => None,
-            },
-            FilterCondition::Foreign { fid: _, op } => op.use_fragment_filter(),
+use std::fmt;
+impl Network {
+    pub fn hide_secrets(&mut self) {
+        let Network { local: _, remotes, shards: _, leader: _, version: _ } = self;
+
+        for remote in remotes.values_mut() {
+            remote.hide_secrets();
         }
     }
+}
 
+#[derive(Serialize, Deserialize, Clone, PartialEq, Eq)]
+impl Remote {
+    pub fn hide_secrets(&mut self) {
+        let Remote { url: _, search_api_key, write_api_key, status: _ } = self;
+
+        if let Some(search_api_key) = search_api_key.as_mut() {
+            crate::settings::hide_secret(search_api_key, 0);
+        }
+
+        if let Some(write_api_key) = write_api_key.as_mut() {
+            crate::settings::hide_secret(write_api_key, 0);
+        }
+    }
+}
+
+impl fmt::Debug for Remote {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let Remote { url, search_api_key, write_api_key, status } = self;
+
+        let redacted_search_api_key = search_api_key.as_ref().map(|api_key| {
+            let mut api_key = api_key.to_owned();
+            crate::settings::hide_secret(&mut api_key, 0);
+            api_key
+        });
+
+        let redacted_write_api_key = write_api_key.as_ref().map(|api_key| {
+            let mut ap
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ab456beb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b368c98c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
