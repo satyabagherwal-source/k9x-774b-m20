@@ -4,24 +4,24 @@
 {
   "source_repository": "fastapi/fastapi",
   "source_url": "https://github.com/tiangolo/fastapi",
-  "source_version": "1cdd8731",
+  "source_version": "0124309e",
   "license": "MIT",
-  "timestamp": "2026-12-03T13:48:07.649Z",
+  "timestamp": "2026-12-08T00:55:39.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fastapi-fastapi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fastapi/fastapi](https://github.com/tiangolo/fastapi) (Revision: `1cdd8731`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T13:48:07.649Z`  
+> **Provenance**: Harvested from [fastapi/fastapi](https://github.com/tiangolo/fastapi) (Revision: `0124309e`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T00:55:39.211Z`  
 > **Learning ID**: `learn-github-fastapi-fastapi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fastapi/fastapi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:48:06.080Z  
+> **Harvest Timestamp**: 2026-12-08T00:55:36.910Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 105214 stars
+- **Stars / Engagement**: 105339 stars
 
 ---
 
@@ -1235,7 +1235,7 @@ def replace_markdown_links(
 ```
 """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
 
-__version__ = "0.165.1"
+__version__ = "0.165.2"
 
 from starlette import status as status
 
@@ -1426,15 +1426,15 @@ from .v2 import (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16881** (2026-12-05): **🐛 Fix OpenTelemetry 1.46 logging compatibility**
+  *Symptoms*: 🐛 Fix OpenTelemetry 1.46 logging compatibility   Reported here: https://github.com/fastapi/fastapi/discussions/16870  And here: https://github.com/fastapi/fastapi/discussions/16872  And here: https://github.com/open-telemetry/opentelemetry-python/issues/6017  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-opentelemetry-logs?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/fix-opentelemetry-logs</code> (48e4ef8) with <code>master</code> (2623651)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fastapi/fastapi/branche
+
 - **Issue #16861** (2026-12-03): **🐛 Fix multiple file upload pickers in Swagger UI**
   *Symptoms*: 🐛 Fix multiple file upload pickers in Swagger UI  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
   > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fswagger-ui-file-arrays?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/swagger-ui-file-arrays</code> (655dee4) with <code>master</code> (ea96c78)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fastapi/fastapi/branche
-
-- **Issue #16739** (2026-11-13): **🐛 Fix async yield dependency cleanup on cancellation**
-  *Symptoms*: 🐛 Fix async yield dependency cleanup on cancellation  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fresume-async-dependency-cleanup?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/resume-async-dependency-cleanup</code> (c8e9dbe) with <code>master</code> (e51ee3b)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fasta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1451,399 +1451,262 @@ from .v2 import (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f57e886` (2026-12-03)
-**Commit Message**: 🐛 Fix multiple file upload pickers in Swagger UI (#16861)
+### Incident Patch 1: `2792134b` (2026-12-05)
+**Commit Message**: 🐛 Fix OpenTelemetry 1.46 logging compatibility (#16881)
 
-**File**: `fastapi/_compat/v2.py` (modified, +32/-1)
+**File**: `fastapi/telemetry/_api.py` (modified, +10/-2)
 ```diff
-@@ -411,10 +411,41 @@ def get_missing_field_error(loc: tuple[int | str, ...]) -> dict[str, Any]:
-     return error  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
+@@ -1,13 +1,13 @@
+ from collections.abc import Callable, Generator, MutableMapping, Sequence
+ from contextlib import AbstractContextManager, contextmanager, nullcontext
+ from dataclasses import dataclass, field
++from importlib.util import find_spec
+ from time import time_ns
+-from typing import Annotated, Any
++from typing import TYPE_CHECKING, Annotated, Any
  
+ from annotated_doc import Doc
+ from fastapi.exceptions import RequestValidationError, WebSocketRequestValidationError
+ from opentelemetry import context as otel_context
+-from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+ from opentelemetry.context import Context
+ from opentelemetry.metrics import MeterProvider
+ from opentelemetry.trace import Span, StatusCode, Tracer, TracerProvider
+@@ -16,6 +16,13 @@
+ from starlette.websockets import WebSocket, WebSocketDisconnect
+ from typing_extensions import TypedDict
  
-+def _add_swagger_ui_file_format(schema: JsonSchemaValue) -> None:
-+    # Swagger UI needs format: binary on array items to render file pickers.
-+    # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
-+    if (
-+        schema.get("contentMediaType") == "application/octet-stream"
-+        and "contentEncoding" not in schema
-+    ):
-+        schema.setdefault("format", "binary")
-+    if isinstance(items := schema.get("items"), dict):
-+        _add_swagger_ui_file_format(items)
-+    for keyword in ("anyOf", "prefixItems"):
-+        for item in schema.get(keyword, []):
-+            if isinstance(item, dict):
-+                _add_swagger_ui_file_format(item)
++# OpenTelemetry 1.46 made the logs modules public. Type check against our minimum.
++_USE_LEGACY_LOGS = find_spec("opentelemetry.logs") is None
++if TYPE_CHECKING or _USE_LEGACY_LOGS:
++    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
++else:  # pragma: no cover - OpenTelemetry >= 1.46
++    from opentelemetry.logs import Logger, LoggerProvider, SeverityNumber
 +
-+
- def create_body_model(
-     *, fields: Sequence[ModelField], model_name: str, config: ConfigDict | None = None
- ) -> type[BaseModel]:
--    field_params = {f.name: (f.field_info.annotation, f.field_info) for f in fields}
-+    from fastapi import params
-+
-+    field_params = {}
-+    for field in fields:
-+        field_info = field.field_info
-+        annotation = field_info.annotation
-+        if isinstance(field_info, params.File) and (
-+            shared.is_bytes_or_nonable_bytes_annotation(annotation)
-+            or shared.is_bytes_sequence_annotation(annotation)
-+        ):
-+            field_info = copy(field_info)
-+            field_info.metadata = [
-+                Field(json_schema_extra=_add_swagger_ui_file_format),
-+                *field_info.metadata,
-+            ]
-+        field_params[field.name] = (annotation, field_info)
-     BodyModel: type[BaseModel] = create_model(
-         model_name, __config__=config, **field_params
-     )  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
-```
-
-**File**: `fastapi/datastructures.py` (modified, +6/-1)
-```diff
-@@ -139,7 +139,12 @@ def _validate(cls, __input_value: Any, _: Any) -> "UploadFile":
-     def __get_pydantic_json_schema__(
-         cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
-     ) -> dict[str, Any]:
--        return {"type": "string", "contentMediaType": "application/octet-stream"}
-+        return {
-+            "type": "string",
-+            # Swagger UI needs this hint for file pickers in arrays of UploadFile.
-+            "format": "binary",
-+            "contentMediaType": "application/octet-stream",
-+        }
- 
-     @classmethod
-     def __get_pydantic_core_schema__(
-```
-
-**File**: `tests/test_request_params/test_file/test_list.py` (modified, +38/-0)
-```diff
-@@ -1,8 +1,10 @@
-+from collections.abc import Sequence
- from typing import Annotated
- 
- import pytest
- from fastapi import FastAPI, File, UploadFile
- from fastapi.testclient import TestClient
-+from pydantic import Field
- 
- from .utils import get_body_model_name
- 
-@@ -39,6 +41,7 @@ def test_list_schema(path: str):
-                 "type": "array",
-                 "items": {
-                     "type": "string",
-+                    "format": "binary",
-                     "contentMediaType": "application/octet-stream",
-                 },
-                 "title": "P",
-@@ -50,6 +53,38 @@ def test_list_schema(path: str):
+ _HTTP_METHODS = frozenset(
+     {
+         "CONNECT",
+@@ -269,6 +276,7 @@ def _route_selected(
+         ("opentelemetry.trace", "ProxyTracerProvider"),
+         ("opentelemetry.metrics._internal", "_ProxyMeterProvider"),
+         ("opentelemetry._logs._internal", "ProxyLoggerProvider"),
++        ("opentelemetry.logs._internal", "ProxyLoggerProvider"),
      }
+ )
  
+```
+
+**File**: `fastapi/telemetry/_asgi.py` (modified, +30/-18)
+```diff
+@@ -1,28 +1,41 @@
+ import os
+ from contextlib import nullcontext
+ from time import perf_counter, time_ns
+-from typing import Any
++from typing import TYPE_CHECKING, Any
+ from urllib.parse import parse_qsl, urlencode, urlsplit
  
-+def test_swagger_ui_file_format_only_applies_to_uploaded_bytes():
-+    app = FastAPI()
-+
-+    Text = Annotated[
-+        str, Field(json_schema_extra={"contentMediaType": "application/octet-stream"})
-+    ]
-+
-+    @app.post("/")
-+    def upload(
-+        files: Annotated[Sequence[bytes], File()], text: Annotated[list[Text], File()]
-+    ) -> Sequence[bytes]:
-+        return files
-+
-+    openapi = app.openapi()
-+    body = get_body_model_name(openapi, "/")
-+    properties = openapi["components"]["schemas"][body]["properties"]
-+    assert properties["files"]["items"]["format"] == "binary"
-+    assert properties["text"]["items"] == {
-+        "type": "string",
-+        "contentMediaType": "application/octet-stream",
-+    }
-+    response = openapi["paths"]["/"]["post"]["responses"]["200"]["content"]
-+    assert "format" not in response["application/json"]["schema"]["items"]
-+
-+    client = TestClient(app)
-+    result = client.post(
-+        "/", files={"files": ("a.txt", b"hello"), "text": (None, "label")}
+ from fastapi import __version__
+ from fastapi.telemetry._api import (
+     _HTTP_METHODS,
+     _REQUEST_TELEMETRY_KEY,
++    _USE_LEGACY_LOGS,
+     TelemetryConfig,
+     _exception_type,
+     _normal_websocket_disconnect,
+     _RequestTelemetry,
+     _unconfigured,
+ )
+-from opentelemetry import _logs, metrics, propagate, trace
+ from opentelemetry import context as otel_context
+-from opentelemetry._logs import SeverityNumber
++from opentelemetry import metrics, propagate, trace
+ from opentelemetry.metrics import Histogram, UpDownCounter
+ from opentelemetry.propagators.textmap import Getter
+ from opentelemetry.trace import SpanKind, StatusCode
+ from starlette.datastructures import Headers
+ from starlette.types import ASGIApp, Message, Receive, Scope, Send
+ 
++if TYPE_CHECKING or _USE_LEGACY_LOGS:
++    from opentelemetry._logs import (
++        NoOpLoggerProvider,
++        SeverityNumber,
++        get_logger_provider,
 +    )
-+    assert result.status_code == 200, result.text
-+    assert result.json() == ["hello"]
++else:  # pragma: no cover - OpenTelemetry >= 1.46
++    from opentelemetry.logs import (
++        NoOpLoggerProvider,
++        SeverityNumber,
++        get_logger_provider,
++    )
 +
+ _DURATION_BUCKETS = (
+     0.005,
+     0.01,
+@@ -192,7 +205,7 @@ def enabled(self) -> bool:
+                 config["logs"]
+                 and (
+                     config["logger_provider"] is not None
+-                    or not _unconfigured(_logs.get_logger_provider())
++                    or not _unconfigured(get_logger_provider())
+                 )
+             )
+         )
+@@ -249,13 +262,15 @@ async def __call__(
+                 scope.pop("fastapi.telemetry", None)
+             return
+         tracing = config["tracing"] and not legacy_otel
+-        logging = config["logs"] and not legacy_otel
+-        if logging:
+-            logger_provider = config["logger_provider"] or _logs.get_logger_provider()
+-            logging = not (
+-                (config["logger_provider"] is None and _unconfigured(logger_provider))
+-                or isinstance(logger_provider, _logs.NoOpLoggerProvider)
+-            )
++        logger_provider = None
++        if config["logs"] and not legacy_otel:
++            logger_provider = config["logger_provider"]
++            if logger_provider is None:
++                logger_provider = get_logger_provider()
++                if _unconfigured(logger_provider):
++                    logger_provider = None
++            if isinstance(logger_provider, NoOpLoggerProvider):
++                logger_provider = None
+         is_websocket = scope["type"] == "websocket"
+         metering = config["metrics"] and not legacy_otel and not is_websocket
+         if tracing:
+@@ -270,7 +285,7 @@ async def __call__(
+                 (config["meter_provider"] is None and _unconfigured(meter_provider))
+                 or isinstance(meter_provider, metrics.NoOpMeterProvider)
+             )
+-        if not tracing and not metering and not logging:
++        if not tracing and not metering and logger_provider is None:
+             await app(scope, receive, send)
+             return
+         original_method = scope.get("method", "")
+@@ -329,13 +344,10 @@ async def __call__(
+             span=span,
+             span_method=span_method,
+             tracer=tracer if config["operation_spans"] else None,
+-            logger=_logs.get_logger(
+-                "fastapi",
+-                __version__,
+-                config["logger_provider"],
+-                schema_url=_SCHEMA_URL,
++            logger=logger_provider.get_logger(
++                "fastapi", version=__version__, schema_url=_SCHEMA_URL
+             )
+-            if logging
++            if logger_provider is not None
+             else None,
+             _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                 "/"
+```
+
+**File**: `fastapi/telemetry/_runtime.py` (modified, +24/-10)
+```diff
+@@ -2,14 +2,18 @@
+ import os
+ import threading
+ from collections.abc import Callable
+-from typing import Any, cast
++from typing import TYPE_CHECKING, Any, cast
+ from urllib.parse import urlsplit
+ 
+ from anyio.to_thread import run_sync
+ from fastapi.exceptions import FastAPIError
+ from fastapi.logger import logger
+-from fastapi.telemetry._api import TelemetryConfig, _unconfigured
+-from opentelemetry import _logs, metrics, trace
++from fastapi.telemetry._api import (
++    _USE_LEGACY_LOGS,
++    TelemetryConfig,
++    _unconfigured,
++)
++from opentelemetry import metrics, trace
+ from starlette.types import ASGIApp, Message, Receive, Scope, Send
+ 
+ _lock = threading.RLock()
+@@ -110,21 +114,31 @@ def _configure_from_environment(config: TelemetryConfig) -> None:
+         if not requested:
+             return
+         try:
+-            from opentelemetry.exporter.otlp.proto.http._log_exporter import (
+-                OTLPLogExporter,
+-            )
+             from opentelemetry.exporter.otlp.proto.http.metric_exporter import (
+                 OTLPMetricExporter,
+             )
+             from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
+                 OTLPSpanExporter,
+             )
+-            from opentelemetry.sdk._logs import LoggerProvider
+-            from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+             from opentelemetry.sdk.metrics import MeterProvider
+             from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
+             from opentelemetry.sdk.trace import TracerProvider
+             from opentelemetry.sdk.trace.export import BatchSpanProcessor
 +
- @pytest.mark.parametrize(
-     "path",
-     [
-@@ -120,6 +155,7 @@ def test_list_alias_schema(path: str):
-                 "type": "array",
-                 "items": {
-                     "type": "string",
-+                    "format": "binary",
-                     "contentMediaType": "application/octet-stream",
-                 },
-                 "title": "P Alias",
-@@ -229,6 +265,7 @@ def test_list_validation_alias_schema(path: str):
-                 "type": "array",
-                 "items": {
-                     "type": "string",
-+                    "format": "binary",
-                     "contentMediaType": "application/octet-stream",
-                 },
-                 "title": "P Val Alias",
-@@ -349,6 +386,7 @@ def test_list_alias_and_validation_alias_schema(path: str):
-                 "type": "array",
-                 "items": {
-                     "type": "string",
-+                    "format": "binary",
-                     "contentMediaType": "application/octet-stream",
-                 },
-                 "title": "P Val Alias",
++            if TYPE_CHECKING or _USE_LEGACY_LOGS:
++                from opentelemetry._logs import get_logger_provider, set_logger_provider
++                from opentelemetry.exporter.otlp.proto.http._log_exporter import (
++                    OTLPLogExporter,
++                )
++                from opentelemetry.sdk._logs import LoggerProvider
++                from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
++            else:  # pragma: no cover - OpenTelemetry >= 1.46
++                from opentelemetry.exporter.otlp.proto.http.log_exporter import (
++                    OTLPLogExporter,
++                )
++                from opentelemetry.logs import get_logger_provider, set_logger_provider
++                from opentelemetry.sdk.logs import LoggerProvider
++                from opentelemetry.sdk.logs.export import BatchLogRecordProcessor
+         except ImportError as exc:
+             raise FastAPIError(
+                 "Automatic OpenTelemetry export requires fastapi[opentelemetry] or fastapi[standard]. Install the extra, configure providers yourself, or pass telemetry={'auto_configure': False} to FastAPI()."
+@@ -135,7 +149,7 @@ def _configure_from_environment(config: TelemetryConfig) -> None:
+         providers = {
+             "TRACES": ("tracer", trace.get_tracer_provider),
+             "METRICS": ("meter", metrics.get_meter_provider),
+-            "LOGS": ("logger", _logs.get_logger_provider),
++            "LOGS": ("logger", get_logger_provider),
+         }
+ 
+         def create_component(*, signal: str, endpoint: str) -> Any:
+@@ -168,7 +182,7 @@ def create_component(*, signal: str, endpoint: str) -> Any:
+                 else:
+                     provider = LoggerProvider(shutdown_on_exit=False)
+                     provider.add_log_record_processor(component)
+-                    _logs.set_logger_provider(provider)
++                    set_logger_provider(provider)
+                 current = get_provider()
+                 if current is provider:
+                     _configured.append((signal, provider))
 ```
 
-**File**: `tests/test_request_params/test_file/test_nullable_and_defaults.py` (modified, +10/-0)
+**File**: `tests/test_telemetry/test_runtime.py` (modified, +3/-1)
 ```diff
-@@ -648,6 +648,7 @@ def test_openapi_schema():
-                                 "anyOf": [
-                                     {
-                                         "type": "string",
-+                                        "format": "binary",
-                                         "contentMediaType": "application/octet-stream",
-                                     },
-                                     {"type": "null"},
-@@ -660,6 +661,7 @@ def test_openapi_schema():
-                                     {
-                                         "items": {
-                                             "type": "string",
-+                                            "format": "binary",
-                                             "contentMediaType": "application/octet-stream",
-                                         },
-                                         "type": "array",
-@@ -678,6 +680,7 @@ def test_openapi_schema():
-                                 "anyOf": [
-                                     {
-                                         "type": "string",
-+                                        "format": "binary",
-                                         "contentMediaType": "application/octet-stream",
-                                     },
-                                     {"type": "null"},
-@@ -689,6 +692,7 @@ def test_openapi_schema():
-                                     {
-                                         "items": {
-                                             "type": "string",
-+                                            "format": "binary",
-                                             "contentMediaType": "application/octet-stream",
-                                         },
-                                         "type": "array",
-@@ -707,6 +711,7 @@ def test_openapi_schema():
-                                 "anyOf": [
-                                     {
-                                         "type": "string",
-+                                        "format": "binary",
-                                         "contentMediaType": "application/octet-stream",
-                                     },
-                                     {"type": "null"},
-@@ -718,6 +723,7 @@ def test_openapi_schema():
-                                     {
-                                         "items": {
-                                             "type": "string",
-+                                            "format": "binary",
-                                             "contentMediaType": "application/octet-stream",
-                                         },
-                                         "type": "array",
-@@ -736,6 +742,7 @@ def test_openapi_schema():
-                                 "anyOf": [
-                                     {
-                                         "type": "string",
-+                                        "format": "binary",
-                                         "contentMediaType": "application/octet-stream",
-                                     },
-                                     {"type": "null"},
-@@ -747,6 +754,7 @@ def test_openapi_schema():
-                                     {
-                                         "items": {
-                                             "type": "string",
-+                                            "format": "binary",
-                                             "contentMediaType": "application/octet-stream",
-                                         },
-                                         "type": "array",
-@@ -766,6 +774,7 @@ def test_openapi_schema():
-                                 "anyOf": [
-                                     {
-                                         "type": "string",
-+                                        "format": "binary",
-                                         "contentMediaType": "application/octet-stream",
-                                     },
-                                     {"type": "null"},
-@@ -777,6 +786,7 @@ def test_openapi_schema():
-                                     {
-                                         "items": {
-                                             "type": "string",
-+                                            "format": "binary",
-                                             "contentMediaType": "application/octet-stream",
-                                         },
-                                         "type": "array",
-```
-
-**File**: `tests/test_request_params/test_file/test_optional.py` (modified, +20/-4)
-```diff
-@@ -37,7 +37,11 @@ def test_optional_schema(path: str):
-         "properties": {
-             "p": {
-                 "anyOf": [
--                    {"type": "string", "contentMediaType": "application/octet-stream"},
-+                    {
-+                        "type": "string",
-+                        "format": "binary",
-+                        "contentMediaType": "application/octet-stream",
-+                    },
-                     {"type": "null"},
-                 ],
-                 "title": "P",
-@@ -109,7 +113,11 @@ def test_optional_alias_schema(path: str):
-         "properties": {
-             "p_alias": {
-                 "anyOf": [
--                    {"type": "string", "contentMediaType": "application/octet-stream"},
-+                    {
-+                        "type": "string",
-+                        "format": "binary",
-+                        "contentMediaType": "application/octet-stream",
-+                    },
-                     {"type": "null"},
-                 ],
-                 "title": "P Alias",
-@@ -200,7 +208,11 @@ def test_optional_validation_alias_schema(path: str):
-         "properties": {
-             "p_val_alias": {
-                 "anyOf": [
--                    {"type": "string", "contentMediaType": "application/octet-stream"},
-+                    {
-+                        "type": "string",
-+                        "format": "binary",
-+                        "contentMediaType": "application/octet-stream",
-+                    },
-                     {"type": "null"},
-                 ],
-                 "title": "P Val Alias",
-@@ -296,7 +308,11 @@ def test_optional_alias_and_validation_alias_schema(path: str):
-         "properties": {
-             "p_val_alias": {
-                 "anyOf": [
--                    {"type": "string", "contentMediaType": "application/octet-stream"},
-+                    {
-+                        "type": "string",
-+                        "format": "binary",
-+                        "contentMediaType": "application/octet-stream",
-+                    },
-                     {"type": "null"},
-                 ],
-                 "title": "P Val Alias",
-```
-
-**File**: `tests/test_request_params/test_file/test_optional_list.py` (modified, +4/-0)
-```diff
-@@ -43,6 +43,7 @@ def test_optional_list_schema(path: str):
-                         "type": "array",
-                         "items": {
-                             "type": "string",
-+                            "format": "binary",
-                             "contentMediaType": "application/octet-stream",
-                         },
-                     },
-@@ -121,6 +122,7 @@ def test_optional_list_alias_schema(path: str):
-                         "type": "array",
-                         "items": {
-                             "type": "string",
-+                            "format": "binary",
-                             "contentMediaType": "application/octet-stream",
-                         },
-                     },
-@@ -213,6 +215,7 @@ def test_optional_validation_alias_schema(path: str):
-                         "type": "array",
-                         "items": {
-                             "type": "string",
-+                            "format": "binary",
-                             "contentMediaType": "application/octet-stream",
-                         },
-                     },
-@@ -312,6 +315,7 @@ def test_optional_list_alias_and_validation_alias_schema(path: str):
-                         "type": "array",
-                         "items": {
-                             "type": "string",
-+                            "format": "binary",
-                             "contentMediaType": "application/octet-stream",
-                         },
-                     },
-```
-
-**File**: `tests/test_request_params/test_file/test_required.py` (modified, +4/-0)
-```diff
-@@ -38,6 +38,7 @@ def test_required_schema(path: str):
-             "p": {
-                 "title": "P",
-                 "type": "string",
-+                "format": "binary",
-                 "contentMediaType": "application/octet-stream",
-             },
-         },
-@@ -116,6 +117,7 @@ def test_required_alias_schema(path: str):
-             "p_alias": {
-                 "title": "P Alias",
-                 "type": "string",
-+                "format": "binary",
-                 "contentMediaType": "application/octet-stream",
-             },
-         },
-@@ -224,6 +226,7 @@ def test_required_validation_alias_schema(path: str):
-             "p_val_alias": {
-                 "title": "P Val Alias",
-                 "type": "string",
-+                "format": "binary",
-                 "contentMediaType": "application/octet-stream",
-             },
-         },
-@@ -337,6 +340,7 @@ def test_required_alias_and_validation_alias_schema(path: str):
-             "p_val_alias": {
-                 "title": "P Val Alias",
-                 "type": "string",
-+                "format": "binary",
-                 "contentMediaType": "application/octet-stream",
-             },
-         },
-```
-
-**File**: `tests/test_tutorial/test_request_files/test_tutorial001.py` (modified, +2/-0)
-```diff
-@@ -162,6 +162,7 @@ def test_openapi_schema(client: TestClient):
-                         "properties": {
-                             "file": {
-                                 "title": "File",
-+                                "format": "binary",
-                                 "contentMediaType": "application/octet-stream",
-                                 "type": "string",
-                             }
-@@ -175,6 +176,7 @@ def test_openapi_schema(client: TestClient):
-                             "file": {
-                                 "title": "File",
-                                 "type": "string",
-+                                "format": "binary",
-                                 "contentMediaType": "application/octet-stream",
-                             }
-                         },
+@@ -306,8 +306,10 @@ def test_no_implicit_export(env):
+     from fastapi.telemetry import _runtime
+     from fastapi.testclient import TestClient
+ 
+-    with TestClient(FastAPI()) as client:
++    app = FastAPI()
++    with TestClient(app) as client:
+         assert client.get("/").status_code == 404
++        assert not app._native_telemetry.enabled()
+     assert _runtime._owned == []
+ 
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16862** (2026-12-03): 🔖 Release version 0.165.1 (@pr-submit[bot])
-- **PR #16861** (2026-12-03): 🐛 Fix multiple file upload pickers in Swagger UI (@tiangolo)
-- **PR #16856** (2026-12-01): 🔧 Update sponsors: remove SerpApi (@tiangolo)
-- **PR #16855** (2026-12-01): 👥 Update FastAPI GitHub topic repositories (@pr-submit[bot])
-- **PR #16854** (2026-12-02): ⬆ Bump pre-commit hooks (@pr-submit[bot])
-- **PR #16853** (2026-12-02): ⬆ Bump annotated-doc from 0.0.5 to 0.0.7 (@dependabot[bot])
+- **PR #16887** (closed): 🐛 Fix OpenAPI callbacks from routers composed with `include_router()` (@iamroyce007)
+- **PR #16882** (2026-12-05): 🔖 Release version 0.165.2 (@pr-submit[bot])
+- **PR #16881** (2026-12-05): 🐛 Fix OpenTelemetry 1.46 logging compatibility (@tiangolo)
+- **PR #16880** (2026-12-05): 🔧 Publish coverage reports with Artifact Viewer (@tiangolo)
+- **PR #16879** (closed): fix-formatting-body-nested-models (@zeitounli)
+- **PR #16878** (closed): fix-formatting-body-fields (@zeitounli)
 
 ---
 
@@ -1863,60 +1726,41 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🐛 Fix multiple file upload pickers in Swagger UI
+## X. 🐛 Fix OpenTelemetry 1.46 logging compatibility
 
 **RULE**:
-When implementing operations in `fastapi/_compat/v2.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fastapi/telemetry/_api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f57e886`: 🐛 Fix multiple file upload pickers in Swagger UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2792134b`: 🐛 Fix OpenTelemetry 1.46 logging compatibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/_compat/v2.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/telemetry/_api.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-def _add_swagger_ui_file_format(schema: JsonSchemaValue) -> None:
-    # Swagger UI needs format: binary on array items to render file pickers.
-    # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
-    if (
-        schema.get("contentMediaType") == "application/octet-stream"
-        and "contentEncoding" not in schema
-    ):
-        schema.setdefault("format", "binary")
-    if isinstance(items := schema.get("items"), dict):
-        _add_swagger_ui_file_format(items)
-    for keyword in ("anyOf", "prefixItems"):
-        for item in schema.get(keyword, []):
-            if isinstance(item, dict):
-                _add_swagger_ui_file_format(item)
+from importlib.util import find_spec
+from typing import TYPE_CHECKING, Annotated, Any
+# OpenTelemetry 1.46 made the logs modules public. Type check against our minimum.
+_USE_LEGACY_LOGS = find_spec("opentelemetry.logs") is None
+if TYPE_CHECKING or _USE_LEGACY_LOGS:
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+else:  # pragma: no cover - OpenTelemetry >= 1.46
+    from opentelemetry.logs import Logger, LoggerProvider, SeverityNumber
 
-
-    from fastapi import params
-
-    field_params = {}
-    for field in fields:
-        field_info = field.field_info
-        annotation = field_info.annotation
-        if isinstance(field_info, params.File) and (
-            shared.is_bytes_or_nonable_bytes_annotation(annotation)
-            or shared.is_bytes_sequence_annotation(annotation)
-        ):
-            field_info = copy(field_info)
-            field_info.metadata = [
-                Field(json_schema_extra=_add_swagger_ui_file_format),
-             
+        ("opentelemetry.logs._internal", "ProxyLoggerProvider"),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    field_params = {f.name: (f.field_info.annotation, f.field_info) for f in fields}
+from typing import Annotated, Any
+from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f57e886` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2792134b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

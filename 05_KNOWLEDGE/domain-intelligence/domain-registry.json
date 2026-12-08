@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T00:44:36.169Z",
+  "last_updated": "2026-12-08T00:55:58.064Z",
   "total_records": 3605,
   "domains": {
     "A": {
@@ -18166,8 +18166,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "6b9482abf4eee93be1985fa3ef4cb6e1a77d7e0b535229fb8be35b661c7da740",
-      "created_at": "2026-12-05T18:19:46.693Z"
+      "content_hash": "216ff01243f1c311bda6b95bd4537ec29bd780e769ed52b0ecbfdab67dbb53de",
+      "created_at": "2026-12-08T00:55:48.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -18244,8 +18244,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "64d5d731c5642bfef249710b6eaba36983c7d0d5ea0bed3e29fba3a995c186ad",
-      "created_at": "2026-12-05T18:19:51.733Z"
+      "content_hash": "75353dbd2855ca05ec89acdc42ad11bf924f6203a5faa9eb451230391b243898",
+      "created_at": "2026-12-08T00:55:58.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -28790,8 +28790,8 @@
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "repository": "fastapi/fastapi",
-      "content_hash": "7b640a08a9bd3e2260488fc34c08cba3c9662c6231457e73cc2639b2ea5ad551",
-      "created_at": "2026-12-03T13:48:07.898Z"
+      "content_hash": "2f21c9c2546ab4b7c5fff67cc3f2e192868bfb873dfba013c2c65b4d89902d44",
+      "created_at": "2026-12-08T00:55:39.574Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-core-invar",
@@ -28808,8 +28808,8 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-learnings-technical-construction-intelligence-tiangolo-fastapi-.md",
       "repository": "tiangolo-fastapi-learnings",
-      "content_hash": "99dc7c8a757ad2e95e7cd4276b3519b90f79cb50f70e434ee5fd783649fe3e71",
-      "created_at": "2026-12-03T13:48:23.325Z"
+      "content_hash": "429164d34236cdb60de7275c6e69636b24f6eacbf8766dd96810a6ad5201f1f6",
+      "created_at": "2026-12-08T00:55:53.996Z"
     },
     "DOM-H-F963174B": {
       "record_id": "DOM-H-F963174B",
@@ -45761,8 +45761,8 @@
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "8254d7bb1d4e8bade0cd7544baf903c238ea617babd04dff5e5fd3bb7a75e815",
-      "created_at": "2026-11-25T11:51:19.775Z"
+      "content_hash": "1bff77441b55a1c575df6cabc81a6458d5cbe25401a7a744614c1cfe4bd2b6e0",
+      "created_at": "2026-12-08T00:55:43.320Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -45770,8 +45770,8 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-learnings-architecture-intelligence-authzed-spicedb-learnings-co.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "8aff09aa2869cfd36577a025786a10edd6d915112ea652745075d8fc0e6ed736",
-      "created_at": "2026-11-25T11:51:30.546Z"
+      "content_hash": "2c658c3122e2aec7ce4b61cac2125544d66e6b989e358e3f3dba682f2782bd57",
+      "created_at": "2026-12-08T00:55:55.765Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i",

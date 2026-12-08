@@ -17017,3 +17017,6 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `35751b0b` | Multi-dimensional audit evidence | 2026-12-08T00:44:19.156Z |
 | `learn-github-igorescodro-alkaa` | `https://github.com/igorescodro/alkaa` | `fc4df722` | Multi-dimensional audit evidence | 2026-12-08T00:44:24.333Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `cce9df6a` | Multi-dimensional audit evidence | 2026-12-08T00:44:28.632Z |
+| `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `0124309e` | Multi-dimensional audit evidence | 2026-12-08T00:55:38.788Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `3a8d67da` | Multi-dimensional audit evidence | 2026-12-08T00:55:42.592Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `f25ec0f1` | Multi-dimensional audit evidence | 2026-12-08T00:55:47.966Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T00:44:33.086Z",
+  "updated_at": "2026-12-08T00:55:57.227Z",
   "stats": {
-    "total_discovered": 15532,
-    "approved_pending_harvest": 14766,
+    "total_discovered": 15538,
+    "approved_pending_harvest": 14772,
     "harvested_count": 0,
     "rejected_count": 766,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14769,
+      "COMMUNITY_AND_EXPERT": 14775,
       "OFFICIAL_DOCUMENTATION": 438,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -336372,6 +336372,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
         "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-C278F02D7E3A": {
+      "id": "SRC-C278F02D7E3A",
+      "url": "https://github.com/fastapi/fastapi/discussions/16870",
+      "title": "https://github.com/fastapi/fastapi/discussions/16870",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:52.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-6225F29C909F": {
+      "id": "SRC-6225F29C909F",
+      "url": "https://github.com/fastapi/fastapi/discussions/16872",
+      "title": "https://github.com/fastapi/fastapi/discussions/16872",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:52.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-606DB07FE31B": {
+      "id": "SRC-606DB07FE31B",
+      "url": "https://github.com/open-telemetry/opentelemetry-python/issues/6017",
+      "title": "https://github.com/open-telemetry/opentelemetry-python/issues/6017",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:52.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-66127387FF7C": {
+      "id": "SRC-66127387FF7C",
+      "url": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-opentelemetry-logs?q=has%3Asignificant_sys_time",
+      "title": "https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-opentelemetry-logs?q=has%3Asignificant_sys_time",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:53.035Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
+        "fileName": "tiangolo-fastapi-learnings.md"
+      }
+    },
+    "SRC-001095268283": {
+      "id": "SRC-001095268283",
+      "url": "https://app.codecov.io/gh/authzed/spicedb/pull/3559?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/authzed/spicedb/pull/3559?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:54.822Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-99261B6E9C74": {
+      "id": "SRC-99261B6E9C74",
+      "url": "https://github.com/StarRocks/starrocks/issues/64124",
+      "title": "https://github.com/StarRocks/starrocks/issues/64124",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T00:55:57.227Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
+        "fileName": "starrocks-starrocks-learnings.md"
       }
     }
   }

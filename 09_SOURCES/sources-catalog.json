@@ -1983,10 +1983,10 @@
     "repository": "fastapi/fastapi",
     "platform": "github",
     "sourceUrl": "https://github.com/tiangolo/fastapi",
-    "sourceVersion": "1cdd8731",
+    "sourceVersion": "0124309e",
     "license": "MIT",
-    "contentHash": "7b4e170eb3335284400a544a059a28ff7fea8cf22773f9c0110cd376172f67c9",
-    "lastHarvestedAt": "2026-12-03T13:48:07.367Z",
+    "contentHash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
+    "lastHarvestedAt": "2026-12-08T00:55:38.788Z",
     "learningId": "learn-github-fastapi-fastapi"
   },
   "pallets-flask": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "a9eb7c35",
+    "sourceVersion": "3a8d67da",
     "license": "Apache-2.0",
-    "contentHash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
-    "lastHarvestedAt": "2026-12-05T00:36:16.729Z",
+    "contentHash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
+    "lastHarvestedAt": "2026-12-08T00:55:42.592Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "090824dc",
+    "sourceVersion": "f25ec0f1",
     "license": "Apache-2.0",
-    "contentHash": "3dc976eb1cf172021f8fb5f3b86060f557cf8f16c562fc34433b10e92f19e46d",
-    "lastHarvestedAt": "2026-12-06T19:58:13.577Z",
+    "contentHash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
+    "lastHarvestedAt": "2026-12-08T00:55:47.966Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {

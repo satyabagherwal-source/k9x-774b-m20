@@ -4,24 +4,24 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "e4a9ee7e",
+  "source_version": "f25ec0f1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T18:19:46.430Z",
+  "timestamp": "2026-12-08T00:55:48.367Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `e4a9ee7e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T18:19:46.430Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `f25ec0f1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T00:55:48.367Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarRocks/starrocks:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T18:19:44.664Z  
+> **Harvest Timestamp**: 2026-12-08T00:55:46.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12323 stars
+- **Stars / Engagement**: 12331 stars
 
 ---
 
@@ -1828,301 +1828,675 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4a9ee7e` (2026-12-05)
-**Commit Message**: [BugFix] Keep the filter when a self comparison meets a range on the same column (#84202)
+### Incident Patch 1: `2d9217a2` (2026-12-07)
+**Commit Message**: [BugFix] Reject data-volume values that overflow on unit conversion (#82385)
 
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: senthh <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java` (modified, +6/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java` (modified, +5/-1)
 ```diff
-@@ -161,6 +161,12 @@ public Void visitBinaryPredicate(BinaryPredicateOperator predicate, Void context
-             if (left.isConstant() || right.isConstant()) {
-                 return null;
+@@ -74,7 +74,11 @@ public static long analyzeDataVolume(String dataVolumeStr) throws AnalysisExcept
+                 unit = tmpUnit.toUpperCase();
              }
-+            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
-+            // second descriptor whose source count includes v's range predicates again, so the conjuncts
-+            // look fully covered by the derived range and the caller drops `v > v` and the others.
-+            if (left.equals(right)) {
-+                return null;
-+            }
-             BinaryType binaryType = predicate.getBinaryType();
-             generateBound(left, binaryType, right);
-             generateBound(right, binaryType.commutative(), left);
+             if (validDataVolumnUnitMultiplier.containsKey(unit)) {
+-                dataVolumn = dataVolumn * validDataVolumnUnitMultiplier.get(unit);
++                try {
++                    dataVolumn = Math.multiplyExact(dataVolumn, validDataVolumnUnitMultiplier.get(unit));
++                } catch (ArithmeticException e) {
++                    throw new AnalysisException("data volume overflow: " + dataVolumeStr);
++                }
+             } else {
+                 throw new AnalysisException("invalid unit:" + tmpUnit);
+             }
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/optimizer/rewrite/ScalarOperatorRewriterTest.java` (modified, +20/-0)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/pipe/Pipe.java` (modified, +59/-2)
 ```diff
-@@ -46,6 +46,7 @@
+@@ -18,6 +18,7 @@
+ import com.google.gson.Gson;
+ import com.google.gson.annotations.SerializedName;
+ import com.starrocks.catalog.TableName;
++import com.starrocks.common.AnalysisException;
+ import com.starrocks.common.CloseableLock;
+ import com.starrocks.common.Config;
+ import com.starrocks.common.Pair;
+@@ -86,6 +87,9 @@ public class Pipe implements GsonPostProcessable {
  
- import java.time.LocalDateTime;
- import java.util.Arrays;
-+import java.util.List;
- import java.util.stream.Collectors;
- 
- import static org.junit.jupiter.api.Assertions.assertEquals;
-@@ -205,6 +206,25 @@ public void testRangeExtract() {
-         Assertions.assertEquals(expect, actual, actual);
+     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+     private ErrorInfo lastErrorInfo = new ErrorInfo();
++    // Not persisted. Image load and ALTER replay set it from the stored batch_size string, and
++    // applying a valid batch_size clears it, so every FE shows the same message.
++    private transient String ignoredBatchSizeError;
+     private int pollIntervalSecond = Config.pipe_default_poll_interval_s;
+     // The loading loop of a file pipe; null for other types.
+     private transient FilePipeRunner fileRunner;
+@@ -168,6 +172,19 @@ private void validateProperties(Map<String, String> properties) {
      }
  
-+    // v > v AND v > 1 AND v IS NULL: the self comparison must not let the derived `v > 1` stand in for all three
-+    // conjuncts, which dropped `v > v` and `v IS NULL` and kept rows the filter rejects.
-+    @Test
-+    public void testRangeExtractSelfComparison() {
-+        for (BinaryType selfOp : new BinaryType[] {BinaryType.GT, BinaryType.GE, BinaryType.LT}) {
-+            ColumnRefOperator v = new ColumnRefOperator(1, IntegerType.INT, "v", false);
-+            ScalarOperator self = new BinaryPredicateOperator(selfOp, v, v);
-+            ScalarOperator range = new BinaryPredicateOperator(BinaryType.GT, v, ConstantOperator.createInt(1));
-+            ScalarOperator isNull = new IsNullPredicateOperator(false, v);
-+            ScalarOperator predicate = Utils.compoundAnd(self, range, isNull);
+     public void processProperties(Map<String, String> properties) {
++        applyProperties(properties, false);
++    }
 +
-+            ScalarOperator result = new ScalarRangePredicateExtractor().rewriteAll(predicate);
-+            List<ScalarOperator> conjuncts = Utils.extractConjuncts(result);
-+            Assertions.assertTrue(conjuncts.contains(self), result.toString());
-+            Assertions.assertTrue(conjuncts.contains(isNull), result.toString());
-+            Assertions.assertTrue(conjuncts.contains(range), result.toString());
++    /**
++     * Image load and ALTER PIPE replay. An older FE may have stored a batch_size that no longer
++     * parses, such as one that overflows a long. It is ignored with an error instead of failing
++     * startup.
++     */
++    void replayProperties(Map<String, String> properties) {
++        applyProperties(properties, true);
++    }
++
++    private void applyProperties(Map<String, String> properties, boolean replay) {
+         for (Map.Entry<String, String> entry : properties.entrySet()) {
+             String key = entry.getKey().toLowerCase();
+             String value = entry.getValue();
+@@ -181,7 +198,7 @@ public void processProperties(Map<String, String> properties) {
+                     break;
+                 }
+                 case PipeAnalyzer.PROPERTY_BATCH_SIZE: {
+-                    pipeSource.setBatchSize(ParseUtil.parseDataVolumeStr(value));
++                    applyBatchSize(value, replay);
+                     break;
+                 }
+                 case PipeAnalyzer.PROPERTY_BATCH_FILES: {
+@@ -209,6 +226,25 @@ public void processProperties(Map<String, String> properties) {
+         }
+     }
+ 
++    private void applyBatchSize(String value, boolean replay) {
++        if (!replay) {
++            pipeSource.setBatchSize(ParseUtil.parseDataVolumeStr(value));
++            ignoredBatchSizeError = null;
++            return;
++        }
++        try {
++            pipeSource.setBatchSize(ParseUtil.analyzeDataVolume(value));
++            ignoredBatchSizeError = null;
++        } catch (AnalysisException e) {
++            // The raw string stays in the properties; only the effective batch size falls back.
++            pipeSource.setBatchSize(DEFAULT_BATCH_SIZE);
++            ignoredBatchSizeError = String.format(
++                    "batch_size '%s' is ignored and the default 1GB is used: %s. Fix it with ALTER PIPE",
++                    value, e.getMessage());
++            LOG.error("pipe {}: {}", name, ignoredBatchSizeError);
 +        }
 +    }
 +
-     @Test
-     public void testDictMappingBothSidesInfiniteLoop() {
-         ColumnRefOperator dictColumn1 = new ColumnRefOperator(21, IntegerType.INT, "FIO_MANAGER_DICT", false);
-```
-
-**File**: `test/sql/test_push_down_predicate/R/test_self_compare_range_derive` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+-- name: test_self_compare_range_derive
-+CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
-+DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+-- result:
-+-- !result
-+INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
-+-- result:
-+-- !result
-+SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
-+-- result:
-+-- !result
-+SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
-+-- result:
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
-+-- result:
-+0
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
-+-- result:
-+0
-+-- !result
-+SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
-+-- result:
-+1
-+-- !result
-+SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
-+-- result:
-+1
-+2
-+-- !result
-+SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
-+-- result:
-+2
-+3
-+-- !result
-+DROP TABLE t_self_${uuid0};
-+-- result:
-+-- !result
-\ No newline at end of file
-```
-
-**File**: `test/sql/test_push_down_predicate/T/test_self_compare_range_derive` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+-- name: test_self_compare_range_derive
-+-- `v > v` is never true. Range derivation must not let the derived `v > 1` stand in for the whole filter.
-+CREATE TABLE t_self_${uuid0} (k INT, v SMALLINT NOT NULL, w SMALLINT NULL)
-+DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 1 PROPERTIES ("replication_num" = "1");
-+INSERT INTO t_self_${uuid0} VALUES (1, 0, 0), (2, 5, 5), (3, 7, NULL);
-+SELECT k, v FROM t_self_${uuid0} WHERE v > v AND 1 < v AND (v BETWEEN v AND v) IS NULL;
-+SELECT k, w FROM t_self_${uuid0} WHERE w > w AND 1 < w AND (w BETWEEN w AND w) IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE v > v AND 1 < v AND v IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE v >= v AND 1 < v AND v IS NULL;
-+SELECT count(*) FROM t_self_${uuid0} WHERE w >= w AND 1 < w AND w IS NOT NULL;
-+SELECT k FROM t_self_${uuid0} WHERE w <= w AND w < 6 AND w IS NOT NULL ORDER BY k;
-+SELECT k FROM t_self_${uuid0} WHERE v > 3 AND 1 < v AND (v BETWEEN v AND v) IS NOT NULL ORDER BY k;
-+DROP TABLE t_self_${uuid0};
-```
-
----
-
-### Incident Patch 2: `0d8342e8` (2026-12-05)
-**Commit Message**: [UT] Update Iceberg logical metadata trace assertion (#85874)
-
-Signed-off-by: stephen <[REDACTED_EMAIL]>
-
-**File**: `test/sql/test_iceberg/R/test_iceberg_logical_metadata_table` (modified, +2/-2)
-```diff
-@@ -42,9 +42,9 @@ set enable_profile=true;
- set plan_mode=local;
- -- result:
- -- !result
--function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
-+trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
- -- result:
--None
-+[REGEX](?m)^.*ICEBERG\.ScanMetrics\..*\.ResultDataFiles: 1$
- -- !result
- drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
- -- result:
-```
-
-**File**: `test/sql/test_iceberg/T/test_iceberg_logical_metadata_table` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ select count(1) from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uui
- set enable_connector_incremental_scan_ranges=false;
- set enable_profile=true;
- set plan_mode=local;
--function: assert_trace_values_contains("select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;", "resultDataFiles=CounterResult{unit=COUNT, value=1}")
-+trace values select * from iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} where id=1;
- 
- drop table iceberg_sql_test_${uuid0}.iceberg_db_${uuid0}.ice_tbl_${uuid0} force;
- drop database iceberg_sql_test_${uuid0}.iceberg_db_${uuid0};
-```
-
----
-
-### Incident Patch 3: `d2e61593` (2026-12-05)
-**Commit Message**: [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (#85870)
-
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/connector/iceberg/CachingIcebergCatalog.java` (modified, +9/-9)
-```diff
-@@ -422,10 +422,10 @@ public View getView(ConnectContext connectContext, String dbName, String viewNam
-         return delegate.getView(connectContext, dbName, viewName);
-     }
- 
--    private Map<String, Partition> loadPartitions(IcebergTableName key) {
--        ConnectContext context = new ConnectContext();
--        context.setOnlyReadIcebergCache(true);
--        Table nativeTable = getTable(context, key.dbName, key.tableName);
-+    // Loads from the caller's table, not from a fresh lookup by name: a background refresh may already have
-+    // replaced the cached table with a newer version whose metadata no longer has key's snapshot (expired, or
-+    // the table was dropped and re-created), and the planning query would then fail on its own snapshot.
-+    private Map<String, Partition> loadPartitions(IcebergTableName key, Table nativeTable) {
-         IcebergTable icebergTable =
-                 IcebergTable.builder()
-                         .setCatalogDBName(key.dbName)
-@@ -477,15 +477,15 @@ private String partitionLock(IcebergTableName table) {
-     }
- 
-     @SuppressWarnings("unchecked")
--    private Map<String, Partition> getCachedPartitions(IcebergTableName key) {
-+    private Map<String, Partition> getCachedPartitions(IcebergTableName key, Table nativeTable) {
-         Object cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
-         if (cached != null) {
-             return (Map<String, Partition>) cached;
-         }
-         synchronized (partitionLock(key)) {
-             cached = partitionStore.getIfPresent(cacheScope, Kind.PARTITIONS, key);
-             if (cached == null) {
--                cached = loadPartitions(key);
-+                cached = loadPartitions(key, nativeTable);
-                 partitionStore.put(cacheScope, Kind.PARTITIONS, key, cached);
-             }
-             return (Map<String, Partition>) cached;
-@@ -508,7 +508,7 @@ public Map<String, Partition> getPartitions(IcebergTable icebergTable, long snap
-                                                 ExecutorService executorService) {
-         IcebergTableName key =
-                 new IcebergTableName(icebergTable.getCatalogDBName(), icebergTable.getCatalogTableName(), snapshotId);
--        return getCachedPartitions(key);
-+        return getCachedPartitions(key, icebergTable.getNativeTable());
-     }
- 
-     @Override
-@@ -529,7 +529,7 @@ public List<String> listPartitionNames(IcebergTable icebergTable, ConnectorMetad
-                         try {
-                             backgroundExecutor.submit(() -> {
-                                 try {
--                                    getCachedPartitions(key);
-+                                    getCachedPartitions(key, icebergTable.getNativeTable());
-                                 } catch (Exception e) {
-                                     // nobody reads the future, so report the failure here
-                                     LOG.warn("Failed to load iceberg partitions of {}.{}.{} at snapshot {} in background",
-@@ -674,7 +674,7 @@ private boolean refreshTable(BaseTable currentTable, BaseTable updatedTable,
-         synchronized (partitionLock(baseIcebergTableName)) {
-             partitionStore.invalidate(cacheScope, Kind.PARTITIONS, baseIcebergTableName);
-         }
--        getCachedPartitions(updatedIcebergTableName);
-+        getCachedPartitions(updatedIcebergTableName, updatedTable);
- 
-         TableMetadata updatedTableMetadata = updatedTable.operations().current();
-         List<ManifestFile> manifestFiles = updatedTable.currentSnapshot().dataManifests(updatedTable.io()).stream()
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/connector/iceberg/CachingIcebergCatalogTest.java` (modified, +36/-0)
-```diff
-@@ -297,6 +297,40 @@ public void testPartitionCacheCountedInEstimateSize(@Mocked IcebergCatalog icebe
-                 "partitionCache must be counted in estimateSize; before=" + before + " after=" + after);
+     void recordPipeError(String error) {
+         lastErrorInfo.errorMessage = error;
+         lastErrorInfo.errorTime = LocalDateTime.now(ZoneId.systemDefault());
+@@ -329,6 +365,27 @@ public ErrorInfo getLastErrorInfo() {
+         return lastErrorInfo;
      }
  
 +    /**
-+     * The partitions of a query's snapshot load from the query's own table. The cache may already hold a newer
-+     * version that lost the snapshot (expired, or the table was dropped and re-created), and loading from it
-+     * failed the query with "Cannot find snapshot".
++     * The LAST_ERROR column of SHOW PIPES and information_schema.pipes. An ignored batch_size
++     * comes first and the latest runtime error follows it, so neither hides the other.
 +     */
-+    @Test
-+    public void testPartitionsLoadFromTheCallersTable(@Mocked IcebergCatalog icebergCatalog) {
-+        Table queryTable = Mockito.mock(Table.class);
-+        Table newerTable = Mockito.mock(Table.class);
-+        AtomicReference<Table> loadedFrom = new AtomicReference<>();
-+        new Expectations() {
-+            {
-+                icebergCatalog.getTable((ConnectContext) any, "db", "test");
-+                result = newerTable;
-+                minTimes = 0;
-+                icebergCatalog.getPartitions((IcebergTable) any, 7L, null);
-+                result = new Delegate<Map<String, Partition>>() {
-+                    Map<String, Partition> getPartitions(IcebergTable table, long snapshotId,
-+                                                         ExecutorService executorService) {
-+                        loadedFrom.set(table.getNativeTable());
-+                        return Map.of("dt=1", new Partition(1L, 1L));
-+                    }
-+                };
-+            }
-+        };
-+        CachingIcebergCatalog cachingIcebergCatalog = new CachingIcebergCatalog(CATALOG_NAME, icebergCatalog,
-+                DEFAULT_CATALOG_PROPERTIES, Executors.newSingleThreadExecutor());
-+        IcebergTable table = IcebergTable.builder().setSrTableName("test")
-+                .setCatalogDBName("db").setCatalogTableName("test").setNativeTable(queryTable).build();
-+
-+        Assertions.assertEquals(1, cachingIcebergCatalog.getPartitions(table, 7L, null).size());
-+        Assertions.assertSame(queryTable, loadedFrom.get());
++    public String getLastErrorJson() {
++        String ignored = ignoredBatchSizeError;
++        if (ignored == null) {
++            return lastErrorInfo.toJson();
++        }
++        ErrorInfo shown = new ErrorInfo();
++        shown.errorMessage = StringUtils.isEmpty(lastErrorInfo.errorMessage)
++                ? ignored
++                : ignored + "; " + lastErrorInfo.errorMessage;
++        shown.errorTime = lastErrorInfo.errorTime;
++        return shown.toJson();
 +    }
 +
-     @Test
-     public void testGetDB(@Mocked IcebergCatalog icebergCatalog, @Mocked Database db) {
-         new Expectations() {
-@@ -1555,8 +1589,10 @@ public void testLoadLargePartitionSetTriggersDiagnosticLog(@Mocked IcebergCatalo
-                 result = true;
-                 props.getIcebergMetaCacheTtlSec();
-                 result = 60L;
-+                // Read only by a table lookup; the partitions load from the caller's table.
-                 props.isEnableIcebergTableCache();
-                 result = true;
-+                minTimes = 0;
-                 props.getIcebergTableCacheMemoryUsageRatio();
-                 result = 1.0;
-                 props.getIcebergDataFileCacheMemoryUsageRatio();
++    String getIgnoredBatchSizeError() {
++        return ignoredBatchSizeError;
++    }
++
+     /**
+      * Unix timestamp in seconds
+      */
+@@ -374,7 +431,7 @@ public void gsonPostProcess() throws IOException {
+         this.lock = new ReentrantReadWriteLock();
+         this.lastErrorInfo = new ErrorInfo();
+         pipeSource.initPipeId(id);
+-        processProperties(this.properties);
++        replayProperties(this.properties);
+     }
+ 
+     public String toJson() {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/pipe/PipeRepo.java` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ public void replayAlterPipe(AlterPipeLog alterPipeLog) {
+             }
+ 
+             if (alterPipeLog.getChangeProps() != null) {
+-                pipe.processProperties(alterPipeLog.getChangeProps());
++                pipe.replayProperties(alterPipeLog.getChangeProps());
+             }
+ 
+             if (alterPipeLog.getLoadStatus() != null) {
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/service/FrontendServiceImpl.java` (modified, +1/-1)
+```diff
+@@ -693,7 +693,7 @@ public TListPipesResult listPipes(TListPipesParams params) throws TException {
+             row.setDatabase_name(databaseName);
+             row.setState(pipe.getState().toString());
+             row.setTable_name(Optional.ofNullable(pipe.getTargetTable()).map(TableName::toString).orElse(""));
+-            row.setLast_error(pipe.getLastErrorInfo().toJson());
++            row.setLast_error(pipe.getLastErrorJson());
+             row.setCreated_time(pipe.getCreatedTime());
+ 
+             row.setLoad_status(pipe.getLoadStatus().toJson());
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PipeAnalyzer.java` (modified, +4/-6)
+```diff
+@@ -20,6 +20,7 @@
+ import com.google.common.collect.ImmutableSortedSet;
+ import com.starrocks.catalog.Table;
+ import com.starrocks.catalog.TableFunctionTable;
++import com.starrocks.common.AnalysisException;
+ import com.starrocks.common.ErrorCode;
+ import com.starrocks.common.ErrorReport;
+ import com.starrocks.common.util.ParseUtil;
+@@ -131,14 +132,11 @@ private static void analyzeProperties(Map<String, String> properties) {
+                     break;
+                 }
+                 case PROPERTY_BATCH_SIZE: {
+-                    long value = -1;
+                     try {
+-                        value = ParseUtil.parseDataVolumeStr(valueStr);
+-                    } catch (Exception ignored) {
+-                    }
+-                    if (value < 0) {
++                        ParseUtil.analyzeDataVolume(valueStr);
++                    } catch (AnalysisException e) {
+                         ErrorReport.reportSemanticException(ErrorCode.ERR_INVALID_PARAMETER,
+-                                PROPERTY_BATCH_SIZE + " should be greater than 0");
++                                PROPERTY_BATCH_SIZE + ": " + e.getMessage());
+                     }
+                     break;
+                 }
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/ast/pipe/ShowPipeStmt.java` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ public static void handleShow(List<Comparable> row, Pipe pipe) {
+                 .map(tableName -> tableName.toString())
+                 .orElse(""));
+         row.add(pipe.getLoadStatus().toJson());
+-        row.add(pipe.getLastErrorInfo().toJson());
++        row.add(pipe.getLastErrorJson());
+         row.add(DateUtils.formatTimestampInSeconds(pipe.getCreatedTime()));
+     }
+ 
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/common/util/ParseUtilTest.java` (modified, +39/-0)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ package com.starrocks.common.util;
+ 
++import com.starrocks.common.AnalysisException;
+ import com.starrocks.sql.analyzer.SemanticException;
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.Test;
+@@ -48,4 +49,42 @@ public void testBackquoteEscapesInnerBackticks() {
+         Assertions.assertEquals("```ab```", ParseUtil.backquote("`ab`"));
+         Assertions.assertEquals("`ab`", ParseUtil.backquote("ab"));
+     }
++
++    @Test
++    public void testAnalyzeDataVolumeNormal() throws Exception {
++        Assertions.assertEquals(1L, ParseUtil.analyzeDataVolume("1B"));
++        Assertions.assertEquals(1024L, ParseUtil.analyzeDataVolume("1K"));
++        Assertions.assertEquals(1024L * 1024, ParseUtil.analyzeDataVolume("1MB"));
++        Assertions.assertEquals(10L * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("10G"));
++        Assertions.assertEquals(8L * 1024 * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("8t"));
++        Assertions.assertEquals(2L * 1024 * 1024 * 1024 * 1024 * 1024, ParseUtil.analyzeDataVolume("2P"));
++    }
++
++    @Test
++    public void testAnalyzeDataVolumeOverflow() {
++        // Each of these parses fine but its product with the byte-unit multiplier
++        // overflows a long (into negative, 0, or an unrelated positive value).
++        // They must all be rejected at analysis time.
++        for (String s : new String[] {"8589934592G", "17179869184G", "17179869185G", "9223372036854775807G"}) {
++            AnalysisException e = assertThrows(AnalysisException.class, () -> ParseUtil.analyzeDataVolume(s));
++            Assertions.assertTrue(e.getMessage().contains("overflow"),
++                    "unexpected message for " + s + ": " + e.getMessage());
++        }
++    }
++
++    @Test
++    public void testParseDataVolumeStrRejectsOverflow() {
++        // Statement analysis uses this entry point and must still fail closed.
++        RuntimeException e = assertThrows(RuntimeException.class,
++                () -> ParseUtil.parseDataVolumeStr("17179869184G"));
++        Assertions.assertTrue(e.getCause() instanceof AnalysisException);
++        Assertions.assertTrue(e.getCause().getMessage().contains("overflow"));
++    }
++
++    @Test
++    public void testAnalyzeDataVolumeInvalidInput() {
++        for (String s : new String[] {"0G", "-1G", "abc", "", "1XB"}) {
++            assertThrows(AnalysisException.class, () -> ParseUtil.analyzeDataVolume(s));
++        }
++    }
+ }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/pipe/PipeBatchSizeReplayTest.java` (added, +124/-0)
+```diff
+@@ -0,0 +1,124 @@
++// Copyright 2021-present StarRocks, Inc. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     https://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package com.starrocks.load.pipe;
++
++import com.starrocks.catalog.TableName;
++import org.junit.jupiter.api.Assertions;
++import org.junit.jupiter.api.Test;
++
++import java.util.HashMap;
++import java.util.Map;
++
++class PipeBatchSizeReplayTest {
++
++    private static final String OVERFLOWING = "17179869184G";
++
++    @Test
++    void testImageRoundTripUsesTheDefaultForAnOverflowingBatchSize() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        // What an older FE stored: the raw string and the wrapped product.
++        source.setBatchSize(0L);
++        Pipe pipe = newPipe(source);
++        pipe.getProperties().put("batch_size", OVERFLOWING);
++
++        Pipe loaded = Pipe.fromJson(pipe.toJson());
++
++        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, loaded.getPipeSource().getBatchSize());
++        Assertions.assertEquals(OVERFLOWING, loaded.getProperties().get("batch_size"));
++        Assertions.assertNotNull(loaded.getIgnoredBatchSizeError());
++        Assertions.assertTrue(loaded.getLastErrorJson().contains("is ignored and the default 1GB is used"));
++        Assertions.assertFalse(loaded.toJson().contains("ignoredBatchSizeError"));
++    }
++
++    @Test
++    void testAlterReplayUsesTheDefaultForAnOverflowingBatchSize() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        source.setBatchSize(2L * 1024 * 1024);
++        Pipe pipe = newPipe(source);
++
++        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
++
++        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, source.getBatchSize());
++        Assertions.assertEquals(OVERFLOWING, pipe.getProperties().get("batch_size"));
++        Assertions.assertNotNull(pipe.getIgnoredBatchSizeError());
++    }
++
++    @Test
++    void testValidAlterClearsTheIgnoredBatchSizeError() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        Pipe pipe = newPipe(source);
++        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
++        Assertions.assertNotNull(pipe.getIgnoredBatchSizeError());
++
++        pipe.processProperties(Map.of("batch_size", "2MB"));
++
++        Assertions.assertEquals(2L * 1024 * 1024, source.getBatchSize());
++        Assertions.assertNull(pipe.getIgnoredBatchSizeError());
++        Assertions.assertNull(pipe.getLastErrorJson());
++    }
++
++    @Test
++    void testReplayOfAValidAlterAlsoClearsTheError() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        Pipe pipe = newPipe(source);
++        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
++
++        pipe.replayProperties(Map.of("batch_size", "2MB"));
++
++        Assertions.assertEquals(2L * 1024 * 1024, source.getBatchSize());
++        Assertions.assertNull(pipe.getIgnoredBatchSizeError());
++    }
++
++    @Test
++    void testLastErrorShowsTheIgnoredBatchSizeAndTheRuntimeError() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        Pipe pipe = newPipe(source);
++        pipe.replayProperties(Map.of("batch_size", OVERFLOWING));
++        pipe.recordPipeError("poll from source failed: boom");
++
++        String lastError = pipe.getLastErrorJson();
++
++        Assertions.assertTrue(lastError.contains("is ignored and the default 1GB is used"));
++        Assertions.assertTrue(lastError.contains("poll from source failed: boom"));
++    }
++
++    @Test
++    void testStatementPathStillRejectsAnOverflowingBatchSize() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        source.setBatchSize(Pipe.DEFAULT_BATCH_SIZE);
++        Pipe pipe = newPipe(source);
++
++        Map<String, String> properties = Map.of("batch_size", OVERFLOWING);
++        Assertions.assertThrows(RuntimeException.class, () -> pipe.processProperties(properties));
++        Assertions.assertEquals(Pipe.DEFAULT_BATCH_SIZE, source.getBatchSize());
++    }
++
++    @Test
++    void testReplayUsesTheDefaultForAMalformedBatchSize() {
++        FilePipeSource source = new FilePipeSource("s3://bucket/path", "csv", new HashMap<>());
++        source.setBatchSize(1L);
++        Pipe pipe = newPipe(source);
++
++        pipe.replayProperties(Map.of("batch_size", "abc"));
++
++        Assertion
+```
+
+---
+
+### Incident Patch 2: `a4b5280e` (2026-12-07)
+**Commit Message**: [UT] Fix flaky ObjectStorageSharedDnsTest.a_lost_query_holds_the_others_for_one_connect_timeout (#85968)
+
+Signed-off-by: trueeyu <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `be/test/platform/object_storage_shared_dns_test.cpp` (modified, +7/-7)
+```diff
+@@ -379,11 +379,14 @@ TEST_F(ObjectStorageSharedDnsTest, a_lost_query_holds_the_others_for_one_connect
+     DelayingHttpServer server([](size_t, const ReceivedRequest&) -> int64_t { return 0; });
+     const std::string url = std::string("http://") + shared_dns_test::kSlowDnsHost + ":" +
+                             std::to_string(server.port()) + "/bucket/key";
+-    SharedDnsCurlHttpClient client(client_config());
+ 
+     std::atomic<int> failures{0};
+     std::atomic<int64_t> slowest_ok_ms{0};
+     auto send = [&] {
++        // Each request has a client of its own, with no connection that another request has opened and given back
++        // already: on a shared client, a shard's first request could send on such a connection without a lookup,
++        // depending on how the threads are scheduled. The shards and their gates are shared by all clients.
++        SharedDnsCurlHttpClient client(client_config());
+         const auto start = std::chrono::steady_clock::now();
+         auto response = client.MakeRequest(head_request(url));
+         const int64_t ms =
+@@ -414,12 +417,9 @@ TEST_F(ObjectStorageSharedDnsTest, a_lost_query_holds_the_others_for_one_connect
+     EXPECT_EQ(1, failures.load());
+     // The others got through after about one connect timeout, not after the stall.
+     EXPECT_LT(slowest_ok_ms.load(), shared_dns_test::kStallMs - 500);
+-    // One lookup per shard, plus the one that took over in the stalled shard; the rest came from the shared caches.
+-    // The request that took over may also have sent on a connection that another shard's request had opened already,
+-    // without a lookup.
+-    const int lookups = shared_dns_test::slow_dns_lookups.load();
+-    EXPECT_GE(lookups, static_cast<int>(ObjectStorageSharedDns::kCacheShards));
+-    EXPECT_LE(lookups, static_cast<int>(ObjectStorageSharedDns::kCacheShards) + 1);
++    // One lookup per shard, plus the one that took over in the stalled shard, whose cache had no answer yet; the rest
++    // came from the shared caches.
++    EXPECT_EQ(static_cast<int>(ObjectStorageSharedDns::kCacheShards) + 1, shared_dns_test::slow_dns_lookups.load());
+     // libcurl reports no lookup time for the send whose lookup failed, and it still counts as a slow lookup.
+     EXPECT_EQ(1, ObjectStorageSharedDns::instance()->slow_lookups() - slow_lookups_before);
+ }
+```
+
+---
+
+### Incident Patch 3: `f25ec0f1` (2026-12-07)
+**Commit Message**: [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (#86093)
+
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/tree/lowcardinality/DecodeCollector.java` (modified, +12/-2)
+```diff
+@@ -1497,8 +1497,11 @@ private void collectProjection(Operator operator, DecodeInfo info) {
+                 }
+ 
+                 // whole expression support dictionary, define new dict column
+-                // only support varchar/array<varchar> column
+-                if (exprs.contains(value) && supportLowCardinality(value.getType())) {
++                // only support varchar/array<varchar> column. The output column has to be one too: the JSON path
++                // rewrite assigns the VARCHAR sub-column to the CHAR output of CAST(j->'$.k' AS CHAR), and
++                // DecodeContext does not handle a CHAR dict column
++                if (exprs.contains(value) && supportLowCardinality(value.getType())
++                        && supportLowCardinality(key.getType())) {
+                     setDefineExpr(key, value, 0);
+                     info.outputStringColumns.union(key.getId());
+                 }
+@@ -1704,6 +1707,13 @@ public ScalarOperator visitCall(CallOperator call, Void context) {
+                     if (!newChild.isConstant()) {
+                         if (newChild.isColumnRef()) {
+                             int idx = FunctionSet.NAMED_STRUCT.equals(call.getFnName()) ? i / 2 : i;
++                            // the field has to support low cardinality too, like a projection output: the JSON path
++                            // rewrite passes the VARCHAR sub-column to the CHAR field of
++                            // named_struct('k', CAST(j->'$.k' AS CHAR)), and a CHAR field cannot hold the codes.
++                            // Decode the arguments instead of encoding the struct
++                            if (!supportLowCardinality(structType.getField(idx).getType())) {
++                                return forbidden(newChildren, call);
++                            }
+                             fieldMap.put(structType.getField(idx).getName(), (ColumnRefOperator) newChild);
+                         }
+                     }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/JsonPathRewriteTest.java` (modified, +67/-0)
+```diff
+@@ -348,6 +348,73 @@ private static Stream<Arguments> globalDictRewriteCases() {
+         );
+     }
+ 
++    /*
++     * CAST(c2->'$.k' AS CHAR) is normalized to a CHAR get_json_string, and the v2 rewrite replaces that by the
++     * VARCHAR extended column, so a CHAR output column is assigned a VARCHAR column that has a global dict. The CHAR
++     * output became a dict column, which DecodeContext does not handle: one that decodes VARCHAR dict columns only
++     * failed the plan, and one that decodes any column ref rewrote an expression over the column onto its codes,
++     * so upper() and concat() crashed the CN, a LIKE above a TopN dropped rows and max(upper()) failed the plan.
++     * The CHAR output is decoded in the projection now, and the sub-column still reads through its dict.
++     */
++    @ParameterizedTest
++    @MethodSource("charCastOfJsonPathCases")
++    public void testCharCastOfJsonPathWithGlobalDict(String sql) throws Exception {
++        connectContext.getSessionVariable().setEnableJSONV2Rewrite(true);
++        connectContext.getSessionVariable().setEnableJSONV2DictOpt(true);
++        connectContext.getSessionVariable().setUseLowCardinalityOptimizeV2(true);
++        connectContext.getSessionVariable().setEnableLowCardinalityOptimize(true);
++        String plan = getFragmentPlan(sql);
++        assertContains(plan, "c2.f30", "DictDecode(");
++        assertNotContains(plan, "DictDefine(");
++    }
++
++    private static Stream<Arguments> charCastOfJsonPathCases() {
++        return of(
++                Arguments.of("select cast(c2->'$.f30' as char) s from extend_predicate2 order by s"),
++                Arguments.of("select cast(c2->'$.f30' as char) s, count(*) from extend_predicate2 group by s"),
++                Arguments.of("select min(cast(c2->'$.f30' as char)), max(cast(c2->'$.f30' as char)) " +
++                        "from extend_predicate2"),
++                Arguments.of("select c1, cast(c2->'$.f30' as char) s from extend_predicate2 order by c1"),
++                Arguments.of("select upper(s) from (select cast(c2->'$.f30' as char) s from extend_predicate2 " +
++                        "group by s) x"),
++                Arguments.of("select concat(s, '_x'), length(s) from (select cast(c2->'$.f30' as char) s " +
++                        "from extend_predicate2 group by s) x"),
++                Arguments.of("select s from (select cast(c2->'$.f30' as char) s from extend_predicate2 order by s " +
++                        "limit 5) x where s like 'a%'"),
++                Arguments.of("select s, case when s = 'x' then 1 else 0 end from (select cast(c2->'$.f30' as char) s " +
++                        "from extend_predicate2 group by s) x"),
++                Arguments.of("select max(upper(s)) from (select cast(c2->'$.f30' as char) s from extend_predicate2 " +
++                        "group by s) x")
++        );
++    }
++
++    /*
++     * The same cast as a struct field: named_struct('k', CAST(c2->'$.k' AS CHAR)) gets the VARCHAR sub-column as the
++     * argument of a CHAR field. The struct used to be encoded with that field as an INT code, and BE then wrote the
++     * codes into the CHAR field when it rebuilt the struct. The argument is decoded before the struct is built now.
++     */
++    @ParameterizedTest
++    @MethodSource("charCastOfJsonPathInStructCases")
++    public void testCharCastOfJsonPathInStructWithGlobalDict(String sql, String encodedStructType) throws Exception {
++        connectContext.getSessionVariable().setEnableJSONV2Rewrite(true);
++        connectContext.getSessionVariable().setEnableJSONV2DictOpt(true);
++        connectContext.getSessionVariable().setUseLowCardinalityOptimizeV2(true);
++        connectContext.getSessionVariable().setEnableLowCardinalityOptimize(true);
++        connectContext.getSessionVariable().setEnableStructLowCardinalityOptimize(true);
++        String plan = getVerboseExplain(sql);
++        assertContains(plan, "c2.f30", "DictDecode(");
++        assertNotContains(plan, encodedStructType);
++    }
++
++    private static Stream<Arguments> charCastOfJsonPathInStructCases() {
++        return of(
++                Arguments.of("select named_struct('k', cast(c2->'$.f30' as char)) from extend_predicate2",
++                        "struct<`k` int(11)>"),
++                Arguments.of("select row(cast(c2->'$.f30' as char), c1) from extend_predicate2",
++                        "struct<`col1` int(11)")
++        );
++    }
++
+     /*
+      * @see https://github.com/StarRocks/starrocks/issues/64124
+      * Test case for issue: transparent_mv_rewrite_mode conflicts with cbo_json_v2_rewrite
+```
+
+**File**: `test/sql/test_json/R/test_json_subfield_char_type_leak` (modified, +67/-0)
+```diff
+@@ -251,6 +251,10 @@ char
+ select distinct typeof(cast(j->'$.s' as varchar)) from agg_${uuid0};
+ -- result:
+ varchar
++-- !result
++function: wait_global_dict_ready("get_json_string(j, '$.s')", 'agg_${uuid0}')
++-- result:
++
+ -- !result
+ [ORDER]select cast(j->'$.s' as char) as s from agg_${uuid0} order by s;
+ -- result:
+@@ -267,6 +271,69 @@ select min(cast(j->'$.s' as char)), max(cast(j->'$.s' as char)) from agg_${uuid0
+ -- result:
+ alpha	world
+ -- !result
++[ORDER]select upper(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
++-- result:
++ALPHA
++BRAVO
++CHARLIE
++DELTA
++ECHO
++FOXTROT
++HELLO
++WORLD
++-- !result
++[ORDER]select concat(s, '_x'), length(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
++-- result:
++alpha_x	5
++bravo_x	5
++charlie_x	7
++delta_x	5
++echo_x	4
++foxtrot_x	7
++hello_x	5
++world_x	5
++-- !result
++[ORDER]select s from (select cast(j->'$.s' as char) as s from agg_${uuid0} order by s limit 5) x where s like 'a%' order by s;
++-- result:
++alpha
++-- !result
++[ORDER]select s, case when s = 'hello' then 1 else 0 end from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by s;
++-- result:
++alpha	0
++bravo	0
++charlie	0
++delta	0
++echo	0
++foxtrot	0
++hello	1
++world	0
++-- !result
++select max(upper(s)) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x;
++-- result:
++WORLD
++-- !result
++[ORDER]select id, named_struct('k', cast(j->'$.s' as char)) from agg_${uuid0} order by id;
++-- result:
++1	{"k":"hello"}
++2	{"k":"world"}
++3	{"k":"alpha"}
++4	{"k":"bravo"}
++5	{"k":"charlie"}
++6	{"k":"delta"}
++7	{"k":"echo"}
++8	{"k":"foxtrot"}
++-- !result
++[ORDER]select id, row(cast(j->'$.s' as char), id) from agg_${uuid0} order by id;
++-- result:
++1	{"col1":"hello","col2":1}
++2	{"col1":"world","col2":2}
++3	{"col1":"alpha","col2":3}
++4	{"col1":"bravo","col2":4}
++5	{"col1":"charlie","col2":5}
++6	{"col1":"delta","col2":6}
++7	{"col1":"echo","col2":7}
++8	{"col1":"foxtrot","col2":8}
++-- !result
+ drop table agg_${uuid0};
+ -- result:
+ -- !result
+```
+
+**File**: `test/sql/test_json/T/test_json_subfield_char_type_leak` (modified, +17/-0)
+```diff
+@@ -88,12 +88,29 @@ select distinct typeof(cast(j->'$.s' as char)) from agg_${uuid0};
+ select distinct typeof(cast(j->'$.s' as char(3))) from agg_${uuid0};
+ select distinct typeof(cast(j->'$.s' as varchar)) from agg_${uuid0};
+ 
++-- The queries below have to run with the sub-column's global dict, which is collected asynchronously.
++function: wait_global_dict_ready("get_json_string(j, '$.s')", 'agg_${uuid0}')
++
+ -- Ordering by the subfield exercises the sub-column read on its own, without a cast wrapper in the
+ -- way: the value type is now VARCHAR, so the reader is used directly instead of through a cast
+ -- iterator, and the order must be the storage order.
+ [ORDER]select cast(j->'$.s' as char) as s from agg_${uuid0} order by s;
+ select min(cast(j->'$.s' as char)), max(cast(j->'$.s' as char)) from agg_${uuid0};
+ 
++-- An expression over the CHAR cast above the operator that keeps it encoded. The CHAR output of the cast
++-- must not become a low-cardinality dict column, which the decoding does not handle: the plan failed, or
++-- upper() and concat() ran on its codes and crashed the CN and the LIKE above the TopN dropped rows.
++[ORDER]select upper(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
++[ORDER]select concat(s, '_x'), length(s) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by 1;
++[ORDER]select s from (select cast(j->'$.s' as char) as s from agg_${uuid0} order by s limit 5) x where s like 'a%' order by s;
++[ORDER]select s, case when s = 'hello' then 1 else 0 end from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x order by s;
++select max(upper(s)) from (select cast(j->'$.s' as char) as s from agg_${uuid0} group by s) x;
++
++-- The CHAR cast as a struct field: the struct must not be encoded with that field, or the codes go into
++-- the CHAR field when the struct is built and the CN aborts.
++[ORDER]select id, named_struct('k', cast(j->'$.s' as char)) from agg_${uuid0} order by id;
++[ORDER]select id, row(cast(j->'$.s' as char), id) from agg_${uuid0} order by id;
++
+ drop table agg_${uuid0};
+ drop table uniq_${uuid0};
+ drop table dup_${uuid0};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85875** (closed): [BugFix] Reset ORC compression state when suppressing PRESENT streams (@starrocks-bot[bot])
-- **PR #85874** (2026-12-05): [UT] Update Iceberg logical metadata trace assertion (@stephen-shelby)
-- **PR #85873** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85872** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85871** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (backport #85870) (@mergify[bot])
-- **PR #85870** (2026-12-05): [BugFix] Keep Iceberg reads working after an external expire or drop-and-recreate (@starrocks-bot[bot])
+- **PR #86101** (2026-12-08): [BugFix] Store a placeholder histogram bucket for string columns so getTotalRows() stays accurate (backport #76670) (@mergify[bot])
+- **PR #86099** (2026-12-08): [Enhancement] supporting dictification of union all with constants (backport #68302) (@mergify[bot])
+- **PR #86096** (2026-12-08): [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (backport #86093) (@mergify[bot])
+- **PR #86095** (2026-12-08): [BugFix] Remove enable_load_segment_parallel and read lake rowsets serially (backport #85969) (@mergify[bot])
+- **PR #86094** (2026-12-07): [Enhancement] Support explicit skew hint for window functions (backport #68739) (backport #69601) (@mergify[bot])
+- **PR #86093** (2026-12-07): [BugFix] Keep the CHAR output of a JSON path cast out of the low-cardinality dict columns (@starrocks-bot[bot])
 
 ---
 
@@ -2142,36 +2516,35 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Keep the filter when a self comparison meets a range on the same column
+## X. [BugFix] Reject data-volume values that overflow on unit conversion
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4a9ee7e`: [BugFix] Keep the filter when a self comparison meets a range on the same column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2d9217a2`: [BugFix] Reject data-volume values that overflow on unit conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/property/RangeExtractor.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/common/util/ParseUtil.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // `v > v` says nothing about the range of v. Deriving a bound from v's own range would give v a
-            // second descriptor whose source count includes v's range predicates again, so the conjuncts
-            // look fully covered by the derived range and the caller drops `v > v` and the others.
-            if (left.equals(right)) {
-                return null;
-            }
+                try {
+                    dataVolumn = Math.multiplyExact(dataVolumn, validDataVolumnUnitMultiplier.get(unit));
+                } catch (ArithmeticException e) {
+                    throw new AnalysisException("data volume overflow: " + dataVolumeStr);
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                dataVolumn = dataVolumn * validDataVolumnUnitMultiplier.get(unit);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4a9ee7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2d9217a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T00:44:32.214Z",
-    "lastVerified": "2026-12-08T00:44:32.214Z",
+    "lastChecked": "2026-12-08T00:55:51.888Z",
+    "lastVerified": "2026-12-08T00:55:51.888Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -206,9 +206,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-07T15:24:19.492Z",
+    "lastChecked": "2026-12-08T00:55:38.259Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-07T15:24:19.492Z"
+    "lastVerified": "2026-12-08T00:55:38.259Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T00:11:36.065Z",
+    "lastChecked": "2026-12-08T00:55:43.414Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T00:11:36.065Z"
+    "lastVerified": "2026-12-08T00:55:43.414Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2306,9 +2306,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-06T08:23:41.911Z",
+    "lastChecked": "2026-12-08T00:55:28.260Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-06T08:23:41.911Z"
+    "lastVerified": "2026-12-08T00:55:28.260Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -2429,22 +2429,21 @@
     "revisionIdentifier": "7b09a9b0"
   },
   "authzed-spicedb": {
-    "name": "spicedb",
+    "name": "authzed/spicedb",
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T22:07:18.829Z",
-    "lastVerified": "2026-12-06T22:07:18.829Z",
+    "lastChecked": "2026-12-08T00:55:40.816Z",
+    "lastVerified": "2026-12-08T00:55:40.816Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "482306b212d332ab1a6d5a4d47e1f1a0f8a4bdaeaa62d08dd73dacfc512156fa",
+    "contentHash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a9eb7c35"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -5995,14 +5994,14 @@
     "officialUrl": "https://github.com/StarRocks/starrocks",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-06T19:58:11.983Z",
-    "lastVerified": "2026-12-06T19:58:11.983Z",
+    "lastChecked": "2026-12-08T00:55:46.239Z",
+    "lastVerified": "2026-12-08T00:55:46.239Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "3dc976eb1cf172021f8fb5f3b86060f557cf8f16c562fc34433b10e92f19e46d",
+    "contentHash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9638,9 +9637,9 @@
   "vanniktech-emoji": {
     "name": "Emoji",
     "officialUrl": "https://github.com/vanniktech/Emoji",
-    "lastChecked": "2026-12-05T02:45:28.079Z",
+    "lastChecked": "2026-12-08T00:55:33.261Z",
     "revisionIdentifier": "69e998da",
-    "lastVerified": "2026-12-05T02:45:28.079Z"
+    "lastVerified": "2026-12-08T00:55:33.261Z"
   },
   "luzikov-codex-seo-skill": {
     "name": "codex-seo-skill",
@@ -12436,12 +12435,12 @@
     "officialUrl": "https://github.com/tiangolo/fastapi",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T13:48:06.080Z",
-    "lastVerified": "2026-12-03T13:48:06.080Z",
+    "lastChecked": "2026-12-08T00:55:36.910Z",
+    "lastVerified": "2026-12-08T00:55:36.910Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fastapi-fastapi",
-    "contentHash": "7b4e170eb3335284400a544a059a28ff7fea8cf22773f9c0110cd376172f67c9",
+    "contentHash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,

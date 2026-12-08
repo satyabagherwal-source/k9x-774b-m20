@@ -16984,3 +16984,6 @@
 | `CYCLE-20261208-895A` | `2026-12-08T00:44:19.150Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12846` | Yes (`61bb10df...`) |
 | `CYCLE-20261208-8D54` | `2026-12-08T00:44:24.328Z` | `igorescodro/alkaa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12847` | Yes (`06635557...`) |
 | `CYCLE-20261208-8GGJ` | `2026-12-08T00:44:28.627Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12848` | Yes (`89c2a1c4...`) |
+| `CYCLE-20261208-MTJZ` | `2026-12-08T00:55:38.783Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12849` | Yes (`98888c1d...`) |
+| `CYCLE-20261208-MWHN` | `2026-12-08T00:55:42.587Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12850` | Yes (`b6841ef9...`) |
+| `CYCLE-20261208-N0MW` | `2026-12-08T00:55:47.960Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12851` | Yes (`72a2670a...`) |
