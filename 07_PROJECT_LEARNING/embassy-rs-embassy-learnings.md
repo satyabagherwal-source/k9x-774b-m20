@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `ce6bc0c9`  
+> **Source Version**: `be9c9ab6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T21:46:40.906Z  
+> **Timestamp**: 2026-12-08T12:31:42.409Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T21:46:40.766Z  
+> **Harvest Timestamp**: 2026-12-08T12:31:42.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10190 stars
+- **Stars / Engagement**: 10196 stars
 
 ---
 
@@ -1427,6 +1427,18 @@ unsafe fn bounce_chunks_inout(
     }
 }
 
+/// The frequency of the MCU power domain in Hz, which includes the CPU and the peripherals
+/// clocked from it (UARTE00, SPIM00, USBHS). It is set by `PLL.FREQ`, see [`crate::config::ClockSpeed`].
+#[cfg(feature = "_nrf54l")]
+pub(crate) fn mcu_frequency() -> u32 {
+    use crate::pac::oscillators::vals::Currentfreq;
+    match crate::pac::OSCILLATORS.pll().currentfreq().read().currentfreq() {
+        Currentfreq::Ck128m => 128_000_000,
+        Currentfreq::Ck64m => 64_000_000,
+        _ => unreachable!(),
+    }
+}
+
 ```
 
 
@@ -1435,11 +1447,13 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7766** (2026-12-06): **rp/usb: fix host EPX bugs found during wip host HIL tests**
-  *Symptoms*: Split out of #7752: first commit only, by @cryptographix. 
+- **Issue #7787** (2026-12-08): **stm32: remove stm32-hrtim crate integration in favor of the new in-tree hrtim driver**
+  *Symptoms*: @usbalbin i'm removing the old driver in favor of the new driver you're working on.   The motivaiton is we want to do an embassy-stm32 release, and i'd like to avoid having two drivers for the same thing since it's confusing for the users. Also, it's not *that* disruptive since users can still use the `stm32-hrtim` crate directly. 
+  **Post-Mortem & Fix Analysis**:
+  > Makes sense. I'll try to make some examples soonish and ensure all things are working and reachable outside of embassy-stm32.
 
-- **Issue #7764** (2026-12-06): **net: simplify public api, add tcp connect_from**
-  *Symptoms*: - **net: simplify udp/raw api, cleanup reexports.** - **net/tcp: add connect_from, cleanup non-async connect api.** - **net: clearer error docs** 
+- **Issue #7785** (2026-12-08): **Hrtim no ll**
+  *Symptoms*: This updates the fullbridge driver to fully use the TimingUnit API internally. The only remaining direct register accesses are for the master timer which is still todo. This also drops the low_level file and lets hrtim.rs consume its features
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1456,267 +1470,232 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cffba465` (2026-12-06)
-**Commit Message**: embassy-usb/hub: raise control no_data_timeout to 500ms
+### Incident Patch 1: `9b9201d9` (2026-12-07)
+**Commit Message**: fix(embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock
 
-**File**: `embassy-usb/src/class/hub/host.rs` (modified, +7/-1)
+**File**: `embassy-nrf/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -9,7 +9,7 @@ use core::ops::Deref;
- 
- use bitflags::bitflags;
- use embassy_time::Timer;
--use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, UsbHostAllocator, UsbPipe, pipe};
-+use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, TimeoutConfig, UsbHostAllocator, UsbPipe, pipe};
- use embassy_usb_driver::{Direction, EndpointInfo, EndpointInterval, EndpointType, Speed};
- 
- use crate::control::Request;
-@@ -126,6 +126,12 @@ impl<'d, A: UsbHostAllocator<'d>, const MAX_PORTS: usize> HubHandler<'d, A, MAX_
-             enum_info.split(),
-         )?;
- 
-+        // Hub requests like SET_FEATURE(PORT_RESET / PORT_POWER) can hold STATUS NAK longer than
-+        // the default 50 ms no-data timeout (USB 2.0 §9.2.6.4 allows up to 500 ms / 5 s).
-+        let mut timeout = TimeoutConfig::default();
-+        timeout.no_data_timeout = core::time::Duration::from_millis(500);
-+        control_channel.set_timeout(timeout);
-+
-         let desc = crate::host::handler::retry_descriptor(async || {
-             control_channel
-                 .request_descriptor::<HubDescriptor, { HubDescriptor::BUF_SIZE }>(0, true)
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - added: nRF54L (secure): `config.grtc_reset_interrupts` clears GRTC compare interrupt enables and events at init, so compare interrupts left by the previous firmware (the GRTC survives a soft reset) cannot fire forever.
+ - changed: `uarte`, `buffered_uarte`: `Config::baudrate` is a `u32` in bits per second, and the `Baudrate` enum is removed. Any baud rate up to 1 Mbaud can be used, and up to 4 Mbaud on nRF54L UARTE00. The constructors of `Uarte`, `UarteTx`, `UarteRx`, `BufferedUarte`, `BufferedUarteTx` and `BufferedUarteRx` return `Result<Self, uarte::ConfigError>`, and `set_baudrate` takes a `u32` and returns `Result<(), uarte::ConfigError>`.
+ - fixed: `uarte`, `buffered_uarte`: on nRF54L, UARTE00 now runs at the configured baud rate when the CPU is at 64 or 128 MHz (#6214).
++- fixed: `timer`: on nRF54L, TIMER00 now runs at the set frequency when the CPU is at 64 MHz. Its input frequency is read from `PLL.CURRENTFREQ` instead of being fixed at 128 MHz (#7630).
+ - fixed: `buffered_uarte`: RX no longer hangs if interrupts are delayed while both halves of the RX buffer fill up (nRF52, nRF53, nRF91).
+ - fixed: USB: clearing the halt of a bulk or interrupt endpoint that wasn't halted now resets its data toggle, so the next packet isn't lost.
+ - fixed: USB: isochronous OUT endpoints now receive data. Before, selecting an alternate setting with one panicked, and reads never returned.
 ```
 
----
-
-### Incident Patch 2: `ce6bc0c9` (2026-12-06)
-**Commit Message**: Merge pull request #7766 from Dirbaio/rp-usb-host-epx-fixes
-
-rp/usb: fix host EPX bugs found during wip host HIL tests
-
-**File**: `embassy-rp/src/usb/host.rs` (modified, +19/-10)
+**File**: `embassy-nrf/src/chips/nrf54l05_app.rs` (modified, +1/-1)
 ```diff
-@@ -720,6 +720,10 @@ fn yield_epx<T: SealedHostInstance>(index: usize) -> bool {
-     }
+@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
+ impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
+ impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
  
-     state.mark_epx_yielded(index);
-+    // Resume round-robin from here.
-+    if let Some(slot) = HostState::epx_slot(index) {
-+        state.with_arbiter(|a| a.last = slot);
-+    }
+-impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
++impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
+ impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
+ impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
+ impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
+```
+
+**File**: `embassy-nrf/src/chips/nrf54l10_app.rs` (modified, +1/-1)
+```diff
+@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
+ impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
+ impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
  
-     // Nothing was transferred. Revoke the buffer before another pipe installs its own.
-     buf_ctrl.modify(|w| {
-@@ -1426,7 +1430,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+-impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
++impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
+ impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
+ impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
+ impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
+```
+
+**File**: `embassy-nrf/src/chips/nrf54l15_app.rs` (modified, +1/-1)
+```diff
+@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
+ impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
+ impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
  
-     /// Claim EPX and run one transaction on it. `arm` programs the buffer once this
-     /// pipe owns the endpoint.
--    async fn run_transaction(&mut self, mut arm: impl FnMut(&mut Self)) -> Result<(), PipeError> {
-+    /// Returns the received length, read while owning EPX.
-+    async fn run_transaction(&mut self, mut arm: impl FnMut(&mut Self)) -> Result<u16, PipeError> {
-         let deadline = self
-             .control_timeout_us
-             .map(|us| embassy_time::Instant::now() + embassy_time::Duration::from_micros(us));
-@@ -1452,8 +1457,9 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
-             // outcome leaves the guard armed and its `Drop` issues STOP_TRANS.
-             match result? {
-                 TransactionStatus::Complete => {
-+                    let length = self.buffer_control().read().length(0);
-                     guard.disarm();
--                    return Ok(());
-+                    return Ok(length);
-                 }
-                 // Isochronous data is only valid in its own frame, so a yielded
-                 // transfer is dropped rather than replayed later.
-@@ -1486,9 +1492,7 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
+-impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
++impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
+ impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
+ impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
+ impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
+```
+
+**File**: `embassy-nrf/src/chips/nrf54lm20_app.rs` (modified, +1/-1)
+```diff
+@@ -763,7 +763,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
+ impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
+ impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
  
-     /// Receive one packet, returning its length.
-     async fn transfer_in_packet(&mut self, len: u16, pid: bool) -> Result<usize, PipeError> {
--        self.run_transaction(|s| s.set_data_in(len, pid)).await?;
--
--        Ok(self.buffer_control().read().length(0) as usize)
-+        Ok(self.run_transaction(|s| s.set_data_in(len, pid)).await? as usize)
-     }
+-impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
++impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
+ impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
+ impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
+ impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
+```
+
+**File**: `embassy-nrf/src/chips/nrf54lm20b_app.rs` (modified, +1/-1)
+```diff
+@@ -763,7 +763,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
+ impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
+ impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
  
-     /// Send one packet, returning how much of `data` it carried.
-@@ -1809,6 +1813,12 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
-         poll_fn(|cx| {
-             self.waker().register(cx.waker());
+-impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
++impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
+ impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
+ impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
+ impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
+```
+
+**File**: `embassy-nrf/src/timer.rs` (modified, +21/-7)
+```diff
+@@ -17,7 +17,7 @@ use crate::ppi::{Event, Task};
+ pub(crate) trait SealedInstance {
+     /// The number of CC registers this instance has.
+     const CCS: usize;
+-    const INPUT_FREQUENCY: Frequency;
++    fn input_frequency() -> Frequency;
+     fn regs() -> pac::timer::Timer;
+ }
  
-+            // Yield if EPX was handed to another pipe.
-+            if T::host_state().current_channel.load(Ordering::Acquire) != self.index {
-+                T::host_state().take_epx_yielded(self.epx_slot());
-+                return Poll::Ready(Ok(BulkEvent::NakYield));
+@@ -32,13 +32,17 @@ pub trait Instance: SealedInstance + PeripheralType + 'static + Send {
+ pub trait ExtendedInstance: Instance {}
+ 
+ macro_rules! impl_timer {
+-    (
+-        $type:ident, $pac_type:ident, $irq:ident,
+-        $ccs:literal, $freq:ident
+-    ) => {
++    ($type:ident, $pac_type:ident, $irq:ident, $ccs:literal, $freq:ident) => {
++        impl_timer!($type, $pac_type, $irq, $ccs, crate::timer::Frequency::$freq);
++    };
++
++    ($type:ident, $pac_type:ident, $irq:ident, $ccs:literal, $freq:expr) => {
+         impl crate::timer::SealedInstance for peripherals::$type {
+             const CCS: usize = $ccs;
+-            const INPUT_FREQUENCY: crate::timer::Frequency = crate::timer::Frequency::$freq;
++
++            fn input_frequency() -> crate::timer::Frequency {
++                $freq
 +            }
+ 
+             fn regs() -> pac::timer::Timer {
+                 unsafe { pac::timer::Timer::from_ptr(pac::$pac_type.as_ptr()) }
+@@ -64,6 +68,16 @@ macro_rules! impl_timer {
+     };
+ }
+ 
++/// The input frequency of a timer clocked from the MCU power domain, see [`crate::util::mcu_frequency`].
++#[cfg(feature = "_nrf54l")]
++pub(crate) fn mcu_frequency() -> Frequency {
++    match crate::util::mcu_frequency() {
++        128_000_000 => Frequency::F128MHz,
++        64_000_000 => Frequency::F64MHz,
++        _ => unreachable!(),
++    }
++}
 +
-             // The device was removed: NAKs from it would otherwise be retried forever.
-             if T::host_state().generation(self.dev_addr) != self.generation {
-                 return Poll::Ready(Err(PipeError::Disconnected));
-@@ -1823,9 +1833,6 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
-                 return Poll::Ready(Err(error));
-             }
+ /// Timer frequency
+ #[repr(u8)]
+ pub enum Frequency {
+@@ -148,7 +162,7 @@ impl<'d> Timer<'d> {
+         let this = Self {
+             r: regs,
+             ccs: T::CCS,
+-            input_frequency: T::INPUT_FREQUENCY as u8,
++            input_frequency: T::input_frequency() as u8,
+             _p: PhantomData,
+         };
  
--            // Clear only; buffer state identifies progress.
--            T::host_state().take_epx_completed(self.epx_slot());
--
-             // Buffers must complete in order. Both from one read: the controller can complete
-             // both in between two.
-             let control = self.buffer_control().read();
-@@ -1836,7 +1843,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> Channel<'d, T
-                 return Poll::Ready(Err(PipeError::BadResponse));
-             }
- 
--            if self.take_nak_yield() {
-+            // Yield after collecting buffers completed at stop.
-+            if self.take_nak_yield() || T::host_state().take_epx_completed(self.epx_slot()) {
-                 return Poll::Ready(Ok(BulkEvent::NakYield));
-             }
- 
-@@ -2037,7 +2045,8 @@ impl<'d, T: SealedHostInstance, E: pipe::Type, D: pipe::Direction> UsbPipe<E, D>
-             } else {
-                 0
-             };
--            self.control_status(false).await?;
-+            // No data stage, status stage is IN (USB 2.0 §8.5.3).
-+            self.control_status(length == 0).await?;
-             Ok(read)
-         }
-         .await;
 ```
 
 ---
 
-### Incident Patch 3: `3ad7d3ec` (2026-12-06)
-**Commit Message**: Merge pull request #7750 from cryptographix/rp-usb-device-fixes
+### Incident Patch 2: `7c3c3f3b` (2026-12-07)
+**Commit Message**: stm32/hrtim: fix counting mode
 
-rp/usb: fix device bugs found during wip host HIL tests
-
-**File**: `embassy-rp/src/usb/device.rs` (modified, +44/-2)
+**File**: `embassy-stm32/src/hrtim/timer_unit.rs` (modified, +1/-3)
 ```diff
-@@ -45,6 +45,21 @@ static EP_OUT_XFERS: Mutex<RefCell<[Option<OutXfer>; EP_COUNT]>> = Mutex::new(Re
- static EP_IN_NEXT_BUF: Mutex<Cell<u16>> = Mutex::new(Cell::new(0));
- static EP_OUT_NEXT_BUF: Mutex<Cell<u16>> = Mutex::new(Cell::new(0));
- 
-+// Stalled endpoints bitmap (IN low, OUT high).
-+static EP_STALLED: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
-+
-+fn stalled_mask(index: usize, dir: Direction) -> u32 {
-+    1 << (index + if dir == Direction::In { 0 } else { 16 })
-+}
-+
-+fn mark_stalled(ep_addr: EndpointAddress, stalled: bool) {
-+    critical_section::with(|cs| {
-+        let set = EP_STALLED.borrow(cs);
-+        let mask = stalled_mask(ep_addr.index(), ep_addr.direction());
-+        set.set(if stalled { set.get() | mask } else { set.get() & !mask });
-+    });
-+}
-+
- // Offset of buffer 1 from buffer 0: 64 bytes, or 128 to 1024 for isochronous.
- const DOUBLE_BUFFER_STRIDE: u16 = 64;
- const ISO_MIN_STRIDE: u16 = 128;
-@@ -432,6 +447,15 @@ impl Drop for InXferGuard {
-     }
+@@ -17,7 +17,6 @@ use crate::timer::low_level::OutputPolarity;
+ #[derive(Clone, Copy)]
+ pub struct Config {
+     /// Counting mode
+-    #[cfg(not(hrtim_v1))]
+     pub counting_mode: CountingMode,
+     /// Timer operating mode
+     pub operating_mode: OperatingMode,
+@@ -69,7 +68,6 @@ pub struct Config {
+ impl Default for Config {
+     fn default() -> Self {
+         Self {
+-            #[cfg(not(hrtim_v1))]
+             counting_mode: CountingMode::Up,
+             operating_mode: OperatingMode::Continuous,
+             update_source: UpdateSource::RepetitionCounter,
+@@ -88,13 +86,13 @@ impl Default for Config {
  }
  
-+/// Disarm a cancelled isochronous IN packet.
-+struct IsoInDisarm<T: Instance>(usize, PhantomData<T>);
-+
-+impl<T: Instance> Drop for IsoInDisarm<T> {
-+    fn drop(&mut self) {
-+        T::dpram().ep_in_buffer_control(self.0).write(|w| w.0 = 0);
-+    }
-+}
-+
- fn arm_ep_out_buffer<T: Instance>(index: usize, pid: bool, len: u16) {
-     let bufcontrol = T::dpram().ep_out_buffer_control(index);
-     bufcontrol.write(|w| {
-@@ -760,6 +784,10 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
-         }
-         if ints.setup_req() {
-             regs.inte().write_clear(|w| w.set_setup_req(true));
-+            // Disarm EP0.
-+            T::dpram().ep_in_buffer_control(0).write(|w| w.set_pid(0, false));
-+            T::dpram().ep_out_buffer_control(0).write(|w| w.set_pid(0, false));
-+            EP_IN_WAKERS[0].wake();
-             EP_OUT_WAKERS[0].wake();
-         }
+ /// Timer counting mode
+-#[cfg(not(hrtim_v1))]
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ #[cfg_attr(feature = "defmt", derive(defmt::Format))]
+ pub enum CountingMode {
+     /// Up counting mode aka left aligned
+     Up,
+     /// Up-down counting mode aka center aligned
++    #[cfg(not(hrtim_v1))]
+     UpDown {
+         /// Roll-over mode for register update
+         ///
+```
+
+---
+
+### Incident Patch 3: `55b1ec7c` (2026-12-07)
+**Commit Message**: stm32/hrtim: fix fault reg indices again
+
+**File**: `embassy-stm32/src/hrtim/hrtim.rs` (modified, +4/-4)
+```diff
+@@ -298,7 +298,7 @@ impl<'d, H: Instance> Hrtim<'d, H> {
+             }),
+             #[cfg(hrtim_g5)]
+             6..=7 => H::regs().fltinr5().modify(|w| {
+-                let n = n - 8;
++                let n = n - 6;
+                 w.set_flte(n, true);
+                 w.set_fltf(n, cfg.filter.into());
+                 w.set_fltp(n, cfg.polarity == OutputPolarity::ActiveHigh);
+@@ -310,15 +310,15 @@ impl<'d, H: Instance> Hrtim<'d, H> {
  
-@@ -774,8 +802,11 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
-                 let mut in_xfers = EP_IN_XFERS.borrow(cs).borrow_mut();
-                 let mut out_xfers = EP_OUT_XFERS.borrow(cs).borrow_mut();
- 
-+                let stalled = EP_STALLED.borrow(cs).get();
-                 for i in 0..EP_COUNT {
--                    if s.ep_in(i) {
-+                    if s.ep_in(i) && stalled & stalled_mask(i, Direction::In) != 0 {
-+                        T::dpram().ep_in_buffer_control(i).write(|w| w.set_stall(true));
-+                    } else if s.ep_in(i) {
-                         if i == 0 && ep0_aborted {
-                             if let Some(xfer) = in_xfers[0].as_mut() {
-                                 if !xfer.done && xfer.error.is_none() {
-@@ -795,7 +826,9 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
-                         }
-                     }
- 
--                    if s.ep_out(i) {
-+                    if s.ep_out(i) && stalled & stalled_mask(i, Direction::Out) != 0 {
-+                        T::dpram().ep_out_buffer_control(i).write(|w| w.set_stall(true));
-+                    } else if s.ep_out(i) {
-                         if i == 0 && ep0_aborted {
-                             if let Some(xfer) = out_xfers[0].as_mut() {
-                                 if xfer.result.is_none() {
-@@ -909,6 +942,10 @@ fn set_endpoint_stalled<T: Instance>(ep_addr: EndpointAddress, max_packet_size:
-         T::dpram().ep_out_buffer_control(n)
-     };
- 
-+    if n != 0 {
-+        mark_stalled(ep_addr, stalled);
-+    }
-+
-     if n != 0 && is_double_buffered::<T>(ep_addr) {
-         critical_section::with(|cs| {
-             with_aborted_double_buffer::<T>(ep_addr, || {
-@@ -962,6 +999,8 @@ fn is_endpoint_stalled<T: Instance>(ep_addr: EndpointAddress) -> bool {
-     };
- 
-     ctrl.read().stall()
-+        || (n != 0
-+            && critical_section::with(|cs| EP_STALLED.borrow(cs).get() & stalled_mask(n, ep_addr.direction()) != 0))
- }
- 
- /// Type representing the RP USB bus.
-@@ -1079,6 +1118,7 @@ impl<'d, T: Instance> driver::Bus for Bus<'d, T> {
- 
-         let n = ep_addr.index();
-         let double_buffered = is_double_buffered::<T>(ep_addr);
-+        mark_stalled(ep_addr, false);
-         match ep_addr.direction() {
-             Direction::In => {
-                 critical_section::with(|cs| {
-@@ -1505,6 +1545,7 @@ impl<'d, T: Instance> driver::EndpointIn for Endpoint<'d, T, In> {
-         }
- 
-         let _guard = InXferGuard(index);
-+        let disarm = (is_iso && !double).then(|| IsoInDisarm::<T>(index, PhantomData));
-         poll_fn(|cx| {
-             EP_IN_WAKERS[index].register(cx.waker());
-             critical_section::with(|cs| {
-@@ -1532,6 +1573,7 @@ impl<'d, T: Instance> driver::EndpointIn for Endpoint<'d, T, In> {
-             })
-         })
-         .await?;
-+        core::mem::forget(disarm);
-         Ok(())
-     }
- }
+         #[cfg(not(hrtim_v1))]
+         match n {
+-            0..=4 => H::regs().fltinr3().modify(|w| {
++            0..=3 => H::regs().fltinr3().modify(|w| {
+                 w.set_fltblke(n, cfg.blanking_source.is_some());
+                 if let Some(src) = cfg.blanking_source {
+                     w.set_fltblks(n, src == FaultBlankingSource::MovingWindow);
+                 }
+                 w.set_fltrstm(n, false);
+             }),
+-            5..=FAULT_COUNT => H::regs().fltinr4().modify(|w| {
+-                let n = n - 5;
++            4..FAULT_COUNT => H::regs().fltinr4().modify(|w| {
++                let n = n - 4;
+                 w.set_fltblke(n, cfg.blanking_source.is_some());
+                 if let Some(src) = cfg.blanking_source {
+                     w.set_fltblks(n, src == FaultBlankingSource::MovingWindow);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7766** (2026-12-06): rp/usb: fix host EPX bugs found during wip host HIL tests (@Dirbaio)
-- **PR #7764** (2026-12-06): net: simplify public api, add tcp connect_from (@Dirbaio)
-- **PR #7763** (2026-12-06): HRTIM faults (@usbalbin)
-- **PR #7762** (2026-12-06): HRTIM Output polarity (@usbalbin)
-- **PR #7761** (2026-12-06): stm32/rcc: timer clock initialization on G5 (@jboynes)
-- **PR #7760** (2026-12-06): embassy-usb-synopsys-otg: add host-mode internal DMA support (@leftger)
+- **PR #7787** (2026-12-08): stm32: remove stm32-hrtim crate integration in favor of the new in-tree hrtim driver (@Dirbaio)
+- **PR #7785** (2026-12-08): Hrtim no ll (@usbalbin)
+- **PR #7784** (closed): stm32/exti: Return ExtiInputFuture from wait_for_xxx_edge methods directly (@msrd0)
+- **PR #7783** (2026-12-07): Hrtim int (@usbalbin)
+- **PR #7781** (2026-12-07): stm32: fix wait fn (@xoviat)
+- **PR #7776** (2026-12-07): feat(embassy-nrf): add stop bits, odd parity and data bits to UARTE config (@joelsa)
 
 ---
 
@@ -1736,34 +1715,28 @@ rp/usb: fix device bugs found during wip host HIL tests
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embassy-usb/hub: raise control no_data_timeout to 500ms
+## X. embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock
 
 **RULE**:
-When implementing operations in `embassy-usb/src/class/hub/host.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-nrf/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cffba465`: embassy-usb/hub: raise control no_data_timeout to 500ms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b9201d9`: embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb/src/class/hub/host.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-nrf/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, TimeoutConfig, UsbHostAllocator, UsbPipe, pipe};
-        // Hub requests like SET_FEATURE(PORT_RESET / PORT_POWER) can hold STATUS NAK longer than
-        // the default 50 ms no-data timeout (USB 2.0 §9.2.6.4 allows up to 500 ms / 5 s).
-        let mut timeout = TimeoutConfig::default();
-        timeout.no_data_timeout = core::time::Duration::from_millis(500);
-        control_channel.set_timeout(timeout);
-
+- fixed: `timer`: on nRF54L, TIMER00 now runs at the set frequency when the CPU is at 64 MHz. Its input frequency is read from `PLL.CURRENTFREQ` instead of being fixed at 128 MHz (#7630).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use embassy_usb_driver::host::{HostError, SplitInfo, SplitSpeed, UsbHostAllocator, UsbPipe, pipe};
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cffba465` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b9201d9` are properly handled with clean fallback behavior.

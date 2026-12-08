@@ -17156,3 +17156,8 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `7935ec08` | Multi-dimensional audit evidence | 2026-12-08T12:08:14.849Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `2e2e77f1` | Multi-dimensional audit evidence | 2026-12-08T12:08:23.165Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `ab458123` | Multi-dimensional audit evidence | 2026-12-08T12:08:27.846Z |
+| `learn-huggingface-openbmb-minicpm-ocr-1-0` | `https://huggingface.co/openbmb/MiniCPM-OCR-1.0` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-08T12:31:40.563Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `be9c9ab6` | Multi-dimensional audit evidence | 2026-12-08T12:31:44.271Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `ebe05927` | Multi-dimensional audit evidence | 2026-12-08T12:31:48.755Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `e469122b` | Multi-dimensional audit evidence | 2026-12-08T12:31:53.452Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e03d08f0` | Multi-dimensional audit evidence | 2026-12-08T12:31:58.182Z |

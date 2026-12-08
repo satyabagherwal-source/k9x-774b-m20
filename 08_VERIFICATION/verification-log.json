@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-DHFS",
-    "timestamp": "2026-12-06T03:05:00.808Z",
-    "repository": "google/embeddinggemma-2",
-    "learningId": "learn-huggingface-google-embeddinggemma-2",
-    "contentHash": "ace777f85b226c5a7407969fb795dbe8690ce546e244db84c3c0b8acd2a6153b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-DK2H",
-    "timestamp": "2026-12-06T03:05:04.217Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "6d0cd3af6a5e838412120df7741870b435f509d43cba0f1db3375f9b6e564f01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-DTAE",
-    "timestamp": "2026-12-06T03:05:16.166Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "3b6dfd4ba2a1ae0af88c6f9749d9bce76c662cd9d877f88764d4d967f88e5251",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-QW5U",
-    "timestamp": "2026-12-06T03:15:26.418Z",
-    "repository": "canberkkkkkk/ema-lightning",
-    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
-    "contentHash": "46bdf496ed9689f86e04cfcb745465b1f0ef2bc2e557bc24a3f1b8dd19f59941",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-QXE6",
-    "timestamp": "2026-12-06T03:15:28.014Z",
-    "repository": "Folkbench/folkbench",
-    "learningId": "learn-github-folkbench-folkbench",
-    "contentHash": "b4142900ec6926e1c065dfb9752d64be80661d511ffb582be1a968267406308c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-R255",
     "timestamp": "2026-12-06T03:15:34.170Z",
     "repository": "makecindy/cindy",
@@ -7490,6 +7415,81 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "e86ae9b25ec51e20b02b210bddf9c5ef741695cf78c05e07c8b9dca0f80ec08e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-HX59",
+    "timestamp": "2026-12-08T12:31:40.557Z",
+    "repository": "openbmb/MiniCPM-OCR-1.0",
+    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
+    "contentHash": "e373f850ce5b46479909f35399c8f4626dfd2e0c60f8c373df6940a4dbb775c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I00A",
+    "timestamp": "2026-12-08T12:31:44.266Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I3GU",
+    "timestamp": "2026-12-08T12:31:48.750Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "d578300676ae7b52eea5d443fe521bdf013adea2a0ba6ecb56d5f169463ce771",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-I73A",
+    "timestamp": "2026-12-08T12:31:53.446Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-IAQP",
+    "timestamp": "2026-12-08T12:31:58.177Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "a2c096dd837d51be73ec2ca29996a94892770bb8cac13b61a57fc107167a0c33",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

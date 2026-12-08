@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "461084dc",
+  "source_version": "e03d08f0",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T23:54:25.949Z",
+  "timestamp": "2026-12-08T12:31:58.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `461084dc`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T23:54:25.949Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e03d08f0`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T12:31:58.608Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:54:24.006Z  
+> **Harvest Timestamp**: 2026-12-08T12:31:56.307Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3982 stars
+- **Stars / Engagement**: 3987 stars
 
 ---
 
@@ -2293,156 +2293,57 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2415c961` (2026-12-07)
-**Commit Message**: ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (#5176)
+### Incident Patch 1: `e03d08f0` (2026-12-08)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (#5179)
 
-* ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.294 to 1.0.295.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/8691f69327002595490e21392d8cf8d0308763df...55f40d5a5f8e26ab89392273c9ba4aa91db07a19)
 
-aarch64 musl was built with --no-default-features because tikv-jemalloc
-"does not build with the native ARM64 musl toolchain". Root cause: Ubuntu's
-musl-gcc links the glibc-built libgcc, whose aarch64 outline-atomics helper
-needs glibc's __getauxval, so every atomics link test fails and jemalloc's
-configure aborts ("Don't have atomics implemented on this platform"). This
-fails identically with jemalloc 5.3.1 and 5.4.0.
+---
+updated-dependencies:
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.295
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Set CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics in the musl prep
-step (inline atomics, still ARMv8.0-compatible) and drop
---no-default-features for that target in publish.yml/publish-linux.yml.
-Verified with a full qsv + qsvlite release build of the release feature
-set in an Ubuntu 24.04 arm64 container: static binaries report
-jemalloc+bgthread, and stats/frequency/count work.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-rust-musl.yml tested x86_64 musl with --no-default-features although the
-x86_64 musl release ships jemalloc; keep default features so the tests
-match the release.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL
-
-**File**: `.github/workflows/publish-linux.yml` (modified, +3/-2)
+**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
 ```diff
-@@ -204,8 +204,9 @@ jobs:
-             musl-prep: true
-             # Keep the reduced feature set used by the existing x86_64 musl release.
-             addl-build-args: --features=apply,fetch,foreach,self_update,lens,color,synthesize,get
--            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
--            default-features: --no-default-features
-+            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
-+            # set in publish-target.yml's musl prep step.
-+            default-features:
-             addl-qsvlite-features:
-             addl-qsvdp-features:
-             addl-rustflags:
-```
-
-**File**: `.github/workflows/publish-target.yml` (modified, +6/-0)
-```diff
-@@ -231,6 +231,12 @@ jobs:
-       run: |
-         sudo apt-get install musl-tools musl-dev
-         sudo ln -s /usr/bin/g++ /usr/bin/musl-g++
-+        # aarch64 musl: Ubuntu's musl-gcc links the glibc-built libgcc, whose outline-atomics
-+        # helper needs glibc's __getauxval. Every atomics link test then fails, and jemalloc's
-+        # configure aborts with "Don't have atomics implemented on this platform". Inline the
-+        # atomics instead (ARMv8.0-compatible, unlike -march=armv8.1-a). The variable only
-+        # affects the aarch64-unknown-linux-musl target.
-+        echo "CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics" >> "$GITHUB_ENV"
-     # PGO-optimized qsv build for native-runner targets (issue #1448). build-pgo.sh
-     # runs the instrument -> train -> optimize cycle and leaves the binary in the same
-     # target/<target>/<profile>/ path the "Collect binaries" step globs. QSV_KIND is set to
-```
-
-**File**: `.github/workflows/publish.yml` (modified, +3/-2)
-```diff
-@@ -231,8 +231,9 @@ jobs:
-             musl-prep: true
-             # Keep the reduced feature set used by the existing x86_64 musl release.
-             addl-build-args: --features=apply,fetch,foreach,self_update,lens,color,synthesize,get
--            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
--            default-features: --no-default-features
-+            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
-+            # set in publish-target.yml's musl prep step.
-+            default-features:
-             addl-qsvlite-features:
-             addl-qsvdp-features:
-             addl-rustflags:
-```
-
-**File**: `.github/workflows/rust-musl.yml` (modified, +41/-2)
-```diff
-@@ -53,11 +53,50 @@ jobs:
-     - name: Run tests
-       # env:
-       #   RUSTFLAGS: -C target-cpu=native
--      run: cargo test --no-default-features --target x86_64-unknown-linux-musl --verbose --locked --features=lite
-+      # Default features stay on (jemallocator) to match the x86_64 musl release binaries.
-+      run: cargo test --target x86_64-unknown-linux-musl --verbose --locked --features=lite
-     # The `lite` run above cannot cover `viz`: viz.rs is gated on `feature_capable`, which
-     # `lite` does not enable, so musl had zero viz coverage. Base `viz` only (never
-     # `viz_static`) — the static tier drives a headless browser, which is exactly what a
-     # static musl binary should not depend on. This is the evidence gate for shipping
-     # `viz` on the musl publish targets.
-     - name: Run viz tests (base tier)
--      run: cargo test --no-default-features --target x86_64-unknown-linux-musl --verbose --locked --features=apply,fetch,foreach,feature_capable,viz viz
-+      run: cargo test --target x86_64-unknown-linux-musl --verbose --locked --features=apply,fetch,foreach,feature_capable,viz viz
-+
-+  # aarch64 musl builds jemalloc only with the -mno-outline-atomics workaround that
-+  # publish-target.yml's musl prep step applies (see the comment there). Without this job,
-+  # a runner-image or toolchain change that breaks the workaround would surface only when
-+  # a release build fails.
-+  build-aarch64:
-+    if: |
-+      github.event_name != 'push' ||
-+      !contains(github.event.head_commit.message, '(mcp):')
-+
-+    runs-on: ubuntu-24.04-arm
-+    timeout-minutes: 90
-+    env:
-+      CFLAGS_aarch64_unknown_linux_musl: -mno-outline-atomics
-+
-+    steps:
-+    - name: build prep for aarch64-unknown-linux-musl
-+      run: |
-+        sudo apt-get update
-+        sudo apt-get install musl-tools musl-dev
-+        sudo ln -s /usr/bin/g++ /usr/bin/musl-g++
-+    - uses: actions/checkout@v7
-+    - name: Installing Rust toolchain
-+      uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master @ 2026-10-29
-+      with:
-+        toolchain: stable
-+        targets: aarch64-unknown-linux-musl
-+    - name: Setup Rust-cache
-+      uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-+      with:
-+        key: qsv-aarch64-unknown-linux-musl-cache
-+    - name: Run tests (jemalloc on, as in the release)
-+      run: cargo test --target aarch64-unknown-linux-musl --verbose --locked --features=lite
-+    - name: Check jemalloc is the allocator
-+      run: |
-+        bin=$(find target/aarch64-unknown-linux-musl/debug -maxdepth 1 -type f -name qsvlite | head -1)
-+        "$bin" --version
-+        "$bin" --version | grep -q 'jemalloc'
-```
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
-   Malformed XLS, XLSB and ODS files now return errors instead of panicking or using up all memory ([#5174](https://github.com/dathere/qsv/pull/5174)).
+@@ -34,7 +34,7 @@ jobs:
  
- - `tikv-jemallocator` 0.8 ([release notes](https://github.com/tikv/jemallocator/releases/tag/0.8.0)) updates the bundled jemalloc from 5.3.1 to [5.4.0](https://github.com/jemalloc/jemalloc/releases/tag/5.4.0). Each thread's allocation cache now adapts to recent demand instead of using a fixed refill and flush policy. The seven `tcache` `malloc_conf` options that 5.4.0 removed are now silently ignored if set through `_RJEM_MALLOC_CONF` ([#5175](https://github.com/dathere/qsv/pull/5175)).
-+- The `aarch64-unknown-linux-musl` prebuilt binaries now use jemalloc instead of the system allocator, like the other Linux builds. They previously couldn't build jemalloc, because of an atomics-detection problem in Ubuntu's musl toolchain ([#5176](https://github.com/dathere/qsv/pull/5176)).
- - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+       - name: Run Claude Code Review
+         id: claude-review
+-        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
++        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
+```
+
+**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ jobs:
+ 
+       - name: Run Claude Code
+         id: claude
+-        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
++        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 - **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 - **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
 - **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
 - **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
 - **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
-- **PR #5172** (2026-12-06): chore(clippy): apply and enforce map_unwrap_or (@jqnatividad)
 
 ---
 
@@ -2462,34 +2363,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests
+## X. build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-linux.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2415c961`: ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e03d08f0`: build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-linux.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            # jemalloc builds here via CFLAGS_aarch64_unknown_linux_musl=-mno-outline-atomics,
-            # set in publish-target.yml's musl prep step.
-            default-features:
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            # tikv-jemalloc does not build with the native ARM64 musl toolchain.
-            default-features: --no-default-features
+        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2415c961` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e03d08f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

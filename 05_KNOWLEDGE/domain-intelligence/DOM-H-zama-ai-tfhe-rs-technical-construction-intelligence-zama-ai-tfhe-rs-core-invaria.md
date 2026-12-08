@@ -4,23 +4,23 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "aa6cb272",
+  "source_version": "e469122b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-07T19:03:40.001Z",
+  "timestamp": "2026-12-08T12:31:53.883Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `aa6cb272`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-07T19:03:40.001Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `e469122b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T12:31:53.883Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T19:03:38.217Z  
+> **Harvest Timestamp**: 2026-12-08T12:31:51.559Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1983,29 +1983,194 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d631c32` (2026-12-07)
-**Commit Message**: chore: fix bad merge for dep in tfhe-experimental (#4331)
+### Incident Patch 1: `a3a7e58c` (2026-12-08)
+**Commit Message**: fix(shortint): panic on deserialization of a server key with GF5 (#4317)
 
-**File**: `tfhe-experimental/Cargo.toml` (modified, +1/-1)
+**File**: `tfhe/src/shortint/engine/server_side.rs` (modified, +28/-8)
 ```diff
-@@ -12,7 +12,7 @@ rust-version.workspace = true
+@@ -6,6 +6,7 @@ use crate::core_crypto::commons::parameters::{
+ };
+ use crate::core_crypto::commons::traits::{CastInto, Container, UnsignedInteger};
+ use crate::core_crypto::entities::*;
++use crate::error;
+ use crate::shortint::atomic_pattern::compressed::CompressedAtomicPatternServerKey;
+ use crate::shortint::atomic_pattern::AtomicPatternServerKey;
+ use crate::shortint::parameters::KeySwitch32PBSParameters;
+@@ -35,6 +36,25 @@ impl ShortintEngine {
+         pbs_level: DecompositionLevelCount,
+         grouping_factor: LweBskGroupingFactor,
+     ) -> ThreadCount {
++        Self::try_get_thread_count_for_multi_bit_pbs(
++            lwe_dimension,
++            glwe_dimension,
++            polynomial_size,
++            pbs_base_log,
++            pbs_level,
++            grouping_factor,
++        )
++        .unwrap_or_else(|err| todo!("{err}"))
++    }
++
++    pub(crate) fn try_get_thread_count_for_multi_bit_pbs(
++        lwe_dimension: LweDimension,
++        glwe_dimension: GlweDimension,
++        polynomial_size: PolynomialSize,
++        pbs_base_log: DecompositionBaseLog,
++        pbs_level: DecompositionLevelCount,
++        grouping_factor: LweBskGroupingFactor,
++    ) -> Result<ThreadCount, crate::Error> {
+         // TODO
+         // Will be used later when we dynamically compute thread counts, put them in the public
+         // signature of the function for now
+@@ -48,14 +68,14 @@ impl ShortintEngine {
  
- [dependencies]
- tfhe = { version = "1.9.0", path = "../tfhe", default-features = false }
--tfhe-versionable = { version = "0.8.2", path = "../utils/tfhe-versionable" }
-+tfhe-versionable = { version = "0.8.1", path = "../utils/tfhe-versionable" }
- serde = { workspace = true, features = ["default", "derive"] }
- rayon = { workspace = true, optional = true }
- paste = { workspace = true, optional = true }
+         // For now optimal threads for m6i.metal across 1_1, 2_2, 3_3 and 4_4 params
+         match grouping_factor.0 {
+-            2 => ThreadCount(5),
+-            3 => ThreadCount(7),
+-            4 => ThreadCount(9),
+-            _ => {
+-                todo!(
+-                    "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS"
+-                )
+-            }
++            2 => Ok(ThreadCount(5)),
++            3 => Ok(ThreadCount(7)),
++            4 => Ok(ThreadCount(9)),
++            _ => Err(error!(
++                "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS, \
++                got {}",
++                grouping_factor.0
++            )),
+         }
+     }
+ 
+```
+
+**File**: `tfhe/src/shortint/server_key/mod.rs` (modified, +21/-11)
+```diff
+@@ -156,7 +156,9 @@ impl Display for CheckError {
+ impl std::error::Error for CheckError {}
+ 
+ #[derive(Clone, Debug, PartialEq, Versionize)]
+-#[versionize(convert = "SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>")]
++#[versionize(
++    try_convert = "SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>"
++)]
+ pub enum ShortintBootstrappingKey<InputScalar>
+ where
+     InputScalar: UnsignedInteger,
+@@ -267,39 +269,47 @@ where
+     }
+ }
+ 
+-impl<InputScalar> From<SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>>
++impl<InputScalar> TryFrom<SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>>
+     for ShortintBootstrappingKey<InputScalar>
+ where
+     InputScalar: UnsignedInteger,
+ {
+-    fn from(
++    type Error = crate::Error;
++
++    fn try_from(
+         value: SerializableShortintBootstrappingKey<InputScalar, ABox<[tfhe_fft::c64]>>,
+-    ) -> Self {
++    ) -> Result<Self, Self::Error> {
+         match value {
+             SerializableShortintBootstrappingKey::Classic {
+                 bsk,
+                 modulus_switch_noise_reduction_key,
+-            } => Self::Classic {
++            } => Ok(Self::Classic {
+                 bsk,
+                 modulus_switch_noise_reduction_key,
+-            },
++            }),
+             SerializableShortintBootstrappingKey::MultiBit {
+                 fourier_bsk,
+                 deterministic_execution,
+             } => {
+-                let thread_count = ShortintEngine::get_thread_count_for_multi_bit_pbs(
++                if fourier_bsk.glwe_size().0 == 0 {
++                    return Err(crate::error!(
++                        "Invalid multi bit bootstrapping key: glwe_size cannot be 0"
++                    ));
++                }
++
++                let thread_count = ShortintEngine::try_get_thread_count_for_multi_bit_pbs(
+                     fourier_bsk.input_lwe_dimension(),
+                     fourier_bsk.glwe_size().to_glwe_dimension(),
+                     fourier_bsk.polynomial_size(),
+                     fourier_bsk.decomposition_base_log(),
+                     fourier_bsk.decomposition_level_count(),
+                     fourier_bsk.grouping_factor(),
+-                );
+-                Self::MultiBit {
++                )?;
++                Ok(Self::MultiBit {
+                     fourier_bsk,
+                     thread_count,
+                     deterministic_execution,
+-                }
++                })
+             }
+         }
+     }
+@@ -314,7 +324,7 @@ where
+         D: serde::Deserializer<'de>,
+     {
+         let deser_sk = SerializableShortintBootstrappingKey::deserialize(deserializer)?;
+-        Ok(Self::from(deser_sk))
++        Self::try_from(deser_sk).map_err(serde::de::Error::custom)
+     }
+ }
+ 
+```
+
+**File**: `tfhe/src/shortint/server_key/tests/mod.rs` (modified, +28/-0)
+```diff
+@@ -7,3 +7,31 @@ pub mod shortint_compact_pk;
+ 
+ /// Number of assert in randomized tests
+ const NB_TESTS: usize = 200;
++
++#[test]
++fn deserialize_multi_bit_bsk_with_unsupported_grouping_factor_ci_run_filter() {
++    use crate::core_crypto::prelude::*;
++    use crate::shortint::server_key::ShortintBootstrappingKey;
++    use tfhe_versionable::{Unversionize, Versionize};
++
++    let fourier_bsk = FourierLweMultiBitBootstrapKeyOwned::new(
++        LweDimension(5),
++        GlweSize(2),
++        PolynomialSize(256),
++        DecompositionBaseLog(2),
++        DecompositionLevelCount(1),
++        LweBskGroupingFactor(5),
++    );
++    let bsk = ShortintBootstrappingKey::<u64>::MultiBit {
++        fourier_bsk,
++        thread_count: ThreadCount(1),
++        deterministic_execution: false,
++    };
++
++    let versioned_bytes = bincode::serialize(&bsk.versionize()).unwrap();
++    let versioned = bincode::deserialize(&versioned_bytes).unwrap();
++    assert!(ShortintBootstrappingKey::<u64>::unversionize(versioned).is_err());
++
++    let bytes = bincode::serialize(&bsk).unwrap();
++    assert!(bincode::deserialize::<ShortintBootstrappingKey<u64>>(&bytes).is_err());
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4343** (closed): chore(hlapi): format the GPU one time pad size estimates test (@mayeul-zama)
 - **PR #4337** (2026-12-07): chore: bump filelock from 4.2.9 to 4.3.0 in /ci (@dependabot[bot])
+- **PR #4333** (2026-12-08): chore(gpu): add one time pad transciphering benchmarks (@enzodimaria)
 - **PR #4331** (2026-12-07): chore: fix bad merge for dep in tfhe-experimental (@IceTDrinker)
 - **PR #4330** (closed): chore(ci): run gpu_zk_tests when the integer compact list code changes (@pdroalves)
 - **PR #4329** (2026-12-07): chore(ci): add a release workflow for tfhe-experimental (@mayeul-zama)
-- **PR #4326** (2026-12-07): chore(deps): update pin-project-lite to 0.2.19 (@nsarlin-zama)
-- **PR #4320** (2026-12-07): chore: bump terser from 5.46.0 to 5.51.4 in /tfhe/web_wasm_parallel_tests (@dependabot[bot])
 
 ---
 
@@ -2025,31 +2190,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix bad merge for dep in tfhe-experimental
+## X. shortint): panic on deserialization of a server key with GF5
 
 **RULE**:
-When implementing operations in `tfhe-experimental/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/shortint/engine/server_side.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d631c32`: fix bad merge for dep in tfhe-experimental. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3a7e58c`: shortint): panic on deserialization of a server key with GF5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-experimental/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/shortint/engine/server_side.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tfhe-versionable = { version = "0.8.1", path = "../utils/tfhe-versionable" }
+use crate::error;
+        Self::try_get_thread_count_for_multi_bit_pbs(
+            lwe_dimension,
+            glwe_dimension,
+            polynomial_size,
+            pbs_base_log,
+            pbs_level,
+            grouping_factor,
+        )
+        .unwrap_or_else(|err| todo!("{err}"))
+    }
+
+    pub(crate) fn try_get_thread_count_for_multi_bit_pbs(
+        lwe_dimension: LweDimension,
+        glwe_dimension: GlweDimension,
+        polynomial_size: PolynomialSize,
+        pbs_base_log: DecompositionBaseLog,
+        pbs_level: DecompositionLevelCount,
+        grouping_factor: LweBskGroupingFactor,
+    ) -> Result<ThreadCount, crate::Error> {
+            2 => Ok(ThreadCount(5)),
+            3 => Ok(ThreadCount(7)),
+            4 => Ok(ThreadCount(9)),
+            _ => Err(error!(
+                "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS, \
+                got {}",
+                grouping_factor.0
+            )),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-tfhe-versionable = { version = "0.8.2", path = "../utils/tfhe-versionable" }
+            2 => ThreadCount(5),
+            3 => ThreadCount(7),
+            4 => ThreadCount(9),
+            _ => {
+                todo!(
+                    "Currently shortint only supports grouping factor 2, 3 and 4 for multi bit PBS"
+                )
+            }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d631c32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3a7e58c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

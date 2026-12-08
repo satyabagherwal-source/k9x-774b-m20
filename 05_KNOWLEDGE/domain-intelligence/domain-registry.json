@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T12:08:36.606Z",
+  "last_updated": "2026-12-08T12:32:06.411Z",
   "total_records": 3632,
   "domains": {
     "A": {
@@ -11445,8 +11445,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "0186b5fd926db0eebe493d66a61260747347e07fe323651df5a1bc515fbcbb9d",
-      "created_at": "2026-12-06T21:46:43.408Z"
+      "content_hash": "eac224c513b55e768633e567ca72fa4ab1dddc9ff1c31f837c641240b8e1f37b",
+      "created_at": "2026-12-08T12:31:45.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11481,8 +11481,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "0a02c3a86a67eccc36901882da2363a0815a8e53ff512bfae8731cb7a6018497",
-      "created_at": "2026-12-07T19:03:40.259Z"
+      "content_hash": "ccf3c5961a8c878e65a5029ee23eac434e08a3baae3a5d3b2ac9dfbf32a64db8",
+      "created_at": "2026-12-08T12:31:54.255Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -11490,8 +11490,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "ec448a2c980a8a0cdbe46de14e1ea59527694518fc395f81bd65c68d7ac4ab99",
-      "created_at": "2026-12-06T21:47:02.190Z"
+      "content_hash": "1c0b1c2b402cc16fbe9c8b844c8f069733569321c6f337c2b66f5517c1685f22",
+      "created_at": "2026-12-08T12:32:03.399Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -13689,8 +13689,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "2af8c1a289660de1b9b037be7251bee40c6e0dc5c44e3f553fdef20625660cca",
-      "created_at": "2026-12-07T23:54:26.240Z"
+      "content_hash": "ade90726bdc41796f7630184603baebe05037f53084fe932e5e704272e38ab9d",
+      "created_at": "2026-12-08T12:31:58.969Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -25163,8 +25163,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "c23bc262d29ed44b4c01ff040f930a99e51c7ce3e2e32a686d74ea6332943f30",
-      "created_at": "2026-12-05T12:08:41.226Z"
+      "content_hash": "4a65394461f361fc396ee88f6db987cc67832bb4d464c2070bbb27af2151bb07",
+      "created_at": "2026-12-08T12:31:49.571Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -25172,8 +25172,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "5af7c5d62d07c820ffda06b45da2050edf9d86ce030285caa0bca6d60e1fb1a0",
-      "created_at": "2026-12-05T12:08:56.045Z"
+      "content_hash": "ea0613e34b217ac008cadac557231c951042fa69eae694a3c04e8d2ecf5c4848",
+      "created_at": "2026-12-08T12:32:06.411Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -45728,8 +45728,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-OCR-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-research-knowledge-intelligence-openbmb-minicpm-ocr-1.md",
       "repository": "openbmb/MiniCPM-OCR-1.0",
-      "content_hash": "168687ed9c6f9759a0590210c23f0c2fa2f199bad1ce24427d2dea5ad940fcba",
-      "created_at": "2026-12-03T21:53:46.364Z"
+      "content_hash": "6b08986102706ef01b872f2ab253bf6bba98f2eaf04750d96218aa289474fa48",
+      "created_at": "2026-12-08T12:31:40.992Z"
     },
     "DOM-D-776ABDA3": {
       "record_id": "DOM-D-776ABDA3",
@@ -45779,8 +45779,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-ocr-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-ocr-1-0-learnings-research-knowledge-intelligence-hf-openbmb-.md",
       "repository": "hf-openbmb-minicpm-ocr-1.0-learnings",
-      "content_hash": "9a74b56110f60b1cc211d12a86c889c1b2597b86a168a7ca4cc3557680b75e32",
-      "created_at": "2026-12-03T21:54:11.015Z"
+      "content_hash": "fbc465aa6192c9f2ef60e1cfe2b2f5dd02373bbfa3d0a78f8205f626436a4c08",
+      "created_at": "2026-12-08T12:32:04.537Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-core-invariants",

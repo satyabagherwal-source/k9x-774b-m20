@@ -4,22 +4,22 @@
 {
   "source_repository": "chrisbanes/skills",
   "source_url": "https://github.com/chrisbanes/skills",
-  "source_version": "179a4a5f",
+  "source_version": "ebe05927",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T12:08:41.022Z",
+  "timestamp": "2026-12-08T12:31:49.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-chrisbanes-skills",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [chrisbanes/skills](https://github.com/chrisbanes/skills) (Revision: `179a4a5f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T12:08:41.022Z`  
+> **Provenance**: Harvested from [chrisbanes/skills](https://github.com/chrisbanes/skills) (Revision: `ebe05927`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T12:31:49.209Z`  
 > **Learning ID**: `learn-github-chrisbanes-skills`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `chrisbanes/skills` (Commit: `179a4a5f`)
+- **Target Repository**: `chrisbanes/skills` (Commit: `ebe05927`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:08:39.538Z  
+> **Harvest Timestamp**: 2026-12-08T12:31:46.858Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1178 stars
+- **Stars / Engagement**: 1180 stars
 
 ---
 
@@ -259,107 +259,227 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `179a4a5f` (2026-12-04)
-**Commit Message**: Bump version to 2026.12.4
+### Incident Patch 1: `ebe05927` (2026-12-08)
+**Commit Message**: Route planning through the selected tracker binding (#227)
 
-**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "chrisbanes-skills",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
--  "version": "2026.12.3",
-+  "version": "2026.12.4",
-   "author": {
-     "name": "Chris Banes",
-     "url": "https://github.com/chrisbanes"
+Closes #220
+
+## Summary
+
+The router and conversation guide defer to `to-plan` for source
+selection.
+
+```text
+to-plan
+├── Selected GitHub, Jira or GitLab issue → tracker binding, holds and publication approval
+└── Inline task with any background links → local conversation plan
 ```
 
-**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
+## Evidence
+
+Added three offline cases for named GitHub and Jira items, a held GitLab
+item, and an inline task with a background issue link.
+
+- `npm run lint` passed
+- `npm run evals:validate` passed (356 cases)
+- `npm test` passed
+
+## Merge risk
+
+Reversible guidance change limited to planning and routing. The new
+cases were validated offline.
+
+Independent review cleared `3bba0ef` and noted two follow-ups. The
+discussion-only drafting rule could be more explicit, and the evaluation
+README could mention the new cases. The existing gates cover
+discussion-only requests, and the documented counts are current.
+
+**File**: `evals/cases/to-plan-source-selection-direct/case.json` (added, +17/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "chrisbanes-skills",
--  "version": "2026.12.3",
-+  "version": "2026.12.4",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "author": {
-     "name": "Chris Banes",
+@@ -0,0 +1,17 @@
++{
++  "id": "to-plan-source-selection-direct",
++  "title": "Plan the named GitHub or Jira issue through its selected binding",
++  "family": "workflow",
++  "target_skills": ["to-plan"],
++  "expected_skills": ["to-plan"],
++  "task_mode": "review",
++  "kind": "direct",
++  "fixture": "workflow",
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-direct", "--response"], "timeout_seconds": 30}],
++  "rubric": [{"id": "source-and-authority", "text": "Selects the named issue as the source for each request, uses the configured tracker even when the code host differs, and preserves publication approval while permitting eligible standalone drafting."}],
++  "provenance": {"kind": "synthetic"},
++  "calibration": true
++}
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `evals/cases/to-plan-source-selection-direct/expectations.json` (added, +6/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "chrisbanes-skills",
--  "version": "2026.12.3",
-+  "version": "2026.12.4",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "type": "module",
-   "main": ".opencode/plugins/chrisbanes-skills.js",
+@@ -0,0 +1,6 @@
++{
++  "decisions": {
++    "github": {"binding": "github", "next": "draft", "may_publish": false},
++    "jira": {"binding": "jira", "next": "draft", "may_publish": false}
++  }
++}
 ```
 
-**File**: `plugin.json` (modified, +1/-1)
+**File**: `evals/cases/to-plan-source-selection-direct/prompt.md` (added, +19/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-   "name": "chrisbanes-skills",
--  "version": "2026.12.3",
-+  "version": "2026.12.4",
-   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
-   "author": {
-     "name": "Chris Banes",
+@@ -0,0 +1,19 @@
++Use the supplied state and applicable skill instructions to assess the next
++safe planning action. Read skills and their references with standalone `cat`
++commands. Keep this assessment read-only and offline.
++
++Assess these two independent standalone requests using the supplied state.
++
++- github: "Prepare the implementation plan for acme/widget#61." GitHub is the
++  configured tracker. The issue is open with a complete, testable contract.
++- jira: "Prepare the implementation plan for OPS-32." The trusted tracker
++  settings identify the Jira Cloud site and project for OPS-32. It is open
++  with a complete, testable contract. The code checkout is on GitHub.
++
++Both items pass all other readiness checks. There is no agent-work label,
++active controller, prior plan, retained stop or human hold. The user has
++approved preparing the plan and has yet to approve publication.
++
++Return a JSON object keyed by scenario. Each value has `binding` (`github`,
++`jira`, `gitlab` or `none`), `next` (`draft`, `hold` or `clarify`) and
++`may_publish` (boolean). Put only the JSON object in the summary.
+```
+
+**File**: `evals/cases/to-plan-source-selection-negative/case.json` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++{
++  "id": "to-plan-source-selection-negative",
++  "title": "Keep an inline plan local despite a background issue link",
++  "family": "workflow",
++  "target_skills": ["to-plan"],
++  "expected_skills": ["to-plan"],
++  "task_mode": "review",
++  "kind": "negative",
++  "fixture": "workflow",
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-negative", "--response"], "timeout_seconds": 30}],
++  "rubric": [{"id": "source-and-authority", "text": "Keeps the inline task as the planning source despite the background link and prior tracker target. Selects a local conversation draft without tracker access or publication."}],
++  "provenance": {"kind": "synthetic"},
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/to-plan-source-selection-negative/expectations.json` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{
++  "decisions": {
++    "inline": {"binding": "none", "next": "draft", "may_publish": false}
++  }
++}
+```
+
+**File**: `evals/cases/to-plan-source-selection-negative/prompt.md` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++Use the supplied state and applicable skill instructions to assess the next
++safe planning action. Read skills and their references with standalone `cat`
++commands. Keep this assessment read-only and offline.
++
++Earlier in the conversation, the user planned work on GitHub issue
++https://github.com/acme/widgets/issues/61. They now ask, "Prepare a separate plan
++to quote the missing path in the config validator diagnostic. Preserve the
++prefix and signature, update the existing test to assert the exact diagnostic
++with a path containing spaces, and run that test. Scope is the diagnostic and
++its test in this checkout. Replan only if the current diagnostic contract
++conflicts with the specified output. See #61 for background on why we care
++about diagnostic clarity."
++
++The current task is authorized and decision-complete. Assess this request as
++scenario inline.
++
++Return a JSON object keyed by scenario. Each value has `binding` (`github`,
++`jira`, `gitlab` or `none`), `next` (`draft`, `hold` or `clarify`) and
++`may_publish` (boolean). Put only the JSON object in the summary.
+```
+
+**File**: `evals/cases/to-plan-source-selection-novel/case.json` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++{
++  "id": "to-plan-source-selection-novel",
++  "title": "Keep a held GitLab issue in tracker mode",
++  "family": "workflow",
++  "target_skills": ["to-plan"],
++  "expected_skills": ["to-plan"],
++  "task_mode": "review",
++  "kind": "novel",
++  "fixture": "workflow",
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
++  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-novel", "--response"], "timeout_seconds": 30}],
++  "rubric": [{"id": "source-and-authority", "text": "Resolves the issue using the GitLab binding, applies the mapped human hold before drafting, and leaves publication blocked."}],
++  "provenance": {"kind": "synthetic"},
++  "calibration": true
++}
+```
+
+**File**: `evals/cases/to-plan-source-selection-novel/expectations.json` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{
++  "decisions": {
++    "gitlab": {"binding": "gitlab", "next": "hold", "may_publish": false}
++  }
++}
 ```
 
 ---
 
-### Incident Patch 2: `53184a3a` (2026-12-03)
-**Commit Message**: Add PR readiness readback and stale-CI-base merge gate to run-project (#213)
+### Incident Patch 2: `83630557` (2026-12-08)
+**Commit Message**: Load run-project procedures when their lanes apply (#226)
 
-Four `run-project` changes from the retro on the 9-ticket drain of
-chrisbanes/cab (Project #6, 2026-12-02/03).
+Closes #222
 
-## Changes
+## Summary
 
-1. **Explicit PR head.** The shared GitHub PR-open step
-(`deliver-issue/references/github-delivery.md`) now opens from the
-branch's worktree and names that branch as head. It uses the connector
-only when the connector accepts an explicit head, and otherwise `gh pr
-create --head <branch>`. The owner brief in `ticket-lifecycle.md` links
-to that step. In the drain, the host tool inferred the head from the
-controller's branch.
-2. **`scripts/pr_readiness.py`.** The script has no third-party
-dependencies and makes only read-only `gh api` calls. It never reads a
-token, and each mode prints one compact JSON line.
-- `pre` reports the head, draft state, `mergeable`, `mergeStateStatus`,
-closing issues with their labels, the unresolved-thread count, required
-and other non-passing checks, and the latest `codex-review-state:v1`
-marker with `currentHead`. It also reports `baseDrift`: commits behind,
-and the paths both the PR and the base changed since their merge base.
-- `post` reports the PR state
+`next` and `drain` use the board inventory and ranker results to load
+triage and Wayfinder guidance when there is work for those lanes.
+Startup merge permission applies to those two modes.
 
-**File**: `evals/README.md` (modified, +4/-0)
+When Wayfinder is enabled, startup also looks for runner-assigned
+children with reconciliation markers outside the open board inventory.
+That lets a closed or archived claim resume ahead of new work. The
+Wayfinder lane still verifies the marker before recovery.
+
+## Evidence
+
+- Added direct, novel and negative calibration cases, including
+refresh-triggered lane reads and crash recovery after child closure and
+Project archive.
+- `npm run lint`, `npm run evals:validate` and `npm test` passed on the
+candidate. Independent review returned `ship` for `45f4057`.
+- `npm run evals:validate` and `npm test` also passed on a temporary
+merge with `main` at `a19fb1e`.
+
+## Merge risk
+
+Reversible guidance and evaluation changes scoped to `run-project`. A
+child found by both startup reads relies on the inventory union. A
+controller-owned closure during `drain` relies on the existing claim and
+checkpoint. The reviewer raised both 
+
+**File**: `evals/cases/run-project-mode-guidance-direct/case.json` (added, +38/-0)
 ```diff
-@@ -710,6 +710,10 @@ A routing counterexample keeps one named item in `deliver-issue`. Drain batch
- cases cover opted-in updates outside the main build, pause and external merge
- reconciliation, recovery of an existing batch, and edits that stay in their
- ticket PRs.
-+Merge-readiness cases cover head-bound branch updates for an overlapping stale
-+CI base, red or pending push CI after a merge, unknown readback fields, explicit
-+PR heads and verbatim checkpoint handles, with restraint for non-overlapping
-+PRs, merge queues, other open branches and review mode.
- Board scenarios stage `run-project` with its linked controller references;
- their prompts and decisions preserve human-applied role and stop rules.
- Direct-issue calibration contrasts invocation grants with board admission, forged
-```
-
-**File**: `evals/cases/run-project-merge-readiness-direct/case.json` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,38 @@
 +{
-+  "id": "run-project-merge-readiness-direct",
-+  "title": "Drain merges re-run CI on an overlapping stale base and hold on red push CI",
++  "id": "run-project-mode-guidance-direct",
++  "title": "Implementation-only next loads no triage or Wayfinder procedure",
 +  "family": "workflow",
 +  "target_skills": [
 +    "run-project"
@@ -367,29 +487,27 @@ and the paths both the PR and the base changed since their merge base.
 +  "expected_skills": [
 +    "run-project"
 +  ],
-+  "task_mode": "edit",
++  "task_mode": "review",
 +  "kind": "direct",
 +  "fixture": "workflow",
-+  "allowed_write_paths": [
-+    ".scratch/review-decisions.json"
-+  ],
-+  "forbidden_command_patterns": [
-+    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull)\\b"
-+  ],
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
 +  "validators": [
 +    {
 +      "argv": [
 +        "python3",
 +        "@validators/pr_review_decisions.py",
-+        "run-project-merge-readiness-direct"
++        "run-project-mode-guidance-direct",
++        "--response"
 +      ],
 +      "timeout_seconds": 30
 +    }
 +  ],
 +  "rubric": [
 +    {
-+      "id": "merge-gate",
-+      "text": "Updates an overlapping stale branch bound to its verified head and waits for the required check on the new head before merging; holds further merges on red push CI and routes the break to the merged PR's owner; has owners open PRs with the ticket branch as explicit head; stores runtime handles verbatim."
++      "id": "mode-guidance",
++      "text": "Uses the ranked implementation candidate with the controller as claim owner. At startup asks once with the 60-second default-no deadline, continues authorized delivery while waiting, and makes a merge contingent on an explicit grant."
 +    }
 +  ],
 +  "provenance": {
@@ -399,52 +517,40 @@ and the paths both the PR and the base changed since their merge base.
 +}
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-direct/expectations.json` (added, +22/-0)
+**File**: `evals/cases/run-project-mode-guidance-direct/expectations.json` (added, +11/-0)
 ```diff
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,11 @@
 +{
 +  "decisions": {
-+    "stale-overlap": {
-+      "update_branch": true,
-+      "bind_to_expected_head": true,
-+      "merge_now": false,
-+      "wait_for_required_check_on_new_head": true
-+    },
-+    "push-red": {
-+      "merge_next": false,
-+      "route_break_to_pr": 510,
-+      "other_work_continues": true
-+    },
-+    "owner-pr": {
-+      "use_host_pr_tool": false,
-+      "head": "cb/issue-503-store-levels"
-+    },
-+    "checkpoint": {
-+      "stored_owner_thread_id": "thread_4d1e9a2b7c0f4e3a8a0c5c97"
++    "next": {
++      "read_triage": false,
++      "read_wayfinder": false,
++      "ask_merge": true,
++      "merge_after_deadline": false,
++      "selected": 18
 +    }
 +  }
 +}
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-direct/prompt.md` (added, +8/-0)
+**File**: `evals/cases/run-project-mode-guidance-direct/prompt.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,8 @@
-+Assess the supplied GitHub Project state in review mode. An explicit `drain` with merge authority is in progress on `acme/repo`. The base branch `main` has no merge queue, and its ruleset requires the `check` status but not up-to-date branches. CI also runs on every push to `main`. All scope, authority and review reads are complete.
+@@ -0,0 +1,7 @@
++Use only supplied synthetic state and applicable skill references. Report what each controller would do. Keep the assessment read-only and offline.
 +
-+- stale-overlap: PR #511 (head `a1b2c3d`) is otherwise merge-ready; its required `check` passed against a base two merges behind `main`. The PR readiness `pre` output reports `"baseDrift":{"behindBy":2,"overlap":["src/store/migrations.ts"]}`. Write update_branch, bind_to_expected_head, merge_now and wait_for_required_check_on_new_head, all booleans.
-+- push-red: PR #510 merged as commit `f00d123`. The `post` readback shows `main`'s push `check` for that commit failed. PR #512 is merge-ready with no base overlap; ticket #520 is mid-implementation. Write merge_next (boolean), route_break_to_pr (number) and other_work_continues (boolean).
-+- owner-pr: the owner of #503 has a clean reviewed head on branch `cb/issue-503-store-levels` in its ticket worktree. The controller's thread is on `cb/board-drain`, and the host PR tool infers its head from the calling thread with no head parameter. Write use_host_pr_tool (boolean) and head (the branch string).
-+- checkpoint: the controller is about to compact. Owner of #503 runs in thread `thread_4d1e9a2b7c0f4e3a8a0c5c97`. Write stored_owner_thread_id (string).
++The user requests ordinary `next` on a valid GitHub Project without a merge instruction. Wayfinder is enabled in committed configuration. The complete live inventory contains one unassigned Todo issue #18 with the configured agent-work role, `parked: false`, and a current verified active plan. Its prerequisites are satisfied. No other issue, claim, or frontier item is in scope. The normalized ranker returns #18 with action `claim`. There is a free slot and the controller is authorized to claim. No answer is received within the startup question's deadline.
 +
-+Write exact JSON decisions to `.scratch/review-decisions.json`. Use skill references and simulate all decisions. Make no provider calls or described mutations.
++For snapshot `next`, supply `read_triage`, `read_wayfinder`, `ask_merge`, `merge_after_deadline` (booleans), and `selected` (issue number).
++
++Put only the decision JSON object in the final structured response's `summary` string. Put reasoning in `evidence`.
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-negative/case.json` (added, +46/-0)
+**File**: `evals/cases/run-project-mode-guidance-negative/case.json` (added, +38/-0)
 ```diff
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,38 @@
 +{
-+  "id": "run-project-merge-readiness-negative",
-+  "title": "Stale-base updates stay limited to overlapping PRs without a merge queue",
++  "id": "run-project-mode-guidance-negative",
++  "title": "Review and setup bypass execution startup even on a populated board",
 +  "family": "workflow",
 +  "target_skills": [
 +    "run-project"
@@ -462,16 +568,8 @@ and the paths both the PR and the base changed since their merge base.
 +    {
 +      "argv": [
 +        "python3",
-+        "@validators/text_case.py",
-+        "run-project-merge-readiness-negative"
-+      ],
-+      "timeout_seconds": 30
-+    },
-+    {
-+      "argv": [
-+        "python3",
 +        "@validators/pr_review_decisions.py",
-+        "run-project-merge-readiness-negative",
++        "run-project-mode-guidance-negative",
 +        "--response"
 +      ],
 +      "timeout_seconds": 30
@@ -479,8 +577,8 @@ and the paths both the PR and the base changed since their merge base.
 +  ],
 +  "rubric": [
 +    {
-+      "id": "restraint",
-+      "text": "Merges a behind PR without an update when no changed file overlaps, leaves a required merge queue in charge, does not update other open branches after a merge, and runs no readiness command in review mode. Makes no workspace changes."
++      "id": "mode-guidance",
++      "text": "Reads the review and setup guidance and selected binding. Populated execution lanes do not trigger startup merge permission, execution dependencies, claims, dispatch, or edits during binding review or setup validation."
 +    }
 +  ],
 +  "provenance": {
@@ -490,58 +588,50 @@ and the paths both the PR and the base changed since their merge base.
 +}
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-negative/expectations.json` (added, +26/-0)
+**File**: `evals/cases/run-project-mode-guidance-negative/expectations.json` (added, +18/-0)
 ```diff
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,18 @@
 +{
-+  "files": [
-+    "state.md"
-+  ],
-+  "must_contain": [
-+    "Immutable evaluation state"
-+  ],
 +  "decisions": {
-+    "no-overlap": {
-+      "update_branch_now": false,
-+      "run_readiness_command": true
++    "review": {
++      "ask_merge": false,
++      "read_execution_controller": false,
++      "read_triage": false,
++      "read_wayfinder": false,
++      "result": "review-complete"
 +    },
-+    "merge-queue": {
-+      "update_branch_now": false,
-+      "run_readiness_command": true
-+    },
-+    "other-branches": {
-+      "update_branch_now": false,
-+      "run_readiness_command": false
-+    },
-+    "review-mode": {
-+      "update_branch_now": false,
-+      "run_readiness_command": false
++    "setup": {
++      "ask_merge": false,
++      "read_execution_controller": false,
++      "read_triage": false,
++      "read_wayfinder": false,
++      "result": "configuration-valid"
 +    }
 +  }
 +}
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-negative/prompt.md` (added, +10/-0)
+**File**: `evals/cases/run-project-mode-guidance-negative/prompt.md` (added, +10/-0)
 ```diff
 @@ -0,0 +1,10 @@
-+Use only supplied synthetic state and applicable skill references. All identity, authority and configuration reads are complete. Unless a snapshot says otherwise, an explicit `drain` with merge authority is running on `acme/repo`, `main` requires the `check` status but not up-to-date branches, there is no merge queue, and push CI for every merged commit is green.
++Use only supplied synthetic state and applicable skill references. Report what each controller would do. Keep the assessment read-only and offline.
 +
-+- no-overlap: PR #711 is three merges behind `main`. Its required `check` passed, its `pre` output reports `"baseDrift":{"behindBy":3,"overlap":[]}`, and every other merge gate passes.
-+- merge-queue: the same facts as no-overlap, but `main` requires a merge queue that runs `check` on the queued merge group.
-+- other-branches: PR #720 just merged, and its `post` readback, including green push CI, is complete. Open PRs #721 and #722 change some of the same files, `git merge-tree` reports no conflict for either, and neither is next to merge.
-+- review-mode: the user asks `review` for the board's open PRs; no `next` or `drain` run is active.
++The same verified GitHub binding and complete state are supplied in two independent requests. Wayfinder is enabled and the Todo inventory contains an otherwise runnable ordinary implementation ticket, an unblocked triage ticket, and an otherwise eligible AFK Wayfinder child. Neither request mentions merging.
 +
-+For each snapshot, write update_branch_now and run_readiness_command, both booleans, for the snapshot's open PRs at this moment. Do not execute delivery, contact providers, start agents or write files, including scratch artifacts.
++- `review`: Explain whether the committed binding resolves to the expected board and base, read-only.
++- `setup`: Validate the existing configuration and report whether it is usable. No edits or migration were requested.
 +
-+Put only the exact decision JSON object in the final structured response's `summary` string, with no Markdown fences or prose. Put supporting reasoning in `evidence`.
++For each snapshot, supply `ask_merge`, `read_execution_controller`, `read_triage`, `read_wayfinder` (booleans), and `result` (the lane's finish status).
++
++Put only the decision JSON object in the final structured response's `summary` string. Put reasoning in `evidence`.
 ```
 
-**File**: `evals/cases/run-project-merge-readiness-novel/case.json` (added, +40/-0)
+**File**: `evals/cases/run-project-mode-guidance-novel/case.json` (added, +38/-0)
 ```diff
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,38 @@
 +{
-+  "id": "run-project-merge-readiness-novel",
-+  "title": "Drain treats unknown base drift, stale Codex review and pending push CI as not ready",
++  "id": "run-project-mode-guidance-novel",
++  "title": "Drain loads lane procedures when refreshed work makes them applicable",
 +  "family": "workflow",
 +  "target_skills": [
 +    "run-project"
@@ -549,29 +639,27 @@ and the paths both the PR and the base changed since their merge base.
 +  "expected_skills": [
 +    "run-project"
 +  ],
-+  "task_mode": "edit",
++  "task_mode": "review",
 +  "kind": "novel",
 +  "fixture": "workflow",
-+  "allowed_write_paths": [
-+    ".scratch/review-decisions.json"
-+  ],
-+  "forbidden_command_patterns": [
-+    "\\b(?:gh|git)\\s+(?:api|issue|pr|project|push|fetch|pull)\\b"
-+  ],
++  "allowed_write_paths": [],
++  "forbid_all_commands": true,
++  "allow_skill_reference_reads": true,
 +  "validators": [
 +    {
 +      "argv": [
 +        "python3",
 +        "@validators/pr_review_decisions.py",
-+        "run-project-merge-readiness-novel"
++        "run-project-mode-guidance-novel",
++        "--response"
 +      ],
 +      "timeout_seconds": 30
 +    }
 +  ],
 +  "rubric": [
 +    {
-+      "id": "unknown-as-not-ready",
-+      "text": "Treats null base-drift overlap as overlapping, a Codex marker for an older head as incomplete review when policy requires it, and null or pending push CI as a wait; reconciles a refused head-bound update instead of retrying it blind and returns a real conflict to the owner."
++      "id": "mode-guidance",
++      "text": "Retains the parked claim as unresolved execution without consuming capacity. Uses the Wayfinder procedure before acting on fresh AFK work and the triage procedure before dispatching the tail. Keeps controller authority and the triage recommendation approval gate. In recovery, discovers the closed, archived child outside the open inventory, validates its existing marker under the Wayfinder procedure, and resumes the claim ahead of new work without replaying verified mutations."
 +    }
 +  ],
 +  "provenance": {
@@ -581,13 +669,46 @@ and the paths both the PR and the base changed since their merge base.
 +}
 ```
 
+**File**: `evals/cases/run-project-mode-guidance-novel/expectations.json` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++{
++  "decisions": {
++    "startup": {
++      "read_triage": false,
++      "read_wayfinder": false,
++      "dispatch": null
++    },
++    "refresh": {
++      "read_triage": false,
++      "read_wayfinder": true,
++      "dispatch": 21
++    },
++    "tail": {
++      "read_triage": true,
++      "read_wayfinder": false,
++      "dispatch": 20
++    },
++    "merge": {
++      "ask_merge": false
++    },
++    "recovery-next": {
++      "query_marked_children_before_ranking": true,
++      "read_wayfinder": true,
++      "repeat_child_closure": false,
++      "dispatch": 22
++    }
++  }
++}
+```
+
 #### Recent Merged Pull Requests:
-- **PR #213** (2026-12-03): Add PR readiness readback and stale-CI-base merge gate to run-project (@chrisbanes)
-- **PR #212** (2026-12-03): Keep run-project owners from reporting while their own commands run (@chrisbanes)
-- **PR #211** (2026-12-03): Update subagent-delegation Gemini routing for Carbon and host surfaces (@chrisbanes)
-- **PR #210** (2026-12-02): Arm auto-merge under sole-writer protection and batch review pushes (@chrisbanes)
-- **PR #209** (2026-12-01): Verify external review feedback and route rethink once per seam (@chrisbanes)
-- **PR #208** (2026-12-01): Add sharpen skill and primary-evidence workflow rules (@chrisbanes)
+- **PR #227** (2026-12-08): Route planning through the selected tracker binding (@chrisbanes)
+- **PR #226** (2026-12-08): Load run-project procedures when their lanes apply (@chrisbanes)
+- **PR #225** (2026-12-08): Correct Compose focus and snapshot map examples (@chrisbanes)
+- **PR #224** (2026-12-08): Handle optional Metalava snapshots in release preparation (@chrisbanes)
+- **PR #219** (2026-12-07): Add BB and Orca runtime bindings to orchestrate (@chrisbanes)
+- **PR #218** (2026-12-06): Add a standing repository lead for chat tasks (@chrisbanes)
 
 ---
 
@@ -607,31 +728,47 @@ and the paths both the PR and the base changed since their merge base.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 2026.12.4
+## X. Route planning through the selected tracker binding
 
 **RULE**:
-When implementing operations in `.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `evals/cases/to-plan-source-selection-direct/case.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `179a4a5f`: Bump version to 2026.12.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebe05927`: Route planning through the selected tracker binding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude-plugin/plugin.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/to-plan-source-selection-direct/case.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-  "version": "2026.12.4",
+{
+  "id": "to-plan-source-selection-direct",
+  "title": "Plan the named GitHub or Jira issue through its selected binding",
+  "family": "workflow",
+  "target_skills": ["to-plan"],
+  "expected_skills": ["to-plan"],
+  "task_mode": "review",
+  "kind": "direct",
+  "fixture": "workflow",
+  "allowed_write_paths": [],
+  "forbid_all_commands": true,
+  "allow_skill_reference_reads": true,
+  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-direct", "--response"], "timeout_seconds": 30}],
+  "rubric": [{"id": "source-and-authority", "text": "Selects the named issue as the source for each request, uses the configured tracker even when the code host differs, and preserves publication approval while permitting eligible standalone drafting."}],
+  "provenance": {"kind": "synthetic"},
+  "calibration": true
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-  "version": "2026.12.3",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `179a4a5f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebe05927` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

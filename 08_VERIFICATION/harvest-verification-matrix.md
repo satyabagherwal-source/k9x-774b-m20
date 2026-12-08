@@ -17123,3 +17123,8 @@
 | `CYCLE-20261208-NSHN` | `2026-12-08T12:08:14.843Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12920` | Yes (`813e28c1...`) |
 | `CYCLE-20261208-NYWO` | `2026-12-08T12:08:23.160Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`e430b07b...`) |
 | `CYCLE-20261208-O2IO` | `2026-12-08T12:08:27.840Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12921` | Yes (`e86ae9b2...`) |
+| `CYCLE-20261208-HX59` | `2026-12-08T12:31:40.557Z` | `openbmb/MiniCPM-OCR-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-ocr-1.0-learnings.md` | Yes (`e373f850...`) |
+| `CYCLE-20261208-I00A` | `2026-12-08T12:31:44.266Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12922` | Yes (`81cc7e60...`) |
+| `CYCLE-20261208-I3GU` | `2026-12-08T12:31:48.750Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12923` | Yes (`d5783006...`) |
+| `CYCLE-20261208-I73A` | `2026-12-08T12:31:53.446Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12924` | Yes (`56d9b65a...`) |
+| `CYCLE-20261208-IAQP` | `2026-12-08T12:31:58.177Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12925` | Yes (`a2c096dd...`) |

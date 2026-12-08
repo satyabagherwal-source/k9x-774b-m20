@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "461084dc",
+    "sourceVersion": "e03d08f0",
     "license": "NOASSERTION",
-    "contentHash": "f1ceac2e5e14153582ab4a663dad7e0d22139746ee03169c9e404523fd55ea62",
-    "lastHarvestedAt": "2026-12-07T23:54:25.596Z",
+    "contentHash": "a2c096dd837d51be73ec2ca29996a94892770bb8cac13b61a57fc107167a0c33",
+    "lastHarvestedAt": "2026-12-08T12:31:58.182Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "aa6cb272",
+    "sourceVersion": "e469122b",
     "license": "NOASSERTION",
-    "contentHash": "b13b68e71707a8bf83ff263e85f1d49ff72f51510138c2840d361ece4857ca27",
-    "lastHarvestedAt": "2026-12-07T19:03:39.706Z",
+    "contentHash": "56d9b65abaa7a37c26d5c98ef178f4f60e0b989f84e5f645a3b3928e0eae837f",
+    "lastHarvestedAt": "2026-12-08T12:31:53.452Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "ce6bc0c9",
+    "sourceVersion": "be9c9ab6",
     "license": "Apache-2.0",
-    "contentHash": "e122f5c6f7dfc11dc9941a63480cd9d1f71ac5f03aa55e7ab9e68cf75de915e9",
-    "lastHarvestedAt": "2026-12-06T21:46:42.671Z",
+    "contentHash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
+    "lastHarvestedAt": "2026-12-08T12:31:44.271Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "179a4a5f",
+    "sourceVersion": "ebe05927",
     "license": "Apache-2.0",
-    "contentHash": "9f7598a93f2b552c6182350c75960558fabc40032d5367a6224ab6bff1626ea5",
-    "lastHarvestedAt": "2026-12-05T12:08:40.772Z",
+    "contentHash": "d578300676ae7b52eea5d443fe521bdf013adea2a0ba6ecb56d5f169463ce771",
+    "lastHarvestedAt": "2026-12-08T12:31:48.755Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {
@@ -11415,8 +11415,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-OCR-1.0",
     "sourceVersion": "hf-openbmb-minicpm-ocr-1.0",
     "license": "Open-Source",
-    "contentHash": "d7d04d8d7046b604e567230425b77d96a401a96079c94b7a5842cc473d3b8d1a",
-    "lastHarvestedAt": "2026-12-03T21:53:45.965Z",
+    "contentHash": "e373f850ce5b46479909f35399c8f4626dfd2e0c60f8c373df6940a4dbb775c8",
+    "lastHarvestedAt": "2026-12-08T12:31:40.563Z",
     "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0"
   },
   "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b": {

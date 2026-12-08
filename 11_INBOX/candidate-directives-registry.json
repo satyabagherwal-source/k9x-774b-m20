@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T12:08:36.244Z",
+  "last_updated": "2026-12-08T12:32:06.014Z",
   "directives": [
     {
       "id": "CD-001",
@@ -122389,6 +122389,70 @@
       "source_repo": "meshery-meshery",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7533C9-no-mistakes-ci-fixed-ci-failures-on-fix-.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-I0CB",
+      "directive_title": "read nRF54L TIMER00 input frequency from MCU clock",
+      "source_repo": "embassy-rs/embassy",
+      "source_commit": "be9c9ab6",
+      "staged_file": "11_INBOX/candidate-directives/CD-I0CB-read-nrf54l-timer00-input-frequency-from-mcu-clock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IGSE",
+      "directive_title": "Route planning through the selected tracker binding",
+      "source_repo": "chrisbanes-skills-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IGSE-route-planning-through-the-selected-tracker-binding.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I7FF",
+      "directive_title": "panic on deserialization of a server key with GF5",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "e469122b",
+      "staged_file": "11_INBOX/candidate-directives/CD-I7FF-panic-on-deserialization-of-a-server-key-with-gf5.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IB2N",
+      "directive_title": "build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295",
+      "source_repo": "dathere/qsv",
+      "source_commit": "e03d08f0",
+      "staged_file": "11_INBOX/candidate-directives/CD-IB2N-build-deps-bump-anthropics-claude-code-action-from-1-0-294-to-1-0-295.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IEHY",
+      "directive_title": "embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IEHY-embassy-nrf-read-nrf54l-timer00-input-frequency-from-mcu-clock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AB6B3A",
+      "directive_title": "Route planning through the selected tracker binding",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "chrisbanes-skills",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AB6B3A-route-planning-through-the-selected-trac.md",
       "staged_date": "2026-12-08"
     }
   ]
