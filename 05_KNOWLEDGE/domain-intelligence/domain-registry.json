@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T04:18:32.025Z",
+  "last_updated": "2026-12-08T04:29:05.400Z",
   "total_records": 3611,
   "domains": {
     "A": {
@@ -27245,8 +27245,8 @@
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "repository": "koderover/zadig",
-      "content_hash": "b943018d606afc9333ed11a6905117d9d4f74a741cc8e1cf7cad433b990f9276",
-      "created_at": "2026-12-07T01:53:06.026Z"
+      "content_hash": "614171d5603d3bd912602f78eb98c93ef858aadf4b4083892a6cc324c9d17e18",
+      "created_at": "2026-12-08T04:28:54.551Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -27272,8 +27272,8 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-learnings-technical-construction-intelligence-koderover-zadig-le.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "1822258d9834250115485798439c15ae1ec6480183c6e8e9e01cee7988d900d1",
-      "created_at": "2026-12-07T01:53:12.718Z"
+      "content_hash": "f507803cdbb56dcabed79953b0dcb5115a98dad6a9a5341e68c49f18da29f7be",
+      "created_at": "2026-12-08T04:29:03.586Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants",
@@ -29510,8 +29510,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-research-knowledge-intelligence-lodestones-kromoss-core-in.md",
       "repository": "lodestones/Kromoss",
-      "content_hash": "b286cccf538d2668b209c4b9abc4d243a59e600500219408c27bf184b5608a8d",
-      "created_at": "2026-12-03T17:11:22.258Z"
+      "content_hash": "52caa6f029ce3fe5ccf4a36f079837900d0aff10a4bc3a8748dd573d47005c36",
+      "created_at": "2026-12-08T04:28:43.721Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants",
@@ -29519,8 +29519,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-learnings-research-knowledge-intelligence-hf-lodestones-kr.md",
       "repository": "hf-lodestones-kromoss-learnings",
-      "content_hash": "97ba13b2c167a25882259e59cbd1c2bd4bd83b04eb7d7823d5840cec70d5a470",
-      "created_at": "2026-12-03T17:11:44.320Z"
+      "content_hash": "b57286244362de1747f716ed1501f17f3d052f5c46cea7687604e2a19477aaee",
+      "created_at": "2026-12-08T04:29:02.542Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -42286,8 +42286,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "2c0f0d5224d15eedeb4b54868bbc9178f8e1822f351ff226ad2801841c0f6761",
-      "created_at": "2026-12-05T21:50:37.922Z"
+      "content_hash": "63826e362e011e42a6b402a4966fd9ffc66b4f259b04de9fd17fa7d1fb3eb2d2",
+      "created_at": "2026-12-08T04:28:59.062Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -59947,8 +59947,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "273998b43d7df6e9891cbde4ea86509526ae70522be477899be0be263bab9916",
-      "created_at": "2026-12-05T21:50:44.373Z"
+      "content_hash": "5d4c57db653a0e116f654a569971b2433ba8f03c5ac9e98b087df10282eb5eea",
+      "created_at": "2026-12-08T04:29:05.400Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",

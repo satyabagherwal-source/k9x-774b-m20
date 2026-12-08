@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T04:18:25.844Z",
-  "total_cycles_completed": 16097,
-  "total_learnings_persisted": 16097,
-  "total_rules_promoted": 13947,
+  "last_updated": "2026-12-08T04:28:58.516Z",
+  "total_cycles_completed": 16100,
+  "total_learnings_persisted": 16100,
+  "total_rules_promoted": 13948,
   "history": [
-    {
-      "timestamp": "2026-12-07T07:27:20.416Z",
-      "repository": "fb55/htmlparser2",
-      "learningId": "learn-github-fb55-htmlparser2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:27:23.283Z",
-      "repository": "mikepenz/AboutLibraries",
-      "learningId": "learn-github-mikepenz-aboutlibraries",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:38:57.724Z",
-      "repository": "inikulin/parse5",
-      "learningId": "learn-github-inikulin-parse5",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T07:39:04.849Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1382,27 @@
       "repository": "duckdb/duckdb",
       "learningId": "learn-github-duckdb-duckdb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:28:43.452Z",
+      "repository": "lodestones/Kromoss",
+      "learningId": "learn-huggingface-lodestones-kromoss",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:28:53.958Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:28:58.516Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

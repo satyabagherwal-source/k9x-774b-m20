@@ -17036,3 +17036,6 @@
 | `CYCLE-20261208-VF5S` | `2026-12-08T04:18:17.344Z` | `exyte/PopupView` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12880` | Yes (`9704b1ab...`) |
 | `CYCLE-20261208-VGKX` | `2026-12-08T04:18:19.185Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12881` | Yes (`f63d4e3b...`) |
 | `CYCLE-20261208-VLPL` | `2026-12-08T04:18:25.833Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12882` | Yes (`906e2eaa...`) |
+| `CYCLE-20261208-8U9D` | `2026-12-08T04:28:43.441Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`3a3738d4...`) |
+| `CYCLE-20261208-92D7` | `2026-12-08T04:28:53.947Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12883` | Yes (`7394c073...`) |
+| `CYCLE-20261208-95U1` | `2026-12-08T04:28:58.441Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md` | Yes (`2f444329...`) |

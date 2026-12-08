@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "5a2f3d8b",
+    "sourceVersion": "9b17adda",
     "license": "NOASSERTION",
-    "contentHash": "dceb24bce9583c97957298576dbb3b24bd8504d1e20ae322682a6fd225154139",
-    "lastHarvestedAt": "2026-12-07T01:53:05.258Z",
+    "contentHash": "7394c07325601ce30802d329d23ee993d4530e4f2f71941a7a04e53393c8e966",
+    "lastHarvestedAt": "2026-12-08T04:28:53.952Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "9dd491cb",
+    "sourceVersion": "08af968b",
     "license": "Apache-2.0",
-    "contentHash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
-    "lastHarvestedAt": "2026-12-07T00:06:56.629Z",
+    "contentHash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
+    "lastHarvestedAt": "2026-12-08T04:28:58.446Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
-    "lastHarvestedAt": "2026-12-03T17:11:21.982Z",
+    "contentHash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
+    "lastHarvestedAt": "2026-12-08T04:28:43.446Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {

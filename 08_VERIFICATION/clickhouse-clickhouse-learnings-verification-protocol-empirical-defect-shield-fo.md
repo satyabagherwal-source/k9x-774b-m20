@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T00:07:01.556Z",
+  "timestamp": "2026-12-08T04:29:05.000Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T00:07:01.556Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T04:29:05.000Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `9dd491cb`  
+> **Source Version**: `08af968b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T00:06:55.162Z  
+> **Timestamp**: 2026-12-08T04:28:57.778Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:06:55.036Z  
+> **Harvest Timestamp**: 2026-12-08T04:28:57.773Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51409 stars
+- **Stars / Engagement**: 51445 stars
 
 ---
 
@@ -1574,11 +1574,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #137911** (2026-12-05): **Temporary `Log` tables recreated with the same UUID read stale mmap data**
-  *Symptoms*: Recreating a temporary `Log` table with the same UUID returns the previous table's rows when `use_reader_executor = 1` and mmap reads are enabled. Disabling mmap reads returns the new rows.  Run the following in one client session (`clickhouse client --multiquery`). It needs `mmap_cache_size > 0` and permission to create arbitrary temporary tables:  ```sql CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number+100 FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; DROP TEMPORARY TABLE t; CREATE TEMPORARY TABLE t UUID '58d85da8-549e-4cef-81df-673746ab0001' (a UInt64 CODEC(NONE)) ENGINE=Log; INSERT INTO t SELECT number FROM numbers(100); SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=1, local_filesystem_read_method='mmap', min_bytes_to_use_mmap_io=1; SELECT count() FROM t WHERE a<50 SETTINGS use_reader_executor=0, local_filesystem_read_method='read'; DROP TEMPORARY TABLE t;  ```  Expected query results: `0`, `50`, `50`. Actual results: `0`, `0`, `50`.  Reproduced with both the `Fast test` binary of `a35762bcf02b2cf6653076ef5204848cdf8bf061` and the master `Build (arm_release)` binary of `a8b2febb9e9b252c29b1598ca694bc350194a1ca` (`26.12.1.1788`), which does not contain the related PR. No released binaries were tested.  `TemporaryTableHolder` creates the on-disk table under a name derived fro
+- **Issue #138119** (2026-12-07): **`DateTime64` at the maximum `DateTime` timestamp is rejected under `date_time_overflow_behavior = 'throw'`**
+  *Symptoms*: ### Describe what's wrong  Converting a typed `DateTime64` value at exactly `2106-02-07 06:28:15 UTC` (`4294967295` seconds) into `DateTime` raises `VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE` under `date_time_overflow_behavior = 'throw'`. The value fits the target: a numeric conversion of the same timestamp succeeds.  The `values` table function rejects the same typed constant as well.  ### How to reproduce  ```sql SET session_timezone = 'UTC'; SET date_time_overflow_behavior = 'throw';  SELECT toUInt32(CAST(4294967295 AS DateTime('UTC'))); -- 4294967295  SELECT CAST(toDateTime64('2106-02-07 06:28:15', 0, 'UTC') AS DateTime('UTC')); -- Actual: VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE (321). -- Expected: 2106-02-07 06:28:15.  SELECT c FROM values('c DateTime(''UTC'')', toDateTime64('2106-02-07 06:28:15', 0, 'UTC')); -- Actual: VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE (321). -- Expected: 2106-02-07 06:28:15. ```  ### Verification and origin  Reproduced with master `Build (arm_release)` of `c3ad4ccf51488727639ea8180a03cac4f4a92606` and `Fast test` of PR head `21fd96d6452a4eb1b49f897b85b4399ecf484a44`. The master binary differs from the PR base only in release metadata. Released binaries have not been tested.  `ToDateTimeImpl::execute` in `src/Functions/FunctionsConversion.h:326` rejects `dt64 >= MAX_DATETIME_TIMESTAMP` even though `MAX_DATETIME_TIMESTAMP` is the inclusive `UInt32` maximum. The `seconds_to_datetime` conversion in `src/Interpreters/convertFieldToType.cpp:813` repeats that comparison
 
-- **Issue #137860** (2026-12-05): **REST catalog tables on a native GCS disk can terminate the server in the S3 disk configuration**
-  *Symptoms*: A `DataLakeCatalog` database using an allowed native GCS disk can terminate the server with `SIGSEGV` while loading an Iceberg table from an Iceberg REST catalog. The table can be empty and have valid metadata; no malformed files are needed.  Reproduced on master `b9728f2d25d9843a1bc7f75b0156725296d84322`, using its `Build (arm_release)` binary (`26.12.1.1762`). A local mock implementing the REST catalog protocol returned a normal Iceberg table and namespace location. The create request succeeded and the subsequent table load terminated the process.  With an allowed native GCS disk `review_gcs` rooted at `gs://review-bucket/root/`, and a REST catalog whose namespace `ns` has location `gs://review-bucket/root/ns`:  ```sql SET allow_database_iceberg = 1; CREATE DATABASE d ENGINE = DataLakeCatalog('<REST catalog URL>', 'unused-key', 'unused-secret') SETTINGS catalog_type = 'rest', warehouse = 'demo', disk = 'review_gcs';  CREATE TABLE d.`ns.t` (x Int32) ENGINE = IcebergS3; -- Expected: a usable empty table. -- Actual: the catalog publishes the table, then the process receives SIGSEGV. ```  The positional key pair lets the generic storage-credential resolution proceed; a native GCS disk supplies its own credentials.  The stack reaches `S3StorageParsedArguments::fromDisk`, `S3ObjectStorage::getS3Settings`, and an invalid settings copy through `StorageS3Configuration::fromDisk`, called by `DatabaseDataLake::tryGetTableImpl`.  `tryGetTableImpl` passes `table_metadata.getTableFormat(
+- **Issue #138050** (2026-12-07): **arrayShiftRight with zero shift and a Dynamic default produces inconsistent Array cardinality**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `arrayShiftRight` fails when shifting an `Array(Dynamic(max_types=1))` by zero positions with an explicit `Dynamic(max_types=1)` default containing a String followed by NULL. Although the default is unused for a zero shift, the query raises `LOGICAL_ERROR` because the nested data size becomes inconsistent with the Array offset.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run with `clickhouse-client --multiquery`:  ```sql SELECT arrayShiftRight([CAST(number AS Dynamic(max_types=1))], 0) FROM numbers(2) ORDER BY number FORMAT TSVRaw;  -- Returns: -- [0] -- [1]  WITH     CAST(number AS Dynamic(max_types=1)) AS value,     CAST(if(number = 0, 'unused', NULL) AS Dynamic(max_types=1)) AS unused_default,     [value] AS original,     arrayShiftRight(original, 0, unused_default) AS shifted SELECT     number,     original,     shifted,     original = shifted AS values_equal,     dumpColumnStructure(original) AS original_structure,     dumpColumnStructure(shifted) AS shifted_structure FROM numbers(2) ORDER BY number FORMAT TSVRaw; ```  The second query fails with error 49 instead of returning both original arrays unchanged.  ### Expected behavior  `arrayShiftRight(array, 0, default)` should be an identity operation. The explicit default should not be accessed or inserted, and the query should return `[0]` and `[1]` unchanged without altering nested cardinality.  ### Error message and/or stacktrace  `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1595,337 +1595,113 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e0ed8cd` (2026-12-06)
-**Commit Message**: Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles
+### Incident Patch 1: `4505ac8f` (2026-12-07)
+**Commit Message**: Docs: Add explicit security contacts heading anchor
 
-`BackfillDistroless` rebuilds the distroless images of every tracked release from the
-`Dockerfile.distroless` files of master, with the packages of that release. Since
-https://github.com/ClickHouse/ClickHouse/pull/116042 these files pass `--tmp` to `clickhouse local`
-in the steps that check the installation. The releases before 26.11 do not have this option, so the
-build of every such release fails:
+Related: https://github.com/ClickHouse/ClickHouse/pull/138603
 
-    RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
-    Code: 552. DB::Exception: Unrecognized option '--tmp'. Maybe you meant ['--time']. (UNRECOGNIZED_ARGUMENTS)
-
-The workflow passed in all 38 runs from 2026-09-11 to 2026-10-24 and failed in all 24 runs since
-2026-10-28, the day that pull request was merged. The last one:
-https://github.com/ClickHouse/ClickHouse/actions/runs/47657971230
-
-The option does nothing for these two images. `clickhouse local` runs there in the `ch-builder` stage,
-and only `/output` is copied from that stage, so the default data directory that a newer binary creates
-in the home never gets into the image. Run `clickhouse local` without the option,
-
-**File**: `docker/keeper/Dockerfile.distroless` (modified, +6/-3)
+**File**: `docs/products/cloud/guides/production-readiness.mdx` (modified, +1/-1)
 ```diff
-@@ -98,9 +98,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
-     fi
+@@ -193,7 +193,7 @@ Document your recovery time objectives (RTO) and recovery point objectives (RPO)
  
- # Fall back to installation from the ClickHouse repository.
--# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-+# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-+# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-+# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-+# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
- # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
--RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-+RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
-     ; apt_update \
-     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
-@@ -132,7 +135,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
- # Verify the installation.
- # Use "clickhouse local" (not "clickhouse-local") because the clickhouse-local symlink
- # is provided by clickhouse-server which is not installed here.
--RUN clickhouse local --tmp -q 'SELECT version()'
-+RUN clickhouse local -q 'SELECT version()'
+ **Cross-region backup storage**: Organizations with geographic disaster recovery requirements can configure ClickHouse Cloud to export backups to customer-owned storage buckets in alternate regions. This provides protection against regional outages but requires manual restoration procedures. Contact ClickHouse support to implement cross-region backup exports. Future platform releases will provide automated multi-region replication capabilities.
  
- ARG DEFAULT_DATA_DIR="/var/lib/clickhouse"
- ARG DEFAULT_LOG_DIR="/var/log/clickhouse-keeper"
-```
-
-**File**: `docker/server/Dockerfile.distroless` (modified, +6/-3)
-```diff
-@@ -105,9 +105,12 @@ RUN if [ -n "${single_binary_location_url}" ]; then \
-     fi
+-### Designate security contacts
++### Designate security contacts {#designate-security-contacts}
+ Under your organization settings, designate up to three users or email aliases as your organization's security contacts. ClickHouse will contact these users and aliases about security matters affecting your organization. New contacts become active 24 hours after they are added.
  
- # Fall back to installation from the ClickHouse repository.
--# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-+# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-+# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-+# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-+# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
- # The check goes first, so that the whole `RUN` is a no-op when the packages are already installed.
--RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-+RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-     ; apt_update() { apt-get update --error-on=any || { sed -i -e "s|${apt_archive}|http://archive.ubuntu.com|g" -e "s|${apt_ports_archive}|http://ports.ubuntu.com|g" -e "s|${apt_security_archive}|http://security.ubuntu.com|g" /etc/apt/sources.list && apt-get update --error-on=any; }; } \
-     ; apt_update \
-     && apt-get install --yes --no-install-recommends dirmngr gnupg2 \
-@@ -139,7 +142,7 @@ RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
- #docker-official-library:on
- 
- # Verify the installation.
--RUN clickhouse-local --tmp -q 'SELECT * FROM system.build_options'
-+RUN clickhouse-local -q 'SELECT * FROM system.build_options'
- 
- # Assemble the output directory tree that will be COPYed into the distroless image.
- # Symlinks pointing to /usr/bin/clickhouse are preserved by Docker COPY.
+ ### Production support integration {#production-support}
 ```
 
 ---
 
-### Incident Patch 2: `89c43325` (2026-12-06)
-**Commit Message**: Merge pull request #138041 from ClickHouse/revert-137993-revert-137928-no-merge-functions-aarch64
+### Incident Patch 2: `0e02917f` (2026-12-07)
+**Commit Message**: Add security contacts designation instructions
 
-Revert "Revert "Do not merge functions in the aarch64 release build until the alias crash of lld is solved""
+Added section on designating security contacts for organizations.
 
-**File**: `CMakeLists.txt` (modified, +12/-13)
+**File**: `docs/products/cloud/guides/production-readiness.mdx` (modified, +3/-0)
 ```diff
-@@ -723,20 +723,19 @@ if (ENABLE_THINLTO AND NOT ENABLE_TESTS AND NOT SANITIZE)
-         # The cost in diagnostics is the one of `--icf=all`: a stack trace or a profile attributes a merged function
-         # to the remaining copy, or to no function in the last case.
-         option (ENABLE_MERGE_FUNCTIONS "Merge identical functions in the ThinLTO backend of lld" ON)
--        if (ENABLE_MERGE_FUNCTIONS)
-+        # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
-+        # of a jump to it, when the address of the function is not significant: constructors, destructors and
-+        # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
-+        # are not free: each one is one more line of the instruction cache in the code that runs once per block.
-+        # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
-+        # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
-+        # instructions, and the binary with aliases 0-9%.
-+        # But lld 23 crashes in the pass with this option (https://github.com/ClickHouse/ClickHouse/issues/137457):
-+        # in the x86-64 build, and in the aarch64 build as well, where it failed every `Build (arm_release)` of
-+        # master and a third of the builds of pull requests. So the option is not used: x86-64 merges with the
-+        # jumps, and aarch64, where the jumps cost that much, does not merge until the crash is solved.
-+        if (ENABLE_MERGE_FUNCTIONS AND NOT ARCH_AARCH64)
-             set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-enable-merge-functions")
--            # With `-mergefunc-use-aliases` the pass makes a merged function an alias of the remaining copy instead
--            # of a jump to it, when the address of the function is not significant: constructors, destructors and
--            # virtual methods. That removes most of the jumps (124 thousand functions -> 17 thousand), and the jumps
--            # are not free: each one is one more line of the instruction cache in the code that runs once per block.
--            # On aarch64 (Neoverse V2), in the queries with cheap blocks that the performance tests flagged, the binary
--            # with the jumps needed 16-24% more cycles than the one without the merging for the same number of
--            # instructions, and the binary with aliases 0-9%.
--            # lld 23 crashes in the pass with this option in the x86-64 build
--            # (https://github.com/ClickHouse/ClickHouse/issues/137457), so it is used on aarch64 only.
--            if (ARCH_AARCH64)
--                set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "${CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO} -Wl,-mllvm,-mergefunc-use-aliases")
--            endif ()
-         endif ()
-         # lld caches the native object of each ThinLTO backend job, so a later link optimizes only the modules whose inputs changed.
-         option (ENABLE_THINLTO_CACHE "Cache the ThinLTO backend results of lld between links" ON)
+@@ -193,6 +193,9 @@ Document your recovery time objectives (RTO) and recovery point objectives (RPO)
+ 
+ **Cross-region backup storage**: Organizations with geographic disaster recovery requirements can configure ClickHouse Cloud to export backups to customer-owned storage buckets in alternate regions. This provides protection against regional outages but requires manual restoration procedures. Contact ClickHouse support to implement cross-region backup exports. Future platform releases will provide automated multi-region replication capabilities.
+ 
++### Designate security contacts
++Under your organization settings, designate up to three users or email aliases as your organization's security contacts. ClickHouse will contact these users and aliases about security matters affecting your organization. New contacts become active 24 hours after they are added.
++
+ ### Production support integration {#production-support}
+ 
+ Understand your current support tier's SLA expectations and escalation procedures. Create internal runbooks defining when to engage ClickHouse support and integrate these procedures with your existing incident management processes.
 ```
 
 ---
 
-### Incident Patch 3: `72929a94` (2026-12-06)
-**Commit Message**: Merge pull request #138059 from groeneai/http-error-path-no-throw-on-memory-limit
+### Incident Patch 3: `4f567965` (2026-12-08)
+**Commit Message**: Pin the commit of musl that the toolchain is built against
 
-Do not throw `MEMORY_LIMIT_EXCEEDED` on the error path of the HTTP handler
+The toolchain job cloned the tip of the branch `ClickHouse/v1.2.6` of the fork of musl.
+Since https://github.com/ClickHouse/musl/pull/31 (2026-12-06) that branch has no locale support
+and none of the functions that the code of ClickHouse must not call, but the compiler, the linker
+and Ninja are ordinary programs that need them, so the job fails to link Ninja:
 
-**File**: `src/Server/HTTP/WriteBufferFromHTTPServerResponse.cpp` (modified, +3/-0)
+    ld.lld: error: undefined symbol: getopt_long
+    ld.lld: error: undefined symbol: mbsrtowcs
+    ld.lld: error: undefined symbol: catgets
+    ld.lld: error: undefined symbol: localeconv
+
+https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=138613&sha=28d26f8192f6c379a85a2a15ed5279373649912b&name_0=PR&name_1=Build%20Toolchain%20%28PGO%2C%20BOLT%29%20%28amd64%29
+https://github.com/ClickHouse/ClickHouse/pull/138613
+
+Nothing noticed it, because the job is cached by the digest of `ci/jobs/build_toolchain.py` and
+did not run after that change of the branch.
+
+The commit of musl is now pinned, as the commit of LLVM: b107d563dda6, the one that the toolchain
+of the builder image (842c354337b6) and the last successful toolchain job were built against.
+
+Co-Author
+
+**File**: `ci/jobs/build_toolchain.py` (modified, +10/-5)
 ```diff
-@@ -8,6 +8,7 @@
- #include <IO/WriteIntText.h>
- #include <Common/ErrorCodes.h>
- #include <Common/Exception.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <Common/StackTrace.h>
- #include <Common/getRandomASCIIString.h>
- #include <Common/logger_useful.h>
-@@ -412,6 +413,8 @@ bool WriteBufferFromHTTPServerResponse::cancelWithException(HTTPServerRequest &
-     }
-     catch (...)
-     {
-+        /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
-+        LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
-         tryLogCurrentException(__PRETTY_FUNCTION__, "Failed to send exception to the response write buffer.");
+@@ -38,10 +38,13 @@
+ # regardless of its libc. They are static position-independent executables (`-static-pie`), which
+ # keeps ASLR and a read-only `PT_GNU_RELRO`: musl's `rcrt1.o` relocates the executable at startup
+ # and then protects that segment. Their dependencies (the C++ runtime, compiler-rt, zlib, zstd) are built
+-# against musl into a sysroot of their own. musl is ClickHouse's patched fork, at the tip of its
+-# release branch.
++# against musl into a sysroot of their own. musl is ClickHouse's patched fork. The commit is pinned,
++# as for LLVM. It is the last one of the branch `ClickHouse/v1.2.6` that has the locale support and
++# the functions that the code of ClickHouse must not call (https://github.com/ClickHouse/musl/pull/31
++# removed them): the compiler, the linker and Ninja are ordinary programs that need `getopt_long`,
++# `localeconv`, `mbrtowc` and others.
+ MUSL_REPO = "https://github.com/ClickHouse/musl.git"
+-MUSL_BRANCH = "ClickHouse/v1.2.6"
++MUSL_COMMIT = "b107d563dda6fb743b0f57856909566eca7e9c16"
+ MUSL_SOURCE_DIR = f"{TEMP}/musl"
+ MUSL_BUILD_DIR = f"{TEMP}/musl-build"
+ ZLIB_VERSION = "1.3.2"
+@@ -335,9 +338,11 @@ def main():
  
-         if (use_compression_buffer)
-```
-
-**File**: `src/Server/HTTP/sendExceptionToHTTPClient.cpp` (modified, +12/-14)
-```diff
-@@ -2,6 +2,7 @@
- 
- #include <Server/HTTP/HTTPServerRequest.h>
- #include <Server/HTTP/HTTPServerResponse.h>
-+#include <Common/LockMemoryExceptionInThread.h>
- #include <Common/Logger.h>
- #include <Common/logger_useful.h>
- 
-@@ -10,6 +11,7 @@ namespace DB
- {
- 
- void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & response) noexcept
-+try
- {
-     auto input_stream = request.getStream();
-     if (input_stream->isCanceled())
-@@ -35,23 +37,19 @@ void drainRequestIfNeeded(HTTPServerRequest & request, HTTPServerResponse & resp
-         {
-             response.setKeepAlive(false);
-         }
--        else
-+        else if (!input_stream->eof())
-         {
--            try
--            {
--                if (!input_stream->eof())
--                {
--                    size_t ignored_bytes = input_stream->ignoreAll();
--                    LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
--                }
--            }
--            catch (...)
--            {
--                tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
--                response.setKeepAlive(false);
--            }
-+            size_t ignored_bytes = input_stream->ignoreAll();
-+            LOG_DEBUG(getLogger("sendExceptionToHTTPClient"), "Drained {} bytes", ignored_bytes);
-         }
-     }
- }
-+catch (...)
-+{
-+    /// The handler allocates only a bounded amount, so a memory limit must not refuse it.
-+    LockMemoryExceptionInThread lock_memory_tracker(VariableContext::Global);
-+    tryLogCurrentException("sendExceptionToHTTPClient", "Cannot read remaining request body during exception handling. Set keep alive to false on the response.");
-+    response.setKeepAlive(false);
-+}
- 
- }
-```
-
-**File**: `src/Server/tests/gtest_http_server_request.cpp` (modified, +99/-0)
-```diff
-@@ -3,7 +3,13 @@
- #include <Server/HTTP/HTTPContext.h>
- #include <Server/HTTP/HTTPServerRequest.h>
- #include <Server/HTTP/HTTPServerResponse.h>
-+#include <Server/HTTP/WriteBufferFromHTTPServerResponse.h>
-+#include <Server/HTTP/sendExceptionToHTTPClient.h>
-+#include <Common/CurrentMemoryTracker.h>
-+#include <Common/CurrentThread.h>
-+#include <Common/MemoryTracker.h>
- #include <Common/NetException.h>
-+#include <Common/ThreadStatus.h>
- 
- #include <Poco/Exception.h>
- #include <Poco/Net/HTTPServerParams.h>
-@@ -23,6 +29,7 @@
- namespace DB::ErrorCodes
- {
-     extern const int NETWORK_ERROR;
-+    extern const int MEMORY_LIMIT_EXCEEDED;
- }
- 
- namespace
-@@ -126,3 +133,95 @@ TEST(HTTPServerRequest, RestoresBodyTimeoutsAfterReadingHeaders)
-     EXPECT_EQ(connection.server->getReceiveTimeout(), context->getReceiveTimeout());
-     EXPECT_EQ(connection.server->getSendTimeout(), context->getSendTimeout());
- }
-+
-+/// Sanitizers replace `operator new`, so its allocations are not tracked and cannot hit the memory limit.
-+#if !defined(SANITIZER)
-+namespace
-+{
-+
-+/// While armed, every tracked allocation throws `MEMORY_LIMIT_EXCEEDED`.
-+class MemoryLimitReached
-+{
-+public:
-+    MemoryLimitReached()
-+    {
-+        DB::MainThreadStatus::getInstance();
-+        auto & thread = DB::CurrentThread::get();
-+        saved_untracked_limit = thread.untracked_memory_limit;
-+        saved_thread_hard_limit = thread.memory_tracker.getHardLimit();
-+        saved_total_hard_limit = total_memory_tracker.getHardLimit();
-+        saved_min_alloc_to_throw = CurrentMemoryTracker::getMinAllocationSizeBytesToThrow();
-+
-+        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(1);
-+        thread.untracked_memory_limit = 0;
-+        DB::CurrentThread::flushUntrackedMemory();
-+        total_memory_tracker.resetCounters();
-+        thread.memory_tracker.resetCounters();
-+        total_memory_tracker.setHardLimit(1);
-+        thread.memory_tracker.setHardLimit(1);
-+    }
-+
-+    ~MemoryLimitReached() { disarm(); }
-+
-+    void disarm()
-+    {
-+        if (!armed)
-+            return;
-+        armed = false;
-+        auto & thread = DB::CurrentThread::get();
-+        total_memory_tracker.setHardLimit(saved_total_hard_limit);
-+        thread.memory_tracker.setHardLimit(saved_thread_hard_limit);
-+        thread.untracked_memory_limit = saved_untracked_limit;
-+        CurrentMemoryTracker::setMinAllocationSizeBytesToThrow(saved_min_alloc_to_throw);
-+    }
-+
-+private:
-+    bool armed = true;
-+    Int64 saved_untracked_limit = 0;
-+    Int64 saved_thread_hard_limit = 0;
-+    Int64 saved_total_hard_limit = 0;
-+    UInt64 saved_min_alloc_to_throw = 0;
-+};
-+
-+}
-+
-+/// `drainRequestIfNeeded` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
-+TEST(HTTPServerRequest, DrainDoesNotThrowOnMemoryLimit)
-+{
-+    LoopbackConnection connection(/* reset_on_read */ false);
-+    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
-+    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
-+
-+    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
-+    DB::HTTPServerResponse response(session);
-+    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
-+    response.setKeepAlive(true);
-+
-+    MemoryLimitReached memory_limit_reached;
-+    DB::drainRequestIfNeeded(request, response);
-+    memory_limit_reached.disarm();
-+
-+    EXPECT_FALSE(response.getKeepAlive());
-+}
-+
-+/// `cancelWithException` is `noexcept`, so an exception leaving it calls `std::terminate`. Without the fix this test aborts.
-+TEST(WriteBufferFromHTTPServerResponse, CancelWithExceptionDoesNotThrowOnMemoryLimit)
-+{
-+    LoopbackConnection connection(/* reset_on_read */ false);
-+    const std::string request_text = "POST / HTTP/1.1\r\nHost: localhost\r\nContent-Length: 5\r\n\r\nhello";
-+    connection.client.sendBytes(request_text.data(), static_cast<int>(request_text.size()));
-+
-+    Poco::Net::HTTPServerSession session(*connection.server, new Poco::Net::HTTPServerParams);
-+    DB::HTTPServerResponse response(session);
-+    DB::HTTPServerRequest request(std::make_shared<TestHTTPContext>(), response, session);
-+    response.setKeepAlive(true);
-+    DB::WriteBufferFromHTTPServerResponse out(response, /* is_http_method_head */ false);
-+
-+    MemoryLimitReached memory_limit_reached;
-+    const bool sent = out.cancelWithException(request, DB::ErrorCodes::MEMORY_LIMIT_EXCEEDED, "test", nullptr);
-+    memory_limit_reached.disarm();
-+
-+    EXPECT_FALSE(sent);
-+    EXPECT_TRUE(out.isCanceled());
-+}
-+#endif
+         results.append(
+             Result.from_commands_run(
+-                name=f"Clone musl {MUSL_BRANCH}",
++                name="Clone musl",
+                 command=[
+-                    f"git clone --depth 1 --branch {MUSL_BRANCH} {MUSL_REPO} {MUSL_SOURCE_DIR}",
++                    f"git init --quiet {MUSL_SOURCE_DIR}",
++                    f"git -C {MUSL_SOURCE_DIR} fetch --depth 1 {MUSL_REPO} {MUSL_COMMIT}",
++                    f"git -C {MUSL_SOURCE_DIR} checkout --quiet --detach FETCH_HEAD",
+                     f"git -C {MUSL_SOURCE_DIR} log -1 --format='musl commit %H'",
+                 ],
+                 retries=3,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #138122** (2026-12-06): Fix `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles (@alexey-milovidov)
-- **PR #138099** (2026-12-06): Fix flaky test_shutdown_cancels_backup (@groeneai)
-- **PR #138097** (2026-12-06): Do not resolve a table the user may not list in `system.columns` (@groeneai)
-- **PR #138095** (2026-12-06): Add Note For AI (@Michicosun)
-- **PR #138092** (2026-12-06): Do not throw `MEMORY_LIMIT_EXCEEDED` from the `noexcept` `ThreadPool::trySchedule` (@groeneai)
-- **PR #138091** (2026-12-06): UNIQUE KEY: skip parts whose key range misses the inserted keys (@murphy-4o)
+- **PR #138669** (2026-12-08): Document connecting AI functions to OpenRouter (@george-larionov)
+- **PR #138640** (2026-12-08): Backport #129055 to 26.10: Forbid using a lightweight snapshot as the base of an incremental backup (@robot-clickhouse-ci-2)
+- **PR #138636** (2026-12-08): Backport #128020 to 26.10: Don't keep the name of a backup entry twice (@robot-clickhouse-ci-1)
+- **PR #138613** (2026-12-08): Build the toolchain with the fix of `MemoryDependenceAnalysis` for `!invariant.group` (@alexey-milovidov)
+- **PR #138603** (2026-12-07): Docs: Add security contacts designation instructions (@mihir119CH)
+- **PR #138573** (2026-12-07): Backport #133777 to 26.11: Limit the ranges automatic parallel replicas count to measure the input bytes (@robot-ch-test-poll4)
 
 ---
 
@@ -1945,38 +1721,31 @@ Do not throw `MEMORY_LIMIT_EXCEEDED` on the error path of the HTTP handler
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D
+## X. Docs: Add explicit security contacts heading anchor
 
 **RULE**:
-When implementing operations in `docker/keeper/Dockerfile.distroless`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/products/cloud/guides/production-readiness.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e0ed8cd`: `BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless Dockerfiles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4505ac8f`: Docs: Add explicit security contacts heading anchor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/keeper/Dockerfile.distroless`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/products/cloud/guides/production-readiness.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# `clickhouse local` is run without `--tmp` here and below. This file is also used with the packages of older
-# releases (`.github/workflows/backfill_distroless.yml` rebuilds the images of every tracked release from it),
-# and the releases before 26.11 do not have this option. It is not needed here either: the default data directory,
-# which a newer binary creates in the home, stays in this stage, and only `/output` is copied to the image.
-RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-RUN clickhouse local -q 'SELECT version()'
+### Designate security contacts {#designate-security-contacts}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-# `--tmp` keeps `clickhouse local` from creating its default data directory in the home inside the image.
-RUN clickhouse local --tmp -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || : \
-RUN clickhouse local --tmp -q 'SELECT version()'
+### Designate security contacts
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e0ed8cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4505ac8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

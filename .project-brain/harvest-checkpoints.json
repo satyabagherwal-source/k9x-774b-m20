@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T04:18:25.847Z",
+  "last_updated": "2026-12-08T04:28:58.519Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "dceb24bce9583c97957298576dbb3b24bd8504d1e20ae322682a6fd225154139",
-      "verified_at": "2026-12-07T01:53:05.269Z",
+      "content_hash": "7394c07325601ce30802d329d23ee993d4530e4f2f71941a7a04e53393c8e966",
+      "verified_at": "2026-12-08T04:28:53.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:53:05.269Z"
+      "last_updated": "2026-12-08T04:28:53.960Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
-      "verified_at": "2026-12-07T00:06:56.638Z",
+      "content_hash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
+      "verified_at": "2026-12-08T04:28:58.519Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T00:06:56.638Z"
+      "last_updated": "2026-12-08T04:28:58.519Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -15621,14 +15621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-kromoss",
-      "content_hash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
-      "verified_at": "2026-12-03T17:11:21.990Z",
+      "content_hash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
+      "verified_at": "2026-12-08T04:28:43.454Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:11:21.990Z"
+      "last_updated": "2026-12-08T04:28:43.454Z"
     },
     "HemmingwayAI/Hemmingway-1": {
       "repository": "HemmingwayAI/Hemmingway-1",

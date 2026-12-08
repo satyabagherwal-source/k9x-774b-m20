@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T04:18:32.281Z",
+  "last_updated": "2026-12-08T04:29:05.639Z",
   "total_verified_learnings": 9258,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32285,
+  "total_items": 32290,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "9dd491cb",
-      "content_hash": "04342a9244a312080cca5be09e4db8ef0ee10e0a4a82a279bfa9a5cb1d8f6d6b",
+      "source_version": "08af968b",
+      "content_hash": "f89e54435091a1a1bde2a9b903196bfd5dbec11ecc6ac80e5a3adc675ea3d533",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:06:57.453Z"
+      "persisted_at": "2026-12-08T04:28:59.305Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -236083,8 +236083,8 @@
       "slug": "koderover-zadig",
       "platform": "github",
       "source_url": "https://github.com/koderover/zadig",
-      "source_version": "5a2f3d8b",
-      "content_hash": "dceb24bce9583c97957298576dbb3b24bd8504d1e20ae322682a6fd225154139",
+      "source_version": "9b17adda",
+      "content_hash": "7394c07325601ce30802d329d23ee993d4530e4f2f71941a7a04e53393c8e966",
       "dossier_path": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/koderover-zadig-learnings.md",
       "promoted_rules": [
@@ -236147,6 +236147,11 @@
           "number": 12686,
           "title": "skip hashed terminal command index on DocumentDB",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12883,
+          "title": "use production global variable options for production envs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236154,7 +236159,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:53:04.869Z",
+      "verified_at": "2026-12-08T04:28:53.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236220,10 +236225,10 @@
       "relative_path": "08_VERIFICATION/koderover-zadig-verification-protocol-empirical-defect-shield-for-koderover-zadi.md",
       "title": "Verification Protocol: Empirical Defect Shield for koderover/zadig",
       "repository": "koderover/zadig",
-      "source_version": "5a2f3d8b",
-      "content_hash": "af9abf2538eae6257553ee641440ff0e4c562d8c28337da4be2c5fb51896ae59",
+      "source_version": "9b17adda",
+      "content_hash": "487d294f8bf3977ce827c453802d673049e256adcfd8349f2e03deba975e6cd2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:53:06.344Z"
+      "persisted_at": "2026-12-08T04:28:54.784Z"
     },
     "learn-github-projectdiscovery-nuclei": {
       "learning_id": "learn-github-projectdiscovery-nuclei",
@@ -236526,9 +236531,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for koderover-zadig-learnings",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "42ab81f5c1d19b0a226aaa10e7cd69fd8c06d446841cfe6aac16e19597de1342",
+      "content_hash": "79fcc02349b9ce478657bc9fd7f3258db3ed957f1bde8b9d73da690e64dff63a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:53:13.033Z"
+      "persisted_at": "2026-12-08T04:29:03.825Z"
     },
     "learn-huggingface-argmaxinc-whisperkit-coreml": {
       "learning_id": "learn-huggingface-argmaxinc-whisperkit-coreml",
@@ -247321,8 +247326,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "9dd491cb",
-      "content_hash": "2d4b09c8dc430d5f4dbf4772109ff073fdb5bc9b8da4d8f5f7aa336cbcb10956",
+      "source_version": "08af968b",
+      "content_hash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -247437,7 +247442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T00:06:56.315Z",
+      "verified_at": "2026-12-08T04:28:58.127Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247543,9 +247548,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "97dca162573df1d9cc7c8a6a30ef7f4b51a2a57ff59ee9fb0698040ddb1402c6",
+      "content_hash": "8759e12d60df8fbcdee3fa2218fcabb2aa51cc2f51d9e6b0138dd9e7cf16328e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:07:02.238Z"
+      "persisted_at": "2026-12-08T04:29:05.639Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -279352,10 +279357,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "repository": "koderover/zadig",
-      "source_version": "5a2f3d8b",
-      "content_hash": "b943018d606afc9333ed11a6905117d9d4f74a741cc8e1cf7cad433b990f9276",
+      "source_version": "9b17adda",
+      "content_hash": "614171d5603d3bd912602f78eb98c93ef858aadf4b4083892a6cc324c9d17e18",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:53:06.026Z"
+      "persisted_at": "2026-12-08T04:28:54.551Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -279425,9 +279430,9 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "repository": "koderover-zadig-learnings",
       "source_version": "HEAD",
-      "content_hash": "1822258d9834250115485798439c15ae1ec6480183c6e8e9e01cee7988d900d1",
+      "content_hash": "f507803cdbb56dcabed79953b0dcb5115a98dad6a9a5341e68c49f18da29f7be",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T01:53:12.718Z"
+      "persisted_at": "2026-12-08T04:29:03.586Z"
     },
     "learn-github-vitejs-vite": {
       "learning_id": "learn-github-vitejs-vite",
@@ -289169,7 +289174,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
+      "content_hash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "promoted_rules": [],
@@ -289178,7 +289183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:11:21.650Z",
+      "verified_at": "2026-12-08T04:28:43.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289195,9 +289200,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "repository": "lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "b286cccf538d2668b209c4b9abc4d243a59e600500219408c27bf184b5608a8d",
+      "content_hash": "52caa6f029ce3fe5ccf4a36f079837900d0aff10a4bc3a8748dd573d47005c36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:11:22.258Z"
+      "persisted_at": "2026-12-08T04:28:43.721Z"
     },
     "rule-8995": {
       "learning_id": "rule-8995",
@@ -289233,9 +289238,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "repository": "hf-lodestones-kromoss-learnings",
       "source_version": "HEAD",
-      "content_hash": "97ba13b2c167a25882259e59cbd1c2bd4bd83b04eb7d7823d5840cec70d5a470",
+      "content_hash": "b57286244362de1747f716ed1501f17f3d052f5c46cea7687604e2a19477aaee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:11:44.320Z"
+      "persisted_at": "2026-12-08T04:29:02.542Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -342971,10 +342976,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "ea67c861",
-      "content_hash": "2c0f0d5224d15eedeb4b54868bbc9178f8e1822f351ff226ad2801841c0f6761",
+      "source_version": "08af968b",
+      "content_hash": "63826e362e011e42a6b402a4966fd9ffc66b4f259b04de9fd17fa7d1fb3eb2d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:50:37.922Z"
+      "persisted_at": "2026-12-08T04:28:59.062Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -433713,9 +433718,9 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "273998b43d7df6e9891cbde4ea86509526ae70522be477899be0be263bab9916",
+      "content_hash": "5d4c57db653a0e116f654a569971b2433ba8f03c5ac9e98b087df10282eb5eea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T21:50:44.373Z"
+      "persisted_at": "2026-12-08T04:29:05.400Z"
     },
     "rule-12486": {
       "learning_id": "rule-12486",
@@ -449038,6 +449043,68 @@
       "content_hash": "220698f77c2a18e08efa8c72cd3aa867e9af311d48405f7ec0893dbe7ed4af14",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T04:18:31.774Z"
+    },
+    "rule-12883": {
+      "learning_id": "rule-12883",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12883,
+      "title": "use production global variable options for production envs",
+      "source_url": "https://github.com/koderover/zadig",
+      "source_version": "9b17adda",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T04:28:53.662Z"
+    },
+    "candidate_directive-use-production-global-variable-options-for-production-envs": {
+      "item_id": "candidate_directive-use-production-global-variable-options-for-production-envs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-92MD-use-production-global-variable-options-for-production-envs.md",
+      "title": "use production global variable options for production envs",
+      "repository": "koderover/zadig",
+      "source_version": "9b17adda",
+      "content_hash": "3332bcc4a02e0909f18c83da31c2ad67628f1b958fc5e847af1ef71aea8df407",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T04:28:54.280Z"
+    },
+    "candidate_directive-add-explicit-security-contacts-heading-anchor": {
+      "item_id": "candidate_directive-add-explicit-security-contacts-heading-anchor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-964B-add-explicit-security-contacts-heading-anchor.md",
+      "title": "Add explicit security contacts heading anchor",
+      "repository": "ClickHouse/ClickHouse",
+      "source_version": "08af968b",
+      "content_hash": "a4ddc61ac5915b84063e6b11763ae2c7de500ca3674bbb55f5f9c78554a6fbd3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T04:28:58.812Z"
+    },
+    "candidate_directive-env-use-production-global-variable-options-for-production-envs": {
+      "item_id": "candidate_directive-env-use-production-global-variable-options-for-production-envs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-99LS-env-use-production-global-variable-options-for-production-envs.md",
+      "title": "env): use production global variable options for production envs",
+      "repository": "koderover-zadig-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1722a3c4d884cdc519663f588b3df0e22835857c8a409460ad69427b8fc9bee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T04:29:03.332Z"
+    },
+    "candidate_directive-docs-add-explicit-security-contacts-heading-anchor": {
+      "item_id": "candidate_directive-docs-add-explicit-security-contacts-heading-anchor",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9B0F-docs-add-explicit-security-contacts-heading-anchor.md",
+      "title": "Docs: Add explicit security contacts heading anchor",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fdcf65734ae476ff2a89883cd8c67c10629f09db1a71638870565e1f0eafe702",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T04:29:05.151Z"
     }
   },
   "ai-builder-brain": {

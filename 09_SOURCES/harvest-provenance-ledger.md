@@ -17069,3 +17069,6 @@ Every entry in this ledger must capture:
 | `learn-github-exyte-popupview` | `https://github.com/exyte/PopupView` | `6cd75162` | Multi-dimensional audit evidence | 2026-12-08T04:18:17.350Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `5ee7b1ae` | Multi-dimensional audit evidence | 2026-12-08T04:18:19.191Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `47c9bd25` | Multi-dimensional audit evidence | 2026-12-08T04:18:25.838Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-08T04:28:43.446Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `9b17adda` | Multi-dimensional audit evidence | 2026-12-08T04:28:53.952Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `08af968b` | Multi-dimensional audit evidence | 2026-12-08T04:28:58.446Z |
