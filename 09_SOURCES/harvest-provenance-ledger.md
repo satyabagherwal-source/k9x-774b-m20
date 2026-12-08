@@ -17262,3 +17262,5 @@ Every entry in this ledger must capture:
 | `learn-github-stikdebug-stikdebug` | `https://github.com/StikDebug/StikDebug` | `9bdde1bc` | Multi-dimensional audit evidence | 2026-12-08T19:40:16.971Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `06ec9428` | Multi-dimensional audit evidence | 2026-12-08T19:40:22.713Z |
 | `learn-dom-d-58db82ee` | `project://stikdebug-stikdebug` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/stikdebug-stikdebug-learnings.md` | 2026-12-08T19:41:00.051Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-08T19:51:21.471Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `2ef9e08d` | Multi-dimensional audit evidence | 2026-12-08T19:51:23.245Z |

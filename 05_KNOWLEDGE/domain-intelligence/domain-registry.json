@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T19:41:00.764Z",
+  "last_updated": "2026-12-08T19:51:37.056Z",
   "total_records": 3644,
   "domains": {
     "A": {
@@ -19294,8 +19294,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f4c10bbbf4b26f3631458d39f8c445c3133bb20e3aaa085ff71016da3fcec4fb",
-      "created_at": "2026-12-08T14:23:26.305Z"
+      "content_hash": "ad0e6f3e26cc5675a4a95ed13243fc62ed006ce390f5fa17359ce3e0fb54ec80",
+      "created_at": "2026-12-08T19:51:37.056Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24611,8 +24611,8 @@
       "title": "Architecture Intelligence: topgrade-rs/topgrade Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-architecture-intelligence-topgrade-rs-topgrade-core-invaria.md",
       "repository": "topgrade-rs/topgrade",
-      "content_hash": "04d88213518f2ff25090709590273b4cec37c273b1d785fd5d85db671fa11cb4",
-      "created_at": "2026-12-07T04:32:12.101Z"
+      "content_hash": "eb83b11bf62b8219b9dddb0180589405892632778fe62d7fd03537c3aa029b03",
+      "created_at": "2026-12-08T19:51:23.807Z"
     },
     "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
@@ -24620,8 +24620,8 @@
       "title": "Architecture Intelligence: topgrade-rs-topgrade-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-topgrade-rs-topgrade-learnings-architecture-intelligence-topgrade-rs-topgrade-le.md",
       "repository": "topgrade-rs-topgrade-learnings",
-      "content_hash": "112a7b7d82feceda0455aa3c9ba54dd8f7ba52fc0a0c1f94737f1e690115cfb9",
-      "created_at": "2026-12-07T04:32:22.841Z"
+      "content_hash": "782b406d37f444566314e6c81146692a324e39c9f6f3403e39eb48e876e8588e",
+      "created_at": "2026-12-08T19:51:34.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-relayvsr-core-invariants",
@@ -29363,8 +29363,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "f1dc7528710e5647a3a00925e3d7d9e65467c4c9feed1d79d6c9cc3ea0f33105",
-      "created_at": "2026-12-04T03:23:22.570Z"
+      "content_hash": "baf0c5b59d144c2a8fa11a9976cb5eab00ff54e0038513f609fadccc17cc6f26",
+      "created_at": "2026-12-08T19:51:21.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -29372,8 +29372,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "740f27233406b8511b583d1e6d63a5f0e4d21a663719a87bdb5396e943e32072",
-      "created_at": "2026-12-04T03:23:36.619Z"
+      "content_hash": "27d17c6c57d1f1916e76d2fd2c9be56bac65015d3e66083282d29de0d6012a22",
+      "created_at": "2026-12-08T19:51:35.203Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",
