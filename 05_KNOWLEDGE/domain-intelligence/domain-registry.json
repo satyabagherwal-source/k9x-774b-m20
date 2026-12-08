@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T07:02:24.152Z",
+  "last_updated": "2026-12-08T07:12:45.135Z",
   "total_records": 3621,
   "domains": {
     "A": {
@@ -19271,8 +19271,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "bc0bf4aa6a84d223c217cdcc097939173a6050221d91193f1afeb486b054849d",
-      "created_at": "2026-12-08T01:51:50.749Z"
+      "content_hash": "5070667ddde15ff674219e42c3c2e8dda4726c004a5190b36825aa0600345a13",
+      "created_at": "2026-12-08T07:12:45.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -29976,8 +29976,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-research-knowledge-intelligence-huggingfacebio-carbon.md",
       "repository": "HuggingFaceBio/Carbon-X",
-      "content_hash": "0c70130c241b86386bdcbd7c9bd4c3b0a55ef9893a22011f79ed335d523b4108",
-      "created_at": "2026-12-03T19:52:03.794Z"
+      "content_hash": "7641da282546986e76bd83f84bbf7b3839c7725a2a6e93c91033951059870aff",
+      "created_at": "2026-12-08T07:12:29.393Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -30003,8 +30003,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacebio-carbon-x-learnings-research-knowledge-intelligence-hf-huggingf.md",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
-      "content_hash": "ee91508c88d7219c07ab1d9d0e8e585b2a47a035b61ddf01d9ae14156bdb7e7c",
-      "created_at": "2026-12-03T19:52:26.197Z"
+      "content_hash": "95af95a0d749d5bbd4d83cdc4e05025b297c29ba30b06f666587c1112f52a66b",
+      "created_at": "2026-12-08T07:12:41.233Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-learnings-core-inva",
@@ -34751,8 +34751,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "130ce8a1f12ac37f7a6f04fb7e6a3d5715a359b5486554022ea0d947dfd50de5",
-      "created_at": "2026-12-08T07:02:24.152Z"
+      "content_hash": "ee0d45dfee43ac517852873f18799d5f28fe7a45b8ad3d5195a920f82f314f13",
+      "created_at": "2026-12-08T07:12:42.631Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

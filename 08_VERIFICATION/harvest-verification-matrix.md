@@ -17081,3 +17081,4 @@
 | `CYCLE-20261208-CW2A` | `2026-12-08T06:51:50.482Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12903` | Yes (`910144d1...`) |
 | `CYCLE-20261208-Q06H` | `2026-12-08T07:02:02.345Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | Yes (`d4668000...`) |
 | `CYCLE-20261208-QB2M` | `2026-12-08T07:02:16.462Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12904` | Yes (`6974e854...`) |
+| `CYCLE-20261208-3FRV` | `2026-12-08T07:12:29.083Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`8cfe0306...`) |

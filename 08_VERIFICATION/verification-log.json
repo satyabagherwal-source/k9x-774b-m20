@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-9R6Y",
-    "timestamp": "2026-12-06T00:14:09.130Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "916b772ca1ff3b136ec57f0ce0d3e4be8b31a7ca5e9572748a30579d7215ba3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-9UGA",
     "timestamp": "2026-12-06T00:14:13.354Z",
     "repository": "TypeWhisper/typewhisper-mac",
@@ -7492,6 +7477,21 @@
     "contentHash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-3FRV",
+    "timestamp": "2026-12-08T07:12:29.083Z",
+    "repository": "HuggingFaceBio/Carbon-X",
+    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
+    "contentHash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

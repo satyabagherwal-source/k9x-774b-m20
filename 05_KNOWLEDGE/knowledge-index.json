@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T07:02:24.640Z",
+  "last_updated": "2026-12-08T07:12:45.135Z",
   "total_verified_learnings": 9260,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e4bc8e1bf93cc979eaf00cf326c9fccaeb808438e28731242f902f92f7cb29d",
+      "content_hash": "a8e32095ce65b2d412c2f9338a60dc168e42fd57e43093d86d7a7cf0cfee1624",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:02:24.416Z"
+      "persisted_at": "2026-12-08T07:12:42.907Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9eef380a385866b7ecbed32f64449ce8daa1c30728361628fc49470a41665c89",
+      "content_hash": "ac7a862b1a7a12d37b810ded8c104db5d6dae983cb99a91011ecf6ad96e2ad97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:02:24.640Z"
+      "persisted_at": "2026-12-08T07:12:43.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -244674,9 +244674,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc0bf4aa6a84d223c217cdcc097939173a6050221d91193f1afeb486b054849d",
+      "content_hash": "5070667ddde15ff674219e42c3c2e8dda4726c004a5190b36825aa0600345a13",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T01:51:50.749Z"
+      "persisted_at": "2026-12-08T07:12:45.135Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -291614,7 +291614,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "a6f720ef92ae0b9b3702ecc6d7421feea0f840d253f920dab0f038a43503d617",
+      "content_hash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md",
       "promoted_rules": [],
@@ -291623,7 +291623,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:52:03.185Z",
+      "verified_at": "2026-12-08T07:12:28.725Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291640,9 +291640,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceBio/Carbon-X Core Invariants",
       "repository": "HuggingFaceBio/Carbon-X",
       "source_version": "hf-huggingfacebio-carbon-x",
-      "content_hash": "0c70130c241b86386bdcbd7c9bd4c3b0a55ef9893a22011f79ed335d523b4108",
+      "content_hash": "7641da282546986e76bd83f84bbf7b3839c7725a2a6e93c91033951059870aff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:52:03.794Z"
+      "persisted_at": "2026-12-08T07:12:29.393Z"
     },
     "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -291676,9 +291676,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacebio-carbon-x-learnings Core Invariants",
       "repository": "hf-huggingfacebio-carbon-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee91508c88d7219c07ab1d9d0e8e585b2a47a035b61ddf01d9ae14156bdb7e7c",
+      "content_hash": "95af95a0d749d5bbd4d83cdc4e05025b297c29ba30b06f666587c1112f52a66b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T19:52:26.197Z"
+      "persisted_at": "2026-12-08T07:12:41.233Z"
     },
     "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0": {
       "item_id": "candidate_directive-deps-bump-go-opentelemetry-io-otel-trace-from-1-45-0-to-1-47-0",
@@ -309873,9 +309873,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "130ce8a1f12ac37f7a6f04fb7e6a3d5715a359b5486554022ea0d947dfd50de5",
+      "content_hash": "ee0d45dfee43ac517852873f18799d5f28fe7a45b8ad3d5195a920f82f314f13",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:02:24.152Z"
+      "persisted_at": "2026-12-08T07:12:42.631Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -442254,13 +442254,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QGSZ-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3Q0F-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "605103d8b7b000a63b5f21760c8d7a69207f8854866202a577fb95efc523cf86",
+      "content_hash": "153a3e6289a9bf4e53fad2ac6c04825836b1a410fbb246b9e3bbed50126c40a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:02:23.892Z"
+      "persisted_at": "2026-12-08T07:12:42.352Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",

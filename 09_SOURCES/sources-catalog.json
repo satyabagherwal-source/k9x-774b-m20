@@ -10665,8 +10665,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceBio/Carbon-X",
     "sourceVersion": "hf-huggingfacebio-carbon-x",
     "license": "Open-Source",
-    "contentHash": "a6f720ef92ae0b9b3702ecc6d7421feea0f840d253f920dab0f038a43503d617",
-    "lastHarvestedAt": "2026-12-03T19:52:03.515Z",
+    "contentHash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
+    "lastHarvestedAt": "2026-12-08T07:12:29.089Z",
     "learningId": "learn-huggingface-huggingfacebio-carbon-x"
   },
   "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {
