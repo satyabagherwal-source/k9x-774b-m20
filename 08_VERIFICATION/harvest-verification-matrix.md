@@ -17280,3 +17280,6 @@
 | `CYCLE-20261208-63B7` | `2026-12-08T23:06:19.843Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12997` | Yes (`06b41cce...`) |
 | `CYCLE-20261208-LSM8` | `2026-12-08T23:18:32.480Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`6a8249a4...`) |
 | `CYCLE-20261208-M1T0` | `2026-12-08T23:18:44.388Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12998` | Yes (`f233e104...`) |
+| `CYCLE-20261208-ZM5D` | `2026-12-08T23:29:17.281Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`09910c75...`) |
+| `CYCLE-20261208-ZUEV` | `2026-12-08T23:29:27.991Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12999` | Yes (`7d446e17...`) |
+| `CYCLE-20261208-ZXJV` | `2026-12-08T23:29:32.059Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13000` | Yes (`1dcd3ccf...`) |

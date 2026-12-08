@@ -17313,3 +17313,6 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d2308aec` | Multi-dimensional audit evidence | 2026-12-08T23:06:19.849Z |
 | `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-08T23:18:32.486Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `152b0e64` | Multi-dimensional audit evidence | 2026-12-08T23:18:44.395Z |
+| `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-08T23:29:17.287Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `4fd8a1a7` | Multi-dimensional audit evidence | 2026-12-08T23:29:27.996Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `b44a85cc` | Multi-dimensional audit evidence | 2026-12-08T23:29:32.064Z |

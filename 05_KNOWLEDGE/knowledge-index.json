@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T23:18:53.262Z",
+  "last_updated": "2026-12-08T23:29:39.376Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32617,
+  "total_items": 32621,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227053,8 +227053,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "697c758a",
-      "content_hash": "ccb4729de7c96f40bad80443295d33cf91c1125897f30f7aad58760004d9277c",
+      "source_version": "4fd8a1a7",
+      "content_hash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -227112,6 +227112,11 @@
           "number": 12834,
           "title": "Empirical Invariant Guard in buildkit.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12999,
+          "title": "Empirical Invariant Guard in control.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227119,7 +227124,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T23:43:06.131Z",
+      "verified_at": "2026-12-08T23:29:27.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227161,10 +227166,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "697c758a",
-      "content_hash": "971da4b23d645a7928166365fe42c52c25a1a5fde754bd155715881220f10585",
+      "source_version": "4fd8a1a7",
+      "content_hash": "fc074b35466275f9ee9538a4e6d257078c91324b5a5b8d543d1d4190103ea52a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:43:06.982Z"
+      "persisted_at": "2026-12-08T23:29:28.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -227173,10 +227178,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "697c758a",
-      "content_hash": "250819a6bb8c9fb3b6aca8dbc684c30b622d8aa0939fd3708c4b7336609568d9",
+      "source_version": "4fd8a1a7",
+      "content_hash": "ff2035f9cbebdfff4e428aed1e9aa336d7951feaff6aebeda11f6d966cac37d3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:43:07.205Z"
+      "persisted_at": "2026-12-08T23:29:28.866Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -227589,9 +227594,9 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b1a574a1e99def3e05428d4b697d66cabb73d370fc53bff0a4f66767d4f341b",
+      "content_hash": "229ab5f0744ef4def8b28c68e518f3fe2cfe68b7bdb2678405d4fdbc541fb8b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:43:46.307Z"
+      "persisted_at": "2026-12-08T23:29:37.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings",
@@ -227601,9 +227606,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for moby-buildkit-learnings",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "75d6b80867b4c73776c55c073c1c26d71c7aa6274fbbbb6f1181a246262976da",
+      "content_hash": "f22dd27334a4ee1ed6118138bbddc4efb5b2deb600f03545dbffb248a6d25288",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:43:46.558Z"
+      "persisted_at": "2026-12-08T23:29:37.481Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -234796,8 +234801,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "5918e6f1",
-      "content_hash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
+      "source_version": "b44a85cc",
+      "content_hash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -234875,6 +234880,11 @@
           "number": 12640,
           "title": "Reject duplicate active drain compactions in Compactor::submit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13000,
+          "title": "Publish UniFFI shared libraries with GitHub releases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234882,7 +234892,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T16:39:54.130Z",
+      "verified_at": "2026-12-08T23:29:31.742Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234924,10 +234934,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "5918e6f1",
-      "content_hash": "be902b7b06aa4f73a56b729057794d02e7dae52f4652cb599c6a914ce3716326",
+      "source_version": "b44a85cc",
+      "content_hash": "29b1efca5c1e489d934ab8afcd9ea5cb372b40323aff35e0a8c7866501b42cd1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T16:39:54.988Z"
+      "persisted_at": "2026-12-08T23:29:32.630Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -234936,10 +234946,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "5918e6f1",
-      "content_hash": "b08cfbfa842f4be65374825e64a064faf0cc2ba9d0fa1aaf8eafdb6d9b1b8f2d",
+      "source_version": "b44a85cc",
+      "content_hash": "e0dfa3803a2672bcb2ce615cb3c67ff945e4f7fb92a7fc9a42c2742460b239d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T16:39:55.210Z"
+      "persisted_at": "2026-12-08T23:29:32.873Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -245550,7 +245560,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+      "content_hash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "promoted_rules": [],
@@ -245559,7 +245569,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T06:35:29.304Z",
+      "verified_at": "2026-12-08T23:29:16.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245576,9 +245586,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "2a113cc9e2ce74ab48b442d6c6f8cbb2bc7f050e0f5da3055883dc7aa3b2f171",
+      "content_hash": "207ba021afe9bdb68d2ce053a3b34ed44b4cd9d1c16a4878af4d58da8b76a575",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:35:29.816Z"
+      "persisted_at": "2026-12-08T23:29:17.583Z"
     },
     "learn-github-iii-hq-iii": {
       "learning_id": "learn-github-iii-hq-iii",
@@ -245994,9 +246004,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "e732aec3c27eba05fed089bd8bad9e618b3e37fd669e4903fc62f524f3d41883",
+      "content_hash": "5cc42acab6035b58cf3abc3025a597e55b1f5c47b4249115cedf95a3c65faf6b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T06:36:10.881Z"
+      "persisted_at": "2026-12-08T23:29:36.180Z"
     },
     "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators": {
       "item_id": "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators",
@@ -262299,9 +262309,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c3300a60d45282f1b48aa41840c25a4ffa8f5076a63d3e9f9b5523959de7dac",
+      "content_hash": "039dcda8d09d45f76edfcde0649ef9c82614dac2d8aa3a3c1606fdddda24661e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T16:40:00.855Z"
+      "persisted_at": "2026-12-08T23:29:39.119Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -262311,9 +262321,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e6a3b99c1415d5c69e15c6e696a4483f09fe3c9dd653249ea468aa349f7b24dd",
+      "content_hash": "8988275c014f54303f8e51ed96b69d62aadd6d5283afcc48a54a39869a89cf8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T16:40:01.093Z"
+      "persisted_at": "2026-12-08T23:29:39.376Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -453964,6 +453974,58 @@
       "content_hash": "0837cc6779d7e874b8b0ac6e02c06aa94f31045e987a08c73cda9c81d318da37",
       "domain_letter": "K",
       "persisted_at": "2026-12-08T23:18:50.589Z"
+    },
+    "rule-12999": {
+      "learning_id": "rule-12999",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12999,
+      "title": "Empirical Invariant Guard in control.go",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "4fd8a1a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T23:29:27.678Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-control-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-control-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-01BR-empirical-invariant-guard-in-control-go.md",
+      "title": "Empirical Invariant Guard in control.go",
+      "repository": "moby-buildkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9185cfa4647fc72395b68191c59b05170b4bc0970581f31b04cc0cc2e67ae23",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T23:29:36.955Z"
+    },
+    "rule-13000": {
+      "learning_id": "rule-13000",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13000,
+      "title": "Publish UniFFI shared libraries with GitHub releases",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "b44a85cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T23:29:31.742Z"
+    },
+    "candidate_directive-publish-uniffi-shared-libraries-with-github-releases": {
+      "item_id": "candidate_directive-publish-uniffi-shared-libraries-with-github-releases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-02RY-publish-uniffi-shared-libraries-with-github-releases.md",
+      "title": "Publish UniFFI shared libraries with GitHub releases",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "870fcd35c4edf6cc1a78246f7ceede8a1d782cf3f3b4357740fe999fd6973f6a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T23:29:38.834Z"
     }
   },
   "ai-builder-brain": {

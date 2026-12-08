@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "697c758a",
+    "sourceVersion": "4fd8a1a7",
     "license": "Apache-2.0",
-    "contentHash": "ccb4729de7c96f40bad80443295d33cf91c1125897f30f7aad58760004d9277c",
-    "lastHarvestedAt": "2026-12-07T23:43:06.395Z",
+    "contentHash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
+    "lastHarvestedAt": "2026-12-08T23:29:27.996Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "5918e6f1",
+    "sourceVersion": "b44a85cc",
     "license": "Apache-2.0",
-    "contentHash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
-    "lastHarvestedAt": "2026-12-06T16:39:54.462Z",
+    "contentHash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
+    "lastHarvestedAt": "2026-12-08T23:29:32.064Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
-    "lastHarvestedAt": "2026-12-04T06:35:29.566Z",
+    "contentHash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
+    "lastHarvestedAt": "2026-12-08T23:29:17.287Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-K70W",
-    "timestamp": "2026-12-06T20:25:59.696Z",
-    "repository": "keybase/client",
-    "learningId": "learn-github-keybase-client",
-    "contentHash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-KEM3",
-    "timestamp": "2026-12-06T20:26:09.531Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "7f3b9cb022d393e5ea360525599b352260e4c1fd60711010250899e0bb06fc2a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-2OMT",
-    "timestamp": "2026-12-06T20:40:22.325Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "1e6844160c280b24f485953c56700866b41e2aa9e6b9746ac028fd434662dbce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-J2ES",
     "timestamp": "2026-12-06T20:53:06.676Z",
     "repository": "ydb-platform/ydb",
@@ -7490,6 +7445,51 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "f233e10469a71f2b2874234ebeaf663ac3adbd53025ee5a6555d1d1184777c97",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZM5D",
+    "timestamp": "2026-12-08T23:29:17.281Z",
+    "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+    "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+    "contentHash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZUEV",
+    "timestamp": "2026-12-08T23:29:27.991Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-ZXJV",
+    "timestamp": "2026-12-08T23:29:32.059Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T23:18:44.402Z",
-  "total_cycles_completed": 16328,
-  "total_learnings_persisted": 16328,
-  "total_rules_promoted": 14078,
+  "last_updated": "2026-12-08T23:29:32.070Z",
+  "total_cycles_completed": 16331,
+  "total_learnings_persisted": 16331,
+  "total_rules_promoted": 14080,
   "history": [
-    {
-      "timestamp": "2026-12-08T06:08:21.302Z",
-      "repository": "Agent-Field/agentfield",
-      "learningId": "learn-github-agent-field-agentfield",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T06:18:47.943Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T06:18:55.640Z",
-      "repository": "uzairansaruzi/hermex",
-      "learningId": "learn-github-uzairansaruzi-hermex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T06:19:03.443Z",
       "repository": "kividbio/kividb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T23:18:44.402Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:29:17.293Z",
+      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:29:28.002Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T23:29:32.070Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

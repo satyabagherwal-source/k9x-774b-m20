@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T23:18:52.867Z",
+  "last_updated": "2026-12-08T23:29:39.119Z",
   "total_records": 3651,
   "domains": {
     "A": {
@@ -14496,8 +14496,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "971da4b23d645a7928166365fe42c52c25a1a5fde754bd155715881220f10585",
-      "created_at": "2026-12-07T23:43:06.982Z"
+      "content_hash": "fc074b35466275f9ee9538a4e6d257078c91324b5a5b8d543d1d4190103ea52a",
+      "created_at": "2026-12-08T23:29:28.611Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -14556,8 +14556,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "5b1a574a1e99def3e05428d4b697d66cabb73d370fc53bff0a4f66767d4f341b",
-      "created_at": "2026-12-07T23:43:46.307Z"
+      "content_hash": "229ab5f0744ef4def8b28c68e518f3fe2cfe68b7bdb2678405d4fdbc541fb8b5",
+      "created_at": "2026-12-08T23:29:37.217Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -16721,8 +16721,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "be902b7b06aa4f73a56b729057794d02e7dae52f4652cb599c6a914ce3716326",
-      "created_at": "2026-12-06T16:39:54.988Z"
+      "content_hash": "29b1efca5c1e489d934ab8afcd9ea5cb372b40323aff35e0a8c7866501b42cd1",
+      "created_at": "2026-12-08T23:29:32.630Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -19416,8 +19416,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "2a113cc9e2ce74ab48b442d6c6f8cbb2bc7f050e0f5da3055883dc7aa3b2f171",
-      "created_at": "2026-12-04T06:35:29.816Z"
+      "content_hash": "207ba021afe9bdb68d2ce053a3b34ed44b4cd9d1c16a4878af4d58da8b76a575",
+      "created_at": "2026-12-08T23:29:17.583Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -19485,8 +19485,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "e732aec3c27eba05fed089bd8bad9e618b3e37fd669e4903fc62f524f3d41883",
-      "created_at": "2026-12-04T06:36:10.881Z"
+      "content_hash": "5cc42acab6035b58cf3abc3025a597e55b1f5c47b4249115cedf95a3c65faf6b",
+      "created_at": "2026-12-08T23:29:36.180Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
@@ -24091,8 +24091,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "4c3300a60d45282f1b48aa41840c25a4ffa8f5076a63d3e9f9b5523959de7dac",
-      "created_at": "2026-12-06T16:40:00.855Z"
+      "content_hash": "039dcda8d09d45f76edfcde0649ef9c82614dac2d8aa3a3c1606fdddda24661e",
+      "created_at": "2026-12-08T23:29:39.119Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T23:18:44.407Z",
+  "last_updated": "2026-12-08T23:29:32.073Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "ccb4729de7c96f40bad80443295d33cf91c1125897f30f7aad58760004d9277c",
-      "verified_at": "2026-12-07T23:43:06.402Z",
+      "content_hash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
+      "verified_at": "2026-12-08T23:29:28.005Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:43:06.402Z"
+      "last_updated": "2026-12-08T23:29:28.005Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
-      "verified_at": "2026-12-06T16:39:54.469Z",
+      "content_hash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
+      "verified_at": "2026-12-08T23:29:32.073Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T16:39:54.469Z"
+      "last_updated": "2026-12-08T23:29:32.073Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -18426,14 +18426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "content_hash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
-      "verified_at": "2026-12-04T06:35:29.573Z",
+      "content_hash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
+      "verified_at": "2026-12-08T23:29:17.296Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T06:35:29.573Z"
+      "last_updated": "2026-12-08T23:29:17.296Z"
     },
     "sceneview/sceneview": {
       "repository": "sceneview/sceneview",

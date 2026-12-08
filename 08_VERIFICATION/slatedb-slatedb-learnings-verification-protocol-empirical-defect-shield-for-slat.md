@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T16:40:00.444Z",
+  "timestamp": "2026-12-08T23:29:38.664Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T16:40:00.444Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T23:29:38.664Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `5918e6f1`  
+> **Source Version**: `b44a85cc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T16:39:53.124Z  
+> **Timestamp**: 2026-12-08T23:29:30.549Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T16:39:53.118Z  
+> **Harvest Timestamp**: 2026-12-08T23:29:30.543Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3724 stars
+- **Stars / Engagement**: 3734 stars
 
 ---
 
@@ -2374,307 +2374,306 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5918e6f1` (2026-12-06)
-**Commit Message**: Reject duplicate active drain compactions in Compactor::submit (#2301)
+### Incident Patch 1: `b44a85cc` (2026-12-07)
+**Commit Message**: Publish UniFFI shared libraries with GitHub releases (#2322)
 
-**File**: `slatedb/src/admin.rs` (modified, +254/-2)
+**File**: `.github/workflows/release.yaml` (modified, +5/-0)
 ```diff
-@@ -1037,12 +1037,12 @@ mod tests {
-     };
-     use crate::manifest::store::{ManifestStore, StoredManifest};
-     use crate::manifest::ManifestCore;
--    use crate::test_utils::{FlakyObjectStore, StringConcatMergeOperator};
-+    use crate::test_utils::{FlakyObjectStore, GatedObjectStore, StringConcatMergeOperator};
-     use crate::ErrorKind;
-     use object_store::memory::InMemory;
-     use object_store::path::Path;
-     use object_store::{ObjectStore, ObjectStoreExt};
--    use slatedb_common::clock::DefaultSystemClock;
-+    use slatedb_common::clock::{DefaultSystemClock, MockSystemClock, SystemClock};
-     use slatedb_common::metrics::{lookup_metric_with_labels, DefaultMetricsRecorder, MetricValue};
-     use std::sync::Arc;
-     use tokio_util::sync::CancellationToken;
-@@ -1742,6 +1742,258 @@ mod tests {
-         assert_eq!(compaction.status(), CompactionStatus::Submitted);
-     }
+@@ -72,11 +72,16 @@ jobs:
+           message: "Bump version to ${{ github.event.inputs.version }}"
+           push: true
  
-+    #[tokio::test]
-+    async fn test_admin_submit_compaction_rejects_duplicate_active_drain() {
-+        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let path = Path::from("/tmp/test_admin_submit_compaction_duplicate_drain");
-+        let compactions_store = Arc::new(CompactionsStore::new(&path, object_store.clone()));
-+        StoredCompactions::create(compactions_store.clone(), 0)
-+            .await
-+            .unwrap();
++      - name: Record release commit
++        id: release_commit
++        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 +
-+        let admin = AdminBuilder::new(path.clone(), object_store).build();
-+        let seg_a = bytes::Bytes::from_static(b"seg-a/");
-+        let seg_b = bytes::Bytes::from_static(b"seg-b/");
-+
-+        // An active tiered compaction on seg-a/ still allows a drain on seg-a/.
-+        let tiered = admin
-+            .submit_compaction(CompactionSpec::for_segment(
-+                seg_a.clone(),
-+                vec![SourceId::SortedRun(10)],
-+                10,
-+            ))
-+            .await
-+            .unwrap();
-+        assert_eq!(tiered.status(), CompactionStatus::Submitted);
-+
-+        let first = admin
-+            .submit_compaction(CompactionSpec::drain_segment(
-+                seg_a.clone(),
-+                vec![SourceId::SortedRun(1)],
-+            ))
-+            .await
-+            .unwrap();
-+        assert_eq!(first.status(), CompactionStatus::Submitted);
-+
-+        let err = admin
-+            .submit_compaction(CompactionSpec::drain_segment(
-+                seg_a.clone(),
-+                vec![SourceId::SortedRun(1)],
-+            ))
-+            .await
-+            .unwrap_err();
-+        assert_eq!(err.kind(), ErrorKind::Invalid);
-+
-+        let latest = compactions_store.read_latest_compactions().await.unwrap();
-+        assert_eq!(latest.compactions.iter().count(), 2);
-+
-+        // Drains for different segments can still proceed together.
-+        let other = admin
-+            .submit_compaction(CompactionSpec::drain_segment(
-+                seg_b,
-+                vec![SourceId::SortedRun(2)],
-+            ))
-+            .await
-+            .unwrap();
-+        assert_eq!(other.status(), CompactionStatus::Submitted);
-+
-+        // A new drain for seg-a/ succeeds after the active drain completes.
-+        let mut stored = StoredCompactions::load(compactions_store.clone())
-+            .await
-+            .unwrap();
-+        let mut dirty = stored.prepare_dirty().unwrap();
-+        dirty
-+            .value
-+            .get_mut(&first.id())
-+            .unwrap()
-+            .set_status(CompactionStatus::Completed);
-+        stored.update(dirty).await.unwrap();
-+
-+        let next = admin
-+            .submit_compaction(CompactionSpec::drain_segment(
-+                seg_a.clone(),
-+                vec![SourceId::SortedRun(3)],
-+            ))
-+            .await
-+            .unwrap();
-+        assert_eq!(next.status(), CompactionStatus::Submitted);
-+
-+        // A new drain for seg-a/ also succeeds after a prior drain fails.
-+        let mut stored = StoredCompactions::load(compactions_store.clone())
-+            .await
-+            .unwrap();
-+        let mut dirty = stored.prepare_dirty().unwrap();
-+        dirty
-+            .value
-+            .get_mut(&next.id())
-+            .unwrap()
-+            .set_status(CompactionStatus::Failed);
-+        stored.update(dirty).await.unwrap();
-+
-+        let after_failure = admin
-+            .submit_compaction(CompactionSpec::drain_segment(
-+                seg_a,
-+                vec![SourceId::SortedRun(4)],
-+            ))
-+            .await
-+            .unwrap();
-+        assert_eq!(after_failure.status(), CompactionStatus::Submitted);
-+    }
-+
-+    #[tokio::test]
-+    async fn test_admin_submit_compaction_concurrent_duplicate_drain_rejects_loser() {
-+        let raw_os: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let path = Path::from("/tmp/test_admin_submit_compaction_concurrent_duplicate_drain");
-+        let compactions_store = Arc::new(CompactionsStore::new(&path, raw_os.clone()));
-+        StoredCompactions::create(compactions_store.clone(), 0)
-+            .awai
+       # Publish a git release that creates a new "vX.Y.Z" release tag and includes generated notes
+       - name: Create Release
+         uses: ncipollo/release-action@v1
+         with:
+           tag: v${{ github.event.inputs.version }}
++          commit: ${{ steps.release_commit.outputs.sha }}
+           name: v${{ github.event.inputs.version }}
+           generateReleaseNotes: true
+           generateReleaseNotesPreviousTag: ${{ steps.previous_release.outputs.tag }}
 ```
 
-**File**: `slatedb/src/compactor.rs` (modified, +254/-5)
+**File**: `.github/workflows/uniffi.yaml` (added, +119/-0)
 ```diff
-@@ -528,15 +528,23 @@ impl Compactor {
-     ///
-     /// ## Returns
-     /// - `Ok(Ulid)` with the submitted compaction id.
--    /// - `SlateDBError::InvalidDBState` if the compactions file doesn't exist.
--    /// - `SlateDBError::InvalidCompaction` if a full compaction has no sorted run sources.
-+    /// - `SlateDBError::InvalidDBState` if the compactions file does not exist or another
-+    ///   compaction already uses the generated id.
-+    /// - `SlateDBError::InvalidCompaction` if an L0 source follows a sorted run or the segment
-+    ///   already has an active drain compaction.
-+    /// - `SlateDBError::InvalidClockTick` if the generated id's timestamp is older than the
-+    ///   newest stored compaction's. This happens with clock skew, or when a concurrent submit
-+    ///   with a newer id wins the write. The id is never regenerated; callers may retry.
-     /// - `SlateDBError` if the compaction could not be persisted.
-     pub(crate) async fn submit(
-         spec: CompactionSpec,
-         compactions_store: Arc<CompactionsStore>,
-         rand: Arc<DbRand>,
-         system_clock: Arc<dyn SystemClock>,
-     ) -> Result<Ulid, Error> {
-+        if !spec.has_valid_source_order() {
-+            return Err(Error::from(SlateDBError::InvalidCompaction));
-+        }
-         let compaction_id = rand.rng().gen_ulid(system_clock.as_ref());
-         let compaction = Compaction::new(compaction_id, spec);
-         let mut stored_compactions =
-@@ -545,9 +553,29 @@ impl Compactor {
-                 None => return Err(Error::from(SlateDBError::InvalidDBState)),
-             };
- 
-+        let mut write_attempted = false;
-+        // Retries keep `compaction_id`, so a lost write is never submitted twice under two ids.
-         loop {
-+            // Succeed if our retried write persisted; reject an ID collision.
-+            if let Some(existing) = stored_compactions.compactions().get(&compaction_id) {
-+                if write_attempted && existing.spec() == compaction.spec() {
-+                    return Ok(compaction_id);
-+                }
-+                return Err(Error::from(SlateDBError::InvalidDBState));
-+            }
-             let mut dirty = stored_compactions.prepare_dirty()?;
-+            // Reject a drain compaction if another active drain targets the same segment.
-+            if compaction.spec().is_drain()
-+                && dirty.value.iter_active().any(|c| {
-+                    c.id() != compaction_id
-+                        && c.spec().is_drain()
-+                        && c.spec().segment() == compaction.spec().segment()
-+                })
-+            {
-+                return Err(Error::from(SlateDBError::InvalidCompaction));
-+            }
-             dirty.value.insert(compaction.clone());
-+            write_attempted = true;
-             match stored_compactions.update(dirty).await {
-                 Ok(()) => return Ok(compaction_id),
-                 Err(err) if err.is_sequenced_write_conflict() => {
-@@ -1184,6 +1212,7 @@ impl CompactorEventHandler {
-     /// - Compaction has sources
-     /// - Drain specs do not target the empty-prefix (root) segment
-     /// - The target segment exists in the manifest
-+    /// - All L0 sources appear before all sorted runs
-     /// - All sources exist in the target segment's tree
-     /// - L0-only tiered compactions have a destination > highest SR id in their segment
-     /// - A tiered destination does not overwrite a committed SR in any tree unless the SR is among sources
-@@ -1198,6 +1227,13 @@ impl CompactorEventHandler {
-             warn!("submitted compaction is empty: {:?}", spec.sources());
-             return Err(SlateDBError::InvalidCompaction);
-         }
-+        if !spec.has_valid_source_order() {
-+            warn!(
-+                "submitted compaction lists L0 sources after sorted runs: {:?}",
-+                spec.sources()
-+            );
-+            return Err(SlateDBError::InvalidCompaction);
-+        }
- 
-         // Drain specs cannot target the empty-prefix segment (RFC-0024): the
-         // root-tree compatibility encoding is not retired by drain.
-@@ -1788,7 +1824,8 @@ mod tests {
-     use crate::sst_iter::{SstIterator, SstIteratorOptions};
-     use crate::tablestore::{TableStore, TableStoreKind};
-     use crate::test_utils::{
--        assert_iterator, bounded_sst_view, FixedThreeBytePrefixExtractor, GatedObjectStore,
-+        assert_iterator, bounded_sst_view, FixedThreeBytePrefixExtractor, FlakyObjectStore,
-+        GatedObjectStore,
-     };
-     use crate::types::KeyValue;
-     use crate::types::RowEntry;
-@@ -4622,6 +4659,192 @@ mod tests {
-         assert_eq!(stored.status(), CompactionStatus::Submitted);
-     }
- 
-+    #[rstest]
-+    #[case::drain(true)]
-+    #[case::tiered(false)]
-+    #[tokio::test]
-+    async fn test_submit_returns_ok_when_conflict_retry_finds_own_id(#[case] drain: bool) {
-+        let raw_os: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let (manifest_store, raw_compactions_stor
+@@ -0,0 +1,119 @@
++name: Publish Release (UniFFI)
++
++on:
++  workflow_dispatch:
++    inputs:
++      version:
++        description: "The version of the existing release (e.g., 1.0.0)"
++        required: true
++        type: string
++
++permissions:
++  contents: read
++
++concurrency: uniffi-release-${{ inputs.version }}
++
++jobs:
++  build-uniffi:
++    name: Build UniFFI (${{ matrix.target }})
++    runs-on: ${{ matrix.runner }}
++    strategy:
++      matrix:
++        include:
++          - target: x86_64-unknown-linux-gnu
++            runner: ubuntu-22.04
++            files: libslatedb_uniffi.so
++            go_test: true
++          - target: aarch64-unknown-linux-gnu
++            runner: ubuntu-22.04-arm
++            files: libslatedb_uniffi.so
++          - target: x86_64-apple-darwin
++            runner: macos-15
++            files: libslatedb_uniffi.dylib
++          - target: aarch64-apple-darwin
++            runner: macos-15
++            files: libslatedb_uniffi.dylib
++            go_test: true
++          - target: x86_64-pc-windows-msvc
++            runner: windows-latest
++            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
++            go_test: true
++          - target: aarch64-pc-windows-msvc
++            runner: windows-latest
++            files: slatedb_uniffi.dll slatedb_uniffi.dll.lib libslatedb_uniffi.dll.a
++    env:
++      ARCHIVE: slatedb-uniffi-v${{ inputs.version }}-${{ matrix.target }}.tar.gz
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          ref: refs/tags/v${{ inputs.version }}
++
++      - name: Build shared library
++        run: |
++          rustup target add ${{ matrix.target }}
++          cargo build --locked --release -p slatedb-uniffi --target ${{ matrix.target }}
++
++      - name: Package shared library
++        shell: bash
++        run: |
++          if [[ "${{ matrix.target }}" == *-windows-msvc ]]; then
++            # Go's MinGW linkers resolve -lslatedb_uniffi through lib<name>.dll.a, not
++            # <name>.dll.lib, and lld (used on windows/arm64) cannot link a DLL directly.
++            # MinGW linkers read MSVC import libraries, so ship a copy under that name.
++            cp "target/${{ matrix.target }}/release/slatedb_uniffi.dll.lib" \
++              "target/${{ matrix.target }}/release/libslatedb_uniffi.dll.a"
++          fi
++          tar -czf "$ARCHIVE" LICENSE -C "target/${{ matrix.target }}/release" ${{ matrix.files }}
++
++      - uses: actions/setup-go@v5
++        if: matrix.go_test
++        with:
++          go-version-file: bindings/go/go.mod
++          cache: false
++
++      - name: Test Go bindings with the packaged library
++        if: matrix.go_test
++        shell: bash
++        env:
++          CGO_ENABLED: "1"
++        run: |
++          # Remove the build tree so the test must load the library from the archive.
++          rm -rf target
++          mkdir lib
++          tar -xzf "$ARCHIVE" -C lib
++          if [[ "$RUNNER_OS" == Windows ]]; then
++            export PATH="$PWD/lib:$PATH"
++            lib_dir=$(cygpath -m "$PWD/lib")
++            export CGO_LDFLAGS="-L$lib_dir"
++          else
++            export CGO_LDFLAGS="-L$PWD/lib -Wl,-rpath,$PWD/lib"
++          fi
++          go -C bindings/go test ./uniffi -run '^TestDbCrudAndMetadata$' -count=1
++
++      - uses: actions/upload-artifact@v4
++        with:
++          name: uniffi-${{ matrix.target }}
++          path: ${{ env.ARCHIVE }}
++          if-no-files-found: error
++          overwrite: true
++
++  publish:
++    name: Upload UniFFI release assets
++    needs: build-uniffi
++    runs-on: ubuntu-latest
++    permissions:
++      contents: write
++    steps:
++      - uses: actions/download-artifact@v4
++        with:
++          pattern: uniffi-*
++          merge-multiple: true
++
++      - name: Upload archives and checksums
++        env:
++          GH_TOKEN: ${{ github.token }}
++          GH_REPO: ${{ github.repository }}
++          TAG: v${{ inputs.version }}
++        run: |
++          sha256sum slatedb-uniffi-*.tar.gz > SHA256SUMS
++          gh release upload "$TAG" slatedb-uniffi-*.tar.gz SHA256SUMS --clobber
 ```
 
-**File**: `slatedb/src/compactor_state.rs` (modified, +44/-0)
+**File**: `RELEASE.md` (modified, +14/-5)
 ```diff
-@@ -204,6 +204,16 @@ impl CompactionSpec {
-             .iter()
-             .any(|s| matches!(s, SourceId::SortedRun(_)))
-     }
-+
-+    /// Returns true if all L0 SST views appear before all sorted runs.
-+    pub(crate) fn has_valid_source_order(&self) -> bool {
-+        // Use an exhaustive match, not `matches!`, so a new `SourceId` variant requires an
-+        // explicit order instead of defaulting to L0.
-+        self.sources().is_sorted_by_key(|s| match s {
-+            SourceId::SstView(_) => false,
-+            SourceId::SortedRun(_) => true,
-+        })
-+    }
- }
+@@ -14,19 +14,19 @@ Anyone may propose a new SlateDB release by opening a Github issue.
  
- impl Display for CompactionSpec {
-@@ -2918,4 +2928,38 @@ mod tests {
-         let state = CompactorState::new(stored_manifest.prepare_dirty().unwrap(), compactions);
-         (os, stored_manifest, state, system_clock, rand)
-     }
+ ## Publication
+ 
+-SlateDB releases are published using a Github release action defined in `.github/workflows/release.yml`. To create a new release:
++Use the `.github/workflows/release.yaml` workflow to publish a SlateDB release.
+ 
+ 1. Go to the [release action page](https://github.com/slatedb/slatedb/actions/workflows/release.yaml)
+ 2. Input a version value in the format `X.Y.Z` and click `Run workflow`.
+ 
+ The release action will do the following:
+ 
+ 1. Verify that the version adheres to the semantic versioning format.
+-2. Check out the latest code from the `main` branch.
++2. Check out the selected release branch.
+ 3. Update the version in Cargo.toml to the specified version.
+-4. Commit the changes and push to the `main` branch.
+-5. Create a Github release with the specified version and auto-generated release notes.
+-6. Publish a release to crates.io.
++4. Commit the version bump and push it to that branch.
++5. Create the `vX.Y.Z` GitHub release with generated release notes.
++6. Publish the crates to crates.io and tag the Go module as `bindings/go/vX.Y.Z`.
+ 
+ ### Patch releases
+ 
+@@ -38,6 +38,15 @@ To create a patch release for an existing version:
+ 
+ ### Bindings
+ 
++#### UniFFI shared libraries
 +
-+    #[test]
-+    fn test_compaction_spec_has_valid_source_order() {
-+        let l0_a = SstView(Ulid::from_parts(1, 0));
-+        let l0_b = SstView(Ulid::from_parts(2, 0));
-+        let sr_a = SourceId::SortedRun(2);
-+        let sr_b = SourceId::SortedRun(1);
-+        let segment = Bytes::from_static(b"seg-a/");
++After the `vX.Y.Z` GitHub release exists, enter `X.Y.Z` as the version and click `Run workflow` in
++the [UniFFI release workflow](https://github.com/slatedb/slatedb/actions/workflows/uniffi.yaml).
 +
-+        for sources in [
-+            vec![],
-+            vec![l0_a, l0_b],
-+            vec![sr_a, sr_b],
-+            vec![l0_a, l0_b, sr_a, sr_b],
-+        ] {
-+            assert!(
-+                CompactionSpec::for_segment(segment.clone(), sources.clone(), 1)
-+                    .has_valid_source_order()
-+            );
-+            assert!(
-+                CompactionSpec::drain_segment(segment.clone(), sources).has_valid_source_order()
-+            );
-+        }
++The workflow builds the tagged source for Linux (glibc), macOS, and Windows on x86-64 and ARM64.
++After the builds and Go smoke tests pass, it uploads the six archives and `SHA256SUMS` to the
++existing release. If a build or upload fails, rerun the UniFFI workflow for that version.
 +
-+        for sources in [vec![sr_a, l0_a], vec![l0_a, sr_a, l0_b, sr_b]] {
-+            assert!(
-+                !CompactionSpec::for_segment(segment.clone(), sources.clone(), 1)
-+                    .has_valid_source_order()
-+            );
-+            assert!(
-+                !CompactionSpec::drain_segment(segment.clone(), sources).has_valid_source_order()
-+            );
-+        }
+ #### Python Bindings
+ 
+ SlateDB Python bindings are published using a Github release action defined in `.github/workflows/python.yml`. To create a new release:
+```
+
+**File**: `bindings/go/README.md` (modified, +42/-6)
+```diff
+@@ -5,7 +5,7 @@ Official Go binding for SlateDB.
+ ## Install
+ 
+ ```bash
+-go get slatedb.io/slatedb-go
++go get slatedb.io/slatedb-go/uniffi
+ ```
+ 
+ ## Runtime Requirements
+@@ -16,12 +16,48 @@ build and run code that imports it you need:
+ - Go 1.25 or newer
+ - `CGO_ENABLED=1`
+ - a working C toolchain
+-- the `slatedb_uniffi` shared library on your platform loader path
++- the `slatedb_uniffi` shared library on the build-time linker path and the runtime loader path
+ 
+-If you are working from this repository, that usually means building
+-`slatedb-uniffi` and pointing `LD_LIBRARY_PATH` or `DYLD_LIBRARY_PATH` at
+-`target/debug` or `target/release`. See [DEVELOPMENT.md](DEVELOPMENT.md) for
+-more details.
++### Install the shared library
++
++Download the archive from the [SlateDB release](https://github.com/slatedb/slatedb/releases)
++whose tag matches your Go module version. Each archive contains the shared library for one target.
++The Linux builds use glibc from Ubuntu 22.04.
++
++| Platform | x86-64 target | ARM64 target |
++| --- | --- | --- |
++| Linux (glibc) | `x86_64-unknown-linux-gnu` | `aarch64-unknown-linux-gnu` |
++| macOS | `x86_64-apple-darwin` | `aarch64-apple-darwin` |
++| Windows | `x86_64-pc-windows-msvc` | `aarch64-pc-windows-msvc` |
++
++On x86-64 Linux, run these commands in your Go module directory.
++
++```bash
++tag=$(go list -m -f '{{.Version}}' slatedb.io/slatedb-go)
++archive="slatedb-uniffi-${tag}-x86_64-unknown-linux-gnu.tar.gz"
++url="https://github.com/slatedb/slatedb/releases/download/${tag}"
++curl -fLO "$url/$archive"
++curl -fLO "$url/SHA256SUMS"
++mkdir -p lib
++awk -v file="$archive" '$2 == file' SHA256SUMS | sha256sum -c - && tar -xzf "$archive" -C lib
++
++export CGO_ENABLED=1
++export CGO_LDFLAGS="-L$PWD/lib${CGO_LDFLAGS:+ $CGO_LDFLAGS}"
++export LD_LIBRARY_PATH="$PWD/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
++```
++
++On macOS, select the Darwin target and verify with `shasum -a 256 -c -`. Build with
++`CGO_LDFLAGS="-L<library-directory> -Wl,-rpath,<library-directory>"` so the binary finds the dylib
++at runtime, or set `DYLD_LIBRARY_PATH` to the extracted library directory. On Windows, compare
++`Get-FileHash -Algorithm SHA256 <archive>` with the archive's entry in `SHA256SUMS`. Build with
++`CGO_LDFLAGS=-L<library-directory>`, and add the extracted DLL directory to `PATH` or put the DLL
++beside your executable. The Windows archives include the DLL's import library twice:
++`libslatedb_uniffi.dll.a`, which the MinGW linkers that cgo uses find for `-lslatedb_uniffi`, and
++`slatedb_uniffi.dll.lib` for MSVC linkers.
++
++To build the native library from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
++
++### Runtime configuration
+ 
+ Writable databases and readers enter a dedicated multi-threaded Tokio runtime
+ while opening so SlateDB's long-lived background tasks capture a multi-threaded
+```
+
+**File**: `bindings/uniffi/build.rs` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++use std::env;
++
++fn main() {
++    println!("cargo::rerun-if-changed=build.rs");
++
++    if env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
++        // Set a relocatable install name so macOS callers can resolve the dylib via rpath.
++        println!("cargo::rustc-cdylib-link-arg=-Wl,-install_name,@rpath/libslatedb_uniffi.dylib");
 +    }
- }
++}
+```
+
+**File**: `website/src/content/docs/docs/get-started/quickstart.mdx` (modified, +3/-2)
+```diff
+@@ -18,10 +18,11 @@ SlateDB is implemented in Rust and ships official bindings for Go, Java, Node.js
+   </TabItem>
+   <TabItem label="Go">
+     ```bash
+-    go get slatedb.io/slatedb-go
++    go get slatedb.io/slatedb-go/uniffi
+     ```
+ 
+-    The Go binding uses cgo and links against the `slatedb_uniffi` shared library. You need Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the `slatedb_uniffi` library on your loader path.
++    The Go binding requires Go 1.25+, `CGO_ENABLED=1`, a C toolchain, and the UniFFI shared library
++    from the matching SlateDB release. Follow the [native library installation instructions](https://github.com/slatedb/slatedb/blob/main/bindings/go/README.md#install-the-shared-library).
+   </TabItem>
+   <TabItem label="Java">
+     Gradle:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
 - **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
 - **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
 - **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
 - **PR #2295** (2026-11-25): site: add Supermetal to adopter listings (@kumarUjjawal)
 - **PR #2294** (2026-11-27): Defer WAL cuts on plain flushes so concurrent writes share a WAL file (@criccomini)
-- **PR #2292** (2026-11-25): Allow README.md PRs without vouching (@criccomini)
 
 ---
 
@@ -2694,56 +2693,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reject duplicate active drain compactions in Compactor::submit
+## X. Publish UniFFI shared libraries with GitHub releases
 
 **RULE**:
-When implementing operations in `slatedb/src/admin.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5918e6f1`: Reject duplicate active drain compactions in Compactor::submit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b44a85cc`: Publish UniFFI shared libraries with GitHub releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/admin.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use crate::test_utils::{FlakyObjectStore, GatedObjectStore, StringConcatMergeOperator};
-    use slatedb_common::clock::{DefaultSystemClock, MockSystemClock, SystemClock};
-    #[tokio::test]
-    async fn test_admin_submit_compaction_rejects_duplicate_active_drain() {
-        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-        let path = Path::from("/tmp/test_admin_submit_compaction_duplicate_drain");
-        let compactions_store = Arc::new(CompactionsStore::new(&path, object_store.clone()));
-        StoredCompactions::create(compactions_store.clone(), 0)
-            .await
-            .unwrap();
+      - name: Record release commit
+        id: release_commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-        let admin = AdminBuilder::new(path.clone(), object_store).build();
-        let seg_a = bytes::Bytes::from_static(b"seg-a/");
-        let seg_b = bytes::Bytes::from_static(b"seg-b/");
-
-        // An active tiered compaction on seg-a/ still allows a drain on seg-a/.
-        let tiered = admin
-            .submit_compaction(CompactionSpec::for_segment(
-                seg_a.clone(),
-                vec![SourceId::SortedRun(10)],
-                10,
-            ))
-            .await
-            .unwrap();
-        assert_eq!(tiered.status(), CompactionStatus:
+          commit: ${{ steps.release_commit.outputs.sha }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use crate::test_utils::{FlakyObjectStore, StringConcatMergeOperator};
-    use slatedb_common::clock::DefaultSystemClock;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5918e6f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b44a85cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

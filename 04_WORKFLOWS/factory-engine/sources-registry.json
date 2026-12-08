@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T23:18:48.500Z",
-    "lastVerified": "2026-12-08T23:18:48.500Z",
+    "lastChecked": "2026-12-08T23:29:35.631Z",
+    "lastVerified": "2026-12-08T23:29:35.631Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T22:43:28.641Z",
+    "lastChecked": "2026-12-08T23:29:28.747Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T22:43:28.641Z"
+    "lastVerified": "2026-12-08T23:29:28.747Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1527,9 +1527,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-08T17:54:16.801Z",
+    "lastChecked": "2026-12-08T23:29:23.648Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-08T17:54:16.801Z"
+    "lastVerified": "2026-12-08T23:29:23.648Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1947,14 +1947,14 @@
     "officialUrl": "https://github.com/moby/buildkit",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T23:43:05.166Z",
-    "lastVerified": "2026-12-07T23:43:05.166Z",
+    "lastChecked": "2026-12-08T23:29:26.500Z",
+    "lastVerified": "2026-12-08T23:29:26.500Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-moby-buildkit",
-    "contentHash": "ccb4729de7c96f40bad80443295d33cf91c1125897f30f7aad58760004d9277c",
+    "contentHash": "7d446e17a2297f056337ce82fe070c3acdf092f94df4f5cb98db137b5b406675",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4996,22 +4996,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "slatedb-slatedb": {
-    "name": "slatedb",
+    "name": "slatedb/slatedb",
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:50:53.452Z",
-    "lastVerified": "2026-12-07T17:50:53.452Z",
+    "lastChecked": "2026-12-08T23:29:30.543Z",
+    "lastVerified": "2026-12-08T23:29:30.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "da1022a969dd4825a3a755120dedade7d41ace373c08b5c8284a8c18c2fe6126",
+    "contentHash": "1dcd3ccfc14af85c80842d683924e05e85d5e9c721963d06b6604da0b4a81dd9",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5918e6f1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -8323,9 +8322,9 @@
   "veirt-weathr": {
     "name": "weathr",
     "officialUrl": "https://github.com/Veirt/weathr",
-    "lastChecked": "2026-12-07T09:09:28.179Z",
+    "lastChecked": "2026-12-08T23:29:13.501Z",
     "revisionIdentifier": "7d403a0c",
-    "lastVerified": "2026-12-07T09:09:28.179Z"
+    "lastVerified": "2026-12-08T23:29:13.501Z"
   },
   "hf-speridlabs-iris-3b": {
     "name": "speridlabs/iris-3b",
@@ -11687,9 +11686,9 @@
   "heckj-swiftui-notes": {
     "name": "swiftui-notes",
     "officialUrl": "https://github.com/heckj/swiftui-notes",
-    "lastChecked": "2026-12-05T22:32:12.903Z",
+    "lastChecked": "2026-12-08T23:29:18.675Z",
     "revisionIdentifier": "e7884cce",
-    "lastVerified": "2026-12-05T22:32:12.903Z"
+    "lastVerified": "2026-12-08T23:29:18.675Z"
   },
   "vitejs-vite": {
     "name": "vitejs/vite",
@@ -14437,12 +14436,12 @@
     "officialUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T06:35:28.998Z",
-    "lastVerified": "2026-12-04T06:35:28.998Z",
+    "lastChecked": "2026-12-08T23:29:16.417Z",
+    "lastVerified": "2026-12-08T23:29:16.417Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-    "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+    "contentHash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
