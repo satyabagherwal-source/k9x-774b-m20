@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T16:03:06.590Z",
+  "last_updated": "2026-12-08T16:15:13.241Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
-      "verified_at": "2026-12-07T10:14:14.511Z",
+      "content_hash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
+      "verified_at": "2026-12-08T16:15:13.240Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T10:14:14.511Z"
+      "last_updated": "2026-12-08T16:15:13.240Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
-      "verified_at": "2026-12-07T12:43:34.666Z",
+      "content_hash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
+      "verified_at": "2026-12-08T16:15:08.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:43:34.666Z"
+      "last_updated": "2026-12-08T16:15:08.522Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -21276,14 +21276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-medgemma-2-26b-a4b-it",
-      "content_hash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
-      "verified_at": "2026-12-04T00:55:00.019Z",
+      "content_hash": "f45a9e12fd4214a583fd1e60efc33d7922bb4b622583da802364b7e23911826d",
+      "verified_at": "2026-12-08T16:14:56.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:55:00.019Z"
+      "last_updated": "2026-12-08T16:14:56.979Z"
     },
     "Qwen/Qwen4-35B-A3B": {
       "repository": "Qwen/Qwen4-35B-A3B",

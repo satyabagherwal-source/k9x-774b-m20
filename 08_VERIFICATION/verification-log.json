@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-L5R2",
-    "timestamp": "2026-12-06T05:58:56.606Z",
-    "repository": "facebook/sam3",
-    "learningId": "learn-huggingface-facebook-sam3",
-    "contentHash": "d919d3f00cd3247f0f12721614d3c2d95d3c4c2c31caa46b108767e51947d5e4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-LDBR",
-    "timestamp": "2026-12-06T05:59:06.423Z",
-    "repository": "Kianuni/Erosion-CN",
-    "learningId": "learn-github-kianuni-erosion-cn",
-    "contentHash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261206-LG1J",
-    "timestamp": "2026-12-06T05:59:09.943Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "8e07bb317c4e2a31c0070059b3564aa53a9f362a48dea129c9d4bb1c1b8cf727",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-ZXWV",
     "timestamp": "2026-12-06T06:10:26.287Z",
     "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "e5cc9f2ffecadf73742f054753bb29d6ed968821e33d99efa26aa63361066a34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-H1VL",
+    "timestamp": "2026-12-08T16:14:56.961Z",
+    "repository": "google/medgemma-2-26B-A4B-it",
+    "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+    "contentHash": "f45a9e12fd4214a583fd1e60efc33d7922bb4b622583da802364b7e23911826d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-HAS9",
+    "timestamp": "2026-12-08T16:15:08.505Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-HEFC",
+    "timestamp": "2026-12-08T16:15:13.224Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

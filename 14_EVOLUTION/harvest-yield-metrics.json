@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T16:03:06.586Z",
-  "total_cycles_completed": 16228,
-  "total_learnings_persisted": 16228,
-  "total_rules_promoted": 14021,
+  "last_updated": "2026-12-08T16:15:13.237Z",
+  "total_cycles_completed": 16231,
+  "total_learnings_persisted": 16231,
+  "total_rules_promoted": 14023,
   "history": [
-    {
-      "timestamp": "2026-12-07T23:42:52.734Z",
-      "repository": "CohereLabs/cohere-transcribe-2.0",
-      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T23:43:00.561Z",
-      "repository": "rmax/scrapy-redis",
-      "learningId": "learn-github-rmax-scrapy-redis",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T23:43:06.400Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T23:43:08.563Z",
       "repository": "projectdiscovery/nuclei",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T16:03:06.586Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T16:14:56.974Z",
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T16:15:08.519Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T16:15:13.237Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17207,3 +17207,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-0-6b` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-0.6b` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-08T16:02:51.655Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `7c86c2c5` | Multi-dimensional audit evidence | 2026-12-08T16:02:59.714Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `dd83b1a0` | Multi-dimensional audit evidence | 2026-12-08T16:03:06.578Z |
+| `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-08T16:14:56.967Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `d2c3ecad` | Multi-dimensional audit evidence | 2026-12-08T16:15:08.511Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `870cbdbc` | Multi-dimensional audit evidence | 2026-12-08T16:15:13.229Z |
+| `learn-dom-k-cd839050` | `project://argoproj-argo-workflows` | `d2c3ecad` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | 2026-12-08T16:15:56.508Z |

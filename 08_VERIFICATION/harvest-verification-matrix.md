@@ -17174,3 +17174,7 @@
 | `CYCLE-20261208-1I81` | `2026-12-08T16:02:51.649Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-0.6b-learnings.md` | Yes (`66df2dbb...`) |
 | `CYCLE-20261208-1OFW` | `2026-12-08T16:02:59.708Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12945` | Yes (`5eb5ccb2...`) |
 | `CYCLE-20261208-1TQL` | `2026-12-08T16:03:06.573Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12946` | Yes (`e5cc9f2f...`) |
+| `CYCLE-20261208-H1VL` | `2026-12-08T16:14:56.961Z` | `google/medgemma-2-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | Yes (`f45a9e12...`) |
+| `CYCLE-20261208-HAS9` | `2026-12-08T16:15:08.505Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12947` | Yes (`fcbf557b...`) |
+| `CYCLE-20261208-HEFC` | `2026-12-08T16:15:13.224Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12948` | Yes (`e4cd4d67...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T16:15:56.508Z` | `argoproj-argo-workflows` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-CD839050` [Domain K] | Yes (`66f92b9b...`) |

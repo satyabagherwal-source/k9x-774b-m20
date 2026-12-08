@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "6e6e6005",
+  "source_version": "d2c3ecad",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T12:43:34.967Z",
+  "timestamp": "2026-12-08T16:15:08.937Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `6e6e6005`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T12:43:34.967Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `d2c3ecad`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T16:15:08.937Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:43:33.122Z  
+> **Harvest Timestamp**: 2026-12-08T16:15:06.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17143 stars
+- **Stars / Engagement**: 17146 stars
 
 ---
 
@@ -1130,15 +1130,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17827** (2026-12-07): **chore(deps): update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.73.0 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp](https://redirect.github.com/open-telemetry/opentelemetry-go-contrib) | `v0.72.0` → `v0.73.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.73.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.73.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.72.0/v0.73.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fnet%2fhttp%2fotelhttp/v0.72.0/v0.73.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and yo
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17827?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 65.47%. Comparing base ([`eb4fcec`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/eb4fcec4b0c63ba1b2781875275cd52414c652fd?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`e74dd0f`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/e74dd0fc9341bd9f3ae628d555e9121a8bc11e42?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 2 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff      
+- **Issue #17876** (2026-12-08): **chore(deps): update dependency sass-loader to v17 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [sass-loader](https://redirect.github.com/webpack/sass-loader) | [`^13.3.2` → `^17.0.0`](https://renovatebot.com/diffs/npm/sass-loader/13.3.3/17.1.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/sass-loader/17.1.1?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/sass-loader/17.1.1?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/sass-loader/13.3.3/17.1.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-loader/13.3.3/17.1.1?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/sass-loader (sass-loader)</summary>  ### [`v17.1.1`](https://redirect.github.com/webpack/sass-loader/blob/HEAD/CHANGELOG.md#1711)  [Compare Source](https://redirect.github.com/webpack/sass-loader/compare/v17.1.0...v17.1.1)  ##### Patch Changes  - Pass a precompiled options check to `this.getOptions`, so webpack versions that accept it skip compiling the options schema. (by [@&#8203;alexander-akait](https://redirect.github.com/alexander-akait) in [#&#8203;1357](https://redirect.github.com/webpack/sass-loader/pull/1357))  ### [`v17.1.0`](https://redirect.github.
 
-- **Issue #17824** (2026-12-07): **chore(deps): update module go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc to v0.73.0 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc](https://redirect.github.com/open-telemetry/opentelemetry-go-contrib) | `v0.72.0` → `v0.73.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.73.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.73.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.72.0/v0.73.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.opentelemetry.io%2fcontrib%2finstrumentation%2fgoogle.golang.org%2fgrpc%2fotelgrpc/v0.72.0/v0.73.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or yo
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17824?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 65.47%. Comparing base ([`934b355`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/934b35515c9125e72884c174ffc47b9eabf9ffe1?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`ce7ba7b`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/ce7ba7b6c1694e271d1a69f0ea70a268f870fb2f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main   #17824      +/-   
+- **Issue #17875** (2026-12-08): **chore(deps): update dependency eslint-config-prettier to v10.2.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [eslint-config-prettier](https://redirect.github.com/prettier/eslint-config-prettier) | [`10.1.9` → `10.2.0`](https://renovatebot.com/diffs/npm/eslint-config-prettier/10.1.9/10.2.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/eslint-config-prettier/10.2.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/eslint-config-prettier/10.2.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/eslint-config-prettier/10.1.9/10.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/eslint-config-prettier/10.1.9/10.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/eslint-config-prettier (eslint-config-prettier)</summary>  ### [`v10.2.0`](https://redirect.github.com/prettier/eslint-config-prettier/blob/HEAD/CHANGELOG.md#1020)  [Compare Source](https://redirect.github.com/prettier/eslint-config-prettier/compare/v10.1.9...425d6324f3107abec212e78b9cbc918d2b56e0c5)  ##### Minor Changes  - [#&#8203;390](https://redirect.github.com/prettier/eslint-config-prettier/pull/390) [`f71f1e5`](https://redirect.github.com/prettier/eslint-config-prettier/commit/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1155,507 +1151,1035 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `326329b3` (2026-12-07)
-**Commit Message**: test(e2e): fix race condition in cron tests (#17795)
+### Incident Patch 1: `6aed5e84` (2026-12-08)
+**Commit Message**: test(controller): move engine regression fixtures into testdata (#17798)
 
-Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
+Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
 
-**File**: `test/e2e/cron_test.go` (modified, +1/-1)
+**File**: `workflow/controller/engine_regression_test.go` (modified, +19/-553)
 ```diff
-@@ -238,7 +238,7 @@ spec:
-           args: ["sleep", "300s"]`).
- 			When().
- 			CreateCronWorkflow().
--			WaitForWorkflowListCount(3*time.Minute, 2).
-+			WaitForCronWorkflowActiveCount(3*time.Minute, 2).
- 			Then().
- 			ExpectCron(func(t *testing.T, cronWf *wfv1.CronWorkflow) {
- 				assert.Len(t, cronWf.Status.Active, 2)
+@@ -41,38 +41,8 @@ func nodeExists(woc *wfOperationCtx, name string) bool {
+ // 1. Dependants must not be dispatched before a completed task's exit hook
+ // finishes (#12192), and a task that already succeeded must never get a second
+ // retry attempt.
+-var regDependantWaitsForHook = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: reg-hook
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    dag:
+-      tasks:
+-      - name: z
+-        template: retried
+-        hooks:
+-          exit:
+-            template: echo
+-      - name: b
+-        template: echo
+-        depends: z
+-  - name: retried
+-    retryStrategy:
+-      limit: 1
+-    container:
+-      image: argoproj/argosay:v2
+-  - name: echo
+-    container:
+-      image: argoproj/argosay:v2
+-`
+-
+ func TestRegression_DependantWaitsForExitHookOfRetriedTask(t *testing.T) {
+-	wf := wfv1.MustUnmarshalWorkflow(regDependantWaitsForHook)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/dependant-waits-for-hook.yaml")
+ 	ctx := logging.TestContext(t.Context())
+ 	cancel, controller := newController(ctx, wf)
+ 	defer cancel()
+@@ -94,35 +64,8 @@ func TestRegression_DependantWaitsForExitHookOfRetriedTask(t *testing.T) {
+ // retried dependency must not be dispatched in the pass that finalizes the
+ // retry node, or the retry node sees an unfulfilled descendant and starts a
+ // second attempt for a task that already succeeded.
+-var regNoSecondAttempt = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: reg-retry
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    dag:
+-      tasks:
+-      - name: z
+-        template: retried
+-      - name: b
+-        template: echo
+-        depends: z
+-  - name: retried
+-    retryStrategy:
+-      limit: 1
+-    container:
+-      image: argoproj/argosay:v2
+-  - name: echo
+-    container:
+-      image: argoproj/argosay:v2
+-`
+-
+ func TestRegression_NoSecondAttemptAfterSuccessWithDependant(t *testing.T) {
+-	wf := wfv1.MustUnmarshalWorkflow(regNoSecondAttempt)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/no-second-attempt.yaml")
+ 	ctx := logging.TestContext(t.Context())
+ 	cancel, controller := newController(ctx, wf)
+ 	defer cancel()
+@@ -142,30 +85,8 @@ func TestRegression_NoSecondAttemptAfterSuccessWithDependant(t *testing.T) {
+ 
+ // 2. A Steps template whose earlier group failed must end Failed even when a
+ // step in a later group carries continueOn.
+-var regStepsFailedGroupThenContinueOn = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: reg-steps-cont
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    steps:
+-    - - name: A
+-        template: echo
+-    - - name: B
+-        template: echo
+-        continueOn:
+-          failed: true
+-  - name: echo
+-    container:
+-      image: argoproj/argosay:v2
+-`
+-
+ func TestRegression_StepsFailedGroupIsNotExcusedByLaterContinueOn(t *testing.T) {
+-	wf := wfv1.MustUnmarshalWorkflow(regStepsFailedGroupThenContinueOn)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/steps-failed-group-then-continue-on.yaml")
+ 	ctx := logging.TestContext(t.Context())
+ 	cancel, controller := newController(ctx, wf)
+ 	defer cancel()
+@@ -179,52 +100,8 @@ func TestRegression_StepsFailedGroupIsNotExcusedByLaterContinueOn(t *testing.T)
+ 
+ // 3. With failFast: false, one task's hard error must not end the DAG while a
+ // sibling branch is still running.
+-var regTaskErrorKeepsSiblingsRunning = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: reg-ff
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    dag:
+-      failFast: false
+-      tasks:
+-      - name: A
+-        template: producer
+-      - name: B
+-        template: consumer
+-        depends: A
+-        arguments:
+-          artifacts:
+-          - name: nope
+-            from: "{{tasks.A.outputs.artifacts.nope}}"
+-      - name: C
+-        template: echo
+-        depends: A
+-  - name: producer
+-    container:
+-      image: argoproj/argosay:v2
+-    outputs:
+-      artifacts:
+-      - name: nope
+-        path: /tmp/nope
+-  - name: consumer
+-    inputs:
+-      artifacts:
+-      - name: nope
+-        path: /tmp/nope
+-    container:
+-      image: argoproj/argosay:v2
+-  - name: echo
+-    container:
+-      image: argoproj/argosay:v2
+-`
+-
+ func TestRegression_TaskErrorDoesNotAbortDAGWithFailFastFalse(t *testing.T) {
+-	wf := wfv1.MustUnmarshalWorkflow(regTaskErrorKeepsSiblingsRunning)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/task-error-keeps-siblings-running.yaml")
+ 	ctx := logging.TestContext(t.Context())
+ 	cancel, controller := newController(ctx, wf)
+ 	defer cancel()
+@@ -245,31 +122,8 @@ func TestRegression_TaskErrorDoesNotAbortDAGWithFailFastFalse(t *testing.T) {
+ }
+ 
+ // 4. An exit hook on an expanded task runs once per item, on the item node.
+-var regExitHookPerItem = `
+-apiVersion: argoproj.io/v1al
 ```
 
-**File**: `test/e2e/fixtures/when.go` (modified, +15/-4)
+**File**: `workflow/controller/testdata/engine_regression/dag-message.yaml` (added, +26/-0)
 ```diff
-@@ -430,15 +430,26 @@ func (w *When) WaitForWorkflowListFailedCount(count int) *When {
- 
- func (w *When) WaitForCronWorkflowCompleted(timeout time.Duration) *When {
- 	w.t.Helper()
--	return w.waitForCronWorkflow(timeout+timeoutBias, Label+","+common.LabelKeyCronWorkflowCompleted+"=true", false)
-+	return w.waitForCronWorkflow(timeout+timeoutBias, Label+","+common.LabelKeyCronWorkflowCompleted+"=true", anyActiveCount)
- }
- 
- func (w *When) WaitForCronWorkflow() *When {
- 	w.t.Helper()
--	return w.waitForCronWorkflow(defaultTimeout, Label, true)
-+	return w.waitForCronWorkflow(defaultTimeout, Label, 1)
- }
- 
--func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string, onlyActive bool) *When {
-+// WaitForCronWorkflowActiveCount waits until the cron workflow's status.active lists count workflows.
-+// The controller creates a workflow before it records it in status.active, so wait for this
-+// rather than for the workflow list before checking status.active.
-+func (w *When) WaitForCronWorkflowActiveCount(timeout time.Duration, count int) *When {
-+	w.t.Helper()
-+	return w.waitForCronWorkflow(timeout+timeoutBias, Label, count)
-+}
-+
-+// anyActiveCount tells waitForCronWorkflow not to check status.active.
-+const anyActiveCount = -1
-+
-+func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string, activeCount int) *When {
- 	w.t.Helper()
- 	if w.cronWf == nil {
- 		w.t.Fatal("No cron workflow")
-@@ -460,7 +471,7 @@ func (w *When) waitForCronWorkflow(timeout time.Duration, labelSelector string,
- 				w.t.Error(err)
- 				return w
- 			}
--			if len(cronWfList.Items) == 1 && (!onlyActive || len(cronWfList.Items[0].Status.Active) == 1) {
-+			if len(cronWfList.Items) == 1 && (activeCount == anyActiveCount || len(cronWfList.Items[0].Status.Active) == activeCount) {
- 				_, _ = fmt.Printf("Condition met after %s\n", time.Since(start).Truncate(time.Second))
- 				return w
- 			}
+@@ -0,0 +1,26 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-dagmsg
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      failFast: false
++      tasks:
++      - name: a
++        template: retried
++      - name: b
++        template: echo
++      - name: c
++        template: echo
++  - name: retried
++    retryStrategy:
++      limit: 1
++    container:
++      image: argoproj/argosay:v2
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/dependant-waits-for-hook.yaml` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-hook
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: z
++        template: retried
++        hooks:
++          exit:
++            template: echo
++      - name: b
++        template: echo
++        depends: z
++  - name: retried
++    retryStrategy:
++      limit: 1
++    container:
++      image: argoproj/argosay:v2
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/depends-waits-for-all.yaml` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-waitall
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: a
++        template: echo
++      - name: b
++        template: echo
++      - name: either
++        template: echo
++        depends: a || b
++      - name: never
++        template: echo
++        depends: a.Failed && b
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/exit-hook-per-item.yaml` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-items
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: A
++        template: echo
++        withItems: [alpha, beta]
++        hooks:
++          exit:
++            template: echo
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/expansion-globals.yaml` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-glob
++  namespace: default
++spec:
++  entrypoint: main
++  arguments:
++    parameters:
++    - name: suffix
++      value: "-x"
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: a
++        template: echo
++        withItems: [alpha, beta]
++        arguments:
++          parameters:
++          - name: v
++            value: "{{= item + workflow.parameters.suffix }}"
++  - name: echo
++    inputs:
++      parameters:
++      - name: v
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/hook-not-an-item.yaml` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-hookitem
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: a
++        template: echo
++        withItems: [alpha, beta]
++        hooks:
++          running:
++            expression: "true"
++            template: instant
++      - name: b
++        template: echo
++        depends: a.AnySucceeded
++      - name: c
++        template: echo
++        depends: a.AllFailed
++  - name: instant
++    dag:
++      tasks:
++      - name: never
++        template: echo
++        when: "false"
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
+```
+
+**File**: `workflow/controller/testdata/engine_regression/hook-throttled.yaml` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: reg-throttle
++  namespace: default
++spec:
++  entrypoint: main
++  parallelism: 2
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: a-long
++        template: echo
++      - name: b-nested
++        template: nested
++        hooks:
++          exit:
++            template: echo
++      - name: c-x
++        template: echo
++  - name: nested
++    dag:
++      tasks:
++      - name: skip
++        template: echo
++        when: "false"
++  - name: echo
++    container:
++      image: argoproj/argosay:v2
 ```
 
 ---
 
-### Incident Patch 2: `317d2b67` (2026-12-07)
-**Commit Message**: refactor(executor): run resources via the task harness. Fixes #17815 (#17482)
+### Incident Patch 2: `868b70bc` (2026-12-08)
+**Commit Message**: test(controller): move memoized resubmit fixtures into testdata (#17800)
 
-Signed-off-by: isubasinghe <[REDACTED_EMAIL]>
+Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +1/-1)
+**File**: `workflow/controller/resubmit_memoized_test.go` (modified, +3/-140)
 ```diff
-@@ -39,7 +39,7 @@ Cross-cutting invariants: the executor never writes the Workflow object — outp
+@@ -198,62 +198,9 @@ func TestMemoizedResubmitFanoutRetryBudget(t *testing.T) {
+ // Before memoized resubmit shared the retry reset logic this stayed Running forever: the omitted
+ // "after" node was deleted, but the leaf pods of every inner DAG still listed it as a child, so the
+ // inner DAGs' phase assessment never completed.
+-const memoizedNestedFanoutWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: nested
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    dag:
+-      tasks:
+-      - name: fan
+-        template: inner
+-        withItems: [a, b, c]
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{item}}"
+-      - name: after
+-        template: run
+-        dependencies: [fan]
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: after
+-  - name: inner
+-    inputs:
+-      parameters:
+-      - name: item
+-    dag:
+-      tasks:
+-      - name: first
+-        template: run
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{inputs.parameters.item}}-first"
+-      - name: second
+-        template: run
+-        dependencies: [first]
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{inputs.parameters.item}}-second"
+-  - name: run
+-    inputs:
+-      parameters:
+-      - name: item
+-    container:
+-      image: busybox
+-`
+-
+ func TestMemoizedResubmitNestedFanout(t *testing.T) {
+ 	ctx := logging.TestContext(t.Context())
+-	wf := wfv1.MustUnmarshalWorkflow(memoizedNestedFanoutWf)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/nested-fanout.yaml")
+ 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
+ 		if strings.Contains(node.Name, "(1:b).second") {
+ 			return apiv1.PodFailed
+@@ -271,44 +218,9 @@ func TestMemoizedResubmitNestedFanout(t *testing.T) {
  
- `argoexec emissary` is PID 1 wrapping the user command in every container: writes `/var/run/argo/ctr/<name>/exitcode`, waits on ContainerSet dependencies, reads the template from `/var/run/argo/template`. `init`/`wait` (legacy pod layout) or `supervisor` (init-less beta) stage input artifacts before main and run the shared `PostMain` capture sequence after (script result → parameters/artifacts/logs → report outputs). Output capture deliberately uses a background context so termination doesn't lose outputs.
+ // A "when"-skipped fanout item followed by a failed dependant. The skipped item is off the failed
+ // path, so it is carried over as Skipped rather than re-evaluated or run.
+-const memoizedWhenFanoutWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: whenfan
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    dag:
+-      tasks:
+-      - name: fan
+-        template: run
+-        withItems: [a, b, c]
+-        when: "{{item}} != a"
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{item}}"
+-      - name: after
+-        template: run
+-        dependencies: [fan]
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: after
+-  - name: run
+-    inputs:
+-      parameters:
+-      - name: item
+-    container:
+-      image: busybox
+-`
+-
+ func TestMemoizedResubmitFanoutWhenSkipped(t *testing.T) {
+ 	ctx := logging.TestContext(t.Context())
+-	wf := wfv1.MustUnmarshalWorkflow(memoizedWhenFanoutWf)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/when-fanout.yaml")
+ 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
+ 		if strings.HasSuffix(node.Name, ".after") {
+ 			return apiv1.PodFailed
+@@ -328,58 +240,9 @@ func TestMemoizedResubmitFanoutWhenSkipped(t *testing.T) {
+ }
  
--A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `Stage`s. Every stage is declared in `workflow/executor/stages.go` (the registry, enforced by a test) and plans are selected per template and `Layout` (legacy pod, init-less pod, hot worker pool pod) in `workflow/executor/plan.go`. A `Role` is the part of a task's flow one process runs; roles are declared in `workflow/executor/roles.go` (also a registry), and the `init`, `wait` and `supervisor` commands are each one call to `RunHarness` (`cmd/argoexec/executor/harness.go`) with their role. The `Harness` (`workflow/executor/harness.go`) builds a fresh executor and `ResultSink` (`workflow/executor/sink.go`) per task and owns panic recovery and failure reporting. In a pod, main's `emissary` runs outside the harness, through `workflow/executor/maindriver`. In a hot worker pool pod, the `worker` command runs `PoolRole` for each task it claims (`cmd/argoexec/executor/worker.go`) and hands the task to main's looping `emissary --loop` through `workflow/executor/poolpod`. New executor behaviour is a new stage, plan or role, not a new hand-written sequence in a command.
-+A task's flow is a `Plan` of three phases (Prepare, Run, Collect) over named `Stage`s. Every stage is declared in `workflow/executor/stages.go` (the registry, enforced by a test) and plans are selected per template and `Layout` (legacy pod, init-less pod, hot worker pool pod) in `workflow/executor/plan.go`. A `Role` is the part of a task's flow one process runs; roles are declared in `workflow/executor/roles.go` (also a registry), and the `init`, `wait`, `supervisor` and `resource` commands are each one call to `RunHarness` (`cmd/argoexec/executor/harness.go`) with their role. The `Harness` (`workflow/executor/harness.go`) builds a fresh executor and `ResultSink` (`workflow/executor/sink.go`) per task and owns panic recovery and failure reporting. In a pod, main's `emissary` runs outside the harness, through `workflow/executor/maindriver`. In a hot worker pool pod, the `worker` command runs `PoolRole` for each task it claims (`cmd/argoexec/executor/worker.go`) and hands the task to main's looping `emissary --loop` through `workflow/executor/poolpod`. New executor behaviour is a new stage, plan or role, not a new hand-written sequence in a command.
- 
- ### Server (`server/`)
- 
+ // The same fanout expressed as steps with withItems, failing item b.
+-const memoizedStepsFanoutWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  name: stepsfan
+-  namespace: default
+-spec:
+-  entrypoint: main
+-  templates:
+-  - name: main
+-    steps:
+-    - - name: fan
+-        template: inner
+-        withItems: [a, b, c]
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{item}}"
+-    - - name: after
+-        template: run
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: after
+-  - name: inner
+-    inputs:
+-      parameters:
+-      - name: item
+-    steps:
+-    - - name: first
+-        template: run
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{inputs.parameters.item}}-first"
+-    - - name: second
+-        template: run
+-        arguments:
+-          parameters:
+-          - name: item
+-            value: "{{inputs.parameters.item}}-second"
+-  - name: run
+-    inputs:
+-      parameters:
+-      - name: item
+-    container:
+-      image: busybox
+-`
+-
+ func TestMemoizedResubmitStepsNestedFanout(t *testing.T) {
+ 	ctx := logging.TestContext(t.Context())
+-	wf := wfv1.MustUnmarshalWorkflow(memoizedStepsFanoutWf)
++	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/steps-fanout.yaml")
+ 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
+ 		if strings.Contains(node.Name, "(1:b)") && strings.Contains(node.Name, ".second") {
+ 			return apiv1.PodFailed
 ```
 
-**File**: `cmd/argoexec/commands/resource.go` (modified, +8/-86)
+**File**: `workflow/controller/testdata/resubmit_memoized/nested-fanout.yaml` (added, +50/-0)
 ```diff
-@@ -1,100 +1,22 @@
- package commands
- 
- import (
--	"context"
--	"fmt"
--
- 	"github.com/spf13/cobra"
- 
--	"github.com/argoproj/argo-workflows/v4/util/logging"
--	"github.com/argoproj/argo-workflows/v4/workflow/common"
--
--	"github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
--	"github.com/argoproj/argo-workflows/v4/workflow/executor/tracing"
-+	argoexecexecutor "github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
-+	wfexecutor "github.com/argoproj/argo-workflows/v4/workflow/executor"
+@@ -0,0 +1,50 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: nested
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: fan
++        template: inner
++        withItems: [a, b, c]
++        arguments:
++          parameters:
++          - name: item
++            value: "{{item}}"
++      - name: after
++        template: run
++        dependencies: [fan]
++        arguments:
++          parameters:
++          - name: item
++            value: after
++  - name: inner
++    inputs:
++      parameters:
++      - name: item
++    dag:
++      tasks:
++      - name: first
++        template: run
++        arguments:
++          parameters:
++          - name: item
++            value: "{{inputs.parameters.item}}-first"
++      - name: second
++        template: run
++        dependencies: [first]
++        arguments:
++          parameters:
++          - name: item
++            value: "{{inputs.parameters.item}}-second"
++  - name: run
++    inputs:
++      parameters:
++      - name: item
++    container:
++      image: busybox
+```
+
+**File**: `workflow/controller/testdata/resubmit_memoized/steps-fanout.yaml` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: stepsfan
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    steps:
++    - - name: fan
++        template: inner
++        withItems: [a, b, c]
++        arguments:
++          parameters:
++          - name: item
++            value: "{{item}}"
++    - - name: after
++        template: run
++        arguments:
++          parameters:
++          - name: item
++            value: after
++  - name: inner
++    inputs:
++      parameters:
++      - name: item
++    steps:
++    - - name: first
++        template: run
++        arguments:
++          parameters:
++          - name: item
++            value: "{{inputs.parameters.item}}-first"
++    - - name: second
++        template: run
++        arguments:
++          parameters:
++          - name: item
++            value: "{{inputs.parameters.item}}-second"
++  - name: run
++    inputs:
++      parameters:
++      - name: item
++    container:
++      image: busybox
+```
+
+**File**: `workflow/controller/testdata/resubmit_memoized/when-fanout.yaml` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  name: whenfan
++  namespace: default
++spec:
++  entrypoint: main
++  templates:
++  - name: main
++    dag:
++      tasks:
++      - name: fan
++        template: run
++        withItems: [a, b, c]
++        when: "{{item}} != a"
++        arguments:
++          parameters:
++          - name: item
++            value: "{{item}}"
++      - name: after
++        template: run
++        dependencies: [fan]
++        arguments:
++          parameters:
++          - name: item
++            value: after
++  - name: run
++    inputs:
++      parameters:
++      - name: item
++    container:
++      image: busybox
+```
+
+---
+
+### Incident Patch 3: `3a82ab78` (2026-12-08)
+**Commit Message**: test(controller): move template default fixtures into testdata (#17799)
+
+Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
+
+**File**: `workflow/controller/operator_tmpl_default_test.go` (modified, +5/-118)
+```diff
+@@ -12,119 +12,6 @@ import (
+ 	"github.com/argoproj/argo-workflows/v4/util/logging"
  )
  
- func NewResourceCommand() *cobra.Command {
- 	command := cobra.Command{
--		Use:   "resource (get|create|apply|delete) MANIFEST",
-+		Use:   "resource",
- 		Short: "update a resource and wait for resource conditions",
--		Args:  cobra.ExactArgs(1),
--		RunE: func(cmd *cobra.Command, args []string) error {
--			err := execResource(cmd.Context(), args[0])
--			if err != nil {
--				return fmt.Errorf("%w", err)
--			}
--			return nil
-+		// The controller passes the action, which older versions read. This version reads it from the template.
-+		Args: cobra.MaximumNArgs(1),
-+		RunE: func(cmd *cobra.Command, _ []string) error {
-+			// Returned unwrapped: main() reads the exit code with a type assertion.
-+			return argoexecexecutor.RunHarness(cmd.Context(), clientConfig, varRunArgo, wfexecutor.ResourceContainerRole)
+-const stepWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  generateName: steps-
+-spec:
+-  entrypoint: hello-hello-hello
+-  templates:
+-  - name: hello-hello-hello
+-    steps:
+-    - - name: hello1
+-        template: whalesay
+-        arguments:
+-          parameters: [{name: message, value: "hello1"}]
+-    - - name: hello2a
+-        template: whalesay
+-        arguments:
+-          parameters: [{name: message, value: "hello2a"}]
+-      - name: hello2b
+-        template: whalesay
+-        arguments:
+-          parameters: [{name: message, value: "hello2b"}]
+-
+-  - name: whalesay
+-    inputs:
+-      parameters:
+-      - name: message
+-    container:
+-      image: docker/whalesay
+-      command: [cowsay]
+-      args: ["{{inputs.parameters.message}}"]
+-`
+-
+-const dagWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  generateName: dag-diamond-coinflip-
+-spec:
+-  entrypoint: diamond
+-  templates:
+-  - name: diamond
+-    dag:
+-      tasks:
+-      - name: A
+-        template: coinflip
+-      - name: B
+-        dependencies: [A]
+-        template: coinflip
+-      - name: C
+-        dependencies: [A]
+-        template: coinflip
+-      - name: D
+-        dependencies: [B, C]
+-        template: coinflip
+-
+-  - name: coinflip
+-    steps:
+-    - - name: flip-coin
+-        template: flip-coin
+-    - - name: heads
+-        template: heads
+-        when: "{{steps.flip-coin.outputs.result}} == heads"
+-      - name: tails
+-        template: coinflip
+-        when: "{{steps.flip-coin.outputs.result}} == tails"
+-
+-  - name: flip-coin
+-    script:
+-      image: python:alpine3.23
+-      command: [python]
+-      source: |
+-        import random
+-        result = "heads" if random.randint(0,1) == 0 else "tails"
+-        print(result)
+-
+-  - name: heads
+-    container:
+-      image: alpine:3.23
+-      command: [sh, -c]
+-      args: ["echo \"it was heads\""]
+-`
+-
+-const defaultWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  generateName: hello-world-
+-  labels:
+-    workflows.argoproj.io/archive-strategy: "false"
+-spec:
+-  entrypoint: whalesay
+-  templates:
+-  - name: whalesay
+-    container:
+-      image: docker/whalesay:latest
+-      command: [cowsay]
+-      args: ["hello world"]
+-`
+-
+-const httpWf = `
+-apiVersion: argoproj.io/v1alpha1
+-kind: Workflow
+-metadata:
+-  generateName: http-
+-spec:
+-  entrypoint: http-template
+-  templates:
+-  - name: http-template
+-    http:
+-      url: http://dummy.rest.api/endpoint
+-`
+-
+ func TestSetTemplateDefault(t *testing.T) {
+ 	cancel, controller := newController(logging.TestContext(t.Context()))
+ 	defer cancel()
+@@ -140,7 +27,7 @@ func TestSetTemplateDefault(t *testing.T) {
  		},
  	}
- 	return &command
- }
--
--//nolint:contextcheck
--func execResource(ctx context.Context, action string) (err error) {
--	ctx = tracing.InjectTraceContext(ctx)
--	wfExecutor := executor.Init(ctx, clientConfig, varRunArgo)
--	defer func() {
--		if shutdownErr := wfExecutor.Tracing.Shutdown(context.WithoutCancel(ctx)); shutdownErr != nil {
--			logging.RequireLoggerFromContext(ctx).WithError(shutdownErr).Error(ctx, "Failed to shutdown tracing")
--		}
--	}()
--
--	// Don't allow cancellation to impact capture of results, parameters, artifacts, or defers.
--	//nolint:contextcheck
--	bgCtx := tracing.InjectTraceContext(logging.RequireLoggerFromContext(ctx).NewBackgroundContext())
--
--	wfExecutor.InitializeOutput(bgCtx)
--	errHandler := wfExecutor.HandleError(bgCtx)
--	defer errHandler()
--	// A resource template that archives its logs also runs a wait container,
--	// which reports the logs after this container exits and completes the
--	// task result then. Otherwise this container's report is the last, and
--	// FinalizeOutput writes it.
--	finalReport := !wfExecutor.Template.SaveLogsAsArtifact()
--	if finalReport {
--		// Writes the outputs with LabelKeyReportOutputsCompleted set to true.
--		defer func() { err = wfExecutor.FinalizeOutputFor(bgCtx, err) }()
--	}
--	err = wfExecutor.StageFiles(ctx)
--	if err != nil {
--		wfExecutor.AddError(ctx, err)
--		return err
--	}
--
--	isDelete := action == "delete"
--	if isDelete && (wfExecutor.Template.Resource.SuccessCondition != "" || wfExecutor.Template.Resource.FailureCondition != "" || len(wfExecutor.Template.Outputs.Parameters) > 0) {
--		err = fmt.Errorf("successCondition, failureCondition and outputs are not supported for delete action")
--		wfExecutor.AddError(ctx, err)
--		return err
--	}
--	manifestPath := common.ExecutorResourceManifestPath
--	if wfExecutor.Template.Resource.ManifestFrom != nil {
--		targetArtName := wfExecutor.Template.Resource.ManifestFrom.Artifact.Name
--		for _, art := range wfExecutor.Template.Inputs.Artifacts {
--			if art.Name == targetArtName {
--				manifestPath = art.Path
--				break
--			}
--		}
--	}
--	resourceNamespace, resourceName, selfLink, err := wfExecutor.ExecResource(ctx,
--		action, manifestPath, wfExecutor.Template.Resource.Flags,
--	)
--	if err != nil {
--		wfExecutor.AddError(ctx, err)
--		return err
--	}
--	if !isDelete {
--		err = wfExecutor.WaitResource(ctx, resourceNamespace, resourceName, selfLink)
--		if err != nil {
--			wfExecutor.AddError(ctx, err)
--			return err
--		}
--		err = wfExecutor.SaveResourceParameters(ctx, resourceNamespace, resourceName, finalReport)
--		if err != nil {
--			wfExecutor.AddError(ctx, err)
--			return err
--		}
--	}
--	return nil
--}
+ 	t.Run("tmplDefaultInConfig", func(t *testing.T) {
+-		wf := wfv1.MustUnmarshalWorkflow(defaultWf)
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/default.yaml")
+ 		woc := newWorkflowOperationCtx(ctx, wf, controller)
+ 		_, err := woc.setExecWorkflow(ctx)
+ 		require.NoError(t, err)
+@@ -152,7 +39,7 @@ func TestSetTemplateDefault(t *testing.T) {
+ 		assert.Equal(t, apiv1.PullNever, tmpl.Container.ImagePullPolicy)
+ 	})
+ 	t.Run("tmplDefaultInWf", func(t *testing.T) {
+-		wf := wfv1.MustUnmarshalWorkflow(defaultWf)
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/default.yaml")
+ 		envs := []apiv1.EnvVar{
+ 			{
+ 				Name: "test",
+@@ -182,7 +69,7 @@ func TestSetTemplateDefault(t *testing.T) {
+ 		assert.Nil(t, tmpl.Script)
+ 	})
+ 	t.Run("stepTmplDefaultWf", func(t *testing.T) {
+-		wf := wfv1.MustUnmarshalWorkflow(stepWf)
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/step.yaml")
+ 		envs := []apiv1.EnvVar{
+ 			{
+ 				Name: "test",
+@@ -221,7 +108,7 @@ func TestSetTemplateDefault(t *testing.T) {
+ 		assert.Nil(t, tmpl1.Script)
+ 	})
+ 	t.Run("DagTmplDefaultWf", func(t *testing.T) {
+-		wf := wfv1.MustUnmarshalWorkflow(dagWf)
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/dag.yaml")
+ 		envs := []apiv1.EnvVar{
+ 			{
+ 				Name: "test",
+@@ -271,7 +158,7 @@ func TestSetTemplateDefault(t *testing.T) {
+ 		assert.Nil(t, tmpl2.Script)
+ 	})
+ 	t.Run("HTTPTmplDefaultWf", func(t *testing.T) {
+-		wf := wfv1.MustUnmarshalWorkflow(httpWf)
++		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/http.yaml")
+ 		wf.Spec.TemplateDefaults = &wfv1.Template{
+ 			Container: &apiv1.Container{
+ 				ImagePullPolicy: apiv1.PullIfNotPresent,
 ```
 
-**File**: `cmd/argoexec/executor/harness.go` (modified, +1/-1)
+**File**: `workflow/controller/testdata/operator_tmpl_default/dag.yaml` (added, +47/-0)
 ```diff
-@@ -44,7 +44,7 @@ func podSink(process *executor.Process) func(executor.Task) executor.ResultSink
- }
- 
- // RunHarness runs the pod's task through role: the composition root for
--// the init, wait and supervisor commands. The task's spans continue the
-+// the init, wait, supervisor and resource commands. The task's spans continue the
- // trace context the controller gave the pod, which the task carries
- // (executor.TaskConfig.TraceContext).
- func RunHarness(ctx context.Context, clientConfig clientcmd.ClientConfig, varRunArgo string, role executor.Role) error {
+@@ -0,0 +1,47 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  generateName: dag-diamond-coinflip-
++spec:
++  entrypoint: diamond
++  templates:
++  - name: diamond
++    dag:
++      tasks:
++      - name: A
++        template: coinflip
++      - name: B
++        dependencies: [A]
++        template: coinflip
++      - name: C
++        dependencies: [A]
++        template: coinflip
++      - name: D
++        dependencies: [B, C]
++        template: coinflip
++
++  - name: coinflip
++    steps:
++    - - name: flip-coin
++        template: flip-coin
++    - - name: heads
++        template: heads
++        when: "{{steps.flip-coin.outputs.result}} == heads"
++      - name: tails
++        template: coinflip
++        when: "{{steps.flip-coin.outputs.result}} == tails"
++
++  - name: flip-coin
++    script:
++      image: python:alpine3.23
++      command: [python]
++      source: |
++        import random
++        result = "heads" if random.randint(0,1) == 0 else "tails"
++        print(result)
++
++  - name: heads
++    container:
++      image: alpine:3.23
++      command: [sh, -c]
++      args: ["echo \"it was heads\""]
 ```
 
-**File**: `cmd/argoexec/executor/init.go` (modified, +1/-1)
+**File**: `workflow/controller/testdata/operator_tmpl_default/default.yaml` (added, +14/-0)
 ```diff
-@@ -114,7 +114,7 @@ func TaskConfigFromEnv(varRunArgo string) executor.TaskConfig {
- func Init(ctx context.Context, clientConfig clientcmd.ClientConfig, varRunArgo string) *executor.WorkflowExecutor {
- 	process := InitProcess(ctx, clientConfig)
- 	task, _, _ := (&PodSource{VarRunArgo: varRunArgo}).Next(ctx) // yields once and never errors
--	// This process only runs the resource or data action. The pod's plan,
-+	// This process only runs the data action. The pod's plan,
- 	// and every read of main's files, is in its wait or supervisor
- 	// container, which takes its own layout, so the layout here is unused.
- 	return process.NewExecutor(task, executor.LayoutLegacy, podSink(process)(task))
+@@ -0,0 +1,14 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  generateName: hello-world-
++  labels:
++    workflows.argoproj.io/archive-strategy: "false"
++spec:
++  entrypoint: whalesay
++  templates:
++  - name: whalesay
++    container:
++      image: docker/whalesay:latest
++      command: [cowsay]
++      args: ["hello world"]
 ```
 
-**File**: `docs/tracing.md` (modified, +14/-0)
+**File**: `workflow/controller/testdata/operator_tmpl_default/http.yaml` (added, +10/-0)
 ```diff
-@@ -85,6 +85,7 @@ flowchart TD
-     ReconcileTaskResults[<a href='#reconcile_task_results'>reconcile_task_results</a>]
-     RunInitContainer[<a href='#run_init_container'>run_init_container</a>]
-     RunMainContainer[<a href='#run_main_container'>run_main_container</a>]
-+    RunResourceContainer[<a href='#run_resource_container'>run_resource_container</a>]
-     RunSupervisorContainer[<a href='#run_supervisor_container'>run_supervisor_container</a>]
-     RunWaitContainer[<a href='#run_wait_container'>run_wait_container</a>]
-     RunWorkload[<a href='#run_workload'>run_workload</a>]
-@@ -114,6 +115,7 @@ flowchart TD
-     ReconcileWorkflow --> ReconcileTaskResults
-     CreateWorkflowPod --> RunInitContainer
-     CreateWorkflowPod --> RunMainContainer
-+    CreateWorkflowPod --> RunResourceContainer
-     CreateWorkflowPod --> RunSupervisorContainer
-     CreateWorkflowPod --> RunWaitContainer
-     RunMainContainer --> RunWorkload
-@@ -122,18 +124,21 @@ flowchart TD
-     RunWaitContainer --> SaveLogs
-     RunSupervisorContainer --> SaveLogs
-     RunInitContainer --> StageFiles
-+    RunResourceContainer --> StageFiles
-     RunSupervisorContainer --> StageFiles
-     RunWaitContainer --> WaitWorkload
-     RunSupervisorContainer --> WaitWorkload
-     RunWaitContainer --> CaptureScriptResult
-     RunSupervisorContainer --> CaptureScriptResult
-     RunWaitContainer --> CreateTaskResult
-     RunMainContainer --> CreateTaskResult
-+    RunResourceContainer --> CreateTaskResult
-     RunSupervisorContainer --> CreateTaskResult
-     RunInitContainer --> LoadArtifacts
-     RunSupervisorContainer --> LoadArtifacts
-     RunWaitContainer --> PatchTaskResult
-     RunMainContainer --> PatchTaskResult
-+    RunResourceContainer --> PatchTaskResult
-     RunSupervisorContainer --> PatchTaskResult
-     RunMainContainer --> ProcessDataTemplate
-     ReconcileTaskResults --> ReconcileTaskResult
-@@ -284,6 +289,15 @@ Run the main container of a workload.
- | `name`      | The name of the workflow              |
- | `namespace` | The namespace that the Workflow is in |
- 
-+#### `run_resource_container`
-+
-+Run the main container of a resource template's pod (`argoexec resource`).
-+
-+|  attribute  |              explanation              |
-+|-------------|---------------------------------------|
-+| `name`      | The name of the workflow              |
-+| `namespace` | The namespace that the Workflow is in |
-+
- #### `run_supervisor_container`
- 
- Run the supervisor container of a workload (init-less mode).
+@@ -0,0 +1,10 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  generateName: http-
++spec:
++  entrypoint: http-template
++  templates:
++  - name: http-template
++    http:
++      url: http://dummy.rest.api/endpoint
 ```
 
-**File**: `util/telemetry/builder/values.yaml` (modified, +9/-3)
+**File**: `workflow/controller/testdata/operator_tmpl_default/step.yaml` (added, +30/-0)
 ```diff
-@@ -635,7 +635,7 @@ spans:
-     description: Creating the WorkflowTaskResult
-     attributes:
-       - name: TaskResultMarksCompleted
--    parents: [RunWaitContainer, RunMainContainer, RunSupervisorContainer, RunWorkerTask]
-+    parents: [RunWaitContainer, RunMainContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
-   - name: CreateWorkflowPod
-     description: Creating a workflow pod for a node
-     parents: [Node]
-@@ -672,7 +672,7 @@ spans:
-     description: Patching the WorkflowTaskResult
-     attributes:
-       - name: TaskResultMarksCompleted
--    parents: [RunWaitContainer, RunMainContainer, RunSupervisorContainer, RunWorkerTask]
-+    parents: [RunWaitContainer, RunMainContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
-   - name: PersistUpdates
-     description: Persisting workflow status updates to Kubernetes
-     parents: [Workflow]
-@@ -714,6 +714,12 @@ spans:
-     attributes:
-       - name: WorkflowName
-       - name: WorkflowNamespace
-+  - name: RunResourceContainer
-+    description: Run the main container of a resource template's pod (`argoexec resource`)
-+    parents: [CreateWorkflowPod]
-+    attributes:
-+      - name: WorkflowName
-+      - name: WorkflowNamespace
-   - name: RunSupervisorContainer
-     description: Run the supervisor container of a workload (init-less mode)
-     parents: [CreateWorkflowPod]
-@@ -756,7 +762,7 @@ spans:
-     parents: [RunWaitContainer, RunSupervisorContainer, RunWorkerTask]
-   - name: StageFiles
-     description: Staging script or manifest files for execution
--    parents: [RunInitContainer, RunSupervisorContainer, RunWorkerTask]
-+    parents: [RunInitContainer, RunResourceContainer, RunSupervisorContainer, RunWorkerTask]
-   - name: StartupCacheSync
-     description: Controllers informer caches have been synchronized
-     parents: [StartupController]
-```
-
-**File**: `util/telemetry/traces_list.go` (modified, +36/-7)
-```diff
-@@ -87,8 +87,8 @@ func (t *Tracing) StartCreateTaskResult(ctx context.Context, taskResultMarksComp
- 	parent := trace.SpanFromContext(ctx)
- 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
- 		parentName := roParent.Name()
--		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
--			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartCreateTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
-+		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runResourceContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
-+			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartCreateTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runResourceContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
- 		}
- 	}
- 	attribs := []attribute.KeyValue{
-@@ -99,7 +99,7 @@ func (t *Tracing) StartCreateTaskResult(ctx context.Context, taskResultMarksComp
- 
- var SpanCreateWorkflowPod = Span{
- 	name:     "createWorkflowPod",
--	children: []*Span{&SpanRunInitContainer, &SpanRunMainContainer, &SpanRunSupervisorContainer, &SpanRunWaitContainer},
-+	children: []*Span{&SpanRunInitContainer, &SpanRunMainContainer, &SpanRunResourceContainer, &SpanRunSupervisorContainer, &SpanRunWaitContainer},
- 	attributes: []BuiltinAttribute{
- 		{
- 			name: AttribNodeID,
-@@ -252,8 +252,8 @@ func (t *Tracing) StartPatchTaskResult(ctx context.Context, taskResultMarksCompl
- 	parent := trace.SpanFromContext(ctx)
- 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
- 		parentName := roParent.Name()
--		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
--			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartPatchTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
-+		if parentName != "runWaitContainer" && parentName != "runMainContainer" && parentName != "runResourceContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
-+			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartPatchTaskResult", "expectedParents": "runWaitContainer, runMainContainer, runResourceContainer, runSupervisorContainer, runWorkerTask", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
- 		}
- 	}
- 	attribs := []attribute.KeyValue{
-@@ -451,6 +451,35 @@ func (t *Tracing) StartRunMainContainer(ctx context.Context, workflowName string
- 	return t.tracer.Start(ctx, "runMainContainer", trace.WithAttributes(attribs...), trace.WithSpanKind(trace.SpanKindInternal))
- }
- 
-+var SpanRunResourceContainer = Span{
-+	name:     "runResourceContainer",
-+	children: []*Span{&SpanCreateTaskResult, &SpanPatchTaskResult, &SpanStageFiles},
-+	attributes: []BuiltinAttribute{
-+		{
-+			name: AttribWorkflowName,
-+		},
-+		{
-+			name: AttribWorkflowNamespace,
-+		},
-+	},
-+}
+@@ -0,0 +1,30 @@
++apiVersion: argoproj.io/v1alpha1
++kind: Workflow
++metadata:
++  generateName: steps-
++spec:
++  entrypoint: hello-hello-hello
++  templates:
++  - name: hello-hello-hello
++    steps:
++    - - name: hello1
++        template: whalesay
++        arguments:
++          parameters: [{name: message, value: "hello1"}]
++    - - name: hello2a
++        template: whalesay
++        arguments:
++          parameters: [{name: message, value: "hello2a"}]
++      - name: hello2b
++        template: whalesay
++        arguments:
++          parameters: [{name: message, value: "hello2b"}]
 +
-+// StartRunResourceContainer starts a run_resource_container span
-+func (t *Tracing) StartRunResourceContainer(ctx context.Context, workflowName string, workflowNamespace string) (context.Context, trace.Span) {
-+	parent := trace.SpanFromContext(ctx)
-+	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
-+		parentName := roParent.Name()
-+		if parentName != "createWorkflowPod" {
-+			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartRunResourceContainer", "expectedParents": "createWorkflowPod", "actualParent": parentName}).Error(ctx, "incorrect trace parentage")
-+		}
-+	}
-+	attribs := []attribute.KeyValue{
-+		attribute.String(AttribWorkflowName, workflowName),
-+		attribute.String(AttribWorkflowNamespace, workflowNamespace),
-+	}
-+	return t.tracer.Start(ctx, "runResourceContainer", trace.WithAttributes(attribs...), trace.WithSpanKind(trace.SpanKindInternal))
-+}
-+
- var SpanRunSupervisorContainer = Span{
- 	name:     "runSupervisorContainer",
- 	children: []*Span{&SpanCaptureScriptResult, &SpanCreateTaskResult, &SpanLoadArtifacts, &SpanPatchTaskResult, &SpanSaveArtifacts, &SpanSaveLogs, &SpanStageFiles, &SpanWaitWorkload},
-@@ -615,8 +644,8 @@ func (t *Tracing) StartStageFiles(ctx context.Context) (context.Context, trace.S
- 	parent := trace.SpanFromContext(ctx)
- 	if roParent, ok := parent.(sdktrace.ReadOnlySpan); ok {
- 		parentName := roParent.Name()
--		if parentName != "runInitContainer" && parentName != "runSupervisorContainer" && parentName != "runWorkerTask" {
--			logging.RequireLoggerFromContext(ctx).WithFields(logging.Fields{"startMethod": "StartStage
-```
-
-**File**: `workflow/executor/harness_test.go` (modified, +73/-0)
-```diff
-@@ -3,6 +3,8 @@ package executor
- import (
- 	"context"
- 	"errors"
-+	"os"
-+	"path/filepath"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
-@@ -354,6 +356,7 @@ func TestRoles_Finally(t *testing.T) {
- 	assert.Equal(t, []string{"kill-artifact-sidecars", "finalize-output"}, names(WaitRole.Finally))
- 	assert.Equal(t, []string{"kill-artifact-sidecars", "finalize-output"}, names(SupervisorRole.Finally))
- 	assert.Equal(t, []string{"complete-pool-task", "remove-pool-task", "wipe-empty-dirs"}, names(PoolRole.Finally))
-+	assert.Equal(t, []string{"finalize-resource-output"}, names(ResourceContainerRole.Finally))
- }
- 
- // Each task's spans continue the trace context it came with.
-@@ -405,3 +408,73 @@ func TestHarness_TaskSpanContinuesItsTraceContext(t *testing.T) {
- 	assert.Equal(t, "b7ad6b7169203331", span.Parent().SpanID().String())
- 	assert.True(t, span.Parent().IsRemote())
- }
-+
-+// The resource container marks its outputs complete itself, unless the
-+// template archives its logs: then the wait container does.
-+func TestResourceContainerRole(t *testing.T) {
-+	var calls [][]string
-+	stubKubectl(t, fakeKubectl(&calls))
-+
-+	manifest := filepath.Join(t.TempDir(), "manifest.yaml")
-+	require.NoError(t, os.WriteFile(manifest, []byte("kind: Foo"), 0o644))
-+	manifestFrom := &wfv1.ManifestFrom{Artifact: &wfv1.Artifact{Name: "manifest"}}
-+	run := func(t *testing.T, tmpl wfv1.Template) (*finalizingSink, error) {
-+		calls = nil
-+		tmpl.Inputs.Artifacts = wfv1.Artifacts{{Name: "manifest", Path: manifest}}
-+		task := Task{Config: TaskConfig{NodeID: "a", Template: tmpl}, Paths: PodPaths()}
-+		ctx, h, _ := newTestHarness(t, &sliceSource{tasks: []Task{task}}, ResourceContainerRole)
-+		s := &finalizingSink{}
-+		h.Sink = func(Task) ResultSink { return s }
-+		return s, h.Run(ctx)
-+	}
-+	deletion := &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom}
-+	archived := &wfv1.ArtifactLocation{ArchiveLogs: new(true)}
-+	nameOutput := wfv1.Outputs{Parameters: []wfv1.Parameter{{Name: "name", ValueFrom: &wfv1.ValueFrom{JSONPath: "{.metadata.name}"}}}}
-+
-+	t.Run("Finalizes", func(t *testing.T) {
-+		s, err := run(t, wfv1.Template{Resource: deletion})
-+		require.NoError(t, err)
-+		assert.Equal(t, 1, s.started)
-+		assert.Equal(t, 1, s.finalized)
-+	})
-+	t.Run("LeavesFinalizeToWaitWhenLogsAreArchived", func(t *testing.T) {
-+		s, err := run(t, wfv1.Template{Resource: deletion, ArchiveLocation: archived})
-+		require.NoError(t, err)
-+		assert.Equal(t, 1, s.started)
-+		assert.Equal(t, 0, s.finalized)
-+	})
-+	t.Run("ApplyHoldsItsOutputsForFinalize", func(t *testing.T) {
-+		apply := &wfv1.ResourceTemplate{Action: "apply", ManifestFrom: manifestFrom}
-+		s, err := run(t, wfv1.Template{Resource: apply, Outputs: nameOutput})
-+		require.NoError(t, err)
-+		require.Len(t, calls, 2)
-+		assert.Contains(t, calls[1], "pod./my-pod")
-+		require.Len(t, s.reports, 1)
-+		assert.Equal(t, "my-pod", s.reports[0].Outputs.Parameters[0].Value.String())
-+		assert.Empty(t, s.sends)
-+		assert.Equal(t, 1, s.finalized)
-+	})
-+	t.Run("ApplySendsItsOutputsWhenLogsAreArchived", func(t *testing.T) {
-+		apply := &wfv1.ResourceTemplate{Action: "apply", ManifestFrom: manifestFrom}
-+		s, err := run(t, wfv1.Template{Resource: apply, Outputs: nameOutput, ArchiveLocation: archived})
-+		require.NoError(t, err)
-+		assert.Empty(t, s.reports)
-+		require.Len(t, s.sends, 1)
-+		assert.Equal(t, "my-pod", s.sends[0].Outputs.Parameters[0].Value.String())
-+		assert.Equal(t, 1, s.started)
-+		assert.Equal(t, 0, s.finalized)
-+	})
-+	for name, tmpl := range map[string]wfv1.Template{
-+		"DeleteWithSuccessConditionFails": {Resource: &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom, SuccessCondition: "status.phase == Done"}},
-+		"DeleteWithFailureConditionFails": {Resource: &wfv1.ResourceTemplate{Action: "delete", ManifestFrom: manifestFrom, FailureCondition: "status.phase == Failed"}},
-+		"DeleteWithOutputsFails":          {Resource: deletion, Outputs: nameOutput},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			s, err := run(t, tmpl)
-+			require.EqualError(t, err, "successCondition, failureCondition and outputs are not supported for delete action")
-+			assert.Equal(t, []string{err.Error()}, s.failures)
-+			assert.Empty(t, calls)
-+			assert.Equal(t, 1, s.finalized)
-+		})
-+	}
-+}
++  - name: whalesay
++    inputs:
++      parameters:
++      - name: message
++    container:
++      image: docker/whalesay
++      command: [cowsay]
++      args: ["{{inputs.parameters.message}}"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17827** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.73.0 (main) (@renovate[bot])
-- **PR #17824** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc to v0.73.0 (main) (@renovate[bot])
-- **PR #17821** (2026-12-07): chore(deps): update module go.opentelemetry.io/contrib/instrumentation/github.com/aws/aws-sdk-go-v2/otelaws to v0.73.0 (main) (@renovate[bot])
-- **PR #17814** (closed): chore(deps): bump cross-spawn from 6.0.5 to 6.0.10 in /ui in the deps group across 1 directory (@dependabot[bot])
-- **PR #17811** (2026-12-07): chore(deps): update module github.com/colinmarc/hdfs/v2 to v2.10.0 (main) (@renovate[bot])
-- **PR #17810** (closed): chore(deps): update dependency eslint to v10 (main) (@renovate[bot])
+- **PR #17876** (closed): chore(deps): update dependency sass-loader to v17 (main) (@renovate[bot])
+- **PR #17875** (2026-12-08): chore(deps): update dependency eslint-config-prettier to v10.2.0 (main) (@renovate[bot])
+- **PR #17874** (2026-12-08): chore(deps): update dependency remark-gfm to v4 (main) (@renovate[bot])
+- **PR #17873** (2026-12-08): chore(deps): update dependency remark-breaks to v4 (main) (@renovate[bot])
+- **PR #17872** (closed): chore(deps): update dependency react-router-dom to v7 (main) (@renovate[bot])
+- **PR #17871** (closed): chore(deps): update dependency react-router to v8 (main) (@renovate[bot])
 
 ---
 
@@ -1675,31 +2199,96 @@ Signed-off-by: isubasinghe <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(e2e): fix race condition in cron tests
+## X. test(controller): move engine regression fixtures into testdata
 
 **RULE**:
-When implementing operations in `test/e2e/cron_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `workflow/controller/engine_regression_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `326329b3`: test(e2e): fix race condition in cron tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6aed5e84`: test(controller): move engine regression fixtures into testdata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/cron_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/engine_regression_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			WaitForCronWorkflowActiveCount(3*time.Minute, 2).
+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/dependant-waits-for-hook.yaml")
+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/no-second-attempt.yaml")
+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/steps-failed-group-then-continue-on.yaml")
+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/task-error-keeps-siblings-running.yaml")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			WaitForWorkflowListCount(3*time.Minute, 2).
+var regDependantWaitsForHook = `
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  name: reg-hook
+  namespace: default
+spec:
+  entrypoint: main
+  templates:
+  - name: main
+    dag:
+      tasks:
+      - name: z
+        template: retried
+        hooks:
+          exit:
+            template: echo
+      - name: b
+        template: echo
+        depends: z
+  - name: retried
+    retryStrategy:
+      limit: 1
+    container:
+      image: argoproj/argosay:v2
+  - name: echo
+    container:
+      image: argoproj/argosay:v2
+`
+
+	wf := wfv1.MustUnmarshalWorkflow(regDependantWaitsForHook)
+var regNoSecondAttempt = `
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata:
+  name: reg-retry
+  namespace: default
+spec:
+  entrypoint: main
+  templates:
+  - name: main
+    dag:
+      tasks:
+      - name: z
+        template: retried
+      - name: b
+        template: echo
+        depends: z
+  - name: retried
+    retryStrategy:
+      limit: 1
+    container:
+      image: argoproj/argosay:v2
+  - name: echo
+    container:
+      image: argoproj/argosay:v2
+`
+
+	wf := wfv1.MustUnmarshalWorkflow(regNoSecondAttempt)
+var regStepsFailedGroupThenContinueOn = `
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+met
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `326329b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6aed5e84` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

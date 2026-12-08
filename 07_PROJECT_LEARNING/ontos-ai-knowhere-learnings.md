@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source**: github ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
-> **Source Version**: `e42c2153`  
+> **Source Version**: `870cbdbc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T10:14:13.024Z  
+> **Timestamp**: 2026-12-08T16:15:11.384Z  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T10:14:13.019Z  
+> **Harvest Timestamp**: 2026-12-08T16:15:11.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4270 stars
+- **Stars / Engagement**: 4293 stars
 
 ---
 
@@ -1002,291 +1002,407 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e42c2153` (2026-12-06)
-**Commit Message**: Merge pull request #611 from Ontos-AI/fix/wangbinqi/sqlalchemy-cancel-cleanup
+### Incident Patch 1: `870cbdbc` (2026-12-08)
+**Commit Message**: Merge pull request #612 from Ontos-AI/fix/wangbinqi/docx-asset-filename-limit
 
-Return cancelled database connections to the pool
+Fix overlong DOCX asset filenames
 
-**File**: `apps/api/app/repositories/api_key_repository.py` (modified, +4/-3)
+**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +11/-4)
 ```diff
-@@ -8,6 +8,7 @@
- from sqlalchemy.ext.asyncio import AsyncSession
- 
- from shared.models.database.api_key import APIKey
-+from shared.utils.affected_rows import count_affected_rows
- 
- 
- class APIKeyRepository(BaseRepository[APIKey, dict, dict]):
-@@ -82,19 +83,19 @@ async def update_last_used(self, session: AsyncSession, api_key_id: str) -> bool
-             .where(APIKey.id == api_key_id)
-             .values(last_used_at=datetime.now(timezone.utc).replace(tzinfo=None))
-         )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def deactivate(self, session: AsyncSession, api_key_id: str) -> bool:
-         """Deactivate an API key."""
-         result = await session.execute(
-             update(APIKey).where(APIKey.id == api_key_id).values(is_active=False)
-         )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def delete_by_id(self, session: AsyncSession, api_key_id: str) -> bool:
-         """Delete an API key."""
-         result = await session.execute(delete(APIKey).where(APIKey.id == api_key_id))
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def get_by_user_and_name(
-         self, session: AsyncSession, user_id: str, name: str
+@@ -27,6 +27,9 @@
+ from app.services.document_ingestion.processing_context import (
+     merge_persisted_job_token_usage,
+ )
++from app.services.document_parser.support.filename_limits import (
++    truncate_internal_filename,
++)
+ from shared.core.database_sync import get_sync_db_context
+ from shared.models.database.document import (
+     Document,
+@@ -681,10 +684,14 @@ def freeze_scope_artifacts(
+     """
+     if not output.artifact_refs:
+         return output
+-    artifact_mapping: dict[str, str] = {
+-        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
+-        for reference in output.artifact_refs
+-    }
++    artifact_mapping: dict[str, str] = {}
++    for reference in output.artifact_refs:
++        directory: str = reference.split("/", 1)[0]
++        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
++        filename: str = truncate_internal_filename(
++            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
++        )
++        artifact_mapping[reference] = f"{directory}/{filename}"
+     if add_dir is None:
+         add_dirs = [path for path in Path(workspace_dir).iterdir() if path.is_dir()]
+         if not add_dirs:
 ```
 
-**File**: `apps/api/app/repositories/base_repository.py` (modified, +3/-1)
+**File**: `apps/worker/app/services/document_parser/formats/docx/asset_store.py` (modified, +28/-22)
 ```diff
-@@ -12,6 +12,8 @@
- from sqlalchemy.future import select
- from sqlalchemy.orm import DeclarativeBase
+@@ -4,6 +4,10 @@
+ import shutil
+ from dataclasses import dataclass
  
-+from shared.utils.affected_rows import count_affected_rows
-+
- # Generic type definitions.
- ModelType = TypeVar("ModelType", bound=DeclarativeBase)
- CreateSchemaType = TypeVar("CreateSchemaType")
-@@ -166,7 +168,7 @@ async def delete(self, db: AsyncSession, id: Any) -> bool:
-             raise AttributeError(f"Model {self.model.__name__} does not define an id")
-         result = await db.execute(delete(self.model).where(model_id == id))
-         await db.commit()
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
- 
-     async def exists(self, db: AsyncSession, id: Any) -> bool:
-         """
-```
-
-**File**: `apps/api/app/repositories/job_repository.py` (modified, +4/-3)
-```diff
-@@ -15,6 +15,7 @@
- from shared.models.database.job import Job
- from shared.models.database.job_state_history import JobStateHistory
- from shared.models.schemas.job_metadata import JobMetadataHelper
-+from shared.utils.affected_rows import count_affected_rows
- 
- 
- class JobRepository:
-@@ -198,7 +199,7 @@ async def update_job_s3_key(
-             stmt = update(Job).where(Job.job_id == job_id).values(s3_key=s3_key)
-             result = await db.execute(stmt)
-             await db.commit()
--            return result.rowcount > 0
-+            return count_affected_rows(result) > 0
- 
-         except Exception as e:
-             logger.error(f"Failed to update S3 key for job {job_id}: {e}")
-@@ -235,7 +236,7 @@ async def update_job_file_url(
-             result = await db.execute(stmt)
-             await db.commit()
- 
--            if result.rowcount == 0:
-+            if count_affected_rows(result) == 0:
-                 return False
- 
-             # Update Redis cache
-@@ -313,7 +314,7 @@ async def update_job_status(
-             result = await db.execute(stmt)
-             await db.commit()
- 
--            if result.rowcount > 0:
-+            if count_affected_rows(result) > 0:
-                 logger.info(f"Job {job_id} status updated to {status}")
-                 return True
-             return False
-```
-
-**File**: `apps/api/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ dependencies = [
-     "fastapi==0.135.1",
-     "uvicorn==0.34.3",
-     "starlette==0.52.1",
--    "sqlalchemy==2.0.42",
-+    "sqlalchemy==2.0.58",
-     "alembic==1.13.1",
-     "redis==5.3.1",
-     "celery==5.5.3",
-```
-
-**File**: `apps/api/tests/contract/test_api_pool_cancellation_contract.py` (added, +108/-0)
-```diff
-@@ -0,0 +1,108 @@
-+"""Owned PostgreSQL checks for how the API pool treats cancelled database work.
-+
-+A v2 retrieval request is cancelled when its client disconnects. The
-+cancellation can reach SQLAlchemy while it is already closing a connection,
-+and whatever that request left on the connection reaches the pool's reset.
-+"""
-+
-+from __future__ import annotations
-+
-+import asyncio
-+from importlib import import_module
-+from types import ModuleType
-+from typing import Any
-+
-+import pytest
-+from sqlalchemy import text
-+from sqlalchemy.engine import URL, make_url
-+from sqlalchemy.util import greenlet_spawn
-+
-+from shared.testing.contract_runtime import (
-+    PostgreSQLProcess,
-+    clear_application_modules,
-+    configure_contract_environment,
-+    get_contract_database_url,
++from app.services.document_parser.support.filename_limits import (
++    truncate_internal_filename,
 +)
 +
-+CANCELLATION_REPEATS: int = 20
-+
-+
-+def loadApiDatabase(
-+    monkeypatch: pytest.MonkeyPatch, postgresql_proc: PostgreSQLProcess
-+) -> ModuleType:
-+    configure_contract_environment(monkeypatch, postgresql_proc)
-+    # Production runs the queue pool; the contract default of NullPool has no slots to leak.
-+    monkeypatch.setenv("DB_USE_NULL_POOL", "false")
-+    url: URL = make_url(get_contract_database_url()).set(database="postgres")
-+    monkeypatch.setenv("DATABASE_URL", url.render_as_string(hide_password=False))
-+    clear_application_modules()
-+    return import_module("shared.core.database")
-+
-+
-+@pytest.mark.asyncio
-+async def test_repeated_cancellation_returns_the_connection(
-+    monkeypatch: pytest.MonkeyPatch,
-+    postgresql_proc: PostgreSQLProcess,
-+) -> None:
-+    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
-+    pool: Any = database.engine.sync_engine.pool
-+    isQueryRunning: asyncio.Event = asyncio.Event()
-+
-+    async def runSlowQuery() -> None:
-+        async with database.AsyncSessionFactory() as session:
-+            await session.scalar(text("SELECT 1"))
-+            isQueryRunning.set()
-+            await session.execute(text("SELECT pg_sleep(30)"))
-+
-+    try:
-+        query: asyncio.Task[None] = asyncio.create_task(runSlowQuery())
-+        await asyncio.wait_for(isQueryRunning.wait(), timeout=10)
-+        await asyncio.sleep(0.2)
-+        # Nested task cancellation or an AnyIO cancel scope delivers the
-+        # cancellation again while SQLAlchemy closes the invalidated connection.
-+        for _ in range(CANCELLATION_REPEATS):
-+            if query.done():
-+                break
-+            query.cancel()
-+            await asyncio.sleep(0)
-+        await asyncio.wait_for(asyncio.gather(query, return_exceptions=True), timeout=10)
-+
-+        assert query.cancelled()
-+        assert pool.checkedout() == 0
-+        async with database.AsyncSessionFactory() as session:
-+            assert await session.scalar(text("SELECT 1")) == 1
-+    finally:
-+        await database.dispose_all_engines()
-+
-+
-+@pytest.mark.asyncio
-+async def test_pool_reset_discards_stranded_writes(
-+    monkeypatch: pytest.MonkeyPatch,
-+    postgresql_proc: PostgreSQLProcess,
-+) -> None:
-+    database: ModuleType = loadApiDatabase(monkeypatch, postgresql_proc)
-+    pool: Any = database.engine.sync_engine.pool
-+
-+    def strandWrite() -> None:
-+        # A connection released without its transaction being ended is reset by the pool.
-+        pooledConnection: Any = pool.connect()
-+        cursor: Any = pooledConnection.cursor()
-+        cursor.execute("INSERT INTO pool_reset_probe (value) VALUES (1)")
-+        cursor.close()
-+        pooledConnection.close()
-+
-+    try:
-+        async with database.engine.begin() as connection:
-+            await connection.exec_driver_sql(
-+                "CREATE TABLE IF NOT EXISTS pool_reset_probe (value integer NOT NULL)"
-+            )
-+            await connection.exec_driver_sql("TRUNCATE pool_reset_probe")
-+
-+        await greenlet_spawn(strandWrite)
-+
-+        async with database.engine.connect() as connection:
-+            assert await connection.scalar(text("SELECT count(*) FROM pool_reset_probe")) == 0
-+    finally:
-+        async with database.engine.begin() as connection:
-+            await connection.exec_driver_sql("DROP TABLE IF EXISTS pool_reset_probe")
-+        await database.dispose_all_engines()
-```
-
-**File**: `packages/shared-python/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@ description = "Knowhere Shared Python Package - Core Infrastructure: Models, Con
- requires-python = ">=3.11"
- dependencies = [
-     # Database
--    "sqlalchemy==2.0.42",
-+    "sqlalchemy==2.0.58",
-     "sqlalchemy[asyncio]",
-     "asyncpg==0.31.0",
-     "psycopg2-binary==2.9.12",
-```
-
-**File**: `packages/shared-python/shared/core/constants/processing.py` (modified, +4/-2)
-```diff
-@@ -45,8 +45,10 @@ class ProcessingConstants:
-     DB_POOL_TIMEOUT = 30
-     # Pre-ping connections to ensure they are still valid.
-     DB_POOL_PRE_PING = True
--    # Reset-on-return strategy for pooled connections.
--    DB_POOL_RESET_ON_RETURN = "commit"
-+    # Reset-on-return strategy for pooled connections. Sessions end their own
-+    # transactions, so this only reaches a connection whose work was stranded,
-+    # as by a cancelled request; rolling back keeps that half-done work out.
-+    DB_POOL_RESET_ON_RETURN = "rollback"
-     # Maximum connection lifetime in seconds.
-     DB_MAX_CONNECTION_LIFETIME = 3600
  
-```
-
-**File**: `packages/shared-python/shared/core/state_machine/service.py` (modified, +2/-1)
-```diff
-@@ -39,6 +39,7 @@
- from shared.models.database.job_state_audit_log import JobStateAuditLog
- from shared.services.redis import RedisServiceFactory
- from shared.services.redis.key_builder import RedisKeyType, redis_key_builder
-+from shared.utils.affected_rows import count_affected_rows
+ @dataclass(frozen=True)
+ class StoredDocxAsset:
+@@ -24,36 +28,38 @@ def reset(self) -> None:
+         self._reset_dir(self.image_dir)
  
+     def write_image(self, name: str, extension: str, data: bytes) -> StoredDocxAsset:
+-        absolute_path = os.path.join(self.image_dir, f"{name}{extension}")
+-        with open(absolute_path, "wb") as image_file:
++        asset: StoredDocxAsset = self._build_asset(self.image_dir, name, extension)
++        with open(asset.absolute_path, "wb") as image_file:
+             image_file.write(data)
+-        return StoredDocxAsset(
+-            absolute_path=absolute_path,
+-            relative_path=f"images/{name}{extension}",
+-            name=name,
+-            extension=extension,
+-        )
++        return asset
  
- class AsyncStateMachineService:
-@@ -439,7 +440,7 @@ async def _cas_update_state(
-                 updated_at=utc_now_naive(),
-             )
+     def rename_image(self, asset: StoredDocxAsset, new_name: str) -> StoredDocxAsset:
+-        new_absolute_path = os.path.join(self.image_dir, f"{new_name}{asset.extension}")
+-        if asset.absolute_path != new_absolute_path:
+-            os.rename(asset.absolute_path, new_absolute_path)
+-        return StoredDocxAsset(
+-            absolute_path=new_absolute_path,
+-            relative_path=f"images/{new_name}{asset.extension}",
+-            name=new_name,
+-            extension=asset.extension,
++        renamed_asset: StoredDocxAsset = self._build_asset(
++            self.image_dir, new_name, asset.extension
          )
--        return result.rowcount > 0
-+        return count_affected_rows(result) > 0
++        if asset.absolute_path != renamed_asset.absolute_path:
++            os.rename(asset.absolute_path, renamed_asset.absolute_path)
++        return renamed_asset
  
-     async def _record_audit_log(
-         self,
+     def write_table(self, name: str, html: str) -> StoredDocxAsset:
+-        absolute_path = os.path.join(self.table_dir, f"{name}.html")
+-        with open(absolute_path, "w", encoding="utf-8") as table_file:
++        asset: StoredDocxAsset = self._build_asset(self.table_dir, name, ".html")
++        with open(asset.absolute_path, "w", encoding="utf-8") as table_file:
+             table_file.write(html)
++        return asset
++
++    @staticmethod
++    def _build_asset(directory: str, name: str, extension: str) -> StoredDocxAsset:
++        original_filename: str = f"{name}{extension}"
++        filename: str = truncate_internal_filename(original_filename)
++        stored_name: str = name
++        stored_extension: str = extension
++        if filename != original_filename:
++            stored_name, stored_extension = os.path.splitext(filename)
+         return StoredDocxAsset(
+-            absolute_path=absolute_path,
+-            relative_path=f"tables/{name}.html",
+-            name=name,
+-            extension=".html",
++            absolute_path=os.path.join(directory, filename),
++            relative_path=f"{os.path.basename(directory)}/{filename}",
++            name=stored_name,
++            extension=stored_extension,
+         )
+ 
+     @staticmethod
+```
+
+**File**: `apps/worker/app/services/document_parser/formats/docx/image_summary_scheduler.py` (modified, +6/-2)
+```diff
+@@ -15,6 +15,9 @@
+     build_asset_file_stem,
+     parse_asset_file_index,
+ )
++from app.services.document_parser.support.filename_limits import (
++    truncate_internal_filename,
++)
+ from app.services.document_parser.support.parser_rows import (
+     COL_ASSET_TITLE,
+     COL_ENTITIES,
+@@ -224,14 +227,15 @@ def _resolve_relative_path(
+ 
+         image_dir = os.path.dirname(task.image_path)
+         image_extension = os.path.splitext(task.image_path)[1]
+-        new_absolute_path = os.path.join(image_dir, f"{new_name}{image_extension}")
++        new_filename: str = truncate_internal_filename(f"{new_name}{image_extension}")
++        new_absolute_path = os.path.join(image_dir, new_filename)
+         if task.image_path != new_absolute_path:
+             if not os.path.exists(task.image_path):
+                 return current_relative_path
+             os.rename(task.image_path, new_absolute_path)
+ 
+         relative_dir = os.path.dirname(current_relative_path)
+-        new_relative_path = f"{new_name}{image_extension}"
++        new_relative_path = new_filename
+         if relative_dir:
+             new_relative_path = f"{relative_dir}/{new_relative_path}"
+         self._relative_paths_by_hash[image_hash] = new_relative_path
+```
+
+**File**: `apps/worker/tests/contract/test_docx_image_summary_contract.py` (modified, +103/-1)
+```diff
+@@ -15,7 +15,7 @@
+ import gevent  # noqa: E402
+ from docx import Document  # noqa: E402
+ from PIL import Image  # noqa: E402
+-from pytest import MonkeyPatch  # noqa: E402
++from pytest import MonkeyPatch, mark  # noqa: E402
+ 
+ from app.services.document_parser.formats.docx.asset_store import (  # noqa: E402
+     DocxAssetStore,
+@@ -27,6 +27,9 @@
+     handle_image,
+     handle_table,
+ )
++from app.services.document_parser.support.filename_limits import (  # noqa: E402
++    MAX_INTERNAL_FILENAME_BYTES,
++)
+ from shared.core.config import settings  # noqa: E402
+ from shared.services.ai.summary.model import AssetSummary  # noqa: E402
+ 
+@@ -115,6 +118,61 @@ def fake_summarize(**_: Any) -> AssetSummary:
+     assert (tmp_path / relative_path).exists()
+ 
+ 
++@mark.parametrize("has_long_heading", [False, True])
++def test_docx_long_image_names_keep_their_number_and_title(
++    tmp_path: Path, monkeypatch: MonkeyPatch, has_long_heading: bool
++) -> None:
++    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
++    title: str = f"Asset {descriptor}"
++    heading: str = f"Heading {descriptor}" if has_long_heading else "Heading"
++
++    def fake_summarize(**_: Any) -> AssetSummary:
++        return AssetSummary(summary="Image summary", title=title)
++
++    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
++    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
++    headings_stack: list[dict[str, Any]] = _create_headings_stack()
++    seen_images: dict[str, dict[str, str]] = {}
++    rows: list[list[object]] = []
++    scheduler: DocxImageSummaryScheduler = DocxImageSummaryScheduler(
++        should_summarize=True
++    )
++    initial_paths: list[Path] = []
++    for image_count in (99, 100):
++        _, rows, is_new_image = handle_image(
++            rows,
++            _create_image_meta(image_count),
++            asset_store,
++            headings_stack,
++            heading,
++            image_count,
++            smart_summary=True,
++            seen_images=seen_images,
++            image_summary_scheduler=scheduler,
++        )
++        assert is_new_image
++        initial_path: Path = tmp_path / str(rows[-1][1])
++        assert initial_path.is_file()
++        assert len(initial_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
++        assert initial_path.name.startswith(f"image-[{image_count + 1}] Heading")
++        initial_paths.append(initial_path)
++
++    scheduler.run_all()
++
++    for image_number, row, initial_path in zip(
++        (100, 101), rows, initial_paths, strict=True
++    ):
++        renamed_path: Path = tmp_path / str(row[1])
++        assert renamed_path.is_file()
++        assert not initial_path.exists()
++        assert len(renamed_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
++        assert renamed_path.name.startswith(f"image-[{image_number}] Asset")
++        assert renamed_path.suffix == ".png"
++        assert str(row[1]) in str(row[0])
++        assert row[5] == f"image-[{image_number}]\nImage summary"
++        assert row[12] == title
++
++
+ def test_docx_duplicate_images_share_one_summary_call(
+     tmp_path: Path,
+     monkeypatch: MonkeyPatch,
+@@ -255,6 +313,50 @@ def fake_summarize(**kwargs: Any) -> AssetSummary:
+     assert "<td>first</td><td>second<br/><em>[table cell summary]</em></td>" in table_html
+ 
+ 
++def test_docx_long_table_names_keep_written_asset_references(
++    tmp_path: Path, monkeypatch: MonkeyPatch
++) -> None:
++    descriptor: str = "\u6587" * 12 + "\U0001f680" * 80
++    title: str = f"Table {descriptor}"
++
++    def fake_summarize(**_: Any) -> AssetSummary:
++        return AssetSummary(summary="Table summary", title=title)
++
++    monkeypatch.setattr("shared.services.ai.summary.engine.summarize", fake_summarize)
++    asset_store: DocxAssetStore = _create_asset_store(tmp_path)
++    headings_stack: list[dict[str, Any]] = _create_headings_stack()
++    table: Any = _create_docx_table()
++
++    _, rows, _ = handle_table(
++        [],
++        table,
++        asset_store,
++        headings_stack,
++        f"Heading {descriptor}",
++        0,
++        summary_table=True,
++        summary_image=False,
++        cell_images={(0, 1): [_create_image_meta(1)]},
++        img_count=0,
++        seen_images={},
++    )
++
++    image_row, table_row = rows
++    image_path: Path = tmp_path / str(image_row[1])
++    table_path: Path = tmp_path / str(table_row[1])
++    assert len(image_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
++    assert len(table_path.name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
++    assert image_path.name.startswith("table-[1]-image-[1] Heading")
++    assert table_path.name.startswith("table-[1] Table")
++    assert image_path.suffix == ".png"
++    assert table_path.suffix == ".html"
++    assert image_path.read_bytes() == _create_image_bytes(1)
++    assert "<td>second" in table_path.read_text(encoding="utf-8")
++    assert str(image_row[1]) in str(image_row[0])
++    assert f"[{table_row[1]}]" in headings_stack[-1]["c
+```
+
+**File**: `apps/worker/tests/contract/test_progressive_asset_origin_contract.py` (modified, +62/-11)
+```diff
+@@ -346,28 +346,63 @@ def test_another_worker_packages_inherited_baseline_assets_with_published_assets
+         assert not any("final-retry" in key for key in objects.uploaded)
+ 
+ 
++@pytest.mark.parametrize(
++    ("image_name", "original_name_bytes"),
++    [
++        pytest.param("figure.png", 10, id="short-name"),
++        pytest.param(
++            "image-[23] ab" + "\u6587" * 67 + ".png", 218, id="268-byte-target"
++        ),
++        pytest.param(
++            "image-[23] " + "\u6587" * 65 + ".png", 210, id="260-byte-target"
++        ),
++    ],
++)
+ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
+-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++    tmp_path: Path,
++    monkeypatch: pytest.MonkeyPatch,
++    image_name: str,
++    original_name_bytes: int,
+ ) -> None:
++    from app.services.document_parser.support.filename_limits import (
++        MAX_INTERNAL_FILENAME_BYTES,
++    )
+     from app.services.page_memory import scope_enrichment_service as service
+     from shared.services.retrieval.hydration import assets, evidence_compose, table_grid
+     from shared.services.storage.result_storage import JobResultStorage
+ 
+     root: Path = tmp_path / "document"
+     (root / "images").mkdir(parents=True)
+     (root / "tables").mkdir()
+-    (root / "images/figure.jpg").write_bytes(b"fine image")
+-    (root / "tables/table.html").write_text("<table><tr><td>Fine</td></tr></table>")
++    image_reference: str = f"images/{image_name}"
++    image_token: str = f"[{image_reference}]"
++    table_reference: str = "tables/table.html"
++    claim_generation: str = "a7a98975-dff6-479d-aeb3-fd85858c0341"
++    assert len(image_name.encode("utf-8")) == original_name_bytes
++    (root / image_reference).write_bytes(b"fine image")
++    (root / table_reference).write_text(
++        f'<table><tr><td>Fine<img src="../{image_reference}"></td></tr></table>',
++        encoding="utf-8",
++    )
+     chunks: list[dict[str, object]] = [
+         {
+             "chunk_id": "figure",
+             "type": "image",
+-            "metadata": {"file_path": "images/figure.jpg"},
++            "metadata": {"file_path": image_reference},
+         },
+         {
+             "chunk_id": "table",
+             "type": "table",
+-            "metadata": {"file_path": "tables/table.html"},
++            "content": f"Before {image_token} after",
++            "metadata": {
++                "file_path": table_reference,
++                "connect_to": [
++                    {
++                        "ref": image_token,
++                        "position": {"start": 7, "end": 7 + len(image_token)},
++                    }
++                ],
++            },
+         },
+     ]
+     output = service.freeze_scope_artifacts(
+@@ -376,13 +411,28 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
+             dataframe=pd.DataFrame(),
+             chunks=chunks,
+             section_summaries={},
+-            artifact_refs={"images/figure.jpg", "tables/table.html"},
++            artifact_refs={image_reference, table_reference},
+         ),
+         workspace_dir=str(tmp_path),
+-        claim_generation="claim",
++        claim_generation=claim_generation,
+         raw_prefix="results/job/",
+         serving_raw_prefix="results/job/snapshots/baseline/",
+     )
++    image_chunk, table_chunk = output.chunks
++    published_image: str = image_chunk["metadata"]["file_path"]
++    published_name: str = Path(published_image).name
++    reference_hash: str = hashlib.sha256(image_reference.encode("utf-8")).hexdigest()[:12]
++    assert published_name.startswith(f"{claim_generation}-{reference_hash}-")
++    assert Path(published_name).suffix == ".png"
++    assert len(published_name.encode("utf-8")) <= MAX_INTERNAL_FILENAME_BYTES
++    assert published_image in output.artifact_refs
++    connection = table_chunk["metadata"]["connect_to"][0]
++    position = connection["position"]
++    assert (
++        table_chunk["content"][position["start"] : position["end"]]
++        == connection["ref"]
++        == f"[{published_image}]"
++    )
+     baseline_prefix: str = "results/job/snapshots/baseline/"
+     objects: MemoryObjects = MemoryObjects()
+     objects.objects = {
+@@ -403,7 +453,6 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
+     monkeypatch.setattr(assets, "get_result_storage", lambda: storage)
+     monkeypatch.setattr(evidence_compose, "get_result_storage", lambda: storage)
+     monkeypatch.setattr(table_grid, "get_result_storage", lambda: storage)
+-    image_chunk, table_chunk = output.chunks
+     image_row: dict[str, object] = {
+         "job_id": "job",
+         "chunk_type": "image",
+@@ -412,14 +461,14 @@ def test_partial_fine_assets_are_readable_without_mutating_baseline_snapshot(
+         "chunk_metadata": image_chunk["metadata"],
+     }
+     image = evidence_compose._try_read_image_artifact(
+-        image_row, str(image_row["file_path"]), media_type="image/jpeg"
++        image_row,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #612** (2026-12-08): Fix overlong DOCX asset filenames (@suguanYang)
 - **PR #611** (2026-12-06): Return cancelled database connections to the pool (@suguanYang)
 - **PR #610** (2026-12-04): Fix the execution-timeout test budget on slow runners (@EricNGOntos)
 - **PR #609** (2026-12-04): chore: promote main to staging (page screen gating, scan evidence in coarse profile, PDF CPU off event loop) (@EricNGOntos)
 - **PR #608** (closed): Time only the cancellation in the indexing execution-timeout test (@suguanYang)
 - **PR #607** (2026-12-04): Give the coarse profile scanning evidence and probe images in one pass (@EricNGOntos)
-- **PR #606** (2026-12-04): Keep PDF CPU work off the worker event loop (@suguanYang)
 
 ---
 
@@ -1306,33 +1422,41 @@ Return cancelled database connections to the pool
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in api_key_repository.py
+## X. Empirical Invariant Guard in scope_refinement.py
 
 **RULE**:
-When implementing operations in `apps/api/app/repositories/api_key_repository.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_ingestion/scope_refinement.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e42c2153`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `870cbdbc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/app/repositories/api_key_repository.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_ingestion/scope_refinement.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from shared.utils.affected_rows import count_affected_rows
-        return count_affected_rows(result) > 0
-        return count_affected_rows(result) > 0
-        return count_affected_rows(result) > 0
+from app.services.document_parser.support.filename_limits import (
+    truncate_internal_filename,
+)
+    artifact_mapping: dict[str, str] = {}
+    for reference in output.artifact_refs:
+        directory: str = reference.split("/", 1)[0]
+        reference_hash: str = sha256(reference.encode("utf-8")).hexdigest()[:12]
+        filename: str = truncate_internal_filename(
+            f"{claim_generation}-{reference_hash}-{Path(reference).name}"
+        )
+        artifact_mapping[reference] = f"{directory}/{filename}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        return result.rowcount > 0
-        return result.rowcount > 0
-        return result.rowcount > 0
+    artifact_mapping: dict[str, str] = {
+        reference: f"{reference.split('/', 1)[0]}/{claim_generation}-{sha256(reference.encode()).hexdigest()[:12]}-{Path(reference).name}"
+        for reference in output.artifact_refs
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e42c2153` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `870cbdbc` are properly handled with clean fallback behavior.

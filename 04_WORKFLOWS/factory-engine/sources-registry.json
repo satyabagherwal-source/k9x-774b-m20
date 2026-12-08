@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T16:03:10.550Z",
-    "lastVerified": "2026-12-08T16:03:10.550Z",
+    "lastChecked": "2026-12-08T16:15:17.222Z",
+    "lastVerified": "2026-12-08T16:15:17.222Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T15:19:29.812Z",
+    "lastChecked": "2026-12-08T16:15:08.431Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T15:19:29.812Z"
+    "lastVerified": "2026-12-08T16:15:08.431Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -928,9 +928,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-08T07:38:45.254Z",
+    "lastChecked": "2026-12-08T16:15:03.354Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-08T07:38:45.254Z"
+    "lastVerified": "2026-12-08T16:15:03.354Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2734,12 +2734,12 @@
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-07T10:14:13.019Z",
-    "lastVerified": "2026-12-07T10:14:13.019Z",
+    "lastChecked": "2026-12-08T16:15:11.377Z",
+    "lastVerified": "2026-12-08T16:15:11.377Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "5db17d09063946ffe79ff04cbe7278e3d1b91cfa5ebe718b6511834f74c08653",
+    "contentHash": "e4cd4d67ff382a6be248d856247b808a9157bfa0e3eae13eb9a8662ae6d07baf",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -6349,8 +6349,8 @@
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T01:21:39.263Z",
-    "lastVerified": "2026-12-07T01:21:39.264Z",
+    "lastChecked": "2026-12-08T16:14:53.423Z",
+    "lastVerified": "2026-12-08T16:14:53.423Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubearmor-kubearmor",
@@ -6578,14 +6578,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T12:43:33.122Z",
-    "lastVerified": "2026-12-07T12:43:33.122Z",
+    "lastChecked": "2026-12-08T16:15:06.554Z",
+    "lastVerified": "2026-12-08T16:15:06.554Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "bac765c77cf4b74dfb8a2a640b65296b4ee3627fe9e6fef0c665730691891276",
+    "contentHash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10876,9 +10876,9 @@
   "signerlabs-shipswift": {
     "name": "ShipSwift",
     "officialUrl": "https://github.com/signerlabs/ShipSwift",
-    "lastChecked": "2026-12-05T15:36:48.685Z",
+    "lastChecked": "2026-12-08T16:14:58.551Z",
     "revisionIdentifier": "d05d75e7",
-    "lastVerified": "2026-12-05T15:36:48.685Z"
+    "lastVerified": "2026-12-08T16:14:58.551Z"
   },
   "archivebox-archivebox": {
     "name": "ArchiveBox/ArchiveBox",
@@ -13808,12 +13808,12 @@
     "officialUrl": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T00:54:59.138Z",
-    "lastVerified": "2026-12-04T00:54:59.138Z",
+    "lastChecked": "2026-12-08T16:14:55.888Z",
+    "lastVerified": "2026-12-08T16:14:55.888Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
-    "contentHash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
+    "contentHash": "f45a9e12fd4214a583fd1e60efc33d7922bb4b622583da802364b7e23911826d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

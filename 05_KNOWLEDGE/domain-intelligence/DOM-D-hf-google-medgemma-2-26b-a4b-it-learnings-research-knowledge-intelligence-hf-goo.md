@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:55:51.785Z",
+  "timestamp": "2026-12-08T16:15:17.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-google-medgemma-2-26b-a4b-it-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-google-medgemma-2-26b-a4b-it-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:55:51.785Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:15:17.769Z`  
 > **Learning ID**: `LEARN-EVO-hf-google-medgemma-2-26b-a4b-it-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-google-me`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:54:59.357Z  
+> **Timestamp**: 2026-12-08T16:14:56.027Z  
 > **Learning ID**: `learn-huggingface-google-medgemma-2-26b-a4b-it`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/medgemma-2-26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:54:59.138Z  
+> **Harvest Timestamp**: 2026-12-08T16:14:55.888Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1 downloads | 99 likes
+- **Stars / Engagement**: 7729 downloads | 559 likes
 
 ---
 

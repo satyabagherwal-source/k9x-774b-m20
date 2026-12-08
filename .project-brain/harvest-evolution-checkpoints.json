@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T16:03:15.023Z",
+  "last_updated": "2026-12-08T16:16:03.887Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -98,7 +98,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-07T12:44:54.884Z",
+      "processed_at": "2026-12-08T16:15:56.508Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -218,7 +218,7 @@
       "staged_for_review": 1
     },
     "ontos-ai-knowhere-learnings.md": {
-      "processed_at": "2026-12-07T10:14:20.226Z",
+      "processed_at": "2026-12-08T16:16:02.229Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4343,8 +4343,8 @@
       "staged_for_review": 1
     },
     "hf-google-medgemma-2-26b-a4b-it-learnings.md": {
-      "processed_at": "2026-12-04T00:55:51.535Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-08T16:15:17.468Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-qwen-qwen4-35b-a3b-learnings.md": {
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8937,
-  "total_canonical_promoted": 820,
-  "total_staged_for_review": 6726
+  "total_dossiers_evaluated": 8940,
+  "total_canonical_promoted": 821,
+  "total_staged_for_review": 6727
 }
