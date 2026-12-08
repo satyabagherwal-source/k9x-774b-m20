@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T15:32:11.888Z",
+  "last_updated": "2026-12-08T15:49:39.515Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17541,14 +17541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "content_hash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
-      "verified_at": "2026-12-04T00:32:40.600Z",
+      "content_hash": "bfcf3e699b1358f427b917d488880e5130a24e14cd23420a4fe86d788f08dd90",
+      "verified_at": "2026-12-08T15:49:24.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:32:40.600Z"
+      "last_updated": "2026-12-08T15:49:24.321Z"
     },
     "Edge0/Audio8-TTS-Realistic-0.6b": {
       "repository": "Edge0/Audio8-TTS-Realistic-0.6b",
@@ -18591,14 +18591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-caviraoss-longmemory",
-      "content_hash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
-      "verified_at": "2026-12-05T06:52:35.518Z",
+      "content_hash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
+      "verified_at": "2026-12-08T15:49:39.515Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:52:35.518Z"
+      "last_updated": "2026-12-08T15:49:39.515Z"
     },
     "Comfy-Org/RelayVSR": {
       "repository": "Comfy-Org/RelayVSR",

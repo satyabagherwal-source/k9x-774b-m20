@@ -17201,3 +17201,6 @@ Every entry in this ledger must capture:
 | `learn-dom-i-fd9df955` | `project://kcl-lang-kcl` | `ebd6893b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md` | 2026-12-08T15:20:05.259Z |
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-08T15:31:56.726Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `1fb7cf22` | Multi-dimensional audit evidence | 2026-12-08T15:32:11.876Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-08T15:49:24.310Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `0ed80586` | Multi-dimensional audit evidence | 2026-12-08T15:49:39.503Z |
+| `learn-dom-d-6d63c97b` | `project://caviraoss-longmemory` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | 2026-12-08T15:50:22.391Z |

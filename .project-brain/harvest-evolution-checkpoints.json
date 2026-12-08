@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T15:32:21.137Z",
+  "last_updated": "2026-12-08T15:50:27.702Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-08T07:12:41.540Z",
+      "processed_at": "2026-12-08T15:50:25.094Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -188,9 +188,9 @@
       "staged_for_review": 1
     },
     "caviraoss-longmemory-learnings.md": {
-      "processed_at": "2026-12-05T06:52:42.223Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-08T15:50:22.391Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "kotest-kotest-learnings.md": {
       "processed_at": "2026-12-07T06:32:10.852Z",
@@ -2268,7 +2268,7 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-12-04T00:33:01.932Z",
+      "processed_at": "2026-12-08T15:49:43.043Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8931,
-  "total_canonical_promoted": 819,
-  "total_staged_for_review": 6723
+  "total_dossiers_evaluated": 8934,
+  "total_canonical_promoted": 820,
+  "total_staged_for_review": 6724
 }

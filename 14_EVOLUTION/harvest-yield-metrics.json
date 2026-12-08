@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T15:32:11.884Z",
-  "total_cycles_completed": 16223,
-  "total_learnings_persisted": 16223,
+  "last_updated": "2026-12-08T15:49:39.510Z",
+  "total_cycles_completed": 16225,
+  "total_learnings_persisted": 16225,
   "total_rules_promoted": 14019,
   "history": [
-    {
-      "timestamp": "2026-12-07T23:33:29.971Z",
-      "repository": "mhss1/MyBrain",
-      "learningId": "learn-github-mhss1-mybrain",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T23:33:32.884Z",
-      "repository": "faker-js/faker",
-      "learningId": "learn-github-faker-js-faker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T23:33:37.736Z",
       "repository": "siderolabs/talos",
@@ -1403,6 +1389,20 @@
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T15:49:24.317Z",
+      "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T15:49:39.510Z",
+      "repository": "CaviraOSS/LongMemory",
+      "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

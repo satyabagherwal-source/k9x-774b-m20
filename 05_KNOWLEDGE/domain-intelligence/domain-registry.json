@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T15:32:20.488Z",
-  "total_records": 3634,
+  "last_updated": "2026-12-08T15:50:26.658Z",
+  "total_records": 3635,
   "domains": {
     "A": {
       "total": 34,
@@ -103,7 +103,7 @@
       ]
     },
     "D": {
-      "total": 1275,
+      "total": 1276,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1379,7 +1379,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-lpfchan-qwen4-35b-a3b-multilingual-fix-lora-l",
         "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-nano-core-invar",
         "DOM-D-BCA6A21A",
-        "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-nano-learnin",
+        "DOM-D-6D63C97B"
       ]
     },
     "E": {
@@ -13327,8 +13328,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "9422decc3858babe5d486198208f8e39e33202288522e6df80dac53f7e0beea5",
-      "created_at": "2026-12-04T00:32:40.857Z"
+      "content_hash": "2247755e5c643be8623b5678bf9783bcdb4f9ef1db593e6555dc593b4a6add6e",
+      "created_at": "2026-12-08T15:49:24.723Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -13387,8 +13388,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "9fb91855103b7816b75dfcf1687ec9c92f518f01f70019297d962b872b5e6334",
-      "created_at": "2026-12-04T00:33:02.262Z"
+      "content_hash": "7448d68403db83baa004a22bcdcddcfe45a1e32d7eb6c189a5984fc69a6251e0",
+      "created_at": "2026-12-08T15:49:43.508Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",
@@ -34764,8 +34765,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ee0d45dfee43ac517852873f18799d5f28fe7a45b8ad3d5195a920f82f314f13",
-      "created_at": "2026-12-08T07:12:42.631Z"
+      "content_hash": "e08877158de2e1f447007f10dc9cffb4046fb33235e7b05f8842c85518fc56d6",
+      "created_at": "2026-12-08T15:50:26.658Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -47668,8 +47669,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "d8e2fc0aeff726886efc113f6fc78f2b9a642b36ce3a0b2a5793f761419fb31d",
-      "created_at": "2026-12-05T06:52:36.291Z"
+      "content_hash": "b6ae9311d0e8d41d8c2608f7180ee52297df4d4b3144ebfa002757ad6bdc136c",
+      "created_at": "2026-12-08T15:49:39.930Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -47677,8 +47678,8 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-learnings-technical-construction-intelligence-caviraoss-lon.md",
       "repository": "caviraoss-longmemory-learnings",
-      "content_hash": "f004e95ec6329a4df19e1274a8472c73048e03e08c32db91526614db583ecff6",
-      "created_at": "2026-12-05T06:52:43.015Z"
+      "content_hash": "88282641ff7ce04bd5c8333f415dd45f7dbcabe1b2a0c5ca5592cb8ff02decfc",
+      "created_at": "2026-12-08T15:50:24.686Z"
     },
     "DOM-H-82FF7827": {
       "record_id": "DOM-H-82FF7827",
@@ -63392,6 +63393,48 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-08T15:20:05.218Z"
+    },
+    "DOM-D-6D63C97B": {
+      "record_id": "DOM-D-6D63C97B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): CaviraOSS/LongMemory",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  \n> **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  \n> **Source Version**: `0ed80586`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-str",
+      "content_hash": "445035dded475b61656dd763b623d780480c514718f00470398da29b7e961d4e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  \n> **Source**: github ([https://github.com/Cavir -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  \n> **Source**: github ([https://github.com/Cavir",
+      "provenance": {
+        "source_uri": "project://caviraoss-longmemory/caviraoss-longmemory-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T15:49:43.866Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (caviraoss-longmemory)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of caviraoss-longmemory"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T15:50:22.334Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T15:32:20.843Z",
+  "last_updated": "2026-12-08T15:50:27.367Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8e32095ce65b2d412c2f9338a60dc168e42fd57e43093d86d7a7cf0cfee1624",
+      "content_hash": "5685482b0a7f0d01605ddf77474e51685d61cc601d91fe94e5815684535bda7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:12:42.907Z"
+      "persisted_at": "2026-12-08T15:50:27.029Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac7a862b1a7a12d37b810ded8c104db5d6dae983cb99a91011ecf6ad96e2ad97",
+      "content_hash": "93158eb980916c95f51fdeb9df820a5c75223c662e161f51fd2770d1e427e51a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:12:43.140Z"
+      "persisted_at": "2026-12-08T15:50:27.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -222332,7 +222332,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
+      "content_hash": "bfcf3e699b1358f427b917d488880e5130a24e14cd23420a4fe86d788f08dd90",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -222341,7 +222341,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:32:40.286Z",
+      "verified_at": "2026-12-08T15:49:23.887Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222358,9 +222358,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "9422decc3858babe5d486198208f8e39e33202288522e6df80dac53f7e0beea5",
+      "content_hash": "2247755e5c643be8623b5678bf9783bcdb4f9ef1db593e6555dc593b4a6add6e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:32:40.857Z"
+      "persisted_at": "2026-12-08T15:49:24.723Z"
     },
     "learn-github-dathere-qsv": {
       "learning_id": "learn-github-dathere-qsv",
@@ -222861,9 +222861,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fb91855103b7816b75dfcf1687ec9c92f518f01f70019297d962b872b5e6334",
+      "content_hash": "7448d68403db83baa004a22bcdcddcfe45a1e32d7eb6c189a5984fc69a6251e0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T00:33:02.262Z"
+      "persisted_at": "2026-12-08T15:49:43.508Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings",
@@ -310068,9 +310068,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee0d45dfee43ac517852873f18799d5f28fe7a45b8ad3d5195a920f82f314f13",
+      "content_hash": "e08877158de2e1f447007f10dc9cffb4046fb33235e7b05f8842c85518fc56d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:12:42.631Z"
+      "persisted_at": "2026-12-08T15:50:26.658Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -369173,8 +369173,8 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "022886df",
-      "content_hash": "08569ac507d67deb2e7dc59a5a76de316e41dda502570aacd1c7af7c2fc95dbc",
+      "source_version": "0ed80586",
+      "content_hash": "99a258259437440464a932953d6c157e8df7254b27b5565926f20c67eb7edcc2",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
@@ -369199,7 +369199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:52:35.094Z",
+      "verified_at": "2026-12-08T15:49:39.112Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -369241,10 +369241,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "022886df",
-      "content_hash": "d8e2fc0aeff726886efc113f6fc78f2b9a642b36ce3a0b2a5793f761419fb31d",
+      "source_version": "0ed80586",
+      "content_hash": "b6ae9311d0e8d41d8c2608f7180ee52297df4d4b3144ebfa002757ad6bdc136c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T06:52:36.291Z"
+      "persisted_at": "2026-12-08T15:49:39.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -369266,9 +369266,9 @@
       "title": "Technical Construction Intelligence: caviraoss-longmemory-learnings Core Invariants",
       "repository": "caviraoss-longmemory-learnings",
       "source_version": "HEAD",
-      "content_hash": "f004e95ec6329a4df19e1274a8472c73048e03e08c32db91526614db583ecff6",
+      "content_hash": "88282641ff7ce04bd5c8333f415dd45f7dbcabe1b2a0c5ca5592cb8ff02decfc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T06:52:43.015Z"
+      "persisted_at": "2026-12-08T15:50:24.686Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory-learnings",
@@ -442469,13 +442469,13 @@
       "item_id": "candidate_directive-models-support-embeddinggemma-2",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3Q0F-models-support-embeddinggemma-2.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LJ2Z-models-support-embeddinggemma-2.md",
       "title": "models): support EmbeddingGemma 2",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "153a3e6289a9bf4e53fad2ac6c04825836b1a410fbb246b9e3bbed50126c40a3",
+      "content_hash": "768c4ce23880e17de3ca800d590a20b6e7806b6c9e9421bdf72fc77ab8c94731",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T07:12:42.352Z"
+      "persisted_at": "2026-12-08T15:50:26.267Z"
     },
     "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state": {
       "item_id": "candidate_directive-tabs-keep-the-new-query-action-slot-independent-of-overflow-state",

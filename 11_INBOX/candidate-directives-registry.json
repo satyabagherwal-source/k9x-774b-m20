@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T15:32:20.141Z",
+  "last_updated": "2026-12-08T15:50:26.267Z",
   "directives": [
     {
       "id": "CD-001",
@@ -117093,11 +117093,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-3Q0F",
+      "id": "CD-LJ2Z",
       "directive_title": "models): support EmbeddingGemma 2",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3Q0F-models-support-embeddinggemma-2.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LJ2Z-models-support-embeddinggemma-2.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-08",
@@ -122978,6 +122978,15 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-848EBB-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-9A0687",
+      "directive_title": "models): support EmbeddingGemma 2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9A0687-models-support-embeddinggemma-2.md",
       "staged_date": "2026-12-08"
     }
   ]

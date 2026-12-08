@@ -17168,3 +17168,6 @@
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T15:20:05.259Z` | `kcl-lang-kcl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-FD9DF955` [Domain I] | Yes (`c12db73c...`) |
 | `CYCLE-20261208-XQY9` | `2026-12-08T15:31:56.721Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`3f0c1551...`) |
 | `CYCLE-20261208-Y2N3` | `2026-12-08T15:32:11.871Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12944` | Yes (`d6ad169e...`) |
+| `CYCLE-20261208-K79S` | `2026-12-08T15:49:24.304Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`bfcf3e69...`) |
+| `CYCLE-20261208-KIZT` | `2026-12-08T15:49:39.497Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md` | Yes (`99a25825...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T15:50:22.391Z` | `caviraoss-longmemory` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6D63C97B` [Domain D] | Yes (`445035dd...`) |

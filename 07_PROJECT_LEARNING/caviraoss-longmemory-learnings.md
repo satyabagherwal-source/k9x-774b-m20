@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source**: github ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
-> **Source Version**: `022886df`  
+> **Source Version**: `0ed80586`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T06:52:34.231Z  
+> **Timestamp**: 2026-12-08T15:49:38.580Z  
 > **Learning ID**: `learn-github-caviraoss-longmemory`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:52:34.224Z  
+> **Harvest Timestamp**: 2026-12-08T15:49:38.573Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4612 stars
+- **Stars / Engagement**: 4618 stars
 
 ---
 
@@ -918,873 +918,405 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `022886df` (2026-12-05)
-**Commit Message**: Merge pull request #244 from loka0001/fix/timeline-dashboard-pagination
+### Incident Patch 1: `0ed80586` (2026-12-08)
+**Commit Message**: fix: allow npm trusted publishing authentication
 
-fix(dashboard): fetch filtered timeline pages and summaries
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `.github/workflows/publish-sdks.yml` (modified, +0/-1)
 ```diff
-@@ -56,6 +56,10 @@ the end of this file for historical context.
- 
- ### Fixes
- 
-+- The dashboard retrieves filtered pages for Memories, activity, and top
-+  memories, and retrieves compact summaries for statistics and the sector
-+  timeline instead of downloading complete timeline responses.
-+
- - In control mode (`LONGMEMORY_CONTROL_DB`), the project state an MCP write
-   builds for a personal or team space is kept for later MCP requests into
-   that space, so a `longmemory_ingest` without `project_id` no longer replays
-```
-
-**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +49/-15)
-```diff
-@@ -62,16 +62,22 @@ const legacyMemory = (node: json, score?: number) => ({
-     score: score ?? null,
- })
- 
--async function historical(projectId?: string | null) {
--    const recalled = await call('/v1/timeline')
--    const entries = recalled.timeline?.entries ?? []
--    return projectId ? entries.filter((entry: json) => entry.node?.metadata?.project_id === projectId) : entries
-+async function historical(projectId?: string | null, params = new URLSearchParams()) {
-+    if (projectId) params.set('project_id', projectId)
-+    return call(`/v1/timeline?${params}`)
-+}
-+
-+function visibleEntries(recalled: json, projectId?: string | null): json[] {
-+    const entries: json[] = recalled.timeline?.entries ?? []
-+    // Older servers return the complete timeline and ignore the project parameter.
-+    return projectId ? entries.filter((entry) => entry.node?.metadata?.project_id === projectId) : entries
- }
- 
- const sectorTimeline = (entries: json[]) => {
-     const groups = new Map<string, { hour: string; sort_key: string; primary_sector: string; count: number }>()
-     for (const entry of entries) {
-         const date = new Date(entry.node?.temporal?.recorded_at ?? Date.now())
-+        if (!Number.isFinite(date.getTime())) continue
-         const sortKey = date.toISOString().slice(0, 13)
-         const sector = primaryFacet(entry.node)
-         const key = `${sortKey}:${sector}`
-@@ -97,26 +103,42 @@ async function compatibility(req: NextRequest, path: string): Promise<Response |
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/stats') {
--        const [stats, entries] = await Promise.all([call('/v1/stats'), historical(projectId)])
--        const memories = entries.map((entry: json) => legacyMemory(entry.node))
--        const average = memories.length ? memories.reduce((sum: number, item: json) => sum + item.salience, 0) / memories.length : 0
--        return NextResponse.json({ totalMemories: projectId ? memories.length : stats.nodes, recentMemories: memories.filter((item: json) => item.created_at > Date.now() - 86400000).length, avgSalience: average, requests: { total: 0, errors: 0, errorRate: '0.0' }, qps: { peak: 0, average: 0, cacheHitRate: 0 }, config: { cacheSegments: 0, maxActive: stats.working_memory ?? 0 }, hydrograph: stats })
-+        const [stats, recalled] = await Promise.all([call('/v1/stats'), historical(projectId, new URLSearchParams({ view: 'summary' }))])
-+        let summary = recalled.summary
-+        if (!summary) {
-+            const memories = visibleEntries(recalled, projectId).map((entry) => legacyMemory(entry.node))
-+            summary = {
-+                total: memories.length,
-+                recent: memories.filter((item) => item.created_at > Date.now() - 86400000).length,
-+                average_salience: memories.length ? memories.reduce((sum, item) => sum + item.salience, 0) / memories.length : 0,
-+            }
-+        }
-+        return NextResponse.json({ totalMemories: projectId ? summary.total : stats.nodes, recentMemories: summary.recent, avgSalience: summary.average_salience, requests: { total: 0, errors: 0, errorRate: '0.0' }, qps: { peak: 0, average: 0, cacheHitRate: 0 }, config: { cacheSegments: 0, maxActive: stats.working_memory ?? 0 }, hydrograph: stats })
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/activity') {
-         const limit = Number(req.nextUrl.searchParams.get('limit') ?? 20)
--        const entries = (await historical(projectId)).slice(-limit).reverse()
--        return NextResponse.json({ activities: entries.map((entry: json) => ({ id: entry.node.id, timestamp: entry.node.temporal.recorded_at, type: entry.node.metadata?.project_event_kind ?? 'memory', content: entry.node.content?.raw ?? entry.node.content?.summary ?? '', sector: primaryFacet(entry.node), salience: entry.node.state.salience, memory_id: entry.node.id })) })
-+        if (!Number.isSafeInteger(limit) || limit < 0) {
-+            return NextResponse.json({ error: 'validation_error', message: 'limit must be a non-negative safe integer' }, { status: 400 })
-+        }
-+        const recalled = await historical(projectId, new URLSearchParams({ limit: String(limit), order: 'reverse' }))
-+        const entries = recalled.page ? visibleEntries(recalled) : visibleEntries(recalled, projectId).reverse().slice(0, limit)
-+        return NextResponse.json({ activities: entries.map((entry) => ({ id: entry.node.id, timestamp: entry.node.temporal.recorded_at, type: entry.node.metadata?.project_event_kind ?? 'memory', content: entry.node.content?.raw ?? entry.node.content?.summary ?? '', sector: primaryFacet(entry.node), salience: entry.node.state.salience, memory_id: entry.node.id })) })
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/sectors/timeline') {
--        return NextResponse.json({ timeline: sectorTimeline(await historical(projectId)) })
-+        const recalled = await historical(projectId, new URLSearchParams({ view: 'summary' }))
-+        return NextResponse
-```
-
-**File**: `docs/api.md` (modified, +11/-1)
-```diff
-@@ -190,7 +190,17 @@ These routes return the public world or entity object and return a clean `404` w
- GET /v1/timeline?valid_time=1767225600001&world_id=world%3Apersonal
- ```
- 
--Supported query parameters are `text`, `now`, `valid_time`, `recorded_time`, `world_id`, and `entity_names`. Entity names may be repeated or comma-separated.
-+Supported query parameters are `text`, `now`, `valid_time`, `recorded_time`, `world_id`, and `entity_names`. Entity names may be repeated or comma-separated. Use `project_id` to narrow the visible results to memories with that project ID.
-+
-+Pass `limit` to request only a page of timeline entries. `offset` defaults to zero and is applied after filtering. Both are non-negative integers. With `limit`, you can also filter by the primary memory facet using `sector`:
-+
-+```http
-+GET /v1/timeline?project_id=release&sector=semantic&limit=25&offset=50
-+```
-+
-+The paginated response contains `timeline.entries` and `page: { limit, offset, total }`, where `total` counts all matching entries. Use `order=reverse` to reverse the normal timeline order or `order=salience` to put higher-salience entries first. If you omit pagination and the summary view, the API returns the complete timeline, temporal views, supersession chains, and trace.
-+
-+Use `view=summary` to return only `summary: { total, recent, average_salience, sectors }` and space information. `recent` counts entries observed in the trailing 24 hours relative to `now`. The `sectors` array groups entries by recorded UTC hour and primary memory facet. The same project and visibility constraints apply to summaries and pages.
- 
- Without any `permission_*` parameter, the timeline reads public memories and the default project, as recall does. Naming any `permission_*` parameter replaces that default.
- 
-```
-
-**File**: `src/core/create_memory.ts` (modified, +2/-0)
-```diff
-@@ -138,6 +138,7 @@ export type world_list_params = {
- };
- 
- export type timeline_params = {
-+    project_id?: string;
-     text?: string;
-     now?: number;
-     valid_time?: number;
-@@ -528,6 +529,7 @@ export function create_memory(config: memory_config = {}): long_memory {
-                 valid_time: params.valid_time,
-                 recorded_time: params.recorded_time,
-                 world_id: params.world_id,
-+                project_id: params.project_id,
-                 entity_names: params.entity_names,
-                 permission_context: params.permission_context,
-             }, { ...deps(), supersedes_edges: engine.graph.edge_list() });
-```
-
-**File**: `src/core/recall/historical_recall.ts` (modified, +2/-0)
-```diff
-@@ -34,6 +34,7 @@ export type HistoricalQuery = {
- 
-     recorded_time?: number;
-     world_id?: string;
-+    project_id?: string;
-     entity_names?: string[];
-     permission_context?: GateContext['permission_context'];
- };
-@@ -80,6 +81,7 @@ export function historical_recall(query: HistoricalQuery, deps: HistoricalDeps):
-     // Keep only candidates relevant to the query subject.
-     const relevant = retrieved.filter((node) =>
-         can_access_node(node, { now: query.now, permission_context: query.permission_context }).allowed &&
-+        (query.project_id === undefined || node.metadata.project_id === query.project_id) &&
-         is_subject_relevant(node, relevance));
- 
-     // Steps 5-7: build the timeline and the three temporal views.
-```
-
-**File**: `src/server/control_mode.test.ts` (modified, +81/-0)
-```diff
-@@ -218,6 +218,87 @@ test('space all merges and tags every accessible space', async () => {
-     await f.close();
- });
- 
-+test('timeline pages filter before slicing and preserve the unpaginated response', async () => {
-+    const f = await control_fixture();
-+    try {
-+        for (const [index, project_id, space] of [
-+            [1, 'release', 'personal'],
-+            [2, 'another-project', 'personal'],
-+            [3, 'release', 'personal'],
-+            [4, 'release', 'team:core'],
-+        ] as const) {
-+            const stored = await post(f.base, '/v1/ingest', {
-+                text: `Timeline pagination example ${index}`,
-+                at: 1_767_225_600_000 + index,
-+                space,
-+                metadata: { project_id },
-+            }, f.tokens.alice);
-+            assert.equal(stored.status, 201);
-+        }
-+
-+        for (const [scope, total] of [['personal', 2], ['all', 3]] as const) {
-+            const path = `/v1/timeline?space=${scope}&project_id=release`;
-+            const full = await get(f.base, path, f.tokens.alice);
-+            assert.equal(full.status, 200);
-+            assert.ok(full.body.data.trace);
-+            assert.equal(full.body.data.page, undefined);
-+            const expected = full.body.data.timeline.entries;
-+            assert.equal(expected.length, total);
-+            assert.ok(expected.every((entry: { node: { metadata: { project_id: string } } }) =>
-+                entry.node.metadata.project_id === 'release'));
-+
-+            const second = await get(f.base, `${path}&limit=1&offset=1`, f.tokens.alice);
-+            assert.equal(second.status, 200);
-+            assert.deepEqual(second.body.data.timeline, { entries: expected.slice(1, 2) });
-+            assert.deepEqual(second.body.data.page, { limit: 1, offset: 1, total });
-+            assert.equal(second.body.data.trace, undefined);
-+
-+            const empty = await get(f.base, `${path}&limit=1&offset=${total}`, f.tokens.alice);
-+            assert.deepEqual(empty.body.data.timeline.entries, []);
-+            assert.equal(empty.body.data.page.total, total);
-+
-+            const sector = Object.entries(expected[1].node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
-+            const matching = expected.filter((entry: { node: { facets: Record<string, unknown> } }) =>
-+                (Object.entries(entry.node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic') === sector);
-+            const filtered = await get(f.base, `${path}&limit=1&sector=${sector}`, f.tokens.alice);
-+            assert.deepEqual(filtered.body.data.timeline.entries, matching.slice(0, 1));
-+            assert.equal(filtered.body.data.page.total, matching.length);
-+
-+            const reversed = await get(f.base, `${path}&limit=1&order=reverse`, f.tokens.alice);
-+            assert.equal(reversed.status, 200);
-+            assert.deepEqual(reversed.body.data.timeline.entries, expected.slice(-1));
-+
-+            const salient = await get(f.base, `${path}&limit=1&order=salience`, f.tokens.alice);
-+            assert.equal(salient.status, 200);
-+            const by_salience = [...expected].sort((a, b) => b.node.state.salience - a.node.state.salience);
-+            assert.deepEqual(salient.body.data.timeline.entries, by_salience.slice(0, 1));
-+
-+            const summarized = await get(f.base, `${path}&view=summary&now=1767225600010`, f.tokens.alice);
-+            assert.equal(summarized.status, 200);
-+            assert.equal(summarized.body.data.timeline, undefined);
-+            assert.equal(summarized.body.data.trace, undefined);
-+            const { summary } = summarized.body.data;
-+            assert.equal(summary.total, total);
-+            assert.equal(summary.recent, total);
-+            assert.equal(summary.average_salience,
-+                expected.reduce((sum: number, entry: { node: { state: { salience: number } } }) =>
-+                    sum + entry.node.state.salience, 0) / total);
-+            assert.equal(summary.sectors.reduce((sum: number, group: { count: number }) => sum + group.count, 0), total);
-+        }
-+
-+        for (const invalid of [
-+            'limit=-1', 'offset=2', 'limit=1&offset=1.5', 'limit=9007199254740992',
-+            'limit=1&order=unknown', 'order=reverse', 'view=unknown', 'view=summary&limit=1',
-+        ]) {
-+            const result = await get(f.base, `/v1/timeline?${invalid}`, f.tokens.alice);
-+            assert.equal(result.status, 400, invalid);
-+            assert.equal(result.body.error.code, 'validation_error');
-+        }
-+    } finally {
-+        await f.close();
-+    }
-+});
-+
- test('legacy mode keeps the API key check', async () => {
-     const directory = mkdtempSync(join(tmpdir(), 'longmemory-legacy-mode-'));
-     const app = create_long_memory_app({
-```
-
-**File**: `src/server/routes/timeline.ts` (modified, +90/-4)
-```diff
-@@ -28,14 +28,71 @@ const time = (query: URLSearchParams, key: string) => {
-     return value;
- };
- 
-+const page_integer = (query: URLSearchParams, key: string) => {
-+    const raw = query.get(key);
-+    if (raw === null) return undefined;
-+    const value = Number(raw);
-+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value)) {
-+        throw new api_error(400, 'validation_error', `${key} must be a non-negative safe integer`);
-+    }
-+    return value;
-+};
-+
-+const primary_facet = ({ node }: TimelineEntry) =>
-+    Object.entries(node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
-+
-+const entry_page = (entries: TimelineEntry[], limit: number, offset: number, sector?: string, order?: string) => {
-+    const matching = sector === undefined ? entries : entries.filter((entry) => primary_facet(entry) === sector);
-+    const ordered = order === 'reverse' ? [...matching].reverse() :
-+        order === 'salience' ? [...matching].sort((a, b) => b.node.state.salience - a.node.state.salience) : matching;
-+    return {
-+        timeline: { entries: ordered.slice(offset, offset + limit) },
-+        page: { limit, offset, total: matching.length },
-+    };
-+};
-+
-+const summarize = (entries: TimelineEntry[], now: number) => {
-+    const recent_cutoff = now - 86_400_000;
-+    let recent = 0;
-+    let salience_sum = 0;
-+    const sectors = new Map<string, { hour: string; sort_key: string; primary_sector: string; count: number }>();
-+    for (const entry of entries) {
-+        if (entry.observed_at > recent_cutoff) recent++;
-+        salience_sum += entry.node.state.salience;
-+
-+        const recorded = new Date(entry.recorded_at);
-+        if (!Number.isFinite(recorded.getTime())) continue;
-+        const hour = recorded.toISOString().slice(0, 13);
-+        const primary_sector = primary_facet(entry);
-+        const key = `${hour}:${primary_sector}`;
-+        const group = sectors.get(key);
-+        if (group) group.count++;
-+        else sectors.set(key, {
-+            hour: `${hour.slice(5, 10)} ${hour.slice(11, 13)}:00`,
-+            sort_key: hour,
-+            primary_sector,
-+            count: 1,
-+        });
-+    }
-+    return {
-+        total: entries.length,
-+        recent,
-+        average_salience: entries.length ? salience_sum / entries.length : 0,
-+        sectors: [...sectors.values()].sort((a, b) => a.sort_key.localeCompare(b.sort_key)),
-+    };
-+};
-+
-+const merge_entries = (entries: TimelineEntry[]) =>
-+    [...new Map(entries.map((entry) => [entry.id, entry])).values()].sort((a, b) => b.recorded_at - a.recorded_at || a.id.localeCompare(b.id));
-+
- const unique_nodes = (groups: Array<Array<{ id: string }>>) => {
-     const seen = new Map<string, { id: string }>();
-     for (const group of groups) for (const node of group) seen.set(node.id, node);
-     return [...seen.values()];
- };
- 
- const merge_timelines = (entries: TimelineEntry[], timelines: Timeline[]): Timeline => ({
--    entries: [...new Map(entries.map((entry) => [entry.id, entry])).values()].sort((a, b) => b.recorded_at - a.recorded_at || a.id.localeCompare(b.id)),
-+    entries: merge_entries(entries),
-     chains: timelines.flatMap((timeline) => timeline.chains),
-     world_truth_at_time: unique_nodes(timelines.map((timeline) => timeline.world_truth_at_time)) as Timeline['world_truth_at_time'],
-     agent_belief_at_time: unique_nodes(timelines.map((timeline) => timeline.agent_belief_at_time)) as Timeline['agent_belief_at_time'],
-@@ -71,14 +128,37 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-             allow_private: permission_context.allow_private === true && personal ? true : undefined,
-         };
-     };
-+    const limit = page_integer(query, 'limit');
-+    const offset = page_integer(query, 'offset') ?? 0;
-+    const sector = query.get('sector') || undefined;
-+    const order = query.get('order') ?? undefined;
-+    const summary = query.get('view') === 'summary';
-+    if (query.has('view') && !summary) {
-+        throw new api_error(400, 'validation_error', 'view must be summary');
-+    }
-+    if (order !== undefined && order !== 'reverse' && order !== 'salience') {
-+        throw new api_error(400, 'validation_error', 'order must be reverse or salience');
-+    }
-+    if (limit === undefined && (query.has('offset') || sector !== undefined || order !== undefined)) {
-+        throw new api_error(400, 'validation_error', 'offset, sector, and order require limit');
-+    }
-+    if (summary && limit !== undefined) {
-+        throw new api_error(400, 'validation_error', 'summary and pagination cannot be combined');
-+    }
-     const input: timeline_params = {
-         text: query.get('text') ?? undefined,
-         now: time(query, 'now'),
-         valid_time: time(query, 'valid_time'),
-         recorded_time: time(query, 'recorded_time'),
-         world_id: query.get('world_id') ?? undefined,
-+        project_id: query.get('project_id') || undefined,
-         entity_names: names.length ? 
+@@ -56,7 +56,6 @@ jobs:
+             - uses: actions/setup-node@v4
+               with:
+                   node-version: 24
+-                  registry-url: https://registry.npmjs.org
+                   cache: pnpm
+             - run: pnpm install --frozen-lockfile
+             - run: pnpm build
 ```
 
 ---
 
-### Incident Patch 2: `07757dda` (2026-12-04)
-**Commit Message**: fix(dashboard): request compact timeline data for overview panels
+### Incident Patch 2: `9f38e3c4` (2026-12-08)
+**Commit Message**: fix: prepare trusted npm releases
 
-**File**: `CHANGELOG.md` (modified, +3/-2)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -56,8 +56,9 @@ the end of this file for historical context.
+@@ -56,6 +56,8 @@ the end of this file for historical context.
  
  ### Fixes
  
--- The dashboard Memories list requests a single filtered timeline page from the
--  API instead of downloading the full timeline for every page.
-+- The dashboard retrieves filtered pages for Memories, activity, and top
-+  memories, and retrieves compact summaries for statistics and the sector
-+  timeline instead of downloading complete timeline responses.
- 
- - In control mode (`LONGMEMORY_CONTROL_DB`), the project state an MCP write
-   builds for a personal or team space is kept for later MCP requests into
++- Updated dashboard dependencies to address reported vulnerabilities and enabled
++  trusted npm publishing with an npm-only manual release option.
+ - The dashboard retrieves filtered pages for Memories, activity, and top
+   memories, and retrieves compact summaries for statistics and the sector
+   timeline instead of downloading complete timeline responses.
 ```
 
-**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +36/-15)
+**File**: `dashboard/package-lock.json` (modified, +427/-197)
 ```diff
-@@ -62,16 +62,22 @@ const legacyMemory = (node: json, score?: number) => ({
-     score: score ?? null,
- })
- 
--async function historical(projectId?: string | null) {
--    const recalled = await call('/v1/timeline')
--    const entries = recalled.timeline?.entries ?? []
--    return projectId ? entries.filter((entry: json) => entry.node?.metadata?.project_id === projectId) : entries
-+async function historical(projectId?: string | null, params = new URLSearchParams()) {
-+    if (projectId) params.set('project_id', projectId)
-+    return call(`/v1/timeline?${params}`)
+@@ -51,20 +51,20 @@
+         "input-otp": "1.4.1",
+         "longmemory": "file:..",
+         "lucide-react": "^0.454.0",
+-        "next": "^16.2.10",
++        "next": "^16.5.1",
+         "next-themes": "^0.4.6",
+         "react": "^18.3.1",
+         "react-chartjs-2": "^5.3.1",
+         "react-day-picker": "9.8.0",
+         "react-dom": "^18.3.1",
+         "react-hook-form": "^7.60.0",
+         "react-resizable-panels": "^2.1.7",
+-        "sharp": "^0.35.3",
++        "sharp": "^0.35.6",
+         "sonner": "^1.7.4",
+         "tailwind-merge": "^3.3.1",
+         "tailwindcss-animate": "^1.0.7",
+         "vaul": "^0.9.9",
+-        "zod": "3.25.76"
++        "zod": "^4.6.7"
+       },
+       "devDependencies": {
+         "@tailwindcss/postcss": "^4.1.9",
+@@ -79,15 +79,15 @@
+       }
+     },
+     "..": {
+-      "name": "longmemory",
+-      "version": "1.0.0",
++      "version": "2.1.3",
+       "license": "Apache-2.0",
+       "dependencies": {
+         "@aws-sdk/client-bedrock-runtime": "^3.1093.0",
+         "@modelcontextprotocol/sdk": "^1.29.0",
+         "better-sqlite3": "^12.11.1",
+         "mammoth": "^1.12.0",
+         "pdf-parse": "^2.4.5",
++        "stemmer": "^2.0.1",
+         "turndown": "^7.2.4",
+         "zod": "^4.4.3"
+       },
+@@ -98,6 +98,7 @@
+         "@types/better-sqlite3": "^7.6.13",
+         "@types/node": "^20.19.25",
+         "@types/turndown": "^5.0.6",
++        "jsonc-parser": "^3.3.1",
+         "tsx": "^4.20.6",
+         "typescript": "^5.9.3",
+         "yaml": "^2.8.1"
+@@ -126,9 +127,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@emnapi/runtime": {
+-      "version": "1.11.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.2.tgz",
+-      "integrity": "sha512-kyOl3X0DuTiT1h2ft8r2fYO8JYtU9a9Xis/zBSiGArNaagCOWx90N1k2wxp18czFDH+OgcWGb5ZP/XMt3dcyPA==",
++      "version": "1.11.3",
++      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
++      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+       "license": "MIT",
+       "optional": true,
+       "dependencies": {
+@@ -201,9 +202,9 @@
+       }
+     },
+     "node_modules/@img/sharp-darwin-arm64": {
+-      "version": "0.35.3",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.3.tgz",
+-      "integrity": "sha512-RMnFX7YQsMoh7lWfcM4NEHHymBX/rLuKNPVM84XE9ONPcaSCDgE7CHIHpSgPcO2xcRthgBy1HfNO319mwhIAkg==",
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.35.6.tgz",
++      "integrity": "sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -219,13 +220,13 @@
+         "url": "https://opencollective.com/libvips"
+       },
+       "optionalDependencies": {
+-        "@img/sharp-libvips-darwin-arm64": "1.3.2"
++        "@img/sharp-libvips-darwin-arm64": "1.3.5"
+       }
+     },
+     "node_modules/@img/sharp-darwin-x64": {
+-      "version": "0.35.3",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.3.tgz",
+-      "integrity": "sha512-Xo+5uFBtLN0BKqieTxiFzFPQAUlBbbH5iBKyRX/z1JrbnYsHTfKJnUfL8+p2TPXr1pXqao4eeL4Rl144uDpK9w==",
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.35.6.tgz",
++      "integrity": "sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==",
+       "cpu": [
+         "x64"
+       ],
+@@ -241,20 +242,20 @@
+         "url": "https://opencollective.com/libvips"
+       },
+       "optionalDependencies": {
+-        "@img/sharp-libvips-darwin-x64": "1.3.2"
++        "@img/sharp-libvips-darwin-x64": "1.3.5"
+       }
+     },
+     "node_modules/@img/sharp-freebsd-wasm32": {
+-      "version": "0.35.3",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.3.tgz",
+-      "integrity": "sha512-lUxcqWIj2wMQ9BrwNjngcr1gWUr5xgaGThBRqPPalIC2n67Cqj1uPh8NnA/ZhAg8hUbKl+kVHKwgUIwe6ZYPrg==",
++      "version": "0.35.6",
++      "resolved": "https://registry.npmjs.org/@img/sharp-freebsd-wasm32/-/sharp-freebsd-wasm32-0.35.6.tgz",
++      "integrity": "sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==",
+       "license": "Apache-2.0",
+       "optional": true,
+       "os": [
+         "freebsd"
+       ],
+       "dependencies": {
+-        "@img/sharp-wasm32": "0.35.3"
++        "@img/sharp-wasm32": "0.35.6"
+       },
+       "engines": {
+         "node": ">=20.9.0"
+@@ -264,9 +265,9 @@
+       }
+     },
+     "node_modules/@img/sharp-libvips-darwin-arm64": {
+-      "version": "1.3.2",
+-      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.3.2.tgz",
+-      "integrity": "sha512-9J6ypZFpQBj4YnePGoq/S38w6nz+vqg5WZLrLGY4YuSemdMq47GMLBPO42MzwdGwpg/agZ7xzZcFHa
+```
+
+**File**: `dashboard/package.json` (modified, +4/-4)
+```diff
+@@ -51,20 +51,20 @@
+     "input-otp": "1.4.1",
+     "longmemory": "file:..",
+     "lucide-react": "^0.454.0",
+-    "next": "^16.2.10",
++    "next": "^16.5.1",
+     "next-themes": "^0.4.6",
+     "react": "^18.3.1",
+     "react-chartjs-2": "^5.3.1",
+     "react-day-picker": "9.8.0",
+     "react-dom": "^18.3.1",
+     "react-hook-form": "^7.60.0",
+     "react-resizable-panels": "^2.1.7",
+-    "sharp": "^0.35.3",
++    "sharp": "^0.35.6",
+     "sonner": "^1.7.4",
+     "tailwind-merge": "^3.3.1",
+     "tailwindcss-animate": "^1.0.7",
+     "vaul": "^0.9.9",
+-    "zod": "3.25.76"
++    "zod": "^4.6.7"
+   },
+   "devDependencies": {
+     "@tailwindcss/postcss": "^4.1.9",
+@@ -81,4 +81,4 @@
+     "postcss": "$postcss",
+     "sharp": "$sharp"
+   }
+-}
+\ No newline at end of file
 +}
-+
-+function visibleEntries(recalled: json, projectId?: string | null): json[] {
-+    const entries: json[] = recalled.timeline?.entries ?? []
-+    // Older servers return the complete timeline and ignore the project parameter.
-+    return projectId ? entries.filter((entry) => entry.node?.metadata?.project_id === projectId) : entries
- }
- 
- const sectorTimeline = (entries: json[]) => {
-     const groups = new Map<string, { hour: string; sort_key: string; primary_sector: string; count: number }>()
-     for (const entry of entries) {
-         const date = new Date(entry.node?.temporal?.recorded_at ?? Date.now())
-+        if (!Number.isFinite(date.getTime())) continue
-         const sortKey = date.toISOString().slice(0, 13)
-         const sector = primaryFacet(entry.node)
-         const key = `${sortKey}:${sector}`
-@@ -97,26 +103,42 @@ async function compatibility(req: NextRequest, path: string): Promise<Response |
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/stats') {
--        const [stats, entries] = await Promise.all([call('/v1/stats'), historical(projectId)])
--        const memories = entries.map((entry: json) => legacyMemory(entry.node))
--        const average = memories.length ? memories.reduce((sum: number, item: json) => sum + item.salience, 0) / memories.length : 0
--        return NextResponse.json({ totalMemories: projectId ? memories.length : stats.nodes, recentMemories: memories.filter((item: json) => item.created_at > Date.now() - 86400000).length, avgSalience: average, requests: { total: 0, errors: 0, errorRate: '0.0' }, qps: { peak: 0, average: 0, cacheHitRate: 0 }, config: { cacheSegments: 0, maxActive: stats.working_memory ?? 0 }, hydrograph: stats })
-+        const [stats, recalled] = await Promise.all([call('/v1/stats'), historical(projectId, new URLSearchParams({ view: 'summary' }))])
-+        let summary = recalled.summary
-+        if (!summary) {
-+            const memories = visibleEntries(recalled, projectId).map((entry) => legacyMemory(entry.node))
-+            summary = {
-+                total: memories.length,
-+                recent: memories.filter((item) => item.created_at > Date.now() - 86400000).length,
-+                average_salience: memories.length ? memories.reduce((sum, item) => sum + item.salience, 0) / memories.length : 0,
-+            }
-+        }
-+        return NextResponse.json({ totalMemories: projectId ? summary.total : stats.nodes, recentMemories: summary.recent, avgSalience: summary.average_salience, requests: { total: 0, errors: 0, errorRate: '0.0' }, qps: { peak: 0, average: 0, cacheHitRate: 0 }, config: { cacheSegments: 0, maxActive: stats.working_memory ?? 0 }, hydrograph: stats })
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/activity') {
-         const limit = Number(req.nextUrl.searchParams.get('limit') ?? 20)
--        const entries = (await historical(projectId)).slice(-limit).reverse()
--        return NextResponse.json({ activities: entries.map((entry: json) => ({ id: entry.node.id, timestamp: entry.node.temporal.recorded_at, type: entry.node.metadata?.project_event_kind ?? 'memory', content: entry.node.content?.raw ?? entry.node.content?.summary ?? '', sector: primaryFacet(entry.node), salience: entry.node.state.salience, memory_id: entry.node.id })) })
-+        if (!Number.isSafeInteger(limit) || limit < 0) {
-+            return NextResponse.json({ error: 'validation_error', message: 'limit must be a non-negative safe integer' }, { status: 400 })
-+        }
-+        const recalled = await historical(projectId, new URLSearchParams({ limit: String(limit), order: 'reverse' }))
-+        const entries = recalled.page ? visibleEntries(recalled) : visibleEntries(recalled, projectId).reverse().slice(0, limit)
-+        return NextResponse.json({ activities: entries.map((entry) => ({ id: entry.node.id, timestamp: entry.node.temporal.recorded_at, type: entry.node.metadata?.project_event_kind ?? 'memory', content: entry.node.content?.raw ?? entry.node.content?.summary ?? '', sector: primaryFacet(entry.node), salience: entry.node.state.salience, memory_id: entry.node.id })) })
-     }
- 
-     if (req.method === 'GET' && path === 'dashboard/sectors/timeline') {
--        return NextResponse.json({ timeline: sectorTimeline(await historical(projectId)) })
-+        const recalled = await historical(projectId, new URLSearchParams({ view: 'summary' }))
-+        return NextResponse
 ```
 
-**File**: `docs/api.md` (modified, +3/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -198,7 +198,9 @@ Pass `limit` to request only a page of timeline entries. `offset` defaults to ze
- GET /v1/timeline?project_id=release&sector=semantic&limit=25&offset=50
- ```
- 
--The paginated response contains `timeline.entries` and `page: { limit, offset, total }`, where `total` counts all matching entries. Omit `limit` for the complete timeline, temporal views, supersession chains, and trace.
-+The paginated response contains `timeline.entries` and `page: { limit, offset, total }`, where `total` counts all matching entries. Use `order=reverse` to reverse the normal timeline order or `order=salience` to put higher-salience entries first. If you omit pagination and the summary view, the API returns the complete timeline, temporal views, supersession chains, and trace.
-+
-+Use `view=summary` to return only `summary: { total, recent, average_salience, sectors }` and space information. `recent` counts entries observed in the trailing 24 hours relative to `now`. The `sectors` array groups entries by recorded UTC hour and primary memory facet. The same project and visibility constraints apply to summaries and pages.
- 
- Without any `permission_*` parameter, the timeline reads public memories and the default project, as recall does. Naming any `permission_*` parameter replaces that default.
- 
-```
-
-**File**: `src/server/control_mode.test.ts` (modified, +25/-1)
-```diff
-@@ -263,9 +263,33 @@ test('timeline pages filter before slicing and preserve the unpaginated response
-             const filtered = await get(f.base, `${path}&limit=1&sector=${sector}`, f.tokens.alice);
-             assert.deepEqual(filtered.body.data.timeline.entries, matching.slice(0, 1));
-             assert.equal(filtered.body.data.page.total, matching.length);
-+
-+            const reversed = await get(f.base, `${path}&limit=1&order=reverse`, f.tokens.alice);
-+            assert.equal(reversed.status, 200);
-+            assert.deepEqual(reversed.body.data.timeline.entries, expected.slice(-1));
-+
-+            const salient = await get(f.base, `${path}&limit=1&order=salience`, f.tokens.alice);
-+            assert.equal(salient.status, 200);
-+            const by_salience = [...expected].sort((a, b) => b.node.state.salience - a.node.state.salience);
-+            assert.deepEqual(salient.body.data.timeline.entries, by_salience.slice(0, 1));
-+
-+            const summarized = await get(f.base, `${path}&view=summary&now=1767225600010`, f.tokens.alice);
-+            assert.equal(summarized.status, 200);
-+            assert.equal(summarized.body.data.timeline, undefined);
-+            assert.equal(summarized.body.data.trace, undefined);
-+            const { summary } = summarized.body.data;
-+            assert.equal(summary.total, total);
-+            assert.equal(summary.recent, total);
-+            assert.equal(summary.average_salience,
-+                expected.reduce((sum: number, entry: { node: { state: { salience: number } } }) =>
-+                    sum + entry.node.state.salience, 0) / total);
-+            assert.equal(summary.sectors.reduce((sum: number, group: { count: number }) => sum + group.count, 0), total);
-         }
- 
--        for (const invalid of ['limit=-1', 'offset=2', 'limit=1&offset=1.5', 'limit=9007199254740992']) {
-+        for (const invalid of [
-+            'limit=-1', 'offset=2', 'limit=1&offset=1.5', 'limit=9007199254740992',
-+            'limit=1&order=unknown', 'order=reverse', 'view=unknown', 'view=summary&limit=1',
-+        ]) {
-             const result = await get(f.base, `/v1/timeline?${invalid}`, f.tokens.alice);
-             assert.equal(result.status, 400, invalid);
-             assert.equal(result.body.error.code, 'validation_error');
-```
-
-**File**: `src/server/routes/timeline.ts` (modified, +60/-11)
-```diff
-@@ -38,17 +38,50 @@ const page_integer = (query: URLSearchParams, key: string) => {
-     return value;
- };
- 
--const entry_page = (entries: TimelineEntry[], limit: number, offset: number, sector?: string) => {
--    const matching = sector === undefined ? entries : entries.filter(({ node }) => {
--        const primary = Object.entries(node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
--        return primary === sector;
--    });
-+const primary_facet = ({ node }: TimelineEntry) =>
-+    Object.entries(node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
-+
-+const entry_page = (entries: TimelineEntry[], limit: number, offset: number, sector?: string, order?: string) => {
-+    const matching = sector === undefined ? entries : entries.filter((entry) => primary_facet(entry) === sector);
-+    const ordered = order === 'reverse' ? [...matching].reverse() :
-+        order === 'salience' ? [...matching].sort((a, b) => b.node.state.salience - a.node.state.salience) : matching;
-     return {
--        timeline: { entries: matching.slice(offset, offset + limit) },
-+        timeline: { entries: ordered.slice(offset, offset + limit) },
-         page: { limit, offset, total: matching.length },
-     };
- };
- 
-+const summarize = (entries: TimelineEntry[], now: number) => {
-+    const recent_cutoff = now - 86_400_000;
-+    let recent = 0;
-+    let salience_sum = 0;
-+    const sectors = new Map<string, { hour: string; sort_key: string; primary_sector: string; count: number }>();
-+    for (const entry of entries) {
-+        if (entry.observed_at > recent_cutoff) recent++;
-+        salience_sum += entry.node.state.salience;
-+
-+        const recorded = new Date(entry.recorded_at);
-+        if (!Number.isFinite(recorded.getTime())) continue;
-+        const hour = recorded.toISOString().slice(0, 13);
-+        const primary_sector = primary_facet(entry);
-+        const key = `${hour}:${primary_sector}`;
-+        const group = sectors.get(key);
-+        if (group) group.count++;
-+        else sectors.set(key, {
-+            hour: `${hour.slice(5, 10)} ${hour.slice(11, 13)}:00`,
-+            sort_key: hour,
-+            primary_sector,
-+            count: 1,
-+        });
-+    }
-+    return {
-+        total: entries.length,
-+        recent,
-+        average_salience: entries.length ? salience_sum / entries.length : 0,
-+        sectors: [...sectors.values()].sort((a, b) => a.sort_key.localeCompare(b.sort_key)),
-+    };
-+};
-+
- const merge_entries = (entries: TimelineEntry[]) =>
-     [...new Map(entries.map((entry) => [entry.id, entry])).values()].sort((a, b) => b.recorded_at - a.recorded_at || a.id.localeCompare(b.id));
- 
-@@ -98,8 +131,19 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-     const limit = page_integer(query, 'limit');
-     const offset = page_integer(query, 'offset') ?? 0;
-     const sector = query.get('sector') || undefined;
--    if (limit === undefined && (query.has('offset') || sector !== undefined)) {
--        throw new api_error(400, 'validation_error', 'offset and sector require limit');
-+    const order = query.get('order') ?? undefined;
-+    const summary = query.get('view') === 'summary';
-+    if (query.has('view') && !summary) {
-+        throw new api_error(400, 'validation_error', 'view must be summary');
-+    }
-+    if (order !== undefined && order !== 'reverse' && order !== 'salience') {
-+        throw new api_error(400, 'validation_error', 'order must be reverse or salience');
-+    }
-+    if (limit === undefined && (query.has('offset') || sector !== undefined || order !== undefined)) {
-+        throw new api_error(400, 'validation_error', 'offset, sector, and order require limit');
-+    }
-+    if (summary && limit !== undefined) {
-+        throw new api_error(400, 'validation_error', 'summary and pagination cannot be combined');
-     }
-     const input: timeline_params = {
-         text: query.get('text') ?? undefined,
-@@ -110,6 +154,11 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-         project_id: query.get('project_id') || undefined,
-         entity_names: names.length ? names : undefined,
-     };
-+    const project = (entries: TimelineEntry[]) => {
-+        if (summary) return { summary: summarize(entries, input.now ?? Date.now()) };
-+        if (limit !== undefined) return entry_page(entries, limit, offset, sector, order);
-+        return undefined;
-+    };
-     const requested = query.get('space') ?? header_space ?? undefined;
-     const scopes = runtime.read_scopes(requested);
- 
-@@ -121,8 +170,8 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-         }
-         const entries = results.flatMap(({ result }) => result.timeline.entries);
-         const spaces = results.map(({ space }) => ({ space: space.id, space_label: space.label }));
--        if (limit !== undefined) {
--            return { data: { ...entry_page(merge_entries(entries), limit, offset, sector), sp
+@@ -1,6 +1,6 @@
+ {
+     "name": "longmemory",
+-    "version": "2.1.2",
++    "version": "2.1.3",
+     "description": "LongMemory Hydrograph TypeScript package: library, CLI, self-hosted API server, and benchmark harness.",
+     "license": "Apache-2.0",
+     "author": "CaviraOSS",
 ```
 
 ---
 
-### Incident Patch 3: `f5fa8d6a` (2026-12-04)
-**Commit Message**: fix(dashboard): page the memories list through the timeline API
+### Incident Patch 3: `02ec09f5` (2026-12-08)
+**Commit Message**: Merge pull request #248 from loka0001/fix/project-context-fixed-budget
+
+fix(project): bound fixed context fields within token budget
 
 **File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -56,6 +56,9 @@ the end of this file for historical context.
- 
- ### Fixes
- 
-+- The dashboard Memories list requests a single filtered timeline page from the
-+  API instead of downloading the full timeline for every page.
-+
- - In control mode (`LONGMEMORY_CONTROL_DB`), the project state an MCP write
-   builds for a personal or team space is kept for later MCP requests into
-   that space, so a `longmemory_ingest` without `project_id` no longer replays
+@@ -112,6 +112,9 @@ the end of this file for historical context.
+ - Session turns no longer create false contradictions. Conflict reports are
+   compact and paginated, and project memories and conflicts can be archived
+   or dismissed through MCP and REST.
++- Project context now bounds summary, constraint, architecture, failure, and
++  next-step text before selecting other content, so those fixed fields cannot
++  consume more than the requested token budget on their own.
+ - Notes with newline-separated preferences or facts now keep each claim in
+   stored summaries without splitting wrapped lines into separate statements.
+ - Embedded project-scoped writes. `longmemory_ingest` with a `project_id`,
 ```
 
-**File**: `dashboard/app/api/longmemory/[...path]/route.ts` (modified, +15/-2)
+**File**: `docs/api.md` (modified, +2/-0)
 ```diff
-@@ -127,8 +127,21 @@ async function compatibility(req: NextRequest, path: string): Promise<Response |
-         const limit = Number(req.nextUrl.searchParams.get('l') ?? 100)
-         const offset = Number(req.nextUrl.searchParams.get('u') ?? 0)
-         const sector = req.nextUrl.searchParams.get('sector')
--        let items = (await historical(projectId)).map((entry: json) => legacyMemory(entry.node))
--        if (sector && sector !== 'all') items = items.filter((item: json) => item.primary_sector === sector)
-+        if (!Number.isSafeInteger(limit) || limit < 0 || !Number.isSafeInteger(offset) || offset < 0) {
-+            return NextResponse.json({ error: 'validation_error', message: 'l and u must be non-negative safe integers' }, { status: 400 })
-+        }
-+        const params = new URLSearchParams({ limit: String(limit), offset: String(offset) })
-+        if (projectId) params.set('project_id', projectId)
-+        if (sector && sector !== 'all') params.set('sector', sector)
-+        const recalled = await call(`/v1/timeline?${params}`)
-+        const entries: json[] = recalled.timeline?.entries ?? []
-+        if (recalled.page) {
-+            return NextResponse.json({ items: entries.map((entry) => legacyMemory(entry.node)), total: recalled.page.total })
-+        }
-+
-+        // A separately deployed backend may still return the unpaginated timeline.
-+        const items = entries.map((entry) => legacyMemory(entry.node)).filter((item) =>
-+            (!projectId || item.project_id === projectId) && (!sector || sector === 'all' || item.primary_sector === sector))
-         return NextResponse.json({ items: items.slice(offset, offset + limit), total: items.length })
-     }
+@@ -156,6 +156,8 @@ Returns the same bounded `longmemory.project-context.v1` coding brief as
+ route is read-only and never creates a project hierarchy. The API key fixes the
+ server identity used for governed asset access, so callers cannot impersonate a
+ different user through request fields.
++Long project summaries and fixed context fields may be shortened or omitted to
++fit the requested `token_budget`.
  
+ ```json
+ {
 ```
 
-**File**: `docs/api.md` (modified, +9/-1)
+**File**: `docs/mcp.md` (modified, +3/-0)
 ```diff
-@@ -190,7 +190,15 @@ These routes return the public world or entity object and return a clean `404` w
- GET /v1/timeline?valid_time=1767225600001&world_id=world%3Apersonal
- ```
+@@ -175,6 +175,9 @@ Space selection precedence:
+ 4. With several accessible spaces and no explicit scope, reads use `all`; single-space responses keep their shape with additive `space`/`space_label` fields.
  
--Supported query parameters are `text`, `now`, `valid_time`, `recorded_time`, `world_id`, and `entity_names`. Entity names may be repeated or comma-separated.
-+Supported query parameters are `text`, `now`, `valid_time`, `recorded_time`, `world_id`, and `entity_names`. Entity names may be repeated or comma-separated. Use `project_id` to narrow the visible results to memories with that project ID.
-+
-+Pass `limit` to request only a page of timeline entries. `offset` defaults to zero and is applied after filtering. Both are non-negative integers. With `limit`, you can also filter by the primary memory facet using `sector`:
-+
-+```http
-+GET /v1/timeline?project_id=release&sector=semantic&limit=25&offset=50
-+```
-+
-+The paginated response contains `timeline.entries` and `page: { limit, offset, total }`, where `total` counts all matching entries. Omit `limit` for the complete timeline, temporal views, supersession chains, and trace.
+ `project_context` with `all` returns per-space packets. A missing project yields `project_missing` in the packet and creates nothing.
++When fixed project fields exceed `token_budget`, their text is shortened and
++lower-priority entries are omitted. Constraints are retained ahead of optional
++architecture, failures, and suggested next steps.
  
- Without any `permission_*` parameter, the timeline reads public memories and the default project, as recall does. Naming any `permission_*` parameter replaces that default.
+ ## Authentication
  
 ```
 
-**File**: `src/core/create_memory.ts` (modified, +2/-0)
+**File**: `src/core/project/project_context.ts` (modified, +54/-2)
 ```diff
-@@ -138,6 +138,7 @@ export type world_list_params = {
+@@ -46,6 +46,19 @@ const texts = async (memory: long_memory, ids: Iterable<string>): Promise<string
+     return values.flatMap((item) => item.node && item.node.state.status === 'active' ? [item.node.content.raw] : []);
  };
  
- export type timeline_params = {
-+    project_id?: string;
-     text?: string;
-     now?: number;
-     valid_time?: number;
-@@ -528,6 +529,7 @@ export function create_memory(config: memory_config = {}): long_memory {
-                 valid_time: params.valid_time,
-                 recorded_time: params.recorded_time,
-                 world_id: params.world_id,
-+                project_id: params.project_id,
-                 entity_names: params.entity_names,
-                 permission_context: params.permission_context,
-             }, { ...deps(), supersedes_edges: engine.graph.edge_list() });
++const fit_text = (text: string, budget: number): string => {
++    if (count_tokens(text) <= budget) return text;
++    const points = Array.from(text);
++    let low = 0;
++    let high = points.length;
++    while (low < high) {
++        const middle = Math.ceil((low + high) / 2);
++        if (count_tokens(`${points.slice(0, middle).join('')}…`) <= budget) low = middle;
++        else high = middle - 1;
++    }
++    return low ? `${points.slice(0, low).join('')}…` : '';
++};
++
+ export async function get_project_context_packet(memory: long_memory, project: ProjectWorld, state: project_state, task: string, token_budget = 2048, skill_matches: project_skill_match[] = [], asset_loadout: memory_asset_loadout | null = null): Promise<project_context_packet> {
+     const recalled = await recall_project_memory(memory, project, state, { text: task, token_budget, k: 50 }, 'project_planning');
+     const code = await recall_project_memory(memory, project, state, { text: task, token_budget, k: 50 }, 'project_code');
+@@ -72,7 +85,8 @@ export async function get_project_context_packet(memory: long_memory, project: P
+         suggested_next_steps: state.agent.next_actions.length ? state.agent.next_actions : tasks.slice(0, 5).map((item) => item.task),
+         debug_trace: { task, project_world_id: project.root_world_id, planning: recalled.debug_trace, code: code.debug_trace, tokens_used: 0, token_budget, within_budget: true },
+     };
+-    const fixed = count_tokens(JSON.stringify({
++    // These fields are returned even when recall selects no memories.
++    const fixed_tokens = () => count_tokens(JSON.stringify({
+         project_summary: packet.project_summary,
+         current_goal: packet.current_goal,
+         hard_constraints: packet.hard_constraints,
+@@ -83,7 +97,45 @@ export async function get_project_context_packet(memory: long_memory, project: P
+         contradictions: packet.contradictions,
+         suggested_next_steps: packet.suggested_next_steps,
+     }));
+-    let used = fixed;
++    if (fixed_tokens() > token_budget) {
++        const text_limit = Math.floor(token_budget / 4);
++        packet.project_summary = fit_text(packet.project_summary, text_limit);
++        if (packet.current_goal) packet.current_goal = fit_text(packet.current_goal, text_limit);
++        packet.hard_constraints = packet.hard_constraints.map((item) => fit_text(item, text_limit));
++        packet.relevant_architecture = packet.relevant_architecture.map((item) => fit_text(item, text_limit));
++        packet.known_failures = packet.known_failures.map((item) => fit_text(item, text_limit));
++        packet.suggested_next_steps = packet.suggested_next_steps.map((item) => fit_text(item, text_limit));
++    }
++    const prune = <K extends 'suggested_next_steps' | 'known_failures' | 'relevant_architecture' | 'open_tasks' | 'active_decisions' | 'hard_constraints'>(field: K) => {
++        if (fixed_tokens() <= token_budget) return;
++        const items = packet[field];
++        let low = 0;
++        let high = items.length;
++        while (low < high) {
++            const middle = Math.ceil((low + high) / 2);
++            packet[field] = items.slice(0, middle) as project_context_packet[K];
++            if (fixed_tokens() <= token_budget) low = middle;
++            else high = middle - 1;
++        }
++        packet[field] = items.slice(0, low) as project_context_packet[K];
++    };
++    for (const field of ['suggested_next_steps', 'known_failures', 'relevant_architecture', 'open_tasks', 'active_decisions', 'hard_constraints'] as const) {
++        prune(field);
++    }
++    if (fixed_tokens() > token_budget) packet.current_goal = null;
++    if (fixed_tokens() > token_budget) {
++        const summary = Array.from(packet.project_summary);
++        let low = 0;
++        let high = summary.length;
++        while (low < high) {
++            const middle = Math.ceil((low + high) / 2);
++            packet.project_summary = summary.slice(0, middle).join('');
++            if (fixed_tokens() <= token_budget) low = middle;
++            else high = middle - 1;
++        }
++        packet.project_summary = summary.slice(0, low).join('');
++    }
++    let used = fixed_tokens();
+     for (const conflict of recalled.contradictions) {
+         const cost = count_tokens(JSON.stringify(conflict));
+         if (used + cost > token_budget) break;
 ```
 
-**File**: `src/core/recall/historical_recall.ts` (modified, +2/-0)
+**File**: `src/core/project/project_memory.test.ts` (modified, +34/-0)
 ```diff
-@@ -34,6 +34,7 @@ export type HistoricalQuery = {
- 
-     recorded_time?: number;
-     world_id?: string;
-+    project_id?: string;
-     entity_names?: string[];
-     permission_context?: GateContext['permission_context'];
- };
-@@ -80,6 +81,7 @@ export function historical_recall(query: HistoricalQuery, deps: HistoricalDeps):
-     // Keep only candidates relevant to the query subject.
-     const relevant = retrieved.filter((node) =>
-         can_access_node(node, { now: query.now, permission_context: query.permission_context }).allowed &&
-+        (query.project_id === undefined || node.metadata.project_id === query.project_id) &&
-         is_subject_relevant(node, relevance));
- 
-     // Steps 5-7: build the timeline and the three temporal views.
-```
-
-**File**: `src/server/control_mode.test.ts` (modified, +57/-0)
-```diff
-@@ -218,6 +218,63 @@ test('space all merges and tags every accessible space', async () => {
-     await f.close();
+@@ -22,6 +22,7 @@ import { ConnectorRegistry } from '../connectors/connector_registry.js';
+ import { public_permission } from '../connectors/permission.js';
+ import type { SourceDocument } from '../connectors/source_document.js';
+ import { createMemory, type long_memory } from '../create_memory.js';
++import { count_tokens } from '../recall/context_builder.js';
+ import type { memory_asset_input } from './project_assets.js';
+ import { project_memory } from './project_memory.js';
+ import type { project_skill_input } from './project_skills.js';
+@@ -911,6 +912,39 @@ test('project context bounds conflict text and excludes superseded endpoints', a
+     await memory.close();
  });
  
-+test('timeline pages filter before slicing and preserve the unpaginated response', async () => {
-+    const f = await control_fixture();
-+    try {
-+        for (const [index, project_id, space] of [
-+            [1, 'release', 'personal'],
-+            [2, 'another-project', 'personal'],
-+            [3, 'release', 'personal'],
-+            [4, 'release', 'team:core'],
-+        ] as const) {
-+            const stored = await post(f.base, '/v1/ingest', {
-+                text: `Timeline pagination example ${index}`,
-+                at: 1_767_225_600_000 + index,
-+                space,
-+                metadata: { project_id },
-+            }, f.tokens.alice);
-+            assert.equal(stored.status, 201);
++test('project context bounds fixed summary and constraint fields', async () => {
++    const memory = createMemory({ store: 'memory' });
++    const manager = new project_memory({ memory, tenant_id: 'default', project_id: 'p', name: 'P' });
++    const description = 'Project description '.repeat(300);
++    const constraint = 'Keep the audit trail. '.repeat(300);
++    await manager.createProject({ tenant_id: 'default', project_id: 'p', name: 'P', description });
++    await manager.ingestProjectEvent('p', { kind: 'constraint', text: constraint });
++    for (const budget of [64, 256]) {
++        const packet = await manager.getProjectContext('p', 'planning', budget);
++        const fixed = {
++            project_summary: packet.project_summary,
++            current_goal: packet.current_goal,
++            hard_constraints: packet.hard_constraints,
++            relevant_architecture: packet.relevant_architecture,
++            active_decisions: packet.active_decisions,
++            open_tasks: packet.open_tasks,
++            known_failures: packet.known_failures,
++            contradictions: packet.contradictions,
++            suggested_next_steps: packet.suggested_next_steps,
++        };
++        assert.ok(count_tokens(JSON.stringify(fixed)) <= budget);
++        assert.equal(packet.debug_trace.within_budget, true);
++        if (budget === 256) {
++            assert.ok(packet.project_summary.length > 0);
++            assert.ok(packet.hard_constraints.length > 0);
 +        }
-+
-+        for (const [scope, total] of [['personal', 2], ['all', 3]] as const) {
-+            const path = `/v1/timeline?space=${scope}&project_id=release`;
-+            const full = await get(f.base, path, f.tokens.alice);
-+            assert.equal(full.status, 200);
-+            assert.ok(full.body.data.trace);
-+            assert.equal(full.body.data.page, undefined);
-+            const expected = full.body.data.timeline.entries;
-+            assert.equal(expected.length, total);
-+            assert.ok(expected.every((entry: { node: { metadata: { project_id: string } } }) =>
-+                entry.node.metadata.project_id === 'release'));
-+
-+            const second = await get(f.base, `${path}&limit=1&offset=1`, f.tokens.alice);
-+            assert.equal(second.status, 200);
-+            assert.deepEqual(second.body.data.timeline, { entries: expected.slice(1, 2) });
-+            assert.deepEqual(second.body.data.page, { limit: 1, offset: 1, total });
-+            assert.equal(second.body.data.trace, undefined);
-+
-+            const empty = await get(f.base, `${path}&limit=1&offset=${total}`, f.tokens.alice);
-+            assert.deepEqual(empty.body.data.timeline.entries, []);
-+            assert.equal(empty.body.data.page.total, total);
-+
-+            const sector = Object.entries(expected[1].node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
-+            const matching = expected.filter((entry: { node: { facets: Record<string, unknown> } }) =>
-+                (Object.entries(entry.node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic') === sector);
-+            const filtered = await get(f.base, `${path}&limit=1&sector=${sector}`, f.tokens.alice);
-+            assert.deepEqual(filtered.body.data.timeline.entries, matching.slice(0, 1));
-+            assert.equal(filtered.body.data.page.total, matching.length);
-+        }
-+
-+        for (const invalid of ['limit=-1', 'offset=2', 'limit=1&offset=1.5', 'limit=9007199254740992']) {
-+            const result = await get(f.base, `/v1/timeline?${invalid}`, f.tokens.alice);
-+            assert.equal(result.status, 400, invalid);
-+            assert.equal(result.body.error.code, 'validation_error');
-+        }
-+    } finally {
-+        await f.close();
 +    }
++    const roomy = await manager.getProjectContext('p', 'planning', 4096);
++    assert.equal(roomy.project_summary, description);
++    assert.deepEqual(roomy.hard_constraints, [constraint]);
++    await memory.close();
 +});
 +
- test('legacy mode keeps the API key check', async () => {
-     const directory = mkdtempSync(join(tmpdir(), 'longmemory-legacy-mode-'));
-     const app = create_long_memory_app({
-```
-
-**File**: `src/server/routes/timeline.ts` (modified, +41/-4)
-```diff
-@@ -28,14 +28,38 @@ const time = (query: URLSearchParams, key: string) => {
-     return value;
- };
- 
-+const page_integer = (query: URLSearchParams, key: string) => {
-+    const raw = query.get(key);
-+    if (raw === null) return undefined;
-+    const value = Number(raw);
-+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(value)) {
-+        throw new api_error(400, 'validation_error', `${key} must be a non-negative safe integer`);
-+    }
-+    return value;
-+};
-+
-+const entry_page = (entries: TimelineEntry[], limit: number, offset: number, sector?: string) => {
-+    const matching = sector === undefined ? entries : entries.filter(({ node }) => {
-+        const primary = Object.entries(node.facets).find(([, value]) => value !== null)?.[0] ?? 'semantic';
-+        return primary === sector;
-+    });
-+    return {
-+        timeline: { entries: matching.slice(offset, offset + limit) },
-+        page: { limit, offset, total: matching.length },
-+    };
-+};
-+
-+const merge_entries = (entries: TimelineEntry[]) =>
-+    [...new Map(entries.map((entry) => [entry.id, entry])).values()].sort((a, b) => b.recorded_at - a.recorded_at || a.id.localeCompare(b.id));
-+
- const unique_nodes = (groups: Array<Array<{ id: string }>>) => {
-     const seen = new Map<string, { id: string }>();
-     for (const group of groups) for (const node of group) seen.set(node.id, node);
-     return [...seen.values()];
- };
- 
- const merge_timelines = (entries: TimelineEntry[], timelines: Timeline[]): Timeline => ({
--    entries: [...new Map(entries.map((entry) => [entry.id, entry])).values()].sort((a, b) => b.recorded_at - a.recorded_at || a.id.localeCompare(b.id)),
-+    entries: merge_entries(entries),
-     chains: timelines.flatMap((timeline) => timeline.chains),
-     world_truth_at_time: unique_nodes(timelines.map((timeline) => timeline.world_truth_at_time)) as Timeline['world_truth_at_time'],
-     agent_belief_at_time: unique_nodes(timelines.map((timeline) => timeline.agent_belief_at_time)) as Timeline['agent_belief_at_time'],
-@@ -71,12 +95,19 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-             allow_private: permission_context.allow_private === true && personal ? true : undefined,
-         };
-     };
-+    const limit = page_integer(query, 'limit');
-+    const offset = page_integer(query, 'offset') ?? 0;
-+    const sector = query.get('sector') || undefined;
-+    if (limit === undefined && (query.has('offset') || sector !== undefined)) {
-+        throw new api_error(400, 'validation_error', 'offset and sector require limit');
-+    }
-     const input: timeline_params = {
-         text: query.get('text') ?? undefined,
-         now: time(query, 'now'),
-         valid_time: time(query, 'valid_time'),
-         recorded_time: time(query, 'recorded_time'),
-         world_id: query.get('world_id') ?? undefined,
-+        project_id: query.get('project_id') || undefined,
-         entity_names: names.length ? names : undefined,
-     };
-     const requested = query.get('space') ?? header_space ?? undefined;
-@@ -88,11 +119,16 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
-             const result = await runtime.for_space(space.id).memory.getTimeline({ ...input, permission_context: narrowed(space.id === 'personal') });
-             results.push({ space, result });
-         }
-+        const entries = results.flatMap(({ result }) => result.timeline.entries);
-+        const spaces = results.map(({ space }) => ({ space: space.id, space_label: space.label }));
-+        if (limit !== undefined) {
-+            return { data: { ...entry_page(merge_entries(entries), limit, offset, sector), space: 'all', spaces } };
-+        }
-         return {
-             data: {
-                 space: 'all',
--                spaces: results.map(({ space }) => ({ space: space.id, space_label: space.label })),
--                timeline: merge_timelines(results.flatMap(({ result }) => result.timeline.entries), results.map(({ result }) => result.timeline)),
-+                spaces,
-+                timeline: merge_timelines(entries, results.map(({ result }) => result.timeline)),
-                 trace: {
-                     query: input.text ?? '',
-                     now: input.now ?? Date.now(),
-@@ -109,5 +145,6 @@ export const timeline_route: route_handler = async ({ config, query, runtime, id
- 
-     const space = scopes[0];
-     const result = await runtime.for_space(space.id).memory.getTimeline({ ...input, permission_context: narrowed(space.id === 'personal') });
--    return { data: { ...result, space: space.id, space_label: space.label } };
-+    const data = limit === undefined ? result : entry_page(result.timeline.entries, limit, offset, sector);
-+    return { data: { ...data, space: space.id, space_label: space.label } };
- };
+ test('conflict dismissal and memory archival survive reopening and remain project scoped', async () => {
+     const directory = mkdtempSync(join(tmpdir(), 'longmemory-conflict-'));
+     const db_path = join(directory, 'memory.db');
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #248** (2026-12-08): fix(project): bound fixed context fields within token budget (@loka0001)
 - **PR #244** (2026-12-05): fix(dashboard): fetch filtered timeline pages and summaries (@loka0001)
 - **PR #243** (closed): fix(server): honor space scoping on GET /v1/entities/:id (@lucivskvn)
 - **PR #242** (closed): fix(integrations): bound per-session task and context caches in opencode/kilo plugins (@lucivskvn)
 - **PR #241** (closed): fix(cli): restrict .longmemory config file and directory permissions (@lucivskvn)
 - **PR #240** (closed): fix(connectors): validate OneDrive cursor URLs before attaching token (@lucivskvn)
-- **PR #238** (closed): fix(migration): read only magic bytes for legacy source detection (@lucivskvn)
 
 ---
 
@@ -1798,37 +1330,3 @@ fix(dashboard): fetch filtered timeline pages and summaries
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in CHANGELOG.md
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `022886df`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-- The dashboard retrieves filtered pages for Memories, activity, and top
-  memories, and retrieves compact summaries for statistics and the sector
-  timeline instead of downloading complete timeline responses.
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `022886df` are properly handled with clean fallback behavior.
