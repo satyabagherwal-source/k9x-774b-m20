@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T21:56:15.700Z",
+  "last_updated": "2026-12-08T22:10:43.087Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
-      "verified_at": "2026-12-07T06:51:30.142Z",
+      "content_hash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
+      "verified_at": "2026-12-08T22:10:37.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:51:30.142Z"
+      "last_updated": "2026-12-08T22:10:37.579Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -14721,14 +14721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sozercan-kaset",
-      "content_hash": "3d637718e2a66c41ebf0414bbd3aa14591d590b4fcfbbe62a31ecfe51eb1eca4",
-      "verified_at": "2026-12-03T06:43:54.185Z",
+      "content_hash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
+      "verified_at": "2026-12-08T22:10:43.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:43:54.185Z"
+      "last_updated": "2026-12-08T22:10:43.086Z"
     },
     "digitalbazaar/pyld": {
       "repository": "digitalbazaar/pyld",
@@ -18261,14 +18261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nousresearch-arete-27b",
-      "content_hash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
-      "verified_at": "2026-12-04T05:25:26.840Z",
+      "content_hash": "4b17d7c0b709c8767927fe46e58fe01d39f6eea9df503b907667c4e1e32deac2",
+      "verified_at": "2026-12-08T22:10:34.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:25:26.840Z"
+      "last_updated": "2026-12-08T22:10:34.956Z"
     },
     "Viggle/Viggle-Remake": {
       "repository": "Viggle/Viggle-Remake",

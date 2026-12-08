@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:56:22.451Z",
+  "last_updated": "2026-12-08T22:11:35.631Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T14:47:14.372Z",
@@ -903,7 +903,7 @@
       "staged_for_review": 1
     },
     "hf-nousresearch-arete-27b-learnings.md": {
-      "processed_at": "2026-12-04T05:25:45.748Z",
+      "processed_at": "2026-12-08T22:10:49.327Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1353,7 +1353,7 @@
       "staged_for_review": 1
     },
     "zenbu-labs-terminal-browser-learnings.md": {
-      "processed_at": "2026-12-07T06:51:43.522Z",
+      "processed_at": "2026-12-08T22:10:47.444Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3218,9 +3218,9 @@
       "staged_for_review": 1
     },
     "sozercan-kaset-learnings.md": {
-      "processed_at": "2026-12-03T06:44:00.107Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-08T22:11:33.794Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "encode-httpx-learnings.md": {
       "processed_at": "2026-11-28T04:30:05.430Z",
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9024,
-  "total_canonical_promoted": 825,
-  "total_staged_for_review": 6783
+  "total_dossiers_evaluated": 9027,
+  "total_canonical_promoted": 826,
+  "total_staged_for_review": 6784
 }

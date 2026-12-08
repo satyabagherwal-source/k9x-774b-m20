@@ -17295,3 +17295,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-08T21:55:58.092Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `32438d05` | Multi-dimensional audit evidence | 2026-12-08T21:56:10.952Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `0dd679c9` | Multi-dimensional audit evidence | 2026-12-08T21:56:15.691Z |
+| `learn-huggingface-nousresearch-arete-27b` | `https://huggingface.co/NousResearch/Arete-27B` | `hf-nousres` | Multi-dimensional audit evidence | 2026-12-08T22:10:34.943Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `866db6bf` | Multi-dimensional audit evidence | 2026-12-08T22:10:37.565Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `8d39ad05` | Multi-dimensional audit evidence | 2026-12-08T22:10:43.074Z |
+| `learn-dom-f-8753f02f` | `project://sozercan-kaset` | `8d39ad05` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sozercan-kaset-learnings.md` | 2026-12-08T22:11:33.794Z |

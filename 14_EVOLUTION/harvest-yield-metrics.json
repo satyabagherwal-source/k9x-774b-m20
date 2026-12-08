@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T21:56:15.697Z",
-  "total_cycles_completed": 16311,
-  "total_learnings_persisted": 16311,
-  "total_rules_promoted": 14069,
+  "last_updated": "2026-12-08T22:10:43.082Z",
+  "total_cycles_completed": 16314,
+  "total_learnings_persisted": 16314,
+  "total_rules_promoted": 14071,
   "history": [
-    {
-      "timestamp": "2026-12-08T05:11:55.872Z",
-      "repository": "Nasiko-Labs/nasiko",
-      "learningId": "learn-github-nasiko-labs-nasiko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T05:12:00.302Z",
-      "repository": "EhPanda-Team/EhPanda",
-      "learningId": "learn-github-ehpanda-team-ehpanda",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T05:12:08.213Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T05:22:34.165Z",
       "repository": "InternScience/Sage-A1.5",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T21:56:15.697Z",
       "repository": "trailbaseio/trailbase",
       "learningId": "learn-github-trailbaseio-trailbase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:10:34.951Z",
+      "repository": "NousResearch/Arete-27B",
+      "learningId": "learn-huggingface-nousresearch-arete-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:10:37.574Z",
+      "repository": "zenbu-labs/terminal-browser",
+      "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T22:10:43.082Z",
+      "repository": "sozercan/kaset",
+      "learningId": "learn-github-sozercan-kaset",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

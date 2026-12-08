@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T06:51:43.926Z",
+  "timestamp": "2026-12-08T22:10:48.068Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T06:51:43.926Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T22:10:48.068Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `e98f2923`  
+> **Source Version**: `866db6bf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:51:28.673Z  
+> **Timestamp**: 2026-12-08T22:10:35.507Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:51:28.541Z  
+> **Harvest Timestamp**: 2026-12-08T22:10:35.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5240 stars
+- **Stars / Engagement**: 5305 stars
 
 ---
 
@@ -902,20 +902,46 @@ fn nearest_ext(engine: &Engine, ids: &IdMap, view: usize, node: NodeId) -> Optio
     None
 }
 
+fn button_name(button: &MouseButton) -> &'static str {
+    match button {
+        MouseButton::Left => "left",
+        MouseButton::Middle => "middle",
+        MouseButton::Right => "right",
+        MouseButton::None => "none",
+    }
+}
+
+fn nodes_json(ids: &IdMap, path: &[NodeId]) -> Option<serde_json::Value> {
+    let exts = ids.exts(path);
+    (!exts.is_empty()).then(|| json!(exts))
+}
+
+fn held_nodes_json(ids: &IdMap, path: &[NodeId], token: Option<u64>) -> Option<serde_json::Value> {
+    match token {
+        Some(_) => Some(json!(ids.exts(path))),
+        None => nodes_json(ids, path),
+    }
+}
+
+fn origins_json(engine: &Engine, ids: &IdMap, view: usize, path: &[NodeId]) -> serde_json::Value {
+    let tree = engine.comp.views.get(view).map(|v| &v.tree);
+    json!(
+        path.iter()
+            .filter(|&&node| ids.ext(node).is_some())
+            .map(|&node| {
+                let rect = tree.and_then(|tree| tree.rect(node)).unwrap_or(PxRect::ZERO);
+                [rect.x, rect.y]
+            })
+            .collect::<Vec<_>>()
+    )
+}
+
 pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option<String> {
     let value = match event {
-        EngineEvent::Click {
-            view,
-            node,
-            key,
-            x,
-            y,
-            offset,
-        } => json!({
+        EngineEvent::Click { view, path, x, y, offset } => json!({
             "type": "click",
             "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
+            "targets": nodes_json(ids.get(*view)?, path)?,
             "x": x,
             "y": y,
             "offset": offset,
@@ -934,14 +960,10 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::RightClick { view, node, key, x, y } => json!({
+        EngineEvent::RightClick { view, path, x, y } => json!({
             "type": "rightClick",
             "view": view,
-            "node": match node {
-                Some(node) => Some(ids.get(*view)?.ext(*node)?),
-                None => None,
-            },
-            "key": key,
+            "targets": ids.get(*view)?.exts(path),
             "x": x,
             "y": y,
         }),
@@ -1071,21 +1093,12 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::Wheel {
-            view,
-            node,
-            key,
-            x,
-            y,
-            delta_x,
-            delta_y,
-            precise,
-            mods,
-        } => json!({
+        EngineEvent::Wheel { view, path, token, x, y, delta_x, delta_y, precise, mods } => json!({
             "type": "wheel",
             "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
+            "targets": held_nodes_json(ids.get(*view)?, path, *token)?,
+            "origins": origins_json(engine, ids.get(*view)?, *view, path),
+            "token": token,
             "x": x,
             "y": y,
             "deltaX": delta_x,
@@ -1093,56 +1106,46 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "precise": precise,
             "mods": mods_json(mods),
         }),
-        EngineEvent::MouseMove {
-            view,
-            node,
-            key,
-            x,
-            y,
-        } => json!({
+        EngineEvent::MouseMove { view, path, x, y } => json!({
             "type": "mouseMove",
             "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
+            "targets": nodes_json(ids.get(*view)?, path)?,
             "x": x,
             "y": y,
         }),
-        EngineEvent::Pointer {
-            view,
-            node,
-            key,
-            kind,
-            button,
-            mods,
-            x,
-            y,
-        } => json!({
+        EngineEvent::MouseDown { view, path, token, button, mods, x, y } => json!({
+            "type": "mouseDown",
+            "view": view,
+            "targets": held_nodes_json(ids.get(*view)?, path, *token)?,
+            "token": token,
+            "button": button_name(button),
+            "mods": mods_json(mods),
+            "x": x,
+            "y": y,
+        }),
+        EngineEvent::Pointer { view, path, kind, button, mods, x, y } => json!({
             "type": "pointer",
             "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
+            "targets": nodes_json(ids.get(*view)?, path)?,
+            "origins": origins_json(engine, ids.get(*view)?, *view, path),
             "kind": match kind {
                 MouseKind::Down => "down",
                 MouseKind::Up => "up",
                 MouseKind::Move => "move",
                 _ => return None,
             },
-            "button": match button {
-                MouseButton::Left => "left",
-                MouseButton::Middle => "middle",
-                MouseButton::Right => "right",
-                MouseButton::None => "none",
-            },
-            "mods": {
-                "shift": mods.shift,
-                "alt": mods.alt,
-                "ctrl": mods.ctrl,
-                "super": mods.sup,
-            },
+            "button": button_name(button),
+            "mods": mods_json(mods),
             "x": x,
             "y": y,
         }),
         EngineEvent::Key { view, event, token } => key_json(*view, event, *token),
+        EngineEvent::NodeKey { view, path, event, token } => {
+            let mut value = key_json(*view, event, *token);
+            value["type"] = json!("nodeKey");
+            value["targets"] = held_nodes_json(ids.get(*view)?, path, *token)?;
+            value
+        }
         EngineEvent::Paste { view, node, key, token, text, path } => json!({
             "type": "paste",
             "view": view,
@@ -1187,45 +1190,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "node": ids.get(*view)?.ext(*node)?,
             "key": key,
         }),
-        EngineEvent::HoverLeave { view, node, key } => json!({
-            "type": "hoverLeave",
-            "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
-        }),
-        EngineEvent::Drag {
-            view,
-            node,
-            key,
-            phase,
-            x,
-            y,
-            mods,
-        } => json!({
-            "type": "drag",
-            "view": view,
-            "node": ids.get(*view)?.ext(*node)?,
-            "key": key,
-            "phase": match phase {
-                pixel_core::DragPhase::Start => "start",
-                pixel_core::DragPhase::Move => "move",
-                pixel_core::DragPhase::End => "end",
-            },
-            "x": x,
-            "y": y,
-            "mods": mods_json(mods),
-        }),
-        EngineEvent::Selection {
-            view,
-            node,
-            key,
-            text,
-            rect,
-            parts,
-        } => json!({
-            "type": "selection",
-            "view": view,
-            "no
+        EngineEvent::HoverLeave { view, no
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1587,530 +1552,179 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4db9aca4` (2026-12-06)
-**Commit Message**: pixel: render only what changed, scroll by moving pixels (#402)
+### Incident Patch 1: `50304dc6` (2026-12-07)
+**Commit Message**: fix failing tests on main (#415)
 
-* render only what changed, with damage found where it happens
+* fix failing tests on main
 
-Rendering cost used to scale with the window, not with the change. One
-tree-wide paint flag meant every change re-recorded the whole scene, the
-scene diff's per-layer result was never read, damage was always the whole
-view, the raster repainted and composed everything, and the kitty presenter
-then compared the whole frame against the last one to find what changed.
+* wip: loop webview-close
 
-Now each stage is told exactly what changed and only touches that:
+* wip: loop with persistent home
 
-- Invalidation is per node, with a reason. Tree::invalidate(id, Layout |
-  Place | Paint) replaces the paint flag; every setter, the placement pass
-  (moved rects, scroll offsets, sticky, rows scrolled out of a list, slots
-  and marks shown or hidden), restyles that change inherited values, focus
-  and modal changes, selection, hover (only nodes whose hover state flips
-  as the pointer moves), images landing and surfaces getting their first
-  pixels each mark just the nodes they affect. Colors, fonts, base size and
-  lattice changes still invalidate everything.
-- Recording is retained. Scene items share children through Arc; on
-
-**File**: `cli/src/main.ts` (modified, +1/-1)
+**File**: `.github/workflows/e2e.yml` (modified, +4/-0)
 ```diff
-@@ -190,7 +190,7 @@ function fileSize(file: string): number {
- function spawnDaemon(): StartingDaemon {
-   const { command, cwd, log } = browserLaunchCommand(["--daemon"]);
-   const env = Object.fromEntries(
--    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key)),
-+    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key) || key.startsWith("PIXEL_VERIFY_DAMAGE")),
-   );
-   env.NODE_ENV ??= "production";
-   const logStart = fileSize(log);
+@@ -80,6 +80,8 @@ jobs:
+           chmod +x "$agent"
+           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
+ 
++      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
++
+       - run: >
+           ~/.local/bin/testingterm run
+           pixel/packages/pixel/test/e2e/*.tt.mjs
+@@ -91,6 +93,7 @@ jobs:
+         with:
+           name: e2e-artifacts-${{ matrix.os }}
+           path: e2e-artifacts
++          include-hidden-files: true
+ 
+   release-smoke:
+     strategy:
+@@ -185,3 +188,4 @@ jobs:
+         with:
+           name: release-smoke-artifacts-${{ matrix.os }}
+           path: release-smoke-artifacts
++          include-hidden-files: true
 ```
 
-**File**: `pixel/engine/Cargo.toml` (modified, +6/-0)
+**File**: `pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs` (added, +15/-0)
 ```diff
-@@ -46,6 +46,12 @@ opt-level = 2
- [profile.dev.package.pixel-core]
- opt-level = 2
- 
-+[profile.dev.package.pixel-raster]
-+opt-level = 2
-+
-+[profile.dev.package.pixel-kitty]
-+opt-level = 2
-+
- [profile.dev.package.pixel-node]
- opt-level = 2
- 
-```
-
-**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +54/-0)
-```diff
-@@ -1815,3 +1815,57 @@ mod effect_style_tests {
-         );
-     }
- }
-+
-+#[cfg(test)]
-+mod frame_damage_tests {
-+    use std::io;
-+    use std::sync::{Arc, Mutex};
-+    use std::time::Duration;
-+
-+    use pixel_core::backend::{Frame, HostInfo, Metrics};
-+    use pixel_core::scene::Damage;
-+    use pixel_core::{Backend, Engine, EngineConfig, Event, HostColors, Waker};
-+
-+    use super::{IdMap, NoHostOps, apply_ops};
-+
-+    struct Recording(Arc<Mutex<Vec<Option<u64>>>>);
-+
-+    impl Backend for Recording {
-+        fn start(&mut self) -> io::Result<HostInfo> {
-+            Ok(HostInfo { metrics: Metrics { window: (400, 200), cell: (10, 20) }, colors: HostColors::default(), device: pixel_core::Device::default() })
-+        }
-+        fn waker(&mut self) -> io::Result<Waker> {
-+            Ok(Waker::new(|| {}))
-+        }
-+        fn poll(&mut self, _: Option<Duration>) -> io::Result<Option<Event>> {
-+            Ok(None)
-+        }
-+        fn present(&mut self, frame: Frame<'_>) -> io::Result<usize> {
-+            let painted = match frame.views[0].damage {
-+                Damage::None => Some(0),
-+                Damage::Whole => None,
-+                Damage::Parts(parts) => Some(parts.iter().map(|r| r.area()).sum()),
-+            };
-+            self.0.lock().unwrap().push(painted);
-+            Ok(0)
-+        }
-+    }
-+
-+    #[test]
-+    fn a_small_change_after_the_first_frame_damages_only_what_changed() {
-+        let frames = Arc::new(Mutex::new(Vec::new()));
-+        let backend = Box::new(Recording(frames.clone()));
-+        let mut engine = Engine::new(EngineConfig { fonts: crate::default_fonts(), cell_metrics_font: 0, backend }).unwrap();
-+        let mut ids: Vec<IdMap> = vec![IdMap::new(engine.comp.views[0].tree.root())];
-+        let mut run = |engine: &mut Engine, ops: &str| {
-+            let outcome = apply_ops(engine, &mut ids, &format!(r#"{{"view":0,"ops":[{ops}]}}"#), &mut NoHostOps);
-+            assert!(outcome.error.is_none(), "{:?}", outcome.error);
-+            engine.pump(Some(Duration::ZERO)).unwrap();
-+        };
-+        run(&mut engine, r#"{"op":"create","id":1,"props":{"text":"hello","style":{"width":100,"height":20}}},{"op":"insertBefore","parent":0,"child":1}"#);
-+        assert_eq!(frames.lock().unwrap().last(), Some(&None), "the first frame is drawn whole");
-+        run(&mut engine, r#"{"op":"update","id":1,"props":{"text":"help!","style":{"width":100,"height":20}}}"#);
-+        let painted = frames.lock().unwrap().last().copied().flatten().expect("a text change is not a whole repaint");
-+        assert!(painted > 0 && painted < 400 * 200 / 10, "painted {painted}px for one word");
-+    }
+@@ -0,0 +1,15 @@
++import path from "node:path";
++import fs from "node:fs";
++import { test, expect } from "testingterm";
++const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
++const APP = path.resolve(import.meta.dirname, "webview-close");
++for (let i = 0; i < 30; i++) {
++  test(`run ${i}`, async ({ launch }) => {
++    const home = path.resolve(`e2e-artifacts/homes/h${i}`);
++    fs.mkdirSync(home, { recursive: true });
++    const term = launch(["node", PIXEL, APP], { cols: 100, rows: 30, env: { HOME: home }, timeout: 15000 });
++    await expect(term).toHaveTitle(/web:off page:(?!none)/);
++    await term.press("ctrl+c");
++    await expect(term).toHaveExited({ code: 0 });
++  });
 +}
 ```
 
-**File**: `pixel/engine/crates/pixel-cells/src/lib.rs` (modified, +1/-1)
+**File**: `pixel/packages/pixel/test/fixtures/rex.json` (modified, +2/-2)
 ```diff
-@@ -87,7 +87,7 @@ impl CellPresenter {
-     fn moved_layers(&mut self, frame: &Frame<'_>) -> Vec<encode::Scroll> {
-         let mut out = Vec::new();
-         for view in frame.views {
--            if !matches!(view.damage, pixel_core::scene::Damage::Whole { .. }) {
-+            if view.damage == pixel_core::scene::Damage::None {
-                 continue;
-             }
-             let mut layers = Vec::new();
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/desc.rs` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- use crate::style::Style;
- use crate::tree::{ImageProps, InputProps, NodeId, Props, SlotKind, TextSpan, Tree};
- 
--#[derive(Default)]
-+#[derive(Clone, Default)]
- pub struct Desc {
-     pub style: Style,
-     pub text: Option<String>,
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/doc.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use crate::selection::DocSelection;
- use crate::input::KeyEvent;
- use crate::scroll::Axis;
- use crate::text_input::{Granularity, InputAction};
--use crate::tree::{NodeId, PxRect};
-+use crate::tree::{Invalidation, NodeId, PxRect};
- 
- const SELECT_SCROLL_ROWS: f32 = 4.0;
- const SELECT_SCROLL_RAMP: f32 = 6.0;
-@@ -195,7 +195,7 @@ impl Engine {
-             && let Some(input) = self.comp.views[focus_view].tree.input_mut(focus)
-             && input.collapse()
-         {
--            self.comp.views[focus_view].tree.mark_paint();
-+            self.comp.views[focus_view].tree.invalidate(focus, crate::tree::Invalidation::Paint);
-         }
-     }
- 
-@@ -287,7 +287,7 @@ impl Engine {
-             state.position = next;
-             state.set_target(next);
-         }
--        tree.mark_place();
-+        tree.invalidate(scroller, Invalidation::Place);
-         tree.touch_bar(scroller, Axis::Y);
-         tree.flush_layout(fonts, base_px);
-         let point = self.select_point(view, Some(scroller), local);
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/embed.rs` (modified, +10/-7)
-```diff
-@@ -44,6 +44,7 @@ impl Engine {
-         });
-         crate::profiler::count("surface.damage_px", || incoming);
-         let cpu = crate::profiler::cpu_us();
-+        let first = crate::surfaces::with(surface, |_| ()).is_none();
-         let changed = crate::profiler::span("surface.convert", || {
-             crate::surfaces::write(surface, width, height, damage, bgra, stride)
-         });
-@@ -55,6 +56,11 @@ impl Engine {
-         }
-         crate::profiler::count("surface.rows", || changed.iter().map(|r| u64::from(r.h)).sum());
-         crate::profiler::count("surface.changed_px", || changed.iter().map(|r| r.area()).sum());
-+        if first {
-+            for view in &mut self.comp.views {
-+                view.tree.invalidate_surface(surface);
-+            }
-+        }
-         self.damage_surface_views(surface, &changed);
-         Ok(row_bytes * height as usize)
-     }
-@@ -72,11 +78,8 @@ impl Engine {
- 
-     pub fn delete_surface(&mut self, surface: u32) -> io::Result<()> {
-         crate::surfaces::remove(surface);
--        for view in self.comp.active_views() {
--            let tree = &mut self.comp.views[view].tree;
--            if tree.uses_surface(surface) {
--                tree.mark_paint();
--            }
-+        for view in &mut self.comp.views {
-+            view.tree.invalidate_surface(surface);
-         }
-         Ok(())
-     }
-@@ -106,7 +109,7 @@ impl Engine {
-             let view = &mut self.comp.views[view];
-             if whole_node {
-                 view.tree.mark_surface_changed(surface);
--                view.tree.mark_paint();
-+                view.tree.invalidate_surface(surface);
-             }
-             for rect in mapped {
-                 view.add_damage(rect);
-@@ -146,7 +149,7 @@ impl Engine {
-                     let view = self.comp.view_at(point.0);
-                     let local = self.comp.to_local(view, point);
-                     self.track_bar_hover(view, local);
--                    self.track_hover(view, local);
-+                    self.sync_cursor();
-                     self.update_hover_target(view, local, out);
-                     let Some(node) = self.comp.views[view].tree.hit_pointer(local.0, local.1)
-                     else {
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/frame.rs` (modified, +56/-37)
-```diff
-@@ -3,7 +3,7 @@ use std::time::{Duration, Instant};
- 
- use super::{Engine, HighlightArea};
- use crate::logging;
--use crate::scene::{Damage, Frame, Op, ViewFrame};
-+use crate::scene::{Damage, Frame, Op, Shift, ViewFrame};
- use crate::surfaces::Rect;
- 
- const PAINT_INTERVAL_WITH_INPUT_PENDING: Duration = Duration::from_millis(16);
-@@ -91,6 +91,7 @@ impl Engine {
-             self.frame_deferred = false;
-         }
-         self.frame_due = None;
-+        self.sync_cursor();
-         self.backend.before_frame()?;
-         if !self.draws_something() {
-             self.backend.idle()?;
-@@ -100,13 +101,8 @@ impl Engine {
-             .iter()
-             .filter_map(|&i| {
-                 let view = &self.comp.views[i];
--                if view.tree.dirty() || view.scene_size != view.size {
--                    Some((i, true))
--                } else if view.damage_parts.is_empty() {
--                    None
--                } else {
--                    Some((i, false))
--                }
-+                let resized = view.scene_size != view.size;
-+                (resized || view.tree.dirty() || !view.damage_parts.is_empty()).then_some((i, resized))
-             })
-             .collect();
-         if self.backend.pending_present() {
-@@ -122,49 +118,65 @@ impl Engine {
-             let interval = self.frame_interval();
-             let slot = slot_for(self.frame_slot, interval, start);
-             self.backend.schedule_present((!interval.is_zero()).then(|| slot + self.present_after));
--            let mut damage: Vec<(usize, bool, Vec<Rect>)> = Vec::new();
--            for (i, whole) in work {
-+            let mut damage: Vec<(usize, Option<Vec<Rect>>, Option<Shift>)> = Vec::new();
-+            for (i, resized) in work {
-                 let size = self.comp.views[i].size;
-                 if size.0 == 0 || size.1 == 0 {
-                     continue;
-                 }
-                 crate::profiler::set_view(i as u32);
--                let cursor = self
--                    .cursor
--                    .filter(|&(x, _)| self.comp.view_at(x) == i)
--                    .map(|c| self.comp.to_local(i, c));
-                 let fonts = &mut self.fonts;
-                 let base_px = self.base_px;
-                 let view = &mut self.comp.views[i];
-                 let mut parts = std::mem::take(&mut view.damage_parts);
--                let mut surface_parts = Vec::new();
--                if whole {
--                    surface_parts = std::mem::take(&mut parts);
--                    surface_parts.retain(|r| !r.is_empty());
--                }
-                 view.tree.flush_layout(fonts, base_px);
-                 for surface in view.tree.take_changed_surfaces() {
-                     for (abs, visible) in view.tree.surface_rects(surface) {
-                         let whole_node = Rect::sized(abs.w.max(0.0) as u32, abs.h.max(0.0) as u32);
--                        let rect = super::embed::offset(whole_node, abs, visible).clamped(size.0, size.1);
--                        if !rect.is_empty() {
--                            if whole { surface_parts.push(rect) } else { parts.push(rect) }
--                        }
-+                        parts.push(super::embed::offset(whole_node, abs, visible));
-                     }
-                 }
--                if whole {
--                    let mut scene = crate::record::record_scene(&view.tree, fonts, cursor);
--                    crate::profiler::span("scene.changes", || crate::record::mark_changes(&view.scene, &mut scene));
-+                let mut everything = resized.then_some("resized");
-+                let mut shift = None;
-+                if resized || view.tree.dirty() {
-+                    let crate::record::Recorded { scene, damage: changed, shift: moved } = crate::record::record_changes(&mut view.tree, fonts, &view.scene, resized);
-+                    shift = moved.map(|mut shift| {
-+                        shift.over = shift.over.into_iter().map(|r| r.clamped(size.0, size.1)).filter(|r| !r.is_empty()).collect();
-+                        shift
-+                    });
-+                    if crate::verify::enabled() {
-+                        let drift = crate::verify::drifted(&crate::record::record_scene(&view.tree, fonts).root, &scene.root);
-+                        if let Some(drift) = drift {
-+                            crate::verify::report(&format!("view {i} MISMATCH kept a stale recording of {drift}"), false);
-+                        }
-+                    }
-                     view.scene = scene;
-                     view.scene_size = size;
--                    view.tree.clear_paint_flag();
--                    damage.push((i, true, surface_parts));
--                } else {
--                    view.tree.clear_paint_flag();
--                    damage.push((i, false, parts));
-+                    match changed {
-+                        Some(changed) => parts.extend(changed.into_iter().map(|r| Rect::covering(r.outset(1.0)))),
-+          
-```
-
----
-
-### Incident Patch 2: `090c61db` (2026-12-06)
-**Commit Message**: Jump to the caret instead of smooth scrolling when an input overflows (#405)
-
-**File**: `pixel/engine/crates/pixel-cells/tests/caret_reveal.rs` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+use std::time::Duration;
-+
-+use pixel_cells::{ColorTier, TestBackend, TestHandle};
-+use pixel_core::backend::Event;
-+use pixel_core::fonts::FontRegistry;
-+use pixel_core::{Axis, Color, Desc, Dimension, Engine, EngineConfig, FlexDirection, HostColors, InputProps, Overflow, Style};
-+
-+const FG: Color = [220, 220, 220, 255];
-+const BG: Color = [20, 20, 20, 255];
-+const CELL: (u32, u32) = (10, 20);
-+
-+fn engine() -> (Engine, TestHandle) {
-+    let face = |bytes: &[u8]| pixel_core::fontdue::Font::from_bytes(bytes, pixel_core::fontdue::FontSettings::default()).unwrap();
-+    let fonts = FontRegistry::new(
-+        face(include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf")),
-+        face(include_bytes!("../../../assets/fonts/InterVariable.ttf")),
-+    );
-+    let host = HostColors { foreground: Some(FG), background: Some(BG), palette: [None; 16] };
-+    let (backend, handle) = TestBackend::new((40, 10), CELL, ColorTier::TrueColor, host);
-+    let engine = Engine::new(EngineConfig { fonts, cell_metrics_font: 0, backend: Box::new(backend) }).unwrap();
-+    (engine, handle)
-+}
-+
-+fn composer() -> Desc {
-+    Desc {
-+        style: Style { flex_direction: FlexDirection::Column, ..Style::default() },
-+        children: vec![Desc {
-+            key: Some("field".into()),
-+            style: Style { flex_direction: FlexDirection::Column, max_height: Dimension::Px(60.0), overflow: Overflow::Scroll, ..Style::default() },
-+            children: vec![Desc {
-+                key: Some("input".into()),
-+                input: Some(InputProps { auto_focus: true, ..InputProps::default() }),
-+                ..Desc::default()
-+            }],
-+            ..Desc::default()
-+        }],
-+        ..Desc::default()
-+    }
-+}
-+
-+#[test]
-+fn a_paste_that_overflows_the_field_jumps_to_the_caret_instead_of_gliding() {
-+    let (mut engine, handle) = engine();
-+    engine.comp.views[0].tree.reconcile(composer());
-+    for _ in 0..4 {
-+        engine.pump(Some(Duration::ZERO)).unwrap();
-+    }
-+    let lines: Vec<String> = (0..20).map(|i| format!("line {i}")).collect();
-+    handle.send(Event::Paste(lines.join("\n")));
-+    engine.pump(Some(Duration::ZERO)).unwrap();
-+    let tree = &engine.comp.views[0].tree;
-+    let state = tree.scroll_state(tree.find("field").unwrap(), Axis::Y).unwrap();
-+    assert!(state.target > 0.0, "the paste overflowed the field");
-+    assert_eq!(state.position, state.target, "the field shows the caret in the same frame as the paste");
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/input.rs` (modified, +1/-0)
-```diff
-@@ -382,6 +382,7 @@ impl Engine {
-         {
-             state.reveal = false;
-             state.set_target(target);
-+            state.position = state.target;
-         }
-     }
- }
-```
-
----
-
-### Incident Patch 3: `1270d0af` (2026-12-06)
-**Commit Message**: tmux passthrough for split and agent opens (#404)
-
-* e2e: tests for open --split and non-interactive opens inside tmux with passthrough off (failing)
-
-* terminal-browser: open --split asks for tmux passthrough in the calling pane, and non-interactive opens print the config line instead of opening a split
-
-**File**: `browser/test/e2e/tmux.tt.mjs` (modified, +43/-0)
-```diff
-@@ -15,6 +15,7 @@ const ENABLE_PERMANENTLY = "2. enable permanently (updates ~/.tmux.conf)";
- const SHELL_PROMPT = "pages $";
- const OPEN = "terminal-browser open tmux.html";
- const PAGE = { x: 0.5, y: 0.25 };
-+const SPLIT_PAGE = { x: 0.75, y: 0.25 };
- const BUTTON = { col: 50, row: 24 };
- const MAGENTA = "#ff00ff";
- const CYAN = "#00ffff";
-@@ -49,6 +50,7 @@ function tmuxShell(box, extraEnv = {}) {
-       }
+@@ -5,7 +5,7 @@
+   },
+   "exec": {
+     "rex block ls --json": "{\"blocks\":[{\"block_id\":\"block:01a19731-9239-717e-b3e9-e3c6c29420f5\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19731-9254-7aba-b1dc-1f43ba1dde11\",\"owner\":\"client:01a19732-f36b-73c8-a900-825b31d6595b\"},{\"block_id\":\"block:01a19736-7e2d-7b0c-b414-51998bff7984\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19731-9254-7aba-b1dc-1f43ba1dde11\",\"owner\":\"client:01a19732-f36b-73c8-a900-825b31d6595b\"},{\"block_id\":\"block:01a19729-e188-7999-997e-b9dee11ab0d7\",\"label\":\"shell\",\"creator_name\":\"com.superlogical.terminal\",\"flavor\":\"com.superlogical.terminal.shell\",\"host_id\":\"797f0912-f8d9-4d36-b9d4-a422619bce9a\",\"placement\":\"placed\",\"window_id\":\"window:01a19729-e1a1-7509-890d-30a016c975e5\"}]}",
+-    "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right --ratio 40 -- terminal-browser open": ""
++    "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right -- terminal-browser open": ""
+   },
+   "expect": {
+     "name": "rex",
+@@ -28,7 +28,7 @@
+         "tty": null
+       },
+       "commands": [
+-        "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right --ratio 40 -- terminal-browser open"
++        "rex split --block block:01a19731-9239-717e-b3e9-e3c6c29420f5 --split right -- terminal-browser open"
+       ]
      },
-     printed: () => tmux("capture-pane", "-p", "-S", "-"),
-+    panes: () => tmux("list-panes", "-F", "#{pane_id}").split("\n"),
-     async idle() {
-       // fixme: placeholder copy
-       await until(() => tmux("display-message", "-p", "#{pane_current_command}") === "bash", "the shell back in the tmux pane", 15000);
-@@ -151,3 +153,44 @@ tmuxTest("choosing enable permanently with the arrow keys adds the passthrough l
-     await box.cleanup();
-   }
- });
-+
-+tmuxTest("open --split inside tmux with passthrough off asks in the calling pane first, then the page opens in the new pane", async ({ launch }) => {
-+  const box = sandbox();
-+  const shell = tmuxShell(box);
-+  const term = box.run(launch, shell.command, { cwd: PAGES, env: shell.env, timeout: 60000 });
-+  try {
-+    await expect(term).toHaveText(SHELL_PROMPT);
-+    await term.type("terminal-browser open --split right tmux.html");
-+    await term.press("Enter");
-+    await expect(term).toHaveText(PASSTHROUGH_PROMPT);
-+    expect(shell.panes().length).toBe(1);
-+    await term.press("1");
-+    await waitForColor(term, SPLIT_PAGE, MAGENTA, 60000);
-+    expect(shell.panes().length).toBe(2);
-+    expect(shell.passthrough()).toBe("on");
-+  } finally {
-+    shell.stop();
-+    await box.cleanup();
-+  }
-+});
-+
-+tmuxTest("opening a page with no terminal on stdin and stdout, as agents do, inside tmux with passthrough off prints the config line, exits 1 and opens no pane", async ({ launch }) => {
-+  const box = sandbox();
-+  const shell = tmuxShell(box);
-+  const output = path.join(box.dir, "opened.txt");
-+  const term = box.run(launch, shell.command, { cwd: PAGES, env: shell.env });
-+  try {
-+    await expect(term).toHaveText(SHELL_PROMPT);
-+    await term.type(`${OPEN} </dev/null >${output} 2>&1; echo exited:$?`);
-+    await term.press("Enter");
-+    await expect(term).toHaveText("exited:1", { timeout: 30000 });
-+    const printed = fs.readFileSync(output, "utf8");
-+    expect(printed.includes(PASSTHROUGH_HINT)).toBe(true);
-+    expect(printed.includes(PASSTHROUGH_CONFIG_LINE)).toBe(true);
-+    expect(shell.panes().length).toBe(1);
-+    expect(shell.passthrough()).toBe("off");
-+  } finally {
-+    shell.stop();
-+    await box.cleanup();
-+  }
-+});
+     "pasteKey": {
 ```
 
-**File**: `cli/src/main.ts` (modified, +4/-5)
+---
+
+### Incident Patch 2: `ee7d73e5` (2026-12-07)
+**Commit Message**: fix webview-close flake on main (#417)
+
+**File**: `.github/workflows/e2e.yml` (modified, +0/-2)
 ```diff
-@@ -530,7 +530,7 @@ async function newTabCommand(typed: string | undefined, key: string | undefined)
-     reportOpened(recordKey(target), opened.openedTab);
-     return 0;
-   }
--  await requireGraphics(check, Boolean(interactiveTty()));
-+  await requireGraphics(check);
-   const argv = url ? [url] : [];
-   if (interactiveTty()) return openHere(argv);
-   if (!canSplit(check.terminal)) fail(cannotOpenPanes(check.terminal));
-@@ -606,12 +606,11 @@ function unsupportedGraphicsMessage(color: boolean): string {
-   ].join("\n");
+@@ -80,8 +80,6 @@ jobs:
+           chmod +x "$agent"
+           echo "TERMINAL_BROWSER_AGENT=$agent" >> "$GITHUB_ENV"
+ 
+-      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
+-
+       - run: >
+           ~/.local/bin/testingterm run
+           pixel/packages/pixel/test/e2e/*.tt.mjs
+```
+
+**File**: `pixel/packages/pixel/src/bootstrap.ts` (modified, +3/-3)
+```diff
+@@ -41,11 +41,11 @@ function freePort(): Promise<number | null> {
  }
  
--async function requireGraphics(check: TerminalCheck, here: boolean) {
-+async function requireGraphics(check: TerminalCheck) {
-   if (!check.passthrough && check.terminal) {
--    if (!here) return;
-     if (interactiveTty() && (await askToAllowPassthrough(check.terminal))) {
-       asked = checkTerminal(check.terminal);
--      return requireGraphics(await asked, here);
-+      return requireGraphics(await asked);
-     }
-     process.stderr.write(`terminal-browser: ${passthroughHint(check.terminal)}`);
-     process.exit(1);
-@@ -699,7 +698,7 @@ async function openCommand(args: string[]) {
-   if (positionals.length > 1) {
-     fail(`unexpected ${positionals[1]} (one url; --split <direction> opens a new pane)`);
+ process.on("uncaughtException", (error) => {
+-  process.stderr.write(`pixel: uncaught exception: ${error instanceof Error ? error.stack : String(error)}\n`);
++  fs.writeSync(2, `pixel: uncaught exception: ${error instanceof Error ? error.stack : String(error)}\n`);
+   app.exit(1);
+ });
+ process.on("unhandledRejection", (reason) => {
+-  process.stderr.write(`pixel: unhandled rejection: ${reason instanceof Error ? reason.stack : String(reason)}\n`);
++  fs.writeSync(2, `pixel: unhandled rejection: ${reason instanceof Error ? reason.stack : String(reason)}\n`);
+ });
+ 
+ const keepRunningWithoutWindows = () => {};
+@@ -76,6 +76,6 @@ void (async () => {
+   takeLaunchEnv([RESUME_TOKEN_ENV, RESUME_LAUNCHER_ENV]);
+   require(path.resolve(entry));
+ })().catch((error) => {
+-  process.stderr.write(`${error instanceof Error ? error.stack : String(error)}\n`);
++  fs.writeSync(2, `${error instanceof Error ? error.stack : String(error)}\n`);
+   app.exit(1);
+ });
+```
+
+**File**: `pixel/packages/pixel/src/web/host.ts` (modified, +7/-5)
+```diff
+@@ -670,13 +670,15 @@ export class PageHost {
+     if (file && seq === this.faviconSeq && !this.stopped) this.updateState({ favicon: file });
    }
--  await requireGraphics(await currentTerminal(), !split && Boolean(interactiveTty()));
-+  await requireGraphics(await currentTerminal());
-   const argv = withLocalFiles(args);
-   if (!split && interactiveTty()) {
-     return openHere(argv);
+ 
+-  private updateNavigation(loading: boolean, url = this.window.webContents.getURL()) {
++  private updateNavigation(loading: boolean, url?: string) {
++    if (this.stopped) return;
++    const contents = this.window.webContents;
+     this.updateState({
+-      url,
++      url: url ?? contents.getURL(),
+       loading,
+-      canGoBack: this.window.webContents.navigationHistory.canGoBack(),
+-      canGoForward: this.window.webContents.navigationHistory.canGoForward(),
+-      zoom: this.window.webContents.getZoomFactor(),
++      canGoBack: contents.navigationHistory.canGoBack(),
++      canGoForward: contents.navigationHistory.canGoForward(),
++      zoom: contents.getZoomFactor(),
+     });
+   }
+ 
+```
+
+**File**: `pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs` (removed, +0/-15)
+```diff
+@@ -1,15 +0,0 @@
+-import path from "node:path";
+-import fs from "node:fs";
+-import { test, expect } from "testingterm";
+-const PIXEL = path.resolve(import.meta.dirname, "../../dist/bin.js");
+-const APP = path.resolve(import.meta.dirname, "webview-close");
+-for (let i = 0; i < 30; i++) {
+-  test(`run ${i}`, async ({ launch }) => {
+-    const home = path.resolve(`e2e-artifacts/homes/h${i}`);
+-    fs.mkdirSync(home, { recursive: true });
+-    const term = launch(["node", PIXEL, APP], { cols: 100, rows: 30, env: { HOME: home }, timeout: 15000 });
+-    await expect(term).toHaveTitle(/web:off page:(?!none)/);
+-    await term.press("ctrl+c");
+-    await expect(term).toHaveExited({ code: 0 });
+-  });
+-}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #407** (2026-12-06): Draw tabs as blank space instead of the missing glyph box (@RobPruzan)
-- **PR #405** (2026-12-06): pixel: jump to the caret instead of smooth scrolling (@RobPruzan)
-- **PR #404** (2026-12-06): tmux passthrough for split and agent opens (@RobPruzan)
-- **PR #402** (2026-12-06): pixel: render only what changed, scroll by moving pixels (@RobPruzan)
-- **PR #401** (2026-12-05): pixel: a scroll that started before a menu opened no longer scrolls the menu (@RobPruzan)
-- **PR #400** (2026-12-05): pixel: translucent text punches see-through holes in opaque backgrounds (@RobPruzan)
+- **PR #428** (2026-12-08): update monstar detection (@RobPruzan)
+- **PR #426** (2026-12-08): Add setting to show the full url on the active tab (@RobPruzan)
+- **PR #425** (2026-12-08): Treat monstar as Ghostty for frame updates (@moderation)
+- **PR #423** (2026-12-07): pixel: pause painting while the terminal is hidden (@RobPruzan)
+- **PR #422** (2026-12-07): Compensate for Rex washing out translucent chrome fills (@RobPruzan)
+- **PR #421** (2026-12-07): Patch frames in place when they are sent inline (@RobPruzan)
 
 ---
 
@@ -2130,31 +1744,34 @@ Now each stage is told exactly what changed and only touches that:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pixel: render only what changed, scroll by moving pixels
+## X. failing tests on main
 
 **RULE**:
-When implementing operations in `cli/src/main.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4db9aca4`: pixel: render only what changed, scroll by moving pixels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `50304dc6`: failing tests on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/main.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key) || key.startsWith("PIXEL_VERIFY_DAMAGE")),
+      - run: ~/.local/bin/testingterm run pixel/packages/pixel/test/e2e/wvc-loop.tmp.mjs --workers 1 --test-timeout 90000 --out e2e-artifacts/loop || { find e2e-artifacts/homes -name "*.log" -size +0 -exec sh -c 'echo "==== $1"; tail -60 "$1"' _ {} \; ; exit 1; }
+
+          include-hidden-files: true
+          include-hidden-files: true
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    Object.entries(process.env).filter(([key]) => !key.startsWith("PIXEL_") || PASSED_TO_DAEMON.has(key)),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4db9aca4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `50304dc6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "e98f2923",
+    "sourceVersion": "866db6bf",
     "license": "MIT",
-    "contentHash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
-    "lastHarvestedAt": "2026-12-07T06:51:30.134Z",
+    "contentHash": "58b8f0fd03d40fab0019fc0c62535ddd01ad444a50faf79d9e6d92c8a55dbfaa",
+    "lastHarvestedAt": "2026-12-08T22:10:37.565Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -9783,10 +9783,10 @@
     "repository": "sozercan/kaset",
     "platform": "github",
     "sourceUrl": "https://github.com/sozercan/kaset",
-    "sourceVersion": "5e0b1e1b",
+    "sourceVersion": "8d39ad05",
     "license": "MIT",
-    "contentHash": "3d637718e2a66c41ebf0414bbd3aa14591d590b4fcfbbe62a31ecfe51eb1eca4",
-    "lastHarvestedAt": "2026-12-03T06:43:54.177Z",
+    "contentHash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
+    "lastHarvestedAt": "2026-12-08T22:10:43.074Z",
     "learningId": "learn-github-sozercan-kaset"
   },
   "digitalbazaar-pyld": {
@@ -12135,8 +12135,8 @@
     "sourceUrl": "https://huggingface.co/NousResearch/Arete-27B",
     "sourceVersion": "hf-nousresearch-arete-27b",
     "license": "Open-Source",
-    "contentHash": "5dda8bead246667ec94035379d4a8e098ad104c257277a50215ad4396bc7d0d2",
-    "lastHarvestedAt": "2026-12-04T05:25:26.831Z",
+    "contentHash": "4b17d7c0b709c8767927fe46e58fe01d39f6eea9df503b907667c4e1e32deac2",
+    "lastHarvestedAt": "2026-12-08T22:10:34.943Z",
     "learningId": "learn-huggingface-nousresearch-arete-27b"
   },
   "hf-viggle-viggle-remake": {

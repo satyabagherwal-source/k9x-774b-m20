@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-08T21:37:01.735Z",
+  "updated_at": "2026-12-08T22:11:33.789Z",
   "statistics": {
-    "total_nodes": 829,
-    "total_edges": 308,
+    "total_nodes": 830,
+    "total_edges": 309,
     "domain_distribution": {
       "D": 458,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 68,
       "L": 14,
       "G": 1,
-      "F": 47,
+      "F": 48,
       "B": 8,
       "E": 3,
       "I": 19,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 300,
+      "CONSTRAINED_BY_ARCHITECTURE": 301,
       "VERIFIED_BY_TEST": 4,
       "STYLED_BY_DESIGN": 4
     }
@@ -18492,6 +18492,29 @@
       ],
       "created_at": "2026-12-08T21:37:01.735Z",
       "updated_at": "2026-12-08T21:37:01.735Z"
+    },
+    "DOM-F-8753F02F": {
+      "id": "DOM-F-8753F02F",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ui): align music views with native macOS styling",
+      "summary": "Prevents defects observed in production commit `8d39ad05`: ui): align music views with native macOS styling. Unvalidated execution paths cau -> When implementing operations in `Sources/Kaset/Views/ArtistDetailView.swift`, engineers MUST enforce rigorous boundary validation, safe stat",
+      "confidence": 0.87,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://sozercan-kaset/sozercan-kaset-learnings.md",
+        "source_version": "8d39ad05",
+        "observed_at": "2026-12-08T22:10:41.084Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sozercan-kaset)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-08T22:11:33.788Z",
+      "updated_at": "2026-12-08T22:11:33.788Z"
     }
   },
   "edges": [
@@ -21574,6 +21597,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-E75F0C1D [K] with Domain G",
       "created_at": "2026-12-08T21:37:01.735Z"
+    },
+    {
+      "id": "EDGE-9E52743FE302",
+      "sourceId": "DOM-F-8753F02F",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-8753F02F [F] with Domain G",
+      "created_at": "2026-12-08T22:11:33.788Z"
     }
   ]
 }

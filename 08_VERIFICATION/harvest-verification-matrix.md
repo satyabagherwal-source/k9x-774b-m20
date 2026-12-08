@@ -17262,3 +17262,7 @@
 | `CYCLE-20261208-NLS9` | `2026-12-08T21:55:58.089Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`f3af15a2...`) |
 | `CYCLE-20261208-NVP8` | `2026-12-08T21:56:10.940Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12989` | Yes (`f5a88d02...`) |
 | `CYCLE-20261208-NZD3` | `2026-12-08T21:56:15.687Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12990` | Yes (`38cdffc6...`) |
+| `CYCLE-20261208-6ED5` | `2026-12-08T22:10:34.937Z` | `NousResearch/Arete-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md` | Yes (`4b17d7c0...`) |
+| `CYCLE-20261208-6GDY` | `2026-12-08T22:10:37.558Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12991` | Yes (`58b8f0fd...`) |
+| `CYCLE-20261208-6KN0` | `2026-12-08T22:10:43.068Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12992` | Yes (`7a084e78...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T22:11:33.794Z` | `sozercan-kaset` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-8753F02F` [Domain F] | Yes (`d0240c50...`) |

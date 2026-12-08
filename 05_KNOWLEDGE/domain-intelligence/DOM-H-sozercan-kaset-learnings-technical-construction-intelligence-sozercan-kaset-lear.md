@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T10:11:05.390Z",
+  "timestamp": "2026-12-08T22:11:34.286Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sozercan-kaset-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sozercan-kaset-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T10:11:05.390Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T22:11:34.286Z`  
 > **Learning ID**: `LEARN-EVO-sozercan-kaset-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source**: github ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
-> **Source Version**: `59e95c8a`  
+> **Source Version**: `8d39ad05`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T10:10:45.640Z  
+> **Timestamp**: 2026-12-08T22:10:41.084Z  
 > **Learning ID**: `learn-github-sozercan-kaset`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T10:10:45.631Z  
+> **Harvest Timestamp**: 2026-12-08T22:10:41.076Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📼 The missing YouTube and YouTube Music macOS app
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2662 stars
+- **Stars / Engagement**: 2716 stars
 
 ---
 
@@ -446,17 +446,27 @@ enum RadioQueueParser {
 import AudioToolbox
 import CoreAudio
 import Foundation
+import Synchronization
 
 final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
     private static let fallbackSampleRate: Float64 = 48000
 
     private static let tapChannelCount: Int = 2
 
+    struct RenderParameters: Equatable {
+        let preampLinear: Float
+        let wetMixTarget: Float
+
+        static let unity = Self(preampLinear: 1, wetMixTarget: 1)
+    }
+
     private(set) var isRunning: Bool = false
 
-    // swiftformat:disable modifierOrder
-    nonisolated(unsafe) private(set) var hasObservedAudio: Bool = false
-    // swiftformat:enable modifierOrder
+    private let hasObservedAudioStorage = Atomic<Bool>(false)
+
+    var hasObservedAudio: Bool {
+        self.hasObservedAudioStorage.load(ordering: .acquiring)
+    }
 
     private let tapHelper = ProcessTapHelper()
 
@@ -466,9 +476,12 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
 
     private let filters: [BiquadFilter]
 
-    private var preampLinear: Float = 1
-
-    private var wetMixTarget: Float = 1
+    private let parameterSlots: UnsafeMutablePointer<RenderParameters>
+    private let publishedParameterSlot = Atomic<Int>(0)
+    private let readerReservedParameterSlot = Atomic<Int>(-1)
+    private let parameterWriterLock = NSLock()
+    private var writerParameterSlot = 0
+    private var cachedRenderParameters = RenderParameters.unity
 
     private var wetMix: Float = 1
 
@@ -484,6 +497,8 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
     init(bands: [EQBand] = EQBand.defaultBands) {
         self.bands = bands
         self.filters = bands.map { _ in BiquadFilter() }
+        self.parameterSlots = UnsafeMutablePointer<RenderParameters>.allocate(capacity: 3)
+        self.parameterSlots.initialize(repeating: .unity, count: 3)
     }
 
     deinit {
@@ -494,12 +509,14 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
                 AudioDeviceDestroyIOProcID(aggregateID, procID)
             }
         }
+        self.parameterSlots.deinitialize(count: 3)
+        self.parameterSlots.deallocate()
     }
 
     func start() -> Result<Void, StartFailure> {
         guard !self.isRunning else { return .success(()) }
 
-        self.hasObservedAudio = false
+        self.hasObservedAudioStorage.store(false, ordering: .releasing)
 
         self.envStereo = 0
         self.envMono = 0
@@ -571,14 +588,27 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
         self.tapHelper.stop()
         self.renderFormat = nil
         self.isRunning = false
-        self.hasObservedAudio = false
+        self.hasObservedAudioStorage.store(false, ordering: .releasing)
     }
 
     func apply(settings: EQSettings) {
         let sampleRate = Float(self.renderFormat?.mSampleRate ?? Self.fallbackSampleRate)
         let totalGainDB = settings.preampDB + settings.autoTrimDB
-        self.preampLinear = powf(10, totalGainDB / 20)
-        self.wetMixTarget = settings.isEnabled ? 1 : 0
+        let params = RenderParameters(
+            preampLinear: powf(10, totalGainDB / 20),
+            wetMixTarget: settings.isEnabled ? 1 : 0
+        )
+        self.parameterWriterLock.lock()
+        let published = self.writerParameterSlot
+        let reserved = self.readerReservedParameterSlot.load(ordering: .sequentiallyConsistent)
+        var nextSlot = (published + 1) % 3
+        if nextSlot == reserved {
+            nextSlot = (nextSlot + 1) % 3
+        }
+        self.parameterSlots[nextSlot] = params
+        self.publishedParameterSlot.store(nextSlot, ordering: .sequentiallyConsistent)
+        self.writerParameterSlot = nextSlot
+        self.parameterWriterLock.unlock()
         for (index, band) in self.bands.enumerated() {
             guard index < settings.bandGainsDB.count else { break }
             let gainDB = settings.bandGainsDB[index]
@@ -629,16 +659,17 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
                 continue
             }
             dst.update(from: src, count: frames)
-            if !self.hasObservedAudio,
+            if !self.hasObservedAudioStorage.load(ordering: .relaxed),
                UnsafeBufferPointer(start: src, count: frames).contains(where: { $0 != 0 })
             {
-                self.hasObservedAudio = true
+                self.hasObservedAudioStorage.store(true, ordering: .releasing)
             }
         }
 
-        let gain = self.preampLinear
+        let publishedParams = self.readPublishedRenderParameters()
+        let gain = publishedParams.preampLinear
         var mix = self.wetMix
-        let target = self.wetMixTarget
+        let target = publishedParams.wetMixTarget
         let filters = self.filters
         let filterCount = filters.count
 
@@ -677,50 +708,7 @@ final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
             self.limiterGainStereo = gR
         } else if channelCount == 1 {
             guard let ptr = mutableOutput[0].mData?
-                .bindMemory(to: Float.self, capacity: frames),
-                let dry = mutableInput[0].mData?
-                .bindMemory(to: Float.self, capacity: frames)
-            else {
-                return
-            }
-            for filterIndex in 0 ..< filterCount {
-                filters[filterIndex].processMono(samples: ptr, frameCount: frames)
-            }
-            var env = self.envMono
-            var gm = self.limiterGainMono
-            for index in 0 ..< frames {
-                mix += (target - mix) * Self.crossfadeAlpha
-                let wet = Self.limiterProcess(
-                    sample: ptr[index] * gain, envelope: &env, gain: &gm
-                )
-                ptr[index] = dry[index] * (1 - mix) + wet * mix
-            }
-            self.envMono = env
-            self.limiterGainMono = gm
-        }
-
-        self.wetMix = mix
-    }
-
-    private static let crossfadeAlpha: Float = 0.002
-
-    private static let limiterThreshold: Float = 0.99
-    private static let limiterAttackCoeff: Float = 0.959
-    private static let limiterReleaseCoeff: Float = 0.9999
-    private static let limiterGainSlew: Float = 0.04
-
-    @inline(__always)
-    private static func limiterGainStep(
-        level: Float,
-        envelope: inout Float,
-        gain: inout Float
-    ) -> Float {
-        if level > envelope {
-            envelope = self.limiterAttackCoeff * envelope
-                + (1 - self.limiterAttackCoeff) * level
-        } else {
-            envelope = self.limiterReleaseCoeff * envelope
-   
+                
 ```
 
 ### Core Architecture Module: `Sources/Kaset/Services/Audio/EqualizerAudioEngineProtocol.swift`
@@ -1342,1043 +1330,595 @@ extension PlayerService {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b987362e` (2026-11-27)
-**Commit Message**: fix(playback): route bare Space to play/pause and stop hidden WebView swallowing ⌘←/⌘→ (#444)
+### Incident Patch 1: `8d39ad05` (2026-12-08)
+**Commit Message**: feat(ui): align music views with native macOS styling (#671)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `Sources/Kaset/KasetApp.swift` (modified, +19/-9)
+**File**: `Sources/Kaset/Views/ArtistDetailView.swift` (modified, +2/-2)
 ```diff
-@@ -62,6 +62,8 @@ struct KasetApp: App {
+@@ -256,7 +256,7 @@ struct ArtistDetailView: View { // swiftlint:disable:this type_body_length
+             HStack {
+                 Text(self.viewModel.artistDetail?.songsSectionTitle ?? String(localized: "Top songs"))
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
  
-     @State private var textInputFocusState = TextInputFocusState()
+                 Spacer()
  
-+    @State private var playbackSpaceKeyMonitor = PlaybackSpaceKeyMonitor()
-+
-     @State private var sidebarNavigationReselectGenerations: [NavigationItem: Int] = [:]
+@@ -824,7 +824,7 @@ struct ArtistDetailView: View { // swiftlint:disable:this type_body_length
+         HStack {
+             Text(LocalizedStringKey(title))
+                 .font(.title2)
+-                .fontWeight(.semibold)
++                .fontWeight(.bold)
  
-     @State private var navigationSelection: NavigationItem? = SettingsManager.shared.launchNavigationItem
-@@ -194,7 +196,7 @@ struct KasetApp: App {
-     }
+             Spacer()
  
-     var body: some Scene {
--        Window("Kaset", id: "main") {
-+        Window("Kaset", id: MainWindowLayout.sceneIdentifier) {
-             if UITestConfig.isRunningUnitTests, !UITestConfig.isUITestMode {
-                 Color.clear
-                     .frame(width: 1, height: 1)
-@@ -242,6 +244,10 @@ struct KasetApp: App {
-                 .onAppear {
-                     DiagnosticsLogger.app.info("KasetApp: App content appeared")
-                     self.textInputFocusState.startMonitoring()
-+                    self.playbackSpaceKeyMonitor.start(
-+                        isPlaybackCommandEnabled: { !self.shouldDisablePlaybackCommand },
-+                        onPlayPause: { self.performPlayPause() }
-+                    )
-                     self.appDelegate.playerService = self.playerService
-                     self.appDelegate.beginOpenURLDelivery()
-                     AppIntentsBridge.shared.setShowMainWindowHandler { self.showMainWindow() }
-@@ -347,13 +353,7 @@ struct KasetApp: App {
- 
-             CommandMenu("Playback") {
-                 Button(self.activePlayerIsPlaying ? "Pause" : "Play") {
--                    if self.playbackArbiter.routesMediaKeysToVideo {
--                        self.youtubePlayerService.playPause()
--                    } else {
--                        Task {
--                            await self.playerService.playPause()
--                        }
--                    }
-+                    self.performPlayPause()
-                 }
-                 .keyboardShortcut(self.playbackShortcut(.space, modifiers: []))
-                 .disabled(self.shouldDisablePlaybackCommand)
-@@ -591,7 +591,7 @@ struct KasetApp: App {
-     private func showMainWindow() {
-         guard !self.focusExistingMainWindow() else { return }
- 
--        self.openWindow(id: "main")
-+        self.openWindow(id: MainWindowLayout.sceneIdentifier)
-         NSApplication.shared.activate(ignoringOtherApps: true)
- 
-         Task { @MainActor in
-@@ -647,6 +647,16 @@ struct KasetApp: App {
+```
+
+**File**: `Sources/Kaset/Views/ChartsView.swift` (modified, +1/-1)
+```diff
+@@ -91,7 +91,7 @@ struct ChartsView: View {
+             header: {
+                 Text(section.title)
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
+             },
+             contextMenu: { item, index in
+                 HomeSectionItemContextMenu(
+```
+
+**File**: `Sources/Kaset/Views/ExploreView.swift` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ struct ExploreView: View {
+             header: {
+                 Text(section.title)
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
+             },
+             contextMenu: { item, index in
+                 HomeSectionItemContextMenu(
+```
+
+**File**: `Sources/Kaset/Views/HomeView.swift` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ struct HomeView: View {
+             header: {
+                 Text(section.title)
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
+             },
+             contextMenu: { item, index in
+                 self.contextMenuItems(for: item, in: section, at: index)
+```
+
+**File**: `Sources/Kaset/Views/MoodCategoryDetailView.swift` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ struct MoodCategoryDetailView: View {
+         ) {
+             Text(section.title)
+                 .font(.title2)
+-                .fontWeight(.semibold)
++                .fontWeight(.bold)
+         } itemContent: { item in
+             self.itemView(item)
          }
-     }
- 
-+    private func performPlayPause() {
-+        if self.playbackArbiter.routesMediaKeysToVideo {
-+            self.youtubePlayerService.playPause()
-+        } else {
-+            Task {
-+                await self.playerService.playPause()
-+            }
-+        }
-+    }
-+
-     private var activePlayerIsPlaying: Bool {
-         if self.playbackArbiter.routesMediaKeysToVideo {
-             self.youtubePlayerService.isPlaying
 ```
 
-**File**: `Sources/Kaset/Utilities/MainWindowLayout.swift` (modified, +15/-3)
+**File**: `Sources/Kaset/Views/MoodsAndGenresView.swift` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- import AppKit
- 
- enum MainWindowLayout {
-+    static let sceneIdentifier = "main"
-     static let autosaveName = "KasetMainWindow"
-     static let windowTitle = "Kaset"
-     static let minimumWidth: CGFloat = 980
-@@ -13,13 +14,24 @@ enum MainWindowLayout {
-         NSSize(width: minimumWidth, height: minimumHeight)
-     }
- 
--    static func isPrimaryWindowIdentity(title: String, frameAutosaveName: String) -> Bool {
--        frameAutosaveName == self.autosaveName || title == self.windowTitle
-+    static func isPrimaryWindowIdentity(
-+        title: String,
-+        frameAutosaveName: String,
-+        identifier: String? = nil
-+    ) -> Bool {
-+        identifier == self.sceneIdentifier
-+            || frameAutosaveName == self.sceneIdentifier
-+            || frameAutosaveName == self.autosaveName
-+            || title == self.windowTitle
-     }
- 
-     @MainActor
-     static func isPrimaryWindow(_ window: NSWindow) -> Bool {
--        self.isPrimaryWindowIdentity(title: window.title, frameAutosaveName: window.frameAutosaveName)
-+        self.isPrimaryWindowIdentity(
-+            title: window.title,
-+            frameAutosaveName: window.frameAutosaveName,
-+            identifier: window.identifier?.rawValue
-+        )
-     }
- 
-     @MainActor
-```
-
-**File**: `Sources/Kaset/Utilities/PlaybackSpaceKeyMonitor.swift` (added, +98/-0)
-```diff
-@@ -0,0 +1,98 @@
-+import AppKit
-+import WebKit
-+
-+struct PlaybackSpaceKeyContext {
-+    let keyCode: UInt16
-+    let modifiers: NSEvent.ModifierFlags
-+    let isRepeat: Bool
-+    let isPrimaryWindow: Bool
-+    let isTextInputFocused: Bool
-+    let isWebContentFocused: Bool
-+    let isNativeBrowsingContentFocused: Bool
-+    let isPlaybackCommandEnabled: Bool
-+}
-+
-+@MainActor
-+final class PlaybackSpaceKeyMonitor {
-+    nonisolated static let spaceKeyCode: UInt16 = 49
-+
-+    private var monitor: Any?
-+
-+    nonisolated static func handlesSpaceKey(_ context: PlaybackSpaceKeyContext) -> Bool {
-+        guard context.keyCode == self.spaceKeyCode,
-+              !context.isRepeat,
-+              context.isPrimaryWindow
-+        else { return false }
-+
-+        let significantModifiers = context.modifiers
-+            .intersection(.deviceIndependentFlagsMask)
-+            .subtracting([.capsLock, .numericPad])
-+        guard significantModifiers.isEmpty else { return false }
-+        return context.isPlaybackCommandEnabled
-+            && !context.isTextInputFocused
-+            && !context.isWebContentFocused
-+            && context.isNativeBrowsingContentFocused
-+    }
-+
-+    static func isWebContent(_ responder: NSResponder?) -> Bool {
-+        var currentResponder = responder
-+        while let current = currentResponder {
-+            if current is WKWebView {
-+                return true
-+            }
-+            currentResponder = current.nextResponder
-+        }
-+        return false
-+    }
-+
-+    static func isTextInput(_ responder: NSResponder?) -> Bool {
-+        responder is NSTextView || responder is NSTextField
-+    }
-+
-+    static func isNativeBrowsingContent(_ responder: NSResponder?) -> Bool {
-+        responder is NSTableView
-+    }
-+
-+    func start(
-+        isPlaybackCommandEnabled: @escaping @MainActor () -> Bool,
-+        onPlayPause: @escaping @MainActor () -> Void
-+    ) {
-+        guard self.monitor == nil else { return }
-+
-+        self.monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
-+            let keyCode = event.keyCode
-+            let modifiers = event.modifierFlags
-+            let window = event.window ?? NSApp.keyWindow
-+            let responder = window?.firstResponder
-+
-+            let context = PlaybackSpaceKeyContext(
-+                keyCode: keyCode,
-+                modifiers: modifiers,
-+                isRepeat: event.isARepeat,
-+                isPrimaryWindow: MainActor.assumeIsolated {
-+                    window.map(MainWindowLayout.isPrimaryWindow) ?? false
-+                },
-+                isTextInputFocused: MainActor.assumeIsolated { Self.isTextInput(responder) },
-+                isWebContentFocused: MainActor.assumeIsolated { Self.isWebContent(responder) },
-+                isNativeBrowsingContentFocused: MainActor.assumeIsolated {
-+                    Self.isNativeBrowsingContent(responder)
-+                },
-+                isPlaybackCommandEnabled: MainActor.assumeIsolated { isPlaybackCommandEnabled() }
-+            )
-+            guard Self.handlesSpaceKey(context) else { return event }
-+
-+            MainActor.assumeIsolated { onPlayPause() }
-+            return nil
-+        }
-+    }
-+
-+    func stop() {
-+        guard let monitor else { return }
-+        NSEvent.removeMonitor(monitor)
-+        self.monitor = nil
-+    }
-+
-+    isolated deinit {
-+        self.stop()
-+    }
-+}
-```
-
-**File**: `Tests/KasetTests/MainWindowLayoutTests.swift` (modified, +14/-0)
-```diff
-@@ -30,6 +30,20 @@ struct MainWindowLayoutTests {
-         #expect(MainWindowLayout.minimumContentSize.height == MainWindowLayout.minimumHeight)
-     }
- 
-+    @Test("Primary window identity follows the SwiftUI scene identifier after navigation changes the title")
-+    func primaryWindowIdentityUsesSceneIdentifier() {
-+        #expect(MainWindowLayout.isPrimaryWindowIdentity(
-+            title: "Home",
-+            frameAutosaveName: "main",
-+            identifier: MainWindowLayout.sceneIdentifier
-+        ))
-+        #expect(!MainWindowLayout.isPrimaryWindowIdentity(
-+            title: "Settings",
-+            frameAutosaveName: "",
-+            identifier: "settings"
-+        ))
-+    }
-+
-     @Test("Primary window identity excludes other regular scene windows")
-     func primaryWindowIdentityExcludesOtherRegularSceneWindows() {
-         #expect(MainWindowLayout.isPrimaryWindowIdentity(title: MainWindowLayout.windowTitle, frameAutosaveName: ""))
-```
-
-**File**: `Tests/KasetTests/PlaybackSpaceKeyMonitorTests.swift` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+import AppKit
-+import Testing
-+import WebKit
-+@testable import Kaset
-+
-+@Suite(.tags(.service))
-+struct PlaybackSpaceKeyMonitorTests {
-+    private static func handles(
-+        keyCode: UInt16 = PlaybackSpaceKeyMonitor.spaceKeyCode,
-+        modifiers: NSEvent.ModifierFlags = [],
-+        isRepeat: Bool = false,
-+        isPrimaryWindow: Bool = true,
-+        isTextInputFocused: Bool = false,
-+        isWebContentFocused: Bool = false,
-+        isNativeBrowsingContentFocused: Bool = true,
-+        isPlaybackCommandEnabled: Bool = true
-+    ) -> Bool {
-+        PlaybackSpaceKeyMonitor.handlesSpaceKey(PlaybackSpaceKeyContext(
-+            keyCode: keyCode,
-+            modifiers: modifiers,
-+            isRepeat: isRepeat,
-+            isPrimaryWindow: isPrimaryWindow,
-+            isTextInputFocused: isTextInputFocused,
-+            isWebContentFocused: isWebContentFocused,
-+            isNativeBrowsingContentFocused: isNativeBrowsingContentFocused,
-+            isPlaybackCommandEnabled: isPlaybackCommandEnabled
-+        ))
-+    }
-+
-+    @Test("Bare Space over native UI is claimed for play/pause")
-+    func bareSpaceOverNativeUIIsClaimed() {
-+        #expect(Self.handles())
-+    }
-+
-+    @Test("Keys other than Space are never claimed")
-+    func otherKeysAreNotClaimed() {
-+        #expect(!Self.handles(keyCode: 123))
-+        #expect(!Self.handles(keyCode: 124))
-+        #expect(!Self.handles(keyCode: 36))
-+    }
-+
-+    @Test("Space with a modifier is left alone so it stays available as a shortcut")
-+    func modifiedSpaceIsNotClaimed() {
-+        #expect(!Self.handles(modifiers: .command))
-+        #expect(!Self.handles(modifiers: .option))
-+        #expect(!Self.handles(modifiers: .shift))
-+        #expect(!Self.handles(modifiers: .function))
-+        #expect(!Self.handles(modifiers: [.command, .shift]))
-+    }
-+
-+    @Test("Caps lock and numeric-pad flags do not stop Space from being claimed")
-+    func incidentalModifiersAreIgnored() {
-+        #expect(Self.handles(modifiers: .capsLock))
-+        #expect(Self.handles(modifiers: [.capsLock, .numericPad]))
-+    }
-+
-+    @Test("Space outside the primary playback window is left to that window")
-+    func spaceOutsidePrimaryWindowIsNotClaimed() {
-+        #expect(!Self.handles(isPrimaryWindow: false))
-+    }
-+
-+    @Test("Repeated Space key-down events are ignored")
-+    func repeatedSpaceIsNotClaimed() {
-+        #expect(!Self.handles(isRepeat: true))
-+    }
-+
-+    @Test("Space is left to a focused control that uses it for activation")
-+    func focusedControlKeepsSpace() {
-+        #expect(!Self.handles(isNativeBrowsingContentFocused: false))
-+    }
-+
-+    @Test("Space types normally while a text field is being edited")
-+    func textInputKeepsSpace() {
-+        #expect(!Self.handles(isTextInputFocused: true))
-+    }
-+
-+    @Test("Space is left to the page while the player WebView holds focus")
-+    func webContentKeepsSpace() {
-+        #expect(!Self.handles(isWebContentFocused: true))
-+    }
-+
-+    @Test("Space is not claimed when the playback command is disabled")
-+    func disabledPlaybackCommandKeepsSpace() {
-+        #expect(!Self.handles(isPlaybackCommandEnabled: false))
-+    }
-+
-+    @Test("Only native table browsing focus is eligible for playback interception")
-+    @MainActor
-+    func recognisesNativeBrowsingContent() {
-+        #expect(PlaybackSpaceKeyMonitor.isNativeBrowsingContent(NSOutlineView(frame: .zero)))
-+        #expect(PlaybackSpaceKeyMonitor.isNativeBrowsingContent(NSTableView(frame: .zero)))
-+        #expect(!PlaybackSpaceKeyMonitor.isNativeBrowsingContent(NSButton(frame: .zero)))
-+        #expect(!PlaybackSpaceKeyMonitor.isNativeBrowsingContent(NSSlider(frame: .zero)))
-+        #expect(!PlaybackSpaceKeyMonitor.isNativeBrowsingContent(NSView(frame: .zero)))
-+    }
-+
-+    @Test("Responders inside a WKWebView are recognised as web content")
-+    @MainActor
-+    func recognisesWebContentResponders() {
-+        let webView = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
-+        let contentView = NSView(frame: .zero)
-+        webView.addSubview(contentView)
-+
-+        #expect(PlaybackSpaceKeyMonitor.isWebContent(webView))
-+        #expect(PlaybackSpaceKeyMonitor.isWebContent(contentView))
-+        #expect(!PlaybackSpaceKeyMonitor.isWebContent(NSView(frame: .zero)))
-+        #expect(!PlaybackSpaceKeyMonitor.isWebContent(NSButton(frame: .zero)))
-+    }
-+}
-```
-
-**File**: `docs/keyboard-shortcuts.md` (modified, +2/-0)
-```diff
-@@ -18,6 +18,8 @@ Kaset provides keyboard control for playback and navigation while preserving sta
- 
- Mute is still available from the Playback menu and AppleScript, but Kaset intentionally does not assign a default mute shortcut so the native macOS minimize shortcut (`⌘M`) continues to work.
- 
-+`Space` also toggles playback while the sidebar or the queue panel has focus in the main window. It still types a space in text fields, and a focused button or card keeps `Space` for activation.
-+
- Playback shortcuts are source-aware where both sources implement an equivalent action: play/pause, skip, seek, and volume route to regular YouTube when a YouTube video was the last active playback source. Shuffle, repeat, queue, and lyrics remain YouTube Music concepts.
- 
- ## Navigation
-```
-
----
-
-### Incident Patch 2: `82e57b72` (2026-11-27)
-**Commit Message**: fix(youtube): route F and double-click full screen through Kaset's player (#598)
-
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/Views/YouTube/YouTubePlayerBar.swift` (modified, +1/-9)
-```diff
-@@ -669,15 +669,7 @@ struct YouTubePlayerBar: View {
- 
-     private func openYouTubeFullView() {
-         HapticService.toggle()
--        if self.youtubePlayer.surfaceLocation == .inline {
--            self.youtubePlayer.popOutToWindow()
--            Task { @MainActor in
--                try? await Task.sleep(for: .milliseconds(250))
--                YouTubeVideoWindowController.shared.toggleFullscreen(returnInlineOnExit: true)
--            }
--        } else {
--            YouTubeVideoWindowController.shared.toggleFullscreen()
--        }
-+        YouTubeVideoWindowController.shared.toggleFullView(for: self.youtubePlayer)
-     }
- 
-     private func toggleYouTubePictureInPicture() {
-```
-
-**File**: `Sources/Kaset/Views/YouTube/YouTubeVideoWindowController.swift` (modified, +44/-1)
-```diff
-@@ -60,6 +60,14 @@ enum YouTubeVideoWindowFullscreenPhase: Equatable {
-     var blocksWindowedControls: Bool {
-         self != .windowed
-     }
-+
-+    var isTransitioning: Bool {
-+        self == .entering || self == .exiting
-+    }
-+
-+    static func settled(isFullScreen: Bool) -> Self {
-+        isFullScreen ? .fullscreen : .windowed
-+    }
- }
- 
- @MainActor
-@@ -70,6 +78,7 @@ final class YouTubeVideoWindowController {
-     private var hostingView: NSHostingView<AnyView>?
-     private weak var youtubePlayerService: YouTubePlayerService?
-     private var isClosing = false
-+    private var isPoppingOutToFullView = false
-     private let frameAutosaveKey = "KasetYouTubeVideoWindow"
- 
-     private static let minContentSize = NSSize(width: 512, height: 288)
-@@ -118,6 +127,9 @@ final class YouTubeVideoWindowController {
-             minContentSize: Self.minContentSize,
-             onDidFailToEnterFullScreen: { [weak self] window in
-                 self?.handleFailedFullscreenEntry(window)
-+            },
-+            onDidFailToExitFullScreen: { [weak self] window in
-+                self?.handleFailedFullscreenExit(window)
+@@ -112,7 +112,7 @@ struct MoodsAndGenresView: View {
+             header: {
+                 Text(section.title)
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
              }
          )
-         self.resizeGuard = resizeGuard
-@@ -227,6 +239,12 @@ final class YouTubeVideoWindowController {
-         self.youtubePlayerService?.windowFullscreenPhase = .windowed
      }
- 
-+    private func handleFailedFullscreenExit(_ window: NSWindow) {
-+        self.youtubePlayerService?.windowFullscreenPhase = .settled(
-+            isFullScreen: window.styleMask.contains(.fullScreen)
-+        )
-+    }
-+
-     private func applyFrameAutosaveTransition(
-         _ transition: YouTubeVideoWindowFrameAutosaveState.Transition,
-         to window: NSWindow
-@@ -252,6 +270,23 @@ final class YouTubeVideoWindowController {
-         window.toggleFullScreen(nil)
-     }
- 
-+    func toggleFullView(for player: YouTubePlayerService) {
-+        guard !self.isPoppingOutToFullView,
-+              !player.windowFullscreenPhase.isTransitioning
-+        else { return }
-+        if player.surfaceLocation == .inline {
-+            player.popOutToWindow()
-+            self.isPoppingOutToFullView = true
-+            Task { @MainActor in
-+                try? await Task.sleep(for: .milliseconds(250))
-+                self.isPoppingOutToFullView = false
-+                self.toggleFullscreen(returnInlineOnExit: true)
-+            }
-+        } else {
-+            self.toggleFullscreen()
-+        }
-+    }
-+
-     func setWindowChromeVisible(_ visible: Bool) {
-         guard let window = self.window else { return }
-         for buttonType in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
-@@ -385,24 +420,32 @@ struct YouTubeVideoWindowFrameAutosaveState: Equatable {
- final class YouTubeVideoWindowResizeGuard: NSObject, NSWindowDelegate {
-     private let minContentSize: NSSize
-     private var onDidFailToEnterFullScreen: ((NSWindow) -> Void)?
-+    private var onDidFailToExitFullScreen: ((NSWindow) -> Void)?
- 
-     init(
-         minContentSize: NSSize,
--        onDidFailToEnterFullScreen: ((NSWindow) -> Void)? = nil
-+        onDidFailToEnterFullScreen: ((NSWindow) -> Void)? = nil,
-+        onDidFailToExitFullScreen: ((NSWindow) -> Void)? = nil
-     ) {
-         self.minContentSize = minContentSize
-         self.onDidFailToEnterFullScreen = onDidFailToEnterFullScreen
-+        self.onDidFailToExitFullScreen = onDidFailToExitFullScreen
-         super.init()
-     }
- 
-     func invalidate() {
-         self.onDidFailToEnterFullScreen = nil
-+        self.onDidFailToExitFullScreen = nil
-     }
- 
-     func windowDidFailToEnterFullScreen(_ window: NSWindow) {
-         self.onDidFailToEnterFullScreen?(window)
-     }
- 
-+    func windowDidFailToExitFullScreen(_ window: NSWindow) {
-+        self.onDidFailToExitFullScreen?(window)
-+    }
-+
-     static func normalizedContentSize(
-         for proposed: NSSize,
-         minContentSize: NSSize,
 ```
 
-**File**: `Sources/Kaset/Views/YouTube/YouTubeWatchWebView+Coordinator.swift` (modified, +2/-0)
+**File**: `Sources/Kaset/Views/NewReleasesView.swift` (modified, +1/-1)
 ```diff
-@@ -33,6 +33,8 @@ extension YouTubeWatchWebView {
-                 self.handleStateUpdate(body, documentGeneration: messageDocumentGeneration)
-             case "VIDEO_ENDED":
-                 self.handleVideoEnded(body, documentGeneration: messageDocumentGeneration)
-+            case "TOGGLE_FULLSCREEN":
-+                YouTubeVideoWindowController.shared.toggleFullView(for: self.playerService)
-             default:
-                 return
-             }
+@@ -91,7 +91,7 @@ struct NewReleasesView: View {
+             header: {
+                 Text(section.title)
+                     .font(.title2)
+-                    .fontWeight(.semibold)
++                    .fontWeight(.bold)
+             },
+             contextMenu: { item, index in
+                 HomeSectionItemContextMenu(
 ```
 
-**File**: `Sources/Kaset/Views/YouTube/YouTubeWatchWebView+Scripts.swift` (modified, +25/-0)
+**File**: `Sources/Kaset/Views/PlaylistDetailView+HeaderActions.swift` (modified, +17/-2)
 ```diff
-@@ -476,6 +476,31 @@ extension YouTubeWatchWebView {
-         """
-     }
- 
-+    static var fullscreenRedirectScript: String {
-+        """
-+        (function() {
-+            'use strict';
-+            const bridge = window.webkit.messageHandlers.youtubePlayer;
-+            function redirect() {
-+                const activation = window.navigator && window.navigator.userActivation;
-+                if (activation && !activation.isActive) {
-+                    return Promise.reject(new TypeError('Full screen requires a user gesture'));
-+                }
-+                bridge.postMessage({
-+                    type: 'TOGGLE_FULLSCREEN',
-+                    documentGeneration: window.__kasetDocumentGeneration
-+                });
-+                return Promise.resolve();
-+            }
-+            ['requestFullscreen', 'webkitRequestFullscreen', 'webkitRequestFullScreen'].forEach(function(name) {
-+                if (typeof Element.prototype[name] === 'function') {
-+                    Element.prototype[name] = redirect;
-+                }
-+            });
-+        })();
-+        """
-+    }
-+
-     static var blackoutScript: String {
-         """
-         (function() {
-```
-
-**File**: `Sources/Kaset/Views/YouTube/YouTubeWatchWebView.swift` (modified, +7/-0)
-```diff
-@@ -803,6 +803,13 @@ extension YouTubeWatchWebView {
-         )
-         contentController.addUserScript(blackout)
- 
-+        let fullscreenRedirect = WKUserScript(
-+            source: Self.fullscreenRedirectScript,
-+            injectionTime: .atDocumentStart,
-+            forMainFrameOnly: true
-+        )
-+        contentController.addUserScript(fullscreenRedirect)
-+
-         let observer = WKUserScript(
-             source: Self.observerScript,
-             injectionTime: .atDocumentEnd,
-```
-
-**File**: `Tests/KasetTests/VideoSupportTests.swift` (modified, +22/-0)
-```diff
-@@ -1,3 +1,4 @@
-+import AppKit
- import Foundation
- import Testing
- @testable import Kaset
-@@ -209,4 +210,25 @@ struct YouTubeVideoWindowResizeGuardTests {
-         #expect(result.width == 1000)
-         #expect(result.height == 563)
-     }
-+
-+    @Test("Failed full screen exit reaches the controller until invalidated")
-+    func failedExitForwardsUntilInvalidated() {
-+        let window = NSWindow(
-+            contentRect: NSRect(x: 0, y: 0, width: 640, height: 360),
-+            styleMask: [.titled],
-+            backing: .buffered,
-+            defer: true
-+        )
-+        var failedExits = 0
-+        let resizeGuard = YouTubeVideoWindowResizeGuard(
-+            minContentSize: self.floor,
-+            onDidFailToExitFullScreen: { _ in failedExits += 1 }
-+        )
-+
-+        resizeGuard.windowDidFailToExitFullScreen(window)
-+        resizeGuard.invalidate()
-+        resizeGuard.windowDidFailToExitFullScreen(window)
-+
-+        #expect(failedExits == 1)
-+    }
- }
-```
-
-**File**: `Tests/KasetTests/YouTubeFullscreenRedirectScriptTests.swift` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+import Foundation
-+import JavaScriptCore
-+import Testing
-+@testable import Kaset
-+
-+@Suite("YouTube full screen redirect script", .tags(.service))
-+@MainActor
-+struct YouTubeFullscreenRedirectScriptTests {
-+    @Test("Element full screen requests become a Kaset full screen toggle")
-+    func fullscreenRequestsPostToggle() throws {
-+        let context = try #require(JSContext())
-+        try self.evaluate(
-+            """
-+            var messages = [];
-+            var nativeCalls = 0;
-+            function Element() {}
-+            Element.prototype.requestFullscreen = function() { nativeCalls += 1; };
-+            Element.prototype.webkitRequestFullscreen = function() { nativeCalls += 1; };
-+            var window = {
-+                navigator: { userActivation: { isActive: true } },
-+                __kasetDocumentGeneration: 7,
-+                webkit: { messageHandlers: { youtubePlayer: {
-+                    postMessage: function(message) { messages.push(message); }
-+                } } }
-+            };
-+            """,
-+            in: context
-+        )
-+        try self.evaluate(YouTubeWatchWebView.fullscreenRedirectScript, in: context)
-+        try self.evaluate(
-+            """
-+            var player = new Element();
-+            var result = player.requestFullscreen();
-+            window.__kasetDocumentGeneration = 8;
-+            player.webkitRequestFullscreen();
-+            """,
-+            in: context
-+        )
-+
-+        #expect(context.evaluateScript("nativeCalls").toInt32() == 0)
-+        #expect(context.evaluateScript("typeof result.then").toString() == "function")
-+        #expect(context.evaluateScript(
-+            "messages.map(function(m) { return m.type + ':' + m.documentGeneration; }).join(',')"
-+        ).toString() == "TOGGLE_FULLSCREEN:7,TOGGLE_FULLSCREEN:8")
-+    }
-+
-+    @Test("Full screen requests without a user gesture are rejected without a toggle")
-+    func fullscreenRequestsRequireUserActivation() throws {
-+        let context = try #require(JSContext())
-+        try self.evaluate(
-+            """
-+            var messages = [];
-+            var rejection = null;
-+            function Element() {}
-+            Element.prototype.requestFullscreen = function() {};
-+            var window = {
-+                navigator: { userActivation: { isActive: false } },
-+                __kasetDocumentGeneration: 7,
-+                webkit: { messageHandlers: { youtubePlayer: {
-+                    postMessage: function(message) { messages.push(message); }
-+                } } }
-+            };
-+            """,
-+            in: context
-+        )
-+        try self.evaluate(YouTubeWatchWebView.fullscreenRedirectScript, in: context)
-+        try self.evaluate(
-+            """
-+            new Element().requestFullscreen().catch(function(error) { rejection = error.name; });
-+            """,
-+            in: context
-+        )
-+
-+        #expect(context.evaluateScript("messages.length").toInt32() == 0)
-+        #expect(context.evaluateScript("rejection").toString() == "TypeError")
-+    }
-+
-+    private func evaluate(_ script: String, in context: JSContext) throws {
-+        context.exception = nil
-+        _ = context.evaluateScript(script)
-+        if let exception = context.exception?.toString() {
-+            Issue.record("JavaScript exception: \(exception)")
-+            throw FullscreenRedirectScriptError.javaScriptException(exception)
-+        }
-+    }
-+}
-+
-+private enum FullscreenRedirectScriptError: Error {
-+    case javaScriptException(String)
-+}
-```
-
-**File**: `Tests/KasetTests/YouTubeVideoWindowLevelPolicyTests.swift` (modified, +15/-0)
-```diff
-@@ -29,6 +29,21 @@ struct YouTubeVideoWindowLevelPolicyTests {
-         #expect(YouTubeVideoWindowFullscreenPhase.exiting.blocksWindowedControls)
-     }
- 
-+    @Test("Only the entering and exiting phases count as transitions")
-+    func fullscreenPhaseTransitions() {
-+        #expect(!YouTubeVideoWindowFullscreenPhase.windowed.isTransitioning)
-+        #expect(YouTubeVideoWindowFullscreenPhase.entering.isTransitioning)
-+        #expect(!YouTubeVideoWindowFullscreenPhase.fullscreen.isTransitioning)
-+        #expect(YouTubeVideoWindowFullscreenPhase.exiting.isTransitioning)
-+    }
-+
-+    @Test("A failed transition settles on the window's actual full screen state")
-+    func settledPhaseEndsTransition() {
-+        #expect(YouTubeVideoWindowFullscreenPhase.settled(isFullScreen: true) == .fullscreen)
-+        #expect(YouTubeVideoWindowFullscreenPhase.settled(isFullScreen: false) == .windowed)
-+        #expect(!YouTubeVideoWindowFullscreenPhase.settled(isFullScreen: true).isTransitioning)
-+    }
-+
-     @Test("Float on Top controls require a windowed floating surface")
-     func controlAvailability() {
-         #expect(YouTubeVideoWindowLevelPolicy.canToggleFloatOnTop(
-```
-
----
-
-### Incident Patch 3: `3a653676` (2026-11-27)
-**Commit Message**: fix(player): Refresh radio without restarting the current song (#604)
-
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
-Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/Services/Player/PlayerService+PlaybackControls.swift` (modified, +9/-2)
-```diff
-@@ -459,13 +459,20 @@ extension PlayerService {
-     }
- 
-     func pause() async {
-+        await self.pause(isAutomaticStop: false)
-+    }
-+
-+    func pause(isAutomaticStop: Bool) async {
-         let intent = self.beginMusicPlaybackIntent()
--        await self.pause(intent: intent)
-+        await self.pause(intent: intent, isAutomaticStop: isAutomaticStop)
-     }
- 
--    func pause(intent: MusicPlaybackIntent) async {
-+    func pause(intent: MusicPlaybackIntent, isAutomaticStop: Bool = false) async {
-         guard self.acceptsMusicPlaybackIntent(intent) else { return }
-         self.logger.debug("Pausing playback")
-+        if !isAutomaticStop {
-+            self.explicitPauseGeneration &+= 1
-+        }
-         self.clearQueueNavigationRecovery()
-         self.shouldResumeAfterInterruption = false
-         self.isAwaitingPlaybackConfirmation = false
-```
-
-**File**: `Sources/Kaset/Services/Player/PlayerService+Queue.swift` (modified, +118/-29)
-```diff
-@@ -114,6 +114,60 @@ extension PlayerService {
-         return loadGeneration
-     }
- 
-+    func beginRadioPlaybackIntent(for song: Song, queueEntryID: UUID? = nil) -> MusicPlaybackIntent {
-+        self.startRadioRefreshGeneration &+= 1
-+        return self.beginMusicPlaybackIntent(
-+            allowsPriorTerminalEvent: self.startRadioKeepsCurrentPlayback(for: song, queueEntryID: queueEntryID)
-+        )
-+    }
-+
-+    func startRadio(song: Song, queueEntryID: UUID? = nil) async {
-+        let intent = self.beginRadioPlaybackIntent(for: song, queueEntryID: queueEntryID)
-+        await self.startRadio(song: song, queueEntryID: queueEntryID, intent: intent)
-+    }
-+
-+    private func startRadioKeepsCurrentPlayback(for song: Song, queueEntryID: UUID?) -> Bool {
-+        guard self.currentTrack?.videoId == song.videoId,
-+              let owningEntryID = self.queueEntryIDOwningCurrentPlayback
-+        else { return false }
-+        return queueEntryID == nil || queueEntryID == owningEntryID
-+    }
-+
-+    func startRadio(song: Song, queueEntryID: UUID? = nil, intent: MusicPlaybackIntent) async {
-+        guard self.startRadioKeepsCurrentPlayback(for: song, queueEntryID: queueEntryID) else {
-+            await self.playWithRadio(song: song, intent: intent)
-+            return
-+        }
-+        guard self.acceptsMusicPlaybackIntent(intent) else { return }
-+        self.invalidatePendingPlaybackSelectionRequests()
-+        let refreshGeneration = self.startRadioRefreshGeneration
-+        let navigationContext = self.playbackNavigationContext
-+        let pauseGeneration = self.explicitPauseGeneration
-+        if self.state == .paused || self.state == .ended {
-+            await self.resume(intent: intent)
-+            guard self.acceptsMusicPlaybackIntent(intent) else { return }
-+        }
-+        let seedEntryID = self.queueEntryIDOwningCurrentPlayback
-+        let outcome = await self.fetchAndApplyRadioQueue(
-+            for: song.videoId,
-+            seedEntryID: seedEntryID,
-+            queueGeneration: self.queueLoadGeneration,
-+            replacesUpcoming: true,
-+            isCurrentRequest: { refreshGeneration == self.startRadioRefreshGeneration }
-+        )
-+        guard outcome == .applied else { return }
-+        self.currentEpisode = nil
-+        if self.state == .ended {
-+            guard self.explicitPauseGeneration == pauseGeneration else { return }
-+            let seedIndex = self.queueEntries.firstIndex { $0.id == seedEntryID } ?? self.currentIndex
-+            guard let firstRecommendation = self.queueEntries[safe: max(seedIndex, self.currentIndex) + 1] else { return }
-+            await self.playFromQueue(entryID: firstRecommendation.id)
-+            return
-+        }
-+        guard self.playbackNavigationContext.requestGeneration == navigationContext.requestGeneration else { return }
-+        await self.fillSmartShuffleWindow()
-+    }
-+
-     func playWithRadio(song: Song) async {
-         let intent = self.beginMusicPlaybackIntent()
-         await self.playWithRadio(song: song, intent: intent)
-@@ -309,7 +363,7 @@ extension PlayerService {
-             let newSongs = result.songs.filter { !existingIDs.contains($0.videoId) }
-             if !newSongs.isEmpty {
-                 let updatedEntries = self.queueEntries + newSongs.map { QueueEntry(id: UUID(), song: $0) }
--                self.setQueue(entries: updatedEntries)
-+                self.applyAutomaticQueueChange { self.setQueue(entries: updatedEntries) }
-                 self.logger.info("Added \(newSongs.count) new songs to queue, total: \(self.queue.count)")
-             }
- 
-@@ -336,6 +390,18 @@ extension PlayerService {
-         self.resumeMixContinuationFetchWaiters()
-     }
- 
-+    private func originalShuffleOrder(retaining entries: [QueueEntry]) -> [QueueEntry] {
-+        let liveEntryIDs = Set(entries.map(\.id))
-+        var originalEntries = (self.queueOrderBeforeShuffle ?? []).filter {
-+            liveEntryIDs.contains($0.id)
-+        }
-+        let originalIDs = Set(originalEntries.map(\.id))
-+        originalEntries.append(contentsOf: entries.filter {
-+            !originalIDs.contains($0.id)
-+        })
-+        return originalEntries
-+    }
-+
-     @discardableResult
-     func fetchAndApplyRadioQueue(for videoId: String) async -> RadioQueueFetchOutcome {
-         await self.fetchAndApplyRadioQueue(
-@@ -350,7 +416,9 @@ extension PlayerService {
-     func fetchAndApplyRadioQueue(
-         for videoId: String,
-         seedEntryID: UUID?,
--        queueGeneration: Int
-+        queueGeneration: Int,
-+        replacesUpcoming: Bool = false,
-+        isCurrentRequest: @MainActor () -> Bool = { true }
-     ) async -> RadioQueueFetchOutcome {
-         guard self.isCurrentQueueLoad(queueGeneration) else { return .superseded }
-         guard let client = self.ytMusicClient else {
-@@ -360,11 +428,16 @@ extension PlayerService {
- 
-         let sourceNavigationContext = self.playbackNavigationContext
-         let sourceQueueMutati
-```
-
-**File**: `Sources/Kaset/Services/Player/PlayerService+QueueNavigationRecovery.swift` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ extension PlayerService {
-         self.logger.info(
-             "Ending playback after failed queue advance: \(reason), retryable continuation: \(hasRetryableMixContinuation)"
-         )
--        await self.pause()
-+        await self.pause(isAutomaticStop: true)
-     }
- 
-     func clearQueueNavigationRecovery() {
-```
-
-**File**: `Sources/Kaset/Services/Player/PlayerService+SmartShuffle.swift` (modified, +16/-4)
-```diff
-@@ -166,7 +166,7 @@ extension PlayerService {
-                 at: insertAt
+@@ -26,6 +26,7 @@ extension PlaylistDetailView {
+                 detail,
+                 playableTracks: playableTracks,
+                 fallbackAlbum: fallbackAlbum,
++                showsPlayTitle: true,
+                 showsTitles: true
              )
-             self.smartShuffleSeenSuggestionIds.formUnion(chosen.map(\.videoId))
--            self.setQueue(entries: updated)
-+            self.applyAutomaticQueueChange { self.setQueue(entries: updated) }
-             didInsert = true
-         }
- 
-@@ -238,6 +238,16 @@ extension PlayerService {
-         generation == self.queueLoadGeneration
-     }
- 
-+    var userQueueMutationGeneration: Int {
-+        self.queueMutationGeneration &- self.automaticQueueMutationCount
-+    }
+             .fixedSize(horizontal: true, vertical: false)
+@@ -34,6 +35,16 @@ extension PlaylistDetailView {
+                 detail,
+                 playableTracks: playableTracks,
+                 fallbackAlbum: fallbackAlbum,
++                showsPlayTitle: true,
++                showsTitles: false
++            )
++            .fixedSize(horizontal: true, vertical: false)
 +
-+    func applyAutomaticQueueChange(_ change: () -> Void) {
-+        let before = self.queueMutationGeneration
-+        change()
-+        self.automaticQueueMutationCount &+= self.queueMutationGeneration &- before
-+    }
-+
-     func reserveQueueMutation() -> Int {
-         self.queueLoadGeneration
-     }
-@@ -254,7 +264,7 @@ extension PlayerService {
-     func appendOriginalTracks(_ songs: [Song]) {
-         guard !songs.isEmpty else { return }
-         let newEntries = songs.map { QueueEntry(id: UUID(), song: $0) }
--        self.setQueue(entries: self.queueEntries + newEntries)
-+        self.applyAutomaticQueueChange { self.setQueue(entries: self.queueEntries + newEntries) }
-         if self.queueOrderBeforeShuffle != nil {
-             self.queueOrderBeforeShuffle?.append(contentsOf: newEntries)
++            self.headerActionButtons(
++                detail,
++                playableTracks: playableTracks,
++                fallbackAlbum: fallbackAlbum,
++                showsPlayTitle: false,
+                 showsTitles: false
+             )
          }
-@@ -266,10 +276,12 @@ extension PlayerService {
-     func endQueueLoading(_ generation: Int) async {
-         guard self.isCurrentQueueLoad(generation), self.isQueueLoading else { return }
-         self.isQueueLoading = false
--        self.stripSuggestedEntries()
-+        self.applyAutomaticQueueChange { self.stripSuggestedEntries() }
-         self.resetSmartShuffleState()
-         if self.shuffleMode != .off {
--            self.materializeShuffleQueueForCurrentTrack(recordUndo: false, storesOriginalOrder: false)
-+            self.applyAutomaticQueueChange {
-+                self.materializeShuffleQueueForCurrentTrack(recordUndo: false, storesOriginalOrder: false)
-+            }
-         } else {
-             self.saveQueueForPersistence()
+@@ -43,13 +54,15 @@ extension PlaylistDetailView {
+         _ detail: PlaylistDetail,
+         playableTracks: [Song],
+         fallbackAlbum: Album,
++        showsPlayTitle: Bool,
+         showsTitles: Bool
+     ) -> some View {
+         HStack(spacing: 16) {
+             self.playbackButtons(
+                 detail,
+                 playableTracks: playableTracks,
+                 fallbackAlbum: fallbackAlbum,
++                showsPlayTitle: showsPlayTitle,
+                 showsTitles: showsTitles
+             )
+ 
+@@ -64,6 +77,7 @@ extension PlaylistDetailView {
+         _ detail: PlaylistDetail,
+         playableTracks: [Song],
+         fallbackAlbum: Album,
++        showsPlayTitle: Bool,
+         showsTitles: Bool
+     ) -> some View {
+         Button {
+@@ -72,9 +86,10 @@ extension PlaylistDetailView {
+                 fallbackAlbum: fallbackAlbum
+             )
+         } label: {
+-            self.headerActionLabel(localized: "Play", systemImage: "play.fill", showsTitle: showsTitles)
++            self.headerActionLabel(localized: "Play", systemImage: "play.fill", showsTitle: showsPlayTitle)
++                .frame(minWidth: showsPlayTitle ? 96 : nil)
          }
-```
-
-**File**: `Sources/Kaset/Services/Player/PlayerService+WebPlaybackIdentity.swift` (modified, +1/-1)
-```diff
-@@ -398,7 +398,7 @@ extension PlayerService {
-             self.logger.warning("Native queue advance fallback has no remaining target: \(reason)")
-             self.shouldSuppressAutoplayAfterQueueEnd = true
-             self.markPlaybackEnded()
--            await self.pause()
-+            await self.pause(isAutomaticStop: true)
-             return
-         }
+-        .buttonStyle(.glassProminent)
++        .buttonStyle(.bordered)
+         .controlSize(.large)
+         .disabled(playableTracks.isEmpty)
  
 ```
 
-**File**: `Sources/Kaset/Services/Player/PlayerService+WebQueueSync.swift` (modified, +9/-4)
+---
+
+### Incident Patch 2: `2b068b63` (2026-12-06)
+**Commit Message**: test: prune flaky UI and low-signal unit tests and fix test timing bottlenecks (#669)
+
+Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `KasetUITests.xcodeproj/project.pbxproj` (modified, +0/-28)
 ```diff
-@@ -379,7 +379,7 @@ extension PlayerService {
-         self.logger.info("Suppressing unexpected autoplay after native queue ended")
-         self.keepQueueSongVisible(currentQueueSong, thumbnailUrl: thumbnailUrl)
-         self.scheduleMusicPlaybackIntentTask(expectedQueueEntryID: self.currentQueueEntryID) { service, intent in
--            await service.pause(intent: intent)
-+            await service.pause(intent: intent, isAutomaticStop: true)
-         }
-         return true
-     }
-@@ -590,7 +590,7 @@ extension PlayerService {
-         self.markPlaybackEnded()
-         self.logger.info("Unexpected autoplay detected at end of native queue; pausing playback")
-         self.scheduleMusicPlaybackIntentTask(expectedQueueEntryID: self.currentQueueEntryID) { service, intent in
--            await service.pause(intent: intent)
-+            await service.pause(intent: intent, isAutomaticStop: true)
-         }
-         return true
-     }
-@@ -866,7 +866,12 @@ extension PlayerService {
-         shouldContinue: @MainActor () -> Bool = { true }
-     ) async {
-         let intent = suppliedIntent ?? self.currentMusicPlaybackIntent
--        guard shouldContinue(), self.acceptsMusicPlaybackIntent(intent) else { return }
-+        guard shouldContinue(),
-+              self.acceptedTrackEndContinuationIntent(
-+                  originalIntent: intent,
-+                  occurrence: playbackOccurrence ?? self.currentMusicPlaybackOccurrence
-+              ) != nil
-+        else { return }
-         if identityResolutionTimedOut {
-             guard observedVideoId == nil,
-                   playbackOccurrence?.documentGeneration != nil,
-@@ -1048,7 +1053,7 @@ extension PlayerService {
-             self.shouldSuppressAutoplayAfterQueueEnd = true
-             self.markPlaybackEnded()
-             self.logger.info("Reached end of native queue; not yielding to YouTube autoplay")
--            await self.pause(intent: continuationIntent)
-+            await self.pause(intent: continuationIntent, isAutomaticStop: true)
-             return
-         }
-         self.shouldSuppressAutoplayAfterQueueEnd = false
+@@ -7,35 +7,21 @@
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
+-		E5000001 /* AccountSwitcherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000101 /* AccountSwitcherUITests.swift */; };
+ 		E5000002 /* AppLaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000102 /* AppLaunchUITests.swift */; };
+ 		E500000D /* CommandBarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010D /* CommandBarUITests.swift */; };
+-		E5000003 /* ExploreViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000103 /* ExploreViewUITests.swift */; };
+-		E5000004 /* HomeViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000104 /* HomeViewUITests.swift */; };
+ 		E5000005 /* KasetUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000105 /* KasetUITestCase.swift */; };
+-		E5000006 /* LibraryViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000106 /* LibraryViewUITests.swift */; };
+-		E5000007 /* LikedMusicViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000107 /* LikedMusicViewUITests.swift */; };
+ 		E5000008 /* PlayerBarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000108 /* PlayerBarUITests.swift */; };
+ 		E5000009 /* SearchViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000109 /* SearchViewUITests.swift */; };
+-		E500000A /* SidebarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010A /* SidebarUITests.swift */; };
+ 		E500000B /* VideoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010B /* VideoUITests.swift */; };
+-		E500000C /* MacOS15FallbackUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010C /* MacOS15FallbackUITests.swift */; };
+ /* End PBXBuildFile section */
+ 
+ /* Begin PBXFileReference section */
+-		E5000101 /* AccountSwitcherUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSwitcherUITests.swift; sourceTree = "<group>"; };
+ 		E5000102 /* AppLaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchUITests.swift; sourceTree = "<group>"; };
+ 		E500010D /* CommandBarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBarUITests.swift; sourceTree = "<group>"; };
+-		E5000103 /* ExploreViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreViewUITests.swift; sourceTree = "<group>"; };
+-		E5000104 /* HomeViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewUITests.swift; sourceTree = "<group>"; };
+ 		E5000105 /* KasetUITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasetUITestCase.swift; sourceTree = "<group>"; };
+-		E5000106 /* LibraryViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewUITests.swift; sourceTree = "<group>"; };
+-		E5000107 /* LikedMusicViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikedMusicViewUITests.swift; sourceTree = "<group>"; };
+ 		E5000108 /* PlayerBarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBarUITests.swift; sourceTree = "<group>"; };
+ 		E5000109 /* SearchViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewUITests.swift; sourceTree = "<group>"; };
+-		E500010A /* SidebarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarUITests.swift; sourceTree = "<group>"; };
+ 		E500010B /* VideoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoUITests.swift; sourceTree = "<group>"; };
+-		E500010C /* MacOS15FallbackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacOS15FallbackUITests.swift; sourceTree = "<group>"; };
+ 		E5000200 /* KasetUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KasetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+ /* End PBXFileReference section */
+ 
+@@ -61,18 +47,11 @@
+ 		E5000401 /* KasetUITests */ = {
+ 			isa = PBXGroup;
+ 			children = (
+-				E5000101 /* AccountSwitcherUITests.swift */,
+ 				E5000102 /* AppLaunchUITests.swift */,
+ 				E500010D /* CommandBarUITests.swift */,
+-				E5000103 /* ExploreViewUITests.swift */,
+-				E5000104 /* HomeViewUITests.swift */,
+ 				E5000105 /* KasetUITestCase.swift */,
+-				E5000106 /* LibraryViewUITests.swift */,
+-				E5000107 /* LikedMusicViewUITests.swift */,
+-				E500010C /* MacOS15FallbackUITests.swift */,
+ 				E5000108 /* PlayerBarUITests.swift */,
+ 				E5000109 /* SearchViewUITests.swift */,
+-				E500010A /* SidebarUITests.swift */,
+ 				E500010B /* VideoUITests.swift */,
+ 			);
+ 			name = KasetUITests;
+@@ -139,18 +118,11 @@
+ 			isa = PBXSourcesBuildPhase;
+ 			buildActionMask = 214748
 ```
 
-**File**: `Sources/Kaset/Services/Player/PlayerService.swift` (modified, +3/-0)
+**File**: `Scripts/benchmark-xctest.sh` (removed, +0/-85)
 ```diff
-@@ -390,6 +390,9 @@ final class PlayerService: NSObject, PlayerServiceProtocol {
-     var pendingPlaybackSelectionGeneration = 0
-     var playbackNavigationGeneration = 0
-     var queueMutationGeneration = 0
-+    var automaticQueueMutationCount = 0
-+    var startRadioRefreshGeneration = 0
-+    var explicitPauseGeneration = 0
-     var musicPlaybackIntentGeneration: UInt64 = 0
-     var musicPlaybackReservationGeneration: UInt64 = 0
-     var musicPlaybackIntentIssuedAtMilliseconds: Double = 0
+@@ -1,85 +0,0 @@
+-#!/usr/bin/env bash
+-set -euo pipefail
+-
+-FILTER="${1:-ParserPerformanceTests}"
+-LABEL="${2:-$(date -u +%Y%m%dT%H%M%SZ)-$(git rev-parse --short HEAD)}"
+-BENCH_ROOT="${BENCH_ROOT:-}"
+-if [[ -z "$BENCH_ROOT" ]]; then
+-  BENCH_ROOT="/tmp/kaset-perf2-bench"
+-fi
+-OUT="$BENCH_ROOT/$LABEL"
+-mkdir -p "$OUT"
+-
+-{
+-  echo "filter=$FILTER"
+-  echo "label=$LABEL"
+-  date -u
+-  git rev-parse HEAD
+-  sw_vers
+-  swift --version
+-  xcodebuild -version 2>/dev/null || true
+-} | tee "$OUT/env.txt"
+-
+-run_tests() {
+-  local mode="$1"
+-  if [[ "$mode" == "skip-build" ]]; then
+-    swift test -c release --skip-build --filter "$FILTER" --skip KasetUITests
+-  else
+-    swift test -c release --filter "$FILTER" --skip KasetUITests
+-  fi
+-}
+-
+-copy_sparkle_into_xctest_bundle() {
+-  local products_dir=""
+-  local show_bin
+-  show_bin=$(swift build -c release --show-bin-path 2>/dev/null || true)
+-
+-  for candidate in \
+-    "$PWD/.build/out/Products/Release" \
+-    "$PWD/.build/out/arm64-apple-macosx/release" \
+-    "$PWD/.build/out/x86_64-apple-macosx/release" \
+-    "$show_bin" \
+-    "$PWD/.build/release" \
+-    "$PWD/.build/arm64-apple-macosx/release" \
+-    "$PWD/.build/x86_64-apple-macosx/release"
+-  do
+-    if [[ -n "$candidate" && -d "$candidate/KasetTests.xctest" && -d "$candidate/Sparkle.framework" ]]; then
+-      products_dir="$candidate"
+-      break
+-    fi
+-  done
+-
+-  if [[ -z "$products_dir" || ! -d "$products_dir" ]]; then
+-    echo "Could not locate SwiftPM release XCTest/Sparkle products for Sparkle fallback" >&2
+-    return 0
+-  fi
+-
+-  local xctest_bundle="$products_dir/KasetTests.xctest"
+-  local sparkle_framework="$products_dir/Sparkle.framework"
+-
+-  if [[ -d "$xctest_bundle" && -d "$sparkle_framework" ]]; then
+-    mkdir -p "$xctest_bundle/Contents/Frameworks"
+-    rm -rf "$xctest_bundle/Contents/Frameworks/Sparkle.framework"
+-    cp -R "$sparkle_framework" "$xctest_bundle/Contents/Frameworks/"
+-  fi
+-}
+-
+-set +e
+-run_tests build-and-run 2>&1 | tee "$OUT/test.log"
+-status=${PIPESTATUS[0]}
+-set -e
+-
+-if [[ "$status" -ne 0 ]] && grep -q 'Sparkle.framework' "$OUT/test.log"; then
+-  copy_sparkle_into_xctest_bundle
+-  set +e
+-  run_tests skip-build 2>&1 | tee "$OUT/test-rerun.log"
+-  status=${PIPESTATUS[0]}
+-  set -e
+-  cat "$OUT/test-rerun.log" >> "$OUT/test.log"
+-fi
+-
+-perl -ne 'if (/Test Case '\''-\[.* ([^\] ]+)\]'\'' measured \[[^\]]+\] average: ([0-9.]+)/) { print "$1\t$2\n" }' \
+-  "$OUT/test.log" | tee "$OUT/performance.tsv"
+-
+-printf 'benchmark_dir=%s\n' "$OUT" | tee "$OUT/location.txt"
+-exit "$status"
 ```
 
-**File**: `Sources/Kaset/Views/NowPlayingQueueView.swift` (modified, +1/-0)
+**File**: `Sources/Kaset/Services/Audio/EqualizerService.swift` (modified, +16/-5)
 ```diff
-@@ -187,6 +187,7 @@ struct NowPlayingQueueRow: View {
-         .contextMenu {
-             SongContextMenu(
-                 song: self.entry.song,
-+                queueEntryID: self.entry.id,
-                 client: self.playerService.ytMusicClient,
-                 play: self.position == .current ? nil : self.onPlay,
-                 showsGoToArtist: false,
+@@ -61,10 +61,12 @@ final class EqualizerService {
+     private static let encoder = JSONEncoder()
+     private static let decoder = JSONDecoder()
+     private static let persistDebounceInterval: Duration = .milliseconds(250)
+-    private static let tapVerificationPollInterval: Duration = .seconds(2)
+-    private static let tapVerificationProgressThreshold: TimeInterval = 8
+     private static let maxScanRetries = 5
+ 
++    private let tapVerificationPollInterval: Duration
++    private let tapVerificationProgressThreshold: TimeInterval
++    private let retryStartDelay: Duration
++
+     private var shouldRequestCapturePermissionOnNextStart: Bool = false
+ 
+     private let defaults: UserDefaults
+@@ -77,6 +79,9 @@ final class EqualizerService {
+         hasCapturePermission: @escaping @MainActor () -> Bool = { CGPreflightScreenCaptureAccess() },
+         requestCapturePermission: @escaping @MainActor () -> Bool = { CGRequestScreenCaptureAccess() },
+         scanRetryInterval: Duration = .seconds(2),
++        tapVerificationPollInterval: Duration = .seconds(2),
++        tapVerificationProgressThreshold: TimeInterval = 8,
++        retryStartDelay: Duration = .milliseconds(500),
+         defaults: UserDefaults = .standard
+     ) {
+         self.engine = engine
+@@ -86,6 +91,9 @@ final class EqualizerService {
+         self.hasCapturePermission = hasCapturePermission
+         self.requestCapturePermission = requestCapturePermission
+         self.scanRetryInterval = scanRetryInterval
++        self.tapVerificationPollInterval = tapVerificationPollInterval
++        self.tapVerificationProgressThreshold = tapVerificationProgressThreshold
++        self.retryStartDelay = retryStartDelay
+         self.defaults = defaults
+         self.settings = Self.loadPersistedSettings(from: defaults)
+         self.syncEngine()
+@@ -180,8 +188,9 @@ final class EqualizerService {
+         self.scanRetryCount = 0
+         self.scanRetryTask?.cancel()
+         self.retryTask?.cancel()
++        let delay = self.retryStartDelay
+         self.retryTask = Task { @MainActor [weak self] in
+-            try? await Task.sleep(for: .milliseconds(500))
++            try? await Task.sleep(for: delay)
+             guard let self, !Task.isCancelled,
+                   self.settings.isEnabled, self.isFeatureAvailable(), !self.engine.isRunning
+             else { return }
+@@ -328,9 +337,11 @@ final class EqualizerService {
+     private func scheduleTapVerification() {
+         self.verificationTask?.cancel()
+         let initialProgress = self.playbackProgress()
++        let pollInterval = self.tapVerificationPollInterval
++        let progressThreshold = self.tapVerificationProgressThreshold
+         self.verificationTask = Task { @MainActor [weak self, initialProgress] in
+             while true {
+-                try? await Task.sleep(for: Self.tapVerificationPollInterval)
++                try? await Task.sleep(for: pollInterval)
+                 guard let self, !Task.isCancelled,
+                       self.engine.isRunning, self.settings.isEnabled
+                 else { return }
+@@ -340,7 +351,7 @@ final class EqualizerService {
+                 guard self.isPlaybackActive() else { continue }
+ 
+                 let progressedPlayback = max(0, self.playbackProgress() - initialProgress)
+-                guard progressedPlayback >= Self.tapVerificationProgressThreshold else { continue }
++                guard progressedPlayback >= progressThreshold else { continue }
+                 let progressedPlaybackString = String(format: "%.1f", progressedPlayback)
+ 
+                 self.logger.warning(
+```
+
+**File**: `Sources/Kaset/Utilities/UITestConfig.swift` (modified, +5/-0)
+```diff
+@@ -44,16 +44,19 @@ enum UITestConfig {
+         #else
+             explicitOverride = false
+         #endif
++        let processName = ProcessInfo.processInfo.processName
+         return Self.detectUnitTestHost(
+             environment: ProcessInfo.processInfo.environment,
+             hasXCTestCaseClass: NSClassFromString("XCTestCase") != nil,
++            processName: processName,
+             explicitOverride: explicitOverride
+         )
+     }
+ 
+     static func detectUnitTestHost(
+         environment: [String: String],
+         hasXCTestCaseClass: Bool,
++        processName: String = "",
+         explicitOverride: Bool = false
+     ) -> Bool {
+         if explicitOverride {
+@@ -64,6 +67,8 @@ enum UITestConfig {
+             || environment["SWIFT_TESTING_ENABLED"] == "1"
+             || environment["KASET_UNIT_TEST_HOST"] == "1"
+             || hasXCTestCaseClass
++            || processName == "swiftpm-testing-helper"
++            || processName == "xctest"
+     }
+ 
+     #if DEBUG
+```
+
+**File**: `Sources/Kaset/Views/MiniPlayerWebView.swift` (modified, +7/-4)
+```diff
+@@ -321,7 +321,8 @@ struct MiniPlayerWebView: NSViewRepresentable {
+ @MainActor
+ // swiftlint:disable:next type_body_length
+ final class SingletonPlayerWebView {
+-    private static let routerNavigationFallbackDelay: Duration = .seconds(15)
++    private static let defaultRouterNavigationFallbackDelay: Duration = .seconds(15)
++    private var routerNavigationFallbackDelay: Duration = SingletonPlayerWebView.defaultRouterNavigationFallbackDelay
+ 
+     private struct PendingRouterNavigation {
+         let videoId: String
+@@ -438,11 +439,13 @@ final class SingletonPlayerWebView {
+ 
+     static func makeTestInstance(
+         webView: WKWebView? = nil,
+-        documentGeneration: WebPlaybackDocumentGeneration = WebPlaybackDocumentGeneration()
++        documentGeneration: WebPlaybackDocumentGeneration = WebPlaybackDocumentGeneration(),
++        routerNavigationFallbackDelay: Duration = SingletonPlayerWebView.defaultRouterNavigationFallbackDelay
+     ) -> SingletonPlayerWebView {
+         let instance = SingletonPlayerWebView()
+         instance.webView = webView
+         instance.documentGeneration = documentGeneration
++        instance.routerNavigationFallbackDelay = routerNavigationFallbackDelay
+         return instance
+     }
+ 
+@@ -963,14 +966,14 @@ final class SingletonPlayerWebView {
+             generation: generation,
+             fallbackDeadline: Self.transitionFallbackDeadline(
+                 now: fallbackStartedAt,
+-                initialFallbackDelay: Self.routerNavigationFallbackDelay
++                initialFallbackDelay: self.routerNavigationFallbackDelay
+             )
+         )
+         self.scheduleRouterNavigationFallback(
+             videoId: videoId,
+             fallbackURL: fallbackURL,
+             generation: generation,
+-            delay: Self.routerNavigationFallbackDelay
++            delay: self.routerNavigationFallbackDelay
+         )
+ 
+         webView.evaluateJavaScript(routerScript) { [weak self] result, _ in
+```
+
+**File**: `Tests/KasetTests/APICacheTests.swift` (modified, +5/-8)
+```diff
+@@ -77,14 +77,12 @@ struct APICacheTests {
+     }
+ 
+     @Test("Cache entry expiration")
+-    func cacheEntryExpiration() async throws {
+-        self.cache.set(key: "short_lived", data: ["test": true], ttl: 0.1)
++    func cacheEntryExpiration() {
++        self.cache.set(key: "fresh", data: ["test": true], ttl: 60)
++        #expect(self.cache.get(key: "fresh") != nil)
+ 
+-        #expect(self.cache.get(key: "short_lived") != nil)
+-
+-        try await Task.sleep(for: .milliseconds(150))
+-
+-        #expect(self.cache.get(key: "short_lived") == nil)
++        self.cache.set(key: "expired", data: ["test": true], ttl: -1)
++        #expect(self.cache.get(key: "expired") == nil)
+     }
+ 
+     @Test("Cache overwrite")
+@@ -334,7 +332,6 @@ struct APICacheTests {
+ 
+     @Test("Cache shared instance is singleton")
+     func cacheSharedInstance() {
+-        #expect(APICache.shared != nil)
+         let instance1 = APICache.shared
+         let instance2 = APICache.shared
+         #expect(instance1 === instance2)
+```
+
+**File**: `Tests/KasetTests/AirPlayNavigationTests.swift` (modified, +12/-5)
+```diff
+@@ -67,17 +67,17 @@ struct AirPlayNavigationTests {
+     @Test("Unconfirmed same-ID router recovery still falls back to a fresh document")
+     func unconfirmedSameTrackRouterRecoveryTimesOut() async throws {
+         let webView = RecordingPlaybackWebView()
+-        let singleton = Self.makePlayer(webView: webView)
++        let singleton = Self.makePlayer(webView: webView, routerNavigationFallbackDelay: .milliseconds(25))
+         defer { singleton.tearDown() }
+         singleton.currentVideoId = "target"
+ 
+         singleton.loadVideo(videoId: "target", strategy: .preferRouterWhenSameVideoId)
+ 
+         #expect(singleton.isRouterNavigationPending(for: "target"))
+         #expect(!webView.scripts.contains { $0.contains("location.replace") })
+-        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
++        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
+         while singleton.isRouterNavigationPending(for: "target"), ContinuousClock.now < deadline {
+-            try await Task.sleep(for: .milliseconds(50))
++            try await Task.sleep(for: .milliseconds(5))
+         }
+ 
+         #expect(!singleton.isRouterNavigationPending(for: "target"))
+@@ -167,12 +167,19 @@ struct AirPlayNavigationTests {
+         #expect(!singleton.isRouterNavigationPending(for: "target"))
+     }
+ 
+-    private static func makePlayer(webView: WKWebView) -> SingletonPlayerWebView {
++    private static func makePlayer(
++        webView: WKWebView,
++        routerNavigationFallbackDelay: Duration = .seconds(15)
++    ) -> SingletonPlayerWebView {
+         var document = WebPlaybackDocumentGeneration()
+         let generation = document.beginNavigation()
+         document.startNavigation(generation)
+         document.commitNavigation(generation)
+-        let singleton = SingletonPlayerWebView.makeTestInstance(webView: webView, documentGeneration: document)
++        let singleton = SingletonPlayerWebView.makeTestInstance(
++            webView: webView,
++            documentGeneration: document,
++            routerNavigationFallbackDelay: routerNavigationFallbackDelay
++        )
+         singleton.pendingDocumentID = 1
+         singleton.beginDocumentNavigation(nil, in: webView)
+         singleton.commitDocumentNavigation(nil, webView: webView)
+```
+
+**File**: `Tests/KasetTests/AppIntentsBridgeTests.swift` (modified, +2/-2)
+```diff
+@@ -24,7 +24,7 @@ struct AppIntentsBridgeTests {
+     ) -> AppIntentsBridge {
+         playerService.setSongLikeStatusManager(SongLikeStatusManager())
+         let bridge = AppIntentsBridge()
+-        bridge.startupTimeout = .milliseconds(300)
++        bridge.startupTimeout = .milliseconds(30)
+         bridge.configure(
+             playerService: playerService,
+             client: client,
+@@ -78,7 +78,7 @@ struct AppIntentsBridgeTests {
+         let bridge = self.makeBridge(startupComplete: false)
+         bridge.startupTimeout = .seconds(10)
+         Task { @MainActor in
+-            try? await Task.sleep(for: .milliseconds(50))
++            await Task.yield()
+             bridge.markStartupComplete()
+         }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #628** (2026-11-28): feat: add App Mode setting for Music Only, YouTube Only, or both (@sozercan)
-- **PR #627** (2026-11-25): chore: finish removing source comments (@sozercan)
-- **PR #604** (2026-11-27): fix(player): Refresh radio without restarting the current song (@mvanhorn)
-- **PR #603** (2026-11-22): chore: ratchet down source comments (@sozercan)
-- **PR #599** (2026-11-26): fix(ui): close lyrics and queue panels when switching to YouTube (@winzamark123)
-- **PR #598** (2026-11-27): fix(youtube): route F and double-click full screen through Kaset's player (@peeratop02)
+- **PR #671** (2026-12-08): feat(ui): align music views with native macOS styling (@sozercan)
+- **PR #669** (2026-12-06): test: prune flaky UI and low-signal unit tests and fix test timing bottlenecks (@sozercan)
+- **PR #651** (2026-11-30): feat(browser): add Open in Kaset extensions (@sozercan)
+- **PR #650** (2026-11-30): feat(extensions): add catalog installs and updates (@sozercan)
+- **PR #649** (2026-11-30): chore(deps): bump actions/download-artifact from 7.0.0 to 8.0.2 in the github-actions group (@dependabot[bot])
+- **PR #648** (2026-11-30): feat(youtube): auto-advance to the next Short when one ends (@sozercan)
 
 ---
 
@@ -2398,57 +1938,33 @@ Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. playback): route bare Space to play/pause and stop hidden WebView swallowing ⌘←/
+## X. ui): align music views with native macOS styling
 
 **RULE**:
-When implementing operations in `Sources/Kaset/KasetApp.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/Kaset/Views/ArtistDetailView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b987362e`: playback): route bare Space to play/pause and stop hidden WebView swallowing ⌘←/⌘→. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d39ad05`: ui): align music views with native macOS styling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/KasetApp.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/Views/ArtistDetailView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    @State private var playbackSpaceKeyMonitor = PlaybackSpaceKeyMonitor()
-
-        Window("Kaset", id: MainWindowLayout.sceneIdentifier) {
-                    self.playbackSpaceKeyMonitor.start(
-                        isPlaybackCommandEnabled: { !self.shouldDisablePlaybackCommand },
-                        onPlayPause: { self.performPlayPause() }
-                    )
-                    self.performPlayPause()
-        self.openWindow(id: MainWindowLayout.sceneIdentifier)
-    private func performPlayPause() {
-        if self.playbackArbiter.routesMediaKeysToVideo {
-            self.youtubePlayerService.playPause()
-        } else {
-            Task {
-                await self.playerService.playPause()
-            }
-        }
-    }
-
+                    .fontWeight(.bold)
+                .fontWeight(.bold)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        Window("Kaset", id: "main") {
-                    if self.playbackArbiter.routesMediaKeysToVideo {
-                        self.youtubePlayerService.playPause()
-                    } else {
-                        Task {
-                            await self.playerService.playPause()
-                        }
-                    }
-        self.openWindow(id: "main")
+                    .fontWeight(.semibold)
+                .fontWeight(.semibold)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b987362e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d39ad05` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/NousResearch/Arete-27B",
   "source_version": "hf-nousresearch-arete-27b",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T05:25:27.100Z",
+  "timestamp": "2026-12-08T22:10:35.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nousresearch-arete-27b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [NousResearch/Arete-27B](https://huggingface.co/NousResearch/Arete-27B) (Revision: `hf-nousres`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T05:25:27.100Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T22:10:35.391Z`  
 > **Learning ID**: `learn-huggingface-nousresearch-arete-27b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nousresearch-arete-27b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/NousResearch/Arete-27B](https://huggingface.co/NousResearch/Arete-27B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:25:26.007Z  
+> **Harvest Timestamp**: 2026-12-08T22:10:33.823Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 23924 downloads | 633 likes
+- **Stars / Engagement**: 22903 downloads | 638 likes
 
 ---
 
