@@ -17176,3 +17176,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-08T13:34:40.712Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a6483ef0` | Multi-dimensional audit evidence | 2026-12-08T13:34:52.987Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fecdc9e0` | Multi-dimensional audit evidence | 2026-12-08T13:34:57.598Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-08T13:45:30.512Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `2fd19ddf` | Multi-dimensional audit evidence | 2026-12-08T13:45:33.114Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `af852205` | Multi-dimensional audit evidence | 2026-12-08T13:45:45.476Z |

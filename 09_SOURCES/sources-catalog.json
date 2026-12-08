@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "79f31fe0",
+    "sourceVersion": "2fd19ddf",
     "license": "Apache-2.0",
-    "contentHash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
-    "lastHarvestedAt": "2026-12-06T22:56:40.957Z",
+    "contentHash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
+    "lastHarvestedAt": "2026-12-08T13:45:33.114Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "d1fb1be5",
+    "sourceVersion": "af852205",
     "license": "Apache-2.0",
-    "contentHash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
-    "lastHarvestedAt": "2026-12-07T06:42:14.381Z",
+    "contentHash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
+    "lastHarvestedAt": "2026-12-08T13:45:45.476Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -11485,8 +11485,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceVersion": "hf-mistralai-mistral-large-4-1t-a52b",
     "license": "Open-Source",
-    "contentHash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
-    "lastHarvestedAt": "2026-12-03T22:47:21.698Z",
+    "contentHash": "0f143a066efb1db0a6acd2c242a229bbef2308ea87b436d0f97e5759a6c403fb",
+    "lastHarvestedAt": "2026-12-08T13:45:30.512Z",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b"
   },
   "jakeschincariol-arena-skill": {

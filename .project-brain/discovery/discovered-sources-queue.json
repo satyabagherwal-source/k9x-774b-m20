@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T13:35:08.783Z",
+  "updated_at": "2026-12-08T13:45:52.383Z",
   "stats": {
-    "total_discovered": 15823,
-    "approved_pending_harvest": 15045,
+    "total_discovered": 15826,
+    "approved_pending_harvest": 15048,
     "harvested_count": 0,
     "rejected_count": 778,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15042,
-      "OFFICIAL_DOCUMENTATION": 444,
+      "COMMUNITY_AND_EXPERT": 15044,
+      "OFFICIAL_DOCUMENTATION": 445,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 108,
@@ -342690,6 +342690,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-35C3E18ADA0C": {
+      "id": "SRC-35C3E18ADA0C",
+      "url": "https://docs.rs/salvo",
+      "title": "https://docs.rs/salvo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:45:50.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-1E6CBF50D5F4": {
+      "id": "SRC-1E6CBF50D5F4",
+      "url": "https://github.com/alibaba/zvec/releases/tag/v0.8.0",
+      "title": "https://github.com/alibaba/zvec/releases/tag/v0.8.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:45:52.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
+        "fileName": "alibaba-zvec-learnings.md"
+      }
+    },
+    "SRC-A3E159FE2402": {
+      "id": "SRC-A3E159FE2402",
+      "url": "https://github.com/alibaba/zvec/releases/tag/v0.9.0",
+      "title": "https://github.com/alibaba/zvec/releases/tag/v0.9.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T13:45:52.382Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
+        "fileName": "alibaba-zvec-learnings.md"
       }
     }
   }

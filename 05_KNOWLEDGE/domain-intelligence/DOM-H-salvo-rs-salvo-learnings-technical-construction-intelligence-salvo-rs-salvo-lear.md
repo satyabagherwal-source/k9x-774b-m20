@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T22:56:59.295Z",
+  "timestamp": "2026-12-08T13:45:50.323Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-salvo-rs-salvo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [salvo-rs-salvo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T22:56:59.295Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T13:45:50.323Z`  
 > **Learning ID**: `LEARN-EVO-salvo-rs-salvo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from salvo-rs-salvo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
-> **Source Version**: `79f31fe0`  
+> **Source Version**: `2fd19ddf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T22:56:39.509Z  
+> **Timestamp**: 2026-12-08T13:45:32.401Z  
 > **Learning ID**: `learn-github-salvo-rs-salvo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T22:56:39.350Z  
+> **Harvest Timestamp**: 2026-12-08T13:45:32.395Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4480 stars
+- **Stars / Engagement**: 4483 stars
 
 ---
 
@@ -1914,926 +1914,261 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e77174ca` (2026-12-05)
-**Commit Message**: fix(jwt-auth,session): harden OIDC refresh budgets and session cookie handling (#2047)
+### Incident Patch 1: `2fd19ddf` (2026-12-07)
+**Commit Message**: Release 1.3.0
 
-* fix(jwt-auth,session): harden OIDC refresh budgets and session cookie handling
-
-* fix(session): respect explicit request CookieJar edits during session load
-
-* fix(session): exclude final active session from replacement cleanup
-
-**File**: `crates/jwt-auth/src/lib.rs` (modified, +24/-0)
+**File**: `CHANGELOG.md` (modified, +38/-0)
 ```diff
-@@ -312,6 +312,30 @@ pub enum JwtAuthError {
-     MissingKid,
- }
- 
-+impl JwtAuthError {
-+    /// Returns `true` when validation failed due to a transient OIDC discovery or JWKS
-+    /// upstream transport/server failure rather than a malformed or rejected token.
-+    ///
-+    /// Applications using [`JwtAuth::force_passed`] can inspect this via
-+    /// [`JwtAuthDepotExt::jwt_auth_error_typed`] to return `503 Service Unavailable`
-+    /// instead of `401 Unauthorized` when desired.
-+    #[cfg(feature = "oidc")]
-+    #[cfg_attr(docsrs, doc(cfg(feature = "oidc")))]
-+    #[must_use]
-+    pub fn is_transient_upstream_error(&self) -> bool {
-+        match self {
-+            Self::ClientError(_)
-+            | Self::Hyper(_)
-+            | Self::OidcHttpTimeout
-+            | Self::OidcBodyRead(_) => true,
-+            Self::OidcHttpStatus(status) => {
-+                status.is_server_error() || *status == StatusCode::TOO_MANY_REQUESTS
-+            }
-+            _ => false,
-+        }
-+    }
-+}
-+
- /// Possible states of JWT authentication.
- ///
- /// The middleware sets this state in the depot after processing a request.
-```
-
-**File**: `crates/jwt-auth/src/oidc.rs` (modified, +259/-31)
-```diff
-@@ -30,7 +30,7 @@ use salvo_core::Depot;
- use salvo_core::http::header::{AGE, CACHE_CONTROL};
- use salvo_core::http::headers::{Date, HeaderMapExt};
- use salvo_core::http::uri::Uri;
--use salvo_core::http::{HeaderMap, HeaderValue};
-+use salvo_core::http::{HeaderMap, HeaderValue, StatusCode};
- use salvo_core::hyper::Request as HyperRequest;
- use serde::Deserialize;
- use serde::de::DeserializeOwned;
-@@ -50,6 +50,7 @@ pub(super) type HyperClient = Client<HttpsConnector<HttpConnector>, Full<Bytes>>
- const OIDC_HTTP_TIMEOUT: Duration = Duration::from_secs(10);
- const OIDC_CONFIG_MAX_BYTES: usize = 64 * 1024;
- const OIDC_JWKS_MAX_BYTES: usize = 1024 * 1024;
-+const OIDC_DISCOVERY_MAX_AGE: Duration = Duration::from_secs(3600);
- // Freshness is independent from refresh admission. Sequential unknown kids and
- // responses requiring per-use validation must not amplify provider traffic.
- const OIDC_REVALIDATION_INTERVAL: Duration = Duration::from_secs(1);
-@@ -99,6 +100,7 @@ fn resolve_or_else<T, E>(
- pub struct OidcDecoder {
-     issuer: String,
-     http_client: HyperClient,
-+    jwks_uri: Arc<RwLock<Option<(Uri, Instant)>>>,
-     cache: Arc<RwLock<JwkSetStore>>,
-     cache_state: Arc<CacheState>,
-     notifier: Arc<Notify>,
-@@ -255,6 +257,7 @@ where
-         let decoder = OidcDecoder {
-             issuer,
-             http_client,
-+            jwks_uri: Arc::new(RwLock::new(None)),
-             cache,
-             cache_state,
-             notifier: Arc::new(Notify::new()),
-@@ -319,14 +322,29 @@ impl OidcDecoder {
-         }
-         Ok(config)
-     }
--    async fn jwks_uri(&self) -> Result<String, JwtAuthError> {
--        Ok(self.get_config().await?.jwks_uri)
-+    async fn discover_jwks_uri(&self) -> Result<Uri, JwtAuthError> {
-+        let uri = self.get_config().await?.jwks_uri.parse::<Uri>()?;
-+        *self.jwks_uri.write().await = Some((uri.clone(), Instant::now()));
-+        Ok(uri)
-     }
- 
--    /// Triggers an HTTP Request to get a fresh `JwkSet`
--    async fn get_jwks(&self) -> Result<JwkSetFetch, JwtAuthError> {
--        let uri = self.jwks_uri().await?.parse::<Uri>()?;
--        // Get the jwks endpoint
-+    async fn resolve_jwks_uri(&self) -> Result<(Uri, bool), JwtAuthError> {
-+        {
-+            let cached = self.jwks_uri.read().await;
-+            if let Some((uri, fetched_at)) = cached.as_ref()
-+                && fetched_at.elapsed() < OIDC_DISCOVERY_MAX_AGE
-+            {
-+                return Ok((uri.clone(), true));
-+            }
-+        }
-+        Ok((self.discover_jwks_uri().await?, false))
-+    }
-+
-+    async fn fetch_jwks_response(
-+        &self,
-+        uri: Uri,
-+    ) -> Result<(salvo_core::hyper::Response<salvo_core::hyper::body::Incoming>, Instant), JwtAuthError>
-+    {
-         tracing::debug!("Requesting JWKS From Uri: {uri}");
-         let request_started = Instant::now();
-         let mut request = HyperRequest::new(Full::new(Bytes::new()));
-@@ -337,6 +355,13 @@ impl OidcDecoder {
-         let res = timeout(OIDC_HTTP_TIMEOUT, self.http_client.request(request))
-             .await
-             .map_err(|_| JwtAuthError::OidcHttpTimeout)??;
-+        Ok((res, request_started))
-+    }
-+
-+    /// Triggers an HTTP Request to get a fresh `JwkSet`
-+    async fn get_jwks(&self) -> Result<JwkSetFetch, JwtAuthError> {
-+        let (uri, from_cache) = self.resolve_jwks_uri().await?;
-+        let (res, request_started) = self.fetch_jwks_request_with_fallback(uri, from_cache).await?;
-         if !res.status().is_success() {
-             return Err(JwtAuthError::OidcHttpStatus(res.status()));
-         }
-@@ -359,6 +384,22 @@ impl OidcDecoder {
-         })
-     }
- 
-+    async fn fetch_jwks_request_with_fallback(
-+        &self,
-+        uri: Uri,
-+        from_cache: bool,
-+    ) -> Result<(salvo_core::hyper::Response<salvo_core::hyper::body::Incoming>, Instant), JwtAuthError>
-+    {
-+        let (res, started) = self.fetch_jwks_response(uri.clone()).await?;
-+        if from_cache && matches!(res.status(), StatusCode::NOT_FOUND | StatusCode::GONE) {
-+            let refreshed = self.discover_jwks_uri().await?;
-+            if refreshed != uri {
-+                return self.fetch_jwks_response(refreshed).await;
-+            }
-+        }
-+        Ok((res, started))
-+    }
-+
-     /// Triggers an immediate update from the JWKS URL
-     /// Publishes response age, restrictions, and key material under one write lock.
-     async fn update_cache(&self) -> Result<UpdateAction, JwtAuthError> {
-@@ -417,43 +458,66 @@ impl OidcDecoder {
-             read.restrictions.revalidate || read.restrictions.no_store
-         };
-         if requires_validation {
--            return self.revalidate_for_use(kid).await;
-+            return self.revalidate_for_use(kid, false).await;
-         }
--        // Check to see if we have the kid
--        if let Ok(Some(key)) = self.get_kid(kid).await {
--            // if we have it, then return it
--            Ok(key)
--        } else {
--            // The initiating lookup owns
-```
-
-**File**: `crates/jwt-auth/src/oidc/cache.rs` (modified, +25/-0)
-```diff
-@@ -210,6 +210,7 @@ pub struct CacheState {
-     is_revalidating: AtomicBool,
-     is_error: AtomicBool,
-     last_revalidation: Mutex<Option<Instant>>,
-+    last_miss_revalidation: Mutex<Option<Instant>>,
- }
- 
- impl CacheState {
-@@ -225,6 +226,7 @@ impl CacheState {
-             is_revalidating: AtomicBool::new(false),
-             is_error: AtomicBool::new(false),
-             last_revalidation: Mutex::new(None),
-+            last_miss_revalidation: Mutex::new(None),
-         }
-     }
-     /// Check is the cache is error
-@@ -290,6 +292,18 @@ impl CacheState {
-         true
-     }
- 
-+    pub(super) fn begin_miss_revalidation_after(&self, interval: Duration) -> bool {
-+        let mut last = self
-+            .last_miss_revalidation
-+            .lock()
-+            .unwrap_or_else(|poisoned| poisoned.into_inner());
-+        if last.is_some_and(|last| last.elapsed() < interval) || !self.begin_revalidation() {
-+            return false;
-+        }
-+        *last = Some(Instant::now());
-+        true
-+    }
-+
-     /// Mark the cache as no longer revalidating.
-     pub fn finish_revalidation(&self) {
-         let mut last = self
-@@ -303,6 +317,17 @@ impl CacheState {
-         }
-         self.is_revalidating.store(false, Ordering::Release);
-     }
-+
-+    pub(super) fn finish_miss_revalidation(&self) {
-+        let mut last = self
-+            .last_miss_revalidation
-+            .lock()
-+            .unwrap_or_else(|poisoned| poisoned.into_inner());
-+        if last.is_some() {
-+            *last = Some(Instant::now());
-+        }
-+        self.is_revalidating.store(false, Ordering::Release);
-+    }
- }
- 
- impl Default for CacheState {
-```
-
-**File**: `crates/session/src/lib.rs` (modified, +462/-8)
-```diff
-@@ -82,7 +82,10 @@ pub use saysion::{CookieStore, MemoryStore, Session, SessionStore};
- 
- /// Key for store data in depot.
- pub const SESSION_KEY: &str = "::salvo::session";
-+const REPLACED_SESSIONS_KEY: &str = "::salvo::session::replaced";
- const BASE64_DIGEST_LEN: usize = 44;
-+const MAX_SIGNATURE_CHECKS: usize = 32;
-+const MAX_STORE_LOADS: usize = 4;
- 
- /// Trait for `Depot` to get and set session.
- pub trait SessionDepotExt {
-@@ -99,6 +102,16 @@ pub trait SessionDepotExt {
- impl SessionDepotExt for Depot {
-     #[inline]
-     fn set_session(&mut self, session: Session) -> &mut Self {
-+        if let Some(previous) = self.take_session()
-+            && previous.id() != session.id()
-+        {
-+            match self.get_mut::<Vec<Session>>(REPLACED_SESSIONS_KEY) {
-+                Ok(replaced) => replaced.push(previous),
-+                Err(_) => {
-+                    self.insert(REPLACED_SESSIONS_KEY, vec![previous]);
-+                }
-+            }
-+        }
-         self.insert(SESSION_KEY, session);
-         self
-     }
-@@ -420,10 +433,8 @@ where
-         res: &mut Response,
-         ctrl: &mut FlowCtrl,
-     ) {
--        let cookie = req.cookies().get(&self.cookie_name);
--        let cookie_value = cookie.and_then(|cookie| self.verify_signature(cookie.value()).ok());
--
--        let loaded = match self.load(cookie_value).await {
-+        depot.remove(REPLACED_SESSIONS_KEY);
-+        let loaded = match self.load_from_request(req).await {
-             Ok(session) => session,
-             Err(error) => {
-                 tracing::error!(error = ?error, "load session error");
-@@ -434,6 +445,7 @@ where
-                 None
-             }
-         };
-+        let loaded_id = loaded.as_ref().map(|session| session.id().to_owned());
-         let is_new = loaded.is_none();
-         let mut session = loaded.unwrap_or_default();
-         if let Some(ttl) = self.session_ttl {
-@@ -445,28 +457,64 @@ where
-             }
-         }
- 
--        depot.set_session(session);
-+        depot.insert(SESSION_KEY, session);
- 
-         ctrl.call_next(req, depot, res).await;
-         if ctrl.is_ceased() {
-             return;
-         }
- 
--        let session = depot.take_session().expect("session should exist in depot");
-+        let replaced_sessions = depot
-+            .remove(REPLACED_SESSIONS_KEY)
-+            .and_then(|v| v.downcast::<Vec<Session>>().ok())
-+            .map(|v| *v)
-+            .unwrap_or_default();
-+        let Some(session) = depot.take_session() else {
-+            let _ = self
-+                .destroy_replaced_loaded(replaced_sessions, loaded_id.as_deref(), None, res, ctrl)
-+                .await;
-+            return;
-+        };
-         if session.is_destroyed() {
-+            let destroyed_id = session.id().to_owned();
-             if let Err(e) = self.store.destroy_session(session).await {
-                 tracing::error!(error = ?e, "unable to destroy session");
-                 if self.store_error_policy == StoreErrorPolicy::FailClosed {
-                     Self::store_unavailable(res, ctrl);
-                     return;
-                 }
-             }
-+            if !self
-+                .destroy_replaced_loaded(
-+                    replaced_sessions,
-+                    loaded_id.as_deref(),
-+                    Some(destroyed_id.as_str()),
-+                    res,
-+                    ctrl,
-+                )
-+                .await
-+            {
-+                return;
-+            }
-             let secure_cookie =
-                 self.same_site_policy == SameSite::None || self.secure_cookie_policy.is_secure(req);
-             res.remove_cookie_with(self.build_removal_cookie(secure_cookie));
-         } else if self.save_unchanged || session.data_changed() {
-+            let active_id = session.id().to_owned();
-             match self.store.store_session(session).await {
-                 Ok(cookie_value) => {
-+                    if !self
-+                        .destroy_replaced_loaded(
-+                            replaced_sessions,
-+                            loaded_id.as_deref(),
-+                            Some(active_id.as_str()),
-+                            res,
-+                            ctrl,
-+                        )
-+                        .await
-+                    {
-+                        return;
-+                    }
-                     if let Some(cookie_value) = cookie_value {
-                         let secure_cookie = self.same_site_policy == SameSite::None
-                             || self.secure_cookie_policy.is_secure(req);
-@@ -481,6 +529,16 @@ where
-                     }
-                 }
-             }
-+        } else {
-+            let _ = self
-+                .destroy_replaced_loaded(
-+                    replaced_sessions,
-+                    loaded_id.as_deref(),
-+                    Some(session.id()),
-+                    res,
-+                    ctrl,
-+                )
-+                .await;
-         }
-     }
- }
-@@ -5
-```
-
----
-
-### Incident Patch 2: `7d919d69` (2026-12-05)
-**Commit Message**: fix(websocket,proxy): comply with RFC 6455 version/upgrade negotiation and fix proxy URL/status handling (#2046)
-
-* fix(websocket,proxy): comply with RFC 6455 version/upgrade negotiation and fix proxy URL/status handling
-
-* fix(proxy,core): expose Error::source so wrapped client timeouts map to 504
-
-**File**: `crates/core/src/error.rs` (modified, +23/-1)
-```diff
-@@ -198,7 +198,29 @@ impl Display for Error {
-     }
- }
- 
--impl StdError for Error {}
-+impl StdError for Error {
-+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
-+        match self {
-+            Self::Hyper(e) => Some(e),
-+            Self::HttpParse(e) => Some(e),
-+            Self::HttpStatus(e) => Some(e),
-+            Self::Io(e) => Some(e),
-+            Self::SerdeJson(e) => Some(e),
-+            Self::InvalidUri(e) => Some(e),
-+            #[cfg(feature = "quinn")]
-+            Self::H3Connection(e) => Some(e),
-+            #[cfg(feature = "quinn")]
-+            Self::H3Stream(e) => Some(e),
-+            #[cfg(feature = "quinn")]
-+            Self::H3SendDatagram(e) => Some(e),
-+            #[cfg(feature = "anyhow")]
-+            Self::Anyhow(e) => Some(e.as_ref()),
-+            #[cfg(feature = "eyre")]
-+            Self::Eyre(e) => Some(e.as_ref()),
-+            Self::Other(e) => Some(e.as_ref()),
-+        }
-+    }
-+}
- 
- impl From<Infallible> for Error {
-     #[inline]
-```
-
-**File**: `crates/extra/src/websocket.rs` (modified, +60/-13)
-```diff
-@@ -398,26 +398,38 @@ impl WebSocketUpgrade {
-             tracing::debug!("missing connection upgrade");
-             return Err(StatusError::bad_request().brief("missing connection upgrade"));
-         }
--        // Per RFC 7230 §6.7 the Upgrade token is case-insensitive. Use the byte-level
--        // ASCII compare so we don't allocate a fresh `String` on every request.
-+        // Per RFC 9110 §7.8, `Upgrade` is a comma-separated list of case-insensitive
-+        // protocol tokens that may span one or more header fields.
-         let matched = req_headers
--            .get(UPGRADE)
--            .and_then(|v| v.to_str().ok())
--            .is_some_and(|v| v.eq_ignore_ascii_case("websocket"));
-+            .get_all(UPGRADE)
-+            .iter()
-+            .filter_map(|v| v.to_str().ok())
-+            .flat_map(|v| v.split(','))
-+            .any(|token| token.trim().eq_ignore_ascii_case("websocket"));
-         if !matched {
-             tracing::debug!("missing upgrade header or it is not websocket");
-             return Err(StatusError::bad_request()
-                 .brief("missing upgrade header or it is not websocket"));
-         }
--        let matched = req_headers.get_all(SEC_WEBSOCKET_VERSION).iter().count() != 1 || !req_headers
--            .get(SEC_WEBSOCKET_VERSION)
--            .and_then(|v| v.to_str().ok())
--            .map(|v| v == "13")
--            .unwrap_or(false);
--        if matched {
-+        let mut versions = req_headers.get_all(SEC_WEBSOCKET_VERSION).iter();
-+        let Some(version_header) = versions.next() else {
-+            tracing::debug!("missing sec-websocket-version header");
-+            return Err(StatusError::bad_request().brief("missing sec-websocket-version header"));
-+        };
-+        if versions.next().is_some() {
-+            tracing::debug!("multiple sec-websocket-version headers");
-+            return Err(StatusError::bad_request().brief("multiple sec-websocket-version headers"));
-+        }
-+        if version_header
-+            .to_str()
-+            .ok()
-+            .map(str::trim)
-+            .is_none_or(|v| v != "13")
-+        {
-             tracing::debug!("websocket version is not 13");
--            res.add_header(SEC_WEBSOCKET_VERSION, "13", true).expect("static version is valid");
--            return Err(StatusError::bad_request().brief("websocket version is not 13"));
-+            res.add_header(SEC_WEBSOCKET_VERSION, "13", true)
-+                .expect("static version is valid");
-+            return Err(StatusError::upgrade_required().brief("websocket version is not 13"));
-         }
-         use base64::Engine as _;
-         let mut keys = req_headers.get_all(SEC_WEBSOCKET_KEY).iter();
-@@ -1244,4 +1256,39 @@ mod tests {
-             Some(&HeaderValue::from_static("chat.v1")),
-         );
-     }
-+
-+    #[tokio::test]
-+    async fn test_websocket_multi_token_upgrade_and_version_negotiation_426() {
-+        let service = Service::new(Router::new().goal(connect));
-+
-+        // Unsupported version returns 426 Upgrade Required + Sec-WebSocket-Version: 13 (RFC 6455 §4.4).
-+        let res = TestClient::get("http://127.0.0.1:5801")
-+            .add_header(CONNECTION, "keep-alive, Upgrade", true)
-+            .add_header(UPGRADE, "h2c, WebSocket", true)
-+            .add_header(SEC_WEBSOCKET_KEY, "6D69KGBOr4Re+Nj6zx9aQA==", true)
-+            .add_header(SEC_WEBSOCKET_VERSION, "8", true)
-+            .send(&service)
-+            .await;
-+        assert_eq!(res.status_code, Some(StatusCode::UPGRADE_REQUIRED));
-+        assert_eq!(
-+            res.headers().get(SEC_WEBSOCKET_VERSION),
-+            Some(&HeaderValue::from_static("13"))
-+        );
-+
-+        // Multi-token Upgrade header passes Upgrade validation (reaching OnUpgrade check in TestClient).
-+        let mut res = TestClient::get("http://127.0.0.1:5801")
-+            .add_header(CONNECTION, "keep-alive, Upgrade", true)
-+            .add_header(UPGRADE, "h2c, WebSocket", true)
-+            .add_header(SEC_WEBSOCKET_KEY, "6D69KGBOr4Re+Nj6zx9aQA==", true)
-+            .add_header(SEC_WEBSOCKET_VERSION, "13", true)
-+            .send(&service)
-+            .await;
-+        assert_eq!(res.status_code, Some(StatusCode::BAD_REQUEST));
-+        assert!(
-+            res.take_string()
-+                .await
-+                .unwrap()
-+                .contains("websocket upgrade state is missing")
-+        );
-+    }
- }
-```
-
-**File**: `crates/proxy/src/lib.rs` (modified, +143/-3)
-```diff
-@@ -343,7 +343,8 @@ pub fn standard_host_header_getter(
- 
-         if let Some(scheme) = forward_uri.scheme_str()
-             && let Some(port) = forward_uri.port_u16()
--            && (scheme == "http" && port != 80 || scheme == "https" && port != 443)
-+            && ((matches!(scheme, "http" | "ws") && port != 80)
-+                || (matches!(scheme, "https" | "wss") && port != 443))
-         {
-             parts.push(port.to_string());
-         }
-@@ -635,6 +636,15 @@ where
-             format!("{upstream}{path_and_query}")
-         } else if path_and_query.is_empty() {
-             upstream.to_owned()
-+        } else if path_and_query.starts_with('?') {
-+            if upstream
-+                .split_once("://")
-+                .is_some_and(|(_, rest)| rest.contains('/'))
-+            {
-+                format!("{upstream}{path_and_query}")
-+            } else {
-+                format!("{upstream}/{path_and_query}")
-+            }
-         } else {
-             format!("{upstream}/{path_and_query}")
-         };
-@@ -754,7 +764,7 @@ where
-                             error_type = std::any::type_name_of_val(&e),
-                             "upstream request failed"
-                         );
--                        res.status_code(StatusCode::INTERNAL_SERVER_ERROR);
-+                        res.status_code(upstream_error_status(&e));
-                     }
-                 }
-             }
-@@ -771,6 +781,33 @@ where
-     }
- }
- 
-+fn upstream_error_status(err: &(dyn StdError + 'static)) -> StatusCode {
-+    let mut current: Option<&(dyn StdError + 'static)> = Some(err);
-+    while let Some(cause) = current {
-+        if cause
-+            .downcast_ref::<std::io::Error>()
-+            .is_some_and(|io_err| io_err.kind() == std::io::ErrorKind::TimedOut)
-+            || cause
-+                .downcast_ref::<tokio::time::error::Elapsed>()
-+                .is_some()
-+            || cause
-+                .downcast_ref::<hyper::Error>()
-+                .is_some_and(hyper::Error::is_timeout)
-+        {
-+            return StatusCode::GATEWAY_TIMEOUT;
-+        }
-+        #[cfg(feature = "reqwest-client")]
-+        if cause
-+            .downcast_ref::<reqwest::Error>()
-+            .is_some_and(reqwest::Error::is_timeout)
-+        {
-+            return StatusCode::GATEWAY_TIMEOUT;
-+        }
-+        current = cause.source();
-+    }
-+    StatusCode::BAD_GATEWAY
-+}
-+
- #[cfg(any(
-     feature = "hyper-client",
-     feature = "reqwest-client",
-@@ -966,7 +1003,7 @@ mod tests {
-                 &mut FlowCtrl::new(vec![]),
-             )
-             .await;
--        assert_eq!(res.status_code, Some(StatusCode::INTERNAL_SERVER_ERROR));
-+        assert_eq!(res.status_code, Some(StatusCode::BAD_GATEWAY));
-         assert!(!logs_contain("proxy-secret-marker"));
-         assert!(logs_contain("upstream request failed"));
-         assert!(logs_contain("/download"));
-@@ -1905,4 +1942,107 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
-             Some(&HeaderValue::from_static("ok"))
-         );
-     }
-+
-+    #[tokio::test]
-+    async fn test_proxy_query_only_path_ws_port_and_timeout_status() {
-+        let mut req =
-+            salvo_core::test::TestClient::get("http://local.example/items?x=1&y=2").build();
-+        let depot = Depot::new();
-+        let proxy = Proxy::new("http://backend.example/api", HyperClient::default());
-+        let proxied = proxy.build_proxied_request(&mut req, &depot).await.unwrap();
-+        assert_eq!(
-+            proxied.uri().to_string(),
-+            "http://backend.example/api?x=1&y=2"
-+        );
-+
-+        let bare_proxy = Proxy::new("http://backend.example", HyperClient::default());
-+        let bare_proxied = bare_proxy
-+            .build_proxied_request(&mut req, &depot)
-+            .await
-+            .unwrap();
-+        assert_eq!(
-+            bare_proxied.uri().to_string(),
-+            "http://backend.example/?x=1&y=2"
-+        );
-+
-+        let ws_uri: Uri = "ws://backend.example:9001/socket".parse().unwrap();
-+        assert_eq!(
-+            standard_host_header_getter(&ws_uri, &req, &depot).as_deref(),
-+            Some("backend.example:9001")
-+        );
-+        let wss_default: Uri = "wss://backend.example:443/socket".parse().unwrap();
-+        assert_eq!(
-+            standard_host_header_getter(&wss_default, &req, &depot).as_deref(),
-+            Some("backend.example")
-+        );
-+
-+        struct TimeoutClient;
-+        impl Client for TimeoutClient {
-+            type Error = std::io::Error;
-+            async fn execute(
-+                &self,
-+                _req: HyperRequest,
-+                _upgraded: Option<OnUpgrade>,
-+            ) -> Result<HyperResponse, Self::Error> {
-+                Err(std::io::Error::new(
-+                    std::io::ErrorKind::TimedOut,
-+                    "upstream timed out",
-+                ))
-+            }
-+        }
-+
-+        let mut timeout_res = Response::new();
-+        Proxy::new("http://backend.example
-```
-
-**File**: `crates/proxy/tests/upgrade_selection.rs` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ async fn round_trip<C: Client>(client: C, offered: &[&str], selected: &[&str], a
-         stream.read_exact(&mut data).await.unwrap();
-         assert_eq!(&data, b"pong");
-     } else {
--        assert!(head.starts_with("HTTP/1.1 500 "), "{head}");
-+        assert!(head.starts_with("HTTP/1.1 502 "), "{head}");
-     }
-     drop(stream);
-     tokio::time::timeout(Duration::from_secs(5), &mut upstream.0)
-```
-
----
-
-### Incident Patch 3: `f118677b` (2026-12-06)
-**Commit Message**: fix(session): use saysion 0.5 metadata-only renewal and structured errors (#2063)
-
-**File**: `CHANGELOG.md` (modified, +7/-0)
-```diff
-@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+@@ -6,12 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
  
  ## [Unreleased]
  
-+### Changed
++## [1.3.0] - 2026-12-07
 +
-+- Upgrade session support to saysion 0.5. Custom session stores use native async
-+  trait methods and structured `SessionError` values. Read-only session renewal
-+  uses `touch_session` to preserve concurrent data writes; malformed tokens and
-+  lifecycle conflicts use saysion's error predicates.
++### Added
 +
++- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
++  middleware and `Coupler` implementations.
++- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
++- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
++- Add `without_signing` session constructors for stores that already authenticate
++  their payloads or use high-entropy server-side tokens.
++- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
++  expiration sweeping for the TUS disk store.
++
+ ### Changed
+ 
+ - Upgrade session support to saysion 0.5. Custom session stores use native async
+   trait methods and structured `SessionError` values. Read-only session renewal
+   uses `touch_session` to preserve concurrent data writes; malformed tokens and
+   lifecycle conflicts use saysion's error predicates.
++- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
++- Align `#[endpoint]` extraction, return types, and parameter destructuring with
++  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
++- Reduce routing allocations with inline path segments and unboxed built-in
++  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
++- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
++
++### Fixed
++
++- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
++  tasks, and preserve middleware short-circuiting on 400, 404, and 405 responses.
++- Validate HTTP/1.1 transport schemes and request-target forms, handle complete
++  HTTP/3 buffers, and correct WebSocket version and upgrade negotiation.
++- Bound range parsing and cached body reads, validate JSON extraction shapes,
++  and preserve body failures when extracting `Option<T>`.
++- Harden OIDC refresh budgets, session cookie parsing and HMAC name binding,
++  CSRF proof verification, and embedded SVG content disposition.
++- Correct CORS preflight grants and cache variation, bound blocking compression
++  tasks, skip compression for default SSE responses, and preserve flash on 3xx.
++- Honor custom rustls providers, avoid unsupported native-tls HTTP/2 negotiation,
++  harden ACME renewal, and fix proxy URL and status handling.
++- Preserve OpenTelemetry propagator context and avoid counting rejected requests
++  or clock jumps in rate guards; bound TUS metadata parsing and Moka store limits.
++- Omit connection-specific headers on HTTP/2 and HTTP/3 timeouts and discard
++  partially parsed cookies after errors.
+ 
  ## [1.2.2] - 2026-12-02
  
- ### Fixed
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +22/-22)
 ```diff
-@@ -118,7 +118,7 @@ ring = "0.17"
- rust_decimal = "1"
- rustls = { version = "0.23.46", default-features = false }
- rust-embed = { version = ">= 6, <= 9" }
--saysion = "0.4"
-+saysion = "0.5"
- serde = "1"
- serde_json = "1"
- serde-xml-rs = "0.8"
-```
-
-**File**: `crates/session/src/lib.rs` (modified, +18/-21)
-```diff
-@@ -557,7 +557,12 @@ where
-                 && !session.data_changed()
-                 && replaced_sessions.is_empty()
-                 && loaded_id.as_deref() == Some(active_id.as_str());
--            match self.store.store_session(session).await {
-+            let saved = if passive_renewal_only {
-+                self.store.touch_session(session).await
-+            } else {
-+                self.store.store_session(session).await
-+            };
-+            match saved {
-                 Ok(cookie_value) => {
-                     if !self
-                         .destroy_replaced_loaded(
-@@ -578,7 +583,7 @@ where
-                         res.add_cookie(cookie);
-                     }
-                 }
--                Err(e) if passive_renewal_only && e.downcast_ref::<SessionConflict>().is_some() => {
-+                Err(e) if passive_renewal_only && e.is_conflict() => {
-                     tracing::debug!(
-                         error = ?e,
-                         "skipping passive renewal of concurrently removed or rotated session"
-@@ -627,12 +632,7 @@ where
-         let session = match cookie_value {
-             Some(cookie_value) => match self.store.load_session(cookie_value).await {
-                 Ok(session) => session,
--                Err(error)
--                    if error
--                        .downcast_ref::<saysion::base64::DecodeError>()
--                        .is_some()
--                        || error.downcast_ref::<SessionConflict>().is_some() =>
--                {
-+                Err(error) if error.is_invalid_token() || error.is_conflict() => {
-                     tracing::debug!(
-                         error = ?error,
-                         "ignoring unrecognized or conflicted session cookie value"
-@@ -878,31 +878,28 @@ mod tests {
-         operation: &'static str,
-     }
+@@ -3,7 +3,7 @@ members = ["crates/*"]
+ resolver = "3"
  
--    #[async_trait]
-     impl SessionStore for FailingStore {
-         async fn load_session(&self, value: String) -> saysion::Result<Option<Session>> {
-             if self.operation == "load" {
--                return Err(saysion::Error::msg("injected load failure"));
--            }
--            // Model a remote backend's serialization boundary: MemoryStore clones
--            // share interior state and would mutate before store_session is called.
--            match self.inner.load_session(value).await? {
--                Some(session) => {
--                    let encoded = CookieStore.store_session(session).await?.unwrap();
--                    CookieStore.load_session(encoded).await
--                }
--                None => Ok(None),
-+                return Err(saysion::SessionError::backend(std::io::Error::other(
-+                    "injected load failure",
-+                )));
-             }
-+            self.inner.load_session(value).await
-         }
-         async fn store_session(&self, session: Session) -> saysion::Result<Option<String>> {
-             if self.operation == "save" {
--                return Err(saysion::Error::msg("injected save failure"));
-+                return Err(saysion::SessionError::backend(std::io::Error::other(
-+                    "injected save failure",
-+                )));
-             }
-             self.inner.store_session(session).await
-         }
-         async fn destroy_session(&self, session: Session) -> saysion::Result {
-             if self.operation == "destroy" {
--                return Err(saysion::Error::msg("injected destroy failure"));
-+                return Err(saysion::SessionError::backend(std::io::Error::other(
-+                    "injected destroy failure",
-+                )));
-             }
-             self.inner.destroy_session(session).await
-         }
+ [workspace.package]
+-version = "1.2.2"
++version = "1.3.0"
+ authors = ["Chris Young <chris@veco.id>"]
+ edition = "2024"
+ rust-version = "1.95"
+@@ -25,28 +25,28 @@ categories = [
+ 
+ [workspace.dependencies]
+ # Internal crate requirements track workspace.package.version.
+-salvo_macros = { version = "1.2.2", path = "crates/macros", default-features = false }
+-salvo_core = { version = "1.2.2", path = "crates/core", default-features = false }
+-salvo_extra = { version = "1.2.2", path = "crates/extra", default-features = false }
+-salvo-acme = { version = "1.2.2", path = "crates/acme", default-features = false }
+-salvo-compression = { version = "1.2.2", path = "crates/compression", default-features = false }
+-salvo-cache = { version = "1.2.2", path = "crates/cache", default-features = false }
+-salvo-cors = { version = "1.2.2", path = "crates/cors", default-features = false }
+-salvo-csrf = { version = "1.2.2", path = "crates/csrf", default-features = false }
+-salvo-flash = { version = "1.2.2", path = "crates/flash", default-features = false }
++salvo_macros = { version = "1.3.0", path = "crates/macros", default-features = false }
++salvo_core = { version = "1.3.0", path = "crates/core", default-features = false }
++salvo_extra = { version = "1.3.0", path = "crates/extra", default-features = false }
++salvo-acme = { version = "1.3.0", path = "crates/acme", default-features = false }
++salvo-compression = { version = "1.3.0", path = "crates/compression", default-features = false }
++salvo-cache = { version = "1.3.0", path = "crates/cache", default-features = false }
++salvo-cors = { version = "1.3.0", path = "crates/cors", default-features = false }
++salvo-csrf = { version = "1.3.0", path = "crates/csrf", default-features = false }
++salvo-flash = { version = "1.3.0", path = "crates/flash", default-features = false }
+ salvo-http3 = { version = "0.7.0", default-features = false }
+-salvo-jwt-auth = { version = "1.2.2", path = "crates/jwt-auth", default-features = false }
+-salvo-oapi = { version = "1.2.2", path = "./crates/oapi", default-features = false }
+-salvo-oapi-macros = { version = "1.2.2", path = "crates/oapi-macros", default-features = false }
+-salvo-otel = { version = "1.2.2", path = "crates/otel", default-features = false }
+-salvo-proxy = { version = "1.2.2", path = "crates/proxy", default-features = false }
+-salvo-rate-limiter = { version = "1.2.2", path = "crates/rate-limiter", default-features = false }
+-salvo-serde-util = { version = "1.2.2", path = "crates/serde-util", default-features = true }
+-salvo-serve-static = { version = "1.2.2", path = "crates/serve-static", default-features = false }
+-salvo-session = { version = "1.2.2", path = "crates/session", default-features = false }
+-salvo-craft = { version = "1.2.2", path = "crates/craft", default-features = false }
+-salvo-craft-macros = { version = "1.2.2", path = "crates/craft-macros", default-features = false }
+-salvo-tus = { version = "1.2.2", path = "crates/tus", default-features = false }
++salvo-jwt-auth = { version = "1.3.0", path = "crates/jwt-auth", default-features = false }
++salvo-oapi = { version = "1.3.0", path = "./crates/oapi", default-features = false }
++salvo-oapi-macros = { version = "1.3.0", path = "crates/oapi-macros", default-features = false }
++salvo-otel = { version = "1.3.0", path = "crates/otel", default-features = false }
++salvo-proxy = { version = "1.3.0", path = "crates/proxy", default-features = false }
++salvo-rate-limiter = { version = "1.3.0", path = "crates/rate-limiter", default-features = false }
++salvo-serde-util = { version = "1.3.0", path = "crates/serde-util", default-features = true }
++salvo-serve-static = { version = "1.3.0", path = "crates/serve-static", default-features = false }
++salvo-session = { version = "1.3.0", path = "crates/session", default-features = false }
++salvo-craft = { version = "1.3.0", path = "crates/craft", default-features = false }
++salvo-craft-macros = { version = "1.3.0", path = "crates/craft-macros", default-features = false }
++salvo-tus = { version = "1.3.0", path = "crates/tus", default-features = false }
+ 
+ certon = "0.4"
+ 
 ```
 
-**File**: `crates/session/tests/passive_renewal.rs` (added, +202/-0)
+**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,202 @@
-+#![allow(clippy::unwrap_used)]
-+//! Passive renewal must preserve data written by an independent request.
-+
-+use std::sync::Arc;
-+use std::sync::atomic::{AtomicUsize, Ordering};
-+use std::time::Duration;
-+
-+use salvo_core::http::header::{COOKIE, SET_COOKIE};
-+use salvo_core::prelude::*;
-+use salvo_core::test::{ResponseExt, TestClient};
-+use salvo_session::{MemoryStore, Session, SessionDepotExt, SessionHandler, SessionStore};
-+
-+#[derive(Clone)]
-+struct RenewalStore {
-+    inner: MemoryStore,
-+    cookie: String,
-+    stores: Arc<AtomicUsize>,
-+    touches: Arc<AtomicUsize>,
-+}
-+
-+impl SessionStore for RenewalStore {
-+    async fn load_session(&self, cookie: String) -> saysion::Result<Option<Session>> {
-+        self.inner.load_session(cookie).await
-+    }
-+
-+    async fn store_session(&self, session: Session) -> saysion::Result<Option<String>> {
-+        self.stores.fetch_add(1, Ordering::SeqCst);
-+        self.inner.store_session(session).await
-+    }
-+
-+    async fn touch_session(&self, session: Session) -> saysion::Result<Option<String>> {
-+        self.touches.fetch_add(1, Ordering::SeqCst);
-+        // Model a database's metadata-only update: renew the latest stored
-+        // record, rather than overwriting it with the request's stale data.
-+        let mut current = self
-+            .inner
-+            .load_session(self.cookie.clone())
-+            .await?
-+            .ok_or(saysion::SessionConflict)?;
-+        assert_eq!(session.id(), current.id());
-+        current.set_expiry(*session.expiry().expect("middleware configured a TTL"));
-+        self.inner.store_session(current).await
-+    }
-+
-+    async fn destroy_session(&self, session: Session) -> saysion::Result {
-+        self.inner.destroy_session(session).await
-+    }
-+
-+    async fn clear_store(&self) -> saysion::Result {
-+        self.inner.clear_store().await
-+    }
-+}
-+
-+async fn seeded_store() -> RenewalStore {
-+    let inner = MemoryStore::new();
-+    let mut session = Session::new();
-+    session.insert("value", 1_u64).unwrap();
-+    session.set_principal("alice");
-+    session.expire_in(Duration::from_secs(60));
-+    let cookie = inner.store_session(session).await.unwrap().unwrap();
-+    RenewalStore {
-+        inner,
-+        cookie,
-+        stores: Arc::default(),
-+        touches: Arc::default(),
-+    }
-+}
-+
-+fn cookie_pair(response: &Response) -> &str {
-+    response.headers()[SET_COOKIE]
-+        .to_str()
-+        .unwrap()
-+        .split(';')
-+        .next()
-+        .unwrap()
-+}
-+
-+#[tokio::test]
-+async fn passive_renewal_preserves_concurrent_data_and_principal_changes() {
-+    for save_unchanged in [true, false] {
-+        let store = seeded_store().await;
-+        let old_expiry = store
-+            .load_session(store.cookie.clone())
-+            .await
-+            .unwrap()
-+            .unwrap()
-+            .expiry()
-+            .copied();
-+        let handler = SessionHandler::without_signing(store.clone())
-+            .save_unchanged(save_unchanged)
-+            .build()
-+            .unwrap();
-+        let service = Service::new(
-+            Router::new()
-+                .hoop(handler)
-+                .get(ConcurrentWrite(store.clone())),
-+        );
-+        let mut response = TestClient::get("http://localhost/")
-+            .add_header(COOKIE, format!("salvo.session.id={}", store.cookie), true)
-+            .send(&service)
-+            .await;
-+        assert_eq!(response.status_code, Some(StatusCode::OK));
-+        assert_eq!(response.take_string().await.unwrap(), "read:1");
-+        assert!(!response.headers().contains_key(SET_COOKIE));
-+        let saved = store
-+            .load_session(store.cookie.clone())
-+            .await
-+            .unwrap()
-+            .unwrap();
-+        assert_eq!(saved.get::<u64>("value"), Some(2));
-+        assert_eq!(saved.principal().as_deref(), Some("bob"));
-+        assert!(saved.expiry().copied() > old_expiry);
-+        assert_eq!(store.touches.load(Ordering::SeqCst), 1);
-+        assert_eq!(store.stores.load(Ordering::SeqCst), 0);
-+    }
-+}
-+
-+struct ConcurrentWrite(RenewalStore);
-+
-+#[async_trait]
-+impl Handler for ConcurrentWrite {
-+    async fn handle(
-+        &self,
-+        _req: &mut Request,
-+        depot: &mut Depot,
-+        res: &mut Response,
-+        _ctrl: &mut FlowCtrl,
-+    ) {
-+        let value = depot.session().unwrap().get::<u64>("value").unwrap();
-+        // Another request commits after middleware has loaded its snapshot.
-+        let mut concurrent = self
-+            .0
-+            .load_session(self.0.cookie.clone())
-+            .await
-+            .unwrap()
-+            .unwrap();
-+        concurrent.insert("value", 2_u64).unwrap();
-+        concurrent.set_principal("bob");
-+        self.0.inner.store_session(concurrent).await.unwrap();
-+        res.render(format!("read:{value}"));
-+    }
-+}
-+
-+#[handler]
-+async fn edit(req: &mut Request, depot: &mut Depot) -> &'static str {
-+    let session = depot.session_mut().u
+@@ -691,14 +691,14 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+ 
+ [[package]]
+ name = "salvo"
+-version = "1.2.2"
++version = "1.3.0"
+ dependencies = [
+  "salvo_core",
+ ]
+ 
+ [[package]]
+ name = "salvo-serde-util"
+-version = "1.2.2"
++version = "1.3.0"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -707,7 +707,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "salvo_core"
+-version = "1.2.2"
++version = "1.3.0"
+ dependencies = [
+  "async-trait",
+  "base64 0.23.1",
+@@ -747,7 +747,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "salvo_macros"
+-version = "1.2.2"
++version = "1.3.0"
+ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+```
+
+**File**: `examples/mcp/README.md` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ For a standalone application, enable these features:
+ 
+ ```toml
+ [dependencies]
+-salvo = { version = "1.2.2", features = ["tower-compat"] }
++salvo = { version = "1.3.0", features = ["tower-compat"] }
+ rmcp = { version = "3.5.1", features = ["server", "transport-streamable-http-server"] }
+ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+ ```
+```
+
+---
+
+### Incident Patch 2: `2722f1a5` (2026-12-07)
+**Commit Message**: docs: remove CLI and learn more sections from READMEs
+
+**File**: `README.md` (modified, +0/-16)
+```diff
+@@ -164,22 +164,6 @@ let listener = TcpListener::new("0.0.0.0:443")
+     .quinn("0.0.0.0:443"); // HTTP/3 support
+ ```
+ 
+-## CLI Tool
+-
+-```bash
+-cargo install salvo-cli
+-salvo new my_project
+-```
+-
+-## Learn More
+-
+-- [Official Website](https://salvo.rs)
+-- [API Documentation](https://docs.rs/salvo)
+-- [Examples](./examples/)
+-- [mTLS authentication and certificate-based authorization](./examples/mtls-rustls/)
+-- [MCP server using the Rust SDK and Tower compatibility](./examples/mcp/)
+-- [Feature-specific crates](./crates/)
+-
+ ## Performance
+ 
+ Salvo consistently ranks among the fastest Rust web frameworks:
+```
+
+**File**: `README.zh-hant.md` (modified, +0/-15)
+```diff
+@@ -165,21 +165,6 @@ let listener = TcpListener::new("0.0.0.0:443")
+     .quinn("0.0.0.0:443"); // HTTP/3 支援
+ ```
+ 
+-## CLI 工具
+-
+-```bash
+-cargo install salvo-cli
+-salvo new my_project
+-```
+-
+-## 了解更多
+-
+-- [官方網站](https://salvo.rs)
+-- [API 文件](https://docs.rs/salvo)
+-- [範例程式碼](./examples/)
+-- [mTLS 認證與基於用戶端憑證的授權](./examples/mtls-rustls/)
+-- [按功能拆分的 crate](./crates/)
+-
+ ## 推薦專案
+ 
+ - **[Savhub](https://github.com/savhub-ai/savhub)** - 輕鬆管理你的 AI 技能。基於 Salvo 構建的 AI 能力管理和分享平台。
+```
+
+**File**: `README.zh.md` (modified, +0/-15)
+```diff
+@@ -167,21 +167,6 @@ let listener = TcpListener::new("0.0.0.0:443")
+     .quinn("0.0.0.0:443"); // HTTP/3 支持
+ ```
+ 
+-## CLI 工具
+-
+-```bash
+-cargo install salvo-cli
+-salvo new my_project
+-```
+-
+-## 了解更多
+-
+-- [官方网站](https://salvo.rs)
+-- [API 文档](https://docs.rs/salvo)
+-- [示例代码](./examples/)
+-- [mTLS 认证与基于客户端证书的授权](./examples/mtls-rustls/)
+-- [按功能拆分的 crate](./crates/)
+-
+ ## 推荐项目
+ 
+ - **[Savhub](https://github.com/savhub-ai/savhub)** - 轻松管理你的 AI 技能。基于 Salvo 构建的 AI 能力管理和分享平台。
 ```
 
 #### Recent Merged Pull Requests:
@@ -2862,44 +2197,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. jwt-auth,session): harden OIDC refresh budgets and session cookie handling
+## X. Release 1.3.0
 
 **RULE**:
-When implementing operations in `crates/jwt-auth/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e77174ca`: jwt-auth,session): harden OIDC refresh budgets and session cookie handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2fd19ddf`: Release 1.3.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jwt-auth/src/lib.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-impl JwtAuthError {
-    /// Returns `true` when validation failed due to a transient OIDC discovery or JWKS
-    /// upstream transport/server failure rather than a malformed or rejected token.
-    ///
-    /// Applications using [`JwtAuth::force_passed`] can inspect this via
-    /// [`JwtAuthDepotExt::jwt_auth_error_typed`] to return `503 Service Unavailable`
-    /// instead of `401 Unauthorized` when desired.
-    #[cfg(feature = "oidc")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "oidc")))]
-    #[must_use]
-    pub fn is_transient_upstream_error(&self) -> bool {
-        match self {
-            Self::ClientError(_)
-            | Self::Hyper(_)
-            | Self::OidcHttpTimeout
-            | Self::OidcBodyRead(_) => true,
-            Self::OidcHttpStatus(status) => {
-                status.is_server_error() || *status == StatusCode::TOO_MANY_REQUESTS
-            }
-            _ => false,
-        }
-    }
-}
+## [1.3.0] - 2026-12-07
 
+### Added
+
+- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
+  middleware and `Coupler` implementations.
+- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
+- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
+- Add `without_signing` session constructors for stores that already authenticate
+  their payloads or use high-entropy server-side tokens.
+- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
+  expiration sweeping for the TUS disk store.
+
+- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
+- Align `#[endpoint]` extraction, return types, and parameter destructuring with
+  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
+- Reduce routing allocations with inline path segments and unboxed built-in
+  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
+- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
+
+### Fixed
+
+- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
+  tasks, and preserve middleware short-circuitin
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2909,7 +2244,7 @@ impl JwtAuthError {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e77174ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2fd19ddf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

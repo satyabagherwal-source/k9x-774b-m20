@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T13:34:57.717Z",
+  "last_updated": "2026-12-08T13:45:45.485Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "ebf9d08c511ce7e0ecec0cd433cf40b26b825dda1f4ddd8b502538f9de0b086a",
-      "verified_at": "2026-12-06T22:56:40.965Z",
+      "content_hash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
+      "verified_at": "2026-12-08T13:45:33.184Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:56:40.965Z"
+      "last_updated": "2026-12-08T13:45:33.184Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "2a93c16691e274004b73087428832ffc37c24c3463e8596b6dd0b042f4344487",
-      "verified_at": "2026-12-07T06:42:14.390Z",
+      "content_hash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
+      "verified_at": "2026-12-08T13:45:45.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:42:14.390Z"
+      "last_updated": "2026-12-08T13:45:45.484Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -17271,14 +17271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-      "content_hash": "5ac1a91e58eaabb65931ac41244858c8a50d926321a3ae6219e3a61cc6d5f549",
-      "verified_at": "2026-12-03T22:47:21.707Z",
+      "content_hash": "0f143a066efb1db0a6acd2c242a229bbef2308ea87b436d0f97e5759a6c403fb",
+      "verified_at": "2026-12-08T13:45:30.520Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:47:21.707Z"
+      "last_updated": "2026-12-08T13:45:30.520Z"
     },
     "Jakeschincariol/arena-skill": {
       "repository": "Jakeschincariol/arena-skill",

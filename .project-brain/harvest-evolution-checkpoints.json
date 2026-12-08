@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T13:35:10.333Z",
+  "last_updated": "2026-12-08T13:45:53.489Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T11:13:32.868Z",
@@ -963,7 +963,7 @@
       "staged_for_review": 1
     },
     "salvo-rs-salvo-learnings.md": {
-      "processed_at": "2026-12-06T22:56:57.533Z",
+      "processed_at": "2026-12-08T13:45:49.247Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2153,7 +2153,7 @@
       "staged_for_review": 1
     },
     "alibaba-zvec-learnings.md": {
-      "processed_at": "2026-12-07T06:42:22.364Z",
+      "processed_at": "2026-12-08T13:45:52.116Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3028,7 +3028,7 @@
       "staged_for_review": 1
     },
     "hf-mistralai-mistral-large-4-1t-a52b-learnings.md": {
-      "processed_at": "2026-12-03T22:47:35.549Z",
+      "processed_at": "2026-12-08T13:45:51.491Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8901,
+  "total_dossiers_evaluated": 8904,
   "total_canonical_promoted": 818,
-  "total_staged_for_review": 6703
+  "total_staged_for_review": 6705
 }

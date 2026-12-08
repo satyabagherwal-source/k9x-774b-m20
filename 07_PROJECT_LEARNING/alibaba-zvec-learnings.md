@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `d1fb1be5`  
+> **Source Version**: `af852205`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:42:12.768Z  
+> **Timestamp**: 2026-12-08T13:45:44.013Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:42:12.763Z  
+> **Harvest Timestamp**: 2026-12-08T13:45:44.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16322 stars
+- **Stars / Engagement**: 16324 stars
 
 ---
 
@@ -1096,134 +1096,82 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1fb1be5` (2026-12-07)
-**Commit Message**: fix(fts): skip whitespace-only Jieba tokens (#918)
+### Incident Patch 1: `af852205` (2026-12-07)
+**Commit Message**: docs: update README highlights for v0.9.0 (#967)
 
-**File**: `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc` (modified, +25/-1)
+**File**: `README.md` (modified, +9/-9)
 ```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
+@@ -33,17 +33,17 @@
+ **Zvec** is an open-source, in-process vector database — lightweight, lightning-fast, and designed to embed directly into applications. Battle-tested within Alibaba Group, it delivers production-grade, low-latency and scalable similarity search with minimal setup.
  
- #include "jieba_tokenizer.h"
-+#include <utf8proc.h>
- #include <cstdlib>
- #include <fstream>
- #include <zvec/ailego/logger/logger.h>
-@@ -201,6 +202,29 @@ void JiebaTokenizer::reset() {
-   initialized_ = false;
- }
+ > [!Important]
+-> 🚀 **v0.8.0**
++> 🚀 **v0.9.0 Highlights**
+ >
+-> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
+-> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
+-> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
+-> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
+-    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
+-> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
+-> - **Bug fixes and improvements**: Added more flexible **UTF-8 document IDs** up to 1,024 bytes; fixed concurrent reads during segment switches, index rebuilding with deleted rows, and correctness issues in **LIKE** and floating-point range filters.
++> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
++> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
++> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
++> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
++> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by full names or component words.
++> - **Leaner, more accurate Chinese search**: Reduced **Jieba** initialization time and memory usage, and fixed false matches caused by whitespace tokens.
++> - **Richer features, stronger reliability**: **HNSW / IVF** support **PQ4/PQ8** with optional **OPQ**, the C API adds grouped vector queries, and Python offers more flexible segment and query configuration. Fixed issues with index maintenance, PQ / RaBitQ scores, concurrent reads, WAL recovery, and cross-platform compatibility.
+ >
+-> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
++> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
  
-+static bool is_whitespace_only(const std::string &word) {
-+  const auto *it = reinterpret_cast<const utf8proc_uint8_t *>(word.data());
-+  const auto *end = it + word.size();
-+  while (it < end) {
-+    utf8proc_int32_t cp;
-+    const auto bytes = utf8proc_iterate(it, end - it, &cp);
-+    if (bytes <= 0) {
-+      return false;
-+    }
-+    // Unicode White_Space consists of separators plus TAB..CR and NEL.
-+    const auto category = utf8proc_category(cp);
-+    const bool separator = category == UTF8PROC_CATEGORY_ZS ||
-+                           category == UTF8PROC_CATEGORY_ZL ||
-+                           category == UTF8PROC_CATEGORY_ZP;
-+    const bool whitespace_control = (cp >= '\t' && cp <= '\r') || cp == 0x85;
-+    if (!separator && !whitespace_control) {
-+      return false;
-+    }
-+    it += bytes;
-+  }
-+  return true;
-+}
-+
- std::vector<Token> JiebaTokenizer::tokenize(const std::string &text) const {
-   std::vector<Token> tokens;
-   if (!initialized_ || text.empty()) {
-@@ -229,7 +253,7 @@ std::vector<Token> JiebaTokenizer::tokenize(const std::string &text) const {
-   // which breaks PhraseDocIterator's strict anchor+1 adjacency check.
-   uint32_t seq = 0;
-   for (const auto &word : words) {
--    if (word.word.empty()) {
-+    if (is_whitespace_only(word.word)) {
-       continue;
-     }
-     Token token;
+ [^query-performance]: Measured on GIST 1M with L2 distance, INT8 quantization, and HNSW on a 16-core Linux ARM64 system.
+ 
 ```
 
-**File**: `tests/db/fts_query_test.cc` (modified, +30/-0)
+**File**: `README_CN.md` (modified, +9/-13)
 ```diff
-@@ -149,6 +149,36 @@ TEST_F(FtsQueryTest, NGramTokenizerEndToEnd) {
-   ASSERT_EQ(query_result.value().size(), 1u);
- }
+@@ -33,21 +33,17 @@
+ **Zvec** 是一款开源的嵌入式(进程内)向量数据库 — 轻量、极速，可直接嵌入应用程序。以极简的配置提供生产级、低延迟、可扩展的向量检索能力。
  
-+TEST_F(FtsQueryTest, JiebaMatchStringIgnoresWhitespace) {
-+  auto schema = CreateFtsSchema();
-+  schema->get_field("content")->set_index_params(FtsIndexParams("jieba"));
-+  auto result = Collection::CreateAndOpen(kTestPath, *schema, {});
-+  ASSERT_TRUE(result.has_value()) << result.error().message();
-+  auto col = result.value();
-+  std::vector<Doc> docs{MakeDoc(0, "intro", "hello world")};
-+  auto inserted = col->insert(docs);
-+  ASSERT_TRUE(inserted.has_value()) << inserted.error().message();
-+  ASSERT_EQ(inserted->size(), 1u);
-+  ASSERT_TRUE(inserted->front().ok()) << inserted->front();
-+
-+  SearchQuery query;
-+  query.target_.field_name_ = "content";
-+  query.topk_ = 10;
-+  FtsClause fts;
-+  fts.match_string_ = "xyzzy plugh";
-+  query.target_.clause_ = fts;
-+  auto hits = col->query(query);
-+  ASSERT_TRUE(hits.has_value()) << hits.error().message();
-+  EXPECT_TRUE(hits.value().empty());
-+
-+  fts.match_string_ = "hello plugh";
-+  query.target_.clause_ = fts;
-+  hits = col->query(query);
-+  ASSERT_TRUE(hits.has_value()) << hits.error().message();
-+  ASSERT_EQ(hits.value().size(), 1u);
-+  EXPECT_EQ(hits.value()[0]->pk(), "pk_0");
-+}
-+
- TEST_F(FtsQueryTest, CodeFilterBoundariesMatchString) {
-   auto schema = CreateFtsSchema();
-   auto params = std::dynamic_pointer_cast<FtsIndexParams>(
-```
-
-**File**: `tests/db/index/column/fts_column/jieba_tokenizer_test.cc` (modified, +15/-0)
-```diff
-@@ -361,6 +361,21 @@ TEST_F(JiebaEmbeddedTokenizerTest, AllModesMatchExternalDictionaryAndModel) {
-   }
- }
+ > [!IMPORTANT]
+-> 🚀 **v0.8.0**
++> 🚀 **v0.9.0 更新亮点**
+ >
+-> - **平台覆盖更广**：新增 **Intel Mac、Windows ARM64** 构建、wheel 与 SDK， **DiskANN 扩展至 Windows、Android 和 iOS**，
+-    **RaBitQ 新增 Windows x86_64 支持**。
+-> - **中文全文检索开箱即用**：内置 **Jieba 中文词典和 HMM 模型**，无需单独部署词典文件或配置词典路径。
+-> - **建图更省内存、更快**：降低 **IVF / DiskANN** 建图与合并时的峰值内存，通过向量复用与批量查找加速 **HNSW RaBitQ**
+-    建图；建图与嵌套训练更严格地遵守配置的线程数限制。
+-> - **距离计算全面提速**：大范围重构量化器和距离计算，多种量化类型与距离度量均受益， **INT4 内核**和 **Linux
+-    ARM64** 场景下尤为明显。
+-> - **更快的检索**：新增更快的 **Uniform 系列量化器**，优化 **Vamana** 图布局与预取。Uniform 量化避免逐点分数反算，但共享
+-    Min/Max 可能增大量化误差、降低召回率。
+-> - **修复与改进**：支持更灵活的 **UTF-8 文档 ID**，长度上限提升至 1,024 字节；修复分段切换时的并发读取、含删除记录的索引重建，以及
+-    **LIKE、浮点范围过滤**等正确性问题。
++> - **平台支持更广**：**RaBitQ** 支持 Linux、macOS、Android、iOS 的 ARM64 平台及 Intel Mac；**DiskANN** 支持 Intel Mac 和 Windows ARM64。
++> - **Filter 性能重点升级**：范围筛选与逐候选过滤双线提速，减少重复读取、加锁和条件计算。累计前缀范围查询基准中提速约 **6 倍**。
++> - **建图与查询开销更低**：降低 **DiskANN / IVF** 建图与合并、部分 **HNSW** 建图的内存开销，测试场景下峰值内存降低约 **一半**；仅需 ID 或少量字段的查询更轻量，并改善缓存与 DiskANN 查询内存管理。
++> - **向量检索与建图更快**：加速只读 **HNSW / Vamana** 查询、**IVF** 查询和 **Flat** 批量查询，SIFT 数据上仅返回 ID 与分数的查询基准中吞吐约翻倍；优化 HNSW 建图与 FP16 / ARM NEON 计算，减少图搜索中的候选管理开销。
++> - **代码搜索更好用**：新增可选的 **`code` 分词过滤器**，支持拆分驼峰、缩写和下划线标识符，既能搜完整名称，也能搜组成词。
++> - **中文搜索更轻、更准确**：降低 **Jieba** 初始化时间与内存占用，修复空格造成的错误匹配。
++> - **功能更丰富，运行更稳定**：**HNSW / IVF** 支持 **PQ4、PQ8** 和可选 **OPQ**，C API 新增分组向量查询，Python 提供更灵活的分段与查询配置；修复索引维护、PQ / RaBitQ 分数、并发读取、WAL 恢复及跨平台兼容问题。
+ >
+-> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
++> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
  
-+TEST_F(JiebaEmbeddedTokenizerTest, SkipsWhitespaceInEveryCutMode) {
-+  const std::string whitespace = " \t\r\n\v\f\u0085\u00a0\u2028\u2029\u3000";
-+  const std::string text = " A" + whitespace + "B! ";
-+  const auto b_offset = static_cast<uint32_t>(text.find('B'));
-+  for (const std::string mode : {"search", "mix", "full", "hmm"}) {
-+    SCOPED_TRACE(mode);
-+    JiebaTokenizer tokenizer;
-+    ASSERT_TRUE(tokenizer.init(make_config(mode)).ok());
-+    EXPECT_TRUE(tokenizer.tokenize(whitespace).empty());
-+    expect_same_tokens(
-+        tokenizer.tokenize(text),
-+        {{"A", 1, 0}, {"B", b_offset, 1}, {"!", b_offset + 1, 2}});
-+  }
-+}
-+
- TEST_F(JiebaEmbeddedTokenizerTest,
-        UserDictionariesAreIsolatedBetweenInstances) {
-   const std::string first_word = "星河咕噜引擎";
+ 
+ ## 💫 核心特性
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
 - **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
 - **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
 - **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
 - **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
 - **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
-- **PR #955** (closed): perf(index): share sealed IS NULL bitmaps (@iaojnh)
 
 ---
 
@@ -1243,52 +1191,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fts): skip whitespace-only Jieba tokens
+## X. docs: update README highlights for v0.9.0
 
 **RULE**:
-When implementing operations in `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1fb1be5`: fts): skip whitespace-only Jieba tokens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `af852205`: docs: update README highlights for v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/column/fts_column/tokenizer/jieba_tokenizer.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <utf8proc.h>
-static bool is_whitespace_only(const std::string &word) {
-  const auto *it = reinterpret_cast<const utf8proc_uint8_t *>(word.data());
-  const auto *end = it + word.size();
-  while (it < end) {
-    utf8proc_int32_t cp;
-    const auto bytes = utf8proc_iterate(it, end - it, &cp);
-    if (bytes <= 0) {
-      return false;
-    }
-    // Unicode White_Space consists of separators plus TAB..CR and NEL.
-    const auto category = utf8proc_category(cp);
-    const bool separator = category == UTF8PROC_CATEGORY_ZS ||
-                           category == UTF8PROC_CATEGORY_ZL ||
-                           category == UTF8PROC_CATEGORY_ZP;
-    const bool whitespace_control = (cp >= '\t' && cp <= '\r') || cp == 0x85;
-    if (!separator && !whitespace_control) {
-      return false;
-    }
-    it += bytes;
-  }
-  return true;
-}
-
-    if (is_whitespace_only(word.word)) {
+> 🚀 **v0.9.0 Highlights**
+> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
+> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
+> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
+> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
+> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by f
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    if (word.word.empty()) {
+> 🚀 **v0.8.0**
+> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
+> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
+> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
+> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
+    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
+> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
+> - **Bug fixes and improvements**: Added more flexible **UTF-8 documen
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1fb1be5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `af852205` are properly handled with clean fallback behavior.

@@ -17143,3 +17143,6 @@
 | `CYCLE-20261208-QXXE` | `2026-12-08T13:34:40.706Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`d31c39d3...`) |
 | `CYCLE-20261208-R7ED` | `2026-12-08T13:34:52.981Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12933` | Yes (`2daa6789...`) |
 | `CYCLE-20261208-RAYG` | `2026-12-08T13:34:57.592Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`f29c0dbc...`) |
+| `CYCLE-20261208-4VBE` | `2026-12-08T13:45:30.506Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`0f143a06...`) |
+| `CYCLE-20261208-4XBP` | `2026-12-08T13:45:33.109Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | Yes (`eb36fc98...`) |
+| `CYCLE-20261208-56V3` | `2026-12-08T13:45:45.471Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12934` | Yes (`b2bcbfdc...`) |

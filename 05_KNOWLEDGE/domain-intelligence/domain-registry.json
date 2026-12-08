@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T13:35:09.642Z",
+  "last_updated": "2026-12-08T13:45:52.987Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -11926,8 +11926,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "8f5130161169cc93d8fee67987e874337601384b3442246dc0b492f2d36672ed",
-      "created_at": "2026-12-06T22:56:41.497Z"
+      "content_hash": "c5c0947d37f9f10e4619fc0817209ecd7d8b55c71f864b257b41e1c04e6bc9b3",
+      "created_at": "2026-12-08T13:45:33.745Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -11953,8 +11953,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "eac71b17aae55ca35b4afbb8806c2540c65387e20db3706413f6f90d4f854f50",
-      "created_at": "2026-12-06T22:56:59.740Z"
+      "content_hash": "da367815a36ce4a642477cec7157ce6242bc3a64b2a2107d1d06e961b4f4f2af",
+      "created_at": "2026-12-08T13:45:50.768Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -23221,8 +23221,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "7d0047de91dce8c701a9a9e9234a422a3fae799a4f23829532ff1f35ae15f0f6",
-      "created_at": "2026-12-03T22:47:21.998Z"
+      "content_hash": "366a36cbcd573138d9e0a127eda15fa9cf4e6b37eb69a16d23dc5eefaff5924f",
+      "created_at": "2026-12-08T13:45:30.795Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -23272,8 +23272,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "02d1899eecc141b84d9139bf11cc16d7367537e55a9ec26465422478c21781cc",
-      "created_at": "2026-12-03T22:47:35.858Z"
+      "content_hash": "01221c95f283fbdfbd8405c38541bfec1d9d91c518e0b13fe3d27ede2f1be203",
+      "created_at": "2026-12-08T13:45:51.828Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",
@@ -26008,8 +26008,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "3899f5d03fc449a7a352032f66fe73f317db0d34e8af596397ee85bbd0b8c862",
-      "created_at": "2026-12-07T06:42:14.947Z"
+      "content_hash": "1b6eab571e5037ac988c8c69297af94c5d2a3d2a92f7122aa810477bac1d11ff",
+      "created_at": "2026-12-08T13:45:46.028Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -38005,8 +38005,8 @@
       "title": "Technical Construction Intelligence: alibaba-zvec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-learnings-technical-construction-intelligence-alibaba-zvec-learning.md",
       "repository": "alibaba-zvec-learnings",
-      "content_hash": "a949b035378a3902f4e238e9294459acb3940e4b5b8aa4bff784bc6d5b448679",
-      "created_at": "2026-12-07T06:42:23.051Z"
+      "content_hash": "a6eb20600105265056fae1f51350ed7110c595be91bb9a857829bff091e5bcff",
+      "created_at": "2026-12-08T13:45:52.987Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-mini-core-invariants",
