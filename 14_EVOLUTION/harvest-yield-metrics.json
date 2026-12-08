@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:55:47.973Z",
-  "total_cycles_completed": 16050,
-  "total_learnings_persisted": 16050,
-  "total_rules_promoted": 13912,
+  "last_updated": "2026-12-08T01:08:17.040Z",
+  "total_cycles_completed": 16053,
+  "total_learnings_persisted": 16053,
+  "total_rules_promoted": 13914,
   "history": [
-    {
-      "timestamp": "2026-12-07T00:06:56.635Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T00:18:37.094Z",
-      "repository": "tursodatabase/libsql",
-      "learningId": "learn-github-tursodatabase-libsql",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T00:31:30.130Z",
-      "repository": "czy0729/Bangumi",
-      "learningId": "learn-github-czy0729-bangumi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T00:31:40.356Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-08T00:55:47.973Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T01:08:00.846Z",
+      "repository": "flox/flox",
+      "learningId": "learn-github-flox-flox",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T01:08:09.780Z",
+      "repository": "nats-io/nats.go",
+      "learningId": "learn-github-nats-io-nats-go",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T01:08:17.040Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

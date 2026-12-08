@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f848e127",
+    "sourceVersion": "7e523775",
     "license": "Apache-2.0",
-    "contentHash": "fff835b894c70be2e76c953d7c5cc5591c764d00bf6f8373349be78061a64a2b",
-    "lastHarvestedAt": "2026-12-07T23:33:44.542Z",
+    "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
+    "lastHarvestedAt": "2026-12-08T01:08:17.033Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "1be92d7e",
+    "sourceVersion": "5e640dd9",
     "license": "Apache-2.0",
-    "contentHash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
-    "lastHarvestedAt": "2026-12-04T00:55:14.339Z",
+    "contentHash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
+    "lastHarvestedAt": "2026-12-08T01:08:09.773Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "b40ee0ec",
+    "sourceVersion": "40822e67",
     "license": "GPL-2.0",
-    "contentHash": "9f4affde84ca39da2dfd892e2fdb0178d3e67f514933b09814a8c401753ccd6e",
-    "lastHarvestedAt": "2026-12-05T04:19:49.862Z",
+    "contentHash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
+    "lastHarvestedAt": "2026-12-08T01:08:00.839Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {

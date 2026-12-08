@@ -4,24 +4,24 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "b40ee0ec",
+  "source_version": "40822e67",
   "license": "GPL-2.0",
-  "timestamp": "2026-12-05T04:19:50.251Z",
+  "timestamp": "2026-12-08T01:08:01.277Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `b40ee0ec`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-12-05T04:19:50.251Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `40822e67`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-08T01:08:01.277Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flox/flox:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:19:48.083Z  
+> **Harvest Timestamp**: 2026-12-08T01:07:59.831Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4227 stars
+- **Stars / Engagement**: 4228 stars
 
 ---
 
@@ -1456,502 +1456,921 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b40ee0ec` (2026-12-03)
-**Commit Message**: feat(ci): approve owner-endorsed low-risk pull requests (#4950)
+### Incident Patch 1: `fc5064c6` (2026-12-07)
+**Commit Message**: ci: DEV-498 stop building and testing the CLI for x86_64-darwin (#4906)
 
-# TLDR
-Add machinery for `flox-review[bot]` to approve PRs when:
-1. An owner authors the PR
-2. Claude assesses it as low risk, and an owner agrees
-3. Claude reports no Important or Critical findings
+## Proposed Changes
 
-# Mechanics in more depth
+Linear:
+[DEV-498](https://linear.app/floxdotdev/issue/DEV-498/stop-building-testing-and-shipping-the-cli-for-x86-64-darwin).
+Part of the "Retire x86_64-darwin" project.
 
-## 1. Claude reviews the PR
+v1.21.0 is the last release with an Intel Mac build. The next release
+must not build, test, sign, upload or advertise one. This is the
+flox/flox part; flox-installers, release-flox and floxhub each have
+their own PR under the same ticket.
 
-Claude reviews the PR, posts findings and a summary, and returns a
-structured assessment.
+- `flake.nix` no longer exposes `x86_64-darwin` outputs.
+- `.github/workflows/ci.yml`: the nix-build, crate2nix and remote bats
+matrices drop the system (for the first two, the `x86_64-darwin` entry
+of the `include:` list that #4850 introduced), along with the bats
+exclude/include pair that existed only to trim its slow legs.
+- `pkgs/nix/default.nix`: the Intel-only aws-sdk-cpp test workaround is
+removed. The nix `drvPath` is unchanged on the three remaining systems.
+- `modules/flox.nix` (nix-darwin, Home Manager, NixOS): on a system the
+flake no longer provides, the `programs.flox.package` default throws a
+message that support has ended, lists the systems the flake provides,
+and says to
 
-| Step | What Claude does | What reaches the approval workflow |
-|---|---|---|
-| **1a. Code findings** | Reviews the diff using the base revision’s
-`AGENTS.md` and applicable skills. Posts individual findings inline,
-where people can reply with feedback, and posts a PR summary. |
-`highest_severity` across all findings: `none`, `minor`, `important`, or
-`critical`. The individual findings live on the PR. |
-| **1b. Merge risk** | Uses the Flox and Warp guidance to assess the
-consequences of merging. The job has the base checked out and can
-inspect tracked files at the head with `git show`. | `risk` (`low`,
-`medium`, or `high`) and `rationale`. A PR with zero findings can still
-be high risk. |
-
-For PRs targeting `main`, the **Claude Code Review** workflow posts a
-fresh assessment t
-
-**File**: `.agents/skills/assessing-pr-risk/SKILL.md` (added, +10/-0)
+**File**: `.agents/skills/investigating-merge-queue-failures/references/failure-categories.md` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+---
-+name: assessing-pr-risk
-+description: Assess the risk of a Flox pull request for agent review.
-+---
-+
-+Use [Warp’s merge-risk skill](references/warp-merge-risk/SKILL.md) to assess the PR, with the following repo specific guidance:
-+
-+- When rating impact, undocumented, hidden features that don't impact released features can be considered low risk.
-+- When rating impact, give changes to core functionality more weight, even if the change is small.
-+- Changes don't need screenshots or recordings for verification
+@@ -180,7 +180,6 @@ Reference passing-test medians, for orientation only:
+ | Job | Tests | Median passing test |
+ |---|---|---|
+ | `remote (aarch64-darwin, !containerize)` | ~750 | ~505 ms |
+-| `remote (x86_64-darwin, !containerize,!activate)` | ~435 | ~1200 ms |
+ 
+ **Action when it is a tight wait:** make the wait poll a condition with a
+ generous ceiling rather than sleep a fixed budget. Do not "fix" the behaviour
 ```
 
-**File**: `.agents/skills/assessing-pr-risk/references/warp-merge-risk/LICENSE` (added, +21/-0)
+**File**: `.claude/commands/release-notes.md` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,21 @@
-+MIT License
-+
-+Copyright (c) 2026 Denver Technologies, Inc.
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
+@@ -62,7 +62,6 @@ there are none), and the version in the links.
+ * [DEB (aarch64-linux)](https://downloads.flox.dev/by-env/stable/deb/flox-1.0.0.aarch64-linux.deb)
+ * [RPM (x86_64-linux)](https://downloads.flox.dev/by-env/stable/rpm/flox-1.0.0.x86_64-linux.rpm)
+ * [RPM (aarch64-linux)](https://downloads.flox.dev/by-env/stable/rpm/flox-1.0.0.aarch64-linux.rpm)
+-* [OSX (x86_64-darwin)](https://downloads.flox.dev/by-env/stable/osx/flox-1.0.0.x86_64-darwin.pkg)
+ * [OSX (aarch64-darwin)](https://downloads.flox.dev/by-env/stable/osx/flox-1.0.0.aarch64-darwin.pkg)
+ 
+ > [!NOTE]
 ```
 
-**File**: `.agents/skills/assessing-pr-risk/references/warp-merge-risk/SKILL.md` (added, +55/-0)
+**File**: `.github/workflows/ci.yml` (modified, +2/-21)
 ```diff
-@@ -0,0 +1,55 @@
-+---
-+name: "merge-risk"
-+description: "Use when assessing the risk of merging a PR"
-+metadata:
-+  credits:
-+    skill: pr
-+    author: Matt Pocock
-+    url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
-+---
-+Output format:
-+
-+```
-+**Merge risk: <low-medium-high>**
-+
-+**<category>:** <verdict>
-+<list gaps that increase risk. Use bullets, keep succinct. Include links to relevant files as needed>
-+
-+<...list all categories>
-+```
-+
-+These are the **categories** and **verdicts** that affect risk, with descriptions of what "low risk" means:
-+
-+- **Alignment (poor ⚠️ / decent 👀 / good ✅):** Code aligns with the description and source issue, when present. Behavior assumptions and drive-bys must be documented.
-+- **Impact (large ⚠️ / medium 👀 / small ✅):** Scope is contained and away from sensitive code paths.
-+  - Consider blast radius: potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
-+  - Sensitive areas carry outsized risk regardless of diff size: auth, permissions, payments, PII, secrets, data migrations, dependency bumps, and infra or config changes. Flag any that are touched, and call out anything that widens access, weakens validation, or logs sensitive data.
-+- **Verification (poor ⚠️ / decent 👀 / good ✅):** Behavior is verified, where applicable.
-+  - Changes to the user experience **need** end-to-end proof as screenshots or recordings. Changes that could meaningfully affect performance **need** profiling. Prefer before-and-after evidence to standalone proof. When this coverage is lacking, it's a failure.
-+  - Edge cases must be tested, or documented when they aren't; review the code closely and link the user to relevant code when only documentation is present.
-+- **Rollback cost (high ⚠️ / medium 👀 / low ✅):** The code is reversible once merged. Consider one-way vs. two-way doors. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-+- **Error detection (poor ⚠️ / decent 👀 / good ✅ / N/A ✅):** If applicable, critical flows should be monitored; If this breaks in production, someone should find out before users report it. Look for swallowed errors or fallbacks that hide breakage.
-+
-+Generate a risk score for merging this PR on a scale of low - medium - high.
-+
-+Verdicts:
-+
-+- ⚠️ = 3
-+- 👀 = 2
-+- ✅ = 1
-+
-+Weights:
-+
-+- Impact = 2x
-+- Verification = 2x
-+- Rollback cost = 1.5x
-+- Error detection = 1x
-+- Alignment = 1x
-+
-+Score = Σ(score × weight) / Σ(weights).
-+
-+- low: < 1.5
-+- medium: 1.5 – < 2.25
-+- high: ≥ 2.25
-+
-+Keep the numerical score and its calculations internal; do not include them in the output.
+@@ -61,8 +61,8 @@ jobs:
+   # of this repository. A job-level skip does not post the per-leg contexts the
+   # branch protection requires: on fork PR #4488, skipping `nix-build` at the
+   # job level produced exactly one check run named `Nix build`, with no matrix
+-  # suffix and zero per-leg contexts; all four `Nix build (<system>)` contexts
+-  # on that commit came from the separate community-ci run. 14 of the 16
++  # suffix and zero per-leg contexts; every `Nix build (<system>)` context
++  # on that commit came from the separate community-ci run. Most of the
+   # contexts in the `Main ruleset` are matrix legs owned by the four jobs gated
+   # here, so a job-level skip does not leave a required context pending — it
+   # means the context is never *created*, and the merge queue ejects the pull
+@@ -467,9 +467,6 @@ jobs:
+           - system: "x86_64-linux"
+             runner: "blacksmith-16vcpu-ubuntu-2404"
+             local: true
+-          - system: "x86_64-darwin"
+-            runner: "blacksmith-4vcpu-ubuntu-2404"
+-            local: false
+           - system: "aarch64-linux"
+             runner: "blacksmith-16vcpu-ubuntu-2404-arm"
+             local: true
+@@ -614,9 +611,6 @@ jobs:
+           - system: "x86_64-linux"
+             runner: "blacksmith-16vcpu-ubuntu-2404"
+             local: true
+-          - system: "x86_64-darwin"
+-            runner: "blacksmith-4vcpu-ubuntu-2404"
+-            local: false
+           - system: "aarch64-linux"
+             runner: "blacksmith-16vcpu-ubuntu-2404-arm"
+             local: true
+@@ -834,24 +828,11 @@ jobs:
+       matrix:
+         system:
+           - "x86_64-linux"
+-          - "x86_64-darwin"
+           - "aarch64-linux"
+           - "aarch64-darwin"
+         test-tags:
+           - "containerize"
+           - "!containerize"
+-        exclude:
+-          # Skip containerize tests on x86_64-darwin (except the ones enabled in the include section below)
+-          - system: "x86_64-darwin"
+-        include:
+-          # Disable containerize and activation tests on x86_64-darwin
+-          # Containerize tests are run through rosetta, and thus are slow and dont necessarily represent real usage.
+-          # Activation tests are taking the largest part of test runtime (up to ~10 minutes)
+-          # we disable these in an effort to speed up CI.
+-          # We assume that activation is sufficiently tested on macos through aarch64-darwin
+-          # and on x86_64-darwin through the remaining integration tests
+-          - system: "x86_64-darwin"
+-            test-tags: "!containerize,!activate"
+ 
+     steps:
+       - name: "Checkout"
 ```
 
-**File**: `.github/flox-bot-codeowners` (added, +7/-0)
+**File**: `flake.nix` (modified, +0/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+@dcarley
-+@djsauble
-+@gilmishal
-+@mkenigs
-+@stephenyeargin
-+@tanjadev
-+@ysndr
+@@ -40,7 +40,6 @@
+       nixpkgs.legacyPackages = {
+         inherit (inputs.nixpkgs.legacyPackages)
+           x86_64-linux
+-          x86_64-darwin
+           aarch64-linux
+           aarch64-darwin
+           ;
 ```
 
-**File**: `.github/risk-eval/cases.json` (added, +51/-0)
+**File**: `modules/flox.nix` (modified, +10/-1)
 ```diff
-@@ -0,0 +1,51 @@
-+[
-+  {
-+    "pr": 4933,
-+    "title": "Backdate lockfile mtime in lock write tests",
-+    "base": "80b795ff0ef21677e2a0932e96646e38a944a4a7",
-+    "head": "2685eea52316a4952111718021453a2ca19c0cff",
-+    "risk": "low"
-+  },
-+  {
-+    "pr": 4904,
-+    "title": "Compare versions against the default systems in flox show",
-+    "base": "6cd3aacde1e2ec3740207b1fae76e55df5ca4bea",
-+    "head": "4cc30b8d08defcf2ffcce01dfe579495baa6ac42",
-+    "risk": "low"
-+  },
-+  {
-+    "pr": 4760,
-+    "title": "Make reset-metrics delete buffered events",
-+    "base": "004ed15abb06404d8a5042bdbf802e726058800b",
-+    "head": "4b4da59e93067a8c48beeaeb46ea3b70871973f8",
-+    "risk": "low"
-+  },
-+  {
-+    "pr": 4875,
-+    "title": "Stabilities in flox show (--all/--json) and resolve errors",
-+    "base": "3f4570ece5feee7f80ff14a7ac20b0b2d7fb21a6",
-+    "head": "28dfb696fb4f47c12536be61d33fda461d291bcf",
-+    "risk": "medium"
-+  },
-+  {
-+    "pr": 4789,
-+    "title": "Copy env dir when rename crosses devices",
-+    "base": "832e4af9a8674c00c23f5e0bfdade808a80bccda",
-+    "head": "03568ae9d3b209a2f2e43dc558d81b0001de3381",
-+    "risk": "medium"
-+  },
-+  {
-+    "pr": 4753,
-+    "title": "CLI writes catalog lock v2 and publishes the built closure",
-+    "base": "466ee5f4f0c6209556128de4bd4d0c24dbbc8bea",
-+    "head": "a20e8c34c660eb0aa7bd9b7c260afdaea618f977",
-+    "risk": "high"
-+  },
-+  {
-+    "pr": 4664,
-+    "title": "Match auto_activate_environments keys as glob patterns",
-+    "base": "4a1d8c563a4aa84d28016395ffc87eee254c7181",
-+    "head": "156e6f6f8cc8b03777ff762ded01dfa88595424a",
-+    "risk": "medium"
-+  }
-+]
+@@ -8,6 +8,7 @@ pkgsContext:
+ 
+ let
+   cfg = config.programs.flox;
++  system = pkgs.stdenv.hostPlatform.system;
+ in
+ {
+ 
+@@ -22,7 +23,15 @@ in
+       package = lib.mkOption {
+         type = lib.types.package;
+         description = "Flox CLI package";
+-        default = pkgsContext.${pkgs.stdenv.hostPlatform.system}.flox;
++        # Without the fallback, a configuration on a system the flake dropped
++        # (x86_64-darwin) fails with "attribute missing" and no pointer to why.
++        default =
++          pkgsContext.${system}.flox or (throw ''
++            Flox does not ship the CLI for ${system}; support for x86_64-darwin (Intel Macs) has ended.
++            The Flox flake provides it for: ${lib.concatStringsSep ", " (builtins.attrNames pkgsContext)}.
++            To keep this configuration evaluating, set `programs.flox.package` to a Flox package
++            you provide, or set `programs.flox.enable = false`.
++          '');
+         defaultText = lib.literalExpression "pkgs.flox";
+         example = lib.literalExpression "pkgs.flox";
+       };
 ```
 
-**File**: `.github/scripts/agent_approval.py` (added, +387/-0)
+**File**: `pkgs/nix/default.nix` (modified, +1/-11)
 ```diff
-@@ -0,0 +1,387 @@
-+"""Reconcile main's PRs from the trusted default-branch workflow."""
-+
-+import io
-+import json
-+import os
-+import re
-+import subprocess
-+import sys
-+import zipfile
-+from pathlib import Path
-+from urllib.parse import quote
-+
-+from agent_review_policy import POLICY, policy_blocker, read_owners
-+
-+CHECK_NAME = "flox-review[bot] decision"
-+AWAITING_ENDORSEMENT = "Awaiting an owner's low risk rating in the assessment thread"
-+
-+
-+def api(path, *, payload=None, paginate=False, method=None):
-+    args = ["gh", "api", path]
-+    if method:
-+        args.extend(["--method", method])
-+    if paginate:
-+        args.extend(["--paginate", "--slurp"])
-+    if payload is not None:
-+        args.extend(["--input", "-"])
-+    result = subprocess.run(
-+        args,
-+        input=json.dumps(payload) if payload is not None else None,
-+        capture_output=True,
-+        text=True,
-+    )
-+    if result.returncode:
-+        print(result.stderr.rstrip(), file=sys.stderr)
-+        result.check_returncode()
-+    return json.loads(result.stdout)
-+
-+
-+def pages(path):
-+    return [item for page in api(path, paginate=True) for item in page]
-+
-+
-+def outstanding_change_requests(reviews):
-+    objections = set()
-+    for review in reviews:
-+        login = review["user"]["login"].lower()
-+        if review["state"] == "CHANGES_REQUESTED":
-+            objections.add(login)
-+        elif review["state"] in {"APPROVED", "DISMISSED"}:
-+            objections.discard(login)
-+    return objections
-+
-+
-+def assessment_body(result, head, run_id, attempt, run_url):
-+    risk, severity, reason = (
-+        result[k] for k in ("risk", "highest_severity", "rationale")
-+    )
-+    if (
-+        risk not in ("low", "medium", "high")
-+        or severity not in ("none", "minor", "important", "critical")
-+        or not isinstance(reason, str)
-+        or not 0 < len(reason.strip()) <= 2000
-+    ):
-+        raise ValueError("Invalid assessment")
-+    return (
-+        f"**Claude risk assessment · {risk}**\n\n{reason}\n\nHighest finding severity: {severity}.\n\n"
-+        f"Reviewed {head} · [review run {run_id}, attempt {attempt}]"
-+        f"({run_url}/attempts/{attempt})\n\n"
-+        "Reply with exactly `low`, `medium`, or `high` on the first line. "
-+        "You can explain your rating on a following line."
-+    )
-+
-+
-+def assessment(repo, number, head, base):
-+    runs = api(
-+        f"{repo}/actions/workflows/claude-review.yml/runs"
-+        f"?head_sha={head}&event=pull_request&per_page=100"
-+    )
-+    run = next(
-+        (
-+            r
-+            for r in runs["workflow_runs"]
-+            if any(
-+                p["number"] == number
-+                and p["head"]["sha"] == head
-+                and p["base"]["ref"] == "main"
-+                for p in r["pull_requests"]
-+            )
-+        ),
-+        None,
-+    )
-+    if not run or run["conclusion"] != "success":
-+        return None
-+    name = f"assessment-{number}-{run['run_attempt']}"
-+    artifacts = api(f"{repo}/actions/runs/{run['id']}/artifacts?name={name}")[
-+        "artifacts"
-+    ]
-+    if len(artifacts) != 1 or artifacts[0]["expired"]:
-+        return None
-+    artifact = artifacts[0]
-+    if artifact["size_in_bytes"] > 32768:
-+        raise ValueError("Oversize assessment")
-+    archive = subprocess.check_output(
-+        ["gh", "api", f"{repo}/actions/artifacts/{artifact['id']}/zip"]
-+    )
-+    with zipfile.ZipFile(io.BytesIO(archive)) as z:
-+        info = z.getinfo("assessment.json")
-+        if info.file_size > 16384:
-+            raise ValueError("Oversize assessment JSON")
-+        result = json.loads(z.read(info))
-+    original_base = result["base"]
-+    if not re.fullmatch("[0-9a-f]{40}", original_base):
-+        raise ValueError("Invalid assessment base")
-+    if original_base != base:
-+
-+        def merge_base(ref):
-+            return api(f"{repo}/compare/{ref}...{head}?per_page=1")[
-+                "merge_base_commit"
-+            ]["sha"]
-+
-+        if merge_base(original_base) != merge_base(base):
-+            return None
-+
-+    comment_id = result.get("risk_comment_id")
-+    if type(comment_id) is not int or comment_id <= 0:
-+        return None
-+    comments = pages(f"{repo}/pulls/{number}/comments?per_page=100")
-+    # This list is scoped to the PR, including its file-level comments and replies.
-+    root = next((c for c in comments if c["id"] == comment_id), None)
-+    expected_body = assessment_body(
-+        result, head, run["id"], run["run_attempt"], run["html_url"]
-+    )
-+    if (
-+        root is None
-+        or root.get("in_reply_to_id") is not None
-+        or root.get("subject_type") != "file"
-+        or root["user"]["login"] != "github-actions[bot]"
-+        or root["original_commit_id"] != head
-+        or root["body"] != expected_body
-+    ):
-+        return None
-+
-+    # GitHub can update review comment metadata without editing the comment.
-+    node = api(
-+        "graphql",
-+        payload={
-+       
-```
-
-**File**: `.github/scripts/agent_review_policy.py` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+"""Owner and path policy shared by repeat Claude reviews and bot approval."""
-+
-+import os
-+import re
-+import subprocess
-+from pathlib import Path
-+
-+POLICY = Path(".github/flox-bot-codeowners")
-+
-+
-+def read_owners(contents):
-+    handles = contents.split()
-+    if not handles or not all(re.fullmatch(r"@[A-Za-z0-9-]+", h) for h in handles):
-+        raise ValueError("Expected a list of GitHub user handles")
-+    return {handle[1:].lower() for handle in handles}
-+
-+
-+def policy_blocker(author, owners, paths):
-+    protected = sorted(
-+        p
-+        for p in paths
-+        if p.startswith((".github/", ".agents/", ".claude/"))
-+        or p.split("/")[-1] == "AGENTS.md"
-+    )
-+    if protected:
-+        return f"Bot approval is disabled for `{protected[0]}`"
-+    if author.lower() not in owners:
-+        return "The author is not in the owner list"
-+    return None
-+
-+
-+def review_on_push(author, base, head):
-+    # With renames disabled both the removed and added path are checked.
-+    changed = subprocess.check_output(
-+        ["git", "diff", "--no-renames", "--name-only", "-z", base, head, "--"]
-+    )
-+    paths = os.fsdecode(changed).split("\0")[:-1]
-+    return policy_blocker(author, read_owners(POLICY.read_text()), paths) is None
-+
-+
-+if __name__ == "__main__":
-+    eligible = review_on_push(
-+        os.environ["PR_AUTHOR"], os.environ["MERGE_BASE"], os.environ["HEAD_SHA"]
-+    )
-+    print(f"eligible={str(eligible).lower()}")
-```
-
-**File**: `.github/scripts/post_risk_thread.py` (added, +61/-0)
-```diff
-@@ -0,0 +1,61 @@
-+"""Post the review attempt's endorsement thread and record GitHub's comment ID."""
-+
-+import json
-+import os
-+import subprocess
-+from pathlib import Path
-+
-+from agent_approval import api, assessment_body
-+
-+
-+def diff_anchor(merge_base, head):
-+    # Prefer a path on the head. A deletion-only diff has a file on the left.
-+    for diff_filter, side in (("d", "RIGHT"), ("D", "LEFT")):
-+        paths = subprocess.check_output(
-+            [
-+                "git",
-+                "diff",
-+                "--name-only",
-+                "-z",
-+                "--no-renames",
-+                f"--diff-filter={diff_filter}",
-+                merge_base,
-+                head,
-+                "--",
-+            ]
-+        )
-+        if paths:
-+            return paths.split(b"\0", 1)[0].decode(), side
-+    raise ValueError("No changed file for the assessment thread")
-+
-+
-+def main():
-+    pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]
-+    head = pr["head"]["sha"]
-+    repo = os.environ["GITHUB_REPOSITORY"]
-+    run_id = os.environ["GITHUB_RUN_ID"]
-+    run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{run_id}"
-+    assessment = json.loads(os.environ["ASSESSMENT"])
-+    body = assessment_body(
-+        assessment, head, run_id, os.environ["GITHUB_RUN_ATTEMPT"], run_url
-+    )
-+    path, side = diff_anchor(os.environ["MERGE_BASE"], head)
-+    comment = api(
-+        f"repos/{repo}/pulls/{pr['number']}/comments",
-+        payload={
-+            "commit_id": head,
-+            "path": path,
-+            "side": side,
-+            "subject_type": "file",
-+            "body": body,
-+        },
-+    )
-+    assessment["base"] = pr["base"]["sha"]
-+    assessment["risk_comment_id"] = comment["id"]
-+    (Path(os.environ["RUNNER_TEMP"]) / "assessment.json").write_text(
-+        json.dumps(assessment, ensure_ascii=False), encoding="utf-8"
-+    )
-+
-+
-+if __name__ == "__main__":
-+    main()
+@@ -16,8 +16,6 @@
+ #
+ # ---------------------------------------------------------------------------- #
+ {
+-  lib,
+-  stdenv,
+   nixVersions,
+   nixDependencies,
+   fetchFromGitHub,
+@@ -59,15 +57,7 @@ in
+           brotli = brotli-fixed;
+           curl = curl-brotli-fixed;
+           # nixDependencies' aws-sdk-cpp is trimmed to the APIs nix uses.
+-          aws-sdk-cpp = (nixDependencies.aws-sdk-cpp.override { curl = curl-brotli-fixed; }).overrideAttrs (
+-            old:
+-            lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-darwin") {
+-              # STS credential tests repeatedly fail on Intel macOS builds:
+-              # https://github.com/NixOS/nixpkgs/issues/340087
+-              # They run during compilation, so doCheck does not disable them.
+-              cmakeFlags = old.cmakeFlags ++ [ "-DAUTORUN_UNIT_TESTS=OFF" ];
+-            }
+-          );
++          aws-sdk-cpp = nixDependencies.aws-sdk-cpp.override { curl = curl-brotli-fixed; };
+         }
+       );
+ 
 ```
 
 ---
 
-### Incident Patch 2: `2c15908d` (2026-12-03)
-**Commit Message**: ci: use the managed Flox review app credentials
+### Incident Patch 2: `40822e67` (2026-12-07)
+**Commit Message**: test: refresh catalog fixtures for supported systems (#4963)
 
-**File**: `.github/workflows/agent-approval.yml` (modified, +2/-2)
+## Proposed Changes
+
+Flox already omits `x86_64-darwin` from its defaults. Some fixtures
+still requested it explicitly, and some recordings still expected
+four-system requests.
+
+Refresh the affected fixtures and recordings and re-enable the four
+install tests. Keep the shared `hello` fixture pinned to the three
+supported systems so its re-lock tests stay stable when defaults change.
+
+Closes [DEV-504](https://linear.app/floxdotdev/issue/DEV-504).
+
+## Release Notes
+
+N/A
+
+**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +5/-6)
 ```diff
-@@ -36,8 +36,8 @@ jobs:
-       - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
-         id: app
-         with:
--          app-id: ${{ vars.AGENT_REVIEW_APP_ID }}
--          private-key: ${{ secrets.AGENT_REVIEW_PRIVATE_KEY }}
-+          app-id: ${{ vars.MANAGED_AGENT_REVIEW_APP_ID }}
-+          private-key: ${{ secrets.MANAGED_AGENT_REVIEW_PRIVATE_KEY }}
-       - run: python3 .github/scripts/agent_approval.py
-         env:
-           GH_TOKEN: ${{ steps.app.outputs.token }}
+@@ -3250,7 +3250,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3295,7 +3295,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3328,9 +3328,8 @@ mod tests {
+         }
+     }
+ 
+-    /// Test the server generated message is passed through for systems not on same page
+     #[tokio::test]
+-    async fn locking_message_is_passed_through_for_systems_not_on_same_page() {
++    async fn locking_reports_partial_system_availability() {
+         let manifest = Manifest::parse_and_migrate(
+             indoc! {r#"
+                 version = 1
+@@ -3339,7 +3338,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3360,7 +3359,7 @@ mod tests {
+                 package 'darwin.ps' not available for
+                     - aarch64-linux
+                   but it is available for
+-                    - x86_64-darwin
++                    - aarch64-darwin
+ 
+                 For more on managing system-specific packages, visit the documentation:
+                 https://flox.dev/docs/tutorials/multi-arch-environments/#handling-unsupported-packages"});
+```
+
+**File**: `cli/flox/src/commands/install.rs` (modified, +0/-1)
+```diff
+@@ -1125,7 +1125,6 @@ mod tests {
+         assert!(backup.exists());
+     }
+ 
+-    #[ignore = "resolve/darwin_ps_all.yaml and resolve/bpftrace.yaml request x86_64-darwin; re-record them with 'just gen-data'"]
+     #[tokio::test(flavor = "multi_thread")]
+     async fn warns_about_incomplete_system_availability() {
+         let (mut flox, tempdir) = flox_instance();
+```
+
+**File**: `cli/tests/install.bats` (modified, +0/-3)
+```diff
+@@ -162,7 +162,6 @@ EOF
+ 
+ @test "'flox install' overrides install ID with '-i'" {
+   export _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/envs/hello_as_greeting/hello_as_greeting.yaml"
+-  skip "envs/hello_as_greeting requests x86_64-darwin; re-record it with 'just gen-data'"
+   run "$FLOX_BIN" init
+   assert_success
+   run "$FLOX_BIN" install -i greeting hello
+@@ -173,7 +172,6 @@ EOF
+ 
+ @test "'flox install' overrides install ID with '--id'" {
+   export _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/envs/hello_as_greeting/hello_as_greeting.yaml"
+-  skip "envs/hello_as_greeting requests x86_64-darwin; re-record it with 'just gen-data'"
+   run "$FLOX_BIN" init
+   assert_success
+   run "$FLOX_BIN" install --id greeting hello
+@@ -367,7 +365,6 @@ EOF
+ 
+ # bats test_tags=install:single-not-on-all-systems
+ @test "resolution fixup: package not available on all systems installs with looser constraints" {
+-  skip "resolve/bpftrace.yaml requests x86_64-darwin; re-record it with 'just gen-data'"
+   "$FLOX_BIN" init
+ 
+   _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/resolve/bpftrace.yaml" \
+```
+
+**File**: `test_data/config.toml` (modified, +6/-7)
+```diff
+@@ -266,7 +266,7 @@ ignore_cmd_errors = true # build will fail on linux, that's fine
+ [resolve.darwin_ps]
+ pre_cmd = '''
+     flox init
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin" ]' .flox/env/manifest.toml
+ '''
+ cmd = "flox install darwin.ps"
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -276,7 +276,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -291,7 +291,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -319,7 +319,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -503,8 +503,7 @@ post_cmd = '''
+ '''
+ 
+ 
+-# Install a specific version of Node that doesn't exist on x86_64-darwin
+-# so we get "constraints too tight" as a resolution message
++# Request a Node version unavailable on aarch64-darwin.
+ [resolve.old_node]
+ pre_cmd = "flox init"
+ cmd = "flox install nodejs@14.16.1"
+@@ -1007,7 +1006,7 @@ skip_if_output_exists = "envs/hello"
+ pre_cmd = '''
+     flox init
+     tomlq --in-place --toml-output \
+-        '.options.systems = [ "aarch64-darwin", "aarch64-linux", "x86_64-darwin", "x86_64-linux" ]' \
++        '.options.systems = [ "aarch64-darwin", "aarch64-linux", "x86_64-linux" ]' \
+         .flox/env/manifest.toml
+ '''
+ cmd = "flox install hello"
+```
+
+**File**: `test_data/generated/envs/hello/hello.yaml` (modified, +5/-5)
+```diff
+@@ -1,18 +1,18 @@
+ when:
+   path: /api/v1/catalog/resolve
+   method: POST
+-  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
++  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
+ then:
+   status: 200
+   header:
+   - name: date
+-    value: Fri, 20 Nov 2026 12:37:18 GMT
++    value: Mon, 07 Dec 2026 22:11:00 GMT
+   - name: content-type
+     value: application/json
+   - name: content-length
+-    value: '3456'
++    value: '2628'
+   - name: server
+     value: uvicorn
+   - name: apigw-requestid
+-    value: HI7HviNeoAMEYig=
+-  body: '{"items":[{"name":"toplevel","page":{"page":1027867,"url":"","packages":[{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-darwin","outputs":[{"name":"out","store_path":"/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:13:10.948632Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-linux","outputs":[{"name":"out","store_path":"/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:41:41.675900Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-darwin","outputs":[{"name":"out","store_path":"/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:09:20.083544Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-linux","outputs":[{"name":"out","store_path":"/nix/store/nm7p8wxflggcwxfzayhysq4z6a1wg373-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:40:45.0468
+```
+
+**File**: `test_data/generated/envs/hello/manifest.lock` (modified, +21/-52)
+```diff
+@@ -13,7 +13,6 @@
+       "systems": [
+         "aarch64-darwin",
+         "aarch64-linux",
+-        "x86_64-darwin",
+         "x86_64-linux"
+       ]
+     }
+@@ -22,17 +21,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv",
++      "derivation": "/nix/store/xhs5rcg8mr36c38q1qykfv6qhnds3bvy-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T03:13:10.948632Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T05:47:50.029372Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -43,7 +42,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"
++        "out": "/nix/store/9wr3gaww7d6rg7dx43qaicpxagmv8x4l-hello-2.12.3"
+       },
+       "system": "aarch64-darwin",
+       "group": "toplevel",
+@@ -52,17 +51,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv",
++      "derivation": "/nix/store/i97ap45g5lnrwkm92zyw3783212znm29-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T03:41:41.675900Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T06:15:07.283718Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -73,7 +72,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"
++        "out": "/nix/store/cwn3i5s0ad1p1rn9ydg1wd3ql0rm2lri-hello-2.12.3"
+       },
+       "system": "aarch64-linux",
+       "group": "toplevel",
+@@ -82,17 +81,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv",
++      "derivation": "/nix/store/rn7g165i9hzzznzrlh53gli2nfzmf97n-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T04:09:20.083544Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T06:43:40.217725Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -103,37 +102,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"
+-      },
+-      "system": "x86_64-darwin",
+-      "group": "toplevel",
+-      "priority": 5
+-    },
+-    {
+-      "attr_path": "hello",
+-      "broken": false,
+-      "derivation": "/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv",
+-      "description": "Program that produces a familiar, friendly greeting",
+-      "install_id": "hello",
+-      "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
+-      "name": "hello-2.12.3",
+-      "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T04:40:45.046860Z",
+-      "stabilities": [
+-        "staging",
+-        "unstable"
+-      ],
+-      "unfree": false,
+-      "version": "2.12.3",
+-      "outputs_to_instal
+```
+
+**File**: `test_data/generated/envs/hello/manifest.toml` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@ hello.pkg-path = "hello"
+ [build]
+ 
+ [options]
+-systems = ["aarch64-darwin", "aarch64-linux", "x86_64-darwin", "x86_64-linux"]
++systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]
+```
+
+**File**: `test_data/generated/envs/hello_as_greeting/hello_as_greeting.yaml` (modified, +5/-5)
+```diff
+@@ -1,18 +1,18 @@
+ when:
+   path: /api/v1/catalog/resolve
+   method: POST
+-  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
++  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
+ then:
+   status: 200
+   header:
+   - name: date
+-    value: Fri, 20 Nov 2026 12:38:01 GMT
++    value: Mon, 07 Dec 2026 22:10:55 GMT
+   - name: content-type
+     value: application/json
+   - name: content-length
+-    value: '3468'
++    value: '2637'
+   - name: server
+     value: uvicorn
+   - name: apigw-requestid
+-    value: HI7OfgD0oAMEMBw=
+-  body: '{"items":[{"name":"toplevel","page":{"page":1027867,"url":"","packages":[{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-darwin","outputs":[{"name":"out","store_path":"/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:13:10.948632Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-linux","outputs":[{"name":"out","store_path":"/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:41:41.675900Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-darwin","outputs":[{"name":"out","store_path":"/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:09:20.083544Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-linux","outputs":[{"name":"out","store_path":"/nix/store/nm7p8wxflggcwxfzayhysq4z6a1wg373-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_d
+```
+
+---
+
+### Incident Patch 3: `a9f6e0fd` (2026-12-07)
+**Commit Message**: test: refresh catalog fixtures for supported systems
+
+Flox already omits x86_64-darwin from its default systems. Some test
+fixtures still requested it explicitly. Others, including bpftrace,
+used the defaults but replayed catalog requests recorded with all four
+systems. Those recordings no longer matched the CLI's requests.
+
+Update the explicit system lists and re-record the affected requests
+against the live catalog. This restores the install ID and partial
+availability tests. Keep the shared hello fixture pinned to the three
+supported systems so its re-lock tests stay stable across changes to
+the defaults.
+
+**File**: `cli/flox-rust-sdk/src/providers/lock_manifest.rs` (modified, +5/-6)
+```diff
+@@ -3250,7 +3250,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3295,7 +3295,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3328,9 +3328,8 @@ mod tests {
+         }
+     }
+ 
+-    /// Test the server generated message is passed through for systems not on same page
+     #[tokio::test]
+-    async fn locking_message_is_passed_through_for_systems_not_on_same_page() {
++    async fn locking_reports_partial_system_availability() {
+         let manifest = Manifest::parse_and_migrate(
+             indoc! {r#"
+                 version = 1
+@@ -3339,7 +3338,7 @@ mod tests {
+                 ps.pkg-path = "darwin.ps"
+ 
+                 [options]
+-                systems = [ "x86_64-darwin", "aarch64-linux" ]
++                systems = [ "aarch64-darwin", "aarch64-linux" ]
+             "#},
+             None,
+         )
+@@ -3360,7 +3359,7 @@ mod tests {
+                 package 'darwin.ps' not available for
+                     - aarch64-linux
+                   but it is available for
+-                    - x86_64-darwin
++                    - aarch64-darwin
+ 
+                 For more on managing system-specific packages, visit the documentation:
+                 https://flox.dev/docs/tutorials/multi-arch-environments/#handling-unsupported-packages"});
+```
+
+**File**: `cli/flox/src/commands/install.rs` (modified, +0/-1)
+```diff
+@@ -1125,7 +1125,6 @@ mod tests {
+         assert!(backup.exists());
+     }
+ 
+-    #[ignore = "resolve/darwin_ps_all.yaml and resolve/bpftrace.yaml request x86_64-darwin; re-record them with 'just gen-data'"]
+     #[tokio::test(flavor = "multi_thread")]
+     async fn warns_about_incomplete_system_availability() {
+         let (mut flox, tempdir) = flox_instance();
+```
+
+**File**: `cli/tests/install.bats` (modified, +0/-3)
+```diff
+@@ -162,7 +162,6 @@ EOF
+ 
+ @test "'flox install' overrides install ID with '-i'" {
+   export _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/envs/hello_as_greeting/hello_as_greeting.yaml"
+-  skip "envs/hello_as_greeting requests x86_64-darwin; re-record it with 'just gen-data'"
+   run "$FLOX_BIN" init
+   assert_success
+   run "$FLOX_BIN" install -i greeting hello
+@@ -173,7 +172,6 @@ EOF
+ 
+ @test "'flox install' overrides install ID with '--id'" {
+   export _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/envs/hello_as_greeting/hello_as_greeting.yaml"
+-  skip "envs/hello_as_greeting requests x86_64-darwin; re-record it with 'just gen-data'"
+   run "$FLOX_BIN" init
+   assert_success
+   run "$FLOX_BIN" install --id greeting hello
+@@ -367,7 +365,6 @@ EOF
+ 
+ # bats test_tags=install:single-not-on-all-systems
+ @test "resolution fixup: package not available on all systems installs with looser constraints" {
+-  skip "resolve/bpftrace.yaml requests x86_64-darwin; re-record it with 'just gen-data'"
+   "$FLOX_BIN" init
+ 
+   _FLOX_USE_CATALOG_MOCK="$GENERATED_DATA/resolve/bpftrace.yaml" \
+```
+
+**File**: `test_data/config.toml` (modified, +6/-7)
+```diff
+@@ -266,7 +266,7 @@ ignore_cmd_errors = true # build will fail on linux, that's fine
+ [resolve.darwin_ps]
+ pre_cmd = '''
+     flox init
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin" ]' .flox/env/manifest.toml
+ '''
+ cmd = "flox install darwin.ps"
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -276,7 +276,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -291,7 +291,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -319,7 +319,7 @@ pre_cmd = '''
+     flox init
+ '''
+ cmd = '''
+-    tomlq --in-place --toml-output '.options.systems = [ "x86_64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
++    tomlq --in-place --toml-output '.options.systems = [ "aarch64-darwin", "aarch64-linux" ]' .flox/env/manifest.toml
+     flox install darwin.ps
+ '''
+ ignore_cmd_errors = true # build will fail on linux, that's fine
+@@ -503,8 +503,7 @@ post_cmd = '''
+ '''
+ 
+ 
+-# Install a specific version of Node that doesn't exist on x86_64-darwin
+-# so we get "constraints too tight" as a resolution message
++# Request a Node version unavailable on aarch64-darwin.
+ [resolve.old_node]
+ pre_cmd = "flox init"
+ cmd = "flox install nodejs@14.16.1"
+@@ -1007,7 +1006,7 @@ skip_if_output_exists = "envs/hello"
+ pre_cmd = '''
+     flox init
+     tomlq --in-place --toml-output \
+-        '.options.systems = [ "aarch64-darwin", "aarch64-linux", "x86_64-darwin", "x86_64-linux" ]' \
++        '.options.systems = [ "aarch64-darwin", "aarch64-linux", "x86_64-linux" ]' \
+         .flox/env/manifest.toml
+ '''
+ cmd = "flox install hello"
+```
+
+**File**: `test_data/generated/envs/hello/hello.yaml` (modified, +5/-5)
+```diff
+@@ -1,18 +1,18 @@
+ when:
+   path: /api/v1/catalog/resolve
+   method: POST
+-  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
++  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"hello","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
+ then:
+   status: 200
+   header:
+   - name: date
+-    value: Fri, 20 Nov 2026 12:37:18 GMT
++    value: Mon, 07 Dec 2026 22:11:00 GMT
+   - name: content-type
+     value: application/json
+   - name: content-length
+-    value: '3456'
++    value: '2628'
+   - name: server
+     value: uvicorn
+   - name: apigw-requestid
+-    value: HI7HviNeoAMEYig=
+-  body: '{"items":[{"name":"toplevel","page":{"page":1027867,"url":"","packages":[{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-darwin","outputs":[{"name":"out","store_path":"/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:13:10.948632Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-linux","outputs":[{"name":"out","store_path":"/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:41:41.675900Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-darwin","outputs":[{"name":"out","store_path":"/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:09:20.083544Z","cache_uri":null,"install_id":"hello"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-linux","outputs":[{"name":"out","store_path":"/nix/store/nm7p8wxflggcwxfzayhysq4z6a1wg373-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:40:45.0468
+```
+
+**File**: `test_data/generated/envs/hello/manifest.lock` (modified, +21/-52)
+```diff
+@@ -13,7 +13,6 @@
+       "systems": [
+         "aarch64-darwin",
+         "aarch64-linux",
+-        "x86_64-darwin",
+         "x86_64-linux"
+       ]
+     }
+@@ -22,17 +21,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv",
++      "derivation": "/nix/store/xhs5rcg8mr36c38q1qykfv6qhnds3bvy-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T03:13:10.948632Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T05:47:50.029372Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -43,7 +42,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"
++        "out": "/nix/store/9wr3gaww7d6rg7dx43qaicpxagmv8x4l-hello-2.12.3"
+       },
+       "system": "aarch64-darwin",
+       "group": "toplevel",
+@@ -52,17 +51,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv",
++      "derivation": "/nix/store/i97ap45g5lnrwkm92zyw3783212znm29-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T03:41:41.675900Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T06:15:07.283718Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -73,7 +72,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"
++        "out": "/nix/store/cwn3i5s0ad1p1rn9ydg1wd3ql0rm2lri-hello-2.12.3"
+       },
+       "system": "aarch64-linux",
+       "group": "toplevel",
+@@ -82,17 +81,17 @@
+     {
+       "attr_path": "hello",
+       "broken": false,
+-      "derivation": "/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv",
++      "derivation": "/nix/store/rn7g165i9hzzznzrlh53gli2nfzmf97n-hello-2.12.3.drv",
+       "description": "Program that produces a familiar, friendly greeting",
+       "install_id": "hello",
+       "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
++      "locked_url": "https://github.com/flox/nixpkgs?rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+       "name": "hello-2.12.3",
+       "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T04:09:20.083544Z",
++      "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
++      "rev_count": 1133805,
++      "rev_date": "2026-12-01T01:18:00Z",
++      "scrape_date": "2026-12-03T06:43:40.217725Z",
+       "stabilities": [
+         "staging",
+         "unstable"
+@@ -103,37 +102,7 @@
+         "out"
+       ],
+       "outputs": {
+-        "out": "/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"
+-      },
+-      "system": "x86_64-darwin",
+-      "group": "toplevel",
+-      "priority": 5
+-    },
+-    {
+-      "attr_path": "hello",
+-      "broken": false,
+-      "derivation": "/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv",
+-      "description": "Program that produces a familiar, friendly greeting",
+-      "install_id": "hello",
+-      "license": "GPL-3.0-or-later",
+-      "locked_url": "https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea",
+-      "name": "hello-2.12.3",
+-      "pname": "hello",
+-      "rev": "d407951447dcd00442e97087bf374aad70c04cea",
+-      "rev_count": 1027867,
+-      "rev_date": "2026-07-05T04:06:12Z",
+-      "scrape_date": "2026-07-06T04:40:45.046860Z",
+-      "stabilities": [
+-        "staging",
+-        "unstable"
+-      ],
+-      "unfree": false,
+-      "version": "2.12.3",
+-      "outputs_to_instal
+```
+
+**File**: `test_data/generated/envs/hello/manifest.toml` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@ hello.pkg-path = "hello"
+ [build]
+ 
+ [options]
+-systems = ["aarch64-darwin", "aarch64-linux", "x86_64-darwin", "x86_64-linux"]
++systems = ["aarch64-darwin", "aarch64-linux", "x86_64-linux"]
+```
+
+**File**: `test_data/generated/envs/hello_as_greeting/hello_as_greeting.yaml` (modified, +5/-5)
+```diff
+@@ -1,18 +1,18 @@
+ when:
+   path: /api/v1/catalog/resolve
+   method: POST
+-  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
++  body: '{"items":[{"descriptors":[{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-darwin"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["aarch64-linux"]},{"allow_broken":null,"allow_insecure":null,"allow_pre_releases":null,"allow_unfree":null,"attr_path":"hello","install_id":"greeting","systems":["x86_64-linux"]}],"name":"toplevel"}]}'
+ then:
+   status: 200
+   header:
+   - name: date
+-    value: Fri, 20 Nov 2026 12:38:01 GMT
++    value: Mon, 07 Dec 2026 22:10:55 GMT
+   - name: content-type
+     value: application/json
+   - name: content-length
+-    value: '3468'
++    value: '2637'
+   - name: server
+     value: uvicorn
+   - name: apigw-requestid
+-    value: HI7OfgD0oAMEMBw=
+-  body: '{"items":[{"name":"toplevel","page":{"page":1027867,"url":"","packages":[{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/gsnnaglyb9vpvqcgw3i4czy3n892smms-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-darwin","outputs":[{"name":"out","store_path":"/nix/store/srhnlxadg479lhf3r6ijjc0arsxaimzs-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:13:10.948632Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/izk77azi9bcldnpdw4c62hc637q8xm27-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"aarch64-linux","outputs":[{"name":"out","store_path":"/nix/store/qpp9968dpkv1c755nk13mrkrzpsvah18-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T03:41:41.675900Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/n79msa08crm0rs3ychpq5q33w8z8a66y-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-darwin","outputs":[{"name":"out","store_path":"/nix/store/1jmrg17ff86dgxmx6iaqb4lsnc0rj5vd-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_date":"2026-07-06T04:09:20.083544Z","cache_uri":null,"install_id":"greeting"},{"catalog":"nixpkgs","attr_path":"hello","pkg_path":"hello","derivation":"/nix/store/0j6kpwz4dm9964pssxn1zf5vql05y3fl-hello-2.12.3.drv","name":"hello-2.12.3","pname":"hello","version":"2.12.3","system":"x86_64-linux","outputs":[{"name":"out","store_path":"/nix/store/nm7p8wxflggcwxfzayhysq4z6a1wg373-hello-2.12.3"}],"outputs_to_install":["out"],"description":"Program that produces a familiar, friendly greeting","license":"GPL-3.0-or-later","locked_url":"https://github.com/flox/nixpkgs?rev=d407951447dcd00442e97087bf374aad70c04cea","rev":"d407951447dcd00442e97087bf374aad70c04cea","rev_count":1027867,"rev_date":"2026-07-05T04:06:12Z","broken":false,"insecure":false,"unfree":false,"missing_builds":false,"stabilities":["staging","unstable"],"scrape_d
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4965** (closed): ci(auto-label): trigger on `pull_request`, skip forks and Dependabot (@mkenigs-agent[bot])
+- **PR #4963** (2026-12-08): test: refresh catalog fixtures for supported systems (@mkenigs)
+- **PR #4961** (2026-12-07): fix(edit): abort when the editor exits unsuccessfully (@mkenigs)
+- **PR #4960** (2026-12-07): perf(sentry): disable sampling for CLI performance traces (@mkenigs-agent[bot])
+- **PR #4953** (closed): perf(sentry): send only first-party INFO-and-above spans (DEV-534) (@stephenyeargin)
 - **PR #4950** (2026-12-03): feat(ci): approve owner-endorsed low-risk pull requests (@mkenigs)
-- **PR #4948** (2026-12-01): ci: allow Claude review for mkenigs-agent PRs (@mkenigs)
-- **PR #4941** (closed): chore: merge main into brantley/nix-2.35.1 (@garbas)
-- **PR #4935** (2026-11-25): chore: revert accidentally merged commits (@mkenigs)
-- **PR #4934** (2026-11-27): feat(factory): Filter `factory list` by package instead of attr path (@dcarley)
-- **PR #4933** (2026-11-25): test(environment): Backdate lockfile mtime in lock write tests (@dcarley)
 
 ---
 
@@ -1965,46 +2384,6 @@ fresh assessment t
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ci): approve owner-endorsed low-risk pull requests
-
-**RULE**:
-When implementing operations in `.agents/skills/assessing-pr-risk/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b40ee0ec`: ci): approve owner-endorsed low-risk pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/assessing-pr-risk/SKILL.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
----
-name: assessing-pr-risk
-description: Assess the risk of a Flox pull request for agent review.
----
-
-Use [Warp’s merge-risk skill](references/warp-merge-risk/SKILL.md) to assess the PR, with the following repo specific guidance:
-
-- When rating impact, undocumented, hidden features that don't impact released features can be considered low risk.
-- When rating impact, give changes to core functionality more weight, even if the change is small.
-- Changes don't need screenshots or recordings for verification
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b40ee0ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

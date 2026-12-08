@@ -17020,3 +17020,7 @@ Every entry in this ledger must capture:
 | `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `0124309e` | Multi-dimensional audit evidence | 2026-12-08T00:55:38.788Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `3a8d67da` | Multi-dimensional audit evidence | 2026-12-08T00:55:42.592Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `f25ec0f1` | Multi-dimensional audit evidence | 2026-12-08T00:55:47.966Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `40822e67` | Multi-dimensional audit evidence | 2026-12-08T01:08:00.839Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `5e640dd9` | Multi-dimensional audit evidence | 2026-12-08T01:08:09.773Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7e523775` | Multi-dimensional audit evidence | 2026-12-08T01:08:17.033Z |
+| `learn-dom-d-fac3ff28` | `project://flox-flox` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md` | 2026-12-08T01:08:57.085Z |

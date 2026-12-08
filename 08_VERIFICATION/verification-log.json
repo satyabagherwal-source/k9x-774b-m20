@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261205-IJAH",
-    "timestamp": "2026-12-05T16:25:05.321Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "9f2bbbe19ddb3032410fb64ab175e166117a9d8613f0138b946c0a9b3bc27792",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-V4JB",
-    "timestamp": "2026-12-05T16:34:52.727Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "32b34bc8eae06121c755d16f386e2ed6152203935beac67d7b838a08bf745f49",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261205-VBR1",
-    "timestamp": "2026-12-05T16:35:02.077Z",
-    "repository": "stakater/Reloader",
-    "learningId": "learn-github-stakater-reloader",
-    "contentHash": "4ddb0c39edc3b763671d57a595ec01495851da132c205b21d081c80eed17d471",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261205-VF86",
     "timestamp": "2026-12-05T16:35:06.582Z",
     "repository": "sqlpage/SQLPage",
@@ -7490,6 +7445,51 @@
     "repository": "StarRocks/starrocks",
     "learningId": "learn-github-starrocks-starrocks",
     "contentHash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-2Q4I",
+    "timestamp": "2026-12-08T01:08:00.834Z",
+    "repository": "flox/flox",
+    "learningId": "learn-github-flox-flox",
+    "contentHash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-2X0N",
+    "timestamp": "2026-12-08T01:08:09.767Z",
+    "repository": "nats-io/nats.go",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-32MC",
+    "timestamp": "2026-12-08T01:08:17.028Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

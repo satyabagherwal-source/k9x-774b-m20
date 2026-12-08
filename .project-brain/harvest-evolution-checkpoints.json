@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:55:58.623Z",
+  "last_updated": "2026-12-08T01:09:04.339Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T00:32:57.440Z",
@@ -468,9 +468,9 @@
       "staged_for_review": 1
     },
     "flox-flox-learnings.md": {
-      "processed_at": "2026-12-05T04:20:07.230Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-08T01:08:57.085Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "loft-sh-vcluster-learnings.md": {
       "processed_at": "2026-12-07T19:15:02.517Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-07T06:42:23.546Z",
+      "processed_at": "2026-12-08T01:09:01.999Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1558,7 +1558,7 @@
       "staged_for_review": 0
     },
     "nats-io-nats.go-learnings.md": {
-      "processed_at": "2026-12-04T00:55:52.741Z",
+      "processed_at": "2026-12-08T01:09:00.082Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4583,7 +4583,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 8748,
-  "total_canonical_promoted": 811,
-  "total_staged_for_review": 6596
+  "total_dossiers_evaluated": 8751,
+  "total_canonical_promoted": 812,
+  "total_staged_for_review": 6598
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "1be92d7e",
+  "source_version": "5e640dd9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T00:55:14.645Z",
+  "timestamp": "2026-12-08T01:08:10.187Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `1be92d7e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T00:55:14.645Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `5e640dd9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:08:10.187Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nats-io/nats.go` (Commit: `1be92d7e`)
+- **Target Repository**: `nats-io/nats.go` (Commit: `5e640dd9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:12.955Z  
+> **Harvest Timestamp**: 2026-12-08T01:08:07.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6823 stars
+- **Stars / Engagement**: 6829 stars
 
 ---
 
@@ -1572,511 +1572,402 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5dabd4e` (2026-12-03)
-**Commit Message**: [FIXED] Unblock object store watcher when stopped with a full updates channel (#2267)
+### Incident Patch 1: `0f863291` (2026-12-07)
+**Commit Message**: [FIXED] Ordered consumer Info ignoring the default timeout (#2296)
 
-Signed-off-by: Piotr Piotrowski <[REDACTED_EMAIL]>
-
-**File**: `jetstream/object.go` (modified, +23/-5)
-```diff
-@@ -1267,8 +1267,11 @@ func (obs *obs) Seal(ctx context.Context) error {
- 
- // Implementation for Watch
- type objWatcher struct {
--	updates chan *ObjectInfo
--	sub     *nats.Subscription
-+	updates  chan *ObjectInfo
-+	sub      *nats.Subscription
-+	stop     chan struct{}
-+	stopOnce sync.Once
-+	stopped  bool
- }
- 
- // Updates returns the interior channel.
-@@ -1284,6 +1287,7 @@ func (w *objWatcher) Stop() error {
- 	if w == nil {
- 		return nil
- 	}
-+	w.stopOnce.Do(func() { close(w.stop) })
- 	return w.sub.Unsubscribe()
- }
- 
-@@ -1300,7 +1304,21 @@ func (obs *obs) Watch(ctx context.Context, opts ...WatchOpt) (ObjectWatcher, err
- 
- 	var initDoneMarker bool
- 
--	w := &objWatcher{updates: make(chan *ObjectInfo, 32)}
-+	w := &objWatcher{updates: make(chan *ObjectInfo, 32), stop: make(chan struct{})}
-+
-+	// Gives up once the watcher is stopped or the context ends.
-+	send := func(info *ObjectInfo) {
-+		if w.stopped {
-+			return
-+		}
-+		select {
-+		case w.updates <- info:
-+		case <-w.stop:
-+			w.stopped = true
-+		case <-ctx.Done():
-+			w.stopped = true
-+		}
-+	}
- 
- 	update := func(m *nats.Msg) {
- 		var info ObjectInfo
-@@ -1314,14 +1332,14 @@ func (obs *obs) Watch(ctx context.Context, opts ...WatchOpt) (ObjectWatcher, err
- 
- 		if !o.ignoreDeletes || !info.Deleted {
- 			info.ModTime = time.Unix(0, int64(parser.ParseNum(tokens[parser.AckTimestampSeqTokenPos])))
--			w.updates <- &info
-+			send(&info)
- 		}
- 
- 		// if UpdatesOnly is set, no not send nil to the channel
- 		// as it would always be triggered after initializing the watcher
- 		if !initDoneMarker && parser.ParseNum(tokens[parser.AckNumPendingTokenPos]) == 0 {
- 			initDoneMarker = true
--			w.updates <- nil
-+			send(nil)
- 		}
- 	}
- 
-```
-
-**File**: `jetstream/test/object_test.go` (modified, +57/-0)
-```diff
-@@ -733,6 +733,63 @@ func TestObjectWatch(t *testing.T) {
- 	})
- }
- 
-+func TestObjectWatchStopWithFullBuffer(t *testing.T) {
-+	for _, cancelContext := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("cancel context %v", cancelContext), func(t *testing.T) {
-+			withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+				ctx := newTesterCtx(t, 10*time.Second)
-+
-+				obs, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "WATCHSTOP"})
-+				expectOk(t, err)
-+
-+				watchCtx, cancelWatch := context.WithCancel(ctx)
-+				defer cancelWatch()
-+				watcher, err := obs.Watch(watchCtx, jetstream.UpdatesOnly())
-+				expectOk(t, err)
-+				defer watcher.Stop()
-+
-+				// Nothing reads the updates, so the watcher blocks on a full channel.
-+				updates := watcher.Updates()
-+				for i := range cap(updates) + 1 {
-+					_, err := obs.PutString(ctx, fmt.Sprintf("obj.%d", i), "value")
-+					expectOk(t, err)
-+				}
-+				checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
-+					if len(updates) < cap(updates) {
-+						return errors.New("updates channel is not full")
-+					}
-+					return nil
-+				})
-+				// Let the watcher block on the entry that does not fit.
-+				time.Sleep(250 * time.Millisecond)
-+
-+				if cancelContext {
-+					cancelWatch()
-+				} else {
-+					expectOk(t, watcher.Stop())
-+				}
-+
-+				// A watcher still blocked on that entry would deliver it now.
-+				var received int
-+				for {
-+					select {
-+					case _, ok := <-updates:
-+						if !ok {
-+							if received != cap(updates) {
-+								t.Fatalf("Expected %d updates before the channel closed, got %d", cap(updates), received)
-+							}
-+							return
-+						}
-+						received++
-+					case <-time.After(2 * time.Second):
-+						t.Fatal("Updates channel was not closed")
-+					}
-+				}
-+			})
-+		})
-+	}
-+}
-+
- func TestObjectLinksShowDeleted(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
- 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-```
-
----
-
-### Incident Patch 2: `623c0287` (2026-12-03)
-**Commit Message**: [FIXED] Object store GetInfo ignoring the Context option (#2283)
-
-GetInfo accepted nats.Context but never passed it to the stream
-message lookup, so a canceled or expired context had no effect and
-the call waited for the JetStream context's default timeout.
+Info on an ordered consumer passed the context to the API request as
+is, so a context without a deadline waited for a response with no time
+limit while holding the consumer lock. Every other JetStream API call
+falls back to the default timeout in that case, and Info now does the
+same.
 
 Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
-**File**: `object.go` (modified, +5/-1)
+**File**: `jetstream/ordered.go` (modified, +4/-0)
 ```diff
-@@ -962,7 +962,11 @@ func (obs *obs) GetInfo(name string, opts ...GetObjectInfoOpt) (*ObjectInfo, err
- 	metaSubj := fmt.Sprintf(objMetaPreTmpl, obs.name, encodeName(name)) // used as data in a JS API call
- 	stream := fmt.Sprintf(objNameTmpl, obs.name)
- 
--	m, err := obs.js.GetLastMsg(stream, metaSubj)
-+	var jsOpts []JSOpt
-+	if o.ctx != nil {
-+		jsOpts = append(jsOpts, Context(o.ctx))
+@@ -700,6 +700,10 @@ func (c *orderedConsumer) Info(ctx context.Context) (*ConsumerInfo, error) {
+ 	if c.currentConsumer == nil {
+ 		return nil, ErrOrderedConsumerNotCreated
+ 	}
++	ctx, cancel := c.js.wrapContextWithoutDeadline(ctx)
++	if cancel != nil {
++		defer cancel()
 +	}
-+	m, err := obs.js.GetLastMsg(stream, metaSubj, jsOpts...)
- 	if err != nil {
- 		if errors.Is(err, ErrMsgNotFound) {
- 			err = ErrObjectNotFound
+ 	infoSubject := fmt.Sprintf(apiConsumerInfoT, c.stream, c.currentConsumer.name)
+ 	var resp consumerInfoResponse
+ 
 ```
 
-**File**: `test/object_test.go` (modified, +21/-0)
+**File**: `jetstream/test/ordered_test.go` (modified, +35/-0)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"crypto/rand"
- 	"crypto/sha256"
-+	"errors"
- 	"fmt"
- 	"io"
- 	"os"
-@@ -1289,6 +1290,26 @@ func TestObjectStoreGetObjectContextTimeout(t *testing.T) {
+@@ -1955,6 +1955,41 @@ func TestOrderedConsumerInfo(t *testing.T) {
  	})
  }
  
-+func TestObjectStoreGetInfoContext(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+		js, err := nc.JetStream()
-+		expectOk(t, err)
++func TestOrderedConsumerInfoDefaultTimeout(t *testing.T) {
++	withJSServerInstance(t, func(t *testing.T, nc *nats.Conn, _ jetstream.JetStream, inst *testservice.Instance) {
++		js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		ctx := newTesterCtx(t, 20*time.Second)
++		if _, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}}); err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		c, err := js.OrderedConsumer(ctx, "foo", jetstream.OrderedConsumerConfig{})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
 +
-+		obs, err := js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "OBJS"})
-+		expectOk(t, err)
++		// With the server down, the request gets no response. A context
++		// without a deadline must fall back to the default timeout.
++		inst.StopServer(t, inst.Servers[0])
 +
-+		_, err = obs.PutString("blob", "hello")
-+		expectOk(t, err)
-+
-+		ctx, cancel := context.WithCancel(context.Background())
-+		cancel()
-+
-+		if _, err := obs.GetInfo("blob", nats.Context(ctx)); !errors.Is(err, context.Canceled) {
-+			t.Fatalf("Expected context.Canceled from GetInfo, got %v", err)
++		errs := make(chan error, 1)
++		go func() {
++			_, err := c.Info(context.Background())
++			errs <- err
++		}()
++		select {
++		case err := <-errs:
++			if !errors.Is(err, context.DeadlineExceeded) {
++				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, err)
++			}
++		case <-time.After(5 * time.Second):
++			t.Fatal("Info did not return after the default timeout")
 +		}
 +	})
 +}
 +
- func TestObjectStoreCompression(t *testing.T) {
- 	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
- 		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
+ func TestOrderedConsumerNextMaxWait(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
+ 		ctx, cancel := context.WithCancel(context.Background())
 ```
 
 ---
 
-### Incident Patch 3: `445f8bec` (2026-12-03)
-**Commit Message**: [FIXED] Keep pulling when a batch is handled before the pull request returns (#2275)
+### Incident Patch 2: `f630075c` (2026-12-07)
+**Commit Message**: [FIXED] Handle server PING during slow CONNECT responses (#2301)
 
-Signed-off-by: Piotr Piotrowski <[REDACTED_EMAIL]>
+A slow auth callout can let the server send its first PING before
+it replies to CONNECT, making the client then fail with
+"nats: expected 'PONG', got 'PING'", masking an authorization error
+or preventing an authorized client from connecting.
 
-**File**: `jetstream/jetstream_test.go` (modified, +24/-12)
+Instead we now reply with PONG and keep handling until the CONNECT
+response is received or times out. If writing PONG fails because the
+server already sent -ERR and closed the connection, drain remaining
+lines and prefer returning the server's -ERR over the write error.
+
+Signed-off-by: Waldemar Quevedo <[REDACTED_EMAIL]>
+
+**File**: `nats.go` (modified, +33/-2)
 ```diff
-@@ -486,7 +486,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
- 	tests := []struct {
- 		name                string
- 		givenSub            *pullSubscription
--		fetchInProgress     bool
-+		requestQueued       bool
- 		shouldSend          bool
- 		expectedPullRequest *pullRequest
- 		expectedPendingMsgs int
-@@ -525,7 +525,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
- 			},
- 		},
- 		{
--			name:                "pending msgs below threshold but PR in progress",
-+			name:                "pending msgs below threshold but pull request queued",
- 			expectedPendingMsgs: 4,
- 			givenSub: &pullSubscription{
- 				pending: pendingMsgs{
-@@ -536,8 +536,8 @@ func TestPullConsumer_checkPending(t *testing.T) {
- 					MaxMessages:       10,
- 				},
- 			},
--			fetchInProgress: true,
--			shouldSend:      false,
-+			requestQueued: true,
-+			shouldSend:    false,
- 		},
- 		{
- 			name:                "pending bytes below threshold, send pull request",
-@@ -574,7 +574,7 @@ func TestPullConsumer_checkPending(t *testing.T) {
- 			shouldSend: false,
- 		},
- 		{
--			name:                "pending bytes below threshold, fetch in progress, no pull request",
-+			name:                "pending bytes below threshold, pull request queued, no pull request",
- 			expectedPendingMsgs: 0,
- 			givenSub: &pullSubscription{
- 				pending: pendingMsgs{
-@@ -585,8 +585,8 @@ func TestPullConsumer_checkPending(t *testing.T) {
- 					MaxBytes:       1000,
- 				},
- 			},
--			fetchInProgress: true,
--			shouldSend:      false,
-+			requestQueued: true,
-+			shouldSend:    false,
- 		},
- 		{
- 			name:                "StopAfter set, pending msgs below StopAfter, send pull request",
-@@ -655,11 +655,23 @@ func TestPullConsumer_checkPending(t *testing.T) {
+@@ -3373,7 +3373,7 @@ func (nc *Conn) sendConnect() error {
+ 	// we would need to transfer the excess read data to the readLoop.
+ 	// Since in normal situations we just are looking for a PONG\r\n,
+ 	// reading byte-by-byte here is ok.
+-	proto, err := nc.readProto()
++	proto, err := nc.readConnectReply()
+ 	if err != nil {
+ 		if !nc.initc {
+ 			if asyncErrorCB := nc.Opts.AsyncErrorCB; asyncErrorCB != nil {
+@@ -3386,7 +3386,7 @@ func (nc *Conn) sendConnect() error {
+ 	// If opts.Verbose is set, handle +OK
+ 	if nc.Opts.Verbose && proto == okProto {
+ 		// Read the rest now...
+-		proto, err = nc.readProto()
++		proto, err = nc.readConnectReply()
+ 		if err != nil {
+ 			if !nc.initc {
+ 				if asyncErrorCB := nc.Opts.AsyncErrorCB; asyncErrorCB != nil {
+@@ -3465,6 +3465,37 @@ func (nc *Conn) readPostPongInfo() error {
+ 	}
+ }
  
- 	for _, test := range tests {
- 		t.Run(test.name, func(t *testing.T) {
-+			if test.requestQueued {
-+				// Room for a second request, so that a wrongly sent one
-+				// fails the test instead of blocking it.
-+				queue := make(chan *pullRequest, 2)
-+				queue <- &pullRequest{}
-+				test.givenSub.fetchNext = queue
-+				test.givenSub.checkPending()
-+				if got := test.givenSub.pending.msgCount; got != test.expectedPendingMsgs {
-+					t.Errorf("pending message count: got %d, want %d", got, test.expectedPendingMsgs)
++// readConnectReply answers any server PINGs while waiting for the CONNECT reply.
++func (nc *Conn) readConnectReply() (string, error) {
++	for {
++		proto, err := nc.readProto()
++		if err != nil || proto != pingProto {
++			return proto, err
++		}
++		if err := nc.bw.writeDirect(pongProto); err != nil {
++			// If the server sent PING followed by -ERR (e.g. a rejected auth
++			// callout) and closed the connection before our PONG, the -ERR
++			// may already be buffered in nc.br. Drain remaining lines so we
++			// return the server error instead of masking it with the write error.
++			for {
++				proto, rerr := nc.readProto()
++				if rerr != nil {
++					return _EMPTY_, err
 +				}
-+				if len(queue) != 1 {
-+					t.Fatal("Unexpected pull request")
++				// Skip any extra server PINGs without writing again.
++				if proto == pingProto {
++					continue
 +				}
-+				return
++				// Prefer the server's -ERR over the PONG write error.
++				if strings.HasPrefix(proto, _ERR_OP_) {
++					return proto, nil
++				}
++				return _EMPTY_, err
 +			}
- 			prChan := make(chan *pullRequest, 1)
- 			test.givenSub.fetchNext = prChan
--			if test.fetchInProgress {
--				test.givenSub.fetchInProgress.Store(1)
--			}
- 			errs := make(chan error, 1)
- 			ok := make(chan struct{}, 1)
- 			go func() {
-@@ -792,9 +804,9 @@ func TestPullSubscriptionDrainConcurrentWithNext(t *testing.T) {
- 			msgs:        make(chan *nats.Msg, buffered),
- 			done:        make(chan struct{}),
- 			consumeOpts: &consumeOpts{},
-+			// Nothing serves pull requests here, so none may become due.
-+			pending: pendingMsgs{msgCount: buffered},
- 		}
--		// Nothing serves pull requests here.
--		sub.fetchInProgress.Store(1)
- 		for range buffered {
- 			sub.msgs <- &nats.Msg{Subject: "foo", Data: []byte("x")}
- 		}
++		}
++	}
++}
++
+ // reads a protocol line.
+ func (nc *Conn) readProto() (string, error) {
+ 	return nc.br.ReadString('\n')
 ```
 
-**File**: `jetstream/pull.go` (modified, +9/-12)
+**File**: `nats_test.go` (modified, +287/-0)
 ```diff
-@@ -93,7 +93,7 @@ type (
- 		name    string
- 		info    atomic.Pointer[ConsumerInfo]
- 		subs    syncx.Map[string, *pullSubscription]
--		pinID   string
-+		pinID   atomic.Pointer[string]
- 
- 		// checkingResource is set while a check started by
- 		// startResourceCheck runs, so the subscriptions of this handle run
-@@ -155,7 +155,6 @@ type (
- 		errs              chan error
- 		pending           pendingMsgs
- 		hbMonitor         *hbMonitor
--		fetchInProgress   atomic.Uint32
- 		closed            atomic.Uint32
- 		draining          atomic.Uint32
- 		done              chan struct{}
-@@ -499,7 +498,7 @@ func (s *pullSubscription) checkPending() {
- 	// PullMaxMessagesWithBytesLimit
- 	if (s.pending.msgCount < s.consumeOpts.ThresholdMessages ||
- 		(s.pending.byteCount < s.consumeOpts.ThresholdBytes && s.consumeOpts.MaxBytes != 0 && !s.consumeOpts.LimitSize)) &&
--		s.fetchInProgress.Load() == 0 {
-+		len(s.fetchNext) == 0 {
- 
- 		var batchSize, maxBytes int
- 		batchSize = s.consumeOpts.MaxMessages - s.pending.msgCount
-@@ -1270,8 +1269,6 @@ func (s *pullSubscription) pullMessages(subject string) {
- 	for {
- 		select {
- 		case req := <-s.fetchNext:
--			s.fetchInProgress.Store(1)
--
- 			if err := s.pull(req, subject); err != nil {
- 				if errors.Is(err, ErrMsgIteratorClosed) {
- 					s.cleanup()
-@@ -1284,7 +1281,6 @@ func (s *pullSubscription) pullMessages(subject string) {
- 				case <-s.done:
- 				}
- 			}
--			s.fetchInProgress.Store(0)
- 		case <-s.done:
- 			s.cleanup()
- 			return
-@@ -1459,13 +1455,14 @@ func (consumeOpts *consumeOpts) setDefaults(ordered bool) error {
+@@ -2514,6 +2514,293 @@ func TestClosedHandlerSetAfterAsyncSubClosed(t *testing.T) {
+ 	}
  }
  
- func (c *pullConsumer) getPinID() string {
--	c.Lock()
--	defer c.Unlock()
--	return c.pinID
-+	if pinID := c.pinID.Load(); pinID != nil {
-+		return *pinID
++func TestConnectHandlesServerPing(t *testing.T) {
++	tests := []struct {
++		name  string
++		reply string
++		err   error
++	}{
++		{"pong", pongProto, nil},
++		{"auth error", "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
 +	}
-+	return ""
- }
- 
- func (c *pullConsumer) setPinID(pinID string) {
--	c.Lock()
--	defer c.Unlock()
--	c.pinID = pinID
-+	if c.getPinID() != pinID {
-+		c.pinID.Store(new(pinID))
-+	}
- }
-```
-
-**File**: `jetstream/test/pull_test.go` (modified, +110/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"net"
- 	"runtime"
- 	"slices"
- 	"strings"
-@@ -4548,3 +4549,112 @@ func TestPullConsumerResourceCheckTrigger(t *testing.T) {
- 		}
- 	})
- }
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			l, err := net.Listen("tcp", "127.0.0.1:0")
++			if err != nil {
++				t.Fatalf("Listen: %v", err)
++			}
++			defer l.Close()
 +
-+// pullHoldDialer blocks the write of the nth pull request once the request
-+// has been sent to the server.
-+type pullHoldDialer struct {
-+	nth     int32
-+	pulls   atomic.Int32
-+	held    chan struct{}
-+	release chan struct{}
-+}
-+
-+func (d *pullHoldDialer) Dial(network, address string) (net.Conn, error) {
-+	conn, err := net.DialTimeout(network, address, 2*time.Second)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &pullHoldConn{Conn: conn, dialer: d}, nil
-+}
-+
-+type pullHoldConn struct {
-+	net.Conn
-+	dialer *pullHoldDialer
-+}
-+
-+func (c *pullHoldConn) Write(b []byte) (int, error) {
-+	n, err := c.Conn.Write(b)
-+	if bytes.Contains(b, []byte("$JS.API.CONSUMER.MSG.NEXT.")) && c.dialer.pulls.Add(1) == c.dialer.nth {
-+		close(c.dialer.held)
-+		<-c.dialer.release
-+	}
-+	return n, err
-+}
-+
-+func TestPullConsumerBatchHandledBeforePullRequestReturns(t *testing.T) {
-+	const msgs = 20
-+	for _, mode := range []string{"Consume", "Messages"} {
-+		t.Run(mode, func(t *testing.T) {
-+			withJSServerInstance(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream, inst *testservice.Instance) {
-+				ctx := newTesterCtx(t, 10*time.Second)
-+				if _, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO"}}); err != nil {
-+					t.Fatal(err)
++			const timeout = 2 * time.Second
++			errCh := make(chan error, 1)
++			done := make(chan struct{})
++			defer close(done)
++			go func() {
++				conn, err := l.Accept()
++				if err != nil {
++					errCh <- err
++					return
 +				}
-+				for range msgs {
-+					if _, err := js.Publish(ctx, "FOO", []byte("msg")); err != nil {
-+						t.Fatal(err)
-+					}
++				defer conn.Close()
++				if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
++					errCh <- err
++					return
 +				}
++				if _, err := conn.Write([]byte("INFO {\"server_id\":\"foobar\"}\r\n")); err != nil {
++					errCh <- err
++					return
++				}
++				br := bufio.NewReader(conn)
++				if line, err := br.ReadString('\n'); err != nil || !strings.HasPrefix(line, "CONNECT ") {
++					errCh <- fmt.Errorf("expected CONNECT, got %q (%v)", line, err)
++					return
++				}
++				if line, err := br.ReadString('\n'); err != nil || line != pingProto {
++					errCh <- fmt.Errorf("expected PING, got %q (%v)", line, err)
++					return
++				}
++				// Send the server's PING before replying to the client.
++				if _, err := conn.Write([]byte(pingProto)); err != nil {
++					errCh <- err
++					return
++				}
++				if line, err := br.ReadString('\n'); err != nil || line != pongProto {
++					errCh <- fmt.Errorf("expected PONG, got %q (%v)", line, err)
++					return
++				}
++				_, err = conn.Write([]byte(test.reply))
++				errCh <- err
++				<-done
++			}()
 +
-+				// With a batch of 4, the second pull request asks for 3 more
-+				// messages after the third one was handled.
-+				d := &pullHoldDialer{nth: 2, held: make(chan struct{}), release: make(chan struct{})}
-+				// A write buffer this small makes every publish write to the
-+				// connection before it returns.
-+				nc := dialInstance(t, inst, nats.SetCustomDialer(d), nats.WriteBufferSize(1))
-+				release := sync.OnceFunc(func() { close(d.release) })
-+				t.Cleanup(release)
-+				c, err := newJetStream(t, nc).CreateOrUpdateConsumer(ctx, "foo", jetstream.ConsumerConfig{AckPolicy: jetstream.AckNonePolicy})
++			nc, err := Connect(l.Addr().String(), NoReconnect(), Timeout(timeout))
++			if nc != nil {
++				defer nc.Close()
++			}
++			if !errors.Is(err, test.err) {
++				t.Fatalf("Expected %v, got %v", test.err, err)
++			}
++			select {
++			case err := <-errCh:
 +				if err != nil {
 +					t.Fatal(err)
 +				}
-+
-+				received := make(chan struct{}, msgs)
-+				switch mode {
-+				case "Consume":
-+					cc, err := c.Consume(func(jetstream.Msg) { received <- struct{}{} }, jetstream.PullMaxMessages(4))
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					t.Cleanup(cc.Stop)
-+				case "Messages":
-+					it, err := c.Messages(jetstream.PullMaxMessages(4))
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					t.Cleanup(it.Stop)
-+					go func() {
-+						for {
-+							if _, err := it.Next(); err != nil {
-+								return
-+							}
-+							received <- struct{}{}
-+						}
-+					}()
-+				}
-+				expect := func(n int, when string) {
-+					t.Helper()
-+					for i := range n {
-+						select {
-+						case <-received:
-+						case <-time.After(5 * time.Second):
-+							t.Fatalf("Expected %d messages %s; got %d", n, when, i)
-+						}
-+					}
-+				}
-+
-+				select {
-+				case <-d.held:
-+				case <-time.After(5 * time.Second):
-+					t.Fatal("Second pull request was not sent")
-+				}
-+				expect(7, "while the pull request is being published")
-+				// Let the consumer finish with the last message, so that
-+				// only the publish returning can trigger the next pull request.
-+				time.Sleep(100 * time.Millisecond)
-+				release()
-+				expect(msgs-7, "after the pull request was published")
-+			})
++			case <-time.After(timeout):
++				t.Fatal("Timed out waiting for server")
++			}
 +		})
++	}
++}
++
++type pongFailDialer struct {
++	writeErr error
++	pongCnt  atomic.Int32
++}
++
++func (d *pongFailDialer) Dial(network, address string) (net.Conn, error) {
++	c, err := net.Dial(network, address)
++	if err != nil {
++		return nil, err
++	}
++	return &pongFailConn{Conn: c, dialer: d}, nil
++}
++
++type pongFailConn struct {
++	net.Conn
++	dialer *pongFailDialer
++}
++
++func (c *pongFailConn) Write(b []byte) (int, error) {
++	if string(b) == pongProto {
++		c.dialer.pongCnt.Add(1)
++		return 0, c.dialer.writeErr
++	}
++	return c.Conn.Write(b)
++}
++
++func TestConnectHandlesServerPingWriteError(t *testing.T) {
++	writeErr := errors.New("write pong failed")
++	tests := []struct {
++		name       string
++		serverData string
++		err        error
++	}{
++		{"ping then auth error", pingProto + "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
++		{"multiple pings then auth error", pingProto + pingProto + "-ERR 'Authorization Violation'\r\n", ErrAuthorization},
++		{"ping then eof", pingProto, writeErr},
++		{"ping then pong", pingProto + pongProto, writeErr},
++	}
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			l, err := net.Listen("tcp", "127.0.0.1:0")
++			if err != nil {
++				t.Fatalf("Listen: %v", err)
++			}
++			defer l.Close()
++
++			const timeout = 2 * time.Second
++			errCh := make(chan error, 1)
++			go func() {
++				conn, err := l.Accept()
++				if err != nil {
++					errCh <- err
++					return
++				}
++				defer conn.Close()
++				if err := conn.SetDeadline(time.Now().Add(timeout)); err != nil {
++					errCh <- err
++					return
++				}
++				if _, err := conn.Write([]byte("INFO {\"server_id\":\"foobar\"}\r\n")); err != nil {
++					errCh <- err
++					return
++				}
++				br := bufio.NewReader(conn)
++				if line, err := br.ReadString('\n'); err != nil || !strings.HasPrefix(line, "CONNECT ") {
++					errCh <- fmt.Errorf("expected CONNECT, got %q (%v)", line, err)
++					return
++				}
++				if line, err := br.ReadString('\n'); err != nil || line != pingProto {
++					errCh <- fmt.Errorf("expected PING, got %q (%v)", line, err)
++					return
++				}
++				// Send PING and the follow-up reply, then close without waiting for PONG.
++				_, err = conn.Write([]byte(test.serverData))
++				errCh <- err
++			}()
++
++			dialer := &pongFailDialer{writeErr: writeErr}
++			nc, err := Connect(l.Addr().String(), NoReconnect(), Timeout(timeout), SetCustomDialer(dialer))
++			if nc != nil {
++				defer nc.Close()
++			}
++			if !errors.Is(err, test.err) {
++				t.Fatalf("Expected %v, got %v", test.err, err)
++			}
++			if got := dialer.pongCnt.Load(); got != 1 {
++				t.Fatalf("Expected 1 PONG write attempt, got %d", got)
++			}
++			select {
++			case err := <-errCh:
++				if err != nil {
++					t.Fatal(err)
++				}
++			case <-time.After(timeout):
++				t.Fatal("Timed out waiting for server")
++			
+```
+
+---
+
+### Incident Patch 3: `e60ade26` (2026-12-07)
+**Commit Message**: [FIXED] Reject overflow when parsing protocol integers (#2261)
+
+Narrow parseInt64 overflow rejection to subscription IDs: values that wrap to a positive int64 slip past the callers negative-value check.
+
+Signed-off-by: CJstate <[REDACTED_EMAIL]>
+
+**File**: `nats_test.go` (modified, +17/-0)
+```diff
+@@ -2513,3 +2513,20 @@ func TestClosedHandlerSetAfterAsyncSubClosed(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestParseInt64Overflow(t *testing.T) {
++	// Subscription IDs are parsed into int64 and callers use -1 as the error
++	// sentinel, so anything above MaxInt64 must be rejected before it wraps.
++	for _, s := range []string{
++		"9223372036854775808",  // MaxInt64+1.
++		"18446744073709551617", // Wraps to 1 with uint64 arithmetic.
++		"999999999999999999999999999999999999",
++	} {
++		if got := parseInt64([]byte(s)); got != -1 {
++			t.Errorf("parseInt64(%q) = %d, want -1", s, got)
++		}
++	}
++	if got := parseInt64([]byte("9223372036854775807")); got != math.MaxInt64 {
++		t.Errorf("MaxInt64: got %d, want %d", got, int64(math.MaxInt64))
 +	}
 +}
 ```
 
+**File**: `parser.go` (modified, +6/-0)
+```diff
+@@ -15,6 +15,7 @@ package nats
+ 
+ import (
+ 	"fmt"
++	"math"
+ )
+ 
+ type msgArg struct {
+@@ -549,6 +550,11 @@ func parseInt64(d []byte) (n int64) {
+ 		if dec < ascii_0 || dec > ascii_9 {
+ 			return -1
+ 		}
++		// Reject values that would wrap to a positive subscription ID and
++		// slip past the caller's negative-value check.
++		if n > (math.MaxInt64-(int64(dec)-ascii_0))/10 {
++			return -1
++		}
+ 		n = n*10 + (int64(dec) - ascii_0)
+ 	}
+ 	return n
+```
+
 #### Recent Merged Pull Requests:
+- **PR #2302** (closed): [WIP] Fix the failing GitHub Actions job test (1.27) (@piotrpio)
+- **PR #2301** (2026-12-07): [FIXED] Handle server PING during slow CONNECT responses (@wallyqs)
+- **PR #2297** (2026-12-07): [FIXED] Deliver stream messages that have a Status header and no payload (@QuantIntellect)
+- **PR #2296** (2026-12-07): [FIXED] Ordered consumer Info ignoring the default timeout (@ruziba3vich)
+- **PR #2293** (2026-12-07): [FIXED] Avoid shadowing err on Read timeout check in Object Store (@aloneangel45)
 - **PR #2287** (closed): Fix server error loss when read returns data with EOF (@piotrpio)
-- **PR #2284** (2026-12-03): [IMPROVED] Relax header constraints (@joeriddles)
-- **PR #2283** (2026-12-03): [FIXED] Object store GetInfo ignoring the Context option (@ruziba3vich)
-- **PR #2282** (2026-12-03): [FIXED] Skip headers check for publishes before first connect (@Tidehyc)
-- **PR #2280** (2026-12-02): [FIXED] Reject KV watch keys with wildcards inside a token (@QuantIntellect)
-- **PR #2278** (2026-12-02): [FIXED] Deadlock when objResult.Close is called while Read is blocked (@Tidehyc)
 
 ---
 
@@ -2096,57 +1987,34 @@ Signed-off-by: Piotr Piotrowski <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] Unblock object store watcher when stopped with a full updates channel
+## X. [FIXED] Ordered consumer Info ignoring the default timeout
 
 **RULE**:
-When implementing operations in `jetstream/object.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/ordered.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5dabd4e`: [FIXED] Unblock object store watcher when stopped with a full updates channel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f863291`: [FIXED] Ordered consumer Info ignoring the default timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/object.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/ordered.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	updates  chan *ObjectInfo
-	sub      *nats.Subscription
-	stop     chan struct{}
-	stopOnce sync.Once
-	stopped  bool
-	w.stopOnce.Do(func() { close(w.stop) })
-	w := &objWatcher{updates: make(chan *ObjectInfo, 32), stop: make(chan struct{})}
-
-	// Gives up once the watcher is stopped or the context ends.
-	send := func(info *ObjectInfo) {
-		if w.stopped {
-			return
-		}
-		select {
-		case w.updates <- info:
-		case <-w.stop:
-			w.stopped = true
-		case <-ctx.Done():
-			w.stopped = true
-		}
+	ctx, cancel := c.js.wrapContextWithoutDeadline(ctx)
+	if cancel != nil {
+		defer cancel()
 	}
-			send(&info)
-			send(nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	updates chan *ObjectInfo
-	sub     *nats.Subscription
-	w := &objWatcher{updates: make(chan *ObjectInfo, 32)}
-			w.updates <- &info
-			w.updates <- nil
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5dabd4e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f863291` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

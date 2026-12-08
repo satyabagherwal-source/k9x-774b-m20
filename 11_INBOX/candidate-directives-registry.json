@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T00:55:57.692Z",
+  "last_updated": "2026-12-08T01:09:03.294Z",
   "directives": [
     {
       "id": "CD-001",
@@ -120632,6 +120632,46 @@
       "source_repo": "starrocks-starrocks",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B863D5--bugfix-reject-data-volume-values-that-o.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-40GT",
+      "directive_title": "[FIXED] Ordered consumer Info ignoring the default timeout",
+      "source_repo": "nats-io-nats.go-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-40GT-fixed-ordered-consumer-info-ignoring-the-default-timeout.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-42B2",
+      "directive_title": "Draft NUC 198 Definite Descriptions",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-42B2-draft-nuc-198-definite-descriptions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-84115A",
+      "directive_title": "[FIXED] Ordered consumer Info ignoring the default timeout",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats.go",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-84115A--fixed-ordered-consumer-info-ignoring-th.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-C3AE41",
+      "directive_title": "Draft NUC 198 Definite Descriptions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C3AE41-draft-nuc-198-definite-descriptions.md",
       "staged_date": "2026-12-08"
     }
   ]

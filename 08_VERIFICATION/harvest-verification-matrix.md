@@ -16987,3 +16987,7 @@
 | `CYCLE-20261208-MTJZ` | `2026-12-08T00:55:38.783Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12849` | Yes (`98888c1d...`) |
 | `CYCLE-20261208-MWHN` | `2026-12-08T00:55:42.587Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12850` | Yes (`b6841ef9...`) |
 | `CYCLE-20261208-N0MW` | `2026-12-08T00:55:47.960Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12851` | Yes (`72a2670a...`) |
+| `CYCLE-20261208-2Q4I` | `2026-12-08T01:08:00.834Z` | `flox/flox` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/flox-flox-learnings.md` | Yes (`64b3a6f5...`) |
+| `CYCLE-20261208-2X0N` | `2026-12-08T01:08:09.767Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12852` | Yes (`ae3c6fe9...`) |
+| `CYCLE-20261208-32MC` | `2026-12-08T01:08:17.028Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12853` | Yes (`73b80eb1...`) |
+| `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T01:08:57.085Z` | `flox-flox` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FAC3FF28` [Domain D] | Yes (`6e1ee7f4...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T00:55:58.064Z",
-  "total_records": 3605,
+  "last_updated": "2026-12-08T01:09:03.655Z",
+  "total_records": 3606,
   "domains": {
     "A": {
       "total": 34,
@@ -102,7 +102,7 @@
       ]
     },
     "D": {
-      "total": 1261,
+      "total": 1262,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1364,7 +1364,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-blackfrost-ai-cyber-frost-35b-learnings-core-",
         "domain_intelligence-research-knowledge-intelligence-coherelabs-cohere-transcribe-2-0-core-invariants",
         "DOM-D-0E94562D",
-        "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co"
+        "domain_intelligence-research-knowledge-intelligence-hf-coherelabs-cohere-transcribe-2-0-learnings-co",
+        "DOM-D-FAC3FF28"
       ]
     },
     "E": {
@@ -16684,8 +16685,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "87dd939b2c79560fac1e7e869821432ed82bd6744dd47ccc26d3a39613bdad8e",
-      "created_at": "2026-12-07T23:33:45.101Z"
+      "content_hash": "9bdce5e431aa177ba019bc4bfe97af93f155973b9132ac8f826ab340d3eb0b7f",
+      "created_at": "2026-12-08T01:08:17.796Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17134,8 +17135,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "a3bb37ed23a15aa0e38d2c6a3082ededb928eae5576503b4831ac23e1754ac23",
-      "created_at": "2026-12-07T06:42:24.646Z"
+      "content_hash": "3aa30e41b771d86c7a3fd96b68ba28a83985bf3a54c3885f66f220a344f9373c",
+      "created_at": "2026-12-08T01:09:03.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -20873,8 +20874,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "6dcec39144aa1ee47aafdfcf22ae985aa77f58120a40e2309f50044e80ac2d72",
-      "created_at": "2026-12-05T04:19:50.576Z"
+      "content_hash": "0a89c511c41495c7728cc63b30beb95d44db0b4b15df09eb2f85e17a78ccb97e",
+      "created_at": "2026-12-08T01:08:01.285Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20882,8 +20883,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "3e9c3f175f6f56d33aad22077ed1a32f7e65b4b2ff2ed8f465f26b1af720a266",
-      "created_at": "2026-12-05T04:20:08.390Z"
+      "content_hash": "537f0cddaf4db4653e6bab44291e83dfeaa153c749cc3618cd9d2e827643e736",
+      "created_at": "2026-12-08T01:08:59.690Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -23253,8 +23254,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "91ebf36d72bdb0cca11eebb6384104bd19a0de94f4fa9771919a240284bb9c66",
-      "created_at": "2026-12-04T00:55:14.895Z"
+      "content_hash": "0516ed392bc811464f4731e0003fec2e4f17a7fe107b5cffc704281bd7c1e3f2",
+      "created_at": "2026-12-08T01:08:10.528Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -23262,8 +23263,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "067f72d1385e48a11035fc8478e888fe5fd2d1be43dff07f7bcc8ab176818fc0",
-      "created_at": "2026-12-04T00:55:53.502Z"
+      "content_hash": "4a304aef954011338a464548f91b1f3536ba74af15e143812eda3f6fe6916413",
+      "created_at": "2026-12-08T01:09:01.271Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -62838,6 +62839,48 @@
       "repository": "gravitl-netmaker-learnings",
       "content_hash": "5ca7c401cccf02c30f31d408db29ce0922351301f716708beeff28331d089042",
       "created_at": "2026-12-08T00:44:36.169Z"
+    },
+    "DOM-D-FAC3FF28": {
+      "record_id": "DOM-D-FAC3FF28",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): flox/flox",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  \n> **Source**: github ([https://github.com/flox/flox](https://github.com/flox/flox))  \n> **Source Version**: `40822e67`  \n> **License**: GPL-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **Timestamp*",
+      "content_hash": "6e1ee7f45aede4c17d28e5ca30d546dda35b292086637ee11bc7828fb46d177e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  \n> **Source**: github ([https://github.com/flox/flox](https -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  \n> **Source**: github ([https://github.com/flox/flox](https",
+      "provenance": {
+        "source_uri": "project://flox-flox/flox-flox-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-08T01:08:21.217Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (flox-flox)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of flox-flox"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-08T01:08:57.020Z"
     }
   }
 }

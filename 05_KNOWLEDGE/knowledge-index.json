@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T00:55:58.357Z",
+  "last_updated": "2026-12-08T01:09:04.014Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32198,
+  "total_items": 32202,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234644,8 +234644,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f848e127",
-      "content_hash": "fff835b894c70be2e76c953d7c5cc5591c764d00bf6f8373349be78061a64a2b",
+      "source_version": "7e523775",
+      "content_hash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -235173,6 +235173,11 @@
           "number": 12832,
           "title": "Draft NUC 197 List and Population Repetition",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12853,
+          "title": "Draft NUC 198 Definite Descriptions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235180,7 +235185,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T23:33:44.223Z",
+      "verified_at": "2026-12-08T01:08:16.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235222,10 +235227,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f848e127",
-      "content_hash": "87dd939b2c79560fac1e7e869821432ed82bd6744dd47ccc26d3a39613bdad8e",
+      "source_version": "7e523775",
+      "content_hash": "9bdce5e431aa177ba019bc4bfe97af93f155973b9132ac8f826ab340d3eb0b7f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:33:45.101Z"
+      "persisted_at": "2026-12-08T01:08:17.796Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -235234,10 +235239,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f848e127",
-      "content_hash": "153dca9faa5433a6916159e374514846f3dc78e4752a9a76e07fbc60c2dab419",
+      "source_version": "7e523775",
+      "content_hash": "c1cc5e3402958dd3810f904121a12b73e327a006088c5d1607d71430d8addb43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:33:45.347Z"
+      "persisted_at": "2026-12-08T01:08:18.123Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -236590,9 +236595,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3bb37ed23a15aa0e38d2c6a3082ededb928eae5576503b4831ac23e1754ac23",
+      "content_hash": "3aa30e41b771d86c7a3fd96b68ba28a83985bf3a54c3885f66f220a344f9373c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T06:42:24.646Z"
+      "persisted_at": "2026-12-08T01:09:03.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -236602,9 +236607,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a42fa5853da9d7d06e668ba270eaf59df9d285f597365a60038c6603dc274a52",
+      "content_hash": "de6362b99f45dab041bf90be4e9c2b5d6a55a9a714924fb1b64067808ada7b73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T06:42:24.897Z"
+      "persisted_at": "2026-12-08T01:09:04.014Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -251553,8 +251558,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "b40ee0ec",
-      "content_hash": "9f4affde84ca39da2dfd892e2fdb0178d3e67f514933b09814a8c401753ccd6e",
+      "source_version": "40822e67",
+      "content_hash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -251634,7 +251639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T04:19:49.490Z",
+      "verified_at": "2026-12-08T01:08:00.458Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251676,10 +251681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "b40ee0ec",
-      "content_hash": "6dcec39144aa1ee47aafdfcf22ae985aa77f58120a40e2309f50044e80ac2d72",
+      "source_version": "40822e67",
+      "content_hash": "0a89c511c41495c7728cc63b30beb95d44db0b4b15df09eb2f85e17a78ccb97e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:19:50.576Z"
+      "persisted_at": "2026-12-08T01:08:01.285Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -251739,9 +251744,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e9c3f175f6f56d33aad22077ed1a32f7e65b4b2ff2ed8f465f26b1af720a266",
+      "content_hash": "537f0cddaf4db4653e6bab44291e83dfeaa153c749cc3618cd9d2e827643e736",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:20:08.390Z"
+      "persisted_at": "2026-12-08T01:08:59.690Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -259144,8 +259149,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "1be92d7e",
-      "content_hash": "37713aadd8d32f3d5972a40e273e85c458afa5e83f4155a1226813213f93a089",
+      "source_version": "5e640dd9",
+      "content_hash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -259208,6 +259213,11 @@
           "number": 12140,
           "title": "[FIXED] Unblock object store watcher when stopped with a full updates channel",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12852,
+          "title": "[FIXED] Ordered consumer Info ignoring the default timeout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259215,7 +259225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:55:14.048Z",
+      "verified_at": "2026-12-08T01:08:09.382Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259257,10 +259267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "1be92d7e",
-      "content_hash": "91ebf36d72bdb0cca11eebb6384104bd19a0de94f4fa9771919a240284bb9c66",
+      "source_version": "5e640dd9",
+      "content_hash": "0516ed392bc811464f4731e0003fec2e4f17a7fe107b5cffc704281bd7c1e3f2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:55:14.895Z"
+      "persisted_at": "2026-12-08T01:08:10.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -259269,10 +259279,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "1be92d7e",
-      "content_hash": "1af33825a43d9298d011cdcd854cd15f883be30af184b18378d9f088545431da",
+      "source_version": "5e640dd9",
+      "content_hash": "084ed0d72f0d8f40f0ac6d3057fcb47c808f86b9da2c7783b387bc9b23193c0b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:55:15.127Z"
+      "persisted_at": "2026-12-08T01:08:10.853Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -259320,9 +259330,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "067f72d1385e48a11035fc8478e888fe5fd2d1be43dff07f7bcc8ab176818fc0",
+      "content_hash": "4a304aef954011338a464548f91b1f3536ba74af15e143812eda3f6fe6916413",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:55:53.502Z"
+      "persisted_at": "2026-12-08T01:09:01.271Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -259332,9 +259342,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9fceb5ff259b7af89c6cd7c02ee4515e54b947cfa9eacf0a60130f645e15006",
+      "content_hash": "6529e6854b939ff81b1e61f88315cb4f729dea1631ea9a76ff81204e31738a4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:55:53.743Z"
+      "persisted_at": "2026-12-08T01:09:01.628Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -447758,6 +447768,58 @@
       "content_hash": "837e4ee496c537b3a8611c901c518144410c3b43a25f3b54d02e58fdc8bfdedd",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T00:55:55.398Z"
+    },
+    "rule-12852": {
+      "learning_id": "rule-12852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12852,
+      "title": "[FIXED] Ordered consumer Info ignoring the default timeout",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "5e640dd9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:08:09.382Z"
+    },
+    "candidate_directive-fixed-ordered-consumer-info-ignoring-the-default-timeout": {
+      "item_id": "candidate_directive-fixed-ordered-consumer-info-ignoring-the-default-timeout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-40GT-fixed-ordered-consumer-info-ignoring-the-default-timeout.md",
+      "title": "[FIXED] Ordered consumer Info ignoring the default timeout",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "057bb85079a98ae2b0b750c4455a62a045794048d214b80a6ca9c1523d64be23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T01:09:00.893Z"
+    },
+    "rule-12853": {
+      "learning_id": "rule-12853",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12853,
+      "title": "Draft NUC 198 Definite Descriptions",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "7e523775",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T01:08:16.644Z"
+    },
+    "candidate_directive-draft-nuc-198-definite-descriptions": {
+      "item_id": "candidate_directive-draft-nuc-198-definite-descriptions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42B2-draft-nuc-198-definite-descriptions.md",
+      "title": "Draft NUC 198 Definite Descriptions",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e37a9d89a361594dfd101e7f5b1df03425f7ba4f2ed3b59977a7be4d11c5be9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T01:09:03.294Z"
     }
   },
   "ai-builder-brain": {
