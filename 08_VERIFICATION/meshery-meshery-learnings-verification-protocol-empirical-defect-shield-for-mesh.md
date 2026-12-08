@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T07:15:31.937Z",
+  "timestamp": "2026-12-08T12:08:36.066Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T07:15:31.937Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T12:08:36.066Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `528195c2`  
+> **Source Version**: `2e2e77f1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T07:15:21.913Z  
+> **Timestamp**: 2026-12-08T12:08:21.869Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:15:21.750Z  
+> **Harvest Timestamp**: 2026-12-08T12:08:21.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12435 stars
+- **Stars / Engagement**: 12443 stars
 
 ---
 
@@ -829,14 +829,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25159** (2026-12-06): **[Docs] Clarify snippet shortcodes and add creation example**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25130  **What problem does this PR solve?**  In `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md`, the **Snippet shortcodes** section lacked a worked `.md` snippet creation/invocation example (`Syntax` and `Rendered output`), showed `{{</* ... */>}}` instead of `{{%/* ... */%}}` for Markdown snippet shortcodes, listed `compatibility/adapter-status` (actually an `.html` partial wrapper `docs/layouts/shortcodes/compatibility/adapter-status.html`) without distinguishing `.html` vs `.md` files, and omitted `mesheryctl/system-uninstall-failure.md`. Contributors following the guide had no step-by-step example or accurate delimiter guidance for adding reusable `.md` snippet shortcodes.  **Root cause:**  `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` documented `.md` snippet shortcodes only as a plain table with `{{</* ... */>}}` examples and a single sentence (`"To add one, drop a .md file into the relevant subdirectory — no template is required."`), without links to source files, sample `.md` file contents, or a rendered Hugo snippet example. In addition, the **Adding a New Shortcode** section gave `{{</* mesheryctl/installation-bash */>}}` as a subdirectory template example even though `installation-bash.md` is a Markdown snippet invoked with `{{% ... %}}`.  **Solution:**  Updated `docs/content/en/project/contributing/contributing-docs/shortcode-examples.md` to: 1. Clarify invoki
+- **Issue #25247** (2026-12-08): **[Docs] Align UI schema contributor guide with @meshery/schemas**
+  *Symptoms*: **Notes for Reviewers**  - This PR does not close an existing open issue (no existing open issue or PR targets `docs/content/en/project/contributing/ui/schemas.md`).  **What problem does this PR solve?**  `docs/content/en/project/contributing/ui/schemas.md` contained four inaccuracies when following the schema-driven UI workflow against [`meshery/schemas`](https://github.com/meshery/schemas) and `ui/package.json`: 1. Step 2 instructed contributors to run `make generate-types`, which does not exist in `meshery/schemas`'s `Makefile` (`No rule to make target 'generate-types'`); TypeScript generation uses `make generate-ts` (same stale target fixed in `contributing-schemas.md` by #25153). 2. Step 2 stated generated `.ts` and `.d.ts` files are written under `typescript/constructs/<version>/<construct>/`, whereas `build/lib/config.js` (`typescriptDir: "typescript/generated"`) and `typescript/index.ts` place generated output under `typescript/generated/<version>/<construct>/`. 3. Step 4 and sections B, C, and E referenced the non-existent package name `@meshery/schema` (singular) instead of `@meshery/schemas`. 4. Sections Step 4, B, C, and E imported non-existent `DesignTypes` / `DesignSchema` identifiers and referenced `design.description`, whereas `meshery/schemas` (`typescript/index.ts` and `schemas/constructs/v1beta2/design/design.yaml`) exports `v1beta2.Design` and `DesignDefinitionV1Beta2OpenApiSchema` (with `name` and `version` fields).  **Changes made:**  - Updated `docs/con
 
-- **Issue #25153** (2026-12-06): **[Docs] Use make generate-ts in the schema contributor flows**
-  *Symptoms*: **Notes for Reviewers**  - This PR doesn't have an issue. The "Contributing to Schemas" page tells contributors to run `make generate-types` in `meshery/schemas` (Mesheryctl contributor flow, steps a and c), and the UI flow's note refers to the same command. The schemas Makefile has no `generate-types` target (nor its included `build/Makefile.core.mk` / `build/Makefile.show-help.mk`), so the command stops with `No rule to make target 'generate-types'`. - TypeScript types are generated by `make generate-ts`, which runs `npm run generate:types`. The Build Commands table earlier on the same page already lists it. This PR replaces the three `make generate-types` mentions with `make generate-ts` and changes nothing else. (`make golang-generate` is left as is: the Makefile keeps it as an alias of `generate-golang`.) - Docs-only. The larger rewrite of this page in #18971 (open since April) also replaces these lines. If that lands first, this PR can be closed.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated contributor instructions to use `make generate-ts` when generating TypeScript types and schema-related objects. The note that template files are not auto-generated remains.  <!-- end of auto-generated comment: release notes by coderab
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25153?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  The contributor guide now uses `make generate-ts` in three Mesheryctl and Meshery 
-  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
+- **Issue #25228** (2026-12-08): **[Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25221  ### Summary - **Mount `layouts/_default/sitemap.xml` from `github.com/layer5io/docs` in `docs/hugo.toml`:** Because `docs/hugo.toml` uses explicit `[[module.imports.mounts]]` for the `layer5io/docs` module, `layouts/_default/sitemap.xml` was not mounted, causing Hugo to fall back to the default template and emit only the 7 top-level entries. Mounting it iterates over `site.Pages` (excluding drafts and `sitemap_exclude` pages). - **Drop `BASE_URL="/"` in `.github/workflows/hugo.yml`:** Production builds now use `baseURL = "https://docs.meshery.io"` from `docs/hugo.toml`, so `<loc>` entries in `sitemap.xml` (as well as `og:url`, RSS, and `llms.txt` links) render as absolute `https://docs.meshery.io/...` URLs. Asset and navigation links in `docs/layouts/` use `relURL`/`.RelPermalink` and remain unaffected, and PR previews still pass `--baseURL "${PREVIEW_BASE_URL}"` in `build-docs-preview.yml`. - **Add `Sitemap:` directive to `docs/layouts/robots.txt`:** Appends `Sitemap: https://docs.meshery.io/sitemap.xml`.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Updates**   * Production builds no longer force the documentation site to use the root URL.   * Added a sitemap reference to the robots file and included the s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,547 +850,281 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6ab4f32` (2026-12-06)
-**Commit Message**: Merge pull request #24928 from aakanshajagga14/fix/registry-generate-missing-tabs
+### Incident Patch 1: `5d2fd501` (2026-12-06)
+**Commit Message**: no-mistakes(ci): Fixed CI failures on PR #25137 (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it
 
-fix(mesheryctl): validate required registry spreadsheet tabs
+Signed-off-by: PfareloRamaleba <[REDACTED_EMAIL]>
 
-**File**: `mesheryctl/internal/cli/root/registry/generate.go` (modified, +31/-3)
+**File**: `ui/.tmp-mobile-check/check.js` (modified, +12/-5)
 ```diff
-@@ -210,9 +210,13 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 			}
- 			fmt.Println("✅ Connected to spreadsheet successfully")
+@@ -1,5 +1,4 @@
+-const { chromium } = require('playwright');
+-const fs = require('fs');
++﻿const { chromium } = require('playwright');
+ const path = require('path');
  
--			sheetGID = GetSheetIDFromTitle(resp, "Models")
--			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
--			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
-+			tabs, err := requiredGenerationTabIDs(resp)
-+			if err != nil {
-+				return err
-+			}
-+			sheetGID = tabs.models
-+			componentSpredsheetGID = tabs.components
-+			relationshipSpredsheetGID = tabs.relationships
- 			fmt.Println()
- 		} else {
- 			// Using directory with CSV files
-@@ -255,6 +259,30 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 	},
- }
- 
-+type generationTabIDs struct {
-+	models, components, relationships int64
-+}
-+
-+func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
-+	tabs := generationTabIDs{
-+		models:        GetSheetIDFromTitle(sheet, "Models"),
-+		components:    GetSheetIDFromTitle(sheet, "Components"),
-+		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
-+	}
-+	var missing string
-+	switch {
-+	case tabs.models < 0:
-+		missing = "Models"
-+	case tabs.components < 0:
-+		missing = "Components"
-+	case tabs.relationships < 0:
-+		missing = "Relationships"
-+	default:
-+		return tabs, nil
-+	}
-+	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
-+}
-+
- // handleSpreadsheetResponseError processes Google Spreadsheet request failures,
- // ensuring non-nil errors, preserving request diagnostics, and wrapping them with ErrUpdateRegistry.
- func handleSpreadsheetResponseError(resp *sheets.Spreadsheet, err error, location string) error {
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/generate_test.go` (modified, +91/-0)
-```diff
-@@ -1,16 +1,26 @@
- package registry
- 
- import (
-+	"bytes"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"crypto/x509"
-+	"encoding/base64"
-+	"encoding/json"
-+	"encoding/pem"
- 	"fmt"
-+	"net/http"
- 	"testing"
- 	"time"
- 
-+	"github.com/jarcoal/httpmock"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
- 	meshkiterrors "github.com/meshery/meshkit/errors"
- 	meshkitRegistryUtils "github.com/meshery/meshkit/registry"
- 	"github.com/spf13/cobra"
- 	"github.com/spf13/pflag"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"google.golang.org/api/sheets/v4"
- )
- 
-@@ -403,6 +413,87 @@ func TestGenerateCmd_InvalidCredentials(t *testing.T) {
- 	assert.Contains(t, err.Error(), "Invalid JWT Token")
- }
- 
-+func TestRequiredGenerationTabIDsAcceptZero(t *testing.T) {
-+	for _, tc := range []generationTabIDs{{0, 7, 9}, {7, 0, 9}, {7, 9, 0}} {
-+		t.Run(fmt.Sprintf("Models=%d Components=%d Relationships=%d", tc.models, tc.components, tc.relationships), func(t *testing.T) {
-+			sheet := &sheets.Spreadsheet{Sheets: []*sheets.Sheet{
-+				{Properties: &sheets.SheetProperties{Title: "Relationships", SheetId: tc.relationships}},
-+				{Properties: &sheets.SheetProperties{Title: "Components", SheetId: tc.components}},
-+				{Properties: &sheets.SheetProperties{Title: "Models", SheetId: tc.models}},
-+			}}
-+			tabs, err := requiredGenerationTabIDs(sheet)
-+			require.NoError(t, err)
-+			assert.Equal(t, tc, tabs)
-+		})
-+	}
-+}
-+
-+func TestGenerateCmdMissingRequiredSpreadsheetTab(t *testing.T) {
-+	const tokenURL = "https://oauth.example/token"
-+	const metadataURL = "https://sheets.googleapis.com/v4/spreadsheets/test-sheet"
-+	key, err := rsa.GenerateKey(rand.Reader, 2048)
-+	require.NoError(t, err)
-+	credential, err := json.Marshal(map[string]string{
-+		"type":         "service_account",
-+		"client_email": "registry@example.com",
-+		"private_key":  string(pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})),
-+		"token_uri":    tokenURL,
-+	})
-+	require.NoError(t, err)
-+
-+	// Run in spreadsheet mode regardless of which command tests ran first.
-+	for _, input := range []*string{&csvDirectory, &pathToRegistrantConnDefinition, &modelCSVFlag, &componentCSVFlag} {
-+		previous := *input
-+		t.Cleanup(func() { *input = previous })
-+		*input = ""
-+	}
-+
-+	oldID, oldCred, oldService := spreadsheeetID, spreadsheeetCred, srv
-+	oldCWD, oldOutput, oldRegistry := cwd, outputLocation, registryLocation
-+	oldModels, oldComponents, oldRelationships := sheetGID, componentSpredsheetGID, relationshipSpredsheetGID
-+	oldLog, oldRegistryLog := utils.Log, meshkitRegistryUtils.Log
-+	t.Cleanup(func() {
-+		spreadsheeetID, spreadsheeetCred, srv = oldID, oldCred, oldService
-+		cwd, outputLocation, registryLocation = oldCWD, oldOutput, oldRegistry
-+		sheetGID, componentSpredsheetGID, relationshipSpredsheetGID = oldModels, oldComponents, oldRelationships
-+		utils.Log, meshkitRegistryUtils.Log = oldLog, oldRegistryLog
-+	})
-+	spreadsheeetID, spreadsheeetCred = "test-sheet", base64.StdEncoding.EncodeToString(credential)
-+	var logOutput bytes.Buffer
-+	utils.Log = utils.SetupMeshkitLogger("mesheryctl-test", false, &logOutput)
-+	meshkitRegistryUtils.Log = utils.Log
-+
-+	for _, missing := range []string{"Models", "Components", "Relationships"} {
-+		t.Run("missing "+missing, func(t *testing.T) {
-+			httpmock.Activate()
-+			t.Cleanup(httpmock.DeactivateAndReset)
-+			httpmock.RegisterResponder(http.MethodPost, tokenURL, httpmock.NewJsonResponderOrPanic(200, map[string]string{
-+				"access_token": "test-token", "token_type": "Bearer",
-+			}))
-+			// Malformed entries should not hide valid tabs that follow them.
-+			metadata := sheets.Spreadsheet{Sheets: []*sheets.Sheet{nil, {}}}
-+			for id, title := range []string{"Models", "Components", "Relationships"} {
-+				if title != missing {
-+					metadata.Sheets = append(metadata.Sheets, &sheets.Sheet{
-+						Properties: &sheets.SheetProperties{Title: title, SheetId: int64(id)},
-+					})
-+				}
-+			}
-+			httpmock.RegisterResponder(http.MethodGet, metadataURL, httpmock.NewJsonResponderOrPanic(200, metadata))
-+			httpmock.RegisterNoResponder(func(req *http.Request) (*http.Response, error) {
-+				t.Errorf("unexpected request after spreadsheet lookup: %s", req.URL)
-+				return nil, fmt.Errorf("unexpected request: %s", req.URL)
-+			})
-+
-+			err := generateCmd.RunE(generateCmd, nil)
-+			message := fmt.Sprintf("missing the required %q tab", missing)
-+			require.ErrorContains(t, err, message)
-+			assert.NotContains(t, logOutput.String(), message, "Cobra prints the returned error")
-+			assert.Equal(t, 1, httpmock.GetCallCountInfo()["GET "+metadataURL])
-+		})
-+	}
-+}
-+
- func TestHandleSpreadsheetResponseError(t *testing.T) {
- 	const testLocation = "./models"
- 
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/helpers.go` (modified, +3/-0)
-```diff
-@@ -6,6 +6,9 @@ import (
- 
- func GetSheetIDFromTitle(s *sheets.Spreadsheet, title string) int64 {
- 	for _, sheet := range s.Sheets {
-+		if sheet == nil || sheet.Properties == nil {
-+			continue
-+		}
- 		if sheet.Properties.Title == title {
- 			return sheet.Properties.SheetId
- 		}
+ (async () => {
+@@ -22,12 +21,20 @@ const path = require('path');
+     const screenshot = path.resolve('.tmp-mobile-check/drawer-' + state + '.png');
+     await page.screenshot({ path: screenshot, fullPage: true });
+     results.push({
+-      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
++      state,
++      vw,
++      scrollWidth,
++      horizontalOverflow: scrollWidth > vw,
+       paper: box,
+-      sideList: slBox, details: dBox, menu: mBox,
++      sideList: slBox,
++      details: dBox,
++      menu: mBox,
+       screenshot,
+     });
+   }
+   await browser.close();
+   console.log(JSON.stringify(results, null, 2));
+-})().catch((e) => { console.error(e); process.exit(1); });
++})().catch((e) => {
++  console.error(e);
++  process.exit(1);
++});
 ```
 
 ---
 
-### Incident Patch 2: `3153b68d` (2026-12-06)
-**Commit Message**: Merge pull request #24728 from Skavya-06/fix/registry-error-log-race
+### Incident Patch 2: `5d506a2e` (2026-12-04)
+**Commit Message**: no-mistakes(ci): Fixed the Prettier violation in `ui/components/telemetry/dashboards/resolve.ts`, the shared cause of the ESLint and UI-audits failures. `git diff --check` passes; ESLint/Prettier could not run because UI dependencies were unavailable (`npm ci` was terminated). DCO remains blocked: two PR commits lack `Signed-off-by` trailers, which cannot be repaired in this CI-only phase. Pull Request Labeler reported a workflow startup failure, not a code defect
 
-fix(server): synchronize registry error log map access
+Signed-off-by: Ayush Kumar <[REDACTED_EMAIL]>
 
-**File**: `.gitignore` (modified, +1/-0)
+**File**: `ui/components/telemetry/dashboards/resolve.ts` (modified, +7/-5)
 ```diff
-@@ -15,6 +15,7 @@
+@@ -13,11 +13,13 @@ const ALL_VALUE = '$__all';
+ // expansion; `^`, `]`, and `\` use PromQL-escaped backslashes so both RE2 and
+ // JS `RegExp` accept them.
+ const escapePromqlRegexLiteral = (value: string): string =>
+-  value.replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
+-    if (ch === '\\') return '\\\\\\\\';
+-    if (ch === '^' || ch === ']') return `\\\\${ch}`;
+-    return `[${ch}]`;
+-  }).replace(/"/g, '\\"');
++  value
++    .replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
++      if (ch === '\\') return '\\\\\\\\';
++      if (ch === '^' || ch === ']') return `\\\\${ch}`;
++      return `[${ch}]`;
++    })
++    .replace(/"/g, '\\"');
  
- .DS_Store
- .dccache
-+.go-cache/
- .vscode/
- .cusorignore
- *.config
-```
-
-**File**: `server/helpers/common_registry_logs.go` (modified, +150/-63)
-```diff
-@@ -42,7 +42,10 @@ type logRegistryHandler struct {
- 	RegisterAttempts map[string]*EntityTypeCountWithErrors
- }
- 
--var LogHandler logRegistryHandler
-+var (
-+	LogHandler    logRegistryHandler
-+	registryLogMu sync.Mutex
-+)
- 
- func init() {
- 	LogHandler = logRegistryHandler{
-@@ -51,20 +54,89 @@ func init() {
- 	}
- }
- 
--func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
-+// attemptsFor returns the per-registrant counters, creating them under registryLogMu.
-+// Callers lock attempts.mu before touching the inner maps, and never hold attempts.mu
-+// while taking registryLogMu.
-+func attemptsFor(host string) *EntityTypeCountWithErrors {
-+	registryLogMu.Lock()
-+	defer registryLogMu.Unlock()
-+
- 	if LogHandler.RegisterAttempts == nil {
- 		LogHandler.RegisterAttempts = make(map[string]*EntityTypeCountWithErrors)
- 	}
- 
--	if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] == nil {
--		LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)] = &EntityTypeCountWithErrors{
-+	attempts := LogHandler.RegisterAttempts[host]
-+	if attempts == nil {
-+		attempts = &EntityTypeCountWithErrors{
- 			Model:        make(map[string]EntityErrorCount),
- 			Component:    make(map[string]EntityErrorCount),
- 			Relationship: make(map[core.Uuid]EntityErrorCount),
- 			Policy:       make(map[core.Uuid]EntityErrorCount),
- 			Registry:     make(map[string]EntityErrorCount),
- 		}
-+		LogHandler.RegisterAttempts[host] = attempts
-+		return attempts
-+	}
-+
-+	if attempts.Model == nil {
-+		attempts.Model = make(map[string]EntityErrorCount)
-+	}
-+	if attempts.Component == nil {
-+		attempts.Component = make(map[string]EntityErrorCount)
-+	}
-+	if attempts.Relationship == nil {
-+		attempts.Relationship = make(map[core.Uuid]EntityErrorCount)
-+	}
-+	if attempts.Policy == nil {
-+		attempts.Policy = make(map[core.Uuid]EntityErrorCount)
-+	}
-+	if attempts.Registry == nil {
-+		attempts.Registry = make(map[string]EntityErrorCount)
-+	}
-+	return attempts
-+}
-+
-+func withAttempts(host string, fn func(*EntityTypeCountWithErrors)) {
-+	attempts := attemptsFor(host)
-+	attempts.mu.Lock()
-+	defer attempts.mu.Unlock()
-+	fn(attempts)
-+}
-+
-+func recordStringAttempt(m map[string]EntityErrorCount, key string, err error) int {
-+	if entityCount, ok := m[key]; ok {
-+		entityCount.Attempt++
-+		m[key] = entityCount
-+		return entityCount.Attempt
- 	}
-+	m[key] = EntityErrorCount{Attempt: 1, Error: err}
-+	return 1
-+}
-+
-+func recordUUIDAttempt(m map[core.Uuid]EntityErrorCount, key core.Uuid, err error) int {
-+	if entityCount, ok := m[key]; ok {
-+		entityCount.Attempt++
-+		m[key] = entityCount
-+		return entityCount.Attempt
-+	}
-+	m[key] = EntityErrorCount{Attempt: 1, Error: err}
-+	return 1
-+}
-+
-+func incrementSummary(host string, update func(*_models.EntitySummary)) {
-+	registryLogMu.Lock()
-+	defer registryLogMu.Unlock()
-+
-+	if LogHandler.NonImportModel == nil {
-+		LogHandler.NonImportModel = make(map[string]_models.EntitySummary)
-+	}
-+	current := LogHandler.NonImportModel[host]
-+	update(&current)
-+	LogHandler.NonImportModel[host] = current
-+}
-+
-+func HandleError(c connection.Connection, en entity.Entity, err error, isModelError bool, isRegistrantError bool) {
-+	host := meshmodel.HostnameToPascalCase(c.Kind)
- 
- 	switch entity := en.(type) {
- 	case *component.ComponentDefinition:
-@@ -76,86 +148,59 @@ func HandleError(c connection.Connection, en entity.Entity, err error, isModelEr
- 		if err != nil {
- 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
- 
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
--			if entityCount, ok := LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName]; ok {
--				entityCount.Attempt++
--				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = entityCount
--			} else {
--				LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName] = EntityErrorCount{Attempt: 1, Error: err}
--			}
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Unlock()
--
--			if LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].Component[entityName].Attempt == 1 {
--				currentValue := LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)]
--				currentValue.Components++
--				LogHandler.NonImportModel[meshmodel.HostnameToPascalCase(c.Kind)] = currentValue
-+			var attempt int
-+			withAttempts(host, func(attempts *EntityTypeCountWithErrors) {
-+				attempt = recordStringAttempt(attempts.Component, entityName, err)
-+			})
-+			if attempt == 1 {
-+				incrementSummary(host, func(summary *_models.EntitySummary) {
-+					summary.Components++
-+				})
- 			}
- 		}
- 
- 	case *relationship.RelationshipDefinition:
- 		if err != nil {
- 			handleModelOrRegistrantError(c, entity.Model.Name, err, isModelError, isRegistrantError)
- 
--			LogHandler.RegisterAttempts[meshmodel.HostnameToPascalCase(c.Kind)].mu.Lock()
-```
-
-**File**: `server/helpers/common_registry_logs_test.go` (added, +208/-0)
-```diff
-@@ -0,0 +1,208 @@
-+package helpers
-+
-+import (
-+	"errors"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"testing"
-+
-+	"github.com/gofrs/uuid"
-+	_models "github.com/meshery/meshkit/models/meshmodel/core/v1beta1"
-+	"github.com/meshery/meshkit/models/meshmodel/registry"
-+	"github.com/meshery/schemas/models/v1alpha3/relationship"
-+	"github.com/meshery/schemas/models/v1beta1/connection"
-+	"github.com/meshery/schemas/models/v1beta1/model"
-+	"github.com/meshery/schemas/models/v1beta3/component"
-+	"github.com/spf13/viper"
-+)
-+
-+func resetLogHandler(t *testing.T) {
-+	t.Helper()
-+	registryLogMu.Lock()
-+	previous := LogHandler
-+	LogHandler = logRegistryHandler{
-+		NonImportModel:   make(map[string]_models.EntitySummary),
-+		RegisterAttempts: make(map[string]*EntityTypeCountWithErrors),
-+	}
-+	registryLogMu.Unlock()
-+	t.Cleanup(func() {
-+		registryLogMu.Lock()
-+		LogHandler = previous
-+		registryLogMu.Unlock()
-+	})
-+}
-+
-+func testComponent(name string) *component.ComponentDefinition {
-+	return &component.ComponentDefinition{
-+		DisplayName: name,
-+		Model: &model.ModelDefinition{
-+			Name:  "kubernetes",
-+			Model: model.Model{Version: "v1.32.0"},
-+		},
-+		Component: component.Component{Schema: "{}"},
-+	}
-+}
-+
-+func testRelationship(name string) *relationship.RelationshipDefinition {
-+	return &relationship.RelationshipDefinition{
-+		ID:    uuid.Must(uuid.NewV4()),
-+		Model: model.ModelReference{Name: name},
-+	}
-+}
-+
-+func TestHandleErrorCountsFirstFailureOnce(t *testing.T) {
-+	resetLogHandler(t)
-+
-+	logFile := filepath.Join(t.TempDir(), "registry.log")
-+	viper.Set("REGISTRY_LOG_FILE", logFile)
-+	t.Cleanup(func() {
-+		viper.Set("REGISTRY_LOG_FILE", "")
-+	})
-+
-+	conn := connection.Connection{Kind: "kubernetes"}
-+	regErr := errors.New("register failed")
-+	comp := testComponent("Pod")
-+	rel := testRelationship("kubernetes")
-+	host := registry.HostnameToPascalCase(conn.Kind)
-+
-+	HandleError(conn, comp, regErr, true, false)
-+	HandleError(conn, comp, regErr, true, false)
-+	HandleError(conn, rel, regErr, false, false)
-+	HandleError(conn, rel, regErr, false, false)
-+	HandleError(conn, testComponent("Service"), regErr, false, true)
-+
-+	summary := LogHandler.NonImportModel[host]
-+	if summary.Components != 2 {
-+		t.Fatalf("component summary = %d, want 2", summary.Components)
-+	}
-+	if summary.Relationships != 1 {
-+		t.Fatalf("relationship summary = %d, want 1", summary.Relationships)
-+	}
-+	if summary.Models != 1 {
-+		t.Fatalf("model summary = %d, want 1", summary.Models)
-+	}
-+
-+	attempts := LogHandler.RegisterAttempts[host]
-+	componentName := "[ kubernetes v1.32.0 ]( Pod )"
-+	if attempts.Component[componentName].Attempt != 2 {
-+		t.Fatalf("component attempts = %d, want 2", attempts.Component[componentName].Attempt)
-+	}
-+	if attempts.Relationship[rel.GetID()].Attempt != 2 {
-+		t.Fatalf("relationship attempts = %d, want 2", attempts.Relationship[rel.GetID()].Attempt)
-+	}
-+	if attempts.Model["kubernetes"].Attempt != 2 {
-+		t.Fatalf("model attempts = %d, want 2", attempts.Model["kubernetes"].Attempt)
-+	}
-+	if attempts.Registry[host].Attempt != 1 {
-+		t.Fatalf("registry attempts = %d, want 1", attempts.Registry[host].Attempt)
-+	}
-+
-+	msg, err := FailedMsgCompute("", host)
-+	if err != nil {
-+		t.Fatalf("FailedMsgCompute: %v", err)
-+	}
-+	want := "Failed to import 1 models 2 components 1 relationships"
-+	if msg != want {
-+		t.Fatalf("FailedMsgCompute() = %q, want %q", msg, want)
-+	}
-+
-+	if err := WriteLogsToFiles(); err != nil {
-+		t.Fatalf("WriteLogsToFiles: %v", err)
-+	}
-+	logContent, err := os.ReadFile(logFile)
-+	if err != nil {
-+		t.Fatalf("read log file: %v", err)
-+	}
-+	log := string(logContent)
-+	if !strings.Contains(log, host+" failed to register") {
-+		t.Fatalf("log missing host header, got:\n%s", log)
-+	}
-+	if !strings.Contains(log, componentName+" (Attempt 2): register failed") {
-+		t.Fatalf("log missing component attempt count, got:\n%s", log)
-+	}
-+}
-+
-+func TestHandleErrorConcurrentRegistration(t *testing.T) {
-+	resetLogHandler(t)
-+
-+	logFile := filepath.Join(t.TempDir(), "registry.log")
-+	viper.Set("REGISTRY_LOG_FILE", logFile)
-+	t.Cleanup(func() {
-+		viper.Set("REGISTRY_LOG_FILE", "")
-+	})
-+
-+	const workers = 32
-+	var wg sync.WaitGroup
-+	regErr := errors.New("register failed")
-+	hosts := []string{"kubernetes", "artifacthub.meshery.io"}
-+
-+	for _, kind := range hosts {
-+		kind := kind
-+		conn := connection.Connection{Kind: kind}
-+		for i := 0; i < workers; i++ {
-+			wg.Add(1)
-+			go func() {
-+				defer wg.Done()
-+				HandleError(conn, testComponent("Pod"), regErr, true, false)
-+				if err := WriteLogsToFiles(); err != nil {
-+					t.Errorf("WriteLogsToFiles: %v", err)
-+				}
-+				if _, err := FailedMsgCompute("", registry.HostnameToPascalCase(kind)); err != nil {
-+					t.Errorf("FailedMsgCompute: %v", err)
-+				}
-+			}()
-+		}
-+	}
-+	wg.Wait()
-+
-+	if err := WriteLogsToFiles(); err != nil {
-+		t.Fatalf("WriteLogsToFiles: %v", err)
-+	}
-+
-+	componentName := "[ kubernetes v1.32.0 ]( Pod )"
-+	for _, kind := range hosts {
-
+ /**
+  * buildVarValues resolves each dashboard template variable to the string that
 ```
 
 ---
 
-### Incident Patch 3: `e622d5a9` (2026-12-06)
-**Commit Message**: Record author sign-off for the reviewed registry fix
+### Incident Patch 3: `536ed233` (2026-12-08)
+**Commit Message**: Merge pull request #25137 from PfareloRamaleba/fix/notification-drawer-mobile-view
 
-I, Aakansha Jagga <[REDACTED_EMAIL]>, hereby add my Signed-off-by to this commit: 62418938a1f3fec2551ee8ce40fc77fd46d9e799
+fix(ui): prevent mobile viewport clipping and horizontal overflow in Notification Center drawer
 
-Signed-off-by: Aakansha Jagga <[REDACTED_EMAIL]>
+**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.test.tsx` (modified, +99/-2)
+```diff
+@@ -2,15 +2,18 @@ import React from 'react';
+ import { render, screen } from '@testing-library/react';
+ import { describe, expect, it, vi } from 'vitest';
+ 
++const capturedStyleCallbacks = vi.hoisted(() => new Map<any, (props: any) => any>());
++
+ vi.mock('@sistent/sistent', () => {
+-  const styled = (Component: any) => () => {
++  const styled = (Component: any) => (styleFn: any) => {
+     const Styled = ({ children, ...props }: any) => {
+       if (typeof Component === 'string') {
+         return React.createElement(Component, props, children);
+       }
+       return <div {...props}>{children}</div>;
+     };
+     Styled.displayName = 'StyledNotificationCenterMock';
++    capturedStyleCallbacks.set(Styled, styleFn);
+     return Styled;
+   };
+ 
+@@ -75,6 +78,24 @@ import {
+   Summary,
+ } from './notificationCenter.style';
+ 
++const mockTheme = {
++  shadows: Array(10).fill('none'),
++  palette: {
++    text: { default: '#000', brand: '#00b39f' },
++    icon: { secondary: '#333' },
++    background: {
++      card: '#fff',
++      surfaces: '#f5f5f5',
++      brand: { disabled: '#eee' },
++    },
++  },
++  breakpoints: {
++    up: (bp: string) => `@media (min-width:${bp})`,
++    down: (bp: string) => `@media (max-width:${bp})`,
++  },
++  spacing: (...args: number[]) => args.map((n) => `${n * 8}px`).join(' '),
++};
++
+ describe('notificationCenter styled components', () => {
+   it('exports all named styled components', () => {
+     [
+@@ -150,12 +171,88 @@ describe('notificationCenter styled components', () => {
+     expect(screen.getByTestId('backdrop')).toBeInTheDocument();
+   });
+ 
+-  it('renders SideList component', () => {
++  it('applies overflow and mobile width bounds to SideList', () => {
+     render(
+       <SideList data-testid="side-list">
+         <span>inside</span>
+       </SideList>,
+     );
+     expect(screen.getByTestId('side-list')).toBeInTheDocument();
++
++    const sideListStyle = capturedStyleCallbacks.get(SideList)?.({ theme: mockTheme });
++    expect(sideListStyle).toMatchObject({
++      maxWidth: '95vw',
++      boxSizing: 'border-box',
++      overflowX: 'hidden',
++      ['@media (max-width:md)']: {
++        width: '100%',
++        maxWidth: '100vw',
++      },
++    });
++  });
++
++  it('applies responsive and open/closed styles to StyledNotificationDrawer', () => {
++    const { rerender } = render(
++      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={true}>
++        <div>Drawer body</div>
++      </StyledNotificationDrawer>,
++    );
++    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
++
++    const drawerStyleFn = capturedStyleCallbacks.get(StyledNotificationDrawer);
++    const openStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: true });
++    expect(openStyles?.['& .MuiDrawer-paper']).toMatchObject({
++      maxWidth: '100vw',
++      boxSizing: 'border-box',
++      overflowX: 'hidden',
++      right: 0,
++      ['@media (max-width:sm)']: {
++        width: '100%',
++        maxWidth: '100%',
++        right: 0,
++      },
++    });
++
++    rerender(
++      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={false}>
++        <div>Drawer body</div>
++      </StyledNotificationDrawer>,
++    );
++    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
++
++    const closedStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: false });
++    expect(closedStyles?.['& .MuiDrawer-paper']).toMatchObject({
++      right: '-42.8rem',
++      ['@media (max-width:sm)']: {
++        width: '100%',
++        maxWidth: '100%',
++        right: '-100%',
++      },
++    });
++  });
++
++  it('applies bounded width styles to DetailsContainer and MenuPaper', () => {
++    render(
++      <>
++        <DetailsContainer data-testid="details-container">Details</DetailsContainer>
++        <MenuPaper data-testid="menu-paper">Menu</MenuPaper>
++      </>,
++    );
++    expect(screen.getByTestId('details-container')).toBeInTheDocument();
++    expect(screen.getByTestId('menu-paper')).toBeInTheDocument();
++
++    const detailsStyles = capturedStyleCallbacks.get(DetailsContainer)?.({ theme: mockTheme });
++    expect(detailsStyles).toMatchObject({
++      width: '12.5rem',
++      maxWidth: '100%',
++      boxSizing: 'border-box',
++    });
++
++    const menuStyles = capturedStyleCallbacks.get(MenuPaper)?.({ theme: mockTheme });
++    expect(menuStyles).toMatchObject({
++      width: '12.5rem',
++      maxWidth: '100%',
++      boxSizing: 'border-box',
++    });
+   });
+ });
+```
 
-
+**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.tsx` (modified, +15/-0)
+```diff
+@@ -25,9 +25,12 @@ export const DarkBackdrop = styled('div')(({ open }) => ({
+ export const SideList = styled('div')(({ theme }) => ({
+   width: '45rem',
+   maxWidth: '95vw',
++  boxSizing: 'border-box',
++  overflowX: 'hidden',
+ 
+   [theme.breakpoints.down('md')]: {
+     width: '100%',
++    maxWidth: '100vw',
+   },
+ }));
+ export const StyledSubtitle = styled(Typography)(() => ({
+@@ -58,8 +61,16 @@ export const StyledNotificationDrawer = styled(Drawer)(({ theme, isNotificationC
+     boxShadow: theme.shadows[2],
+     zIndex: 1205,
+     position: 'absolute',
++    maxWidth: '100vw',
++    boxSizing: 'border-box',
++    overflowX: 'hidden',
+     right: isNotificationCenterOpen ? 0 : '-42.8rem', // Dynamically handle full and peek views
+     transition: 'right 0.3s ease-in-out',
++    [theme.breakpoints.down('sm')]: {
++      width: '100%',
++      maxWidth: '100%',
++      right: isNotificationCenterOpen ? 0 : '-100%',
++    },
+   },
+ }));
+ 
+@@ -149,6 +160,8 @@ export const DetailsContainer = styled(Box)(({ theme }) => ({
+   paddingInline: '0.5rem',
+   paddingBlock: '0.25rem',
+   width: '12.5rem',
++  maxWidth: '100%',
++  boxSizing: 'border-box',
+ }));
+ 
+ export const ListDetails = styled('div')(({ theme }) => ({
+@@ -225,6 +238,8 @@ export const MenuPaper = styled(Box)(({ theme }) => ({
+   paddingInline: '0.5rem',
+   paddingBlock: '0.25rem',
+   width: '12.5rem',
++  maxWidth: '100%',
++  boxSizing: 'border-box',
+ }));
+ export const OptionList = styled(Box)(({ theme }) => ({
+   display: 'flex',
+```
 
 #### Recent Merged Pull Requests:
-- **PR #25159** (2026-12-06): [Docs] Clarify snippet shortcodes and add creation example (@ekanshbannsal)
-- **PR #25153** (2026-12-06): [Docs] Use make generate-ts in the schema contributor flows (@adityamukesh)
-- **PR #25142** (2026-12-06): fix(mesheryctl): preserve additional properties in YAML output (@Aadiverse07)
-- **PR #25141** (2026-12-06): Add Komal Deep introduction to newcomers list (@KomalDeep355)
-- **PR #25136** (2026-12-06): fix(server): include Cilium in ALL_MESH control-plane results (@BHAUMIK0711)
-- **PR #25118** (closed): fix(models): restore relationship selector kinds reverted by model sync (@x1-xh)
+- **PR #25247** (2026-12-08): [Docs] Align UI schema contributor guide with @meshery/schemas (@ekanshbannsal)
+- **PR #25228** (2026-12-08): [Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt (@sapnasingh4852-source)
+- **PR #25224** (2026-12-07): [Playground] Stop the nightly cleanup from deleting Pending pods in protected namespaces (@CyberRik)
+- **PR #25223** (2026-12-07): fix(server): forward the extension proxy path and query as the client encoded them (@Karman580)
+- **PR #25218** (2026-12-07): [mesheryctl] Add structured connection list output (@aakanshajagga14)
+- **PR #25216** (2026-12-07): fix(server): discover native Linkerd sidecars in data plane queries (@Jenil1905)
 
 ---
 
@@ -1413,63 +1144,46 @@ Signed-off-by: Aakansha Jagga <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in generate.go
+## X. no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/registry/generate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/.tmp-mobile-check/check.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b6ab4f32`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d2fd501`: no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/registry/generate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/.tmp-mobile-check/check.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			tabs, err := requiredGenerationTabIDs(resp)
-			if err != nil {
-				return err
-			}
-			sheetGID = tabs.models
-			componentSpredsheetGID = tabs.components
-			relationshipSpredsheetGID = tabs.relationships
-type generationTabIDs struct {
-	models, components, relationships int64
-}
-
-func requiredGenerationTabIDs(sheet *sheets.Spreadsheet) (generationTabIDs, error) {
-	tabs := generationTabIDs{
-		models:        GetSheetIDFromTitle(sheet, "Models"),
-		components:    GetSheetIDFromTitle(sheet, "Components"),
-		relationships: GetSheetIDFromTitle(sheet, "Relationships"),
-	}
-	var missing string
-	switch {
-	case tabs.models < 0:
-		missing = "Models"
-	case tabs.components < 0:
-		missing = "Components"
-	case tabs.relationships < 0:
-		missing = "Relationships"
-	default:
-		return tabs, nil
-	}
-	return generationTabIDs{}, utils.ErrInvalidArgument(fmt.Errorf("spreadsheet is missing the required %q tab", missing))
-}
-
+﻿const { chromium } = require('playwright');
+      state,
+      vw,
+      scrollWidth,
+      horizontalOverflow: scrollWidth > vw,
+      sideList: slBox,
+      details: dBox,
+      menu: mBox,
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			sheetGID = GetSheetIDFromTitle(resp, "Models")
-			componentSpredsheetGID = GetSheetIDFromTitle(resp, "Components")
-			relationshipSpredsheetGID = GetSheetIDFromTitle(resp, "Relationships")
+const { chromium } = require('playwright');
+const fs = require('fs');
+      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
+      sideList: slBox, details: dBox, menu: mBox,
+})().catch((e) => { console.error(e); process.exit(1); });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b6ab4f32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d2fd501` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

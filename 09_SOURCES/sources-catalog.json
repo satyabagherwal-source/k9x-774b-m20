@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "528195c2",
+    "sourceVersion": "2e2e77f1",
     "license": "Apache-2.0",
-    "contentHash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
-    "lastHarvestedAt": "2026-12-07T07:15:23.500Z",
+    "contentHash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
+    "lastHarvestedAt": "2026-12-08T12:08:23.165Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "d9304863",
+    "sourceVersion": "7935ec08",
     "license": "MIT",
-    "contentHash": "7da28d328066c238b6e34f8ba5bf477537ecd3a3a5a83fb4986c05996fe43850",
-    "lastHarvestedAt": "2026-12-05T12:40:56.834Z",
+    "contentHash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
+    "lastHarvestedAt": "2026-12-08T12:08:14.849Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "84e77999",
+    "sourceVersion": "ab458123",
     "license": "MIT",
-    "contentHash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
-    "lastHarvestedAt": "2026-12-07T05:32:45.240Z",
+    "contentHash": "e86ae9b25ec51e20b02b210bddf9c5ef741695cf78c05e07c8b9dca0f80ec08e",
+    "lastHarvestedAt": "2026-12-08T12:08:27.846Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -11405,8 +11405,8 @@
     "sourceUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceVersion": "hf-prithivmlmods-gender-classifier-mini",
     "license": "Open-Source",
-    "contentHash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
-    "lastHarvestedAt": "2026-12-03T21:42:38.465Z",
+    "contentHash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
+    "lastHarvestedAt": "2026-12-08T12:08:12.970Z",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini"
   },
   "hf-openbmb-minicpm-ocr-1.0": {

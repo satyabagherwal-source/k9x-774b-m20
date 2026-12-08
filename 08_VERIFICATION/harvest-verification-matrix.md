@@ -17119,3 +17119,7 @@
 | `CYCLE-20261208-UF9I` | `2026-12-08T11:45:24.678Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12919` | Yes (`8b16d713...`) |
 | `CYCLE-20261208-WWGS` | `2026-12-08T11:47:20.284Z` | `CohereLabs/cohere-transcribe-2.0-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | Yes (`3de01d42...`) |
 | `CYCLE-2026-12-08-PROJ-EVOLVE` | `2026-12-08T11:48:02.828Z` | `hf-coherelabs-cohere-transcribe-2.0-nano` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-BCA6A21A` [Domain D] | Yes (`b3825a01...`) |
+| `CYCLE-20261208-NR1G` | `2026-12-08T12:08:12.964Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`4630dcff...`) |
+| `CYCLE-20261208-NSHN` | `2026-12-08T12:08:14.843Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12920` | Yes (`813e28c1...`) |
+| `CYCLE-20261208-NYWO` | `2026-12-08T12:08:23.160Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`e430b07b...`) |
+| `CYCLE-20261208-O2IO` | `2026-12-08T12:08:27.840Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12921` | Yes (`e86ae9b2...`) |

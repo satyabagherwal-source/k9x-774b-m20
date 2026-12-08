@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T11:48:07.645Z",
+  "last_updated": "2026-12-08T12:08:37.223Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-08T11:13:32.868Z",
@@ -898,7 +898,7 @@
       "staged_for_review": 1
     },
     "grpc-grpc-rust-learnings.md": {
-      "processed_at": "2026-12-05T12:41:10.936Z",
+      "processed_at": "2026-12-08T12:08:32.126Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1058,7 +1058,7 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-07T07:15:31.116Z",
+      "processed_at": "2026-12-08T12:08:35.164Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2063,7 +2063,7 @@
       "staged_for_review": 1
     },
     "hf-prithivmlmods-gender-classifier-mini-learnings.md": {
-      "processed_at": "2026-12-03T21:42:58.303Z",
+      "processed_at": "2026-12-08T12:08:34.311Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4623,7 +4623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 8883,
+  "total_dossiers_evaluated": 8886,
   "total_canonical_promoted": 817,
-  "total_staged_for_review": 6691
+  "total_staged_for_review": 6693
 }

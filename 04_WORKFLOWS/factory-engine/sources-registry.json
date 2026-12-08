@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-08T10:21:05.467Z",
+    "lastChecked": "2026-12-08T12:08:24.868Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-08T10:21:05.467Z"
+    "lastVerified": "2026-12-08T12:08:24.868Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T11:47:23.589Z",
-    "lastVerified": "2026-12-08T11:47:23.589Z",
+    "lastChecked": "2026-12-08T12:08:31.849Z",
+    "lastVerified": "2026-12-08T12:08:31.849Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1269,14 +1269,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T05:32:43.812Z",
-    "lastVerified": "2026-12-07T05:32:43.812Z",
+    "lastChecked": "2026-12-08T12:08:26.022Z",
+    "lastVerified": "2026-12-08T12:08:26.022Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "f42d293fd01da9469b581485f182512423788e4cda87a24a26fe4bd166f31c16",
+    "contentHash": "e86ae9b25ec51e20b02b210bddf9c5ef741695cf78c05e07c8b9dca0f80ec08e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1685,9 +1685,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-08T04:18:15.749Z",
+    "lastChecked": "2026-12-08T12:08:19.328Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-08T04:18:15.749Z"
+    "lastVerified": "2026-12-08T12:08:19.328Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4871,22 +4871,21 @@
     "lastVerified": "2026-12-07T17:29:10.541Z"
   },
   "grpc-grpc-rust": {
-    "name": "grpc-rust",
+    "name": "grpc/grpc-rust",
     "officialUrl": "https://github.com/grpc/grpc-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T21:29:57.111Z",
-    "lastVerified": "2026-12-06T21:29:57.111Z",
+    "lastChecked": "2026-12-08T12:08:12.947Z",
+    "lastVerified": "2026-12-08T12:08:12.947Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "7da28d328066c238b6e34f8ba5bf477537ecd3a3a5a83fb4986c05996fe43850",
+    "contentHash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d9304863"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -5387,14 +5386,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T07:15:21.750Z",
-    "lastVerified": "2026-12-07T07:15:21.750Z",
+    "lastChecked": "2026-12-08T12:08:21.862Z",
+    "lastVerified": "2026-12-08T12:08:21.862Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
+    "contentHash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10495,9 +10494,9 @@
   "icerockdev-moko-mvvm": {
     "name": "moko-mvvm",
     "officialUrl": "https://github.com/icerockdev/moko-mvvm",
-    "lastChecked": "2026-12-05T11:59:01.854Z",
+    "lastChecked": "2026-12-08T12:08:14.548Z",
     "revisionIdentifier": "ad0f844e",
-    "lastVerified": "2026-12-05T11:59:01.854Z"
+    "lastVerified": "2026-12-08T12:08:14.548Z"
   },
   "gatenlp-ultimate-sitemap-parser": {
     "name": "ultimate-sitemap-parser",
@@ -13481,12 +13480,12 @@
     "officialUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T21:42:37.710Z",
-    "lastVerified": "2026-12-03T21:42:37.710Z",
+    "lastChecked": "2026-12-08T12:08:11.900Z",
+    "lastVerified": "2026-12-08T12:08:11.900Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-    "contentHash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
+    "contentHash": "4630dcff6c3369ae71594a8c82dd7a7360eca70bce2cd03df9ad479c2dc16f83",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

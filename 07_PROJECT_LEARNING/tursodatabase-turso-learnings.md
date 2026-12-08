@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
-> **Source Version**: `84e77999`  
+> **Source Version**: `ab458123`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T05:32:43.994Z  
+> **Timestamp**: 2026-12-08T12:08:26.028Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:32:43.812Z  
+> **Harvest Timestamp**: 2026-12-08T12:08:26.022Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25467 stars
+- **Stars / Engagement**: 25484 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13263** (2026-12-06): **ci/javascript: avoid sync and wasm test fixture name collisions**
-  *Symptoms*: ## Background  Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name collisions`) replaced four-digit `Math.random()` database filenames in `bindings/javascript/packages/native/{compat,promise}.test.ts` with `randomUUID()`.  The JS sync tests (`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and browser WASM database tests (`bindings/javascript/packages/wasm/promise.test.ts`) still generated fixture filenames from `(Math.random() * 10000) | 0`.  ## Problem  In `bindings/javascript/sync/packages/native/promise.test.ts`, `persistence-pull-push` creates two local databases in the same test:  ```ts const path1 = `test-${(Math.random() * 10000) | 0}.db`; const path2 = `test-${(Math.random() * 10000) | 0}.db`; ```  With only 10,000 possible names, `path1` and `path2` collide with probability 1 in 10,000 per run (and other tests in the native sync and WASM suites share the same small namespace). When `path1 === path2` (observed in CI run [47616970192 / job 145980167345](https://github.com/tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both connections open the same database file, assertions pass, `cleanup(path1)` unlinks the files, and `cleanup(path2)` fails with `ENOENT`.  In addition, `cleanup(path)` in `bindings/javascript/sync/packages/native/promise.test.ts` called bare `unlinkSync`, which throws `ENOENT` in `finally` and masks any error thrown earlier in `try` before all files exist. `persistence-pull-push` also left `db1` and 
+- **Issue #13373** (2026-12-08): **postgres/parser: remove the unused hand-written parser**
+  *Symptoms*: ## Background  The `turso_pg_parser` crate (`postgres/parser/`) parses PostgreSQL SQL with `pg_query`, which is the parser of the PostgreSQL server packaged as a library. `turso_pg_parser::parse` calls `pg_query::parse`, and `translator.rs` turns the PostgreSQL parse tree into the engine AST.  The crate also has a recursive-descent PostgreSQL parser of its own, with its own lexer and AST, in five files: `lexer.rs`, `parser.rs`, `token.rs`, `ast.rs` and `error.rs`. These files came with the first commit of the crate.  ## Problem  `postgres/parser/lib.rs` declares none of the five files as a module. The compiler never builds them, and nothing in the repository refers to them. They are about 5,400 lines of dead code.  The files look like the code that parses PostgreSQL SQL, but they are not. A reader can use them as a reference by mistake. That happened during the work to remove the SQLite parser from the PostgreSQL frontend: a plan named `lexer.rs` as the lexer to find parameter markers with, when the correct one is the scanner of `pg_query`. The two can disagree about strings, dollar quotes and comments.  ## Solution  Remove the five files. Remove the `miette` dependency of the crate, because `error.rs` was its only user.  The public API of the crate does not change, because the files were not part of it.  ## Results  No behavior changes, because the removed code was not compiled.  Tested:  * `cargo check -p turso_pg_parser --all-targets` * `cargo clippy -p turso_pg_parser --a
 
-- **Issue #13259** (2026-12-06): **postgres: make user types belong to a schema**
-  *Symptoms*: ## What was wrong  The types made by `CREATE TYPE` and `CREATE DOMAIN` were global. The PostgreSQL frontend dropped the schema of a type name and refused every schema but `public`. The registry of types was one map by bare name, so `s.color` and `public.color` could not both exist. Registering the pseudo-types made this visible: `CREATE TYPE public.void` clashed with the built-in.  ## What this does  A type belongs to a schema, as in PostgreSQL.  - A user type is stored under a key that says its schema (`__turso_ns<N>_<name>`, `TypeKey`), like every other object of a namespace. Core needs no change to tell two types apart. The registry keeps built-in and user types apart. - One function in the frontend finds the type that a name means: `pg_catalog` first, then the search path, or only the schema in the name. The translator asks it for each type a statement uses. The keys are written into the text of a `CREATE TABLE` and into statements prepared again from text. - `pg_type`, `format_type`, table definitions and messages show the name the user wrote. - `DROP SCHEMA` handles the types of the schema (2BP01 without `CASCADE`, dependency order with it). - A duplicate type now fails with 42710.  Not in this PR: temp-schema types (temp tables are unsupported), `pg_typeof`, oid allocation.  ## Tests  - `types/schema-types.sqltest`: two enums of one name in two schemas, search path, views, CHECK, arrays, domains, rollback, long names, `DROP SCHEMA`. It passes on PostgreSQL 18 too. - `t
+- **Issue #13372** (2026-12-08): **build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential**
+  *Symptoms*: Bumps [glob](https://github.com/isaacs/node-glob) from 14.0.3 to 14.0.8. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/isaacs/node-glob/releases">glob's releases</a>.</em></p> <blockquote> <h2>v14.0.6</h2> <ul> <li><code>ignore</code> patterns lack the braceExpandMax limit applied to <code>pattern</code></li> </ul> <p>Fixes GHSA-qxr8-q827-836c: <a href="https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c">https://github.com/isaacs/node-glob/security/advisories/GHSA-qxr8-q827-836c</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/isaacs/node-glob/commit/91893066261cf2fbb185fe98eb990ba1aa965b79"><code>9189306</code></a> 14.0.8</li> <li><a href="https://github.com/isaacs/node-glob/commit/8f3d185f9848f0e68877c44ef164cd3c11460eac"><code>8f3d185</code></a> require minimatch 11.0.8 for literal braces in the ignore root</li> <li><a href="https://github.com/isaacs/node-glob/commit/a47ab8380575764b6316df9aa1a2f4d22a08fe7e"><code>a47ab83</code></a> 14.0.7</li> <li><a href="https://github.com/isaacs/node-glob/commit/c8137d73dc70624c7b42f0f85fa485e3ed7813f5"><code>c8137d7</code></a> Avoid retaining array walkers on shared signals (<a href="https://redirect.github.com/isaacs/node-glob/issues/666">#666</a>)</li> <li><a href="https://github.com/isaacs/node-glob/commit/9effe24fc91dd108aae6eff1a0bb57ee3cf8e146"><code>9effe24</code></a> publish to v14-legacy dist-tag</li
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,914 +1453,180 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b63a4eb9` (2026-12-06)
-**Commit Message**: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen
+### Incident Patch 1: `b06dbc6a` (2026-12-08)
+**Commit Message**: Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from app/dependabot
 
-## Background
+Bumps [ws](https://github.com/websockets/ws) from 8.21.3 to 8.23.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/websockets/ws/releases">ws's
+releases</a>.</em></p>
+<blockquote>
+<h2>8.23.1</h2>
+<h1>Bug fixes</h1>
+<ul>
+<li>Window bits values that do not conform to the RFC 7692
+<code>1*DIGIT</code> ABNF rule are
+no longer accepted (<a href="https://redirect.github.com/websockets/ws/i
+ssues/2355">#2355</a>).</li>
+<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
+instances created in other realms are no
+longer masked in place (<a href="https://redirect.github.com/websockets/
+ws/issues/2358">#2358</a>).</li>
+<li>Errors thrown when a redirect request is created are now properly
+handled
+(<a href="https://redirect.github.com/websockets/ws/issues/2359">#2359</
+a>).</li>
+<li><code>Sec-WebSocket-Version</code> header field values that do not
+conform to the RFC
+6455 <code>version</code> ABNF grammar are no longer accepted (<a href="
+https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
+</ul>
+<h2>8.23.0</h2>
+<h1>Features</h
 
-Commit `1d3e5c82af` (`ci/javascript: avoid native test fixture name
-collisions`) replaced four-digit `Math.random()` database filenames in
-`bindings/javascript/packages/native/{compat,promise}.test.ts` with
-`randomUUID()`.
-
-The JS sync tests
-(`bindings/javascript/sync/packages/{native,wasm}/promise.test.ts`) and
-browser WASM database tests
-(`bindings/javascript/packages/wasm/promise.test.ts`) still generated
-fixture filenames from `(Math.random() * 10000) | 0`.
-
-## Problem
-
-In `bindings/javascript/sync/packages/native/promise.test.ts`,
-`persistence-pull-push` creates two local databases in the same test:
-
-```ts
-const path1 = `test-${(Math.random() * 10000) | 0}.db`;
-const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-```
-
-With only 10,000 possible names, `path1` and `path2` collide with
-probability 1 in 10,000 per run (and other tests in the native sync and
-WASM suites share the same small namespace). When `path1 === path2`
-(observed in CI run [47616970192 / job 145980167345](https://github.com/
-tursodatabase/turso/actions/runs/47616970192/job/145980167345)), both
-connect
-
-**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+**File**: `bindings/javascript/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -133,7 +133,7 @@ test('implicit connect', async () => {
- })
+@@ -3599,8 +3599,8 @@ __metadata:
+   linkType: hard
  
- test('on-disk db large inserts', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await (await db1.prepare("CREATE TABLE t(x)")).run();
-     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
-@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
- // the cache can hold. While the bug is present it hangs and fails via the
- // per-test timeout; it passes once the spill write becomes non-blocking.
- test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
--    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-+    const path = `spill-${crypto.randomUUID()}.db`;
-     const db = await connect(path);
-     await db.exec("PRAGMA cache_size=200");
-     await db.exec("PRAGMA cache_spill=ON");
-@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
- })
+ "ws@npm:^8.19.0":
+-  version: 8.21.3
+-  resolution: "ws@npm:8.21.3"
++  version: 8.23.1
++  resolution: "ws@npm:8.23.1"
+   peerDependencies:
+     bufferutil: ^4.0.1
+     utf-8-validate: ">=5.0.2"
+@@ -3609,7 +3609,7 @@ __metadata:
+       optional: true
+     utf-8-validate:
+       optional: true
+-  checksum: 10c0/7b28dc2863ea0e2cece68d142a3eee90361021b73f750431e6d8076bb7dede5fdfdb75b3d29534b62f411261147b76b1bc80fb5cc63ab0aabd467280e85b22e0
++  checksum: 10c0/32af99bf5f81d55a76446de997d4335e4a2597f2d70ed6e1955fad2df397f48ed076ccc26595980890b71da68e72bfa87f7a99f7a8d2e8f65f2a998ea32b8c68
+   languageName: node
+   linkType: hard
  
- test('on-disk db', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await db1.exec("CREATE TABLE t(x)");
-     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
-```
-
-**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
-```diff
-@@ -1,4 +1,5 @@
--import { statSync, unlinkSync } from "node:fs";
-+import { randomUUID } from "node:crypto";
-+import { rmSync, statSync } from "node:fs";
- import { test as baseTest, expect } from 'vitest'
- import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
- import { TursoServer } from './turso-server.js'
-@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
- });
- 
- function cleanup(path: string) {
--    unlinkSync(path);
--    unlinkSync(`${path}-wal`);
--    unlinkSync(`${path}-info`);
--    unlinkSync(`${path}-changes`);
--    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
-+    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
-+        rmSync(`${path}${suffix}`, { force: true });
-+    }
- }
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
-@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
-         await db.close();
-     }
- 
--    const dbs = [];
--    for (let i = 0; i < 16; i++) {
--        dbs.push(await connect({
--            path: 'partial-1.db',
--            url: server.dbUrl(),
--            longPollTimeoutMs: 100,
--            partialSyncExperimental: {
--                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
--                segmentSize: 128 * 1024,
--            },
--        }));
--    }
--    const qs = [];
--    for (const db of dbs) {
--        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+    const path = `partial-1-${randomUUID()}.db`;
-+    const dbs: Database[] = [];
-+    try {
-+        for (let i = 0; i < 16; i++) {
-+            dbs.push(await connect({
-+                path,
-+                url: server.dbUrl(),
-+                longPollTimeoutMs: 100,
-+                partialSyncExperimental: {
-+                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
-+                    segmentSize: 128 * 1024,
-+                },
-+            }));
-+        }
-+        const qs = [];
-+        for (const db of dbs) {
-+            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+        }
-+        const values = await Promise.all(qs);
-+        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
-+    } finally {
-+        try {
-+            await Promise.all(dbs.map(db => db.close()));
-+        } finally {
-+            cleanup(path);
-+        }
-     }
--    const values = await Promise.all(qs);
--    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
- })
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
-@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
-         await db.close();
-     }
- 
--    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
-+    const path = `partial-checkpoint-${randomUUID()}.db`;
-     try {
-         const db = await connect({
-             path,
-@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db1 = await connect({ path: path, url: server.dbUrl() });
-@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
- })
- 
- test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${randomUUID()}.db`;
-+    const path2 = `test-${randomUUID()}.db`;
-+    let db1: Database | undefined;
-+    let db2: Database | undefined;
-     try {
--        const db1 = await connect({ path: path1, url: server.dbUrl() });
-+        db1 = await connect({ path: path1, url: server.dbUrl() });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
-         const stats1 = await db1.stats();
- 
--        const db2 = await connect({ path: path2, url: server.dbUrl() });
-+        db2 = await connect({ pat
-```
-
-**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
-```diff
-@@ -464,7 +464,7 @@ test('persistence-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${crypto.randomUUID()}.db`;
-+    const path2 = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
-     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
 ```
 
 ---
 
-### Incident Patch 2: `76d52e26` (2026-12-06)
-**Commit Message**: ci/javascript: avoid sync and wasm test fixture name collisions
+### Incident Patch 2: `48dbb0ae` (2026-12-08)
+**Commit Message**: Merge 'build(deps): bump ws from 8.21.0 to 8.23.1 in /testing/conformance/javascript' from app/dependabot
 
-The native sync, wasm sync, and wasm database tests still built
-database paths from four-digit Math.random() integers (0..9999), leaving
-a 1-in-10,000 chance of colliding within a single test.
+Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.1.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/websockets/ws/releases">ws's
+releases</a>.</em></p>
+<blockquote>
+<h2>8.23.1</h2>
+<h1>Bug fixes</h1>
+<ul>
+<li>Window bits values that do not conform to the RFC 7692
+<code>1*DIGIT</code> ABNF rule are
+no longer accepted (<a href="https://redirect.github.com/websockets/ws/i
+ssues/2355">#2355</a>).</li>
+<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
+instances created in other realms are no
+longer masked in place (<a href="https://redirect.github.com/websockets/
+ws/issues/2358">#2358</a>).</li>
+<li>Errors thrown when a redirect request is created are now properly
+handled
+(<a href="https://redirect.github.com/websockets/ws/issues/2359">#2359</
+a>).</li>
+<li><code>Sec-WebSocket-Version</code> header field values that do not
+conform to the RFC
+6455 <code>version</code> ABNF grammar are no longer accepted (<a href="
+https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
+</ul>
+<h2>8.23.0</h2>
+<h1>
 
-In native sync persistence-pull-push, when path1 and path2 roll the same
-name, both connections open the same file, assertions pass, cleanup(path1)
-unlinks the files, and cleanup(path2) fails with ENOENT.
-
-Use UUIDs for all remaining JS test fixture paths (matching commit
-1d3e5c82af for native database tests), replace unlinkSync with
-rmSync(..., { force: true }) in cleanup so a failure in try is not masked
-by ENOENT in finally, and close database handles before cleanup in
-persistence-pull-push and partial sync concurrency.
-
-**File**: `bindings/javascript/packages/wasm/promise.test.ts` (modified, +3/-3)
+**File**: `testing/conformance/javascript/package-lock.json` (modified, +3/-3)
 ```diff
-@@ -133,7 +133,7 @@ test('implicit connect', async () => {
- })
- 
- test('on-disk db large inserts', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await (await db1.prepare("CREATE TABLE t(x)")).run();
-     await (await db1.prepare("INSERT INTO t VALUES (randomblob(10 * 4096 + 0))")).run();
-@@ -171,7 +171,7 @@ test('on-disk db large inserts', async () => {
- // the cache can hold. While the bug is present it hangs and fails via the
- // per-test timeout; it passes once the spill write becomes non-blocking.
- test('on-disk db cache spill during large write (OPFS insert hang repro)', { timeout: 60_000 }, async () => {
--    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-+    const path = `spill-${crypto.randomUUID()}.db`;
-     const db = await connect(path);
-     await db.exec("PRAGMA cache_size=200");
-     await db.exec("PRAGMA cache_spill=ON");
-@@ -199,7 +199,7 @@ test('on-disk db cache spill during large write (OPFS insert hang repro)', { tim
- })
- 
- test('on-disk db', async () => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect(path);
-     await db1.exec("CREATE TABLE t(x)");
-     await db1.exec("INSERT INTO t VALUES (1), (2), (3)");
-```
-
-**File**: `bindings/javascript/sync/packages/native/promise.test.ts` (modified, +47/-33)
-```diff
-@@ -1,4 +1,5 @@
--import { statSync, unlinkSync } from "node:fs";
-+import { randomUUID } from "node:crypto";
-+import { rmSync, statSync } from "node:fs";
- import { test as baseTest, expect } from 'vitest'
- import { connect, Database, DatabaseRowMutation, DatabaseRowTransformResult, retryFetch } from './promise.js'
- import { TursoServer } from './turso-server.js'
-@@ -14,11 +15,9 @@ const test = baseTest.extend<{ server: TursoServer }>({
- });
- 
- function cleanup(path: string) {
--    unlinkSync(path);
--    unlinkSync(`${path}-wal`);
--    unlinkSync(`${path}-info`);
--    unlinkSync(`${path}-changes`);
--    try { unlinkSync(`${path}-wal-revert`) } catch (e) { }
-+    for (const suffix of ['', '-wal', '-info', '-changes', '-wal-revert']) {
-+        rmSync(`${path}${suffix}`, { force: true });
-+    }
- }
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({ server }) => {
-@@ -35,24 +34,33 @@ test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync concurrency', async ({
-         await db.close();
-     }
- 
--    const dbs = [];
--    for (let i = 0; i < 16; i++) {
--        dbs.push(await connect({
--            path: 'partial-1.db',
--            url: server.dbUrl(),
--            longPollTimeoutMs: 100,
--            partialSyncExperimental: {
--                bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
--                segmentSize: 128 * 1024,
--            },
--        }));
--    }
--    const qs = [];
--    for (const db of dbs) {
--        qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+    const path = `partial-1-${randomUUID()}.db`;
-+    const dbs: Database[] = [];
-+    try {
-+        for (let i = 0; i < 16; i++) {
-+            dbs.push(await connect({
-+                path,
-+                url: server.dbUrl(),
-+                longPollTimeoutMs: 100,
-+                partialSyncExperimental: {
-+                    bootstrapStrategy: { kind: 'prefix', length: 128 * 1024 },
-+                    segmentSize: 128 * 1024,
-+                },
-+            }));
-+        }
-+        const qs = [];
-+        for (const db of dbs) {
-+            qs.push((await db.prepare("SELECT COUNT(*) as cnt FROM partial")).all());
-+        }
-+        const values = await Promise.all(qs);
-+        expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
-+    } finally {
-+        try {
-+            await Promise.all(dbs.map(db => db.close()));
-+        } finally {
-+            cleanup(path);
-+        }
-     }
--    const values = await Promise.all(qs);
--    expect(values).toEqual(new Array(16).fill([{ cnt: 2000 }]))
- })
- 
- test.skipIf(process.env.LOCAL_SYNC_SERVER)('partial sync (prefix bootstrap strategy)', { timeout: 300_000 }, async ({ server }) => {
-@@ -241,7 +249,7 @@ test.runIf(process.platform === 'linux')('partial sync (checkpoint with empty WA
-         await db.close();
-     }
- 
--    const path = `partial-checkpoint-${(Math.random() * 10000) | 0}.db`;
-+    const path = `partial-checkpoint-${randomUUID()}.db`;
-     try {
-         const db = await connect({
-             path,
-@@ -670,7 +678,7 @@ test('persistence-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db1 = await connect({ path: path, url: server.dbUrl() });
-@@ -718,7 +726,7 @@ test('persistence-offline', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -740,7 +748,7 @@ test('persistence-offline', async ({ server }) => {
- })
- 
- test('close releases the connection, so the next open of the same path can write', { timeout: 30_000 }, async ({ server }) => {
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${randomUUID()}.db`;
-     try {
-         {
-             const db = await connect({ path: path, url: server.dbUrl() });
-@@ -769,15 +777,17 @@ test('persistence-pull-push', async ({ server }) => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${randomUUID()}.db`;
-+    const path2 = `test-${randomUUID()}.db`;
-+    let db1: Database | undefined;
-+    let db2: Database | undefined;
-     try {
--        const db1 = await connect({ path: path1, url: server.dbUrl() });
-+        db1 = await connect({ path: path1, url: server.dbUrl() });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-         await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
-         const stats1 = await db1.stats();
- 
--        const db2 = await connect({ path: path2, url: server.dbUrl() });
-+        db2 = await connect({ pat
-```
-
-**File**: `bindings/javascript/sync/packages/wasm/promise.test.ts` (modified, +4/-4)
-```diff
-@@ -464,7 +464,7 @@ test('persistence-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db1 = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -507,7 +507,7 @@ test('persistence-offline', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path = `test-${crypto.randomUUID()}.db`;
-     {
-         const db = await connect({ path: path, url: process.env.VITE_TURSO_DB_URL });
-         await db.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-@@ -532,8 +532,8 @@ test('persistence-pull-push', async () => {
-         await db.push();
-         await db.close();
-     }
--    const path1 = `test-${(Math.random() * 10000) | 0}.db`;
--    const path2 = `test-${(Math.random() * 10000) | 0}.db`;
-+    const path1 = `test-${crypto.randomUUID()}.db`;
-+    const path2 = `test-${crypto.randomUUID()}.db`;
-     const db1 = await connect({ path: path1, url: process.env.VITE_TURSO_DB_URL });
-     await db1.exec(`INSERT INTO q VALUES ('k1', 'v1')`);
-     await db1.exec(`INSERT INTO q VALUES ('k2', 'v2')`);
+@@ -2442,9 +2442,9 @@
+       }
+     },
+     "node_modules/ws": {
+-      "version": "8.21.0",
+-      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
+-      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
++      "version": "8.23.1",
++      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
++      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+       "license": "MIT",
+       "engines": {
+         "node": ">=10.0.0"
 ```
 
 ---
 
-### Incident Patch 3: `84e77999` (2026-12-07)
-**Commit Message**: Merge 'postgres/catalog: generate the built-in rows from a cluster that initdb made' from Pedro Muniz
+### Incident Patch 3: `6d1aeb58` (2026-12-08)
+**Commit Message**: Merge 'build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential' from app/dependabot
 
-## Background
+Bumps [glob](https://github.com/isaacs/node-glob) from 14.0.3 to 14.0.8.
+<details> <summary>Release notes</summary> <p><em>Sourced from <a
+href="https://github.com/isaacs/node-glob/releases">glob's
+releases</a>.</em></p> <blockquote> <h2>v14.0.6</h2> <ul>
+<li><code>ignore</code> patterns lack the braceExpandMax limit applied
+to <code>pattern</code></li> </ul> <p>Fixes GHSA-qxr8-q827-836c: <a
+href="https://github.com/isaacs/node-glob/security/advisories/GHSA-
+qxr8-q827-836c">https://github.com/isaacs/node-
+glob/security/advisories/GHSA-qxr8-q827-836c</a></p> </blockquote>
+</details> <details> <summary>Commits</summary> <ul> <li><a
+href="https://github.com/isaacs/node-glob/commit/91893066261cf2fbb185fe9
+8eb990ba1aa965b79"><code>9189306</code></a> 14.0.8</li> <li><a
+href="https://github.com/isaacs/node-glob/commit/8f3d185f9848f0e68877c44
+ef164cd3c11460eac"><code>8f3d185</code></a> require minimatch 11.0.8 for
+literal braces in the ignore root</li> <li><a
+href="https://github.com/isaacs/node-glob/commit/a47ab8380575764b6316df9
+aa1a2f4d22a08fe7e"><code>a47ab83</code></a> 
 
-The crate `turso_pg_catalog` has the built-in rows of each PostgreSQL
-system catalog as Rust tables. The PostgreSQL frontend serves them as
-the built-in rows of its catalog tables. A generator writes the tables
-from `postgres/catalog/upstream/postgres.bki`, the file that
-PostgreSQL's `genbki.pl` makes from the catalog data files of the source
-tree.
-
-`postgres.bki` has only the rows that the bootstrap of `initdb` inserts.
-After the bootstrap, `initdb` runs SQL that adds and changes rows: it
-makes the rows of `pg_class` and `pg_attribute` for most catalogs,
-creates the system views, `information_schema` and PL/pgSQL, grants
-privileges, adds comments and imports collations.
-
-## Problem
-
-The generated rows were not the rows of a new database:
-
-- `pg_class`, `pg_attribute` and `pg_database` were empty.
-- `public` had no privileges, and `information_schema` was not in
-`pg_namespace`.
-- The comments that `initdb` adds were not in `pg_description`.
-
-The frontend had to write some of these rows by hand. The work that
-stores the schemas in `pg_namespace` ([tursodatabase/turso
-
-**File**: `NOTICE.md` (modified, +4/-2)
+**File**: `serverless/javascript/differential/package-lock.json` (modified, +6/-6)
 ```diff
-@@ -127,8 +127,10 @@ The PostgreSQL dump fuzzer uses comfy-table, distributed by its authors:
- * Homepage: https://github.com/nukesor/comfy-table
- 
- postgres/catalog/upstream/postgres.bki is the file that PostgreSQL's genbki.pl
--generates from the catalog data files of the PostgreSQL source tree, and
--postgres/catalog/src/generated.rs is generated from that file:
-+generates from the catalog data files of the PostgreSQL source tree.
-+postgres/catalog/upstream/initdb.bki has the rows of the system catalogs of a
-+cluster that PostgreSQL's initdb made. postgres/catalog/src/generated.rs is
-+generated from those two files:
- 
- * License: licenses/postgres-license.md (PostgreSQL License)
- * Homepage: https://www.postgresql.org/
-```
-
-**File**: `postgres/COMPAT.md` (modified, +5/-2)
-```diff
-@@ -120,8 +120,11 @@ built-in comments. One of them is the `standard public schema` comment of
- 0A000, so a built-in comment cannot be changed or removed. A built-in comment names its object by the
- oid of PostgreSQL, and `pg_proc` has other oids, so `obj_description(oid)`
- without a catalog name can return the built-in comment of another object.
--The catalog does not have the comments that PostgreSQL's `initdb` adds after
--`postgres.bki`, such as those of the system views. Dropping a relation, a
-+The catalog also has the comments that PostgreSQL's `initdb` adds after the
-+bootstrap, such as those of the functions that implement an operator. It
-+has the comments of the collations of the image that made the rows, and
-+`pg_collation` has no rows, so those comments name no object that a catalog
-+lists. Dropping a relation, a
- column or a schema deletes its comments. The public schema reports
- `pg_database_owner` as its owner, with CREATE and USAGE for that role and USAGE
- for PUBLIC. These are catalog defaults; role management is not implemented.
-```
-
-**File**: `postgres/catalog/generator/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ authors.workspace = true
- edition.workspace = true
- license.workspace = true
- repository.workspace = true
--description = "Generates the tables of turso_pg_catalog from PostgreSQL's postgres.bki"
-+description = "Generates the tables of turso_pg_catalog from PostgreSQL's postgres.bki and the catalogs of a new cluster"
- publish = false
- 
- [lints]
-```
-
-**File**: `postgres/catalog/generator/src/bki.rs` (modified, +104/-0)
-```diff
-@@ -2,6 +2,13 @@
- //!
- //! [`crate::grammar`] reads the commands of the file. This module puts the
- //! rows of each catalog together.
-+//!
-+//! `postgres.bki` has the rows that the bootstrap of `initdb` inserts.
-+//! `initdb` then runs SQL that adds and changes rows: it creates the system
-+//! views and `information_schema`, grants privileges and imports the
-+//! collations. `initdb.bki` has the rows of each catalog after all of that,
-+//! as `insert` lines between an `open` and a `close` line.
-+//! [`replace_rows`] gives each catalog those rows.
- 
- use chumsky::Parser;
- 
-@@ -14,6 +21,8 @@ pub(crate) struct Catalog {
-     pub(crate) oid: u32,
-     pub(crate) columns: Vec<Column>,
-     pub(crate) rows: Vec<Vec<Token>>,
-+    /// Whether `initdb.bki` has the rows of the catalog.
-+    pub(crate) dumped: bool,
-     /// The indexes of the catalog, in the order of the file.
-     pub(crate) indexes: Vec<Index>,
- }
-@@ -94,6 +103,7 @@ pub(crate) fn parse(bki: &str) -> Result<Vec<Catalog>, String> {
-                     oid,
-                     columns,
-                     rows: Vec::new(),
-+                    dumped: false,
-                     indexes: Vec::new(),
-                 });
-                 // A bootstrap catalog has no `open` line.
-@@ -134,10 +144,104 @@ pub(crate) fn parse(bki: &str) -> Result<Vec<Catalog>, String> {
-     Ok(catalogs)
- }
- 
-+/// Gives each catalog its rows in `initdb`, the text of `initdb.bki`, in
-+/// place of its rows in `postgres.bki`. A catalog that `initdb` does not
-+/// open has no rows and is not `dumped`.
-+pub(crate) fn replace_rows(catalogs: &mut [Catalog], initdb: &str) -> Result<(), String> {
-+    let line_of = |offset: usize| initdb[..offset].matches('\n').count() + 1;
-+    let statements = file_parser()
-+        .parse(initdb)
-+        .into_result()
-+        .map_err(|errors| {
-+            let error = errors.first().expect("a failed parse has an error");
-+            format!("line {}: {error}", line_of(error.span().start))
-+        })?;
-+    for catalog in catalogs.iter_mut() {
-+        catalog.rows.clear();
-+    }
-+    let mut open: Option<usize> = None;
-+    for (statement, span) in statements {
-+        let at = |message: String| format!("line {}: {message}", line_of(span.start));
-+        match statement {
-+            Statement::Open(name) => {
-+                let position = catalogs
-+                    .iter()
-+                    .position(|catalog| catalog.name == name)
-+                    .ok_or_else(|| {
-+                        at(format!("open of {name}, which postgres.bki does not have"))
-+                    })?;
-+                if catalogs[position].dumped {
-+                    return Err(at(format!("{name} is opened twice")));
-+                }
-+                catalogs[position].dumped = true;
-+                open = Some(position);
-+            }
-+            Statement::Close => open = None,
-+            Statement::Insert(row) => {
-+                let position = open.ok_or_else(|| at("insert outside of a catalog".to_string()))?;
-+                let catalog = &mut catalogs[position];
-+                if row.len() != catalog.columns.len() {
-+                    return Err(at(format!(
-+                        "{} has {} columns and the row has {} values",
-+                        catalog.name,
-+                        catalog.columns.len(),
-+                        row.len()
-+                    )));
-+                }
-+                catalog.rows.push(row);
-+            }
-+            Statement::Create { .. } | Statement::Index { .. } | Statement::Other => {
-+                return Err(at("a command that is not open, insert or close".to_string()));
-+            }
-+        }
-+    }
-+    Ok(())
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
- 
-+    const PG_AM: &str =
-+        "create pg_am 2601\n (\n oid = oid\n )\nopen pg_am\ninsert ( 2 )\nclose pg_am\n";
-+
-+    #[test]
-+    fn the_rows_of_initdb_replace_the_rows_of_the_bootstrap() {
-+        let mut catalogs = parse(PG_AM).unwrap();
-+        replace_rows(
-+            &mut catalogs,
-+            "open pg_am\ninsert ( '2' )\ninsert ( '403' )\nclose pg_am\n",
-+        )
-+        .unwrap();
-+        let oids: Vec<&str> = catalogs[0].rows.iter().map(|row| row[0].text()).collect();
-+        assert_eq!(oids, ["2", "403"]);
-+        assert!(catalogs[0].dumped);
-+    }
-+
-+    #[test]
-+    fn a_catalog_that_initdb_does_not_open_has_no_rows() {
-+        let mut catalogs = parse(PG_AM).unwrap();
-+        replace_rows(&mut catalogs, "").unwrap();
-+        assert!(catalogs[0].rows.is_empty());
-+        assert!(!catalogs[0].dumped);
-+    }
-+
-+    #[test]
-+    fn initdb_has_only_rows_of_the_catalogs_of_the_bootstrap() {
-+        let mut catalogs = parse(PG_AM).unwrap();
-+        let error = replace_rows(&mut catalogs, "open pg_new\nclose pg_new\n")
-+            .err()
-+            .unwrap();
-+        assert_eq!(
-+            error,
-+            "line 1: open of pg_new, which postgres.bki does not have"
-+ 
-```
-
-**File**: `postgres/catalog/generator/src/column.rs` (modified, +4/-1)
-```diff
-@@ -351,6 +351,7 @@ impl ColumnValue {
-             Self::Int8(value) => SqlValue::Integer(*value),
-             Self::Float4(value) => SqlValue::Real(float4_as_f64(*value)),
-             Self::Bool(value) => SqlValue::Integer(i64::from(*value)),
-+            Self::Char('\0') => SqlValue::Text(String::new()),
-             Self::Char(value) => SqlValue::Text(value.to_string()),
-             Self::Text(value) => SqlValue::Text(value.clone()),
-             Self::Oids(values) => list(values, vector),
-@@ -431,10 +432,12 @@ fn substitute_symbol(token: &Token) -> &str {
- }
- 
- /// The character of a `"char"` value. PostgreSQL's `"char"` is one byte,
--/// so the character is ASCII.
-+/// so the character is ASCII. PostgreSQL prints the zero byte as an empty
-+/// text, such as the `attcompression` of a column that is not compressed.
- fn one_char(text: &str) -> Result<char, String> {
-     let mut chars = text.chars();
-     match (chars.next(), chars.next()) {
-+        (None, _) => Ok('\0'),
-         (Some(only), None) if only.is_ascii() && only != '\0' => Ok(only),
-         _ => Err(format!("\"{text}\" is not one ASCII character")),
-     }
-```
-
-**File**: `postgres/catalog/generator/src/defaults.rs` (modified, +54/-4)
-```diff
-@@ -10,6 +10,11 @@
- //! writes them, separated by `, `, in the order of the arguments that have
- //! a default. PostgreSQL stores each expression after it coerced it to the
- //! type of its argument.
-+//!
-+//! The rows of `initdb.bki` have the defaults as PostgreSQL stored them,
-+//! which is an expression tree. This module replaces the tree with the
-+//! expressions of the file, and checks that the number of defaults is the
-+//! same.
- 
- use crate::bki::{Catalog, Token};
- 
-@@ -54,13 +59,21 @@ pub(crate) fn apply(catalogs: &mut [Catalog], system_functions: &str) -> Result<
-         column("proargdefaults")?,
-     );
- 
-+    // The name and the argument types of each function that got its
-+    // defaults.
-+    let mut done: Vec<(String, String)> = Vec::new();
-     for signature in signatures(system_functions)? {
-         let wanted: Vec<String> = signature
-             .input_types
-             .iter()
-             .map(|type_name| type_oid(&type_oids, type_name).map(|oid| oid.to_string()))
-             .collect::<Result<_, _>>()?;
-         let wanted = wanted.join(" ");
-+        let function = (signature.name.clone(), wanted.clone());
-+        if done.contains(&function) {
-+            return Err(format!("{} has defaults already", signature.name));
-+        }
-+        done.push(function);
-         let mut rows = proc
-             .rows
-             .iter_mut()
-@@ -79,11 +92,34 @@ pub(crate) fn apply(catalogs: &mut [Catalog], system_functions: &str) -> Result<
-                 signature.input_types.join(", ")
-             ));
-         }
--        if row[defaults] != Token::Bare("_null_".to_string()) {
--            return Err(format!("{} has defaults already", signature.name));
-+        let new_count = signature.defaults.len().to_string();
-+        let new_defaults = Token::Quoted(signature.defaults.join(", "));
-+        // A row of `postgres.bki` has no defaults. A row of `initdb.bki`
-+        // has those that PostgreSQL stored, as an expression tree, and
-+        // their number is the number of the defaults of the file.
-+        if !row[defaults].is_null() && row[count].text() != new_count {
-+            return Err(format!(
-+                "{} has {} defaults in pg_proc and {new_count} in the file",
-+                signature.name,
-+                row[count].text()
-+            ));
-+        }
-+        row[count] = Token::Bare(new_count);
-+        row[defaults] = new_defaults;
-+    }
-+    // A function that `initdb` gives defaults in another file would keep
-+    // them as an expression tree.
-+    for row in &proc.rows {
-+        let function = (
-+            row[name].text().to_string(),
-+            row[argtypes].text().to_string(),
-+        );
-+        if !row[defaults].is_null() && !done.contains(&function) {
-+            return Err(format!(
-+                "{} has defaults in pg_proc and none in the file",
-+                function.0
-+            ));
-         }
--        row[count] = Token::Bare(signature.defaults.len().to_string());
--        row[defaults] = Token::Quoted(signature.defaults.join(", "));
-     }
-     Ok(())
- }
-@@ -266,6 +302,20 @@ mod tests {
-             .collect()
-     }
- 
-+    #[test]
-+    fn a_function_with_defaults_that_the_file_does_not_give_stops_the_generation() {
-+        let bki = "create pg_type 1247\n (\n oid = oid ,\n typname = name\n )\n\
-+                   open pg_type\ninsert ( 23 int4 )\nclose pg_type\n\
-+                   create pg_proc 1255\n (\n oid = oid ,\n proname = name ,\n \
-+                   pronargdefaults = int2 ,\n proargtypes = oidvector ,\n \
-+                   proargdefaults = pg_node_tree\n )\n\
-+                   open pg_proc\ninsert ( 1 f 0 23 _null_ )\n\
-+                   insert ( 2 g 1 23 '({CONST})' )\nclose pg_proc\n";
-+        let mut catalogs = crate::bki::parse(bki).unwrap();
-+        let error = apply(&mut catalogs, "").err().unwrap();
-+        assert_eq!(error, "g has defaults in pg_proc and none in the file");
-+    }
-+
-     #[test]
-     fn a_function_without_a_default_is_left_alone() {
-         assert!(read("CREATE OR REPLACE FUNCTION lpad(text, integer) RETURNS text").is_empty());
-```
-
-**File**: `postgres/catalog/generator/src/emit.rs` (modified, +3/-2)
-```diff
-@@ -9,7 +9,8 @@ use crate::table::Table;
- use crate::version::version;
- 
- pub(crate) const HEADER: &str = "\
--// @generated by turso_pg_catalog_gen from upstream/postgres.bki.
-+// @generated by turso_pg_catalog_gen from upstream/postgres.bki and
-+// upstream/initdb.bki.
- // Do not edit. To change this file, run postgres/catalog/update.sh or
- // `cargo run -p turso_pg_catalog_gen`.
- 
-@@ -80,7 +81,7 @@ pub(crate) fn emit_catalog(code: &mut String, table: &Table) -> Result<(), Strin
-                 columns.join(", ")
-             )
-         }
--        (None, None) => format!("The built-in rows of `{name}`, in the order of `postgres.bki`."),
-+        (None, None) => format!("The built-in rows of `{name}`, in the order of `initdb.bki`."),
-     };
-     let row_count = rows.len();
-     code.push_str(&format!(
-```
-
-**File**: `postgres/catalog/generator/src/lib.rs` (modified, +59/-23)
-```diff
-@@ -1,10 +1,16 @@
--//! Generates the Rust tables of `turso_pg_catalog` from `postgres.bki`.
-+//! Generates the Rust tables of `turso_pg_catalog` from `postgres.bki` and
-+//! `initdb.bki`.
- //!
- //! `postgres.bki` is what PostgreSQL's `genbki.pl` writes from the catalog
- //! data files of its source tree: every built-in row of every system
- //! catalog, with each reference to another row already an oid and each
- //! default filled in. `initdb` reads it to fill a new cluster.
- //!
-+//! `initdb` then adds and changes rows with SQL. `initdb.bki` has the rows
-+//! of each catalog of a cluster after `initdb` has finished, as `insert`
-+//! lines of the same syntax. The generator takes the columns and the
-+//! indexes of a catalog from `postgres.bki` and its rows from `initdb.bki`.
-+//!
- //! The file has one block per catalog:
- //!
- //! ```text
-@@ -93,7 +99,7 @@
- //! | `oid`, `regproc`, `xid`, `int2`, `int4`, `int8` | integer                       |
- //! | `bool`                                      | integer 1 or 0                    |
- //! | `float4`                                    | real: the `f64` of the shortest text of the `f32`, so `0.01` and not `0.009999999776482582` |
--//! | `char`                                      | text of one ASCII character       |
-+//! | `char`                                      | text of one ASCII character, and an empty text for the zero byte |
- //! | `name`, `text`, `pg_node_tree`              | text, as in the file              |
- //! | `oidvector`, `int2vector`                   | text: the elements separated by spaces, such as `23 25`, and an empty text for no elements |
- //! | `_oid`, `_int2`, `_float4`, `_char`, `_text`, `_aclitem` | text: the elements in braces, separated by commas, such as `{i,o}`, with the quotes of `array_out` |
-@@ -132,13 +138,13 @@ pub enum SqlValue {
- }
- 
- /// The Rust source of a struct, a table and a built-in catalog for each
--/// catalog of the file, from the text of `postgres.bki` and the argument
--/// defaults of `system_functions.sql`. Fails when the
-+/// catalog of the file, from the text of `postgres.bki`, the argument
-+/// defaults of `system_functions.sql` and the rows of `initdb.bki`. Fails when the
- /// file has something this generator does not know: a command, a column
- /// type, a symbol or a quoting form. A new PostgreSQL release then stops
- /// the generation instead of producing wrong rows.
--pub fn generate(bki: &str, system_functions: &str) -> Result<String, String> {
--    let catalogs = catalogs(bki, system_functions)?;
-+pub fn generate(bki: &str, system_functions: &str, initdb: &str) -> Result<String, String> {
-+    let catalogs = catalogs(bki, system_functions, initdb)?;
-     let mut code = String::from(emit::HEADER);
-     let mut tables = Vec::with_capacity(catalogs.len());
-     for catalog in &catalogs {
-@@ -150,8 +156,32 @@ pub fn generate(bki: &str, system_functions: &str) -> Result<String, String> {
-     Ok(code)
- }
- 
--fn catalogs(bki: &str, system_functions: &str) -> Result<Vec<bki::Catalog>, String> {
--    let mut catalogs = bki::parse(bki)?;
-+/// The catalogs of `bki`, the text of `postgres.bki`, with their rows in
-+/// `initdb`, the text of `initdb.bki`, and the argument defaults of
-+/// `system_functions`.
-+fn catalogs(bki: &str, system_functions: &str, initdb: &str) -> Result<Vec<bki::Catalog>, String> {
-+    let mut catalogs = bki::parse(bki).map_err(|error| format!("postgres.bki: {error}"))?;
-+    bki::replace_rows(&mut catalogs, initdb).map_err(|error| format!("initdb.bki: {error}"))?;
-+    // `initdb.bki` has the rows of each catalog but those that the
-+    // generated file leaves out. A catalog that is new in a release is
-+    // then not empty without a reason.
-+    for catalog in &catalogs {
-+        match (catalog.dumped, table::rows_are_left_out(&catalog.name)) {
-+            (false, false) => {
-+                return Err(format!(
-+                    "initdb.bki does not have the rows of {}",
-+                    catalog.name
-+                ))
-+            }
-+            (true, true) => {
-+                return Err(format!(
-+                    "initdb.bki has the rows of {}, which the generator leaves out",
-+                    catalog.name
-+                ))
-+            }
-+            _ => {}
-+        }
-+    }
-     defaults::apply(&mut catalogs, system_functions)?;
-     Ok(catalogs)
- }
-@@ -165,8 +195,9 @@ pub type BuiltinValues = Vec<Vec<SqlValue>>;
- pub fn builtin_values(
-     bki: &str,
-     system_functions: &str,
-+    initdb: &str,
- ) -> Result<Vec<(String, BuiltinValues)>, String> {
--    let catalogs = catalogs(bki, system_functions)?;
-+    let catalogs = catalogs(bki, system_functions, initdb)?;
-     let mut values = Vec::with_capacity(catalogs.len());
-     for catalog in &catalogs {
-         let table = Table::of_catalog(catalog)?;
-@@ -181,20 +212,23 @@ mod tests {
- 
-     const BKI: &str = include_str!("../../upstream/postgres.bki");
-     const SYSTEM_FUNCTIONS: &str = include_str!("../
+@@ -29,10 +29,10 @@
+     },
+     "../../../bindings/javascript/packages/native": {
+       "name": "@tursodatabase/database",
+-      "version": "0.9.0-pre.8",
++      "version": "0.9.0-pre.9",
+       "license": "MIT",
+       "dependencies": {
+-        "@tursodatabase/database-common": "^0.9.0-pre.8"
++        "@tursodatabase/database-common": "^0.9.0-pre.9"
+       },
+       "devDependencies": {
+         "@napi-rs/cli": "^3.1.5",
+@@ -965,13 +965,13 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.3",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.3.tgz",
+-      "integrity": "sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==",
++      "version": "14.0.8",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.8.tgz",
++      "integrity": "sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.2",
++        "minimatch": "^11.0.8",
+         "minipass": "^7.1.3",
+         "path-scurry": "^3.0.0"
+       },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13263** (2026-12-06): ci/javascript: avoid sync and wasm test fixture name collisions (@jmqd)
-- **PR #13259** (2026-12-06): postgres: make user types belong to a schema (@glommer)
-- **PR #13255** (2026-12-05): postgres/catalog: break the dependency on turso_core and read argument defaults (@glommer)
-- **PR #13249** (2026-12-05): core/schema: import turso_debug_assert (@jussisaurio)
-- **PR #13248** (2026-12-05): core/schema: find an index by name with a map (@jussisaurio)
-- **PR #13246** (2026-12-06): benches/core: add in-memory hash table benchmarks and adversarial hash tests (@jmqd)
+- **PR #13373** (2026-12-08): postgres/parser: remove the unused hand-written parser (@penberg)
+- **PR #13372** (2026-12-08): build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript/differential (@dependabot[bot])
+- **PR #13370** (2026-12-08): introduce anodized helper (@LeMikaelF)
+- **PR #13367** (2026-12-08): build(deps-dev): bump glob from 14.0.3 to 14.0.8 in /serverless/javascript (@dependabot[bot])
+- **PR #13364** (2026-12-08): build(deps): bump ws from 7.5.13 to 7.5.14 in /examples/react-native (@dependabot[bot])
+- **PR #13362** (2026-12-08): build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript (@dependabot[bot])
 
 ---
 
@@ -2380,32 +1646,32 @@ stores the schemas in `pg_namespace` ([tursodatabase/turso
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jor
+## X. Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from 
 
 **RULE**:
-When implementing operations in `bindings/javascript/packages/wasm/promise.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/javascript/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b63a4eb9`: Merge 'ci/javascript: avoid sync and wasm test fixture name collisions' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b06dbc6a`: Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/packages/wasm/promise.test.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const path = `test-${crypto.randomUUID()}.db`;
-    const path = `spill-${crypto.randomUUID()}.db`;
-    const path = `test-${crypto.randomUUID()}.db`;
+  version: 8.23.1
+  resolution: "ws@npm:8.23.1"
+  checksum: 10c0/32af99bf5f81d55a76446de997d4335e4a2597f2d70ed6e1955fad2df397f48ed076ccc26595980890b71da68e72bfa87f7a99f7a8d2e8f65f2a998ea32b8c68
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    const path = `test-${(Math.random() * 10000) | 0}.db`;
-    const path = `spill-${(Math.random() * 10000) | 0}.db`;
-    const path = `test-${(Math.random() * 10000) | 0}.db`;
+  version: 8.21.3
+  resolution: "ws@npm:8.21.3"
+  checksum: 10c0/7b28dc2863ea0e2cece68d142a3eee90361021b73f750431e6d8076bb7dede5fdfdb75b3d29534b62f411261147b76b1bc80fb5cc63ab0aabd467280e85b22e0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b63a4eb9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b06dbc6a` are properly handled with clean fallback behavior.

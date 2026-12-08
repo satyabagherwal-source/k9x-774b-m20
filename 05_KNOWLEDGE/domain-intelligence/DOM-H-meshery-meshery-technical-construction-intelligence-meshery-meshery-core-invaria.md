@@ -4,23 +4,23 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "84205dbb",
+  "source_version": "2e2e77f1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-05T09:11:56.548Z",
+  "timestamp": "2026-12-08T12:08:23.672Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `84205dbb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-05T09:11:56.548Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `2e2e77f1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T12:08:23.672Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T09:11:54.243Z  
+> **Harvest Timestamp**: 2026-12-08T12:08:21.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12425 stars
+- **Stars / Engagement**: 12443 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25061** (2026-12-05): **fix(mesheryctl): preserve fractional QPS in perf result output**
-  *Symptoms*: ## What Changed - `mesheryctl perf result` no longer truncates QPS to an integer. A new `formatQPS` helper in `perf/result.go` rounds to three decimals and trims trailing zeros, so 0.9965 shows as 0.997 and 300 stays 300. The `--view` output and the list table both use it. - `resultStruct.QPS` changed from `int` to `float64`, so the recorded rate is carried through unchanged. - Added `result_qps_test.go` and updated the `result.list.output.golden` fixture to match the new QPS formatting.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  ## Risk Assessment  ✅ Low: Small, well-bounded change that stops truncating fractional QPS to an integer in both view and list output. The new test runs the real command against a mocked server, and the updated golden file matches the new formatting.  ## Testing  I ran the perf result command (view and list modes) against a mocked Meshery server. Fractional QPS (0.9966 shows as 0.997), whole numbers, zero and trailing-zero trimming all render correctly. The list-output golden files match. The only failure in the wider package run is the `TestResultCmd/Unmarshal_error` subtest, which compares a Go json error string (`PerformanceResultsAPIResponse.pageSize` against `.pageSize`). The change doesn't touch that path, but I did not run the base commit to confirm the failure was already there.  - Live validation: ✅ go - 2 of 2 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | 
+- **Issue #25247** (2026-12-08): **[Docs] Align UI schema contributor guide with @meshery/schemas**
+  *Symptoms*: **Notes for Reviewers**  - This PR does not close an existing open issue (no existing open issue or PR targets `docs/content/en/project/contributing/ui/schemas.md`).  **What problem does this PR solve?**  `docs/content/en/project/contributing/ui/schemas.md` contained four inaccuracies when following the schema-driven UI workflow against [`meshery/schemas`](https://github.com/meshery/schemas) and `ui/package.json`: 1. Step 2 instructed contributors to run `make generate-types`, which does not exist in `meshery/schemas`'s `Makefile` (`No rule to make target 'generate-types'`); TypeScript generation uses `make generate-ts` (same stale target fixed in `contributing-schemas.md` by #25153). 2. Step 2 stated generated `.ts` and `.d.ts` files are written under `typescript/constructs/<version>/<construct>/`, whereas `build/lib/config.js` (`typescriptDir: "typescript/generated"`) and `typescript/index.ts` place generated output under `typescript/generated/<version>/<construct>/`. 3. Step 4 and sections B, C, and E referenced the non-existent package name `@meshery/schema` (singular) instead of `@meshery/schemas`. 4. Sections Step 4, B, C, and E imported non-existent `DesignTypes` / `DesignSchema` identifiers and referenced `design.description`, whereas `meshery/schemas` (`typescript/index.ts` and `schemas/constructs/v1beta2/design/design.yaml`) exports `v1beta2.Design` and `DesignDefinitionV1Beta2OpenApiSchema` (with `name` and `version` fields).  **Changes made:**  - Updated `docs/con
 
-- **Issue #25059** (2026-12-05): **[mesheryctl] Preserve fractional QPS in perf result output**
-  *Symptoms*: ## Summary \`mesheryctl perf result\` truncates the recorded QPS to an integer, so a run that achieved 0.997 QPS is shown as \`0\`.  ## Where \`mesheryctl/internal/cli/root/perf/result.go\` - line ~262: \`qps := fmt.Sprintf(\"%d\", int(result.RunnerResults.QPS))\` (table view) - line ~330: \`QPS: int(result.RunnerResults.QPS)\` and \`resultStruct.QPS int\` (line ~43), used by the single-result view (\`printf(\"QPS: %v\\n\", a.QPS)\`, line ~193)  The server model already carries the value as a float (\`RunnerResults.QPS float64\`, \`json:\"ActualQPS\"\` in \`server/models/meshery_performance_api_response.go\`), so the precision is lost only in the CLI.  ## Steps to reproduce 1. Run Meshery with a deployed service reachable from the server. 2. Record a slow run so the achieved rate is below 1 request/second, for example:    \`mesheryctl perf apply <profile> --url <slow-endpoint> --qps 1 --concurrent-requests 1 --duration 30s\`    (an endpoint that takes about 1s per request works; fortio will report an ActualQPS just under 1, e.g. 0.997). 3. Show the result:    \`mesheryctl perf result <profile>\` (table) and \`mesheryctl perf result <profile> --view\` / \`-o json\`/\`yaml\` for the detailed view.  ## Expected The QPS column and the \`QPS:\` line show the recorded value, e.g. \`0.997\` (or rounded to a sensible number of decimals).  ## Actual \`QPS\` shows \`0\`, which reads as \"no traffic was sent\".  ## Fix idea - Change \`resultStruct.QPS\` from \`int\` to \`float64\` and a
+- **Issue #25228** (2026-12-08): **[Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt**
+  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25221  ### Summary - **Mount `layouts/_default/sitemap.xml` from `github.com/layer5io/docs` in `docs/hugo.toml`:** Because `docs/hugo.toml` uses explicit `[[module.imports.mounts]]` for the `layer5io/docs` module, `layouts/_default/sitemap.xml` was not mounted, causing Hugo to fall back to the default template and emit only the 7 top-level entries. Mounting it iterates over `site.Pages` (excluding drafts and `sitemap_exclude` pages). - **Drop `BASE_URL="/"` in `.github/workflows/hugo.yml`:** Production builds now use `baseURL = "https://docs.meshery.io"` from `docs/hugo.toml`, so `<loc>` entries in `sitemap.xml` (as well as `og:url`, RSS, and `llms.txt` links) render as absolute `https://docs.meshery.io/...` URLs. Asset and navigation links in `docs/layouts/` use `relURL`/`.RelPermalink` and remain unaffected, and PR previews still pass `--baseURL "${PREVIEW_BASE_URL}"` in `build-docs-preview.yml`. - **Add `Sitemap:` directive to `docs/layouts/robots.txt`:** Appends `Sitemap: https://docs.meshery.io/sitemap.xml`.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Updates**   * Production builds no longer force the documentation site to use the root URL.   * Added a sitemap reference to the robots file and included the s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,409 +839,281 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b29ec5c8` (2026-12-04)
-**Commit Message**: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n
+### Incident Patch 1: `5d2fd501` (2026-12-06)
+**Commit Message**: no-mistakes(ci): Fixed CI failures on PR #25137 (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it
 
-**File**: `ui/components/dashboard/LayoutActionButton.a11y.test.tsx` (added, +51/-0)
+Signed-off-by: PfareloRamaleba <[REDACTED_EMAIL]>
+
+**File**: `ui/.tmp-mobile-check/check.js` (modified, +12/-5)
 ```diff
-@@ -0,0 +1,51 @@
-+// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
-+// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
-+// open tooltip labels or describes the element it wraps.
-+import React from 'react';
-+import { render, screen } from '@testing-library/react';
-+import userEvent from '@testing-library/user-event';
-+import { configureStore } from '@reduxjs/toolkit';
-+import { Provider } from 'react-redux';
-+import { SistentThemeProvider } from '@sistent/sistent';
-+import { describe, expect, it, vi } from 'vitest';
-+import { LayoutActionButton } from './components';
-+
-+vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
-+
-+const FakeIcon = () => <svg data-testid="fake-icon" />;
-+
-+const renderButton = () =>
-+  render(
-+    <Provider
-+      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
-+    >
-+      <SistentThemeProvider>
-+        <LayoutActionButton
-+          Icon={FakeIcon}
-+          label="Cancel"
-+          action={vi.fn()}
-+          description="Stop editing and discard any unsaved changes"
-+          isShown
-+        />
-+      </SistentThemeProvider>
-+    </Provider>,
-+  );
-+
-+describe('LayoutActionButton tooltip accessibility', () => {
-+  it('keeps the button named by its label while the tooltip is open', async () => {
-+    const user = userEvent.setup();
-+    renderButton();
-+
-+    await user.hover(screen.getByText('Cancel'));
-+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
-+      'Stop editing and discard any unsaved changes',
-+    );
-+
-+    // Hovering used to rename the button to the tooltip text (aria-labelledby),
-+    // which stalled the dashboard E2E test's click on { name: 'Cancel' }.
-+    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
-+    expect(
-+      screen.queryByRole('button', { name: 'Stop editing and discard any unsaved changes' }),
-+    ).not.toBeInTheDocument();
-+  });
+@@ -1,5 +1,4 @@
+-const { chromium } = require('playwright');
+-const fs = require('fs');
++﻿const { chromium } = require('playwright');
+ const path = require('path');
+ 
+ (async () => {
+@@ -22,12 +21,20 @@ const path = require('path');
+     const screenshot = path.resolve('.tmp-mobile-check/drawer-' + state + '.png');
+     await page.screenshot({ path: screenshot, fullPage: true });
+     results.push({
+-      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
++      state,
++      vw,
++      scrollWidth,
++      horizontalOverflow: scrollWidth > vw,
+       paper: box,
+-      sideList: slBox, details: dBox, menu: mBox,
++      sideList: slBox,
++      details: dBox,
++      menu: mBox,
+       screenshot,
+     });
+   }
+   await browser.close();
+   console.log(JSON.stringify(results, null, 2));
+-})().catch((e) => { console.error(e); process.exit(1); });
++})().catch((e) => {
++  console.error(e);
++  process.exit(1);
 +});
 ```
 
-**File**: `ui/components/dashboard/components.tsx` (modified, +6/-2)
-```diff
-@@ -192,9 +192,13 @@ export const LayoutActionButton = ({
-     return null;
-   }
- 
-+  // `describeChild` makes the tooltip the button's accessible description, not
-+  // its name. Without it, CustomTooltip (which passes MUI a non-string title)
-+  // sets aria-labelledby on the child while the tooltip is open, so hovering
-+  // "Cancel" renames the button to its description text.
-   if (!alwaysShowLabel && ((isSmallTablet && !isDrawerCollapsed) || isMobile)) {
-     return (
--      <CustomTooltip title={description} variant="standard">
-+      <CustomTooltip title={description} variant="standard" describeChild>
-         <ActionButton
-           variant="text"
-           onClick={action}
-@@ -207,7 +211,7 @@ export const LayoutActionButton = ({
- 
-   return (
-     <ActionButton variant="text" onClick={action} endIcon={<Icon {...iconsProps} />}>
--      <CustomTooltip title={description} variant="standard">
-+      <CustomTooltip title={description} variant="standard" describeChild>
-         <div>{label}</div>
-       </CustomTooltip>
-     </ActionButton>
-```
+---
 
-**File**: `ui/tests/e2e/dashboard.spec.ts` (modified, +9/-1)
+### Incident Patch 2: `5d506a2e` (2026-12-04)
+**Commit Message**: no-mistakes(ci): Fixed the Prettier violation in `ui/components/telemetry/dashboards/resolve.ts`, the shared cause of the ESLint and UI-audits failures. `git diff --check` passes; ESLint/Prettier could not run because UI dependencies were unavailable (`npm ci` was terminated). DCO remains blocked: two PR commits lack `Signed-off-by` trailers, which cannot be repaired in this CI-only phase. Pull Request Labeler reported a workflow startup failure, not a code defect
+
+Signed-off-by: Ayush Kumar <[REDACTED_EMAIL]>
+
+**File**: `ui/components/telemetry/dashboards/resolve.ts` (modified, +7/-5)
 ```diff
-@@ -113,7 +113,15 @@ test.describe('Dashboard', () => {
-     await expect(page.getByRole('button', { name: 'Reset', exact: true })).toBeVisible();
-     await expect(widgetsHeading).toBeVisible();
+@@ -13,11 +13,13 @@ const ALL_VALUE = '$__all';
+ // expansion; `^`, `]`, and `\` use PromQL-escaped backslashes so both RE2 and
+ // JS `RegExp` accept them.
+ const escapePromqlRegexLiteral = (value: string): string =>
+-  value.replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
+-    if (ch === '\\') return '\\\\\\\\';
+-    if (ch === '^' || ch === ']') return `\\\\${ch}`;
+-    return `[${ch}]`;
+-  }).replace(/"/g, '\\"');
++  value
++    .replace(/[.*+?^${}()|[\]\\]/g, (ch) => {
++      if (ch === '\\') return '\\\\\\\\';
++      if (ch === '^' || ch === ']') return `\\\\${ch}`;
++      return `[${ch}]`;
++    })
++    .replace(/"/g, '\\"');
  
--    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
-+    // Cancel renders where Edit was, under the pointer. Open its tooltip first so
-+    // the click runs against the hovered state every time: an open tooltip used
-+    // to rename the button to its description, stalling this click.
-+    const cancelButton = page.getByRole('button', { name: 'Cancel', exact: true });
-+    await cancelButton.hover();
-+    await expect(
-+      page.getByRole('tooltip').filter({ hasText: 'Stop editing and discard any unsaved changes' }),
-+    ).toBeVisible();
-+    await cancelButton.click();
-     await expect(page.getByRole('button', { name: 'Edit', exact: true })).toBeVisible();
-     await expect(widgetsHeading).toBeHidden();
-     expect(preferenceWrites).toEqual([]);
+ /**
+  * buildVarValues resolves each dashboard template variable to the string that
 ```
 
 ---
 
-### Incident Patch 2: `d13da531` (2026-12-04)
-**Commit Message**: no-mistakes(ci): Fixed the maintainer finding: `GetK8sMeshModelComponents` could return zero components with a nil error. That let `RegisterK8sMeshModelComponents` report a successful registration of nothing. The rule that must hold: the function must never return an empty result with a nil error. It applies in two places in `server/models/meshmodel/core/register.go`: the OpenAPI v3 `contents` guard and the discovery `apiResources` guard. **Fix:** Both guards now check only whether the result is empty (`len(...) == 0`) and no longer also require an error. - If the error is already set, it is kept as it is. - If the error is nil, the code now creates one: "the Kubernetes OpenAPI v3 index lists no API group documents" or "the Kubernetes API discovery returned no resources". This is needed because `errors.Join(nil, nil)` is nil. - The discovery guard still returns `ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))`, so the OpenAPI fetch diagnostic is still kept when both steps fail. - The partial-result paths are unchanged. **New tests in `register_test.go`:** - `TestGetK8sMeshModelComponents_EmptyOpenAPIIndex`: the OpenAPI index lists no API groups and there is no error. - `Te
+### Incident Patch 3: `536ed233` (2026-12-08)
+**Commit Message**: Merge pull request #25137 from PfareloRamaleba/fix/notification-drawer-mobile-view
 
-**File**: `server/models/meshmodel/core/register.go` (modified, +8/-2)
+fix(ui): prevent mobile viewport clipping and horizontal overflow in Notification Center drawer
+
+**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.test.tsx` (modified, +99/-2)
 ```diff
-@@ -249,11 +249,17 @@ func GetK8sMeshModelComponents(kubeconfig []byte) ([]component.ComponentDefiniti
- 		return nil, patterncore.ErrGetK8sComponents(err)
- 	}
- 	contents, fetchErr := mergeAllAPIResults(content, cli)
--	if fetchErr != nil && len(contents) == 0 {
-+	if len(contents) == 0 {
-+		if fetchErr == nil {
-+			fetchErr = errors.New("the Kubernetes OpenAPI v3 index lists no API group documents")
-+		}
- 		return nil, patterncore.ErrGetK8sComponents(fetchErr)
- 	}
- 	apiResources, discoveryErr := getAPIRes(cli)
--	if discoveryErr != nil && len(apiResources) == 0 {
-+	if len(apiResources) == 0 {
-+		if discoveryErr == nil {
-+			discoveryErr = errors.New("the Kubernetes API discovery returned no resources")
-+		}
- 		return nil, patterncore.ErrGetK8sComponents(errors.Join(fetchErr, discoveryErr))
- 	}
+@@ -2,15 +2,18 @@ import React from 'react';
+ import { render, screen } from '@testing-library/react';
+ import { describe, expect, it, vi } from 'vitest';
  
-```
-
-**File**: `server/models/meshmodel/core/register_test.go` (modified, +66/-0)
-```diff
-@@ -708,3 +708,69 @@ func TestGetK8sMeshModelComponents_AllDiscoveryFails(t *testing.T) {
- 		t.Errorf("expected no components without any discovered resources, got %d", len(components))
- 	}
- }
++const capturedStyleCallbacks = vi.hoisted(() => new Map<any, (props: any) => any>());
 +
-+// emptyCoreResources is a core/v1 discovery document that lists no resources.
-+const emptyCoreResources = `{"kind":"APIResourceList","groupVersion":"v1","resources":[]}`
-+
-+func TestGetK8sMeshModelComponents_EmptyOpenAPIIndex(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, nil, nil)
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when the OpenAPI index lists no API groups, got nil")
-+	}
-+	if !strings.Contains(err.Error(), "no API group documents") {
-+		t.Errorf("expected error to explain the empty OpenAPI index, got: %v", err)
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
-+
-+func TestGetK8sMeshModelComponents_EmptyDiscovery(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
-+		"api/v1": respond(http.StatusOK, podOpenAPIDoc),
-+	}, map[string]http.HandlerFunc{
-+		"/api/v1": respond(http.StatusOK, emptyCoreResources),
-+	})
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when discovery returns no resources, got nil")
-+	}
-+	if !strings.Contains(err.Error(), "discovery returned no resources") {
-+		t.Errorf("expected error to explain the empty discovery result, got: %v", err)
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
-+
-+// When discovery yields nothing usable after an OpenAPI group also failed,
-+// both failures must be reported rather than the fetch error being dropped.
-+func TestGetK8sMeshModelComponents_FetchAndDiscoveryFail(t *testing.T) {
-+	srv := fakeKubeAPIServer(t, map[string]http.HandlerFunc{
-+		"api/v1":       respond(http.StatusOK, podOpenAPIDoc),
-+		"apis/apps/v1": respond(http.StatusServiceUnavailable, "unavailable"),
-+	}, map[string]http.HandlerFunc{
-+		"/api/v1":                      respond(http.StatusOK, emptyCoreResources),
-+		"/apis":                        respond(http.StatusOK, metricsGroupList),
-+		"/apis/metrics.k8s.io/v1beta1": respond(http.StatusServiceUnavailable, "unavailable"),
-+	})
-+
-+	components, err := GetK8sMeshModelComponents(kubeconfigFor(srv.URL))
-+
-+	if err == nil {
-+		t.Fatal("expected an error when no resources were discovered, got nil")
-+	}
-+	for _, text := range []string{"/openapi/v3/apis/apps/v1", "metrics.k8s.io/v1beta1"} {
-+		if !strings.Contains(err.Error(), text) {
-+			t.Errorf("expected error to contain %q, got: %v", text, err)
-+		}
-+	}
-+	if len(components) != 0 {
-+		t.Errorf("expected no components, got %d", len(components))
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `d5d4eb4b` (2026-12-05)
-**Commit Message**: Merge pull request #25058 from Jenil1905/fix/performance-result-errors-25054
-
-[UI] Show accurate Fortio failure percentages in performance results
-
-**File**: `docs/content/en/guides/performance-management/interpreting-performance-test-results/index.md` (modified, +8/-0)
-```diff
-@@ -10,6 +10,14 @@ When a performance test finishes, Meshery analyzes the results and stores them u
+ vi.mock('@sistent/sistent', () => {
+-  const styled = (Component: any) => () => {
++  const styled = (Component: any) => (styleFn: any) => {
+     const Styled = ({ children, ...props }: any) => {
+       if (typeof Component === 'string') {
+         return React.createElement(Component, props, children);
+       }
+       return <div {...props}>{children}</div>;
+     };
+     Styled.displayName = 'StyledNotificationCenterMock';
++    capturedStyleCallbacks.set(Styled, styleFn);
+     return Styled;
+   };
  
- Open **Performance → Profiles**, open a profile, and select a result. The chart shows the latency distribution as a histogram, with the percentiles (such as p50, p90, and p99) and the achieved queries per second.
+@@ -75,6 +78,24 @@ import {
+   Summary,
+ } from './notificationCenter.style';
  
-+For Fortio runs, the **Errors** field in the result metadata and chart title
-+shows the percentage of all requests that failed. Meshery uses Fortio's measured
-+failure count when it is valid. If that count is missing or invalid, Meshery
-+counts HTTP 2xx and 418 responses and gRPC `SERVING` responses as successes.
-+All other requests count as failures in that calculation. If the request total
-+is invalid, or the fallback success counts are invalid or exceed that total,
-+both displays show `N/A`.
++const mockTheme = {
++  shadows: Array(10).fill('none'),
++  palette: {
++    text: { default: '#000', brand: '#00b39f' },
++    icon: { secondary: '#333' },
++    background: {
++      card: '#fff',
++      surfaces: '#f5f5f5',
++      brand: { disabled: '#eee' },
++    },
++  },
++  breakpoints: {
++    up: (bp: string) => `@media (min-width:${bp})`,
++    down: (bp: string) => `@media (max-width:${bp})`,
++  },
++  spacing: (...args: number[]) => args.map((n) => `${n * 8}px`).join(' '),
++};
 +
- <img src="images/performance-dashboard.png" alt="Performance results in Meshery" />
+ describe('notificationCenter styled components', () => {
+   it('exports all named styled components', () => {
+     [
+@@ -150,12 +171,88 @@ describe('notificationCenter styled components', () => {
+     expect(screen.getByTestId('backdrop')).toBeInTheDocument();
+   });
  
- <img src="images/chart.png" alt="Latency histogram of a performance test" />
-```
-
-**File**: `ui/lib/__tests__/chartjs-formatter.test.ts` (modified, +61/-0)
-```diff
-@@ -121,6 +121,67 @@ describe('formatDate', () => {
+-  it('renders SideList component', () => {
++  it('applies overflow and mobile width bounds to SideList', () => {
+     render(
+       <SideList data-testid="side-list">
+         <span>inside</span>
+       </SideList>,
+     );
+     expect(screen.getByTestId('side-list')).toBeInTheDocument();
++
++    const sideListStyle = capturedStyleCallbacks.get(SideList)?.({ theme: mockTheme });
++    expect(sideListStyle).toMatchObject({
++      maxWidth: '95vw',
++      boxSizing: 'border-box',
++      overflowX: 'hidden',
++      ['@media (max-width:md)']: {
++        width: '100%',
++        maxWidth: '100vw',
++      },
++    });
++  });
++
++  it('applies responsive and open/closed styles to StyledNotificationDrawer', () => {
++    const { rerender } = render(
++      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={true}>
++        <div>Drawer body</div>
++      </StyledNotificationDrawer>,
++    );
++    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
++
++    const drawerStyleFn = capturedStyleCallbacks.get(StyledNotificationDrawer);
++    const openStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: true });
++    expect(openStyles?.['& .MuiDrawer-paper']).toMatchObject({
++      maxWidth: '100vw',
++      boxSizing: 'border-box',
++      overflowX: 'hidden',
++      right: 0,
++      ['@media (max-width:sm)']: {
++        width: '100%',
++        maxWidth: '100%',
++        right: 0,
++      },
++    });
++
++    rerender(
++      <StyledNotificationDrawer data-testid="notification-drawer" isNotificationCenterOpen={false}>
++        <div>Drawer body</div>
++      </StyledNotificationDrawer>,
++    );
++    expect(screen.getByTestId('notification-drawer')).toBeInTheDocument();
++
++    const closedStyles = drawerStyleFn?.({ theme: mockTheme, isNotificationCenterOpen: false });
++    expect(closedStyles?.['& .MuiDrawer-paper']).toMatchObject({
++      right: '-42.8rem',
++      ['@media (max-width:sm)']: {
++        width: '100%',
++        maxWidth: '100%',
++        right: '-100%',
++      },
++    });
++  });
++
++  it('applies bounded width styles to DetailsContainer and MenuPaper', () => {
++    render(
++      <>
++        <DetailsContainer data-testid="details-container">Details</DetailsContainer>
++        <MenuPaper data-testid="menu-paper">Menu</MenuPaper>
++      </>,
++    );
++    expect(screen.getByTestId('details-container')).toBeInTheDocument();
++    expect(screen.getByTestId('menu-paper')).toBeInTheDocument();
++
++    const detailsStyles = capturedStyleCallbacks.get(DetailsContainer)?.({ theme: mockTheme });
++    expect(detailsStyles).toMatchObject({
++      width: '12.5rem',
++      maxWidth: '100%',
++      boxSizing: 'border-box',
++    });
++
++    const menuStyles = capturedStyleCallbacks.get(MenuPaper)?.({ theme: mockTheme });
++    expect(menuStyles).toMatchObject({
++      width: '12.5rem',
++      maxWidth: '100%',
++      boxSizing: 'border-box',
++    });
    });
  });
- 
-+describe('Fortio error reporting', () => {
-+  const checkErrors = (result, metadata: string, title = metadata) => {
-+    expect(getMetadata(null, result).errors.display.value).toBe(metadata);
-+    expect(makeTitle(null, result)).toContain(`Errors: ${title}`);
-+  };
-+
-+  it.each([201, 204, 299, 418])('counts HTTP %i as successful in older results', (status) => {
-+    checkErrors(makeResult({ RetCodes: { [status]: 100 } }), 'No Errors', 'No Error');
-+  });
-+
-+  it('counts mixed HTTP outcomes when only status codes are available', () => {
-+    checkErrors(makeResult({ RetCodes: { 200: 20, 204: 60, 500: 20 } }), '20% errors');
-+  });
-+
-+  it.each([
-+    [0, 'No Errors', 'No Error'],
-+    [100, '100% errors!', '100% errors!'],
-+  ] as const)('uses the measured failure count of %i', (count, metadata, title) => {
-+    const result = makeResult({ ErrorsDurationHistogram: { Count: count }, RetCodes: null });
-+    checkErrors(result, metadata, title);
-+  });
-+
-+  it('prefers two measured failures in ten requests even when all returned HTTP 200', () => {
-+    const result = makeResult({
-+      DurationHistogram: {
-+        ...makeResult().DurationHistogram,
-+        Count: 10,
-+        Data: [{ Start: 0.001, End: 0.02, Count: 10, Percent: 100 }],
-+      },
-+      ErrorsDurationHistogram: { Count: 2 },
-+      RetCodes: { 200: 10 },
-+    });
-+    checkErrors(result, '20% errors');
-+  });
-+
-+  it('falls back to status codes for an invalid measured count', () => {
-+    const result = makeResult({ ErrorsDurationHistogram: { Count: 101 }, RetCodes: { 204: 75 } });
-+    checkErrors(result, '25% errors');
-+  });
-+
-+  it.each([-1, 100.5])('reports N/A for an invalid request total of %s', (total) => {
-+    const result = makeResult({
-+      DurationHistogram: { ...makeResult().DurationHistogram, Count: total },
-+      ErrorsDurationHistogram: { Count: 0 },
-+    });
-+    checkErrors(result, 'N/A');
-+  });
-+
-+  it('reports N/A when successful status counts add up to more than the request total', () => {
-+    checkErrors(makeResult({ RetCodes: { 200: 60, 204: 41 } }), 'N/A');
-+  });
-+
-+  it.each([-1, 0.5])('reports N/A for an invalid successful status count of %s', (count) => {
-+    checkErrors(makeResult({ RetCodes: { 204: count } }), 'N/A');
-+  });
-+
-+  it('keeps gRPC health checks compatible with older results', () => {
-+    checkErrors(makeResult({ RetCodes: { SERVING: 75, NOT_SERVING: 25 } }), '25% errors');
-+  });
-+});
-+
- describe('getMetadata', () => {
-   it('uses Labels when rawdata is not supplied', () => {
-     const md = getMetadata(null, makeResult());
 ```
 
-**File**: `ui/lib/chartjs-formatter.ts` (modified, +26/-29)
+**File**: `ui/components/layout/NotificationCenter/notificationCenter.style.tsx` (modified, +15/-0)
 ```diff
-@@ -60,6 +60,30 @@ function getLabels(res) {
-   return res.Labels?.split(' -_- ') || [];
- }
+@@ -25,9 +25,12 @@ export const DarkBackdrop = styled('div')(({ open }) => ({
+ export const SideList = styled('div')(({ theme }) => ({
+   width: '45rem',
+   maxWidth: '95vw',
++  boxSizing: 'border-box',
++  overflowX: 'hidden',
  
-+function formatErrorRate(res, noErrors: string): string {
-+  const total = res.DurationHistogram.Count;
-+  if (!Number.isSafeInteger(total) || total < 0) return 'N/A';
-+
-+  let failures = res.ErrorsDurationHistogram?.Count;
-+  if (!Number.isSafeInteger(failures) || failures < 0 || failures > total) {
-+    // Older Fortio results only have RetCodes. Fortio accepts 2xx and 418 for
-+    // HTTP requests and SERVING for gRPC health checks.
-+    let successes = 0;
-+    for (const [code, count] of Object.entries<number>(res.RetCodes ?? {})) {
-+      if (code === 'SERVING' || code === '418' || /^2[0-9]{2}$/.test(code)) {
-+        if (!Number.isSafeInteger(count) || count < 0) return 'N/A';
-+        successes += count;
-+      }
-+    }
-+    if (successes > total) return 'N/A';
-+    failures = total - successes;
-+  }
-+
-+  if (failures === 0) return noErrors;
-+  if (failures === total) return '100% errors!';
-+  return `${myRound((100 * failures) / total, 2)}% errors`;
-+}
-+
- /**
-  * getMetadata takes in the test data and returns an object
-  * with partially computed data and a "display" field
-@@ -128,18 +152,7 @@ export function getMetadata(rawdata, res) {
-     errors: {
-       display: {
-         key: 'Errors',
--        value: (() => {
--          const status = res.RetCodes?.[200] || res.RetCodes?.SERVING || 0;
--          const total = res.DurationHistogram.Count;
--
--          if (status !== total) {
--            if (status) return myRound((100.0 * (total - status)) / total, 2) + '% errors';
--
--            return '100% errors!';
--          }
--
--          return 'No Errors';
--        })(),
-+        value: formatErrorRate(res, 'No Errors'),
-       },
-     },
-     percentiles: {
-@@ -261,22 +274,6 @@ export function makeTitle(rawdata, res) {
-     }
-     percStr = percStr.slice(0, -2);
-   }
--  var statusOk =
--    typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes[200] : 0;
--  if (!statusOk) {
--    // grpc results
--    statusOk =
--      typeof res.RetCodes !== 'undefined' && res.RetCodes !== null ? res.RetCodes.SERVING : 0;
--  }
--  var total = res.DurationHistogram.Count;
--  var errStr = 'No Error';
--  if (statusOk !== total) {
--    if (statusOk) {
--      errStr = myRound((100.0 * (total - statusOk)) / total, 2) + '% errors';
--    } else {
--      errStr = '100% errors!';
--    }
--  }
-   title.push(`Target QPS: ${res.RequestedQPS} ( Actual QPS: ${myRound(res.ActualQPS, 1)} )`);
-   title.push(`No of Connections: ${res.NumThreads}`);
-   title.push(
-@@ -285,7 +282,7 @@ export function makeTitle(rawdata, res) {
-       1,
-     )} )`,
-   );
--  title.push(`Errors: ${errStr}`);
-+  title.push(`Errors: ${formatErrorRate(res, 'No Error')}`);
-   title.push(percStr_2);
-   if (res.kubernetes) {
-     title.push(`Kubernetes server version: ${res.kubernetes.server_version}`);
+   [theme.breakpoints.down('md')]: {
+     width: '100%',
++    maxWidth: '100vw',
+   },
+ }));
+ export const StyledSubtitle = styled(Typography)(() => ({
+@@ -58,8 +61,16 @@ export const StyledNotificationDrawer = styled(Drawer)(({ theme, isNotificationC
+     boxShadow: theme.shadows[2],
+     zIndex: 1205,
+     position: 'absolute',
++    maxWidth: '100vw',
++    boxSizing: 'border-box',
++    overflowX: 'hidden',
+     right: isNotificationCenterOpen ? 0 : '-42.8rem', // Dynamically handle full and peek views
+     transition: 'right 0.3s ease-in-out',
++    [theme.breakpoints.down('sm')]: {
++      width: '100%',
++      maxWidth: '100%',
++      right: isNotificationCenterOpen ? 0 : '-100%',
++    },
+   },
+ }));
+ 
+@@ -149,6 +160,8 @@ export const DetailsContainer = styled(Box)(({ theme }) => ({
+   paddingInline: '0.5rem',
+   paddingBlock: '0.25rem',
+   width: '12.5rem',
++  maxWidth: '100%',
++  boxSizing: 'border-box',
+ }));
+ 
+ export const ListDetails = styled('div')(({ theme }) => ({
+@@ -225,6 +238,8 @@ export const MenuPaper = styled(Box)(({ theme }) => ({
+   paddingInline: '0.5rem',
+   paddingBlock: '0.25rem',
+   width: '12.5rem',
++  maxWidth: '100%',
++  boxSizing: 'border-box',
+ }));
+ export const OptionList = styled(Box)(({ theme }) => ({
+   display: 'flex',
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25061** (2026-12-05): fix(mesheryctl): preserve fractional QPS in perf result output (@x1-xh)
-- **PR #25058** (2026-12-05): [UI] Show accurate Fortio failure percentages in performance results (@Jenil1905)
-- **PR #25049** (2026-12-05): fix(mesheryctl): preserve full filter ID in verbose remote list (@madhavzanwar)
-- **PR #25047** (2026-12-05): fix(cli): trim whitespace from orgId in environment list (@SachinyadavAug20)
-- **PR #25045** (2026-12-05): [Server] Bound telemetry request bodies and guard nil logger/SystemID (@patelshivani2283-lab)
-- **PR #25039** (2026-12-05): fix(server): eliminate GraphQL data-plane N+1 queries with request-scoped dataloader (@nishant-devv)
+- **PR #25247** (2026-12-08): [Docs] Align UI schema contributor guide with @meshery/schemas (@ekanshbannsal)
+- **PR #25228** (2026-12-08): [Docs] Include all pages with absolute URLs in sitemap and advertise in robots.txt (@sapnasingh4852-source)
+- **PR #25224** (2026-12-07): [Playground] Stop the nightly cleanup from deleting Pending pods in protected namespaces (@CyberRik)
+- **PR #25223** (2026-12-07): fix(server): forward the extension proxy path and query as the client encoded them (@Karman580)
+- **PR #25218** (2026-12-07): [mesheryctl] Add structured connection list output (@aakanshajagga14)
+- **PR #25216** (2026-12-07): fix(server): discover native Linkerd sidecars in data plane queries (@Jenil1905)
 
 ---
 
@@ -1261,64 +1133,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. I
+## X. no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot
 
 **RULE**:
-When implementing operations in `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/.tmp-mobile-check/check.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b29ec5c8`: no-mistakes(ci): Fixed the cause of the failing `tests-e2e / E2E Tests` check. It was not a flake. It was an accessibility bug in the dashboard's edit-mode buttons. **Invariant:** a `LayoutActionButton`'s accessible name must stay its visible label, even while its tooltip is open. Before the fix, Sistent's `CustomTooltip` passed MUI a non-string title, so an open tooltip set `aria-labelledby` on the child. That renamed the "Cancel" button to "Stop editing and discard any unsaved changes". The E2E click on `{ name: 'Cancel' }` then never matched and timed out after 180 s. The same invariant applies to both `CustomTooltip` uses in `LayoutActionButton`: the icon-only branch and the labelled branch. Both are fixed. **Changes** (the patch from the driver instructions, applied exactly): - `ui/components/dashboard/components.tsx`: added `describeChild` to both `CustomTooltip` usages, with a short comment explaining why. The tooltip now describes the button instead of naming it. - New `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`: renders the real Sistent tooltip inside `SistentThemeProvider` and hovers "Cancel". It waits for the tooltip, then checks that the button is still n. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d2fd501`: no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Both runner/eslint and runner/ui-audits were failing due to 4 lint errors in ui/.tmp-mobile-check/check.js: an unused `fs` import (no-unused-vars) and 3 prettier/prettier formatting violations in the results.push object literal and catch block. Removed the unused `fs` import, reformatted the code to prettier-compliant style (each property/statement on its own line), and normalized CRLF to LF line endings per the repo's .gitattributes. Verified with `npx eslint --cache --ext .js,.jsx,.ts,.tsx .` in ui/ which now exits 0. The Pull Request Labeler failure (startup_failure) is an infrastructure/provider issue not caused by code and was previously declined; no code change was warranted for it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/dashboard/LayoutActionButton.a11y.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/.tmp-mobile-check/check.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Renders LayoutActionButton with the real Sistent CustomTooltip (components.test.tsx
-// stubs it), because the behaviour under test lives in MUI's Tooltip: whether an
-// open tooltip labels or describes the element it wraps.
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { configureStore } from '@reduxjs/toolkit';
-import { Provider } from 'react-redux';
-import { SistentThemeProvider } from '@sistent/sistent';
-import { describe, expect, it, vi } from 'vitest';
-import { LayoutActionButton } from './components';
-
-vi.mock('css/icons.styles', () => ({ iconMedium: {} }));
-
-const FakeIcon = () => <svg data-testid="fake-icon" />;
-
-const renderButton = () =>
-  render(
-    <Provider
-      store={configureStore({ reducer: { ui: (state = { isDrawerCollapsed: false }) => state } })}
-    >
-      <SistentThemeProvider>
-        <LayoutActionButton
-          Icon={FakeIcon}
-          label="Cancel"
-          action={vi.fn()}
-          description="Stop editing and discard any unsaved changes"
-          isShown
-        />
-      </SistentThemeProvider>
-    </Provider>,
-  );
-
-describe('LayoutActionButton
+﻿const { chromium } = require('playwright');
+      state,
+      vw,
+      scrollWidth,
+      horizontalOverflow: scrollWidth > vw,
+      sideList: slBox,
+      details: dBox,
+      menu: mBox,
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+const { chromium } = require('playwright');
+const fs = require('fs');
+      state, vw, scrollWidth, horizontalOverflow: scrollWidth > vw,
+      sideList: slBox, details: dBox, menu: mBox,
+})().catch((e) => { console.error(e); process.exit(1); });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b29ec5c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d2fd501` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

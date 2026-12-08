@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-20T12:50:31.459Z",
+  "timestamp": "2026-12-08T12:08:33.081Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-grpc-grpc-rust-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [grpc-grpc-rust-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-20T12:50:31.459Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T12:08:33.081Z`  
 > **Learning ID**: `LEARN-EVO-grpc-grpc-rust-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc-grpc-rust-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `78a8aa87`  
+> **Source Version**: `7935ec08`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-20T12:50:14.121Z  
+> **Timestamp**: 2026-12-08T12:08:12.956Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T12:50:14.005Z  
+> **Harvest Timestamp**: 2026-12-08T12:08:12.947Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12548 stars
+- **Stars / Engagement**: 12711 stars
 
 ---
 
@@ -2041,13 +2041,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3058** (2026-11-20): **ci: create protoc-cache before copying the protoc build into it**
-  *Symptoms*: The "Populate cache directory" step was relying on cp to create protoc-cache/. That depends on platform-specific cp behavior, and fails on the macOS runner with "cp: protoc-cache: No such file or directory".  It went unnoticed because the step only runs when the protoc binaries cache misses.  This change restores the behavior pre-#2685 and creates the directory first before copying the contents of install/ to it, which produces the same protoc-cache/bin layout on every platform. 
-  **Post-Mortem & Fix Analysis**:
-  > the CI blocker is due to Rust 1.100's change in build path. Need to update the CI script to be able to find both the old path (`build/protoc-gen-grpc-rust-<hash>/out`) and the new (`build/protoc-gen-grpc-rust/<hash>/out`) path
+- **Issue #3110** (2026-12-07): **tests: fix test expectation due to upstream hyper bug fix**
+  *Symptoms*: [Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1) now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error end of stream (https://github.com/hyperium/hyper/pull/4296).  Thus our test asserting our hacky workaround can be improved to expect the proper status code (`Internal`) instead of `Unknown`.  Given that the name of the test that checked this situation indicated something else, I've also changed it to actually have that behavior: trailers with no `grpc-status` report an `Unknown` error.  The original test described above is renamed to indicate it's checking the RST_STREAM case instead.  (Edit: this test and the workaround were introduced in #2543)
 
-- **Issue #3055** (2026-11-19): **grpc: move Listener types from runtime to server; and a minor tweak to accommodate errors better**
-  *Symptoms*: We still need to decide whether we want to standardize on this model or the model used by client-side addresses.  We can wait until later on that, though.  (Ideally pre-0.10 though.)  The first commit here is #3054.  The next one tweaks the way errors are handled by the unix address type so we no longer need `FailingSocketAddress`.  The last one just moves everything from rt to server.
+- **Issue #3107** (2026-12-04): **feat(tonic-xds): support A52 built-in load-balancing policies**
+  *Symptoms*: ## Motivation  `tonic-xds` reads only the legacy CDS `lb_policy` field. If a control plane requests `RingHash` through `Cluster.load_balancing_policy` and leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN` instead.  ## Solution  Read the [[gRFC A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md) policy list in order and select the first supported type: `RoundRobin`, `LeastRequest`, or `RingHash`. Skip unknown types, but reject the cluster if an entry encountered during selection is malformed or no supported policy is found. Use the legacy `lb_policy` only when the list is absent.  The selected policy uses the existing `XdsLb` pickers. The default `TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and `WrrLocality` remain out of scope.  The end-to-end test verifies ring-hash header affinity and connection reuse as CDS switches between all three policies. `cargo test --locked -p tonic-xds --all-features` passed: 684 tests and 14 doctests.  Stacked on grpc/grpc-rust#3104. Contributes to grpc/grpc-rust#2936.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2064,74 +2062,201 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8a469b3` (2026-11-18)
-**Commit Message**: Fix mock example client failing to connect. (#3046)
+### Incident Patch 1: `7935ec08` (2026-12-07)
+**Commit Message**: tests: fix test expectation due to upstream hyper bug fix (#3110)
 
-## Motivation
+[Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1)
+now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error
+end of stream (https://github.com/hyperium/hyper/pull/4296). Thus our
+test asserting our hacky workaround can be improved to expect the proper
+status code (`Internal`) instead of `Unknown`.
 
-Fixes #1333. `serve_with_incoming*` treats the end of the incoming
-stream as the listener closing. The mock currently passes a
-`tokio_stream::once()` that ends right after yielding. Thus, the
-`serve_with_incoming_shutdown` sends a `GOAWAY` to that connection
-before the RPC actually runs, causing a connection failure.
+Given that the name of the test that checked this situation indicated
+something else, I've also changed it to actually have that behavior:
+trailers with no `grpc-status` report an `Unknown` error. The original
+test described above is renamed to indicate it's checking the RST_STREAM
+case instead.
 
-## Solution
+This test and the workaround were introduced in #2543 (3ab377b).
 
-Chain `tokio_stream::pending()`, which keeps the stream open like a real
-listener. Use a oneshot signal that can be called to shutdown the server
-side at the end of `main()`.
-
-**File**: `examples/src/mock/mock.rs` (modified, +12/-2)
+**File**: `tests/integration_tests/tests/status.rs` (modified, +81/-28)
 ```diff
-@@ -23,6 +23,7 @@
+@@ -22,6 +22,10 @@
+  *
   */
  
- use hyper_util::rt::TokioIo;
-+use tokio_stream::StreamExt;
- use tonic::{
-     Request, Response, Status,
-     transport::{Endpoint, Server, Uri},
-@@ -42,13 +43,19 @@ use hello_world::{
- #[tokio::main]
- async fn main() -> Result<(), Box<dyn std::error::Error>> {
-     let (client, server) = tokio::io::duplex(1024);
-+    let (shutdown_tx, shutdown_rx) = tokio::sync::oneshot::channel();
- 
-     let greeter = MyGreeter::default();
- 
--    tokio::spawn(async move {
-+    // The server shuts down when the incoming stream ends, so chain
-+    // `pending()` to keep the stream open until `shutdown_tx` fires.
-+    let server_task = tokio::spawn(async move {
-         Server::builder()
-             .add_service(GreeterServer::new(greeter))
--            .serve_with_incoming(tokio_stream::once(Ok::<_, std::io::Error>(server)))
-+            .serve_with_incoming_shutdown(
-+                tokio_stream::once(Ok::<_, std::io::Error>(server)).chain(tokio_stream::pending()),
-+                async { drop(shutdown_rx.await) },
-+            )
-             .await
-     });
- 
-@@ -79,6 +86,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
- 
-     println!("RESPONSE={response:?}");
- 
-+    shutdown_tx.send(()).unwrap();
-+    server_task.await??;
++use std::error::Error;
++use std::task::{Context, Poll};
++use std::time::Duration;
 +
-     Ok(())
+ use bytes::Bytes;
+ use http::Uri;
+ use hyper_util::rt::TokioIo;
+@@ -31,9 +35,6 @@ use integration_tests::pb::{
+     OutputStream,
+ };
+ use integration_tests::BoxFuture;
+-use std::error::Error;
+-use std::task::{Context, Poll};
+-use std::time::Duration;
+ use tokio::{net::TcpListener, sync::oneshot};
+ use tonic::body::Body;
+ use tonic::metadata::{MetadataMap, MetadataValue};
+@@ -377,14 +378,12 @@ async fn message_and_then_status_from_server_stream() {
  }
  
+ // ---------------------------------------------------------------------------
+-// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
+-// Unknown, not silently treated as a clean end-of-stream.
++// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
++// trailer must surface as Internal, not be treated as a clean end-of-stream.
+ //
+-// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
+-// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
+-// without ever sending a grpc-status trailer.  hyper converts
+-// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
+-// tonic's only signal is the absence of the trailer on an HTTP 200 response.
++// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
++// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
++// surfaces the reset as a body error, which tonic maps to Internal.
+ //
+ // We use the `h2` crate directly to drive a raw HTTP/2 server that:
+ //   1. Completes the HTTP/2 handshake
+@@ -393,7 +392,7 @@ async fn message_and_then_status_from_server_stream() {
+ // ---------------------------------------------------------------------------
+ 
+ #[tokio::test]
+-async fn missing_grpc_status_trailer_is_unknown_error() {
++async fn rst_stream_no_error_is_internal_error() {
+     integration_tests::trace_init();
+ 
+     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+@@ -410,22 +409,10 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
+     //      here there are none — only the already-flushed HEADERS matter).
+     //
+     //   2. The client is inside `Incoming::poll_data` (or about to enter it)
+-    //      when RST_STREAM arrives.  That is exactly the branch where hyper
+-    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
+-    //      end-of-stream) rather than surfacing it as an error:
+-    //
+-    //        Some(Err(e)) => match e.reason() {
+-    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
+-    //                => Poll::Ready(None),   // ← taken here
+-    //            _   => Poll::Ready(Some(Err(...))),
+-    //        }
+-    //
+-    //      tonic's decoder sees None with an empty buffer, calls
+-    //      `infer_grpc_status(trailers=None, status=200)`, and returns
+-    //      `Code::Unknown` because it is not able to observe the
+-    //      RST_STREAM(NO_ERROR) at this time and only sees a stream end
+-    //      successfully but without trailers containing grpc-status.
+-    //      TODO: this should expect Code::Internal instead.
++    //      when RST_STREAM arrives, so the reset is observed while reading
++    //      the body.  hyper reports it as a body error
++    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
++    //      `Code::Internal`.
+ 
+     let (headers_acked_tx, headers_acked_rx) = tokio::sync::oneshot::channel::<()>();
+ 
+@@ -466,12 +453,78 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
+     headers_acked_tx.send(()).ok();
+     let mut stream = response.into_inner();
+ 
++    // The stream must surface as an Internal error — NOT silently return None.
++    let err = stream.message().await.unwrap_err();
++    assert_eq!(
++        err.code(),
++        tonic::Code::Internal,
++        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
++        err
++    );
++}
++
++// ---------------------------------------------------------------------------
++// An HTTP 200 response that ends normally (END_STREAM) with trailers that do
++// not include grpc-status must surface as Unknown.
++//
++// Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in the
++// trailers even when the HTTP status is 200; `infer_grpc_status` maps a missing
++// status to Unknown.
++//
++// We use the `h2` crate directly to drive a raw HTTP/2 server that:
++//   1. Completes the HTTP/2 handshake
++//   2. Sends HTTP 200 + `content-type: application/grpc` response headers
++//   3. Sends trailers (END_STREAM) that contain no grpc-status
++// ---------------------------------------------------------------------------
++
++#[tokio::test]
++async fn missing_grpc_status_trailer_is_unknown_error() {
++    integration_tests::trace_init();
++
++    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
++    let addr = listener.local_addr().un
+```
+
+**File**: `tonic/src/status.rs` (modified, +5/-24)
+```diff
+@@ -22,18 +22,20 @@
+  *
+  */
+ 
+-use crate::metadata::GRPC_CONTENT_TYPE;
+-use crate::metadata::MetadataMap;
++use std::{borrow::Cow, error::Error, fmt, sync::Arc};
++
+ use base64::Engine as _;
+ use bytes::Bytes;
+ use http::{
+     HeaderName,
+     header::{HeaderMap, HeaderValue},
+ };
+ use percent_encoding::{AsciiSet, CONTROLS, percent_decode, percent_encode};
+-use std::{borrow::Cow, error::Error, fmt, sync::Arc};
+ use tracing::{debug, trace, warn};
+ 
++use crate::metadata::GRPC_CONTENT_TYPE;
++use crate::metadata::MetadataMap;
++
+ const ENCODING_SET: &AsciiSet = &CONTROLS
+     .add(b' ')
+     .add(b'"')
+@@ -828,27 +830,6 @@ pub(crate) fn infer_grpc_status(
+         // Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in Trailers
+         // even when the HTTP status is 200 OK. A clean end-of-stream without a
+         // grpc-status trailer is therefore a protocol violation.
+-        //
+-        // Tonic attempts to follow the RST_STREAM error-code mapping defined in the
+-        // gRPC-over-HTTP/2 spec (see `code_from_h2` and the h2 error handling in
+-        // `from_hyper_error`):
+-        //   https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#errors
+-        //
+-        // However, hyper intentionally converts RST_STREAM frames with reason NO_ERROR
+-        // or CANCEL into a clean end-of-stream (Poll::Ready(None)) instead of surfacing
+-        // them as errors — see hyper's `Incoming::poll_frame` for h2 bodies. By the time
+-        // tonic observes the body termination, the h2 reset reason has been discarded and
+-        // is no longer accessible. Tonic therefore has no way to distinguish a legitimate
+-        // graceful close from a proxy/load-balancer reset (e.g. an Envoy timeout that
+-        // issues RST_STREAM(NO_ERROR)) via the h2 error path.
+-        //
+-        // The only signal available at this point is the absence of a grpc-status
+-        // trailer on an otherwise-successful (HTTP 200) stream. We map this to Unknown,
+-        // which the gRPC spec defines as the appropriate code when a final status is
+-        // absent or indeterminate. This matches the behaviour of grpc-go:
+-        //   https://github.com/grpc/grpc-go/pull/8702
+-        //
+-        // https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#responses
+         http::StatusCode::OK => {
+             return Err(Some(Status::unknown(
+                 "protocol error: missing grpc-status trailer, stream was terminated without a final status (possible truncation by a proxy or load balancer)",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3058** (closed): ci: create protoc-cache before copying the protoc build into it (@dfawley)
-- **PR #3055** (2026-11-19): grpc: move Listener types from runtime to server; and a minor tweak to accommodate errors better (@dfawley)
-- **PR #3054** (2026-11-19): grpc: remove tower from the tonic client transport (@dfawley)
-- **PR #3048** (2026-11-19): Connection Attempt Delay timer tests. (@nathanielford)
-- **PR #3046** (2026-11-18): Fix mock example client failing to connect. (@nathanielford)
-- **PR #3045** (2026-11-18): feat(tonic-xds): expose configurable runtime knobs on channel (@YutaoMa)
+- **PR #3110** (2026-12-07): tests: fix test expectation due to upstream hyper bug fix (@dfawley)
+- **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
+- **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
+- **PR #3104** (2026-12-04): feat(tonic-xds): wire A42 ring-hash load balancing (@YutaoMa)
+- **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
+- **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
 
 ---
 
@@ -2151,43 +2276,78 @@ side at the end of `main()`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mock example client failing to connect.
+## X. tests: fix test expectation due to upstream hyper bug fix
 
 **RULE**:
-When implementing operations in `examples/src/mock/mock.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration_tests/tests/status.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8a469b3`: mock example client failing to connect.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7935ec08`: tests: fix test expectation due to upstream hyper bug fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/src/mock/mock.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/tests/status.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use tokio_stream::StreamExt;
-    let (shutdown_tx, shutdown_rx) = tokio::sync::oneshot::channel();
-    // The server shuts down when the incoming stream ends, so chain
-    // `pending()` to keep the stream open until `shutdown_tx` fires.
-    let server_task = tokio::spawn(async move {
-            .serve_with_incoming_shutdown(
-                tokio_stream::once(Ok::<_, std::io::Error>(server)).chain(tokio_stream::pending()),
-                async { drop(shutdown_rx.await) },
-            )
-    shutdown_tx.send(()).unwrap();
-    server_task.await??;
+use std::error::Error;
+use std::task::{Context, Poll};
+use std::time::Duration;
 
+// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
+// trailer must surface as Internal, not be treated as a clean end-of-stream.
+// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
+// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
+// surfaces the reset as a body error, which tonic maps to Internal.
+async fn rst_stream_no_error_is_internal_error() {
+    //      when RST_STREAM arrives, so the reset is observed while reading
+    //      the body.  hyper reports it as a body error
+    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
+    //      `Code::Internal`.
+    // The stream must surface as an Internal error — NOT silently return None.
+    let err = stream.message().await.unwrap_err();
+    assert_eq!(
+        err.code(),
+        tonic::Code::Internal,
+        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
+        err
+    );
+}
+
+// ---------------------------------------------------------------------------
+// An HTTP 200 response that ends normally (END_STREAM) with trailer
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    tokio::spawn(async move {
-            .serve_with_incoming(tokio_stream::once(Ok::<_, std::io::Error>(server)))
+use std::error::Error;
+use std::task::{Context, Poll};
+use std::time::Duration;
+// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
+// Unknown, not silently treated as a clean end-of-stream.
+// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
+// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
+// without ever sending a grpc-status trailer.  hyper converts
+// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
+// tonic's only signal is the absence of the trailer on an HTTP 200 response.
+async fn missing_grpc_status_trailer_is_unknown_error() {
+    //      when RST_STREAM arrives.  That is exactly the branch where hyper
+    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
+    //      end-of-stream) rather than surfacing it as an error:
+    //
+    //        Some(Err(e)) => match e.reason() {
+    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
+    //                => Poll::Ready(None),   // ← taken here
+    //            _   => Poll::Ready(Some(Err(...))),
+    //        }
+    //
+    //      tonic's decoder sees None with an empty buffer, calls
+    //      
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8a469b3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7935ec08` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

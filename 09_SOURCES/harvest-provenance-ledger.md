@@ -17152,3 +17152,7 @@ Every entry in this ledger must capture:
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `2ae65294` | Multi-dimensional audit evidence | 2026-12-08T11:45:24.685Z |
 | `learn-huggingface-coherelabs-cohere-transcribe-2-0-nano` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano` | `hf-coherel` | Multi-dimensional audit evidence | 2026-12-08T11:47:20.291Z |
 | `learn-dom-d-bca6a21a` | `project://hf-coherelabs-cohere-transcribe-2.0-nano` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-nano-learnings.md` | 2026-12-08T11:48:02.828Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-08T12:08:12.970Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `7935ec08` | Multi-dimensional audit evidence | 2026-12-08T12:08:14.849Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `2e2e77f1` | Multi-dimensional audit evidence | 2026-12-08T12:08:23.165Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `ab458123` | Multi-dimensional audit evidence | 2026-12-08T12:08:27.846Z |

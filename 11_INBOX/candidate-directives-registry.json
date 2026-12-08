@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T11:48:06.413Z",
+  "last_updated": "2026-12-08T12:08:36.244Z",
   "directives": [
     {
       "id": "CD-001",
@@ -122336,6 +122336,59 @@
       "source_repo": "mikepenz-multiplatform-markdown-renderer",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-18CE74-empirical-invariant-guard-in-ci-yml.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-NSTH",
+      "directive_title": "fix test expectation due to upstream hyper bug fix",
+      "source_repo": "grpc/grpc-rust",
+      "source_commit": "7935ec08",
+      "staged_file": "11_INBOX/candidate-directives/CD-NSTH-fix-test-expectation-due-to-upstream-hyper-bug-fix.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O903",
+      "directive_title": "no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot",
+      "source_repo": "meshery-meshery-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O903-no-mistakes-ci-fixed-ci-failures-on-fix-notification-drawer-mobile-view-bot.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"﻿\"",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-O2UD",
+      "directive_title": "Merge 'build(deps): bump ws from 8.21.3 to 8.23.1 in /bindings/javascript' from",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "ab458123",
+      "staged_file": "11_INBOX/candidate-directives/CD-O2UD-merge-build-deps-bump-ws-from-8-21-3-to-8-23-1-in-bindings-javascript-from.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-O6PI",
+      "directive_title": "tests: fix test expectation due to upstream hyper bug fix",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O6PI-tests-fix-test-expectation-due-to-upstream-hyper-bug-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7533C9",
+      "directive_title": "no-mistakes(ci): Fixed CI failures on (fix/notification-drawer-mobile-view). Bot",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meshery-meshery",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7533C9-no-mistakes-ci-fixed-ci-failures-on-fix-.md",
       "staged_date": "2026-12-08"
     }
   ]
