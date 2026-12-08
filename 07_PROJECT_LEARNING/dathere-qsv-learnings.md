@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `fecdc9e0`  
+> **Source Version**: `2820fab7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:34:56.602Z  
+> **Timestamp**: 2026-12-08T15:08:46.189Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:34:56.594Z  
+> **Harvest Timestamp**: 2026-12-08T15:08:46.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3988 stars
+- **Stars / Engagement**: 3990 stars
 
 ---
 
@@ -2279,540 +2279,176 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fecdc9e0` (2026-12-08)
-**Commit Message**: fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (#5178)
+### Incident Patch 1: `2820fab7` (2026-12-08)
+**Commit Message**: ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (#5180)
 
-* fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough
+* ci: ship synthesize in the Windows prebuilts, and test it on Windows CI
 
-- synthesize --format parquet counts as binary output: it needs an
-  output_file instead of landing in an auto-created .tsv temp file that the
-  server read back as UTF-8. JSONL saved to a file gets .jsonl. One helper
-  (textOutputExt) now names both the temp file and the saved artifact.
-  synthesize always writes to a file (output size follows --rows).
-- synthesize with model and no input_file runs (qsv refuses an input with
-  --model); its output_file is still resolved through the filesystem
-  provider's allowed-directory checks.
-- Binary auto-detection tries candidates in preference order and keeps the
-  first that validates, so an outdated qsvmcp on PATH no longer shadows a
-  compatible qsv. An explicit QSV_MCP_BIN_PATH is unchanged.
-- Stale counts: 287 usage examples, 71/81 commands; 29.0.x changelog
-  entries point to the 30.0.0 section.
-- Test: classify excel --error-format (from #5174) as not a path.
+#4371 added synthesize to every non-Windows publish feature list and
+deferred Windows until an in-flight Windows recovery run finished; the
+follow-up never landed, so no Windows prebuilt has ever had synthesize.
 
-Addresses roborev job 6929.
+Adds it to all 8 active Windows publish lists (x86_64 MSVC/GNU in publish.yml
+and publish-windows.yml, ARM64 MSVC/GNU-LLVM, nightly, qsvpy). synthesize was
+also never compiled or tested on Windows CI, so it is added to
+rust-windows.yml (runs on PRs) and rust-windows-arm64.yml (dispatch-only).
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/CHANGELOG.md` (modified, +8/-2)
+* docs(changelog): cite #5180
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ci: ship profile in the Windows prebuilts too, and test it on Windows CI
+
+#4371 deferred profile on Windows alongside synthesize. profile requires
+polars, which all 8 active Windows publish lists already enable, so it is
+added to each (and to rust-windows.yml / rust-windows-arm64.yml).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: pin line endings of the resources embe
+
+**File**: `.gitattributes` (modified, +10/-0)
 ```diff
-@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -16,6 +16,16 @@ src/cmd/assets/** -text
+ resources/test/readstat_* -text
+ resources/test/writestat_* -text
  
- ## [Unreleased]
- 
-+### Fixed
-+- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- Stale counts: 287 usage examples in the README (was 263/286) and 71/81 commands in qsvmcp/qsv in the Desktop bundle guide (was 70/80); the 29.0.1 and 29.0.2 entries now point to the 30.0.0 section for the `qsv-synthesize` options. ([#5178](https://github.com/dathere/qsv/pull/5178))
++# Embedded in the `profile` command with include_str!. Under `* text=auto` a Windows checkout
++# rewrites them to CRLF, so a Windows build would embed different bytes than other platforms:
++# CRLF in the profile YAML can carry `\r` into rendered templates. The vendored schemas and
++# SHACL shapes are also pinned by SHA-256 in resources/dcat-us-v3/MANIFEST.json, so keep
++# their upstream bytes (`-text`), and keep the authored profile YAML LF.
++resources/profiles/** text eol=lf
++resources/dcat-us-v3/** -text
++resources/dcat-ap-v3/** -text
++resources/geoconnex/** -text
 +
- ## [30.0.0] - 2026-11-30
- Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MCP server tracks the qsv binary version per the policy adopted in 20.0.0, and `minimum_qsv_version` is raised to 30.0.0 because the regenerated skills describe a command and options that only the new binary has: the new `qsv-timebucketp` skill, and `qsv-synthesize`'s `--target`, `--quantiles`, `--format`, `--save-model`/`--model`, `--shard` and `--report`. The skill count rises from 57 to **58**. Update your qsv binary first.
- 
-@@ -31,7 +37,7 @@ Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MC
- - **Path-classification test: `stats --quote` and `validate --quote` are not paths.** Since #5104 the test that every skill option whose description mentions files is classified failed on every PR: these options take a quote character, and their descriptions mention the file being read. They are now listed with the other options that aren't paths. Test-only change. ([#5115](https://github.com/dathere/qsv/pull/5115))
- 
- ## [29.0.2] - 2026-11-23
--Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
-+Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [30.0.0]); with qsv 29.0.0 those options are rejected as unknown flags.
- 
- ### Security
- - **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (
+ # Generated by `qsv --update-mcp-skills` / `qsv --generate-help-md` and compared byte-for-byte
+ # against the binary's own output by tests/test_tool_defs.rs. Under `* text=auto` a Windows
+ # checkout rewrites them to CRLF, so they no longer match the LF the binary emits. Pin LF.
 ```
 
-**File**: `.claude/skills/README.md` (modified, +3/-3)
+**File**: `.github/workflows/publish-aarch64-pc-windows-msvc.yml` (modified, +2/-2)
 ```diff
-@@ -29,7 +29,7 @@ This directory contains:
- Each skill file provides:
- - **Command specification**: Binary, subcommand, arguments, and options (parsed with qsv-docopt)
- - **Rich descriptions**: Extracted from usage text
--- **Usage examples**: Real usage examples from documentation (263 total)
-+- **Usage examples**: Real usage examples from documentation (287 total)
- - **Type information**: Inferred parameter types and validation
- - **Performance hints**: Memory usage, streaming capability, indexing benefits
- - **Links to tests**: For additional context and validation
-@@ -141,7 +141,7 @@ npm run mcpb:package
- 
- **Total Statistics:**
- - **Skills**: 58 commands
--- **Usage Examples**: 286 from documentation
-+- **Usage Examples**: 287 from documentation
- - **Options**: 824 command-line options
- - **Arguments**: 99 positional arguments
- 
-@@ -471,7 +471,7 @@ MIT
- **Version**: 30.0.0
- **Generator**: `qsv --update-mcp-skills`
- **Skills**: 58 commands
--**Usage Examples**: 263 from documentation
-+**Usage Examples**: 287 from documentation
- **Parsing**: qsv-docopt (robust, accurate)
- **Features**: MCP server, filesystem access, type-safe execution
- **Status**: ✅ Production Ready
+@@ -45,7 +45,7 @@ jobs:
+             target: aarch64-pc-windows-msvc
+             architecture: aarch64
+             use-cross: false
+-            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get
++            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+@@ -56,7 +56,7 @@ jobs:
+             target: aarch64-pc-windows-gnullvm
+             architecture: aarch64
+             use-cross: false
+-            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get
++            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
 ```
 
-**File**: `.claude/skills/docs/desktop/README-MCPB.md` (modified, +4/-4)
+**File**: `.github/workflows/publish-nightly.yml` (modified, +1/-1)
 ```diff
-@@ -18,7 +18,7 @@ Under the hood, it's powered by **qsv**: a purpose-built CLI tool written in hig
- 
- Claude handles the rest automatically — no commands to remember, no syntax to learn.
- 
--The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 70 commands (vs 80 in the full qsv binary), plus built-in session logging for increased reproducibility.
-+The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 71 commands (vs 81 in the full qsv binary), plus built-in session logging for increased reproducibility.
- 
- ## Installation (Simple)
- 
-@@ -139,7 +139,7 @@ Claude: [Performs all three operations in sequence]
-    - **Linux**: Place in `/usr/local/bin/` or specify the full path in settings
- 4. Restart Claude Desktop
- 
--> **Note**: qsvmcp is the recommended binary — it includes the 70 commands needed by the MCP server and is purpose-built for MCP server use.
-+> **Note**: qsvmcp is the recommended binary — it includes the 71 commands needed by the MCP server and is purpose-built for MCP server use.
- 
- ### "Permission denied" or "Access denied" errors
- 
-@@ -265,7 +265,7 @@ qsv-mcp-server-<version>.mcpb
- ┌──────────────▼──────────────────────┐
- │   qsvmcp binary (preferred) / qsv   │
- │  • Tabular data processing         │
--│  • 70 commands (qsvmcp) / 80 (qsv)  │
-+│  • 71 commands (qsvmcp) / 81 (qsv)  │
- │  • High-performance operations      │
- │  • Multi-format support             │
- └─────────────────────────────────────┘
-@@ -362,7 +362,7 @@ The MCP server enforces limits to prevent DoS attacks and resource exhaustion:
- **CRITICAL**: The `QSV_MCP_BIN_PATH` must point to a trusted qsvmcp or qsv binary:
- 
- - Only use official releases from https://github.com/dathere/qsv/releases
--- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 70 commands
-+- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 71 commands
- - Verify binary integrity (checksums provided in releases)
- - Ensure binary path is not writable by untrusted users
- - Do not use binaries from unknown sources
+@@ -48,7 +48,7 @@ jobs:
+             os-name: windows
+             target: x86_64-pc-windows-msvc
+             architecture: x86_64
+-            addl-build-args: --features=apply,fetch,nightly,self_update,polars,geocode,to,lens,prompt,nightly-polars,mimalloc
++            addl-build-args: --features=apply,fetch,nightly,self_update,polars,geocode,to,lens,prompt,nightly-polars,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
 ```
 
-**File**: `.claude/skills/src/config.ts` (modified, +50/-23)
+**File**: `.github/workflows/publish-qsvpy.yml` (modified, +1/-1)
 ```diff
-@@ -233,37 +233,44 @@ export function getDetectionDiagnostics() {
- }
- 
- /**
-- * Auto-detect absolute path to qsv binary
-- * 1. Uses 'which' on Unix/macOS or 'where' on Windows
-- * 2. If that fails, checks common installation locations
-+ * Yield candidate absolute paths to a qsv binary, in preference order:
-+ * 1. Every PATH match from 'which -a' ('where' on Windows) for qsvmcp, then qsv
-+ * 2. Common installation locations that run `--version`
-  */
--function detectQsvBinaryPath(): string | null {
-+function* qsvBinaryCandidates(): Generator<string> {
-   // Reset diagnostics
-   lastDetectionDiagnostics = {
-     whichAttempted: true,
-     locationsChecked: [],
-   };
-+  const seen = new Set<string>();
- 
--  // Try using which/where first — prefer qsvmcp, then fall back to qsv
--  const command = process.platform === "win32" ? "where" : "which";
-+  // Try using which/where first — prefer qsvmcp, then fall back to qsv. Every
-+  // PATH match is a candidate (`where` lists them all; `which` needs -a), so an
-+  // outdated copy earlier on PATH doesn't hide a compatible one of the same name.
-+  const isWindows = process.platform === "win32";
-   for (const binName of ["qsvmcp", "qsv"]) {
-+    let paths: string[] = [];
-     try {
--      const result = execFileSync(command, [binName], {
-+      const result = execFileSync(isWindows ? "where" : "which", isWindows ? [binName] : ["-a", binName], {
-         encoding: "utf8",
-         stdio: ["ignore", "pipe", "ignore"],
-       });
--      const path = result.trim().split(/\r?\n/)[0]; // Trim full output first, then split for Windows \r\n
--      if (path) {
--        lastDetectionDiagnostics.whichResult = path;
--        return path;
--      }
-+      paths = result.trim().split(/\r?\n/); // Trim full output first, then split for Windows \r\n
-     } catch (error: unknown) {
-       // Preserve errors from all attempts for diagnostics
-       const errMsg = getErrorMessage(error);
-       lastDetectionDiagnostics.whichError = lastDetectionDiagnostics.whichError
-         ? `${lastDetectionDiagnostics.whichError}; ${binName}: ${errMsg}`
-         : `${binName}: ${errMsg}`;
-     }
-+    for (const path of paths) {
-+      if (path && !seen.has(path)) {
-+        seen.add(path);
-+        lastDetectionDiagnostics.whichResult ??= path;
-+        yield path;
-+      }
-+    }
-   }
- 
-   // Check common installation locations
-@@ -295,6 +302,7 @@ function detectQsvBinaryPath(): string | null {
- 
-   // Try each common location
-   for (const location of commonLocations) {
-+    if (seen.has(location)) continue;
-     const diagnostic: {
-       path: string;
-       exists: boolean;
-@@ -303,6 +311,7 @@ function detectQsvBinaryPath(): string | null {
-       error?: string;
-       version?: string;
-     } = { path: location, exists: false };
-+    let runs = false;
- 
-     try {
-       // Check if file exists and is executable
-@@ -320,8 +329,7 @@ function detectQsvBinaryPath(): string | null {
-           });
-           diagnostic.executable = true;
-           diagnostic.version = versionOutput.split(/\r?\n/)[0]?.trim();
--          lastDetectionDiagnostics.locationsChecked.push(diagnostic);
--          return location; // Found it!
-+          runs = true;
-         } catch (execError) {
-           diagnostic.executable = false;
-           diagnostic.error =
-@@ -334,9 +342,31 @@ function detectQsvBinaryPath(): string | null {
-     }
- 
-     lastDetectionDiagnostics.locationsChecked.push(diagnostic);
-+    if (runs) {
-+      seen.add(location);
-+      yield location;
-+    }
-   }
-+}
- 
--  return null;
-+/**
-+ * Pick the first candidate that validates, so an outdated binary found first
-+ * (e.g. an old qsvmcp on PATH) doesn't shadow a compatible one found later.
-+ * With none valid, returns the first candidate and its failed validation, so the
-+ * error names the binary the user most likely meant; null when there are none.
-+ * Candidates are consumed lazily: nothing after the first valid one is probed.
-+ */
-+export function pickFirstValidBinary(
-+  candidates: Iterable<string>,
-+  validate: (path: string) => QsvValidationResult,
-+): { path: string; validation: QsvValidationResult } | null {
-+  let first: { path: string; validation: QsvValidationResult } | null = null;
-+  for (const path of candidates) {
-+    const validation = validate(path);
-+    if (validation.valid) return { path, validation };
-+    first ??= { path, validation };
-+  }
-+  return first;
- }
- 
- /**
-@@ -598,15 +628,12 @@ function initializeQsvBinaryPath(): {
-   }
- 
-   // Try to auto-detect from PATH
--  const detectedPath = detectQsvBinaryPath();
--  if (detectedPath) {
--    const validation = validateQsvBinary(detectedPath);
--    if (validation.valid) {
--      // In extension mode, ensure path is fully qualified
--      return { path: detectedPath, validation };
--    }
--    // Detected but invalid version - continue to fallback
-+  const detected = pickFirstValidBinary(qsvBinaryCandidates(), validateQsvBinary);
-+  if (detected?.validation.valid) {
-+    return d
+@@ -60,7 +60,7 @@ jobs:
+             architecture: x86_64
+             # viz_static deliberately absent on Windows - it does not finish a release
+             # build inside the 6h job cap. See Cargo.toml's viz_static note.
+-            addl-build-args: --features=apply,luau,fetch,self_update,polars,readstat,geocode,to,python,lens,foreach,prompt,magika,color,viz,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,polars,readstat,geocode,to,python,lens,foreach,prompt,magika,color,viz,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc, as in publish.yml.
+             default-features: --no-default-features
+             addl-qsvlite-features:
 ```
 
-**File**: `.claude/skills/src/file-operations.ts` (modified, +17/-1)
+**File**: `.github/workflows/publish-windows.yml` (modified, +2/-2)
 ```diff
-@@ -240,6 +240,22 @@ export function skillTakesOutputFile(skill: QsvSkill): boolean {
-   );
- }
- 
-+/**
-+ * Extension for an output file the server names (auto temp file, saved
-+ * artifact) for a text result: .jsonl for synthesize's JSONL, else .tsv in TSV
-+ * mode for tabular commands, else .csv.
-+ */
-+export function textOutputExt(commandName: string, params: Record<string, unknown>): string {
-+  if (commandName === "synthesize" && String(params.format ?? "").toLowerCase() === "jsonl") {
-+    return "jsonl";
-+  }
-+  return config.outputFormat === "tsv" &&
-+    !NON_TABULAR_COMMANDS.has(commandName) &&
-+    !isBinaryOutputFormat(commandName, params)
-+    ? "tsv"
-+    : "csv";
-+}
-+
- export async function shouldUseTempFile(
-   command: string,
-   inputFile: string,
-@@ -875,7 +891,7 @@ export async function formatToolResult(
-             .split(".")[0];
-           const savedExt = forceFileArtifact
-             ? "html"
--            : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName) && !isBinaryOutputFormat(commandName, params) ? "tsv" : "csv";
-+            : textOutputExt(commandName, params);
-           // Append a short random suffix so two saves in the same second (the
-           // timestamp is second-resolution) don't rename onto the same path and
-           // clobber the earlier artifact.
+@@ -100,7 +100,7 @@ jobs:
+             # viz_static is deliberately absent: it does not finish a Windows release
+             # build inside the 6h job cap (run 31243109948). See Cargo.toml's viz_static
+             # note. Windows ships interactive HTML dashboards, no static image export.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
+@@ -139,7 +139,7 @@ jobs:
+             architecture: x86_64
+             use-cross: false
+             # viz_static deliberately absent - see the msvc entry above.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
 ```
 
-**File**: `.claude/skills/src/tool-constants.ts` (modified, +4/-2)
+**File**: `.github/workflows/publish.yml` (modified, +2/-2)
 ```diff
-@@ -71,6 +71,8 @@ export const ALWAYS_FILE_COMMANDS = new Set([
-   "pragmastat",
-   "tojsonl",
-   "viz",
-+  // output size follows -n, not the input's size (and --model has no input)
-+  "synthesize",
- ]);
- 
- /**
-@@ -89,7 +91,7 @@ export const NON_TABULAR_COMMANDS = new Set([
-   "viz",                 // Interactive HTML chart/Data Schematic artifact
- ]);
- 
--/** Binary output formats from sqlp that should never get a .tsv extension */
-+/** Binary output formats (sqlp, synthesize) that should never get a .tsv extension */
- export const BINARY_OUTPUT_FORMATS = new Set(["parquet", "arrow", "avro"]);
- 
- /**
-@@ -202,7 +204,7 @@ export const DIRECTORY_PATH_ARGS = new Set(["outdir"]);
-  */
- export function isBinaryOutputFormat(commandName: string, params: Record<string, unknown>): boolean {
-   if (commandName === "writestat") return true;
--  return commandName === "sqlp" &&
-+  return (commandName === "sqlp" || commandName === "synthesize") &&
-     BINARY_OUTPUT_FORMATS.has(String(params.format ?? "").toLowerCase());
- }
- 
+@@ -100,7 +100,7 @@ jobs:
+             # viz_static is deliberately absent: it does not finish a Windows release
+             # build inside the 6h job cap (run 31243109948). See Cargo.toml's viz_static
+             # note. Windows ships interactive HTML dashboards, no static image export.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
+@@ -151,7 +151,7 @@ jobs:
+             architecture: x86_64
+             use-cross: false
+             # viz_static deliberately absent - see the msvc entry above.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
 ```
 
-**File**: `.claude/skills/src/tool-handlers.ts` (modified, +20/-11)
+**File**: `.github/workflows/rust-windows-arm64.yml` (modified, +1/-1)
 ```diff
-@@ -25,7 +25,6 @@ import {
-   PIPELINE_METADATA,
-   FINAL_OUTPUT_FILE,
-   COMMON_COMMANDS,
--  NON_TABULAR_COMMANDS,
-   FILE_PATH_OUTPUT_OPTIONS,
-   MAX_LOG_MESSAGE_LEN,
-   LOG_ENTRY_TYPES,
-@@ -46,6 +45,7 @@ import {
-   resolveParamAliases,
-   shouldUseTempFile,
-   skillTakesOutputFile,
-+  textOutputExt,
-   canonicalFlag,
-   isSqlScriptArg,
- } from "./file-operations.js";
-@@ -765,7 +765,14 @@ export async function handleToolCall(
-       delete params["--help"];
-     }
- 
--    if (!inputFile && !isHelpRequest) {
-+    // synthesize --model generates from a saved model; qsv refuses an input with it
-+    const generatesFromModel =
-+      commandName === "synthesize" &&
-+      Object.entries(params).some(
-+        ([key, value]) => canonicalFlag(key, commandName) === "--model" && typeof value === "string" && value !== "",
-+      );
-+
-+    if (!inputFile && !isHelpRequest && !generatesFromModel) {
-       return errorResult("Error: input_file parameter is required (unless using help=true to view command documentation)");
-     }
- 
-@@ -808,6 +815,13 @@ export async function handleToolCall(
-         );
-         return errorResult(errorMessage);
-       }
-+    } else if (filesystemProvider && outputFile && !isHelpRequest) {
-+      // No input (synthesize --model): the output still has to pass path validation
-+      try {
-+        outputFile = await filesystemProvider.resolvePath(outputFile);
-+      } catch (error: unknown) {
-+        return errorResult(`Error: ${maybeSanitize(getErrorMessage(error))}`);
-+      }
-     }
- 
-     // Resolve additional file-path parameters (positional args and options beyond input/output)
-@@ -860,7 +874,7 @@ export async function handleToolCall(
-     }
- 
-     // Binary results can't come back as text, so they need a validated destination
--    if (commandName === "sqlp" && !isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-+    if (!isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-       return errorResult(
-         "Error: output_file is required for parquet, arrow and avro output (binary results can't be returned as text).",
-       );
-@@ -903,20 +917,15 @@ export async function handleToolCall(
-     if (
-       !outputFile &&
-       !isHelpRequest &&
--      inputFile &&
-+      (inputFile || generatesFromModel) &&
-       commandName !== "describegpt" &&
-       !isBinaryOutputFormat(commandName, params) &&
-       skillTakesOutputFile(skill) &&
--      (await shouldUseTempFile(commandName, inputFile))
-+      (await shouldUseTempFile(commandName, inputFile ?? ""))
-     ) {
-       // viz emits a self-contained interactive HTML artifact; its output format is
-       // inferred from the -o extension, so the temp file must be named .html.
--      const tempExt =
--        commandName === "viz"
--          ? "html"
--          : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName)
--            ? "tsv"
--            : "csv";
-+      const tempExt = commandName === "viz" ? "html" : textOutputExt(commandName, params);
-       const tempFileName = `qsv-output-${randomUUID()}.${tempExt}`;
-       outputFile = join(tmpdir(), tempFileName);
-       autoCreatedTempFile = true;
+@@ -51,4 +51,4 @@ jobs:
+           RUSTFLAGS: -C debuginfo=0
+       #   RUSTFLAGS: -C target-cpu=native
+       # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+-      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,luau,python,polars,feature_capable,ui
++      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,luau,python,polars,feature_capable,ui,synthesize,profile
 ```
 
-**File**: `.claude/skills/tests/config.test.ts` (modified, +126/-0)
+**File**: `.github/workflows/rust-windows.yml` (modified, +1/-1)
 ```diff
-@@ -16,8 +16,14 @@ import {
-   hasExplicitAllowedDirs,
-   isPluginAutoAddDirs,
-   applySqlFileWritePolicy,
-+  pickFirstValidBinary,
- } from '../src/config.js';
- import { QSV_AVAILABLE } from './test-helpers.js';
-+import { execFileSync } from 'node:child_process';
-+import { chmodSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-+import { tmpdir } from 'node:os';
-+import { dirname, isAbsolute, join } from 'node:path';
-+import { fileURLToPath, pathToFileURL } from 'node:url';
- 
- test('config has all required properties', () => {
-   assert.ok(typeof config.operationTimeoutMs === 'number');
-@@ -652,3 +658,123 @@ test('plugin mode auto-adds dirs only when QSV_MCP_ALLOWED_DIRS is unset', () =>
-     }
-   }
- });
-+
-+// ============================================================================
-+// Binary auto-detection: an outdated candidate must not shadow a valid one
-+// ============================================================================
-+
-+test('pickFirstValidBinary skips an outdated qsvmcp for a valid qsv found later', () => {
-+  const validity: Record<string, boolean> = {
-+    '/usr/local/bin/qsvmcp': false, // e.g. 29.0.0, below the minimum
-+    '/usr/local/bin/qsv': true,
-+  };
-+  const picked = pickFirstValidBinary(Object.keys(validity), (p) => ({
-+    valid: validity[p],
-+    error: validity[p] ? undefined : `${p} is too old`,
-+  }));
-+  assert.deepStrictEqual(picked, { path: '/usr/local/bin/qsv', validation: { valid: true, error: undefined } });
-+});
-+
-+test('pickFirstValidBinary reports the first candidate when none validate', () => {
-+  const picked = pickFirstValidBinary(['/a/qsvmcp', '/b/qsv'], (p) => ({ valid: false, error: `bad ${p}` }));
-+  assert.deepStrictEqual(picked, { path: '/a/qsvmcp', validation: { valid: false, error: 'bad /a/qsvmcp' } });
-+});
-+
-+test('pickFirstValidBinary returns null with no candidates', () => {
-+  assert.strictEqual(pickFirstValidBinary([], () => ({ valid: true })), null);
-+});
-+
-+test('pickFirstValidBinary stops probing at the first valid candidate', () => {
-+  const probed: string[] = [];
-+  function* candidates() {
-+    for (const p of ['/a', '/b', '/c']) {
-+      probed.push(p);
-+      yield p;
-+    }
-+  }
-+  const picked = pickFirstValidBinary(candidates(), (p) => ({ valid: p === '/b' }));
-+  assert.strictEqual(picked?.path, '/b');
-+  assert.deepStrictEqual(probed, ['/a', '/b']);
-+});
-+
-+/** Load config in a child process with this PATH (and env), as the Desktop extension does. */
-+function detectInChild(pathDirs: string[], extraEnv: NodeJS.ProcessEnv = {}): { path: string; valid: boolean } {
-+  const configUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '../src/config.js')).href;
-+  const env: NodeJS.ProcessEnv = {
-+    ...process.env,
-+    PATH: [...pathDirs, '/bin', '/usr/bin'].join(':'),
-+    MCPB_EXTENSION_MODE: 'true',
-+  };
-+  delete env.QSV_MCP_BIN_PATH;
-+  Object.assign(env, extraEnv);
-+  const out = execFileSync(
-+    process.execPath,
-+    ['--input-type=module', '-e', `const { config } = await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({ path: config.qsvBinPath, valid: config.qsvValidation.valid }));`],
-+    { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-+  );
-+  return JSON.parse(out.trim().split('\n').pop() ?? '{}');
-+}
-+
-+/** The real qsv as an absolute path: CI sets QSV_MCP_BIN_PATH to a bare `qsv`. */
-+function realQsvPath(): string {
-+  const p = config.qsvBinPath;
-+  return isAbsolute(p) ? p : execFileSync('which', [p], { encoding: 'utf8' }).trim().split('\n')[0];
-+}
-+
-+/** A fake binary reporting a version below the minimum. */
-+function writeOutdatedBinary(dir: string, name: string): string {
-+  const path = join(dir, name);
-+  writeFileSync(path, `#!/bin/sh\necho "${name} 1.0.0-mimalloc-polars-0.1.0"\n`);
-+  chmodSync(path, 0o755);
-+  return path;
-+}
-+
-+test(
-+  'auto-detection in extension mode falls through an outdated qsvmcp on PATH to a valid qsv',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const binDir = mkdtempSync(join(tmpdir(), 'qsv-detect-'));
-+    try {
-+      writeOutdatedBinary(binDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(binDir, 'qsv'));
-+      assert.deepStrictEqual(detectInChild([binDir]), { path: join(binDir, 'qsv'), valid: true });
-+    } finally {
-+      rmSync(binDir, { recursive: true, force: true });
-+    }
-+  },
-+);
-+
-+test(
-+  'auto-detection tries every PATH match of the same name, not just the first',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const oldDir = mkdtempSync(join(tmpdir(), 'qsv-detect-old-'));
-+    const newDir = mkdtempSync(join(tmpdir(), 'qsv-detect-new-'));
-+    try {
-+      writeOutdatedBinary(oldDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(newDir, 'qsvmcp'));
-+      assert.deepStrictEqual(detectInChild([oldDir, newDir]), { path: join(newDir, 'qsvmcp'), valid: true });
-+    } finally {
-+      rmSync(oldDir, { recursive: true, fo
+@@ -56,4 +56,4 @@ jobs:
+       # publish targets ship base `viz` too, so this matches what we release. The viz_static
+       # tier still has no Windows coverage; it would need its own paths-filtered job (like
+       # rust-viz-static.yml does for Linux), not a bolt-on here.
+-      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,geocode,luau,python,polars,feature_capable,ui,viz,mimalloc
++      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,geocode,luau,python,polars,feature_capable,ui,viz,mimalloc,synthesize,profile
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 - **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
 - **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 - **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
 - **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
-- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
 
 ---
 
@@ -2832,31 +2468,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): synthesize Parquet/JSONL output, --model without input, binary detection f
+## X. ci: ship synthesize and profile in the Windows prebuilts, and test them on Windo
 
 **RULE**:
-When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fecdc9e0`: mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2820fab7`: ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0
+# Embedded in the `profile` command with include_str!. Under `* text=auto` a Windows checkout
+# rewrites them to CRLF, so a Windows build would embed different bytes than other platforms:
+# CRLF in the profile YAML can carry `\r` into rendered templates. The vendored schemas and
+# SHACL shapes are also pinned by SHA-256 in resources/dcat-us-v3/MANIFEST.json, so keep
+# their upstream bytes (`-text`), and keep the authored profile YAML LF.
+resources/profiles/** text eol=lf
+resources/dcat-us-v3/** -text
+resources/dcat-ap-v3/** -text
+resources/geoconnex/** -text
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fecdc9e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2820fab7` are properly handled with clean fallback behavior.

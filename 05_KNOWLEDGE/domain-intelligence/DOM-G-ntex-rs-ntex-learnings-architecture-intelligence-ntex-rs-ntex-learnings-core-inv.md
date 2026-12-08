@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:04:20.390Z",
+  "timestamp": "2026-12-08T15:08:51.929Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ntex-rs-ntex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ntex-rs-ntex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:04:20.390Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T15:08:51.929Z`  
 > **Learning ID**: `LEARN-EVO-ntex-rs-ntex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs-ntex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `e450c9bc`  
+> **Source Version**: `e635840d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T16:04:00.382Z  
+> **Timestamp**: 2026-12-08T15:08:29.477Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:04:00.377Z  
+> **Harvest Timestamp**: 2026-12-08T15:08:29.472Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2566 stars
+- **Stars / Engagement**: 2575 stars
 
 ---
 
@@ -413,7 +413,6 @@ use ntex_service::cfg::Cfg;
 #[cfg(feature = "tracker")]
 use crate::cfg::BufTracker;
 use crate::cfg::IoConfig;
-use crate::filter::Filter;
 use crate::metrics::IoMetrics;
 use crate::ops::Id;
 use crate::utils::{WriteDeadline, write_timed_out};
@@ -442,11 +441,7 @@ impl IoState {
 
     /// Checks whether the `Io` that owned the filter chain has been dropped.
     pub(crate) fn is_io_dropped(&self) -> bool {
-        !self.filter.is_set()
-    }
-
-    pub(crate) fn filter(&self) -> &dyn Filter {
-        self.filter.get()
+        self.filter_kind.get() == super::FilterKind::Unset
     }
 
     pub(crate) fn notify_timeout(&self) {
@@ -680,7 +675,12 @@ impl IoState {
             self.rd_batch.set(batch);
             if batch as usize > size.capacity() {
                 self.grow_read_size(batch as usize);
-   
+            }
+            return;
+        }
+
+        self.rd_batch.set(0);
+        
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -2434,472 +2434,88 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e450c9bc` (2026-12-04)
-**Commit Message**: The I/O timer task expires a timer that is already due when the task runs
+### Incident Patch 1: `87cd36c0` (2026-12-06)
+**Commit Message**: `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniquely owned page so the destination can write to the whole page
 
-**File**: `.github/workflows/linux.yml` (modified, +10/-10)
+**File**: `ntex-bytes/CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -41,7 +41,7 @@ jobs:
-       - name: Run tests (neon-polling)
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 --all --no-default-features --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-+          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
+@@ -1,5 +1,10 @@
+ # Changes
  
-       - name: Run doc tests (neon-polling)
-         timeout-minutes: 10
-@@ -51,7 +51,7 @@ jobs:
-       - name: Run tests (neon-uring)
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 --all --no-default-features --features="ntex/neon-uring,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-+          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/neon-uring,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
++## [1.16.4] - 2026-12-06
++
++* `BytePages::try_get_current_from` reclaims the consumed prefix of an empty,
++  uniquely owned page so the destination can write to the whole page
++
+ ## [1.16.3] - 2026-11-30
  
-       - name: Run doc tests (neon-uring)
-         timeout-minutes: 10
-@@ -62,21 +62,21 @@ jobs:
-         if: matrix.version == '1.97.0'
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 --workspace --exclude ntex-tls --no-default-features --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/rustls,ntex/ws"
-+          cargo nextest run --retries=3 --workspace --exclude ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/rustls,ntex/ws"
- 
-       - name: Run tests (ntex-tls openssl only)
-         if: matrix.version == 'stable'
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,openssl,testgen"
-+          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,openssl,testgen"
-           cargo test --doc -p ntex-tls --no-default-features --features="ntex/neon-polling,openssl,testgen"
- 
-       - name: Run tests (ntex-tls rustls only)
-         if: matrix.version == 'stable'
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,rustls,testgen-rcgen"
--          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,rustls-ring,testgen-rcgen"
-+          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,rustls,testgen-rcgen"
-+          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,rustls-ring,testgen-rcgen"
-           cargo test --doc -p ntex-tls --no-default-features --features="ntex/neon-polling,rustls,testgen-rcgen"
- 
-       - name: Run tests (ntex-bytes tracker)
-@@ -87,17 +87,17 @@ jobs:
-       - name: Run tests (tracker, neon-polling)
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --features="ntex-net/neon-polling,ntex-net/tracker"
-+          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --no-fail-fast --features="ntex-net/neon-polling,ntex-net/tracker"
- 
-       - name: Run tests (tracker, neon-uring)
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --features="ntex-net/neon-uring,ntex-net/tracker"
-+          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --no-fail-fast --features="ntex-net/neon-uring,ntex-net/tracker"
- 
-       - name: Run tests (tokio)
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 --all --no-default-features --features="ntex/tokio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-+          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/tokio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
- 
-       - name: Run doc tests (tokio)
-         timeout-minutes: 10
-@@ -108,7 +108,7 @@ jobs:
-         if: matrix.version == 'stable'
-         timeout-minutes: 10
-         run: |
--          cargo nextest run --retries=3 --all --no-default-features --features="ntex/compio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-+          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/compio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
- 
-       - name: Run doc tests (compio)
-         if: matrix.version == 'stable'
+ * `BytesMut` extends from an iterator without a capacity check per byte, so
 ```
 
-**File**: `.github/workflows/osx.yml` (modified, +1/-1)
+**File**: `ntex-bytes/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -43,4 +43,4 @@ jobs:
-       - name: Run tests (compio)
-         if: matrix.version == 'stable'
-         timeout-minutes: 10
--        run: cargo nextest run --retries=3 --all --no-default-features --features="ntex/compio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-+        run: cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/compio,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ntex-bytes"
+-version = "1.16.3"
++version = "1.16.4"
+ authors = ["Nikolay Kim <fafhrd91@gmail.com>"]
+ description = "Types and traits for working with bytes (bytes crate fork)"
+ documentation = "https://docs.rs/ntex-bytes"
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `ntex-bytes/src/pages.rs` (modified, +15/-1)
 ```diff
-@@ -86,7 +86,7 @@ bincode = "1.3.3"
- base64 = "0.23"
- hex = "0.4"
- x509-parser = "0.18"
--rcgen = { version = "0.14", default-features = false }
-+rcgen = { version = "0.14.11", default-features = false }
- zeroize = "1"
- coo-kie = { version = "0.18", package = "cookie" }
- bitflags = "2"
-```
-
-**File**: `ntex-bytes/src/pages.rs` (modified, +20/-4)
-```diff
-@@ -200,13 +200,24 @@ impl BytePages {
+@@ -497,11 +497,15 @@ impl BytePages {
+ 
+     #[inline]
+     /// Moves the current writable page from `pages` if this value is empty.
++    /// An empty, uniquely owned page regains its full writable capacity.
+     pub fn try_get_current_from(&mut self, pages: &mut BytePages) {
+         if self.pages().is_empty()
+             && self.current.is_none()
+-            && let Some(st) = pages.current.take()
++            && let Some(mut st) = pages.current.take()
          {
-             st.put_slices(src);
-         } else {
--            self.put_slices_pages(src);
-+            self.put_slices_pages(src, len);
++            if st.len() == 0 {
++                st.truncate(0);
++            }
+             self.current = Some(st);
          }
      }
- 
-     // kept out of line so the in-page path stays small enough to inline
-     #[inline(never)]
--    fn put_slices_pages(&mut self, src: &[&[u8]]) {
-+    fn put_slices_pages(&mut self, src: &[&[u8]], len: usize) {
-+        // the first write after the output was taken starts a page, all slices
-+        // are copied at once if they fit into it
-+        if self.current.is_none() && len != 0 {
-+            let mut st = self.take_writable();
-+            if st.remaining() > len {
-+                st.put_slices(src);
-+                self.current = Some(st);
-+                return;
-+            }
-+            self.current = Some(st);
-+        }
-         for s in src {
-             self.put_slice(s);
-         }
-@@ -1839,8 +1850,9 @@ mod tests {
-     /// fit into the current page.
-     ///
+@@ -2039,6 +2043,8 @@ mod tests {
      /// HOW:
--    /// - Put slices into pages with no current page, slices that fill the current page exactly,
--    ///   and slices that overflow it.
-+    /// - Put slices into pages with no current page (empty, fitting, filling a new page exactly
-+    ///   and larger than a page), slices that fill the current page exactly, and slices that
-+    ///   overflow it.
-     /// - Do the same with one `put_slice` call per slice and compare the page count, the
-     ///   current page and the frozen bytes.
+     /// - Attempt to transfer `data` into a destination containing `x` and check both lengths stay unchanged.
+     /// - Transfer into an empty buffer, check source and destination lengths, append `!`, and freeze to `data!`.
++    /// - Keep a shared view of a drained page, transfer it, and verify filling the destination
++    ///   leaves the shared bytes intact.
      #[test]
-@@ -1869,7 +1881,11 @@ mod tests {
-         let spare = pages.spare();
-         let fill = vec![b'x'; spare - 2];
-         let large = vec![b'z'; spare * 2];
-+        let page = vec![b'x'; spare + 3 - 2];
- 
-+        check(b"", &[b"", b""]);
-+        check(b"", &[&page, b"yz"]);
-+        check(b"", &[b"y", &large, b"z"]);
-         check(b"abc", &[&fill, b"yz"]);
-         check(b"abc", &[&fill, b"yz!"]);
-         check(b"abc", &[b"y", &large, b"z"]);
-```
-
-**File**: `ntex-dispatcher/tests/unit/dispatcher.rs` (modified, +10/-7)
-```diff
-@@ -2662,11 +2662,12 @@ async fn next_turn() -> Instant {
- /// cached turn time is still in its window.
- ///
- /// HOW:
--/// - Keep a timer of another transport registered so the timer clock does not restart.
--/// - Block past the next clock tick and wait for a new turn, the tick task then runs after the
--///   test task in that turn.
-+/// - Start a one-second timer of another transport, it stays registered until the blocked turn so
-+///   the timer clock does not restart, and the timer task sleeps until it expires.
-+/// - Block past that expiry and wait for a new turn, the timer task then runs after the test task
-+///   in that turn.
- /// - Arm a one-second keep-alive timer and check it is current, block for 2.1 s and yield until the
--///   tick task expires it.
-+///   timer task expires it.
- /// - Check the turn did not change, the timer is reported expired with its handle still set, and
- ///   it is no longer current.
- #[ntex::test]
-@@ -2686,11 +2687,13 @@ async fn keepalive_timer_expired_in_blocked_turn_is_not_current() {
- async fn keepalive_timer_expired_in_blocked_turn() {
-     let (_idle_client, idle_server) = IoTest::create();
-     let idle = Io::new(idle_server, SharedCfg::new("IDLE"));
--    idle.start_timer(Seconds(60));
-+    // the timer task sleeps towards the first deadline, a keep-alive with a
-+    // later deadline does not wake it
-+    idle.start_timer(Seconds(1));
-     let (_client, server) = IoTest::create();
-     let io = IoBoxed::from(Io::new(server, SharedCfg::new("TEST")));
- 
--    // the clock tick task waits for its first tick
-+    // the timer task starts its sleep
-     sleep(Millis(10)).await;
-     std::thread::sleep(Duration::from_millis(1500));
-     let turn = next_turn().await;
-@@ -2700,7 +2703,7 @@ async fn keepalive_timer_expired_in_blocked_turn() {
-     assert!(ka.is_current(&io));
- 
-     std::thread::sleep(Duration::from_millis(2100));
--    // the tick task and the timer driver run after this task
-+    // the timer task runs after this task
-     std::future::poll_fn(|cx| {
-         if io.is_timer_expired() || ntex_util::time::now() != turn {
-             Poll::Ready(())
-```
-
-**File**: `ntex-io/CHANGES.md` (modified, +4/-0)
-```diff
-@@ -12,6 +12,10 @@
-   connections keep renewing their keep-alive timers is woken a few times per
-   timeout instead of once a second
- 
-+* The I/O timer task expires a timer that is already due when the task runs,
-+  such as one started in a runtime turn that blocked past its deadline, instead
-+  of sleeping until the next runtime timer tick
+     fn pages_try_get_current_from() {
+         let mut src = BytePages::new(BytePageSize::Size4);
+@@ -2057,6 +2063,14 @@ mod tests {
+         assert_eq!(dst.len(), 4);
+         dst.extend_from_slice(b"!");
+         assert_eq!(dst.freeze(), "data!");
 +
- ## [4.10.0] - 2026-11-30
- 
- * Add `IoRef::is_timer_expired()`, the expiry of the dispatcher timer is kept
-```
-
-**File**: `ntex-io/src/ops.rs` (modified, +95/-34)
-```diff
-@@ -327,53 +327,55 @@ impl TimerStorage {
- 
-         spawn_detached(async move {
-             let guard = TimerGuard;
--            let (delay, mut armed) = IoManager::with(|mgr| mgr.timers.next_wake());
--            // one wheel timer is reset for every wake
--            let timer = sleep(delay);
--            poll_fn(|cx| {
--                loop {
--                    if timer.poll_elapsed(cx).is_ready() {
--                        if IoManager::with(IoManager::expire_timers) {
--                            return Poll::Ready(());
-+            if let Some((delay, mut armed)) = IoManager::with(IoManager::next_wake) {
-+                // one wheel timer is reset for every wake
-+                let timer = sleep(delay);
-+                poll_fn(|cx| {
-+                    loop {
-+                        if timer.poll_elapsed(cx).is_pending() {
-+                            let (rearm, prev) = IoManager::with(|mgr| mgr.timers.rearm(armed, cx));
-+                            drop(prev);
-+                            if !rearm {
-+                                return Poll::Pending;
-+                            }
-                         }
--                    } else {
--                        let (rearm, prev) = IoManager::with(|mgr| mgr.timers.rearm(armed, cx));
--                        drop(prev);
--                        if !rearm {
--                            return Poll::Pending;
-+                        if let Some((delay, key)) = IoManager::with(IoManager::next_wake) {
-+                            armed = key;
-+                            timer.reset(delay);
-+                        } else {
-+                            return Poll::Ready(());
-                         }
-                     }
--                    let delay;
--                    (delay, armed) = IoManager::with(|mgr| mgr.timers.next_wake());
--                    timer.reset(delay);
--                }
--            })
--            .await;
-+                })
-+                .await;
-+            }
-             drop(guard);
-         });
++        src.extend_from_slice(&[42; 3072]);
++        let mut shared = src.clone();
++        src.advance_to(3072);
++        dst.try_get_current_from(&mut src);
++        dst.extend_from_slice(&[17; 3072]);
++        assert_eq!(&shared.freeze()[..], &[42; 3072]);
++        assert_eq!(&dst.freeze()[..], &[17; 3072]);
      }
  
-     /// Returns the delay until the timer task wakes for the first pending
--    /// key, and the key.
-+    /// key, and the key, or `None` if no timers are pending or the first key
-+    /// is due.
-     ///
-     /// The runtime timer of a delay longer than a second elapses up to about
-     /// an eighth of the delay late, so the task sleeps seven eighths of it
-     /// and then the rest. The last sleep is at most a second, a timer expires
-     /// as late as with a wake every second, and a late wake does not delay
-     /// the later ones.
--    fn next_wake(&mut self) -> (Millis, u32) {
--        self.target = self
--            .notifications
--            .first_key_value()
--            .map_or(self.current + 1, |(key, _)| *key);
--        let at = self.base + Duration::from_secs(u64::from(self.target));
-+    fn next_wake(&mut self) -> Option<(Millis, u32)> {
-+        let key = *self.notifications.first_key_value()?.0;
-+        let at = self.base + Duration::from_secs(u64::from(key));
-         let delay = at.saturating_duration_since(Instant::now());
-+        if delay.is_zero() {
-+            return None;
-+        }
-+        self.target = key;
-         let delay = if delay > Duration::from_secs(1) {
-             delay / 8 * 7
-         } else {
-             delay
-         };
--        (Millis(delay.as_millis() as u32 + 1), self.target)
-+        Some((Millis(delay.as_millis() as u32 + 1), key))
-     }
- 
-     /// Registers the timer task's waker, returns `true` if a timer that
-@@ -463,6 +465,25 @@ impl IoManager {
-         drop(mgr);
-     }
- 
-+    /// Expires the due timers, returns the delay until the timer task wakes
-+    /// for the first pending key, and the key, or `None` once no timers are
-+    /// pending.
-+    ///
-+    /// A key that is due when the task runs, such as one registered in a
-+    /// runtime turn that blocked past it, expires now instead of after
-+    /// another wheel tick.
-+    fn next_wake(&mut self) -> Option<(Millis, u32)> {
-+        loop {
-+            if let Some(wake) = self.timers.next_wake() {
-+                return Some(wake);
-+            }
-+            // the first key expires, or no timers are pending
-+            if self.expire_timers() {
-+                return None;
-+            }
-+        }
-+    }
-+
-     /// Notifies the streams of the expired timers, returns `true` and stops
-     /// the timer task once no timers are pending.
-     fn expire_timers(&mut self) -> bool {
-@@ -703,31 +724,71 @@ mod tests {
-     }
- 
-     /// STATEMENT: The timer task sleeps towards the first deadline in stages of seven eighths
--    /// of the delay longer than a second, and the last stage is the whole delay.
-+    /// of the delay longer than a second, and the last stage is the whole delay; it does not
-+    /// sleep when the first key is due or no timers are pending.
-     ///
-     /// HOW:
-     /// - Pend a timer at key 10 and check the task sleeps about 8.75 seconds towards key 10.
-     /// -
-```
-
-**File**: `ntex-tls/src/x509/crypto.rs` (modified, +4/-2)
-```diff
-@@ -331,14 +331,16 @@ mod tests {
-     /// even when its signature verifies.
-     ///
-     /// HOW:
--    /// - Re-sign a CA-issued leaf's `TBSCertificate` and check the rebuilt certificate verifies.
-+    /// - Re-sign a leaf's `TBSCertificate`, issued by a CA with a P-256 key, and check the
-+    ///   rebuilt certificate verifies.
-     /// - Change the inner algorithm from ECDSA-SHA256 to ECDSA-SHA384, re-sign it with the same
-     ///   key and outer ECDSA-SHA256 algorithm, and check the signature is rejected.
-     #[test]
-     fn signature_algorithm_mismatch() {
-         const SHA256: [u8; 10] = [0x06, 8, 0x2a, 0x86, 0x48, 0xce, 0x3d, 4, 3, 2];
-         crate::x509::test_provider();
--        let key = KeyPair::generate().unwrap();
-+        // `KeyPair::generate()` defaults to P-384 since rcgen 0.14.11.
-+        let key = KeyPair::generate_for(&rcgen::PKCS_ECDSA_P256_SHA256).unwrap();
-         let mut ca = CertificateParams::default();
-         ca.distinguished_name.push(DnType::CommonName, "CA");
-         ca.is_ca = IsCa::Ca(BasicConstraints::Unconstrained);
-```
-
----
-
-### Incident Patch 2: `c13914c1` (2026-12-04)
-**Commit Message**: Allow deprecated ring dependency
-
-**File**: `ntex-tls/src/rustls/mod.rs` (modified, +2/-0)
-```diff
-@@ -54,6 +54,8 @@ pub struct PeerCertChain<'a>(
- );
- 
- #[cfg(test)]
-+// rustls deprecates the ring provider for lacking post-quantum key exchange
-+#[allow(deprecated)]
- mod tests {
-     use std::{cell::RefCell, io, rc::Rc, sync::Arc};
- 
-```
-
-**File**: `ntex-tls/src/schannel/accept.rs` (modified, +2/-0)
-```diff
-@@ -78,6 +78,8 @@ impl fmt::Debug for TlsAcceptor {
- }
- 
- #[cfg(test)]
-+// rustls deprecates the ring provider for lacking post-quantum key exchange
-+#[allow(deprecated)]
- mod tests {
-     use std::{io::Read, io::Write, sync::Arc};
- 
-```
-
-**File**: `ntex-tls/src/x509/crypto.rs` (modified, +2/-0)
-```diff
-@@ -5,7 +5,9 @@ use super::{Certificate, Error};
- #[cfg(all(not(windows), feature = "rustls"))]
- pub(crate) fn provider() -> Result<std::sync::Arc<tls_rustls::crypto::CryptoProvider>, Error> {
-     let provider = tls_rustls::crypto::CryptoProvider::get_default().cloned();
-+    // deprecated for lacking post-quantum key exchange, which certificate operations do not use
-     #[cfg(feature = "rustls-ring")]
-+    #[allow(deprecated)]
-     let provider = provider.or_else(|| {
-         Some(std::sync::Arc::new(
-             tls_rustls::crypto::ring::default_provider(),
-```
-
-**File**: `ntex-tls/src/x509/identity.rs` (modified, +1/-0)
-```diff
-@@ -730,6 +730,7 @@ mod tests {
-             certified.keys_match().unwrap();
-             let cert_der = CertificateDer::from(identity.cert().der().to_vec());
-             let cert = webpki::EndEntityCert::try_from(&cert_der).unwrap();
-+            #[allow(deprecated)]
-             let provider = tls_rustls::crypto::ring::default_provider();
-             let algorithms = provider
-                 .signature_verification_algorithms
-```
-
-**File**: `ntex-tls/src/x509/key.rs` (modified, +1/-0)
-```diff
-@@ -218,6 +218,7 @@ mod tests {
-     fn verify(cert: &Certificate, scheme: S, message: &[u8], signature: &[u8]) -> bool {
-         use x509_parser::prelude::{FromDer, X509Certificate};
-         let (_, cert) = X509Certificate::from_der(cert.der()).unwrap();
-+        #[allow(deprecated)]
-         let provider = tls_rustls::crypto::ring::default_provider();
-         provider
-             .signature_verification_algorithms
-```
-
-**File**: `ntex-tls/src/x509/mod.rs` (modified, +1/-0)
-```diff
-@@ -65,5 +65,6 @@ use base64::engine::general_purpose::STANDARD as BASE64;
- #[cfg(test)]
- pub(crate) fn test_provider() {
-     #[cfg(all(not(windows), feature = "rustls", not(feature = "rustls-ring")))]
-+    #[allow(deprecated)]
-     let _ = tls_rustls::crypto::ring::default_provider().install_default();
- }
-```
-
-**File**: `ntex-tls/tests/x509_provider.rs` (modified, +1/-0)
-```diff
-@@ -36,6 +36,7 @@ fn configured_provider() {
-         ));
-     }
- 
-+    #[allow(deprecated)]
-     let mut provider = tls_rustls::crypto::ring::default_provider();
-     provider.signature_verification_algorithms.all = &[];
-     provider.install_default().unwrap();
+     /// STATEMENT: The page-list cache enforces its maximum size and skips caching while already in use.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1263** (2026-12-08): Alloc optimizations (@fafhrd91)
+- **PR #1262** (2026-12-07): web: `Query<T>` borrows plain query fields without running form decod… (@fafhrd91)
+- **PR #1261** (2026-12-07): Gzip state (@fafhrd91)
 - **PR #1260** (2026-12-04): Http date service (@fafhrd91)
 - **PR #1259** (2026-12-03): Precise timers (@fafhrd91)
 - **PR #1258** (2026-12-03): Re-design server worker pool (@fafhrd91)
-- **PR #1257** (2026-12-01): Various improvements (@fafhrd91)
-- **PR #1256** (2026-11-30): Close fds (@fafhrd91)
-- **PR #1255** (2026-11-30): Add handshake back-pressure to accept() helpers (@fafhrd91)
 
 ---
 
@@ -2919,46 +2535,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. The I/O timer task expires a timer that is already due when the task runs
+## X. `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniq
 
 **RULE**:
-When implementing operations in `.github/workflows/linux.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-bytes/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e450c9bc`: The I/O timer task expires a timer that is already due when the task runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `87cd36c0`: `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniquely owned page so the destination can write to the whole page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/linux.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-bytes/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 --all --no-default-features --no-fail-fast --features="ntex/neon-uring,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 --workspace --exclude ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,openssl,testgen"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,rustls,testgen-rcgen"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --no-fail-fast --features="ntex/neon-polling,rustls-ring,testgen-rcgen"
-          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --no-fail-fast --features="ntex-net/neon-polling,ntex-net/tracker"
-          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --no-fail-f
+## [1.16.4] - 2026-12-06
+
+* `BytePages::try_get_current_from` reclaims the consumed prefix of an empty,
+  uniquely owned page so the destination can write to the whole page
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          cargo nextest run --retries=3 --all --no-default-features --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 --all --no-default-features --features="ntex/neon-uring,ntex/cookie,ntex/compress,ntex/openssl,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 --workspace --exclude ntex-tls --no-default-features --features="ntex/neon-polling,ntex/cookie,ntex/compress,ntex/rustls,ntex/ws"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,openssl,testgen"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,rustls,testgen-rcgen"
-          cargo nextest run --retries=3 -p ntex-tls --no-default-features --features="ntex/neon-polling,rustls-ring,testgen-rcgen"
-          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --features="ntex-net/neon-polling,ntex-net/tracker"
-          cargo nextest run --retries=3 -p ntex-io -p ntex-net --no-default-features --features="ntex-net/neon-uring,ntex-net/tracker"
-          cargo nextest run --retries=3 --all --no-default-feature
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e450c9bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `87cd36c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

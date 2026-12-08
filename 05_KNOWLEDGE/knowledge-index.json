@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T14:57:51.445Z",
+  "last_updated": "2026-12-08T15:08:54.765Z",
   "total_verified_learnings": 9263,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32454,
+  "total_items": 32459,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "fecdc9e0",
-      "content_hash": "61ef05b6cef1eef7af12c0cb79c039b9427ae2a6e179424c3df4454da9638199",
+      "source_version": "2820fab7",
+      "content_hash": "26aeb10fc3a2f2fc35bd54024d1220ee350eed3c0c977ea33f56c43d06a498c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:34:58.858Z"
+      "persisted_at": "2026-12-08T15:08:48.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -219174,8 +219174,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "e450c9bc",
-      "content_hash": "33bb0a69a35bb3872e9b7dda2ea10b317326cb7532f2ecd0ec6a786c76888f4d",
+      "source_version": "e635840d",
+      "content_hash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -219225,7 +219225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T16:04:01.404Z",
+      "verified_at": "2026-12-08T15:08:29.867Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219267,10 +219267,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "e450c9bc",
-      "content_hash": "16f6d4ad41420c032bb405a5925fa6b436804e06e74b616c0dac790c67167acc",
+      "source_version": "e635840d",
+      "content_hash": "bde3e2526a636e062e1974df81f27888ceef986eb4b91e18981f7e5b9d195855",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:04:02.258Z"
+      "persisted_at": "2026-12-08T15:08:30.852Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -219279,10 +219279,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "e450c9bc",
-      "content_hash": "0ba057e9d04b8ed532f0c8da751f5f1c98876a9aab3ae5c865d71abede7946da",
+      "source_version": "e635840d",
+      "content_hash": "51c65e28c7ae7c6b89803a312c77d0418110694b323e10d6ed270fc4cf5dee48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:04:02.475Z"
+      "persisted_at": "2026-12-08T15:08:31.138Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -219654,9 +219654,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebdb459391ff3e2223ae898978859a567ac20e7ad5a9cf50a4a1c88e5ecbe77d",
+      "content_hash": "b5a5faf67565c2bff50f70493a197b1ceabff6fc54cbeeee195a0c75d63a8e13",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:04:20.796Z"
+      "persisted_at": "2026-12-08T15:08:52.343Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -219666,9 +219666,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f7eaaa8d57f29da62f67050f8ddf804a122e5d3b05ec2e08456f56a3d5b748a",
+      "content_hash": "96791099a97aeea69a26b887417e7013afbf47361475ec9353ee8fe10c14c0b5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T16:04:21.074Z"
+      "persisted_at": "2026-12-08T15:08:52.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -219891,8 +219891,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "49160838",
-      "content_hash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
+      "source_version": "56b5fee9",
+      "content_hash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219995,6 +219995,11 @@
           "number": 12725,
           "title": "build the PostgreSQL 19 Nix package",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12939,
+          "title": "use a Wolfi runtime for Stressgres",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220002,7 +220007,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T08:17:40.705Z",
+      "verified_at": "2026-12-08T15:08:43.858Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220056,10 +220061,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "49160838",
-      "content_hash": "c34ee6a5f34b7559484fca02bc5fbd78f0049978acba6a29c41d1c1b2bdc639c",
+      "source_version": "56b5fee9",
+      "content_hash": "ae10639db4fbbfac50f21803256abcb0c33b8409d4bd9fffd438186d6c231898",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T08:17:42.131Z"
+      "persisted_at": "2026-12-08T15:08:44.979Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -222355,8 +222360,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "fecdc9e0",
-      "content_hash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
+      "source_version": "2820fab7",
+      "content_hash": "511dc8f43cdc79a801f8eff4c3c766ee92b6f2c2daad1bcc443a47fc54bac16e",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222779,6 +222784,11 @@
           "number": 12925,
           "title": "build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12940,
+          "title": "ship synthesize and profile in the Windows prebuilts, and test them on Windo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222786,7 +222796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:34:57.116Z",
+      "verified_at": "2026-12-08T15:08:47.378Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224248,10 +224258,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "e03d08f0",
-      "content_hash": "ade90726bdc41796f7630184603baebe05037f53084fe932e5e704272e38ab9d",
+      "source_version": "2820fab7",
+      "content_hash": "7998a79f7f202a206dd1e64336a7e013b28e5488d87daebd51a3443c61ac99df",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T12:31:58.969Z"
+      "persisted_at": "2026-12-08T15:08:48.243Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -256934,10 +256944,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "49160838",
-      "content_hash": "6ae41942433000e12090291482753bde6b0191d50db6c0335e0963e8faf22ae5",
+      "source_version": "56b5fee9",
+      "content_hash": "b03fbbab328fb55da8190282ecee37bb33544cfe05493366c50d048c98a57461",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T08:17:41.864Z"
+      "persisted_at": "2026-12-08T15:08:44.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -281091,26 +281101,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/stakater/Reloader",
-      "source_version": "772c4337",
+      "source_url": "https://github.com/smallstep/cli",
+      "source_version": "8574a8a0",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T16:35:01.799Z"
+      "verified_at": "2026-12-08T15:08:40.142Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VIUR-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-448M-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "stakater-reloader-learnings",
+      "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "4536909d14a01e977713f782103479e2c1997805693a3af8db5d06631ced88e3",
+      "content_hash": "3e98094ca2641d21bcbc4640970ea4073d6be5a33ddc945d71a640379061f4b5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T16:35:11.283Z"
+      "persisted_at": "2026-12-08T15:08:54.262Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -285914,7 +285924,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
+      "content_hash": "323a877b9f3d081a21990dc18d2a203e67076b0137edd55346ee61745963df30",
       "dossier_path": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "promoted_rules": [],
@@ -285923,7 +285933,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:58:06.279Z",
+      "verified_at": "2026-12-08T15:08:27.692Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285940,9 +285950,9 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "repository": "speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "5e80d712f5e377cb36ddad6557a48afac39c88ecc8d67754042af5f95e0c7487",
+      "content_hash": "fecbdc84d1c6c6e5f951863e3381611a9eb31af53daeba298519f75b17244d6c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:58:06.789Z"
+      "persisted_at": "2026-12-08T15:08:28.309Z"
     },
     "rule-8952": {
       "learning_id": "rule-8952",
@@ -286054,9 +286064,9 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "repository": "hf-speridlabs-idol-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f03d8f7a12cf8932aab13b3d0be37a916fce00d9b86a09f059b54be4bac4bbc",
+      "content_hash": "7fca53a6cc35ce02be4d13aadf32c5cf4814073a4d65ab38aab35638a4dc420c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T23:58:18.789Z"
+      "persisted_at": "2026-12-08T15:08:53.147Z"
     },
     "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil": {
       "item_id": "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil",
@@ -304141,8 +304151,8 @@
       "slug": "smallstep-cli",
       "platform": "github",
       "source_url": "https://github.com/smallstep/cli",
-      "source_version": "84b44730",
-      "content_hash": "8307a9c26c0402a0407c2ef7a755ce7b8a4b5fda00b8685576e145f696d9785e",
+      "source_version": "8574a8a0",
+      "content_hash": "b158fba8fa8d4cc54b299ea76ed34920c21a60e8cf1b7ae640452f34cfc3ada1",
       "dossier_path": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/smallstep-cli-learnings.md",
       "promoted_rules": [
@@ -304167,7 +304177,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:17:08.597Z",
+      "verified_at": "2026-12-08T15:08:40.142Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304183,10 +304193,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "repository": "smallstep/cli",
-      "source_version": "84b44730",
-      "content_hash": "787a3669eacf7785bb63ff43961a2a9980a0427634af080707c6a9a43465241e",
+      "source_version": "8574a8a0",
+      "content_hash": "e8d33da9b258da7c05edd3f255e494ad1716ec60c6210372d034c4bdd44fd27a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:17:09.710Z"
+      "persisted_at": "2026-12-08T15:08:41.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli",
@@ -304195,10 +304205,10 @@
       "relative_path": "08_VERIFICATION/smallstep-cli-verification-protocol-empirical-defect-shield-for-smallstep-cli.md",
       "title": "Verification Protocol: Empirical Defect Shield for smallstep/cli",
       "repository": "smallstep/cli",
-      "source_version": "84b44730",
-      "content_hash": "237d06846931e14ed11b88ef049125989d165b161f4e739c4a942801bb809364",
+      "source_version": "8574a8a0",
+      "content_hash": "06261f527ce9b24fe46321dc61796cac1b85198befed3e23093420d7f1d7d21f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:17:10.010Z"
+      "persisted_at": "2026-12-08T15:08:41.261Z"
     },
     "rule-9246": {
       "learning_id": "rule-9246",
@@ -304234,9 +304244,9 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d091fe716c8e7f3045f9b368e8c57fec6fc7fa0b8943542159bd8c37e4c3c7b",
+      "content_hash": "c3c9779d413f1b34b35db95b23b4944fa45739374c49fb86d7e358b0984463f2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:17:15.250Z"
+      "persisted_at": "2026-12-08T15:08:54.512Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-smallstep-cli-learnings",
@@ -304246,9 +304256,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for smallstep-cli-learnings",
       "repository": "smallstep-cli-learnings",
       "source_version": "HEAD",
-      "content_hash": "571d37d3a66a67169ac65237bcf4c1f1b5508c1da6c3812a4879bde6673ae0d0",
+      "content_hash": "dc04703d328301e72b9b08c2d46957e6157c6e88eac5b6365fb2e11a2a0d4079",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:17:15.600Z"
+      "persisted_at": "2026-12-08T15:08:54.765Z"
     },
     "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes": {
       "item_id": "candidate_directive-map-network-and-auth-token-errors-to-callable-error-codes",
@@ -451553,6 +451563,70 @@
       "content_hash": "270edd3a0f59efe7da15df6c1e9e3c55a88d564a02f8f7925f87f804ceda5246",
       "domain_letter": "B",
       "persisted_at": "2026-12-08T14:57:49.838Z"
+    },
+    "candidate_directive-bytepages-try_get_current_from-reclaims-the-consumed-prefix-of-an-empty-uniq": {
+      "item_id": "candidate_directive-bytepages-try_get_current_from-reclaims-the-consumed-prefix-of-an-empty-uniq",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42K2-bytepages-try_get_current_from-reclaims-the-consumed-prefix-of-an-empty-uniq.md",
+      "title": "`BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniq",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61777e3f59ad59626904e96f1b94385835584e53fab6dcdb714f8a5f285a96c7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-08T15:08:52.086Z"
+    },
+    "rule-12939": {
+      "learning_id": "rule-12939",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12939,
+      "title": "use a Wolfi runtime for Stressgres",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "56b5fee9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:08:43.858Z"
+    },
+    "candidate_directive-use-a-wolfi-runtime-for-stressgres": {
+      "item_id": "candidate_directive-use-a-wolfi-runtime-for-stressgres",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3WOV-use-a-wolfi-runtime-for-stressgres.md",
+      "title": "use a Wolfi runtime for Stressgres",
+      "repository": "paradedb/paradedb",
+      "source_version": "56b5fee9",
+      "content_hash": "6848239bd52b14e05175ca33a5f9189d586252b64739a3ad185ff01e35702aaa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T15:08:44.483Z"
+    },
+    "rule-12940": {
+      "learning_id": "rule-12940",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12940,
+      "title": "ship synthesize and profile in the Windows prebuilts, and test them on Windo",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "2820fab7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T15:08:47.378Z"
+    },
+    "candidate_directive-ship-synthesize-and-profile-in-the-windows-prebuilts-and-test-them-on-windo": {
+      "item_id": "candidate_directive-ship-synthesize-and-profile-in-the-windows-prebuilts-and-test-them-on-windo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZE4-ship-synthesize-and-profile-in-the-windows-prebuilts-and-test-them-on-windo.md",
+      "title": "ship synthesize and profile in the Windows prebuilts, and test them on Windo",
+      "repository": "dathere/qsv",
+      "source_version": "2820fab7",
+      "content_hash": "3409898fb964f44cb7bc03f47052e0633524034ba5446744257061ddae357819",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T15:08:47.985Z"
     }
   },
   "ai-builder-brain": {

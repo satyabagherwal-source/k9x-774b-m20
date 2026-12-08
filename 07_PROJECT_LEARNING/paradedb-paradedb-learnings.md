@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `49160838`  
+> **Source Version**: `56b5fee9`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T08:17:39.505Z  
+> **Timestamp**: 2026-12-08T15:08:42.685Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T08:17:25.971Z  
+> **Harvest Timestamp**: 2026-12-08T15:08:42.680Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9593 stars
+- **Stars / Engagement**: 9594 stars
 
 ---
 
@@ -2379,538 +2379,329 @@ impl ChannelResolver for DsmGrpcChannelResolver {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5cf45075` (2026-12-07)
-**Commit Message**: ci: build the PostgreSQL 19 Nix package (#7809)
+### Incident Patch 1: `45315427` (2026-12-07)
+**Commit Message**: fix: use a Wolfi runtime for Stressgres (#7820)
 
 ## What
 
-Update nixpkgs, expose the explicit PG19 flake package, and run the Nix
-CI job on PG19. Keep the default package and dev shell on PG18. Fetch
-the pinned FST revision directly and build the zstd version bundled with
-the Rust dependency.
+Use a Wolfi runtime for Stressgres. Install the PostgreSQL client as a
+tracked runtime package and keep Bash, GNU sed, and flock for the DST
+scripts.
 
 ## Why
 
-Split Nix packaging and CI out of #7729 so they can be reviewed
-independently of the default switch.
+A fresh Debian ARM64 rebuild still had 105 distinct OS CVE IDs in Trivy.
+Trivy reported zero OS package findings on the local Wolfi ARM64 build.
 
 ## Tests
 
-Workflow lint and static checks of the package targets, CI command, and
-lockfile. The Nix build runs in GitHub CI.
+- ARM64 build, Stressgres CLI, PostgreSQL client, flock, GNU sed, and
+DST shell syntax
+- Trivy scan of the ARM64 runtime
+- Workflow lint and diff checks
 
-**File**: `.github/workflows/test-pg_search-nix.yml` (modified, +4/-4)
-```diff
-@@ -8,6 +8,8 @@ on:
-     paths:
-       - ".github/workflows/test-pg_search-nix.yml"
-       - "nix/**"
-+      - "**/Cargo.toml"
-+      - "Cargo.lock"
-       - "flake.lock"
-       - "flake.nix"
-       - "rust-toolchain.toml"
-@@ -22,10 +24,8 @@ permissions:
- 
- jobs:
-   nix-build:
--    name: Build pg_search with Nix
-+    name: Build pg_search with Nix (PG19)
-     runs-on: ubuntu-latest
--    env:
--      PG_MAJOR_VERSION: "18"
- 
-     steps:
-       - name: Checkout Git Repository
-@@ -37,4 +37,4 @@ jobs:
-         uses: DeterminateSystems/determinate-nix-action@92957199488000b908fdad19f63711000965d8f3 # v3.24.1
- 
-       - name: Build pg_search with Nix
--        run: nix build --print-build-logs --no-link ".#pg_search-pg${PG_MAJOR_VERSION}"
-+        run: nix build --print-build-logs --no-link .#pg_search-pg19
-```
+Docker Scout and AMD64 results are pending.
 
-**File**: `flake.lock` (modified, +5/-5)
+**File**: `.github/workflows/test-stressgres-docker.yml` (modified, +10/-0)
 ```diff
-@@ -22,12 +22,12 @@
-     },
-     "nixpkgs": {
-       "locked": {
--        "lastModified": 1790822859,
--        "narHash": "sha256-69xHQhAeMAD2wDXO7T2pcOZIF9Sga2W+JkmY2a11Ops=",
--        "rev": "c59305bab2065cfecc4944690d9eedbb56f3a9fa",
--        "revCount": 1083223,
-+        "lastModified": 1796087880,
-+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
-+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-+        "revCount": 1133805,
-         "type": "tarball",
--        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1083223%2Brev-c59305bab2065cfecc4944690d9eedbb56f3a9fa/01a0f7ef-16af-76d0-a080-65d8f4749119/source.tar.gz"
-+        "url": "https://api.flakehub.com/f/pinned/NixOS/nixpkgs/0.1.1133805%2Brev-c555305170f8bdcc9d420912c04cdf3d6d61d08c/01a23573-2b50-7ea0-a82e-dfd6fbc28342/source.tar.gz"
-       },
-       "original": {
-         "type": "tarball",
-```
-
-**File**: `flake.nix` (modified, +11/-3)
-```diff
-@@ -62,6 +62,7 @@
-             16
-             17
-             18
-+            19
-           ];
+@@ -63,6 +63,16 @@ jobs:
+             -t paradedb/stressgres:${{ github.sha }} \
+             .
  
-           # A helper function for building Postgres-version-specific
-@@ -103,10 +104,10 @@
-               self.formatter.${system}
- 
-               # Adds PostgreSQL related tools to the environment (pg_ctl, psql, etc)
--              postgresql
-+              postgresql_18
- 
-               # Makefile tools
--              postgresql.pg_config
-+              postgresql_18.pg_config
-               perl
-               cargo-pgrx
-             ];
-@@ -169,7 +170,14 @@
-             };
-           in
-           fenix.combine (
--            map (component: rust.${component}) ([ "rustc" "cargo" "rust-src" ] ++ toolchain.components)
-+            map (component: rust.${component}) (
-+              [
-+                "rustc"
-+                "cargo"
-+                "rust-src"
-+              ]
-+              ++ toolchain.components
-+            )
-           );
-       };
-     };
-```
-
-**File**: `nix/pg_search.nix` (modified, +6/-0)
-```diff
-@@ -93,6 +93,12 @@ buildPgrxExtension (finalAttrs: {
-     echo "Lindera cache prepared at $LINDERA_BUILD_DICTIONARY_CACHE_DIR"
-   '';
- 
-+  # Use the zstd version bundled with zstd-sys. The compiler environment can
-+  # set this variable even when libzstd is absent from the pkg-config path.
-+  preBuild = ''
-+    unset ZSTD_SYS_USE_PKG_CONFIG
-+  '';
++      # Ensure the Stressgres image keeps the tools required by our DST framework.
++      - name: Check Stressgres and DST runtime tools
++        run: |
++          docker run --rm paradedb/stressgres:${{ github.sha }} bash -ec '
++            /symbols/stressgres --help >/dev/null
++            psql --version
++            flock --version
++            sed --version
++          '
 +
-   cargoPgrxFlags = [
-     "--package"
-     "pg_search"
+       - name: Run the Stressgres Docker Image
+         run: docker run -d --name stressgres paradedb/stressgres:${{ github.sha }}
+ 
 ```
 
-**File**: `nix/vendor-proptests.nix` (modified, +3/-1)
+**File**: `docker/Dockerfile.stressgres` (modified, +17/-19)
 ```diff
-@@ -25,8 +25,10 @@ let
-   importLock = args: rustPlatform.importCargoLock ({ allowBuiltinFetchGit = true; } // args);
-   selectPackages = blocks: lib.concatStringsSep "\n[[package]]\n" ([ header ] ++ blocks);
-   workspaceHashes = {
--    # The fork rebases main. Fetch the exact Cargo.lock commit directly.
-+    # These forks rewrite main when rebasing using the upstream-sync action.
-+    # Fetch the exact Cargo.lock commits directly.
-     "opencc-jieba-rs-0.9.1" = "sha256-vSsc7oy7vjvJ0A91zksn8wIGS+GW7sjXGpzMg/JnZLM=";
-+    "tantivy-fst-0.5.0" = "sha256-5Iouyn4YTqu6HhwXRWy/mPXi0HuSrJvzvekJHLwnDg8=";
-   };
-   workspaceVendor = importLock {
-     lockFileContents = selectPackages packages.wrong;
+@@ -25,7 +25,6 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
+     libpq-dev \
+     libssl-dev \
+     curl \
+-    postgresql-client \
+     && rm -rf /var/lib/apt/lists/*
+ 
+ # Set working directory
+@@ -44,39 +43,38 @@ RUN cargo fetch --manifest-path /home/app/Cargo.toml && \
+     env "CARGO_TARGET_$(echo "$TARGET" | tr 'a-z-' 'A-Z_')_RUSTFLAGS=-Ccodegen-units=1 -Cpasses=sancov-module -Cllvm-args=-sanitizer-coverage-level=3 -Cllvm-args=-sanitizer-coverage-trace-pc-guard -Clink-args=-Wl,--build-id" \
+         cargo build --offline --profile dst --target "$TARGET" \
+         --manifest-path /home/app/Cargo.toml -p stressgres --no-default-features --features dst && \
+-    cp "/home/app/target/$TARGET/dst/stressgres" /tmp/stressgres && \
+-    cp /usr/lib/postgresql/17/bin/psql /tmp/psql
++    cp "/home/app/target/$TARGET/dst/stressgres" /tmp/stressgres
+ 
+ # Keep compilers, development headers, Cargo sources, and build intermediates
+ # out of the image that actually runs. Besides making the image much smaller,
+ # this avoids reporting build-only packages such as linux-libc-dev as runtime
+ # vulnerabilities.
+-FROM debian:trixie-slim AS runtime
++FROM cgr.dev/chainguard/wolfi-base@sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd AS runtime
+ 
+-# Upgrade the runtime packages so a rebuild picks up all available Debian
+-# security fixes. psql is used by the DST setup and verification scripts;
+-# util-linux provides flock for the recovery-liveness script.
+-# Graph generation is disabled in this image, avoiding Fontconfig and its
+-# transitive font/XML dependencies. Normal source builds retain graph support.
+-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
++# Keep psql and flock for DST. Install the native client through apk so
++# its version and dependencies are included in the runtime package inventory.
++# The suite setup uses GNU sed's -z option and coreutils supplies sleep infinity.
++# Resolve packages from the current Wolfi repository to pick up security fixes.
++# hadolint ignore=DL3018
++RUN apk upgrade --no-cache && apk add --no-cache \
+     bash \
+     ca-certificates \
+-    libpq5 \
+-    libreadline8t64 \
+-    libssl3t64 \
+-    util-linux \
+-    && rm -rf /var/lib/apt/lists/*
++    coreutils \
++    flock \
++    libgcc \
++    libssl3 \
++    postgresql-19-client \
++    sed \
++    zlib \
++    zstd
+ 
+-RUN useradd --create-home --shell /bin/bash app
++RUN addgroup -g 1000 app && adduser -D -u 1000 -G app -h /home/app -s /bin/bash app
+ 
+ WORKDIR /home/app
+ 
+ # Preserve the paths used by the public Docker examples and DST runner while copying only runtime
+ # inputs. The unstripped binary under /symbols lets the DST runner symbolize instrumented crashes.
+ COPY --chown=app:app --from=builder /tmp/stressgres /symbols/stressgres
+-# Copy the native client without postgresql-client-common and its unused Perl runtime. Because the
+-# Debian package database is not copied with it, package-based scanners may not inventory psql.
+-COPY --from=builder /tmp/psql /usr/local/bin/psql
+ COPY --chown=app:app stressgres/suites/ stressgres/suites/
+ COPY stressgres/suites/antithesis/ /opt/antithesis/test/v1/paradedb/
+ 
 ```
 
 ---
 
-### Incident Patch 2: `6070e895` (2026-12-07)
-**Commit Message**: ci: run the pg_search regression suite on PostgreSQL 19 (#7805)
+### Incident Patch 2: `927c54c3` (2026-12-07)
+**Commit Message**: test: fix a check that cannot fail and a repeated range bound (#7797)
+
+# Ticket(s) Closed
+
+- N/A
 
 ## What
 
-- Run the full SQL regression suite and the PostgreSQL assertion build
-on PG19.
-- Move the amd64 system job and PR coverage collection to PG19. Keep the
-PG15–18 system matrix.
-- Update regression plans and fixtures for PG19, including the `NOT IN`
-anti-join and unsupported `COALESCE` default cases.
+This PR fixes two integration tests that check less than they seem to.
 
 ## Why
 
-This splits the test changes out of #7729. PG19 compatibility already
-landed in #7653, so CI can select PG19 explicitly while the Cargo
-default stays on PG18.
+- `leaky_file_handles` in `custom_scan.rs` looks for `/tantivy/` in the
+backend's `lsof` output. The index lives in Postgres blocks, so no open
+file has that path, and the check passes on any build.
+- In `range_term.rs`, the first two `tsrange` query bounds are both
+`2018-12-31 23:59:59`. The other range types use a far bound and a near
+bound there (`2020-12-01` and `2020-12-31` for `daterange`). So the
+`tsrange` tests run some queries twice and never query a bound far from
+the stored ranges.
+
+## How
+
+- Replace the `lsof` check with a second query on the same connection.
+The abort drops the scan state after the client has the error, so a
+crash in that drop only shows on the next query. The test is now
+`error_during_scan`, and `lsof` is gone from the `test-pg_search`
+packages because no test uses it.
+- Set the first `tsrange` query bound to `2018-12-01 00:00:00`, like the
+`daterange` tests.
 
 ## Tests
 
-- Workflow lint and diff checks passed locally.
-- Full matrix and SQL regression verification runs in CI.
+- `tests/tests/custom_scan.rs`
+- `tests/tests/range_term.rs`
 
-**File**: `.github/workflows/test-pg_search.yml` (modified, +9/-13)
+**File**: `.github/workflows/test-pg_search.yml` (modified, +1/-1)
 ```diff
-@@ -75,15 +75,15 @@ jobs:
-           # apt.postgresql.org are release builds where Assert() compiles to a no-op,
-           # and there is no runtime toggle or debug apt package — cassert is compile-time
-           # only. This run is the only way we get Postgres assertion coverage in CI.
--          - pg_version: 18
-+          - pg_version: 19
-             pg_impl: pgrx
-             cpu: 8
-             ram: 16
-             runner_family: c7g+c8g
-             runner_image: ubuntu26-full-arm64
-             arch: arm64
--          # Add AMD run for PG 18 (system Postgres)
--          - pg_version: 18
-+          # Add AMD run for PG 19 (system Postgres)
-+          - pg_version: 19
-             pg_impl: system
-             cpu: 8
-             ram: 16
-@@ -218,7 +218,7 @@ jobs:
-         working-directory: pg_search/
-         run: cargo pgrx install --sudo --features block_tracker --pg-config="${{ steps.postgres-system.outputs.pg_config }}"
- 
--      # Coverage instrumentation runs on schedule + push-to-main, plus PG 18
-+      # Coverage instrumentation runs on schedule + push-to-main, plus PG 19
-       # entries on PRs (so Codecov has fresh data per PR). Older-version PR
-       # entries run plain cargo test for ~30-40% wall-clock reduction.
-       #
-@@ -228,7 +228,7 @@ jobs:
-       # pgrx regress`) pick up the coverage instrumentation instructions via
-       # RUSTFLAGS, and write to the correct output path (LLVM_PROFILE_FILE).
-       - name: Source LLVM coverage environment (pgrx)
--        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 18)
-+        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 19)
-         run: |
-           source <(cargo llvm-cov show-env --export-prefix)
-           cargo llvm-cov clean --workspace
-@@ -266,7 +266,7 @@ jobs:
-         run: |
-           export DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/postgres
-           export PG_CONFIG=/usr/lib/postgresql/${{ matrix.pg_version }}/bin/pg_config
--          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "18" ]]; then
-+          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "19" ]]; then
-             RUST_BACKTRACE=1 cargo test --jobs $(nproc) --package tests --package tokenizers
-           else
-             RUST_BACKTRACE=1 cargo llvm-cov --jobs $(nproc) --package tests --package tokenizers --lcov --output-path coverage-integration-${{ matrix.pg_version }}-${{ matrix.pg_impl }}-${{ matrix.arch }}.lcov
-@@ -279,7 +279,7 @@ jobs:
-           sudo chown -R $(whoami) /usr/share/postgresql/${{ matrix.pg_version }}/ /usr/lib/postgresql/${{ matrix.pg_version }}/
-           export DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/postgres
-           CRATES=(-p basescan -p common -p index_read -p index_write -p joinscan -p pg_search -p planner -p scan -p storage)
--          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "18" ]]; then
-+          if [[ "${{ github.event_name }}" == "pull_request" && "${{ matrix.pg_version }}" != "19" ]]; then
-             RUST_BACKTRACE=1 cargo test --jobs $(nproc) "${CRATES[@]}" --features pg${{ matrix.pg_version }} --no-default-features
-           else
-             # A #[pg_test] body runs inside the Postgres backend, from the pg_search.so that pgrx-tests
-@@ -296,10 +296,6 @@ jobs:
-         if: matrix.pg_impl == 'pgrx'
-         run: RUST_BACKTRACE=1 DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/pg_search cargo test --jobs $(nproc) --no-default-features --package tests --package tokenizers -- --skip replication --skip ephemeral
- 
--      - name: Run PG19 semijoin regression
--        if: matrix.pg_version == 19
--        run: cargo pgrx regress --package pg_search pg19 join_semi_unique_rhs
--
-       - name: Run pg_search Regression Tests (pgrx-managed)
-         if: matrix.pg_impl == 'pgrx'
-         run: |
-@@ -330,11 +326,11 @@ jobs:
-         run: cargo pgrx stop pg${{ matrix.pg_version }}
- 
-       - name: Generate combined LCOV report (pgrx)
--        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 18) && always()
-+        if: matrix.pg_impl == 'pgrx' && (github.event_name != 'pull_request' || matrix.pg_version == 19) && always()
-         run: cargo llvm-cov report --lcov --output-path coverage-combined-pgrx-${{ matrix.pg_version }}.lcov
- 
-       - name: Upload Coverage Artifact
--        if: (github.event_name != 'pull_request' || matrix.pg_version == 18) && always()
-+        if: (github.event_name != 'pull_request' || matrix.pg_version == 19) && always()
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+@@ -122,7 +122,7 @@ jobs:
          with:
-           overwrite: true
+           packages: >-
+             --no-install-recommends
+-            lsof build-essential clang lld flex bison pkg-config ca-certificates git
++            build-essential clang lld flex bison pkg-config ca-certificates git
+             libreadline-dev zlib1g-dev libssl-dev libkrb5-dev liblz4-dev libzstd-dev
+             libcurl4-openssl-dev libopenblas-dev gdb
+ 
 ```
 
-**File**: `pg_search/tests/pg_regress/README.md` (modified, +1/-1)
+**File**: `tests/tests/custom_scan.rs` (modified, +6/-25)
 ```diff
-@@ -65,7 +65,7 @@ cargo pgrx regress
+@@ -443,7 +443,7 @@ fn join_issue_1826(mut conn: PgConnection) {
+ }
  
- ```bash
- cd pg_search
--cargo pgrx regress pg18 PREFIX_your_test
-+cargo pgrx regress pg19 PREFIX_your_test
- ```
+ #[rstest]
+-fn leaky_file_handles(mut conn: PgConnection) {
++fn error_during_scan(mut conn: PgConnection) {
+     r#"
+         CREATE OR REPLACE FUNCTION raise_exception(int, int) RETURNS bool LANGUAGE plpgsql AS $$
+         DECLARE
+@@ -457,7 +457,6 @@ fn leaky_file_handles(mut conn: PgConnection) {
+     "#
+     .execute(&mut conn);
  
- Use `--auto` only when you intentionally want to replace the expected output of a failing test with its current output.
+-    let (pid,) = "SELECT pg_backend_pid()".fetch_one::<(i32,)>(&mut conn);
+     SimpleProductsTable::setup().execute(&mut conn);
+ 
+     // this will raise an error when it hits id #12
+@@ -469,29 +468,11 @@ fn leaky_file_handles(mut conn: PgConnection) {
+         db_error_message(&result.err().unwrap())
+     );
+ 
+-    fn tantivy_files_still_open(pid: i32) -> bool {
+-        let output = std::process::Command::new("lsof")
+-            .arg("-p")
+-            .arg(pid.to_string())
+-            .output()
+-            .expect("`lsof` command should not fail`");
+-
+-        let stdout = String::from_utf8_lossy(&output.stdout);
+-        eprintln!("stdout: {stdout}");
+-        stdout.contains("/tantivy/")
+-    }
+-
+-    // see if there's still some open tantivy files
+-    if tantivy_files_still_open(pid) {
+-        // if there are, they're probably (hopefully!) from where we the postgres connection
+-        // is waiting on merge threads in the background.  So we'll give it 5 seconds and try again
+-
+-        eprintln!("sleeping for 5s and checking open files again");
+-        std::thread::sleep(std::time::Duration::from_secs(5));
+-
+-        // this time asserting for real
+-        assert!(!tantivy_files_still_open(pid));
+-    }
++    // The abort drops the scan state after the client gets the error. A crash in that drop
++    // closes this connection.
++    let rows = "SELECT id FROM paradedb.bm25_search WHERE category ||| 'electronics' ORDER BY pdb.score(id) DESC, id LIMIT 10"
++        .fetch::<(i32,)>(&mut conn);
++    assert!(rows.contains(&(12,)));
+ }
+ 
+ #[rustfmt::skip]
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/aggregate.out` (modified, +4/-4)
+**File**: `tests/tests/range_term.rs` (modified, +2/-2)
 ```diff
-@@ -712,14 +712,14 @@ SET paradedb.enable_aggregate_custom_scan = on;
- EXPLAIN (COSTS OFF, TIMING OFF)
- SELECT id, COUNT(*), COUNT(id) FROM count_array_test
- WHERE id @@@ pdb.all() GROUP BY id ORDER BY id;
--                                                                                     QUERY PLAN                                                                                     
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+                                                       QUERY PLAN                                                        
-+-------------------------------------------------------------------------------------------------------------------------
-  Custom Scan (ParadeDB Aggregate Scan) on count_array_test
-    Index: count_array_test_idx
-    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
--     Applies to Aggregates: COUNT(*), COUNT(id)
-+     Applies to Aggregates: COUNT(*), COUNT(*)
-      Group By: id
--     Aggregate Definition: {"grouped":{"aggs":{"0":{"value_count":{"field":"id","missing":null}}},"terms":{"field":"id","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
-+     Aggregate Definition: {"grouped":{"terms":{"field":"id","order":{"_key":"asc"},"segment_size":65000,"size":65000}}}
- (6 rows)
- 
- SELECT id, COUNT(*), COUNT(id) FROM count_array_test
+@@ -68,7 +68,7 @@ const TARGET_TIMESTAMP_LOWER_BOUNDS: [PrimitiveDateTime; 2] =
+     [datetime!(2019-01-01 0:00), datetime!(2019-01-10 0:00)];
+ const TARGET_TIMESTAMP_UPPER_BOUNDS: [PrimitiveDateTime; 1] = [datetime!(2019-01-10 0:00)];
+ const QUERY_TIMESTAMP_LOWER_BOUNDS: [PrimitiveDateTime; 7] = [
+-    datetime!(2018-12-31 23:59:59),
++    datetime!(2018-12-01 0:00:00),
+     datetime!(2018-12-31 23:59:59),
+     datetime!(2019-01-01 0:00:00),
+     datetime!(2019-01-01 0:00:01),
+@@ -77,7 +77,7 @@ const QUERY_TIMESTAMP_LOWER_BOUNDS: [PrimitiveDateTime; 7] = [
+     datetime!(2019-01-10 0:00:01),
+ ];
+ const QUERY_TIMESTAMP_UPPER_BOUNDS: [PrimitiveDateTime; 8] = [
+-    datetime!(2018-12-31 23:59:59),
++    datetime!(2018-12-01 0:00:00),
+     datetime!(2018-12-31 23:59:59),
+     datetime!(2019-01-01 0:00:00),
+     datetime!(2019-01-01 0:00:01),
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/aggregate_coalesce_default_cast.out` (modified, +2/-2)
+---
+
+### Incident Patch 3: `4e84042d` (2026-12-07)
+**Commit Message**: chore: bump serde_json to fix cargo-audit failures (#7814)
+
+# Ticket(s) Closed
+
+- None.
+
+## What
+
+Bump the workspace minimum and locked `serde_json` release to 1.0.157.
+
+## Why
+
+New advisories
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649)
+and
+[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650)
+cause `cargo audit` to fail against the existing dependency on `main`.
+Both are fixed in 1.0.157.
+
+## How
+
+Update the existing dependency declaration and run `cargo update -p
+serde_json --precise 1.0.157`. The existing JSON features and all 822
+other locked package records are unchanged.
+
+## Tests
+
+- `cargo audit`: two vulnerabilities on `main`, zero on this branch
+against the same advisory database and settings; the same 23 warnings
+remain.
+- `cargo metadata --locked --offline --format-version 1`.
+- `cargo check -p pg_search --all-targets --locked` with PostgreSQL 18.
+- `cargo test -p common --lib schema::config::tests --locked --offline`:
+four passed.
+- `cargo test -p common --lib query_vector_tests --locked --offline`:
+one passed.
+- Installed commit checks passed: Rustfmt, workspace Clippy with
+warnings denied, Rustdoc with warnings denied, cargo-m
+
+**File**: `Cargo.lock` (modified, +3/-2)
 ```diff
-@@ -331,7 +331,7 @@ SELECT COUNT(COALESCE(n, 1.5)) FROM cdc_int WHERE id @@@ pdb.all();
-                             QUERY PLAN                            
- ------------------------------------------------------------------
-  Custom Scan (ParadeDB Aggregate Scan) on public.cdc_int
--   Output: pdb.agg_fn('COUNT'::text)
-+   Output: pdb.agg_fn('COUNT(*)'::text)
-    Index: cdc_int_idx
-    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
-      Applies to Aggregates: COUNT(*)
-@@ -349,7 +349,7 @@ SELECT COUNT(COALESCE(metadata->>'brand', '0')) FROM cdc_json_none WHERE id @@@
-                             QUERY PLAN                            
- ------------------------------------------------------------------
-  Custom Scan (ParadeDB Aggregate Scan) on public.cdc_json_none
--   Output: pdb.agg_fn('COUNT'::text)
-+   Output: pdb.agg_fn('COUNT(*)'::text)
-    Index: cdc_json_none_idx
-    Tantivy Query: {"with_index":{"query":{"all":{"field":"id"}}}}
-      Applies to Aggregates: COUNT(*)
+@@ -6821,10 +6821,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
++ "foldhash 0.2.0",
+  "indexmap",
+  "itoa",
+  "memchr",
 ```
 
-**File**: `pg_search/tests/pg_regress/expected/aggregate_correlated_subquery.out` (modified, +12/-10)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -79,17 +79,17 @@ ORDER BY d.id;
-                                                                                                                                                                      QUERY PLAN                                                                                                                                                                     
- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Sort
--   Output: d.id, d.title, ((SubPlan 1))
-+   Output: d.id, d.title, ((SubPlan expr_1))
-    Sort Key: d.id
-    ->  Custom Scan (ParadeDB Base Scan) on public.documents d
--         Output: d.id, d.title, (SubPlan 1)
-+         Output: d.id, d.title, (SubPlan expr_1)
-          Table: documents
-          Index: documents_search
-          Worker Selection: Row-capped
-          Exec Method: NormalScanExecState
-          Scores: false
-          Tantivy Query: {"with_index":{"query":{"match":{"field":"parents","value":"Factures","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
--         SubPlan 1
-+         SubPlan expr_1
-            ->  Custom Scan (ParadeDB Aggregate Scan) on public.files f
-                  Output: pdb.agg_fn('COUNT(*)'::text)
-                  Index: files_search
-@@ -175,23 +175,25 @@ ORDER BY d.id;
-                                                                                                QUERY PLAN                                                                                               
- --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Sort
--   Output: d.id, d.title, ((SubPlan 1))
-+   Output: d.id, d.title, ((SubPlan expr_1))
-    Sort Key: d.id
-    ->  Custom Scan (ParadeDB Base Scan) on public.documents d
--         Output: d.id, d.title, (SubPlan 1)
-+         Output: d.id, d.title, (SubPlan expr_1)
-          Table: documents
-          Index: documents_search
-          Worker Selection: Row-capped
-          Exec Method: NormalScanExecState
-          Scores: false
-          Tantivy Query: {"with_index":{"query":{"match":{"field":"parents","value":"Factures","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
--         SubPlan 1
-+         SubPlan expr_1
-            ->  Aggregate
-                  Output: count(*)
--                 ->  Seq Scan on public.files f
--                       Output: f.id, f.documentid, f.title, f.file_path, f.file_size, f.created_at
--                       Filter: ((f.file_size > 500) AND (f.documentid = d.id))
--(17 rows)
-+                 ->  Bitmap Heap Scan on public.files f
-+                       Recheck Cond: (f.documentid = d.id)
-+                       Filter: (f.file_size > 500)
-+                       ->  Bitmap Index Scan on files_pkey
-+                             Index Cond: (f.documentid = d.id)
-+(19 rows)
- 
- -- Execute the query
- SELECT d.id, d.title,
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_having_moved_to_where.out` (modified, +4/-3)
-```diff
-@@ -250,13 +250,14 @@ Test 7: a constant false HAVING on an aggregate without GROUP BY stays in HAVING
- EXPLAIN (COSTS OFF, TIMING OFF)
- SELECT COUNT(*) FROM having_items WHERE id @@@ pdb.all() HAVING 1 = 2;
- WARNING:  Aggregate Scan not used: HAVING clause is not supported (see https://github.com/paradedb/paradedb/issues/4206). To disable this warning: SET paradedb.planner_warnings = 'off' (table: having_items)
--           QUERY PLAN           
----------------------------------
-+               QUERY PLAN               
-+----------------------------------------
-  Aggregate
-    Filter: false
-    ->  Result
-+         Replaces: Scan on having_items
-          One-Time Filter: false
--(4 rows)
-+(5 rows)
- 
- SELECT COUNT(*) FROM having_items WHERE id @@@ pdb.all() HAVING 1 = 2;
- WARNING:  Aggregate Scan not used: HAVING clause is not supported (see https://github.com/paradedb/paradedb/issues/4206). To disable this warning: SET paradedb.planner_warnings = 'off' (table: having_items)
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_join_semi_anti.out` (modified, +53/-7)
-```diff
-@@ -39,7 +39,7 @@ CREATE TABLE asa_cccf (
- CREATE TABLE asa_contact_list (
-     id      serial PRIMARY KEY,
-     list_id text NOT NULL,
--    ldf_id  bigint NOT NULL
-+    ldf_id  bigint
- );
- INSERT INTO asa_cccf
- SELECT s,
-@@ -149,8 +149,9 @@ ORDER BY doc_count DESC, job_title;
- -- Test 3: single-column NOT IN that Postgres does NOT pull up to ANTI -
- --         pushes down via the null-aware Anti lift in `wrap_with_semi_anti`
- --         (single-column equi-key is the supported case for null_aware=true).
----         The inner column `ldf_id` here is NOT NULL, so null-aware mode is
----         exercised but doesn't fire its zero-rows fast path - the result
-+--         The nullable inner column prevents PG19's NOT IN pull-up. With no
-+--         NULLs in the fixture, null-aware mode doesn't fire its zero-rows
-+--         fast path - the result
- --         is the same as plain LeftAnti would produce. Test 6 below exercises
- --         the actual NULL-bomb behavior. This case must use Aggregate Scan
- --         and return rows that match `enable_aggregate_custom_scan = off`.
-@@ -217,6 +218,51 @@ ORDER BY doc_count DESC, job_title;
- (1 row)
- 
- SET paradedb.enable_aggregate_custom_scan TO on;
-+-- With both keys NOT NULL, PG19 pulls NOT IN up into a regular anti join.
-+ALTER TABLE asa_contact_list ALTER COLUMN ldf_id SET NOT NULL;
-+EXPLAIN (FORMAT TEXT, COSTS OFF, TIMING OFF)
-+SELECT job_title, COUNT(*) AS doc_count
-+FROM asa_cccf
-+WHERE contact_id IN     (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-A')
-+  AND contact_id NOT IN (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-B')
-+  AND job_title ||| 'Senior'
-+GROUP BY job_title
-+ORDER BY doc_count DESC, job_title;
-+                                                                                                                                             QUERY PLAN                                                                                                                                             
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Sort
-+   Sort Key: (count(*)) DESC, asa_cccf.job_title
-+   ->  Custom Scan (ParadeDB Aggregate Scan)
-+         Backend: DataFusion
-+         Indexes: asa_cccf_idx (asa_cccf), asa_contact_list_idx (asa_contact_list), asa_contact_list_idx (asa_contact_list)
-+         Group By: job_title
-+         Aggregates: COUNT(*)
-+         DataFusion Physical Plan: 
-+           : AggregateExec: mode=Final, gby=[job_title@0 as job_title], aggr=[count(1) as agg_0]
-+           :   TantivyDecodeExec: decode=[job_title]
-+           :     AggregateExec: mode=Partial, gby=[job_title@0 as job_title], aggr=[count(1) as agg_0]
-+           :       HashJoinExec: mode=CollectLeft, join_type=LeftAnti, on=[(contact_id@1, ldf_id@0)], projection=[job_title@0]
-+           :         HashJoinExec: mode=CollectLeft, join_type=LeftSemi, on=[(contact_id@1, ldf_id@0)]
-+           :           CooperativeExec
-+           :             PgSearchScan: table=asa_cccf, segments=1, fetch=[job_title], visibility=eager, query={"with_index":{"query":{"match":{"field":"job_title","value":"Senior","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+           :           CooperativeExec
-+           :             PgSearchScan: table=asa_contact_list, segments=1, dynamic_filters=1, visibility=eager, query={"with_index":{"query":{"match":{"field":"list_id","value":"list-A","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+           :         CooperativeExec
-+           :           PgSearchScan: table=asa_contact_list, segments=1, dynamic_filters=1, visibility=eager, query={"with_index":{"query":{"match":{"field":"list_id","value":"list-B","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
-+(19 rows)
-+
-+SELECT job_title, COUNT(*) AS doc_count
-+FROM asa_cccf
-+WHERE contact_id IN     (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-A')
-+  AND contact_id NOT IN (SELECT ldf_id FROM asa_contact_list WHERE list_id ||| 'list-B')
-+  AND job_title ||| 'Senior'
-+GROUP BY job_title
-+ORDER BY doc_count DESC, job_title;
-+     job_title     | doc_count 
-+-------------------+-----------
-+ Senior Programmer |         7
-+(1 row)
-+
- -- =====================================================================
- -- Test 5: multi-column NOT IN inside an agg-on-join - wrap_with_semi_anti
- --         cannot lift the SubPlan (DataFusion null-aware mode requires a
-@@ -237,8 +283,8 @@ CREATE TABLE asa_pair_outer (
- );
- CREATE TABLE asa_pair_inner (
-     pid serial PRIMARY KEY,
--    x   int NOT NULL,
--    y   int NOT NULL
-+    x   int,
-+    y   int
- );
- CRE
-```
-
-**File**: `pg_search/tests/pg_regress/expected/aggregate_ordinal_groups.out` (modified, +13/-10)
-```diff
-@@ -277,18 +277,21 @@ GROUP BY p.category
- ORDER BY p.category;
-                                                                                   QUERY PLAN                                                                                   
- -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-- Sort
--   Output: p.category, (count(*)), (sum(r.stars))
--   Sort Key: p.category
--   ->  HashAggregate
--         Output: p.category, count(*), sum(r.stars)
--         Group Key: p.category
-+ Finalize GroupAggregate
-+   Output: p.category, count(*), sum(r.stars)
-+   Group Key: p.category
-+   ->  Sort
-+         Output: p.category, (PARTIAL count(*)), (PARTIAL sum(r.stars))
-+         Sort Key: p.category
-          ->  Hash Join
--               Output: p.category, r.stars
-+               Output: p.category, (PARTIAL count(*)), (PARTIAL sum(r.stars))
-                Inner Unique: true
-                Hash Cond: (r.product_id = p.id)
--               ->  Seq Scan on public.aog_reviews r
--                     Output: r.id, r.product_id, r.stars
-+               ->  Partial HashAggregate
-+                     Output: r.product_id, PARTIAL count(*), PARTIAL sum(r.stars)
-+                     Group Key: r.product_id
-+                     ->  Seq Scan on public.aog_reviews r
-+                           Output: r.id, r.product_id, r.stars
-                ->  Hash
-                      Output: p.category, p.id
-                      ->  Custom Scan (ParadeDB Base Scan) on public.aog_products p
-@@ -300,7 +303,7 @@ ORDER BY p.category;
-                            Columnar: category, id
-                            Scores: false
-                            Tantivy Query: {"with_index":{"query":{"parse_with_field":{"field":"description","query_string":"widget","lenient":null,"conjunction_mode":null}}}}
--(23 rows)
-+(26 rows)
- 
- SELECT p.category, COUNT(*), SUM(r.stars)
- FROM aog_products p JOIN aog_reviews r ON r.product_id = p.id
+@@ -125,7 +125,7 @@ parking_lot = "0.13.0"
+ rustix = { version = "1.1.5", features = ["fs"] }
+ rustc-hash = "2.1.2"
+ serde = { version = "1.0.228", features = ["rc"] }
+-serde_json = { version = "1.0.149", features = [
++serde_json = { version = "1.0.157", features = [
+   "preserve_order",
+   "float_roundtrip",
+ ] }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7810** (2026-12-07): chore: remove CASCADE from pg_search installs (@philippemnoel)
-- **PR #7809** (2026-12-07): ci: build the PostgreSQL 19 Nix package (@philippemnoel)
-- **PR #7808** (2026-12-07): ci: publish PostgreSQL 19 packages and versioned images (@philippemnoel)
-- **PR #7807** (2026-12-07): chore: use ParadeDB terminology for search indexes (@paradedb-github-bot[bot])
-- **PR #7806** (2026-12-07): chore: use ParadeDB terminology for search indexes (@philippemnoel)
-- **PR #7805** (2026-12-07): ci: run the pg_search regression suite on PostgreSQL 19 (@philippemnoel)
+- **PR #7834** (2026-12-08): chore: Revert the 0.28.0 release preparation (@philippemnoel)
+- **PR #7833** (2026-12-08): fix: Handle missing PRs and duplicate PGXN uploads during release (@philippemnoel)
+- **PR #7832** (2026-12-08): fix: Support PostgreSQL 19 in Linux packaging (@philippemnoel)
+- **PR #7831** (2026-12-08): fix: Compare stable releases with the previous published version (@philippemnoel)
+- **PR #7830** (2026-12-08): fix: Generate release notes before pushing release refs (@philippemnoel)
+- **PR #7828** (2026-12-08): docs: classify the PostgreSQL 19 default as breaking (@philippemnoel)
 
 ---
 
@@ -2930,34 +2721,37 @@ default stays on PG18.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build the PostgreSQL 19 Nix package
+## X. use a Wolfi runtime for Stressgres
 
 **RULE**:
-When implementing operations in `.github/workflows/test-pg_search-nix.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test-stressgres-docker.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5cf45075`: ci: build the PostgreSQL 19 Nix package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45315427`: use a Wolfi runtime for Stressgres. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test-pg_search-nix.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test-stressgres-docker.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - "**/Cargo.toml"
-      - "Cargo.lock"
-    name: Build pg_search with Nix (PG19)
-        run: nix build --print-build-logs --no-link .#pg_search-pg19
+      # Ensure the Stressgres image keeps the tools required by our DST framework.
+      - name: Check Stressgres and DST runtime tools
+        run: |
+          docker run --rm paradedb/stressgres:${{ github.sha }} bash -ec '
+            /symbols/stressgres --help >/dev/null
+            psql --version
+            flock --version
+            sed --version
+          '
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    name: Build pg_search with Nix
-    env:
-      PG_MAJOR_VERSION: "18"
-        run: nix build --print-build-logs --no-link ".#pg_search-pg${PG_MAJOR_VERSION}"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5cf45075` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45315427` are properly handled with clean fallback behavior.

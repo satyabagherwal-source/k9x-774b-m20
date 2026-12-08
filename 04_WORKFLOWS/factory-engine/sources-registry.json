@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T14:57:48.528Z",
-    "lastVerified": "2026-12-08T14:57:48.528Z",
+    "lastChecked": "2026-12-08T15:08:51.251Z",
+    "lastVerified": "2026-12-08T15:08:51.251Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,22 +140,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T14:23:15.317Z",
-    "lastVerified": "2026-12-08T14:23:15.317Z",
+    "lastChecked": "2026-12-08T15:08:46.183Z",
+    "lastVerified": "2026-12-08T15:08:46.183Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
-    "promotedRulesCount": 0,
+    "contentHash": "511dc8f43cdc79a801f8eff4c3c766ee92b6f2c2daad1bcc443a47fc54bac16e",
+    "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fecdc9e0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk-ai/rtk",
@@ -481,11 +480,21 @@
     "revisionIdentifier": "c589078a"
   },
   "smallstep-cli": {
-    "name": "cli",
+    "name": "smallstep/cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-08T06:41:21.726Z",
-    "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-08T06:41:21.726Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-08T15:08:39.375Z",
+    "lastVerified": "2026-12-08T15:08:39.375Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-smallstep-cli",
+    "contentHash": "b158fba8fa8d4cc54b299ea76ed34920c21a60e8cf1b7ae640452f34cfc3ada1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -2367,14 +2376,14 @@
     "officialUrl": "https://github.com/paradedb/paradedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T08:17:25.971Z",
-    "lastVerified": "2026-12-07T08:17:25.971Z",
+    "lastChecked": "2026-12-08T15:08:42.680Z",
+    "lastVerified": "2026-12-08T15:08:42.680Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
+    "contentHash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6020,22 +6029,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ntex-rs-ntex": {
-    "name": "ntex",
+    "name": "ntex-rs/ntex",
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T00:18:14.997Z",
-    "lastVerified": "2026-12-07T00:18:14.997Z",
+    "lastChecked": "2026-12-08T15:08:29.472Z",
+    "lastVerified": "2026-12-08T15:08:29.472Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "33bb0a69a35bb3872e9b7dda2ea10b317326cb7532f2ecd0ec6a786c76888f4d",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e450c9bc"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -6251,9 +6259,9 @@
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
     "officialUrl": "https://github.com/pytest-dev/pytest-testinfra",
-    "lastChecked": "2026-12-07T11:32:20.791Z",
+    "lastChecked": "2026-12-08T15:08:32.062Z",
     "revisionIdentifier": "04cccc39",
-    "lastVerified": "2026-12-07T11:32:20.791Z"
+    "lastVerified": "2026-12-08T15:08:32.062Z"
   },
   "ydb-platform-ydb": {
     "name": "ydb-platform/ydb",
@@ -10731,9 +10739,9 @@
   "shubham0812-swiftui-animations": {
     "name": "SwiftUI-Animations",
     "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
-    "lastChecked": "2026-12-05T14:37:07.538Z",
+    "lastChecked": "2026-12-08T15:08:29.552Z",
     "revisionIdentifier": "494a3635",
-    "lastVerified": "2026-12-05T14:37:07.538Z"
+    "lastVerified": "2026-12-08T15:08:29.552Z"
   },
   "scrapy-plugins-scrapy-deltafetch": {
     "name": "scrapy-deltafetch",
@@ -13718,12 +13726,12 @@
     "officialUrl": "https://huggingface.co/speridlabs/idol",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T23:58:05.851Z",
-    "lastVerified": "2026-12-03T23:58:05.851Z",
+    "lastChecked": "2026-12-08T15:08:27.139Z",
+    "lastVerified": "2026-12-08T15:08:27.139Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-speridlabs-idol",
-    "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
+    "contentHash": "323a877b9f3d081a21990dc18d2a203e67076b0137edd55346ee61745963df30",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

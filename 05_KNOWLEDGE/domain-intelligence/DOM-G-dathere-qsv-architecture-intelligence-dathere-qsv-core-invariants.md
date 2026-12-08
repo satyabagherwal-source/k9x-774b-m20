@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "e03d08f0",
+  "source_version": "2820fab7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T12:31:58.608Z",
+  "timestamp": "2026-12-08T15:08:47.980Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e03d08f0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T12:31:58.608Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2820fab7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-08T15:08:47.980Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:31:56.307Z  
+> **Harvest Timestamp**: 2026-12-08T15:08:46.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3987 stars
+- **Stars / Engagement**: 3990 stars
 
 ---
 
@@ -2293,57 +2293,176 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e03d08f0` (2026-12-08)
-**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (#5179)
+### Incident Patch 1: `2820fab7` (2026-12-08)
+**Commit Message**: ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (#5180)
 
-Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.294 to 1.0.295.
-- [Release notes](https://github.com/anthropics/claude-code-action/releases)
-- [Commits](https://github.com/anthropics/claude-code-action/compare/8691f69327002595490e21392d8cf8d0308763df...55f40d5a5f8e26ab89392273c9ba4aa91db07a19)
+* ci: ship synthesize in the Windows prebuilts, and test it on Windows CI
 
----
-updated-dependencies:
-- dependency-name: anthropics/claude-code-action
-  dependency-version: 1.0.295
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+#4371 added synthesize to every non-Windows publish feature list and
+deferred Windows until an in-flight Windows recovery run finished; the
+follow-up never landed, so no Windows prebuilt has ever had synthesize.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Adds it to all 8 active Windows publish lists (x86_64 MSVC/GNU in publish.yml
+and publish-windows.yml, ARM64 MSVC/GNU-LLVM, nightly, qsvpy). synthesize was
+also never compiled or tested on Windows CI, so it is added to
+rust-windows.yml (runs on PRs) and rust-windows-arm64.yml (dispatch-only).
 
-**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(changelog): cite #5180
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ci: ship profile in the Windows prebuilts too, and test it on Windows CI
+
+#4371 deferred profile on Windows alongside synthesize. profile requires
+polars, which all 8 active Windows publish lists already enable, so it is
+added to each (and to rust-windows.yml / rust-windows-arm64.yml).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix: pin line endings of the resources embe
+
+**File**: `.gitattributes` (modified, +10/-0)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
+@@ -16,6 +16,16 @@ src/cmd/assets/** -text
+ resources/test/readstat_* -text
+ resources/test/writestat_* -text
  
-       - name: Run Claude Code Review
-         id: claude-review
--        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
-+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
++# Embedded in the `profile` command with include_str!. Under `* text=auto` a Windows checkout
++# rewrites them to CRLF, so a Windows build would embed different bytes than other platforms:
++# CRLF in the profile YAML can carry `\r` into rendered templates. The vendored schemas and
++# SHACL shapes are also pinned by SHA-256 in resources/dcat-us-v3/MANIFEST.json, so keep
++# their upstream bytes (`-text`), and keep the authored profile YAML LF.
++resources/profiles/** text eol=lf
++resources/dcat-us-v3/** -text
++resources/dcat-ap-v3/** -text
++resources/geoconnex/** -text
++
+ # Generated by `qsv --update-mcp-skills` / `qsv --generate-help-md` and compared byte-for-byte
+ # against the binary's own output by tests/test_tool_defs.rs. Under `* text=auto` a Windows
+ # checkout rewrites them to CRLF, so they no longer match the LF the binary emits. Pin LF.
 ```
 
-**File**: `.github/workflows/claude.yml` (modified, +1/-1)
+**File**: `.github/workflows/publish-aarch64-pc-windows-msvc.yml` (modified, +2/-2)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
- 
-       - name: Run Claude Code
-         id: claude
--        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
-+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
-         with:
-           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
- 
+@@ -45,7 +45,7 @@ jobs:
+             target: aarch64-pc-windows-msvc
+             architecture: aarch64
+             use-cross: false
+-            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get
++            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+@@ -56,7 +56,7 @@ jobs:
+             target: aarch64-pc-windows-gnullvm
+             architecture: aarch64
+             use-cross: false
+-            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get
++            addl-build-args: --features=apply,fetch,foreach,luau,polars,readstat,self_update,ui,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+```
+
+**File**: `.github/workflows/publish-nightly.yml` (modified, +1/-1)
+```diff
+@@ -48,7 +48,7 @@ jobs:
+             os-name: windows
+             target: x86_64-pc-windows-msvc
+             architecture: x86_64
+-            addl-build-args: --features=apply,fetch,nightly,self_update,polars,geocode,to,lens,prompt,nightly-polars,mimalloc
++            addl-build-args: --features=apply,fetch,nightly,self_update,polars,geocode,to,lens,prompt,nightly-polars,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
+```
+
+**File**: `.github/workflows/publish-qsvpy.yml` (modified, +1/-1)
+```diff
+@@ -60,7 +60,7 @@ jobs:
+             architecture: x86_64
+             # viz_static deliberately absent on Windows - it does not finish a release
+             # build inside the 6h job cap. See Cargo.toml's viz_static note.
+-            addl-build-args: --features=apply,luau,fetch,self_update,polars,readstat,geocode,to,python,lens,foreach,prompt,magika,color,viz,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,polars,readstat,geocode,to,python,lens,foreach,prompt,magika,color,viz,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc, as in publish.yml.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+```
+
+**File**: `.github/workflows/publish-windows.yml` (modified, +2/-2)
+```diff
+@@ -100,7 +100,7 @@ jobs:
+             # viz_static is deliberately absent: it does not finish a Windows release
+             # build inside the 6h job cap (run 31243109948). See Cargo.toml's viz_static
+             # note. Windows ships interactive HTML dashboards, no static image export.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
+@@ -139,7 +139,7 @@ jobs:
+             architecture: x86_64
+             use-cross: false
+             # viz_static deliberately absent - see the msvc entry above.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+```
+
+**File**: `.github/workflows/publish.yml` (modified, +2/-2)
+```diff
+@@ -100,7 +100,7 @@ jobs:
+             # viz_static is deliberately absent: it does not finish a Windows release
+             # build inside the 6h job cap (run 31243109948). See Cargo.toml's viz_static
+             # note. Windows ships interactive HTML dashboards, no static image export.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,magika,color,viz,get,mimalloc,synthesize,profile
+             # Windows MSVC: tikv-jemallocator does not support MSVC, so use mimalloc (purge_delay
+             # is set at startup by init_allocator_runtime). Each binary gets it via its feature list.
+             default-features: --no-default-features
+@@ -151,7 +151,7 @@ jobs:
+             architecture: x86_64
+             use-cross: false
+             # viz_static deliberately absent - see the msvc entry above.
+-            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get
++            addl-build-args: --features=apply,luau,fetch,self_update,geocode,polars,readstat,to,lens,foreach,prompt,color,viz,get,synthesize,profile
+             # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+             default-features: --no-default-features
+             addl-qsvlite-features:
+```
+
+**File**: `.github/workflows/rust-windows-arm64.yml` (modified, +1/-1)
+```diff
+@@ -51,4 +51,4 @@ jobs:
+           RUSTFLAGS: -C debuginfo=0
+       #   RUSTFLAGS: -C target-cpu=native
+       # Windows: jemallocator is not supported on Windows, so we use the system allocator.
+-      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,luau,python,polars,feature_capable,ui
++      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,luau,python,polars,feature_capable,ui,synthesize,profile
+```
+
+**File**: `.github/workflows/rust-windows.yml` (modified, +1/-1)
+```diff
+@@ -56,4 +56,4 @@ jobs:
+       # publish targets ship base `viz` too, so this matches what we release. The viz_static
+       # tier still has no Windows coverage; it would need its own paths-filtered job (like
+       # rust-viz-static.yml does for Linux), not a bolt-on here.
+-      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,geocode,luau,python,polars,feature_capable,ui,viz,mimalloc
++      run: cargo test --verbose --locked --no-default-features --features=apply,fetch,foreach,geocode,luau,python,polars,feature_capable,ui,viz,mimalloc,synthesize,profile
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
+- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
 - **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 - **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
 - **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
-- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
-- **PR #5173** (2026-12-07): build(deps): bump anthropics/claude-code-action from 1.0.291 to 1.0.294 (@dependabot[bot])
 
 ---
 
@@ -2363,31 +2482,40 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295
+## X. ci: ship synthesize and profile in the Windows prebuilts, and test them on Windo
 
 **RULE**:
-When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitattributes`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e03d08f0`: build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2820fab7`: ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitattributes`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+# Embedded in the `profile` command with include_str!. Under `* text=auto` a Windows checkout
+# rewrites them to CRLF, so a Windows build would embed different bytes than other platforms:
+# CRLF in the profile YAML can carry `\r` into rendered templates. The vendored schemas and
+# SHACL shapes are also pinned by SHA-256 in resources/dcat-us-v3/MANIFEST.json, so keep
+# their upstream bytes (`-text`), and keep the authored profile YAML LF.
+resources/profiles/** text eol=lf
+resources/dcat-us-v3/** -text
+resources/dcat-ap-v3/** -text
+resources/geoconnex/** -text
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1.0.294
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e03d08f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2820fab7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

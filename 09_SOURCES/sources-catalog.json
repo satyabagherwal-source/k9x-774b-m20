@@ -2283,10 +2283,10 @@
     "repository": "smallstep/cli",
     "platform": "github",
     "sourceUrl": "https://github.com/smallstep/cli",
-    "sourceVersion": "84b44730",
+    "sourceVersion": "8574a8a0",
     "license": "Apache-2.0",
-    "contentHash": "8307a9c26c0402a0407c2ef7a755ce7b8a4b5fda00b8685576e145f696d9785e",
-    "lastHarvestedAt": "2026-11-30T21:17:09.021Z",
+    "contentHash": "b158fba8fa8d4cc54b299ea76ed34920c21a60e8cf1b7ae640452f34cfc3ada1",
+    "lastHarvestedAt": "2026-12-08T15:08:40.454Z",
     "learningId": "learn-github-smallstep-cli"
   },
   "ontos-ai-knowhere": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "fecdc9e0",
+    "sourceVersion": "2820fab7",
     "license": "NOASSERTION",
-    "contentHash": "f29c0dbc4d61d10cd14d2267e7d122a5a44f00118ab42cda2659127530ab374f",
-    "lastHarvestedAt": "2026-12-08T13:34:57.598Z",
+    "contentHash": "511dc8f43cdc79a801f8eff4c3c766ee92b6f2c2daad1bcc443a47fc54bac16e",
+    "lastHarvestedAt": "2026-12-08T15:08:47.680Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "e450c9bc",
+    "sourceVersion": "e635840d",
     "license": "Apache-2.0",
-    "contentHash": "33bb0a69a35bb3872e9b7dda2ea10b317326cb7532f2ecd0ec6a786c76888f4d",
-    "lastHarvestedAt": "2026-12-05T16:04:01.681Z",
+    "contentHash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
+    "lastHarvestedAt": "2026-12-08T15:08:30.207Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "49160838",
+    "sourceVersion": "56b5fee9",
     "license": "AGPL-3.0",
-    "contentHash": "1863c17a35a0f105b288b6160d8564032e268fc45a5a39face5c52238982fefb",
-    "lastHarvestedAt": "2026-12-07T08:17:41.112Z",
+    "contentHash": "4b4b32b64488efc9687059a1ca8240562f7323d0e8ca83bc885e1a7a05d34c86",
+    "lastHarvestedAt": "2026-12-08T15:08:44.168Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -11605,8 +11605,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/idol",
     "sourceVersion": "hf-speridlabs-idol",
     "license": "Open-Source",
-    "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
-    "lastHarvestedAt": "2026-12-03T23:58:06.539Z",
+    "contentHash": "323a877b9f3d081a21990dc18d2a203e67076b0137edd55346ee61745963df30",
+    "lastHarvestedAt": "2026-12-08T15:08:28.020Z",
     "learningId": "learn-huggingface-speridlabs-idol"
   },
   "krishhgg-insomnia": {

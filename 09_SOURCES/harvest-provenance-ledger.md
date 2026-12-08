@@ -17189,3 +17189,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-08T14:47:00.216Z |
 | `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-08T14:57:28.655Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `1c7feb4c` | Multi-dimensional audit evidence | 2026-12-08T14:57:45.047Z |
+| `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-08T15:08:28.020Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `e635840d` | Multi-dimensional audit evidence | 2026-12-08T15:08:30.207Z |
+| `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `8574a8a0` | Multi-dimensional audit evidence | 2026-12-08T15:08:40.454Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `56b5fee9` | Multi-dimensional audit evidence | 2026-12-08T15:08:44.168Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `2820fab7` | Multi-dimensional audit evidence | 2026-12-08T15:08:47.680Z |

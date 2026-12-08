@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T14:57:51.222Z",
+  "last_updated": "2026-12-08T15:08:54.512Z",
   "total_records": 3633,
   "domains": {
     "A": {
@@ -12604,8 +12604,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "16f6d4ad41420c032bb405a5925fa6b436804e06e74b616c0dac790c67167acc",
-      "created_at": "2026-12-05T16:04:02.258Z"
+      "content_hash": "bde3e2526a636e062e1974df81f27888ceef986eb4b91e18981f7e5b9d195855",
+      "created_at": "2026-12-08T15:08:30.852Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -12640,8 +12640,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "ebdb459391ff3e2223ae898978859a567ac20e7ad5a9cf50a4a1c88e5ecbe77d",
-      "created_at": "2026-12-05T16:04:20.796Z"
+      "content_hash": "b5a5faf67565c2bff50f70493a197b1ceabff6fc54cbeeee195a0c75d63a8e13",
+      "created_at": "2026-12-08T15:08:52.343Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -13690,8 +13690,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "ade90726bdc41796f7630184603baebe05037f53084fe932e5e704272e38ab9d",
-      "created_at": "2026-12-08T12:31:58.969Z"
+      "content_hash": "7998a79f7f202a206dd1e64336a7e013b28e5488d87daebd51a3443c61ac99df",
+      "created_at": "2026-12-08T15:08:48.243Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -22449,8 +22449,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "6ae41942433000e12090291482753bde6b0191d50db6c0335e0963e8faf22ae5",
-      "created_at": "2026-12-07T08:17:41.864Z"
+      "content_hash": "b03fbbab328fb55da8190282ecee37bb33544cfe05493366c50d048c98a57461",
+      "created_at": "2026-12-08T15:08:44.736Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -28566,8 +28566,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-research-knowledge-intelligence-speridlabs-idol-core-invarian.md",
       "repository": "speridlabs/idol",
-      "content_hash": "5e80d712f5e377cb36ddad6557a48afac39c88ecc8d67754042af5f95e0c7487",
-      "created_at": "2026-12-03T23:58:06.789Z"
+      "content_hash": "fecbdc84d1c6c6e5f951863e3381611a9eb31af53daeba298519f75b17244d6c",
+      "created_at": "2026-12-08T15:08:28.309Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants",
@@ -28593,8 +28593,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-learnings-research-knowledge-intelligence-hf-speridlabs-idol-.md",
       "repository": "hf-speridlabs-idol-learnings",
-      "content_hash": "3f03d8f7a12cf8932aab13b3d0be37a916fce00d9b86a09f059b54be4bac4bbc",
-      "created_at": "2026-12-03T23:58:18.789Z"
+      "content_hash": "7fca53a6cc35ce02be4d13aadf32c5cf4814073a4d65ab38aab35638a4dc420c",
+      "created_at": "2026-12-08T15:08:53.147Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants",
@@ -32954,8 +32954,8 @@
       "title": "Technical Construction Intelligence: smallstep/cli Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-technical-construction-intelligence-smallstep-cli-core-invariants.md",
       "repository": "smallstep/cli",
-      "content_hash": "787a3669eacf7785bb63ff43961a2a9980a0427634af080707c6a9a43465241e",
-      "created_at": "2026-11-30T21:17:09.710Z"
+      "content_hash": "e8d33da9b258da7c05edd3f255e494ad1716ec60c6210372d034c4bdd44fd27a",
+      "created_at": "2026-12-08T15:08:41.020Z"
     },
     "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-smallstep-cli-learnings-core-invariants",
@@ -32963,8 +32963,8 @@
       "title": "Technical Construction Intelligence: smallstep-cli-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-smallstep-cli-learnings-technical-construction-intelligence-smallstep-cli-learni.md",
       "repository": "smallstep-cli-learnings",
-      "content_hash": "5d091fe716c8e7f3045f9b368e8c57fec6fc7fa0b8943542159bd8c37e4c3c7b",
-      "created_at": "2026-11-30T21:17:15.250Z"
+      "content_hash": "c3c9779d413f1b34b35db95b23b4944fa45739374c49fb86d7e358b0984463f2",
+      "created_at": "2026-12-08T15:08:54.512Z"
     },
     "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-karmada-io-karmada-core-invariants",

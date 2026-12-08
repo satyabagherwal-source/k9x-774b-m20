@@ -17156,3 +17156,8 @@
 | `CYCLE-20261208-BYB6` | `2026-12-08T14:47:00.210Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`a612b34a...`) |
 | `CYCLE-20261208-PF7T` | `2026-12-08T14:57:28.649Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`84dd1a1b...`) |
 | `CYCLE-20261208-PRV6` | `2026-12-08T14:57:45.042Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12938` | Yes (`bb54257b...`) |
+| `CYCLE-20261208-3JZJ` | `2026-12-08T15:08:28.015Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`323a877b...`) |
+| `CYCLE-20261208-3LOA` | `2026-12-08T15:08:30.202Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md` | Yes (`4d669810...`) |
+| `CYCLE-20261208-3TKW` | `2026-12-08T15:08:40.448Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`b158fba8...`) |
+| `CYCLE-20261208-3WG3` | `2026-12-08T15:08:44.163Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12939` | Yes (`4b4b32b6...`) |
+| `CYCLE-20261208-3Z5M` | `2026-12-08T15:08:47.674Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12940` | Yes (`511dc8f4...`) |

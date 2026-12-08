@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T14:57:50.968Z",
+  "last_updated": "2026-12-08T15:08:54.262Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22293,13 +22293,15 @@
       "staged_date": "2026-11-17"
     },
     {
-      "id": "CD-REV-17FC90",
+      "id": "CD-448M",
       "directive_title": "Empirical Invariant Guard in go.mod",
-      "status": "STAGED_FOR_HUMAN_REVIEW",
-      "source_repo": "krakend-krakend-ce",
-      "domain_letter": "G",
-      "staged_file": "11_INBOX/candidate-directives/CD-REV-17FC90-empirical-invariant-guard-in-go-mod.md",
-      "staged_date": "2026-11-17"
+      "source_repo": "smallstep-cli-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-448M-empirical-invariant-guard-in-go-mod.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "D"
     },
     {
       "id": "CD-REV-0B9DC9",
@@ -122841,6 +122843,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-443D85-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-42K2",
+      "directive_title": "`BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniq",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-42K2-bytepages-try_get_current_from-reclaims-the-consumed-prefix-of-an-empty-uniq.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3WOV",
+      "directive_title": "use a Wolfi runtime for Stressgres",
+      "source_repo": "paradedb/paradedb",
+      "source_commit": "56b5fee9",
+      "staged_file": "11_INBOX/candidate-directives/CD-3WOV-use-a-wolfi-runtime-for-stressgres.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3ZE4",
+      "directive_title": "ship synthesize and profile in the Windows prebuilts, and test them on Windo",
+      "source_repo": "dathere/qsv",
+      "source_commit": "2820fab7",
+      "staged_file": "11_INBOX/candidate-directives/CD-3ZE4-ship-synthesize-and-profile-in-the-windows-prebuilts-and-test-them-on-windo.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-08",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-00CFAF",
+      "directive_title": "`BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniq",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-00CFAF--bytepages-try-get-current-from-reclaims.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-899B67",
+      "directive_title": "Empirical Invariant Guard in go.mod",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "smallstep-cli",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-899B67-empirical-invariant-guard-in-go-mod.md",
       "staged_date": "2026-12-08"
     }
   ]
