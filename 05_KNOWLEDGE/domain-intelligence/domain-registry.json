@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T16:44:00.806Z",
+  "last_updated": "2026-12-08T16:54:35.616Z",
   "total_records": 3637,
   "domains": {
     "A": {
@@ -9741,10 +9741,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "896bab1507a68fa9dae6d33acc98e35630a1324ab4da0d0b31210710466bb860",
-      "created_at": "2026-12-08T05:45:41.538Z"
+      "content_hash": "feda87df6c0cf2545ef3d73a2e35d6b29bc26d644ea0dcfc6fa567028bc61d98",
+      "created_at": "2026-12-08T16:54:28.865Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10976,8 +10976,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "028024a0e32c8de77c6264e3a66ac3248ce659c1a75a613af43c9a4b54f2d116",
-      "created_at": "2026-12-08T02:59:22.878Z"
+      "content_hash": "42e8cbb3f3b9a21c10d25756755fe6fbf454d442016bb2feb8646e769a81fc5a",
+      "created_at": "2026-12-08T16:54:35.616Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -40119,8 +40119,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "ccedf4ebcc26f2e055e6ea8dadd3cca4ebaed0a4a3f1f8a3653167c1a384dd79",
-      "created_at": "2026-12-04T01:18:13.814Z"
+      "content_hash": "d8b4ddb2861a2b7a6a2a921f8a82997738e4dfb15175f2049c235354255a373c",
+      "created_at": "2026-12-08T16:54:16.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -40128,8 +40128,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "abe5d099b4fc1635fc4c4db01b22616715f1ee43bc38c458dd628688fbe1e2ac",
-      "created_at": "2026-12-04T01:18:34.227Z"
+      "content_hash": "cde4a3992d15f63faeb0e13b638e3c867f25f90ec01654ad9ddf6da9ba69477e",
+      "created_at": "2026-12-08T16:54:34.233Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",
@@ -42067,8 +42067,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "4ce0a00dc005eae37b5bda5138bb17652975a2ae5712232cf3edd1be190903c1",
-      "created_at": "2026-12-07T01:52:57.291Z"
+      "content_hash": "51c32f8f183eedd1c06a549f5a204aeec7103ea28f527717b2565e0000e52e68",
+      "created_at": "2026-12-08T16:54:18.636Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -42076,8 +42076,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "abd590cf0f6a538373b6186547cc6f24f89992411e6a06b3cd1d75de0a99d7e4",
-      "created_at": "2026-12-07T01:53:11.013Z"
+      "content_hash": "2449effb92febc436a0042e83bbfcfe20c07f5a1baf144b919617eb94f05e1a6",
+      "created_at": "2026-12-08T16:54:33.358Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

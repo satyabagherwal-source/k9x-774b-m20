@@ -17219,3 +17219,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-08T16:43:43.263Z |
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `a6acde90` | Multi-dimensional audit evidence | 2026-12-08T16:43:50.573Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `4f047ce4` | Multi-dimensional audit evidence | 2026-12-08T16:43:53.012Z |
+| `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-08T16:54:16.020Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0de6ac0e` | Multi-dimensional audit evidence | 2026-12-08T16:54:17.952Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `5ae00f47` | Multi-dimensional audit evidence | 2026-12-08T16:54:28.272Z |

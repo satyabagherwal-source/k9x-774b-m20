@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:59:22.319Z",
+  "timestamp": "2026-12-08T16:54:35.178Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:59:22.319Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T16:54:35.178Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `d7b0d8a1`  
+> **Source Version**: `5ae00f47`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:59:14.651Z  
+> **Timestamp**: 2026-12-08T16:54:27.207Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:59:14.642Z  
+> **Harvest Timestamp**: 2026-12-08T16:54:27.201Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4525 stars
+- **Stars / Engagement**: 4524 stars
 
 ---
 
@@ -1848,317 +1848,38 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7b0d8a1` (2026-12-08)
-**Commit Message**: Merge pull request #4872 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `8f046618` (2026-12-08)
+**Commit Message**: Bump crates with security advisories
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee
+Fixes:
+- [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html) in `serde_json 1.0.151`: Deserializing RawValue from Map skips JSON validation
+- [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html) in `serde_json 1.0.151`: Parsing Value from untrusted input can overflow stack
 
-**File**: `Cargo.lock` (modified, +77/-77)
+**File**: `Cargo.lock` (modified, +3/-2)
 ```diff
-@@ -3234,21 +3234,21 @@ dependencies = [
+@@ -5295,10 +5295,11 @@ dependencies = [
  
  [[package]]
- name = "metrics"
--version = "0.24.6"
-+version = "0.25.1"
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
-+checksum = "eb1b882a87a42420c952fbb7173ff4fa5d380b51eb26c95bf77435811201db7a"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
  dependencies = [
-  "portable-atomic",
-  "rapidhash",
- ]
- 
- [[package]]
- name = "metrics-exporter-prometheus"
--version = "0.18.3"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
-+checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- dependencies = [
-- "base64 0.22.1",
-+ "base64 0.23.1",
-  "evmap",
-  "http-body-util",
-  "hyper",
-@@ -3265,16 +3265,16 @@ dependencies = [
- 
- [[package]]
- name = "metrics-util"
--version = "0.20.4"
-+version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
-+checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- dependencies = [
-- "crossbeam-epoch",
-  "crossbeam-utils",
-- "hashbrown 0.16.1",
-+ "hashbrown 0.17.1",
-+ "loom",
-  "metrics",
-  "quanta",
-- "rand 0.9.5",
-+ "rand 0.10.3",
-  "rand_xoshiro",
-  "rapidhash",
-  "sketches-ddsketch",
-@@ -4453,11 +4453,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -5665,9 +5665,9 @@ checksum = "8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649"
- 
- [[package]]
- name = "sketches-ddsketch"
--version = "0.3.2"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-+checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
- 
- [[package]]
- name = "slab"
-@@ -6210,7 +6210,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6229,7 +6229,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6256,7 +6256,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6269,7 +6269,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6283,7 +6283,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6293,7 +6293,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-con
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
-+rev = "7624941eec3fb59607e3532f115c84caaedcf520" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
-**File**: `node/metrics/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ default = [ "metrics" ]
- metrics = [ "snarkvm/metrics" ]
- 
- [dependencies.metrics-exporter-prometheus]
--version = "0.18"
-+version = "0.19"
- default-features = false
- features = [ "http-listener" ]
- 
-```
-
----
-
-### Incident Patch 2: `b3b2531d` (2026-12-07)
-**Commit Message**: Bump metrics-exporter-prometheus to 0.19
-
-snarkVM now uses metrics 0.25. The exporter must be built on the same
-metrics version, because snarkos-node-metrics installs the exporter's
-recorder through snarkVM's re-export of the metrics crate. Exporter 0.19
-is the release built on metrics 0.25, so Cargo.lock holds one metrics
-crate again.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag
-
-**File**: `Cargo.lock` (modified, +17/-27)
-```diff
-@@ -3232,16 +3232,6 @@ dependencies = [
-  "autocfg",
- ]
- 
--[[package]]
--name = "metrics"
--version = "0.24.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
--dependencies = [
-- "portable-atomic",
-- "rapidhash",
--]
--
- [[package]]
- name = "metrics"
- version = "0.25.1"
-@@ -3254,18 +3244,18 @@ dependencies = [
- 
- [[package]]
- name = "metrics-exporter-prometheus"
--version = "0.18.3"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
-+checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- dependencies = [
-- "base64 0.22.1",
-+ "base64 0.23.1",
-  "evmap",
-  "http-body-util",
-  "hyper",
-  "hyper-util",
++ "foldhash",
   "indexmap 2.14.2",
-  "ipnet",
-- "metrics 0.24.6",
-+ "metrics",
-  "metrics-util",
-  "quanta",
-  "thiserror 2.0.20",
-@@ -3275,16 +3265,16 @@ dependencies = [
- 
- [[package]]
- name = "metrics-util"
--version = "0.20.4"
-+version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
-+checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- dependencies = [
-- "crossbeam-epoch",
-  "crossbeam-utils",
-- "hashbrown 0.16.1",
-- "metrics 0.24.6",
-+ "hashbrown 0.17.1",
-+ "loom",
-+ "metrics",
-  "quanta",
-- "rand 0.9.5",
-+ "rand 0.10.3",
-  "rand_xoshiro",
-  "rapidhash",
-  "sketches-ddsketch",
-@@ -4463,11 +4453,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -5675,9 +5665,9 @@ checksum = "8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649"
- 
- [[package]]
- name = "sketches-ddsketch"
--version = "0.3.2"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-+checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
- 
- [[package]]
- name = "slab"
-@@ -6962,7 +6952,7 @@ name = "snarkvm-metrics"
- version = "5.1.0"
- source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-- "metrics 0.25.1",
-+ "metrics",
- ]
- 
- [[package]]
-@@ -7384,7 +7374,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.4",
-  "windows-sys 0.61.2",
-```
-
-**File**: `node/metrics/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ default = [ "metrics" ]
- metrics = [ "snarkvm/metrics" ]
- 
- [dependencies.metrics-exporter-prometheus]
--version = "0.18"
-+version = "0.19"
- default-features = false
- features = [ "http-listener" ]
- 
+  "itoa",
+  "memchr",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
+- **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
 - **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
 - **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
-- **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2178,13 +1899,13 @@ Claude-Session: https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Bump crates with security advisories
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7b0d8a1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f046618`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2192,55 +1913,20 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.25.1"
-checksum = "eb1b882a87a42420c952fbb7173ff4fa5d380b51eb26c95bf77435811201db7a"
-version = "0.19.0"
-checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- "base64 0.23.1",
-version = "0.21.0"
-checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- "hashbrown 0.17.1",
- "loom",
- "rand 0.10.3",
-version = "0.8.2"
-checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- "rand_core 0.10.1",
-version = "0.4.2"
-checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ "foldhash",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.24.6"
-checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
-version = "0.18.3"
-checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
- "base64 0.22.1",
-version = "0.20.4"
-checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
- "crossbeam-epoch",
- "hashbrown 0.16.1",
- "rand 0.9.5",
-version = "0.7.0"
-checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
- "rand_core 0.9.5",
-version = "0.3.2"
-checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https
+version = "1.0.151"
+checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7b0d8a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f046618` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -17186,3 +17186,6 @@
 | `CYCLE-20261208-I1WA` | `2026-12-08T16:43:43.258Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md` | Yes (`6a75d929...`) |
 | `CYCLE-20261208-I7JB` | `2026-12-08T16:43:50.567Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12951` | Yes (`14fe9c69...`) |
 | `CYCLE-20261208-I9F2` | `2026-12-08T16:43:53.006Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12952` | Yes (`5af7659e...`) |
+| `CYCLE-20261208-VM4U` | `2026-12-08T16:54:16.014Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`75b22616...`) |
+| `CYCLE-20261208-VNMI` | `2026-12-08T16:54:17.946Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`a176cf92...`) |
+| `CYCLE-20261208-VVL6` | `2026-12-08T16:54:28.266Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`e806a3cd...`) |

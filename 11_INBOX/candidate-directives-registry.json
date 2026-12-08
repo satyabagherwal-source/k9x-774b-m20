@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T16:44:00.494Z",
+  "last_updated": "2026-12-08T16:54:35.346Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-3FAO",
+      "id": "CD-VZAH",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "sharkdp-bat-learnings",
+      "source_repo": "yvgude-lean-ctx-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3FAO-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-VZAH-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-07",
+      "date_staged": "2026-12-08",
       "domain_letter": "D"
     },
     {
@@ -48761,14 +48761,14 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-JAUK",
+      "id": "CD-W11R",
       "directive_title": "Bump crates with security advisories",
-      "source_repo": "aleo-labs-protocol/snarkOS",
-      "source_commit": "c1bba2cd",
-      "staged_file": "11_INBOX/candidate-directives/CD-JAUK-bump-crates-with-security-advisories.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-12-03",
+      "source_repo": "provablehq-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-W11R-bump-crates-with-security-advisories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-08",
       "domain_letter": "G"
     },
     {
@@ -123131,6 +123131,53 @@
       "source_repo": "rook-rook",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4FD7D0-empirical-invariant-guard-in-keyring-go.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-VNNL",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "yvgude/lean-ctx",
+      "source_commit": "0de6ac0e",
+      "date_staged": "2026-12-08",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-yvgude-lean-ctx",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-REV-EF72DF",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yvgude-lean-ctx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF72DF-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-27F10B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-27F10B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-08"
+    },
+    {
+      "id": "CD-REV-E6AD5B",
+      "directive_title": "Bump crates with security advisories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E6AD5B-bump-crates-with-security-advisories.md",
       "staged_date": "2026-12-08"
     }
   ]

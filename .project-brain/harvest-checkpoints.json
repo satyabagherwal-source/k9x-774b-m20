@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T16:43:53.023Z",
+  "last_updated": "2026-12-08T16:54:28.281Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
-      "verified_at": "2026-12-08T05:45:40.725Z",
+      "content_hash": "e806a3cd1d27a2f02ce00eaf033ea227f25d85cd8f2e2a82818ee7fdaca467d5",
+      "verified_at": "2026-12-08T16:54:28.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:45:40.725Z"
+      "last_updated": "2026-12-08T16:54:28.280Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "ad64611035c14acc05838fc55a0930f231ec39ba6f7a7927f9fa49673cd87f7d",
-      "verified_at": "2026-12-07T01:52:56.544Z",
+      "content_hash": "a176cf92652d4ce66da52fb5bbebba9fc89b7d5a1eec7eb013cae1159e1a2f64",
+      "verified_at": "2026-12-08T16:54:18.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T01:52:56.544Z"
+      "last_updated": "2026-12-08T16:54:18.037Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -17601,14 +17601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "content_hash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
-      "verified_at": "2026-12-04T01:18:13.550Z",
+      "content_hash": "75b22616bf86529669c19615a1401e4d02e9ec771ca48aeeb0019f75d8279d51",
+      "verified_at": "2026-12-08T16:54:16.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:18:13.550Z"
+      "last_updated": "2026-12-08T16:54:16.029Z"
     },
     "burner22/numbat": {
       "repository": "burner22/numbat",
