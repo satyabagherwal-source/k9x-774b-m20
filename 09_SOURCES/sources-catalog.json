@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "96497cd8",
+    "sourceVersion": "d50bb680",
     "license": "Apache-2.0",
-    "contentHash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
-    "lastHarvestedAt": "2026-12-07T15:24:30.045Z",
+    "contentHash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
+    "lastHarvestedAt": "2026-12-08T21:03:42.533Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "3bb9a8c9",
+    "sourceVersion": "2ba90165",
     "license": "Apache-2.0",
-    "contentHash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
-    "lastHarvestedAt": "2026-12-07T17:07:47.939Z",
+    "contentHash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
+    "lastHarvestedAt": "2026-12-08T21:03:36.957Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -12015,8 +12015,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-glb-3d-coder",
     "license": "Open-Source",
-    "contentHash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
-    "lastHarvestedAt": "2026-12-04T04:24:25.057Z",
+    "contentHash": "25b7820aede9cf288cd881e6925cf74c625fc3e836f261b7a2fe3ba0cb65257a",
+    "lastHarvestedAt": "2026-12-08T21:03:26.049Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder"
   },
   "davila7-claude-code-templates": {

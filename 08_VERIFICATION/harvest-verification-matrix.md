@@ -17245,3 +17245,6 @@
 | `CYCLE-20261208-0XNU` | `2026-12-08T20:42:21.162Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12979` | Yes (`e5d72ec2...`) |
 | `CYCLE-20261208-E8ZX` | `2026-12-08T20:52:42.381Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`d8ca6685...`) |
 | `CYCLE-20261208-EKMZ` | `2026-12-08T20:52:57.467Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12980` | Yes (`c5071b8c...`) |
+| `CYCLE-20261208-S1NF` | `2026-12-08T21:03:26.043Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`25b7820a...`) |
+| `CYCLE-20261208-SA2F` | `2026-12-08T21:03:36.951Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12981` | Yes (`6e507c6e...`) |
+| `CYCLE-20261208-SEDC` | `2026-12-08T21:03:42.528Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12982` | Yes (`d5e75311...`) |

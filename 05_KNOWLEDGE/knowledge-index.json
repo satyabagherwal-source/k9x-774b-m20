@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T20:53:04.908Z",
+  "last_updated": "2026-12-08T21:03:50.989Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32568,
+  "total_items": 32573,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222010,8 +222010,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "3bb9a8c9",
-      "content_hash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
+      "source_version": "2ba90165",
+      "content_hash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -222129,6 +222129,11 @@
           "number": 12807,
           "title": "[GEP-39] Fix live migration flow for worker shoots",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12981,
+          "title": "dropped values in gardenlet self-upgrade `Gardenlet`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222136,7 +222141,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:07:47.610Z",
+      "verified_at": "2026-12-08T21:03:36.634Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222178,10 +222183,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "3bb9a8c9",
-      "content_hash": "ab0bbed321ac3b2839c612cbce79fde767ae17c4162d5201eb1ffaa9abe208c1",
+      "source_version": "2ba90165",
+      "content_hash": "c18583d5d9f4db15daa195589cedad1ab0d912c6c7590cc0c9640aedbaf9857b",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T17:07:48.541Z"
+      "persisted_at": "2026-12-08T21:03:37.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -222190,10 +222195,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "3bb9a8c9",
-      "content_hash": "5d4b5e2b81e1d04a5883a66d10322949fd2aa5bdb225cf0d72714be8f60b2a9c",
+      "source_version": "2ba90165",
+      "content_hash": "03cc1c7c4c991b07eab1aa9bf0e2265770578ad44a7f31d48c302fd1fb24e996",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:07:48.816Z"
+      "persisted_at": "2026-12-08T21:03:37.817Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -222367,9 +222372,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "61c7c284831082ecaa78c4e2a29eef109b25dd84341aa43ea1e74c6b53fad905",
+      "content_hash": "b7ce07c1676199216309465b518e2f5445a05123da1b51864b6844111e534793",
       "domain_letter": "L",
-      "persisted_at": "2026-12-07T17:07:59.750Z"
+      "persisted_at": "2026-12-08T21:03:49.288Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -222379,9 +222384,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "d479a5eb8bf7e88e56c15d68b0faaa8326af68d89ed4f6626817213286a4c1e5",
+      "content_hash": "c4455ad1eb04dcf3380cffa26f42282aec19e34d868fe0cfb1b5dd69084a0918",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:08:00.003Z"
+      "persisted_at": "2026-12-08T21:03:49.549Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -230565,8 +230570,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "96497cd8",
-      "content_hash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
+      "source_version": "d50bb680",
+      "content_hash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -230664,6 +230669,11 @@
           "number": 12787,
           "title": "pin Foyer to upstream",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12982,
+          "title": "use stable job IDs for replacement actor placement",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230671,7 +230681,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:24:29.751Z",
+      "verified_at": "2026-12-08T21:03:42.211Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230725,10 +230735,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "96497cd8",
-      "content_hash": "97d28863783089c987f22969a46bf24e4363e8647fc138a7382d2f9b4eecbdcf",
+      "source_version": "d50bb680",
+      "content_hash": "10747daeb80d878a4e1e5be3fa5f9ba2ec0e4a25d69255cf3a9a5f65065a9938",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:24:30.848Z"
+      "persisted_at": "2026-12-08T21:03:43.379Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -230786,9 +230796,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "388ece654d3ff6b90bfb1f4d88e28131957fbb90e28dfa660d450b492a884af3",
+      "content_hash": "d9e9fab63c2c6500922a53656ea21679d2b2b957e56371a4a8827a5e59234973",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T12:13:43.278Z"
+      "persisted_at": "2026-12-08T21:03:50.989Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -257847,7 +257857,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
+      "content_hash": "25b7820aede9cf288cd881e6925cf74c625fc3e836f261b7a2fe3ba0cb65257a",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -257856,7 +257866,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:24:24.758Z",
+      "verified_at": "2026-12-08T21:03:25.704Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257873,9 +257883,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "2b025979f36af4e9be232fb612af1f58957ad5870a9e6ff7f63a3a34f679c49e",
+      "content_hash": "102ec93f0ae0c3a21e981e87c45c772f95254ff3190ac1922c73d4d9331dbd40",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:24:25.317Z"
+      "persisted_at": "2026-12-08T21:03:26.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-",
@@ -257885,9 +257895,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "f55a34869953239b9f24e4c274219a43366c389c0d83b2b52b7b9fa17709d037",
+      "content_hash": "d3027eee1cadcbd0c98ac2a278cd282df596c5e4a0753aa8150fd752638b897d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:24:45.994Z"
+      "persisted_at": "2026-12-08T21:03:46.692Z"
     },
     "rule-8619": {
       "learning_id": "rule-8619",
@@ -297508,10 +297518,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "3eb33f53",
-      "content_hash": "0acdd5f8f15dc9b4abc3ce6530ee3702c89cdc834852aa61e30aabe150b692b2",
+      "source_version": "d50bb680",
+      "content_hash": "0e156d436334fda599bfb1632df57e6b8fb6abce9e542326b9127f2ab104f935",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T12:08:24.721Z"
+      "persisted_at": "2026-12-08T21:03:43.129Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -297557,9 +297567,9 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f07aed1692959cef22f1293c125f7a0560fa4c786c3bd7c0e8d70fac5849e83",
+      "content_hash": "faab60a390a7c9df795f361c3f6bf6eb1b96272d06770587236e0a9bafcaee9f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T12:13:42.986Z"
+      "persisted_at": "2026-12-08T21:03:50.734Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
@@ -453245,6 +453255,70 @@
       "content_hash": "32d47a97e025fddec60ff43d1100133dd757bc84f27e213d5388c15c5434dd02",
       "domain_letter": "I",
       "persisted_at": "2026-12-08T20:53:02.835Z"
+    },
+    "rule-12981": {
+      "learning_id": "rule-12981",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12981,
+      "title": "dropped values in gardenlet self-upgrade `Gardenlet`",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "2ba90165",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:03:36.634Z"
+    },
+    "candidate_directive-dropped-values-in-gardenlet-self-upgrade-gardenlet": {
+      "item_id": "candidate_directive-dropped-values-in-gardenlet-self-upgrade-gardenlet",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SJDW-dropped-values-in-gardenlet-self-upgrade-gardenlet.md",
+      "title": "dropped values in gardenlet self-upgrade `Gardenlet`",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cbbc0dc612fe8193ab6ec7ade1f630a566cb8cd1f7c27dac0b46eba2ba3ef218",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-08T21:03:49.029Z"
+    },
+    "rule-12982": {
+      "learning_id": "rule-12982",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12982,
+      "title": "use stable job IDs for replacement actor placement",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "d50bb680",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T21:03:42.211Z"
+    },
+    "candidate_directive-use-stable-job-ids-for-replacement-actor-placement": {
+      "item_id": "candidate_directive-use-stable-job-ids-for-replacement-actor-placement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SELY-use-stable-job-ids-for-replacement-actor-placement.md",
+      "title": "use stable job IDs for replacement actor placement",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "d50bb680",
+      "content_hash": "2550818dc61d6394f0f8db4107676d1229edafa8880b07a27a6748a6d64d2ef4",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T21:03:42.842Z"
+    },
+    "candidate_directive-meta-use-stable-job-ids-for-replacement-actor-placement": {
+      "item_id": "candidate_directive-meta-use-stable-job-ids-for-replacement-actor-placement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKI6-meta-use-stable-job-ids-for-replacement-actor-placement.md",
+      "title": "meta): use stable job IDs for replacement actor placement",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df0a738992846ccd0ef3bb4b41e64c396bda6f0f7409cefbce9dd180d7cf8666",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-08T21:03:50.482Z"
     }
   },
   "ai-builder-brain": {

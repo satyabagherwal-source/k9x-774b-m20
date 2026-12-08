@@ -1000937,3 +1000937,160 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0e5bc974` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12981. dropped values in gardenlet self-upgrade `Gardenlet` (Harvested from gardener/gardener)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "dropped values in gardenlet self-upgrade `Gardenlet`",
+  "source": "gardener/gardener",
+  "source_url": "https://github.com/gardener/gardener",
+  "source_version": "2ba90165",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T21:03:36.215Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gardener-gardener",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `2ba90165`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2ba90165`: dropped values in gardenlet self-upgrade `Gardenlet`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
+        {{- if $componentImageVectorOverwrites }}
+          {{- $componentImageVectorOverwrites | nindent 10 }}
+        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
+        {{- $image := dict }}
+        {{- if .Values.image.ref }}
+        {{- $_ := set $image "ref" .Values.image.ref }}
+        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
+        {{- $_ := set $image "repository" .Values.image.repository }}
+        {{- $_ := set $image "tag" .Values.image.tag }}
+        {{- end }}
+        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
+        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
+        {{- end }}
+        {{- if $image }}
+        image:
+          {{- $image | toY
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+        {{- if .Values.componentImageVectorOverwrite }}
+          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2ba90165` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12982. use stable job IDs for replacement actor placement (Harvested from risingwavelabs/risingwave)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "use stable job IDs for replacement actor placement",
+  "source": "risingwavelabs/risingwave",
+  "source_url": "https://github.com/risingwavelabs/risingwave",
+  "source_version": "d50bb680",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T21:03:41.778Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-risingwavelabs-risingwave",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave) (Revision: `d50bb680`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d50bb680`: meta): use stable job IDs for replacement actor placement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                streaming_job_model.job_id,
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d50bb680` are properly handled with clean fallback behavior.

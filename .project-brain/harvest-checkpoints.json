@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T20:52:57.481Z",
+  "last_updated": "2026-12-08T21:03:42.543Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "ff3a7ef11213875fa8660dae3c55a51a6c1ad8c6ba222c92e05dfaf2f4363244",
-      "verified_at": "2026-12-07T15:24:30.054Z",
+      "content_hash": "d5e75311a775c9c419497ee727a24dcd58af8e0d4717e3c428b3d86a15c99286",
+      "verified_at": "2026-12-08T21:03:42.542Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:24:30.054Z"
+      "last_updated": "2026-12-08T21:03:42.542Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "cab43b5164bf07fe6d5ca547fa00e614c8dc889c49352f92b9f2ef4da763fb9d",
-      "verified_at": "2026-12-07T17:07:47.948Z",
+      "content_hash": "6e507c6ee366471131fafd9d95fe629934a2f38732d64a6b6f39186b30016950",
+      "verified_at": "2026-12-08T21:03:36.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:07:47.948Z"
+      "last_updated": "2026-12-08T21:03:36.965Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -18081,14 +18081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "content_hash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
-      "verified_at": "2026-12-04T04:24:25.065Z",
+      "content_hash": "25b7820aede9cf288cd881e6925cf74c625fc3e836f261b7a2fe3ba0cb65257a",
+      "verified_at": "2026-12-08T21:03:26.058Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:24:25.065Z"
+      "last_updated": "2026-12-08T21:03:26.058Z"
     },
     "davila7/claude-code-templates": {
       "repository": "davila7/claude-code-templates",

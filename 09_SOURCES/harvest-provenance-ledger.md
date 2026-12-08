@@ -17278,3 +17278,6 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `2a3d2529` | Multi-dimensional audit evidence | 2026-12-08T20:42:21.167Z |
 | `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-08T20:52:42.387Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `4bef5502` | Multi-dimensional audit evidence | 2026-12-08T20:52:57.472Z |
+| `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-08T21:03:26.049Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `2ba90165` | Multi-dimensional audit evidence | 2026-12-08T21:03:36.957Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `d50bb680` | Multi-dimensional audit evidence | 2026-12-08T21:03:42.533Z |

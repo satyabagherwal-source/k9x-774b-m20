@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T17:07:59.304Z",
+  "timestamp": "2026-12-08T21:03:48.868Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gardener-gardener-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gardener-gardener-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T17:07:59.304Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T21:03:48.868Z`  
 > **Learning ID**: `LEARN-EVO-gardener-gardener-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `3bb9a8c9`  
+> **Source Version**: `2ba90165`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T17:07:46.438Z  
+> **Timestamp**: 2026-12-08T21:03:35.478Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:07:46.433Z  
+> **Harvest Timestamp**: 2026-12-08T21:03:35.473Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -751,17 +751,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16519** (2026-12-07): **Update module golang.org/x/crypto to v0.60.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [golang.org/x/crypto](https://pkg.go.dev/golang.org/x/crypto) | [`v0.59.0` → `v0.60.0`](https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.59.0...refs/tags/v0.60.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fcrypto/v0.60.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/golang.org%2fx%2fcrypto/v0.59.0/v0.60.0?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
-  **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [plkokanov](https://github.com/plkokanov) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["plkokanov"]} -->
+- **Issue #16528** (2026-12-08): **Use `namespace` var in istio-ingressgateway Dashboard**
+  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area monitoring /kind enhancement  **What this PR does / why we need it**: The dashboard "Istio ingress-gateway" has a dropdown for `namespace`, but this wasn't used for most of the panels. This PR introduces the additional selector for the plutono and perses dashboard where it was missing.   **Which issue(s) this PR fixes**: Fixes #  **Special notes for your reviewer**:  **Rel
 
-- **Issue #16518** (2026-12-07): **Update golang.org/x/exp digest to 7640f1e**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/exp](https://pkg.go.dev/golang.org/x/exp) | require | digest | `7693177` → `7640f1e` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
+- **Issue #16524** (2026-12-08): **Update dependency-watchdog to v1.9.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) |  | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/github-releases/gardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/github-releases/gardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) | | [github.com/gardener/dependency-watchdog](https://redirect.github.com/gardener/dependency-watchdog) | require | minor | `v1.8.1` → `v1.9.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fgardener%2fdependency-watchdog/v1.9.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fgardener%2fdependency-watchdog/v1.8.1/v1.9.0?slim=true) |  ---  ### Release Notes  <details> <summary>gardener/dependency-watchdog</summary>  ### [`v1.9.0`](https://redirect.github.com/gardener/dependency-watchdog/releases/tag/v1.9.0)  [Compare Source](https://redirect.github.com/gardener/dependency-watchdog/compare/v1.8.1...v1.9.0)  ### \[github.com/gardener/dependency-watchdog:v1.9.0]  #### ⚠️ Breaking Changes  - `[OPERATOR]` dependency-watchdog now defaults the KCM's `--node-monitor-grace-period` to the new default of `50s` instead of `40s` a
   **Post-Mortem & Fix Analysis**:
-  > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [shafeeqes](https://github.com/shafeeqes) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["shafeeqes"]} -->
+  > /lgtm /approve /retest
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16524#issuecomment-7506695115" title="Approved">shafeeqes</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [shafeeqes]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -778,118 +775,173 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3bb9a8c9` (2026-12-07)
-**Commit Message**: [GEP-39] Fix live migration flow for worker shoots (#16510)
+### Incident Patch 1: `2ba90165` (2026-12-08)
+**Commit Message**: Fix dropped values in gardenlet self-upgrade `Gardenlet` (#16470)
 
-Fix live migration flow for worker shoots
+* [gardenlet] Propagate `image` to self-upgrade `Gardenlet` resource
 
-Signed-off-by: Ashish Ranjan Yadav <[REDACTED_EMAIL]>
+The self-upgrade `ConfigMap` template never rendered `.Values.image` into
+`.spec.deployment.image`, so a manually installed gardenlet with a pinned
+`image` silently reverted to the chart default (tag `latest`) on the next
+self-upgrade. We now persist `.Values.image`, but only when it differs from
+the chart default: the default uses tag `latest`, and persisting it would
+pin self-upgrades to `latest` instead of tracking the version implied by
+`.spec.deployment.helm.ociRepository`.
 
-**File**: `pkg/apis/core/v1beta1/types_shoot.go` (modified, +3/-0)
+Assisted-by: Claude <[REDACTED_EMAIL]>
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+
+* Accept both `componentImageVectorOverwrites` keys in self-upgrade `ConfigMap`
+
+The template only read the singular `.Values.componentImageVectorOverwrite`, so the plural `.Values.componentImageVectorOverwrites` used everywhere else in the chart was dropped from the self-upgrade `Gardenlet`. We now accept both keys for backwards compatibility, preferring the plural one. The rendered field name stays singular (`componentImageVectorOverwrite`) since that is the `Gardenlet` API field.
+
+Assis
+
+**File**: `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml` (modified, +18/-2)
 ```diff
-@@ -2306,6 +2306,9 @@ const (
- 	// ShootLiveMigrationEtcdMigrationComplete indicates that the etcd cluster has been
- 	// fully migrated to the destination seed.
- 	ShootLiveMigrationEtcdMigrationComplete ConditionType = "EtcdMigrationComplete"
-+	// ShootLiveMigrationSourceKubeAPIServerDeleted indicates that the source kube-apiserver
-+	// has been deleted, forcing worker nodes to reconnect to the destination kube-apiserver.
-+	ShootLiveMigrationSourceKubeAPIServerDeleted ConditionType = "SourceKubeAPIServerDeleted"
- 	// ShootLiveMigrationMigrationCompleted indicates that the live control plane migration
- 	// has completed successfully.
- 	ShootLiveMigrationMigrationCompleted ConditionType = "MigrationCompleted"
+@@ -27,14 +27,30 @@ data:
+         imageVectorOverwrite: |
+           {{- .Values.imageVectorOverwrite | nindent 10 }}
+         {{- end }}
+-        {{- if .Values.componentImageVectorOverwrite }}
++        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
++        {{- if $componentImageVectorOverwrites }}
+         componentImageVectorOverwrite: |
+-          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
++          {{- $componentImageVectorOverwrites | nindent 10 }}
+         {{- end }}
+         {{- if .Values.chartsImageVectorOverwrite }}
+         chartsImageVectorOverwrite: |
+           {{- .Values.chartsImageVectorOverwrite | nindent 10 }}
+         {{- end }}
++        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
++        {{- $image := dict }}
++        {{- if .Values.image.ref }}
++        {{- $_ := set $image "ref" .Values.image.ref }}
++        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
++        {{- $_ := set $image "repository" .Values.image.repository }}
++        {{- $_ := set $image "tag" .Values.image.tag }}
++        {{- end }}
++        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
++        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
++        {{- end }}
++        {{- if $image }}
++        image:
++          {{- $image | toYaml | nindent 10 }}
++        {{- end }}
+         replicaCount: {{ .Values.replicaCount }}
+         {{- if .Values.revisionHistoryLimit }}
+         revisionHistoryLimit: {{ .Values.revisionHistoryLimit }}
 ```
 
-**File**: `pkg/gardenlet/controller/shoot/shoot/reconciler_livemigrate.go` (modified, +73/-4)
+---
+
+### Incident Patch 2: `828ae283` (2026-12-08)
+**Commit Message**: Update local gardener setup to support SELinux and Fedora's systemd-resolved configuration (#16243)
+
+* Small fixes for local gardener setup
+
+Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+
+* dev-setup: check for systemd-resolved
+
+Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Timon Engelke <[REDACTED_EMAIL]>
+
+**File**: `dev-setup/infra.sh` (modified, +1/-1)
 ```diff
-@@ -41,6 +41,7 @@ var liveMigrationStepOwners = map[gardencorev1beta1.ConditionType]v1beta1helper.
- 	gardencorev1beta1.ShootLiveMigrationDestinationKubeAPIServerReady:              v1beta1helper.LiveMigrationRoleDestination,
- 	gardencorev1beta1.ShootLiveMigrationMigrateSourceSeedComponents:                v1beta1helper.LiveMigrationRoleSource,
- 	gardencorev1beta1.ShootLiveMigrationEtcdMigrationComplete:                      v1beta1helper.LiveMigrationRoleDestination,
-+	gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted:                 v1beta1helper.LiveMigrationRoleSource,
- 	gardencorev1beta1.ShootLiveMigrationMigrationCompleted:                         v1beta1helper.LiveMigrationRoleDestination,
- 	gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown:                    v1beta1helper.LiveMigrationRoleSource,
- }
-@@ -55,6 +56,7 @@ var liveMigrationConditionOrder = []gardencorev1beta1.ConditionType{
- 	gardencorev1beta1.ShootLiveMigrationDestinationKubeAPIServerReady,
- 	gardencorev1beta1.ShootLiveMigrationMigrateSourceSeedComponents,
- 	gardencorev1beta1.ShootLiveMigrationEtcdMigrationComplete,
-+	gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted,
- 	gardencorev1beta1.ShootLiveMigrationMigrationCompleted,
- 	gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown,
- }
-@@ -146,10 +148,16 @@ func (r *Reconciler) runLiveMigrateShootFlow(ctx context.Context, o *operation.O
- 			Dependencies: flow.NewTaskIDs(sourceSeedComponentsMigrated),
- 		})
- 
-+		sourceKubeAPIServerDeleted = g.Add(flow.Task{
-+			Name:         "Deleting source kube-apiserver to force worker nodes to reconnect to destination",
-+			Fn:           r.executeStepOrWait(botanist, role, gardencorev1beta1.ShootLiveMigrationSourceKubeAPIServerDeleted, deleteSourceKubeAPIServerTaskGroup(botanist)),
-+			Dependencies: flow.NewTaskIDs(etcdMigrationComplete),
-+		})
-+
- 		migrationCompleted = g.Add(flow.Task{
- 			Name:         "Completing live migration",
- 			Fn:           r.executeStepOrWait(botanist, role, gardencorev1beta1.ShootLiveMigrationMigrationCompleted, destinationCompletionTaskGroup(botanist)),
--			Dependencies: flow.NewTaskIDs(etcdMigrationComplete),
-+			Dependencies: flow.NewTaskIDs(sourceKubeAPIServerDeleted),
- 		})
- 
- 		_ = g.Add(flow.Task{
-@@ -554,10 +562,18 @@ func etcdMigrationCompleteTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
- 			SkipIf(v1beta1helper.GetLiveMigrationCondition(b.Shoot.GetInfo(), gardencorev1beta1.ShootLiveMigrationSourceSeedFinalTeardown) != nil)
- 	)
- 
-+	// Re-read the kube-apiserver service's ingress address so that b.APIServerAddress and the DNS
-+	// record components are always populated, even on reconcile-loop retries where the
-+	// destinationKubeAPIServerReadyTaskGroup is skipped (its wait step is what normally sets it).
-+	refreshAPIServerAddress := g.Add(flow.Task{
-+		Name: "Refreshing kube-apiserver service address",
-+		Fn:   b.Shoot.Components.ControlPlane.KubeAPIServerService.Wait,
-+	})
-+
- 	// Deploy all DNS records pointing to the destination before scaling out etcd, so the source
- 	// kube-apiserver can only go down after DNS records have already switched to the destination.
- 	reconcileDNSRecords := b.ReconcileDNSRecordsTaskGroup()
--	g = g.AddAll(reconcileDNSRecords.TasksWithDependencies()...)
-+	g = g.AddAll(reconcileDNSRecords.TasksWithDependencies(refreshAPIServerAddress)...)
- 
- 	waitDNSCacheSync := g.Add(flow.Task{
- 		Name:         "Waiting for DNS caches to sync to the destination",
-@@ -612,6 +628,41 @@ func etcdMigrationCompleteTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
- 	return g
- }
- 
-+// taskGroupDeleteSourceKubeAPIServer is a flow.TaskID for a logical flow.TaskGroup.
-+const taskGroupDeleteSourceKubeAPIServer flow.TaskID = "TaskGroupDeleteSourceKubeAPIServer"
-+
-+// deleteSourceKubeAPIServerTaskGroup returns the flow.TaskGroup that deletes the source
-+// kube-apiserver deployment. Removing the pod forces worker nodes' open TCP connections to
-+// close, causing GNA to reconnect to the destination kube-apiserver before the OSC wait in
-+// the destination completion step.
-+func deleteSourceKubeAPIServerTaskGroup(b *botanistpkg.Botanist) flow.TaskGroup {
-+	g := flow.NewTaskGroup(taskGroupDeleteSourceKubeAPIServer).
-+		SkipIf(v1beta1helper.GetLiveMigrationCondition(b.Shoot.GetInfo(), gardencorev1beta1.ShootLiveMigrationMigrationCompleted) != nil)
-+
-+	deleteKubeAPIServer := g.Add(flow.Task{
-+		Name: "Deleting source kube-apiserver",
-+		Fn:   flow.TaskFn(b.DeleteKubeAPIServer).RetryUntilTimeout(defaultInterval, defaultTimeout),
-+	})
-+	waitUntilSourceKubeAPIServerDeleted := g.Add(flow.Task{
-+		Name:         "Waiting until source kube-apiserver has been deleted",
-+		Fn:           b.Shoot.Components.ControlPlane.KubeAPIServer.WaitCleanup,
-+		Dependencies: flow.NewTaskIDs(deleteKubeAPIServer),
-+	})
-+	// With IstioTLSTermination (the default for all shoots), istio terminates TLS between GNA and the
-+	// ingress gateway. When the kube-apiserver pod is deleted, envoy returns HT
+@@ -351,7 +351,7 @@ nameserver $dns_ip
+ nameserver $dns_ipv6
+ EOF
+         fi
+-      elif [[ "$OSTYPE" == "linux"* && -f /etc/systemd/resolved.conf ]]; then
++      elif [[ "$OSTYPE" == "linux"* ]] && systemctl is-active --quiet systemd-resolved; then
+         if [[ ! -d /etc/systemd/resolved.conf.d ]]; then
+           ${SUDO}mkdir -p /etc/systemd/resolved.conf.d
+         fi
+```
+
+**File**: `dev-setup/infra/docker-compose.yaml` (modified, +12/-12)
+```diff
+@@ -10,7 +10,7 @@ services:
+       - "[fd00:ff::53]:53:53/udp"
+     volumes:
+       # Mount the config as read-only.
+-      - ./bind:/etc/bind:ro
++      - ./bind:/etc/bind:ro,z
+       # Mount the volume storing the zone state (ensure persistence across container restarts).
+       # We don't want bind to update our zone files on the host (resulting in git changes and persistence after stopping
+       # the local setup). Instead, we initialize the zone file in the volume only when absent and destroy the volume when
+@@ -36,9 +36,9 @@ services:
+       REGISTRY_HTTP_TLS_CERTIFICATE: /etc/distribution/tls/registry.crt
+       REGISTRY_HTTP_TLS_KEY: /etc/distribution/tls/registry.key
+     volumes:
+-      - ../../dev/local-registry/localhost:/var/lib/registry
+-      - ./registry/config.yaml:/etc/distribution/config.yml
+-      - ./registry/tls:/etc/distribution/tls:ro
++      - ../../dev/local-registry/localhost:/var/lib/registry:z
++      - ./registry/config.yaml:/etc/distribution/config.yml:z
++      - ./registry/tls:/etc/distribution/tls:ro,z
+     networks:
+       kind:
+         aliases:
+@@ -50,8 +50,8 @@ services:
+     environment:
+       REGISTRY_PROXY_REMOTEURL: https://gcr.io
+     volumes:
+-      - ../../dev/local-registry/gcr:/var/lib/registry
+-      - ./registry/config.yaml:/etc/distribution/config.yml
++      - ../../dev/local-registry/gcr:/var/lib/registry:z
++      - ./registry/config.yaml:/etc/distribution/config.yml:z
+     networks:
+       kind:
+         aliases:
+@@ -63,8 +63,8 @@ services:
+     environment:
+       REGISTRY_PROXY_REMOTEURL: https://registry.k8s.io
+     volumes:
+-      - ../../dev/local-registry/k8s:/var/lib/registry
+-      - ./registry/config.yaml:/etc/distribution/config.yml
++      - ../../dev/local-registry/k8s:/var/lib/registry:z
++      - ./registry/config.yaml:/etc/distribution/config.yml:z
+     networks:
+       kind:
+         aliases:
+@@ -76,8 +76,8 @@ services:
+     environment:
+       REGISTRY_PROXY_REMOTEURL: https://quay.io
+     volumes:
+-      - ../../dev/local-registry/quay:/var/lib/registry
+-      - ./registry/config.yaml:/etc/distribution/config.yml
++      - ../../dev/local-registry/quay:/var/lib/registry:z
++      - ./registry/config.yaml:/etc/distribution/config.yml:z
+     networks:
+       kind:
+         aliases:
+@@ -89,8 +89,8 @@ services:
+     environment:
+       REGISTRY_PROXY_REMOTEURL: https://europe-docker.pkg.dev
+     volumes:
+-      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry
+-      - ./registry/config.yaml:/etc/distribution/config.yml
++      - ../../dev/local-registry/europe-docker-pkg-dev:/var/lib/registry:z
++      - ./registry/config.yaml:/etc/distribution/config.yml:z
+     networks:
+       kind:
+         aliases:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16528** (2026-12-08): Use `namespace` var in istio-ingressgateway Dashboard (@voelzmo)
+- **PR #16524** (2026-12-08): Update dependency-watchdog to v1.9.0 (@renovate[bot])
 - **PR #16519** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (@renovate[bot])
 - **PR #16518** (2026-12-07): Update golang.org/x/exp digest to 7640f1e (@renovate[bot])
 - **PR #16517** (2026-12-05): Update golang.org/x/tools digest to 31a69d9 (@renovate[bot])
 - **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
-- **PR #16515** (closed): Update dependency kyverno/kyverno to v1.20.0 (@renovate[bot])
-- **PR #16512** (2026-12-04): Update module github.com/distribution/distribution/v3 to v3.1.3 (@renovate[bot])
 
 ---
 
@@ -909,33 +961,48 @@ Signed-off-by: Ashish Ranjan Yadav <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [GEP-39] Fix live migration flow for worker shoots
+## X. dropped values in gardenlet self-upgrade `Gardenlet`
 
 **RULE**:
-When implementing operations in `pkg/apis/core/v1beta1/types_shoot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3bb9a8c9`: [GEP-39] Fix live migration flow for worker shoots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ba90165`: dropped values in gardenlet self-upgrade `Gardenlet`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/apis/core/v1beta1/types_shoot.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/gardener/gardenlet/templates/configmap-selfupgrade-config.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// ShootLiveMigrationSourceKubeAPIServerDeleted indicates that the source kube-apiserver
-	// has been deleted, forcing worker nodes to reconnect to the destination kube-apiserver.
-	ShootLiveMigrationSourceKubeAPIServerDeleted ConditionType = "SourceKubeAPIServerDeleted"
+        {{- $componentImageVectorOverwrites := or .Values.componentImageVectorOverwrites .Values.componentImageVectorOverwrite }}
+        {{- if $componentImageVectorOverwrites }}
+          {{- $componentImageVectorOverwrites | nindent 10 }}
+        {{- /* The default image uses the `latest` tag. Persisting it would pin self-upgrades to `latest` instead of tracking the version from `.spec.deployment.helm.ociRepository`, so we only persist the customized image fields. `ref` is mutually exclusive with `repository`/`tag` in the `Gardenlet` API. */}}
+        {{- $image := dict }}
+        {{- if .Values.image.ref }}
+        {{- $_ := set $image "ref" .Values.image.ref }}
+        {{- else if not (and (eq .Values.image.repository "europe-docker.pkg.dev/gardener-project/releases/gardener/gardenlet") (eq .Values.image.tag "latest")) }}
+        {{- $_ := set $image "repository" .Values.image.repository }}
+        {{- $_ := set $image "tag" .Values.image.tag }}
+        {{- end }}
+        {{- if ne .Values.image.pullPolicy "IfNotPresent" }}
+        {{- $_ := set $image "pullPolicy" .Values.image.pullPolicy }}
+        {{- end }}
+        {{- if $image }}
+        image:
+          {{- $image | toY
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        {{- if .Values.componentImageVectorOverwrite }}
+          {{- .Values.componentImageVectorOverwrite | nindent 10 }}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3bb9a8c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ba90165` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

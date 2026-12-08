@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T20:53:04.656Z",
+  "last_updated": "2026-12-08T21:03:50.734Z",
   "total_records": 3647,
   "domains": {
     "A": {
@@ -13236,8 +13236,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "ab0bbed321ac3b2839c612cbce79fde767ae17c4162d5201eb1ffaa9abe208c1",
-      "created_at": "2026-12-07T17:07:48.541Z"
+      "content_hash": "c18583d5d9f4db15daa195589cedad1ab0d912c6c7590cc0c9640aedbaf9857b",
+      "created_at": "2026-12-08T21:03:37.568Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13331,8 +13331,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "61c7c284831082ecaa78c4e2a29eef109b25dd84341aa43ea1e74c6b53fad905",
-      "created_at": "2026-12-07T17:07:59.750Z"
+      "content_hash": "b7ce07c1676199216309465b518e2f5445a05123da1b51864b6844111e534793",
+      "created_at": "2026-12-08T21:03:49.288Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -22817,8 +22817,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4.md",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "content_hash": "2b025979f36af4e9be232fb612af1f58957ad5870a9e6ff7f63a3a34f679c49e",
-      "created_at": "2026-12-04T04:24:25.317Z"
+      "content_hash": "102ec93f0ae0c3a21e981e87c45c772f95254ff3190ac1922c73d4d9331dbd40",
+      "created_at": "2026-12-08T21:03:26.344Z"
     },
     "DOM-D-55AF5812": {
       "record_id": "DOM-D-55AF5812",
@@ -22868,8 +22868,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
-      "content_hash": "f55a34869953239b9f24e4c274219a43366c389c0d83b2b52b7b9fa17709d037",
-      "created_at": "2026-12-04T04:24:45.994Z"
+      "content_hash": "d3027eee1cadcbd0c98ac2a278cd282df596c5e4a0753aa8150fd752638b897d",
+      "created_at": "2026-12-08T21:03:46.692Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants",
@@ -31212,8 +31212,8 @@
       "title": "Content & Information Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-content-information-intelligence-risingwavelabs-rising.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "0acdd5f8f15dc9b4abc3ce6530ee3702c89cdc834852aa61e30aabe150b692b2",
-      "created_at": "2026-12-06T12:08:24.721Z"
+      "content_hash": "0e156d436334fda599bfb1632df57e6b8fb6abce9e542326b9127f2ab104f935",
+      "created_at": "2026-12-08T21:03:43.129Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-learnings-core-invariants",
@@ -31230,8 +31230,8 @@
       "title": "Content & Information Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-risingwavelabs-risingwave-learnings-content-information-intelligence-risingwavel.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "7f07aed1692959cef22f1293c125f7a0560fa4c786c3bd7c0e8d70fac5849e83",
-      "created_at": "2026-12-06T12:13:42.986Z"
+      "content_hash": "faab60a390a7c9df795f361c3f6bf6eb1b96272d06770587236e0a9bafcaee9f",
+      "created_at": "2026-12-08T21:03:50.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dathere-qsv-core-invariants",

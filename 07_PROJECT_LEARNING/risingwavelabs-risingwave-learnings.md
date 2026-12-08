@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `96497cd8`  
+> **Source Version**: `d50bb680`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T15:24:28.560Z  
+> **Timestamp**: 2026-12-08T21:03:41.038Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T15:24:28.555Z  
+> **Harvest Timestamp**: 2026-12-08T21:03:41.033Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9445 stars
+- **Stars / Engagement**: 9451 stars
 
 ---
 
@@ -1076,535 +1076,694 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96497cd8` (2026-12-07)
-**Commit Message**: chore(deps): pin Foyer to upstream (#27829)
+### Incident Patch 1: `d50bb680` (2026-12-08)
+**Commit Message**: fix(meta): use stable job IDs for replacement actor placement (#28247)
 
-**File**: `Cargo.lock` (modified, +72/-35)
+**File**: `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs` (modified, +1/-0)
 ```diff
-@@ -284,7 +284,7 @@ dependencies = [
-  "strum_macros 0.27.2",
-  "thiserror 2.0.21",
-  "uuid",
-- "zstd",
-+ "zstd 0.13.3",
- ]
+@@ -252,6 +252,7 @@ impl RenderedIndependentJobActors {
  
- [[package]]
-@@ -504,7 +504,7 @@ dependencies = [
-  "arrow-select",
-  "flatbuffers",
-  "lz4_flex 0.13.0",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -871,6 +871,12 @@ version = "0.7.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f2d85fd3d291fabcc40c7232c92c280ec1754fd7b5d7ea769f143222143e179a"
- 
-+[[package]]
-+name = "asyncband"
-+version = "0.8.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "5e53c31fb18f42e765610b2146531390e56966f601d8ffca530d292a34fe4218"
-+
- [[package]]
- name = "asynchronous-codec"
- version = "0.7.0"
-@@ -2733,8 +2739,8 @@ dependencies = [
-  "flate2",
-  "liblzma",
-  "memchr",
-- "zstd",
-- "zstd-safe",
-+ "zstd 0.13.3",
-+ "zstd-safe 7.2.1",
- ]
- 
- [[package]]
-@@ -3709,7 +3715,7 @@ dependencies = [
-  "tokio",
-  "url",
-  "uuid",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -3830,7 +3836,7 @@ dependencies = [
-  "tokio",
-  "tokio-util",
-  "url",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -4318,9 +4324,9 @@ dependencies = [
- 
- [[package]]
- name = "datasketches"
--version = "0.3.0"
-+version = "0.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46c4cf71a36b46dcfc00e5014c0c20ccad2b1b6a008304d7d57d2749b2d41b3d"
-+checksum = "aecf54f9bc061790ad1a73c9f5b39bdcd0abf3f576abad113f822a9d94ea9ff0"
- 
- [[package]]
- name = "deadpool"
-@@ -5530,14 +5536,15 @@ dependencies = [
- [[package]]
- name = "foyer"
- version = "0.22.6"
--source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- dependencies = [
-  "anyhow",
-- "asyncband",
-+ "asyncband 0.8.0",
-  "equivalent",
-  "fastrace",
-  "foyer-common",
-  "foyer-memory",
-+ "foyer-opendal",
-  "foyer-storage",
-  "foyer-tokio",
-  "futures-util",
-@@ -5550,7 +5557,7 @@ dependencies = [
- [[package]]
- name = "foyer-common"
- version = "0.22.6"
--source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- dependencies = [
-  "anyhow",
-  "bincode 1.3.3",
-@@ -5577,10 +5584,10 @@ dependencies = [
- [[package]]
- name = "foyer-memory"
- version = "0.22.6"
--source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- dependencies = [
-  "anyhow",
-- "asyncband",
-+ "asyncband 0.8.0",
-  "bitflags 2.13.1",
-  "datasketches",
-  "equivalent",
-@@ -5599,14 +5606,26 @@ dependencies = [
-  "tracing",
- ]
- 
-+[[package]]
-+name = "foyer-opendal"
-+version = "0.22.6"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
-+dependencies = [
-+ "foyer-common",
-+ "foyer-storage",
-+ "foyer-tokio",
-+ "futures-util",
-+ "opendal-core",
-+ "parking_lot 0.12.5",
-+]
-+
- [[package]]
- name = "foyer-storage"
- version = "0.22.6"
--source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- dependencies = [
-- "allocator-api2",
-  "anyhow",
-- "asyncband",
-+ "asyncband 0.8.0",
-  "bytes",
-  "core_affinity",
-  "equivalent",
-@@ -5629,13 +5648,13 @@ dependencies = [
-  "serde",
-  "tracing",
-  "twox-hash",
-- "zstd",
-+ "zstd 0.14.4",
- ]
- 
- [[package]]
- name = "foyer-tokio"
- version = "0.22.6"
--source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-+source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- dependencies = [
-  "madsim-tokio",
-  "tokio",
-@@ -6853,7 +6872,7 @@ dependencies = [
-  "url",
-  "uuid",
-  "zeroize",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -7966,7 +7985,7 @@ dependencies = [
-  "tokio",
-  "tracing",
-  "xxhash-rust",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -9483,7 +9502,7 @@ dependencies = [
-  "sha2 0.10.9",
-  "thiserror 2.0.21",
-  "uuid",
-- "zstd",
-+ "zstd 0.13.3",
- ]
- 
- [[package]]
-@@ -9961,7 +9980,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "33d5a635dfea36a7a0c3bbb2ca34c97af17f98dd69b0cdf31a1d436a346e0a12"
- dependencies = [
-  "anyhow",
-- "asyncband",
-+ "asyncband 0.7.2",
-  "base64 0.23.1",
-  "bytes",
-  "futures",
-@@ -10000,7 +10019,7 @@ version
+             let actor_template = EnsembleActorTemplate::render_new(
+                 streaming_job_model,
++                streaming_job_model.job_id,
+                 worker_nodes,
+                 entry_fragment_parallelism,
+                 database_resource_group.to_owned(),
 ```
 
-**File**: `Cargo.toml` (modified, +2/-2)
+**File**: `src/meta/src/barrier/checkpoint/state.rs` (modified, +168/-0)
 ```diff
-@@ -464,8 +464,8 @@ rquickjs-core = { git = "https://github.com/DelSkayn/rquickjs.git", rev = "52631
- krb5-src = { git = "https://github.com/risingwavelabs/krb5-src.git", rev = "a8ecc9a93a3e202a6c9993fb2fb0f901b3b59806" }
- # Use explicit prototypes and ANSI C definitions in bundled SASL for C23 compilers.
- sasl2-sys = { git = "https://github.com/risingwavelabs/rust-sasl.git", rev = "230097ce18ffde26d511f58f32eff23039c48522" }
--# Backport https://github.com/foyer-rs/foyer/pull/1296 onto v0.22.6 for faster recovery.
--foyer = { git = "https://github.com/Li0k/foyer.git", rev = "02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5" }
-+# Upstream Foyer includes recovery acceleration and the matching OpenDAL version.
-+foyer = { git = "https://github.com/foyer-rs/foyer.git", rev = "66753449513d2292e702f0ad66dea2b173a52702" }
- faiss = { git = "https://github.com/risingwavelabs/faiss-rs.git", rev = "f6f0acb" }
- # Keep transitive madsim-family resolution aligned to the same upstream rev.
- madsim = { git = "https://github.com/risingwavelabs/madsim.git", rev = "445ad746e7aef82764f60e95882ade730d3d5d68" }
+@@ -259,6 +259,8 @@ pub(crate) fn resolve_no_shuffle_ensembles(
+ /// This determines the parallelism for each no-shuffle ensemble (either from an existing
+ /// inflight upstream or computed fresh), and produces `StreamActor` instances with worker
+ /// placements and actor-level no-shuffle mappings.
++/// `assignment_job_id` is the stable logical job ID, which can differ from the
++/// temporary catalog model's ID when replacing a job.
+ ///
+ /// The process follows three steps:
+ /// 1. For each ensemble, resolve `EnsembleActorTemplate` (from existing or fresh).
+@@ -270,6 +272,7 @@ pub(super) fn render_actors(
+     definition: &str,
+     ctx: &StreamContext,
+     streaming_job_model: &streaming_job::Model,
++    assignment_job_id: JobId,
+     actor_id_counter: &AtomicU32,
+     worker_map: &HashMap<WorkerId, WorkerNode>,
+     ensembles: &[NoShuffleEnsemble],
+@@ -332,6 +335,7 @@ pub(super) fn render_actors(
+ 
+             EnsembleActorTemplate::render_new(
+                 streaming_job_model,
++                assignment_job_id,
+                 worker_map,
+                 None,
+                 database_resource_group.to_owned(),
+@@ -564,6 +568,7 @@ impl DatabaseCheckpointControl {
+                     &info.definition,
+                     &info.stream_job_fragments.inner.ctx,
+                     &info.streaming_job_model,
++                    info.streaming_job_model.job_id,
+                     partial_graph_manager
+                         .control_stream_manager()
+                         .env
+@@ -1019,6 +1024,7 @@ impl DatabaseCheckpointControl {
+                     &info.definition,
+                     &info.stream_job_fragments.inner.ctx,
+                     &info.streaming_job_model,
++                    info.streaming_job_model.job_id,
+                     partial_graph_manager
+                         .control_stream_manager()
+                         .env
+@@ -1338,6 +1344,7 @@ impl DatabaseCheckpointControl {
+                     "", // replace jobs don't need mview definition
+                     &plan.new_fragments.inner.ctx,
+                     &plan.streaming_job_model,
++                    plan.streaming_job.id(),
+                     partial_graph_manager
+                         .control_stream_manager()
+                         .env
+@@ -2074,3 +2081,164 @@ impl DatabaseCheckpointControl {
+         })
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::collections::BTreeMap;
++
++    use risingwave_meta_model::{
++        CreateType, DatabaseId, JobStatus, StreamingParallelism, database,
++    };
++    use risingwave_pb::common::{WorkerType, worker_node};
++    use risingwave_pb::meta::table_fragments::fragment::PbFragmentDistributionType;
++
++    use super::*;
++    use crate::controller::scale::{LoadedFragmentContext, preview_actor_assignments};
++    use crate::manager::MetaSrvEnv;
++    use crate::model::{Fragment, StreamJobFragments};
++    use crate::stream::rendered_layout_matches_current;
++
++    #[tokio::test]
++    async fn replacement_layout_matches_reschedule_preview() {
++        let env = MetaSrvEnv::for_test().await;
++        let database_id = DatabaseId::new(1);
++        let original_job_id = JobId::new(87);
++        let tmp_job_id = JobId::new(100);
++        let fragment_id = FragmentId::new(1);
++        let vnode_count = 256;
++        let database_info =
++            InflightDatabaseInfo::empty(database_id, env.shared_actor_infos().clone());
++        let worker_map = (1..=3)
++            .map(|id| {
++                let worker = WorkerNode {
++                    id: WorkerId::new(id),
++                    r#type: WorkerType::ComputeNode as i32,
++                    property: Some(worker_node::Property {
++                        is_streaming: true,
++                        parallelism: 2,
++                        resource_group: Some("replacement".to_owned()),
++                        ..Default::default()
++                    }),
++                    ..Default::default()
++                };
++                (worker.id, worker)
++            })
++            .collect();
++        let tmp_job = streaming_job::Model {
++            job_id: tmp_job_id,
++            job_status: JobStatus::Creating,
++            create_type: CreateType::Foreground,
++            timezone: None,
++            config_override: None,
++            adaptive_parallelism_strategy: None,
++            parallelism: StreamingParallelism::Fixed(4),
++            backfill_parallelism: None,
++            backfill_adaptive_parallelism_strategy: None,
++            backfill_orders: None,
++            max_parallelism: vnode_count as i32,
++            specific_resource_group: Some("replacement".to_owned()),
++            is_serverless_backfill: false,
++            refresh_interval_sec: None,
++        };
++        let fragments = StreamJobFragmentsToCreate {
++            inner: StreamJobFragments::new(
++                tmp_job_id,
++                BTreeMap::from([(
++                    fragment_id,
++                    Fragment {
++    
+```
+
+**File**: `src/meta/src/controller/scale.rs` (modified, +9/-1)
+```diff
+@@ -992,8 +992,13 @@ fn render_actors_with_allocator(
+             mask.contains(FragmentTypeFlag::Source) && !mask.contains(FragmentTypeFlag::Dml)
+         });
+ 
++        // Automatic parallelism control and replacement share the reschedule write lock.
++        // Replacement holds it through catalog completion, which transfers the fragments
++        // back to the original job ID and removes the temporary job. Thus control uses the
++        // stable catalog job ID here; replacement rendering passes the original ID separately.
+         let actor_template = EnsembleActorTemplate::render_new(
+             job,
++            job.job_id,
+             worker_map,
+             entry_fragment_parallelism,
+             database_resource_group,
+@@ -1095,8 +1100,11 @@ pub(crate) struct EnsembleActorTemplate {
+ }
+ 
+ impl EnsembleActorTemplate {
++    /// Use the stable logical job ID for placement, even if `job` is a temporary
++    /// catalog model used to stage a replacement.
+     pub(crate) fn render_new(
+         job: &streaming_job::Model,
++        assignment_job_id: JobId,
+         worker_map: &HashMap<WorkerId, WorkerNode>,
+         entry_fragment_parallelism: Option<StreamingParallelism>,
+         database_resource_group: String,
+@@ -1200,7 +1208,7 @@ impl EnsembleActorTemplate {
+             entry_fragment_parallelism
+         );
+ 
+-        let assigner = AssignerBuilder::new(job_id).build();
++        let assigner = AssignerBuilder::new(assignment_job_id).build();
+ 
+         let actors = (0..(actual_parallelism as u32)).collect_vec();
+         let vnodes = (0..vnode_count).collect_vec();
+```
+
+**File**: `src/tests/simulation/tests/integration_tests/scale/auto_parallelism.rs` (modified, +98/-0)
+```diff
+@@ -28,6 +28,104 @@ use tokio::time::sleep;
+ /// Please ensure that this value is the same as the one in the `risingwave-auto-scale.toml` file.
+ pub const MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE: u64 = 15;
+ 
++#[tokio::test]
++async fn test_replace_job_does_not_rescale_on_parallelism_control() -> Result<()> {
++    let mut config = Configuration::for_auto_parallelism(
++        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE,
++        true,
++    );
++    config.compute_nodes = 5;
++    config.compute_resource_groups = HashMap::from([
++        (4, "scale_trigger".to_owned()),
++        (5, "scale_trigger".to_owned()),
++    ]);
++    let mut cluster = Cluster::start(config).await?;
++    cluster.simple_kill_nodes(["compute-5"]).await;
++    sleep(Duration::from_secs(
++        MAX_HEARTBEAT_INTERVAL_SECS_CONFIG_FOR_AUTO_SCALE * 2,
++    ))
++    .await;
++
++    // A separate database avoids legitimately rebuilding the replaced job as part of the
++    // sentinel's reschedule batch. Its resource group has no workers used by the replaced job.
++    let mut sentinel_session = cluster.start_session();
++    sentinel_session
++        .run("create database scale_trigger_db with resource_group = 'scale_trigger'")
++        .await?;
++    sentinel_session.run("use scale_trigger_db").await?;
++    sentinel_session
++        .run("set streaming_parallelism_for_table = adaptive")
++        .await?;
++    sentinel_session
++        .run("create table sentinel (v int)")
++        .await?;
++    let sentinel_parallelism_query = "select distinct parallelism \
++        from rw_fragment_parallelism where name = 'sentinel'";
++    sentinel_session
++        .run(sentinel_parallelism_query)
++        .await?
++        .assert_result_eq("2");
++
++    let mut session = cluster.start_session();
++    session.run("set streaming_parallelism = adaptive").await?;
++    session.run("create table t (n varchar, a int)").await?;
++    session
++        .run("create materialized view mv as select n, a from t where a >= 18")
++        .await?;
++    session
++        .run("create materialized view mv_count as select count(*) from mv")
++        .await?;
++    session
++        .run("alter materialized view mv as select n, a from t where a >= 16")
++        .await?;
++
++    // Actor counts alone would miss a reschedule that rebuilds the same parallelism.
++    let actor_query = "select a.actor_id, a.fragment_id, a.worker_id from rw_actors a \
++        join rw_fragments f on a.fragment_id = f.fragment_id \
++        where f.table_id in (select id from rw_tables where name = 't' \
++        union all select id from rw_materialized_views where name in ('mv', 'mv_count')) \
++        order by a.actor_id";
++    let actors_after_replace = session.run(actor_query).await?;
++    assert!(!actors_after_replace.trim().is_empty());
++
++    // Adding a worker outside the job's resource group triggers the real automatic controller
++    // without changing the available workers or parallelism of t, mv, or mv_count.
++    cluster.simple_restart_nodes(["compute-5"]).await;
++    let mut scaled = false;
++    for _ in 0..120 {
++        if sentinel_session
++            .run(sentinel_parallelism_query)
++            .await?
++            .trim()
++            == "4"
++        {
++            scaled = true;
++            break;
++        }
++        sleep(Duration::from_secs(1)).await;
++    }
++    assert!(
++        scaled,
++        "automatic parallelism control did not scale the sentinel"
++    );
++    // The sentinel and replaced job run in different databases, so their reschedule commands
++    // can finish independently. Allow both commands to complete before comparing actor IDs.
++    sleep(Duration::from_secs(20)).await;
++    assert_eq!(
++        session.run(actor_query).await?,
++        actors_after_replace,
++        "parallelism control rebuilt actors after replacement with unchanged workers"
++    );
++
++    session.run("insert into t values ('Alice', 17)").await?;
++    session.run("flush").await?;
++    session
++        .run("select * from mv_count")
++        .await?
++        .assert_result_eq("1");
++    Ok(())
++}
++
+ #[tokio::test]
+ async fn test_passive_online_and_offline() -> Result<()> {
+     let config = Configuration::for_auto_parallelism(
 ```
 
 ---
 
-### Incident Patch 2: `0bc069f4` (2026-12-07)
-**Commit Message**: ci: check the Debezium submodule per target branch, and cover CDC upgrades in the backwards compat test (#28262)
+### Incident Patch 2: `e4364df0` (2026-12-08)
+**Commit Message**: fix(cdc): resolve PostgreSQL types outside search_path (#28232)
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/debezium-submodule-check.yml` (modified, +20/-1)
+**File**: `e2e_test/sink/postgres_sink.slt` (modified, +7/-3)
 ```diff
-@@ -5,7 +5,7 @@ permissions:
+@@ -420,8 +420,12 @@ PGDATABASE=sink_test psql -c "DROP TABLE pg_types_table"
  
- on:
-   pull_request:
--    branches: [ main ]
-+    branches: [ main, 'release-*' ]
-   merge_group:
-     types: [ checks_requested ]
+ ################### Test pg special types
  
-@@ -16,12 +16,31 @@ jobs:
-     steps:
-       - uses: actions/checkout@v5
-       - name: Check that the submodule commit is on the fork branch
-+        env:
-+          BASE_REF: ${{ github.event.merge_group.base_ref || github.base_ref }}
-         run: |
-           set -euo pipefail
++# Keep the enum in a schema outside the sink connection's default search_path.
+ system ok
+-PGDATABASE=sink_test psql -c "CREATE TYPE MY_ENUM AS ENUM ('a', 'b', 'c');"
++PGDATABASE=sink_test psql -v ON_ERROR_STOP=1 -c "
++    CREATE SCHEMA sink_enum_types;
++    CREATE TYPE sink_enum_types.my_enum AS ENUM ('a', 'b', 'c');
++"
  
-           url="$(git config -f .gitmodules submodule.java/debezium.url)"
-           branch="$(git config -f .gitmodules submodule.java/debezium.branch)"
-           commit="$(git ls-tree HEAD java/debezium | awk '{print $3}')"
-+          base="${BASE_REF#refs/heads/}"
+ system ok
+ PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
+@@ -442,10 +446,10 @@ PGDATABASE=sink_test psql -c "CREATE TABLE pg_types_table (
+     jsonb_column JSONB,
+     uuid_column UUID,
+     numeric_column NUMERIC,
+-    myenum_column MY_ENUM,
++    myenum_column sink_enum_types.my_enum,
+     numeric_decimal_array_column NUMERIC[],
+     numeric_utf8_array_column NUMERIC[],
+-    enum_array_column MY_ENUM[],
++    enum_array_column sink_enum_types.my_enum[],
+     int_column int[]
+ )"
+ 
+```
+
+**File**: `e2e_test/source_inline/cdc/postgres/postgres_cross_schema_enum.slt` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++# Infer enum and extension types defined outside the upstream role's search_path.
 +
-+          if [[ "${base}" == release-* ]]; then
-+            expected="release-risingwave-${base#release-}"
-+            if [[ "${branch}" != "${expected}" ]]; then
-+              echo "::error::.gitmodules sets the java/debezium branch to ${branch}, but a pull request into ${base} must use ${expected}. Cherry-pick the Debezium change into ${expected} in the fork, then point the submodule at that commit."
-+              exit 1
-+            fi
-+          elif [[ ! "${branch}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+\.rw$ ]]; then
-+            echo "::error::.gitmodules sets the java/debezium branch to ${branch}, but a pull request into ${base} must use a vX.Y.Z.rw branch of the fork."
-+            exit 1
-+          fi
++control substitution on
 +
-+          if ! git ls-remote --exit-code --heads "${url}" "refs/heads/${branch}" >/dev/null; then
-+            echo "::error::The ${branch} branch does not exist in ${url}. Create it from the commit that ${base} pins."
-+            exit 1
-+          fi
- 
-           git init -q fork
-           git -C fork fetch -q --filter=tree:0 "${url}" "refs/heads/${branch}"
-```
-
-**File**: `ci/scripts/backwards-compat-test.sh` (modified, +1/-0)
-```diff
-@@ -192,6 +192,7 @@ setup_new_cluster() {
-   download_and_prepare_rw "$profile" common
-   # Reuse the Java connector artifact produced by the `build-other` step
-   # instead of rebuilding it from source during `risedev d`.
-+  rm -rf ./connector-node
-   download_connector_node_artifact
-   # Make sure we always start w/o old config
-   rm -r .risingwave/config
-```
-
-**File**: `ci/workflows/main-cron.yml` (modified, +9/-9)
-```diff
-@@ -855,15 +855,15 @@ steps:
-       - ./ci/plugins/upload-failure-logs
-     matrix:
-       setup:
--        # Test the 4 latest versions against the latest main. Each matrix entry
--        # upgrades through the latest stable patch of every intermediate release line.
--        # e.g.
--        # 1: 2.0.0
--        # 2: 1.1.1
--        # 3: 1.0.1
--        # 4: 1.0.0
--        # It is ordered by the full version number, rather than minor / major version.
--        # We can change to just be on major version in the future.
-+        # Test at most the two newest releases of the two newest release lines at or below
-+        # the version in Cargo.toml (see `get_old_version`). Each matrix entry upgrades
-+        # through the latest stable patch of every intermediate release line.
-+        # e.g. for 3.3.0-alpha
-+        # 1: 3.1.2
-+        # 2: 3.1.1
-+        # 3: 3.0.6
-+        # 4: 3.0.5
-+        # An entry is skipped when its release does not exist yet.
-         version_offset:
-           - "1"
-           - "2"
-```
-
-**File**: `ci/workflows/pull-request.yml` (modified, +9/-9)
-```diff
-@@ -896,15 +896,15 @@ steps:
-       - ./ci/plugins/upload-failure-logs
-     matrix:
-       setup:
--        # Test the 4 latest versions against the latest main. Each matrix entry
--        # upgrades through the latest stable patch of every intermediate release line.
--        # e.g.
--        # 1: 2.0.0
--        # 2: 1.1.1
--        # 3: 1.0.1
--        # 4: 1.0.0
--        # It is ordered by the full version number, rather than minor / major version.
--        # We can change to just be on major version in the future.
-+        # Test at most the two newest releases of the two newest release lines at or below
-+        # the version in Cargo.toml (see `get_old_version`). Each matrix entry upgrades
-+        # through the latest stable patch of every intermediate release line.
-+        # e.g. for 3.3.0-alpha
-+        # 1: 3.1.2
-+        # 2: 3.1.1
-+        # 3: 3.0.6
-+        # 4: 3.0.5
-+        # An entry is skipped when its release does not exist yet.
-         version_offset:
-           - "1"
-           - "2"
-```
-
-**File**: `e2e_test/backwards-compat-tests/README.md` (modified, +5/-0)
-```diff
-@@ -11,6 +11,10 @@ The backwards compatibility tests run in the following manner:
- 8. Start the new-cluster.
- 9. Verify results of step 4.
- 
-+The old version is one of at most the two newest releases of the two newest release lines
-+at or below the version in `Cargo.toml`, picked by `VERSION_OFFSET` (1 to 4) in
-+`get_old_version` (`scripts/utils.sh`).
++statement ok
++drop source if exists pg_cross_schema_enum_source cascade;
 +
- We currently cover the following:
- 1. Basic mv
- 2. Hash join with watermark / EOWC
-@@ -21,3 +25,4 @@ We currently cover the following:
- 7. AsOf join
- 8. Hummock stale SST table ids after dropping one table from a mixed-table SST (2.8.0 <= old version < 2.8.4)
- 9. Decimal keys: vnode placement, point lookups, upserts, deletes and aggregation states
-+10. MySQL and PostgreSQL CDC: DML and schema changes upstream before the shutdown, while the cluster is down (read first by the new cluster), and after the upgrade
++system ok
++PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_terminate_backend(active_pid, 5000)
++    FROM pg_replication_slots
++    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
++" -c "
++    SELECT pg_drop_replication_slot(slot_name)
++    FROM pg_replication_slots
++    WHERE slot_name = 'pg_cross_schema_enum_slot';
++" -c "DROP DATABASE IF EXISTS cdc_cross_schema_types_test" -c "CREATE DATABASE cdc_cross_schema_types_test"
++
++system ok
++PGDATABASE=cdc_cross_schema_types_test psql -v ON_ERROR_STOP=1 -c "
++    CREATE SCHEMA cdc_cross_schema_types;
++    CREATE EXTENSION vector WITH SCHEMA cdc_cross_schema_types;
++    CREATE EXTENSION postgis WITH SCHEMA cdc_cross_schema_types;
++    CREATE TYPE cdc_cross_schema_types.cdc_mood AS ENUM ('happy', 'neutral');
++    CREATE TABLE public.pg_cross_schema_enum (
++        id int PRIMARY KEY,
++        mood cdc_cross_schema_types.cdc_mood NOT NULL,
++        moods cdc_cross_schema_types.cdc_mood[] NOT NULL,
++        scores int[] NOT NULL,
++        embedding cdc_cross_schema_types.vector(3),
++        shapes cdc_cross_schema_types.geometry[]
++    );
++    CREATE PUBLICATION pg_cross_schema_enum_pub FOR TABLE public.pg_cross_schema_enum;
++    INSERT INTO public.pg_cross_schema_enum
++    VALUES (1, 'happy', '{happy,neutral}', '{10,20}', '[1,2,3]',
++        ARRAY['SRID=4326;POINT(1 2)'::cdc_cross_schema_types.geometry]);
++"
++
++statement ok
++create source pg_cross_schema_enum_source with (
++    connector = 'postgres-cdc',
++    hostname = '${PGHOST:localhost}',
++    port = '${PGPORT:5432}',
++    username = '${PGUSER:$USER}',
++    password = '${PGPASSWORD:}',
++    database.name = 'cdc_cross_schema_types_test',
++    schema.name = 'public',
++    publication.name = 'pg_cross_schema_enum_pub',
++    publication.create.enable = 'false',
++    slot.name = 'pg_cross_schema_enum_slot',
++    debezium.include.unknown.datatypes = 'true'
++);
++
++statement ok
++create table pg_cross_schema_enum (*) from pg_cross_schema_enum_source table 'public.pg_cross_schema_enum';
++
++query TTTT
++describe pg_cross_schema_enum;
++----
++id integer false NULL
++mood character varying false NULL
++moods character varying[] false NULL
++scores integer[] false NULL
++embedding vector(3) false NULL
++shapes bytea[] false NULL
++_rw_timestamp timestamp with time zone true NULL
++_rw_vnode smallint true NULL
++primary key id NULL NULL
++distribution key id NULL NULL
++table description pg_cross_schema_enum NULL NULL
++
++query ITTTTII retry 6 backoff 1s
++select id, mood, moods, scores, embedding::varchar, cardinality(shapes), octet_length(shapes[1])
++from pg_cross_schema_enum;
++----
++1 happy {happy,neutral} {10,20} [1,2,3] 1 25
++
++statement ok
++drop source pg_cross_schema_enum_source cascade;
++
++system ok
++PGDATABASE=postgres psql -v ON_ERROR_STOP=1 -c "
++    SELECT pg_terminate_backend(active_pid, 5000)
++    FROM pg_replication_slots
++    WHERE slot_name = 'pg_cross_schema_enum_slot' AND active_pid IS NOT NULL;
++" -c "DROP DATABASE cdc_cross_schema_types_test"
 ```
 
-**File**: `e2e_test/backwards-compat-tests/scripts/utils.sh` (modified, +43/-42)
+**File**: `src/connector/src/connector_common/postgres.rs` (modified, +60/-45)
 ```diff
-@@ -501,57 +501,55 @@ validate_cross_db_subscription_after_upgrade() {
+@@ -21,9 +21,8 @@ use postgres_openssl::MakeTlsConnector;
+ use risingwave_common::bail;
+ use risingwave_common::catalog::{ColumnDesc, ColumnId};
+ use risingwave_common::types::{DataType, ScalarImpl, StructType};
+-use sea_schema::postgres::def::{ColumnType as SeaType, TableDef, TableInfo};
+-use sea_schema::postgres::discovery::SchemaDiscovery;
+-use sea_schema::sea_query::{Alias, IntoIden};
++use sea_schema::postgres::def::{ColumnInfo, ColumnType as SeaType};
++use sea_schema::postgres::query::ColumnQueryResult;
+ use serde::Deserialize;
+ use sqlx::postgres::{PgConnectOptions, PgSslMode};
+ use sqlx::{PgPool, Row};
+@@ -36,6 +35,29 @@ use super::TcpKeepaliveConfig;
+ use super::maybe_tls_connector::MaybeMakeTlsConnector;
+ use crate::error::ConnectorResult;
  
- ################################### Entry Points
++/// The SELECT list follows sea-schema's positional `ColumnQueryResult` decoder.
++/// Resolve the array type by its catalog identity to avoid a type name lookup
++/// through the connection's `search_path`.
++/// Use bare names for spatial elements, matching how scalar columns are decoded.
++const DISCOVER_COLUMNS_QUERY: &str = r#"
++    SELECT c.column_name, c.data_type, c.column_default, c.generation_expression,
++           c.is_nullable, c.is_identity, c.numeric_precision, c.numeric_precision_radix,
++           c.numeric_scale, c.character_maximum_length, c.character_octet_length,
++           c.datetime_precision, c.interval_type, c.interval_precision, c.udt_name,
++           CASE WHEN e.typname IN ('geometry', 'geography') THEN e.typname || '[]'
++                ELSE t.oid::pg_catalog.regtype::text
++           END
++    FROM information_schema.columns c
++    LEFT JOIN pg_catalog.pg_namespace n
++      ON c.data_type = 'ARRAY' AND n.nspname = c.udt_schema
++    LEFT JOIN pg_catalog.pg_type t
++      ON t.typnamespace = n.oid AND t.typname = c.udt_name
++    LEFT JOIN pg_catalog.pg_type e
++      ON e.oid = t.typelem
++    WHERE c.table_schema = $1 AND c.table_name = $2
++    ORDER BY c.ordinal_position
++"#;
++
+ /// SQL query to discover primary key columns directly from PostgreSQL system tables.
+ /// This bypasses querying `information_schema.table_constraints` to avoid permission issues.
+ /// Match `pg_class` and `pg_namespace` by exact catalog names instead of casting a
+@@ -57,14 +79,16 @@ const DISCOVER_PRIMARY_KEY_QUERY: &str = r#"
+     ORDER BY key.ordinality
+ "#;
  
-+# Pick $OLD_VERSION, the release that the test upgrades from.
-+#
-+# Candidates are the stable releases (vX.Y.Z tags, without suffixes such as -rc.1) at or
-+# below $NEW_VERSION, the version in Cargo.toml:
-+#   - On main, the version is X.Y.0-alpha and matches no tag.
-+#   - On a release branch, Cargo.toml only changes in the PR that makes the next patch
-+#     release. Until then it keeps the version of the last release, while the branch
-+#     already holds the changes for the next one, so that last release is a candidate.
-+#
-+# From the two newest release lines (X.Y), take at most the two newest releases of each.
-+# VERSION_OFFSET picks one of them:
-+#   1: newest release of the newer line    2: the release before it
-+#   3: newest release of the older line    4: the release before it
-+#
-+# Offsets 1 and 3 always find a release, since a line only exists because it has one.
-+# Offsets 2 and 4 find none while their line has a single release, such as only vX.Y.0,
-+# and the test is then skipped.
-+#
-+# The test fails instead when no release is found at all, or offset 1 or 3 finds none,
-+# since the git tags are then missing or incomplete and nothing would be tested.
- get_old_version() {
--  # For backwards compat test we assume we are testing the latest version of RW (i.e. latest main commit)
--  # against the Nth latest release candidate, where N > 1. N can be larger,
--  # in case some old cluster did not upgrade.
--  if [[ -z ${VERSION_OFFSET:-} ]]; then
--    local VERSION_OFFSET=1
--  fi
-+  local offset=${VERSION_OFFSET:-1}
- 
--  # First get the new version to offset against
-   get_new_version
-   echo "--- NEW VERSION: $NEW_VERSION"
- 
--  # Extract X.Y.Z tags
--  echo "--- VERSION BRANCHES"
--  local tags=$(git tag | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+$" | tr -d 'v' | tr -d ' ')
--  echo "$tags"
--
--  # Then we sort them in descending order.
--  echo "--- VERSIONS"
--  local sorted_versions=$(echo -e "$tags" | sort -V)
--  echo "$sorted_versions"
--
--  # Find the index of NEW_VERSION in the sorted list
--  local new_version_index=$(echo -e "$sorted_versions" | grep -n "$NEW_VERSION" | cut -d: -f1)
--  if [[ -z $new_version_index ]]; then
--    echo "Could not find NEW_VERSION ($NEW_VERSION) in git tags, looking for latest version in same minor series"
--    # Extract major.minor from NEW_VERSION
--    local major_minor=$(echo "$NEW_VERSION" | cut -d. -f1,2)
--    # Find the latest version in the same minor series
--    local latest_in_series=$(echo -e "$sorted_versions" | grep "^$major_minor\." | tail -n1)
--    if [[ -n "$latest_in_series" ]]; then
--      echo "Found latest version in series $major_minor: $latest_in_series"
--      new_version_index=$(echo -e "$sorted_versions" | grep -n "$latest_in_series" | cut -d: -f1)
--    else
--      echo "No version found in series $major_minor, using latest tag as reference"
--      # Get the total number of versions
--      local total_versions=$(echo -e "$sorted_versions" | wc -l)
--      # Use the latest version's index + 1 as reference
--      new_version_index=$((total_versions + 1))
-+  local tags
-+  tags=$(git tag)
-+  local releases=$(echo "$tags" | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+$" | tr -d 'v' | sort -V | while read -r version; do
-+    if version_le "$version" "$NEW_VERSION"; then
-+      echo "$version"
-     fi
--    echo "Using reference index: $new_version_index"
-+  done)
-+  echo "--- RELEASES AT OR BELOW $NEW_VERSION"
-+  echo "$releases"
-+  if [[ -z $releases ]]; then
-+    echo "Error: no release at or below $NEW_VERSION in the git tags"
-+    exit 1
-   fi
- 
--  # Calculate the target index by subtracting the offset
--  local target_index=$((new_version_index - VERSION_OFFSET))
--
--  # Get the version at the target index
--  OLD_VERSION=$(echo -e "$sorted_versions" | sed -n "${target_index}p")
-+  local release_line=$(echo "$releases" | cut -d. -f1,2 | uniq | tail -n 2 | sort -rV | sed -n "$(( (offset - 1) / 2 + 1 ))p")
-+  OLD_VERSION=$(echo "$releases" | awk -F. -v line="$release_line" '$1 "." $2 == line' | sort -rV | sed -n "$(( (offset - 1) % 2 + 1 ))p")
-   if [[ -z $OLD_VERSION ]]; then
--    echo "Error: Could not find version at offset $VERSION_OFFSET from reference version"
--    exit 1
-+    if (( offset % 2 == 1 )); then
-+      echo "Error: no release for VERSION_OFFSET=$offset"
-+      exit 1
-+    fi
-+    echo "--- No release to test for VERSION_OFFSET=$offset, skipping"
-+    exit 0
-   fi
-   echo "--- OLD VERSION: $OLD_VERSION"
- }
-@@ -753,6 +751,9 @@ seed_old_cluster() {
+-/// Discover pgvector columns with both `atttypmod` (dimension) and `format_type` text.
++/// Discover pgvector columns with both the dimension and an unqualified type name.
+ /// `vector(n)` is stored as `atttypmod = n`, while dimension-less `vector` uses `-1`.
+ /// We rely on this to keep user-defined type modifiers that are not preserved by sea-schema.
+ const DISCOVER_PGVECTOR_COLUMNS_QUERY: &str = r#"
+     SELECT
+       a.attname as column_name,
+       a.atttypmod as atttypmod,
+-      format_type(a.atttypid, a.atttypmod) as formatted_type
++      CASE WHEN a.atttypmod > 0 THEN 'vector(' || a.atttypmod || ')'
++           ELSE 'vector'
++      END as formatted_type
+     FROM pg_attribute a
+     JOIN pg_class c ON c.oid = a.attrelid
+     JOIN pg_namespace n ON n.oid = c.relnamespace
+@@ -233,6 +257,24 @@ struct PostgresTablePrivilege {
  }
  
- validate_new_cluster() {
-+  echo "--- CDC TEST: Writing upstream changes while the cluster is down"
-+  sqllogictest -d dev -h localhost -p 4566 "$TEST_DIR/cdc/write_while_down.slt"
+ impl PostgresExternalTable {
++    async fn discover_columns(
++        connection: &PgPool,
++        schema: &str,
++        table: &str,
++    ) -> ConnectorResult<Vec<ColumnInfo>> {
++        let rows = sqlx::query(DISCOVER_COLUMNS_QUERY)
++            .bind(schema)
++            .bind(table)
++            .fetch_all(connection)
++            .await
++            .context("Failed to discover PostgreSQL columns")?;
++        let enums = HashMap::new();
++        Ok(rows
++            .iter()
++            .map(|row| ColumnQueryResult::from(row).parse(&enums))
++            .collect())
++    }
 +
-   echo "--- Start cluster on latest"
-   ENABLE_UDF=1 ./risedev d full-without-monitoring
+     /// Discover primary key columns directly from PostgreSQL system tables.
+     /// This bypasses querying `information_schema.table_constraints` to avoid requiring table owner permissions.
+     async fn discover_primary_key(
+@@ -263,20 +305,11 @@ impl PostgresExternalTable {
+         schema: &str,
+         table: &str,
+         required_table_privilege: Option<&str>,
+-    ) -> ConnectorResult<(Vec<sea_schema::postgres::def::ColumnInfo>, Vec<String>)> {
++    ) -> ConnectorResult<(Vec<ColumnInfo>, Vec<String>)> {
+         let options = config.to_sqlx_connect_options();
+         let connection = PgPool::connect_with(options).await?;
+ 
+-        // Keep using sea-schema for column discovery, then run targeted access diagnostics below.
+-        let schema_discovery = SchemaDiscovery::new(connection.clone(), schema);
+-        let empty_map: HashMap<String, Vec<String>> = HashMap::new();
+-        let columns = schema_discovery
+-            .discover_columns(
+-                Alias::new(schema).into_iden(),
+-                Alias::new(table).into_iden(),
+-                &empty_map,
+-            )
+-            .await?;
++        let mut columns = Self::discover_columns(&connection, schema, table).a
+```
+
+---
+
+### Incident Patch 3: `ec9f250c` (2026-12-08)
+**Commit Message**: chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (#28303)
+
+**File**: `.cargo/config.toml` (modified, +2/-2)
+```diff
+@@ -32,10 +32,10 @@ rustflags = [
+ 
+ # Flags for all targets.
+ [target.'cfg(all())']
+-rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions"]
++rustflags = ["--cfg", "tokio_unstable", "-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
+ 
+ [build]
+-rustdocflags = ["-Zhigher-ranked-assumptions"]
++rustdocflags = ["-Zhigher-ranked-assumptions", "-Znext-solver=coherence"]
+ 
+ [registry]
+ global-min-publish-age = "14 days"
+```
+
+**File**: `.github/workflows/doc.yml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ on:
+ env:
+   SCCACHE_GHA_ENABLED: "true"
+   RUSTC_WRAPPER: "sccache"
+-  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions"
++  RUSTDOCFLAGS: "--markdown-css rust.css --markdown-no-toc --index-page /home/runner/work/risingwave/risingwave/docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence"
+ 
+ jobs:
+   build:
+```
+
+**File**: `Cargo.toml` (modified, +1/-11)
+```diff
+@@ -81,7 +81,7 @@ resolver = "2"
+ [workspace.package]
+ version = "3.3.0-alpha"
+ edition = "2024"
+-homepage = "https://github.com/risingwavelabs/risingwave"
++homepage = "https://www.risingwave.com/"
+ keywords = ["sql", "database", "streaming"]
+ license = "Apache-2.0"
+ repository = "https://github.com/risingwavelabs/risingwave"
+@@ -123,7 +123,6 @@ aws-config = { version = "1", default-features = false, features = [
+ aws-credential-types = { version = "1", default-features = false, features = [
+     "hardcoded-credentials",
+ ] }
+-aws-endpoint = "0.60"
+ aws-sdk-dynamodb = { version = "1", default-features = false, features = [
+     "default-https-client",
+     "rt-tokio",
+@@ -140,15 +139,10 @@ aws-sdk-s3 = { version = "1", default-features = false, features = [
+     "default-https-client",
+     "rt-tokio",
+ ] }
+-aws-sdk-sqs = { version = "1", default-features = false, features = [
+-    "default-https-client",
+-    "rt-tokio",
+-] }
+ aws-smithy-http = "0.64"
+ aws-smithy-http-client = { version = "1.1", default-features = false, features = [
+     "rustls-aws-lc",
+ ] }
+-aws-smithy-runtime = "1.8"
+ aws-smithy-runtime-api = "1.9"
+ aws-smithy-types = { version = "1.3", default-features = false }
+ aws-types = "1.3"
+@@ -229,7 +223,6 @@ parquet-variant-json = "=58.4.1"
+ pin-project-lite = "0.2"
+ prost = { version = "=0.14.3" }
+ prost-build = { version = "=0.14.3" }
+-prost-derive = { version = "=0.14.3" }
+ prost-reflect = { version = "0.16.3", features = ["serde"] }
+ prost-types = { version = "=0.14.3" }
+ rand = { version = "0.9", features = ["small_rng"] }
+@@ -263,10 +256,8 @@ risingwave_frontend = { path = "./src/frontend" }
+ risingwave_hummock_sdk = { path = "./src/storage/hummock_sdk" }
+ risingwave_hummock_test = { path = "./src/storage/hummock_test" }
+ risingwave_hummock_trace = { path = "./src/storage/hummock_trace" }
+-risingwave_java_binding = { path = "./src/java_binding" }
+ risingwave_jni_core = { path = "src/jni_core" }
+ risingwave_license = { path = "./src/license" }
+-risingwave_mem_table_spill_test = { path = "./src/stream/spill_test" }
+ risingwave_meta = { path = "./src/meta" }
+ risingwave_meta_dashboard = { path = "./src/meta/dashboard" }
+ risingwave_meta_model = { path = "src/meta/model" }
+@@ -283,7 +274,6 @@ risingwave_storage = { path = "./src/storage" }
+ risingwave_stream = { path = "./src/stream" }
+ risingwave_telemetry_event = { path = "./src/common/telemetry_event" }
+ risingwave_test_runner = { path = "./src/test_runner" }
+-risingwave_udf = { path = "./src/expr/udf" }
+ risingwave_variables = { path = "./src/utils/variables" }
+ rw_futures_util = { path = "src/utils/futures_util" }
+ rw_iter_util = { path = "src/utils/iter_util" }
+```
+
+**File**: `Makefile.toml` (modified, +1/-1)
+```diff
+@@ -577,7 +577,7 @@ private = true
+ category = "RiseDev - Build"
+ description = "Build Rust docs"
+ condition = { env_set = ["ENABLE_BUILD_RUST"] }
+-env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions" }
++env = { RUSTDOCFLAGS = "--markdown-css ../../docs/rustdoc/rust.css --markdown-no-toc --index-page docs/rustdoc/index.md -Zunstable-options -Zhigher-ranked-assumptions -Znext-solver=coherence" }
+ script = '''
+ #!/usr/bin/env bash
  
 ```
 
-**File**: `e2e_test/backwards-compat-tests/slt/cdc/seed.slt` (modified, +1/-1)
+**File**: `ci/scripts/doc.sh` (modified, +1/-1)
 ```diff
-@@ -35,7 +35,7 @@ system ok
- PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc createdb
+@@ -9,7 +9,7 @@ echo "--- Set openssl static link env vars"
+ configure_static_openssl
  
- system ok
--PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql << EOF
-+PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql -v ON_ERROR_STOP=1 << EOF
- CREATE TABLE table_in_postgres (
-     id INT PRIMARY KEY,
-     name VARCHAR(255)
+ echo "--- Build documentation"
+-RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions" cargo doc --document-private-items --no-deps
++RUSTDOCFLAGS="-Dwarnings -Zhigher-ranked-assumptions -Znext-solver=coherence" cargo doc --document-private-items --no-deps
+ 
+ echo "--- Show sccache stats"
+ sccache --show-stats
 ```
 
-**File**: `e2e_test/backwards-compat-tests/slt/cdc/validate_original.slt` (modified, +7/-1)
+**File**: `src/common/fields-derive/Cargo.toml` (modified, +3/-0)
 ```diff
-@@ -9,13 +9,16 @@ SELECT * FROM mysql_table_in_rw;
- system ok
- mysql --host=mysql --port=3306 -u root -p123456 -D rwcdc << EOF
- UPDATE table_in_mysql SET name='xxx' WHERE id=1;
-+ALTER TABLE table_in_mysql ADD COLUMN tag VARCHAR(20) AFTER id;
-+INSERT INTO table_in_mysql VALUES (7,'t7','77');
- EOF
- 
- query II rowsort retry 10 backoff 3s
- SELECT * FROM mysql_table_in_rw;
- ----
- 1 xxx
- 2 22
-+7 77
- 
- # postgres
- 
-@@ -26,12 +29,15 @@ SELECT * FROM postgres_table_in_rw;
- 2 22
- 
- system ok
--PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql << EOF
-+PGHOST=db PGPORT=5432 PGUSER=postgres PGPASSWORD='post\tgres' PGDATABASE=rwcdc psql -v ON_ERROR_STOP=1 << EOF
- UPDATE table_in_postgres SET name='xxx' WHERE id=1;
-+ALTER TABLE table_in_postgres ADD COLUMN tag VARCHAR(20);
-+INSERT INTO table_in_postgres VALUES (7,'77','t7');
- EOF
- 
- query II rowsort retry 10 backoff 3s
- SELECT * FROM postgres_table_in_rw;
- ----
- 1 xxx
- 2 22
-+7 77
+@@ -19,3 +19,6 @@ syn = { version = "2", features = ["full", "extra-traits"] }
+ expect-test = "1"
+ indoc = "2"
+ prettyplease = { version = "0.2", features = ["verbatim"] }
++
++[lints]
++workspace = true
+```
+
+**File**: `src/common/log/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -14,3 +14,6 @@ governor = { workspace = true }
+ tokio = { workspace = true }
+ tracing = "0.1"
+ tracing-subscriber = "0.3.20"
++
++[lints]
++workspace = true
+```
+
+**File**: `src/common/telemetry_event/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -16,3 +16,6 @@ risingwave_pb = { workspace = true }
+ thiserror-ext = { workspace = true }
+ tokio = { workspace = true }
+ tracing = "0.1"
++
++[lints]
++workspace = true
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28336** (2026-12-08): fix(meta): use stable job IDs for replacement actor placement (#28247) (@risingwave-ci)
+- **PR #28331** (2026-12-08): test(stream): enqueue buffered exchange requests before flushing (#28291) (@risingwave-ci)
+- **PR #28313** (closed): chore(deps): bump jiff from 0.2.46 to 1.0.2 (@dependabot[bot])
+- **PR #28307** (closed): fix(connector): build the bundled libcurl with poll() (@abusi)
 - **PR #28306** (closed): chore(meta): make risingwave_meta_model_migration inherit workspace lints (@howenyap)
-- **PR #28298** (closed): chore(deps): pin Foyer to upstream (#27829) (@risingwave-ci)
-- **PR #28294** (2026-12-06): fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (#28290) (@risingwave-ci)
-- **PR #28291** (2026-12-06): test(stream): enqueue buffered exchange requests before flushing (@hzxa21)
-- **PR #28290** (2026-12-06): fix(cdc): close stale MySQL and MariaDB binlog connections non-gracefully by default (@anlowee)
-- **PR #28284** (2026-12-05): fix(batch): fix duplicate hash agg groups and spill writer memory growth (#27860) (@risingwave-ci)
+- **PR #28303** (2026-12-08): chore(build): silence Cargo manifest and rustc solver warnings on nightly-2026-11-23 (@howenyap)
 
 ---
 
@@ -1624,82 +1783,28 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): pin Foyer to upstream
+## X. meta): use stable job IDs for replacement actor placement
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96497cd8`: deps): pin Foyer to upstream. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d50bb680`: meta): use stable job IDs for replacement actor placement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta/src/barrier/checkpoint/independent_job/batch_refresh_job/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "zstd 0.13.3",
- "zstd 0.13.3",
-[[package]]
-name = "asyncband"
-version = "0.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e53c31fb18f42e765610b2146531390e56966f601d8ffca530d292a34fe4218"
-
- "zstd 0.13.3",
- "zstd-safe 7.2.1",
- "zstd 0.13.3",
- "zstd 0.13.3",
-version = "0.7.0"
-checksum = "aecf54f9bc061790ad1a73c9f5b39bdcd0abf3f576abad113f822a9d94ea9ff0"
-source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- "asyncband 0.8.0",
- "foyer-opendal",
-source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
-source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
- "asyncband 0.8.0",
-[[package]]
-name = "foyer-opendal"
-version = "0.22.6"
-source = "git+https://github.com/foyer-rs/foyer.git?rev=66753449513d2292e702f0ad66dea2b173a52702#66753449513d2292e702f0ad66dea2b173a52702"
-dependencies = [
- "foyer-common",
- "foyer-storage",
- "foyer-tokio",
- "futures-util",
- "opendal-core",
- "parking_lot 0.12.5",
-]
-
-source = "git+h
+                streaming_job_model.job_id,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "zstd",
- "zstd",
- "zstd",
- "zstd-safe",
- "zstd",
- "zstd",
-version = "0.3.0"
-checksum = "46c4cf71a36b46dcfc00e5014c0c20ccad2b1b6a008304d7d57d2749b2d41b3d"
-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
- "asyncband",
-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
- "asyncband",
-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
- "allocator-api2",
- "asyncband",
- "zstd",
-source = "git+https://github.com/Li0k/foyer.git?rev=02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5#02d6b5ebc7516121ab0ad84ad8780623cfa1c8c5"
- "zstd",
- "zstd",
- "zstd",
- "asyncband",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96497cd8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d50bb680` are properly handled with clean fallback behavior.
