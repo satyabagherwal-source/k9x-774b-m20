@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "6af72fa2",
+    "sourceVersion": "0432522f",
     "license": "Apache-2.0",
-    "contentHash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
-    "lastHarvestedAt": "2026-12-07T03:25:09.182Z",
+    "contentHash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
+    "lastHarvestedAt": "2026-12-08T07:38:55.107Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -10765,8 +10765,8 @@
     "sourceUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceVersion": "hf-briaai-fibo-2.0-dev",
     "license": "Open-Source",
-    "contentHash": "214e63f49fecb805a5e50dbef1c9d58887e4fcf8b6d2d9f9ca6d7657e5de05a9",
-    "lastHarvestedAt": "2026-12-03T20:12:58.390Z",
+    "contentHash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
+    "lastHarvestedAt": "2026-12-08T07:38:38.814Z",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev"
   },
   "vincentwei1021-video-shotcraft": {

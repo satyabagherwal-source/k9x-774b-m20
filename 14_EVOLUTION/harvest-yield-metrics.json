@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T07:28:25.339Z",
-  "total_cycles_completed": 16144,
-  "total_learnings_persisted": 16144,
-  "total_rules_promoted": 13973,
+  "last_updated": "2026-12-08T07:38:55.113Z",
+  "total_cycles_completed": 16146,
+  "total_learnings_persisted": 16146,
+  "total_rules_promoted": 13974,
   "history": [
-    {
-      "timestamp": "2026-12-07T13:29:43.737Z",
-      "repository": "msasikanth/twine",
-      "learningId": "learn-github-msasikanth-twine",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T13:29:46.007Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T13:29:52.476Z",
       "repository": "matrixorigin/matrixone",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-08T07:28:25.339Z",
       "repository": "ShiftHackZ/SDAI-KMP",
       "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:38:38.820Z",
+      "repository": "briaai/Fibo-2.0-dev",
+      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T07:38:55.113Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

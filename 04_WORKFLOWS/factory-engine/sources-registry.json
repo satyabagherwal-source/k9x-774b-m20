@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T07:28:28.904Z",
-    "lastVerified": "2026-12-08T07:28:28.904Z",
+    "lastChecked": "2026-12-08T07:38:58.674Z",
+    "lastVerified": "2026-12-08T07:38:58.674Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T06:51:48.184Z",
+    "lastChecked": "2026-12-08T07:38:50.283Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T06:51:48.184Z"
+    "lastVerified": "2026-12-08T07:38:50.283Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -492,14 +492,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T03:25:07.500Z",
-    "lastVerified": "2026-12-07T03:25:07.500Z",
+    "lastChecked": "2026-12-08T07:38:53.630Z",
+    "lastVerified": "2026-12-08T07:38:53.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "695a90d3e4666ed5128e6ffde810fe450b15c37a773910edfedd1d5e909dc46d",
+    "contentHash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 22,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -920,9 +920,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-08T02:22:51.354Z",
+    "lastChecked": "2026-12-08T07:38:45.254Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-08T02:22:51.354Z"
+    "lastVerified": "2026-12-08T07:38:45.254Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate",
@@ -4511,9 +4511,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-06T19:57:55.841Z",
+    "lastChecked": "2026-12-08T07:38:35.243Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-06T19:57:55.841Z"
+    "lastVerified": "2026-12-08T07:38:35.243Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -4730,9 +4730,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-07T05:15:46.673Z",
+    "lastChecked": "2026-12-08T07:38:42.784Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-07T05:15:46.673Z"
+    "lastVerified": "2026-12-08T07:38:42.784Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -10287,12 +10287,12 @@
     "revisionIdentifier": "01567811"
   },
   "simonschubert-kai": {
-    "name": "SimonSchubert/Kai",
+    "name": "Kai",
     "officialUrl": "https://github.com/SimonSchubert/Kai",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-05T09:38:40.842Z",
-    "lastVerified": "2026-12-05T09:38:40.842Z",
+    "lastChecked": "2026-12-08T07:38:40.406Z",
+    "lastVerified": "2026-12-08T07:38:40.406Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-simonschubert-kai",
@@ -10301,7 +10301,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b071c20c"
   },
   "crawlcove-crawlcove-sitemap-validator": {
     "name": "crawlcove-sitemap-validator",
@@ -13306,12 +13307,12 @@
     "officialUrl": "https://huggingface.co/briaai/Fibo-2.0-dev",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T20:12:57.656Z",
-    "lastVerified": "2026-12-03T20:12:57.656Z",
+    "lastChecked": "2026-12-08T07:38:37.974Z",
+    "lastVerified": "2026-12-08T07:38:37.974Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-    "contentHash": "214e63f49fecb805a5e50dbef1c9d58887e4fcf8b6d2d9f9ca6d7657e5de05a9",
+    "contentHash": "f0ffa09981283d6339e94f3a8d493d0cc4672d5a4765a3cefdbdc96ce6fef8e9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

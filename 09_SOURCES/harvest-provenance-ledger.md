@@ -17117,3 +17117,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huggingfacebio-carbon-x` | `https://huggingface.co/HuggingFaceBio/Carbon-X` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-08T07:12:29.089Z |
 | `learn-huggingface-nanbeige-nanbeige4-3-33b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-33B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-08T07:28:16.495Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `83f38992` | Multi-dimensional audit evidence | 2026-12-08T07:28:25.332Z |
+| `learn-huggingface-briaai-fibo-2-0-dev` | `https://huggingface.co/briaai/Fibo-2.0-dev` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-08T07:38:38.814Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `0432522f` | Multi-dimensional audit evidence | 2026-12-08T07:38:55.107Z |

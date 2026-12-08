@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-08T07:02:21.916Z",
+  "updated_at": "2026-12-08T07:39:00.118Z",
   "stats": {
-    "total_discovered": 15766,
-    "approved_pending_harvest": 14993,
+    "total_discovered": 15770,
+    "approved_pending_harvest": 14997,
     "harvested_count": 0,
     "rejected_count": 773,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 14989,
+      "COMMUNITY_AND_EXPERT": 14993,
       "OFFICIAL_DOCUMENTATION": 441,
       "STANDARDS_AND_SPECIFICATIONS": 203,
       "ENGINEERING_BLOGS": 8,
@@ -341471,6 +341471,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
         "fileName": "meilisearch-meilisearch-learnings.md"
+      }
+    },
+    "SRC-EDF0F2C0F5D4": {
+      "id": "SRC-EDF0F2C0F5D4",
+      "url": "https://github.com/milvus-io/milvus/pull/56380",
+      "title": "https://github.com/milvus-io/milvus/pull/56380",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:38:59.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-29BCAFAC5AA2": {
+      "id": "SRC-29BCAFAC5AA2",
+      "url": "https://github.com/milvus-io/milvus/pull/56260",
+      "title": "https://github.com/milvus-io/milvus/pull/56260",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:38:59.773Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-B8E3104C29F6": {
+      "id": "SRC-B8E3104C29F6",
+      "url": "https://github.com/milvus-io/milvus/blob/3.0/internal/querynodev2/delegator/OWNERS",
+      "title": "https://github.com/milvus-io/milvus/blob/3.0/internal/querynodev2/delegator/OWNERS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:38:59.999Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
+      }
+    },
+    "SRC-45CA4621F175": {
+      "id": "SRC-45CA4621F175",
+      "url": "https://zilliztech.github.io/milvus-helm",
+      "title": "https://zilliztech.github.io/milvus-helm",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-08T07:39:00.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
+        "fileName": "milvus-io-milvus-learnings.md"
       }
     }
   }

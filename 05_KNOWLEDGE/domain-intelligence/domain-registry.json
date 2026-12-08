@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T07:28:31.913Z",
+  "last_updated": "2026-12-08T07:39:01.966Z",
   "total_records": 3621,
   "domains": {
     "A": {
@@ -10354,8 +10354,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "25759323c31eed69ee7aee25bb49c7e916574cf4d0906d951f4adc6d52c6d1d9",
-      "created_at": "2026-12-08T06:41:29.506Z"
+      "content_hash": "c5b1d924d4ed5e1248a6814a7a1d6cebd13592c0ca779b20d0e69c5732b97e47",
+      "created_at": "2026-12-08T07:39:01.966Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10648,8 +10648,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "c61011de340b0254c137cd8f363d8a565328a34a099a483b1a7e40577f38c647",
-      "created_at": "2026-12-07T03:25:09.930Z"
+      "content_hash": "cb392c8e6c6767fb36967c85743b8ef350a71f6473f6d3f0e580d8e493ab6d78",
+      "created_at": "2026-12-08T07:38:55.669Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -10708,8 +10708,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "d3b1dd257e21abb700cb92f0135f5732ba3d0d780ee1f1b0f9ade4c1d4f796bb",
-      "created_at": "2026-12-07T03:25:14.053Z"
+      "content_hash": "69a4c5155b0e21ab11a15b27971a8b7832078fd90383e10deb3026e5a2d6b689",
+      "created_at": "2026-12-08T07:39:00.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -30091,8 +30091,8 @@
       "title": "Research & Knowledge Intelligence: briaai/Fibo-2.0-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-.md",
       "repository": "briaai/Fibo-2.0-dev",
-      "content_hash": "2a967d57a35a61db0cbfe5b7c38674763c79c38887a26b3435cca5b4aaa2912e",
-      "created_at": "2026-12-03T20:12:58.656Z"
+      "content_hash": "4e9f319bd1558f15d38eac31e38c004fa1f3a66d75aabfd921c1ee99757e9576",
+      "created_at": "2026-12-08T07:38:39.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-fibo-2-0-dev-learnings-core-invariants",
@@ -30100,8 +30100,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-fibo-2.0-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-fibo-2-0-dev-learnings-research-knowledge-intelligence-hf-briaai-fibo-.md",
       "repository": "hf-briaai-fibo-2.0-dev-learnings",
-      "content_hash": "d4b36e0ac9f82174d50d78f8ce873984107cae5e024df2089f9c1b9dc130bffc",
-      "created_at": "2026-12-03T20:13:19.219Z"
+      "content_hash": "33c09bde2ebba5f05372fe6fd4f9649def93e2706e0b8d4c98499599a5e94a06",
+      "created_at": "2026-12-08T07:38:59.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-gguf-core-invariants",

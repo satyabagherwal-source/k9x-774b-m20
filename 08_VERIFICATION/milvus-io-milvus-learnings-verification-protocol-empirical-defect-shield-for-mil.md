@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T03:25:13.543Z",
+  "timestamp": "2026-12-08T07:39:00.312Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T03:25:13.543Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-08T07:39:00.312Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `6af72fa2`  
+> **Source Version**: `0432522f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T03:25:07.656Z  
+> **Timestamp**: 2026-12-08T07:38:53.636Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T03:25:07.500Z  
+> **Harvest Timestamp**: 2026-12-08T07:38:53.630Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46820 stars
+- **Stars / Engagement**: 46831 stars
 
 ---
 
@@ -1572,14 +1572,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56446** (2026-12-06): **enhance: put EOF after expr in Plan.g4 to speed up filter parsing**
-  *Symptoms*: issue: #56114  Related: #56115 (galop parser) and #56395 (switch between galop and ANTLR). This PR makes the existing ANTLR parser faster instead, without a new dependency.  ## What  - `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why. Nothing calls it: `handleInternal` still parses with `expr` and checks for EOF itself, so the parse path doesn't change. - `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer files are unchanged.  ## Why it's faster  When SLL prediction looks past the end of a rule, ANTLR checks what can follow that rule anywhere in the grammar. Nothing in Plan.g4 follows `expr`, so EOF is never a valid next token.  At the end of every filter, the next token is EOF, so SLL prediction finds no viable alternative and ANTLR takes its error path in `ParserATNSimulator.execATN`: - it builds a `NoViableAltException`; - it splits the config set by semantic validity (`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`); - it returns the alternative that finished the rule.  The answer is right, but the DFA cache doesn't save this work. It's redone on every parse, once for each nested `expr` that ends at the end of the input.  With `entry: expr EOF;`, EOF can follow `expr`. Prediction now resolves the end of input normally, and the DFA caches the result.  CPU profile of the corpus parse (`benchLexParseTwoStage` over `corpusList()`, 3 s each): `getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule` took 0.98 s of the 1.64 s spent
+- **Issue #56566** (2026-12-08): **[Bug]: Whitespace-padded credential names are created successfully but can never authenticate, and squat the canonical name**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Environment  ```markdown - Milvus `3.0-20261110`, image `milvusdb/milvus:latest`, HEAD `daa653b2bb37` - Standalone (single node, embedded etcd/minio), authorization enabled - OS: Linux x86_64; components: proxy (REST v2 credentials), rootcoord ```  ### Current Behavior  Creation returns `code=0` while authentication for the same credentials fails for both spellings with `MilvusException code=2`. The canonical name reports `code 1100`, yet `users/list` shows a `bob179` that cannot log in. The account is permanently unusable and blocks correct provisioning; root login is unaffected.   ### Expected Behavior   Either the create is rejected because the name is not canonical, or the account is stored and hashed under exactly the normalized name used at lookup, so `bob179` and only `bob179` authenticates. A name must not be consumed by an unusable account.      ### Steps To Reproduce  ```markdown 1. Confirm health: `root:Milvus` -> OK (27 collections). Create a padded account:         POST /v2/vectordb/users/create    {"userName":" bob179 ","password":"Bob179!pass"}    -> {"code":0,"data":{}}      2. Create the canonical name:         {"userName":"bob179","password":"Bob179!pass"}    -> code 1100, "user already exists: bob179"      3. Log in with both spellings (and `alice179`, created as `" alice179 "`):         bob179:Bob179!pass      -> FAIL (MilvusException code=2, auth failure)    " bob179 
 
-- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
-  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
+- **Issue #56552** (2026-12-08): **fix: [3.0] update MarkOfflineSegments test callers after #56260**
+  *Symptoms*: issue: #56255  ## Summary  PR [milvus-io/milvus#56380](https://github.com/milvus-io/milvus/pull/56380) changed `distribution.MarkOfflineSegments` from variadic `(segmentIDs ...int64)` to `(nodeID int64, segmentIDs []int64)`. PR [milvus-io/milvus#56260](https://github.com/milvus-io/milvus/pull/56260) merged afterward with two test call sites still using the old `MarkOfflineSegments(2, 4)` signature, breaking compilation of `internal/querynodev2/delegator` tests on `3.0`:  - `internal/querynodev2/delegator/delegator_test.go` (`TestSearchPartialResultQueryScope`): `sd.distribution.MarkOfflineSegments(2, []int64{2, 4})` (both segments `2` and `4` are owned by `NodeID: 2`). - `internal/querynodev2/delegator/distribution_test.go` (`TestPinReadableSegmentsOfflinePartitions`): `dist.MarkOfflineSegments(2, []int64{2, 4})` (both segments `2` and `4` are owned by `NodeID: 2`).  ## Verification  Verified on ARM64 at `77bbefabd` (based on `3.0` at `ca825cbd5`):  - `./bin/golangci-lint run --build-tags dynamic,test --new-from-rev=ca825cbd5 ./internal/querynodev2/delegator`: `0 issues`. - `go test -race -tags "dynamic,test" -gcflags="all=-N -l" -count=1 -v -run "TestPinReadableSegmentsOfflinePartitions|TestSearchPartialResultQueryScope|TestDistribution_MarkOfflineSegments" ./internal/querynodev2/delegator`: all 15 subtests/cases passed (`1.634s`, `0 FAIL`, `0 SKIP`). 
   **Post-Mortem & Fix Analysis**:
-  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **weiliu1031** after the PR has been reviewed. You can assign the PR to them by writing `/assign @weiliu1031` in a comment when ready.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/querynodev2/delegator/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/querynodev2/delegator/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["weiliu1031"]} -->
+  > @jamesgao-jpg Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1596,176 +1596,1513 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6af72fa2` (2026-12-06)
-**Commit Message**: enhance: put EOF after expr in Plan.g4 to speed up filter parsing (#56446)
+### Incident Patch 1: `89bcca9e` (2026-12-07)
+**Commit Message**: fix: wake cgo future waiters through eventfd instead of a cgo callback (#56425)
 
-issue: #56114
+issue: #56424
 
-Related: #56115 (galop parser) and #56395 (switch between galop and
-ANTLR). This PR makes the existing ANTLR parser faster instead, without
-a new dependency.
+### What
 
-## What
+Wake goroutines blocked in `futureImpl.blockUntilReady` through an
+eventfd watched by the Go netpoller, instead of a C-to-Go callback from
+the C++ thread that completes the future.
 
-- `Plan.g4`: adds `entry: expr EOF;`, with a comment explaining why.
-Nothing calls it: `handleInternal` still parses with `expr` and checks
-for EOF itself, so the parse path doesn't change.
-- `generated/`: regenerated with `generate.sh` (ANTLR 4.13.2). The lexer
-files are unchanged.
+### Why
 
-## Why it's faster
+The callback (`//export unlockMutex`) borrows a P for the C++ thread,
+readies the waiter into that P's `runnext`, and returns to C with the P
+still attached in syscall state. If no P is idle, `wakep()` starts no
+spinning M and the waiter sits there until sysmon retakes the P, which
+takes 10–20ms on a quiet process. On a GOMAXPROCS=3 QueryNode this makes
+search slower at 8 QPS than at 100 QPS. Details and a standalone
+reproduction are in #56424.
 
-When SLL prediction looks past the end of a rule, ANTLR checks what can
-follow that rule anywhere in the grammar. Nothing in Plan.g4 follows
-`expr`, so EOF is never a valid next token.
+### How
 
-At the end of every filter, the next token is EOF, so SLL prediction
-finds no viable alternative and ANTLR takes its error path in
-`ParserATNSimulator.execATN`:
-- it builds a `NoViableAltException`;
-- it splits the config set by semantic validity
-(`getSynValidOrSemInvalidAltThatFinishedDecisionEntryRule`);
-- it returns the alternative that finished the rule.
+- `future_notifier.c`: the C++ thread pushes a token into a
+mutex-protected C queue and writes an eventfd (a non-blocking pipe on
+non-Linux) only when the queue goes from empty to non-empty. It never
+enters the Go runtime.
+- `future_notifier.go`: one dispatcher goroutine reads the fd via
+`os.File` (netpoller; startup checks the fd is pollable and falls back
+to the callback otherwise), drains the queue in batches, and closes each
+waiter's ch
 
-The answer is right, but the DFA cache doesn't save this work. It's
-redone on every pars
-
-**File**: `internal/parser/planparserv2/Plan.g4` (modified, +6/-0)
+**File**: `internal/util/cgo/future_notifier.c` (added, +296/-0)
 ```diff
-@@ -93,6 +93,12 @@ fieldReference:
- textMatchOption:
- 	MINIMUM_SHOULD_MATCH ASSIGN IntegerConstant;
- 
-+// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
-+// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
-+// no viable alternative at the end of every input and takes its slow error path,
-+// building a NoViableAltException and splitting the config set on every parse.
-+entry: expr EOF;
+@@ -0,0 +1,296 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
- LBRACE: '{';
- RBRACE: '}';
- 
++#include "future_notifier.h"
++
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <pthread.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++
++#ifdef __linux__
++#include <sys/eventfd.h>
++#endif
++
++// Exported from future_notifier.go. Wakes one waiter directly from the calling
++// thread; used only when the queue cannot grow.
++extern void
++milvusFutureNotifierWakeDirect(uintptr_t token);
++
++#define NOTIFIER_INITIAL_CAP 1024
++
++typedef struct {
++    uintptr_t token;
++    int64_t enqueue_ns;
++} notifier_entry;
++
++// The queue is a ring buffer with a power-of-two capacity, so draining never
++// moves the remaining entries.
++static pthread_mutex_t notifier_mu = PTHREAD_MUTEX_INITIALIZER;
++static notifier_entry* notifier_queue = NULL;
++static int notifier_head = 0;
++static int notifier_len = 0;
++static int notifier_cap = 0;
++// signaled is set once the fd has been signaled for the current non-empty
++// queue, so producers write the fd at most once until the consumer drains the
++// queue empty again.
++static int notifier_signaled = 0;
++static int notifier_read_fd = -1;
++static int notifier_write_fd = -1;
++static int notifier_fail_alloc_for_test = 0;
++
++#ifndef __linux__
++static int
++set_nonblock_cloexec(int fd) {
++    int flags = fcntl(fd, F_GETFL);
++    if (flags < 0 || fcntl(fd, F_SETFL, flags | O_NONBLOCK) < 0) {
++        return -1;
++    }
++    return fcntl(fd, F_SETFD, FD_CLOEXEC);
++}
++#endif
++
++static int
++open_fds(void) {
++#ifdef __linux__
++    int fd = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
++    if (fd < 0) {
++        return -1;
++    }
++    notifier_read_fd = fd;
++    notifier_write_fd = fd;
++#else
++    int fds[2];
++    if (pipe(fds) < 0) {
++        return -1;
++    }
++    if (set_nonblock_cloexec(fds[0]) < 0 || set_nonblock_cloexec(fds[1]) < 0) {
++        int saved = errno;
++        close(fds[0]);
++        close(fds[1]);
++        errno = saved;
++        return -1;
++    }
++    notifier_read_fd = fds[0];
++    notifier_write_fd = fds[1];
++#endif
++    return 0;
++}
++
++int
++milvus_future_notifier_init(void) {
++    // Allocate up front so steady-state completions never allocate.
++    notifier_entry* q = malloc(sizeof(notifier_entry) * NOTIFIER_INITIAL_CAP);
++    if (q == NULL) {
++        errno = ENOMEM;
++        return -1;
++    }
++    if (open_fds() < 0) {
++        int saved = errno;
++        free(q);
++        errno = saved;
++        return -1;
++    }
++    pthread_mutex_lock(&notifier_mu);
++    notifier_queue = q;
++    notifier_cap = NOTIFIER_INITIAL_CAP;
++    notifier_head = 0;
++    notifier_len = 0;
++    notifier_signaled = 0;
++    pthread_mutex_unlock(&notifier_mu);
++    return notifier_read_fd;
++}
++
++void
++milvus_future_notifier_close_write_end(void) {
++    // The read end is owned and closed by the Go os.File. On Linux both ends
++    // are the same eventfd, so there is nothing more to close.
++    pthread_mutex_lock(&notifier_mu);
++    if (notifier_write_fd >= 0 && notifier_write_fd != notifier_read_fd) {
++        close(notifier_write_fd);
++    }
++    notifier_read_fd = -1;
++    notifier_write_fd = -1;
++    free(notifier_queue);
++    notifier_queue = NULL;
++    notifier_cap = 0;
++    notifier_head = 0;
++    notifier_len = 0;
++    pthread_mutex_unlock(&notifier_mu);
++}
++
++static void
++notifier_signal(void) {
++#ifdef __linux__
++    uint64_t one = 1;
++    while (write(notifier_write_fd, &one, sizeof(one)) < 0 && errno == EINTR) {
++    }
++#else
++    char one = 1;
++    // EAGAIN means the pipe already holds unread bytes, so the reader will
++    // wake up anyway.
++    while (write(notifier_write_fd, &one, 1) < 0 && errno == EINTR) {
++    }
++#endif
++}
++
++static int64_t
++monotonic_ns(void) {
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (int64_t)ts.tv_sec * 1000000000LL + ts.tv_nsec;
++}
++
++// grow_locked doubles the ring buffer. It returns 0 if the memory cannot be
++// allocated, leaving the queue unchanged.
++static int
++grow_locked(void) {
++    if (notifier_fail_alloc_for_test || notifier_cap == 0 ||
++        notifier_cap > INT_MAX / 2) {
++        return 0;
++    }
++    int new_cap = notifier_cap * 2;
++    notifier_entry
 ```
 
-**File**: `internal/parser/planparserv2/generated/Plan.interp` (modified, +2/-1)
+**File**: `internal/util/cgo/future_notifier.go` (added, +137/-0)
 ```diff
-@@ -169,7 +169,8 @@ expr
- fieldName
- fieldReference
- textMatchOption
-+entry
- 
- 
- atn:
--[4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10, 0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0, 206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0, 227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21, 1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52, 55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39, 1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20, 28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309, 1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10, 11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0, 0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17, 5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0, 0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24, 7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0, 0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227, 5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74, 0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35, 34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5, 77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0, 0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46, 5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0, 49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3, 0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55, 56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0, 0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62, 5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0, 0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69, 3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0, 72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1, 0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 77, 78, 5, 17, 0, 0, 78, 79, 5, 1, 0, 0, 79, 80, 3, 2, 1, 0, 80, 81, 5, 4, 0, 0, 81, 82, 3, 0, 0, 0, 82, 83, 5, 4, 0, 0, 83, 84, 5, 71, 0, 0, 84, 85, 5, 31, 0, 0, 85, 86, 5, 69, 0, 0, 86, 87, 5, 2, 0, 0, 87, 227, 1, 0, 0, 0, 88, 89, 5, 18, 0, 0, 89, 90, 5, 1, 0, 0, 90, 91, 3, 2, 1, 0, 91, 92, 5, 4, 0, 0, 92, 95, 3, 0, 0, 0, 93, 94, 5, 4, 0, 0, 94, 96, 3, 0, 0, 0, 95, 93, 1, 0, 0, 0, 95, 96, 1, 0, 0, 0, 96, 97, 1, 0, 0, 0, 97, 98, 5, 2, 0, 0, 98, 227, 1, 0, 0, 0, 99, 100, 5, 19, 0, 0, 100, 101, 5, 1, 0, 0, 101, 102, 3, 0, 0, 0, 102, 103, 5, 2, 0, 0, 103, 227, 1, 0, 0, 0, 104, 105, 5, 58, 0, 0, 105, 106, 5, 1, 0, 0, 106, 107, 3, 2, 1, 0, 107, 108, 5, 4, 0, 0, 108, 109, 3, 0, 0, 0, 109, 110, 5, 2, 0, 0, 110, 227, 1, 0, 0, 0, 111, 112, 7, 2, 0, 0, 112, 113, 5, 1, 0, 0, 113, 114, 3, 2, 1, 0, 114, 115, 5, 4, 0, 0, 115, 116, 3, 0, 0, 0, 116, 117, 5, 2, 0, 0, 117, 227, 1, 0, 0, 0, 118, 119, 7, 3, 0, 0, 119, 120, 5, 1, 0, 0, 120, 121, 3, 2, 1, 0, 121, 122, 5
-```
-
-**File**: `internal/parser/planparserv2/generated/plan_base_visitor.go` (modified, +4/-0)
-```diff
-@@ -230,3 +230,7 @@ func (v *BasePlanVisitor) VisitFieldReference(ctx *FieldReferenceContext) interf
- func (v *BasePlanVisitor) VisitTextMatchOption(ctx *TextMatchOptionContext) interface{} {
- 	return v.VisitChildren(ctx)
- }
+@@ -0,0 +1,137 @@
++package cgo
 +
-+func (v *BasePlanVisitor) VisitEntry(ctx *EntryContext) interface{} {
-+	return v.VisitChildren(ctx)
++/*
++#cgo pkg-config: milvus_core
++
++#include "future_notifier.h"
++*/
++import "C"
++
++import (
++	"context"
++	"os"
++	"runtime/cgo"
++	"sync/atomic"
++	"time"
++
++	"github.com/prometheus/client_golang/prometheus"
++
++	"github.com/milvus-io/milvus/pkg/v3/metrics"
++	"github.com/milvus-io/milvus/pkg/v3/mlog"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++// The future ready notifier replaces the C-to-Go `unlockMutex` callback that
++// wakes goroutines blocked in blockUntilReady.
++//
++// With the callback, the C++ thread enters Go, borrows a P, readies the waiting
++// goroutine into that P's runnext slot and returns to C. The P then stays
++// attached to the C++ thread in syscall state with the woken goroutine still
++// on it. When no other P is idle, wakep starts no spinning M, so the goroutine
++// waits until sysmon retakes the P. On a quiet node sysmon sleeps 10ms between
++// checks and needs two checks, so the wake-up costs 10-20ms.
++//
++// With the notifier, the C++ thread only pushes a token into a C queue and
++// signals an fd. A dispatcher goroutine waits on the fd through the netpoller,
++// which wakes it like any network read, and wakes the waiters from ordinary Go
++// context.
++
++const notifierDrainBatch = 1024
++
++// notifierReady is set once the dispatcher is running.
++var notifierReady atomic.Bool
++
++// initFutureReadyNotifier starts the dispatcher. On failure the futures keep
++// using the callback path.
++func initFutureReadyNotifier(nodeID string) {
++	f, err := openNotifierFile()
++	if err != nil {
++		mlog.Warn(context.TODO(), "cgo future ready notifier unavailable, fall back to callback", mlog.Err(err))
++		return
++	}
++	go dispatchReadyNotifications(f, metrics.CGOFutureNotifyLatency.WithLabelValues(nodeID))
++	notifierReady.Store(true)
++	mlog.Info(context.TODO(), "cgo future ready notifier started")
++}
++
++func openNotifierFile() (*os.File, error) {
++	fd, err := C.milvus_future_notifier_init()
++	if fd < 0 {
++		if err == nil {
++			return nil, merr.WrapErrServiceInternalMsg("create notifier fd failed")
++		}
++		return nil, merr.Wrap(err, "create notifier fd")
++	}
++	f := os.NewFile(uintptr(fd), "cgo-future-ready-notifier")
++	// The fd must be served by the netpoller. A blocking read would park the
++	// dispatcher in a syscall and bring back the stranded-P problem.
++	if err := f.SetReadDeadline(time.Time{}); err != nil {
++		f.Close()
++		C.milvus_future_notifier_close_write_end()
++		return nil, merr.Wrap(err, "notifier fd is not pollable")
++	}
++	return f, nil
++}
++
++func dispatchReadyNotifications(f *os.File, latency prometheus.Observer) {
++	buf := make([]byte, 64)
++	tokens := make([]C.uintptr_t, notifierDrainBatch)
++	enqueueNs := make([]C.int64_t, notifierDrainBatch)
++	var nowNs C.int64_t
++	for {
++		if _, err := f.Read(buf); err != nil {
++			// Waiters can only be woken from here, so carrying on would hang
++			// every future forever.
++			mlog.Fatal(context.TODO(), "cgo future ready notifier read failed", mlog.Err(err))
++		}
++		for {
++			n := int(C.milvus_future_notifier_drain(&tokens[0], &enqueueNs[0], C.int(len(tokens)), &nowNs))
++			for i := 0; i < n; i++ {
++				wakeReadyWaiter(cgo.Handle(tokens[i]))
++				latency.Observe(float64(nowNs-enqueueNs[i]) / 1e9)
++			}
++			if n < len(tokens) {
++				break
++			}
++		}
++	}
++}
++
++// milvusFutureNotifierWakeDirect wakes one waiter from the C thread that
++// completed its future. The notifier only uses it when the C queue cannot grow
++// for lack of memory, trading the stranded-P latency for not crashing.
++//
++//export milvusFutureNotifierWakeDirect
++func milvusFutureNotifierWakeDirect(token C.uintptr_t) {
++	wakeReadyWaiter(cgo.Handle(token))
++}
++
++func wakeReadyWaiter(h cgo.Handle) {
++	ch := h.Value().(chan struct{})
++	h.Delete()
++	close(ch)
++}
++
++// useFutureReadyNotifier reports whether blockUntilReady should wait through
++// the notifier instead of the callback.
++func useFutureReadyNotifier() bool {
++	return notifierReady.Load() &&
++		paramtable.Get().CommonCfg.CGOFutureReadyNotifierEnabled.GetAsBool()
++}
++
++// registerReadyNotify registers a notifier waiter on the C future and returns
++// a function that blocks until the dispatcher wakes it.
++//
++// It calls C directly instead of through the cgo caller limiter: the call
++// only takes a C++ mutex and appends a callback, and it runs under the future
++// state lock, which must not be held while queuing for the limiter.
++func (f *futureImpl) registerReadyNotify() func() {
++	ch := make(chan struct{})
++	h := cgo.NewHandle(ch)
++	if C.milvus_future_register_ready_notify(f.future, C.uintptr_t(h)) != 0 {
++		h.Delete()
++		return func() {}
++	}
++	return func() { <-ch }
 +}
 ```
 
-**File**: `internal/parser/planparserv2/generated/plan_parser.go` (modified, +534/-416)
+**File**: `internal/util/cgo/future_notifier.h` (added, +67/-0)
 ```diff
-@@ -56,164 +56,166 @@ func planParserInit() {
- 		"Whitespace", "Newline",
- 	}
- 	staticData.RuleNames = []string{
--		"expr", "fieldName", "fieldReference", "textMatchOption",
-+		"expr", "fieldName", "fieldReference", "textMatchOption", "entry",
- 	}
- 	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
- 	staticData.serializedATN = []int32{
--		4, 1, 80, 316, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 1, 0, 1,
--		0, 1, 0, 1, 0, 1, 0, 3, 0, 14, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 27, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
--		0, 1, 0, 1, 0, 3, 0, 36, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0, 54, 8, 0, 10,
--		0, 12, 0, 57, 9, 0, 1, 0, 3, 0, 60, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 74, 8, 0, 1, 0, 1, 0, 1,
--		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1,
--		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 96, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
-+		4, 1, 80, 321, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
-+		4, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 16, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0,
-+		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 29, 8, 0, 1, 0, 1, 0, 1,
-+		0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 38, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
-+		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 5, 0,
-+		56, 8, 0, 10, 0, 12, 0, 59, 9, 0, 1, 0, 3, 0, 62, 8, 0, 1, 0, 1, 0, 1,
-+		0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 76, 8, 0,
- 		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 181, 8, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 5, 0, 200, 8, 0, 10, 0, 12, 0, 203, 9, 0, 1, 0, 3, 0,
--		206, 8, 0, 3, 0, 208, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 216,
--		8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0, 224, 8, 0, 1, 0, 3, 0,
--		227, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 3, 0, 252, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		3, 0, 262, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 3, 0,
--		272, 8, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0,
--		1, 0, 5, 0, 297, 8, 0, 10, 0, 12, 0, 300, 9, 0, 1, 1, 1, 1, 1, 2, 1, 2,
--		1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 310, 8, 2, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,
--		0, 1, 0, 4, 0, 2, 4, 6, 0, 16, 1, 0, 32, 33, 1, 0, 8, 13, 1, 0, 20, 21,
--		1, 0, 22, 24, 2, 0, 32, 33, 47, 48, 2, 0, 51, 51, 54, 54, 2, 0, 52, 52,
--		55, 55, 2, 0, 53, 53, 56, 56, 1, 0, 59, 65, 1, 0, 34, 36, 1, 0, 38, 39,
--		1, 0, 8, 9, 1, 0, 10, 11, 1, 0, 8, 11, 1, 0, 12, 13, 4, 0, 17, 17, 20,
--		28, 58, 67, 71, 71, 397, 0, 226, 1, 0, 0, 0, 2, 301, 1, 0, 0, 0, 4, 309,
--		1, 0, 0, 0, 6, 311, 1, 0, 0, 0, 8, 9, 6, 0, -1, 0, 9, 13, 3, 2, 1, 0, 10,
--		11, 7, 0, 0, 0, 11, 12, 5, 25, 0, 0, 12, 14, 5, 73, 0, 0, 13, 10, 1, 0,
--		0, 0, 13, 14, 1, 0, 0, 0, 14, 15, 1, 0, 0, 0, 15, 16, 7, 1, 0, 0, 16, 17,
--		5, 26, 0, 0, 17, 18, 5, 73, 0, 0, 18, 227, 1, 0, 0, 0, 19, 20, 5, 26, 0,
--		0, 20, 21, 5, 73, 0, 0, 21, 22, 7, 1, 0, 0, 22, 26, 3, 2, 1, 0, 23, 24,
--		7, 0, 0, 0, 24, 25, 5, 25, 0, 0, 25, 27, 5, 73, 0, 0, 26, 23, 1, 0, 0,
--		0, 26, 27, 1, 0, 0, 0, 27, 227, 1, 0, 0, 0, 28, 227, 5, 69, 0, 0, 29, 227,
--		5, 70, 0, 0, 30, 227, 5, 68, 0, 0, 31, 227, 5, 73, 0, 0, 32, 227, 5, 74,
--		0, 0, 33, 36, 3, 2, 1, 0, 34, 36, 5, 72, 0, 0, 35, 33, 1, 0, 0, 0, 35,
--		34, 1, 0, 0, 0, 36, 227, 1, 0, 0, 0, 37, 227, 5, 75, 0, 0, 38, 227, 5,
--		77, 0, 0, 39, 227, 5, 76, 0, 0, 40, 227, 5, 78, 0, 0, 41, 42, 5, 6, 0,
--		0, 42, 43, 3, 2, 1, 0, 43, 44, 5, 7, 0, 0, 44, 227, 1, 0, 0, 0, 45, 46,
--		5, 1, 0, 0, 46, 47, 3, 0, 0, 0, 47, 48, 5, 2, 0, 0, 48, 227, 1, 0, 0, 0,
--		49, 50, 5, 3, 0, 0, 50, 55, 3, 0, 0, 0, 51, 52, 5, 4, 0, 0, 52, 54, 3,
--		0, 0, 0, 53, 51, 1, 0, 0, 0, 54, 57, 1, 0, 0, 0, 55, 53, 1, 0, 0, 0, 55,
--		56, 1, 0, 0, 0, 56, 59, 1, 0, 0, 0, 57, 55, 1, 0, 0, 0, 58, 60, 5, 4, 0,
--		0, 59, 58, 1, 0, 0, 0, 59, 60, 1, 0, 0, 0, 60, 61, 1, 0, 0, 0, 61, 62,
--		5, 5, 0, 0, 62, 227, 1, 0, 0, 0, 63, 227, 5, 50, 0, 0, 64, 65, 5, 15, 0,
--		0, 65, 227, 3, 0, 0, 37, 66, 67, 5, 16, 0, 0, 67, 68, 5, 1, 0, 0, 68, 69,
--		3, 2, 1, 0, 69, 70, 5, 4, 0, 0, 70, 73, 3, 0, 0, 0, 71, 72, 5, 4, 0, 0,
--		72, 74, 3, 6, 3, 0, 73, 71, 1, 0, 0, 0, 73, 74, 1, 0, 0, 0, 74, 75, 1,
--		0, 0, 0, 75, 76, 5, 2, 0, 0, 76, 227, 1, 0, 0, 0, 
+@@ -0,0 +1,67 @@
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <stdint.h>
++
++#include "futures/future_c.h"
++
++// The future ready notifier delivers cgo future completions to Go without
++// calling back into the Go runtime from a C++ thread.
++//
++// A C++ thread that completes a future pushes the waiter's token into a
++// process-wide queue and signals an eventfd (a non-blocking pipe on non-Linux
++// platforms). A single Go goroutine waits on that fd through the Go netpoller,
++// drains the queue and wakes the waiters from ordinary Go context.
++
++// milvus_future_notifier_init allocates the queue, creates the notifier fd and
++// returns its read end, or -1 with errno set on failure. It must be called
++// once.
++int
++milvus_future_notifier_init(void);
++
++// milvus_future_notifier_close_write_end releases the write end and the queue
++// after the caller has closed the read end returned by
++// milvus_future_notifier_init. Only used when the notifier is abandoned at
++// startup.
++void
++milvus_future_notifier_close_write_end(void);
++
++// milvus_future_notifier_drain moves up to cap queued tokens into tokens, with
++// the CLOCK_MONOTONIC time each was queued into enqueue_ns, and returns how
++// many were moved. now_ns receives the CLOCK_MONOTONIC time of the drain.
++int
++milvus_future_notifier_drain(uintptr_t* tokens,
++                             int64_t* enqueue_ns,
++                             int cap,
++                             int64_t* now_ns);
++
++// milvus_future_register_ready_notify registers token to be pushed into the
++// notifier queue once the future is ready. It returns 1 without registering if
++// the future is already ready, 0 otherwise.
++int
++milvus_future_register_ready_notify(CFuture* future, uintptr_t token);
++
++// Test hooks.
++void
++milvus_future_notifier_push_batch_for_test(const uintptr_t* tokens, int n);
++
++void
++milvus_future_notifier_set_fail_alloc_for_test(int fail);
++
++int
++milvus_future_notifier_cap_for_test(void);
 ```
 
-**File**: `internal/parser/planparserv2/generated/plan_visitor.go` (modified, +3/-0)
+**File**: `internal/util/cgo/future_notifier_test.go` (added, +251/-0)
 ```diff
-@@ -174,4 +174,7 @@ type PlanVisitor interface {
- 
- 	// Visit a parse tree produced by PlanParser#textMatchOption.
- 	VisitTextMatchOption(ctx *TextMatchOptionContext) interface{}
+@@ -0,0 +1,251 @@
++package cgo
 +
-+	// Visit a parse tree produced by PlanParser#entry.
-+	VisitEntry(ctx *EntryContext) interface{}
++import (
++	"context"
++	"runtime/cgo"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/cockroachdb/errors"
++	"github.com/prometheus/client_golang/prometheus"
++	dto "github.com/prometheus/client_model/go"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/milvus-io/milvus/pkg/v3/metrics"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func setFutureReadyNotifier(t *testing.T, enabled bool) {
++	key := paramtable.Get().CommonCfg.CGOFutureReadyNotifierEnabled.Key
++	if enabled {
++		paramtable.Get().Save(key, "true")
++	} else {
++		paramtable.Get().Save(key, "false")
++	}
++	t.Cleanup(func() { paramtable.Get().Reset(key) })
++}
++
++func notifyLatencySamples(t *testing.T) uint64 {
++	h := metrics.CGOFutureNotifyLatency.WithLabelValues(paramtable.GetStringNodeID()).(prometheus.Histogram)
++	m := &dto.Metric{}
++	require.NoError(t, h.Write(m))
++	return m.GetHistogram().GetSampleCount()
++}
++
++func TestFutureReadyNotifierLatencyMetric(t *testing.T) {
++	setFutureReadyNotifier(t, true)
++	before := notifyLatencySamples(t)
++	// Long enough that the waiter registers before the future completes, so
++	// the completion goes through the queue rather than the already-ready
++	// fast path.
++	future := createFutureWithTestCase(context.Background(), testCase{
++		interval: 50 * time.Millisecond,
++		loopCnt:  4,
++		caseNo:   100,
++	})
++	result, err := future.BlockAndLeakyGet()
++	require.NoError(t, err)
++	freeCInt(result)
++	future.Release()
++	// The dispatcher wakes the waiter before it records the sample.
++	require.Eventually(t, func() bool {
++		return notifyLatencySamples(t) > before
++	}, 5*time.Second, 5*time.Millisecond)
++}
++
++func newNotifierWaiters(n int) ([]cgo.Handle, []chan struct{}) {
++	handles := make([]cgo.Handle, n)
++	chs := make([]chan struct{}, n)
++	for i := range handles {
++		chs[i] = make(chan struct{})
++		handles[i] = cgo.NewHandle(chs[i])
++	}
++	return handles, chs
++}
++
++func waitAllClosed(t *testing.T, chs []chan struct{}) {
++	deadline := time.After(30 * time.Second)
++	for i, ch := range chs {
++		select {
++		case <-ch:
++		case <-deadline:
++			t.Fatalf("waiter %d of %d was not woken", i, len(chs))
++		}
++	}
++}
++
++// TestFutureReadyNotifierBacklog queues more than two drain batches at once,
++// several times, which grows the ring buffer and makes later batches wrap
++// around its end.
++func TestFutureReadyNotifierBacklog(t *testing.T) {
++	require.True(t, notifierReady.Load())
++	for round := 0; round < 4; round++ {
++		n := 2*notifierDrainBatch + 500 + round*333
++		handles, chs := newNotifierWaiters(n)
++		pushNotifierHandlesForTest(handles)
++		waitAllClosed(t, chs)
++	}
++	assert.GreaterOrEqual(t, notifierCapForTest(), 4*notifierDrainBatch)
++}
++
++// TestFutureReadyNotifierGrowFailure checks that when the queue cannot grow,
++// the overflow is woken directly instead of being lost or crashing.
++func TestFutureReadyNotifierGrowFailure(t *testing.T) {
++	require.True(t, notifierReady.Load())
++	setNotifierFailAllocForTest(true)
++	t.Cleanup(func() { setNotifierFailAllocForTest(false) })
++
++	capBefore := notifierCapForTest()
++	handles, chs := newNotifierWaiters(capBefore + 100)
++	pushNotifierHandlesForTest(handles)
++	waitAllClosed(t, chs)
++	assert.Equal(t, capBefore, notifierCapForTest())
++
++	// The notifier keeps working through the queue afterwards.
++	setNotifierFailAllocForTest(false)
++	handles, chs = newNotifierWaiters(10)
++	pushNotifierHandlesForTest(handles)
++	waitAllClosed(t, chs)
++}
++
++func TestFutureReadyNotifierStarted(t *testing.T) {
++	require.True(t, notifierReady.Load(), "notifier should start on linux and darwin")
++	assert.True(t, useFutureReadyNotifier())
++
++	setFutureReadyNotifier(t, false)
++	assert.False(t, useFutureReadyNotifier())
++}
++
++// TestFutureReadyNotifierBothPaths runs the same lifecycle cases through the
++// notifier and through the legacy callback.
++func TestFutureReadyNotifierBothPaths(t *testing.T) {
++	for _, enabled := range []bool{true, false} {
++		name := "callback"
++		if enabled {
++			name = "notifier"
++		}
++		t.Run(name, func(t *testing.T) {
++			setFutureReadyNotifier(t, enabled)
++			assert.Equal(t, enabled, useFutureReadyNotifier())
++
++			// success
++			future := createFutureWithTestCase(context.Background(), testCase{
++				interval: 10 * time.Millisecond,
++				loopCnt:  3,
++				caseNo:   100,
++			})
++			result, err := future.BlockAndLeakyGet()
++			require.NoError(t, err)
++			assert.Equal(t, 100, getCInt(result))
++			freeCInt(result)
++			future.Release()
++
++			// error
++			future = createFutureWithTestCase(context.Background(), testCase{
++				interval: 10 * time.Millisecond,
++				loopCnt:  3,
++				caseNo:   caseNoThrowSegcoreException,
++			})
++			result, err = future.BlockAndLeakyGet()
++			assert.Error(t, err)
++			assert.Nil(t, result)
++			future.Release()
++
++			// cancel by timeout
++			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Millisecond)
++		
+```
+
+**File**: `internal/util/cgo/future_notifier_test_case.go` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++package cgo
++
++/*
++#cgo pkg-config: milvus_core
++
++#include "future_notifier.h"
++*/
++import "C"
++
++import "runtime/cgo"
++
++// pushNotifierHandlesForTest queues all handles under one lock acquisition, so
++// the dispatcher sees them as a single backlog.
++func pushNotifierHandlesForTest(handles []cgo.Handle) {
++	tokens := make([]C.uintptr_t, len(handles))
++	for i, h := range handles {
++		tokens[i] = C.uintptr_t(h)
++	}
++	C.milvus_future_notifier_push_batch_for_test(&tokens[0], C.int(len(tokens)))
++}
++
++func setNotifierFailAllocForTest(fail bool) {
++	v := 0
++	if fail {
++		v = 1
++	}
++	C.milvus_future_notifier_set_fail_alloc_for_test(C.int(v))
++}
++
++func notifierCapForTest() int {
++	return int(C.milvus_future_notifier_cap_for_test())
++}
+```
+
+**File**: `internal/util/cgo/futures.go` (modified, +21/-8)
+```diff
+@@ -185,20 +185,33 @@ func (f *futureImpl) cancel(err error) {
+ 
+ // blockUntilReady block until the future is ready or canceled.
+ func (f *futureImpl) blockUntilReady() {
+-	if !f.state.CheckUnready() {
++	var wait func()
++	// Register under the state lock: once another caller sees the future
++	// ready, it may Release it, and registering on a destroyed C future is a
++	// use-after-free. The registration is a short non-blocking C call, so the
++	// lock (also taken by the future manager to cancel) is held only briefly.
++	if !f.state.RunIfUnready(func() { wait = f.registerReadyWaiter() }) {
+ 		// only unready future should be block until ready.
+ 		return
+ 	}
+-
+-	mu := &sync.Mutex{}
+-	mu.Lock()
+-	getCGOCaller().call("future_go_register_ready_callback", func() {
+-		C.future_go_register_ready_callback(f.future, (*C.CLockedGoMutex)(unsafe.Pointer(mu)))
+-	})
+-	mu.Lock()
++	wait()
+ 
+ 	// mark the future as ready at go side to avoid more cgo calls.
+ 	f.state.IntoReady()
+ 	// notify the future manager that the future is ready.
+ 	f.ctxCancel()
+ }
++
++// registerReadyWaiter registers a waiter on the C future and returns a
++// function that blocks until the future is ready.
++func (f *futureImpl) registerReadyWaiter() func() {
++	if useFutureReadyNotifier() {
++		return f.registerReadyNotify()
++	}
++	// Direct call for the same reason as registerReadyNotify: it runs under
++	// the state lock and does not block.
++	mu := &sync.Mutex{}
++	mu.Lock()
++	C.future_go_register_ready_callback(f.future, (*C.CLockedGoMutex)(unsafe.Pointer(mu)))
++	return mu.Lock
++}
+```
+
+**File**: `internal/util/cgo/manager_active.go` (modified, +1/-0)
+```diff
+@@ -31,6 +31,7 @@ func initCGO() {
+ 		nodeID := paramtable.GetStringNodeID()
+ 		initCaller(nodeID)
+ 		initExecutor()
++		initFutureReadyNotifier(nodeID)
+ 
+ 		numShards := hardware.GetCPUNum() / coresPerShard
+ 		if numShards < 1 {
+```
+
+**File**: `internal/util/cgo/state.go` (modified, +10/-3)
+```diff
+@@ -69,12 +69,19 @@ func (s *futureState) LockForRelease() *lockGuard {
+ 	}
+ }
+ 
+-// checkUnready checks if the state is unready.
+-func (s *futureState) CheckUnready() bool {
++// RunIfUnready runs fn under the state lock if the future is still unready
++// and reports whether it ran. Holding the lock keeps a concurrent Release from
++// destroying the C future while fn uses it, because Release requires the state
++// to have left unready first.
++func (s *futureState) RunIfUnready(fn func()) bool {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+ 
+-	return s.inner == stateUnready
++	if s.inner != stateUnready {
++		return false
++	}
++	fn()
++	return true
+ }
+ 
+ // IntoReady changes the state to ready.
+```
+
+---
+
+### Incident Patch 2: `376fa700` (2026-12-07)
+**Commit Message**: test: fix nightly SDK expectations, Paimon setup and chaos readiness (#56346)
+
+## Summary
+
+- Cover both duplicate Paimon scan-mode inputs, require the missing
+mapping error for the external Struct field, and verify that an STL_SORT
+index retains its mmap setting.
+- Keep a shared, high-weight coordinate in sparse mmap queries so that
+query pruning preserves an indexed term.
+- Allow the runner to select its Maven repository when generating Paimon
+fixtures. Continue verifying the checksum of each dependency.
+- Wait for workload readiness before applying chaos. Stop before fault
+injection when readiness times out. During recovery checker cleanup,
+close an ORM connection only if initialization opened it.
+- Exercise both conflicting multi-analyzer schemas with a BM25 input and
+verify mixed sealed/growing PyUDF search with an explicit sealed-only
+control.
+- Require a successful count and primary-key sample before restoring a
+snapshot. Surface capture failures and retain count and primary-key
+checks after restore.
+
+## Validation
+
+Ruff 0.15.11 lint and format checks, Python compilation and git diff
+checks passed for all 20 changed Python files on the combined branch.
+The changes fall outsid
+
+**File**: `tests/python_client/chaos/README.md` (modified, +0/-10)
+```diff
+@@ -68,16 +68,6 @@ Run multiple test scenario in a category manually(take network partition chaos f
+ 
+    pytest test_chaos.py --host ${Milvus_IP} -v
+    ```
+-### Automation Scripts
+-Run test scenario automatically:
+-1. update chaos type and pod in `chaos_test.sh`
+-2. run the commands below:
+-   ```bash
+-   cd /milvus/tests/python_client/chaos
+-   # in this step, script will install milvus with replicas_num and run testcase
+-   bash chaos_test.sh ${pod} ${chaos_type} ${chaos_task} ${replicas_num}
+-   # example: bash chaos_test.sh querynode pod_kill chaos-test 2
+-   ```
+ ### Nightly 
+ still in planning 
+ 
+```
+
+**File**: `tests/python_client/chaos/chaos_test.sh` (removed, +0/-139)
+```diff
+@@ -1,139 +0,0 @@
+-#!/bin/bash
+-
+-# Set PS4 prompt to display line number, function name and timestamp
+-export PS4='+(${BASH_SOURCE}:${LINENO}):${FUNCNAME[0]:+${FUNCNAME[0]}(): }'
+-
+-set -e  # Exit immediately if a command exits with a non-zero status
+-set -x  # Print commands and their arguments as they are executed
+-
+-# Store the initial directory
+-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+-
+-# Function to log important steps
+-declare -A colors=(
+-    ["INFO"]=$'\033[32m'    # Green
+-    ["BOLD"]=$'\033[1m'     # Bold
+-    ["TIME"]=$'\033[36m'    # Cyan
+-    ["RESET"]=$'\033[0m'    # Reset
+-)
+-
+-log_step() {
+-    # Check if stdout is a terminal
+-    if [ -t 1 ]; then
+-        local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+-        echo -e "${colors[INFO]}${colors[BOLD]}===> STEP [${colors[TIME]}${timestamp}${colors[INFO]}]: $1${colors[RESET]}"
+-    else
+-        # If not terminal (e.g., redirected to file), don't use colors
+-        local timestamp=$(date '+%Y-%m-%d %H:%M:%S')
+-        echo "===> STEP [${timestamp}]: $1"
+-    fi
+-}
+-
+-# Cleanup function to ensure resources are properly released
+-cleanup() {
+-    local exit_code=$?
+-    log_step "Performing cleanup (exit code: $exit_code)"
+-    
+-    # Make sure we're in the correct directory for cleanup
+-    cd "${SCRIPT_DIR}" || true
+-    
+-    # Export logs
+-    cur_time=$(date +%Y-%m-%d-%H-%M-%S)
+-    if [ -f "../../scripts/export_log_k8s.sh" ]; then
+-        bash ../../scripts/export_log_k8s.sh ${ns} ${release} k8s_log/${target_component}-${chaos_type}-${cur_time} || true
+-    else
+-        echo "Warning: export_log_k8s.sh not found in expected location"
+-    fi
+-    
+-    # Uninstall Milvus
+-    if [ -f "./scripts/uninstall_milvus.sh" ]; then
+-        bash ./scripts/uninstall_milvus.sh ${release} ${ns} || true
+-    else
+-        echo "Warning: uninstall_milvus.sh not found in expected location"
+-    fi
+-    
+-    exit $exit_code
+-}
+-
+-# Set up trap to catch exits
+-trap cleanup EXIT
+-
+-# Initialize basic variables
+-ns="chaos-testing"
+-cur_time=$(date +%H-%M-%S)
+-target_component=${1:-"standalone"}
+-chaos_type=${2:-"pod_kill"}
+-node_num=${3:-1}
+-
+-log_step "Initializing with parameters: target_component=${target_component}, chaos_type=${chaos_type}, node_num=${node_num}"
+-
+-# Generate release name
+-release_name="test"-${target_component}-${chaos_type/_/-}-${cur_time}
+-release=${RELEASE_NAME:-"${release_name}"}
+-
+-# Normalize chaos type format
+-chaos_type=${chaos_type/-/_}
+-log_step "Configured chaos_type: ${chaos_type}"
+-
+-# Change to scripts directory
+-pushd ./scripts || exit 1
+-log_step "Uninstalling existing Milvus instance if any"
+-bash uninstall_milvus.sh ${release} ${ns} || true
+-
+-# Map component names
+-declare -A target_component_map=(["querynode"]="queryNode" ["indexnode"]="indexNode" ["datanode"]="dataNode" ["proxy"]="proxy")
+-log_step "Installing Milvus"
+-
+-# Install cluster configuration if not standalone
+-if [[ ${target_component} != *"standalone"* ]]; then
+-    log_step "Installing cluster configuration"
+-    helm repo add milvus https://zilliztech.github.io/milvus-helm/
+-    helm repo update milvus
+-    helm install --wait --debug --timeout 360s ${release} milvus/milvus \
+-         --set ${target_component_map[${target_component}]}.replicas=$node_num \
+-         -f ../cluster-values.yaml -n=${ns}
+-fi
+-
+-# Install standalone configuration
+-if [[ ${target_component} == *"standalone"* ]]; then
+-    log_step "Installing standalone configuration"
+-    helm install --wait --debug --timeout 360s ${release} milvus/milvus \
+-         -f ../standalone-values.yaml -n=${ns}
+-fi
+-
+-# Wait for all pods to be ready
+-log_step "Waiting for pods to be ready"
+-kubectl wait --for=condition=Ready pod -l app.kubernetes.io/instance=${release} -n ${ns} --timeout=360s
+-kubectl wait --for=condition=Ready pod -l release=${release} -n ${ns} --timeout=360s
+-kubectl get pod -o wide -l app.kubernetes.io/instance=${release} -n ${ns}
+-popd || exit 1
+-
+-# Configure service and get LoadBalancer IP
+-log_step "Starting chaos testing"
+-kubectl patch svc ${release}-milvus -p='{"spec":{"type":"LoadBalancer"}}' -n ${ns}
+-loadbalancer_ip=$(kubectl get svc ${release}-milvus -n ${ns} -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+-host=${loadbalancer_ip}
+-
+-# Run initial e2e tests
+-log_step "Running initial e2e tests"
+-pytest -s -v ../testcases/test_e2e.py --host "$host" --log-cli-level=INFO --capture=no
+-python3 scripts/hello_milvus.py --host "$host"
+-
+-# Run parallel chaos and request tests
+-log_step "Starting parallel chaos and request tests"
+-pytest test_chaos_apply.py --milvus_ns ${ns} --chaos_type ${chaos_type} \
+-      --target_component ${target_component} --host "$host" \
+-      --log-cli-level=INFO --capture=no &
+-pytest testcases/test_single_request_operation.py --host "$host" \
+-      --request_duration 15m --log-cli-level=INFO --capture=no &
+-wait
+-
+-# Wait for system recovery after chaos tests
+-log_step "Waiting for pods to be ready after chaos te
+```
+
+**File**: `tests/python_client/chaos/checker.py` (modified, +47/-50)
+```diff
+@@ -66,14 +66,19 @@ def __call__(cls, *args, **kwargs):
+ 
+ 
+ class EventRecords(metaclass=Singleton):
+-    def __init__(self):
+-        self.file_name = f"/tmp/ci_logs/event_records_{uuid.uuid4()}.jsonl"
++    def __init__(self, file_name=None):
++        configured = file_name or os.environ.get("CHAOS_SIGNAL_FILE")
++        self.file_name = configured or f"/tmp/ci_logs/event_records_{uuid.uuid4()}.jsonl"
+ 
+-    def insert(self, event_name, event_status, ts=None):
++    def insert(self, event_name, event_status, ts=None, **extra):
+         log.info(f"insert event: {event_name}, {event_status}")
+         insert_ts = datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S.%f") if ts is None else ts
+         data = {"event_name": event_name, "event_status": event_status, "event_ts": insert_ts}
++        data.update(extra)
+         with event_lock:
++            parent_dir = os.path.dirname(self.file_name)
++            if parent_dir:
++                os.makedirs(parent_dir, exist_ok=True)
+             with open(self.file_name, "a") as f:
+                 f.write(json.dumps(data) + "\n")
+ 
+@@ -3904,8 +3909,6 @@ def __init__(self, collection_name=None, schema=None):
+         super().__init__(collection_name=collection_name, schema=schema)
+         self.snapshot_name = None
+         self.restored_collection = None
+-        self.snapshot_row_count = 0
+-        self.snapshot_sample_pks = []
+ 
+     def _do_insert(self, nb=100):
+         """Insert rows into the checker's own collection."""
+@@ -3965,36 +3968,33 @@ def _do_dml_operations(self):
+         except Exception as e:
+             log.warning(f"[SnapshotRestoreChecker] DML operation {op} failed: {e}")
+ 
+-    def _capture_snapshot_state(self):
+-        """Capture current collection state after flush."""
+-        try:
+-            res = self.milvus_client.query(
+-                collection_name=self.c_name, filter="", output_fields=["count(*)"], consistency_level="Strong"
+-            )
+-            self.snapshot_row_count = res[0]["count(*)"] if res else 0
+-
+-            if self.snapshot_row_count > 0:
+-                sample_size = min(50, self.snapshot_row_count)
+-                res = self.milvus_client.query(
+-                    collection_name=self.c_name,
+-                    filter=f"{self.int64_field_name} >= 0",
+-                    output_fields=[self.int64_field_name],
+-                    limit=sample_size,
+-                    consistency_level="Strong",
+-                )
+-                self.snapshot_sample_pks = [r[self.int64_field_name] for r in res]
+-            else:
+-                self.snapshot_sample_pks = []
++    def _query_row_count(self, collection_name):
++        res = self.milvus_client.query(
++            collection_name=collection_name, filter="", output_fields=["count(*)"], consistency_level="Strong"
++        )
++        if not res:
++            raise ValueError(f"Count query for {collection_name} returned no result")
++        return res[0]["count(*)"]
+ 
+-            log.info(
+-                f"[SnapshotRestoreChecker] Captured snapshot state: row_count={self.snapshot_row_count}, sample_pks={len(self.snapshot_sample_pks)}"
+-            )
+-        except Exception as e:
+-            log.warning(f"Failed to capture snapshot state: {e}")
+-            self.snapshot_row_count = 0
+-            self.snapshot_sample_pks = []
++    def _capture_snapshot_state(self):
++        """Capture the count and sampled PKs for this restore cycle."""
++        row_count = self._query_row_count(self.c_name)
++        if row_count == 0:
++            return 0, []
++        sample_size = min(50, row_count)
++        res = self.milvus_client.query(
++            collection_name=self.c_name,
++            filter="",
++            output_fields=[self.int64_field_name],
++            limit=sample_size,
++            consistency_level="Strong",
++        )
++        sample_pks = [r[self.int64_field_name] for r in res]
++        if len(sample_pks) != sample_size:
++            raise ValueError(f"Expected {sample_size} sample PKs, got {len(sample_pks)}")
++        return row_count, sample_pks
+ 
+-    def _verify_restored_data(self, restored_name):
++    def _verify_restored_data(self, restored_name, expected_count, sample_pks):
+         """Verify data correctness after restore."""
+         try:
+             self.milvus_client.load_collection(restored_name)
+@@ -4003,34 +4003,29 @@ def _verify_restored_data(self, restored_name):
+             return False, f"Failed to load restored collection: {e}"
+ 
+         try:
+-            res = self.milvus_client.query(
+-                collection_name=restored_name, filter="", output_fields=["count(*)"], consistency_level="Strong"
+-            )
+-            actual_count = res[0]["count(*)"] if res else 0
++            actual_count = self._query_row_count(restored_name)
+ 
+-            log.info(
+-                f"[SnapshotRestoreChecker] Verify restored data: expected={self.snapshot_row_count}, actual={actual_count}"
+-            )
++        
+```
+
+**File**: `tests/python_client/chaos/conftest.py` (modified, +64/-2)
+```diff
+@@ -1,5 +1,11 @@
++import os
++import sys
++
+ import pytest
+ 
++CHAOS_SIGNAL_FILE_ENV = "CHAOS_SIGNAL_FILE"
++CHAOS_WAIT_SIGNAL_TIMEOUT_ENV = "CHAOS_WAIT_SIGNAL_TIMEOUT"
++
+ 
+ def pytest_addoption(parser):
+     parser.addoption("--chaos_type", action="store", default="pod_kill", help="chaos_type")
+@@ -10,7 +16,25 @@ def pytest_addoption(parser):
+     parser.addoption("--target_number", action="store", default="1", help="target_number")
+     parser.addoption("--chaos_duration", action="store", default="7m", help="chaos_duration")
+     parser.addoption("--chaos_interval", action="store", default="2m", help="chaos_interval")
+-    parser.addoption("--wait_signal", action="store", type=bool, default=True, help="wait_signal")
++    parser.addoption(
++        "--wait_signal",
++        type=str.lower,
++        choices=("true", "false"),
++        default="true",
++        help="Wait for workload readiness before fault injection",
++    )
++    parser.addoption(
++        "--signal_file",
++        action="store",
++        default=None,
++        help="Per-run chaos readiness signal file path (overrides CHAOS_SIGNAL_FILE)",
++    )
++    parser.addoption(
++        "--wait_signal_timeout",
++        action="store",
++        default=None,
++        help="Timeout for workload readiness before fault injection (e.g. '45m', '1h30m', or seconds)",
++    )
+     parser.addoption("--enable_import", action="store", type=bool, default=False, help="enable_import")
+     parser.addoption(
+         "--target_rgs",
+@@ -54,6 +78,34 @@ def configure_client_timeouts(request):
+         checker.query_timeout = query_timeout
+ 
+ 
++@pytest.fixture(scope="session", autouse=True)
++def configure_chaos_signal(request):
++    configured_signal_file = request.config.getoption("--signal_file")
++    if not configured_signal_file:
++        yield
++        return
++
++    previous = os.environ.get(CHAOS_SIGNAL_FILE_ENV)
++    os.environ[CHAOS_SIGNAL_FILE_ENV] = configured_signal_file
++    updated_instances = []
++    for mod_name in ("chaos.checker", "checker"):
++        mod = sys.modules.get(mod_name)
++        if mod is not None and hasattr(mod, "Singleton") and hasattr(mod, "EventRecords"):
++            inst = mod.Singleton.instances.get(mod.EventRecords)
++            if inst is not None:
++                updated_instances.append((inst, inst.file_name))
++                inst.file_name = configured_signal_file
++    try:
++        yield
++    finally:
++        if previous is None:
++            os.environ.pop(CHAOS_SIGNAL_FILE_ENV, None)
++        else:
++            os.environ[CHAOS_SIGNAL_FILE_ENV] = previous
++        for inst, prev_path in updated_instances:
++            inst.file_name = prev_path
++
++
+ @pytest.fixture
+ def chaos_type(request):
+     return request.config.getoption("--chaos_type")
+@@ -101,7 +153,17 @@ def chaos_interval(request):
+ 
+ @pytest.fixture
+ def wait_signal(request):
+-    return request.config.getoption("--wait_signal")
++    return request.config.getoption("--wait_signal") == "true"
++
++
++@pytest.fixture
++def signal_file(request):
++    return request.config.getoption("--signal_file") or os.environ.get(CHAOS_SIGNAL_FILE_ENV)
++
++
++@pytest.fixture
++def wait_signal_timeout(request):
++    return request.config.getoption("--wait_signal_timeout") or os.environ.get(CHAOS_WAIT_SIGNAL_TIMEOUT_ENV)
+ 
+ 
+ @pytest.fixture
+```
+
+**File**: `tests/python_client/chaos/recovery_continuation.py` (modified, +2/-2)
+```diff
+@@ -142,8 +142,8 @@ def close(self):
+         try:
+             if hasattr(self, "milvus_client"):
+                 self.milvus_client.close()
+-            if hasattr(self, "alias"):
+-                connections.disconnect(self.alias)
++            if getattr(self, "_legacy_alias", None) is not None:
++                connections.disconnect(self._legacy_alias)
+         finally:
+             self.journal.close()
+ 
+```
+
+**File**: `tests/python_client/chaos/run.sh` (removed, +0/-18)
+```diff
+@@ -1,18 +0,0 @@
+-
+-
+-pods=("standalone" "datacoord" "proxy" "pulsar" "querynode" "rootcoord" "etcd")
+-for pod in ${pods[*]}
+-do
+-echo "run pod kill chaos test for pod $pod "
+-bash chaos_test.sh $pod pod_kill chaos-test
+-done
+-
+-worker_pods=("datanode" "indexnode" "proxy" "querynode")
+-for pod in ${worker_pods[*]}
+-do
+-echo "run pod kill chaos test for pod $pod with 2 replicas"
+-bash chaos_test.sh $worker_pods pod_kill chaos-test 2
+-
+-echo "run pod failure chaos test for pod $pod with 2 replicas"
+-bash chaos_test.sh $worker_pods pod_failure chaos-test 2
+-done
+\ No newline at end of file
+```
+
+**File**: `tests/python_client/chaos/test_chaos_apply.py` (modified, +28/-12)
+```diff
+@@ -11,7 +11,14 @@
+ from common.cus_resource_opts import CustomResourceOperations as CusResource
+ from common.milvus_sys import MilvusSys
+ from pymilvus import connections
+-from utils.util_common import gen_experiment_config, update_key_name, update_key_value, wait_signal_to_apply_chaos
++from utils.util_common import (
++    format_duration_seconds,
++    gen_experiment_config,
++    parse_duration_seconds,
++    update_key_name,
++    update_key_value,
++    wait_signal_to_apply_chaos,
++)
+ from utils.util_k8s import (
+     get_milvus_deploy_tool,
+     get_milvus_instance_name,
+@@ -146,17 +153,28 @@ def teardown_method(self):
+         sleep(2)
+ 
+     def test_chaos_apply(
+-        self, chaos_type, target_component, target_scope, target_number, chaos_duration, chaos_interval, wait_signal
++        self,
++        chaos_type,
++        target_component,
++        target_scope,
++        target_number,
++        chaos_duration,
++        chaos_interval,
++        wait_signal,
++        request_duration,
++        wait_signal_timeout,
++        signal_file,
+     ):
+         # start the monitor threads to check the milvus ops
+         log.info("*********************Chaos Test Start**********************")
++        chaos_duration_seconds = parse_duration_seconds(chaos_duration)
+         if wait_signal:
+             log.info("need wait signal to start chaos")
+-            ready_for_chaos = wait_signal_to_apply_chaos()
+-            if not ready_for_chaos:
+-                log.info("get the signal to apply chaos timeout")
+-            else:
+-                log.info("get the signal to apply chaos")
++            wait_signal_to_apply_chaos(
++                timeout=wait_signal_timeout,
++                signal_file=signal_file,
++                request_duration=request_duration,
++            )
+         log.info(connections.get_connection_addr("default"))
+         release_name = self.release_name
+         chaos_config = gen_experiment_config(
+@@ -175,10 +193,8 @@ def test_chaos_apply(
+         if "m" in chaos_interval:
+             schedule = f"00 */{chaos_interval[:-1]} * * * *"
+         update_key_value(chaos_config, "schedule", schedule)
+-        # update chaos_duration from string to int with unit second
+-        chaos_duration = chaos_duration.replace("h", "*3600+").replace("m", "*60+").replace("s", "*1+") + "+0"
+-        chaos_duration = eval(chaos_duration)
+-        update_key_value(chaos_config, "duration", f"{chaos_duration // 60}m")
++        # preserve seconds precision when setting the Chaos Mesh fault duration
++        update_key_value(chaos_config, "duration", format_duration_seconds(chaos_duration_seconds))
+         if self.deploy_by == "milvus-operator":
+             update_key_name(chaos_config, "component", "app.kubernetes.io/component")
+         chaos_configs = split_container_kill_configs_by_pod_containers(chaos_config, self.milvus_ns)
+@@ -210,7 +226,7 @@ def test_chaos_apply(
+             assert item["metadata"]["name"] in chaos_list
+             res = chaos_res.get(item["metadata"]["name"])
+             log.info(f"chaos inject result: {res['kind']}, {res['metadata']['name']}")
+-        sleep(chaos_duration)
++        sleep(chaos_duration_seconds)
+         # delete chaos
+         for item in chaos_configs:
+             chaos_res = CusResource(
+```
+
+**File**: `tests/python_client/chaos/test_chaos_apply_multi_replicas.py` (modified, +88/-46)
+```diff
+@@ -1,4 +1,5 @@
+ import json
++import math
+ import random
+ import time
+ from datetime import datetime
+@@ -10,16 +11,15 @@
+ from common.cus_resource_opts import CustomResourceOperations as CusResource
+ from common.milvus_sys import MilvusSys
+ from pymilvus import connections
+-from utils.util_common import wait_signal_to_apply_chaos
++from utils.util_common import format_duration_seconds, parse_duration_seconds, wait_signal_to_apply_chaos
+ from utils.util_k8s import get_milvus_deploy_tool, get_milvus_instance_name, wait_pods_ready
+ from utils.util_log import test_log as log
+ 
+ 
+ def parse_duration(duration_str):
+     """Parse duration string like '24h', '10m', '30s' to seconds."""
+-    s = duration_str.strip()
+-    s = s.replace("h", "*3600+").replace("m", "*60+").replace("s", "*1+") + "+0"
+-    return eval(s)
++    seconds = parse_duration_seconds(duration_str)
++    return int(seconds) if seconds.is_integer() else seconds
+ 
+ 
+ # All available chaos actions, keyed by selectable name.
+@@ -265,12 +265,9 @@ def teardown_method(self):
+                 chaos_res.delete(meta_name, raise_ex=False)
+         sleep(2)
+ 
+-    def _apply_single_chaos(self, chaos_config, chaos_duration_seconds):
+-        """Apply one chaos CR, wait for duration, delete and wait recovery.
+-        Returns event record dict.
+-        """
++    def _apply_single_chaos(self, chaos_config, chaos_duration_seconds, deadline=None):
++        """Return the completed injection record, or None if it cannot fit before the deadline."""
+         meta_name = chaos_config["metadata"]["name"]
+-        self.chaos_configs.append(chaos_config)
+ 
+         log.info(f"applying chaos: {meta_name}")
+         log.info(f"chaos spec: {json.dumps(chaos_config['spec'], indent=2)}")
+@@ -281,6 +278,10 @@ def _apply_single_chaos(self, chaos_config, chaos_duration_seconds):
+             version=constants.CHAOS_VERSION,
+             namespace=constants.CHAOS_NAMESPACE,
+         )
++        if deadline is not None and time.time() + chaos_duration_seconds > deadline:
++            log.info(f"skipping {meta_name}: insufficient time before the workload deadline")
++            return None
++        self.chaos_configs.append(chaos_config)
+         chaos_res.create(chaos_config)
+         create_time = datetime.fromtimestamp(time.time()).strftime("%Y-%m-%d %H:%M:%S.%f")
+         log.info(f"chaos injected: {meta_name}")
+@@ -341,6 +342,8 @@ def _apply_and_wait_chaos(
+         components=None,
+         template_path=None,
+         chaos_pool=None,
++        deadline=None,
++        steps=None,
+     ):
+         """Apply chaos to one RG with per-component injection, wait and recover.
+ 
+@@ -356,27 +359,29 @@ def _apply_and_wait_chaos(
+             components: list of components to inject sequentially (e.g. ['querynode', 'streamingnode'])
+             template_path: optional path to external ChaosMesh YAML template
+             chaos_pool: list of chaos action dicts to randomly pick from
++            deadline: latest time by which the scheduled fault duration must end
++            steps: optional output list retaining completed injections if a later step raises
+ 
+         Returns:
+             Event record dict with per-component details.
+         """
+         release_name = self.release_name
+-        duration_str = (
+-            f"{chaos_duration_seconds // 60}m" if chaos_duration_seconds >= 60 else f"{chaos_duration_seconds}s"
+-        )
++        duration_str = format_duration_seconds(chaos_duration_seconds)
+ 
+         record = {
+             "target_rg": target_rg,
+             "chaos_type": chaos_type,
+             "mode": mode,
+-            "steps": [],
++            "steps": steps if steps is not None else [],
+         }
+ 
+         if template_path:
+             # Use external template, replace RG with current cycle's target
+             log.info(f"using external template: {template_path}, target_rg={target_rg}")
+             chaos_config = load_chaos_template(template_path, self.milvus_ns, release_name, target_rg=target_rg)
+-            step_record = self._apply_single_chaos(chaos_config, chaos_duration_seconds)
++            step_record = self._apply_single_chaos(chaos_config, chaos_duration_seconds, deadline)
++            if step_record is None:
++                return record
+             step_record["source"] = "template"
+             step_record["target_rg"] = target_rg
+             record["steps"].append(step_record)
+@@ -430,7 +435,9 @@ def _apply_and_wait_chaos(
+                         duration=duration_str,
+                         grace_period=actual_grace_period,
+                     )
+-                step_record = self._apply_single_chaos(chaos_config, chaos_duration_seconds)
++                step_record = self._apply_single_chaos(chaos_config, chaos_duration_seconds, deadline)
++                if step_record is None:
++                    break
+                 step_record["component"] = component or "all"
+                 step_record["mode"] = mode
+                 step_record["
+```
+
+---
+
+### Incident Patch 3: `f9833f58` (2026-12-08)
+**Commit Message**: fix: clamp negative durations in querynode segment metrics observer (#56249)
+
+issue: #55849
+
+### Problem
+After a backward clock step, a QueryNode or StreamingNode crashes with
+`panic: counter cannot decrease in value`, raised from
+`promMetricsObserver.ObserveSearchAccess` in
+`internal/querynodev2/segments/metricsutil/observer.go`.
+
+### Cause
+A segment access record and a cache load/evict record measure two spans
+with a `TimeRecorder`: the total duration (`baseRecord.finish`) and the
+wait-load cost (`segmentAccessRecord.CacheMissing`). Both are
+`time.Now().Sub(earlier)`, so they are negative when the clock steps
+backward while the request is in flight. The observer passes them to
+`prometheus.Counter.Add`, which panics on a negative value. There are
+six such `Add` calls, in `ObserveCacheLoad`, `ObserveCacheEvict`,
+`ObserveQueryAccess` and `ObserveSearchAccess`.
+
+### Change
+Clamp both spans to zero in `record.go`, where the record stores them.
+These are the only two writers of `duration` and `waitLoadCost`, so all
+six `Add` calls and the `getDuration` / `getWaitLoadDuration` accessors
+now receive a non-negative value. `observer.go` is unchanged.
+
+An access that spans a backward clock 
+
+**File**: `internal/querynodev2/segments/metricsutil/observer_test.go` (modified, +49/-0)
+```diff
+@@ -62,3 +62,52 @@ func TestSegmentsGather(t *testing.T) {
+ 	g.Expire(time.Now())
+ 	assert.Zero(t, g.segments.Len())
+ }
++
++// A backward clock step makes the recorded spans negative. Counter.Add panics
++// on a negative value, so the observer must never be handed one.
++func TestSegmentGatherNegativeSpan(t *testing.T) {
++	l := SegmentLabel{
++		DatabaseName:  "db_negative_span",
++		ResourceGroup: "rg_negative_span",
++	}
++	g := newSegmentObserver("1", l)
++	defer g.Clear()
++
++	t.Run("cache_load", func(t *testing.T) {
++		r := NewCacheLoadRecord(l).WithBytes(1)
++		rewindClock(&r.baseRecord)
++		r.finish(nil)
++		assert.NotPanics(t, func() { g.Observe(r) })
++	})
++
++	t.Run("cache_evict", func(t *testing.T) {
++		r := NewCacheEvictRecord(l).WithBytes(1)
++		rewindClock(&r.baseRecord)
++		r.finish(nil)
++		assert.NotPanics(t, func() { g.Observe(r) })
++	})
++
++	t.Run("query_access", func(t *testing.T) {
++		r := NewQuerySegmentAccessRecord(l, "query")
++		rewindClock(&r.baseRecord)
++		r.CacheMissing()
++		r.finish(nil)
++		assert.NotPanics(t, func() { g.Observe(r) })
++	})
++
++	t.Run("search_access", func(t *testing.T) {
++		r := NewSearchSegmentAccessRecord(l)
++		rewindClock(&r.baseRecord)
++		r.CacheMissing()
++		r.finish(nil)
++		assert.NotPanics(t, func() { g.Observe(r) })
++	})
++
++	// The whole path of a real access, through the global observer.
++	t.Run("finish", func(t *testing.T) {
++		r := NewSearchSegmentAccessRecord(l)
++		rewindClock(&r.baseRecord)
++		r.CacheMissing()
++		assert.NotPanics(t, func() { r.Finish(nil) })
++	})
++}
+```
+
+**File**: `internal/querynodev2/segments/metricsutil/record.go` (modified, +12/-2)
+```diff
+@@ -131,7 +131,7 @@ func newSegmentAccessRecord(label SegmentLabel) *segmentAccessRecord {
+ // CacheMissing records the cache missing.
+ func (r *segmentAccessRecord) CacheMissing() {
+ 	r.isCacheMiss = true
+-	r.waitLoadCost = r.timeRecorder.RecordSpan()
++	r.waitLoadCost = nonNegative(r.timeRecorder.RecordSpan())
+ }
+ 
+ // getWaitLoadMilliseconds returns the wait load seconds of the recorder.
+@@ -183,5 +183,15 @@ func (r *baseRecord) getMilliseconds() float64 {
+ // finish finishes the record.
+ func (r *baseRecord) finish(err error) {
+ 	r.err = err
+-	r.duration = r.timeRecorder.ElapseSpan()
++	r.duration = nonNegative(r.timeRecorder.ElapseSpan())
++}
++
++// nonNegative clamps a negative span to zero.
++// A span measured across a backward clock step is negative, and the observer
++// adds the spans to prometheus counters, which panic on a negative value.
++func nonNegative(d time.Duration) time.Duration {
++	if d < 0 {
++		return 0
++	}
++	return d
  }
 ```
 
+**File**: `internal/querynodev2/segments/metricsutil/record_test.go` (modified, +31/-0)
+```diff
+@@ -3,11 +3,13 @@ package metricsutil
+ import (
+ 	"os"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/stretchr/testify/assert"
+ 
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
+ )
+ 
+ var testLabel = SegmentLabel{
+@@ -98,3 +100,32 @@ func TestCacheRecord(t *testing.T) {
+ 	r2 := NewCacheEvictRecord(testLabel)
+ 	r2.Finish(nil)
+ }
++
++// rewindClock makes the record's time recorder start in the future, so that
++// every span it reports is negative, as it is after a backward clock step.
++func rewindClock(r *baseRecord) {
++	r.timeRecorder = timerecord.NewTimeRecorderWithStart("", time.Now().Add(time.Hour))
++}
++
++func TestBaseRecordNegativeSpan(t *testing.T) {
++	r := newBaseRecord(testLabel)
++	rewindClock(&r)
++	r.finish(nil)
++	assert.Zero(t, r.getDuration())
++	assert.Zero(t, r.getMilliseconds())
++}
++
++func TestSegmentAccessRecordNegativeSpan(t *testing.T) {
++	r := newSegmentAccessRecord(testLabel)
++	rewindClock(&r.baseRecord)
++	r.CacheMissing()
++	assert.True(t, r.isCacheMiss)
++	assert.Zero(t, r.getWaitLoadDuration())
++	assert.Zero(t, r.getWaitLoadMilliseconds())
++
++	// CacheMissing moves the recorder's last record time to now, the span
++	// from the start is what has to be clamped here.
++	r.finish(nil)
++	assert.Zero(t, r.getDuration())
++	assert.Zero(t, r.getMilliseconds())
++}
+```
+
 #### Recent Merged Pull Requests:
-- **PR #56446** (2026-12-06): enhance: put EOF after expr in Plan.g4 to speed up filter parsing (@xiaofan-luan)
-- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
-- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
-- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
+- **PR #56552** (closed): fix: [3.0] update MarkOfflineSegments test callers after #56260 (@jamesgao-jpg)
+- **PR #56546** (closed): doc: clarify percentile output quota scope (@sijie-ni-0214)
+- **PR #56544** (2026-12-08): test: [2.6] avoid overlapping scalar and array values in the JSON flat index case (@yanliang567)
+- **PR #56542** (2026-12-08): fix: [3.0] use pulsar-client-go that closes producers registered after close (@xiaofan-luan)
+- **PR #56541** (2026-12-08): fix: bump pulsar-client-go to close producers registered after close (@xiaofan-luan)
+- **PR #56524** (closed): fix: [hotfix-3.0.6] use snapshot and index raw data for scalar projection (@MrPresent-Han)
 
 ---
 
@@ -1785,26 +3122,55 @@ redone on every pars
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. enhance: put EOF after expr in Plan.g4 to speed up filter parsing
+## X. wake cgo future waiters through eventfd instead of a cgo callback
 
 **RULE**:
-When implementing operations in `internal/parser/planparserv2/Plan.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/util/cgo/future_notifier.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6af72fa2`: enhance: put EOF after expr in Plan.g4 to speed up filter parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89bcca9e`: wake cgo future waiters through eventfd instead of a cgo callback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/parser/planparserv2/Plan.g4`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/util/cgo/future_notifier.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Nothing calls entry: handleInternal parses with expr and checks for EOF itself.
-// The rule tells ANTLR that EOF can follow expr. Without it, SLL prediction finds
-// no viable alternative at the end of every input and takes its slow error path,
-// building a NoViableAltException and splitting the config set on every parse.
-entry: expr EOF;
+// Licensed to the LF AI & Data foundation under one
+// or more contributor license agreements. See the NOTICE file
+// distributed with this work for additional information
+// regarding copyright ownership. The ASF licenses this file
+// to you under the Apache License, Version 2.0 (the
+// "License"); you may not use this file except in compliance
+// with the License. You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
 
+#include "future_notifier.h"
+
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <pthread.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
+#ifdef __linux__
+#include <sys/eventfd.h>
+#endif
+
+// Exported from future_notifier.go. Wakes one waiter directly from the calling
+// thread; used only when the queue cannot grow.
+extern void
+milvusFutureNotifierWakeDirect(ui
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1814,7 +3180,7 @@ entry: expr EOF;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6af72fa2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89bcca9e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

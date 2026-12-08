@@ -17084,3 +17084,5 @@
 | `CYCLE-20261208-3FRV` | `2026-12-08T07:12:29.083Z` | `HuggingFaceBio/Carbon-X` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacebio-carbon-x-learnings.md` | Yes (`8cfe0306...`) |
 | `CYCLE-20261208-NQSQ` | `2026-12-08T07:28:16.490Z` | `Nanbeige/Nanbeige4.3-33B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-33b-learnings.md` | Yes (`7d214c35...`) |
 | `CYCLE-20261208-NXM6` | `2026-12-08T07:28:25.326Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12530` | Yes (`ce989414...`) |
+| `CYCLE-20261208-12ZC` | `2026-12-08T07:38:38.808Z` | `briaai/Fibo-2.0-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-fibo-2.0-dev-learnings.md` | Yes (`f0ffa099...`) |
+| `CYCLE-20261208-1FJX` | `2026-12-08T07:38:55.101Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12905` | Yes (`463bb1a7...`) |
