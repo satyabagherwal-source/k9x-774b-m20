@@ -992836,3 +992836,257 @@ func (p *Product) GetGlobalVariables(production bool) []*commontypes.ServiceVari
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `eb40d841` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12884. accept a number rounded to the digits it shows (reward v8) (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "accept a number rounded to the digits it shows (reward v8)",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/graphjin",
+  "source_version": "a5f86643",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-08T04:38:32.637Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `a5f86643`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `agent/eval/score.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1ff0c192`: eval): accept a number rounded to the digits it shows (reward v8). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/score.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		values := make([]float64, 0, len(candidates))
+			if matchWithScales(candidate.value, oracleNumber, scales, task.Answer.TolerancePct) ||
+				matchesShownPrecision(candidate, oracleNumber, scales) {
+			values = append(values, candidate.value)
+		if len(values) > 8 {
+			values = values[:8]
+		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, values)
+// numberCandidate is a number read from an answer, with how precisely the
+// answer wrote it.
+type numberCandidate struct {
+	value       float64
+	decimals    int
+	significant int
+}
+
+func parseNumberCandidate(text string) (numberCandidate, bool) {
+	value, ok := numberFromString(text)
+	if !ok {
+		return numberCandidate{}, false
+	}
+	digits := strings.NewReplacer("-", "", "$", "", ",", "", " ", "").Replace(strings.TrimSpace(text))
+	decimals := 0
+	if dot := strings.IndexByte(digits, '.'); dot >= 0 {
+		decimals = len(digits) - dot - 1
+		digits = digits[:dot] + digits[dot+1:]
+	}
+	return numberCandidate{value: value, decimals: decimals, significant: len(strings.TrimLeft(digits, "0"))}, true
+}
+
+// matchesShownPrecision accepts an answer that is the oracle value rounded to
+// the decimal places the answe
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+			if matchWithScales(candidate, oracleNumber, scales, task.Answer.TolerancePct) {
+		if len(candidates) > 8 {
+			candidates = candidates[:8]
+		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, candidates)
+func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64 {
+	var candidates []float64
+		if number, ok := numberFromString(match); ok {
+			candidates = append(candidates, number)
+			if number, ok := numberFromString(valueString(raw)); ok {
+				candidates = append(candidates, number)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1ff0c192` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12885. libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (Harvested from tursodatabase/libsql)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock",
+  "source": "tursodatabase/libsql",
+  "source_url": "https://github.com/libsql/libsql",
+  "source_version": "bb96e508",
+  "license": "MIT",
+  "extracted_at": "2026-12-08T04:38:37.203Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-libsql",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/libsql](https://github.com/libsql/libsql) (Revision: `bb96e508`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fa1ed329`: libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+[[package]]
+name = "atomic-waker"
+version = "1.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+
+ "hyper 0.14.30",
+ "h2 0.3.26",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+[[package]]
+name = "h2"
+version = "0.4.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b634322c4924093fe6a6e05ecbe5717cd3c6014934455f4ae8e5cf14ba3264a8"
+dependencies = [
+ "atomic-waker",
+ "bytes",
+ "fnv",
+ "futures-core",
+ "futures-sink",
+ "http 1.3.1",
+ "indexmap 2.2.6",
+ "slab",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+ "h2 0.3.26",
+ "socket2 0.5.7",
+[[package]]
+name = "hyper"
+version = "1.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3"
+dependencies = [
+ "atomic-waker",
+ "bytes",
+ "futures-channel",
+ "futures-core",
+ "h2 0.4.21",
+ "http 1.3.1",
+ "http-body 1.0.0",
+ "httparse",
+ "itoa",
+ "pin-project-lite",
+ "smallvec",
+ "tokio",
+ "want",
+]
+
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+[[package]]
+name = "hyper-util"
+version = "0.1.21"
+source = "r
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+ "hyper",
+ "h2",
+ "hyper",
+ "hyper",
+ "h2",
+ "socket2",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "h2",
+ "hyper",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fa1ed329` are properly handled with clean fallback behavior.

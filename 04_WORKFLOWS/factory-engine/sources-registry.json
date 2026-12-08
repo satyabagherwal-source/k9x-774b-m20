@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T04:29:02.047Z",
-    "lastVerified": "2026-12-08T04:29:02.047Z",
+    "lastChecked": "2026-12-08T04:38:41.438Z",
+    "lastVerified": "2026-12-08T04:38:41.438Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T03:56:20.468Z",
+    "lastChecked": "2026-12-08T04:38:29.253Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T03:56:20.468Z"
+    "lastVerified": "2026-12-08T04:38:29.253Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1858,22 +1858,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T19:14:48.056Z",
-    "lastVerified": "2026-12-07T19:14:48.056Z",
+    "lastChecked": "2026-12-08T04:38:33.231Z",
+    "lastVerified": "2026-12-08T04:38:33.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
+    "contentHash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a6a11ac7"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j",
@@ -3734,9 +3733,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-06T16:56:01.786Z",
+    "lastChecked": "2026-12-08T04:38:14.298Z",
     "revisionIdentifier": "62b1b79f",
-    "lastVerified": "2026-12-06T16:56:01.786Z"
+    "lastVerified": "2026-12-08T04:38:14.298Z"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -3767,14 +3766,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T02:03:20.781Z",
-    "lastVerified": "2026-12-07T02:03:20.781Z",
+    "lastChecked": "2026-12-08T04:38:32.000Z",
+    "lastVerified": "2026-12-08T04:38:32.000Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "ca6c8620e1e34837e384eeb8320a3015fc2de90b0ea1de4c21a070aaa979bf7b",
+    "contentHash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7293,14 +7292,14 @@
     "officialUrl": "https://github.com/libsql/libsql",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-07T00:18:34.956Z",
-    "lastVerified": "2026-12-07T00:18:34.956Z",
+    "lastChecked": "2026-12-08T04:38:36.556Z",
+    "lastVerified": "2026-12-08T04:38:36.556Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-libsql",
-    "contentHash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
+    "contentHash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9982,9 +9981,9 @@
   "touchlab-xcode-kotlin": {
     "name": "xcode-kotlin",
     "officialUrl": "https://github.com/touchlab/xcode-kotlin",
-    "lastChecked": "2026-12-05T06:20:32.763Z",
+    "lastChecked": "2026-12-08T04:38:19.397Z",
     "revisionIdentifier": "8e9834df",
-    "lastVerified": "2026-12-05T06:20:32.763Z"
+    "lastVerified": "2026-12-08T04:38:19.397Z"
   },
   "ilamaaa-hreflang-checker": {
     "name": "hreflang-checker",
@@ -13015,12 +13014,12 @@
     "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T17:23:59.525Z",
-    "lastVerified": "2026-12-03T17:23:59.525Z",
+    "lastChecked": "2026-12-08T04:38:16.926Z",
+    "lastVerified": "2026-12-08T04:38:16.926Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-    "contentHash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
+    "contentHash": "3a48d4e2a49707b08e3001ff7e43c3d71a6615be4bfc0822a1880066bf74b191",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

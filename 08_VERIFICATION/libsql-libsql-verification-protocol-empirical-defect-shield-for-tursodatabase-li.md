@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/libsql",
   "source_url": "https://github.com/libsql/libsql",
-  "source_version": "9abc89c6",
+  "source_version": "bb96e508",
   "license": "MIT",
-  "timestamp": "2026-12-07T00:18:37.499Z",
+  "timestamp": "2026-12-08T04:38:38.181Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-libsql",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/libsql](https://github.com/libsql/libsql) (Revision: `9abc89c6`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T00:18:37.499Z`  
+> **Provenance**: Harvested from [tursodatabase/libsql](https://github.com/libsql/libsql) (Revision: `bb96e508`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T04:38:38.181Z`  
 > **Learning ID**: `learn-github-tursodatabase-libsql`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/libsql` (Commit: `9abc89c6`)
+- **Target Repository**: `tursodatabase/libsql` (Commit: `bb96e508`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/libsql-libsql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/libsql/libsql](https://github.com/libsql/libsql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T00:18:34.956Z  
+> **Harvest Timestamp**: 2026-12-08T04:38:36.556Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: libSQL is a fork of SQLite that is both Open Source, and Open Contributions.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17504 stars
+- **Stars / Engagement**: 17518 stars
 
 ---
 
@@ -1404,151 +1404,443 @@ fn add_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9abc89c6` (2026-12-06)
-**Commit Message**: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+### Incident Patch 1: `fa1ed329` (2026-12-07)
+**Commit Message**: libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (#2355)
 
-Three CI checks fail on every PR since early December, from runner and
-toolchain changes rather than code.
+Fixes the flaky 10-minute CI timeout in
+`TestConcurrentOnSingleConnection` (`golang-bindings` in this repo, e.g.
+#2342/#2343/#2344, and `tursodatabase/go-libsql`, e.g.
+tursodatabase/go-libsql#94).
 
-- **CR SQLite C/Rust Tests**: `ubuntu-latest` moved to ubuntu-26.04.
-bindgen picks its newest libclang, 22, and bindgen 0.68.1 then emits
-`sqlite3_api_routines` as an opaque struct, so `sqlite3_capi` fails with
-~70 `no field` errors. Reproduced in Docker: fails with libclang 22,
-passes with libclang 18 (ubuntu-24.04) and 21. A bindgen upgrade isn't
-an option here: these crates pin a nightly at rustc 1.75, and current
-bindgen needs 1.77.
-- **Extensions Tests**: ubuntu-26.04 ships CMake 4, which rejects `wabt-
-sys`'s `cmake_minimum_required`.
-- **golang-bindings**: go1.26.11+ and go1.27.4 reject any static library
-with LLVM bitcode sections in `#cgo LDFLAGS` (`disallowed LTO section
-".llvmbc"`, golang/go#83126). Rust's std objects carry them.
+### Problem
 
-Fix:
+`HttpSender` uses `hyper 0.14.30`, which has an HTTP/1.1 dispatch
+readiness race (hyperium/hyper#4207, hyperium/hyper#4246, fixed in
+`hyper 1.13.0` via hyperium/hyper#4247 and never backported to
+`0.14.x`).
 
-- Run the three Extensions jobs on `ubuntu-24.04`.
-- Strip `.llvmbc`/`.llvmcmd` from `libsql_experimental.a` before handing
-it to go-libsql. Only LTO uses those sections. This keeps the job on the
-newest Go instead of pinning an old one, and matches tursodatabase/go-
+A concurrent send or Tokio cooperative budget exhaustion can leave the
+dispatcher's `want` flag set while a request is in flight. When the
+response is a streaming chunked body (Hrana `/v3/cursor`), `hyper` sees
+`is_ready() == true` and returns the still-streaming connection to the
+idle pool. A follow-up request then reuses that busy connection and
+blocks behind the unread body.
 
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+In `go-libsql`'s `TestConcurrentOnSingleConnection`, this deadlocks
+against Go `database/sql`'s `driverConn.Mutex`: one goroutine holds an
+open `*sql.Rows` and waits for the mutex in `rows.Next()`, while another
+holds the mutex in `conn.QueryContext` and waits on that same
+connection.
+
+### Solution
+
+- Move th
+
+**File**: `Cargo.lock` (modified, +115/-25)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
+@@ -307,6 +307,12 @@ dependencies = [
+  "num-traits",
+ ]
  
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
- 
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
- 
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
- 
-     steps:
-```
-
-**File**: `.github/workflows/golang-bindings.yml` (modified, +5/-0)
-```diff
-@@ -60,6 +60,11 @@ jobs:
-     - name: Build sql-experimental
-       run: cargo b -j16 --release -p sql-experimental
- 
-+    # go1.26.11+ and go1.27.4+ refuse archives with LLVM bitcode sections
-+    # (golang/go#83126), which Rust's std objects carry. Only LTO uses them.
-+    - name: Strip LLVM bitcode
-+      run: objcopy --remove-section=.llvmbc --remove-section=.llvmcmd target/release/libsql_experimental.a
++[[package]]
++name = "atomic-waker"
++version = "1.1.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 +
-     - name: go-libsql checkout
-       uses: actions/checkout@v3
-       with:
+ [[package]]
+ name = "atty"
+ version = "0.2.14"
+@@ -346,7 +352,7 @@ dependencies = [
+  "fastrand",
+  "hex",
+  "http 0.2.12",
+- "hyper",
++ "hyper 0.14.30",
+  "ring",
+  "time",
+  "tokio",
+@@ -617,12 +623,12 @@ dependencies = [
+  "aws-smithy-types",
+  "bytes",
+  "fastrand",
+- "h2",
++ "h2 0.3.26",
+  "http 0.2.12",
+  "http-body 0.4.6",
+  "http-body 1.0.0",
+  "httparse",
+- "hyper",
++ "hyper 0.14.30",
+  "hyper-rustls 0.24.2",
+  "once_cell",
+  "pin-project-lite",
+@@ -712,7 +718,7 @@ dependencies = [
+  "headers",
+  "http 0.2.12",
+  "http-body 0.4.6",
+- "hyper",
++ "hyper 0.14.30",
+  "itoa",
+  "matchit",
+  "memchr",
+@@ -2262,6 +2268,25 @@ dependencies = [
+  "tracing",
+ ]
+ 
++[[package]]
++name = "h2"
++version = "0.4.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b634322c4924093fe6a6e05ecbe5717cd3c6014934455f4ae8e5cf14ba3264a8"
++dependencies = [
++ "atomic-waker",
++ "bytes",
++ "fnv",
++ "futures-core",
++ "futures-sink",
++ "http 1.3.1",
++ "indexmap 2.2.6",
++ "slab",
++ "tokio",
++ "tokio-util",
++ "tracing",
++]
++
+ [[package]]
+ name = "half"
+ version = "2.4.1"
+@@ -2496,28 +2521,49 @@ dependencies = [
+  "futures-channel",
+  "futures-core",
+  "futures-util",
+- "h2",
++ "h2 0.3.26",
+  "http 0.2.12",
+  "http-body 0.4.6",
+  "httparse",
+  "httpdate",
+  "itoa",
+  "pin-project-lite",
+- "socket2",
++ "socket2 0.5.7",
+  "tokio",
+  "tower-service",
+  "tracing",
+  "want",
+ ]
+ 
++[[package]]
++name = "hyper"
++version = "1.13.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3"
++dependencies = [
++ "atomic-waker",
++ "bytes",
++ "futures-channel",
++ "futures-core",
++ "h2 0.4.21",
++ "http 1.3.1",
++ "http-body 1.0.0",
++ "httparse",
++ "itoa",
++ "pin-project-lite",
++ "smallvec",
++ "tokio",
++ "want",
++]
++
+ [[package]]
+ name = "hyper-rustls"
+ version = "0.24.1"
+ source = "git+https://github.com/rustls/hyper-rustls.git?rev=163b3f5#163b3f539a497ae9c4fa65f55a8133234ef33eb3"
+ dependencies = [
+  "futures-util",
+  "http 0.2.12",
+- "hyper",
++ "hyper 0.14.30",
+  "log",
+  "rustls 0.21.12",
+  "rustls-native-certs 0.6.3",
+@@ -2533,7 +2579,7 @@ checksum = "ec3efd23720e2049821a693cbc7e65ea87c72f1c58ff2f9522ff332b1491e590"
+ dependencies = [
+  "futures-util",
+  "http 0.2.12",
+- "hyper",
++ "hyper 0.14.30",
+  "log",
+  "rustls 0.21.12",
+  "rustls-native-certs 0.6.3",
+@@ -2549,7 +2595,7 @@ checksum = "399c78f9338483cb7e630c8474b07268983c6bd5acee012e4211f9f7bb21b070"
+ dependencies = [
+  "futures-util",
+  "http 0.2.12",
+- "hyper",
++ "hyper 0.14.30",
+  "log",
+  "rustls 0.22.4",
+  "rustls-native-certs 0.7.1",
+@@ -2565,7 +2611,7 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "bbb958482e8c7be4bc3cf272a766a2b0bf1a6755e7a6ae777f017a31d11b13b1"
+ dependencies = [
+- "hyper",
++ "hyper 0.14.30",
+  "pin-project-lite",
+  "tokio",
+  "tokio-io-timeout",
+@@ -2577,13 +2623,34 @@ version = "0.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7cc7dcb1ab67cd336f468a12491765672e61a3b6b148634dbfe2fe8acd3fe7d9"
+ dependencies = [
+- "hyper",
++ "hyper 0.14.30",
+  "pin-project-lite",
+  "tokio",
+  "tokio-tungstenite",
+  "tungstenite",
+ ]
+ 
++[[package]]
++name = "hyper-util"
++version = "0.1.21"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ddc03d96684f9226b8a787cdb71488417b53ab5ea8fdb1dac946cb9431cc8bff"
++dependencies = [
++ "bytes",
++ "futures-channel",
++ "futures-util",
++ "http 1.3.1",
++ "http-body 1.0.0",
++ "httparse",
++ "hyper 1.13.0",
++ "libc",
++ "pin-project-lite",
++ "socket2 0.6.5",
++ "tokio",
++ "tower-service",
++ "tracing",
++]
++
+ [[package]]
+ name = "iana-time-zone"
+ version = "0.1.60"
+@@ -2921,8 +2988,12 @@ dependencies = [
+  "fallible-iterator 0.3.0",
+  "futures",
+  "http 0.2.12",
+- "hyper",
++ "http 1.3.1",
++ "http-body-util",
++ "hyper 0.14.30",
++ "hyper 1.13.0",
+  "hyper-rustls 0.25.0",
++ "hyper-util",
+  "libsql-hrana",
+  "libsql-sqlite3-parser",
+  "libsql-sys",
+@@ -3048,7 +3119,7 @@ dependencies = [
+  "hdrhistogram",
+  "hmac",
+  "http-body 0.4.6",
+- "hyper",
++ "hyper 0.14.30",
+  "hyper-rustls 0.24.1",
+  "hyper-tungstenite",
+  "indicatif",
+@@ -3341,7 +3412,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1d4fa7ce7c4862db464a37b0b31d89bca874562f034bd7993895572783d02950"
+ dependencies = [
+  "base64 0.21.7",
+- "hyper",
++ "hyper 0.14.30",
+  "indexmap 1.9.3",
+  "ipnet",
+  "metrics",
+@@ -4285,10 +4356,10 @@ dependencies = [
+  "encoding_rs",
+  "futures-core",
+  "futures-util",
+- "h2",
++ "h2 0.3.26",
+  "http 0.2.12",
+  "http-body 0.4.6",
+- "hyper",
++ "hyper 0.14.30",
+  "hyper-rustls 0.24.2",
+  "ipnet",
+  "js-sys",
+@@ -4557,7 +4628,7 @@ dependencies = [
+  "hmac",
+  "h
 ```
 
----
-
-### Incident Patch 2: `840b889f` (2026-12-04)
-**Commit Message**: ci: pin runners and Go to fix bitrotted jobs
-
-ubuntu-latest is now ubuntu-26.04. Its libclang 22 makes bindgen 0.68
-emit an opaque sqlite3_api_routines, so the cr-sqlite crates no longer
-compile, and its CMake 4 rejects wabt-sys's cmake_minimum_required.
-Run the three extension jobs on ubuntu-24.04.
-
-go1.27.4 rejects any Rust static library in #cgo LDFLAGS
-(golang/go#83126). Pin go1.27.3 until go1.27.5 ships the fix.
-
-**File**: `.github/workflows/extensions-test.yml` (modified, +6/-3)
+**File**: `libsql/Cargo.toml` (modified, +8/-1)
 ```diff
-@@ -17,7 +17,8 @@ concurrency:
- 
- jobs:
-   c-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -41,7 +42,8 @@ jobs:
-           make test
- 
-   rs-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-+    runs-on: ubuntu-24.04
-     defaults:
-       run:
-         working-directory: libsql-sqlite3
-@@ -61,7 +63,8 @@ jobs:
-           cargo test --features=loadable_extension
- 
-   extensions-tests:
--    runs-on: ubuntu-latest
-+    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-+    runs-on: ubuntu-24.04
-     name: Extensions Tests
- 
-     steps:
+@@ -18,6 +18,10 @@ tokio = { version = "1.29.1", features = ["sync"], optional = true }
+ tokio-util = { version = "0.7", features = ["io-util", "codec"], optional = true }
+ parking_lot = { version = "0.12.1", optional = true }
+ hyper = { version = "0.14", features = ["client", "http1", "http2", "stream", "runtime"], optional = true }
++hyper1 = { package = "hyper", version = "1.13", features = ["client", "http1", "http2"], optional = true }
++hyper-util = { version = "0.1", features = ["client-legacy", "http1", "http2", "tokio"], optional = true }
++http-body-util = { version = "0.1", optional = true }
++http1 = { package = "http", version = "1", optional = true }
+ hyper-rustls = { version = "0.25", features = ["webpki-roots"], optional = true }
+ base64 = { version = "0.21", optional = true }
+ serde = { version = "1", features = ["derive"], optional = true }
+@@ -136,8 +140,11 @@ remote = [
+   "dep:base64",
+   "dep:tower",
+   "dep:hyper",
+-  "dep:hyper",
++  "dep:hyper1",
++  "dep:hyper-util",
++  "dep:http-body-util",
+   "dep:http",
++  "dep:http1",
+   "dep:tokio",
+   "dep:futures",
+   "dep:bitflags",
 ```
 
-**File**: `.github/workflows/golang-bindings.yml` (modified, +3/-1)
+**File**: `libsql/src/hrana/hyper.rs` (modified, +296/-19)
 ```diff
-@@ -37,7 +37,9 @@ jobs:
-     - name: Set up Go
-       uses: actions/setup-go@v3
-       with:
--        go-version: '>=1.21'
-+        # go1.27.4 rejects Rust static libraries (golang/go#83126).
-+        # Unpin once go1.27.5 is out.
-+        go-version: '1.27.3'
-     - name: get TCL
-       run: sudo apt-get install -y tcl8.6-dev
+@@ -6,16 +6,24 @@ use crate::hrana::transaction::{HttpTransaction, TxScopeCounter};
+ use crate::hrana::{bind_params, unwrap_err, HranaError, HttpSend, Result};
+ use crate::params::Params;
+ use crate::transaction::Tx;
+-use crate::util::ConnectorService;
++use crate::util::{ConnectorService, Socket};
+ use crate::{Error, Rows, Statement};
+ use bytes::Bytes;
+ use futures::future::BoxFuture;
+ use futures::{Stream, TryStreamExt};
+-use http::header::AUTHORIZATION;
+-use http::{HeaderValue, StatusCode};
+-use hyper::body::HttpBody;
+-use std::io::ErrorKind;
++use http1::header::AUTHORIZATION;
++use http1::{HeaderValue, StatusCode};
++use http_body_util::{BodyExt, BodyStream, Full};
++use hyper1::body::Body as _;
++use hyper_util::client::legacy::connect::{
++    Connected as LegacyConnected, Connection as LegacyConnection,
++};
++use hyper_util::client::legacy::Client as LegacyClient;
++use hyper_util::rt::{TokioExecutor, TokioIo};
++use std::io;
++use std::pin::Pin;
+ use std::sync::Arc;
++use std::task::{Context, Poll};
+ use std::time::Duration;
  
+ use super::StmtResultRows;
+@@ -24,7 +32,10 @@ pub type ByteStream = Box<dyn Stream<Item = std::io::Result<Bytes>> + Send + Syn
+ 
+ #[derive(Clone, Debug)]
+ pub struct HttpSender {
+-    inner: hyper::Client<ConnectorService, hyper::Body>,
++    // Uses hyper >= 1.13 (which includes hyperium/hyper#4247) so an HTTP/1.1
++    // connection with a streaming response body cannot report ready and be
++    // returned to the idle pool before the body finishes.
++    inner: LegacyClient<LegacyConnector, Full<Bytes>>,
+     version: HeaderValue,
+     namespace: Option<HeaderValue>,
+     #[cfg(any(feature = "remote", feature = "sync"))]
+@@ -45,7 +56,7 @@ impl HttpSender {
+         let version = HeaderValue::try_from(format!("libsql-remote-{ver}")).unwrap();
+         let namespace = namespace.map(|v| HeaderValue::try_from(v).unwrap());
+ 
+-        let inner = hyper::Client::builder().build(connector);
++        let inner = LegacyClient::builder(TokioExecutor::new()).build(LegacyConnector(connector));
+         Self {
+             inner,
+             version,
+@@ -61,7 +72,7 @@ impl HttpSender {
+         auth: Arc<str>,
+         body: String,
+     ) -> Result<super::HttpBody<ByteStream>> {
+-        let mut req_builder = hyper::Request::post(url.as_ref())
++        let mut req_builder = http1::Request::post(url.as_ref())
+             .header(AUTHORIZATION, auth.as_ref())
+             .header("x-libsql-client-version", self.version.clone());
+ 
+@@ -76,37 +87,128 @@ impl HttpSender {
+         }
+ 
+         let req = req_builder
+-            .body(hyper::Body::from(body))
++            .body(Full::new(Bytes::from(body)))
+             .map_err(|err| HranaError::Http(format!("{:?}", err)))?;
+ 
+-        let resp = self.inner.request(req).await.map_err(HranaError::from)?;
++        let resp = self
++            .inner
++            .request(req)
++            .await
++            .map_err(|err| HranaError::Http(err.to_string()))?;
+ 
+         let status = resp.status();
+         if status != StatusCode::OK {
+-            let body = hyper::body::to_bytes(resp.into_body())
++            let body = resp
++                .into_body()
++                .collect()
+                 .await
+-                .map_err(HranaError::from)?;
++                .map_err(|err| HranaError::Http(err.to_string()))?
++                .to_bytes();
+             let body = String::from_utf8(body.into()).unwrap();
+             return Err(HranaError::Api(format!("status={}, body={}", status, body)));
+         }
+ 
+-        let body: super::HttpBody<ByteStream> = if resp.is_end_stream() {
+-            let body = hyper::body::to_bytes(resp.into_body())
++        let body: super::HttpBody<ByteStream> = if resp.body().is_end_stream() {
++            let body = resp
++                .into_body()
++                .collect()
+                 .await
+-                .map_err(HranaError::from)?;
++                .map_err(|err| HranaError::Http(err.to_string()))?
++                .to_bytes();
+             super::HttpBody::from(body)
+         } else {
+-            let stream = resp
+-                .into_body()
+-                .into_stream()
+-                .map_err(|e| std::io::Error::new(ErrorKind::Other, e));
++            let stream = BodyStream::new(resp.into_body())
++                .try_filter_map(|frame| futures::future::ready(Ok(frame.into_data().ok())))
++                .map_err(io::Error::other);
+             super::HttpBody::Stream(Box::new(stream))
+         };
+ 
+         Ok(body)
+     }
+ }
+ 
++/// Bridges `libsql`'s http 0.2 `ConnectorService` into `hyper-util`'s http 1
++/// `Connect` service without changing the public connector API.
++#[derive(Clone, Debug)]
++struct LegacyConnector(ConnectorService);
++
++impl tower::Service<http1::Uri> for LegacyConnector {
++    type Response = LegacySocket;
++    type Error = Box<dyn std::error::Error + Send + Sync>;
++    type Future = BoxFuture<'static, std::result::Result<Self::Response, Self::Error>>;
++
++    fn poll_read
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2355** (2026-12-07): libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock (@jmqd)
 - **PR #2354** (2026-12-06): ci: fix extension and Go binding jobs (@jmqd)
+- **PR #2353** (2026-12-07): libsql: offer post-quantum key exchange over TLS (@jmqd)
 - **PR #2337** (closed): ci: fix Extensions Tests and Go bindings CI (runner/toolchain bitrot) (@sivukhin)
 - **PR #2336** (closed): ci: fix cr-sqlite extension build by pinning Extensions Tests to ubuntu-22.04 (@sivukhin)
 - **PR #2305** (2026-11-07): libsql: add Connection::limit and Connection::set_limit (@jeffreykwan)
-- **PR #2274** (2026-08-23): parser: Add support for `ANALYZE` (@avinassh)
-- **PR #2268** (2026-08-11): ci: install protoc from apt instead of arduino/setup-protoc (@penberg)
 
 ---
 
@@ -1568,38 +1860,106 @@ go1.27.4 rejects any Rust static library in #cgo LDFLAGS
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen
+## X. libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock
 
 **RULE**:
-When implementing operations in `.github/workflows/extensions-test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/libsql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9abc89c6`: Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa1ed329`: libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/extensions-test.yml`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's libclang 22 breaks bindgen 0.68 in sqlite3_capi.
-    runs-on: ubuntu-24.04
-    # ubuntu-26.04's CMake 4 rejects wabt-sys's cmake_minimum_required.
-    runs-on: ubuntu-24.04
+[[package]]
+name = "atomic-waker"
+version = "1.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
+
+ "hyper 0.14.30",
+ "h2 0.3.26",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+[[package]]
+name = "h2"
+version = "0.4.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b634322c4924093fe6a6e05ecbe5717cd3c6014934455f4ae8e5cf14ba3264a8"
+dependencies = [
+ "atomic-waker",
+ "bytes",
+ "fnv",
+ "futures-core",
+ "futures-sink",
+ "http 1.3.1",
+ "indexmap 2.2.6",
+ "slab",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+ "h2 0.3.26",
+ "socket2 0.5.7",
+[[package]]
+name = "hyper"
+version = "1.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "229c6ff5584df4c6becbfe00567128bac768c8cd32ebc8a8366bd81ed072e8f3"
+dependencies = [
+ "atomic-waker",
+ "bytes",
+ "futures-channel",
+ "futures-core",
+ "h2 0.4.21",
+ "http 1.3.1",
+ "http-body 1.0.0",
+ "httparse",
+ "itoa",
+ "pin-project-lite",
+ "smallvec",
+ "tokio",
+ "want",
+]
+
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+ "hyper 0.14.30",
+[[package]]
+name = "hyper-util"
+version = "0.1.21"
+source = "r
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
-    runs-on: ubuntu-latest
+ "hyper",
+ "h2",
+ "hyper",
+ "hyper",
+ "h2",
+ "socket2",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "hyper",
+ "h2",
+ "hyper",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9abc89c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa1ed329` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

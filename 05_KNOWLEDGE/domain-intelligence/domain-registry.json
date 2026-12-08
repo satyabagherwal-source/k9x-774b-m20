@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-08T04:29:05.400Z",
-  "total_records": 3611,
+  "last_updated": "2026-12-08T04:38:45.121Z",
+  "total_records": 3612,
   "domains": {
     "A": {
       "total": 34,
@@ -2123,7 +2123,7 @@
       ]
     },
     "H": {
-      "total": 919,
+      "total": 920,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3043,7 +3043,8 @@
         "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
         "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-core-invarian",
-        "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor"
+        "domain_intelligence-technical-construction-intelligence-gitliveapp-firebase-kotlin-sdk-learnings-cor",
+        "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants"
       ]
     },
     "I": {
@@ -17218,8 +17219,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "93bf549f02ca2b4c3d6e2c2600260f4e1f64d97a73e07ec606f61a10b4435f70",
-      "created_at": "2026-12-07T02:03:30.909Z"
+      "content_hash": "5c0316604199a910c2ba7425882b83be8251b0377c09ad04ca7164b34a2ea239",
+      "created_at": "2026-12-08T04:38:42.909Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -26397,8 +26398,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "671ce08dc66321577720169aff22da0bfdfe7122f4ec8521cc2952a563efc357",
-      "created_at": "2026-12-06T18:57:52.208Z"
+      "content_hash": "d0b8c8b34e835508945455c873d229486ae01c199db8de3766e96892ef39158d",
+      "created_at": "2026-12-08T04:38:34.817Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26415,8 +26416,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "f73ad9765d29315767e5188ec6d8da2694a5b0235d37f7ffed191950cfcbfbf6",
-      "created_at": "2026-12-06T18:57:57.628Z"
+      "content_hash": "4d3d2b0abf25cf4c86dd94d24d6514e735d76e21eb9c68e0c5520d3751d0a47d",
+      "created_at": "2026-12-08T04:38:45.121Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",
@@ -29537,8 +29538,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-research-knowledge-intelligence-n.md",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-      "content_hash": "b1b32c26f4a399de7bc56e8bba6ed1f6fcb8185397bdfaaebd9c6644c9795667",
-      "created_at": "2026-12-03T17:24:04.486Z"
+      "content_hash": "a7e16dba49e024d523e46d7bdbefbd9989642588d477eec8bc12ae2c7c1f68d4",
+      "created_at": "2026-12-08T04:38:17.979Z"
     },
     "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants",
@@ -29555,8 +29556,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-learnings-research-knowledge-inte.md",
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings",
-      "content_hash": "8cc3d5ed8d653836062a0bcaf51f43cb1ee69a5dee95889feef46cdf6db3321b",
-      "created_at": "2026-12-03T17:24:19.878Z"
+      "content_hash": "e431d46c4e59af31cd55c8e17ccce6abe55fb380ca759e36034fe78680a4c911",
+      "created_at": "2026-12-08T04:38:41.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants",
@@ -40313,10 +40314,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "7c543af7df6d301c2f362f3a8e71e29b1a886258fbfd9674efe9ee93c5c7e24f",
-      "created_at": "2026-12-07T15:24:24.476Z"
+      "content_hash": "ab8138b0eee9fd760d527424703c4e3be15b8247fdf6f797288b31b3f8f2dfe0",
+      "created_at": "2026-12-08T04:38:33.856Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -62964,6 +62965,15 @@
       "repository": "exyte-popupview-learnings",
       "content_hash": "e428c1cfd26bda94de65b796b478202517968f545b13c46c942bee10df4ef4d2",
       "created_at": "2026-12-08T04:18:30.859Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: tursodatabase/libsql Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-technical-construction-intelligence-tursodatabase-libsql-core-inva.md",
+      "repository": "tursodatabase/libsql",
+      "content_hash": "fa074da2c8b8326d674ef4393952a41ff63c1d48685922400d381d31a53e09c5",
+      "created_at": "2026-12-08T04:38:38.422Z"
     }
   }
 }

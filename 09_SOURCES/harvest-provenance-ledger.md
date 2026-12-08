@@ -17072,3 +17072,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-08T04:28:43.446Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `9b17adda` | Multi-dimensional audit evidence | 2026-12-08T04:28:53.952Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `08af968b` | Multi-dimensional audit evidence | 2026-12-08T04:28:58.446Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-08T04:38:17.686Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `a5f86643` | Multi-dimensional audit evidence | 2026-12-08T04:38:33.266Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `7e6aad1e` | Multi-dimensional audit evidence | 2026-12-08T04:38:34.282Z |
+| `learn-github-tursodatabase-libsql` | `https://github.com/libsql/libsql` | `bb96e508` | Multi-dimensional audit evidence | 2026-12-08T04:38:37.889Z |

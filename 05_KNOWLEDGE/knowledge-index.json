@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T04:29:05.639Z",
+  "last_updated": "2026-12-08T04:38:45.352Z",
   "total_verified_learnings": 9258,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32290,
+  "total_items": 32297,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236810,9 +236810,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "93bf549f02ca2b4c3d6e2c2600260f4e1f64d97a73e07ec606f61a10b4435f70",
+      "content_hash": "5c0316604199a910c2ba7425882b83be8251b0377c09ad04ca7164b34a2ea239",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T02:03:30.909Z"
+      "persisted_at": "2026-12-08T04:38:42.909Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -236822,9 +236822,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c86d632b4b4e4070d955ac0ad7af32363cc666e61c6a46e95cf0f28e8902675",
+      "content_hash": "8558c7f754bb9fb56bbba52fe98b0574d35fa7d47690379753ae28ffabf8630a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T02:03:31.156Z"
+      "persisted_at": "2026-12-08T04:38:43.131Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -275023,10 +275023,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "a6a11ac7",
-      "content_hash": "671ce08dc66321577720169aff22da0bfdfe7122f4ec8521cc2952a563efc357",
+      "source_version": "7e6aad1e",
+      "content_hash": "d0b8c8b34e835508945455c873d229486ae01c199db8de3766e96892ef39158d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T18:57:52.208Z"
+      "persisted_at": "2026-12-08T04:38:34.817Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -275035,10 +275035,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "a6a11ac7",
-      "content_hash": "a5432bf03a85d7f29fcf693ef39a9f43cac75812cb9f594209979a05eff6f598",
+      "source_version": "7e6aad1e",
+      "content_hash": "a3f7c219877d8d8897a2d69c1e48923506a11bad7342fc6485033b06932a20ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:57:52.596Z"
+      "persisted_at": "2026-12-08T04:38:35.044Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -275084,9 +275084,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "f73ad9765d29315767e5188ec6d8da2694a5b0235d37f7ffed191950cfcbfbf6",
+      "content_hash": "4d3d2b0abf25cf4c86dd94d24d6514e735d76e21eb9c68e0c5520d3751d0a47d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-06T18:57:57.628Z"
+      "persisted_at": "2026-12-08T04:38:45.121Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -275096,9 +275096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "87fb5798747ad9666023c554c7ecbcdfa3fe357fdf26767bc383d681e3fdecb8",
+      "content_hash": "339d401aecfcdc6fcc53948610ff73d3a28180b0f7b1d40d4b79912c0e65222b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:57:58.031Z"
+      "persisted_at": "2026-12-08T04:38:45.352Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -289275,7 +289275,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "source_version": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
-      "content_hash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
+      "content_hash": "3a48d4e2a49707b08e3001ff7e43c3d71a6615be4bfc0822a1880066bf74b191",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md",
       "promoted_rules": [],
@@ -289284,7 +289284,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:24:03.548Z",
+      "verified_at": "2026-12-08T04:38:17.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289301,9 +289301,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "source_version": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
-      "content_hash": "00910cb9ac0e99c10bac8116821f033f3f984a404c9ea2c187ae1746a2b8774e",
+      "content_hash": "a7e16dba49e024d523e46d7bdbefbd9989642588d477eec8bc12ae2c7c1f68d4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T20:36:45.585Z"
+      "persisted_at": "2026-12-08T04:38:17.979Z"
     },
     "rule-8996": {
       "learning_id": "rule-8996",
@@ -289452,9 +289452,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cc3d5ed8d653836062a0bcaf51f43cb1ee69a5dee95889feef46cdf6db3321b",
+      "content_hash": "e431d46c4e59af31cd55c8e17ccce6abe55fb380ca759e36034fe78680a4c911",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T17:24:19.878Z"
+      "persisted_at": "2026-12-08T04:38:41.962Z"
     },
     "learn-huggingface-orcarouter-orcacyber-nano-1-0": {
       "learning_id": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
@@ -324291,13 +324291,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "b3aeefda",
-      "content_hash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "a5f86643",
+      "content_hash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -324403,6 +324403,11 @@
           "number": 12687,
           "title": "public suite 2028.9 accepts a row count for NOT NULL \"known\" columns",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12884,
+          "title": "accept a number rounded to the digits it shows (reward v8)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -324410,7 +324415,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:24:23.603Z",
+      "verified_at": "2026-12-08T04:38:32.984Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324435,13 +324440,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "b3aeefda",
-      "content_hash": "a3f0aef8a680705ae3da39286e0e3af4c6adadffbf3bb4c0304f110d074673ac",
+      "source_version": "a5f86643",
+      "content_hash": "e2b8d76246f9e3450c278278f35d80c2fd6cfbe5f55973eebfdac2f33cc15e31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:24:24.711Z"
+      "persisted_at": "2026-12-08T04:38:34.088Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -332361,13 +332366,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "b3aeefda",
-      "content_hash": "7c543af7df6d301c2f362f3a8e71e29b1a886258fbfd9674efe9ee93c5c7e24f",
+      "source_version": "a5f86643",
+      "content_hash": "ab8138b0eee9fd760d527424703c4e3be15b8247fdf6f797288b31b3f8f2dfe0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T15:24:24.476Z"
+      "persisted_at": "2026-12-08T04:38:33.856Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -399789,13 +399794,13 @@
       "item_id": "candidate_directive-bump-gitlab-com-gitlab-org-api-client-go-v3",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-32RX-bump-gitlab-com-gitlab-org-api-client-go-v3.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LIDV-bump-gitlab-com-gitlab-org-api-client-go-v3.md",
       "title": "bump gitlab.com/gitlab-org/api/client-go/v3",
       "repository": "sigstore/cosign",
-      "source_version": "75ac73ea",
-      "content_hash": "cf480f0e6a20797e2c9bcf9afdc8a8260bdbf5344c0f6312f217084a88a87e05",
+      "source_version": "7e6aad1e",
+      "content_hash": "829604f76319efeeaf87a1f114c1c16d39e9fa1b68953658fc91a25030ee4511",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T14:14:24.718Z"
+      "persisted_at": "2026-12-08T04:38:34.585Z"
     },
     "rule-11586": {
       "learning_id": "rule-11586",
@@ -440995,14 +441000,19 @@
       "slug": "libsql-libsql",
       "platform": "github",
       "source_url": "https://github.com/libsql/libsql",
-      "source_version": "9abc89c6",
-      "content_hash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
+      "source_version": "bb96e508",
+      "content_hash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
       "dossier_path": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/libsql-libsql-learnings.md",
       "promoted_rules": [
         {
           "number": 12676,
           "title": "Merge 'ci: fix extension and Go binding jobs' from Jordan McQueen",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12885,
+          "title": "libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -441011,7 +441021,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T00:18:36.696Z",
+      "verified_at": "2026-12-08T04:38:37.552Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -441065,10 +441075,10 @@
       "relative_path": "08_VERIFICATION/libsql-libsql-verification-protocol-empirical-defect-shield-for-tursodatabase-li.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/libsql",
       "repository": "tursodatabase/libsql",
-      "source_version": "9abc89c6",
-      "content_hash": "fae0619a774e86843f4519169558dc5bc05dda9f8a785b5625664539eefe0dab",
+      "source_version": "bb96e508",
+      "content_hash": "e6d503801c90881e56701acfd1f80dd6ea4d2181f8650e893ea9db86bc3c0f23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T00:18:38.165Z"
+      "persisted_at": "2026-12-08T04:38:38.651Z"
     },
     "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-libsql-libsql-learnings-core-invariants",
@@ -449105,6 +449115,94 @@
       "content_hash": "fdcf65734ae476ff2a89883cd8c67c10629f09db1a71638870565e1f0eafe702",
       "domain_letter": "G",
       "persisted_at": "2026-12-08T04:29:05.151Z"
+    },
+    "rule-12884": {
+      "learning_id": "rule-12884",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12884,
+      "title": "accept a number rounded to the digits it shows (reward v8)",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "a5f86643",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T04:38:32.985Z"
+    },
+    "candidate_directive-accept-a-number-rounded-to-the-digits-it-shows-reward-v8": {
+      "item_id": "candidate_directive-accept-a-number-rounded-to-the-digits-it-shows-reward-v8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LHML-accept-a-number-rounded-to-the-digits-it-shows-reward-v8.md",
+      "title": "accept a number rounded to the digits it shows (reward v8)",
+      "repository": "dosco/deeporg",
+      "source_version": "a5f86643",
+      "content_hash": "72a3e76b1d647fc44e3927a8ead9969d1ec24c2e845e3cbe1426b2701f1181aa",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T04:38:33.604Z"
+    },
+    "rule-12885": {
+      "learning_id": "rule-12885",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12885,
+      "title": "libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock",
+      "source_url": "https://github.com/libsql/libsql",
+      "source_version": "bb96e508",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T04:38:37.552Z"
+    },
+    "candidate_directive-libsql-hrana-use-hyper-1-13-for-httpsender-to-fix-flaky-http-1-1-pool-deadlock": {
+      "item_id": "candidate_directive-libsql-hrana-use-hyper-1-13-for-httpsender-to-fix-flaky-http-1-1-pool-deadlock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LL5W-libsql-hrana-use-hyper-1-13-for-httpsender-to-fix-flaky-http-1-1-pool-deadlock.md",
+      "title": "libsql/hrana: use hyper 1.13 for HttpSender to fix flaky HTTP/1.1 pool deadlock",
+      "repository": "tursodatabase/libsql",
+      "source_version": "bb96e508",
+      "content_hash": "38d6a0fa035235e35a1eb202dabb1650ddd4a9752e57906ab9ee2329dcc85f8d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T04:38:38.182Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-libsql-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-libsql-libsql-technical-construction-intelligence-tursodatabase-libsql-core-inva.md",
+      "title": "Technical Construction Intelligence: tursodatabase/libsql Core Invariants",
+      "repository": "tursodatabase/libsql",
+      "source_version": "bb96e508",
+      "content_hash": "fa074da2c8b8326d674ef4393952a41ff63c1d48685922400d381d31a53e09c5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-08T04:38:38.422Z"
+    },
+    "candidate_directive-eval-accept-a-number-rounded-to-the-digits-it-shows-reward-v8": {
+      "item_id": "candidate_directive-eval-accept-a-number-rounded-to-the-digits-it-shows-reward-v8",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LOME-eval-accept-a-number-rounded-to-the-digits-it-shows-reward-v8.md",
+      "title": "eval): accept a number rounded to the digits it shows (reward v8)",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5cb3fe2cf5e771faee11b3006e41fb6d2da4915f90bac11ba113156c631a8658",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-08T04:38:42.676Z"
+    },
+    "candidate_directive-deps-bump-gitlab-com-gitlab-org-api-client-go-v3": {
+      "item_id": "candidate_directive-deps-bump-gitlab-com-gitlab-org-api-client-go-v3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LQA0-deps-bump-gitlab-com-gitlab-org-api-client-go-v3.md",
+      "title": "deps): bump gitlab.com/gitlab-org/api/client-go/v3",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "018be64a9f543f3a8fee782e3b5ab3482845bfcb6355c5c9fe1dd3641364d1f6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-08T04:38:44.814Z"
     }
   },
   "ai-builder-brain": {

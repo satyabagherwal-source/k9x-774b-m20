@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T04:28:58.519Z",
+  "last_updated": "2026-12-08T04:38:37.897Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "ee0e496924b9823b9f17449f59c969cb0b89734279a58fa56795f6f37839eb17",
-      "verified_at": "2026-12-06T18:57:51.370Z",
+      "content_hash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
+      "verified_at": "2026-12-08T04:38:34.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T18:57:51.370Z"
+      "last_updated": "2026-12-08T04:38:34.291Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -9456,14 +9456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-libsql",
-      "content_hash": "1fef28f7a76b0ac3668e02658e66c29f4e1b5d89a61aa03153d0f325ea401665",
-      "verified_at": "2026-12-07T00:18:37.098Z",
+      "content_hash": "8f410539e48f7d9dfd37add225ab1c8fb1cdeb483d45787b496c5419bdd95ac7",
+      "verified_at": "2026-12-08T04:38:37.896Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T00:18:37.098Z"
+      "last_updated": "2026-12-08T04:38:37.896Z"
     },
     "yvgude/lean-ctx": {
       "repository": "yvgude/lean-ctx",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
-      "verified_at": "2026-12-03T17:24:04.079Z",
+      "content_hash": "3a48d4e2a49707b08e3001ff7e43c3d71a6615be4bfc0822a1880066bf74b191",
+      "verified_at": "2026-12-08T04:38:17.697Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:24:04.079Z"
+      "last_updated": "2026-12-08T04:38:17.697Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "acd3f80339601205d08bb259e8719af7ca00360192d76ea902871c78a1140b0b",
-      "verified_at": "2026-12-07T15:24:23.904Z",
+      "content_hash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
+      "verified_at": "2026-12-08T04:38:33.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:24:23.904Z"
+      "last_updated": "2026-12-08T04:38:33.274Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

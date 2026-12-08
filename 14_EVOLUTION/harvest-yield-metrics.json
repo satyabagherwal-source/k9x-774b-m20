@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T04:28:58.516Z",
-  "total_cycles_completed": 16100,
-  "total_learnings_persisted": 16100,
-  "total_rules_promoted": 13948,
+  "last_updated": "2026-12-08T04:38:37.894Z",
+  "total_cycles_completed": 16104,
+  "total_learnings_persisted": 16104,
+  "total_rules_promoted": 13951,
   "history": [
-    {
-      "timestamp": "2026-12-07T07:39:04.849Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:50:32.240Z",
-      "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
-      "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:50:39.621Z",
-      "repository": "fb55/css-select",
-      "learningId": "learn-github-fb55-css-select",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-07T07:50:44.896Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T07:50:50.707Z",
       "repository": "databendlabs/databend",
@@ -1403,6 +1375,34 @@
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:38:17.691Z",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:38:33.272Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:38:34.288Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T04:38:37.894Z",
+      "repository": "tursodatabase/libsql",
+      "learningId": "learn-github-tursodatabase-libsql",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

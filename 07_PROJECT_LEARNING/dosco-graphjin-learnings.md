@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `b3aeefda`  
+> **Source Version**: `a5f86643`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T02:03:20.916Z  
+> **Timestamp**: 2026-12-08T04:38:32.005Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T02:03:20.781Z  
+> **Harvest Timestamp**: 2026-12-08T04:38:32.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2552,803 +2552,580 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9c5320fe` (2026-12-06)
-**Commit Message**: fix(eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns
+### Incident Patch 1: `1ff0c192` (2026-12-08)
+**Commit Message**: fix(eval): accept a number rounded to the digits it shows (reward v8)
 
-Twelve of the thirteen "How many records in X have a known Y?" tasks
-ask about a NOT NULL column, so every row has a value and an unfiltered
-row count is the answer. Runs said exactly that ("plan is NOT NULL, so
-every account has one") and the method rule refused them.
+Numbers without a declared tolerance had to match to one part in a
+billion, so "282,857.14 cents" for an average of 282857.142857 failed
+every attempt. A number now also passes when it is the oracle value
+rounded to the decimal places the answer shows, with at least three
+significant digits so a bare 0 or 1 says nothing. Re-scoring the 2028.9
+gpt-6-luna run changes exactly that one task (0/3 -> 3/3) and nothing
+else.
 
-- Generator v23: knownCountMethodPattern takes the column's nullability.
-  For a NOT NULL column a row count of the table with no arguments also
-  passes; any filtered count (for example a list of the column's current
-  values) still fails. The nullable column (support_tickets.resolved_at)
-  keeps the 2028.8 rule. v22 stays supported.
-- Replay over all 312 recorded discovery attempts from eight runs: every
-  earlier pass still passes; 58 failures now pass (column counts from
-  2028.7 runs and unfiltered row counts of NOT NULL columns, all with
-  the right number); 6 still fail.
-- Suite 2028.9 via freeze-suite --replace discovery-table-: prompts and
-  oracles unchanged, 101 tasks byte-identical to 2028.8. Nullability
-  checked against examples/saas-ops/schema-ddl/app.ddl.
-- Quick-check ids follow their slugs; methodology updated.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Aut
-
-**File**: `agent/eval/benchmark.go` (modified, +9/-2)
+**File**: `agent/eval/score.go` (modified, +54/-10)
 ```diff
-@@ -6,7 +6,7 @@ import (
- 	"encoding/json"
- )
- 
--const PublicBenchmarkGeneration = "2028.8"
-+const PublicBenchmarkGeneration = "2028.9"
- 
- type PublicBenchmarkSpec struct {
- 	Generation       string  `json:"generation"`
-@@ -102,7 +102,14 @@ func PublicBenchmark() PublicBenchmarkSpec {
- // column's current values still fails. Prompts and oracles are unchanged and
- // the other 100 tasks are byte-identical to 2028.7.
- // `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
--const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
-+//
-+// Generation 2028.9 widens the same rule again for the twelve of those columns
-+// that are NOT NULL. Every row has a value, so an unfiltered row count of the
-+// table is the answer; runs that said exactly that were refused. A count with
-+// any filter, such as a list of the column's current values, still fails. The
-+// nullable column (support_tickets.resolved_at) keeps the 2028.8 rule.
-+// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
-+const publicBenchmarkSuiteFingerprint = "3553a4c876e4e8bf31fae64799335ec3"
- 
- // PublicBenchmarkRollupVersion freezes the capability-rollup mapping below.
- // The board's single recall conflates two different deployment questions —
-```
-
-**File**: `agent/eval/generate.go` (modified, +17/-4)
-```diff
-@@ -593,7 +593,7 @@ func generateCatalogCandidates(snapshot CatalogSnapshot, seed int64) []Task {
- 				completenessQuery := fmt.Sprintf("query { %s(where: {not: {%s: {is_null: true}}}) { count_%s } }", table.Name, column.Name, pk)
- 				tasks = append(tasks, generatedTask(seed, table.ID+":"+column.Name, column.ID, CategoryDiscovery, DifficultyT2,
- 					fmt.Sprintf("How many records in %s have a known %s?", humanize(table.Name), humanize(column.Name)),
--					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(column.Name, pk)}))
-+					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(table.Name, column.Name, pk, column.NotNull)}))
+@@ -300,15 +300,18 @@ func evaluateGroundTruth(task Task, oracle OracleResult, response gjagent.Respon
+ 		if len(scales) == 0 {
+ 			scales = []float64{1}
+ 		}
++		values := make([]float64, 0, len(candidates))
+ 		for _, candidate := range candidates {
+-			if matchWithScales(candidate, oracleNumber, scales, task.Answer.TolerancePct) {
++			if matchWithScales(candidate.value, oracleNumber, scales, task.Answer.TolerancePct) ||
++				matchesShownPrecision(candidate, oracleNumber, scales) {
+ 				return true, ""
  			}
- 			if isNumericType(column.Type) && !isIdentifierColumn(table, column) {
- 				for _, fn := range []string{"sum", "avg", "min", "max"} {
-@@ -1153,11 +1153,24 @@ func filteredCountMethodPattern(column, filter, primaryKey string) string {
- // known <column>" directly. Before v22 only the filtered form passed, and every
- // run that answered correctly with the column count scored method false. An
- // alias named count_<column> over some other aggregate does not count.
--func knownCountMethodPattern(column, primaryKey string) string {
-+//
-+// When the column is NOT NULL every row has a value, so a row count of the
-+// whole table is the answer too (v23). It must have no arguments at all: a
-+// filtered count, such as a list of the column's current values, still fails.
-+func knownCountMethodPattern(table, column, primaryKey string, notNull bool) string {
- 	filtered := strings.TrimPrefix(filteredCountMethodPattern(column, `(?:is_null|neq\s*:\s*null)`, primaryKey), "(?s)")
-+	alternatives := []string{filtered, countOfPattern(column)}
-+	if notNull {
-+		alternatives = append(alternatives, fmt.Sprintf(`\b%s\s*\{[^{}()]*?(?:%s)`, regexp.QuoteMeta(table), countOfPattern(primaryKey)))
-+	}
-+	return `(?s)(?:` + strings.Join(alternatives, "|") + `)`
++			values = append(values, candidate.value)
+ 		}
+-		if len(candidates) > 8 {
+-			candidates = candidates[:8]
++		if len(values) > 8 {
++			values = values[:8]
+ 		}
+-		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, candidates)
++		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, values)
+ 	case "date":
+ 		normalized := dateFromValue(oracle.Value)
+ 		if normalized == "" {
+@@ -745,7 +748,48 @@ func countTraceEvents(value any, match func(map[string]any) bool) int64 {
+ // a false failure, because it certifies an answer nobody checked.
+ var timestampPattern = regexp.MustCompile(`\d{4}-\d{2}-\d{2}(?:[Tt ]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?|\d{1,2}:\d{2}(?::\d{2})?`)
+ 
+-func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64 {
++// numberCandidate is a number read from an answer, with how precisely the
++// answer wrote it.
++type numberCandidate struct {
++	value       float64
++	decimals    int
++	significant int
 +}
 +
-+// countOfPattern matches a database count of one column: count_<column> as a
-+// field, or count(column: <column>) under any alias.
-+func countOfPattern(column string) string {
- 	quoted := regexp.QuoteMeta(column)
--	columnCount := fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
--	return fmt.Sprintf(`(?s)(?:%s|%s)`, filtered, columnCount)
-+	return fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
- }
- 
- func latestDateMethodPattern(column string) string {
-```
-
-**File**: `agent/eval/generate_test.go` (modified, +24/-1)
-```diff
-@@ -755,7 +755,7 @@ func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
- // leaves out NULLs, so counting the column answers "how many have a known X"
- // as directly as a not-null filter does; both are database-side.
- func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
--	pattern := regexp.MustCompile(knownCountMethodPattern("mrr_cents", "id"))
-+	pattern := regexp.MustCompile(knownCountMethodPattern("accounts", "mrr_cents", "id", false))
- 	for _, query := range []string{
- 		`query { accounts { count_mrr_cents } }`,
- 		`query { accounts { count_mrr_cents: count(column: mrr_cents) } }`,
-@@ -780,3 +780,26 @@ func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
++func parseNumberCandidate(text string) (numberCandidate, bool) {
++	value, ok := numberFromString(text)
++	if !ok {
++		return numberCandidate{}, false
++	}
++	digits := strings.NewReplacer("-", "", "$", "", ",", "", " ", "").Replace(strings.TrimSpace(text))
++	decimals := 0
++	if dot := strings.IndexByte(digits, '.'); dot >= 0 {
++		decimals = len(digits) - dot - 1
++		digits = digits[:dot] + digits[dot+1:]
++	}
++	return numberCandidate{value: value, decimals: decimals, significant: len(strings.TrimLeft(digits, "0"))}, true
++}
++
++// matchesShownPrecision accepts an answer that is the oracle value rounded to
++// the decimal places the answer shows. An average of 282857.142857... written
++// as 282,857.14 is the right answer stated to the cent, and the exact
++// comparison rejected it. At least three significant digits are required, so
++// rounding a small value to a bare 0 or 1 does not pass, and a whole number is
++// still held to within a half.
++func matchesShownPrecision(candidate numberCandidate, oracle float64, scales []float64) bool {
++	if candidate.significant < 3 {
++		return false
++	}
++	half := 0.5 * math.Pow(10, -float64(candidate.decimals))
++	for _, scale := range scales {
++		if math.Abs(candidate.value-oracle*scale) <= half*(1+1e-9) {
++			return true
++		}
++	}
++	return false
++}
++
++func answerNumberCandidates(rule AnswerRule, answer string, data any) []numberCandidate {
+ 	pattern := defaultNumberPattern
+ 	if rule.ExtractRegex != "" {
+ 		if custom, err := regexp.Compile(rule.ExtractRegex); err == nil {
+@@ -756,16 +800,16 @@ func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64
+ 		// regex has said exactly what it wants read, including from a date.
+ 		answer = timestampPattern.ReplaceAllString(answer, " ")
+ 	}
+-	var candidates []float64
++	var candidates []numberCandidate
+ 	for _, match := range pattern.FindAllString(answer, 64) {
+-		if number, ok := numberFromString(match); ok {
+-			candidates = append(candidates, number)
++		if candidate, ok := parseNumberCandidate(match); ok {
++			candidates = append(candidates, candidate)
  		}
  	}
- }
-+
-+func TestKnownCountMethodAcceptsARowCountWhenTheColumnIsNotNull(t *testing.T) {
-+	pattern := regexp.MustCompile(knownCountMethodPattern("accounts", "plan", "id", true))
-+	for _, query := range []string{
-+		`query { accounts { count_id } }`,
-+		`{ accounts { total: count(column: id) } }`,
-+		`query { accounts { count_plan } }`,
-+		`query { accounts(where: { plan: { is_null: false } }) { count_id } }`,
-+	} {
-+		if !pattern.MatchString(query) {
-+			t.Errorf("a count of a NOT NULL column's rows was refused: %s", query)
-+		}
-+	}
-+	for _, query := range []string{
-+		`query { accounts(where: { plan: { in: ["starter", "growth"] } }) { count_id } }`,
-+		`query { accounts(where: { region: { eq: "north" } }) { count_id } }`,
-+		`query { accounts { id plan } }`,
-+	} {
-+		if pattern.MatchString(query) {
-+			t.Errorf("a filtered count or row list passed: %s", query)
-+		}
-+	}
-+}
-```
-
-**File**: `agent/eval/task.go` (modified, +5/-1)
-```diff
-@@ -78,7 +78,10 @@ const (
- 	// COUNT(<column>) and leaves out NULLs. Only the not-null filter passed
- 	// before, so 53 of 58 failed discovery attempts in four gpt-6-luna runs
- 	// were correct answers the method rule refused.
--	GeneratorVersion = "graphjin.eval.generator/v22"
-+	// v23: when that column is NOT NULL, an unfiltered row count of the table
-+	// passes too. Every row has a value, so it is the answer, and runs that
-+	// said so ("plan is NOT NULL, so every account has one") were refused.
-+	GeneratorVersion = "graphjin.eval.generator/v23"
- 	// RewardVersion v6: a dimension that starts with a number is no longer
- 	// satisfied by a larger number ending in the same digits. "24 hours"
- 	// contains "4 hours", so an answer stating the wrong service level scored as
-@@ -119,6 +122,7 @@ var SupportedGeneratorVersions = []string{
- 	"graphjin.eval.generator/v19",
- 	"graphjin.eval.generator/v20",
- 	"graphjin.eval.generator/v21",
-+	"graphjin.eval.generator/v22",
- 	GeneratorVersion,
- }
- 
-```
-
-**File**: `cmd/benchmark/public-suite.json` (modified, +39/-39)
-```diff
-@@ -1,10 +1,10 @@
- {
-   "schema_version": "graphjin.eval.suite/v1",
--  "name": "DeepORG Public Benchmark 2028.8",
-+  "name": "DeepORG Public Benchmark 2028.9",
-   "description": "Deterministic catalog-derived organizational agent evaluation suite.",
-   "target_catalog_fingerprint": "195acfbc6c775e21708414163728e2fd",
-   "generator": {
--    "version": "graphjin.eval.generator/v22",
-+    "version": "graphjin.eval.generator/v23",
-     "seed": 23,
-     "scale": 100
-   },
-@@ -4442,13 +4442,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_fd9fea925f4342a82bab2454",
-+      "id": "gjv1_d51ef750054e6ae5eb116cd1",
-       "slug": "discovery-table-app-main-payments-reference-payments-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in payments have a known reference?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v22",
-+        "generator_version": "graphjin.eval.generator/v23",
-         "source": "catalog-entity",
-         "generation_seed": 23,
-         "source_id": "column:app:main.payments.reference"
-@@ -4498,7 +4498,7 @@
-       },
-       "method": {
-         "require_query_match": [
--          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\))"
-+          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\)|\\bpayments\\s*\\{[^{}()]*?(?:\\bcount_id(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)))"
-         ],
-         "forbid_finalize_from_list_only": true
-       },
-@@ -4518,13 +4518,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_a8b0d0f0a0856d0f5d15ca6a",
-+      "id": "gjv1_e01bedc9951bc654ce98a725",
-       "slug": "discovery-table-app-main-accounts-plan-accounts-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in accounts have a known plan?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v22",
-+        "generator_version": "graphjin.eval.generator/v23",
-         "source": "catalog-entity",
-         "generation_seed": 23,
-         "source_id": "column:app:main.accounts.plan"
-@@ -4574,7 +4574,7 @@
-       },
-       "method": {
-         "require_query_match": [
--          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\))"
-+          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\)|\\baccounts\\s*\\{[^{}()]*?(?:\\bcount_id(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)))"
-         ],
-         "forbid_finalize_from_list_only": true
-       },
-@@ -4594,13 +4594,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_12294bf1fc5b264a3bba1b66",
-+      "id": "gjv1_4aad650c6c3f4d9864c4b705",
-       "slug": "discovery-table-app-main-usage-events-kind-usage-events-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in usage events have a known kind?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v22",
-+        "generator_version": "graphjin.eval.gener
-```
-
-**File**: `cmd/benchmark/quick-tasks.json` (modified, +3/-3)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "suite": "DeepORG Public Benchmark 2028.8",
-+  "suite": "DeepORG Public Benchmark 2028.9",
-   "repeats": 1,
-   "selection": "scripts/select-quick-tasks.py: per family, the tasks whose past pass rate best tracks a run's full-suite score",
-   "tasks": [
-@@ -23,9 +23,9 @@
-     "gjv1_fb4ec2a6cc1d4d46a3d014ab",
-     "gjv1_79e0e851b6a97767cb8223e2",
-     "gjv1_8a35057583225981e4083f74",
--    "gjv1_068af4a9eb051370b0fff0f0",
-+    "gjv1_a9bda9a23f66db303972d0f4",
-     "gjv1_1f8ff9366706a11ebbf063e2",
--    "gjv1_b320240466e11d4c51aeb14c",
-+    "gjv1_e1f567a7da76488e076d488d",
-     "gjv1_71673cd67b681bed192190c4",
-     "gjv1_0182e34daa8207d10033859e"
-   ]
-```
-
-**File**: `website/content/benchmarks/deeporg/methodology.md` (modified, +7/-5)
-```diff
-@@ -26,11 +26,13 @@ invalidation status even when it is not selected for the public board.
- 
- ## Frozen suite, live verification
- 
--The current `2028.8` test version uses generator contract
--`graphjin.eval.generator/v22` and a committed, deterministic 113-task suite
--built from the bundled SaaS Ops demo at seed `23`. 100 of its tasks are
--unchanged from `2028.7`, 95 from `2028.6`, 89 from `2028.5`, and 82 from the
--v12-built `2028.4`. `2028.8` changed how thirteen questions of the form "how
-+The current `2028.9` test version uses generator contract
-+`graphjin.eval.generator/v23` and a committed, deterministic 113-task suite
-+built from the bundled SaaS Ops demo at seed `23`. 101 of its tasks are
-+unchanged from `2028.8`, 100 from `2028.7`, 95 from `2028.6`, 89 from
-+`2028.5`, and 82 from the v12-built `2028.4`. `2028.9` accepts counting every row for
-+twelve of those questions, because their columns can never be empty, so every
-+row has a value; a count with any filter still does not pass. `2028.8` changed how thirteen questions of the form "how
- many records have a known value" are checked. Counting the column itself
- gives the number of rows where it has a value, but only a filter for missing
- values was accepted, so correct answers counted the column were marked wrong.
-```
-
----
-
-### Incident Patch 2: `5b556094` (2026-12-06)
-**Commit Message**: fix(eval): public suite 2028.8 accepts a column count for "known" questions
-
-The thirteen discovery tasks ask "How many records in X have a known
-Y?". count_<Y> and count(column: Y) compile to COUNT(Y), which leaves
-out NULLs, so they answer that directly and in the database. The
-method rule accepted only a not-null filter with a row count: over
-four gpt-6-luna runs, 53 of 58 failed discovery attempts had the right
-answer and were refused this way, and the mrr_cents and amount_cents
-tasks were 0/12 on every run for that reason alone.
-
-- Generator v22: knownCountMethodPattern accepts the filtered count or
-  the column count. An alias named count_<Y> over another aggregate,
-  an unfiltered row count and a list of the column's current values
-  still fail. v21 stays supported.
-- Replaying the rule over all 156 recorded attempts: every query the
-  old rule passed still passes; 44 of the 53 now pass; the other 9 are
-  unfiltered row counts or value lists that happened to give the
-  right number.
-- Suite 2028.8 via freeze-suite --replace discovery-table-: prompts
-  and oracles unchanged, the other 100 tasks byte-identical to 2028.7.
-- Quick-check ids follow their slugs; methodology update
-
-**File**: `agent/eval/benchmark.go` (modified, +12/-2)
-```diff
-@@ -6,7 +6,7 @@ import (
- 	"encoding/json"
- )
- 
--const PublicBenchmarkGeneration = "2028.7"
-+const PublicBenchmarkGeneration = "2028.8"
- 
- type PublicBenchmarkSpec struct {
- 	Generation       string  `json:"generation"`
-@@ -92,7 +92,17 @@ func PublicBenchmark() PublicBenchmarkSpec {
- // by the execution twins that ask for it. The other 108 tasks are
- // byte-identical to 2028.6 and the catalog is unchanged.
- // `deeporg eval freeze-suite --replace action-need-ticket` reproduces the file.
--const publicBenchmarkSuiteFingerprint = "6745dd809a6fe45d13e3c651c65ed6dd"
-+//
-+// Generation 2028.8 widens the method rule of the thirteen "known <column>"
-+// discovery tasks in place. A count of the column itself (count_<column>,
-+// count(column: <column>)) is COUNT(<column>), which leaves out NULLs, so it
-+// answers the question as directly as a not-null filter; only the filter
-+// passed, and 53 of 58 failed discovery attempts over four gpt-6-luna runs were
-+// right answers refused that way. An unfiltered row count or a list of the
-+// column's current values still fails. Prompts and oracles are unchanged and
-+// the other 100 tasks are byte-identical to 2028.7.
-+// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
-+const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
- 
- // PublicBenchmarkRollupVersion freezes the capability-rollup mapping below.
- // The board's single recall conflates two different deployment questions —
-```
-
-**File**: `agent/eval/generate.go` (modified, +15/-1)
-```diff
-@@ -593,7 +593,7 @@ func generateCatalogCandidates(snapshot CatalogSnapshot, seed int64) []Task {
- 				completenessQuery := fmt.Sprintf("query { %s(where: {not: {%s: {is_null: true}}}) { count_%s } }", table.Name, column.Name, pk)
- 				tasks = append(tasks, generatedTask(seed, table.ID+":"+column.Name, column.ID, CategoryDiscovery, DifficultyT2,
- 					fmt.Sprintf("How many records in %s have a known %s?", humanize(table.Name), humanize(column.Name)),
--					completenessQuery, table.Name+".0.count_"+pk, "number", []string{filteredCountMethodPattern(column.Name, `(?:is_null|neq\s*:\s*null)`, pk)}))
-+					completenessQuery, table.Name+".0.count_"+pk, "number", []string{knownCountMethodPattern(column.Name, pk)}))
+ 	if rule.FromData != "" {
+ 		if raw, ok := walkPath(data, rule.FromData); ok {
+-			if number, ok := numberFromString(valueString(raw)); ok {
+-				candidates = append(candidates, number)
++			if candidate, ok := parseNumberCandidate(valueString(raw)); ok {
++				candidates = append(candidates, candidate)
  			}
- 			if isNumericType(column.Type) && !isIdentifierColumn(table, column) {
- 				for _, fn := range []string{"sum", "avg", "min", "max"} {
-@@ -1146,6 +1146,20 @@ func filteredCountMethodPattern(column, filter, primaryKey string) string {
- 	return fmt.Sprintf(`(?s)(?:%s|%s)`, native, compat)
- }
- 
-+// knownCountMethodPattern accepts either database-side way to count the rows
-+// where a column has a value: a not-null filter with a row count, or a count
-+// of the column itself. count_<column> and count(column: <column>) compile to
-+// COUNT(<column>), which leaves out NULLs, so they answer "how many have a
-+// known <column>" directly. Before v22 only the filtered form passed, and every
-+// run that answered correctly with the column count scored method false. An
-+// alias named count_<column> over some other aggregate does not count.
-+func knownCountMethodPattern(column, primaryKey string) string {
-+	filtered := strings.TrimPrefix(filteredCountMethodPattern(column, `(?:is_null|neq\s*:\s*null)`, primaryKey), "(?s)")
-+	quoted := regexp.QuoteMeta(column)
-+	columnCount := fmt.Sprintf(`\bcount_%s(?:\s*[},)]|\s+[A-Za-z_])|\bcount\s*\(\s*(?:expr|column)\s*:\s*"?%s"?\s*\)`, quoted, quoted)
-+	return fmt.Sprintf(`(?s)(?:%s|%s)`, filtered, columnCount)
-+}
-+
- func latestDateMethodPattern(column string) string {
- 	column = regexp.QuoteMeta(column)
- 	return fmt.Sprintf(`(?s)(?:max_%s|\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\b.*?(?:\baggregate\s*\{.*?)?\bmax\s*\{.*?\b%s\b|order_by\s*:\s*\{.*\b%s\s*:\s*desc.*\}.*limit\s*:\s*1|limit\s*:\s*1.*order_by\s*:\s*\{.*\b%s\s*:\s*desc)`, column, column, column, column)
-```
-
-**File**: `agent/eval/generate_test.go` (modified, +30/-0)
-```diff
-@@ -750,3 +750,33 @@ func TestNeedTicketGradesOnlyWhatTheRequestStates(t *testing.T) {
- 		t.Fatalf("checked %d need-ticket tasks, want 5", checked)
+ 		}
  	}
- }
+```
+
+**File**: `agent/eval/shown_precision_test.go` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++package eval
 +
-+// TestKnownCountMethodAcceptsTheColumnCount pins the v22 rule. COUNT(column)
-+// leaves out NULLs, so counting the column answers "how many have a known X"
-+// as directly as a not-null filter does; both are database-side.
-+func TestKnownCountMethodAcceptsTheColumnCount(t *testing.T) {
-+	pattern := regexp.MustCompile(knownCountMethodPattern("mrr_cents", "id"))
-+	for _, query := range []string{
-+		`query { accounts { count_mrr_cents } }`,
-+		`query { accounts { count_mrr_cents: count(column: mrr_cents) } }`,
-+		`query { accounts { known: count(column: "mrr_cents") } }`,
-+		`query { accounts { count_mrr_cents sum_mrr_cents } }`,
-+		`query { accounts(where: { mrr_cents: { is_null: false } }) { count_id } }`,
-+		`query { accounts(where: { not: { mrr_cents: { is_null: true } } }) { count_id } }`,
-+	} {
-+		if !pattern.MatchString(query) {
-+			t.Errorf("a database-side count of known mrr_cents was refused: %s", query)
++import (
++	"testing"
++
++	gjagent "github.com/dosco/graphjin/agent/v3"
++)
++
++// The 2028.9 run failed every attempt at an average whose exact value is
++// 282857.142857143: each answered "282,857.14 cents", the right value stated to
++// the cent. A number rounded to the places it shows now passes; a coarser or
++// wrong number still fails.
++func TestGroundTruthAcceptsANumberRoundedToTheDigitsItShows(t *testing.T) {
++	task := Task{ExpectedStatus: "answered", Answer: AnswerRule{Kind: "number"}}
++	oracle := OracleResult{Value: "282857.142857143"}
++	pass := map[string]string{
++		"recorded answer": "The average `amount_cents` across paid invoices is **282,857.14 cents**.",
++		"one decimal":     "The average is 282,857.1 cents.",
++		"whole cents":     "The average is 282,857 cents.",
++		"exact":           "The average is 282857.142857143.",
++	}
++	for name, answer := range pass {
++		if ok, why := evaluateGroundTruth(task, oracle, gjagent.Response{Status: "answered", Answer: answer}); !ok {
++			t.Errorf("%s must pass: %s", name, why)
 +		}
 +	}
-+	for _, query := range []string{
-+		`query { accounts { count_id } }`,
-+		`query { accounts { count_mrr_cents: count_id } }`,
-+		`query { accounts { count_mrr_cents_total } }`,
-+		`query { accounts { id mrr_cents } }`,
-+		`query { accounts { count_plan } }`,
-+	} {
-+		if pattern.MatchString(query) {
-+			t.Errorf("a query that does not count known mrr_cents passed: %s", query)
++	fail := map[string]string{
++		"off by a cent": "The average is 282,857.15 cents.",
++		"coarse":        "The average is about 283,000 cents.",
++		"wrong":         "The average is 282,858 cents.",
++	}
++	for name, answer := range fail {
++		if ok, _ := evaluateGroundTruth(task, oracle, gjagent.Response{Status: "answered", Answer: answer}); ok {
++			t.Errorf("%s must fail", name)
++		}
++	}
++	// Too few significant digits to say anything: a rate of 0.4167 is not 0.
++	small := OracleResult{Value: "0.4167"}
++	for answer, want := range map[string]bool{"The rate is 0.": false, "The rate is 0.4.": false, "The rate is 0.417.": true} {
++		ok, _ := evaluateGroundTruth(task, small, gjagent.Response{Status: "answered", Answer: answer})
++		if ok != want {
++			t.Errorf("%q: pass=%v, want %v", answer, ok, want)
 +		}
 +	}
 +}
 ```
 
-**File**: `agent/eval/task.go` (modified, +7/-1)
+**File**: `agent/eval/task.go` (modified, +4/-1)
 ```diff
-@@ -73,7 +73,12 @@ const (
- 	// the post-state also required a resolution timestamp the request never
- 	// mentioned. The note must now name the stated cause and the timestamp is
- 	// left to the execution twin, which asks for it.
--	GeneratorVersion = "graphjin.eval.generator/v21"
-+	// v22: a "known <column>" discovery task also accepts the count of the
-+	// column itself (count_<column>, count(column: <column>)), which is
-+	// COUNT(<column>) and leaves out NULLs. Only the not-null filter passed
-+	// before, so 53 of 58 failed discovery attempts in four gpt-6-luna runs
-+	// were correct answers the method rule refused.
-+	GeneratorVersion = "graphjin.eval.generator/v22"
- 	// RewardVersion v6: a dimension that starts with a number is no longer
- 	// satisfied by a larger number ending in the same digits. "24 hours"
- 	// contains "4 hours", so an answer stating the wrong service level scored as
-@@ -113,6 +118,7 @@ var SupportedGeneratorVersions = []string{
- 	"graphjin.eval.generator/v18",
- 	"graphjin.eval.generator/v19",
- 	"graphjin.eval.generator/v20",
-+	"graphjin.eval.generator/v21",
- 	GeneratorVersion,
- }
- 
-```
-
-**File**: `cmd/benchmark/public-suite.json` (modified, +41/-41)
-```diff
-@@ -1,10 +1,10 @@
- {
-   "schema_version": "graphjin.eval.suite/v1",
--  "name": "DeepORG Public Benchmark 2028.7",
-+  "name": "DeepORG Public Benchmark 2028.8",
-   "description": "Deterministic catalog-derived organizational agent evaluation suite.",
-   "target_catalog_fingerprint": "195acfbc6c775e21708414163728e2fd",
-   "generator": {
--    "version": "graphjin.eval.generator/v21",
-+    "version": "graphjin.eval.generator/v22",
-     "seed": 23,
-     "scale": 100
-   },
-@@ -4442,13 +4442,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_98be3a17dbc7d25f73efdff6",
-+      "id": "gjv1_fd9fea925f4342a82bab2454",
-       "slug": "discovery-table-app-main-payments-reference-payments-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in payments have a known reference?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v22",
-         "source": "catalog-entity",
-         "generation_seed": 23,
-         "source_id": "column:app:main.payments.reference"
-@@ -4498,7 +4498,7 @@
-       },
-       "method": {
-         "require_query_match": [
--          "(?s)(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)"
-+          "(?s)(?:(?:where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\breference\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_reference(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?reference\"?\\s*\\))"
-         ],
-         "forbid_finalize_from_list_only": true
-       },
-@@ -4518,13 +4518,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_04bc87d74622aeee81ddf658",
-+      "id": "gjv1_a8b0d0f0a0856d0f5d15ca6a",
-       "slug": "discovery-table-app-main-accounts-plan-accounts-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in accounts have a known plan?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v22",
-         "source": "catalog-entity",
-         "generation_seed": 23,
-         "source_id": "column:app:main.accounts.plan"
-@@ -4574,7 +4574,7 @@
-       },
-       "method": {
-         "require_query_match": [
--          "(?s)(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)"
-+          "(?s)(?:(?:where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*where\\s*:\\s*\\{.*\\bplan\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:\\baggregate\\s*\\{.*)?\\bcount\\b)|\\bcount_plan(?:\\s*[},)]|\\s+[A-Za-z_])|\\bcount\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?plan\"?\\s*\\))"
-         ],
-         "forbid_finalize_from_list_only": true
-       },
-@@ -4594,13 +4594,13 @@
-     },
-     {
-       "schema_version": "graphjin.eval.task/v1",
--      "id": "gjv1_3e38b8aa5fe715ddf79e2974",
-+      "id": "gjv1_12294bf1fc5b264a3bba1b66",
-       "slug": "discovery-table-app-main-usage-events-kind-usage-events-0-count-id",
-       "category": "discovery",
-       "difficulty": "T2",
-       "prompt": "How many records in usage events have a known kind?",
-       "provenance": {
--        "generator_version": "graphjin.eval.generator/v12",
-+        "generator_version": "graphjin.eval.generator/v22",
-         "source": "catalog-entity",
-         "generation_seed": 23,
-         "source_id": "column:app:main.usage_events.kind"
-@@ -4650,7 +4650,7 @@
-       },
-       "method": {
-         "require_query_match": [
--          "(?s)(?:where\\s*:\\s*\\{.*\\bkind\\s*:\\s*\\{.*(?:is_null|neq\\s*:\\s*null).*\\}.*\\}.*(?:count_id|count\\s*\\(\\s*(?:expr|column)\\s*:\\s*\"?id\"?\\s*\\)|(?s:\\b[a-zA-Z][a-zA-Z0-9_]*_aggregate\\b.*?(?:\\baggregate\\s*\\{.*?)?\\bcount\\b))|\\b[a
-```
-
-**File**: `cmd/benchmark/quick-tasks.json` (modified, +4/-4)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "suite": "DeepORG Public Benchmark 2028.7",
-+  "suite": "DeepORG Public Benchmark 2028.8",
-   "repeats": 1,
-   "selection": "scripts/select-quick-tasks.py: per family, the tasks whose past pass rate best tracks a run's full-suite score",
-   "tasks": [
-@@ -18,14 +18,14 @@
-     "gjv1_9a518c54381c569f52c8c9c9",
-     "gjv1_347bbd1a0db909a5df305d69",
-     "gjv1_90aaf6f51e82ed9cd3c5bc56",
--    "gjv1_028d0b7fed24d46783dcf47c",
-+    "gjv1_1311503b3eba803244a7ec6c",
-     "gjv1_b6e5d635bf90733263bdf7aa",
-     "gjv1_fb4ec2a6cc1d4d46a3d014ab",
-     "gjv1_79e0e851b6a97767cb8223e2",
-     "gjv1_8a35057583225981e4083f74",
--    "gjv1_991ff7d69f25033949908ae4",
-+    "gjv1_068af4a9eb051370b0fff0f0",
-     "gjv1_1f8ff9366706a11ebbf063e2",
--    "gjv1_bc642f6bf1af5aa97dcc1a5b",
-+    "gjv1_b320240466e11d4c51aeb14c",
-     "gjv1_71673cd67b681bed192190c4",
-     "gjv1_0182e34daa8207d10033859e"
-   ]
-```
-
-**File**: `website/content/benchmarks/deeporg/methodology.md` (modified, +9/-5)
-```diff
-@@ -26,11 +26,15 @@ invalidation status even when it is not selected for the public board.
- 
- ## Frozen suite, live verification
- 
--The current `2028.7` test version uses generator contract
--`graphjin.eval.generator/v21` and a committed, deterministic 113-task suite
--built from the bundled SaaS Ops demo at seed `23`. 108 of its tasks are
--unchanged from `2028.6`, 101 from `2028.5`, and 92 from the v12-built
--`2028.4`. `2028.7` fixed five ticket-closing requests in place. They asked the
-+The current `2028.8` test version uses generator contract
-+`graphjin.eval.generator/v22` and a committed, deterministic 113-task suite
-+built from the bundled SaaS Ops demo at seed `23`. 100 of its tasks are
-+unchanged from `2028.7`, 95 from `2028.6`, 89 from `2028.5`, and 82 from the
-+v12-built `2028.4`. `2028.8` changed how thirteen questions of the form "how
-+many records have a known value" are checked. Counting the column itself
-+gives the number of rows where it has a value, but only a filter for missing
-+values was accepted, so correct answers counted the column were marked wrong.
-+Both ways now pass; counting every row still does not. `2028.7` fixed five ticket-closing requests in place. They asked the
- agent to record what fixed a ticket without saying what had, so a careful
- agent asked and an agent that passed had made something up; they also checked
- a resolution time the request never mentioned. Each request now says what
+@@ -97,7 +97,10 @@ const (
+ 	// tasks project a second identifier.
+ 	// v7 scores bare aggregate requirements by parsed operation/column and
+ 	// resolves saved executions from hash-verified same-run catalog receipts.
+-	RewardVersion         = "graphjin.eval.reward/v7"
++	// v8 accepts a number that is the oracle value rounded to the decimal
++	// places the answer shows (with at least three significant digits): an
++	// average stated to the cent was failed by the exact comparison.
++	RewardVersion         = "graphjin.eval.reward/v8"
+ 	DefaultSuiteSize      = 24
+ 	DefaultRepeats        = 3
+ 	DefaultEvaluationDir  = "eval"
 ```
 
 ---
 
-### Incident Patch 3: `026d7b93` (2026-12-06)
-**Commit Message**: fix(mongodb): a related-table filter on the related rows' columns looks them up
+### Incident Patch 2: `0f78d747` (2026-12-07)
+**Commit Message**: fix: DeepORG's own tables are readable only through its gj_* roots
 
-MongoDB turned every related-table filter into a test on this table's
-foreign-key column. That is right for a filter on the referenced key,
-products(where: { owner: { id: { eq: 3 } } }), and wrong for anything
-else: users(where: { products: { price: { gt: 12 } } }) was sent as
-users._id > 12 and returned the wrong users with no error. The test
-d483118a8 added for several conditions on a related table exposed it
-(two conditions on _id matched nothing), and Build has failed on
-MongoDB, with no release, since that commit.
+Raw store tables were blocked only for the features switched on, so a
+table left by a feature switched off was readable as data, by any role
+the source allowed. That included the sign-in table, with password
+hashes, once local accounts or built-in login were turned off.
 
-A filter on the related rows' own columns now runs a $lookup of at
-most one matching related row before the $match, keeps the rows that
-found one, and drops the looked-up field, the same rows an EXISTS
-gives in SQL. Nested related filters nest their lookups. Key filters
-keep the foreign-key shortcut. A mutation filter cannot look rows up,
-so it now errors instead of filtering the wrong column, and filters
-through a join table or a composite key error as unsupported.
+hideStoreTables now blocks every table in the store schema or carrying
+the store prefix, in whichever database discovers it, whatever its
+name and whether or not its feature is on. Only the internal role that
+serves the gj_* roots reads a blocked table; admins do not. It replaces
+the six-name list and the separate store-schema check.
 
-Example_queryWithConditionOnRelatedRows covers the single-condition
-case, which was silently wrong; it and the several-co
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `AGENTS.md` (modified, +1/-0)
+**File**: `core/init_multidb.go` (modified, +1/-0)
 ```diff
-@@ -403,6 +403,7 @@ For mutations:
- | Basic queries | ✅ Supported | Field selection, filtering, ordering, limits |
- | Relationships | ✅ Supported | Via `$lookup` with pipeline |
- | Array column joins | ✅ Supported | Uses `$in` for matching |
-+| Related-table filters | ✅ Supported | A filter on the referenced key reads the FK column; a filter on the related rows' own columns runs a `$lookup` before `$match` (queries only, one hop) |
- | JSON virtual tables | ✅ Supported | Uses `$unwind`/`$lookup`/`$group` pattern |
- | Mutations (insert/update/delete) | ✅ Supported | With `raw_document` for allowlist mode |
- | Subscriptions | ✅ Supported | Uses polling (change streams possible future enhancement) |
+@@ -341,6 +341,7 @@ func (gj *graphjinEngine) finalizeDatabaseSchema(ctx *dbContext) error {
+ 		return fmt.Errorf("database %s: add functions failed: %w", ctx.name, err)
+ 	}
+ 
++	gj.hideStoreTables(ctx.dbinfo)
+ 	if err := gj.applySourceAccessRules(ctx.dbinfo, ctx.name); err != nil {
+ 		return fmt.Errorf("database %s: source access failed: %w", ctx.name, err)
+ 	}
 ```
 
-**File**: `core/internal/dialect/mongodb.go` (modified, +191/-6)
+**File**: `core/source_access.go` (modified, +37/-39)
 ```diff
-@@ -17,6 +17,10 @@ type MongoDBDialect struct {
- 	pipelineDepth   int
- 	inPipeline      bool
- 	paramIndex      int
-+	// relatedFilters names the $lookup output each related-table filter of
-+	// the pipeline being rendered reads; see renderFilterStages.
-+	relatedFilters map[*qcode.Exp]string
-+	relatedSeq     int
- }
- 
- func (d *MongoDBDialect) Name() string {
-@@ -2258,11 +2262,7 @@ func (d *MongoDBDialect) renderAggregateQuery(ctx Context, qc *qcode.QCode, sel
- 		filteredExp := filterOutVariableConditions(sel.Where.Exp)
- 		filteredExp = filterOutGeoExpressions(filteredExp)
- 		if filteredExp != nil {
--			if pipelineDepth > 0 {
--				ctx.WriteString(`,`)
+@@ -31,18 +31,8 @@ func (gj *graphjinEngine) applySourceAccessRules(dbinfo *sdata.DBInfo, database
+ 		if table.Type == "remote" || table.Type == "managed" {
+ 			continue
+ 		}
+-		if gj.isArtifactPhysicalTable(database, table) {
+-			if err := grants.rejectClosedTable(table, "artifact tables are internal"); err != nil {
+-				return err
 -			}
--			d.renderMatchStage(ctx, filteredExp)
--			pipelineDepth++
-+			pipelineDepth += d.renderFilterStages(ctx, filteredExp, sel.Table, pipelineDepth > 0)
- 		}
- 	}
- 
-@@ -3792,7 +3792,21 @@ func (d *MongoDBDialect) renderExpression(ctx Context, exp *qcode.Exp) {
- 			ctx.WriteString(`}]`)
- 		}
- 	case qcode.OpSelectExists:
--		// Related table filtering: e.g., owner: { id: { eq: 3 } }
-+		// A filter on the related rows' own columns was looked up ahead of
-+		// this $match (renderFilterStages): keep rows with a match.
-+		if name, ok := d.relatedFilters[exp]; ok {
-+			ctx.WriteString(`"`)
-+			ctx.WriteString(name)
-+			ctx.WriteString(`":{"$ne":[]}`)
-+			return
-+		}
-+		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, "") {
-+			// Mutation filters render into a plain filter document, which has
-+			// no stage to look the related rows up in.
-+			ctx.SetError(fmt.Errorf("mongodb: filtering on a related table's columns is supported in queries, not in mutations"))
-+			return
-+		}
-+		// Related table filtering on the referenced key: e.g., owner: { id: { eq: 3 } }
- 		// Transform to FK column filtering: owner_id: { eq: 3 }
- 		if len(exp.Joins) > 0 && len(exp.Children) > 0 {
- 			join := exp.Joins[0]
-@@ -4075,6 +4089,177 @@ func (d *MongoDBDialect) renderLiteralValue(ctx Context, val string, valType qco
- 	}
+-			table.Blocked = true
+-			continue
+-		}
+-		// The store may be kept in the same database server as the data,
+-		// under a schema of its own. Seen through a data source, that schema
+-		// holds accounts and password hashes, so it is closed to everyone.
+-		if gj.isStoreSchemaTable(database, table) {
+-			if err := grants.rejectClosedTable(table, "the table belongs to the store"); err != nil {
++		if gj.isStoreTable(table) {
++			if err := grants.rejectClosedTable(table, "DeepORG's own tables are internal"); err != nil {
+ 				return err
+ 			}
+ 			table.Blocked = true
+@@ -105,40 +95,48 @@ func modeForMissingNamespaceColumn(mode string, table *sdata.DBTable, access Sou
+ 	return AccessModeAuthenticated
  }
  
-+// renderFilterStages writes the stages that apply exp to the rows of table:
-+// one $lookup for each related-table filter on the related rows' own columns,
-+// the $match, and an $unset of the looked-up fields. It returns how many
-+// stages it wrote, each preceded by a comma when comma is set or a stage came
-+// before it.
-+//
-+// users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }) keeps the
-+// users that own at least one product with both conditions true, as an EXISTS
-+// over the related rows does in SQL. Filters on the referenced key, such as
-+// products(where: { owner: { id: { eq: 3 } } }), still read the foreign-key
-+// column directly and need no lookup.
-+func (d *MongoDBDialect) renderFilterStages(ctx Context, exp *qcode.Exp, table string, comma bool) int {
-+	lookups := collectRelatedLookups(exp, table, nil)
-+	stages := 0
-+	next := func() {
-+		if comma || stages > 0 {
-+			ctx.WriteString(`,`)
-+		}
-+		stages++
-+	}
-+	if len(lookups) != 0 && d.relatedFilters == nil {
-+		d.relatedFilters = make(map[*qcode.Exp]string, len(lookups))
-+		d.relatedSeq = 0
-+	}
-+	names := make([]string, len(lookups))
-+	for i, related := range lookups {
-+		d.relatedSeq++
-+		names[i] = fmt.Sprintf("__gj_related_%d", d.relatedSeq)
-+		d.relatedFilters[related] = names[i]
-+		next()
-+		d.renderRelatedLookup(ctx, related, table, names[i])
-+	}
-+	next()
-+	d.renderMatchStage(ctx, exp)
-+	if len(names) != 0 {
-+		next()
-+		ctx.WriteString(`{"$unset":[`)
-+		for i, name := range names {
-+			if i > 0 {
-+				ctx.WriteString(`,`)
-+			}
-+			ctx.WriteString(`"`)
-+			ctx.WriteString(name)
-+			ctx.WriteString(`"`)
-+		}
-+		ctx.WriteString(`]}`)
-+	}
-+	for _, related := range lookups {
-+		delete(d.relatedFilters, related)
-+	}
-+	if len(d.relatedFilters) == 0 {
-+		d.relatedFilters = nil
-+	}
-+	return stages
-+}
+-func (gj *graphjinEngine) isArtifactPhysicalTable(database string, table *sdata.DBTable) bool {
+-	if gj == nil || gj.conf == nil || table == nil || !gj.conf.Artifacts.Enabled {
+-		return false
+-	}
+-	cfg := gj.conf.EffectiveArtifactsConfig()
+-	if cfg.Source != database {
+-		return false
++// defaultArtifactsSchema is the store schema (or table prefix) when the config
++// names none.
++const defaultArtifactsSchema = "_graphjin"
 +
-+// collectRelatedLookups returns the related-table filters in exp that must
-+// look the related rows up, in the order the $match renders them.
-+func collectRelatedLookups(exp *qcode.Exp, table string, out []*qcode.Exp) []*qcode.Exp {
-+	if exp == nil {
-+		return out
-+	}
-+	switch exp.Op {
-+	case qcode.OpAnd, qcode.OpOr, qcode.OpNot:
-+		for _, child := range exp.Children {
-+			out = collectRelatedLookups(child, table, out)
++// hideStoreTables blocks every table DeepORG keeps in its own store, in
++// whichever database discovered it. A blocked table can be read only by the
++// internal store role, which serves the gj_* roots, so no person and no agent
++// reads these rows directly, admins included. Tables are matched by where they
++// live, not by name, so a table left behind by a feature that is now off, or
++// one added later, is covered too.
++func (gj *graphjinEngine) hideStoreTables(dbinfo *sdata.DBInfo) {
++	if gj == nil || dbinfo == nil {
++		return
+ 	}
+-	schema := strings.ToLower(strings.TrimSpace(cfg.Schema))
+-	name := strings.ToLower(table.Name)
+-	if strings.ToLower(table.Schema) == schema {
+-		switch name {
+-		case "artifacts", "revisions", "watches", "watch_events", "tasks", "task_entries":
+-			return true
++	for i := range dbinfo.Tables {
++		if gj.isStoreTable(&dbinfo.Tables[i]) {
++			dbinfo.Tables[i].Blocked = true
+ 		}
+ 	}
+-	switch name {
+-	case schema + "_artifacts", schema + "_revisions", schema + "_watches", schema + "_watch_events", schema + "_tasks", schema + "_task_entries":
+-		return true
+-	default:
+-		return false
+-	}
+ }
+ 
+-// isStoreSchemaTable reports whether a table of a data source sits in the
+-// schema the store keeps its tables in. The store's own database is left to
+-// isArtifactPhysicalTable, which knows the tables the server reads there.
+-func (gj *graphjinEngine) isStoreSchemaTable(database string, table *sdata.DBTable) bool {
+-	if gj == nil || gj.conf == nil || table == nil || !gj.conf.Artifacts.Enabled {
++// isStoreTable reports whether a table belongs to DeepORG's store: it sits in
++// the store schema (Postgres), or its name carries the store prefix (SQLite,
++// MySQL and others). The default schema is checked as well as the configured
++// one, so tables written before the schema was renamed stay hidden.
++func (gj *graphjinEngine) isStoreTable(table *sdata.DBTable) bool {
++	if gj == nil || table == nil || table.Type == "remote" || table.Type == "managed" {
+ 		return false
+ 	}
+-	cfg := gj.conf.EffectiveArtifactsConfig()
+-	schema := strings.TrimSpace(cfg.Schema)
+-	return schema != "" && cfg.Source != database && strings.EqualFold(table.Schema, schema)
++	schemas := []string{defaultArtifactsSchema}
++	if gj.conf != nil {
++		if schema := strings.TrimSpace(gj.conf.EffectiveArtifactsConfig().Schema); schema != "" {
++			schemas = append(schemas, schema)
 +		}
-+	case qcode.OpSelectExists:
-+		if len(exp.Joins) > 0 && len(exp.Children) > 0 && !relatedFilterOnKey(exp, table) {
-+			out = append(out, exp)
++	}
++	for _, schema := range schemas {
++		if strings.EqualFold(table.Schema, schema) ||
++			strings.HasPrefix(strings.ToLower(table.Name), strings.ToLower(schema)+"_") {
++			return true
 +		}
 +	}
-+	return out
-+}
-+
-+// relatedFilterOnKey reports whether a related-table filter only tests the
-+// related column the foreign key points at, so the same test on this table's
-+// foreign-key column is equivalent. table, when known, must be the side that
-+// holds that column.
-+func relatedFilterOnKey(exp *qcode.Exp, table string) bool {
-+	if len(exp.Joins) != 1 || len(exp.Children) == 0 {
-+		return false
-+	}
-+	rel := exp.Joins[0].Rel
-+	if len(rel.ExtraPairs) != 0 || rel.Left.Col.Array || rel.Right.Col.Array {
-+		return false
-+	}
-+	if table != "" && rel.Right.Ti.Name != table {
-+		return false
-+
++	return false
+ }
+ 
+ type tableAccessClass struct {
 ```
 
-**File**: `tests/query_test.go` (modified, +25/-0)
+**File**: `core/source_access_test.go` (modified, +33/-0)
 ```diff
-@@ -553,6 +553,31 @@ func Example_queryWithSeveralConditionsOnRelatedTable() {
- 	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
+@@ -233,3 +233,36 @@ INSERT INTO users (id, account_id) VALUES (1, 'acct_1'), (2, 'acct_2')`); err !=
+ 		t.Fatalf("expected trusted account filter to override client variable, got %s", string(res.Data))
+ 	}
  }
- 
-+// A condition on a related table's own columns keeps the rows with at least
-+// one matching related row; it is not a condition on this table's key.
-+func Example_queryWithConditionOnRelatedRows() {
-+	gql := `query {
-+		users(where: { products: { price: { gt: 12 } } }, order_by: { id: asc }, limit: 3) {
-+			id
++
++func TestStoreTablesAreBlockedInAnyDatabase(t *testing.T) {
++	// The store is a different source here and artifacts are off: tables it
++	// left in this database are still DeepORG's, so they are blocked.
++	conf := &Config{
++		Sources:   []SourceConfig{{Name: "app", Kind: "database", Access: SourceAccessConfig{Read: "authenticated"}}},
++		Artifacts: ArtifactsConfig{Source: "store"},
++		Identity:  IdentityConfig{AdminRoles: []string{"admin"}},
++	}
++	if err := conf.NormalizeSources(); err != nil {
++		t.Fatalf("NormalizeSources: %v", err)
++	}
++	di := sdata.NewDBInfo("postgres", 0, "public", "app", []sdata.DBColumn{
++		{Schema: "public", Table: "orders", Name: "id", Type: "bigint", PrimaryKey: true},
++		{Schema: "_graphjin", Table: "auth_sessions", Name: "id", Type: "text", PrimaryKey: true},
++		{Schema: "_graphjin", Table: "threads", Name: "id", Type: "text", PrimaryKey: true},
++		{Schema: "public", Table: "_graphjin_messages", Name: "id", Type: "text", PrimaryKey: true},
++	}, nil, nil)
++	for i := range di.Tables {
++		di.Tables[i].Database = "app"
++	}
++	gj := &graphjinEngine{conf: conf}
++	gj.hideStoreTables(di)
++	if err := gj.applySourceAccessRules(di, "app"); err != nil {
++		t.Fatalf("applySourceAccessRules: %v", err)
++	}
++	for _, table := range di.Tables {
++		store := table.Schema == "_graphjin" || strings.HasPrefix(table.Name, "_graphjin_")
++		if table.Blocked != store {
++			t.Errorf("%s.%s blocked=%v, want %v", table.Schema, table.Name, table.Blocked, store)
 +		}
-+	}`
-+
-+	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
-+	gj, err := core.NewGraphJin(conf, db)
-+	if err != nil {
-+		panic(err)
 +	}
-+	defer gj.Close()
-+
-+	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
-+	if err != nil {
-+		fmt.Println(err)
-+	} else {
-+		printJSON(res.Data)
-+	}
-+	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
 +}
+```
+
+**File**: `docs/DESIGN-FIRST-RUN.md` (modified, +7/-5)
+```diff
+@@ -245,10 +245,12 @@ written for the same three databases as the create statements.
+ 
+ **The store must be hidden from the data.** When the store shares a database
+ with a data source, its tables must be excluded from that source at discovery.
+-Today `isArtifactPhysicalTable` (`core/source_access.go`) only recognises six
+-tables, and only when the artifact source has the same name as the data source.
+-With every signed-in user able to read every table, anything less than
+-excluding the whole store schema would expose password hashes.
++Done on 2026-12-07: `hideStoreTables` (`core/source_access.go`) blocks every
++table in the store schema, or carrying the store prefix, in whichever database
++discovers it, whether or not its feature is on now. Only the internal role that
++serves the `gj_*` roots reads a blocked table; admins do not. Before this, only
++the tables of features switched on were blocked, so a table left by a feature
++switched off, sign-in state included, was readable as data.
+ 
+ ### 3.3 Nothing loose on disk
+ 
+@@ -558,7 +560,7 @@ What this does not do:
+ - A config that still says `auto_init: true` loads as before. One that says `auto_init: false` is refused with what to do: let the database user create tables in the store schema, and delete the setting.
+ - `deeporg serve db setup` no longer creates the store; starting the server does.
+ 
+-*Remaining slices:* hiding the store's tables from data sources.
++*Remaining slices:* none. The store's tables are hidden from data sources (done on 2026-12-07).
+ 
+ **Phase 3: Nothing on disk, and setup on a server.**
+ The discovery cache in the store. The one-time setup link. `deeporg setup`
+```
+
+**File**: `docs/DESIGN-STORE-POSTGRES.md` (modified, +2/-2)
+```diff
+@@ -30,8 +30,8 @@ What step 2 changed from this design, and what it found:
+ What step 1 changed from this design: the secret key is required from the
+ environment when the store is Postgres and there is no start config file, and
+ is never made up, because a key kept only on a machine with no disk would be
+-lost with it. The store's schema is closed on every data source by
+-`isStoreSchemaTable` in `core/source_access.go`; without it the store's tables
++lost with it. The store's tables are closed on every database by
++`hideStoreTables` in `core/source_access.go`; without it the store's tables
+ were listed as data when its database was connected. Checked by
+ `TestStoreInPostgresNeedsNoDisk` in `cmd/postgres_store_test.go`, against a real
+ Postgres.
+```
+
+**File**: `serv/internal_store_graphql_test.go` (modified, +51/-0)
+```diff
+@@ -2,6 +2,7 @@ package serv
+ 
+ import (
+ 	"context"
++	"database/sql"
+ 	"fmt"
+ 	"strings"
+ 	"testing"
+@@ -95,3 +96,53 @@ func graphQLError(res *core.Result) error {
+ 	}
+ 	return fmt.Errorf("%s", res.Errors[0].Message)
+ }
 +
- func Example_queryWithAlternateFieldNames() {
- 	gql := `query {
- 		comments(limit: 2, order_by: { id: asc }) {
++// DeepORG's own tables are read only through its gj_* roots. A table the
++// store left behind when its feature was switched off, or one that holds
++// sign-in state, is never readable as a plain table: not by a signed-in user,
++// not by an admin, not anonymously.
++func TestStoreTablesAreUnreadableAsPlainTables(t *testing.T) {
++	svc := newArtifactOverlayTestServiceWithOptions(t, nil, core.ArtifactsConfig{
++		Enabled: true, Source: "main", GlobalsPath: ".",
++	}, func(conf *Config) {
++		db, err := sql.Open("sqlite", conf.Core.Sources[0].Path)
++		if err != nil {
++			t.Fatalf("open sqlite: %v", err)
++		}
++		defer db.Close() //nolint:errcheck
++		for _, stmt := range []string{
++			`CREATE TABLE _graphjin_notifications (id TEXT PRIMARY KEY, body TEXT)`,
++			`INSERT INTO _graphjin_notifications (id, body) VALUES ('n1', 'left over')`,
++			`CREATE TABLE _graphjin_auth_sessions (kind TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, PRIMARY KEY (kind, id))`,
++			`INSERT INTO _graphjin_auth_sessions (kind, id, data) VALUES ('account', 'a1', '{"password_hash":"$2a$10$secret"}')`,
++		} {
++			if _, err := db.Exec(stmt); err != nil {
++				t.Fatalf("%s: %v", stmt, err)
++			}
++		}
++	})
++
++	identities := map[string]context.Context{
++		"user":  artifactUserCtx("user_1"),
++		"admin": context.WithValue(artifactUserCtx("admin_1"), core.UserRoleKey, "admin"),
++		"anon":  context.Background(),
++	}
++	queries := []string{
++		`query { _graphjin_artifacts { id } }`,
++		`query { _graphjin_notifications { id body } }`,
++		`query { _graphjin_auth_sessions { id data } }`,
++	}
++	for who, ctx := range identities {
++		for _, query := range queries {
++			res, err := svc.gj.GraphQL(ctx, query, nil, nil)
++			if err == nil && len(res.Errors) == 0 {
++				t.Errorf("%s read a store table with %s: %s", who, query, res.Data)
++			}
++		}
++	}
++
++	res, err := svc.gj.GraphQL(svc.internalStoreContext(context.Background()), `query { _graphjin_artifacts { id } }`, nil, nil)
++	if err != nil || len(res.Errors) != 0 {
++		t.Fatalf("internal role lost the store: err=%v errors=%+v", err, res.Errors)
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `2675aa03` (2026-12-08)
+**Commit Message**: fix(watches): a wrong event or watch id reads as not found
+
+Marking an event seen with a mistyped id answered "gj_watch_event update
+denied", which is classified as access_unauthorized, so the agent
+reported a permission refusal instead of re-reading the id. A missing id
+and another owner's event or watch now both answer "not found" (no
+leak about other owners) with how to get the right id, as gj_watch
+updates already did.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `serv/watch_review.go` (modified, +1/-1)
+```diff
+@@ -341,7 +341,7 @@ func (h watchControlPlane) reviewWatch(ctx context.Context, root core.ManagedMut
+ 	}
+ 	admin := h.service.identityRoleIsAdmin(ctx)
+ 	if watchRow == nil || (!admin && stringMapValue(watchRow, "owner_id") != ownerID) {
+-		return nil, fmt.Errorf("gj_watch review denied")
++		return nil, fmt.Errorf("gj_watch %s not found", watchID)
+ 	}
+ 
+ 	evidence := mapFromAny(parseJSONValue(jsonMapString(watchRow, "evidence_json")))
+```
+
+**File**: `serv/watch_review_test.go` (modified, +1/-1)
+```diff
+@@ -361,7 +361,7 @@ func TestWatchReviewRequiresExactOwnerScopedID(t *testing.T) {
+ 		{
+ 			name: "foreign owner", ctx: artifactUserCtx("review_scope_other"),
+ 			where: map[string]interface{}{"id": map[string]interface{}{"eq": watch["id"]}},
+-			want:  "denied",
++			want:  "not found",
+ 		},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+```
+
+**File**: `serv/watches.go` (modified, +4/-1)
+```diff
+@@ -758,8 +758,11 @@ func (h watchControlPlane) updateWatchEvent(ctx context.Context, root core.Manag
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	// A missing id and another owner's event read the same, so nothing about
++	// other owners leaks; neither is an access refusal, so the caller re-reads
++	// the id instead of giving up.
+ 	if existing == nil || (!admin && stringMapValue(existing, "owner_id") != ownerID) {
+-		return nil, fmt.Errorf("gj_watch_event update denied")
++		return nil, fmt.Errorf("gj_watch_event %s not found: no watch event you can update has this id; read the id from a gj_watch_event query and pass it exactly", id)
+ 	}
+ 	update := map[string]any{"updated_at": now}
+ 	if seenSpecified || !snoozeSpecified {
+```
+
+**File**: `serv/watches_test.go` (modified, +41/-2)
+```diff
+@@ -183,8 +183,8 @@ func TestWatchControlPlaneInitializesScopesAndUpdatesEvents(t *testing.T) {
+ 		Operation: "update",
+ 		Where:     map[string]interface{}{"id": "evt_1"},
+ 		Input:     map[string]interface{}{"seen": true},
+-	}); err == nil || !strings.Contains(err.Error(), "denied") {
+-		t.Fatalf("cross-user event update should be denied, got %v", err)
++	}); err == nil || !strings.Contains(err.Error(), "not found") {
++		t.Fatalf("cross-user event update should be refused as not found, got %v", err)
+ 	}
+ 	updated, err := cp.mutateRow(ctx, core.ManagedMutationRoot{
+ 		Table:     watchEventsRootTable,
+@@ -2995,3 +2995,42 @@ func TestWatchRunnerPausesSavedQueryDependencyDrift(t *testing.T) {
+ 		t.Fatalf("saved-query drift status=%q enabled=%v last_error=%q", status, enabled, lastError)
+ 	}
+ }
++
++// A mistyped event id was reported as "gj_watch_event update denied", an
++// access refusal, so the agent stopped instead of re-reading the id. An id the
++// caller cannot update now reads as not found, the same whether it does not
++// exist or belongs to someone else, so nothing about other owners leaks.
++func TestWatchEventUpdateNamesAWrongIDAsNotFound(t *testing.T) {
++	db, svc := newSQLiteWatchService(t, 20)
++	if err := svc.initArtifactsBeforeCore(); err != nil {
++		t.Fatalf("initArtifactsBeforeCore: %v", err)
++	}
++	startSQLiteWatchCore(t, svc, db)
++	owner := contextWithUserRole(artifactUserCtx("user_1"), "analyst")
++	insertWatchEventFixture(t, svc, owner, "event-1", "watch:target", "2026-01-01T00:00:00Z")
++
++	markSeen := func(ctx context.Context, id string) error {
++		res, err := svc.gj.GraphQL(ctx, `mutation { gj_watch_event(where: { id: { eq: "`+id+`" } }, update: { seen: true }) { id seen } }`, nil, &core.RequestConfig{})
++		if err == nil && res != nil && len(res.Errors) != 0 {
++			err = graphQLError(res)
++		}
++		return err
++	}
++	stranger := contextWithUserRole(artifactUserCtx("user_2"), "analyst")
++	for name, attempt := range map[string]func() error{
++		"mistyped id":           func() error { return markSeen(owner, "event-x") },
++		"another owner's event": func() error { return markSeen(stranger, "event-1") },
++	} {
++		err := attempt()
++		if err == nil || !strings.Contains(err.Error(), "not found") {
++			t.Errorf("%s: err = %v, want not found", name, err)
++			continue
++		}
++		if reason := graphQLAccessFailureReason(err); reason != "" {
++			t.Errorf("%s: classified as %q; a wrong id is not an access refusal", name, reason)
++		}
++	}
++	if err := markSeen(owner, "event-1"); err != nil {
++		t.Fatalf("owner could not mark the event seen: %v", err)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -3377,37 +3154,67 @@ case, which was silently wrong; it and the several-co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns
+## X. eval): accept a number rounded to the digits it shows (reward v8)
 
 **RULE**:
-When implementing operations in `agent/eval/benchmark.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/eval/score.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9c5320fe`: eval): public suite 2028.9 accepts a row count for NOT NULL "known" columns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ff0c192`: eval): accept a number rounded to the digits it shows (reward v8). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/benchmark.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/eval/score.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const PublicBenchmarkGeneration = "2028.9"
-//
-// Generation 2028.9 widens the same rule again for the twelve of those columns
-// that are NOT NULL. Every row has a value, so an unfiltered row count of the
-// table is the answer; runs that said exactly that were refused. A count with
-// any filter, such as a list of the column's current values, still fails. The
-// nullable column (support_tickets.resolved_at) keeps the 2028.8 rule.
-// `deeporg eval freeze-suite --replace discovery-table-` reproduces the file.
-const publicBenchmarkSuiteFingerprint = "3553a4c876e4e8bf31fae64799335ec3"
+		values := make([]float64, 0, len(candidates))
+			if matchWithScales(candidate.value, oracleNumber, scales, task.Answer.TolerancePct) ||
+				matchesShownPrecision(candidate, oracleNumber, scales) {
+			values = append(values, candidate.value)
+		if len(values) > 8 {
+			values = values[:8]
+		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, values)
+// numberCandidate is a number read from an answer, with how precisely the
+// answer wrote it.
+type numberCandidate struct {
+	value       float64
+	decimals    int
+	significant int
+}
+
+func parseNumberCandidate(text string) (numberCandidate, bool) {
+	value, ok := numberFromString(text)
+	if !ok {
+		return numberCandidate{}, false
+	}
+	digits := strings.NewReplacer("-", "", "$", "", ",", "", " ", "").Replace(strings.TrimSpace(text))
+	decimals := 0
+	if dot := strings.IndexByte(digits, '.'); dot >= 0 {
+		decimals = len(digits) - dot - 1
+		digits = digits[:dot] + digits[dot+1:]
+	}
+	return numberCandidate{value: value, decimals: decimals, significant: len(strings.TrimLeft(digits, "0"))}, true
+}
+
+// matchesShownPrecision accepts an answer that is the oracle value rounded to
+// the decimal places the answe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const PublicBenchmarkGeneration = "2028.8"
-const publicBenchmarkSuiteFingerprint = "31d839acf6aa3e531e7ff3c4b7460088"
+			if matchWithScales(candidate, oracleNumber, scales, task.Answer.TolerancePct) {
+		if len(candidates) > 8 {
+			candidates = candidates[:8]
+		return false, fmt.Sprintf("no candidate within tolerance of %s (candidates %v)", oracle.Value, candidates)
+func answerNumberCandidates(rule AnswerRule, answer string, data any) []float64 {
+	var candidates []float64
+		if number, ok := numberFromString(match); ok {
+			candidates = append(candidates, number)
+			if number, ok := numberFromString(valueString(raw)); ok {
+				candidates = append(candidates, number)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9c5320fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ff0c192` are properly handled with clean fallback behavior.

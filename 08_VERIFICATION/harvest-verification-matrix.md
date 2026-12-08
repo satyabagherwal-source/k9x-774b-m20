@@ -17039,3 +17039,7 @@
 | `CYCLE-20261208-8U9D` | `2026-12-08T04:28:43.441Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`3a3738d4...`) |
 | `CYCLE-20261208-92D7` | `2026-12-08T04:28:53.947Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12883` | Yes (`7394c073...`) |
 | `CYCLE-20261208-95U1` | `2026-12-08T04:28:58.441Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md` | Yes (`2f444329...`) |
+| `CYCLE-20261208-L5CI` | `2026-12-08T04:38:17.682Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`3a48d4e2...`) |
+| `CYCLE-20261208-LHDA` | `2026-12-08T04:38:33.262Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12884` | Yes (`6b07119d...`) |
+| `CYCLE-20261208-LI5I` | `2026-12-08T04:38:34.278Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11585` | Yes (`b59cfa5c...`) |
+| `CYCLE-20261208-LKXP` | `2026-12-08T04:38:37.885Z` | `tursodatabase/libsql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12885` | Yes (`8f410539...`) |
