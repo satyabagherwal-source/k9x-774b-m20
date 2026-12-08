@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T02:02:09.097Z",
+  "last_updated": "2026-12-08T02:12:35.660Z",
   "total_verified_learnings": 9257,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32228,
+  "total_items": 32230,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "61949daa7d86947eb8c05ebc8edb4f365ce9c7d0e5ab121768dd8dda68d814b2",
+      "content_hash": "0e2fb01b9b6e756897439f202a68847fbfa1e15cea9dc1332dde86ff5310cd4c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:29:30.389Z"
+      "persisted_at": "2026-12-08T02:12:35.417Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "25519e0d3d765b9d0683e3166c201ec5203564bf73efef27cacc93494673cd34",
+      "content_hash": "82907badb5568fb890fd220cef38d37f16b8acd9b69f982a30062522943ca1a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:29:30.633Z"
+      "persisted_at": "2026-12-08T02:12:35.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ef9a36bf3cc7486d7d7a6df163ad3a4a69559fd6a39b31625b97cb7a7412bfd",
+      "content_hash": "14a928130ad2edb03fd552bec77692f1520ef994bb2d79c47c8da745723e151f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T01:29:29.172Z"
+      "persisted_at": "2026-12-08T02:12:34.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "615f647fd93f576ea7ced7c75bcb7fd6fa904a71f2ca4a5b0166b683644ab6fb",
+      "content_hash": "1d6f56c868bd2e13d23dd9ddb8a5084f6084e2d8f134492368da34351c78e311",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:29:29.425Z"
+      "persisted_at": "2026-12-08T02:12:34.483Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -253142,8 +253142,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "b5810043",
-      "content_hash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
+      "source_version": "ac93e870",
+      "content_hash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -253231,6 +253231,11 @@
           "number": 12608,
           "title": "release vault lock explicitly and normalize recovered context test",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12865,
+          "title": "Propagate probe, routing and billing failures without panicking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253238,7 +253243,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T11:03:45.211Z",
+      "verified_at": "2026-12-08T02:12:23.292Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253292,10 +253297,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "b5810043",
-      "content_hash": "46bcc5f7ab0e66bca43e8648890f21d8ed38e7c43692e0b6dac8ae40bf01d248",
+      "source_version": "ac93e870",
+      "content_hash": "c3c01a53700e14e9cad5b7c0ae29294161f28aa875764144a72f36c7d2288c1e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T11:03:46.368Z"
+      "persisted_at": "2026-12-08T02:12:24.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -253304,10 +253309,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "b5810043",
-      "content_hash": "a01c72e62dee7f059294db0e35525c3c7cc72a5ba45500049860cf95d4565712",
+      "source_version": "ac93e870",
+      "content_hash": "9763c04cba690eb00f25387c470224a81c0751366e920fb27d65255c7fe6f01a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T11:03:46.583Z"
+      "persisted_at": "2026-12-08T02:12:24.629Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -253392,9 +253397,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "4336d55332cf33f482e97c18218cd4be594349385c21334f509549e726055cd4",
+      "content_hash": "d9c012ec9fb78171b4974119d2a66f6d1dfdea18a80b4c75bd650c5161668295",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T11:04:25.194Z"
+      "persisted_at": "2026-12-08T02:12:33.143Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -253404,9 +253409,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5e0009254c3da1732ca3d9bafa47d503add58ddfda1567d7cea11faa1fcf0e1",
+      "content_hash": "d8b9d3cac2ec33fe15ef85fb67b9b844a256a06c3ef5d7ac7e6b98a0cc5ca05c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T11:04:25.447Z"
+      "persisted_at": "2026-12-08T02:12:33.346Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -298890,10 +298895,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "b5810043",
-      "content_hash": "3c264ec2244b9130f09044f026a4d1436deff1b4d1f2c0ace099b6b01eee950a",
+      "source_version": "ac93e870",
+      "content_hash": "98c891c6ebfb38e3499bc4dc0de12077351c90797c6f23d5257b2f5ae69203b9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T11:03:46.122Z"
+      "persisted_at": "2026-12-08T02:12:24.165Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -298915,9 +298920,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "27179ae7f2429c039a13bd6d5718abf2bfa37ab1cceb30756fb67460deb238ec",
+      "content_hash": "7faa15e6aecfff17202adc63f3130b11ae60e2ef120d6e70087a70766485699b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T11:04:24.915Z"
+      "persisted_at": "2026-12-08T02:12:32.912Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -370582,13 +370587,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UC0O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DQOJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a828bb6f8bd934f7a65f2e7d86f9813d7d84c91c47a7281119de9eeac8efd7a3",
+      "content_hash": "5d39fb11f15c051e5b6219295dfd4bb8bb14face3248e9fb9609d513cef99e83",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T01:29:28.923Z"
+      "persisted_at": "2026-12-08T02:12:34.006Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438096,13 +438101,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UCYO-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DRKY-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b138ff00de0cb2f53c1386cf53492d22f389ac46ce25ffdbf864871473e4f093",
+      "content_hash": "714a38ab47973b31862f43721d34a42b0feca0ebb3100e75f5b713c09009b715",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:29:30.144Z"
+      "persisted_at": "2026-12-08T02:12:35.171Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",
@@ -448207,6 +448212,32 @@
       "content_hash": "ebfafee90b332142a6813e5efe7677d2f4dfbfef66e22269337a4471c3668fa1",
       "domain_letter": "H",
       "persisted_at": "2026-12-08T02:02:07.042Z"
+    },
+    "rule-12865": {
+      "learning_id": "rule-12865",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12865,
+      "title": "Propagate probe, routing and billing failures without panicking",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "ac93e870",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-08T02:12:23.292Z"
+    },
+    "candidate_directive-propagate-probe-routing-and-billing-failures-without-panicking": {
+      "item_id": "candidate_directive-propagate-probe-routing-and-billing-failures-without-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DPN0-propagate-probe-routing-and-billing-failures-without-panicking.md",
+      "title": "Propagate probe, routing and billing failures without panicking",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ee9b981bfed7119b88186a488ebcc9ae94a36494716127946826b145a12e060",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-08T02:12:32.656Z"
     }
   },
   "ai-builder-brain": {

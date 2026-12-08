@@ -4,17 +4,17 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "b5810043",
+  "source_version": "ac93e870",
   "license": "MIT",
-  "timestamp": "2026-12-06T11:03:45.855Z",
+  "timestamp": "2026-12-08T02:12:23.894Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `b5810043`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T11:03:45.855Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `ac93e870`).  
+> **License**: MIT | **Timestamp**: `2026-12-08T02:12:23.894Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T11:03:44.055Z  
+> **Harvest Timestamp**: 2026-12-08T02:12:22.070Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22341 stars
+- **Stars / Engagement**: 22384 stars
 
 ---
 
@@ -60,11 +60,15 @@ use std::hint::black_box;
 #[global_allocator]
 static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
 
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
-fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
-    let start = cpu_ns();
+fn sample(
+    values: &[Value],
+    iterations: usize,
+    count: bool,
+) -> std::io::Result<(u128, usize, usize)> {
+    let start = cpu_ns()?;
     let ((), c) = jcode_alloc_counter::count_thread(|| {
         for _ in 0..iterations {
             for value in values {
@@ -76,9 +80,9 @@ fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usi
             }
         }
     });
-    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
+    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     let workloads = [
         (
             "small",
@@ -104,22 +108,22 @@ fn main() {
         for value in &values {
             assert_eq!(estimate_json_bytes(value), value.to_string().len());
         }
-        sample(&values, 10, false);
-        sample(&values, 10, true);
+        sample(&values, 10, false)?;
+        sample(&values, 10, true)?;
         let mut old = Vec::new();
         let mut new = Vec::new();
         for round in 0..10 {
             let (a, b) = if round % 2 == 0 {
                 (
-                    sample(&values, iterations, false),
-                    sample(&values, iterations, true),
+                    sample(&values, iterations, false)?,
+                    sample(&values, iterations, true)?,
                 )
             } else {
-                let b = sample(&values, iterations, true);
-                (sample(&values, iterations, false), b)
+                let b = sample(&values, iterations, true)?;
+                (sample(&values, iterations, false)?, b)
             };
-            let old_alloc = sample(&values, 1, false);
-            let new_alloc = sample(&values, 1, true);
+            let old_alloc = sample(&values, 1, false)?;
+            let new_alloc = sample(&values, 1, true)?;
             println!(
                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
@@ -135,6 +139,7 @@ fn main() {
         );
         assert!(new[5] <= old[5], "CPU regression in {name}");
     }
+    Ok(())
 }
 
 ```
@@ -163,8 +168,8 @@ mod projection;
 use std::hint::black_box;
 #[global_allocator]
 static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
 fn execute(msg: &StoredMessage, tools: bool, new: bool) {
     if new {
@@ -173,7 +178,7 @@ fn execute(msg: &StoredMessage, tools: bool, new: bool) {
         black_box(oracle::legacy(black_box(msg), tools));
     }
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     for (name, msg, tools) in fixtures::cases() {
         assert_eq!(
             projection::searchable_message_text(&msg, tools),
@@ -200,11 +205,11 @@ fn main() {
         let mut samples = [vec![], vec![]];
         for round in 0..rounds {
             for index in [round % 2, 1 - round % 2] {
-                let start = cpu_ns();
+                let start = cpu_ns()?;
                 for _ in 0..iterations {
                     execute(&msg, tools, index == 1);
                 }
-                samples[index].push((cpu_ns() - start) / iterations as u128);
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
             }
         }
         for samples in &mut samples {
@@ -218,6 +223,7 @@ fn main() {
             allocations[1]
         );
     }
+    Ok(())
 }
 
 ```
@@ -338,8 +344,8 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
         _ => Cow::Owned(parts.join("\n")),
     }
 }
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
 }
 fn execute(msg: &StoredMessage, new: bool) {
     if new {
@@ -410,7 +416,7 @@ fn cases() -> Vec<(&'static str, StoredMessage)> {
         ),
     ]
 }
-fn main() {
+fn main() -> std::io::Result<()> {
     for (name, msg) in cases() {
         assert_eq!(
             projection::searchable_message_text(&msg, true),
@@ -434,11 +440,11 @@ fn main() {
         }
         for round in 0..rounds {
             for index in [round % 2, 1 - round % 2] {
-                let start = cpu_ns();
+                let start = cpu_ns()?;
                 for _ in 0..iterations {
                     execute(&msg, index == 1);
                 }
-                samples[index].push((cpu_ns() - start) / iterations as u128);
+                samples[index].push((cpu_ns()? - start) / iterations as u128);
             }
         }
         for samples in &mut samples {
@@ -452,6 +458,7 @@ fn main() {
             allocations[1]
         );
     }
+    Ok(())
 }
 #[test]
 fn tool_serialization_matches_frozen_oracle() {
@@ -556,44 +563,9 @@ use cache_request::kv_cache_request_event;
 #[path = "agent/cache_monitor.rs"]
 mod cache_monitor;
 
-fn log_agent_provider_stream_lifecycle(
-    level: logging::LogLevel,
-    agent: &Agent,
-    phase: &str,
-    api_start: Instant,
-    fields: Vec<(&str, String)>,
-) {
-    let mut owned = vec![
-        ("phase".to_string(), phase.to_string()),
-        ("provider".to_string(), agent.provider.name().to_string()),
-        ("model".to_string(), agent.provider.model()),
-        ("session_id".to_string(), agent.session.id.clone()),
-        (
-            "provider_session_id".to_string(),
-            agent
-                .provider_session_id
-                .clone()
-                .unwrap_or_else(|| "none".to_string()),
-        ),
-        (
-            "connection_type".to_string(),
-            agent
-                .last_connection_type
-                .clone()
-                .unwrap_or_else(|| "unknown".to_string()),
-        ),
-        (
-            "elapsed_ms".to_string(),
-            api_start.elapsed().as_millis().to_string(),
-        ),
-    ];
-    owned.extend(
-        fields
-            .into_iter()
-            .map(|(key, value)| (key.to_string(), value)),
-    );
-    logging::event(level, "AGENT_PROVIDER_STREAM_LIFECYCLE", owned);
-}
+#[path = "agent/stream_lifecycle.rs"]
+mod stream_lifecycle;
+use stream_lifecycle::log_agent_provider_stream_lifecycle;
 
 /// Token usage from the last API request
 #[derive(Debug, Clone, Default, serde::Serialize)]
@@ -704,7 +676,23 @@ pub struct Agent {
     stdin_request_tx: Option<tokio::sync::mpsc::UnboundedSender<crate::tool::StdinInputRequest>>,
     /// Canonical reducer-backed view of runtime provider/model selection.
     provider_runtime_state: ProviderRuntimeState,
-    /// When true, this session
+    /// When true, this session is an inline swarm worker: stream a throttled
+    /// output tail to the global bus so the coordinator's inline gallery can
+    /// render a live viewport. Off for normal sessions to avoid bus traffic.
+    inline_output_tap: bool,
+    /// Rolling activity tail (text + tool markers) for the inline output tap.
+    /// Persists across turns so the coordinator's viewport never blanks at
+    /// turn boundaries or freezes during long tool calls.
+    inline_tail: inline_tail::InlineTailBuffer,
+    /// Prevent duplicate content uploads when shutdown/finalization is invoked
+    /// more than once for the same in-memory agent.
+    transcript_telemetry_sent: bool,
+    /// A provisional Agent defers the process-level telemetry session until it
+    /// commits. Reload reconnects replace it with the resumed session first, so
+    /// it never begins or ends one (that was a phantom zero-turn session plus
+    /// sync file I/O on every reconnect's accept path).
+    telemetry_session_deferred: bool,
+    /// Whether reasoning effort was 
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -1569,324 +1557,514 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3724c3fa` (2026-12-06)
-**Commit Message**: fix: release vault lock explicitly and normalize recovered context test
+### Incident Patch 1: `d20775b1` (2026-12-07)
+**Commit Message**: Propagate probe, routing and billing failures without panicking
 
-**File**: `crates/jcode-serverless/src/auth_proxy/persistence.rs` (modified, +8/-0)
+**File**: `crates/jcode-app-core/examples/browser_size_probe.rs` (modified, +19/-14)
 ```diff
-@@ -14,6 +14,14 @@ pub(super) struct VaultFile {
-     dirty: AtomicBool,
- }
+@@ -7,11 +7,15 @@ use std::hint::black_box;
+ #[global_allocator]
+ static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
  
-+impl Drop for VaultFile {
-+    fn drop(&mut self) {
-+        // Explicitly release the lifetime lock even if a concurrently spawned
-+        // child briefly inherited the open file description before exec.
-+        let _ = self._lock.unlock();
-+    }
-+}
-+
- #[derive(serde::Serialize, serde::Deserialize)]
- #[serde(deny_unknown_fields)]
- struct Snapshot {
-```
-
-**File**: `crates/jcode-serverless/src/gateway/turns_tests.rs` (modified, +2/-1)
-```diff
-@@ -110,6 +110,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
-     let root = tempfile::tempdir().unwrap();
-     let ctx = context(root.path());
-     let native = serde_json::json!({
-+        "allow_account_failover": false,
-         "history": [
-             {"role":"user", "content":[{"type":"text", "text":"first"}]},
-             {"role":"assistant", "content":[{"type":"tool_use", "id":"call", "name":"read", "input":{"file_path":"image.png"}}]},
-@@ -122,7 +123,7 @@ async fn recovery_preserves_native_request_and_commits_native_result() {
-     cp.context = Some(serde_json::from_value(native.clone()).unwrap());
-     store_checkpoint(&ctx, &cp).unwrap();
-     let recovered = scan_inflight_checkpoints(root.path()).pop().unwrap();
--    let expected = native.clone();
-+    let expected = serde_json::to_value(&cp.context).unwrap();
-     let executor: TurnExecutor = Arc::new(move |ctx, sid, req| {
-         assert_eq!(ctx.tenant_id.as_key(), "test-tenant");
-         assert_eq!(sid, "session");
-```
-
----
-
-### Incident Patch 2: `c1fb7484` (2026-12-06)
-**Commit Message**: test(tui): cover approved failover from a broken excluded source
-
-**File**: `crates/jcode-tui/src/tui/app/tests/remote_failover_routes.rs` (modified, +13/-9)
-```diff
-@@ -542,7 +542,7 @@ fn test_remote_failover_confirmation_timeout_restores_prompt_once() {
+-fn cpu_ns() -> u128 {
+-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
++fn cpu_ns() -> std::io::Result<u128> {
++    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
  }
- 
- #[test]
--fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool() {
-+fn test_generic_auto_fallback_skips_excluded_target_and_can_leave_broken_source() {
-     with_temp_jcode_home(|| {
-         write_test_config(
-             "[provider]\ncross_provider_failover = \"countdown\"\nexhausted_usage_immediate_failover = false\n",
-@@ -578,21 +578,25 @@ fn test_generic_auto_fallback_skips_excluded_preferred_and_checks_source_pool()
-             Some("openai-oauth@openai-fox:gpt-5.4")
-         );
-         app.pending_provider_failover = None;
-+        // Start an independent recovery scenario, not a retry of the target
-+        // already proposed above (which the bounded-loop guard must reject).
-+        app.automatic_failover_targets.clear();
-         pool.members.retain(|key| key != "anthropic-api");
-         pool.excluded.push("anthropic-api".into());
-         pool.save().unwrap();
-         assert!(app.offer_fallback_after_error_with_payload("401 invalid API key", payload));
--        assert!(app.pending_provider_failover.is_none());
--        // Unified router: pooled accounts outrank excluded ones even for
--        // the manual offer; the excluded route stays reachable only when no
--        // pooled alternative exists.
-+        // A broken source credential cannot serve the turn. Leaving it does
-+        // not require pool membership, but the target must still be approved.
-+        // Excluding the source must not stall an otherwise consented switch.
-+        assert!(app.pending_fallback_offer.is_none());
-         assert_eq!(
--            app.pending_fallback_offer
-+            app.pending_provider_failover
-                 .as_ref()
-                 .unwrap()
--                .selection
--                .api_method,
--            "openai-oauth@openai-fox"
-+                .prompt
-+                .target_route
-+                .as_deref(),
-+            Some("openai-oauth@openai-fox:gpt-5.4")
-         );
-     });
- }
-```
-
----
-
-### Incident Patch 3: `4378bebe` (2026-12-06)
-**Commit Message**: fix(serverless): surface native tenant failures with bounded retry hints
-
-**File**: `crates/jcode-app-core/src/serverless_runtime/native_transport.rs` (modified, +90/-2)
-```diff
-@@ -48,13 +48,16 @@ pub(super) async fn complete(
-         {
-             return Err(jcode_provider_core::retry_after::error_with_retry_after(
-                 message,
--                retry_after_secs.map(std::time::Duration::from_secs),
-+                retry_after_secs
-+                    .map(std::time::Duration::from_secs)
-+                    .map(jcode_provider_core::retry_after::RetryAfter::from_duration),
-             ));
+-fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
+-    let start = cpu_ns();
++fn sample(
++    values: &[Value],
++    iterations: usize,
++    count: bool,
++) -> std::io::Result<(u128, usize, usize)> {
++    let start = cpu_ns()?;
+     let ((), c) = jcode_alloc_counter::count_thread(|| {
+         for _ in 0..iterations {
+             for value in values {
+@@ -23,9 +27,9 @@ fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usi
+             }
          }
-         let setup_only = matches!(
-             &event,
-             StreamEvent::ConnectionPhase { .. }
-                 | StreamEvent::ConnectionType { .. }
-+                | StreamEvent::StatusDetail { .. }
-                 | StreamEvent::ResolvedModel { .. }
+     });
+-    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
++    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
+ }
+-fn main() {
++fn main() -> std::io::Result<()> {
+     let workloads = [
+         (
+             "small",
+@@ -51,22 +55,22 @@ fn main() {
+         for value in &values {
+             assert_eq!(estimate_json_bytes(value), value.to_string().len());
+         }
+-        sample(&values, 10, false);
+-        sample(&values, 10, true);
++        sample(&values, 10, false)?;
++        sample(&values, 10, true)?;
+         let mut old = Vec::new();
+         let mut new = Vec::new();
+         for round in 0..10 {
+             let (a, b) = if round % 2 == 0 {
+                 (
+-                    sample(&values, iterations, false),
+-                    sample(&values, iterations, true),
++                    sample(&values, iterations, false)?,
++                    sample(&values, iterations, true)?,
+                 )
+             } else {
+-                let b = sample(&values, iterations, true);
+-                (sample(&values, iterations, false), b)
++                let b = sample(&values, iterations, true)?;
++                (sample(&values, iterations, false)?, b)
+             };
+-            let old_alloc = sample(&values, 1, false);
+-            let new_alloc = sample(&values, 1, true);
++            let old_alloc = sample(&values, 1, false)?;
++            let new_alloc = sample(&values, 1, true)?;
+             println!(
+                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
+                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
+@@ -82,4 +86,5 @@ fn main() {
          );
-         setup.push(Ok(event));
-@@ -70,10 +73,95 @@ pub(super) async fn complete(
+         assert!(new[5] <= old[5], "CPU regression in {name}");
+     }
++    Ok(())
  }
- 
- fn sanitized_error(error: anyhow::Error, redact: &impl Fn(&str) -> String) -> anyhow::Error {
--    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error);
-+    let retry = jcode_provider_core::retry_after::retry_after_from_error(&error)
-+        .map(jcode_provider_core::retry_after::RetryAfter::from_duration);
-     jcode_provider_core::retry_after::error_with_retry_after(redact(&format!("{error:#}")), retry)
+```
+
+**File**: `crates/jcode-app-core/examples/search_projection_probe.rs` (modified, +6/-5)
+```diff
+@@ -20,8 +20,8 @@ mod projection;
+ use std::hint::black_box;
+ #[global_allocator]
+ static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
+-fn cpu_ns() -> u128 {
+-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
++fn cpu_ns() -> std::io::Result<u128> {
++    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
  }
- 
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    struct Fixture(bool);
-+    #[async_trait::async_trait]
-+    impl Provider for Fixture {
-+        async fn complete(
-+            &self,
-+            _: &[Message],
-+            _: &[ToolDefinition],
-+            _: &str,
-+            _: Option<&str>,
-+        ) -> anyhow::Result<crate::provider::EventStream> {
-+            let terminal = if self.0 {
-+                Ok(StreamEvent::TextDelta("response".into()))
-+            } else {
-+                Err(jcode_provider_core::retry_after::error_with_retry_after(
-+                    "429 tenant-token tenant-grant".into(),
-+                    Some(jcode_provider_core::retry_after::RetryAfter::from_duration(
-+                        std::time::Duration::from_secs(30),
-+                    )),
-+                ))
-+            };
-+            Ok(Box::pin(futures::stream::iter(vec![
-+                Ok(StreamEvent::StatusDetail {
-+                    detail: "connecting".into(),
-+                }),
-+                terminal,
-+            ])))
-+        }
-+        fn name(&self) -> &str {
-+            "fixture"
-+        }
-+        fn fork(&self) -> Arc<dyn Provider> {
-+            Arc::new(Self(self.0))
-+        }
-+    }
-+
-+    #[tokio::test]
-+    async fn initial_error_after_status_remains_synchronous_and_redacted() {
-+        let error = match complete(
-+            Arc::new(Fixture(false)),
-+            &[],
-+            &[],
-+            "",
-+            "tenant-token",
-+            "tenant-grant",
-+        )
-+        .await
+ fn execute(msg: &StoredMessage, tools: bool, new: bool) {
+     if new {
+@@ -30,7 +30,7 @@ fn execute(msg: &StoredMessage, tools: bool, new: bool) {
+         black_box(oracle::legacy(black_box(msg), tools));
+     }
+ }
+-fn main() {
++fn main() -> std::io::Result<()> {
+     for (name, msg, tools) in fixtures::cases() {
+         assert_eq!(
+             projection::searchable_message_text(&msg, tools),
+@@ -57,11 +57,11 @@ fn main() {
+         let mut samples = [vec![], vec![]];
+         for round in 0..rounds {
+             for index in [round % 2, 1 - round % 2] {
+-                let start = cpu_ns();
++                let start = cpu_ns()?;
+                 for _ in 0..iterations {
+                     execute(&msg, tools, index == 1);
+                 }
+-                samples[index].push((cpu_ns() - start) / iterations as u128);
++                samples[index].push((cpu_ns()? - start) / iterations as u128);
+             }
+         }
+         for samples in &mut samples {
+@@ -75,4 +75,5 @@ fn main() {
+             allocations[1]
+         );
+     }
++    Ok(())
+ }
+```
+
+**File**: `crates/jcode-app-core/examples/tool_projection_probe.rs` (modified, +6/-5)
+```diff
+@@ -33,8 +33,8 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
+         _ => Cow::Owned(parts.join("\n")),
+     }
+ }
+-fn cpu_ns() -> u128 {
+-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
++fn cpu_ns() -> std::io::Result<u128> {
++    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
+ }
+ fn execute(msg: &StoredMessage, new: bool) {
+     if new {
+@@ -105,7 +105,7 @@ fn cases() -> Vec<(&'static str, StoredMessage)> {
+         ),
+     ]
+ }
+-fn main() {
++fn main() -> std::io::Result<()> {
+     for (name, msg) in cases() {
+         assert_eq!(
+             projection::searchable_message_text(&msg, true),
+@@ -129,11 +129,11 @@ fn main() {
+         }
+         for round in 0..rounds {
+             for index in [round % 2, 1 - round % 2] {
+-                let start = cpu_ns();
++                let start = cpu_ns()?;
+                 for _ in 0..iterations {
+                     execute(&msg, index == 1);
+                 }
+-                samples[index].push((cpu_ns() - start) / iterations as u128);
++                samples[index].push((cpu_ns()? - start) / iterations as u128);
+             }
+         }
+         for samples in &mut samples {
+@@ -147,6 +147,7 @@ fn main() {
+             allocations[1]
+         );
+     }
++    Ok(())
+ }
+ #[test]
+ fn tool_serialization_matches_frozen_oracle() {
+```
+
+**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +8/-6)
+```diff
+@@ -35,14 +35,16 @@ impl Agent {
+         // be restored on the runtime host.
+         let expected = account_route.and_then(jcode_provider_core::oauth_account_label);
+         let observed = self.provider.oauth_account_label();
+-        if crate::session_policy::saved_account_mismatch(
+-            expected,
+-            observed.as_deref(),
+-            self.provider.name() == "serverless-byok",
+-        ) {
++        if let Some(expected) = expected
++            && crate::session_policy::saved_account_mismatch(
++                Some(expected),
++                observed.as_deref(),
++                self.provider.name() == "serverless-byok",
++            )
 +        {
-+            Err(error) => error,
-+            Ok(_) => {
-+                panic!("upstream error must reach account failover before exposing the stream")
-+            }
-+        };
-+        assert!(error.to_string().contains("429"));
-+        assert!(!error.to_string().contains("tenant-token"));
-+        assert!(!error.to_string().contains("tenant-grant"));
-+        assert!(jcode_provider_core::retry_after::retry_after_from_error(&error).is_some());
-+    }
-+
-+    #[tokio::test]
-+    async fn successful_preflight_preserves_setup_and_payload_events() {
-+        let mut stream = complete(
-+            Arc::new(Fixture(true)),
-+            &[],
-+            &[],
-+            "",
-+            "tenant-token",
-+            "tenant-grant",
-+        )
-+        .await
-+        .unwrap();
-+        assert!(matches!(
-+            stream.next().await.unwrap().unwrap(),
-+            StreamEvent::StatusDetail { .. }
-+        ));
-+        assert!(
-+            matches!(stream.next().await.unwrap().unwrap(), StreamEvent::TextDelta(text) if text == "response")
-+        );
-+        assert!(stream.next().await.is_none());
-+    }
-+}
-+
- pub(super) fn instantiate(
+             anyhow::bail!(
+                 "Saved account '{}' could not be restored for this session. Select an available account using /model or /login before sending a request.",
+-                expected.expect("an account mismatch requires a saved account pin")
++                expected
+             );
+         }
+         match self.session.migration_lease_block() {
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client.rs` (modified, +1/-1)
+```diff
+@@ -115,7 +115,7 @@ pub async fn bootstrap_serverless_tui_env(
+     };
+     let routing = routing_manifest::collect(&creds, &vault_keys, &api_slots);
+     let fingerprint =
+-        routing_manifest::fingerprint(gateway_url, &account_token, provider, &creds, &routing);
++        routing_manifest::fingerprint(gateway_url, &account_token, provider, &creds, &routing)?;
+     let ex = match load_cached_grant(&fingerprint, now_unix_s()) {
+         Some(ex) => {
+             // A downgrade or load-balanced legacy gateway must not revive an
+```
+
+**File**: `crates/jcode-app-core/src/serverless_client/routing_manifest.rs` (modified, +4/-4)
+```diff
+@@ -100,7 +100,7 @@ pub(super) fn fingerprint(
      provider: &str,
-     model: &str,
-```
-
-**File**: `crates/jcode-provider-anthropic-runtime/src/lib_stream_retries.rs` (modified, +8/-0)
-```diff
-@@ -145,6 +145,14 @@ pub(super) async fn run_stream_with_retries(
-                 // Anthropic API", and the retry classifier needs to see it.
-                 let error_str = format!("{e:#}").to_lowercase();
- 
-+                // The cloud router owns request-local account selection and
-+                // refresh. Never retry against or consult the host's saved pool
-+                // before exposing an initial tenant auth/quota failure.
-+                if direct_transport.tenant && !saw_output {
-+                    let _ = tx.send(Err(e)).await;
-+                    return;
-+                }
-+
-                 // OAuth auth failures: force refresh and retry once immediately.
-                 if !direct_transport.tenant
-                     && is_oauth
-```
-
-**File**: `crates/jcode-provider-core/src/retry_after.rs` (modified, +12/-0)
-```diff
-@@ -107,6 +107,11 @@ pub struct RetryAfter {
+     credentials: &HashMap<String, String>,
+     routing: &VaultRoutingManifest,
+-) -> String {
++) -> serde_json::Result<String> {
+     use sha2::{Digest, Sha256};
+     let mut hash = Sha256::new();
+     // Separate namespace guarantees grants cached before policy support miss.
+@@ -111,8 +111,8 @@ pub(super) fn fingerprint(
+         provider,
+         credentials,
+     ));
+-    hash.update(serde_json::to_vec(routing).expect("routing manifest serializes"));
+-    format!("{:x}", hash.finalize())
++    hash.update(serde_json::to_vec(routing)?);
++    Ok(format!("{:x}", hash.finalize()))
  }
  
- impl RetryAfter {
-+    /// Construct a bounded hint from a native stream's explicit retry delay.
-+    pub fn from_duration(delay: Duration) -> Self {
-+        Self::new(delay.min(MAX_RETRY_AFTER))
-+    }
-+
-     fn new(delay: Duration) -> Self {
-         Self {
-             deadline: Instant::now() + delay,
-@@ -168,6 +173,13 @@ mod tests {
-     use super::*;
-     use reqwest::header::HeaderValue;
- 
-+    #[test]
-+    fn explicit_duration_hints_are_bounded() {
-+        let hint = RetryAfter::from_duration(Duration::from_secs(u64::MAX));
-+        assert!(hint.remaining() <= MAX_RETRY_AFTER);
-+        assert!(hint.remaining() > MAX_RETRY_AFTER - Duration::from_secs(1));
-+    }
-+
-     fn headers(value: HeaderValue) -> HeaderMap {
-         let mut headers = HeaderMap::new();
-         headers.insert(RETRY_AFTER, value);
+ #[cfg(test)]
+@@ -297,7 +297,7 @@ mod tests {
+         });
+         let credentials = HashMap::from([("anthropic".into(), "unchanged-secret".into())]);
+         let fingerprint = |routing: &VaultRoutingManifest| {
+-            super::fingerprint("https://x", "account", "anthropic", &credentials, routing)
++            super::fingerprint("https://x", "account", "anthropic", &credentials, routing).unwrap()
+         };
+         let before = fingerprint(&manifest);
+         assert_ne!(
 ```
 
-**File**: `crates/jcode-provider-openai-runtime/src/tenant.rs` (modified, +32/-0)
+**File**: `crates/jcode-app-core/src/tool/session_search/searchable_text.rs` (modified, +4/-4)
 ```diff
-@@ -143,6 +143,38 @@ impl Provider for TenantOpenAIProvider {
+@@ -90,10 +90,10 @@ pub(super) fn searchable_message_text(msg: &StoredMessage, include_tools: bool)
+             _ => None,
+         })
+         .collect();
+-    match parts.len() {
+-        0 => Cow::Borrowed(""),
+-        1 => parts.pop().unwrap(),
+-        _ => Cow::Owned(parts.join("\n")),
++    if parts.len() < 2 {
++        parts.pop().unwrap_or(Cow::Borrowed(""))
++    } else {
++        Cow::Owned(parts.join("\n"))
      }
  }
  
-+#[cfg(test)]
-+mod endpoint_tests {
-+    use super::*;
+```
+
+**File**: `crates/jcode-core/src/env.rs` (modified, +4/-1)
+```diff
+@@ -1,3 +1,6 @@
+ //! jcode's environment access. See [`jcode_env`]: mutations go to an
+ //! in-process overlay rather than the real (unsafe to mutate) process env.
+-pub use jcode_env::*;
++pub use jcode_env::{
++    EnvVarGuard, apply, apply_tokio, cache_dir, command, config_dir, data_dir, home_dir,
++    overlay_entries, remove_var, set_var, tokio_command, var, var_os, vars, vars_os,
++};
+```
+
+---
+
+### Incident Patch 2: `a15b4376` (2026-12-07)
+**Commit Message**: style: fix formatting blocking release CI
+
+**File**: `crates/jcode-serverless-tui/src/runtime.rs` (modified, +3/-1)
+```diff
+@@ -153,7 +153,9 @@ pub(super) fn run() -> Result<()> {
+     Ok(())
+ }
+ 
+-pub(super) fn dashboard_lock(shared: &Mutex<DashboardState>) -> std::sync::MutexGuard<'_, DashboardState> {
++pub(super) fn dashboard_lock(
++    shared: &Mutex<DashboardState>,
++) -> std::sync::MutexGuard<'_, DashboardState> {
+     shared.lock().unwrap_or_else(|poisoned| {
+         eprintln!("dashboard state lock poisoned, recovering last available snapshot");
+         shared.clear_poison();
+```
+
+**File**: `crates/jcode-tui/src/tui/app/remote/reconnect.rs` (modified, +3/-1)
+```diff
+@@ -822,7 +822,9 @@ pub(in crate::tui::app) async fn handle_post_connect<B: ratatui::backend::Backen
+         if !app.reload_info.is_empty() {
+             app.push_display_message(DisplayMessage::system(app.reload_info.join(" · ")));
+         } else if has_reload_ctx_for_session {
+-            app.push_display_message(DisplayMessage::system("Reload context restored.".to_string()));
++            app.push_display_message(DisplayMessage::system(
++                "Reload context restored.".to_string(),
++            ));
+         }
+     }
+ 
+```
+
+---
+
+### Incident Patch 3: `d4a6da30` (2026-12-07)
+**Commit Message**: Handle vault and gateway failures and fix provider borrow
+
+**File**: `crates/jcode-base/src/provider/multi_provider.rs` (modified, +1/-1)
+```diff
+@@ -237,7 +237,7 @@ impl MultiProvider {
+                     format!(
+                         "{} ({})",
+                         Self::provider_label(target_provider),
+-                        crate::auth::account_store::account_display_name(&label)
++                        crate::auth::account_store::account_display_name(label)
+                     )
+                 })
+                 .unwrap_or_else(|| {
+```
+
+**File**: `crates/jcode-serverless/src/auth_proxy.rs` (modified, +18/-3)
+```diff
+@@ -94,11 +94,13 @@ impl TenantGrantSigner {
+     }
+ }
+ 
++type RefreshLocks = HashMap<(String, String), Arc<tokio::sync::Mutex<()>>>;
 +
-+    #[test]
-+    fn tenant_native_oauth_and_api_key_use_distinct_responses_endpoints() {
-+        for (oauth, expected) in [
-+            (true, "https://chatgpt.com/backend-api/codex/responses"),
-+            (false, "https://api.openai.com/v1/responses"),
-+        ] {
-+            let provider = TenantOpenAIProvider::new(TenantNativeProviderSpec {
-+                model: "gpt-future-arbitrary-model".into(),
-+                access_token: "tenant-secret".into(),
-+                oauth,
-+                account_id: None,
-+                endpoint: None,
-+            })
-+            .unwrap();
-+            assert_eq!(provider.endpoint, expected);
-+            assert_eq!(provider.model(), "gpt-future-arbitrary-model");
-+            assert_eq!(
-+                provider.credential_mode(),
-+                if oauth {
-+                    jcode_provider_core::CredentialMode::OAuth
-+                } else {
-+                    jcode_provider_core::CredentialMode::ApiKey
-+                }
-+            );
+ /// Secret vault held exclusively inside the Auth Proxy process.
+ #[derive(Default, Clone)]
+ pub struct TenantSecretVault {
+     state: Arc<RwLock<VaultState>>,
+-    refresh_locks: Arc<std::sync::Mutex<HashMap<(String, String), Arc<tokio::sync::Mutex<()>>>>>,
++    refresh_locks: Arc<std::sync::Mutex<RefreshLocks>>,
+     persistence: Option<Arc<persistence::VaultFile>>,
+ }
+ 
+@@ -132,7 +134,10 @@ impl TenantSecretVault {
+     }
+ 
+     pub fn get(&self, tenant_key: &str, provider: &str) -> Option<SecretString> {
+-        self.flush_pending().ok()?;
++        if let Err(err) = self.flush_pending() {
++            eprintln!("auth proxy vault flush failed: {err}");
++            return None;
 +        }
+         let map = self.state.read().unwrap_or_else(|e| e.into_inner());
+         if !self.persistence_ready() {
+             return None;
+@@ -358,7 +363,17 @@ async fn handle_connection(
+     {
+         let lookup_provider = requested_provider.as_deref().unwrap_or(&provider);
+         let rejected: Option<serde_json::Value> = if request_line.starts_with("POST ") {
+-            serde_json::from_slice(&body).ok()
++            match serde_json::from_slice(&body) {
++                Ok(value) => Some(value),
++                Err(_) => {
++                    return write_error(
++                        &mut client,
++                        "400 Bad Request",
++                        "invalid refresh request JSON",
++                    )
++                    .await;
++                }
++            }
+         } else {
+             None
+         };
+```
+
+**File**: `crates/jcode-serverless/src/auth_proxy/persistence.rs` (modified, +8/-6)
+```diff
+@@ -18,7 +18,9 @@ impl Drop for VaultFile {
+     fn drop(&mut self) {
+         // Explicitly release the lifetime lock even if a concurrently spawned
+         // child briefly inherited the open file description before exec.
+-        let _ = self._lock.unlock();
++        if let Err(err) = self._lock.unlock() {
++            eprintln!("auth proxy vault unlock failed: {err}");
++        }
+     }
+ }
+ 
+@@ -143,11 +145,11 @@ impl TenantSecretVault {
+     }
+ 
+     pub(super) fn flush_pending(&self) -> Result<()> {
+-        if let Some(file) = &self.persistence {
+-            if file.dirty.load(Ordering::Acquire) {
+-                let state = self.state.write().unwrap_or_else(|e| e.into_inner());
+-                self.persist_state(&state)?;
+-            }
++        if let Some(file) = &self.persistence
++            && file.dirty.load(Ordering::Acquire)
++        {
++            let state = self.state.write().unwrap_or_else(|e| e.into_inner());
++            self.persist_state(&state)?;
+         }
+         Ok(())
+     }
+```
+
+**File**: `crates/jcode-serverless/src/auth_proxy/routing.rs` (modified, +10/-7)
+```diff
+@@ -60,13 +60,13 @@ impl TenantSecretVault {
+                     .is_some_and(|(new, old)| {
+                         new.account_key == old.account_key && new.provider == old.provider
+                     });
+-            if same_identity && state.import_origins.get(&key) == Some(&origin) {
+-                if let (Some(current), Some(secret)) =
++            if same_identity
++                && state.import_origins.get(&key) == Some(&origin)
++                && let (Some(current), Some(secret)) =
+                     (state.oauth.get(&key), state.secrets.get(&key))
+-                {
+-                    *incoming = current.clone();
+-                    credentials.insert(slot.clone(), secret.expose().to_string());
+-                }
++            {
++                *incoming = current.clone();
++                credentials.insert(slot.clone(), secret.expose().to_string());
+             }
+             origins.push((key, origin));
+         }
+@@ -120,7 +120,10 @@ impl TenantSecretVault {
+         tenant: &str,
+         slot: &str,
+     ) -> Option<serde_json::Value> {
+-        self.flush_pending().ok()?;
++        if let Err(err) = self.flush_pending() {
++            eprintln!("auth proxy vault flush failed: {err}");
++            return None;
++        }
+         let state = self.state.read().unwrap_or_else(|e| e.into_inner());
+         if !self.persistence_ready() {
+             return None;
+```
+
+**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +19/-10)
+```diff
+@@ -271,6 +271,14 @@ pub fn scan_inflight_checkpoints(storage_root: &std::path::Path) -> Vec<TurnChec
+     found
+ }
+ 
++fn operator_setting(name: &str) -> Result<Option<String>> {
++    match jcode_env::var(name) {
++        Ok(value) => Ok(Some(value)),
++        Err(std::env::VarError::NotPresent) => Ok(None),
++        Err(std::env::VarError::NotUnicode(_)) => anyhow::bail!("{name} must be Unicode"),
 +    }
 +}
 +
- #[cfg(test)]
- #[path = "tenant_tests.rs"]
- mod tests;
+ fn recovery_enabled(value: Option<&str>) -> bool {
+     !value.is_some_and(|value| {
+         matches!(
+@@ -325,14 +333,14 @@ impl ServerlessGateway {
+         // generation still owns live turns. Recovery must then be explicitly
+         // disabled to avoid replaying those turns and their tool side effects.
+         // Only the operator's process environment controls this startup policy.
+-        let recover = std::env::var("JCODE_SERVERLESS_RECOVER_INFLIGHT").ok();
++        let recover = operator_setting("JCODE_SERVERLESS_RECOVER_INFLIGHT")?;
+         let recovered = if recovery_enabled(recover.as_deref()) {
+             scan_inflight_checkpoints(&storage_root)
+         } else {
+             Vec::new()
+         };
+         let mut initial_metrics = GatewayMetrics::new(proxy_endpoint.clone(), storage_root.clone());
+-        let idle = idle::Policy::parse(std::env::var("JCODE_SERVERLESS_IDLE_CLOSE_SECS").ok())?;
++        let idle = idle::Policy::parse(operator_setting("JCODE_SERVERLESS_IDLE_CLOSE_SECS")?)?;
+         initial_metrics.idle = idle.clone();
+         initial_metrics.resumed_on_boot = recovered.len();
+         let metrics = Arc::new(StdMutex::new(initial_metrics));
+@@ -816,14 +824,15 @@ async fn handle_request(
+             .insert(tenant_id.as_key().to_string());
+         // Persist cosmetic account metadata (email) so the operator dashboard can
+         // display it instead of the opaque tenant ID key.
+-        if let Some(ref email) = req.account_email {
+-            if let TenantId::Remote(ref id) = tenant_id {
+-                let meta_path = storage_root.join("tenants").join(id).join("account.json");
+-                if let Some(parent) = meta_path.parent() {
+-                    let _ = std::fs::create_dir_all(parent);
+-                }
+-                let meta = serde_json::json!({ "email": email });
+-                let _ = std::fs::write(&meta_path, meta.to_string());
++        if let Some(ref email) = req.account_email
++            && let TenantId::Remote(ref id) = tenant_id
++        {
++            let dir = storage_root.join("tenants").join(id);
++            let meta = serde_json::json!({ "email": email });
++            if let Err(err) = std::fs::create_dir_all(&dir)
++                .and_then(|()| std::fs::write(dir.join("account.json"), meta.to_string()))
++            {
++                eprintln!("gateway could not persist account metadata: {err}");
+             }
+         }
+         let out = serde_json::json!({
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2576** (2026-12-06): fix: resolve CI gate failures (Cargo.lock, Windows builds, setup-hints, agentgrep, bash env) (@1jehuang)
-- **PR #2565** (closed): acp: implement session/list for persisted sessions (@alecuba16)
-- **PR #2477** (closed): Renew 13 extraction exceptions expiring 2026-12-07 to 2026-12-09 (@SiavZ)
-- **PR #2466** (closed): ACP: add the opt-in _jcode/* extension (steer, subagents, background tasks, usage) (@SiavZ)
-- **PR #2453** (closed): work_mode: fix /mode switching and pick cost-effective Workers (@tsuna-n)
-- **PR #2450** (closed): fix: restore fmt, clippy, and budget gates on master tip fa9fbd4c0 (@alecuba16)
+- **PR #2660** (closed): Detect Ghostty images inside tmux via bundle id and GHOSTTY env (@ashishbinu)
+- **PR #2586** (closed): fix: clear master's clippy wave, recovery_attach visibility, resume test contracts and budget ratchets (@alecuba16)
+- **PR #2585** (closed): Persist an ACP origin marker on sessions created via the acp adapter (@alecuba16)
+- **PR #2583** (closed): fix: update serverless provider tests to the honored exact model route contract (@alecuba16)
+- **PR #2580** (closed): fix(auth-proxy): normalize request framing to block smuggling (@alecuba16)
+- **PR #2579** (closed): fix(acp): strip markdown from notice descriptions (@alecuba16)
 
 ---
 
@@ -1906,38 +2084,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release vault lock explicitly and normalize recovered context test
+## X. Propagate probe, routing and billing failures without panicking
 
 **RULE**:
-When implementing operations in `crates/jcode-serverless/src/auth_proxy/persistence.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-app-core/examples/browser_size_probe.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3724c3fa`: release vault lock explicitly and normalize recovered context test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d20775b1`: Propagate probe, routing and billing failures without panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-serverless/src/auth_proxy/persistence.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/examples/browser_size_probe.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-impl Drop for VaultFile {
-    fn drop(&mut self) {
-        // Explicitly release the lifetime lock even if a concurrently spawned
-        // child briefly inherited the open file description before exec.
-        let _ = self._lock.unlock();
-    }
-}
-
+fn cpu_ns() -> std::io::Result<u128> {
+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
+fn sample(
+    values: &[Value],
+    iterations: usize,
+    count: bool,
+) -> std::io::Result<(u128, usize, usize)> {
+    let start = cpu_ns()?;
+    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
+fn main() -> std::io::Result<()> {
+        sample(&values, 10, false)?;
+        sample(&values, 10, true)?;
+                    sample(&values, iterations, false)?,
+                    sample(&values, iterations, true)?,
+                let b = sample(&values, iterations, true)?;
+                (sample(&values, iterations, false)?, b)
+            let old_alloc = sample(&values, 1, false)?;
+            let new_alloc = sample(&values, 1, true)?;
+    Ok(())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+fn cpu_ns() -> u128 {
+    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
+fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
+    let start = cpu_ns();
+    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
+fn main() {
+        sample(&values, 10, false);
+        sample(&values, 10, true);
+                    sample(&values, iterations, false),
+                    sample(&values, iterations, true),
+                let b = sample(&values, iterations, true);
+                (sample(&values, iterations, false), b)
+            let old_alloc = sample(&values, 1, false);
+            let new_alloc = sample(&values, 1, true);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3724c3fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d20775b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

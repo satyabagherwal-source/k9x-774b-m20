@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T02:02:02.289Z",
-    "lastVerified": "2026-12-08T02:02:02.289Z",
+    "lastChecked": "2026-12-08T02:12:32.076Z",
+    "lastVerified": "2026-12-08T02:12:32.076Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,8 +142,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T01:29:14.475Z",
-    "lastVerified": "2026-12-08T01:29:14.475Z",
+    "lastChecked": "2026-12-08T02:12:32.067Z",
+    "lastVerified": "2026-12-08T02:12:32.067Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -856,9 +856,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-12-07T16:45:28.131Z",
+    "lastChecked": "2026-12-08T02:12:27.086Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-12-07T16:45:28.131Z"
+    "lastVerified": "2026-12-08T02:12:27.086Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2814,14 +2814,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T11:03:44.055Z",
-    "lastVerified": "2026-12-06T11:03:44.055Z",
+    "lastChecked": "2026-12-08T02:12:22.070Z",
+    "lastVerified": "2026-12-08T02:12:22.070Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
+    "contentHash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 16,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2910,8 +2910,8 @@
     "officialUrl": "https://github.com/litmuschaos/litmus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-06T23:33:48.894Z",
-    "lastVerified": "2026-12-06T23:33:48.894Z",
+    "lastChecked": "2026-12-08T02:12:24.975Z",
+    "lastVerified": "2026-12-08T02:12:24.975Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-litmuschaos-litmus",
@@ -6449,9 +6449,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-06T21:30:09.592Z",
+    "lastChecked": "2026-12-08T02:12:29.458Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-06T21:30:09.592Z"
+    "lastVerified": "2026-12-08T02:12:29.458Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -9772,9 +9772,9 @@
   "maziyarpanahi-openmed": {
     "name": "openmed",
     "officialUrl": "https://github.com/maziyarpanahi/openmed",
-    "lastChecked": "2026-12-05T03:55:55.702Z",
+    "lastChecked": "2026-12-08T02:12:22.078Z",
     "revisionIdentifier": "337ae15b",
-    "lastVerified": "2026-12-05T03:55:55.702Z"
+    "lastVerified": "2026-12-08T02:12:22.078Z"
   },
   "magnetoid-seo-crawler": {
     "name": "SEO-Crawler",
@@ -12627,9 +12627,9 @@
   "unjs-ufo": {
     "name": "ufo",
     "officialUrl": "https://github.com/unjs/ufo",
-    "lastChecked": "2026-12-03T15:00:35.280Z",
+    "lastChecked": "2026-12-08T02:12:19.484Z",
     "revisionIdentifier": "f06c800d",
-    "lastVerified": "2026-12-03T15:00:35.280Z"
+    "lastVerified": "2026-12-08T02:12:19.484Z"
   },
   "jithin-sabu-purge-app": {
     "name": "jithin-sabu/purge-app",

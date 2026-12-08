@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T02:01:58.816Z",
+  "last_updated": "2026-12-08T02:12:23.598Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
-      "verified_at": "2026-12-06T11:03:45.542Z",
+      "content_hash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
+      "verified_at": "2026-12-08T02:12:23.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:03:45.542Z"
+      "last_updated": "2026-12-08T02:12:23.597Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",

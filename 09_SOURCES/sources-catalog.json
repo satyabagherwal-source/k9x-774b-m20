@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "b5810043",
+    "sourceVersion": "ac93e870",
     "license": "MIT",
-    "contentHash": "6e90ebf7d2f2be1974299ea57ebed5f65add726f2cf583253fc84e9c7786cd1c",
-    "lastHarvestedAt": "2026-12-06T11:03:45.533Z",
+    "contentHash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
+    "lastHarvestedAt": "2026-12-08T02:12:23.589Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {

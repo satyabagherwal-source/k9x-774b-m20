@@ -17003,3 +17003,4 @@
 | `CYCLE-20261208-MW96` | `2026-12-08T01:51:41.514Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12132` | Yes (`0adac5ed...`) |
 | `CYCLE-20261208-ZZ32` | `2026-12-08T02:01:51.710Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12863` | Yes (`e5e8e6e0...`) |
 | `CYCLE-20261208-04K2` | `2026-12-08T02:01:58.802Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12864` | Yes (`db142a84...`) |
+| `CYCLE-20261208-DIN3` | `2026-12-08T02:12:23.583Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12865` | Yes (`efae775f...`) |
