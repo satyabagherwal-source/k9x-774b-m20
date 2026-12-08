@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-08T10:47:44.912Z",
+  "last_updated": "2026-12-08T11:13:33.918Z",
   "total_verified_learnings": 9262,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f23f5ab1febd80fc806d4723a3c5bb9a5b88742cbab748f30cd8ff118fb9d114",
+      "content_hash": "28c05816a9677fa9e1163e485b58846c7ba86488f9094877a38f4b66f2f2e94e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T10:47:44.609Z"
+      "persisted_at": "2026-12-08T11:13:33.647Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d99c8a7dfc0a4bf3f784a902fa17a0950077a8f002815e2cda5c9b1ce024ca27",
+      "content_hash": "784d07d66a734197e840f4e770ecba9657759a20d04e1ff490cc68a79ed64293",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T10:47:44.912Z"
+      "persisted_at": "2026-12-08T11:13:33.918Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8080996be330b4902575b36a258332397a14ed8a6b94057b5cd743605787f322",
+      "content_hash": "1feababc557b1475b6b1d7b7913e6e50587e0996a3b7727ac93c86e64ddf90df",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T10:47:43.062Z"
+      "persisted_at": "2026-12-08T11:13:32.330Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "170261bc2e720e631fd36226ea385595b12929ad3515ee3c37ece1664d9c9c83",
+      "content_hash": "39ed4397d0fa519af1ef6aa138eda993733aac32a7fd11f7fd6c24ee20c53c44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T10:47:43.394Z"
+      "persisted_at": "2026-12-08T11:13:32.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -292648,7 +292648,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
+      "content_hash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "promoted_rules": [],
@@ -292657,7 +292657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T21:22:20.284Z",
+      "verified_at": "2026-12-08T11:13:19.136Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292674,9 +292674,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "8ce290e02f3d5ad8f4690852d4aa206e82ad3b8f4c45e165f5e74667ba991e77",
+      "content_hash": "56ccf1f41290be06df8b1c19f22378e455569af806fd599722e13a71b77cdcf0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:22:20.893Z"
+      "persisted_at": "2026-12-08T11:13:19.781Z"
     },
     "rule-9040": {
       "learning_id": "rule-9040",
@@ -292764,9 +292764,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5c4ea395ad5f6cd0dc0bf0cb4fa31791449b30e597398a8ce8e82dbfcb0a67c",
+      "content_hash": "2bb62d38ff702067e8316d22c85f0876753e65065f3eefbeb81ab3884d569b36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T21:22:43.543Z"
+      "persisted_at": "2026-12-08T11:13:31.314Z"
     },
     "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly": {
       "item_id": "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly",
@@ -370832,13 +370832,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S81C-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PFH9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd98d269e96469220082a0c9e367366d579daca199618df7708d0a4a9a4a37e3",
+      "content_hash": "3399bc27a076dc807f8315b929868fc573a26730984c427246246314c2a4f1f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T10:47:42.774Z"
+      "persisted_at": "2026-12-08T11:13:32.065Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -438356,13 +438356,13 @@
       "item_id": "candidate_directive-tooltips-fix-exception-when-a-hovered-channel-name-is-removed",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S96V-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PGHQ-tooltips-fix-exception-when-a-hovered-channel-name-is-removed.md",
       "title": "tooltips: Fix exception when a hovered channel name is removed.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "889356176b74d70b4e12868d75f531a90794d26feec500c0c73957df1a019903",
+      "content_hash": "ff4dfb6dabbd1c3ec3b328e5ff9c8d23d6eb56fa00df1b0563a1e2146db43434",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T10:47:44.263Z"
+      "persisted_at": "2026-12-08T11:13:33.375Z"
     },
     "rule-12616": {
       "learning_id": "rule-12616",

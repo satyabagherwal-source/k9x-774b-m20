@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-08T10:47:30.278Z",
+  "last_updated": "2026-12-08T11:13:19.492Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
-      "verified_at": "2026-12-03T21:22:20.627Z",
+      "content_hash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
+      "verified_at": "2026-12-08T11:13:19.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:22:20.627Z"
+      "last_updated": "2026-12-08T11:13:19.492Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",

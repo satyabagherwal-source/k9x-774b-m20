@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-08T10:47:41.269Z",
-    "lastVerified": "2026-12-08T10:47:41.269Z",
+    "lastChecked": "2026-12-08T11:13:30.782Z",
+    "lastVerified": "2026-12-08T11:13:30.782Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-08T09:09:27.476Z",
+    "lastChecked": "2026-12-08T11:13:30.771Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-08T09:09:27.476Z"
+    "lastVerified": "2026-12-08T11:13:30.771Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1081,9 +1081,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-07T05:04:18.556Z",
+    "lastChecked": "2026-12-08T11:13:28.336Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-07T05:04:18.556Z"
+    "lastVerified": "2026-12-08T11:13:28.336Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -1519,9 +1519,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-08T03:56:15.953Z",
+    "lastChecked": "2026-12-08T11:13:25.809Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-08T03:56:15.953Z"
+    "lastVerified": "2026-12-08T11:13:25.809Z"
   },
   "valeriansaliou-sonic": {
     "name": "valeriansaliou/sonic",
@@ -4799,8 +4799,8 @@
     "officialUrl": "https://github.com/transact-rs/sqlx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-06T21:19:32.745Z",
-    "lastVerified": "2026-12-06T21:19:32.745Z",
+    "lastChecked": "2026-12-08T11:13:15.789Z",
+    "lastVerified": "2026-12-08T11:13:15.789Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-transact-rs-sqlx",
@@ -5244,8 +5244,8 @@
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-07T06:51:31.583Z",
-    "lastVerified": "2026-12-07T06:51:31.583Z",
+    "lastChecked": "2026-12-08T11:13:23.278Z",
+    "lastVerified": "2026-12-08T11:13:23.278Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
@@ -10457,9 +10457,9 @@
   "realm-realm-kotlin": {
     "name": "realm-kotlin",
     "officialUrl": "https://github.com/realm/realm-kotlin",
-    "lastChecked": "2026-12-05T11:33:47.415Z",
+    "lastChecked": "2026-12-08T11:13:20.912Z",
     "revisionIdentifier": "9cdc4556",
-    "lastVerified": "2026-12-05T11:33:47.415Z"
+    "lastVerified": "2026-12-08T11:13:20.912Z"
   },
   "m0ntydad0n-pseo-engine-oss": {
     "name": "pseo-engine-oss",
@@ -13447,12 +13447,12 @@
     "officialUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-03T21:22:19.753Z",
-    "lastVerified": "2026-12-03T21:22:19.753Z",
+    "lastChecked": "2026-12-08T11:13:18.586Z",
+    "lastVerified": "2026-12-08T11:13:18.586Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-    "contentHash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
+    "contentHash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

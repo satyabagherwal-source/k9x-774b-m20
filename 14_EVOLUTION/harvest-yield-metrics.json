@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-08T10:47:30.274Z",
-  "total_cycles_completed": 16171,
-  "total_learnings_persisted": 16171,
+  "last_updated": "2026-12-08T11:13:19.489Z",
+  "total_cycles_completed": 16172,
+  "total_learnings_persisted": 16172,
   "total_rules_promoted": 13989,
   "history": [
-    {
-      "timestamp": "2026-12-07T15:12:37.973Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-07T15:24:16.603Z",
       "repository": "EL4CTEO/fast-anything",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-08T10:47:30.274Z",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
       "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-08T11:13:19.489Z",
+      "repository": "LiquidAI/LFM3-1.7B",
+      "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

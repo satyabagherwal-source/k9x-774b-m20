@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261206-7LSB",
-    "timestamp": "2026-12-06T02:32:26.891Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "a565810a4f2f115af430725c2d9842e3252901ef92a51761ea246229186314ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261206-7V3F",
     "timestamp": "2026-12-06T02:32:38.955Z",
     "repository": "clockworklabs/SpacetimeDB",
@@ -7490,6 +7475,21 @@
     "repository": "ccore/Qwen3.5-4B-3D-Coder",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
     "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261208-P5RQ",
+    "timestamp": "2026-12-08T11:13:19.478Z",
+    "repository": "LiquidAI/LFM3-1.7B",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
+    "contentHash": "3e86aaf71265b13314e21a98cbcf20b149884fb180748c1753da232473dfc8af",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
