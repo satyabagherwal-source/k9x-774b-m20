@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T15:46:14.813Z",
+  "last_updated": "2026-12-09T15:59:33.092Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33120,
+  "total_items": 33123,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221564,8 +221564,8 @@
       "slug": "openreplay-openreplay",
       "platform": "github",
       "source_url": "https://github.com/openreplay/openreplay",
-      "source_version": "7b09a9b0",
-      "content_hash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
+      "source_version": "e44bc96a",
+      "content_hash": "45c23ae223be0f8bf120fdf9c1b11a917b96641fab9672d0c0f411642d241353",
       "dossier_path": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openreplay-openreplay-learnings.md",
       "promoted_rules": [
@@ -221603,6 +221603,11 @@
           "number": 12113,
           "title": "strip -ee from ClickHouse marker",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13181,
+          "title": "skip minio placeholders when minio off",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221610,7 +221615,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T22:08:05.699Z",
+      "verified_at": "2026-12-09T15:59:24.336Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221652,10 +221657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "repository": "openreplay/openreplay",
-      "source_version": "7b09a9b0",
-      "content_hash": "76642355e36b4a216227a174a6e0c7adf9e3e2adebe82e041d99372a209bd2a0",
+      "source_version": "e44bc96a",
+      "content_hash": "63bc36cfb35ced8d4b984ba86b608b6fbfc98487a0a6134212d2c7289318ac73",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T22:08:06.672Z"
+      "persisted_at": "2026-12-09T15:59:25.407Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay",
@@ -221664,10 +221669,10 @@
       "relative_path": "08_VERIFICATION/openreplay-openreplay-verification-protocol-empirical-defect-shield-for-openrepl.md",
       "title": "Verification Protocol: Empirical Defect Shield for openreplay/openreplay",
       "repository": "openreplay/openreplay",
-      "source_version": "7b09a9b0",
-      "content_hash": "c1285c7e94ee54ea4b2b18cf34c2827854a25b34fe5d3df68f4c3af0ce1ad39d",
+      "source_version": "e44bc96a",
+      "content_hash": "26301260741b196aefcec0263ce77bc98922da015ed4504702db7c3ebdb28c50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T22:08:06.916Z"
+      "persisted_at": "2026-12-09T15:59:25.762Z"
     },
     "learn-github-crate-crate": {
       "learning_id": "learn-github-crate-crate",
@@ -221888,9 +221893,9 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "94b43e127d462ecd88f9278c7a6192937582d207c89a7883d989a48113f143a3",
+      "content_hash": "b1dbf690180084f3be5d20667f55794ff1647cf30a5c3d4312f71bf8f9645217",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T22:08:12.008Z"
+      "persisted_at": "2026-12-09T15:59:30.591Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-openreplay-openreplay-learning",
@@ -221900,9 +221905,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openreplay-openreplay-learnings",
       "repository": "openreplay-openreplay-learnings",
       "source_version": "HEAD",
-      "content_hash": "57ad67252f715e7c9edb5ecf3c8897141860aeccc506722c810bd11204263376",
+      "content_hash": "5679107db9479d3fdc034c7ef28e29f8a711e65b28544896b85ddbb6ff55bfc4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T22:08:12.259Z"
+      "persisted_at": "2026-12-09T15:59:30.875Z"
     },
     "learn-huggingface-meta-llama-meta-llama-3-8b": {
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
@@ -245359,9 +245364,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "813c2018d25db9473f86467649ff4e2c480ae8eb73e64d679800a400b58a683d",
+      "content_hash": "a268729dbff2f6f3532884fed770c5afa9fdca789c23c90cc74a1cea94ba9ed3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T11:48:43.724Z"
+      "persisted_at": "2026-12-09T15:59:33.092Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -352568,7 +352573,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "0ead9eae74ec457fc9cbc7e654d91eee3a815da1f6fa5b35fb663a439b121b62",
+      "content_hash": "99f4cb1ba6dcfaf625b547f879afa549b842c3c29d52f4362f4947ec69a850d0",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md",
       "promoted_rules": [],
@@ -352577,7 +352582,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:36:05.748Z",
+      "verified_at": "2026-12-09T15:59:16.680Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -352594,9 +352599,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
       "source_version": "hf-atomicchat-inkling-2-mini-gguf",
-      "content_hash": "b36251a270c34b13f1a8ffeb89350c47d4dc47a5b5c8feb0bc868727a39efa06",
+      "content_hash": "19e55261ccccd8300bdb7798e690b4cf6939203dd9ea258f44161514da2b1e4b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:36:06.357Z"
+      "persisted_at": "2026-12-09T15:59:17.455Z"
     },
     "rule-10329": {
       "learning_id": "rule-10329",
@@ -352658,9 +352663,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "85b58b4dd540e5779b992399f923909c402c5552d2a2f2f7e4e762187c4776f2",
+      "content_hash": "383877a94622c7992b627179df86f02331fa7e6c9f2bc731ef07a441c242ab49",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:36:20.775Z"
+      "persisted_at": "2026-12-09T15:59:29.416Z"
     },
     "candidate_directive-integer-make-encrypted-rotations-behavior-consistent": {
       "item_id": "candidate_directive-integer-make-encrypted-rotations-behavior-consistent",
@@ -461355,6 +461360,44 @@
       "content_hash": "fffe43ddb35b7c2c02d0e39cae2d96ec14daae524f6c108eb0fc1a418cc1096a",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T15:46:14.168Z"
+    },
+    "rule-13181": {
+      "learning_id": "rule-13181",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13181,
+      "title": "skip minio placeholders when minio off",
+      "source_url": "https://github.com/openreplay/openreplay",
+      "source_version": "e44bc96a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T15:59:24.336Z"
+    },
+    "candidate_directive-skip-minio-placeholders-when-minio-off": {
+      "item_id": "candidate_directive-skip-minio-placeholders-when-minio-off",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CXIR-skip-minio-placeholders-when-minio-off.md",
+      "title": "skip minio placeholders when minio off",
+      "repository": "openreplay/openreplay",
+      "source_version": "e44bc96a",
+      "content_hash": "8752c124db2244ee81f6838541c64f74718b7ab01d98f5cd3b7fa915ea54fee4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T15:59:25.108Z"
+    },
+    "candidate_directive-helm-skip-minio-placeholders-when-minio-off": {
+      "item_id": "candidate_directive-helm-skip-minio-placeholders-when-minio-off",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D1H8-helm-skip-minio-placeholders-when-minio-off.md",
+      "title": "helm): skip minio placeholders when minio off",
+      "repository": "openreplay-openreplay-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ffacb714ac2e70c3789ec0d78d2ee0889dba9babb97c267ba41ae31c099cf1c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T15:59:30.236Z"
     }
   },
   "ai-builder-brain": {

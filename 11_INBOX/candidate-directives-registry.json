@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T15:46:14.168Z",
+  "last_updated": "2026-12-09T15:59:31.156Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127820,6 +127820,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-CXIR",
+      "directive_title": "skip minio placeholders when minio off",
+      "source_repo": "openreplay/openreplay",
+      "source_commit": "e44bc96a",
+      "staged_file": "11_INBOX/candidate-directives/CD-CXIR-skip-minio-placeholders-when-minio-off.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D1H8",
+      "directive_title": "helm): skip minio placeholders when minio off",
+      "source_repo": "openreplay-openreplay-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D1H8-helm-skip-minio-placeholders-when-minio-off.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-AF9CA7",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AF9CA7-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

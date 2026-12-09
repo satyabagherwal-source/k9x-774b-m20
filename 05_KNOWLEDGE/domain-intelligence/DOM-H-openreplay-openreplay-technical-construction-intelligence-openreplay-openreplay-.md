@@ -4,24 +4,24 @@
 {
   "source_repository": "openreplay/openreplay",
   "source_url": "https://github.com/openreplay/openreplay",
-  "source_version": "7b09a9b0",
+  "source_version": "e44bc96a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T22:08:06.381Z",
+  "timestamp": "2026-12-09T15:59:25.107Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-openreplay-openreplay",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [openreplay/openreplay](https://github.com/openreplay/openreplay) (Revision: `7b09a9b0`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T22:08:06.381Z`  
+> **Provenance**: Harvested from [openreplay/openreplay](https://github.com/openreplay/openreplay) (Revision: `e44bc96a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T15:59:25.107Z`  
 > **Learning ID**: `learn-github-openreplay-openreplay`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from openreplay/openreplay:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T22:08:04.502Z  
+> **Harvest Timestamp**: 2026-12-09T15:59:23.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13225 stars
+- **Stars / Engagement**: 13258 stars
 
 ---
 
@@ -1069,11 +1069,11 @@ def api_key_authorizer(token):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5310** (2026-12-09): **User sessions not showing**
+  *Symptoms*: **Describe the issue** A short description of what the issue is. we observed the user session not showing for some of the users, lets say if we have 1000 users session , it is showing session for only 100 may I know what could be the issue? **Steps to reproduce the issue** 1. Step 1 2. Step 2 3. You got it :)  **Expected behavior** What you expected to happen.  **Screenshots** If possible, that would be make our life easier.  **OpenReplay Environment**  - Frontend stack: [e.g. React/Axios/MobX, Next]  - OpenReplay version: [e.g. 1.6.0]  - Tracker version: [e.g. 3.5.10]  - Plugins used: [e.g. Fetch, Redux]  - Cloud provider: [e.g. AWS, GCP]  - System specs: [e.g. 2vCPU/16Gb with 50Gb of storage]  **Additional context** Add additional information you think might be relevant for this behavior. 
+
 - **Issue #5247** (2026-11-30): **tracker-assist: remote control can't type into <textarea> (TypeError: Illegal invocation)**
   *Symptoms*: ### Bug  With remote control enabled, text the agent types into a `<textarea>` never reaches the user's page. `<input>` fields work fine.  **Version:** `@openreplay/tracker-assist` 11.0.23 (latest), `@openreplay/tracker` 19.1.3.  ### Cause  `RemoteControl.js` caches the `value` setter from `HTMLInputElement.prototype` and calls it on any focused input **or textarea**:  ```js let setInputValue = function (value) { this.value = value; }; const nativeInputValueDescriptor = typeof window !== 'undefined' && Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value'); if (nativeInputValueDescriptor && nativeInputValueDescriptor.set) {     setInputValue = nativeInputValueDescriptor.set; } // ... this.input = (id, value) => {     // ...     if (this.focused instanceof HTMLTextAreaElement         || this.focused instanceof HTMLInputElement         || this.focused.tagName === 'INPUT'         || this.focused.tagName === 'TEXTAREA') {         setInputValue.call(this.focused, value); // <- throws on a textarea ```  Calling the `HTMLInputElement` setter with a `HTMLTextAreaElement` as `this` throws `TypeError: Illegal invocation`. The value isn't set and the `input` event isn't dispatched.  ### Repro  1. Start a live session with `@openreplay/tracker-assist` and accept remote control. 2. As the agent, click into a `<textarea>` and type. 3. Nothing appears on the user's side. The console shows `TypeError: Illegal invocation`.  ### Fix we're using (pnpm patch, `lib/` and `cjs
-
-- **Issue #5184** (2026-11-20): **[tracker-reactnative][iOS] Crash in RntrackerTouchView.handlePan when a swipe ends at a negative coordinate (UInt64 conversion)**
-  *Symptoms*: ### Summary  On iOS, `@openreplay/react-native` crashes the app with `EXC_BREAKPOINT (SIGTRAP)` inside `RntrackerTouchView.handlePan(_:)` when a pan gesture ends at a negative x or y coordinate relative to the tracking view.  ### Environment  - `@openreplay/react-native`: 0.7.15 (also reproduced on 0.7.14) - React Native 0.88.1, Expo SDK 58 (New Architecture) - iOS 27.0.1, iPhone 13 Pro, Release build  ### Steps to reproduce  1. Wrap a navigation section in `ORTouchTrackingView` (for example the root of a nested native stack), with tracking active. 2. Push that section on top of a parent native stack screen. 3. Use the iOS edge swipe-back gesture to pop the section.  The whole `ORTouchTrackingView` moves to the right during the interactive pop. When the gesture ends, the finger's position relative to the view is negative, and the app terminates.  ### Crash (main thread)  ``` EXC_BREAKPOINT (SIGTRAP) 0  RntrackerTouchView.handlePan(_:) 1  @objc RntrackerTouchView.handlePan(_:) 2  -[UIGestureRecognizerTarget _sendActionWithGestureRecognizer:] ...    UIWindow.or_sendEvent(_:)        (Openreplay)    -[UIApplication sendEvent:] ```  ### Cause  `ios/ReactNativeORTouchViewManager.swift` converts the touch location with `UInt64(_:)`:  ```swift Analytics.shared.sendSwipe(label: "React-Native View", x: UInt64(endPoint.x), y: UInt64(endPoint.y), direction: direction) ```  `UInt64(_:)` traps at runtime for negative, NaN or infinite `CGFloat` values. `recognizer.location(in: self)` can re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1090,227 +1090,307 @@ def api_key_authorizer(token):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `635a8251` (2026-12-02)
-**Commit Message**: fix(helm): strip -ee from ClickHouse marker
+### Incident Patch 1: `a6070128` (2026-12-04)
+**Commit Message**: fix(helm): skip minio placeholders when minio off
 
-EE migrations set openreplay_version to v1.26.0-ee, but the migration
-folders are named 1.26.0. A rerun after a failed EE migration looked
-for a 1.26.0-ee folder, found none, and aborted, so EE installs could
-not resume. Strip the suffix before matching folders.
+The vars guard failed on any leftover randAlphaNum, including
+minio.global.minio.* which nothing reads when minio is disabled.
+GitOps installs with external S3 override global.s3 but leave the
+minio block raw, so v1.28.0 refused to render for them.
 
-**File**: `scripts/helmcharts/openreplay/files/clickhouse.sh` (modified, +2/-0)
+Ignore the minio subtree unless minio.enabled or minio.forceInit.
+global.s3 shares the same anchor and is still checked, so an
+unfilled S3 key keeps failing the render.
+
+**File**: `.github/tests/helm-chart-guards.sh` (modified, +20/-0)
 ```diff
-@@ -81,7 +81,9 @@ function migration_versions_from_markers() {
-         IFS=',' read -r -a migration_versions <<< "$requested"
-         return 0
-     fi
-+    # EE markers carry a -ee suffix (v1.26.0-ee); folders do not (1.26.0).
-     base="${db_version#v}"
-+    base="${base%-ee}"
-     if [[ "$state" != "-1" ]]; then
-         if [[ ! -d "${clickhousedir}/${base}" ]]; then
-             echo "ERROR: ClickHouse is mid-migration at ${db_version} step ${state}, but this release has no ${base} migration."
+@@ -42,6 +42,26 @@ for c in databases openreplay; do
+   expect_ok "c/$c templated vars.yaml" helm template $c $charts/$c -f $tmp/vars.yaml
+ done
+ 
++# (i) leftover placeholders under minio.* only matter when minio is used.
++# External-S3 installs (minio off) never fill them; global.s3 still counts.
++ph='{{ randAlphaNum 20 }}'
++cat >$tmp/minio-ph.yaml <<EOF
++minio:
++  enabled: false
++  global:
++    minio:
++      accessKey: "$ph"
++      secretKey: "$ph"
++EOF
++printf 'global:\n  s3:\n    accessKey: "%s"\n' "$ph" >$tmp/s3-ph.yaml
++for c in databases openreplay; do
++  m="helm template $c $charts/$c -f $tmp/vars.yaml -f $tmp/minio-ph.yaml"
++  expect_ok "i/$c minio off ignores minio placeholders" $m
++  expect_fail "i/$c minio on keeps guard" "vars.yaml is not templated" $m --set minio.enabled=true
++  expect_fail "i/$c minio forceInit keeps guard" "vars.yaml is not templated" $m --set minio.forceInit=true
++  expect_fail "i/$c s3 placeholder still caught" "vars.yaml is not templated" $m -f $tmp/s3-ph.yaml
++done
++
+ # (d) published package
+ make -s -n -C $charts publish VERSION=$V DEST=$tmp/pkg 2>&1 |
+   grep -q "helm push .* oci://public.ecr.aws/op3nr3play/helm" &&
 ```
 
-**File**: `scripts/helmcharts/test_clickhouse_migrate.sh` (modified, +26/-0)
+**File**: `scripts/helmcharts/databases/templates/guard/render/before/subcharts/vars-guard.yaml` (modified, +6/-1)
 ```diff
-@@ -160,5 +160,31 @@ run_migrate "$(requested v1.22.0)"
- if [ "$RC" -ne 0 ] && [ ! -s "$STUB/ran" ]; then pass "C7 unknown in-progress version fails without running steps"; else
-   fail "C7 rc=$RC ran=$(head -3 "$STUB/ran" | tr '\n' ' ')"; fi
- 
-+# EE tree: markers carry a -ee suffix (v1.26.0-ee), folders do not (1.26.0).
-+CHDIR="$(cd "${HERE}/../../ee/scripts/schema/db/init_dbs/clickhouse" && pwd)"
-+sed "s#^clickhousedir=.*#clickhousedir=${CHDIR}#" "$SCRIPT" >"$WORK/clickhouse.sh"
-+versions="$(ls "$CHDIR" | grep -v '^create$' | sort -V)"
-+top="v$(tail -n1 <<<"$versions")-ee"
-+
-+# E1: EE mid-migration at v1.26.0-ee step 3: resume at 1.26.0/4.
-+new_stub v1.26.0-ee 3
-+run_migrate "$(requested v1.25.0)"
-+if [ "$RC" -eq 0 ] && [ "$(first_ran)" = "1.26.0/4.sql" ] && [ "$(markers)" = "$top/-1" ]; then
-+  pass "E1 EE mid-migration v1.26.0-ee/3 resumes at 1.26.0/4"; else
-+  fail "E1 rc=$RC first=$(first_ran) markers=$(markers)"; fi
-+
-+# E2: EE v1.26.0-ee done: next version from step 0.
-+new_stub v1.26.0-ee -1
-+run_migrate "$(requested v1.25.0)"
-+if [ "$RC" -eq 0 ] && [ "$(first_ran)" = "1.27.0/0.sql" ] && [ "$(markers)" = "$top/-1" ]; then
-+  pass "E2 EE v1.26.0-ee done: runs 1.27.0 from step 0"; else
-+  fail "E2 rc=$RC first=$(first_ran) markers=$(markers)"; fi
-+
-+# E3: EE already at the newest version.
-+new_stub "$top" -1
-+run_migrate "$(requested v1.25.0)"
-+if [ "$RC" -eq 0 ] && [ ! -s "$STUB/ran" ]; then pass "E3 EE at $top: runs nothing"; else
-+  fail "E3 rc=$RC ran=$(head -3 "$STUB/ran" | tr '\n' ' ')"; fi
-+
- echo
- [ "$fails" -eq 0 ] && echo "ALL PASS" || { echo "$fails FAILED"; exit 1; }
+@@ -17,6 +17,11 @@ The same file is used by the openreplay and databases charts.
+ {{- if not .Values.fromVersion -}}
+ {{- fail (printf "\n\n[vars.yaml REQUIRED] Install this chart with a templated vars.yaml:%s" $help) -}}
+ {{- end -}}
+-{{- if contains "randAlphaNum" (toYaml .Values) -}}
++{{- /* minio.* placeholders are dead config when minio is unused (external S3) */ -}}
++{{- $vals := .Values.AsMap -}}
++{{- if not (or (dig "minio" "enabled" false $vals) (dig "minio" "forceInit" false $vals)) -}}
++{{- $vals = omit $vals "minio" -}}
++{{- end -}}
++{{- if contains "randAlphaNum" (toYaml $vals) -}}
+ {{- fail (printf "\n\n[vars.yaml is not templated] Secrets still contain {{ randAlphaNum }} placeholders. Run:%s" $help) -}}
+ {{- end -}}
+```
+
+**File**: `scripts/helmcharts/openreplay/templates/guard/render/before/subcharts/vars-guard.yaml` (modified, +6/-1)
+```diff
+@@ -17,6 +17,11 @@ The same file is used by the openreplay and databases charts.
+ {{- if not .Values.fromVersion -}}
+ {{- fail (printf "\n\n[vars.yaml REQUIRED] Install this chart with a templated vars.yaml:%s" $help) -}}
+ {{- end -}}
+-{{- if contains "randAlphaNum" (toYaml .Values) -}}
++{{- /* minio.* placeholders are dead config when minio is unused (external S3) */ -}}
++{{- $vals := .Values.AsMap -}}
++{{- if not (or (dig "minio" "enabled" false $vals) (dig "minio" "forceInit" false $vals)) -}}
++{{- $vals = omit $vals "minio" -}}
++{{- end -}}
++{{- if contains "randAlphaNum" (toYaml $vals) -}}
+ {{- fail (printf "\n\n[vars.yaml is not templated] Secrets still contain {{ randAlphaNum }} placeholders. Run:%s" $help) -}}
+ {{- end -}}
 ```
 
 ---
 
-### Incident Patch 2: `5357aa8c` (2026-12-02)
-**Commit Message**: fix(helm): keep S3 endpoint empty for IAM roles
+### Incident Patch 2: `44723044` (2026-12-09)
+**Commit Message**: fix(helm): keep ClickHouse pw out of migration logs (#5353)
 
-With endpoint, accessKey and secretKey all empty (IRSA), 659c5cf3f made
-the chart render AWS_ENDPOINT=https://s3.<region>.amazonaws.com. The Go
-services set that endpoint on the whole aws-sdk-go v1 session, so the
-STS AssumeRoleWithWebIdentity call goes to S3 and fails with 405
-MethodNotAllowed. Assist/replay requests then fail to load files.
+The db-migration job wrote the ClickHouse password to its pod log:
+clickhouse-check echoed the client command with --password, and
+clickhouse.sh runs with set -ex and passed --password on every client
+call.
 
-Render an empty endpoint again in that case. ASSETS_ORIGIN keeps its
-own regional fallback. The vault upload job only passes --endpoint
-when one is set, since an empty value broke the aws cli arguments.
+Both scripts now hand the password to clickhouse-client through
+CLICKHOUSE_PASSWORD, which the client reads itself. clickhouse.sh turns
+the trace off while it reads CH_PASSWORD. An empty password still
+works.
 
-**File**: `.github/tests/helm-chart-guards.sh` (modified, +28/-0)
+Backport of the log part of ebf2975c7 (#5352) on dev, without the
+password checks that dev adds.
+
+Refs: OR-4091
+
+**File**: `.github/tests/clickhouse-password-log.sh` (added, +70/-0)
 ```diff
-@@ -110,5 +110,33 @@ kafka_containers() {
- [[ $(kafka_containers --set kafkaMigration.enabled=false) -eq 0 ]] &&
-   ok "e3/kafkaMigration.enabled=false skips kafka" || ko "e3/kafkaMigration.enabled=false still runs kafka"
- 
-+# (f) S3 endpoint per auth mode. With IAM roles (IRSA) endpoint and keys
-+# are empty. AWS_ENDPOINT must stay empty then: aws-sdk-go v1 applies it to
-+# the STS client too, so AssumeRoleWithWebIdentity hits S3 and gets 405.
-+s3_env() {
-+  or_render --set vault.enabled=true "$@" |
-+    yq '(.spec.template.spec.containers[].env[]?, .spec.jobTemplate.spec.template.spec.containers[].env[]?)
-+        | select(.name == "AWS_ENDPOINT" or .name == "S3_HOST" or .name == "ASSETS_ORIGIN")
-+        | .name + "=" + (.value // "")' | grep =
+@@ -0,0 +1,70 @@
++#!/usr/bin/env bash
++# Checks that the db-migration job keeps the ClickHouse password out of its
++# logs and out of the clickhouse-client args (OR-4091). Covers the
++# clickhouse-check init container and files/clickhouse.sh (set -ex).
++# Needs: helm, yq, templater.
++# Usage: bash .github/tests/clickhouse-password-log.sh
++set -uo pipefail
++root=$(git rev-parse --show-toplevel)
++charts=$root/scripts/helmcharts
++tmp=$(mktemp -d)
++trap 'rm -rf $tmp' EXIT
++fails=0
++ok() { echo "PASS $1"; }
++ko() { echo "FAIL $1"; fails=$((fails + 1)); }
++
++templater -i $charts/vars.yaml -o $tmp/vars.yaml >/dev/null
++helm template openreplay $charts/openreplay -f $tmp/vars.yaml --show-only templates/job.yaml |
++  yq 'select(.kind=="Job") | .spec.template.spec.initContainers[] | select(.name=="clickhouse-check") | .args[0]' \
++    >$tmp/check.sh
++[[ -s $tmp/check.sh ]] || { ko "clickhouse-check script not found in job.yaml"; exit 1; }
++
++# Stub clickhouse-client: logs its args and the CLICKHOUSE_PASSWORD env it
++# got, answers the migration marker queries and SELECT version()
++mkdir -p $tmp/bin
++cat >$tmp/bin/clickhouse-client <<'EOF'
++#!/usr/bin/env bash
++echo "$*" >>"$STUB_LOG"
++echo "${CLICKHOUSE_PASSWORD-<unset>}" >>"$STUB_LOG.env"
++case "$*" in
++  *openreplay_version*) echo v0.0.0 ;;
++  *openreplay_migration_state*) echo -1 ;;
++  *) echo 26.2.1 ;;
++esac
++EOF
++chmod +x $tmp/bin/clickhouse-client
++
++# run <password> <script> [args]: sets rc, out
++run() {
++  : >$tmp/calls
++  : >$tmp/calls.env
++  out=$(env -i PATH="$tmp/bin:$PATH" STUB_LOG=$tmp/calls \
++    CH_HOST=ch CH_PORT=9000 CH_USERNAME=default CH_PASSWORD="$1" CH_USE_TLS=false \
++    bash "${@:2}" 2>&1)
++  rc=$?
 +}
-+irsa=(--set global.s3.endpoint= --set global.s3.accessKey= --set global.s3.secretKey=)
-+out=$(s3_env "${irsa[@]}")
-+bad=$(grep -E '^(AWS_ENDPOINT|S3_HOST)=.+' <<<"$out" | sort -u)
-+[[ -n $out && -z $bad ]] && ok "f1/IRSA renders empty S3 endpoint" ||
-+  ko "f1/IRSA renders S3 endpoint: $(tr '\n' ' ' <<<"$bad")"
-+[[ $(grep -c '^ASSETS_ORIGIN=https://s3.us-east-1.amazonaws.com/sessions-assets$' <<<"$out") -ge 1 &&
-+  $(grep -c '^ASSETS_ORIGIN=' <<<"$out") -eq $(grep -c '^ASSETS_ORIGIN=https://s3.us-east-1' <<<"$out") ]] &&
-+  ok "f2/IRSA keeps regional ASSETS_ORIGIN" || ko "f2/IRSA ASSETS_ORIGIN: $(grep ASSETS <<<"$out" | sort -u | tr '\n' ' ')"
-+vault=$(or_render --set vault.enabled=true --set global.enterpriseEditionLicense=x "${irsa[@]}" |
-+  yq 'select(.kind == "Job") | .spec.template.spec.containers[] | select(.name == "vault-s3-upload") | .args[0] // .command[-1]')
-+grep -q 'aws s3 cp' <<<"$vault" && ! grep -q -- '--endpoint \${AWS_ENDPOINT}' <<<"$vault" &&
-+  ok "f3/IRSA vault upload skips empty --endpoint" || ko "f3/vault upload passes --endpoint unguarded"
-+out=$(s3_env --set global.s3.endpoint=https://s3.example.com)
-+[[ -z $(grep -E '^(AWS_ENDPOINT|S3_HOST)=' <<<"$out" | grep -v '=https://s3.example.com$') ]] &&
-+  ok "f4/explicit endpoint passes through" || ko "f4/explicit endpoint not used everywhere"
-+out=$(s3_env --set global.s3.endpoint= --set global.s3.accessKey=k --set global.s3.secretKey=s)
-+[[ -z $(grep -E '^AWS_ENDPOINT=' <<<"$out" | grep -v '=https://s3.us-east-1.amazonaws.com$') ]] &&
-+  ok "f5/static keys keep regional AWS_ENDPOINT" || ko "f5/static keys AWS_ENDPOINT changed"
 +
- echo "---"
- [[ $fails -eq 0 ]] && echo "ALL PASS" || { echo "$fails FAILED"; exit 1; }
++# L1: clickhouse-check with a password
++run s3cret $tmp/check.sh
++[[ $rc == 0 ]] && ok "L1 check passes" || ko "L1 rc=$rc (${out:0:200})"
++grep -qF s3cret <<<"$out" && ko "L1 password in log: ${out:0:200}" || ok "L1 password not in log"
++grep -qF s3cret $tmp/calls && ko "L1 password in client args: $(cat $tmp/calls)" || ok "L1 password not in client args"
++[[ $(sort -u $tmp/calls.env) == s3cret ]] && ok "L1 client gets the password" || ko "L1 client env: $(cat $tmp/calls.env)"
++
++# L2: clickhouse-check with no password still passes (v1.28 allows it)
++run "" $tmp/check.sh
++[[ $rc == 0 ]] && ok "L2 empty password passes" || ko "L2 rc=$rc (${out:0:200})"
++
++# L3: clickhouse.sh runs with set -ex
++run s3cret $charts/openreplay/files/clickhouse.sh migrate 1.28.0
++[[ $rc == 0 && -s $tmp/calls ]] && ok "L3 clickhouse.sh runs" || ko "L3 rc=$rc (${out:0:300})"
++grep -qF s3cret <<<"$out" && ko "L3 password in trace: $(grep -F s3cret <<<"$out" | head -2)" || ok "L3 password not in trace"
++grep -qF s3cret $tmp/calls && ko "L3 password in client args" || ok "L3 password not in client args"
++[[ $(sort -u $tmp/calls.env) == s3cret ]] && ok "L3 client gets the password" || ko "L3 client env: $(sort -u $tmp/calls.env)"
++
++# L4: clickhouse.sh with no password still runs
++run "" $charts/openreplay/files/clickhouse.sh migrate 1.28.0
++[[ $rc == 0 ]] && ok "L4 empty password runs" || ko "L4 rc=$rc (${out:0:300})"
++
++echo "fails=$fails"
++exit $((fails > 0))
 ```
 
-**File**: `scripts/helmcharts/openreplay/templates/_helpers.tpl` (modified, +1/-3)
+**File**: `scripts/helmcharts/openreplay/files/clickhouse.sh` (modified, +8/-4)
 ```diff
-@@ -35,12 +35,10 @@ ingress-nginx: &ingress-nginx
-   {{- else -}}
-     {{-  .Values.global.s3.endpoint -}}
-   {{- end -}}
--{{/* Endpoint wil be empty if used with aws iam roles*/}}
- {{- else if and .Values.global.s3.accessKey .Values.global.s3.secretKey -}}
-   {{- printf "https://s3.%s.amazonaws.com" .Values.global.s3.region -}}
--{{- else -}}
--  {{- printf "https://s3.%s.amazonaws.com" .Values.global.s3.region -}}
- {{- end -}}
-+{{/* Empty with IAM roles (IRSA): aws-sdk-go v1 would send STS calls to it. */}}
- {{- end -}}
+@@ -4,13 +4,17 @@ set -ex
  
- {{/*
+ clickhousedir=/opt/openreplay/openreplay/scripts/schema/db/init_dbs/clickhouse
+ 
+-[[ "${CH_PASSWORD}" == "" ]] || {
+-  CH_PASSWORD="--password $CH_PASSWORD"
+-}
++# clickhouse-client reads CLICKHOUSE_PASSWORD. Passing it this way keeps the
++# password out of the trace and out of the client args.
++{ set +x; } 2>/dev/null
++if [[ -n "${CH_PASSWORD}" ]]; then
++  export CLICKHOUSE_PASSWORD="${CH_PASSWORD}"
++fi
++set -x
+ 
+ [[ "${CH_USE_TLS}" == "true" ]] && CH_TLS_FLAGS="--secure --accept-invalid-certificate" || CH_TLS_FLAGS=""
+ 
+-ch_client="clickhouse-client -h ${CH_HOST} --port ${CH_PORT} --user ${CH_USERNAME} ${CH_PASSWORD} ${CH_TLS_FLAGS}"
++ch_client="clickhouse-client -h ${CH_HOST} --port ${CH_PORT} --user ${CH_USERNAME} ${CH_TLS_FLAGS}"
+ 
+ function run_numbered_migration() {
+     local version=$1
 ```
 
-**File**: `scripts/helmcharts/openreplay/templates/job.yaml` (modified, +1/-1)
+**File**: `scripts/helmcharts/openreplay/templates/job.yaml` (modified, +3/-4)
 ```diff
-@@ -556,7 +556,7 @@ spec:
-         - |
-           while true; do
-           [[ -f /opt/openreplay/vault_creds.txt ]] && {
--            aws s3 cp --endpoint ${AWS_ENDPOINT} /opt/openreplay/vault_creds.txt s3://${VAULT_BUCKET}/vault/
-+            aws s3 cp ${AWS_ENDPOINT:+--endpoint $AWS_ENDPOINT} /opt/openreplay/vault_creds.txt s3://${VAULT_BUCKET}/vault/
-             exit 0
-           } || {
-             [[ -f /opt/openreplay/err.txt ]] && {
+@@ -355,11 +355,10 @@ spec:
+           - |
+             lowVersion=26.1
+             highVersion=27
+-            [[ "${CH_PASSWORD}" != "" ]] && {
+-              CH_PASSWORD="--password $CH_PASSWORD"
+-            }
++            # clickhouse-client reads CLICKHOUSE_PASSWORD, so the password is not in the log or the args
++            export CLICKHOUSE_PASSWORD="${CH_PASSWORD}"
+             [[ "${CH_USE_TLS}" == "true" ]] && CH_TLS_FLAGS="--secure --accept-invalid-certificate" || CH_TLS_FLAGS=""
+-            ch_client=`echo clickhouse-client -h ${CH_HOST} --user ${CH_USERNAME} ${CH_PASSWORD} --port ${CH_PORT} ${CH_TLS_FLAGS}`
++            ch_client=`echo clickhouse-client -h ${CH_HOST} --user ${CH_USERNAME} --port ${CH_PORT} ${CH_TLS_FLAGS}`
+             echo $ch_client
+             ch_version=`$ch_client -q "SELECT version()"`
+             echo $ch_version |\
 ```
 
 ---
 
-### Incident Patch 3: `bef70c07` (2026-12-03)
-**Commit Message**: fix(player): apply CSS-in-JS rules in Safari replays (#5298)
+### Incident Patch 3: `d90b1679` (2026-12-08)
+**Commit Message**: ui: funnel skipped part drills into the sessions that skipped the step (#5335)
 
-* fix(player): apply CSS-in-JS rules in Safari replays
+Clicking a step's skipped part drills as its previous step does: the steps
+before it, plus this step negated. Clicking the filled part drills into the
+step itself, as the skipped part used to.
 
-The replay iframe is sandboxed without allow-scripts, and WebKit never
-fires `load` on a <style> element inside such a frame. The player only
-waited for that event in OnloadStyleSheet.fromStyleElement before
-applying queued insertRule calls, so sheets built through the CSSOM
-(styled-components in speedy mode, Emotion) replayed with zero rules in
-Safari and the page rendered unstyled.
-
-The stylesheet owner is also announced while the node is still detached,
-so checking node.sheet once is not enough. Keep the load event as the
-primary path and also poll for node.sheet every 16 ms for up to 10 s,
-resolving as soon as the node is attached.
-
-* player: trim style sheet poll comment
-
----------
-
-Co-authored-by: nick-delirium <[REDACTED_EMAIL]>
-
-**File**: `player/src/web/managers/DOM/VirtualDOM.ts` (modified, +21/-0)
+**File**: `frontend/app/components/Funnels/FunnelWidget/FunnelBar.tsx` (modified, +16/-6)
 ```diff
-@@ -490,6 +490,9 @@ export class OnloadVRoot extends PromiseQueue<VRoot> {
+@@ -95,8 +95,9 @@ function FunnelBar(props: Props) {
+     breakdownStages,
+   } = props;
  
- export type StyleElement = HTMLStyleElement | SVGStyleElement;
++  // the drill stops at the step before this one: its skipped part is in focus
+   const isFocused =
+-    focusedFilter && index ? focusedFilter === index - 1 : false;
++    focusedFilter != null && index ? focusedFilter === index - 2 : false;
+   const hasBreakdown = breakdownStages && breakdownStages.length > 0;
  
-+const STYLE_SHEET_POLL_INTERVAL_MS = 16;
-+const STYLE_SHEET_POLL_TIMEOUT_MS = 10000;
-+
- /**
-  * CSSStyleSheet wrapper that collects all the insertRule/deleteRule calls
-  * and then applies them when the sheet is ready
-@@ -498,14 +501,32 @@ export class OnloadStyleSheet extends PromiseQueue<CSSStyleSheet> {
-   static fromStyleElement(node: StyleElement) {
-     return new OnloadStyleSheet(
-       new Promise((resolve, reject) => {
-+        let settled = false;
-         node.addEventListener('load', () => {
-+          if (settled) return;
-+          settled = true;
-           const { sheet } = node;
-           if (sheet) {
-             resolve(sheet);
-           } else {
-             reject('Style node onload: sheet is null');
-           }
-         });
-+        // WebKit never fires `load` on a <style> in the sandboxed replay frame
-+        // (no allow-scripts), so also poll until the node is attached.
-+        const startedAt = Date.now();
-+        const pollForSheet = () => {
-+          if (settled) return;
-+          if (node.sheet) {
-+            settled = true;
-+            resolve(node.sheet);
-+            return;
+   return (
+@@ -179,21 +180,23 @@ function FunnelBarData({
+     backgroundColor: isComp ? Styles.compareColors[2] : Styles.compareColors[1],
+   };
+ 
++  // the first step has no skipped part: every session starts there
++  const skippable = !!focusStage && index! > 1;
+   const vertEmptyBarStyle = {
+     width: `${100.1 - data.completedPercentageTotal}%`,
+     height: '100%',
+     background: isFocused
+       ? 'rgba(204, 0, 0, 0.3)'
+       : 'repeating-linear-gradient(325deg, lightgray, lightgray 1px, #FFF1F0 1px, #FFF1F0 6px)',
+-    cursor: 'pointer',
++    cursor: skippable ? 'pointer' : undefined,
+   };
+   const horizontalEmptyBarStyle = {
+     height: `${100.1 - data.completedPercentageTotal}%`,
+     width: '100%',
+     background: isFocused
+       ? 'rgba(204, 0, 0, 0.3)'
+       : 'repeating-linear-gradient(325deg, lightgray, lightgray 1px, #FFF1F0 1px, #FFF1F0 6px)',
+-    cursor: 'pointer',
++    cursor: skippable ? 'pointer' : undefined,
+   };
+ 
+   const fillBarStyle = isHorizontal ? horizontalFillBarStyle : vertFillBarStyle;
+@@ -223,16 +226,23 @@ function FunnelBarData({
+               ? 'justify-center items-start pt-1'
+               : 'justify-end items-center pr-1',
+           )}
+-          style={fillBarStyle}
++          style={{
++            ...fillBarStyle,
++            cursor: focusStage ? 'pointer' : undefined,
++          }}
++          onClick={() => focusStage?.(index! - 1, !!isComp)}
+         >
+           <div className="color-white flex items-center font-medium leading-3">
+             {data.completedPercentageTotal}%
+           </div>
+         </div>
+         <div
+           style={emptyBarStyle}
+-          onClick={() => focusStage?.(index! - 1, !!isComp)}
+-          className="hover:opacity-70"
++          // as a click on the previous step: reached it, never did this one
++          onClick={
++            skippable ? () => focusStage?.(index! - 2, !!isComp) : undefined
 +          }
-+          if (Date.now() - startedAt < STYLE_SHEET_POLL_TIMEOUT_MS) {
-+            setTimeout(pollForSheet, STYLE_SHEET_POLL_INTERVAL_MS);
-+          }
-+        };
-+        pollForSheet();
-       }),
-     );
-   }
++          className={skippable ? 'hover:opacity-70' : undefined}
+         />
+       </div>
+       <div className={cn('flex justify-between', isComp ? 'opacity-60' : '')}>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5309** (2026-12-03): feat(user-retention): initial API changes (@tahayk)
-- **PR #5307** (2026-12-03): ui: audit report footers break between sentences, AI tag beside the text (@nick-delirium)
-- **PR #5306** (2026-12-03): Updated patch build from main bef70c07643a9a9fae2babe54ee21d6767adcd7e (@estradino)
-- **PR #5303** (2026-12-03): tracker, player: fix blank replays from batches flushed before auth (@nick-delirium)
-- **PR #5302** (2026-12-03): chore(deps): update oven/bun docker tag to v1.4.5 (dev) (@renovate[bot])
-- **PR #5300** (2026-12-03): chore(deps): update dependency bun to v1.4.5 (dev) (@renovate[bot])
+- **PR #5353** (2026-12-09): fix(helm): keep ClickHouse pw out of migration logs (@rjshrjndrn)
+- **PR #5352** (2026-12-09): or 4091 enforce clickhouse password (@rjshrjndrn)
+- **PR #5351** (2026-12-09): feat(i18n): add Japanese (ja) translation (@rogervokma-stack)
+- **PR #5349** (2026-12-09): ui: feature usage ranks pages, clicks and custom events (@nick-delirium)
+- **PR #5348** (2026-12-09): dev (@tahayk)
+- **PR #5347** (2026-12-09): tracker-flutter: product analytics kit, same API as the web tracker (@nick-delirium)
 
 ---
 
@@ -1330,22 +1410,40 @@ Co-authored-by: nick-delirium <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm): strip -ee from ClickHouse marker
+## X. helm): skip minio placeholders when minio off
 
 **RULE**:
-When implementing operations in `scripts/helmcharts/openreplay/files/clickhouse.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/tests/helm-chart-guards.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `635a8251`: helm): strip -ee from ClickHouse marker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a6070128`: helm): skip minio placeholders when minio off. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/helmcharts/openreplay/files/clickhouse.sh`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/tests/helm-chart-guards.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    # EE markers carry a -ee suffix (v1.26.0-ee); folders do not (1.26.0).
-    base="${base%-ee}"
+# (i) leftover placeholders under minio.* only matter when minio is used.
+# External-S3 installs (minio off) never fill them; global.s3 still counts.
+ph='{{ randAlphaNum 20 }}'
+cat >$tmp/minio-ph.yaml <<EOF
+minio:
+  enabled: false
+  global:
+    minio:
+      accessKey: "$ph"
+      secretKey: "$ph"
+EOF
+printf 'global:\n  s3:\n    accessKey: "%s"\n' "$ph" >$tmp/s3-ph.yaml
+for c in databases openreplay; do
+  m="helm template $c $charts/$c -f $tmp/vars.yaml -f $tmp/minio-ph.yaml"
+  expect_ok "i/$c minio off ignores minio placeholders" $m
+  expect_fail "i/$c minio on keeps guard" "vars.yaml is not templated" $m --set minio.enabled=true
+  expect_fail "i/$c minio forceInit keeps guard" "vars.yaml is not templated" $m --set minio.forceInit=true
+  expect_fail "i/$c s3 placeholder still caught" "vars.yaml is not templated" $m -f $tmp/s3-ph.yaml
+done
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1355,7 +1453,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `635a8251` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a6070128` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

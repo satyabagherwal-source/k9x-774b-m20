@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T15:46:14.534Z",
+  "last_updated": "2026-12-09T15:59:33.092Z",
   "total_records": 3720,
   "domains": {
     "A": {
@@ -13138,8 +13138,8 @@
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "repository": "openreplay/openreplay",
-      "content_hash": "76642355e36b4a216227a174a6e0c7adf9e3e2adebe82e041d99372a209bd2a0",
-      "created_at": "2026-12-03T22:08:06.672Z"
+      "content_hash": "63bc36cfb35ced8d4b984ba86b608b6fbfc98487a0a6134212d2c7289318ac73",
+      "created_at": "2026-12-09T15:59:25.407Z"
     },
     "domain_intelligence-architecture-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crate-crate-core-invariants",
@@ -13216,8 +13216,8 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-learnings-technical-construction-intelligence-openreplay-o.md",
       "repository": "openreplay-openreplay-learnings",
-      "content_hash": "94b43e127d462ecd88f9278c7a6192937582d207c89a7883d989a48113f143a3",
-      "created_at": "2026-12-03T22:08:12.008Z"
+      "content_hash": "b1dbf690180084f3be5d20667f55794ff1647cf30a5c3d4312f71bf8f9645217",
+      "created_at": "2026-12-09T15:59:30.591Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
@@ -19370,8 +19370,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "813c2018d25db9473f86467649ff4e2c480ae8eb73e64d679800a400b58a683d",
-      "created_at": "2026-12-09T11:48:43.724Z"
+      "content_hash": "a268729dbff2f6f3532884fed770c5afa9fdca789c23c90cc74a1cea94ba9ed3",
+      "created_at": "2026-12-09T15:59:33.092Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -44162,8 +44162,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-research-knowledge-intelligence-atomicchat-ink.md",
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-      "content_hash": "b36251a270c34b13f1a8ffeb89350c47d4dc47a5b5c8feb0bc868727a39efa06",
-      "created_at": "2026-12-05T00:36:06.357Z"
+      "content_hash": "19e55261ccccd8300bdb7798e690b4cf6939203dd9ea258f44161514da2b1e4b",
+      "created_at": "2026-12-09T15:59:17.455Z"
     },
     "DOM-D-EBA58F46": {
       "record_id": "DOM-D-EBA58F46",
@@ -44213,8 +44213,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-atomicchat-inkling-2-mini-gguf-learnings",
-      "content_hash": "85b58b4dd540e5779b992399f923909c402c5552d2a2f2f7e4e762187c4776f2",
-      "created_at": "2026-12-05T00:36:20.775Z"
+      "content_hash": "383877a94622c7992b627179df86f02331fa7e6c9f2bc731ef07a441c242ab49",
+      "created_at": "2026-12-09T15:59:29.416Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-core-invariants",

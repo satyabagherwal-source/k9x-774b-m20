@@ -17549,3 +17549,5 @@
 | `CYCLE-20261209-VGRM` | `2026-12-09T15:45:50.242Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`afcecb17...`) |
 | `CYCLE-20261209-VP0B` | `2026-12-09T15:46:00.923Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13179` | Yes (`5fe8c12c...`) |
 | `CYCLE-20261209-VSR6` | `2026-12-09T15:46:05.778Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13180` | Yes (`e4c3514e...`) |
+| `CYCLE-20261209-CRC1` | `2026-12-09T15:59:17.089Z` | `AtomicChat/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md` | Yes (`99f4cb1b...`) |
+| `CYCLE-20261209-CX8H` | `2026-12-09T15:59:24.737Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13181` | Yes (`45c23ae2...`) |

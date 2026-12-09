@@ -17582,3 +17582,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-09T15:45:50.247Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `11b78e24` | Multi-dimensional audit evidence | 2026-12-09T15:46:00.928Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `bdd69821` | Multi-dimensional audit evidence | 2026-12-09T15:46:05.783Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-09T15:59:17.094Z |
+| `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `e44bc96a` | Multi-dimensional audit evidence | 2026-12-09T15:59:24.742Z |

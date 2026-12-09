@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T15:46:05.789Z",
-  "total_cycles_completed": 16573,
-  "total_learnings_persisted": 16573,
-  "total_rules_promoted": 14271,
+  "last_updated": "2026-12-09T15:59:24.748Z",
+  "total_cycles_completed": 16575,
+  "total_learnings_persisted": 16575,
+  "total_rules_promoted": 14272,
   "history": [
-    {
-      "timestamp": "2026-12-09T02:01:03.788Z",
-      "repository": "thinkingmachines/Inkling-2-Small",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:11:53.397Z",
-      "repository": "meituan-longcat/LongCat-2.5",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T02:22:37.780Z",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T15:46:05.789Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:59:17.101Z",
+      "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T15:59:24.748Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

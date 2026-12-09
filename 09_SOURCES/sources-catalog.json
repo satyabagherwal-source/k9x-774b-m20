@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "7b09a9b0",
+    "sourceVersion": "e44bc96a",
     "license": "NOASSERTION",
-    "contentHash": "f452122666213966487aa145765767093842a22869afceff07d954223db6ec8c",
-    "lastHarvestedAt": "2026-12-03T22:08:06.056Z",
+    "contentHash": "45c23ae223be0f8bf120fdf9c1b11a917b96641fab9672d0c0f411642d241353",
+    "lastHarvestedAt": "2026-12-09T15:59:24.742Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {
@@ -13385,8 +13385,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-atomicchat-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "0ead9eae74ec457fc9cbc7e654d91eee3a815da1f6fa5b35fb663a439b121b62",
-    "lastHarvestedAt": "2026-12-05T00:36:06.080Z",
+    "contentHash": "99f4cb1ba6dcfaf625b547f879afa549b842c3c29d52f4362f4947ec69a850d0",
+    "lastHarvestedAt": "2026-12-09T15:59:17.094Z",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf"
   },
   "hf-orcarouter-inkling-2-mini-abliterated-gguf": {
