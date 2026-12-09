@@ -2793,10 +2793,10 @@
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "cea18363",
+    "sourceVersion": "3906d24c",
     "license": "Apache-2.0",
-    "contentHash": "5f904272a652221d9aa4fa8c0a25cf425e63657ce822d4384f1ce1c683ac2eb8",
-    "lastHarvestedAt": "2026-12-06T13:05:27.356Z",
+    "contentHash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
+    "lastHarvestedAt": "2026-12-09T13:47:07.903Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
@@ -3893,10 +3893,10 @@
     "repository": "ClementTsang/bottom",
     "platform": "github",
     "sourceUrl": "https://github.com/ClementTsang/bottom",
-    "sourceVersion": "e77a6352",
+    "sourceVersion": "21cb7527",
     "license": "MIT",
-    "contentHash": "f4cc88b163d193020373639b21cd401a8941e8bd2bc88d2509ce94144516f545",
-    "lastHarvestedAt": "2026-12-06T14:39:46.253Z",
+    "contentHash": "d539a5e4f9b726692ddce5052a69ca547f76b8ee55a874458296e2b7462c583b",
+    "lastHarvestedAt": "2026-12-09T13:47:01.379Z",
     "learningId": "learn-github-clementtsang-bottom"
   },
   "jhen0409-react-native-debugger": {
@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "f6fe07db",
+    "sourceVersion": "568447b0",
     "license": "Apache-2.0",
-    "contentHash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
-    "lastHarvestedAt": "2026-12-05T04:41:37.988Z",
+    "contentHash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
+    "lastHarvestedAt": "2026-12-09T13:47:14.254Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {
@@ -13175,8 +13175,8 @@
     "sourceUrl": "https://huggingface.co/Lakonik/pi-H3",
     "sourceVersion": "hf-lakonik-pi-h3",
     "license": "Open-Source",
-    "contentHash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
-    "lastHarvestedAt": "2026-12-04T22:54:36.998Z",
+    "contentHash": "005807e498c7383c313171ffde081c2984c648ce6e577f406a136e6e31027861",
+    "lastHarvestedAt": "2026-12-09T13:46:59.398Z",
     "learningId": "learn-huggingface-lakonik-pi-h3"
   },
   "abue-ammar-tinycast": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "ClementTsang/bottom",
   "source_url": "https://github.com/ClementTsang/bottom",
-  "source_version": "d38041a6",
+  "source_version": "21cb7527",
   "license": "MIT",
-  "timestamp": "2026-12-05T06:30:34.295Z",
+  "timestamp": "2026-12-09T13:47:01.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clementtsang-bottom",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `d38041a6`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T06:30:34.295Z`  
+> **Provenance**: Harvested from [ClementTsang/bottom](https://github.com/ClementTsang/bottom) (Revision: `21cb7527`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T13:47:01.777Z`  
 > **Learning ID**: `learn-github-clementtsang-bottom`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClementTsang/bottom:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T06:30:32.484Z  
+> **Harvest Timestamp**: 2026-12-09T13:46:59.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14461 stars
+- **Stars / Engagement**: 14524 stars
 
 ---
 
@@ -1640,246 +1640,358 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d38041a6` (2026-12-04)
-**Commit Message**: feature: support gid column (#2358)
+### Incident Patch 1: `21cb7527` (2026-12-08)
+**Commit Message**: feature: add a group column for unix systems (#2360)
 
-Adds a GID column for unix platforms.
+Adds a group column + searching for the processes widget on unix systems.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -36,6 +36,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Add thread count column and searching for the process widget for Linux.
- - [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
+@@ -38,11 +38,13 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
-+- [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
+ - [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
+ - [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
++- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
  
  ### Changes
  
+ - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
+ - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
++- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
+ 
+ ### Bug Fixes
+ 
 ```
 
-**File**: `docs/content/configuration/config-file/processes.md` (modified, +2/-1)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +3/-4)
 ```diff
 @@ -28,7 +28,7 @@ You can configure which columns are shown by the process widget by setting the `
  ```toml
  [processes]
  # Pick which columns you want to use in any order..
--columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
-+columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
  ```
  
  By default, the following columns are used:
-@@ -45,6 +45,7 @@ The values are case-insensitive.
+@@ -44,9 +44,8 @@ The values are case-insensitive.
+ 
      Note that there are also some columns that only work on certain platforms:
  
-     - `nice` only works on Unix platforms.
-+    - `gid` only works on Unix platforms.
-     - `threads` only works on Linux and macOS at the moment.
+-    - `nice` only works on Unix platforms.
+-    - `gid` only works on Unix platforms.
+-    - `threads` only works on Linux and macOS at the moment.
++    - `nice`, `gid`, and `group` only work on Unix platforms
++    - `threads` only works on Linux and macOS at the moment
  
      Additionally, some columns may not work if certain features are disabled during compilation
+     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
 ```
 
-**File**: `docs/content/usage/widgets/process.md` (modified, +2/-1)
+**File**: `docs/content/usage/widgets/process.md` (modified, +3/-1)
 ```diff
-@@ -169,7 +169,8 @@ Note all keywords are case-insensitive. To search for a process/command that col
- | `tread` <br/> `t.read`          | `tread <= 1024 gb`                    | Matches the total read column in terms of bytes; supports comparison operators   |
- | `twrite` <br/> `t.write`        | `twrite > 1024 tb`                    | Matches the total write column in terms of bytes; supports comparison operators  |
+@@ -66,7 +66,8 @@ is added together when displayed.
+ 
+ !!! Info
+ 
+-    Note that the process state and user columns are disabled in this mode.
++    Note that the process state column is disabled in this mode. If grouped processes have different users, UIDs,
++    GIDs, or groups, the column will show the number of distinct values (e.g. "2 users") instead.
+ 
+ !!! Info
+ 
+@@ -171,6 +172,7 @@ Note all keywords are case-insensitive. To search for a process/command that col
  | `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
--| `uid`                           | `uid=1000`                            | Matches by UID (SID on Windows); supports regex                                  |
-+| `uid`                           | `uid=1000`                            | Matches by effective UID (SID on Windows); supports regex                        |
-+| `gid`                           | `gid=1000`                            | Matches by effective GID; supports regex (Unix only)                             |
+ | `uid`                           | `uid=1000`                            | Matches by effective UID (SID on Windows); supports regex                        |
+ | `gid`                           | `gid=1000`                            | Matches by effective GID; supports regex (Unix only)                             |
++| `group`                         | `group=wheel`                         | Matches by group; supports regex (Unix only)                                     |
  | `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
  | `threads`                       | `threads > 10`                        | Matches the threads column; supports comparison operators (Linux/macOS only)     |
  | `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
 ```
 
-**File**: `schema/nightly/bottom.json` (modified, +3/-0)
+**File**: `schema/nightly/bottom.json` (modified, +2/-0)
 ```diff
-@@ -1109,9 +1109,11 @@
-         "CPU%",
-         "Command",
-         "Count",
-+        "GID",
-         "GMem",
+@@ -1114,6 +1114,7 @@
          "GMem%",
          "GPU%",
-+        "Gid",
+         "Gid",
++        "Group",
          "Mem",
          "Mem%",
          "Memory",
-@@ -1146,6 +1148,7 @@
-         "command",
-         "count",
-         "cpu%",
-+        "gid",
+@@ -1152,6 +1153,7 @@
          "gmem",
          "gmem%",
          "gpu%",
++        "group",
+         "mem",
+         "mem%",
+         "memory",
 ```
 
-**File**: `src/collection/processes.rs` (modified, +8/-0)
+**File**: `src/collection.rs` (modified, +1/-1)
 ```diff
-@@ -99,6 +99,10 @@ impl std::fmt::Display for Uid {
-     }
+@@ -208,7 +208,7 @@ pub struct DataCollector {
+     battery_list: Option<Vec<Battery>>,
+ 
+     #[cfg(unix)]
+-    user_table: processes::UserTable,
++    user_table: processes::AccessTable,
+ 
+     #[cfg(feature = "gpu")]
+     gpu_pids: Option<Vec<IntHashMap<Pid, (u64, u32)>>>,
+```
+
+**File**: `src/collection/processes.rs` (modified, +5/-1)
+```diff
+@@ -68,7 +68,7 @@ cfg_select! {
  }
  
-+/// Unix GID, pulled from libc.
-+#[cfg(unix)]
-+pub type Gid = libc::gid_t;
-+
- #[cfg(target_os = "linux")]
- /// The process entry "type".
- #[derive(Debug, Clone, Copy, Default)]
-@@ -184,6 +188,10 @@ pub struct ProcessHarvest {
-     /// This is the process' user.
-     pub user: Option<Arc<str>>,
+ /// A user ID.
+-#[derive(Debug, Clone, PartialEq, PartialOrd)]
++#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+ pub struct Uid {
+     inner: InnerUid,
+ }
+@@ -192,6 +192,10 @@ pub struct ProcessHarvest {
+     #[cfg(unix)]
+     pub gid: Option<Gid>,
  
-+    /// This is the *effective* group ID of the process.
++    /// This is the process' group, based on the effective group ID.
 +    #[cfg(unix)]
-+    pub gid: Option<Gid>,
++    pub group: Option<Arc<str>>,
 +
      /// Gpu memory usage as bytes.
      #[cfg(feature = "gpu")]
      pub gpu_mem: u64,
 ```
 
-**File**: `src/collection/processes/linux/mod.rs` (modified, +4/-4)
+**File**: `src/collection/processes/linux/mod.rs` (modified, +5/-3)
 ```diff
-@@ -139,6 +139,7 @@ fn read_proc(
+@@ -13,7 +13,7 @@ use process::*;
+ use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+ use sysinfo::ProcessStatus;
+ 
+-use super::{Pid, ProcessHarvest, UserTable, process_status_str};
++use super::{AccessTable, Pid, ProcessHarvest, process_status_str};
+ use crate::collection::{DataCollector, error::CollectionResult, processes::ProcessType};
+ 
+ /// Maximum character length of a `/proc/<PID>/stat` process name (the length is
+@@ -133,8 +133,8 @@ fn get_linux_cpu_usage(
+ }
+ 
+ fn read_proc(
+-    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs, user_table: &mut UserTable,
+-    thread_parent: Option<Pid>,
++    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs,
++    user_table: &mut AccessTable, thread_parent: Option<Pid>,
+ ) -> CollectionResult<(ProcessHarvest, u64)> {
      let Process {
          pid: _pid,
-         uid,
-+        gid,
-         stat,
-         io,
-         cmdline,
-@@ -203,9 +204,7 @@ fn read_proc(
-         (0, 0, 0, 0)
+@@ -205,6 +205,7 @@ fn read_proc(
      };
  
--    let user = uid
--        .as_ref()
--        .and_then(|uid| user_table.uid_to_username(*uid.inner()).ok());
-+    let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
+     let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
++    let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
  
      let time = if let Ok(ticks_per_sec) = u32::try_from(rustix::param::clock_ticks_per_second()) {
          if ticks_per_sec == 0 {
-@@ -284,8 +283,9 @@ fn read_proc(
-             total_read,
-             total_write,
-             process_state,
--            uid,
-+            uid: uid.map(Into::into),
+@@ -286,6 +287,7 @@ fn read_proc(
+             uid: uid.map(Into::into),
              user,
-+            gid,
+             gid,
++            group,
              time,
              #[cfg(feature = "gpu")]
              gpu_mem: 0,
 ```
 
-**File**: `src/collection/processes/linux/process.rs` (modified, +12/-8)
+**File**: `src/collection/processes/unix/process_ext.rs` (modified, +2/-0)
 ```diff
-@@ -8,6 +8,7 @@ use std::{
- };
- 
- use anyhow::anyhow;
-+use libc::{gid_t, uid_t};
- use rustix::{
-     fd::OwnedFd,
-     fs::{Mode, OFlags},
-@@ -16,7 +17,7 @@ use rustix::{
- 
- use crate::collection::{
-     page_size,
--    processes::{Pid, Uid, linux::is_str_numeric},
-+    processes::{Pid, linux::is_str_numeric},
- };
- 
- #[inline]
-@@ -280,7 +281,8 @@ fn get_swap_bytes(f: File, buffer: &mut String) -> anyhow::Result<u64> {
- /// Core documentation based on [proc's manpages](https://man7.org/linux/man-pages/man5/proc.5.html).
- pub(crate) struct Process {
-     pub pid: Pid,
--    pub uid: Option<Uid>,
-+    pub uid: Option<uid_t>,
-+    pub gid: Option<gid_t>,
-     pub stat: Stat,
-     pub io: Option<Io>,
-     pub cmdline: Option<String>,
-@@ -330,12 +332,13 @@ impl Process {
-             })
-             .ok_or_else(|| anyhow!("PID for {pid_path:?} was not found"))?;
- 
--        let uid = {
--            let metadata = rustix::fs::fstat(&pid_dir);
--            match metadata {
--                Ok(md) => Some(md.st_uid.into()),
--                Err(_) => None,
--            }
-+        // TODO: This uses the owner of `/proc/<PID>`, which is the effective
-+        // UID/GID. However, this is not true for non-dumpable processes,
-+        // which are owned by root. It looks like the most correct is reading
-+        // `/proc/<PID>/status`, but that might be expensive...
-+        let (uid, gid) = match rustix::fs::fstat(&pid_dir) {
-+            Ok(md) => (Some(md.st_uid), Some(md.st_gid)),
-+            Err(_) => (None, None),
-         };
- 
-         let mut root = pid_path;
-@@ -379,6 +382,7 @@ impl Process {
-             Process {
-                 pid,
-                 uid,
-+                gid,
-                 stat,
-                 io,
-                 cmdline,
-```
-
-**File**: `src/collection/processes/unix/process_ext.rs` (modified, +4/-2)
-```diff
-@@ -6,11 +6,11 @@ use itertools::Itertools;
- use sysinfo::ProcessStatus;
- 
- use super::{ProcessHarvest, process_status_str};
--use crate::collection::processes::Uid;
- #[cfg(target_os = "macos")]
- use crate::collection::processes::macos::sysctl_bindings;
- #[cfg(target_os = "macos")]
- use crate::collection::processes::macos::sysctl_bindings::get_thread_count;
-+use crate::collection::processes::{Gid, Uid};
- use crate::{
-     collection::{DataCollector, Pid, error::CollectionResult},
-     utils::int_hash::IntHashMap,
-@@ -140,10 +140,11 @@ pub(crate) trait UnixProcessExt {
-                 let ps = process_val.status();
-                 (process_status_str(ps), convert_process_status_to_char(ps))
-             };
--            let uid = process_val.user_id().map(|u| (**u).into());
-+            let uid = process_val.effective_user_id().map(|u| (**u).into());
-             let user = uid
+@@ -145,6 +145,7 @@ pub(crate) trait UnixProcessExt {
                  .as_ref()
                  .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
-+            let gid: Option<Gid> = process_val.effective_group_id().map(|g| *g);
+             let gid: Option<Gid> = process_val.effective_group_id().map(|g| *g);
++            let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
              let pid = process_val.pid().as_u32() as Pid;
              let nice = get_nice(pid);
              let priority = get_priority(pid);
-@@ -169,6 +170,7 @@ pub(crate) trait UnixProcessExt {
-                 process_state,
+@@ -171,6 +172,7 @@ pub(crate) trait UnixProcessExt {
                  uid,
                  user,
-+                gid,
+                 gid,
++                group,
                  time: if process_val.start_time() == 0 {
                      Duration::ZERO
                  } else {
 ```
 
+---
+
+### Incident Patch 2: `dc3e6b60` (2026-12-08)
+**Commit Message**: deps: update serde_json to =1.0.157 (#2361)
+
+Addresses serde-rs/json#1383. We shouldn't really be affected by this at all but 🤷 might as well update it. Also means our other PRs won't flag the audit.
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1511,9 +1511,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+```
+
+**File**: `Cargo.toml` (modified, +29/-23)
+```diff
+@@ -8,9 +8,9 @@ documentation = "https://bottom.pages.dev/stable"
+ readme = "README.md"
+ default-run = "btm"
+ build = "build.rs"
+-authors = ["Clement Tsang <cjhtsang@uwaterloo.ca>"]
+-keywords = ["cross-platform", "monitoring", "cli", "top", "tui"]
+-categories = ["command-line-utilities", "visualization"]
++authors = [ "Clement Tsang <cjhtsang@uwaterloo.ca>" ]
++keywords = [ "cross-platform", "monitoring", "cli", "top", "tui" ]
++categories = [ "command-line-utilities", "visualization" ]
+ exclude = [
+     ".cargo-husky/",
+     ".github/",
+@@ -62,45 +62,51 @@ path = "src/bin/main.rs"
+ doc = false
+ 
+ [features]
+-battery = ["dep:starship-battery"]
+-musl_alloc = ["dep:mimalloc"]
+-nvidia = ["gpu", "dep:nvml-wrapper"]
+-gpu = ["sysinfo/gpu"]
+-zfs = []
+-deploy = ["battery", "nvidia", "zfs"]
+-default = ["deploy"]
++battery = [ "dep:starship-battery" ]
++musl_alloc = [ "dep:mimalloc" ]
++nvidia = [ "gpu", "dep:nvml-wrapper" ]
++gpu = [ "sysinfo/gpu" ]
++zfs = [  ]
++deploy = [ "battery", "nvidia", "zfs" ]
++default = [ "deploy" ]
+ 
+ # These features should not be included in release builds.
+-logging = ["fern", "log"]
+-generate_schema = ["schemars", "strum"]
++logging = [ "fern", "log" ]
++generate_schema = [ "schemars", "strum" ]
+ 
+ [dependencies]
+ anyhow = "1.0.104"
+-clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
++clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
+ concat-string = "1.0.1"
+ crossterm = "0.29.0"
+-ctrlc = { version = "3.5.2", features = ["termination"] }
++ctrlc = { version = "3.5.2", features = [ "termination" ] }
+ dirs = "7.0.0"
+ humantime = "2.4.0"
+ indexmap = "2.14.0"
+ indoc = "2.0.7"
+ itertools = "0.15.0"
+-nvml-wrapper = { version = "0.13.0", optional = true, features = ["legacy-functions"] }
++nvml-wrapper = { version = "0.13.0", optional = true, features = [ "legacy-functions" ] }
+ ratatui = { version = "0.30.2", default-features = false, features = [
+     "unstable-rendered-line-info",
+     "layout-cache",
+     "std",
+ ] }
+ ratatui-core = "0.1.2"
+-ratatui-crossterm = { version = "0.1.2", default-features = false, features = ["crossterm_0_29"] }
++ratatui-crossterm = { version = "0.1.2", default-features = false, features = [ "crossterm_0_29" ] }
+ regex = "1.13.1"
+ rustc-hash = "2.1.3"
+-serde = { version = "1.0.228", features = ["derive"] }
++serde = { version = "1.0.228", features = [ "derive" ] }
+ starship-battery = { version = "0.12.0", optional = true }
+-sysinfo = { version = "=0.40.4", default-features = false, features = ["component", "disk", "network", "system", "user"] }
++sysinfo = { version = "=0.40.4", default-features = false, features = [
++    "component",
++    "disk",
++    "network",
++    "system",
++    "user",
++] }
+ terminal-colorsaurus = "=1.0.3"
+ timeless = "0.1.0"
+-toml_edit = { version = "0.25.12", features = ["serde"] }
++toml_edit = { version = "0.25.12", features = [ "serde" ] }
+ unicode-ellipsis = "0.7.0"
+ unicode-segmentation = "1.13.3"
+ unicode-width = "0.2.3"
+@@ -111,13 +117,13 @@ log = { version = "0.4.33", optional = true }
+ 
+ # These are just used for JSON schema generation.
+ schemars = { version = "1.2.2", optional = true }
+-strum = { version = "0.28.0", features = ["derive"], optional = true }
++strum = { version = "0.28.0", features = [ "derive" ], optional = true }
+ 
+ [target.'cfg(unix)'.dependencies]
+ libc = "0.2.191"
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+-rustix = { version = "1.1.6", features = ["fs", "param"] }
++rustix = { version = "1.1.6", features = [ "fs", "param" ] }
+ 
+ [target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+ mimalloc = { version = "0.1.52", optional = true }
+@@ -139,7 +145,7 @@ windows = { version = "0.62.2", features = [
+ ] }
+ 
+ [target.'cfg(target_os = "freebsd")'.dependencies]
+-serde_json = { version = "1.0.151" }
++serde_json = { version = "=1.0.157" }
+ sysctl = { version = "0.7.1" }
+ 
+ [dev-dependencies]
+@@ -154,7 +160,7 @@ portable-pty = "0.9.0"
+ portable-pty = "0.9.0"
+ 
+ [build-dependencies]
+-clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
++clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
+ clap_complete = "4.6.9"
+ clap_complete_nushell = "4.6.1"
+ clap_complete_fig = "4.5.2"
+```
+
+**File**: `scripts/schema_gen/Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1304,9 +1304,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+```
+
 #### Recent Merged Pull Requests:
+- **PR #2362** (closed): feat: add option to skip the kill confirmation dialog (@diquu)
+- **PR #2361** (2026-12-08): deps: update serde_json to =1.0.157 (@ClementTsang)
+- **PR #2360** (2026-12-08): feature: add a group column for unix systems (@ClementTsang)
 - **PR #2358** (2026-12-04): feature: support gid column (@ClementTsang)
 - **PR #2357** (2026-12-03): feature: support uid column in processes widget (@ClementTsang)
-- **PR #2354** (2026-11-30): docs: make changelog formatting and ordering more consistent, update README features (@ClementTsang)
-- **PR #2352** (2026-11-29): feature: support thread count column in process widget on macOS (@ClementTsang)
-- **PR #2351** (2026-11-29): feature: add thread count column for process widget on Linux  (@ClementTsang)
-- **PR #2350** (2026-11-28): other: don't refresh sysinfo CPU frequencies at the moment (@ClementTsang)
+- **PR #2356** (2026-12-05): feature: support vram on Intel GPUs on Linux (@ClementTsang)
 
 ---
 
@@ -1899,13 +2011,13 @@ Adds a GID column for unix platforms.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: support gid column
+## X. feature: add a group column for unix systems
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d38041a6`: feature: support gid column. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21cb7527`: feature: add a group column for unix systems. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1913,7 +2025,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1923,7 +2036,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d38041a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21cb7527` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

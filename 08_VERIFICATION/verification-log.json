@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-TI4Y",
-    "timestamp": "2026-12-08T00:32:50.962Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "887a2fcf38c2175d3495106f49cb6dac8cf2d9e28364d92b329896c330b8ca17",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-895A",
-    "timestamp": "2026-12-08T00:44:19.150Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-8D54",
-    "timestamp": "2026-12-08T00:44:24.328Z",
-    "repository": "igorescodro/alkaa",
-    "learningId": "learn-github-igorescodro-alkaa",
-    "contentHash": "066355578e5611d45e6c7dc066f65da66a9739ca5397d8a7941d0f99650ec74a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-8GGJ",
-    "timestamp": "2026-12-08T00:44:28.627Z",
-    "repository": "gravitl/netmaker",
-    "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-MTJZ",
     "timestamp": "2026-12-08T00:55:38.783Z",
     "repository": "fastapi/fastapi",
@@ -7490,6 +7430,66 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-MMKE",
+    "timestamp": "2026-12-09T13:46:59.390Z",
+    "repository": "Lakonik/pi-H3",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "005807e498c7383c313171ffde081c2984c648ce6e577f406a136e6e31027861",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-MO3G",
+    "timestamp": "2026-12-09T13:47:01.372Z",
+    "repository": "ClementTsang/bottom",
+    "learningId": "learn-github-clementtsang-bottom",
+    "contentHash": "d539a5e4f9b726692ddce5052a69ca547f76b8ee55a874458296e2b7462c583b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-MT4O",
+    "timestamp": "2026-12-09T13:47:07.896Z",
+    "repository": "pubkey/rxdb",
+    "learningId": "learn-github-pubkey-rxdb",
+    "contentHash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-MY13",
+    "timestamp": "2026-12-09T13:47:14.247Z",
+    "repository": "SeaQL/sea-orm",
+    "learningId": "learn-github-seaql-sea-orm",
+    "contentHash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

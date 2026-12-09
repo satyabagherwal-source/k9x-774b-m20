@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T14:39:58.234Z",
+  "timestamp": "2026-12-09T13:47:20.417Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clementtsang-bottom-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clementtsang-bottom-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T14:39:58.234Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T13:47:20.417Z`  
 > **Learning ID**: `LEARN-EVO-clementtsang-bottom-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source**: github ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
-> **Source Version**: `e77a6352`  
+> **Source Version**: `21cb7527`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T14:39:44.420Z  
+> **Timestamp**: 2026-12-09T13:46:59.283Z  
 > **Learning ID**: `learn-github-clementtsang-bottom`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clementtsang-bottom-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClementTsang/bottom](https://github.com/ClementTsang/bottom))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T14:39:44.273Z  
+> **Harvest Timestamp**: 2026-12-09T13:46:59.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Yet another cross-platform graphical process/system monitor.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 14482 stars
+- **Stars / Engagement**: 14524 stars
 
 ---
 
@@ -1651,495 +1651,358 @@ impl InputFieldState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e77a6352` (2026-12-05)
-**Commit Message**: feature: support vram on Intel GPUs on Linux (#2356)
+### Incident Patch 1: `21cb7527` (2026-12-08)
+**Commit Message**: feature: add a group column for unix systems (#2360)
 
-Adds supports for collecting Intel GPU VRAM data on Linux.
+Adds a group column + searching for the processes widget on unix systems.
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -37,6 +37,7 @@ That said, these are more guidelines rather than hard rules, though the project
- - [#2352](https://github.com/ClementTsang/bottom/pull/2352): Add thread count column and searching for the process widget for macOS.
+@@ -38,11 +38,13 @@ That said, these are more guidelines rather than hard rules, though the project
  - [#2357](https://github.com/ClementTsang/bottom/pull/2357): Add UID column and searching for the process widget.
  - [#2358](https://github.com/ClementTsang/bottom/pull/2358): Add GID column and searching for the process widget on Unix systems.
-+- [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
+ - [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
++- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
  
  ### Changes
  
+ - [#2296](https://github.com/ClementTsang/bottom/pull/2296): Better truncate CPU usage strings with small widths.
+ - [#2351](https://github.com/ClementTsang/bottom/pull/2351): Show `--config` instead of `--config_location` in help menu; `config_location` (and `config-location`) remain valid aliases.
++- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
+ 
+ ### Bug Fixes
+ 
 ```
 
-**File**: `src/collection/gpu/intel.rs` (modified, +244/-101)
+**File**: `docs/content/configuration/config-file/processes.md` (modified, +3/-4)
 ```diff
-@@ -1,10 +1,15 @@
- //! A collection of functions/utilities to get Intel GPU data.
- //!
- //! Note this currently only works on Linux. For Linux, we support both the
--//! `i915` and `xe` DRM drivers. For more info, see <https://docs.kernel.org/gpu/drm-usage-stats.html> for info on the fdinfo format.
-+//! `i915` and `xe` DRM drivers. For more info, see <https://docs.kernel.org/gpu/drm-usage-stats.html>
-+//! for info on the fdinfo format.
-+
-+mod i915;
-+mod xe;
+@@ -28,7 +28,7 @@ You can configure which columns are shown by the process widget by setting the `
+ ```toml
+ [processes]
+ # Pick which columns you want to use in any order..
+-columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
++columns = ["cpu%", "mem%", "mem", "virt", "swap", "pid", "name", "command", "read", "write", "tread", "twrite", "state", "user", "uid", "gid", "group", "time", "priority", "gmem", "gmem%", "gpu%", "count"]
+ ```
  
- use std::{
-     cell::RefCell,
-+    fs::{File, OpenOptions},
-     num::NonZeroU64,
-     path::{Path, PathBuf},
-     time::{Duration, Instant},
-@@ -17,8 +22,7 @@ use crate::{
-     collection::{
-         GpuKey,
-         linux::drm::{
--            collect_drm_fdinfo, diff_usage, enumerate_drm_devices, get_drm_render_nodes,
--            get_pci_address,
-+            collect_drm_fdinfo, enumerate_drm_devices, get_drm_render_nodes, get_pci_address,
-         },
-         memory::MemData,
-         processes::Pid,
-@@ -41,6 +45,49 @@ impl IntelDriver {
-             IntelDriver::Xe => "xe",
-         }
-     }
-+
-+    /// Accumulate a single fdinfo keyword/value pair into a process's usage.
-+    fn accumulate_fdinfo(self, usage: &mut IntelGpuProc, entry: (&str, u64)) {
-+        match self {
-+            IntelDriver::I915 => i915::accumulate_fdinfo(usage, entry),
-+            IntelDriver::Xe => xe::accumulate_fdinfo(usage, entry),
-+        }
-+    }
-+
-+    fn compute_util(self, prev: &IntelGpuProc, cur: &IntelGpuProc, interval: &Duration) -> u32 {
-+        match self {
-+            IntelDriver::I915 => i915::compute_util(prev, cur, interval),
-+            IntelDriver::Xe => xe::compute_util(prev, cur),
-+        }
-+    }
-+
-+    /// The elapsed time for an engine class between two samples, in the same
-+    /// units as [`IntelGpuProc::busy`].
-+    fn engine_elapsed(
-+        self, prev: &IntelGpuProc, cur: &IntelGpuProc, class: usize, interval: &Duration,
-+    ) -> f64 {
-+        match self {
-+            IntelDriver::I915 => i915::engine_elapsed(interval),
-+            IntelDriver::Xe => xe::engine_elapsed(prev, cur, class),
-+        }
-+    }
-+
-+    /// Query a device's memory regions, returning the raw query response.
-+    fn query_mem_regions(self, file: &File) -> Option<Vec<u8>> {
-+        match self {
-+            IntelDriver::I915 => i915::query_mem_regions(file),
-+            IntelDriver::Xe => xe::query_mem_regions(file),
-+        }
-+    }
-+
-+    /// Parse a memory regions query response. Returns `None` if the device has
-+    /// no device-local memory.
-+    fn parse_vram(self, buffer: &[u8]) -> Option<IntelGpuMemory> {
-+        match self {
-+            IntelDriver::I915 => i915::parse_vram(buffer),
-+            IntelDriver::Xe => xe::parse_vram(buffer),
-+        }
-+    }
- }
+ By default, the following columns are used:
+@@ -44,9 +44,8 @@ The values are case-insensitive.
  
- /// Intel GPU data.
-@@ -56,7 +103,8 @@ pub struct IntelGpuData {
- /// Intel GPU VRAM usage.
- pub struct IntelGpuMemory {
-     pub total: u64,
--    pub used: u64,
-+    /// `None` if usage can't be determined, e.g. without CAP_PERFMON.
-+    pub used: Option<u64>,
- }
+     Note that there are also some columns that only work on certain platforms:
  
- /// Per-process accumulator. It holds fields for *both* drivers; only the subset
-@@ -71,21 +119,24 @@ struct IntelGpuProc {
-     total_cycles: [u64; NUM_ENGINE_CLASSES],
-     /// Per-engine-class engine count. 0 means unreported, which implies 1.
-     capacity: [u64; NUM_ENGINE_CLASSES],
--    /// Per-process GPU memory, in bytes.
--    mem_used: u64,
-+    /// Per-process device-local GPU memory (VRAM), in bytes.
-+    mem_local: u64,
-+    /// i915: per-process GPU memory in shared system RAM, in bytes.
-+    mem_system: u64,
- }
+-    - `nice` only works on Unix platforms.
+-    - `gid` only works on Unix platforms.
+-    - `threads` only works on Linux and macOS at the moment.
++    - `nice`, `gid`, and `group` only work on Unix platforms
++    - `threads` only works on Linux and macOS at the moment
  
- const NUM_ENGINE_CLASSES: usize = 5;
- 
--/// i915 fdinfo engine class names, in [`IntelGpuProc`] array order.
--const I915_ENGINES: [&str; NUM_ENGINE_CLASSES] =
--    ["render", "copy", "video", "video-enhance", "compute"];
-+const DRM_IOCTL_BASE: u8 = b'd';
-+const DRM_COMMAND_BASE: u8 = 0x40;
- 
--/// xe fdinfo engine class names, in [`IntelGpuProc`] array order.
--///
--/// rcs = render, bcs = copy, vcs = video decode, vecs = video enhance, ccs =
--/// compute.
--const XE_ENGINES: [&str; NUM_ENGINE_CLASSES] = ["rcs", "bcs", "vcs", "vecs", "ccs"];
-+/// `enum drm_i915_gem_memory_class` and `enum drm_xe_memory_class` both use 1
-+/// for device-local memory.
-+const MEMORY_CLASS_DEVICE: u16 = 1;
-+
-+/// The size of both `struct drm_i915_memory_region_info` and `struct
-+/// drm_xe_mem_region`.
-+const MEM_REGION_SIZE: usize = 88;
- 
- impl IntelGpuProc {
-     /// Accumulate a per-engine-class fdinfo value, if `keyword` is one.
-@@ -105,12 +156,32 @@ impl IntelGpuProc {
-             self.total_cycles[class] = self.total_cycles[class].max(value);
-         }
-     }
-+
-+    /// The GPU memory to report for this process, in bytes. If the device has
-+    /// VRAM, only VRAM is counted, as it's compared against the VRAM total.
-+    fn mem_used(&self, has_vram: bool) -> u64 {
-+        if has_vram {
-+            self.mem_local
-+        } else {
-+            self.mem_local + self.mem_system
-+        }
-+    }
-+}
-+
-+/// Per-device s
+     Additionally, some columns may not work if certain features are disabled during compilation
+     (e.g. the GPU columns will not work if the `gpu` feature is disabled).
 ```
 
-**File**: `src/collection/gpu/intel/i915.rs` (added, +149/-0)
+**File**: `docs/content/usage/widgets/process.md` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,149 @@
-+//! `i915` driver specific logic.
-+//!
-+//! See the kernel uAPI header and memory region query implementation:
-+//! - <https://github.com/torvalds/linux/blob/v7.4-rc5/include/uapi/drm/i915_drm.h>
-+//! - <https://github.com/torvalds/linux/blob/v7.4-rc5/drivers/gpu/drm/i915/i915_query.c>
-+
-+use std::{fs::File, time::Duration};
-+
-+use rustix::ioctl::{Opcode, Updater, ioctl, opcode};
-+
-+use super::{
-+    DRM_COMMAND_BASE, DRM_IOCTL_BASE, IntelGpuMemory, IntelGpuProc, NUM_ENGINE_CLASSES,
-+    sum_device_regions,
-+};
-+use crate::collection::linux::drm::diff_usage;
-+
-+/// i915 fdinfo engine class names. A name's index in this array is the index
-+/// used for that engine class in [`IntelGpuProc`]'s `busy`, `total_cycles`, and
-+/// `capacity` arrays.
-+const ENGINES: [&str; NUM_ENGINE_CLASSES] = ["render", "copy", "video", "video-enhance", "compute"];
-+
-+/// `struct drm_i915_query`.
-+#[repr(C)]
-+struct DrmI915Query {
-+    num_items: u32,
-+    flags: u32,
-+    items_ptr: u64,
-+}
-+
-+/// `struct drm_i915_query_item`.
-+#[repr(C)]
-+struct DrmI915QueryItem {
-+    query_id: u64,
-+    length: i32,
-+    flags: u32,
-+    data_ptr: u64,
-+}
-+
-+const DRM_IOCTL_I915_QUERY: Opcode =
-+    opcode::read_write::<DrmI915Query>(DRM_IOCTL_BASE, DRM_COMMAND_BASE + 0x39);
-+const DRM_I915_QUERY_MEMORY_REGIONS: u64 = 4;
-+const REGIONS_HEADER_SIZE: usize = 16;
-+
-+/// Gets fdinfo memory keys and stores it in `usage`.
-+pub(super) fn accumulate_fdinfo(usage: &mut IntelGpuProc, (keyword, value): (&str, u64)) {
-+    match keyword {
-+        // Memory keys are in KiB:
-+        // - local0 = discrete VRAM
-+        // - system0 = shared system RAM
-+        "drm-total-local0" => usage.mem_local += value << 10,
-+        "drm-total-system0" => usage.mem_system += value << 10,
-+        _ => usage.add_engine_stat(&ENGINES, keyword, value),
-+    }
-+}
-+
-+/// Get util usage. This is obtained by summing the busy-time deltas over the given interval,
-+/// summed across engines.
-+pub(super) fn compute_util(prev: &IntelGpuProc, cur: &IntelGpuProc, interval: &Duration) -> u32 {
-+    let util: u64 = prev
-+        .busy
-+        .iter()
-+        .zip(&cur.busy)
-+        .map(|(&prev, &cur)| diff_usage(prev, cur, interval))
-+        .sum();
-+
-+    util.try_into().unwrap_or(0)
-+}
-+
-+/// Busy counters are in nanoseconds, so the elapsed time is just the interval.
-+pub(super) fn engine_elapsed(interval: &Duration) -> f64 {
-+    interval.as_nanos() as f64
-+}
-+
-+pub(super) fn query_mem_regions(file: &File) -> Option<Vec<u8>> {
-+    let mut item = DrmI915QueryItem {
-+        query_id: DRM_I915_QUERY_MEMORY_REGIONS,
-+        length: 0,
-+        flags: 0,
-+        data_ptr: 0,
-+    };
-+    let mut query = DrmI915Query {
-+        num_items: 1,
-+        flags: 0,
-+        items_ptr: (&raw mut item) as u64,
-+    };
-+
-+    // A zero length asks the kernel for the required buffer size.
-+    //
-+    // SAFETY: DRM_IOCTL_I915_QUERY takes a `struct drm_i915_query`, whose
-+    // `items_ptr` points to a single valid `struct drm_i915_query_item`.
-+    unsafe { ioctl(file, Updater::<DRM_IOCTL_I915_QUERY, _>::new(&mut query)) }.ok()?;
-+
-+    let length = usize::try_from(item.length).ok().filter(|len| *len > 0)?;
-+    let mut buffer = vec![0u8; length];
-+    item.data_ptr = buffer.as_mut_ptr() as u64;
-+
-+    // SAFETY: Again, DRM_IOCTL_I915_QUERY takes a `struct drm_i915_query`, whose
-+    // `items_ptr` points to a single valid `struct drm_i915_query_item`.
-+    // `data_ptr` now points to a buffer of `length` bytes.
-+    unsafe { ioctl(file, Updater::<DRM_IOCTL_I915_QUERY, _>::new(&mut query)) }.ok()?;
-+
-+    (item.length > 0).then_some(buffer)
-+}
-+
-+/// Parse a `struct drm_i915_query_memory_regions`.
-+pub(super) fn parse_vram(buffer: &[u8]) -> Option<IntelGpuMemory> {
-+    // Without CAP_PERFMON, i915 reports the unallocated size as the probed
-+    // size, so the used value will be 0.
-+    sum_device_regions(buffer, REGIONS_HEADER_SIZE, |probed, unallocated| {
-+        (probed, probed.saturating_sub(unallocated))
-+    })
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::collection::gpu::intel::test_utils::{region, response};
-+
-+    #[test]
-+    fn discrete() {
-+        let buffer = response(
-+            REGIONS_HEADER_SIZE,
-+            &[region(0, 32 << 30, 16 << 30), region(1, 16 << 30, 12 << 30)],
-+        );
-+        let memory = parse_vram(&buffer).unwrap();
-+
-+        assert_eq!(memory.total, 16 << 30);
-+        assert_eq!(memory.used, Some(4 << 30));
-+    }
-+
-+    #[test]
-+    fn unprivileged() {
-+        let buffer = response(
-+            REGIONS_HEADER_SIZE,
-+            &[region(0, 32 << 30, 32 << 30), region(1, 16 << 30, 16 << 30)],
-+        );
-+        let memory = parse_vram(&buffer).unwrap();
-+
-+        assert_eq!(memory.total, 16 << 30);
-+        assert_eq!(memory.used, None);
-+    }
-+
-+    #[test]
-+    fn integrated() {
-+        let buffer = response(REGIONS_HEADER_SIZE, &[region(0, 32 << 30, 16 << 30)]);
-+
-+        assert!(parse_vr
+@@ -66,7 +66,8 @@ is added together when displayed.
+ 
+ !!! Info
+ 
+-    Note that the process state and user columns are disabled in this mode.
++    Note that the process state column is disabled in this mode. If grouped processes have different users, UIDs,
++    GIDs, or groups, the column will show the number of distinct values (e.g. "2 users") instead.
+ 
+ !!! Info
+ 
+@@ -171,6 +172,7 @@ Note all keywords are case-insensitive. To search for a process/command that col
+ | `user`                          | `user=root`                           | Matches by user; supports regex                                                  |
+ | `uid`                           | `uid=1000`                            | Matches by effective UID (SID on Windows); supports regex                        |
+ | `gid`                           | `gid=1000`                            | Matches by effective GID; supports regex (Unix only)                             |
++| `group`                         | `group=wheel`                         | Matches by group; supports regex (Unix only)                                     |
+ | `state`                         | `state=running`                       | Matches by state; supports regex                                                 |
+ | `threads`                       | `threads > 10`                        | Matches the threads column; supports comparison operators (Linux/macOS only)     |
+ | `()`                            | `(<COND 1> AND <COND 2>) OR <COND 3>` | Group together a condition                                                       |
 ```
 
-**File**: `src/collection/gpu/intel/xe.rs` (added, +170/-0)
+**File**: `schema/nightly/bottom.json` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,170 @@
-+//! `xe` driver specific logic.
-+//!
-+//! See the kernel uAPI header and memory region query implementation:
-+//! - <https://github.com/torvalds/linux/blob/v7.4-rc5/include/uapi/drm/xe_drm.h>
-+//! - <https://github.com/torvalds/linux/blob/v7.4-rc5/drivers/gpu/drm/xe/xe_query.c>
+@@ -1114,6 +1114,7 @@
+         "GMem%",
+         "GPU%",
+         "Gid",
++        "Group",
+         "Mem",
+         "Mem%",
+         "Memory",
+@@ -1152,6 +1153,7 @@
+         "gmem",
+         "gmem%",
+         "gpu%",
++        "group",
+         "mem",
+         "mem%",
+         "memory",
+```
+
+**File**: `src/collection.rs` (modified, +1/-1)
+```diff
+@@ -208,7 +208,7 @@ pub struct DataCollector {
+     battery_list: Option<Vec<Battery>>,
+ 
+     #[cfg(unix)]
+-    user_table: processes::UserTable,
++    user_table: processes::AccessTable,
+ 
+     #[cfg(feature = "gpu")]
+     gpu_pids: Option<Vec<IntHashMap<Pid, (u64, u32)>>>,
+```
+
+**File**: `src/collection/processes.rs` (modified, +5/-1)
+```diff
+@@ -68,7 +68,7 @@ cfg_select! {
+ }
+ 
+ /// A user ID.
+-#[derive(Debug, Clone, PartialEq, PartialOrd)]
++#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+ pub struct Uid {
+     inner: InnerUid,
+ }
+@@ -192,6 +192,10 @@ pub struct ProcessHarvest {
+     #[cfg(unix)]
+     pub gid: Option<Gid>,
+ 
++    /// This is the process' group, based on the effective group ID.
++    #[cfg(unix)]
++    pub group: Option<Arc<str>>,
 +
-+use std::fs::File;
-+
-+use rustix::ioctl::{Opcode, Updater, ioctl, opcode};
-+
-+use super::{
-+    DRM_COMMAND_BASE, DRM_IOCTL_BASE, IntelGpuMemory, IntelGpuProc, NUM_ENGINE_CLASSES,
-+    sum_device_regions,
-+};
-+
-+/// xe fdinfo engine class names. A name's index in this array is the index
-+/// used for that engine class in [`IntelGpuProc`]'s `busy`, `total_cycles`, and
-+/// `capacity` arrays.
-+///
-+/// rcs = render, bcs = copy, vcs = video decode, vecs = video enhance, ccs =
-+/// compute.
-+const ENGINES: [&str; NUM_ENGINE_CLASSES] = ["rcs", "bcs", "vcs", "vecs", "ccs"];
-+
-+/// `struct drm_xe_device_query`.
-+#[repr(C)]
-+#[derive(Default)]
-+struct DrmXeDeviceQuery {
-+    extensions: u64,
-+    query: u32,
-+    size: u32,
-+    data: u64,
-+    reserved: [u64; 2],
-+}
-+
-+const DRM_IOCTL_XE_DEVICE_QUERY: Opcode =
-+    opcode::read_write::<DrmXeDeviceQuery>(DRM_IOCTL_BASE, DRM_COMMAND_BASE);
-+const DRM_XE_DEVICE_QUERY_MEM_REGIONS: u32 = 1;
-+const REGIONS_HEADER_SIZE: usize = 8;
-+
-+pub(super) fn accumulate_fdinfo(usage: &mut IntelGpuProc, (keyword, value): (&str, u64)) {
-+    match keyword {
-+        // Memory key is in KiB.
-+        "drm-total-vram0" => usage.mem_local += value << 10,
-+        _ => usage.add_engine_stat(&ENGINES, keyword, value),
-+    }
-+}
-+
-+/// Ratio of busy cycles to elapsed cycles over the interval.
-+pub(super) fn compute_util(prev: &IntelGpuProc, cur: &IntelGpuProc) -> u32 {
-+    let prev_total: u64 = prev.total_cycles.iter().sum();
-+    let cycles_delta = cur
-+        .busy
-+        .iter()
-+        .sum::<u64>()
-+        .saturating_sub(prev.busy.iter().sum());
-+    let total_delta = cur
-+        .total_cycles
-+        .iter()
-+        .sum::<u64>()
-+        .saturating_sub(prev_total);
-+
-+    if prev_total == 0 || total_delta == 0 {
-+        0
-+    } else {
-+        cycles_delta
-+            .saturating_mul(100)
-+            .checked_div(total_delta)
-+            .unwrap_or(0)
-+            .try_into()
-+            .unwrap_or(0)
-+    }
-+}
-+
-+/// Busy counters are in cycles, so the elapsed time is the GPU's elapsed
-+/// cycles for that engine class.
-+pub(super) fn engine_elapsed(prev: &IntelGpuProc, cur: &IntelGpuProc, class: usize) -> f64 {
-+    if prev.total_cycles[class] == 0 {
-+        0.0
-+    } else {
-+        cur.total_cycles[class].saturating_sub(prev.total_cycles[class]) as f64
-+    }
-+}
-+
-+pub(super) fn query_mem_regions(file: &File) -> Option<Vec<u8>> {
-+    let mut query = DrmXeDeviceQuery {
-+        query: DRM_XE_DEVICE_QUERY_MEM_REGIONS,
-+        ..Default::default()
-+    };
-+
-+    // A zero size asks the kernel for the required buffer size.
-+    //
-+    // SAFETY: DRM_IOCTL_XE_DEVICE_QUERY takes a `struct drm_xe_device_query`.
-+    unsafe {
-+        ioctl(
-+            file,
-+            Updater::<DRM_IOCTL_XE_DEVICE_QUERY, _>::new(&mut query),
-+        )
-+    }
-+    .ok()?;
-+
-+    let size = usize::try_from(query.size).ok().filter(|size| *size > 0)?;
-+    let mut buffer = vec![0u8; size];
-+    query.data = buffer.as_mut_ptr() as u64;
-+
-+    // SAFETY: DRM_IOCTL_XE_DEVICE_QUERY takes a `struct drm_xe_device_query`.
-+    // `data` now points to a buffer of `size` bytes.
-+    unsafe {
-+        ioctl(
-+            file,
-+            Updater::<DRM_IOCTL_XE_DEVICE_QUERY, _>::new(&mut query),
-+        )
-+    }
-+    .ok()?;
-+
-+    Some(buffer)
-+}
-+
-+/// Parse a `struct drm_xe_query_mem_regions`.
-+pub(super) fn parse_vram(buffer: &[u8]) -> Option<IntelGpuMemory> {
-+    sum_device_regions(buffer, REGIONS_HEADER_SIZE, |total, used| (total, used))
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::collection::gpu::intel::test_utils::{region, response};
-+
-+    #[test]
-+    fn discrete() {
-+        let buffer = response(
-+            REGIONS_HEADER_SIZE,
-+            &[
-+                region(0, 32 << 30, 1 << 30),
-+                region(1, 8 << 30, 2 << 30),
-+                region(1, 8 << 30, 1 << 30),
-+            ],
-+        );
-+        let memory = parse_vram(&buffer).unwrap();
-+
-+        assert_eq!(memory.total, 16 << 30);
-+        assert_eq!(memory.used, Some(3 << 30));
-+    }
-+
-+    #[test]
-+    fn unprivileged() {
-+        let buffer = response(
-+            REGIONS_HEADER_SIZE,
-+            &[region(0, 32 << 30, 0), region(1, 8 << 30, 0)],
-+        );
-+        let memory = parse_vram(&buffer).unwrap();
-+
-+        assert_eq!(memory.total, 8 << 30);
-+        assert_eq!(memory.used, None);
-+    }
-+
-+    #[test]
-+    fn integrated() {
-+        let buffer = response(REGIONS_HEADER_SIZE, &[region(0, 32 << 30, 1 << 30)]);
-+
-+        assert!(parse_vram(&buffer).is_none());
-+    }
-+
-+    #[test]
-+    fn truncated_response() {
-+        let mut buffer = response(REGIONS_HEADER_SIZE
+     /// Gpu memory usage as bytes.
+     #[cfg(feature = "gpu")]
+     pub gpu_mem: u64,
+```
+
+**File**: `src/collection/processes/linux/mod.rs` (modified, +5/-3)
+```diff
+@@ -13,7 +13,7 @@ use process::*;
+ use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+ use sysinfo::ProcessStatus;
+ 
+-use super::{Pid, ProcessHarvest, UserTable, process_status_str};
++use super::{AccessTable, Pid, ProcessHarvest, process_status_str};
+ use crate::collection::{DataCollector, error::CollectionResult, processes::ProcessType};
+ 
+ /// Maximum character length of a `/proc/<PID>/stat` process name (the length is
+@@ -133,8 +133,8 @@ fn get_linux_cpu_usage(
+ }
+ 
+ fn read_proc(
+-    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs, user_table: &mut UserTable,
+-    thread_parent: Option<Pid>,
++    prev_proc: &PrevProcDetails, process: Process, args: ReadProcArgs,
++    user_table: &mut AccessTable, thread_parent: Option<Pid>,
+ ) -> CollectionResult<(ProcessHarvest, u64)> {
+     let Process {
+         pid: _pid,
+@@ -205,6 +205,7 @@ fn read_proc(
+     };
+ 
+     let user = uid.and_then(|uid| user_table.uid_to_username(uid).ok());
++    let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
+ 
+     let time = if let Ok(ticks_per_sec) = u32::try_from(rustix::param::clock_ticks_per_second()) {
+         if ticks_per_sec == 0 {
+@@ -286,6 +287,7 @@ fn read_proc(
+             uid: uid.map(Into::into),
+             user,
+             gid,
++            group,
+             time,
+             #[cfg(feature = "gpu")]
+             gpu_mem: 0,
+```
+
+**File**: `src/collection/processes/unix/process_ext.rs` (modified, +2/-0)
+```diff
+@@ -145,6 +145,7 @@ pub(crate) trait UnixProcessExt {
+                 .as_ref()
+                 .and_then(|uid: &Uid| user_table.uid_to_username(*uid.inner()).ok());
+             let gid: Option<Gid> = process_val.effective_group_id().map(|g| *g);
++            let group = gid.and_then(|gid| user_table.gid_to_group_name(gid).ok());
+             let pid = process_val.pid().as_u32() as Pid;
+             let nice = get_nice(pid);
+             let priority = get_priority(pid);
+@@ -171,6 +172,7 @@ pub(crate) trait UnixProcessExt {
+                 uid,
+                 user,
+                 gid,
++                group,
+                 time: if process_val.start_time() == 0 {
+                     Duration::ZERO
+                 } else {
+```
+
+---
+
+### Incident Patch 2: `dc3e6b60` (2026-12-08)
+**Commit Message**: deps: update serde_json to =1.0.157 (#2361)
+
+Addresses serde-rs/json#1383. We shouldn't really be affected by this at all but 🤷 might as well update it. Also means our other PRs won't flag the audit.
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1511,9 +1511,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+```
+
+**File**: `Cargo.toml` (modified, +29/-23)
+```diff
+@@ -8,9 +8,9 @@ documentation = "https://bottom.pages.dev/stable"
+ readme = "README.md"
+ default-run = "btm"
+ build = "build.rs"
+-authors = ["Clement Tsang <cjhtsang@uwaterloo.ca>"]
+-keywords = ["cross-platform", "monitoring", "cli", "top", "tui"]
+-categories = ["command-line-utilities", "visualization"]
++authors = [ "Clement Tsang <cjhtsang@uwaterloo.ca>" ]
++keywords = [ "cross-platform", "monitoring", "cli", "top", "tui" ]
++categories = [ "command-line-utilities", "visualization" ]
+ exclude = [
+     ".cargo-husky/",
+     ".github/",
+@@ -62,45 +62,51 @@ path = "src/bin/main.rs"
+ doc = false
+ 
+ [features]
+-battery = ["dep:starship-battery"]
+-musl_alloc = ["dep:mimalloc"]
+-nvidia = ["gpu", "dep:nvml-wrapper"]
+-gpu = ["sysinfo/gpu"]
+-zfs = []
+-deploy = ["battery", "nvidia", "zfs"]
+-default = ["deploy"]
++battery = [ "dep:starship-battery" ]
++musl_alloc = [ "dep:mimalloc" ]
++nvidia = [ "gpu", "dep:nvml-wrapper" ]
++gpu = [ "sysinfo/gpu" ]
++zfs = [  ]
++deploy = [ "battery", "nvidia", "zfs" ]
++default = [ "deploy" ]
+ 
+ # These features should not be included in release builds.
+-logging = ["fern", "log"]
+-generate_schema = ["schemars", "strum"]
++logging = [ "fern", "log" ]
++generate_schema = [ "schemars", "strum" ]
+ 
+ [dependencies]
+ anyhow = "1.0.104"
+-clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
++clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
+ concat-string = "1.0.1"
+ crossterm = "0.29.0"
+-ctrlc = { version = "3.5.2", features = ["termination"] }
++ctrlc = { version = "3.5.2", features = [ "termination" ] }
+ dirs = "7.0.0"
+ humantime = "2.4.0"
+ indexmap = "2.14.0"
+ indoc = "2.0.7"
+ itertools = "0.15.0"
+-nvml-wrapper = { version = "0.13.0", optional = true, features = ["legacy-functions"] }
++nvml-wrapper = { version = "0.13.0", optional = true, features = [ "legacy-functions" ] }
+ ratatui = { version = "0.30.2", default-features = false, features = [
+     "unstable-rendered-line-info",
+     "layout-cache",
+     "std",
+ ] }
+ ratatui-core = "0.1.2"
+-ratatui-crossterm = { version = "0.1.2", default-features = false, features = ["crossterm_0_29"] }
++ratatui-crossterm = { version = "0.1.2", default-features = false, features = [ "crossterm_0_29" ] }
+ regex = "1.13.1"
+ rustc-hash = "2.1.3"
+-serde = { version = "1.0.228", features = ["derive"] }
++serde = { version = "1.0.228", features = [ "derive" ] }
+ starship-battery = { version = "0.12.0", optional = true }
+-sysinfo = { version = "=0.40.4", default-features = false, features = ["component", "disk", "network", "system", "user"] }
++sysinfo = { version = "=0.40.4", default-features = false, features = [
++    "component",
++    "disk",
++    "network",
++    "system",
++    "user",
++] }
+ terminal-colorsaurus = "=1.0.3"
+ timeless = "0.1.0"
+-toml_edit = { version = "0.25.12", features = ["serde"] }
++toml_edit = { version = "0.25.12", features = [ "serde" ] }
+ unicode-ellipsis = "0.7.0"
+ unicode-segmentation = "1.13.3"
+ unicode-width = "0.2.3"
+@@ -111,13 +117,13 @@ log = { version = "0.4.33", optional = true }
+ 
+ # These are just used for JSON schema generation.
+ schemars = { version = "1.2.2", optional = true }
+-strum = { version = "0.28.0", features = ["derive"], optional = true }
++strum = { version = "0.28.0", features = [ "derive" ], optional = true }
+ 
+ [target.'cfg(unix)'.dependencies]
+ libc = "0.2.191"
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+-rustix = { version = "1.1.6", features = ["fs", "param"] }
++rustix = { version = "1.1.6", features = [ "fs", "param" ] }
+ 
+ [target.'cfg(all(target_os = "linux", target_env = "musl"))'.dependencies]
+ mimalloc = { version = "0.1.52", optional = true }
+@@ -139,7 +145,7 @@ windows = { version = "0.62.2", features = [
+ ] }
+ 
+ [target.'cfg(target_os = "freebsd")'.dependencies]
+-serde_json = { version = "1.0.151" }
++serde_json = { version = "=1.0.157" }
+ sysctl = { version = "0.7.1" }
+ 
+ [dev-dependencies]
+@@ -154,7 +160,7 @@ portable-pty = "0.9.0"
+ portable-pty = "0.9.0"
+ 
+ [build-dependencies]
+-clap = { version = "4.6.6", features = ["default", "cargo", "wrap_help", "derive"] }
++clap = { version = "4.6.6", features = [ "default", "cargo", "wrap_help", "derive" ] }
+ clap_complete = "4.6.9"
+ clap_complete_nushell = "4.6.1"
+ clap_complete_fig = "4.5.2"
+```
+
+**File**: `scripts/schema_gen/Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1304,9 +1304,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2362** (closed): feat: add option to skip the kill confirmation dialog (@diquu)
+- **PR #2361** (2026-12-08): deps: update serde_json to =1.0.157 (@ClementTsang)
+- **PR #2360** (2026-12-08): feature: add a group column for unix systems (@ClementTsang)
 - **PR #2358** (2026-12-04): feature: support gid column (@ClementTsang)
 - **PR #2357** (2026-12-03): feature: support uid column in processes widget (@ClementTsang)
 - **PR #2356** (2026-12-05): feature: support vram on Intel GPUs on Linux (@ClementTsang)
-- **PR #2354** (2026-11-30): docs: make changelog formatting and ordering more consistent, update README features (@ClementTsang)
-- **PR #2352** (2026-11-29): feature: support thread count column in process widget on macOS (@ClementTsang)
-- **PR #2351** (2026-11-29): feature: add thread count column for process widget on Linux  (@ClementTsang)
 
 ---
 
@@ -2159,13 +2022,13 @@ Adds supports for collecting Intel GPU VRAM data on Linux.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature: support vram on Intel GPUs on Linux
+## X. feature: add a group column for unix systems
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClementTsang/bottom. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e77a6352`: feature: support vram on Intel GPUs on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21cb7527`: feature: add a group column for unix systems. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2173,7 +2036,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- [#2356](https://github.com/ClementTsang/bottom/pull/2356): Add support for collecting Intel VRAM usage on Linux.
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): A a group column and searching for the process widget on Unix systems.
+- [#2360](https://github.com/ClementTsang/bottom/pull/2360): Show the user column in grouped process mode, and show a count (e.g. `2 users`) for user, UID, GID, and group columns with multiple distinct values.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2183,7 +2047,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e77a6352` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21cb7527` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

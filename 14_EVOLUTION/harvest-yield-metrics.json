@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:33:20.955Z",
-  "total_cycles_completed": 16543,
-  "total_learnings_persisted": 16543,
-  "total_rules_promoted": 14251,
+  "last_updated": "2026-12-09T13:47:14.262Z",
+  "total_cycles_completed": 16547,
+  "total_learnings_persisted": 16547,
+  "total_rules_promoted": 14254,
   "history": [
-    {
-      "timestamp": "2026-12-09T00:28:17.439Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:43:38.881Z",
-      "repository": "LoyalAI/Underdog-Woof",
-      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:43:41.505Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:43:51.293Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T00:56:25.841Z",
       "repository": "Cactus-Compute/mirage",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T13:33:20.955Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:46:59.409Z",
+      "repository": "Lakonik/pi-H3",
+      "learningId": "learn-huggingface-lakonik-pi-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:47:01.387Z",
+      "repository": "ClementTsang/bottom",
+      "learningId": "learn-github-clementtsang-bottom",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:47:07.911Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:47:14.262Z",
+      "repository": "SeaQL/sea-orm",
+      "learningId": "learn-github-seaql-sea-orm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

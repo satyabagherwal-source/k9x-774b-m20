@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T13:33:20.960Z",
+  "last_updated": "2026-12-09T13:47:14.267Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "5f904272a652221d9aa4fa8c0a25cf425e63657ce822d4384f1ce1c683ac2eb8",
-      "verified_at": "2026-12-06T13:05:27.367Z",
+      "content_hash": "0c1d23e357d7c4fb5cccdbe71487b1d953248f77e7ecf0672ca3ea0e84ab52f1",
+      "verified_at": "2026-12-09T13:47:07.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T13:05:27.367Z"
+      "last_updated": "2026-12-09T13:47:07.915Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",
@@ -5961,14 +5961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clementtsang-bottom",
-      "content_hash": "f4cc88b163d193020373639b21cd401a8941e8bd2bc88d2509ce94144516f545",
-      "verified_at": "2026-12-06T14:39:46.264Z",
+      "content_hash": "d539a5e4f9b726692ddce5052a69ca547f76b8ee55a874458296e2b7462c583b",
+      "verified_at": "2026-12-09T13:47:01.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T14:39:46.264Z"
+      "last_updated": "2026-12-09T13:47:01.391Z"
     },
     "jhen0409/react-native-debugger": {
       "repository": "jhen0409/react-native-debugger",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "5447f0bd78a3459b483f55bc97657bed6b9e526559ec1cdaf2ffe732272236fc",
-      "verified_at": "2026-12-05T04:41:38.109Z",
+      "content_hash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
+      "verified_at": "2026-12-09T13:47:14.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:41:38.109Z"
+      "last_updated": "2026-12-09T13:47:14.266Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -19881,14 +19881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lakonik-pi-h3",
-      "content_hash": "24bacfe1eed88d3883227cd8da23316c143c618ac77be7e2f80935625d4e31b1",
-      "verified_at": "2026-12-04T22:54:37.006Z",
+      "content_hash": "005807e498c7383c313171ffde081c2984c648ce6e577f406a136e6e31027861",
+      "verified_at": "2026-12-09T13:46:59.414Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:54:37.006Z"
+      "last_updated": "2026-12-09T13:46:59.414Z"
     },
     "abue-ammar/tinycast": {
       "repository": "abue-ammar/tinycast",

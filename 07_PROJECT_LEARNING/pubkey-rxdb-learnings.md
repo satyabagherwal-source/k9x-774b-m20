@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source**: github ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
-> **Source Version**: `cea18363`  
+> **Source Version**: `3906d24c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T13:05:25.442Z  
+> **Timestamp**: 2026-12-09T13:47:05.878Z  
 > **Learning ID**: `learn-github-pubkey-rxdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T13:05:25.433Z  
+> **Harvest Timestamp**: 2026-12-09T13:47:05.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23451 stars
+- **Stars / Engagement**: 23454 stars
 
 ---
 
@@ -564,6 +564,7 @@ export async function fillWriteDataForAttachmentsChange<RxDocType>(
 ```
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createHash } from 'node:crypto';
 import type {
     BackupMetaFileContent,
     BackupOptions,
@@ -656,10 +657,12 @@ export function writeJsonToFile(
     );
 }
 
+const META_FILE_NAME = 'backup_meta.json';
+
 export function metaFileLocation(options: BackupOptions): string {
     return path.join(
         options.directory,
-        'backup_meta.json'
+        META_FILE_NAME
     );
 }
 
@@ -706,10 +709,38 @@ export function toFileName(id: string): string {
     if (lastChar === '.' || lastChar === ' ') {
         ret = ret.slice(0, -1) + escapeFileNameChar(lastChar);
     }
-    if (/^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(ret)) {
+    if (
+        /^(con|prn|aux|nul|com\d|lpt\d)(\.|$)/i.test(ret) ||
+        ret === META_FILE_NAME
+    ) {
         ret = escapeFileNameChar(ret[0]) + ret.slice(1);
     }
+    if (Buffer.byteLength(ret) > MAX_FILE_NAME_BYTES) {
+        ret = shortenFileName(ret);
+    }
     return ret;
+}
+
+const MAX_FILE_NAME_BYTES = 255;
+
+/**
+ * Most file systems do not allow file names with more than 255 bytes.
+ * Longer names are cut and get the hash of the full name appended.
+ * The separator '%h' never occurs in a percent-encoded name
+ * so a shortened name cannot be equal to a name that fits.
+ */
+function shortenFileName(fileName: string): string {
+    const suffix = '%h' + createHash('sha256').update(fileName).digest('hex');
+    let prefix = '';
+    let prefixBytes = 0;
+    for (const char of fileName) {
+        prefixBytes = prefixBytes + Buffer.byteLength(char);
+        if (prefixBytes + suffix.length > MAX_FILE_NAME_BYTES) {
+            break;
+        }
+        prefix = prefix + char;
+    }
+    return prefix + suffix;
 }
 
 export function documentFolder(
@@ -928,11 +959,12 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9962** (2026-12-06): **Update dependency sharp to v0.35.6**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [sharp](https://sharp.pixelplumbing.com) ([source](https://redirect.github.com/lovell/sharp), [changelog](https://redirect.github.com/lovell/sharp/blob/main/docs/src/content/docs/changelog.md)) | [`0.35.5` → `0.35.6`](https://renovatebot.com/diffs/npm/sharp/0.35.5/0.35.6) | ![age](https://developer.mend.io/api/mc/badges/age/npm/sharp/0.35.6?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sharp/0.35.5/0.35.6?slim=true) |  ---  ### Release Notes  <details> <summary>lovell/sharp (sharp)</summary>  ### [`v0.35.6`](https://redirect.github.com/lovell/sharp/releases/tag/v0.35.6)  [Compare Source](https://redirect.github.com/lovell/sharp/compare/v0.35.5...v0.35.6)  <https://github.com/lovell/sharp-libvips/releases/tag/v1.3.5>  - Fix potential memory leak when requesting transferable `ArrayBuffer` via `toUint8Array`.  - Fix potential memory leak when extending animated images.  - Fix potential memory leak when shrink-on-load fails to re-open a file.  - Tighten `withExif` validation to ensure IFD-prefixed keys.  - Ensure `info` for CMYK JPEG output contains correct channel count.  - Improve `pipelineColourspace` ICC profile colour management.   [#&#8203;4596](https://redirect.github.com/lovell/sharp/pull/4596)   [@&#8203;mertalev](https://redirect.github.
+- **Issue #10050** (2026-12-09): **Update angular monorepo to v22.3.2**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/animations](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/animations)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fanimations/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fanimations/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fanimations/22.3.0/22.3.2?slim=true) | | [@angular/common](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/common)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fcommon/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcommon/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcommon/22.3.0/22.3.2?slim=true) | | [@angular/compiler](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/compiler)) | [`22.3.0` → `22.3.2`](https://renovatebot.com/diffs/npm/@angular%2fcompiler/22.3.0/22.3.2) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcompiler/22.3.2?slim=true) | ![confidence](https://developer.mend.io/api/mc
 
-- **Issue #9960** (2026-12-06): **Update dependency testcafe to v3.7.8**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [testcafe](https://testcafe.io/) ([source](https://redirect.github.com/DevExpress/testcafe)) | [`3.7.7` → `3.7.8`](https://renovatebot.com/diffs/npm/testcafe/3.7.7/3.7.8) | ![age](https://developer.mend.io/api/mc/badges/age/npm/testcafe/3.7.8?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/testcafe/3.7.7/3.7.8?slim=true) |  ---  ### Release Notes  <details> <summary>DevExpress/testcafe (testcafe)</summary>  ### [`v3.7.8`](https://redirect.github.com/DevExpress/testcafe/releases/tag/v3.7.8)  [Compare Source](https://redirect.github.com/DevExpress/testcafe/compare/v3.7.7...v3.7.8)  #### What's Changed  - Inline callsite-record implementation by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8570](https://redirect.github.com/DevExpress/testcafe/pull/8570) - Inline V8 flags filter dependency by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8571](https://redirect.github.com/DevExpress/testcafe/pull/8571) - Remove gulp-ll-next depemdency by [@&#8203;aleks-pro](https://redirect.github.com/aleks-pro) in [#&#8203;8572](https://redirect.github.com/DevExpress/testcafe/pull/8572) - fix: fixed clearing storage by origin in CDP by [@&#8203;Aleksey28](https://redirect.github.com/Aleksey28) in [#&#8203;8575](http
+- **Issue #10044** (2026-12-08): **CI: retry npm install when it fails
+**
+  *Symptoms*: ## This PR contains: - SOMETHING ELSE (CI)  ## Describe the problem you have without this PR  The `windows` job failed in `npm install` with `404 Not Found` for `minimizer-webpack-plugin-5.16.0.tgz` ([job](https://github.com/pubkey/rxdb/actions/runs/48078770045/job/147520795777)). npm had published that version at 15:32 UTC, about one minute before the install, and the tarball only became downloadable a few minutes later. `webpack` 5.113.0 depends on it with `^5.14.0`, and without a lockfile the install picks the newest version.  Every `npm install` in `main.yml` and `test-without-fix.yml` now retries after 1 minute and again after 2 more minutes, with `X || (sleep 60 && X) || (sleep 120 && X)`. That covers the root installs, the `docs-src` installs, the example and tutorial installs, and `npm install foundationdb@2.0.1`. Commented-out jobs, the global `npm i -g cross-env` lines and the expo line, which already retries, are unchanged.  The `install npm dependencies` step of the `windows` job retries `npm install` after 1 minute and again after 2 more minutes. It runs in `bash` (Git Bash on the Windows runner) so the same `||` retry works as in the other jobs. The step still fails when all three attempts fail. In the worst case the job takes about 14 of its 30 minutes.  ### Not changed `build.yml`, `release.yml` and `copilot-setup-steps.yml` do not run on pull requests and keep a plain `npm install`.  ## Todos - [x] Tests (CI) - [ ] Documentation - [ ] Typings - [ ] Changelog 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -949,44 +981,407 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abfad93c` (2026-12-04)
-**Commit Message**: Update dependency com.android.tools.build:gradle to v9.5.3 (#9942)
+### Incident Patch 1: `601923f7` (2026-12-08)
+**Commit Message**: FIX patch() with an undefined value must remove the field (#10024)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+* FIX patch() with an undefined value must remove the field
 
-**File**: `examples/angular/android/build.gradle` (modified, +1/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* changelog: link PR
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/fix-patch-undefined-removes-field.json` (added, +11/-0)
 ```diff
-@@ -7,7 +7,7 @@ buildscript {
-         mavenCentral()
-     }
-     dependencies {
--        classpath 'com.android.tools.build:gradle:9.5.2'
-+        classpath 'com.android.tools.build:gradle:9.5.3'
-         classpath 'com.google.gms:google-services:4.6.0'
- 
-         // NOTE: Do not place your application dependencies here; they belong
+@@ -0,0 +1,11 @@
++{
++    "$schema": "./schema.json",
++    "text": "FIX `patch()` and `incrementalPatch()` of `RxDocument` and `RxLocalDocument` kept a field with the value `undefined` instead of removing it, so the z-schema validator rejected the write with `VD2`",
++    "links": [
++        {
++            "url": "https://github.com/pubkey/rxdb/pull/10024",
++            "linkText": "#10024"
++        }
++    ],
++    "priority": 4
++}
 ```
 
-**File**: `examples/flutter/android/build.gradle` (modified, +1/-1)
+**File**: `src/plugins/local-documents/rx-local-document.ts` (modified, +10/-2)
 ```diff
-@@ -6,7 +6,7 @@ buildscript {
-     }
+@@ -205,7 +205,11 @@ const RxLocalDocumentPrototype: any = {
+             Object
+                 .entries(patch)
+                 .forEach(([k, v]) => {
+-                    docData[k] = v;
++                    if (typeof v === 'undefined') {
++                        delete docData[k];
++                    } else {
++                        docData[k] = v;
++                    }
+                 });
+             return docData;
+         });
+@@ -223,7 +227,11 @@ const RxLocalDocumentPrototype: any = {
+             Object
+                 .entries(patch)
+                 .forEach(([k, v]) => {
+-                    docData[k] = v;
++                    if (typeof v === 'undefined') {
++                        delete docData[k];
++                    } else {
++                        docData[k] = v;
++                    }
+                 });
+             return docData;
+         });
+```
+
+**File**: `src/rx-document.ts` (modified, +10/-2)
+```diff
+@@ -343,7 +343,11 @@ export const basePrototype = {
+         Object
+             .entries(patch)
+             .forEach(([k, v]) => {
+-                (newData as any)[k] = v;
++                if (typeof v === 'undefined') {
++                    delete (newData as any)[k];
++                } else {
++                    (newData as any)[k] = v;
++                }
+             });
+         return this._saveData(newData, oldData);
+     },
+@@ -359,7 +363,11 @@ export const basePrototype = {
+             Object
+                 .entries(patch)
+                 .forEach(([k, v]) => {
+-                    (docData as any)[k] = v;
++                    if (typeof v === 'undefined') {
++                        delete (docData as any)[k];
++                    } else {
++                        (docData as any)[k] = v;
++                    }
+                 });
+             return docData;
+         });
+```
+
+**File**: `test/unit/local-documents.test.ts` (modified, +16/-0)
+```diff
+@@ -271,6 +271,22 @@ describe('local-documents.test.ts', () => {
  
-     dependencies {
--        classpath 'com.android.tools.build:gradle:9.5.2'
-+        classpath 'com.android.tools.build:gradle:9.5.3'
-         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-     }
- }
+                 c.database.close();
+             });
++            it('should remove a field when it is patched to undefined', async () => {
++                const c = await humansCollection.create(0);
++                const doc = await c.insertLocal<LocalDocType>('foobar', {
++                    foo: 'bar',
++                    added: 'foo'
++                });
++
++                const patched = await doc.patch({ added: undefined });
++                assert.deepStrictEqual(Object.keys(patched.toJSON().data), ['foo']);
++
++                const withAdded = await patched.incrementalPatch({ added: 'foo' });
++                const incrementalPatched = await withAdded.incrementalPatch({ added: undefined });
++                assert.deepStrictEqual(Object.keys(incrementalPatched.toJSON().data), ['foo']);
++
++                c.database.close();
++            });
+             it('should throw a conflict when called on an outdated document', async () => {
+                 const c = await humansCollection.create(0);
+                 const doc = await c.insertLocal<LocalDocType>('foobar', {
+```
+
+**File**: `test/unit/rx-document.test.ts` (modified, +31/-0)
+```diff
+@@ -1130,6 +1130,37 @@ describe('rx-document.test.js', () => {
+                 assert.ok(docAfter === returnedDoc);
+                 c.database.close();
+             });
++            it('should remove a field when it is patched to undefined', async () => {
++                const db = await createRxDatabase({
++                    name: randomToken(10),
++                    storage: config.storage.getStorage()
++                });
++                await db.addCollections({
++                    todos: {
++                        schema: {
++                            version: 0,
++                            primaryKey: 'id',
++                            type: 'object',
++                            properties: {
++                                id: { type: 'string', maxLength: 100 },
++                                name: { type: 'string' },
++                                note: { type: 'string' }
++                            },
++                            required: ['id', 'name']
++                        }
++                    }
++                });
++                const doc = await db.todos.insert({ id: 'todo2', name: 'Buy groceries', note: 'Milk, eggs, bread' });
++
++                const patched = await doc.patch({ note: undefined });
++                assert.deepStrictEqual(Object.keys(patched.toJSON()).sort(), ['id', 'name']);
++
++                const withNote = await patched.incrementalPatch({ note: 'Milk' });
++                const incrementalPatched = await withNote.incrementalPatch({ note: undefined });
++                assert.deepStrictEqual(Object.keys(incrementalPatched.toJSON()).sort(), ['id', 'name']);
++
++                await db.close();
++            });
+         });
+         describe('negative', () => {
+             it('should throw on conflict', async () => {
+```
+
+---
+
+### Incident Patch 2: `f16334cd` (2026-12-08)
+**Commit Message**: FIX bulkInsert() success documents put an outdated state into the document cache
+ (#9999)
+
+* FIX bulkInsert() success documents put an outdated state into the document cache
+
+The success documents of bulkInsert() are created lazily on the first
+access of the success property. When the documents were changed by
+another instance or a replication before that access, the document cache
+had no entry for them and ignored those change events. The lazy access
+then created the cache entry with the inserted state as the latest state,
+so getLatest(), RxDocument.$ and findOne() by id returned the outdated
+state until the next change. The getter now replays the buffered change
+events since the write into the document cache.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* changelog: link PR #9999
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/bulk-insert-success-stale-cache.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++    "$schema": "./schema.json",
++    "text": "FIX reading `success` of a `bulkInsert()` result after another instance or a replication changed the inserted documents made `getLatest()`, `RxDocument.$` and `findOne()` by id return the old document state",
++    "links": [
++        {
++            "url": "https://github.com/pubkey/rxdb/pull/9999",
++            "linkText": "#9999"
++        }
++    ],
++    "priority": 5
++}
+```
+
+**File**: `src/rx-collection.ts` (modified, +11/-0)
+```diff
+@@ -546,6 +546,8 @@ export class RxCollectionBase<
+          */
+         let rxDocuments: RxDocument<RxDocumentType, OrmMethods, Reactivity>[];
+         const collection = this;
++        const changeEventBuffer = this._changeEventBuffer;
++        const counterAfterWrite = changeEventBuffer.getCounter();
+         const ret = {
+             get success() {
+                 if (!rxDocuments) {
+@@ -555,6 +557,15 @@ export class RxCollectionBase<
+                         results
+                     );
+                     rxDocuments = mapDocumentsDataToCacheDocs<RxDocumentType, OrmMethods>(collection._docCache, success) as any;
++                    /**
++                     * The written states are older than the stored ones
++                     * when the documents have been changed in the meantime.
++                     */
++                    if (changeEventBuffer.getCounter() !== counterAfterWrite) {
++                        collection._docCache.onChangeEvents(
++                            changeEventBuffer.getFrom(counterAfterWrite + 1) || changeEventBuffer.getBuffer()
++                        );
++                    }
+                 }
+                 return rxDocuments;
+             },
+```
+
+**File**: `test/unit/rx-collection.test.ts` (modified, +39/-0)
+```diff
+@@ -918,6 +918,45 @@ describe('rx-collection.test.ts', () => {
+ 
+                     await db.close();
+                 });
++                it('reading the success documents after a write of another instance must not make the cache return the old state', async () => {
++                    if (!config.storage.hasMultiInstance) {
++                        return;
++                    }
++                    const dbName = randomToken(10);
++                    const createDb = async () => {
++                        const db = await createRxDatabase({
++                            name: dbName,
++                            storage: config.storage.getStorage(),
++                            ignoreDuplicate: true
++                        });
++                        await db.addCollections({
++                            human: { schema: schemas.primaryHuman }
++                        });
++                        return db;
++                    };
++                    const db1 = await createDb();
++                    const db2 = await createDb();
++                    const col1 = db1.human;
++                    const col2 = db2.human;
++
++                    let updateEvents = 0;
++                    const sub = col1.update$.subscribe(() => updateEvents++);
++
++                    const result = await col1.bulkInsert([schemaObjects.humanData('foobar', 10)]);
++                    const docOther = await col2.findOne('foobar').exec(true);
++                    await docOther.incrementalPatch({ age: 20 });
++                    await waitUntil(() => updateEvents === 1);
++
++                    const doc = result.success[0];
++                    assert.strictEqual(doc.age, 10);
++                    assert.strictEqual(doc.getLatest().age, 20);
++                    const found = await col1.findOne('foobar').exec(true);
++                    assert.strictEqual(found.age, 20);
++
++                    sub.unsubscribe();
++                    await db1.close();
++                    await db2.close();
++                });
+             });
+             describe('negative', () => {
+                 it('should throw if one already exists', async () => {
+```
+
+---
+
+### Incident Patch 3: `57112b74` (2026-12-08)
+**Commit Message**: FIX importJSON() merge dropped attachments with the id __proto__
+ (#10026)
+
+* FIX importJSON() merge dropped attachments with the id __proto__
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+* changelog: link PR
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_015P6w6j2nsdAq8A5aDqfDZJ
+
+---------
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/fix-import-json-merge-proto-attachment.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{
++    "$schema": "./schema.json",
++    "text": "FIX `importJSON()` with the `merge` mode dropped attachments with the id `__proto__` of the existing document and of the dump",
++    "links": [
++        {
++            "url": "https://github.com/pubkey/rxdb/pull/10026",
++            "linkText": "#10026"
++        }
++    ],
++    "priority": 3
++}
+```
+
+**File**: `src/plugins/json-dump/index.ts` (modified, +4/-5)
+```diff
+@@ -281,11 +281,10 @@ async function importDumpRxCollection<RxDocType>(
+                  * that are not in the dump are kept.
+                  */
+                 document._meta = previous._meta;
+-                document._attachments = Object.assign(
+-                    {},
+-                    previous._attachments,
+-                    attachments
+-                );
++                document._attachments = {
++                    ...previous._attachments,
++                    ...attachments
++                };
+                 return {
+                     previous,
+                     document
+```
+
+**File**: `test/unit/import-export.test.ts` (modified, +40/-0)
+```diff
+@@ -880,6 +880,46 @@ describe('import-export.test.js', () => {
+             });
+             await mergeWithoutCol.database.close();
+         });
++        it('importJSON() merge must keep an existing attachment with the id __proto__', async () => {
++            if (!config.storage.hasAttachments) {
++                return;
++            }
++            const source = await humansCollection.createAttachments(0);
++            const target = await humansCollection.createAttachments(0);
++            const data = schemaObjects.humanData('alice');
++            const doc = await source.insert(data);
++            await doc.putAttachment({ id: 'dump.txt', type: 'text/plain', data: createBlob('meow', 'text/plain') });
++            const json = await source.exportJSON({ attachments: true });
++            const tdoc = await target.insert(data);
++            await tdoc.putAttachment({ id: '__proto__', type: 'text/plain', data: createBlob('woof', 'text/plain') });
++            await target.importJSON(json, 'merge');
++            const after = await target.findOne('alice').exec(true);
++            assert.deepStrictEqual(after.allAttachments().map(a => a.id).sort(), ['__proto__', 'dump.txt']);
++            await source.database.close();
++            await target.database.close();
++        });
++        it('importJSON() merge must import an attachment with the id __proto__ from a parsed dump', async () => {
++            if (!config.storage.hasAttachments) {
++                return;
++            }
++            const source = await humansCollection.createAttachments(0);
++            const target = await humansCollection.createAttachments(0);
++            const data = schemaObjects.humanData('alice');
++            const doc = await source.insert(data);
++            await doc.putAttachment({ id: '__proto__', type: 'text/plain', data: createBlob('meow', 'text/plain') });
++            const json = JSON.parse(JSON.stringify(await source.exportJSON({ attachments: true })));
++            const tdoc = await target.insert(data);
++            await tdoc.putAttachment({ id: 'existing.txt', type: 'text/plain', data: createBlob('woof', 'text/plain') });
++            await target.importJSON(json, 'merge');
++            const after = await target.findOne('alice').exec(true);
++            assert.deepStrictEqual(after.allAttachments().map(a => a.id).sort(), ['__proto__', 'existing.txt']);
++            assert.strictEqual(
++                await ensureNotFalsy(after.getAttachment('__proto__')).getStringData(),
++                'meow'
++            );
++            await source.database.close();
++            await target.database.close();
++        });
+         it('should work on the database level', async () => {
+             if (!config.storage.hasAttachments) {
+                 return;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9962** (2026-12-06): Update dependency sharp to v0.35.6 (@renovate[bot])
-- **PR #9960** (2026-12-06): Update dependency testcafe to v3.7.8 (@renovate[bot])
-- **PR #9959** (2026-12-05): Update dependency js-base64 to v3.9.8 (@renovate[bot])
-- **PR #9958** (2026-12-05): Update babel monorepo to v8.1.4 (@renovate[bot])
-- **PR #9956** (2026-12-05): Update dependency rollup to v4.68.9 (@renovate[bot])
-- **PR #9955** (2026-12-05): Update dependency eslint-plugin-jsdoc to v65.5.7 (@renovate[bot])
+- **PR #10050** (2026-12-09): Update angular monorepo to v22.3.2 (@renovate[bot])
+- **PR #10044** (2026-12-08): CI: retry npm install when it fails
+ (@pubkey)
+- **PR #10043** (2026-12-08): CI: fix example-tauri and pin the remaining dependency versions (@pubkey)
+- **PR #10042** (2026-12-08): FIX a query returned no documents when the limit of the given query object was set to 0 after find() (@pubkey)
+- **PR #10041** (2026-12-08): FIX GraphQL query builders for nullable object fields (@pubkey)
+- **PR #10040** (2026-12-08): FIX MongoDB storage queries on collections with _id as primary key (@pubkey)
 
 ---
 
@@ -1006,28 +1401,38 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency com.android.tools.build:gradle to v9.5.3
+## X. patch() with an undefined value must remove the field
 
 **RULE**:
-When implementing operations in `examples/angular/android/build.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `orga/changelog/fix-patch-undefined-removes-field.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abfad93c`: Update dependency com.android.tools.build:gradle to v9.5.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `601923f7`: patch() with an undefined value must remove the field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/android/build.gradle`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `orga/changelog/fix-patch-undefined-removes-field.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        classpath 'com.android.tools.build:gradle:9.5.3'
+{
+    "$schema": "./schema.json",
+    "text": "FIX `patch()` and `incrementalPatch()` of `RxDocument` and `RxLocalDocument` kept a field with the value `undefined` instead of removing it, so the z-schema validator rejected the write with `VD2`",
+    "links": [
+        {
+            "url": "https://github.com/pubkey/rxdb/pull/10024",
+            "linkText": "#10024"
+        }
+    ],
+    "priority": 4
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        classpath 'com.android.tools.build:gradle:9.5.2'
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abfad93c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `601923f7` are properly handled with clean fallback behavior.

@@ -17551,3 +17551,7 @@ Every entry in this ledger must capture:
 | `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `23a01b09` | Multi-dimensional audit evidence | 2026-12-09T13:33:17.541Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `60a9318d` | Multi-dimensional audit evidence | 2026-12-09T13:33:20.948Z |
 | `learn-dom-h-db711313` | `project://react-navigation-react-navigation` | `23a01b09` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-09T13:34:03.818Z |
+| `learn-huggingface-lakonik-pi-h3` | `https://huggingface.co/Lakonik/pi-H3` | `hf-lakonik` | Multi-dimensional audit evidence | 2026-12-09T13:46:59.398Z |
+| `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `21cb7527` | Multi-dimensional audit evidence | 2026-12-09T13:47:01.379Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `3906d24c` | Multi-dimensional audit evidence | 2026-12-09T13:47:07.903Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `568447b0` | Multi-dimensional audit evidence | 2026-12-09T13:47:14.254Z |

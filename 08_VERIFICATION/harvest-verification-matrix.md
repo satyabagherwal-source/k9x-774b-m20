@@ -17518,3 +17518,7 @@
 | `CYCLE-20261209-50F4` | `2026-12-09T13:33:17.536Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13160` | Yes (`b8c55425...`) |
 | `CYCLE-20261209-531Q` | `2026-12-09T13:33:20.942Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13161` | Yes (`1beefb27...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:34:03.818Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-DB711313` [Domain H] | Yes (`3a9647ca...`) |
+| `CYCLE-20261209-MMKE` | `2026-12-09T13:46:59.390Z` | `Lakonik/pi-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md` | Yes (`005807e4...`) |
+| `CYCLE-20261209-MO3G` | `2026-12-09T13:47:01.372Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13162` | Yes (`d539a5e4...`) |
+| `CYCLE-20261209-MT4O` | `2026-12-09T13:47:07.896Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13163` | Yes (`0c1d23e3...`) |
+| `CYCLE-20261209-MY13` | `2026-12-09T13:47:14.247Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13164` | Yes (`717d5f2b...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T13:34:07.828Z",
-  "total_records": 3713,
+  "last_updated": "2026-12-09T13:47:26.876Z",
+  "total_records": 3714,
   "domains": {
     "A": {
       "total": 38,
@@ -48,7 +48,7 @@
       ]
     },
     "B": {
-      "total": 46,
+      "total": 47,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -95,7 +95,8 @@
         "domain_intelligence-product-intelligence-gravitl-netmaker-core-invariants",
         "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
         "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants",
-        "DOM-B-BAC3644F"
+        "DOM-B-BAC3644F",
+        "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants"
       ]
     },
     "C": {
@@ -12303,8 +12304,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "dcac8cb9758b00234390da62d866ead74e01e5369669b78dd73e74c2184da26f",
-      "created_at": "2026-12-06T13:05:28.120Z"
+      "content_hash": "e0c1805df587751d7915a64a0272108409125bac90eca1f959cb5871a93fc28b",
+      "created_at": "2026-12-09T13:47:08.741Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -12414,8 +12415,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "230495795492d4267fc898c794384b5023fd487ef2cb3311f7b7191a220fcef3",
-      "created_at": "2026-12-06T13:05:41.361Z"
+      "content_hash": "f640890fbe0162368e4056981973a14f8df68f091fe92d2d00fc1e52a7184c76",
+      "created_at": "2026-12-09T13:47:26.876Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -21875,8 +21876,8 @@
       "title": "Architecture Intelligence: ClementTsang/bottom Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-architecture-intelligence-clementtsang-bottom-core-invariant.md",
       "repository": "ClementTsang/bottom",
-      "content_hash": "3e048ab836393ab7abe31d4b8f6fb535862c15dfd17edf755072ccfee20ffe61",
-      "created_at": "2026-12-05T06:30:34.560Z"
+      "content_hash": "ab6c467401ebe1d7018b5b4252f806f478cb0a21a085c77f4046dc8b487f0a8d",
+      "created_at": "2026-12-09T13:47:02.210Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-learnings-core-invariants",
@@ -21884,8 +21885,8 @@
       "title": "Architecture Intelligence: clementtsang-bottom-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clementtsang-bottom-learnings-architecture-intelligence-clementtsang-bottom-lear.md",
       "repository": "clementtsang-bottom-learnings",
-      "content_hash": "f892b07f6a967cb52194ae2a622a1c30bfc46935b253d85a789d6a4ae62df6f4",
-      "created_at": "2026-12-05T06:30:46.096Z"
+      "content_hash": "aeb5355df3e6a219763baa7721a1cd79aa7f067b26cb55561bce46032a899999",
+      "created_at": "2026-12-09T13:47:21.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-burner22-numbat-core-invariants",
@@ -40781,8 +40782,8 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-research-knowledge-intelligence-lakonik-pi-h3-core-invariants.md",
       "repository": "Lakonik/pi-H3",
-      "content_hash": "3f679e95eda22a6dc58d9090e7370b3544ed3718ca600c06847eb9b7ad7c61cf",
-      "created_at": "2026-12-04T22:54:37.266Z"
+      "content_hash": "ba2b4123e1f9789faf886f07b445514ace37a099afd56f94fc0223a3f664f3ee",
+      "created_at": "2026-12-09T13:46:59.817Z"
     },
     "DOM-D-1DB76912": {
       "record_id": "DOM-D-1DB76912",
@@ -40832,8 +40833,8 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-learnings-research-knowledge-intelligence-hf-lakonik-pi-h3-lear.md",
       "repository": "hf-lakonik-pi-h3-learnings",
-      "content_hash": "400a6087ed1083a8136c058b6c4cfb20fe113b1f28da8a1f7870fb76902e19f7",
-      "created_at": "2026-12-04T22:54:56.496Z"
+      "content_hash": "209a3cb69142a539020d62eefb71c0e035c4450c44a7fa5d404580753d12370a",
+      "created_at": "2026-12-09T13:47:22.245Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",
@@ -65076,6 +65077,15 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T13:34:03.746Z"
+    },
+    "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: SeaQL/sea-orm Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-seaql-sea-orm-product-intelligence-seaql-sea-orm-core-invariants.md",
+      "repository": "SeaQL/sea-orm",
+      "content_hash": "3ea79cdde2981576fef91b2fe31648a87db1afdaaf4fe945cbed5f74122c499f",
+      "created_at": "2026-12-09T13:47:15.109Z"
     }
   }
 }
