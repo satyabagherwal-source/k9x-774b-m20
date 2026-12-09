@@ -17647,3 +17647,6 @@
 | `CYCLE-20261209-CW5K` | `2026-12-09T22:31:17.960Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`ded8abc6...`) |
 | `CYCLE-20261209-CXP6` | `2026-12-09T22:31:19.962Z` | `cloudwego/volo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cloudwego-volo-learnings.md` | Yes (`b0676d1c...`) |
 | `CYCLE-20261209-D8DS` | `2026-12-09T22:31:33.808Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13233` | Yes (`378ac294...`) |
+| `CYCLE-20261209-QT3E` | `2026-12-09T22:42:07.178Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`ba17d3cb...`) |
+| `CYCLE-20261209-QUDW` | `2026-12-09T22:42:08.852Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13234` | Yes (`3ca24842...`) |
+| `CYCLE-20261209-R30B` | `2026-12-09T22:42:20.027Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13235` | Yes (`15b5a14a...`) |

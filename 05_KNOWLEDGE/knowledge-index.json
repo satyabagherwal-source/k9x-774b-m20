@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T22:31:40.652Z",
+  "last_updated": "2026-12-09T22:42:26.930Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33278,
+  "total_items": 33283,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "f15a7e62",
-      "content_hash": "989a632aa4b1b587ae1fbaf7cc7641462b8853dbd27905e61a71994b1e487958",
+      "source_version": "39280b41",
+      "content_hash": "c7e1aed02cfa6d15c25ec6f2b510d049d21ea17c0498f1092e4a5e9329a08e69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T17:08:06.944Z"
+      "persisted_at": "2026-12-09T22:42:20.645Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "f15a7e62",
-      "content_hash": "2ddb0fa290df4d610815ad76418a72e58053563d62cefa0cc2f029575a8ea47e",
+      "source_version": "39280b41",
+      "content_hash": "d78d6bc202b049fa43ffe27b127477b78b7b51ab6379ff02b363249945172358",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:08:07.363Z"
+      "persisted_at": "2026-12-09T22:42:20.901Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114759,9 +114759,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3fc249fd76a69097ab7da5391636a95fff9ec4f3c20f06d4149403b07957213",
+      "content_hash": "5f5d2e1228f4b77c33772366eb69eca609cd313f3ab8b6f85549d11811f2f083",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T17:08:16.382Z"
+      "persisted_at": "2026-12-09T22:42:26.650Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114771,9 +114771,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfdc3b17759783629a4580305fd18fa41593364b468574d5bb3ee21988869afd",
+      "content_hash": "a2e175ee138fb4f7f7284013e535d74cf04ef071c750df7db1bfe479b5916fff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T17:08:16.758Z"
+      "persisted_at": "2026-12-09T22:42:26.930Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -219389,8 +219389,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "e635840d",
-      "content_hash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
+      "source_version": "6ec30544",
+      "content_hash": "3ca2484214a9dadd2b7d631b4450ccb413897f4ccb6ae1d412615b217ce27577",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -219433,6 +219433,11 @@
           "number": 12454,
           "title": "The I/O timer task expires a timer that is already due when the task runs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13234,
+          "title": "schannel tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219440,7 +219445,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:08:29.867Z",
+      "verified_at": "2026-12-09T22:42:08.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219482,10 +219487,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "e635840d",
-      "content_hash": "bde3e2526a636e062e1974df81f27888ceef986eb4b91e18981f7e5b9d195855",
+      "source_version": "6ec30544",
+      "content_hash": "7712d072281a3c27fdf2a7c2491f57a244782651093ad93d6453e214a4c4ea3e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:08:30.852Z"
+      "persisted_at": "2026-12-09T22:42:09.468Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -219494,10 +219499,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "e635840d",
-      "content_hash": "51c65e28c7ae7c6b89803a312c77d0418110694b323e10d6ed270fc4cf5dee48",
+      "source_version": "6ec30544",
+      "content_hash": "8c75d81bf7fd254bba72e2d3dc1fa17fbb7307cc83af8dad69bb4e4f20393062",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:08:31.138Z"
+      "persisted_at": "2026-12-09T22:42:09.730Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -219879,9 +219884,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5a5faf67565c2bff50f70493a197b1ceabff6fc54cbeeee195a0c75d63a8e13",
+      "content_hash": "c1fdde596f792440597d21edbfb8e7d20234a7309f704c73a0b5d63ba94be448",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T15:08:52.343Z"
+      "persisted_at": "2026-12-09T22:42:24.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -219891,9 +219896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "96791099a97aeea69a26b887417e7013afbf47361475ec9353ee8fe10c14c0b5",
+      "content_hash": "1b3bfb0034d35e8640792b6f110f97caca4297bb5d133930c47f3f708ac9df23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:08:52.580Z"
+      "persisted_at": "2026-12-09T22:42:25.082Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -223482,8 +223487,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "f15a7e62",
-      "content_hash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
+      "source_version": "39280b41",
+      "content_hash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -223931,6 +223936,11 @@
           "number": 13191,
           "title": "re-establish restored delegate subscriptions for hosted contracts loca",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13235,
+          "title": "classify libc/allocator OOM aborts and keep validation in compile pool",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223938,7 +223948,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:08:05.653Z",
+      "verified_at": "2026-12-09T22:42:19.697Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295865,7 +295875,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
+      "content_hash": "ba17d3cb974c97768621e4dec3c0450d8d7bfe4435594c900a207261fbb37101",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "promoted_rules": [],
@@ -295874,7 +295884,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:20:30.844Z",
+      "verified_at": "2026-12-09T22:42:06.843Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295891,9 +295901,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "repository": "black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "a7b9b6942d8c7b8d7cca397dbd9cefa111357df8eaaa029534b5be9ae6b6c71e",
+      "content_hash": "15c79c335d53610376481130158864fcd0363a637dc27ee0b569439678886a43",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:20:31.704Z"
+      "persisted_at": "2026-12-09T22:42:07.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -295903,9 +295913,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "05168796e56d78e0501b145dcce7b29e5ef44bb791e466fd57a7c6cf2355aca3",
+      "content_hash": "a159b548767b84bf7eafa2ed6cf5720e07d6a1a2de809b40c85b2d75d469680a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:20:51.398Z"
+      "persisted_at": "2026-12-09T22:42:25.693Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-r1": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
@@ -463681,6 +463691,70 @@
       "content_hash": "92bfdb3fc781b97312a1f1ba9e7db30800c47044e400c27d960f82b3af09f5f4",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T22:31:40.174Z"
+    },
+    "rule-13234": {
+      "learning_id": "rule-13234",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13234,
+      "title": "schannel tests",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "6ec30544",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T22:42:08.509Z"
+    },
+    "candidate_directive-schannel-tests": {
+      "item_id": "candidate_directive-schannel-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R6H6-schannel-tests.md",
+      "title": "schannel tests",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1b6633c0c0ff152d0239766707cb49c8ef40a1162d7d1244073aea75d3b1a1dc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T22:42:24.526Z"
+    },
+    "rule-13235": {
+      "learning_id": "rule-13235",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13235,
+      "title": "classify libc/allocator OOM aborts and keep validation in compile pool",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "39280b41",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T22:42:19.697Z"
+    },
+    "candidate_directive-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool": {
+      "item_id": "candidate_directive-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R395-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool.md",
+      "title": "classify libc/allocator OOM aborts and keep validation in compile pool",
+      "repository": "freenet/freenet-core",
+      "source_version": "39280b41",
+      "content_hash": "f3a23a5dfb55dcd0dc2a66d04b7a2cbe6b7918d3de72de3403ff87bebecdcf83",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T22:42:20.349Z"
+    },
+    "candidate_directive-wasm-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool": {
+      "item_id": "candidate_directive-wasm-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R7WM-wasm-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool.md",
+      "title": "wasm): classify libc/allocator OOM aborts and keep validation in compile pool",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c9c2de346f349e534ec75dcd58ecbdd4ab18f9e9a8f7021be3c3c879eeb94336",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T22:42:26.379Z"
     }
   },
   "ai-builder-brain": {

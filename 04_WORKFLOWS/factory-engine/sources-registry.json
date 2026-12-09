@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T22:31:37.382Z",
-    "lastVerified": "2026-12-09T22:31:37.382Z",
+    "lastChecked": "2026-12-09T22:42:23.654Z",
+    "lastVerified": "2026-12-09T22:42:23.654Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T21:57:38.074Z",
+    "lastChecked": "2026-12-09T22:42:18.760Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T21:57:38.074Z"
+    "lastVerified": "2026-12-09T22:42:18.760Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -737,12 +737,12 @@
     "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T06:20:30.249Z",
-    "lastVerified": "2026-12-05T06:20:30.249Z",
+    "lastChecked": "2026-12-09T22:42:06.254Z",
+    "lastVerified": "2026-12-09T22:42:06.254Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
+    "contentHash": "ba17d3cb974c97768621e4dec3c0450d8d7bfe4435594c900a207261fbb37101",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1287,12 +1287,12 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T17:08:04.136Z",
-    "lastVerified": "2026-12-09T17:08:04.136Z",
+    "lastChecked": "2026-12-09T22:42:18.490Z",
+    "lastVerified": "2026-12-09T22:42:18.490Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
+    "contentHash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
@@ -2148,9 +2148,9 @@
   "fission-fission": {
     "name": "fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-08T23:54:00.605Z",
+    "lastChecked": "2026-12-09T22:42:11.450Z",
     "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-08T23:54:00.605Z"
+    "lastVerified": "2026-12-09T22:42:11.450Z"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -4563,12 +4563,12 @@
     "revisionIdentifier": "34733b39"
   },
   "trailbaseio-trailbase": {
-    "name": "trailbaseio/trailbase",
+    "name": "trailbase",
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T21:56:14.417Z",
-    "lastVerified": "2026-12-08T21:56:14.417Z",
+    "lastChecked": "2026-12-09T22:42:16.252Z",
+    "lastVerified": "2026-12-09T22:42:16.252Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
@@ -4577,7 +4577,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0dd679c9"
   },
   "sharkdp-pastel": {
     "name": "pastel",
@@ -4606,9 +4607,9 @@
   "fangwei716-30-days-of-react-native": {
     "name": "30-days-of-react-native",
     "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
-    "lastChecked": "2026-12-06T23:33:46.332Z",
+    "lastChecked": "2026-12-09T22:42:08.937Z",
     "revisionIdentifier": "66af6134",
-    "lastVerified": "2026-12-06T23:33:46.332Z"
+    "lastVerified": "2026-12-09T22:42:08.937Z"
   },
   "gocrane-crane": {
     "name": "crane",
@@ -6112,14 +6113,14 @@
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T15:08:29.472Z",
-    "lastVerified": "2026-12-08T15:08:29.472Z",
+    "lastChecked": "2026-12-09T22:42:07.182Z",
+    "lastVerified": "2026-12-09T22:42:07.182Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "3ca2484214a9dadd2b7d631b4450ccb413897f4ccb6ae1d412615b217ce27577",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

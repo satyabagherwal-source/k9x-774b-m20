@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T22:31:40.413Z",
+  "last_updated": "2026-12-09T22:42:26.650Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -11113,8 +11113,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "989a632aa4b1b587ae1fbaf7cc7641462b8853dbd27905e61a71994b1e487958",
-      "created_at": "2026-12-09T17:08:06.944Z"
+      "content_hash": "c7e1aed02cfa6d15c25ec6f2b510d049d21ea17c0498f1092e4a5e9329a08e69",
+      "created_at": "2026-12-09T22:42:20.645Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11191,8 +11191,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "b3fc249fd76a69097ab7da5391636a95fff9ec4f3c20f06d4149403b07957213",
-      "created_at": "2026-12-09T17:08:16.382Z"
+      "content_hash": "5f5d2e1228f4b77c33772366eb69eca609cd313f3ab8b6f85549d11811f2f083",
+      "created_at": "2026-12-09T22:42:26.650Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -12718,8 +12718,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "bde3e2526a636e062e1974df81f27888ceef986eb4b91e18981f7e5b9d195855",
-      "created_at": "2026-12-08T15:08:30.852Z"
+      "content_hash": "7712d072281a3c27fdf2a7c2491f57a244782651093ad93d6453e214a4c4ea3e",
+      "created_at": "2026-12-09T22:42:09.468Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -12754,8 +12754,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "b5a5faf67565c2bff50f70493a197b1ceabff6fc54cbeeee195a0c75d63a8e13",
-      "created_at": "2026-12-08T15:08:52.343Z"
+      "content_hash": "c1fdde596f792440597d21edbfb8e7d20234a7309f704c73a0b5d63ba94be448",
+      "created_at": "2026-12-09T22:42:24.815Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -30733,8 +30733,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "a7b9b6942d8c7b8d7cca397dbd9cefa111357df8eaaa029534b5be9ae6b6c71e",
-      "created_at": "2026-12-05T06:20:31.704Z"
+      "content_hash": "15c79c335d53610376481130158864fcd0363a637dc27ee0b569439678886a43",
+      "created_at": "2026-12-09T22:42:07.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -30742,8 +30742,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "05168796e56d78e0501b145dcce7b29e5ef44bb791e466fd57a7c6cf2355aca3",
-      "created_at": "2026-12-05T06:20:51.398Z"
+      "content_hash": "a159b548767b84bf7eafa2ed6cf5720e07d6a1a2de809b40c85b2d75d469680a",
+      "created_at": "2026-12-09T22:42:25.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",

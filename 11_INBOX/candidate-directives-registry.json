@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T22:31:40.174Z",
+  "last_updated": "2026-12-09T22:42:26.379Z",
   "directives": [
     {
       "id": "CD-001",
@@ -129005,6 +129005,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-R6H6",
+      "directive_title": "schannel tests",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R6H6-schannel-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-R395",
+      "directive_title": "classify libc/allocator OOM aborts and keep validation in compile pool",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "39280b41",
+      "staged_file": "11_INBOX/candidate-directives/CD-R395-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-66EAC5",
+      "directive_title": "schannel tests",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-66EAC5-schannel-tests.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-R7WM",
+      "directive_title": "wasm): classify libc/allocator OOM aborts and keep validation in compile pool",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R7WM-wasm-classify-libc-allocator-oom-aborts-and-keep-validation-in-compile-pool.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     }
   ]
 }

@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "31414595234181e2353a6c1c92a44d43b1cab3a5776dec2579641f3f26e6f162",
-    "lastHarvestedAt": "2026-12-05T06:20:31.343Z",
+    "contentHash": "ba17d3cb974c97768621e4dec3c0450d8d7bfe4435594c900a207261fbb37101",
+    "lastHarvestedAt": "2026-12-09T22:42:07.185Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "f15a7e62",
+    "sourceVersion": "39280b41",
     "license": "NOASSERTION",
-    "contentHash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
-    "lastHarvestedAt": "2026-12-09T17:08:06.176Z",
+    "contentHash": "15b5a14ae7d649f885d1ec0da48829ecdba204ee61873373a82f82274b1ab868",
+    "lastHarvestedAt": "2026-12-09T22:42:20.033Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "e635840d",
+    "sourceVersion": "6ec30544",
     "license": "Apache-2.0",
-    "contentHash": "4d6698100ca37be546793aee5f786b97b129b256b70d8aa95322a48995e21330",
-    "lastHarvestedAt": "2026-12-08T15:08:30.207Z",
+    "contentHash": "3ca2484214a9dadd2b7d631b4450ccb413897f4ccb6ae1d412615b217ce27577",
+    "lastHarvestedAt": "2026-12-09T22:42:08.858Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {

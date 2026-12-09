@@ -17680,3 +17680,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-09T22:31:17.965Z |
 | `learn-github-cloudwego-volo` | `https://github.com/cloudwego/volo` | `3b5c1d63` | Multi-dimensional audit evidence | 2026-12-09T22:31:19.967Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `7c9874a0` | Multi-dimensional audit evidence | 2026-12-09T22:31:33.813Z |
+| `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-09T22:42:07.185Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `6ec30544` | Multi-dimensional audit evidence | 2026-12-09T22:42:08.858Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `39280b41` | Multi-dimensional audit evidence | 2026-12-09T22:42:20.033Z |

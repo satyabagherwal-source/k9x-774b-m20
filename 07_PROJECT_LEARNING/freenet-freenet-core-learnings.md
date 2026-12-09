@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `f15a7e62`  
+> **Source Version**: `39280b41`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T17:08:04.143Z  
+> **Timestamp**: 2026-12-09T22:42:18.495Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:08:04.136Z  
+> **Harvest Timestamp**: 2026-12-09T22:42:18.490Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,14 +1738,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6753** (2026-12-09): **fix: bound the received packet tracker by count**
-  *Symptoms*: ## Problem  `ReceivedPacketTracker` remembers received packet ids for duplicate detection and drops them only by age (`RETAIN_TIME`, 60 s). The number of entries it holds therefore depends on the remote's packet rate, which the remote chooses. Nothing bounded the count.  ## Approach  - Hard cap of `MAX_TRACKED_PACKETS` (57,344) ids. At the cap the **oldest** entries are evicted, so a new id is always recorded and its receipt is never lost. The cost is a shorter duplicate window: a retransmission of an evicted id is processed once more, as a repeat after `RETAIN_TIME` already was. Stream fragments are idempotent in reassembly, and the receipt is queued again as for any duplicate. - The cap covers an honest sender's retransmit horizon (12 retransmits at the 500 ms `MIN_RTO` floor, about 6 s) up to ~9,500 pkt/s, several times default pacing. The value is half the usable capacity of a 131,072-bucket hashbrown table, so evict-and-insert churn never rehashes it into a larger one. The reasoning is in the constant's doc comment. - `cleanup` shrinks the storage once the tracker drains (only above `SHRINK_MIN_CAPACITY`, so small trackers don't churn allocations). - The first eviction on a connection is logged at `info!` with the remote address, then every 65,536th, so a cap hit is visible in release builds.  ## Testing  New unit tests in `received_packet_tracker.rs`: - `count_cap_bounds_both_structures`, `count_cap_evicts_oldest_keeps_newest`, `count_cap_boundary_and_age_cleanup_still_
+- **Issue #6760** (2026-12-09): **build: sync main to 0.2.175 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.175** (freenet 0.2.175, fdev 0.3.337).  release.yml ships the soaked commit plus a version bump on `release/v0.2.175`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
   **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> I've finished reading the diff and the rule files. I'm writing up the review now.  ### Rule Review: No blocking issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md, transport.md **Files reviewed:** 4  The PR caps the received-packet tracker at `MAX_TRACKED_PACKETS` ids per connection and evicts the oldest ids when the cap is hit. It also shrinks storage after a drain and logs the first cap hit.  - **Regression tests (testing.md):** The `fix:` PR adds new `#[test]` functions. They cover:   - the cap bound   - oldest-evicted and newest-kept   - the exact-cap boundary   - age-out at the cap   - shrink after a drain   - churn at the cap   - refill after a partial shrink   - the once-only first-hit signal - **Edge cases (testing.md):** Zero, at-capacity, cap+1, a full drain and repeated calls are all covered. I found no gaps. - **Evict versus reject (code-style.md):** The tracker evicts the oldest entry instead of refusing new ids at the c
-  > ## ⚠️ Extended Benchmark Regressions Detected  Some extended benchmarks show performance regressions.  **Note**: Extended benchmarks include high-latency and packet-loss scenarios which have higher variance than standard CI benchmarks.  [View full results](https://github.com/freenet/freenet-core/actions/runs/48326583724)  [View full benchmark summary](https://github.com/freenet/freenet-core/actions/runs/48326583724)
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR only bumps versions after a release: `freenet` 0.2.174 → 0.2.175 and `fdev` 0.3.336 → 0.3.337. It touches `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, and the two `Cargo.toml` files. That includes the binstall `pkg-url` entries and the internal `freenet` dependency version in fdev.  - **Title:** `build: sync main to 0.2.175 after release` uses the allowed `build:` prefix. - **Tests:** The PR changes no code logic, so no tests are needed. It isn't a `fix:` PR. - **Docs:** Nothing in the diff makes `.claude/rules/` or `AGENTS.md` stale. - **PR description:** I couldn't check it. Only the title and commit summary were provided.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
 
-- **Issue #6751** (2026-12-09): **ci: assert shipped freenet binaries omit the testing feature**
-  *Symptoms*: ## Problem  Release CI relies on building `freenet` and `fdev` in separate Cargo invocations in `.github/workflows/cross-compile.yml` so Cargo resolver-v2 feature unification does not pull `fdev`'s `freenet/testing` dependency into the shipped `freenet` binary (the 0.2.81 telemetry blackout, #4606). Nothing verified the built binary itself, even though production code contains hundreds of `#[cfg(feature = "testing")]` / `cfg(any(test, feature = "testing"))` gates.  ## Approach  1. **Compile-time build info and static marker (`crates/core/src/lib.rs`, `crates/core/src/bin/freenet.rs`).**    - Export `TESTING_FEATURE` and `TESTING_FEATURE_MARKER` from `freenet` using mutually exclusive `#[cfg(feature = "testing")]` / `#[cfg(not(feature = "testing"))]` items (not runtime `cfg!()`) so only the active state's literal exists in the compiled binary: `FREENET_BUILD_FEATURE_TESTING=disabled` or `FREENET_BUILD_FEATURE_TESTING=enabled`.    - Add a hidden `freenet build-info` subcommand (same pattern as `verify-release` from #6564, leaving `freenet --version` and `format_version_output` untouched) that prints `version`, `git_commit`, `build_timestamp`, `testing=<bool>`, and `marker=<marker>`. Referencing the marker from `main()` keeps its bytes live across LTO, `--gc-sections`, and Mach-O `-dead_strip`.    - A compile-time `const _: () = assert!(...)` pins agreement between the `freenet` binary crate and library crate.  2. **Fail-closed checker script (`scripts/check-no-testing-feature.s
+- **Issue #6759** (2026-12-09): **feat(telemetry): expose per-cause ghost removal and same-key relocation counters (#6686)**
+  *Symptoms*: Addresses item 4 of #6686 (ghost telemetry gaps):  - Adds `GhostRemovalTotals::same_key_relocated` (backed by process-global `SAME_KEY_RELOCATED` and thread-local `REMOVED_THIS_THREAD`), incremented on genuine same-key ghost relocations across both promotion paths (`handle_successful_connection` and `promote_existing_connection` / `bind_pending_claim`), while excluding already-promoted links and simulation `mark_preseeded` entries. `GhostRemovalTotals::total()` remains the sum of the three removal causes (`by_sweep + after_dial_failed + on_replace`). - Appends three `Option<u64>` fields at the end of `RouterSnapshotInfo` (`crates/core/src/router.rs`) with `#[serde(default)]` to preserve positional bincode wire order:   - `ghost_ring_entries_removed_after_dial_failed_total`   - `ghost_ring_entries_removed_on_replace_total`   - `ghost_ring_entries_same_key_relocated_total` - Populates all five ghost telemetry fields in `GhostRemovalTotals::fill_router_snapshot` and mirrors the three new fields into the OTLP `RouterSnapshot` JSON payload in `crates/core/src/tracing/telemetry.rs`. - Updates `crates/core/tests/simulation_integration.rs` (`GhostRemovalTotals` delta construction), updates `old_layout_router_snapshot_record_is_skipped_not_fatal` in `crates/core/src/tracing/aof.rs` (both 18-byte and 3-byte strict tail placement anchors), and adds unit tests covering OTLP emission, bincode roundtrip, legacy JSON decoding, snapshot field mapping, and `same_key_relocated` counting.  Part
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1762,605 +1761,560 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f15a7e62` (2026-12-09)
-**Commit Message**: fix(hosting): re-establish restored delegate subscriptions for hosted contracts locally (#6743)
+### Incident Patch 1: `4e55ad26` (2026-12-09)
+**Commit Message**: fix(wasm): classify libc/allocator OOM aborts and keep validation in compile pool (#6757)
 
-**File**: `crates/core/src/contract/delegate_restore.rs` (modified, +368/-36)
+**File**: `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs` (modified, +166/-6)
 ```diff
-@@ -4,40 +4,60 @@
- //! [`delegate_subscriptions::restore_from_storage`] puts each persisted
- //! `(contract, delegate)` pair back into the in-memory registry, which is what
- //! routes a contract's state changes to the delegate as `ContractNotification`s.
--//! A LIVE subscribe also takes two more things, and a restored one must take
--//! exactly the same two, no more:
-+//! A restored pair must then take the demand a LIVE subscribe to the same
-+//! contract takes. Which that is depends on whether this node already hosts
-+//! the contract.
- //!
--//!  1. a network subscription, so updates to the contract reach this node;
--//!  2. one `InterestManager::add_local_client` refcount, recorded in
--//!     [`delegate_interest`] so the ordinary removal paths
--//!     (`UnregisterDelegate`, contract removal) give it back.
-+//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
-+//! `local_key` case) takes one `InterestManager::add_local_client` refcount
-+//! and records the hold through `contract::record_delegate_demand`, with no
-+//! network subscribe; the renewal sweep subscribes upstream later
-+//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
-+//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
-+//! the event loop runs, so from the first eviction decision the contract
-+//! ranks as local demand (#6733). Which pairs qualify, and where that test
-+//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
-+//! delegate subscriptions exist only on the redb backend, so nothing is
-+//! restored on a sqlite-only build.
- //!
--//! Both come from `run_executor_subscribe`, the same entry point the live
--//! network path uses (`contract::run_contract_op_off_loop`), which also covers
--//! the local-hit case. The hold is recorded through
--//! `contract::record_delegate_demand`, the same function the live paths use,
--//! so a restored subscription also counts as local demand (`contract_in_use`,
--//! the eviction ranking's local tier, #4669) exactly as a live one does.
--//! Nothing here registers demand a live subscribe would not.
-+//! Before #6733 every pair went through `run_executor_subscribe`, which
-+//! completes locally only while the node has not joined; at the first attempt
-+//! (15 s in) it has usually joined, so a hosted pair waited for a network
-+//! subscribe a live one would not need, and its contract ranked as an
-+//! unsubscribed copy meanwhile.
-+//!
-+//! **Everything else** goes through `run_executor_subscribe`, the entry point
-+//! the live network path uses (`contract::run_contract_op_off_loop`), which
-+//! takes the refcount, and on success records the hold through the same
-+//! `record_delegate_demand`. Either way the ordinary removal paths
-+//! (`UnregisterDelegate`, contract removal) give the demand back, and the
-+//! contract counts as local demand (`contract_in_use`, the eviction ranking's
-+//! local tier, #4669) exactly as after a live subscribe.
- //!
- //! # Pacing, and why there is no thundering herd
- //!
--//! One background task per node, and it re-establishes pairs ONE AT A TIME,
--//! so a restart never has more than one restore subscribe in flight. It waits
--//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
--//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
--//! at most [`MAX_REESTABLISH_PER_STARTUP`] pairs per boot, chosen round-robin
--//! across delegates in a random order each boot (see [`select_for_reestablish`]),
--//! so no one delegate can take the whole budget and no fixed tail is starved
--//! boot after boot. Pairs that fail are
--//! retried in later rounds with jittered exponential backoff, at most
--//! [`MAX_ROUNDS`] rounds, and then left alone until the next boot. A failure
--//! never removes the subscription: the registry entry and the persisted row
--//! stay, so local commits still notify the delegate and the next boot tries
--//! again.
-+//! Hosted pairs take no network subscribe here, so they are all established at
-+//! once and the pacing below does not apply to them. Their upstream
-+//! subscriptions come from the renewal sweep at its own rate, the same budget
-+//! a live local subscribe draws on (#5564).
-+//!
-+//! The remaining pairs go to one background task per node, which
-+//! re-establishes them ONE AT A TIME, so a restart never has more than one
-+//! restore subscribe in flight. It waits [`FIRST_ATTEMPT_DELAY`] (jittered)
-+//! before the first attempt so the node has joined the ring, spaces attempts
-+//! by [`BETWEEN_ATTEMPTS`], and re-establishes at most
-+//! [`MAX_REESTABLISH_PER_STARTUP`] of them per boot, chosen round-robin across
-+//! delegates in a random order each boot (see [`select_for_reestablish`]), so
-+//! no one delegate can take the whole budget and no fixed tail is starved
-+//! boot after boot. Pairs that fail are retried in later rounds with jittered
-+//! exponential backoff, at most [`MAX_ROUNDS`] rounds, and then 
+@@ -527,8 +527,63 @@ fn cpu_soft_limit_ms(caps: &Caps) -> u64 {
+     caps.cpu_ms.div_ceil(1000).max(1) * 1000
+ }
+ 
++/// Whether a `SIGABRT` worker's stderr carries a known runtime out-of-memory
++/// abort signature from Rust's allocation error hook, glibc, jemalloc, or
++/// mimalloc.
++///
++/// Checked per line so an unrelated allocator notice on one line cannot combine
++/// with text on another line. Under multi-threaded Cranelift compilation, one
++/// rayon worker can exhaust `RLIMIT_DATA` while another thread registers its
++/// first TLS destructor via glibc's `__cxa_thread_atexit_impl`, whose `calloc`
++/// fails and aborts with
++/// `Fatal glibc error: failed to register TLS destructor: out of memory`.
++///
++/// Startup-only pre-`main` allocator/linker OOM messages (before `apply_caps`
++/// and `read_wasm`) are intentionally excluded so transient host/execve memory
++/// pressure stays `Verdict::Crashed` instead of poisoning the 24h verdict cache.
+ fn allocation_failure(stderr: &str) -> bool {
+-    stderr.contains("memory allocation of") && stderr.contains("failed")
++    stderr.lines().any(line_is_allocation_failure)
++}
++
++fn line_is_allocation_failure(line: &str) -> bool {
++    if line.contains("memory allocation of") && line.contains("failed") {
++        return true;
++    }
++    let lower = line.to_ascii_lowercase();
++    if lower.contains("fatal glibc error: failed to register tls destructor: out of memory") {
++        return true;
++    }
++    if lower.contains("<jemalloc>:")
++        && (lower.contains("out of memory") || lower.contains("memory allocation failure"))
++    {
++        return true;
++    }
++    if lower.contains("mimalloc: error:")
++        && (lower.contains("unable to allocate memory")
++            || lower.contains("unable to allocate theap")
++            || lower.contains("out of memory"))
++    {
++        return true;
++    }
++    false
++}
++
++/// Whether a worker panic (exit 101, or `SIGABRT` under double-panic unwind /
++/// `panic = "abort"`) came from wasmtime's `PanicOnOom::panic_on_oom`, which
++/// formats `unhandled out-of-memory error: out of memory (failed to allocate N bytes)`.
++fn panic_allocation_failure(stderr: &str) -> bool {
++    stderr.lines().any(|line| {
++        line.contains("unhandled out-of-memory error: out of memory (failed to allocate ")
++    })
++}
++
++/// Whether an exit-127 death came from glibc's runtime lazy dynamic TLS
++/// allocator (`elf/dl-tls.c`, `__tls_get_addr`) running out of memory under
++/// `RLIMIT_DATA`. Pre-`main` `ld.so` startup failures are excluded.
++fn dl_tls_allocation_failure(stderr: &str) -> bool {
++    stderr
++        .lines()
++        .any(|line| line.contains("cannot allocate memory for thread-local data: ABORT"))
+ }
+ 
+ /// Turn one run into a verdict (the table in the design, one row per arm).
+@@ -569,7 +624,17 @@ pub(crate) fn classify(report: &RunReport, caps: &Caps) -> Verdict {
+                 Verdict::Interrupted
+             }
+         }
+-        End::Signaled(s) if s == libc::SIGABRT && allocation_failure(&report.stderr_tail) => {
++        End::Signaled(s)
++            if s == libc::SIGABRT
++                && (allocation_failure(&report.stderr_tail)
++                    || panic_allocation_failure(&report.stderr_tail)) =>
++        {
++            Verdict::Refused(CompileRefusal::OverMemory)
++        }
++        End::Exited(101) if panic_allocation_failure(&report.stderr_tail) => {
++            Verdict::Refused(CompileRefusal::OverMemory)
++        }
++        End::Exited(127) if dl_tls_allocation_failure(&report.stderr_tail) => {
+             Verdict::Refused(CompileRefusal::OverMemory)
+         }
+         // The worker's own exits for a request it could not read, or an orphan:
+@@ -686,20 +751,95 @@ mod tests {
+             classify(&r, &caps()),
+             Verdict::Refused(CompileRefusal::OverCpu)
+         );
+-        // Abort with and without the allocation-failure message.
++        // Abort with and without an allocation-failure message.
+         let mut r = report(End::Signaled(libc::SIGABRT));
+         assert_eq!(classify(&r, &caps()), Verdict::Crashed);
+-        r.stderr_tail = "memory allocation of 4336 bytes failed\n".into();
++        for oom_stderr in [
++            "memory allocation of 4336 bytes failed\n",
++            "memory allocation of memory allocation of 16384 bytes failed\n",
++            "prefix line\nFatal glibc error: failed to register TLS destructor: out of memory\n",
++            "<jemalloc>: Memory allocation failure in malloc_stats_print\n",
++            "<jemalloc>: Error in calloc(): out of memory\n",
++            "mimalloc: error: unable to allocate memory (65536 bytes)\n",
++            "mimalloc: error: thread 0x7f1234: unable to allocate memory (65536 bytes)\n",
++            "mimalloc: error: unable to allocate theap meta-data\n",
++            "mimalloc: error: out of memory in 'new'\n",
++            "unhandled out-of-memory error: out of memory (failed to allocate 1048576 bytes)\n",
++        ] {
++
 ```
 
-**File**: `crates/core/src/contract/handler.rs` (modified, +8/-3)
+**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +483/-45)
 ```diff
-@@ -195,10 +195,15 @@ impl ContractHandler for NetworkContractHandler {
-         // hits a locally hosted contract sees it as local; BEFORE this
-         // function returns, which is before the event loop exists, so no
-         // delegate can run while its subscriptions are still missing. The
--        // registry half is synchronous; the network half is paced in the
--        // background (`delegate_restore`). Inert when nothing was persisted.
-+        // registry half is synchronous, and so is the local demand for pairs
-+        // whose contract this node hosts with state (#6733), which is why this
-+        // must stay after the rehydrate above. The other pairs' network
-+        // subscribes are paced in the background (`delegate_restore`). Inert
-+        // when nothing was persisted.
-         let restored = crate::wasm_runtime::delegate_subscriptions::restore_from_storage(&storage);
--        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored);
-+        super::delegate_restore::spawn_reestablish(op_manager.clone(), restored, |id| {
-+            executor.code_hash_from_id(id)
-+        });
- 
-         Ok(Self { executor, channel })
+@@ -350,12 +350,6 @@ fn install_in<R: Send>(
      }
+ }
+ 
+-/// Compile `code` on the shared compile pool, exactly as the node does.
+-#[cfg(target_os = "linux")]
+-pub(crate) fn compile_module_in_pool(engine: &Engine, code: &[u8]) -> wasmtime::Result<Module> {
+-    run_in_compile_pool(|| Module::new(engine, code)).and_then(|compiled| compiled)
+-}
+-
+ /// The engine the compile worker process uses (see
+ /// [`WasmtimeEngine::create_worker_engine_with_reservation`]). Named here so code outside this
+ /// file does not name the backend crate.
+@@ -371,32 +365,73 @@ pub(crate) enum WorkerCompile {
+     OutOfMemory(String),
+     /// The module is not valid WebAssembly.
+     Invalid(String),
+-    /// Compiling failed although the module validates.
++    /// Compiling failed for a non-module reason (for example the compile thread
++    /// pool failed to start, or compilation failed although the module validates).
+     Internal(String),
+ }
+ 
+ /// Whether `error` (or anything in its chain) says the system ran out of memory.
+-#[cfg(target_os = "linux")]
+ fn is_out_of_memory(error: &wasmtime::Error) -> bool {
+-    error.chain().any(|cause| {
++    // First pass: zero-allocation typed checks across the entire chain, so a
++    // wrapped OOM error (e.g. `.context(...)` around `std::io::Error`) never
++    // allocates while the process is already out of memory.
++    if error.is::<wasmtime::OutOfMemory>() {
++        return true;
++    }
++    if error.chain().any(|cause| {
++        if cause.is::<wasmtime::OutOfMemory>() {
++            return true;
++        }
+         if let Some(io) = cause.downcast_ref::<std::io::Error>() {
+-            if io.raw_os_error() == Some(12) {
++            if io.kind() == std::io::ErrorKind::OutOfMemory {
+                 return true;
+             }
++            #[cfg(unix)]
++            if io.raw_os_error() == Some(libc::ENOMEM) {
++                return true;
++            }
++        }
++        false
++    }) {
++        return true;
++    }
++    // Second pass: text fallback for stringified OOM errors (e.g. musl's
++    // capitalized `Out of memory`), skipping `wasmparser::BinaryReaderError` so
++    // untrusted module strings (such as a duplicate export named "out of memory")
++    // cannot spoof OOM.
++    error.chain().any(|cause| {
++        if cause.is::<wasmparser::BinaryReaderError>() {
++            return false;
+         }
+-        let text = cause.to_string();
+-        text.contains("Cannot allocate memory")
++        let mut text = cause.to_string();
++        text.make_ascii_lowercase();
++        text.contains("cannot allocate memory")
+             || text.contains("out of memory")
+-            || text.contains("memory allocation of")
++            || (text.contains("memory allocation of") && text.contains("failed"))
+     })
+ }
+ 
+-/// Compile `code` on the shared compile pool and classify how it ended; the
+-/// compiled module is dropped.
++/// Compile `code` on `pool` using `compile` and `validate`, and classify how it
++/// ended; the compiled module is dropped.
++///
++/// When `pool` failed to start, returns `WorkerCompile::Internal` directly
++/// without blaming the module (`OverMemory` would poison the 24-hour verdict
++/// cache on an environmental fault) and without calling `Module::validate` (so
++/// wasmtime's `run_maybe_parallel` cannot touch rayon's unbounded global pool).
+ #[cfg(target_os = "linux")]
+-pub(crate) fn compile_and_classify(engine: &WorkerEngine, code: &[u8]) -> WorkerCompile {
++fn compile_and_classify_with(
++    pool: &Result<rayon::ThreadPool, String>,
++    engine: &WorkerEngine,
++    code: &[u8],
++    compile: impl FnOnce(&Engine, &[u8]) -> wasmtime::Result<Module> + Send,
++    validate: impl FnOnce(&Engine, &[u8]) -> wasmtime::Result<()> + Send,
++) -> WorkerCompile {
+     use super::compile_limits::bounded_text;
+-    match compile_module_in_pool(engine, code) {
++    let pool = match pool {
++        Ok(pool) => pool,
++        Err(reason) => return WorkerCompile::Internal(bounded_text(reason)),
++    };
++    match pool.install(|| compile(engine, code)) {
+         Ok(module) => {
+             drop(module);
+             WorkerCompile::Compiled
+@@ -405,14 +440,33 @@ pub(crate) fn compile_and_classify(engine: &WorkerEngine, code: &[u8]) -> Worker
+             if is_out_of_memory(&error) {
+                 return WorkerCompile::OutOfMemory(bounded_text(&error));
+             }
+-            match Module::validate(engine, code) {
++            // Validate inside the bounded compile pool: `Module::validate` uses
++            // `engine.run_maybe_parallel`, which would otherwise initialize
++            // rayon's global thread pool (one thread per host core).
++            match pool.install(|| validate(engine, code)) {
++                Err(invalid) if is_out_of_memory(&invalid) => {
++                    WorkerCompile::OutOfMemory(bounded_text(&invalid))
++                }
+                 Err(invalid) => WorkerCompile::Invalid(bounded_text(&invalid)),
+                 Ok(()) => WorkerCom
 ```
 
-**File**: `crates/core/src/ring.rs` (modified, +7/-0)
+---
+
+### Incident Patch 2: `39280b41` (2026-12-09)
+**Commit Message**: build: sync main to 0.2.175 after release (#6760)
+
+Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -4271,6 +4271,13 @@ impl Ring {
-         self.hosting_manager.subscribe_unadmitted_totals()
-     }
+@@ -1937,7 +1937,7 @@ dependencies = [
  
-+    /// The eviction ranking's subscription counts for `key`, as
-+    /// `(local, downstream)`.
-+    #[cfg(test)]
-+    pub(crate) fn local_and_downstream_counts(&self, key: &ContractKey) -> (usize, usize) {
-+        self.hosting_manager.local_and_downstream_counts(key)
+ [[package]]
+ name = "fdev"
+-version = "0.3.336"
++version = "0.3.337"
+ dependencies = [
+  "anyhow",
+  "axum",
+@@ -2116,7 +2116,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.174"
++version = "0.2.175"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -1704,7 +1704,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "freenet"
+-version = "0.2.174"
++version = "0.2.175"
+ dependencies = [
+  "aes-gcm",
+  "ahash",
+```
+
+**File**: `crates/core/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "freenet"
+-version = "0.2.174"
++version = "0.2.175"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+```
+
+**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "fdev"
+-version = "0.3.336"
++version = "0.3.337"
+ edition = "2024"
+ rust-version = "1.95"
+ publish = true
+@@ -14,12 +14,12 @@ readme = "README.md"
+ # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
+ # would expand to the fdev crate version and 404. release.yml rewrites the
+ # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
+-pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.tar.gz"
++pkg-url = "{ repo }/releases/download/v0.2.175/fdev-{ target }.tar.gz"
+ pkg-fmt = "tgz"
+ bin-dir = "fdev"
+ 
+ [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+-pkg-url = "{ repo }/releases/download/v0.2.174/fdev-{ target }.zip"
++pkg-url = "{ repo }/releases/download/v0.2.175/fdev-{ target }.zip"
+ pkg-fmt = "zip"
+ bin-dir = "fdev.exe"
+ 
+@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
+ hex = { workspace = true }
+ 
+ # internal
+-freenet = { path = "../core", version = "0.2.174", features = ["testing"] }
++freenet = { path = "../core", version = "0.2.175", features = ["testing"] }
+ freenet-stdlib = { workspace = true }
+ 
+ [dev-dependencies]
+```
+
+---
+
+### Incident Patch 3: `2226f2e7` (2026-12-09)
+**Commit Message**: fix(ring): debug-assert addr_by_pub_key matches connections in ghost sweep (#6686) (#6758)
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/connection_lifecycle/tests.rs` (modified, +91/-0)
+```diff
+@@ -13296,3 +13296,94 @@ async fn promote_existing_connection_mismatched_key_replaces_or_clears_promoted_
+         "refused transport must be counted in transient_connections"
+     );
+ }
++
++/// #6686 (item 8): every production connection teardown/replacement path keeps
++/// `addr_by_pub_key` synchronized with `connections`, verified by the
++/// `debug_assert_matches_connections` check in `sweep_ghost_ring_entries`.
++#[tokio::test(start_paused = true)]
++async fn ghost_sweep_key_index_invariant_holds_across_all_teardown_and_replacement_paths() {
++    let (mut h, _disconnects) =
++        ghost_harness_with("ghost-key-index-lifecycle", |_| {}, false).await;
++    let addr_closed: SocketAddr = "100.64.76.76:7676".parse().unwrap();
++    let addr_drop: SocketAddr = "100.64.76.77:7677".parse().unwrap();
++    let addr_zombie: SocketAddr = "100.64.76.78:7678".parse().unwrap();
++    let addr_replace: SocketAddr = "100.64.76.79:7679".parse().unwrap();
++    let k_closed = key();
++    let k_drop = key();
++    let k_zombie = key();
++    let k_replace_old = key();
++    let k_replace_new = key();
++
++    // 1. `TransportClosed` path.
++    h.dial(addr_closed, &k_closed).await;
++    h.transport_closed(addr_closed).await;
++    ghost_sweep_at(&mut h, Instant::now()).await;
++
++    // 2. `drop_connection_by_addr` path.
++    h.dial(addr_drop, &k_drop).await;
++    let handshake = h.handshake.clone();
++    assert!(
++        h.mgr
++            .drop_connection_by_addr(
++                addr_drop,
++                &handshake,
++                crate::tracing::DisconnectReason::ConnectionLimitReached,
++                &mut h.state,
++            )
++            .await
++    );
++    ghost_sweep_at(&mut h, Instant::now()).await;
++
++    // 3. `drop_zombie_connection` path (non-gateway keyed transient stays
++    //    unpromoted and bound to `k_zombie`, then gets zombie-reaped).
++    h.establish(
++        addr_zombie,
++        Some(PeerKeyLocation::new(k_zombie.clone(), addr_zombie)),
++        true,
++    )
++    .await;
++    assert!(
++        !h.mgr.connections[&addr_zombie].promoted,
++        "premise: unpromoted"
++    );
++    assert_eq!(h.mgr.addr_by_pub_key.get(&k_zombie), Some(&addr_zombie));
++    tokio::time::advance(Duration::from_secs(120)).await;
++    let mut zstate = zombie_sweep::ZombieSweepState::new(Instant::now());
++    h.mgr
++        .sweep_zombie_transports(&handshake, &mut zstate, &mut h.state, true)
++        .await;
++    assert!(
++        !h.mgr.connections.contains_key(&addr_zombie),
++        "zombie sweep must reap the aged unpromoted transport"
++    );
++    ghost_sweep_at(&mut h, Instant::now()).await;
++
++    // 4. `handle_successful_connection` replacement path.
++    h.dial(addr_replace, &k_replace_old).await;
++    h.dial(addr_replace, &k_replace_new).await;
++    ghost_sweep_at(&mut h, Instant::now()).await;
++
++    assert!(h.mgr.addr_by_pub_key.get(&k_closed).is_none());
++    assert!(h.mgr.addr_by_pub_key.get(&k_drop).is_none());
++    assert!(h.mgr.addr_by_pub_key.get(&k_zombie).is_none());
++    assert!(h.mgr.addr_by_pub_key.get(&k_replace_old).is_none());
++    assert_eq!(
++        h.mgr.addr_by_pub_key.get(&k_replace_new),
++        Some(&addr_replace)
++    );
++}
++
++/// #6686 (item 8): `sweep_ghost_ring_entries` catches a stale `addr_by_pub_key`
++/// entry whose connection was removed without releasing its identity.
++#[cfg(debug_assertions)]
++#[tokio::test]
++#[should_panic(expected = "addr_by_pub_key maps")]
++async fn ghost_sweep_debug_assert_catches_stale_key_index_entry() {
++    let (mut h, _disconnects) = ghost_harness("ghost-key-index-stale-panic").await;
++    let addr: SocketAddr = "100.64.76.80:7680".parse().unwrap();
++    let k = key();
++    h.dial(addr, &k).await;
++    // Bypass `release_identity` to simulate a stale `addr_by_pub_key` entry.
++    h.mgr.remove_connection(addr);
++    ghost_sweep_at(&mut h, Instant::now()).await;
++}
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/ghost_sweep.rs` (modified, +5/-0)
+```diff
+@@ -365,6 +365,11 @@ impl P2pConnManager {
+         state: &mut EventListenerState,
+         now: Instant,
+     ) {
++        // Guard `GhostBlocker::KeyBound` against unbounded blocking: every
++        // indexed key must belong to a live entry in `connections` (and vice
++        // versa, #6686 item 8).
++        self.addr_by_pub_key
++            .debug_assert_matches_connections(&self.connections);
+         let ghosts = self.ring_entries_without_transport();
+         let mut clean = BTreeSet::new();
+         let mut blocked = 0usize;
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/identity.rs` (modified, +92/-0)
+```diff
+@@ -145,6 +145,41 @@ impl KeyIndex {
+     pub(super) fn is_empty(&self) -> bool {
+         self.0.is_empty()
+     }
++
++    /// Check that the key-to-address index and `connections` agree in both
++    /// directions: every `(key, addr)` in this index points to an open entry in
++    /// `connections` bound to `key`, and every bound entry in `connections` is
++    /// indexed at its address (#6686 item 8).
++    ///
++    /// `ghost_sweep`'s `GhostBlocker::KeyBound` relies on this invariant so a
++    /// stale index entry can never block ghost collection indefinitely.
++    pub(super) fn debug_assert_matches_connections(&self, connections: &ConnectionMap) {
++        #[cfg(debug_assertions)]
++        {
++            for (key, addr) in &self.0 {
++                debug_assert!(
++                    connections
++                        .get(addr)
++                        .is_some_and(|entry| entry.pub_key() == Some(key)),
++                    "addr_by_pub_key maps {key} -> {addr}, but connections[{addr}] has {:?} \
++                     (stale KeyIndex entry would block GhostBlocker::KeyBound indefinitely)",
++                    connections.get(addr).map(|e| e.pub_key()),
++                );
++            }
++            for (addr, entry) in connections.iter() {
++                if let Some(key) = entry.pub_key() {
++                    debug_assert_eq!(
++                        self.0.get(key),
++                        Some(addr),
++                        "connections[{addr}] is bound to {key}, but addr_by_pub_key maps it to {:?}",
++                        self.0.get(key),
++                    );
++                }
++            }
++        }
++        #[cfg(not(debug_assertions))]
++        let _ = connections;
++    }
+ }
+ 
+ /// The outcome of [`bind`].
+@@ -886,4 +921,61 @@ mod tests {
+             BindOutcome::Held(addr(70))
+         );
+     }
++
++    #[test]
++    fn debug_assert_matches_connections_passes_for_consistent_table() {
++        let mut t = Table::new();
++        let (k1, k2) = (key(), key());
++        t.open(addr(90), None);
++        t.open(addr(91), None);
++        t.open(addr(92), None);
++        t.bind(addr(90), &k1, IdentitySource::Dialled, None);
++        t.bind(addr(91), &k2, IdentitySource::Claimed, None);
++        // Unbound / pending connections are allowed alongside bound entries.
++        t.bind(addr(92), &k1, IdentitySource::Claimed, Some(true));
++        t.index.debug_assert_matches_connections(&t.connections);
++        // After closing and releasing k1, the pending claimant takes over cleanly.
++        assert_eq!(t.close(addr(90), &k1), Release::Released);
++        t.bind(addr(92), &k1, IdentitySource::Claimed, None);
++        t.index.debug_assert_matches_connections(&t.connections);
 +    }
 +
-     /// Whether this node is hosting this contract (has it in cache).
-     #[inline]
-     pub fn is_hosting_contract(&self, key: &ContractKey) -> bool {
-```
-
-**File**: `crates/core/src/ring/hosting.rs` (modified, +10/-8)
-```diff
-@@ -218,20 +218,22 @@ const NO_STARTUP_HOLD: u64 = u64::MAX;
- 
- /// How long a restored set is kept whole after startup before any paced
- /// shrink starts: one subscription lease. Tier comes only from live
--/// subscriptions, and none exist at restart, so without this the shrink would
--/// rank the contracts the user was subscribed to as unsubscribed, often with
--/// no recorded reads, and shed them among the first. Within a lease, the
--/// user's client and downstream subscribers re-register.
-+/// subscriptions. At restart the only ones are the delegate subscriptions
-+/// restored for contracts this node hosts, which `contract::delegate_restore`
-+/// re-registers before the event loop runs (#6733). Without this grace the
-+/// shrink would rank every other contract the user was subscribed to as
-+/// unsubscribed, often with no recorded reads, and shed them among the first.
-+/// Within a lease, the user's client and downstream subscribers re-register.
- ///
- /// It applies to every restored set, not only one above its configured cap:
- /// a set below the cap can still be above the state budget once code and the
- /// compile cache are subtracted from the disk cap. A write during the grace
- /// still evicts at the held budget (one contract per write at most, ranked
--/// without subscription tiers); the grace defers the bulk shed, not that.
-+/// by whatever subscriptions have re-registered so far); the grace defers the
-+/// bulk shed, not that.
- ///
--/// One lease is a heuristic: subscriptions a delegate restores can take longer
--/// to re-register, and until they do their contracts rank as unsubscribed
--/// (#6733).
-+/// One lease is a heuristic: a client that stays closed past it never
-+/// re-registers, and its contracts then rank as unsubscribed.
- pub(crate) const STARTUP_SHRINK_GRACE: Duration = SUBSCRIPTION_LEASE_DURATION;
- 
- /// Startup guard for a paced shrink: when the state restored from storage
-```
-
-**File**: `crates/core/src/wasm_runtime/delegate_subscriptions.rs` (modified, +3/-2)
-```diff
-@@ -55,8 +55,9 @@
- //! [`restore_from_storage`] replays the durable set into memory at startup
- //! (`NetworkContractHandler::build`), through the SAME admission path a live
- //! subscribe uses, so the per-delegate cap applies on restore exactly as on
--//! add. Re-establishing the interest and network subscription a live subscribe
--//! takes is done off-loop by `contract::delegate_restore`.
-+//! add. Re-establishing the demand a live subscribe takes is done by
-+//! `contract::delegate_restore`: at once for contracts this node hosts with
-+//! state, and through paced background network subscribes for the rest.
- 
- use std::collections::{HashMap, HashSet};
- use std::sync::LazyLock;
-```
-
----
-
-### Incident Patch 2: `c4636db0` (2026-12-09)
-**Commit Message**: fix: bound the received packet tracker by count (#6753)
-
-**File**: `.claude/rules/transport.md` (modified, +2/-1)
-```diff
-@@ -251,7 +251,8 @@ Keep-alive:
- 
- - Ping / Pong are never acked. `AckConnection*` is acked on every arrival but NOT recorded for dedup; `ack_ok` answered at most ONCE per connection (else loops).
- - DO NOT start data at 0 again: data starts at `FIRST_DATA_PACKET_ID` (1) so an id-0 receipt is never credited to our first data packet.
--- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
-+- `ShortMessage` / `StreamFragment` / `Upgrade` are acked within `ACK_CHECK_INTERVAL` and RE-ACKED on duplicate; never delivered twice inside the dedup window. DO NOT stop re-acking duplicates: the only recovery for a lost receipt.
-+- The dedup window is `RETAIN_TIME` and at most `MAX_TRACKED_PACKETS` ids; at the cap EVICT the oldest, NEVER refuse new ids (their receipts would be lost). A repeat past the window is processed again (a `ShortMessage` is dispatched again).
- - DO NOT make ack-only NoOps tracked again (`PeerConnection::noop`), and DO NOT ack NoOps from a remote at/above `UNTRACKED_ACK_NOOP_MIN_VERSION`: restores the ack-of-ack ping-pong.
- - NoOp is acked ONLY for a remote below `UNTRACKED_ACK_NOOP_MIN_VERSION` or of unknown version. Receipts that do not fit beside a payload go in separate untracked NoOps with FRESH ids.
- - `report_received_receipts` emits ack-info ONLY for ids still in `pending_receipts`, so receipts for untracked ids never touch flight size.
-```
-
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +20/-7)
-```diff
-@@ -2275,7 +2275,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                             self.received_tracker.requeue_receipt(packet_id)
-                         }
-                         ReceiptPolicy::Ack { .. } => {
--                            self.received_tracker.report_received_packet(packet_id)
-+                            let r = self.received_tracker.report_received_packet(packet_id);
-+                            if self.received_tracker.take_first_cap_hit() {
-+                                tracing::info!(
-+                                    peer_addr = %self.remote_conn.remote_addr,
-+                                    "received packet tracker reached its cap (expected under sustained load); evicting oldest entries"
-+                                );
-+                            }
-+                            r
-                         }
-                     };
-                     let flush_receipts = match report_result {
-@@ -3523,12 +3530,18 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-             AckConnection { result: Err(cause) } => {
-                 Err(TransportError::ConnectionEstablishmentFailure { cause })
-             }
--            // QUIC upgrade control (#5940). Reached only once per packet id,
--            // after dedup, so the count is of distinct messages. The global
--            // counter is checked by
--            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered` through
--            // the delta of its never-reset twin. It never closes the
--            // connection: the UDP session carries on whatever the message says.
-+            // QUIC upgrade control (#5940). Reached once per packet id inside
-+            // the dedup window; a retransmission arriving after its id left
-+            // the window (past `RETAIN_TIME`, or evicted at the
-+            // `ReceivedPacketTracker` cap) is processed again. That is safe:
-+            // `pending_decline` is rate-limited by `decline_gate`, and with
-+            // QUIC on the upgrade machine ignores a repeated message. The
-+            // repeat is counted again by `record_upgrade_control_received`.
-+            // That counter is checked by
-+            // `upgrade_control_with_quic_off_is_counted_and_only_an_offer_is_answered`
-+            // through the delta of its never-reset twin. This arm never
-+            // closes the connection: the UDP session carries on whatever the
-+            // message says.
-             Upgrade(control) => {
-                 super::TRANSPORT_METRICS.record_upgrade_control_received();
-                 #[cfg(any(test, feature = "testing"))]
-```
-
-**File**: `crates/core/src/transport/received_packet_tracker.rs` (modified, +407/-0)
-```diff
-@@ -8,6 +8,52 @@ use tokio::time::Instant;
- /// How long to retain packets in case they need to be retransmitted
- const RETAIN_TIME: Duration = Duration::from_secs(60);
- 
-+/// Hard cap on the number of packet ids remembered for duplicate detection.
-+///
-+/// Age-based cleanup alone bounds the window by `rate x RETAIN_TIME`, which a
-+/// peer choosing its own packet rate controls. An honest sender stops
-+/// retransmitting a packet after `MAX_PACKET_RETRANSMITS` (12) timeouts: at
-+/// least ~6 s (12 x the 500 ms `MIN_RTO` floor, see `sent_packet_tracker.rs`),
-+/// longer with a larger RTO or backoff. The window only has to outlast that.
-+/// 57,344 ids cover 6 s up to ~9,500 pkt/s, about 9x the ~1,000 pkt/s of
-+/// default FixedRate pacing (~10 Mbps of ~1.2 KB packets). A sustained
-+/// transfer at default pacing fills the 60 s window past the cap (~60,000
-+/// ids), so a busy connection can hit it; the remaining window is then still
-+/// far above the retransmit horizon. In general the window is
-+/// `57,344 / rate` and the horizon `12 x RTO`, so a fast sender with a large
-+/// RTO (BBR startup, LEDBAT on a fast link) can have a window shorter than
-+/// its own horizon. A retransmission that late needs many consecutive lost
-+/// receipts, and is then processed once more (see below).
-+///
-+/// Why 57,344: hashbrown allows 7/8 load, so 131,072 buckets hold 114,688
-+/// items. Under constant evict-and-insert, tombstones force a rehash, and a
-+/// rehash of a table holding more than half its usable capacity (57,344)
-+/// doubles it to 262,144 buckets (~8 MiB, ~11 MiB mid-resize). Capping at half
-+/// keeps the table at 131,072 buckets.
-+///
-+/// Memory: 24 bytes per `VecDeque` entry (`PacketId` + `Instant`, padded) at
-+/// 65,536 slots = 1.5 MiB, plus 131,072 map buckets x ~25 bytes (24 + 1
-+/// control byte) = ~3.1 MiB: about 4.6 MiB per connection at the cap.
-+/// `cleanup` returns the space as entries expire; it also runs on the
-+/// connection's periodic timeout check, so an idle connection drains too.
-+///
-+/// At the cap the OLDEST entries are evicted rather than new ids refused, so
-+/// receipts for new packets are never lost. The cost is a shorter duplicate
-+/// window: a retransmission of an evicted id is processed once more, exactly
-+/// as a repeat arriving after `RETAIN_TIME` already was. Stream fragments are
-+/// idempotent in reassembly (`streaming_buffer::insert`) and Upgrade control
-+/// messages are ignored by the upgrade machine when repeated; a
-+/// `ShortMessage` is dispatched again. The receipt is queued again, as for
-+/// any duplicate.
-+pub(super) const MAX_TRACKED_PACKETS: usize = 57_344;
++    #[cfg(debug_assertions)]
++    #[test]
++    #[should_panic(expected = "addr_by_pub_key maps")]
++    fn debug_assert_matches_connections_catches_stale_index_entry_without_connection() {
++        let mut t = Table::new();
++        let k = key();
++        t.open(addr(93), None);
++        t.bind(addr(93), &k, IdentitySource::Dialled, None);
++        // Remove connection without releasing the key from the index.
++        t.connections.remove(addr(93));
++        t.index.debug_assert_matches_connections(&t.connections);
++    }
 +
-+/// Evictions between repeats of the cap log line, per tracker.
-+const CAP_LOG_INTERVAL: u64 = 65_536;
++    #[cfg(debug_assertions)]
++    #[test]
++    #[should_panic(expected = "addr_by_pub_key maps")]
++    fn debug_assert_matches_connections_catches_index_pointing_to_mismatched_key() {
++        let mut t = Table::new();
++        let (k1, k2) = (key(), key());
++        t.open(addr(94), None);
++        t.bind(addr(94), &k1, IdentitySource::Dialled, None);
++        // Corrupt the index to point `k2` at the connection bound to `k1`.
++        t.index.0.insert(k2, addr(94));
++        t.index.debug_assert_matches_connections(&t.connections);
++    }
 +
-+/// `cleanup` only shrinks storage larger than this many entries, so small
-+/// trackers never churn their allocations.
-+const SHRINK_MIN_CAPACITY: usize = 1024;
-+
- /// Maximum number of pending receipts before forcing an ACK send.
- /// When this many packets have been received without sending ACKs,
- /// the receiver will send a NOOP with all pending receipts.
-@@ -29,6 +75,10 @@ pub(super) struct ReceivedPacketTracker<T: TimeSource> {
-     packet_id_time: VecDeque<(PacketId, Instant)>,
-     time_by_packet_id: HashMap<PacketId, Instant>,
-     time_source: T,
-+    /// Evictions forced by `MAX_TRACKED_PACKETS` on this tracker.
-+    cap_evictions: u64,
-+    /// Set by the first eviction; cleared by `take_first_cap_hit`.
-+    first_cap_hit_unreported: bool,
++    #[cfg(debug_assertions)]
++    #[test]
++    #[should_panic(expected = "connections[")]
++    fn debug_assert_matches_connections_catches_bound_connection_missing_from_index() {
++        let mut t = Table::new();
++        let k = key();
++        t.open(addr(95), None);
++        t.bind(addr(95), &k, IdentitySource::Dialled, None);
++        // Corrupt the index by dropping `k` while the connection remains bound.
++        t.index.0.remove(&k);
++        t.index.debug_assert_matches_connections(&t.connections);
++    }
  }
- 
- impl ReceivedPacketTracker<InstantTimeSrc> {
-@@ -38,6 +88,8 @@ impl ReceivedPacketTracker<InstantTimeSrc> {
-             packet_id_time: VecDeque::new(),
-             time_by_packet_id: HashMap::new(),
-             time_source: InstantTimeSrc::new(),
-+            cap_evictions: 0,
-+            first_cap_hit_unreported: false,
-         }
-     }
- }
-@@ -47,6 +99,13 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
-         self.cleanup();
-         let current_time = self.time_source.now();
- 
-+        // Make room before inserting so storage never grows past the cap.
-+        if self.time_by_packet_id.len() >= MAX_TRACKED_PACKETS
-+            && !self.time_by_packet_id.contains_key(&packet_id)
-+        {
-+            self.evict_over_cap();
-+        }
-+
-         match self.time_by_packet_id.entry(packet_id) {
-             std::collections::hash_map::Entry::Occupied(_) => ReportResult::AlreadyReceived,
-             std::collections::hash_map::Entry::Vacant(e) => {
-@@ -63,6 +122,37 @@ impl<T: TimeSource> ReceivedPacketTracker<T> {
-         }
-     }
- 
-+    /// Evict the oldest entries until there is room for one more id.
-+    /// O(1) per evicted id, no allocation.
-+    fn evict_over_cap(&mut self) {
-+        // The caller checks the map's length and this loop the deque's; they
-+        // are one count because every insert and removal touches both.
-+        debug_assert_eq!(self.packet_id_time.len(), self.time_by_packet_id.len());
-+        while sel
-```
-
-**File**: `docs/architecture/transport/rules-reference.md` (modified, +11/-3)
-```diff
-@@ -759,8 +759,15 @@ tracks for retransmission:
-     one loops forever between two peers.
-   → ShortMessage / StreamFragment / Upgrade: acked within
-     ACK_CHECK_INTERVAL (100 ms), and RE-ACKED when a duplicate arrives (a
--    duplicate means our receipt was lost). A duplicate is never delivered
--    (or, for Upgrade, processed) twice.
-+    duplicate means our receipt was lost). A duplicate inside the dedup
-+    window is never delivered (or, for Upgrade, processed) twice. The window
-+    is RETAIN_TIME (60 s) and at most MAX_TRACKED_PACKETS ids per connection
-+    (received_packet_tracker.rs); at that count the OLDEST ids are evicted,
-+    so a busy connection's window is shorter than 60 s. A repeat past the
-+    window is processed again: stream fragments and Upgrade are idempotent,
-+    a ShortMessage is dispatched again. DO NOT refuse new ids at the cap
-+    instead: their receipts would be lost and the sender would retransmit
-+    them to the end of its budget.
-   → NoOp: acked only for a remote below UNTRACKED_ACK_NOOP_MIN_VERSION
-     or of unknown version (old releases track their ack-only NoOps).
-     From a remote at/above the floor it is fire-and-forget.
-@@ -1940,7 +1947,8 @@ quinn's endpoint-to-connection datagram queue, send-side packet records and
- the buffers behind sent data, allocators other than jemalloc, CRYPTO-frame
- reassembly (`crypto_buffer_size` 16 KiB, charged in the fixed charge). Some quinn terms depend on
- traffic rate and time rather than configuration, as the UDP transport's
--dedup window and sent-packet tracker do, so the per-path ceiling (memory
-+dedup window (capped by count, `MAX_TRACKED_PACKETS`, but rate-dependent
-+below the cap) and sent-packet tracker do, so the per-path ceiling (memory
- gate M2, #5940) cannot be the sum of these measurements alone. The node
- aggregate sums this memory as the fixed charge and floor grant per connection
- at the QUIC connection cap, plus the buffer budget (above). Shadow paths carry no data, so
-```
-
----
-
-### Incident Patch 3: `9881cecc` (2026-12-09)
-**Commit Message**: fix: keep waiting for the gateway ack past an undecryptable packet (#6750)
-
-**File**: `.claude/rules/transport.md` (modified, +1/-1)
-```diff
-@@ -227,7 +227,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
- - Gateway intros from unknown addresses (`connection_handler.rs`, `GW_*` constants): shorter than a real intro dropped free; a global decrypt bucket (400/s, burst 100) before any X25519; a group (IPv4 address, IPv6 /64; test builds count a loopback or unspecified sender per socket address, as `punch::Destination` does, so a simulation is not one group) that has caused 32 decrypts in 10 s is demoted: it takes a decrypt token only while the bucket is at least half full (and below that one per second), so demotion never stops a group entirely; demotion does not touch the restart ramp, where an intro arriving once the window's slots are taken is refused before any token or group charge, and every group takes at most half of each window (at least one slot), so the ramp can refuse a group for the rest of a window; at most 1024 pending handshakes, where the limit evicts the oldest rather than refusing the new one (no per-group pending limit: a per-group eviction lands after the ack went out). A refused intro uses no ramp slot; a handshake result is matched to its handshake by `seq`. Restart intros on a gateway, and intros from an address recently refused for its version that a gateway would admit as new (no state, or a closed one, at the address), take the same path after a 1/s per-IP:port limit, and are decrypted once there (any other intro from such an address is decrypted after the same limit and a decrypt token, and if compatible clears the entry and is routed as usual); a restart ends the old session only once admitted; an admitted handshake records the address's 1/s restart slot, so a late copy of the join intro goes to the new session. Gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
- - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
- - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
--- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
-+- Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending. The ack wait after answering an intro (`gateway_connection`: a gateway admitting a joiner, or any peer accepting a restarted peer) follows the same rule: a 5 s deadline fixed once, other packets dropped and counted into the same counter, never extending it.
- - Restart detection (all peers, not just gateways): an intro on an established connection is decrypted (1/sec per IP:port); if valid, tear down the stale session and accept a fresh handshake (#3671). On a gateway the decrypt and the teardown go through the gateway intro bounds above.
- 
- Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN establishing connections
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +304/-32)
-```diff
-@@ -195,6 +195,11 @@ const INITIAL_INTERVAL: Duration = Duration::from_millis(50);
- /// of buffer headroom, up from ~1.1 seconds at capacity 1000.
- const INBOUND_CHANNEL_CAPACITY: usize = 2048;
- 
-+/// Capacity of the channel the listener uses to forward a remote's packets to
-+/// the handshake task waiting for its ack (`gateway_connection`: a gateway
-+/// admitting a joiner, or any peer accepting a restarted peer).
-+const GATEWAY_HANDSHAKE_CHANNEL_CAPACITY: usize = 100;
-+
- /// Minimum interval between asymmetric decryption attempts for the same address.
- /// Prevents CPU exhaustion from attackers sending intro-sized packets.
- /// Note: X25519 decryption is ~100x faster than RSA-2048, so this is very conservative.
-@@ -4171,7 +4176,7 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
-         let advertised_version = self.advertised_version;
- 
-         let (inbound_from_remote, mut next_inbound) =
--            mpsc::channel::<PacketData<UnknownEncryption>>(100);
-+            mpsc::channel::<PacketData<UnknownEncryption>>(GATEWAY_HANDSHAKE_CHANNEL_CAPACITY);
-         let f = async move {
-             // Track per-peer stats once the intro packet is authenticated so
-             // failed/timed-out handshakes clean up on drop and established
-@@ -4264,38 +4269,53 @@ impl<S: Socket, T: TimeSource> UdpPacketsListener<S, T> {
-                 .await
-                 .map_err(|err| handshake_send_failed(remote_addr, "inbound", err))?;
- 
--            // wait until the remote sends the ack packet
--            let timeout_result = crate::deterministic_select! {
--                result = next_inbound.recv() => Some(result),
--                _ = time_source.sleep(Duration::from_secs(5)) => None,
--            };
--            match timeout_result {
--                Some(Some(packet)) => {
--                    let _ = packet.try_decrypt_sym(&inbound_key).map_err(|_| {
--                        tracing::debug!(
--                            peer_addr = %remote_addr,
--                            direction = "inbound",
--                            packet_len = packet.data().len(),
--                            "Failed to decrypt packet with inbound key"
--                        );
--                        TransportError::ConnectionEstablishmentFailure {
--                            cause: "invalid symmetric key".into(),
-+            // Wait until the remote sends the ack packet. The deadline is
-+            // fixed once and the sleep is created once, so dropped packets do
-+            // not extend the wait. Like `traverse_nat`'s RemoteInbound arm
-+            // (#5977), a packet not encrypted under this attempt's inbound key
-+            // is dropped and counted, and the wait continues until the
-+            // deadline. An ack from an earlier attempt, under the old key, is
-+            // dropped the same way. While this wait runs, further intros from
-+            // the address are ignored as duplicates, so a joiner whose ack was
-+            // lost or rejected can start a new handshake only after the
-+            // deadline. The sleep is cancelable: a handshake that completes
-+            // leaves no wakeup behind on a virtual clock.
-+            let deadline_nanos = time_source.now_nanos() + Duration::from_secs(5).as_nanos() as u64;
-+            let mut deadline_sleep = time_source.sleep_until_cancelable(deadline_nanos);
-+            loop {
-+                let timeout_result = crate::deterministic_select! {
-+                    result = next_inbound.recv() => Some(result),
-+                    _ = &mut deadline_sleep => None,
-+                };
-+                match timeout_result {
-+                    Some(Some(packet)) => {
-+                        if packet.try_decrypt_sym(&inbound_key).is_err() {
-+                            tracing::debug!(
-+                                peer_addr = %remote_addr,
-+                                direction = "inbound",
-+                                packet_len = packet.data().len(),
-+                                "Dropped a packet not encrypted under the inbound key"
-+                            );
-+                            crate::transport::TRANSPORT_METRICS
-+                                .record_handshake_unauthenticated_dropped(remote_addr);
-+                            continue;
-                         }
--                    })?;
--                    // Authenticated handshake-completion ACK; meter it just
--                    // like any other authenticated inbound packet (#3999).
--                    crate::transport::TRANSPORT_METRICS
--                        .record_packet_received(remote_addr, packet.data().len() as u64);
--                }
--                Some(None) => {
--                    return Err(TransportError::ConnectionEstablishmentFailure {
--                        cause: "connection closed".into(),
--                    });
--                }
--                None => {
--                    return Err(TransportError::ConnectionEstablish
-```
-
-**File**: `crates/core/src/transport/metrics.rs` (modified, +20/-11)
-```diff
-@@ -1189,11 +1189,15 @@ pub struct TransportMetrics {
-     /// Never-reset twin of `upgrade_decline_suppressed`.
-     cumulative_upgrade_decline_suppressed: AtomicU64,
- 
--    /// Packets that would have completed a hole-punch handshake on the
--    /// side that answered the remote's intro, dropped because they were not
--    /// encrypted under that attempt's inbound session key; one count per
--    /// packet, not per attempt (reset each snapshot). The handshake stays
--    /// pending, so a later packet under that key still completes it.
-+    /// Packets that would have completed a handshake, dropped because they
-+    /// were not encrypted under that attempt's inbound session key; one
-+    /// count per packet, not per attempt (reset each snapshot). Two paths
-+    /// count here, unlabelled: the hole-punch side that answered the
-+    /// remote's intro, and the wait for the ack after answering an intro
-+    /// with one (a gateway admitting a joiner, or any peer accepting a
-+    /// restarted peer). Either way the drop does not end the handshake, so
-+    /// a later packet under that key still completes it before its
-+    /// deadline.
-     handshake_unauthenticated_dropped: AtomicU64,
- 
-     /// Connection identity decisions this period, by [`ConnIdentity`]
-@@ -2416,8 +2420,9 @@ impl TransportMetrics {
-             .fetch_add(1, Ordering::Relaxed);
-     }
- 
--    /// A packet from `remote` that would have completed a hole-punch
--    /// handshake was dropped because it was not encrypted under the
-+    /// A packet from `remote` that would have completed a handshake (the
-+    /// hole-punch ack, or the ack wait of a gateway or of a peer accepting
-+    /// a restarted peer) was dropped because it was not encrypted under the
-     /// attempt's inbound session key (`remote` is never exported).
-     pub(crate) fn record_handshake_unauthenticated_dropped(&self, remote: SocketAddr) {
-         #[cfg(test)]
-@@ -4628,8 +4633,10 @@ pub struct TransportSnapshot {
-     pub upgrade_control_received: u64,
-     /// `Decline` replies to upgrade offers held back by the per-connection gate.
-     pub upgrade_decline_suppressed: u64,
--    /// Hole-punch handshake packets dropped because they were not
--    /// encrypted under the attempt's inbound session key (per packet).
-+    /// Handshake-completion packets (hole-punch, or the ack wait of a
-+    /// gateway or of a peer accepting a restarted peer) dropped because they
-+    /// were not encrypted under the attempt's inbound session key (per
-+    /// packet).
-     pub handshake_unauthenticated_dropped: u64,
-     /// Times the QUIC endpoint went down while the node held it; the node
-     /// then runs with QUIC off (#5940 e4).
-@@ -5610,8 +5617,10 @@ struct SnapshotExtras {
-     pub upgrade_control_received: u64,
-     /// `Decline` replies to upgrade offers held back by the per-connection gate.
-     pub upgrade_decline_suppressed: u64,
--    /// Hole-punch handshake packets dropped because they were not
--    /// encrypted under the attempt's inbound session key (per packet).
-+    /// Handshake-completion packets (hole-punch, or the ack wait of a
-+    /// gateway or of a peer accepting a restarted peer) dropped because they
-+    /// were not encrypted under the attempt's inbound session key (per
-+    /// packet).
-     pub handshake_unauthenticated_dropped: u64,
-     /// Times the QUIC endpoint went down while the node held it; the node
-     /// then runs with QUIC off (#5940 e4).
-```
-
-**File**: `docs/architecture/transport/rules-reference.md` (modified, +27/-3)
-```diff
-@@ -429,9 +429,11 @@ plus `egress_bytes`, `egress_bytes_waited`, `egress_wait_us_sum` / `_max`,
- `egress_debt_forgiven_bytes`; all zero without
- `total-bandwidth-limit`), QUIC upgrade control messages received
- (`upgrade_control_received`), Decline replies held back
--(`upgrade_decline_suppressed`) and hole-punch handshake packets dropped,
--one count per packet, because they were not encrypted under the attempt's
--inbound session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
-+(`upgrade_decline_suppressed`) and handshake-completion packets
-+(hole-punch, or the ack wait after answering an intro: a gateway admitting a
-+joiner, or a peer accepting a restarted peer) dropped, one count per
-+packet, because they were not encrypted under the attempt's inbound
-+session key (`handshake_unauthenticated_dropped`), QUIC endpoint deaths
- (`quic_endpoint_down`), panics the QUIC socket adapter caught
- (`quic_adapter_panicked`, once per endpoint; the process keeps running
- and no breaker state is left), QUIC crash-loop breaker trips at startup
-@@ -701,6 +703,28 @@ answered the remote's intro):
-     even though this side is answering; the drop log adds
-     arm = "remote_inbound".
- 
-+Ack wait after answering an intro (gateway_connection: a gateway admitting
-+a joiner, or any peer accepting a restarted peer via accept_restarted_peer):
-+  → Same rule as the hole-punch arm: completes only on a packet under the
-+    attempt's inbound key; any other packet is dropped and counted in
-+    `handshake_unauthenticated_dropped` and the wait continues.
-+  → The deadline (5 s) is fixed when the wait starts and the sleep is
-+    created once, so dropped packets never extend it.
-+  → While the wait runs the listener ignores further intros from the
-+    address as duplicates (uncounted). Packets the listener drops because
-+    the handshake's channel is full (GATEWAY_HANDSHAKE_CHANNEL_CAPACITY)
-+    are not counted either.
-+  → On a gateway, a joiner whose ack was lost or rejected starts a new
-+    handshake only after the deadline, and an eviction at the
-+    pending-handshake cap still ends the wait early.
-+  → On the restart path (non-gateway) there is no pending cap: a restart
-+    needs an established or recently closed connection at the address, so
-+    there is at most one such wait per address. A failed wait clears the
-+    address, so the remote reconnects through CONNECT rather than another
-+    intro, as before. If the intro was a late copy rather than a real restart, the
-+    remote's old-session packets during the wait are counted in
-+    `handshake_unauthenticated_dropped` too.
-+
- Restart detection (all peers, not just gateways):
-   → If an intro packet arrives on an established connection, attempt
-     asymmetric decryption (at most once per second per IP:port; on a
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6753** (2026-12-09): fix: bound the received packet tracker by count (@sanity)
-- **PR #6751** (2026-12-09): ci: assert shipped freenet binaries omit the testing feature (@sanity)
-- **PR #6750** (2026-12-09): fix: keep waiting for the gateway ack past an undecryptable packet (@sanity)
-- **PR #6749** (2026-12-09): fix: tolerate relayed applies that lose their contract to eviction (@sanity)
-- **PR #6747** (2026-12-09): fix(metrics): remove and fence per-peer transport stats on connection teardown (@sanity)
-- **PR #6746** (2026-12-09): fix: bound gateway work on legacy-UDP handshake intros (@sanity)
+- **PR #6760** (2026-12-09): build: sync main to 0.2.175 after release (@sanity)
+- **PR #6759** (2026-12-09): feat(telemetry): expose per-cause ghost removal and same-key relocation counters (#6686) (@sanity)
+- **PR #6758** (2026-12-09): fix(ring): debug-assert addr_by_pub_key matches connections in ghost sweep (#6686) (@sanity)
+- **PR #6757** (2026-12-09): fix(wasm): classify libc/allocator OOM aborts and keep validation in compile pool (@sanity)
+- **PR #6755** (2026-12-09): feat: count growth writes refused by the hosting disk gate (@sanity)
+- **PR #6754** (2026-12-09): fix: bound Debug and log output for payload-bearing types (@sanity)
 
 ---
 
@@ -2380,62 +2334,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hosting): re-establish restored delegate subscriptions for hosted contracts loca
+## X. wasm): classify libc/allocator OOM aborts and keep validation in compile pool
 
 **RULE**:
-When implementing operations in `crates/core/src/contract/delegate_restore.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f15a7e62`: hosting): re-establish restored delegate subscriptions for hosted contracts locally. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e55ad26`: wasm): classify libc/allocator OOM aborts and keep validation in compile pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/contract/delegate_restore.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/wasm_runtime/engine/compile_worker/supervisor.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! A restored pair must then take the demand a LIVE subscribe to the same
-//! contract takes. Which that is depends on whether this node already hosts
-//! the contract.
-//! **Hosted with state.** The live delegate SUBSCRIBE arm (`contract.rs`, its
-//! `local_key` case) takes one `InterestManager::add_local_client` refcount
-//! and records the hold through `contract::record_delegate_demand`, with no
-//! network subscribe; the renewal sweep subscribes upstream later
-//! (`contracts_needing_renewal`, branch 2). Restore does the same, in
-//! [`establish_hosted_locally`], synchronously in [`spawn_reestablish`] before
-//! the event loop runs, so from the first eviction decision the contract
-//! ranks as local demand (#6733). Which pairs qualify, and where that test
-//! differs from the live arm's, is on [`establish_hosted_locally`]. Durable
-//! delegate subscriptions exist only on the redb backend, so nothing is
-//! restored on a sqlite-only build.
-//! Before #6733 every pair went through `run_executor_subscribe`, which
-//! completes locally only while the node has not joined; at the first attempt
-//! (15 s in) it has usually joined, so a hosted pair waited for a network
-//! subscribe a
+/// Whether a `SIGABRT` worker's stderr carries a known runtime out-of-memory
+/// abort signature from Rust's allocation error hook, glibc, jemalloc, or
+/// mimalloc.
+///
+/// Checked per line so an unrelated allocator notice on one line cannot combine
+/// with text on another line. Under multi-threaded Cranelift compilation, one
+/// rayon worker can exhaust `RLIMIT_DATA` while another thread registers its
+/// first TLS destructor via glibc's `__cxa_thread_atexit_impl`, whose `calloc`
+/// fails and aborts with
+/// `Fatal glibc error: failed to register TLS destructor: out of memory`.
+///
+/// Startup-only pre-`main` allocator/linker OOM messages (before `apply_caps`
+/// and `read_wasm`) are intentionally excluded so transient host/execve memory
+/// pressure stays `Verdict::Crashed` instead of poisoning the 24h verdict cache.
+    stderr.lines().any(line_is_allocation_failure)
+}
+
+fn line_is_allocation_failure(line: &str) -> bool {
+    if line.contains("memory allocation of") && line.contains("failed") {
+        return true;
+    }
+    let lower = line.to_ascii_lowercase();
+    if lower.contains("fatal glibc error: failed to register tls destructor: out of memory") {
+        return true;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! A LIVE subscribe also takes two more things, and a restored one must take
-//! exactly the same two, no more:
-//!  1. a network subscription, so updates to the contract reach this node;
-//!  2. one `InterestManager::add_local_client` refcount, recorded in
-//!     [`delegate_interest`] so the ordinary removal paths
-//!     (`UnregisterDelegate`, contract removal) give it back.
-//! Both come from `run_executor_subscribe`, the same entry point the live
-//! network path uses (`contract::run_contract_op_off_loop`), which also covers
-//! the local-hit case. The hold is recorded through
-//! `contract::record_delegate_demand`, the same function the live paths use,
-//! so a restored subscription also counts as local demand (`contract_in_use`,
-//! the eviction ranking's local tier, #4669) exactly as a live one does.
-//! Nothing here registers demand a live subscribe would not.
-//! One background task per node, and it re-establishes pairs ONE AT A TIME,
-//! so a restart never has more than one restore subscribe in flight. It waits
-//! [`FIRST_ATTEMPT_DELAY`] (jittered) before the first attempt so the node has
-//! joined the ring, spaces attempts by [`BETWEEN_ATTEMPTS`], and re-establishes
-
+    stderr.contains("memory allocation of") && stderr.contains("failed")
+        End::Signaled(s) if s == libc::SIGABRT && allocation_failure(&report.stderr_tail) => {
+        // Abort with and without the allocation-failure message.
+        r.stderr_tail = "memory allocation of 4336 bytes failed\n".into();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f15a7e62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e55ad26` are properly handled with clean fallback behavior.

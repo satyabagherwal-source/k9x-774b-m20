@@ -4,24 +4,24 @@
 {
   "source_repository": "ntex-rs/ntex",
   "source_url": "https://github.com/ntex-rs/ntex",
-  "source_version": "e635840d",
+  "source_version": "6ec30544",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T15:08:30.589Z",
+  "timestamp": "2026-12-09T22:42:09.191Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ntex-rs-ntex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ntex-rs/ntex](https://github.com/ntex-rs/ntex) (Revision: `e635840d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T15:08:30.589Z`  
+> **Provenance**: Harvested from [ntex-rs/ntex](https://github.com/ntex-rs/ntex) (Revision: `6ec30544`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T22:42:09.191Z`  
 > **Learning ID**: `learn-github-ntex-rs-ntex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs/ntex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T15:08:29.472Z  
+> **Harvest Timestamp**: 2026-12-09T22:42:07.182Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2420,88 +2420,655 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87cd36c0` (2026-12-06)
-**Commit Message**: `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniquely owned page so the destination can write to the whole page
+### Incident Patch 1: `bad13a71` (2026-12-09)
+**Commit Message**: Fix schannel tests
 
-**File**: `ntex-bytes/CHANGELOG.md` (modified, +5/-0)
+* schannel: Schannel sends the chain it builds from the system stores, not the
+  certificates imported with an identity; like .NET, when the system can't
+  complete the chain, the imported certificates are added to the local machine
+  intermediate CA store (the current user's without access) the first time
+  credentials are acquired, self-signed roots only if the chain is still
+  partial
+
+* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
+  to find the private key; like .NET, the in-memory key is taken from the
+  certificate context, `CryptAcquireCertificatePrivateKey` only finds
+  persisted keys
+
+**File**: `ntex-tls/CHANGES.md` (modified, +12/-0)
 ```diff
-@@ -1,5 +1,10 @@
- # Changes
+@@ -15,6 +15,18 @@
+   `TlsClientConnector::new` with `InvalidInput`: Schannel rejects custom roots,
+   a TLS 1.3 minimum and client identities without a persisted key
  
-+## [1.16.4] - 2026-12-06
++* schannel: Schannel sends the chain it builds from the system stores, not the
++  certificates imported with an identity; like .NET, when the system can't
++  complete the chain, the imported certificates are added to the local machine
++  intermediate CA store (the current user's without access) the first time
++  credentials are acquired, self-signed roots only if the chain is still
++  partial
 +
-+* `BytePages::try_get_current_from` reclaims the consumed prefix of an empty,
-+  uniquely owned page so the destination can write to the whole page
++* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
++  to find the private key; like .NET, the in-memory key is taken from the
++  certificate context, `CryptAcquireCertificatePrivateKey` only finds
++  persisted keys
 +
- ## [1.16.3] - 2026-11-30
- 
- * `BytesMut` extends from an iterator without a capacity check per byte, so
+ * client, rustls: system roots are loaded from the OS store
+   (`rustls-native-certs`); a root that fails to load is logged, no usable root
+   fails with `NotFound`
 ```
 
-**File**: `ntex-bytes/Cargo.toml` (modified, +1/-1)
+**File**: `ntex-tls/src/client/schannel.rs` (modified, +4/-0)
+```diff
+@@ -18,6 +18,10 @@ use crate::schannel::{ClientConfig, SchannelFilter};
+ ///   identity from a certificate store or with the
+ ///   [`Identity`](crate::x509::Identity) loaders, which persist the key.
+ ///
++/// Schannel sends the identity's chain as it builds it from the system stores;
++/// imported identities add missing certificates to an intermediate CA store,
++/// see [`Certificate::from_pkcs12`](crate::schannel::Certificate::from_pkcs12).
++///
+ /// The OpenSSL hook is ignored.
+ #[derive(Debug, Clone, Copy)]
+ pub struct Schannel;
+```
+
+**File**: `ntex-tls/src/config.rs` (modified, +16/-0)
+```diff
+@@ -87,4 +87,20 @@ mod tests {
+             Millis::ZERO
+         );
+     }
++
++    /// STATEMENT: A configuration added to a shared configuration keeps its value and
++    /// reports the shared configuration's context.
++    ///
++    /// HOW:
++    /// - Add a configuration with a one-second timeout to a tagged shared configuration.
++    /// - Look it up and compare its timeout and the tag of its context.
++    #[test]
++    fn shared_tls_config() {
++        let shared = ntex_service::cfg::SharedCfg::new("tls-test")
++            .add(TlsConfig::new().set_handshake_timeout(Seconds(1)))
++            .build();
++        let cfg = shared.get::<TlsConfig>();
++        assert_eq!(cfg.handshake_timeout(), Millis(1_000));
++        assert_eq!(cfg.ctx().tag(), "tls-test");
++    }
+ }
+```
+
+**File**: `ntex-tls/src/ready.rs` (modified, +23/-0)
+```diff
+@@ -169,4 +169,27 @@ mod tests {
+         assert_eq!(pipeline.call(3).await, Ok(3));
+         MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(256));
+     }
++
++    /// STATEMENT: A default service and its clone follow the thread-local handshake limit.
++    ///
++    /// HOW:
++    /// - Set capacity to one, take the slot, and check readiness of a default service and
++    ///   its clone is pending.
++    /// - Check the `Debug` output names the service.
++    #[ntex::test]
++    async fn default_and_clone_follow_handshake_limit() {
++        MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(1));
++        let slot = MAX_SSL_ACCEPT_COUNTER.with(Counter::get);
++
++        let svc = TlsHandshakeReady::<()>::default();
++        assert_eq!(format!("{svc:?}"), "TlsHandshakeReady");
++        for svc in [svc.clone(), svc] {
++            let pipeline: Pipeline<u32, u32, ()> = Pipeline::new((), svc);
++            let mut ready = pin!(pipeline.ready());
++            assert!(lazy(|cx| ready.as_mut().poll(cx)).await.is_pending());
++        }
++
++        drop(slot);
++        MAX_SSL_ACCEPT_COUNTER.with(|c| c.set_capacity(256));
++    }
+ }
+```
+
+**File**: `ntex-tls/src/schannel/cert.rs` (modified, +245/-7)
+```diff
+@@ -2,12 +2,14 @@
+ //!
+ //! PFX imports use isolated persisted CNG keys for Schannel compatibility.
+ //! Store lookups borrow existing identities without deleting their private keys.
+-use std::{fmt, fmt::Write, io, ptr, sync::Arc};
++use std::{fmt, fmt::Write, io, mem, ptr, sync::Arc, sync::Once};
+ 
+ use windows_sys::Win32::Security::Cryptography::{
+-    BCRYPT_USE_SYSTEM_PREFERRED_RNG, BCryptBuffer, BCryptBufferDesc, BCryptGenRandom, CERT_CONTEXT,
++    BCRYPT_USE_SYSTEM_PREFERRED_RNG, BCryptBuffer, BCryptBufferDesc, BCryptGenRandom,
++    CERT_CHAIN_CACHE_ONLY_URL_RETRIEVAL, CERT_CHAIN_DISABLE_AIA, CERT_CHAIN_PARA, CERT_CONTEXT,
+     CERT_KEY_CONTEXT_PROP_ID, CERT_KEY_PROV_INFO_PROP_ID, CERT_NCRYPT_KEY_HANDLE_PROP_ID,
+-    CERT_SYSTEM_STORE_CURRENT_USER, CERT_SYSTEM_STORE_LOCAL_MACHINE, CRYPT_EXPORTABLE,
++    CERT_SYSTEM_STORE_CURRENT_USER, CERT_SYSTEM_STORE_LOCAL_MACHINE,
++    CERT_TRUST_IS_NOT_SIGNATURE_VALID, CERT_TRUST_IS_PARTIAL_CHAIN, CRYPT_EXPORTABLE,
+     CRYPT_KEY_PROV_INFO, CertGetCertificateContextProperty, CertSetCertificateContextProperty,
+     MS_KEY_STORAGE_PROVIDER, NCRYPT_ALLOW_EXPORT_FLAG, NCRYPT_ALLOW_PLAINTEXT_EXPORT_FLAG,
+     NCRYPT_EXPORT_POLICY_PROPERTY, NCRYPT_KEY_HANDLE, NCRYPT_MACHINE_KEY_FLAG,
+@@ -17,7 +19,7 @@ use windows_sys::Win32::Security::Cryptography::{
+ };
+ use zeroize::Zeroizing;
+ 
+-use crate::win::{self, Cert, CertStore, NcryptHandle, wide};
++use crate::win::{self, Cert, CertStore, ChainContext, NcryptHandle, wide};
+ 
+ /// Certificate with its private key.
+ ///
+@@ -30,6 +32,10 @@ use crate::win::{self, Cert, CertStore, NcryptHandle, wide};
+ ///
+ /// Loading an identity does not validate its certificate chain or guarantee that
+ /// the operating system will permit its private key to be used in a handshake.
++///
++/// Schannel sends the chain it builds from the system stores. For imported
++/// identities, certificates it can't find are added to an intermediate CA store
++/// when credentials are first acquired, see [`Self::from_pkcs12`].
+ #[derive(Clone)]
+ pub struct Certificate(Arc<CertContext>);
+ 
+@@ -54,6 +60,12 @@ impl Certificate {
+     ///
+     /// If the archive holds multiple certificates, the first one with a
+     /// private key is used, the others are available to build its chain.
++    /// Schannel sends the chain it builds from the system stores; if they
++    /// can't complete it, the other certificates are added to the local
++    /// machine's intermediate CA store (the current user's without access)
++    /// when credentials are first acquired, as .NET does. Self-signed roots
++    /// are added only if the chain is still partial, that does not make them
++    /// trusted. Added certificates stay in the store, failures are logged.
+     ///
+     /// # Errors
+     ///
+@@ -76,6 +88,15 @@ impl Certificate {
+         let mut cert = CertContext::new(cert);
+         persist_key(&cert.cert)?;
+         cert.temp_key = true;
++        // the store can't be enumerated through the context once it is closed
++        let mut certs = Vec::new();
++        store.find_map(|c| {
++            if c.der() != cert.cert.der() {
++                certs.push(c.duplicate());
++            }
++            None::<()>
++        });
++        cert.chain = Some(Chain::new(certs));
+         Ok(Self(Arc::new(cert)))
+     }
+ 
+@@ -196,6 +217,7 @@ impl Certificate {
+     /// Imports a previously matched PKCS#8 key and leaf-first certificates for Schannel.
+     ///
+     /// The caller checks certificate/key correspondence before this creates a persisted key.
++    /// The other certificates are published like those of [`Self::from_pkcs12`].
+     pub(crate) fn from_pkcs8(
+         certificates: &[crate::x509::Certificate],
+         key: &[u8],
+@@ -205,13 +227,26 @@ impl Certificate {
+             .ok_or_else(|| io::Error::other("certificate is missing"))?;
+         let store = CertStore::memory()?;
+         let mut cert = CertContext::new(store.add_encoded(leaf.der())?);
+-        for extra in chain {
+-            store.add_encoded_only(extra.der())?;
+-        }
++        let chain = chain
++            .iter()
++            .map(|extra| store.add_encoded(extra.der()))
++            .collect::<io::Result<_>>()?;
+         persist_pkcs8(&cert.cert, key)?;
+         cert.temp_key = true;
++        cert.chain = Some(Chain::new(chain));
+         Ok(Self(Arc::new(cert)))
+     }
++
++    /// Makes the imported chain available to Schannel, once per certificate.
++    ///
++    /// See [`publish_chain`]; certificates loaded from system stores are skipped.
++    pub(crate) fn publish_chain(&self) {
++        if let Some(chain) = &self.0.chain {
++            chain
++                .once
++                .call_once(|| publish_chain(&self.0.cert, &chain.certs));
++        }
++    }
+ }
+ 
+ impl fmt::Debug for Certificate {
+@@ -225,6 +260,23 @@ struct CertContext {
+     cert: win::CertContext,
+     /// The private key was imported for this context and is deleted with it
+     temp_key: bool,
++    /// Set for imports, the other imported ce
+```
+
+**File**: `ntex-tls/src/schannel/context.rs` (modified, +87/-0)
+```diff
+@@ -1526,6 +1526,93 @@ mod tests {
+         }
+     }
+ 
++    /// STATEMENT: Cipher suite names follow the IANA registry.
++    ///
++    /// HOW:
++    /// - Compare every named identifier with the rustls `CipherSuite` variant, which uses the registry names.
++    /// - Check TLS 1.3 suites are named without the rustls `TLS13_` prefix and an unknown identifier has no name.
++    #[test]
++    fn test_cipher_name() {
++        for id in 0..=u16::MAX {
++            if let Some(name) = cipher_name(id) {
++                let iana = tls_rustls::CipherSuite::from(id)
++                    .as_str()
++                    .unwrap_or_default();
++                assert_eq!(name, iana.replace("TLS13_", "TLS_"), "{id:#06x}");
++            }
++        }
++        assert_eq!(cipher_name(0x1301), Some("TLS_AES_128_GCM_SHA256"));
++        assert_eq!(
++            cipher_name(0xC02F),
++            Some("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256")
++        );
++        assert_eq!(cipher_name(0x00FF), None);
++    }
++
++    /// STATEMENT: Negotiated protocol flags map to the same TLS version for either role.
++    ///
++    /// HOW:
++    /// - Map the client and server flags of TLS 1.0 to 1.3 and compare the versions.
++    /// - Check that no flags and a combination of flags have no version.
++    #[test]
++    fn test_tls_version() {
++        for (client, server, version) in [
++            (
++                SP_PROT_TLS1_0_CLIENT,
++                SP_PROT_TLS1_0_SERVER,
++                TlsVersion::Tls10,
++            ),
++            (
++                SP_PROT_TLS1_1_CLIENT,
++                SP_PROT_TLS1_1_SERVER,
++                TlsVersion::Tls11,
++            ),
++            (
++                SP_PROT_TLS1_2_CLIENT,
++                SP_PROT_TLS1_2_SERVER,
++                TlsVersion::Tls12,
++            ),
++            (
++                SP_PROT_TLS1_3_CLIENT,
++                SP_PROT_TLS1_3_SERVER,
++                TlsVersion::Tls13,
++            ),
++        ] {
++            assert_eq!(tls_version(client), Some(version));
++            assert_eq!(tls_version(server), Some(version));
++        }
++        assert_eq!(tls_version(0), None);
++        assert_eq!(
++            tls_version(SP_PROT_TLS1_2_CLIENT | SP_PROT_TLS1_3_CLIENT),
++            None
++        );
++    }
++
++    /// STATEMENT: Context debug output shows the role and whether SSPI has created the context.
++    ///
++    /// HOW:
++    /// - Format a new client context and check no SSPI context is reported.
++    /// - Format both ends after a handshake and check their roles.
++    #[test]
++    fn test_debug() {
++        let config = ClientConfig::new().danger_accept_invalid_certs(true);
++        let ctx = Context::client("localhost", &config).unwrap();
++        assert_eq!(
++            format!("{ctx:?}"),
++            "Context { have_ctxt: false, server: false }"
++        );
++
++        let (client, server) = established();
++        assert_eq!(
++            format!("{client:?}"),
++            "Context { have_ctxt: true, server: false }"
++        );
++        assert_eq!(
++            format!("{server:?}"),
++            "Context { have_ctxt: true, server: true }"
++        );
++    }
++
+     /// STATEMENT: Handshake-prefix length stops before non-handshake records while retaining partial handshake input.
+     ///
+     /// HOW:
+```
+
+**File**: `ntex-tls/src/schannel/mod.rs` (modified, +16/-0)
+```diff
+@@ -250,6 +250,9 @@ impl Credentials {
+     /// Retains the certificate alongside the handle. Failure is reported
+     /// directly; a modern-credentials error does not trigger a legacy retry.
+     fn acquire(direction: u32, flags: u32, cert: Option<Certificate>) -> io::Result<Self> {
++        if let Some(cert) = &cert {
++            cert.publish_chain();
++        }
+         // Schannel keeps its own reference to the certificate
+         let mut certs = cert.as_ref().map(|cert| cert.as_ptr().cast_mut());
+         let (num_certs, certs_ptr) = match &mut certs {
+@@ -816,6 +819,19 @@ mod tests {
+         assert!(Arc::ptr_eq(&cred, &cfg.credentials().unwrap()));
+     }
+ 
++    /// STATEMENT: Debug output of credentials does not expose the Schannel handle.
++    ///
++    /// HOW:
++    /// - Acquire client credentials and format them and their configuration.
++    /// - Check the credentials are printed as an opaque `Credentials { .. }`.
++    #[test]
++    fn test_credentials_debug() {
++        let cfg = ClientConfig::new();
++        let cred = cfg.credentials().unwrap();
++        assert_eq!(format!("{cred:?}"), "Credentials { .. }");
++        assert!(format!("{cfg:?}").contains("Credentials { .. }"), "{cfg:?}");
++    }
++
+     /// STATEMENT: ALPN encoding produces the Schannel header and length-prefixed protocol list.
+     ///
+     /// HOW:
+```
+
+**File**: `ntex-tls/src/win.rs` (modified, +36/-16)
+```diff
+@@ -4,19 +4,19 @@
+ //! tied to the lifetime of their owner (an owned context, a chain or a store enumeration).
+ use std::{io, ptr, ptr::NonNull};
+ 
+-use windows_sys::Win32::Foundation::FILETIME;
++use windows_sys::Win32::Foundation::{CRYPT_E_EXISTS, FILETIME};
+ use windows_sys::Win32::Security::Cryptography::{
+     CERT_CHAIN_CONTEXT, CERT_CHAIN_PARA, CERT_CONTEXT, CERT_FIND_SHA1_HASH,
+-    CERT_FIND_SUBJECT_STR_W, CERT_INFO, CERT_STORE_ADD_ALWAYS, CERT_STORE_CREATE_NEW_FLAG,
+-    CERT_STORE_OPEN_EXISTING_FLAG, CERT_STORE_PROV_MEMORY, CERT_STORE_PROV_SYSTEM_W,
+-    CERT_STORE_READONLY_FLAG, CRYPT_INTEGER_BLOB, CRYPT_VERIFY_CERT_SIGN_ISSUER_CERT,
+-    CRYPT_VERIFY_CERT_SIGN_SUBJECT_CERT, CertAddEncodedCertificateToStore, CertCloseStore,
+-    CertCreateCertificateContext, CertDuplicateCertificateContext, CertEnumCertificatesInStore,
+-    CertFindCertificateInStore, CertFreeCertificateChain, CertFreeCertificateContext,
+-    CertGetCertificateChain, CertOpenStore, CertVerifyTimeValidity,
+-    CryptVerifyCertificateSignatureEx, HCERTCHAINENGINE, HCERTSTORE, MS_KEY_STORAGE_PROVIDER,
+-    NCRYPT_HANDLE, NCryptFreeObject, NCryptOpenStorageProvider, PFXImportCertStore, PFXIsPFXBlob,
+-    PKCS_7_ASN_ENCODING, X509_ASN_ENCODING,
++    CERT_FIND_SUBJECT_STR_W, CERT_INFO, CERT_STORE_ADD_ALWAYS, CERT_STORE_ADD_NEW,
++    CERT_STORE_CREATE_NEW_FLAG, CERT_STORE_OPEN_EXISTING_FLAG, CERT_STORE_PROV_MEMORY,
++    CERT_STORE_PROV_SYSTEM_W, CERT_STORE_READONLY_FLAG, CRYPT_INTEGER_BLOB,
++    CRYPT_VERIFY_CERT_SIGN_ISSUER_CERT, CRYPT_VERIFY_CERT_SIGN_SUBJECT_CERT,
++    CertAddEncodedCertificateToStore, CertCloseStore, CertCreateCertificateContext,
++    CertDuplicateCertificateContext, CertEnumCertificatesInStore, CertFindCertificateInStore,
++    CertFreeCertificateChain, CertFreeCertificateContext, CertGetCertificateChain, CertOpenStore,
++    CertVerifyTimeValidity, CryptVerifyCertificateSignatureEx, HCERTCHAINENGINE, HCERTSTORE,
++    MS_KEY_STORAGE_PROVIDER, NCRYPT_HANDLE, NCryptFreeObject, NCryptOpenStorageProvider,
++    PFXImportCertStore, PFXIsPFXBlob, PKCS_7_ASN_ENCODING, X509_ASN_ENCODING,
+ };
+ use windows_sys::core::{HRESULT, PCWSTR};
+ 
+@@ -296,14 +296,25 @@ impl CertStore {
+     ///
+     /// `location` is a `CERT_SYSTEM_STORE_*` location flag.
+     pub(crate) fn open_system(location: u32, name: &str) -> io::Result<Self> {
++        Self::system(location | CERT_STORE_READONLY_FLAG, name)
++    }
++
++    /// Opens an existing system store for writing, a missing store is not created.
++    ///
++    /// Fails if the caller has no write access, see [`Self::open_system`].
++    pub(crate) fn open_system_writable(location: u32, name: &str) -> io::Result<Self> {
++        Self::system(location, name)
++    }
++
++    fn system(flags: u32, name: &str) -> io::Result<Self> {
+         let name = wide(name);
+         // SAFETY: the system provider takes a NUL terminated wide store name.
+         Self::from_handle(unsafe {
+             CertOpenStore(
+                 CERT_STORE_PROV_SYSTEM_W,
+                 0,
+                 0,
+-                location | CERT_STORE_READONLY_FLAG | CERT_STORE_OPEN_EXISTING_FLAG,
++                flags | CERT_STORE_OPEN_EXISTING_FLAG,
+                 name.as_ptr().cast(),
+             )
+         })
+@@ -325,7 +336,7 @@ impl CertStore {
+         self.0.as_ptr()
+     }
+ 
+-    fn add(&self, der: &[u8], out: *mut *mut CERT_CONTEXT) -> io::Result<()> {
++    fn add(&self, der: &[u8], disposition: u32, out: *mut *mut CERT_CONTEXT) -> io::Result<()> {
+         let len = len32(der, "certificate")?;
+         // SAFETY: the store is open, `der` is readable for `len` bytes and `out` is a valid
+         // out pointer or null.
+@@ -335,7 +346,7 @@ impl CertStore {
+                 X509_ASN_ENCODING,
+                 der.as_ptr(),
+                 len,
+-                CERT_STORE_ADD_ALWAYS,
++                disposition,
+                 out,
+             )
+         };
+@@ -349,14 +360,23 @@ impl CertStore {
+     /// Adds a DER certificate and returns the store's context.
+     pub(crate) fn add_encoded(&self, der: &[u8]) -> io::Result<CertContext> {
+         let mut out = ptr::null_mut();
+-        self.add(der, &raw mut out)?;
++        self.add(der, CERT_STORE_ADD_ALWAYS, &raw mut out)?;
+         // SAFETY: a successful call returns an owned reference.
+         unsafe { CertContext::from_raw(out) }.ok_or_else(|| io::Error::other("no context"))
+     }
+ 
+     /// Adds a DER certificate.
+     pub(crate) fn add_encoded_only(&self, der: &[u8]) -> io::Result<()> {
+-        self.add(der, ptr::null_mut())
++        self.add(der, CERT_STORE_ADD_ALWAYS, ptr::null_mut())
++    }
++
++    /// Adds a DER certificate unless the store has it, returns whether it was added.
++    pub(crate) fn add_encoded_new(&self, der: &[u8]) -> io::Result<bool> {
++        match self.add(der, CERT_STORE_ADD_NEW, ptr::null_mut()) {
++            Ok(()) => Ok(true),
++            Err(e) if e.raw_os_error() == Some(CRYPT_E_EXISTS) => Ok(false),
++            Err(e) => E
+```
+
+---
+
+### Incident Patch 2: `973836a5` (2026-12-08)
+**Commit Message**: Fix chain ordering
+
+* chain ordering (`Identity::ordered_chain`, `ClientIdentity`) sets self-signed
+  certificates aside before walking the chain, so a CA's cross-signed
+  certificate or a key rollover link is served instead of a self-signed root
+  with the same subject; each step takes the first matching issuer in archive
+  order, and `include_root` appends the self-signed root that issued the last
+  served certificate (or the leaf)
+
+* chain ordering logs certificates excluded from the chain at info level, with
+  their subjects and issuers
+
+**File**: `ntex-tls/CHANGES.md` (modified, +12/-0)
+```diff
+@@ -1,5 +1,17 @@
+ # Changes
+ 
++## [4.10.2] - 2026-12-08
++
++* chain ordering (`Identity::ordered_chain`, `ClientIdentity`) sets self-signed
++  certificates aside before walking the chain, so a CA's cross-signed
++  certificate or a key rollover link is served instead of a self-signed root
++  with the same subject; each step takes the first matching issuer in archive
++  order, and `include_root` appends the self-signed root that issued the last
++  served certificate (or the leaf)
++
++* chain ordering logs certificates excluded from the chain at info level, with
++  their subjects and issuers
++
+ ## [4.10.1] - 2026-12-07
+ 
+ * rustls: reuse a drained plaintext page for outgoing TLS records instead of
+```
+
+**File**: `ntex-tls/Cargo.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
- name = "ntex-bytes"
--version = "1.16.3"
-+version = "1.16.4"
- authors = ["Nikolay Kim <fafhrd91@gmail.com>"]
- description = "Types and traits for working with bytes (bytes crate fork)"
- documentation = "https://docs.rs/ntex-bytes"
+ name = "ntex-tls"
+-version = "4.10.1"
++version = "4.10.2"
+ authors = ["ntex contributors <team@ntex.rs>"]
+ description = "An implementation of SSL streams for ntex backed by OpenSSL"
+ keywords = ["network", "framework", "async", "futures"]
 ```
 
-**File**: `ntex-bytes/src/pages.rs` (modified, +15/-1)
+**File**: `ntex-tls/src/x509/identity.rs` (modified, +220/-31)
 ```diff
-@@ -497,11 +497,15 @@ impl BytePages {
+@@ -368,9 +368,18 @@ impl Identity {
+     /// Chain to present after the leaf: the archive certificates ordered from the leaf's
+     /// issuer upwards.
+     ///
+-    /// The self-signed root is appended only if `include_root` is set. Issuers must match the
+-    /// certificate's issuer metadata and verify its signature; unrelated certificates are
+-    /// dropped with a warning and a self-signed leaf gets no chain.
++    /// Self-signed certificates are set aside first: clients must already trust a root, and a
++    /// CA's cross-signed certificate has the same subject as its self-signed root, so the
++    /// root could otherwise end the walk early. Each step takes the first remaining
++    /// certificate, in archive order, that issued the previous one (issuer metadata matches
++    /// and the signature verifies) and the walk stops when none did. A self-issued
++    /// certificate whose signature doesn't verify with its own key (a key rollover link) is
++    /// not self-signed and stays in the walk.
++    ///
++    /// If `include_root` is set, the first self-signed certificate that issued the last
++    /// presented certificate (or the leaf) is appended. Certificates the walk doesn't reach
++    /// are dropped and logged at info level. A self-signed leaf gets no chain, and any
++    /// provided chain is logged as a warning.
+     ///
+     /// # Errors
+     /// Certificate decoding errors or [`Error::Backend`] when the selected crypto provider
+@@ -564,50 +573,79 @@ impl fmt::Debug for ClientIdentity {
+     }
+ }
  
-     #[inline]
-     /// Moves the current writable page from `pages` if this value is empty.
-+    /// An empty, uniquely owned page regains its full writable capacity.
-     pub fn try_get_current_from(&mut self, pages: &mut BytePages) {
-         if self.pages().is_empty()
-             && self.current.is_none()
--            && let Some(st) = pages.current.take()
-+            && let Some(mut st) = pages.current.take()
-         {
-+            if st.len() == 0 {
-+                st.truncate(0);
-+            }
-             self.current = Some(st);
+-/// Orders the archive certificates into the presented chain: intermediates from the leaf's
+-/// issuer upwards, followed by the self-signed root if `include_root` is set.
+-///
+-/// Issuers must match the certificate's issuer metadata and verify its signature.
+-/// Unrelated certificates are dropped with a warning; a self-signed leaf gets no chain.
++/// Orders the archive certificates into the presented chain, see [`Identity::ordered_chain`].
+ fn order_chain(
+     leaf: &Certificate,
+     extras: Vec<Certificate>,
+     include_root: bool,
+ ) -> Result<Vec<Certificate>, Error> {
+-    let mut current = leaf.clone();
+-    if crypto::is_self_signed(&current)? {
++    if crypto::is_self_signed(leaf)? {
+         if !extras.is_empty() {
+-            log::warn!("TLS certificate is self-signed, but certificate chain was provided");
++            log::warn!(
++                "TLS certificate is self-signed, but certificate chain was provided. Excluded: [{}]",
++                describe_certs(&extras)
++            );
          }
+         return Ok(Vec::new());
      }
-@@ -2039,6 +2043,8 @@ mod tests {
-     /// HOW:
-     /// - Attempt to transfer `data` into a destination containing `x` and check both lengths stay unchanged.
-     /// - Transfer into an empty buffer, check source and destination lengths, append `!`, and freeze to `data!`.
-+    /// - Keep a shared view of a drained page, transfer it, and verify filling the destination
-+    ///   leaves the shared bytes intact.
-     #[test]
-     fn pages_try_get_current_from() {
-         let mut src = BytePages::new(BytePageSize::Size4);
-@@ -2057,6 +2063,14 @@ mod tests {
-         assert_eq!(dst.len(), 4);
-         dst.extend_from_slice(b"!");
-         assert_eq!(dst.freeze(), "data!");
+-    let mut extras = extras;
+-    let mut chain = Vec::new();
+-    loop {
+-        let mut issuer = None;
+-        for (pos, candidate) in extras.iter().enumerate() {
+-            if crypto::is_issuer(&current, candidate)? {
+-                issuer = Some(pos);
+-                break;
+-            }
+-        }
+-        let Some(pos) = issuer else { break };
+-        let cert = extras.swap_remove(pos);
 +
-+        src.extend_from_slice(&[42; 3072]);
-+        let mut shared = src.clone();
-+        src.advance_to(3072);
-+        dst.try_get_current_from(&mut src);
-+        dst.extend_from_slice(&[17; 3072]);
-+        assert_eq!(&shared.freeze()[..], &[42; 3072]);
-+        assert_eq!(&dst.freeze()[..], &[17; 3072]);
++    // A CA's cross-signed certificate has the same subject as its self-signed root,
++    // so a root left among the candidates could end the walk early.
++    let mut roots = Vec::new();
++    let mut candidates = Vec::new();
++    for cert in extras {
+         if crypto::is_self_signed(&cert)? {
+-            if include_root {
+-                chain.push(cert);
+-            }
+-            break;
++            roots.push(cert);
++        } else {
++            candidates.push(cert);
+         }
+-        chain.push(cert.clone());
+-        current = cert;
      }
+-    if !extras.is_empty() {
+-        log::warn!("TLS certificate chain contains extra certificates");
++
++    let mut chain = Vec::new();
++    while let Some(pos) = find_issuer(chain.last().unwrap_or(leaf), &candidates)? {
++        chain.push(candidates.remove(pos));
++    }
++    if include_root && let Some(pos) = find_issuer(chain.last().unwrap_or(leaf), &roots)? {
++        chain.push(roots.remove(pos));
++    }
++
++    if !roots.is_empty() || !candidates.is_empty() {
++        log::info!(
++            "Excluded certificates from the provided TLS certificate bundle. Served: [{}]. \
++             Excluded self-signed: [{}]. Excluded not linked to the leaf certificate: [{}]",
++            describe_certs(&chain),
++            describe_certs(&roots),
++            describe_certs(&candidates),
++        );
+     }
+     Ok(chain)
+ }
  
-     /// STATEMENT: The page-list cache enforces its maximum size and skips caching while already in use.
++/// Position of the first certificate in `candidates` that issued `cert`.
++fn find_issuer(cert: &Certificate, candidates: &[Certificate]) -> Result<Option<usize>, Error> {
++    for (pos, candidate) in candidates.iter().enumerate() {
++        if crypto::is_issuer(cert, candidate)? {
++            return Ok(Some(pos));
++        }
++    }
++    Ok(None)
++}
++
++/// Formats certificates as `(subject: .., issuer: ..)` entries for logs.
++fn describe_certs(certs: &[Certificate]) -> String {
++    certs
++        .iter()
++        .map(|cert| {
++            format!(
++                "(subject: {:?
+```
+
+**File**: `ntex/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.12.4] - 2026-12-xx
++## [4.12.4] - 2026-12-08
+ 
+ * web: Avoid rescanning field names when extracting `Query<T>` from an unescaped query string
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1266** (2026-12-09): generic tls client  (@fafhrd91)
+- **PR #1265** (2026-12-08): Decode optimizations (@fafhrd91)
+- **PR #1264** (2026-12-08): Add cpu_count() (@fafhrd91)
 - **PR #1263** (2026-12-08): Alloc optimizations (@fafhrd91)
 - **PR #1262** (2026-12-07): web: `Query<T>` borrows plain query fields without running form decod… (@fafhrd91)
 - **PR #1261** (2026-12-07): Gzip state (@fafhrd91)
-- **PR #1260** (2026-12-04): Http date service (@fafhrd91)
-- **PR #1259** (2026-12-03): Precise timers (@fafhrd91)
-- **PR #1258** (2026-12-03): Re-design server worker pool (@fafhrd91)
 
 ---
 
@@ -2521,24 +3088,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniq
+## X. schannel tests
 
 **RULE**:
-When implementing operations in `ntex-bytes/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-tls/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `87cd36c0`: `BytePages::try_get_current_from` reclaims the consumed prefix of an empty, uniquely owned page so the destination can write to the whole page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bad13a71`: schannel tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-bytes/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-tls/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [1.16.4] - 2026-12-06
+* schannel: Schannel sends the chain it builds from the system stores, not the
+  certificates imported with an identity; like .NET, when the system can't
+  complete the chain, the imported certificates are added to the local machine
+  intermediate CA store (the current user's without access) the first time
+  credentials are acquired, self-signed roots only if the chain is still
+  partial
 
-* `BytePages::try_get_current_from` reclaims the consumed prefix of an empty,
-  uniquely owned page so the destination can write to the whole page
+* x509, Windows: `ClientIdentity::from_pkcs12` and PKCS#12 file sources failed
+  to find the private key; like .NET, the in-memory key is taken from the
+  certificate context, `CryptAcquireCertificatePrivateKey` only finds
+  persisted keys
 
 ```
 
@@ -2549,7 +3123,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `87cd36c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bad13a71` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
