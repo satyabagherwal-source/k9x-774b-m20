@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T17:19:35.866Z",
-  "total_records": 3723,
+  "last_updated": "2026-12-09T17:30:21.020Z",
+  "total_records": 3725,
   "domains": {
     "A": {
       "total": 38,
@@ -48,7 +48,7 @@
       ]
     },
     "B": {
-      "total": 47,
+      "total": 49,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -96,7 +96,9 @@
         "domain_intelligence-product-intelligence-gravitl-netmaker-learnings-core-invariants",
         "domain_intelligence-product-intelligence-goodrain-rainbond-learnings-core-invariants",
         "DOM-B-BAC3644F",
-        "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants"
+        "domain_intelligence-product-intelligence-seaql-sea-orm-core-invariants",
+        "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
+        "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants"
       ]
     },
     "C": {
@@ -10456,8 +10458,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "16b3ccf58f164bf5c1bb47dc8977fe1af934e64256a705be1ba0c934cd47252f",
-      "created_at": "2026-12-09T14:58:10.996Z"
+      "content_hash": "28d09e0b4402ce2637e0dcb28df1f60e842c54cd71f4992b33b976f9fa9a209f",
+      "created_at": "2026-12-09T17:30:21.020Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -46263,8 +46265,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-research-knowledge-intelligence-nvidia-nem.md",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "content_hash": "c5d1ec90a693a72f72208ca87fd2505f498ee78164c64cee609adf013a753dfa",
-      "created_at": "2026-12-05T01:41:29.129Z"
+      "content_hash": "2ac93863d9b29792e44634bb8ec4ccad0395fcf6541e8a5baac6fd2f05d045e9",
+      "created_at": "2026-12-09T17:30:06.069Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants",
@@ -46323,8 +46325,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
-      "content_hash": "c071855819aa6d7d23dff4c46b9cec980f4002c71428798279b4fc65ee195b11",
-      "created_at": "2026-12-05T01:41:44.862Z"
+      "content_hash": "c78d0c4d125040f455a59ae2ea3970ffb087968a2b759d34a8dc7186c215cf10",
+      "created_at": "2026-12-09T17:30:19.926Z"
     },
     "DOM-D-0A1336C6": {
       "record_id": "DOM-D-0A1336C6",
@@ -65242,6 +65244,24 @@
       "repository": "hf-weightspacelabs-theta-3b-learnings",
       "content_hash": "12f039cd10ae2528bd75c39f90eed5ab380db6e02b13c4c7e210ecf33ef0f3ee",
       "created_at": "2026-12-09T16:27:40.364Z"
+    },
+    "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: timvisee/ffsend Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-product-intelligence-timvisee-ffsend-core-invariants.md",
+      "repository": "timvisee/ffsend",
+      "content_hash": "4d4193e061185c3c5a9a34fae0766bc124e7ebd315e04686c4a4c0a8b1cdb532",
+      "created_at": "2026-12-09T17:30:09.526Z"
+    },
+    "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants": {
+      "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
+      "domain_letter": "B",
+      "title": "Product Intelligence: timvisee-ffsend-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-learnings-product-intelligence-timvisee-ffsend-learnings-core-in.md",
+      "repository": "timvisee-ffsend-learnings",
+      "content_hash": "50fe297f572a355030c726c126ee1833e79d87b15fb35553ee17f30fe16a01ef",
+      "created_at": "2026-12-09T17:30:19.020Z"
     }
   }
 }

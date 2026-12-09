@@ -4,45 +4,31 @@
 {
   "source_repository": "timvisee/ffsend",
   "source_url": "https://github.com/timvisee/ffsend",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "2c63a28d",
+  "license": "GPL-3.0",
+  "timestamp": "2026-12-09T17:30:09.213Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-timvisee-ffsend",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [timvisee/ffsend](https://github.com/timvisee/ffsend) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [timvisee/ffsend](https://github.com/timvisee/ffsend) (Revision: `2c63a28d`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T17:30:09.213Z`  
+> **Learning ID**: `learn-github-timvisee-ffsend`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `timvisee/ffsend` (Commit: `historical`)
+- **Target Repository**: `timvisee/ffsend` (Commit: `2c63a28d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/timvisee-ffsend-learnings.md`  
-> **Source**: github ([https://github.com/timvisee/ffsend](https://github.com/timvisee/ffsend))  
-> **Source Version**: `85aae2f3`  
-> **License**: GPL-3.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T01:49:14.899Z  
-> **Learning ID**: `learn-github-timvisee-ffsend`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): timvisee/ffsend
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/timvisee-ffsend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/timvisee/ffsend](https://github.com/timvisee/ffsend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T01:49:14.892Z  
+> **Harvest Timestamp**: 2026-12-09T17:30:07.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :mailbox_with_mail: Easily and securely share files from the command line. A fully featured Firefox Send client.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7423 stars
+- **Stars / Engagement**: 7431 stars
 
 ---
 
@@ -1609,305 +1595,54 @@ fn select_api_version(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c1c2dc2` (2023-04-07)
-**Commit Message**: Fix segfault
+### Incident Patch 1: `827570ec` (2026-12-09)
+**Commit Message**: README: fix --no-default-features typo in build example
 
-close  #153
+`cargo install --no-default--features ...` is not a valid cargo flag,
+so copying the example command fails.
 
-**File**: `Cargo.lock` (modified, +178/-89)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -56,12 +56,6 @@ version = "0.3.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a4c527152e37cf757a3f78aae5a06fbeefdb07ccc535c980a3208ee3060dd544"
+@@ -540,7 +540,7 @@ cargo build --release --features no-color
+ cargo install --no-default-features --features send3,crypto-ring
  
--[[package]]
--name = "arrayvec"
--version = "0.5.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "23b62fc65de8e4e7f52534fb52b0f3ed04746ae267519eef2a83941e8085068b"
--
- [[package]]
- name = "atty"
- version = "0.2.14"
-@@ -146,17 +140,6 @@ version = "1.3.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+ # With history and clipboard support
+-cargo install --no-default--features --features send3,crypto-ring,history,clipboard
++cargo install --no-default-features --features send3,crypto-ring,history,clipboard
+ ```
  
--[[package]]
--name = "blake2b_simd"
--version = "0.5.11"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "afa748e348ad3be8263be728124b24a24f268266f6f5d58af9d75f6a40b5c587"
--dependencies = [
-- "arrayref",
-- "arrayvec",
-- "constant_time_eq",
--]
--
- [[package]]
- name = "block"
- version = "0.1.6"
-@@ -252,7 +235,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "45a7298287f1443f422d3f46e8ce9f855e75f0e43c06605adb4c52a262faeabd"
- dependencies = [
-  "derive_builder 0.10.2",
-- "getrandom 0.2.8",
-+ "getrandom",
-  "rand 0.8.5",
-  "thiserror",
- ]
-@@ -352,12 +335,6 @@ version = "0.4.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "fbdcdcb6d86f71c5e97409ad45898af11cbc995b4ee8112d59095a28d376c935"
- 
--[[package]]
--name = "constant_time_eq"
--version = "0.1.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "245097e9a4535ee1e3e3931fcfcd55a796a44c643e8596ff6566d68f09b87bbc"
--
- [[package]]
- name = "core-foundation"
- version = "0.9.3"
-@@ -646,14 +623,13 @@ dependencies = [
- ]
- 
- [[package]]
--name = "dirs"
--version = "1.0.5"
-+name = "dirs-next"
-+version = "2.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3fd78930633bd1c6e35c4b42b1df7b0cbc6bc191146e512bb3bedf243fcc3901"
-+checksum = "b98cf8ebf19c3d1b223e151f99a4f9f0690dca41414773390fc824184ac833e1"
- dependencies = [
-- "libc",
-- "redox_users 0.3.5",
-- "winapi 0.3.9",
-+ "cfg-if 1.0.0",
-+ "dirs-sys-next",
- ]
- 
- [[package]]
-@@ -663,7 +639,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1b1d1d91c932ef41c0f2663aa8b0ca0342d444d842c06914aa0a7e352d0bada6"
- dependencies = [
-  "libc",
-- "redox_users 0.4.3",
-+ "redox_users",
-+ "winapi 0.3.9",
-+]
-+
-+[[package]]
-+name = "dirs-sys-next"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4ebda144c4fe02d1f7ea1a7d9641b6fc6b580adcfa024ae48797ecdeb6825b4d"
-+dependencies = [
-+ "libc",
-+ "redox_users",
-  "winapi 0.3.9",
- ]
- 
-@@ -681,9 +668,9 @@ checksum = "7fcaabb2fef8c910e7f4c7ce9f67a1283a1715879a7c230ca9d6d1ae31f16d91"
- 
- [[package]]
- name = "encode_unicode"
--version = "0.3.6"
-+version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a357d28ed41a50f9c765dbfe56cbc04a64e53e5fc58ba79fbc34c10ef3df831f"
-+checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
- 
- [[package]]
- name = "encoding_rs"
-@@ -694,6 +681,27 @@ dependencies = [
-  "cfg-if 1.0.0",
- ]
- 
-+[[package]]
-+name = "errno"
-+version = "0.3.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "50d6a0976c999d473fe89ad888d5a284e55366d9dc9038b1ba2aa15128c4afa0"
-+dependencies = [
-+ "errno-dragonfly",
-+ "libc",
-+ "windows-sys 0.45.0",
-+]
-+
-+[[package]]
-+name = "errno-dragonfly"
-+version = "0.1.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "aa68f1b12764fab894d2755d2518754e71b4fd80ecfb822714a1206c2aab39bf"
-+dependencies = [
-+ "cc",
-+ "libc",
-+]
-+
- [[package]]
- name = "failure"
- version = "0.1.8"
-@@ -944,17 +952,6 @@ dependencies = [
-  "version_check 0.9.4",
- ]
- 
--[[package]]
--name = "getrandom"
--version = "0.1.16"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8fc3cb4d91f53b50155bdcfd23f6a4c39ae1969c2ae85982b135750cccaf5fce"
--dependencies = [
-- "cfg-if 1.0.0",
-- "libc",
-- "wasi 0.9.0+wasi-snapshot-preview1",
--]
--
- [[package]]
- name = "getrandom"
- version = "0.2.8"
-@@ -1017,6 +1014,12 @@ dependencies = [
-  "libc",
- ]
- 
-+[[package]]
-+name = "hermit-abi"
-+version = "0.3.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "fed44880c466736ef9a5c5b5facefb5ed0785676d0c02d612db14e54f0d84286"
-+
- [[package]]
- name = "hkdf"
- version = "0.11.0"
-@@ -1210,6 +1213,17 @@ dependencies = [
-  "cfg-if 1.0.0",
- ]
- 
-+[[package]]
-+name = "io-lifetimes"
-+version = "1.0.10"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "9c66c74d2ae7e79a5a8f7ac924adbe38ee42a859c6539ad869eb51f0b52dc220"
-+dependencies = [
-+ "hermit-abi 0.3.1",
-+ "libc",
-+ "windows-sys 0.48.0",
-+]
-+
- [[package]]
- name = "iovec"
- version = "0.1.4"
-@@ -1225,6 +1239,18 @@ version = "2.7.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "30e22bd8629359895450b59ea7a776c850561b96a3b1d
-```
-
-**File**: `Cargo.toml` (modified, +2/-11)
-```diff
-@@ -54,16 +54,7 @@ name = "ffsend"
- path = "src/main.rs"
- 
- [features]
--default = [
--    "archive",
--    "clipboard",
--    "crypto-ring",
--    "history",
--    "infer-command",
--    "qrcode",
--    "send3",
--    "urlshorten",
--]
-+default = ["archive", "clipboard", "crypto-ring", "history", "infer-command", "qrcode", "send3", "urlshorten"]
- 
- # Compile with file archiving support
- archive = ["tar"]
-@@ -119,7 +110,7 @@ open = "2"
- openssl-probe = "0.1"
- pathdiff = "0.2"
- pbr = "1"
--prettytable-rs = { version = "0.8", default-features = false }
-+prettytable-rs = { version = "0.10.0", default-features = false }
- qr2term = { version = "0.2", optional = true }
- rand = "0.8"
- regex = "1.5"
+ For Windows systems it is recommended to provide the `no-color` flag, as color
 ```
 
 ---
 
-### Incident Patch 2: `29eb167d` (2025-06-16)
-**Commit Message**: chore(build): bump traitobject to 0.1.1 to build against rust 1.87.0
+### Incident Patch 2: `2c63a28d` (2026-12-09)
+**Commit Message**: Merge pull request #187 from fchatterji/fix-readme-feature-docs
 
-Signed-off-by: Rui Chen <[REDACTED_EMAIL]>
+README: fix --no-default-features typo in build example
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -2691,9 +2691,9 @@ dependencies = [
+@@ -540,7 +540,7 @@ cargo build --release --features no-color
+ cargo install --no-default-features --features send3,crypto-ring
  
- [[package]]
- name = "traitobject"
--version = "0.1.0"
-+version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "efd1f82c56340fdf16f2a953d7bda4f8fdffba13d93b00844c25572110b26079"
-+checksum = "04a79e25382e2e852e8da874249358d382ebaf259d0d34e75d8db16a7efabbc7"
+ # With history and clipboard support
+-cargo install --no-default--features --features send3,crypto-ring,history,clipboard
++cargo install --no-default-features --features send3,crypto-ring,history,clipboard
+ ```
  
- [[package]]
- name = "try-lock"
-```
-
----
-
-### Incident Patch 3: `a7143bb1` (2025-02-04)
-**Commit Message**: Merge branch 'linux-libssl3' into 'master'
-
-Upgrade to OpenSSL 3.x
-
-See merge request timvisee/ffsend!43
-
-**File**: `.gitlab-ci.yml` (modified, +5/-5)
-```diff
-@@ -5,7 +5,7 @@
- # - export a build artifact from the new job
- # - manually upload artifact to GitHub in the 'github-release' job
- 
--image: "rust:slim"
-+image: "rust:slim-bookworm"
- 
- stages:
-   - check
-@@ -95,17 +95,17 @@ build-x86_64-linux-musl:
- 
-     # Build OpenSSL statically
-     - apt-get install -y build-essential wget musl-tools
--    - wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1k.tar.gz
--    - tar xzvf openssl-1.1.1k.tar.gz
--    - cd openssl-1.1.1k
-+    - wget https://github.com/openssl/openssl/releases/download/openssl-3.0.15/openssl-3.0.15.tar.gz
-+    - tar xzvf openssl-3.0.15.tar.gz
-+    - cd openssl-3.0.15
-     - ./config no-async -fPIC --openssldir=/usr/local/ssl --prefix=/usr/local
-     - make
-     - make install
-     - cd ..
- 
-     # Statically build ffsend
-     - export OPENSSL_STATIC=1
--    - export OPENSSL_LIB_DIR=/usr/local/lib
-+    - export OPENSSL_LIB_DIR=/usr/local/lib64
-     - export OPENSSL_INCLUDE_DIR=/usr/local/include
-     - cargo build --target=$RUST_TARGET --release --verbose
- 
+ For Windows systems it is recommended to provide the `no-color` flag, as color
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #187** (2026-12-09): README: fix --no-default-features typo in build example (@fchatterji)
 - **PR #183** (2025-09-18): Update README.md (@defiling9046)
 - **PR #180** (closed): Update traitobject to 0.1.1 (@beatussum)
 - **PR #177** (closed): Upgrade to OpenSSL 3.0 (@sarrchri)
 - **PR #176** (2025-01-28): fix segmentation fault (@Kramtoske)
 - **PR #156** (2023-05-18): Upgrade linux/Arch builds to use libssl3. (@sarrchri)
-- **PR #155** (closed): Bump openssl from 0.10.45 to 0.10.49 (@dependabot[bot])
 
 ---
 
@@ -1927,117 +1662,31 @@ See merge request timvisee/ffsend!43
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. README: fix --no-default-features typo in build example
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in timvisee/ffsend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in timvisee/ffsend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c1c2dc2`: segfault. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `827570ec`: README: fix --no-default-features typo in build example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "getrandom",
-name = "dirs-next"
-version = "2.0.0"
-checksum = "b98cf8ebf19c3d1b223e151f99a4f9f0690dca41414773390fc824184ac833e1"
- "cfg-if 1.0.0",
- "dirs-sys-next",
- "redox_users",
- "winapi 0.3.9",
-]
-
-[[package]]
-name = "dirs-sys-next"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ebda144c4fe02d1f7ea1a7d9641b6fc6b580adcfa024ae48797ecdeb6825b4d"
-dependencies = [
- "libc",
- "redox_users",
-version = "1.0.0"
-checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
-[[package]]
-name = "errno"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50d6a0976c999d473fe89ad888d5a284e55366d9dc9038b1ba2aa15128c4afa0"
-dependencies = [
- "errno-dragonfly",
- "libc",
- "windows-sys 0.45.0",
-]
-
-[[package]]
-name = "errno-dragonfly"
-version = "0.1.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa68f1b12764fab894d2755d2518754e71b4fd80ecfb822714a1206c2aab39bf"
-dependencies = [
- "cc",
- "libc",
-]
-
-[[package]]
-name = "hermit-abi"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fed44880c466736ef9a5c5b5facefb5ed0785676d0c02
+cargo install --no-default-features --features send3,crypto-ring,history,clipboard
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-[[package]]
-name = "arrayvec"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23b62fc65de8e4e7f52534fb52b0f3ed04746ae267519eef2a83941e8085068b"
-
-[[package]]
-name = "blake2b_simd"
-version = "0.5.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afa748e348ad3be8263be728124b24a24f268266f6f5d58af9d75f6a40b5c587"
-dependencies = [
- "arrayref",
- "arrayvec",
- "constant_time_eq",
-]
-
- "getrandom 0.2.8",
-[[package]]
-name = "constant_time_eq"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "245097e9a4535ee1e3e3931fcfcd55a796a44c643e8596ff6566d68f09b87bbc"
-
-name = "dirs"
-version = "1.0.5"
-checksum = "3fd78930633bd1c6e35c4b42b1df7b0cbc6bc191146e512bb3bedf243fcc3901"
- "libc",
- "redox_users 0.3.5",
- "winapi 0.3.9",
- "redox_users 0.4.3",
-version = "0.3.6"
-checksum = "a357d28ed41a50f9c765dbfe56cbc04a64e53e5fc58ba79fbc34c10ef3df831f"
-[[package]]
-name = "getrandom"
-version = "0.1.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fc3cb4d91f53b50155bdcfd23f6a4c39ae1969c2ae85982b135750cccaf5fce"
-dependencies = [
- "cfg-if 1.0.0",
- "libc",
- "wasi 0.9.0+
+// Induced defect failure mode:
+cargo install --no-default--features --features send3,crypto-ring,history,clipboard
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c1c2dc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `827570ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:19:28.357Z",
-  "total_cycles_completed": 16594,
-  "total_learnings_persisted": 16594,
-  "total_rules_promoted": 14284,
+  "last_updated": "2026-12-09T17:30:08.890Z",
+  "total_cycles_completed": 16596,
+  "total_learnings_persisted": 16596,
+  "total_rules_promoted": 14285,
   "history": [
-    {
-      "timestamp": "2026-12-09T03:19:36.095Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:29:54.967Z",
-      "repository": "higurashi-ai/Haru-4B",
-      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T03:29:55.843Z",
       "repository": "erkamyaman/rust-anything",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T17:19:28.357Z",
       "repository": "prometheus/prometheus",
       "learningId": "learn-github-prometheus-prometheus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:30:05.759Z",
+      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:30:08.890Z",
+      "repository": "timvisee/ffsend",
+      "learningId": "learn-github-timvisee-ffsend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

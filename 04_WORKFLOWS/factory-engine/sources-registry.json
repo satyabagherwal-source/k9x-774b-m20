@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T16:44:11.171Z",
+    "lastChecked": "2026-12-09T17:30:17.592Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T16:44:11.171Z"
+    "lastVerified": "2026-12-09T17:30:17.592Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T17:19:32.283Z",
-    "lastVerified": "2026-12-09T17:19:32.283Z",
+    "lastChecked": "2026-12-09T17:30:17.601Z",
+    "lastVerified": "2026-12-09T17:30:17.601Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2915,9 +2915,9 @@
   "gregberge-svgr": {
     "name": "svgr",
     "officialUrl": "https://github.com/gregberge/svgr",
-    "lastChecked": "2026-12-06T17:57:36.771Z",
+    "lastChecked": "2026-12-09T17:30:07.556Z",
     "revisionIdentifier": "975215ef",
-    "lastVerified": "2026-12-06T17:57:36.771Z"
+    "lastVerified": "2026-12-09T17:30:07.556Z"
   },
   "litmuschaos-litmus": {
     "name": "litmus",
@@ -2940,9 +2940,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-08T16:54:25.076Z",
+    "lastChecked": "2026-12-09T17:30:14.882Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-08T16:54:25.076Z"
+    "lastVerified": "2026-12-09T17:30:14.882Z"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -4229,11 +4229,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "timvisee-ffsend": {
-    "name": "ffsend",
+    "name": "timvisee/ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-08T06:41:11.664Z",
-    "revisionIdentifier": "85aae2f3",
-    "lastVerified": "2026-12-08T06:41:11.664Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-09T17:30:07.261Z",
+    "lastVerified": "2026-12-09T17:30:07.261Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-timvisee-ffsend",
+    "contentHash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -7378,8 +7388,8 @@
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T18:47:16.109Z",
-    "lastVerified": "2026-12-08T18:47:16.109Z",
+    "lastChecked": "2026-12-09T17:30:10.168Z",
+    "lastVerified": "2026-12-09T17:30:10.168Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -15192,8 +15202,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T11:19:26.690Z",
-    "lastVerified": "2026-12-09T11:19:26.690Z",
+    "lastChecked": "2026-12-09T17:30:12.587Z",
+    "lastVerified": "2026-12-09T17:30:12.587Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
@@ -15907,12 +15917,12 @@
     "officialUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T01:41:27.984Z",
-    "lastVerified": "2026-12-05T01:41:27.984Z",
+    "lastChecked": "2026-12-09T17:30:04.885Z",
+    "lastVerified": "2026-12-09T17:30:04.885Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-    "contentHash": "616e2fbd5ee62366cc8f15752b22a999a0cfb42542138a87877e6ccbfa88584b",
+    "contentHash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

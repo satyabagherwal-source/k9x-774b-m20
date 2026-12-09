@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T17:19:33.630Z",
+  "updated_at": "2026-12-09T17:30:18.323Z",
   "stats": {
-    "total_discovered": 16362,
-    "approved_pending_harvest": 15548,
+    "total_discovered": 16366,
+    "approved_pending_harvest": 15552,
     "harvested_count": 0,
     "rejected_count": 814,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15558,
+      "COMMUNITY_AND_EXPERT": 15562,
       "OFFICIAL_DOCUMENTATION": 459,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -354296,6 +354296,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
         "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-8128E1631C5E": {
+      "id": "SRC-8128E1631C5E",
+      "url": "https://github.com/timvisee/ffsend",
+      "title": "https://github.com/timvisee/ffsend",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T17:30:17.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-B836D29C0594": {
+      "id": "SRC-B836D29C0594",
+      "url": "https://user-images.githubusercontent.com/169669/89047715-5a73c580-d381-11ea-88e4-ed3892c08eff.png",
+      "title": "https://user-images.githubusercontent.com/169669/89047715-5a73c580-d381-11ea-88e4-ed3892c08eff.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T17:30:18.024Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-E69B12152204": {
+      "id": "SRC-E69B12152204",
+      "url": "https://gitlab.com/timvisee/ffsend/-/issues/101",
+      "title": "https://gitlab.com/timvisee/ffsend/-/issues/101",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T17:30:18.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
+      }
+    },
+    "SRC-A658574918B0": {
+      "id": "SRC-A658574918B0",
+      "url": "https://gitlab.com/timvisee/ffsend/-/issues/100",
+      "title": "https://gitlab.com/timvisee/ffsend/-/issues/100",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T17:30:18.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+        "fileName": "timvisee-ffsend-learnings.md"
       }
     }
   }

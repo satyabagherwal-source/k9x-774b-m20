@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:19:35.525Z",
+  "last_updated": "2026-12-09T17:30:20.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68063,11 +68063,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-66AW",
+      "id": "CD-LV3U",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-66AW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-LV3U-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128074,6 +128074,37 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-300ECB-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-LM7W",
+      "directive_title": "fix --no-default-features typo in build example",
+      "source_repo": "timvisee/ffsend",
+      "source_commit": "2c63a28d",
+      "staged_file": "11_INBOX/candidate-directives/CD-LM7W-fix-no-default-features-typo-in-build-example.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-LTK7",
+      "directive_title": "README: fix --no-default-features typo in build example",
+      "source_repo": "timvisee-ffsend-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LTK7-readme-fix-no-default-features-typo-in-build-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-676AD0",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-676AD0-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-09"
     }
   ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:19:36.421Z",
+  "last_updated": "2026-12-09T17:30:21.554Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T14:00:06.441Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-09T14:58:10.122Z",
+      "processed_at": "2026-12-09T17:30:20.259Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3933,7 +3933,7 @@
       "staged_for_review": 1
     },
     "hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md": {
-      "processed_at": "2026-12-05T01:41:44.562Z",
+      "processed_at": "2026-12-09T17:30:19.584Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4661,9 +4661,14 @@
       "processed_at": "2026-12-09T16:27:39.699Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "timvisee-ffsend-learnings.md": {
+      "processed_at": "2026-12-09T17:30:17.830Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9291,
+  "total_dossiers_evaluated": 9294,
   "total_canonical_promoted": 851,
-  "total_staged_for_review": 6960
+  "total_staged_for_review": 6962
 }

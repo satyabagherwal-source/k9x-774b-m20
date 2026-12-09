@@ -17571,3 +17571,5 @@
 | `CYCLE-20261209-T9CO` | `2026-12-09T17:08:06.168Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13191` | Yes (`b9f7df26...`) |
 | `CYCLE-20261209-7MIJ` | `2026-12-09T17:19:16.411Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`5ed3b21b...`) |
 | `CYCLE-20261209-7VQ1` | `2026-12-09T17:19:28.345Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13192` | Yes (`381c3502...`) |
+| `CYCLE-20261209-LJJN` | `2026-12-09T17:30:05.747Z` | `nvidia/Nemotron-Labs-Image-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md` | Yes (`d10835f2...`) |
+| `CYCLE-20261209-LLYM` | `2026-12-09T17:30:08.878Z` | `timvisee/ffsend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13193` | Yes (`6e58ba83...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T17:19:36.168Z",
-  "total_verified_learnings": 9271,
+  "last_updated": "2026-12-09T17:30:21.310Z",
+  "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33151,
+  "total_items": 33159,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16b3ccf58f164bf5c1bb47dc8977fe1af934e64256a705be1ba0c934cd47252f",
+      "content_hash": "28d09e0b4402ce2637e0dcb28df1f60e842c54cd71f4992b33b976f9fa9a209f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T14:58:10.996Z"
+      "persisted_at": "2026-12-09T17:30:21.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c3166ae9512aa4a8ae27ea93ddfbd0a379e77ac0cb9bac3eb165d50bdf07bb1",
+      "content_hash": "544867fe12a93faf20f0641e849e91b2eb207984557c76414a95e146e9b02615",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:58:11.302Z"
+      "persisted_at": "2026-12-09T17:30:21.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -361835,7 +361835,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "616e2fbd5ee62366cc8f15752b22a999a0cfb42542138a87877e6ccbfa88584b",
+      "content_hash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "promoted_rules": [],
@@ -361844,7 +361844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:41:28.495Z",
+      "verified_at": "2026-12-09T17:30:05.392Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361861,9 +361861,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "c5d1ec90a693a72f72208ca87fd2505f498ee78164c64cee609adf013a753dfa",
+      "content_hash": "2ac93863d9b29792e44634bb8ec4ccad0395fcf6541e8a5baac6fd2f05d045e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:41:29.129Z"
+      "persisted_at": "2026-12-09T17:30:06.069Z"
     },
     "learn-huggingface-krafton-raon-1-mini": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
@@ -361990,9 +361990,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c071855819aa6d7d23dff4c46b9cec980f4002c71428798279b4fc65ee195b11",
+      "content_hash": "c78d0c4d125040f455a59ae2ea3970ffb087968a2b759d34a8dc7186c215cf10",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:41:44.862Z"
+      "persisted_at": "2026-12-09T17:30:19.926Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants",
@@ -372130,13 +372130,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-66AW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LV3U-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5191b0bd9a6a4f841d11640563b40a25f2f37ba4852379a836e16ee7ac74ceb9",
+      "content_hash": "fecb31f22aa7c3b219dbb508df84ee058abeef8a2aa1db480350160ee5d7eb72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T14:58:10.679Z"
+      "persisted_at": "2026-12-09T17:30:20.734Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -461826,6 +461826,125 @@
       "content_hash": "a09b1a459fb76f0ce2310590529ee4d9a847a09f71beb780c0db6a814ea64b51",
       "domain_letter": "I",
       "persisted_at": "2026-12-09T17:19:34.054Z"
+    },
+    "learn-github-timvisee-ffsend": {
+      "learning_id": "learn-github-timvisee-ffsend",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "timvisee/ffsend",
+      "repository": "timvisee/ffsend",
+      "slug": "timvisee-ffsend",
+      "platform": "github",
+      "source_url": "https://github.com/timvisee/ffsend",
+      "source_version": "2c63a28d",
+      "content_hash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
+      "dossier_path": "07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/timvisee-ffsend-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13193,
+          "title": "fix --no-default-features typo in build example",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-09T17:30:08.539Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13193": {
+      "learning_id": "rule-13193",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13193,
+      "title": "fix --no-default-features typo in build example",
+      "source_url": "https://github.com/timvisee/ffsend",
+      "source_version": "2c63a28d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T17:30:08.539Z"
+    },
+    "candidate_directive-fix-no-default-features-typo-in-build-example": {
+      "item_id": "candidate_directive-fix-no-default-features-typo-in-build-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LM7W-fix-no-default-features-typo-in-build-example.md",
+      "title": "fix --no-default-features typo in build example",
+      "repository": "timvisee/ffsend",
+      "source_version": "2c63a28d",
+      "content_hash": "5627927893ba51b43c91c1276e11367fdf4c68448ebd9ea9fe2374131d579420",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T17:30:09.213Z"
+    },
+    "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-product-intelligence-timvisee-ffsend-core-invariants.md",
+      "title": "Product Intelligence: timvisee/ffsend Core Invariants",
+      "repository": "timvisee/ffsend",
+      "source_version": "2c63a28d",
+      "content_hash": "4d4193e061185c3c5a9a34fae0766bc124e7ebd315e04686c4a4c0a8b1cdb532",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T17:30:09.526Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-timvisee-ffsend": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-timvisee-ffsend",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/timvisee-ffsend-verification-protocol-empirical-defect-shield-for-timvisee-ffsen.md",
+      "title": "Verification Protocol: Empirical Defect Shield for timvisee/ffsend",
+      "repository": "timvisee/ffsend",
+      "source_version": "2c63a28d",
+      "content_hash": "22abe9ef9895e67a0ab9996cf43169469823a631997401bf8badfbe70bfbf69e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T17:30:09.813Z"
+    },
+    "candidate_directive-readme-fix-no-default-features-typo-in-build-example": {
+      "item_id": "candidate_directive-readme-fix-no-default-features-typo-in-build-example",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LTK7-readme-fix-no-default-features-typo-in-build-example.md",
+      "title": "README: fix --no-default-features typo in build example",
+      "repository": "timvisee-ffsend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45220cb2733077113f9d3bd5e1f952b5a356221d51e2e827a78362d52d923cfd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T17:30:18.728Z"
+    },
+    "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants": {
+      "item_id": "domain_intelligence-product-intelligence-timvisee-ffsend-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-timvisee-ffsend-learnings-product-intelligence-timvisee-ffsend-learnings-core-in.md",
+      "title": "Product Intelligence: timvisee-ffsend-learnings Core Invariants",
+      "repository": "timvisee-ffsend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50fe297f572a355030c726c126ee1833e79d87b15fb35553ee17f30fe16a01ef",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T17:30:19.020Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-timvisee-ffsend-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-timvisee-ffsend-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/timvisee-ffsend-learnings-verification-protocol-empirical-defect-shield-for-timv.md",
+      "title": "Verification Protocol: Empirical Defect Shield for timvisee-ffsend-learnings",
+      "repository": "timvisee-ffsend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "302ac815181f7425b6db309e2d3ba47328b128a231a68f1819f1834af75c8bd5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T17:30:19.314Z"
     }
   },
   "ai-builder-brain": {

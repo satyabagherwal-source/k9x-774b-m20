@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-VF5S",
-    "timestamp": "2026-12-08T04:18:17.344Z",
-    "repository": "exyte/PopupView",
-    "learningId": "learn-github-exyte-popupview",
-    "contentHash": "9704b1ab6857f239d9e2a78f8e92de73d02f39b625172014fd51a1975b5b08de",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-VGKX",
-    "timestamp": "2026-12-08T04:18:19.185Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "f63d4e3b889c9e4e6e6a00c61535668d97ae6304c54c3fc460521fad28946a37",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-VLPL",
     "timestamp": "2026-12-08T04:18:25.833Z",
     "repository": "duckdb/duckdb",
@@ -7490,6 +7460,36 @@
     "repository": "prometheus/prometheus",
     "learningId": "learn-github-prometheus-prometheus",
     "contentHash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-LJJN",
+    "timestamp": "2026-12-09T17:30:05.747Z",
+    "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+    "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
+    "contentHash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-LLYM",
+    "timestamp": "2026-12-09T17:30:08.878Z",
+    "repository": "timvisee/ffsend",
+    "learningId": "learn-github-timvisee-ffsend",
+    "contentHash": "6e58ba8325487361a2a27a1480fda036537978c7b3fce35ab2e475b0a74c663e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
