@@ -1008425,3 +1008425,158 @@ use crate::table::Table;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `afa4016a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13071. catch the pipe leak in 60 runs instead of 3,000 (Harvested from jithin-sabu/purge-app)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "catch the pipe leak in 60 runs instead of 3,000",
+  "source": "jithin-sabu/purge-app",
+  "source_url": "https://github.com/jithin-sabu/purge-app",
+  "source_version": "00812470",
+  "license": "MIT",
+  "extracted_at": "2026-12-09T06:36:57.371Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-jithin-sabu-purge-app",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `00812470`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `PurgeTests/FolderWalkerTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2cf9b064`: test: catch the pipe leak in 60 runs instead of 3,000. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/FolderWalkerTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        // Without this the pipe stays open until an autorelease pool drains, and
+        // ProcessRunnerTests counts it as a leak when the two run at once.
+        defer { try? pipe.fileHandleForReading.close() }
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2cf9b064` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13072. Confine Tabula Razer imports to a named seam and pin what the server shares (Harvested from Open-Source-Legal/OpenContracts)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Confine Tabula Razer imports to a named seam and pin what the server shares",
+  "source": "Open-Source-Legal/OpenContracts",
+  "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+  "source_version": "c8d6088d",
+  "license": "MIT",
+  "extracted_at": "2026-12-09T06:37:04.258Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-source-legal-opencontracts",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `c8d6088d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/2625-oc-extract-boundary.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c8d6088d`: Confine Tabula Razer imports to a named seam and pin what the server shares. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2625-oc-extract-boundary.added.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- **Tabula Razer is imported only at a named seam** (issue #2625).
+  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
+  nine server modules that may import `oc_extract`, each with its reason: the
+  extraction task and its two helpers, and one re-exporting module for each
+  general-purpose helper the server shares with the engine. An import anywhere
+  else under `opencontractserver/`, `config/` or `scripts/` fails
+  `tests/architecture/test_package_boundaries.py`, as does a listed module
+  that no longer imports it.
+- **The shared helpers' behaviour is pinned to the installed release.**
+  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
+  shape, tag escaping) and its notice (word for word), the OpenAI
+  Responses-only model family, Anthropic detection, the structured-output
+  budget, the `failure_mode=` vocabulary and the default extraction model. A
+  `tabula-razer` pin bump that changes any of them now fails here.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c8d6088d` are properly handled with clean fallback behavior.

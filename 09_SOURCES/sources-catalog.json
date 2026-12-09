@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "849d631e",
+    "sourceVersion": "c8d6088d",
     "license": "MIT",
-    "contentHash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
-    "lastHarvestedAt": "2026-12-08T05:00:10.903Z",
+    "contentHash": "440476854555a0eb7a8131adcb9cf0881c1776f53744282038855e871c8ebcc8",
+    "lastHarvestedAt": "2026-12-09T06:37:05.032Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {
@@ -12583,10 +12583,10 @@
     "repository": "jithin-sabu/purge-app",
     "platform": "github",
     "sourceUrl": "https://github.com/jithin-sabu/purge-app",
-    "sourceVersion": "92d641bd",
+    "sourceVersion": "00812470",
     "license": "MIT",
-    "contentHash": "3d741547314f99f57336279aa378139e8000880c47e69488fca253498e9f47d1",
-    "lastHarvestedAt": "2026-12-06T05:15:28.788Z",
+    "contentHash": "229fd74d0c197915a63930398f6685dedb9b37b7ed41fd457a79ec7ffc8c7da6",
+    "lastHarvestedAt": "2026-12-09T06:36:58.158Z",
     "learningId": "learn-github-jithin-sabu-purge-app"
   },
   "hf-conceptcountry-qwen-concept-27b": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
-    "lastHarvestedAt": "2026-12-04T17:11:29.234Z",
+    "contentHash": "1b2c52e83f8a9db54423be98c79f3dc6b63473c437803b4ff3fa6a748d4b73ee",
+    "lastHarvestedAt": "2026-12-09T06:36:49.924Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {

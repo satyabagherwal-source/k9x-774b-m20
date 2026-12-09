@@ -4,22 +4,22 @@
 {
   "source_repository": "Open-Source-Legal/OpenContracts",
   "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-  "source_version": "849d631e",
+  "source_version": "c8d6088d",
   "license": "MIT",
-  "timestamp": "2026-12-08T05:00:11.206Z",
+  "timestamp": "2026-12-09T06:37:05.347Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-open-source-legal-opencontracts",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `849d631e`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T05:00:11.206Z`  
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `c8d6088d`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T06:37:05.347Z`  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Open-Source-Legal/OpenContracts` (Commit: `849d631e`)
+- **Target Repository**: `Open-Source-Legal/OpenContracts` (Commit: `c8d6088d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:00:09.411Z  
+> **Harvest Timestamp**: 2026-12-09T06:37:03.486Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open document intelligence platform for builders and hackers - DMS for the agentic world
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1574 stars
+- **Stars / Engagement**: 1575 stars
 
 ---
 
@@ -1541,356 +1541,342 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `849d631e` (2026-12-07)
-**Commit Message**: Pin first-party packages exactly and guard the rule (#2634)
+### Incident Patch 1: `c8d6088d` (2026-12-09)
+**Commit Message**: Confine Tabula Razer imports to a named seam and pin what the server shares (#2647)
 
-* Pin first-party packages exactly and guard the rule
+* Confine Tabula Razer imports to a named seam and pin what the server shares
 
-@os-legal/react-contract-annotate, @os-legal/caml and @os-legal/caml-react
-were declared with ^ ranges while every other package split out of this
-repository was pinned exactly. On 0.x releases a range lets a lockfile
-regeneration move the viewer or CAML with no reviewed change. They are now
-exact, with the resolved versions unchanged.
+The server imports oc_extract for extraction and for a few general-purpose
+helpers: the untrusted-content fence, the OpenAI Responses-only model rule,
+Anthropic detection, and the structured-output budget and failure
+vocabulary. Each already had one re-exporting server module; nothing
+enforced that, or noticed when a release changed their behaviour.
 
-Two guards keep it that way: a Vitest test for @os-legal/* and docxodus in
-package.json, and a Python check, run in the test suite and as a
-pre-commit hook, that doc-chipper, tabula-razer and plasmapdf are ==
-pinned and that the mypy hook installs the same releases.
+The boundary scanner written for Doc Chipper becomes
+package_boundary_audit.py, with one PackageBoundary per split-out package.
+OC_EXTRACT lists the nine modules that may import it, each with a reason,
+and the test fails on any other importer.
 
-The rule and what must be bumped together are documented in
-docs/development/dependency_pinning.md.
+tests/test_oc_extract_contract.py pins the behaviour the server depends on
+to the installed release, so a pin bump that changes the fence, the
+notice, the routed model family or the operator-facing strings fails here.
 
-Closes #2626
+The ownership decision is recorded in standalone_extraction.md: one
+implementation in Tabula Razer, one re-exporting server module each.
 
-* Cover the pin guard's entry point in process
+Closes #2625
 
-The hook's entry point was exercised only through a subprocess, which coverage does not measure. Two in-process tests cover the failing and the clean run.
+* Link the pinning and boundary rules to each other
 
----------
+The invariant 
 
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `.github/dependabot.yml` (modified, +7/-0)
+**File**: `changelog.d/2625-oc-extract-boundary.added.md` (added, +14/-0)
 ```diff
-@@ -114,3 +114,10 @@ updates:
-       tiptap:
-         patterns:
-           - "@tiptap/*"
-+      # @os-legal/caml and @os-legal/caml-react are released together, and
-+      # the `resolutions` entry for @os-legal/caml must follow the same
-+      # release. See docs/development/dependency_pinning.md.
-+      os-legal-caml:
-+        patterns:
-+          - "@os-legal/caml"
-+          - "@os-legal/caml-react"
+@@ -0,0 +1,14 @@
++- **Tabula Razer is imported only at a named seam** (issue #2625).
++  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
++  nine server modules that may import `oc_extract`, each with its reason: the
++  extraction task and its two helpers, and one re-exporting module for each
++  general-purpose helper the server shares with the engine. An import anywhere
++  else under `opencontractserver/`, `config/` or `scripts/` fails
++  `tests/architecture/test_package_boundaries.py`, as does a listed module
++  that no longer imports it.
++- **The shared helpers' behaviour is pinned to the installed release.**
++  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
++  shape, tag escaping) and its notice (word for word), the OpenAI
++  Responses-only model family, Anthropic detection, the structured-output
++  budget, the `failure_mode=` vocabulary and the default extraction model. A
++  `tabula-razer` pin bump that changes any of them now fails here.
 ```
 
-**File**: `.pre-commit-config.yaml` (modified, +8/-0)
+**File**: `changelog.d/2625-oc-extract-boundary.changed.md` (added, +8/-0)
 ```diff
-@@ -33,6 +33,14 @@ repos:
-         language: system
-         files: ^changelog\.d/
-         pass_filenames: false
-+      # First-party packages are pinned with `==`, and the mypy hook below
-+      # installs the same releases. See docs/development/dependency_pinning.md.
-+      - id: first-party-pins
-+        name: check first-party package pins
-+        entry: python -m opencontractserver.shared.first_party_pins_audit
-+        language: system
-+        files: ^(requirements/base\.txt|\.pre-commit-config\.yaml|opencontractserver/shared/first_party_pins_audit\.py)$
-+        pass_filenames: false
+@@ -0,0 +1,8 @@
++- `opencontractserver/shared/doc_chipper_boundary_audit.py` is now
++  `opencontractserver/shared/package_boundary_audit.py`: one scanner and a
++  `PackageBoundary` per split-out package (`DOC_CHIPPER`, `OC_EXTRACT`). Its
++  test moved from `tests/architecture/test_doc_chipper_boundary.py` to
++  `test_package_boundaries.py`. The Doc Chipper rule is unchanged.
++- Ownership of the helpers the server shares with Tabula Razer is recorded in
++  `docs/extract_and_retrieval/standalone_extraction.md`: one implementation in
++  Tabula Razer, one re-exporting server module each.
+```
+
+**File**: `changelog.d/doc-chipper-cleanup.added.md` (modified, +3/-3)
+```diff
+@@ -1,7 +1,7 @@
+ - **Architecture invariant: Doc Chipper is imported only behind the pipeline
+-  adapters.** `opencontractserver/shared/doc_chipper_boundary_audit.py` scans
++  adapters.** `opencontractserver/shared/package_boundary_audit.py` scans
+   `opencontractserver/`, `config/` and `scripts/` (tests excluded) and allows
+   `import doc_chipper` only under `opencontractserver/pipeline/` and in its
+-  `ALLOWED_FILES` (today `scripts/remote_ingest/parsers.py`). Enforced by
+-  `tests/architecture/test_doc_chipper_boundary.py`; documented in
++  listed seam files (today `scripts/remote_ingest/parsers.py`). Enforced by
++  `tests/architecture/test_package_boundaries.py`; documented in
+   `docs/development/architecture_invariants.md`.
+```
+
+**File**: `docs/development/architecture_invariants.md` (modified, +22/-15)
+```diff
+@@ -117,36 +117,43 @@ called from `PipelineComponentBase.__init_subclass__` and
+ where the scanner is blind. `AgentConfig.api_key` is `repr=False` for the same
+ reason.
  
-   - repo: https://github.com/asottile/pyupgrade
-     rev: v3.20.0
-```
-
-**File**: `CLAUDE.md` (modified, +1/-0)
-```diff
-@@ -494,6 +494,7 @@ Then use the printed session key directly in curl or Playwright route intercepti
- - **Documentation Screenshots**: `docs/development/screenshots.md`
- - **Query Permission Patterns**: `docs/architecture/query_permission_patterns.md`
- - **OS-Legal-Style Migration Guide**: `docs/frontend/os-legal-style-migration-guide.md`
-+- **Pinning first-party packages** (`doc-chipper`, `tabula-razer`, `plasmapdf`, `@os-legal/*`, `docxodus` are exact-pinned; what must be bumped together): `docs/development/dependency_pinning.md`
- - **Standalone Extraction Package** ([Tabula Razer](https://github.com/Open-Source-Legal/tabula-razer) owns the shared prompt, output type, diagnostics, and grounding code). See `docs/extract_and_retrieval/standalone_extraction.md`.
+-### Doc Chipper is imported only behind the pipeline adapters (tests only)
++### A split-out package is imported only at its seam (tests only)
  
- ## Branch Strategy
-```
-
-**File**: `changelog.d/2626-first-party-pins.added.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+- **Guards for the pinning rule** (issue #2626).
-+  `frontend/src/__tests__/firstPartyPins.test.ts` fails when an `@os-legal/*`
-+  package or `docxodus` is declared with anything but one exact version, in
-+  any dependency section or in `resolutions`.
-+  `opencontractserver/shared/first_party_pins_audit.py` fails when
-+  `doc-chipper`, `tabula-razer` or `plasmapdf` is not `==` pinned in
-+  `requirements/base.txt`, or when the mypy hook in `.pre-commit-config.yaml`
-+  installs a different release; it runs in
-+  `tests/architecture/test_first_party_pins.py` and as the `first-party-pins`
-+  pre-commit hook.
-```
-
-**File**: `changelog.d/2626-first-party-pins.changed.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+- **First-party packages are pinned to one exact release** (issue #2626).
-+  `@os-legal/react-contract-annotate` (`0.1.4`), `@os-legal/caml` and
-+  `@os-legal/caml-react` (`0.1.2`) were declared with `^` ranges in
-+  `frontend/package.json`; they and the `@os-legal/caml` entry in
-+  `resolutions` are now exact, like `@os-legal/ui`, `docxodus` and the Python
-+  packages. The resolved versions in `frontend/yarn.lock` are unchanged. The
-+  rule, the package list and what must be bumped together are in
-+  `docs/development/dependency_pinning.md`.
-+- Dependabot groups `@os-legal/caml` and `@os-legal/caml-react`
-+  (`.github/dependabot.yml`).
-```
-
-**File**: `docs/development/dependency_pinning.md` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+# Pinning first-party packages
+-**Rule.** `import doc_chipper` / `from doc_chipper… import …` may appear only
+-in modules under `opencontractserver/pipeline/` and in the modules listed,
+-with a reason, in `ALLOWED_FILES`. Everything else uses the pipeline
+-component, so a Doc Chipper upgrade is checked at one seam and the rest of the
+-code depends on OpenContracts' own types, errors and settings.
++**Rule.** Each package split out of OpenContracts has a *seam*: the modules
++that may import it. Everything else uses those modules, so an upgrade is
++checked in one place and the rest of the code depends on OpenContracts' own
++types, errors and settings.
 +
-+OpenContracts depends on packages that were split out of it and are published
-+from repositories this project owns. They are 0.x-style releases, so a patch
-+may change a contract this repository relies on: an export shape, the DOM and
-+test ids the component tests target, character offsets.
-+
-+**Rule: a first-party package is pinned to one exact release.** A new release
-+arrives as its own reviewed diff, with the test suites run against it.
-+
-+## The packages
-+
-+| Package | Declared in | Notes |
++| Package | Import | Seam |
 +|---|---|---|
-+| `doc-chipper` | `requirements/base.txt` | Ingestion pipeline. See [Doc Chipper](../pipelines/doc_chipper.md). |
-+| `tabula-razer` | `requirements/base.txt` | Extraction core. See [Standalone extraction](../extract_and_retrieval/standalone_extraction.md). |
-+| `plasmapdf` | `requirements/base.txt` | PDF data layer. |
-+| `@os-legal/ui` | `frontend/package.json` | Design system. |
-+| `@os-legal/react-contract-annotate` | `frontend/package.json` | PDF/DOCX viewer. See [Document viewer](../frontend/document_viewer.md). |
-+| `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
-+| `docxodus` | `frontend/package.json` | DOCX WASM. |
-+
-+## What moves together
-+
-+- **A Python pin and the type-check hook.** The mypy hook in
-+  `.pre-commit-config.yaml` installs its own copy of `doc-chipper`,
-+  `tabula-razer` and `plasmapdf` (`additional_dependencies`). Change it in the
-+  same commit as `requirements/base.txt`.
-+- **`@os-legal/caml` in `dependencies` and in `resolutions`**, together with
-+  `@os-legal/caml-react`. Dependabot groups the two packages
-+  (`.github/dependabot.yml`).
-+- **`docxodus` and the Docxodus parser image** in `compose/compose.images.yml`.
-+  The browser and the parser must agree on character offsets, so Dependabot
-+  ignores `docxodus` and the pair is bumped by hand.
-+
-+## Enforcement
-+
-+| Side | Check | Runs in |
-+|---|---|---|
-+| Python pins, hook in step with them | `opencontractserver/shared/first_party_pins_audit.py`, tested by `opencontractserver/tests/architecture/test_first_party_pins.py` | Backend CI, and the `first-party-pins` pre-commit hook |
-+| npm pins, including `resolutions` | `frontend/src/__tests__/firstPartyPins.test.ts` | Frontend CI (`yarn test:unit`) |
-+
-+Each check names the offending entry and the fix. The npm check covers every
-+`@os-legal/*` package, so a new one is covered without a change here.
-+
-+## Adding a first-party package
-+
-+- Python: add it to `FIRST_PARTY_PYTHON` in `first_party_pins_audit.py` and
-+  pin it with `==` in `requirements/base.txt`.
-+- npm outside the `@os-legal` scope: add it to `FIRST_PARTY_PACKAGES` in
-+  `firstPartyPins.test.ts`.
-+- Add a row to the table above.
++| Doc Chipper | `doc_chipper` | every module under `opencontractserver/pipeline/`, plus `scripts/remote_ingest/parsers.py` |
++| Tabula Razer | `oc_extract` | nine listed modules: the extraction task and its two helpers, and one re-exporting module for each helper the server shares with the engine |
+ 
+ **Scope.** Every module under `opencontractserver/`, `config/` and `scripts/`
+ except `opencontractserver/tests/`. Function-local imports count.
+ 
+ **Where it fires.**
+-`opencontractserver/tests/architecture/test_doc_chipper_boundary.py`
++`opencontractserver/tests/architecture/test_package_boundaries.py`
+ (`SimpleTestCase`). No Django system check: the scan reads the whole tree.
+ 
+-**Source of truth.** `opencontractserver/shared/doc_chipper_boundary_audit.py`
+-— scanner, `ALLOWED_FILES`, `audit_imports`, `format_violation`.
++**Source of truth.** `opencontractserver/shared/package_boundary_audit.py` —
++`PackageBoundary`, the `DOC_CHIPPER` and `OC_EXTRACT` boundaries with a reason
++for each listed module, `audit_imports`, `format_violation`.
+ 
+-**How to fix a violation.** Call the adapter in `opencontractserver/pipeline/`
+-(or add the helper you need there). If the module really must name the
+-library, add it to `ALLOWED_FILES` with the reason; the test also fails on an
+-entry that no longer imports Doc Chipper.
++**How to fix a violation.** Import from the seam: the pipeline adapter for Doc
++Chipper, the re-exporting server module for a Tabula Razer helper
++(`docs/extract_and_retrieval/standalone_extraction.md` lists them). If a
++module really must name the package, add it to that boundary's `seam_files`
++with the reason. The test also fails on a listed module that no longer imports
++the package, and, for Tabula Razer, on any importer that is not listed.
+ 
+ ## Adding a new architecture invariant
+ 
+ The Phase-6 invariant is the pattern. To add another:
+ 
+ 1. **Write the scanner** in `opencontractserver/shared/`
+-   (`architecture_audit.py`, `log_redaction_audit.py` and
+-   `doc_chipper_boundary_audit.py` today). Pure Python — no Django imports — so it can run from
++   (`architecture_audit.py`, `log_redaction_audit.py`,
++   `package_boundary_audit.py` and `first_party_pins_audit.py` today). Pure Python — no Django imports — so it can run from
+    `AppConfig.ready()`, a pre-commit hook or a management command, and the
+    test module only *runs* it.
+ 2. **Add a `format_violation`-style helper** so the failure message
 ```
 
-**File**: `frontend/package.json` (modified, +4/-4)
+**File**: `docs/development/dependency_pinning.md` (modified, +4/-0)
 ```diff
-@@ -14,9 +14,9 @@
-     "@dnd-kit/utilities": "^3.2.2",
-     "@floating-ui/dom": "^1.6.0",
-     "@hello-pangea/dnd": "^18.0.1",
--    "@os-legal/caml": "^0.1.2",
--    "@os-legal/caml-react": "^0.1.2",
--    "@os-legal/react-contract-annotate": "^0.1.4",
-+    "@os-legal/caml": "0.1.2",
-+    "@os-legal/caml-react": "0.1.2",
-+    "@os-legal/react-contract-annotate": "0.1.4",
-     "@os-legal/ui": "0.1.19",
-     "@rjsf/core": "^5.24.12",
-     "@rjsf/utils": "^5.24.1",
-@@ -138,7 +138,7 @@
-     "**/*": "prettier --write --ignore-unknown"
-   },
-   "resolutions": {
--    "@os-legal/caml": "^0.1.2",
-+    "@os-legal/caml": "0.1.2",
-     "@rjsf/validator-ajv8/ajv": "8.18.0",
-     "ajv-formats/ajv": "8.18.0",
-     "brace-expansion": ">=5.0.12",
+@@ -20,6 +20,10 @@ arrives as its own reviewed diff, with the test suites run against it.
+ | `@os-legal/caml`, `@os-legal/caml-react` | `frontend/package.json` | Released together. `@os-legal/caml` is also in `resolutions`. |
+ | `docxodus` | `frontend/package.json` | DOCX WASM. |
+ 
++Which modules may import `doc_chipper` and `oc_extract` is a separate rule:
++see "A split-out package is imported only at its seam" in
++[Architecture invariants](architecture_invariants.md).
++
+ ## What moves together
+ 
+ - **A Python pin and the type-check hook.** The mypy hook in
 ```
 
-**File**: `frontend/src/__tests__/firstPartyPins.test.ts` (added, +150/-0)
+**File**: `docs/extract_and_retrieval/standalone_extraction.md` (modified, +34/-0)
 ```diff
-@@ -0,0 +1,150 @@
-+/**
-+ * First-party packages are pinned to one exact release.
-+ *
-+ * `@os-legal/*` and `docxodus` are published from repositories this project
-+ * owns and are 0.x-style releases: a patch may change the DOM, the test ids
-+ * or the character offsets this app relies on. A range such as `^0.1.4` lets
-+ * a lockfile regeneration move one of them with no reviewed change to
-+ * `package.json`. An exact pin makes every release arrive as its own diff,
-+ * with the component suite run against it.
-+ *
-+ * The rule and the Python side of it are described in
-+ * `docs/development/dependency_pinning.md`; the Python side is enforced by
-+ * `opencontractserver/shared/first_party_pins_audit.py`.
-+ */
-+import { readFileSync } from "node:fs";
-+import { dirname, join } from "node:path";
-+import { fileURLToPath } from "node:url";
-+import { describe, expect, it } from "vitest";
+@@ -35,6 +35,40 @@ into the per-cell index for text slices and grounding. A redelivery replaces
+ the previous attempt's status, log, value and sources. Identical grounded
+ spans reuse their annotation rows; rows nothing references any more are deleted.
+ 
++## What else the server takes from it
 +
-+type Manifest = Partial<
-+  Record<
-+    | "dependencies"
-+    | "devDependencies"
-+    | "peerDependencies"
-+    | "optionalDependencies"
-+    | "resolutions",
-+    Record<string, string>
-+  >
-+>;
++Tabula Razer also owns a few general-purpose helpers. It needs them to run on
++its own, and the server uses the same implementation so the two cannot drift.
++The decision (issue #2625) is to keep one implementation there and make the
++dependency explicit here:
 +
-+const SECTIONS = [
-+  "dependencies",
-+  "devDependencies",
-+  "peerDependencies",
-+  "optionalDependencies",
-+  "resolutions",
-+] as const;
++- **One server module re-exports each helper**, and the rest of the server
++  imports from that module, never from `oc_extract`.
++- **Only the modules below may import `oc_extract`**
++  (`opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT`,
++  enforced by `tests/architecture/test_package_boundaries.py`).
++- **The behaviour the server depends on is pinned to the installed release**
++  by `tests/test_oc_extract_contract.py`, so a pin bump that changes it fails
++  in this repository and is reviewed.
 +
-+const FIRST_PARTY_SCOPE = "@os-legal/";
-+const FIRST_PARTY_PACKAGES = ["docxodus"];
++| Helper | Owner | Server module | Used by | Pinned here |
++|---|---|---|---|---|
++| `fence_user_content`, `UNTRUSTED_CONTENT_NOTICE` | Tabula Razer (`oc_extract.prompts`) | `utils/prompt_sanitization.py` | agents, research, corpus branding, agent tasks | exact fence shape, tag escaping, the notice word for word |
++| `requires_responses_api` | Tabula Razer (`oc_extract.llm`) | `llms/model_factory.py` (adds the provider check) | every agent model | the `gpt-5.6` family, delimiter-anchored; no other family |
++| `is_anthropic_model` | Tabula Razer (`oc_extract.llm`) | `utils/llm.py` | the structured-response agent | provider prefix and bare `claude` names |
++| `STRUCTURED_OUTPUT_RETRIES`, `TOOL_LOOP_THRESHOLD`, `EXTRACT_AGENT_REQUEST_LIMIT`, `EXTRACT_DEFAULT_TEMPERATURE`, `NONE_RESULT_*` | Tabula Razer (`oc_extract.constants`) | `constants/llm.py` | the structured-response agent | values, and the `failure_mode=` strings operators search for |
++| `DEFAULT_EXTRACT_MODEL` | Tabula Razer (`oc_extract.constants`) | `constants/extraction.py` | model resolution | value |
++| `parse_output_type` | Tabula Razer (`oc_extract.output_types`) | `utils/etl.py::parse_model_or_primitive` | custom extractors (`docs/walkthrough/advanced/write-your-own-extractors.md`); no server caller | `tests/test_etl_utils.py` |
 +
-+/** One release and nothing else: no range, tag, alias, URL or workspace. */
-+const EXACT_VERSION = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/;
++The extraction seam itself is `tasks/data_extract_tasks.py`,
++`extracts/services/cell_document.py` and `utils/extraction_grounding.py`.
 +
-+/**
-+ * A `resolutions` key may be a path (`parent/child`, `**\/child`); the
-+ * package it pins is the last one named.
-+ */
-+function packageName(key: string): string {
-+  const scoped = key.match(/(@[^/]+\/[^/]+)$/);
-+  return scoped ? scoped[1] : key.slice(key.lastIndexOf("/") + 1);
-+}
++The cost of this choice is that a change to one of these helpers needs a
++Tabula Razer release even when extraction is untouched. If that starts to
++happen often, or a third consumer appears, move them to a small shared package
++that both depend on; the seam modules above are then the only imports to
++change.
 +
-+function isFirstParty(key: string): boolean {
-+  const name = packageName(key);
-+  return (
-+    name.startsWith(FIRST_PARTY_SCOPE) || FIRST_PARTY_PACKAGES.includes(name)
-+  );
-+}
-+
-+/** `section > package@specifier` for each first-party entry that can float. */
-+function unpinnedFirstParty(manifest: Manifest): string[] {
-+  return SECTIONS.flatMap((section) =>
-+    Object.entries(manifest[section] ?? {})
-+      .filter(
-+        ([key, specifier]) =>
-+          isFirstParty(key) && !EXACT_VERSION.test(specifier)
-+      )
-+      .map(([key, specifier]) => `${section} > ${key}@${specifier}`)
-+  );
-+}
-+
-+describe("first-party package pins", () => {
-+  it("accepts exact releases, including pre-releases", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        dependencies: {
-+          "@os-legal/ui": "0.1.19",
-+          "@os-legal/caml": "0.2.0-beta.1",
-+          docxodus: "12.4.1",
-+          react: "^18.3.1",
-+        },
-+        resolutions: { "@os-legal/caml": "0.2.0-beta.1" },
-+      })
-+    ).toEqual([]);
-+  });
-+
-+  it.each([
-+    "^0.1.4",
-+    "~0.1.4",
-+    ">=0.1.4",
-+    "0.1.x",
-+    "0.1",
-+    "*",
-+    "latest",
-+    "workspace:*",
-+    "npm:@os-legal/ui@0.1.19",
-+    "github:Open-Source-Legal/os-legal-ui",
-+  ])("flags the floating specifier %s", (specifier) => {
-+    expect(
-+      unpinnedFirstParty({ dependencies: { "@os-legal/ui": specifier } })
-+    ).toEqual([`dependencies > @os-legal/ui@${specifier}`]);
-+  });
-+
-+  it("checks every section, and resolutions written as paths", () => {
-+    expect(
-+      unpinnedFirstParty({
-+        devDependencies: { docxodus: "^12.4.1" },
-+        resolutions: {
-+          "@os-legal/caml-react/@os-legal/caml": "^0.1.2",
-+          "**/docxodus": "12.4.1",
-+          "some-parent/lodash": ">=4.18.0",
-+        },
-+      })
-+    ).toEqual([
-+      "devDependencies > docxodus@^12.4.1",
-+      "resolutions > @os-legal/caml-react/@os-legal/caml@^0.1.2",
-+    ]);
-+  });
-+
-+  describe("package.json", () => {
-+    const manifest: Manifest = JSON.parse(
-+      readFileSync(
-+        join(dirname(fileURLToPath(import.meta.url)), "../../package.json"),
-+        "utf8"
-+      )
-+    );
-+
-+    it("pins every first-party package exactly", () => {
-+      expect(unpinnedFirstParty(manifest)).toEqual([]);
-+    });
-+
-+    it("still depends on the packages this guard is for", () => {
-+      // Guards against a scan that passes because it matched nothing.
-+      const firstParty = SECTIONS.flatMap((section) =>
-+        Object.keys(manifest[section] ?? {}).filter(isFirstParty)
-+      );
-+
-+      expect(firstParty).toEqual(
-+        expect.arrayContaining([
-+          "@os-legal/caml",
-+          "@os-legal/caml-react",
-+          "@os-legal/react-contract-annotate",
-+          "@os-legal/ui",
-+          "docxodus",
-+        ])
-+      );
-+    });
-+  });
-+});
+ ## The API contract
+ 
+ A source implements `oc_extract/sources/base.py::DocumentSource`:
+```
+
+**File**: `docs/pipelines/doc_chipper.md` (modified, +3/-3)
+```diff
+@@ -99,9 +99,9 @@ other settings.
+ ## Who may import it
+ 
+ Only modules under `opencontractserver/pipeline/` import `doc_chipper`, plus
+-the short allow-list in
+-`opencontractserver/shared/doc_chipper_boundary_audit.py`
+-(`tests/architecture/test_doc_chipper_boundary.py` enforces it; see
++the listed `seam_files` of the `DOC_CHIPPER` boundary in
++`opencontractserver/shared/package_boundary_audit.py`
++(`tests/architecture/test_package_boundaries.py` enforces it; see
+ `docs/development/architecture_invariants.md`). Code that reads a parsed
+ document back, such as `utils/pawls_images.py`, uses the stored result and
+ does not need the library.
+```
+
+**File**: `opencontractserver/shared/doc_chipper_boundary_audit.py` (removed, +0/-108)
+```diff
+@@ -1,108 +0,0 @@
+-"""Doc Chipper boundary: only the pipeline adapters import ``doc_chipper``.
+-
+-Doc Chipper (``docs/pipelines/doc_chipper.md``) does the parsing, conversion,
+-thumbnailing and enrichment; OpenContracts reaches it through the adapters in
+-``opencontractserver/pipeline/``. Keeping every import behind that seam means
+-a Doc Chipper upgrade is checked in one place, and the rest of the codebase
+-depends on OpenContracts' own types, errors and settings rather than the
+-library's.
+-
+-Single source of truth for the scanner. Enforced by
+-``opencontractserver/tests/architecture/test_doc_chipper_boundary.py``
+-(pytest and ``manage.py test``). There is no Django system check: the scan
+-reads every module under the scan roots. The module is pure Python so a
+-pre-commit hook or management command can reuse it.
+-
+-Tests are out of scope: they may build Doc Chipper inputs and compare with its
+-output directly.
+-"""
+-
+-from __future__ import annotations
+-
+-import ast
+-from collections.abc import Iterator
+-from pathlib import Path
+-
+-PACKAGE = "doc_chipper"
+-
+-# This file lives at ``<repo-root>/opencontractserver/shared/``.
+-REPO_ROOT: Path = Path(__file__).resolve().parents[2]
+-SCAN_ROOTS: tuple[Path, ...] = (
+-    REPO_ROOT / "opencontractserver",
+-    REPO_ROOT / "config",
+-    REPO_ROOT / "scripts",
+-)
+-# Every module below this directory may import Doc Chipper.
+-ADAPTER_ROOT: Path = REPO_ROOT / "opencontractserver" / "pipeline"
+-TESTS_ROOT: Path = REPO_ROOT / "opencontractserver" / "tests"
+-
+-# Modules outside ``ADAPTER_ROOT`` that may import Doc Chipper, each with the
+-# reason. Paths are relative to the repository root.
+-ALLOWED_FILES: dict[str, str] = {
+-    "scripts/remote_ingest/parsers.py": (
+-        "records the Doc Chipper release in a parser's implementation "
+-        "identity, so a library upgrade invalidates the worker's checkpoints"
+-    ),
+-}
+-
+-
+-def scan_imports(source: str) -> list[int]:
+-    """Line numbers of every ``import doc_chipper`` / ``from doc_chipper…``.
+-
+-    Function-local imports count: the dependency is the same wherever the
+-    statement sits.
+-    """
+-    lines = set()
+-    for node in ast.walk(ast.parse(source)):
+-        if isinstance(node, ast.Import):
+-            modules = [alias.name for alias in node.names]
+-        elif isinstance(node, ast.ImportFrom) and node.level == 0:
+-            modules = [node.module or ""]
+-        else:
+-            continue
+-        if any(m == PACKAGE or m.startswith(f"{PACKAGE}.") for m in modules):
+-            lines.add(node.lineno)
+-    return sorted(lines)
+-
+-
+-def iter_importing_modules() -> Iterator[tuple[Path, list[int]]]:
+-    """Yield ``(path, lines)`` for each non-test module importing Doc Chipper."""
+-    for root in SCAN_ROOTS:
+-        for path in sorted(root.rglob("*.py")):
+-            if TESTS_ROOT in path.parents:
+-                continue
+-            source = path.read_text(encoding="utf-8")
+-            # Lossless pre-filter: an import statement names the package.
+-            if PACKAGE not in source:
+-                continue
+-            lines = scan_imports(source)
+-            if lines:
+-                yield path, lines
+-
+-
+-def is_allowed(path: Path) -> bool:
+-    if ADAPTER_ROOT in path.parents:
+-        return True
+-    return path.relative_to(REPO_ROOT).as_posix() in ALLOWED_FILES
+-
+-
+-def audit_imports() -> list[tuple[Path, int]]:
+-    """Return ``(path, line)`` for each import outside the boundary."""
+-    return [
+-        (path, line)
+-        for path, lines in iter_importing_modules()
+-        if not is_allowed(path)
+-        for line in lines
+-    ]
+-
+-
+-def format_violation(path: Path, lineno: int) -> str:
+-    """One copy-pasteable line per hit, with the fix inline."""
+-    return (
+-        f"{path.relative_to(REPO_ROOT).as_posix()}:{lineno} imports `{PACKAGE}` outside "
+-        "opencontractserver/pipeline/ — go through the pipeline component "
+-        "(an adapter in pipeline/, or a helper it exposes) instead. If this "
+-        "module must name the library itself, add it to ALLOWED_FILES in "
+-        "opencontractserver/shared/doc_chipper_boundary_audit.py with the "
+-        "reason."
+-    )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2647** (2026-12-09): Confine Tabula Razer imports to a named seam and pin what the server shares (@JSv4)
 - **PR #2634** (2026-12-07): Pin first-party packages exactly and guard the rule (@JSv4)
 - **PR #2633** (2026-12-06): Clean up after the Doc Chipper adoption and move to 0.3.1 (@JSv4)
 - **PR #2632** (2026-12-06): Run the converter, thumbnailers and outline enricher on Doc Chipper (@JSv4)
 - **PR #2631** (2026-12-06): Run the Docling parser through Doc Chipper (@JSv4)
 - **PR #2630** (2026-12-06): Run the LlamaParse parser on Doc Chipper and store its images in Django storage (@JSv4)
-- **PR #2629** (2026-12-06): Run the Docxodus and Warp-Ingest parsers on Doc Chipper (@JSv4)
 
 ---
 
@@ -1910,27 +1896,34 @@ Co-authored-by: Claude <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pin first-party packages exactly and guard the rule
+## X. Confine Tabula Razer imports to a named seam and pin what the server shares
 
 **RULE**:
-When implementing operations in `.github/dependabot.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2625-oc-extract-boundary.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `849d631e`: Pin first-party packages exactly and guard the rule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c8d6088d`: Confine Tabula Razer imports to a named seam and pin what the server shares. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/dependabot.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2625-oc-extract-boundary.added.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-      # @os-legal/caml and @os-legal/caml-react are released together, and
-      # the `resolutions` entry for @os-legal/caml must follow the same
-      # release. See docs/development/dependency_pinning.md.
-      os-legal-caml:
-        patterns:
-          - "@os-legal/caml"
-          - "@os-legal/caml-react"
+- **Tabula Razer is imported only at a named seam** (issue #2625).
+  `opencontractserver/shared/package_boundary_audit.py::OC_EXTRACT` lists the
+  nine server modules that may import `oc_extract`, each with its reason: the
+  extraction task and its two helpers, and one re-exporting module for each
+  general-purpose helper the server shares with the engine. An import anywhere
+  else under `opencontractserver/`, `config/` or `scripts/` fails
+  `tests/architecture/test_package_boundaries.py`, as does a listed module
+  that no longer imports it.
+- **The shared helpers' behaviour is pinned to the installed release.**
+  `tests/test_oc_extract_contract.py` holds the untrusted-content fence (exact
+  shape, tag escaping) and its notice (word for word), the OpenAI
+  Responses-only model family, Anthropic detection, the structured-output
+  budget, the `failure_mode=` vocabulary and the default extraction model. A
+  `tabula-razer` pin bump that changes any of them now fails here.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1940,7 +1933,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `849d631e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c8d6088d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

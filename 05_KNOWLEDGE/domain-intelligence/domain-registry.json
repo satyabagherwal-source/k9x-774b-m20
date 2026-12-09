@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T06:26:30.336Z",
+  "last_updated": "2026-12-09T06:37:11.675Z",
   "total_records": 3662,
   "domains": {
     "A": {
@@ -9969,8 +9969,8 @@
       "title": "Architecture Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-open-source-legal-opencontracts-architecture-intelligence-open-source-legal-open.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "8b0ad6cc7548f3c460b9286e4d87c87e29df8bd603f68c8879b09bae8b8d25e6",
-      "created_at": "2026-11-13T16:05:05.930Z"
+      "content_hash": "f33be9686831104412684bfdf5ef286ac143b52104392ffe034c166ea80e1bbf",
+      "created_at": "2026-12-09T06:37:05.622Z"
     },
     "DOM-D-F7590A97": {
       "record_id": "DOM-D-F7590A97",
@@ -10038,8 +10038,8 @@
       "title": "Architecture Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-open-source-legal-opencontracts-learnings-architecture-intelligence-open-source-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "23fe798cba151daa94c88278c178ace489984b6c52fe649e3632ec9833134dae",
-      "created_at": "2026-11-13T16:05:42.112Z"
+      "content_hash": "c6973664d8f2a05a94446a36b195f89f229ee14317fdee212d2ae8bbbb522eac",
+      "created_at": "2026-12-09T06:37:11.675Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-core-invariants",
@@ -17806,8 +17806,8 @@
       "title": "Architecture Intelligence: jithin-sabu/purge-app Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-architecture-intelligence-jithin-sabu-purge-app-core-invar.md",
       "repository": "jithin-sabu/purge-app",
-      "content_hash": "7d335aa44c8592685690376b86cb9307a05346397b81a264f2f46eb78cf1ffac",
-      "created_at": "2026-12-03T15:00:49.334Z"
+      "content_hash": "94931fa4db31dae8e831dc2247ea6c218803b3452f42d060c9689652175fcd17",
+      "created_at": "2026-12-09T06:36:58.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arangodb-arangodb-core-invariants",
@@ -17824,8 +17824,8 @@
       "title": "Architecture Intelligence: jithin-sabu-purge-app-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-jithin-sabu-purge-app-learnings-architecture-intelligence-jithin-sabu-purge-app-.md",
       "repository": "jithin-sabu-purge-app-learnings",
-      "content_hash": "f423658f535b3fce5e449e0733c8d40789dab65b9d7a7712fef00c7f292182e4",
-      "created_at": "2026-12-03T15:00:54.491Z"
+      "content_hash": "e1b5e35e78e5fecfbf33d5fb40735ff269a89d689cdfc67d97d2eb9b1611bc5b",
+      "created_at": "2026-12-09T06:37:10.300Z"
     },
     "DOM-D-4EDAAC12": {
       "record_id": "DOM-D-4EDAAC12",
@@ -31272,8 +31272,8 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-research-knowledge-intelligence-apple-fastframes-l-core-in.md",
       "repository": "apple/FastFrames-L",
-      "content_hash": "942dd5aca21191a23fc35c4475e53333ccd7017f3ecf96d6ea8306f6efa0fa85",
-      "created_at": "2026-12-04T17:11:29.488Z"
+      "content_hash": "0dd94b8fe4c6d2aeb9348d526ff99583e62602c28495861bb7aadc6cf619af58",
+      "created_at": "2026-12-09T06:36:50.243Z"
     },
     "DOM-D-AD9F2297": {
       "record_id": "DOM-D-AD9F2297",
@@ -31323,8 +31323,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-learnings-research-knowledge-intelligence-hf-apple-fastfra.md",
       "repository": "hf-apple-fastframes-l-learnings",
-      "content_hash": "ab051a5ddb3a5c58741cb13a8c0e3e924929bfb9bcc320b1ec630b80d8b25e83",
-      "created_at": "2026-12-04T17:11:47.491Z"
+      "content_hash": "69f7cac0d327f7a5f4b2d147e254428cd771f76dc9db9db632b22315f0720c43",
+      "created_at": "2026-12-09T06:37:09.222Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants",

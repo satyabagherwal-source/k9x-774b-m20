@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T05:15:34.135Z",
+  "timestamp": "2026-12-09T06:37:09.855Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jithin-sabu-purge-app-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jithin-sabu-purge-app-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T05:15:34.135Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T06:37:09.855Z`  
 > **Learning ID**: `LEARN-EVO-jithin-sabu-purge-app-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source**: github ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
-> **Source Version**: `92d641bd`  
+> **Source Version**: `00812470`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:15:27.021Z  
+> **Timestamp**: 2026-12-09T06:36:56.573Z  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:15:27.014Z  
+> **Harvest Timestamp**: 2026-12-09T06:36:56.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2098 stars
+- **Stars / Engagement**: 2124 stars
 
 ---
 
@@ -75,7 +75,10 @@ import Foundation
 /// Ops: `load`, `asset-type` {assetSet}, `reset` {assetSets}, `unsubscribe`
 /// {subscriber, names}, `subscribe` {subscriber, subscriptions: [{name,
 /// usageAliasCandidates, assetSetUsages}]}, where each alias lists the values
-/// to try in order and gets the first this macOS knows. Every op refuses what it is not given:
+/// to try in order and gets the first this macOS knows. Two ops send nothing
+/// to the service: `validate` takes `subscribe`'s input and only checks it,
+/// and `fingerprint` {assetSets, aliases: {alias: [values]}} reports what this
+/// macOS has (#387). Every op refuses what it is not given:
 /// a reset with no sets is never sent, because the service reads that as all.
 @main
 enum PurgeAssetWorkerMain {
@@ -173,42 +176,44 @@ enum PurgeAssetWorkerMain {
 
         case "subscribe":
             let subscriber = try string(input, "subscriber")
-            guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
-                throw UnifiedAssetCalls.CallError("no subscriptions")
-            }
-            var subscriptions: [AnyObject] = []
-            var sentAliases: [String: [String: String]] = [:]
-            var leftOut: [String: [String]] = [:]
-            for request in requests {
-                let name = try string(request, "name")
-                let usages = request["assetSetUsages"] as? [String: [String: String]] ?? [:]
-                let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
-                // Each alias gets the first value this macOS knows. One it knows
-                // no value for is left out rather than failing the whole request,
-                // the way 27.2's removed GenerativePlayground alias did (#385).
-                var aliases: [String: String] = [:]
-                for alias in candidates.keys.sorted() {
-                    if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
-                        aliases[alias] = value
-                    } else {
-                        leftOut[name, default: []].append(alias)
-                    }
-                }
-                // A subscription with nothing left in it would ask for nothing.
-                guard !aliases.isEmpty || !usages.isEmpty else {
-                    throw UnifiedAssetCalls.CallError(
-                        "this macOS knows none of the usage aliases for \(name): \(candidates.keys.sorted().joined(separator: ", "))")
-                }
-                sentAliases[name] = aliases
-                subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
-            }
+            let checked = try checkedSubscriptions(input)
             try UnifiedAssetCalls.send([
-                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": subscriptions, "UserInitiated": true,
+                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": checked.subscriptions,
+                "UserInitiated": true,
             ], timeout: 60)
             return [
-                "subscribed": requests.compactMap { $0["name"] as? String },
-                "usageAliases": sentAliases,
-                "leftOut": leftOut,
+                "subscribed": checked.names,
+                "usageAliases": checked.aliases,
+                "leftOut": checked.leftOut,
+            ]
+
+        case "validate":
+            // subscribe's checks, and nothing sent: no row is written (#387).
+            let checked = try checkedSubscriptions(input)
+            return ["valid": checked.names, "usageAliases": checked.aliases, "leftOut": checked.leftOut]
+
+        case "fingerprint":
+            let sets = (input["assetSets"] as? [String] ?? []).filter { !$0.isEmpty }
+            let aliases = input["aliases"] as? [String: [String]] ?? [:]
+            var types: [String: Any] = [:]
+            for set in sets { types[set] = ((try? UnifiedAssetCalls.assetType(forSet: set)) ?? nil) ?? NSNull() }
+            // A probe that throws, as when the validator is gone, ends the
+            // probing but keeps the asset types and the interface report,
+            // which say what changed.
+            var accepted: [String: [String]] = [:]
+            var probeError: Any = NSNull()
+            do {
+                for alias in aliases.keys.sorted() {
+                    accepted[alias] = try (aliases[alias] ?? []).sorted().filter {
+                        try UnifiedAssetCalls.accepts(alias: alias, value: $0)
+                    }
+                }
+            } catch {
+                probeError = describe(error)
+            }
+            return [
+                "assetTypes": types, "interface": UnifiedAssetCalls.interfaceReport(sampleSet: sets.first),
+                "acceptedValues": accepted, "probeError": probeError,
             ]
 
         default:
@@ -216,24 +221,56 @@ enum PurgeAssetWorkerMain {
         }
     }
 
-    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
-    /// else a reply carries becomes its description rather than failing the reply.
-    private static func jsonSafe(_ value: Any) -> Any {
-        switch value {
-        case let dictionary as [String: Any]:
-            var out: [String: Any] = [:]
-            for (key, inner) in dictionary { out[key] = jsonSafe(inner) }
-            return out
-        case let array as [Any]:
-            return array.map(jsonSafe)
-        case is String, is NSNumber, is NSNull:
-            return value
-        default:
-            return String(describing: value)
+    /// The subscriptions in `input`, each alias set to the first value this
+    /// macOS knows and each checked with `isValid:error:`. Sends nothing.
+    private static func checkedSubscriptions(_ input: [String: Any]) throws
+        -> (subscriptions: [AnyObject], names: [String], aliases: [String: [String: String]], leftOut: [String: [String]]) {
+        guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
+            throw UnifiedAssetCalls.CallError("no subscriptions")
         }
+        var subscriptions: [AnyObject] = []
+        var sentAliases: [String: [String: String]] = [:]
+        var leftOut: [String: [String]] = [:]
+        for request in requests {
+            let name = try string(request, "name")
+            // A model this macOS doesn't know would fail the whole request,
+            // so it is left out like an unknown alias (#387).
+            var usages: [String: [String: String]] = [:]
+            for (set, models) in request["assetSetUsages"] as? [String: [String: String]] ?? [:] {
+                for model in models.keys.sorted() {
+                    if try UnifiedAssetCalls.accepts(model: model, inSet: set) {
+                        usages[set, default: [:]][model] = models[model]
+                    } else {
+                        leftOut[name, default: []].append("\(set) \(model)")
+                    }
+                }
+            }
+            let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
+            // Each alias gets the first value this macOS knows. One it knows
+            // no value for is left out rather than failing the whole request,
+            // the way 27.2's removed GenerativePlayground alias did (#385).
+            var aliases: [String: String] = [:]
+            for alias in candidates.keys.sorted() {
+                if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
+                    aliases[alias] = value
+                } else {
+                    leftOut[name, default: []].append(alias)
+                }
+            }
+            // A subscription with nothing left in it would ask for nothing.
+            guard !aliases.isEmpty || !usages.isEmpty else {
+                throw UnifiedAssetCalls.CallError(
+                    "this macOS knows none of the usage aliases or models for \(name): "
+                        + (leftOut[name] ?? []).joined(separator: ", "))
+            }
+            sentAliases[name] = aliases
+            subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
+        }
+        return (subscriptions, requests.compactMap { $0["name"] as? String }, sentAliases, leftOut)
     }
-}
 
+    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
+    /// else a repl
 ```
 
 ### Core Architecture Module: `PurgeAssetWorker/UnifiedAssetCalls.swift`
@@ -314,6 +351,64 @@ enum UnifiedAssetCalls {
         return nil
     }
 
+    /// Whether macOS accepts `value` for `alias`, by the same `isValid:error:`
+    /// check `firstKnownValue` uses. Sends nothing (#387).
+    static func accepts(alias: String, value: String) throws -> Bool {
+        let subscription = try newSubscription(name: "purge.aliasCheck", assetSetUsages: [:], usageAliases: [alias: value])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether macOS knows `model` in `assetSet`, by a subscription that asks
+    /// for it alone. `isValid:error:` refuses a name it doesn't know ("unknown
+    /// usage type", checked on 27.0), and one refused name fails the whole
+    /// request, so names saved on disk are checked one by one first (#387).
+    static func accepts(model: String, inSet assetSet: String) throws -> Bool {
+        let subscription = try newSubscription(
+            name: "purge.modelCheck", assetSetUsages: [assetSet: [model: "ENABLED"]], usageAliases: [:])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether each class and method Purge calls is there, by name, for the
+    /// fingerprint of a macOS build (#387). Every call goes through `message`,
+    /// which checks `responds(to:)` first, so a renamed method shows as false
+    /// instead of crashing the worker before it replies.
+    static func interfaceReport(sampleSet: String?) -> [String: Bool] {
+        _ = dlopen(frameworkPath, RTLD_NOW)
+        var report: [String: Bool] = [:]
+        let manager: AnyClass? = NSClassFromString("UAFConfigurationManager")
+        report["UAFConfigurationManager"] = manager != nil
+        report["+[UAFConfigurationManager defaultManager]"] = manager.map { class_getClassMethod($0, Selector(("defaultManager"))) != nil } ?? false
+        report["-[UAFConfigurationManager getAssetSet:]"] = manager.map { class_getInstanceMethod($0, Selector(("getAssetSet:"))) != nil } ?? false
+        // The set object's class is private and unnamed here, so the method
+        // is checked on what getAssetSet: returns for a set this macOS knows.
+        let sample = sampleSet.flatMap { name in
+            (try? configurationManager()).flatMap { message($0, "getAssetSet:", name) }
+        }
+        report["autoAssetType on getAssetSet:'s answer"] = sample?.responds(to: Selector(("autoAssetType"))) ?? false
+        let interfaceClass: AnyClass? = NSClassFromString("UAFXPCProxyServiceInterface")
+        report["+[UAFXPCProxyServiceInterface defaultInterface]"] = interfaceClass.map {
+            class_getClassMethod($0, Selector(("defaultInterface"))) != nil
+        } ?? false
+        if let interfaceClass,
+           let interface = message(interfaceClass as AnyObject, "defaultInterface") as? NSXPCInterface {
+            let selector = Selector(("operationWithConfig:completion:"))
+            report["operationWithConfig:completion:"] =
+                protocol_getMethodDescription(interface.protocol, selector, true, true).name != nil
+                || protocol_getMethodDescription(interface.protocol, selector, false, true).name != nil
+        } else {
+            report["operationWithConfig:completion:"] = false
+        }
+        let subscription: AnyClass? = NSClassFromString("UAFAssetSetSubscription")
+        report["UAFAssetSetSubscription NSSecureCoding"] = subscription.map { class_conformsToProtocol($0, NSSecureCoding.self) } ?? false
+        report["-[UAFAssetSetSubscription initWithName:assetSets:usageAliases:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("initWithName:assetSets:usageAliases:"))) != nil
+        } ?? false
+        report["-[UAFAssetSetSubscription isValid:error:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("isValid:error:"))) != nil
+        } ?? false
+        return report
+    }
+
     /// Sends one operation to the subscription service and waits for its reply.
     /// `config` carries "Operation" and its arguments. Throws on a missing
     /// interface, a transport error, a timeout, or an error reply.
@@ -359,73 +454,7 @@ enum UnifiedAssetCalls {
         let finish: (Error?) -> Void = { error in
             lock.lock()
             defer { lock.unlock() }
-            guard !finished else { return }
-            finished = true
-            replyError = error
-            done.signal()
-        }
-        let proxy = connection.remoteObjectProxyWithErrorHandler { error in finish(error) } as AnyObject
-        let completion: @convention(block) (NSError?) -> Void = { error in finish(error) }
-        // Blocks are objects; this hands the completion over as one.
-        let completionObject = unsafeBitCast(completion, to: AnyObject.self)
-        // The method is `oneway void`: the returned value means nothing and is left alone.
-        _ = proxy.perform(selector, with: config as NSDictionary, with: completionObject)
-
-        let waited = done.wait(timeout: .now() + timeout)
-        connection.invalidate()
-        guard waited == .success else {
-            throw CallError("no reply from \(service) in \(Int(timeout)) seconds; the request may still have run")
-        }
-        if let replyError { throw replyError }
-    }
-
-    /// A `UAFAssetSetSubscription` for a Subscribe operation, validated by macOS.
-    /// Built with its initializer's implementation directly, since it takes three
-    /// arguments, and checked against the configuration manager before it is sent.
-    static func makeSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                 usageAliases: [String: String]) throws -> AnyObject {
-        let subscription = try newSubscription(name: name, assetSetUsages: assetSetUsages, usageAliases: usageAliases)
-        if let rejection = try validationError(subscription) { throw rejection }
-        return subscription
-    }
-
-    /// A `UAFAssetSetSubscription`, not yet validated.
-    private static func newSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                        usageAliases: [String: String]) throws -> AnyObject {
-        try load()
-        guard let type = NSClassFromString("UAFAssetSetSubscription") else {
-            throw CallError("UAFAssetSetSubscription is missing")
-        }
-        guard class_conformsToProtocol(type, NSSecureCoding.self) else {
-            throw CallError("UAFAssetSetSubscription is not NSSecureCoding, so it cannot cross XPC")
-        }
-        let initSelector = Selector(("initWithName:assetSets:usageAliases:"))
-        guard let initMethod = class_getInstanceMethod(type, initSelector) else {
-            throw CallError("UAFAssetSetSubscription initializer is missing")
-        }
-        guard let allocated = message(type as AnyObject, "alloc") else {
-            throw CallError("UAFAssetSetSubscription could not be allocated")
-        }
-        typealias Initialize = @convention(c) (AnyObject, Selector, NSString, NSDictionary, NSDictionary) -> Unmanaged<AnyObject>?
-        let initialize = unsafeBitCast(method_getImplementation(initMethod), to: Initialize.self)
-        // alloc gave +1, init consumes it and returns +1.
-        guard let subscription = initialize(
-            allocated, initSelector, name as NSString, assetSetUsages as NSDictionary, usageAliases as NSDictionary
-        )?.takeRetainedValue() else {
-            throw CallError("UAFAssetSetSubscription returned nil")
-        }
-        return subscription
-    }
-
-    /// Why macOS rejects `subscription`, or nil when it accepts it. Throws only
-    /// when the validator itself is missing.
-    private static func validationError(_ subscription: AnyObject) throws -> Error? {
-        let validSelector = Selector(("isValid:error:"))
-        guard let validMethod = class_getInstanceMethod(type(of: subscription), validSelector) else {
-            throw CallError("UAFAssetSetSubscription validator is missing")
-        }
-        let manager = try configurationManager()
-        typealias Validate = @convention(c) (AnyObject, Sel
+            guard !finis
 ```
 
 ### Core Architecture Module: `purge/Models/ScanQueue.swift`
@@ -1382,582 +1411,340 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9ee7e65` (2026-12-05)
-**Commit Message**: fix: size the open folder first when Everything else is measured again (#527) (#531)
+### Incident Patch 1: `2cf9b064` (2026-12-07)
+**Commit Message**: test: catch the pipe leak in 60 runs instead of 3,000 (#539) (#540)
 
-* fix: size the open folder first when Everything else is measured again (#527)
+The leak test counted every open file in the test process, so it needed
+3,000 children to rise above other tests' pipes. That took 180 s and
+201 s on CI, about 65 ms per child.
 
-Measure again walked every root before it touched the folder on screen.
-Someone who deleted a folder in Finder waited for the whole walk, about
-7 to 9 seconds here, to see it go.
+It now counts only pipes whose child has exited and that are still open
+half a second later. Other tests hold such a pipe only for a moment. In
+a full local run up to 15 showed up in one snapshot, and none was still
+open a second later. A leaked pipe stays open. The pause blocks instead
+of awaiting, so the thread can't drain its autorelease pool and close a
+leak before the second count.
 
-Now the open folders are sized again before the walk starts, the one on
-screen first, and each shows its new tiles as soon as it lands. Once the
-walk lands they are not sized a second time. A Stop during that sizing
-starts no walk and closes no folder, because a stopped sizing returns
-nothing and is no longer read as a folder that can't be read.
+Against the ProcessRunner from before #500 the test sees 120 leaked
+pipes over 60 runs. With only the stderr read end left open it sees 60.
+The bound is 20.
 
-The landing code is shared with the sizing that runs after a walk.
-Nothing here deletes anything.
+The git helper in TemporaryGitRepository and the du helper in
+FolderWalkerTests now close their read ends, so they can't add pipes to
+the count.
 
-Tests: 3254 passed, 0 failed (PurgeTests, without
-FolderSizingConcurrencyTests).
-
-* fix: stop waiting for a folder's sizing when it closes before the walk (#527)
-
-The sizing before the walk was awaited inline, so going back up to the
-whole map did not stop it. The walk waited for a sizing of a possibly
-large folder, then threw the result away. Cancelling alone would not
-help: the sizer can't stop partw
-
-**File**: `PurgeTests/EverythingElseFolderTests.swift` (modified, +213/-19)
+**File**: `PurgeTests/FolderWalkerTests.swift` (modified, +3/-0)
 ```diff
-@@ -517,7 +517,7 @@ struct EverythingElseFolderStoreTests {
-         #expect(try tile(store, "Work").bytes == 50 * gb)
-         #expect(level.bytes == 50 * gb)
- 
--        // Closing Work while the next walk sizes it again stops that sizing,
-+        // Closing Work while the next walk sizes it again drops that sizing,
-         // and its contents from the walk before go: reopening sizes it again.
-         fake.everythingElseEvents = [
-             .planned([root]),
-@@ -538,10 +538,10 @@ struct EverythingElseFolderStoreTests {
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requestsBeforeHeld + 1 })
-         store.closeEverythingElseFolders(keeping: 0)
--        #expect(store.everythingElseStaleContents.contains("\(base)/Work"))
-         fake.holdsEverythingElseFolders = false
-         fake.finishHeldEverythingElseFolders()
-         #expect(await eventually { isIdle(store) })
-+        #expect(store.everythingElseFolderContents["\(base)/Work"] == nil)
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         #expect(fake.everythingElseFolderRequests.count == requestsBeforeHeld + 2)
-@@ -596,8 +596,9 @@ struct EverythingElseFolderStoreTests {
-         }
-         let renders = "\(base)/Work/Renders"
- 
--        // A folder closed under one that stays open: Work is sized again, the
--        // sizing of Renders is thrown away, and Renders stays stale.
-+        // A folder closed under one that stays open: Renders is sized first
-+        // (#527), closed while held, so that sizing is thrown away; Work is
-+        // sized after it, and Renders' old sizes go when the walk lands.
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         store.openEverythingElseFolder(try child(store.everythingElseOpenLevel(), "Renders"))
-@@ -613,20 +614,23 @@ struct EverythingElseFolderStoreTests {
-         var requests = fake.everythingElseFolderRequests.count
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requests + 1 })
-+        #expect(fake.everythingElseFolderRequests.last?.path == renders)
-         store.closeEverythingElseFolders(keeping: 1)
-         fake.holdsEverythingElseFolders = false
-         fake.finishHeldEverythingElseFolders()
-         #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
--        #expect(store.everythingElseStaleContents.contains(renders))
-+        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-+        #expect(store.everythingElseFolderContents[renders] == nil)
-         requests = fake.everythingElseFolderRequests.count
-         store.openEverythingElseFolder(try child(store.everythingElseOpenLevel(), "Renders"))
-         #expect(await eventually { store.everythingElseOpenFolders.count == 2 && !store.everythingElseStaleContents.contains(renders) })
-         #expect(fake.everythingElseFolderRequests.count == requests + 1)
-         #expect(store.everythingElseFolderContents[renders]?.folders.first?.bytes == 45 * gb)
-         store.closeEverythingElseFolders(keeping: 0)
- 
--        // A new walk starts while the sizing runs, and is stopped: Work, still
--        // open, is sized again against the figures back on screen.
-+        // Work is sized again before a walk (#527), and the walk is stopped:
-+        // Work keeps its new tiles, the map keeps the walk it showed, and Work
-+        // is not sized a third time.
-         store.openEverythingElseFolder(try tile(store, "Work"))
-         #expect(await eventually { store.everythingElseOpenLevel() != nil })
-         fake.everythingElseEvents = walk(work: 48)
-@@ -637,24 +641,27 @@ struct EverythingElseFolderStoreTests {
-             looseFileBytes: 8 * gb
-         )
-         fake.holdsEverythingElseFolders = true
-+        fake.holdsEverythingElse = true
-         requests = fake.everythingElseFolderRequests.count
-+        let walks = fake.everythingElseAccesses.count
-         store.measureEverythingElseAgain()
-         #expect(await eventually { fake.everythingElseFolderRequests.count == requests + 1 })
--        fake.holdsEverythingElse = true
--        store.measureEverythingElseAgain()
--        #expect(await eventually { store.scanQueue.active == .everythingElse })
-         fake.holdsEverythingElseFolders = false
--        store.stopEverythingElse()
-         fake.finishHeldEverythingElseFolders()
--        #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
--        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-+        #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
-+        store.stopEverythingElse()
-+        fake.holdsEverythingElse = false
-+        f
+@@ -51,6 +51,9 @@ struct FolderWalkerTests {
+         let pipe = Pipe()
+         process.standardOutput = pipe
+         process.standardError = FileHandle.nullDevice
++        // Without this the pipe stays open until an autorelease pool drains, and
++        // ProcessRunnerTests counts it as a leak when the two run at once.
++        defer { try? pipe.fileHandleForReading.close() }
+         guard (try? process.run()) != nil else { return nil }
+         let data = pipe.fileHandleForReading.readDataToEndOfFile()
+         process.waitUntilExit()
 ```
 
-**File**: `PurgeTests/EverythingElseNoDeleteTests.swift` (modified, +3/-0)
+**File**: `PurgeTests/ProcessRunnerTests.swift` (modified, +38/-12)
 ```diff
-@@ -25,6 +25,7 @@ struct EverythingElseNoDeleteTests {
-         "purge/Models/EverythingElseFolderHint.swift",
-         "purge/Models/EverythingElseFolderContents.swift",
-         "purge/Services/EverythingElseFolderSizer.swift",
-+        "purge/Services/EverythingElsePreSizing.swift",
-         "purge/Models/TreemapLayout.swift",
-         "purge/Models/SavedEverythingElse.swift",
-         "purge/Models/SoundLibraryFolders.swift"
-@@ -124,6 +125,8 @@ struct EverythingElseNoDeleteTests {
-             "everythingElseOpenLevel",
-             "sizeEverythingElseFolder",
-             "resizeEverythingElseFolders",
-+            "resizeOpenEverythingElseFoldersFirst",
-+            "landResizedEverythingElseFolders",
-             "cancelEverythingElseFolderSizing",
-             "everythingElseLevel",
-             "showPendingEverythingElseFolders",
-```
-
-**File**: `purge/Services/EverythingElsePreSizing.swift` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+import Foundation
-+
-+/// One open folder sized again before an Everything else walk (#527), which
-+/// the walk waits for. Closing the folder, or stopping the walk, ends the
-+/// wait at once. The sizer can't stop partway through a big folder, so the
-+/// sizing is cancelled and left to finish on its own, and its result is
-+/// dropped. Reads only: nothing here changes a file.
-+final class EverythingElsePreSizing {
-+    enum Outcome {
-+        /// The sizing finished. Nil contents: the folder can't be read.
-+        case sized(EverythingElseFolderContents?)
-+        /// The folder closed, or the walk stopped, before the sizing finished.
-+        case abandoned
-+    }
-+
-+    /// The folder being sized, by normalized path.
-+    let path: String
-+    private var continuation: CheckedContinuation<Outcome, Never>?
-+    private var sizing: Task<Void, Never>?
-+    private var isAbandoned = false
-+
-+    init(path: String) {
-+        self.path = path
-+    }
-+
-+    /// Runs `size` and waits for it, or until `abandon()`.
-+    func run(_ size: @escaping @Sendable () async -> EverythingElseFolderContents?) async -> Outcome {
-+        if isAbandoned { return .abandoned }
-+        return await withCheckedContinuation { continuation in
-+            self.continuation = continuation
-+            sizing = Task { [weak self] in
-+                let contents = await size()
-+                self?.finish(.sized(contents))
-+            }
-+        }
-+    }
-+
-+    /// Stops waiting. The sizing is cancelled, and its result, if it still
-+    /// comes, goes nowhere.
-+    func abandon() {
-+        isAbandoned = true
-+        sizing?.cancel()
-+        finish(.abandoned)
-+    }
-+
-+    private func finish(_ outcome: Outcome) {
-+        continuation?.resume(returning: outcome)
-+        continuation = nil
-+    }
-+}
-```
-
-**File**: `purge/Services/PurgeStore+EverythingElse.swift` (modified, +114/-34)
-```diff
-@@ -107,6 +107,11 @@ extension PurgeStore {
-     /// stays usable, and the new figures replace it in one step when the walk
-     /// is done. A walk of a big home folder reads millions of entries and takes
-     /// longer than anyone should wait for a page to open.
+@@ -138,27 +138,53 @@ struct ProcessRunnerTests {
+     /// so each run must give its pipes back as it returns. The first 1.19.0 build reached
+     /// the open-file limit partway through such a clean and spun in `poll`.
+     ///
+-    /// `/dev/fd` counts every open file in the test process, and other tests run at the
+-    /// same time. Over 3,000 runs a leak of even one descriptor per three runs reaches the
+-    /// bound and fails, while other tests hold a few dozen at most, so their pipes can't
+-    /// decide the result. Every run must launch and succeed, or the count would measure
+-    /// nothing.
++    /// That build left both read ends of every run open, and each one was a pipe whose
++    /// child had exited. This counts only those pipes, so it needs dozens of runs, not
++    /// thousands: a child takes about 65 ms to launch and reap on CI. A leak of one
++    /// descriptor per three runs reaches the bound and fails. Every run must launch and
++    /// succeed, or the count would measure nothing.
 +    ///
-+    /// Folders open on that map are sized again before the walk starts, the
-+    /// one on screen first, and each shows its new tiles as soon as it is
-+    /// sized (#527). Someone who deleted a folder inside the one they are
-+    /// looking at sees it go in seconds, not after the whole walk.
-     func measureEverythingElse() async {
-         refreshPermission()
-         everythingElseMeasureGeneration += 1
-@@ -141,10 +146,20 @@ extension PurgeStore {
-                 everythingElseRefreshProgress = nil
++    /// Tests running alongside this one can each hold such a pipe for a moment, between
++    /// their child's exit and their close. In a full run up to 15 showed up at once, and
++    /// none was still open a second later. A leaked pipe stays open, so only pipes open
++    /// in both snapshots count. The pause blocks rather than awaits: a suspension could end
++    /// this job and drain the thread's autorelease pool, which would close a leak and hide it.
+     @Test("Many runs from one task give their pipes back")
+     func runsGiveTheirPipesBack() async throws {
+-        func openFileCount() throws -> Int {
+-            try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
+-        }
+-        let runs = 3_000
+-        let before = try openFileCount()
++        let runs = 60
++        let before = try Self.pipesFromFinishedChildren()
+         var succeeded = 0
+         for _ in 0..<runs {
+             if ProcessRunner.run(executablePath: "/usr/bin/true", arguments: [], timeout: 10)?.succeeded == true {
+                 succeeded += 1
              }
          }
-+        // Sized again before the walk, so not again once it lands.
-+        var sizedBeforeWalk: Set<String> = []
-+        if previous != nil {
-+            sizedBeforeWalk = await resizeOpenEverythingElseFoldersFirst(generation: generation, access: access)
-+            guard everythingElseMeasureGeneration == generation else { return }
+-        let after = try openFileCount()
++        let afterRuns = try Self.pipesFromFinishedChildren()
++        usleep(500_000)
++        let leaked = afterRuns.intersection(try Self.pipesFromFinishedChildren()).subtracting(before)
+         #expect(succeeded == runs)
+-        #expect(after - before < 1_000, "open files grew from \(before) to \(after) over \(runs) runs")
++        #expect(leaked.count < runs / 3, "\(leaked.count) pipes from finished children stayed open over \(runs) runs")
++    }
++
++    private struct OpenPipe: Hashable {
++        let descriptor: Int32
++        let inode: UInt64
++    }
++
++    /// Open pipes in this process whose writing end is closed. `poll` reports these as
++    /// hung up, and a pipe that a running child still writes to is not. The check reads
++    /// nothing, so it can't take data from another test's pipe.
++    private static func pipesFromFinishedChildren() throws -> Set<OpenPipe> {
++        var pipes = Set<OpenPipe>()
++        for name in try FileManager.default.contentsOfDirectory(atPath: "/dev/fd") {
++            guard let descriptor = Int32(name) else { continue }
++            var info = stat()
++            guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFIFO else { continue }
++            var entry = pollfd(fd: descriptor, events: Int16(POLLIN), revents: 0)
++            guard poll(&entry, 1, 0) == 1, entry.revents & Int16(POLLHUP) != 0 else { continue }
++            pipes.insert(OpenPipe(descriptor: descriptor, inode: info.st_ino))
 +        }
- 
-         // What the other tabs measured this session: the walk counts it without
-         // reading it again, and the breakdown takes it back out as before.
--        for await event in scanSources.everythingElse(access, sizesMeasuredByOtherTabs()) {
-+        // Stopped while the open folders were sized, the walk never starts.
-+        let events = Task.isCancelled
-+            ? AsyncStream { $0.finish() }
-+            : scanSources.everythingElse(access, sizesMeasuredByOtherTabs())
-+        for await event in events {
-             guard everythingElseMeasureGeneration == generation else { return }
-             guard !Task.isCancelled else { break }
-             measurement.apply(event)
-@@ -186,18 +201,23 @@ extension PurgeStore {
-         everythingElseMeasurementRevision &+= 1
-         if previous != nil {
-             // Folders opened while the walk ran, or waiting to open, stay open,
--            // claimed against the new figures, and are sized again so their
--            // tiles add up to the new ones. Any other folder is sized again when
--            // next opened.
-+            // claimed against the new figures. Those with contents from
-+            // before the walk are sized again so their tiles add up to the new
-+            // ones. A folder still on its first sizing is not: that sizing ran
-+            // during the walk, as it did before #527. Nor is a folder sized
-+            // just before this walk. Any other folder is sized again when next
-+            // opened.
-             let openFolders = everythingElseOpenFolders + everythingElsePendingFolders
-             let openPaths = Set(openFolders.map { OverviewSizedItem.normalized($0.path) })
-             everythingElseFolderContents = everythingElseFolderContents.filter { openPaths.contains($0.key) }
--            // What is kept was sized against the walk before.
--            everythingElseStaleContents = Set(everythingElseFolderContents.keys)
-+            // The rest of what is kept was sized against the walk before.
-+            everythingElseStaleContents = Set(everythingElseFolderContents.keys).subtracting(sizedBeforeWalk)
-             everythingElseOpenableCache = [:]
-             everythingElseFolderContentsRevision &+= 1
-             everythingElseRefreshLandedCount &+= 1
--            resizeEverythingElseFolders(openFolders.filter { everythingElseFolderContents[OverviewSizedItem.normalized($0.path)] != nil })
-+            resizeEverythingElseFolders(openFolders.filter {
-+                everythingElseStaleContents.contains(OverviewSizedItem.normalized($0.path))
-+            })
-         }
-         if let saved = SavedEverythingElse(measurement) {
-             lastScanStore?.saveEverythingElse(saved)
-@@ -338,6 +358,11 @@ extension PurgeStore {
-            !everythingElseOpenFolders.contains(where: { OverviewSizedItem.normalized($0.path) == sizing.path }) {
-             cancelEverythingElseFolderSizing()
-         }
-+        // A folder sized before a walk that closes: the walk stops waiting.
-+        if let preSizing = everythingElsePreSizing,
-+           !everythingElseOpenFolders.contains(where: { OverviewSizedItem.normalized($0.path) == preSizing.path }) {
-+            preSizing.abandon()
-+        }
++        return pipes
      }
  
-     /// The tiles for the folder open now, or nil on the whole map and while its
-@@ -494,36 +519,91 @@ extension PurgeStore {
-             }
-             guard let self, !Task.isCancelled, self.everythingElseMeasureGeneration == generation else { return }
-             self.everythingElseResizeTask = nil
--            if let index = self.everythingElseOpenFolders.firstIndex(where: {
--                unreadable.contains(OverviewSizedItem.normalized($0.path))
--            }) {
--                self.closeEverythingElseFolders(keeping: index)
--            } else if self.everythingEl
+     /// The second freeze, caused by the first fix: draining on two helper queues meant every
 ```
 
-**File**: `purge/Services/PurgeStore.swift` (modified, +3/-0)
+**File**: `PurgeTests/Support/TemporaryGitRepository.swift` (modified, +3/-0)
 ```diff
-@@ -631,6 +631,9 @@ final class PurgeStore: ObservableObject {
-     /// Sizes the open folders again after a walk lands behind them. A new walk
-     /// or closing every folder stops it.
-     var everythingElseResizeTask: Task<Void, Never>?
-+    /// The open folder sized again before a walk starts (#527). Closing that
-+    /// folder ends the walk's wait for it.
-+    var everythingElsePreSizing: EverythingElsePreSizing?
-     /// Folders whose contents in `everythingElseFolderContents` are from the
-     /// walk before the one on screen, by normalized path. Opening one sizes it
-     /// again; sizing it takes it off. However a sizing was stopped (a folder
+@@ -62,6 +62,9 @@ struct TemporaryGitRepository {
+         let output = Pipe()
+         process.standardOutput = output
+         process.standardError = FileHandle.nullDevice
++        // Without this the pipe stays open until an autorelease pool drains, and
++        // ProcessRunnerTests counts it as a leak when the two run at once.
++        defer { try? output.fileHandleForReading.close() }
+         try process.run()
+         let data = output.fileHandleForReading.readDataToEndOfFile()
+         process.waitUntilExit()
 ```
 
 ---
 
-### Incident Patch 2: `05b45bc6` (2026-12-05)
-**Commit Message**: feat: find Grok Build worktrees (#528) (#529)
+### Incident Patch 2: `01cf3284` (2026-12-07)
+**Commit Message**: ci: skip the Release build on pull requests (#548)
 
-* feat: find Grok Build worktrees (#528)
+Pull requests now run the Debug tests and the Linux checks only. Pushes to
+main and v* tags keep the full Release build with dSYMs, and tags now build
+too.
 
-Grok Build's terminal app keeps session worktrees in ~/.grok/worktrees/<repo>/<name>. Purge now looks there for orphaned worktrees, with the same rules as the other tools: listed only once the repository no longer lists them, never while a process works inside or Git holds a lock, and always Check First.
+On a pull request that changes Swift, the optimized whole-module compile
+took 6 to 7.5 min of the 7 to 10 min build job. Dropping only the dSYM
+would have saved about 4 s, and the build already ran no clean.
 
-Grok's worktrees.db, plugin cache and settings sit next to that folder and are never found or allowed. Full unit suite: 3260 passed, 0 failed.
+The design-token lint and the translation checks move to a Linux job that
+runs on every event. The repo weight step is dropped here because
+repo-weight.yml already runs it on every pull request and push to main.
 
-* test: refuse agent worktrees reached through a linked tool folder (#528)
+What pull requests stop checking is the optimizer. Of 9 pull request runs
+whose Release build failed, 6 were type errors that the Debug build also
+stops on. The other 3 (#96, #450, #457) were EarlyPerfInliner crashes,
+which a Debug build cannot hit. Such a crash now shows up on main after
+the merge.
 
-A dotfiles setup can make ~/.grok, or a tool's worktree root, a link. The scan walk follows it, so the path rule and the last check before the Trash must refuse every leaf behind it. The new test links the tool folder, the root and a group for every tool in a throwaway home, with an unlinked control that passes.
-
-* fix: check an orphaned agent worktree is unused right before its move (#528)
-
-The scan skips an orphaned worktree a process works in, a Cursor window has open, or Git has locked, but the move only checked the path and that Git no longer lists it. Something arriving b
-
-**File**: `PurgeTests/AgentWorktreeScanPolicyTests.swift` (modified, +164/-0)
+**File**: `.github/workflows/build.yml` (modified, +42/-17)
 ```diff
-@@ -38,12 +38,14 @@ struct AgentWorktreeScanPolicyTests {
-         try orphan(at: home.appendingPathComponent(".codex/worktrees/1f2e/app"))
-         try orphan(at: home.appendingPathComponent("conductor/workspaces/app/lisbon"))
-         try orphan(at: home.appendingPathComponent(".t3/worktrees/app/feature"))
-+        try orphan(at: home.appendingPathComponent(".grok/worktrees/app/feat"))
-         let project = home.appendingPathComponent("Documents/app", isDirectory: true)
-         try orphan(at: project.appendingPathComponent(".claude/worktrees/brave-turing"))
+@@ -4,10 +4,12 @@ name: Build
+ # or LICENSE builds nothing, so it skips this workflow. Nothing the build or
+ # the tests read lives there: the app's own images are in purge/ and
+ # purge.icon/. The repo weight check still runs on those changes, in
+-# repo-weight.yml.
++# repo-weight.yml. GitHub never applies paths-ignore to a tag, so a release
++# tag always builds.
+ on:
+   push:
+     branches: [main]
++    tags: ["v*"]
+     paths-ignore:
+       - "**/*.md"
+       - "docs/**"
+@@ -21,11 +23,12 @@ on:
+       - "Assets/**"
+       - "LICENSE"
  
-         #expect(found(home, projects: [project]).sorted() == [
-             ".codex/worktrees/1f2e/app",
-             ".cursor/worktrees/app/abc",
-+            ".grok/worktrees/app/feat",
-             ".t3/worktrees/app/feature",
-             "Documents/app/.claude/worktrees/brave-turing",
-             "conductor/workspaces/app/lisbon"
-@@ -78,6 +80,23 @@ struct AgentWorktreeScanPolicyTests {
-         #expect(found(home).isEmpty)
-     }
+-# A new push to a pull request cancels the run before it. Each run on main
+-# gets its own group, so none is cancelled or left waiting behind another.
++# A new push to a pull request cancels the run before it. Each push to main
++# or a tag gets its own group, so none is cancelled or left waiting behind
++# another.
+ concurrency:
+-  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
+-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
++  group: build-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
  
-+    /// Grok keeps its worktree list in `~/.grok/worktrees.db`, next to the root, and
-+    /// real Git checkouts in its plugin cache. Only `~/.grok/worktrees` is walked.
-+    @Test
-+    func groksOwnFilesBesideItsWorktreesAreNeverFound() throws {
-+        let fm = FileManager.default
-+        let home = try makeHome()
-+        defer { try? fm.removeItem(at: home) }
-+        let grok = home.appendingPathComponent(".grok", isDirectory: true)
-+        try fm.createDirectory(at: grok, withIntermediateDirectories: true)
-+        try Data().write(to: grok.appendingPathComponent("worktrees.db"))
-+        try orphan(at: grok.appendingPathComponent("marketplace-cache/c6b314fa"))
-+        try orphan(at: grok.appendingPathComponent("sessions/app/abc"))
-+        try orphan(at: grok.appendingPathComponent("worktrees/app/feat"))
+ permissions:
+   contents: read
+@@ -47,7 +50,41 @@ env:
+   DERIVED_DATA: /Users/runner/purge-ci/DerivedData
+ 
+ jobs:
++  # The checks that need no Xcode run on Linux, on every event, so a pull
++  # request still gets them without the Release build.
++  checks:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++        with:
++          persist-credentials: false
 +
-+        #expect(found(home) == [".grok/worktrees/app/feat"])
-+    }
++      - name: Lint design tokens
++        run: node scripts/lint-design-tokens.mjs
 +
-     @Test
-     func groupingFoldersAreNeverLeaves() throws {
-         let home = try makeHome()
-@@ -152,6 +171,80 @@ struct AgentWorktreeScanPolicyTests {
-         #expect(found(home).isEmpty)
-     }
- 
-+    /// The scan's in-use check runs again right before the move (#528): a process,
-+    /// a Cursor window or an unreadable process list arriving after the scan keeps
-+    /// the worktree out of the Trash. The home is resolved because the temp folder
-+    /// sits behind the `/var` link.
-+    @Test
-+    func theMoveCheckReadsTheInUseStateAgain() throws {
-+        let home = try makeHome().resolvingSymlinksInPath()
-+        defer { try? FileManager.default.removeItem(at: home) }
-+        let leaf = try orphan(at: home.appendingPathComponent(".grok/worktrees/app/feat"))
-+        let passes = { (live: AgentWorktreeScanPolicy.LiveContext) in
-+            AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: live)
-+        }
-+        #expect(passes(idle))
++      - name: Check translations
++        run: python3 scripts/check-localization.py
 +
-+        var working = idle
-+        working.processWorkingDirectories = [leaf.appendingPathComponent("src").path]
-+        #expect(!passes(working))
++      - name: Test the translation check
++        run: python3 -m unittest discover -s scripts -p 'test_*.py'
 +
-+        var unreadable = idle
-+        unreadable.processWorkingDirectories = nil
-+        #expect(!passes(unreadable))
-+
-+        var openInCursor = idle
-+        openInCursor.openWorkspacePaths = [leaf.path]
-+        #expect(!passes(openInCursor))
-+    }
-+
-+    /// A Git lock that appears after the scan keeps the worktree out of the Trash.
-+    /// The leaf's admin folder names another checkout, so it reads as orphaned and
-+    /// the lock is the only thing in the way.
-+    @Test
-+    func aGitLockAfterTheScanFailsTheMoveCheck() throws {
-+        let fm = FileManager.default
-+        let home = try makeHome().resolvingSymlinksInPath()
-+        defer { try? fm.removeItem(at: home) }
-+        let leaf = home.appendingPathComponent(".grok/worktrees/app/feat", isDirectory: true)
-+        let adminDir = home.appendingPathComponent("repo/.git/worktrees/feat", isDirectory: true)
-+        let other = home.appendingPathComponent("other", isDirectory: true)
-+        try fm.createDirectory(at: leaf, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: adminDir, withIntermediateDirectories: true)
-+        try fm.createDirectory(at: other, withIntermediateDirectories: true)
-+        try Data().write(to: other.appendingPathComponent(".git"))
-+        try "\(other.path)/.git\n".write(to: adminDir.appendingPathComponent("gitdir"), atomically: true, encoding: .utf8)
-+        try "gitdir: \(adminDir.path)\n".write(to: leaf.appendingPathComponent(".git"), atomically: true, encoding: .utf8)
-+        #expect(AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: idle))
-+
-+        try Data().write(to: adminDir.appendingPathComponent("index.lock"))
-+        #expect(!AgentWorktreeScanPolicy.passesImmediateTrashBoundary(leaf, home: home, live: idle))
-+    }
-+
-+    /// `FileDeleter` asks the agent worktree check once before sizing and again in
-+    /// its last move check, after sizing (#5
-```
-
-**File**: `docs/features.md` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ In **Settings → Cleaning**, choose **Projects count as stale after** (1 month
++  # The Release build runs only on pushes to main and on v* tags. Pull
++  # requests skip it: the test job's Debug build compiles the same targets
++  # and stops on the same type errors, and on a pull request that changed
++  # Swift the optimized whole-module compile took 6 to 7.5 min of this job's
++  # 7 to 10. Making a dSYM took about 4 s.
++  #
++  # What pull requests no longer check is the optimizer, which a Debug build
++  # never runs. It crashed three times on pull requests in November 2026
++  # (#96, #450, #457), each time in EarlyPerfInliner on the deinit of a class
++  # that was generic or nested in a generic type (swiftlang/swift#90150); see
++  # the comments in ScanListKeyboard.swift, SettingsGuidePanel.swift and
++  # UninstallView.swift. A crash like that now fails main's build after the
++  # merge instead. Before merging such a class, run a local
++  # `xcodebuild -configuration Release build`.
+   build:
++    if: github.event_name == 'push'
+     runs-on: macos-26
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+@@ -68,18 +105,6 @@ jobs:
+           key: compile-cache-build-${{ steps.xcode.outputs.build }}-${{ github.sha }}
+           restore-keys: compile-cache-build-${{ steps.xcode.outputs.build }}-
  
- Developer projects also come from the folders and drives you add under **Settings → Other folders to scan**. Projects found outside your home folder are always Check First, so Clean Safe Items and scheduled cleans never take them. A folder you add inside your home folder keeps the usual rules. Without Full Disk Access, only added folders inside your home folder are searched.
- 
--Git worktrees made by AI coding tools (Cursor, Codex, Conductor, T3 Code, and Claude Code) appear under **Orphaned Git Worktrees** only once their repository no longer lists them. A worktree Git still lists never appears there however old it is. It can appear under **Finished Git worktrees** instead, but only once everything in it is already in the default branch, and never while a terminal or agent is working inside it.
-+Git worktrees made by AI coding tools (Cursor, Codex, Conductor, T3 Code, Grok Build, and Claude Code) appear under **Orphaned Git Worktrees** only once their repository no longer lists them. A worktree Git still lists never appears there however old it is. It can appear under **Finished Git worktrees** instead, but only once everything in it is already in the default branch, and never while a terminal or agent is working inside it.
- 
- ## Large Files
- 
-```
-
-**File**: `purge/Services/AgentWorktreeScanPolicy.swift` (modified, +28/-7)
-```diff
-@@ -18,7 +18,8 @@ nonisolated enum AgentWorktreeScanPolicy {
-         ".cursor/worktrees",    // Cursor
-         ".codex/worktrees",     // Codex app
-         "conductor/workspaces", // Conductor
--        ".t3/worktrees"         // T3 Code
-+        ".t3/worktrees",        // T3 Code
-+        ".grok/worktrees"       // Grok Build's terminal app (#528)
-     ]
- 
-     /// Claude Code puts them inside the project: `<project>/.claude/worktrees/<name>`.
-@@ -160,21 +161,41 @@ nonisolated enum AgentWorktreeScanPolicy {
-         return !name.isEmpty && !name.contains("/")
-     }
- 
--    /// The last check before Trash: the path shape, and the repository still not
--    /// listing the folder. A checkout its repository lists fails here, even if the
--    /// repository took it back after the scan; it can go only as a finished
--    /// worktree (#483), which `FinishedWorktreeScanPolicy` checks before the move.
-+    /// The last check before Trash: the path shape, the repository still not
-+    /// listing the folder, and nothing using it now. A checkout its repository
-+    /// lists fails here, even if the repository took it back after the scan; it
-+    /// can go only as a finished worktree (#483), which `FinishedWorktreeScanPolicy`
-+    /// checks before the move. The scan's in-use check is read again, because a
-+    /// process, a Cursor window or a Git lock can arrive between the scan and the
-+    /// move (#528). `live` is for tests; nil reads the Mac as it is.
-     static func passesImmediateTrashBoundary(
-         _ url: URL,
--        home: URL = FileManager.default.homeDirectoryForCurrentUser
-+        home: URL = FileManager.default.homeDirectoryForCurrentUser,
-+        live: LiveContext? = nil
-     ) -> Bool {
-         let path = url.standardizedFileURL.path
-         let homePath = home.standardizedFileURL.path
-         guard isWhitelistedHomeRootPath(path, home: homePath)
-                 || isWhitelistedProjectWorktreePath(path, home: homePath) else {
-             return false
-         }
--        return GitWorktreeRegistration.state(of: URL(fileURLWithPath: path, isDirectory: true)) == .orphaned
-+        let worktree = URL(fileURLWithPath: path, isDirectory: true)
-+        guard GitWorktreeRegistration.state(of: worktree) == .orphaned else { return false }
-+        return !isLive(worktree, live: live ?? .current(home: home))
-+    }
-+
-+    /// The part of `FileDeleter`'s move check that is this policy's, run again
-+    /// right before the move, after sizing, which can take a while (#528). A path
-+    /// shaped like an agent worktree must pass `passesImmediateTrashBoundary`,
-+    /// unless git lists it: a finished worktree (#483) has its own check. Any
-+    /// other path is not this policy's and passes.
-+    static func passesMoveCheck(_ url: URL, home: String, live: LiveContext? = nil) -> Bool {
-+        let homeURL = URL(fileURLWithPath: home, isDirectory: true)
-+        guard looksLikeAgentWorktreePath(url, home: homeURL),
-+              !FinishedWorktreeScanPolicy.isRegisteredWorktree(url) else {
-+            return true
-+        }
-+        return passesImmediateTrashBoundary(url, home: homeURL, live: live)
-     }
- 
-     // MARK: - Layout
-```
-
-**File**: `purge/Services/DeletionSafetyPolicy.swift` (modified, +2/-2)
-```diff
-@@ -2065,8 +2065,8 @@ enum DeletionSafetyPolicy {
-             return .allow
-         }
-         // Agent worktree leaves under the tools' own home folders (Cursor, Codex,
--        // Conductor, T3 Code). Whether one is orphaned is a scan and trash-time
--        // check; this only proves the path is that kind of folder.
-+        // Conductor, T3 Code, Grok Build). Whether one is orphaned is a scan and
-+        // trash-time check; this only proves the path is that kind of folder.
-         if AgentWorktreeScanPolicy.isWhitelistedHomeRootPath(path, home: home) {
-             return .allow
-         }
-```
-
-**File**: `purge/Services/FileDeleter.swift` (modified, +4/-1)
-```diff
-@@ -248,7 +248,8 @@ nonisolated final class FileDeleter: Sendable {
- 
-     /// The move check every real clean uses: nvm's rules, then Vite+'s, then
-     /// rustup's, then uv's, then pyenv's, then an Android build-tools or platform version's (#467),
--    /// then an Xcode build folder's (#480), then a finished worktree's (#483), then Claude's Cowork VM disk's (#468), then a browser
-+    /// then an Xcode build folder's (#480), then a finished worktree's (#483), then an orphaned agent
-+    /// worktree's (#528), then Claude's Cowork VM disk's (#468), then a browser
-     /// cache's shape (#440). Tests pass a throwaway home and fake reads to prove each part runs.
-     static func defaultImmediateMoveCheck(
-         home: String = FileManager.default.homeDirectoryForCurrentUser.standardizedFileURL.path,
-@@ -259,6 +260,7 @@ nonisolated final class FileDeleter: Sendable {
-         pyenv: PyenvPythonVersionPolicy.Context? = nil,
-         androidSDKVersions: AndroidSDKVersionPolicy.Context? = nil,
-         openFiles: @escaping OpenFileCheck.Lister = OpenFileCheck.liveListing,
-+        agentWorktreeLive: AgentWorktreeScanPolicy.LiveContext? = nil,
-         coworkVMImage: CoworkVMImageScanPolicy.Context? = nil
-     ) -> @Sendable (URL) -> Bool {
-         { url in
-@@ -270,6 +272,7 @@ nonisolated final class FileDeleter: Sendable {
-                 && AndroidSDKVersionPolicy.passesImmediateTrashBoundary(url, home: home, context: androidSDKVersions)
-                 && XcodeBuildFolderScanPolicy.passesImmediateTrashBoundary(url, home: home, lister: openFiles)
-                 && FinishedWorktreeScanPolicy.passesImmediateTrashBoundary(url, home: home, lister: openFiles)
-+                && AgentWorktreeScanPolicy.passesMoveCheck(url, home: home, live: agentWorktreeLive)
-                 && CoworkVMImageScanPolicy.passesImmediateTrashBoundary(url, home: home, context: coworkVMImage)
-                 && SafetyTierList.passesChromiumShapeBoundary(url, home: home)
-         }
+-      - name: Lint design tokens
+-        run: node scripts/lint-design-tokens.mjs
+-
+-      - name: Check translations
+-        run: python3 scripts/check-localization.py
+-
+-      - name: Test the translation check
+-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+-
+-      - name: Check repo weight
+-        run: python3 scripts/check-repo-weight.py
+-
+       # No clean: DerivedData starts empty on every run, and the cache lives
+       # inside it.
+       - name: Build (unsigned)
 ```
 
 ---
 
-### Incident Patch 3: `e105c623` (2026-12-05)
-**Commit Message**: fix: add pt-BR text for the startup items strings (#532)
+### Incident Patch 3: `410d085e` (2026-12-07)
+**Commit Message**: ci: cancel old pull request runs and skip docs-only builds (#541) (#542)
 
-pt-BR (#517) and startup items (#525) merged back to back, and #525's 22 new strings had no pt-BR text, so the translation check failed on main and on every open PR. This adds them, using the terms the pt-BR file already uses (Lixo, Itens de Início, Reinicie o Mac). The translation check, its 7 tests, the design lint and the repo weight check pass.
+A new push to a pull request now cancels the Build run before it. Runs on
+main each get their own concurrency group, so none is cancelled or left
+waiting.
 
-**File**: `purge/pt-BR.lproj/Localizable.strings` (modified, +24/-0)
+Build skips changes that only touch markdown, docs/, Assets/ or LICENSE.
+Nothing the build or the tests read lives there.
+
+The repo weight check now also runs in its own workflow on every change,
+because docs-only changes are the ones most likely to add a screenshot or a
+large image.
+
+**File**: `.github/workflows/build.yml` (modified, +21/-0)
 ```diff
-@@ -1677,3 +1677,27 @@
- "App updates" = "Atualizações de apps";
+@@ -1,10 +1,31 @@
+ name: Build
  
- "The picture could not be made." = "Não foi possível criar a imagem.";
++# A change that only touches markdown, docs/, README and DMG art in Assets/,
++# or LICENSE builds nothing, so it skips this workflow. Nothing the build or
++# the tests read lives there: the app's own images are in purge/ and
++# purge.icon/. The repo weight check still runs on those changes, in
++# repo-weight.yml.
+ on:
+   push:
+     branches: [main]
++    paths-ignore:
++      - "**/*.md"
++      - "docs/**"
++      - "Assets/**"
++      - "LICENSE"
+   pull_request:
+     branches: [main]
++    paths-ignore:
++      - "**/*.md"
++      - "docs/**"
++      - "Assets/**"
++      - "LICENSE"
 +
-+/* Startup items and helper tools left after an uninstall (#462) */
-+"Helper Tools" = "Ferramentas Auxiliares";
-+"Startup items that run the app" = "Itens de início que executam o app";
-+"Startup items listed under the app, check each one" = "Itens de início listados sob o app, verifique cada um";
-+"Helper tools that run as root, check each one" = "Ferramentas auxiliares que rodam como root, verifique cada uma";
-+"Startup items whose program is gone" = "Itens de início cujo programa não existe mais";
-+"Startup items whose apps are gone" = "Itens de início cujos apps não existem mais";
-+"Starts a program inside this app" = "Inicia um programa dentro deste app";
-+"Listed under this app, but runs a program outside it" = "Listado sob este app, mas executa um programa fora dele";
-+"Runs as root for a startup item of this app" = "Roda como root para um item de início deste app";
-+"Starts a program that is no longer on this Mac" = "Inicia um programa que não está mais neste Mac";
-+"Names only apps that are no longer on this Mac" = "Cita apenas apps que não estão mais neste Mac";
-+"A startup item that runs part of %@ in the background. It stops working once the app is gone." = "Um item de início que executa parte de %@ em segundo plano. Ele para de funcionar quando o app sai do Mac.";
-+"Reinstalling %@ puts it back." = "Reinstalar %@ o traz de volta.";
-+"A startup item that macOS lists under %@ in Login Items & Extensions. The program it runs is outside the app, so another app from the same developer may use it too. Check before removing." = "Um item de início que o macOS lista sob %@ em Itens de Início e Extensões. O programa que ele executa fica fora do app, então outro app do mesmo desenvolvedor também pode usá-lo. Verifique antes de remover.";
-+"Removed items go to the Trash, so you can put them back until you empty it. Reinstalling %@ also puts it back." = "Itens removidos vão para o Lixo, então você pode recuperá-los até esvaziá-lo. Reinstalar %@ também o traz de volta.";
-+"A helper tool that runs as root for a startup item of %@. Another app from the same developer may use it too. Check before removing." = "Uma ferramenta auxiliar que roda como root para um item de início de %@. Outro app do mesmo desenvolvedor também pode usá-la. Verifique antes de remover.";
-+"This startup item belongs to apps that are no longer on this Mac, and no installed app claims it. It may keep running in the background until you restart. Check the name before removing it." = "Este item de início pertence a apps que não estão mais neste Mac, e nenhum app instalado o reivindica. Ele pode continuar rodando em segundo plano até você reiniciar. Verifique o nome antes de removê-lo.";
-+"This startup item starts a program that is no longer on this Mac, and no installed app claims it, so it does nothing now. Check the name before removing it." = "Este item de início inicia um programa que não está mais neste Mac, e nenhum app instalado o reivindica, então ele não faz nada agora. Verifique o nome antes de removê-lo.";
-+"A startup item whose apps are no longer on this Mac runs this helper tool, and no installed app claims it. Check the name before removing it." = "Um item de início cujos apps não estão mais neste Mac executa esta ferramenta auxiliar, e nenhum app instalado a reivindica. Verifique o nome antes de removê-la.";
-+"Restart your Mac to start paused startup items again." = "Reinicie o Mac para iniciar de novo os itens de início pausados.";
-+"Restart your Mac to finish removing startup items." = "Reinicie o Mac para terminar de remover os itens de início.";
-+"Empty your Trash, then restart your Mac to finish." = "Esvazie o Lixo e reinicie o Mac para terminar.";
++# A new push to a pull request cancels the run before it. Each run on main
++# gets its own group, so none is cancelled or left waiting behind another.
++concurrency:
++  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+ 
+ permissions:
+   contents: read
+```
+
+**File**: `.github/workflows/repo-weight.yml` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++name: Repo weight
++
++# Keeps screenshots and oversized files out of the repo (#403). It runs on
++# every change, unlike build.yml, which skips docs-only changes: those are
++# the ones most likely to add a screenshot or a large README image.
++on:
++  push:
++    branches: [main]
++  pull_request:
++    branches: [main]
++
++# A new push to a pull request cancels the run before it. Each run on main
++# gets its own group, so none is cancelled or left waiting behind another.
++concurrency:
++  group: repo-weight-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
++
++permissions:
++  contents: read
++
++jobs:
++  repo-weight:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++        with:
++          persist-credentials: false
++
++      - name: Check repo weight
++        run: python3 scripts/check-repo-weight.py
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #535** (2026-12-05): feat: move Large Files to another drive (#434) (@jithin-sabu)
-- **PR #533** (2026-12-05): feat: list every git worktree with its pull request state (#530) (@jithin-sabu)
-- **PR #532** (2026-12-05): fix: add pt-BR text for the startup items strings (#525) (@jithin-sabu)
-- **PR #531** (2026-12-05): fix: size the open folder first when Everything else is measured again (#527) (@jithin-sabu)
-- **PR #529** (2026-12-05): feat: find Grok Build worktrees (#528) (@jithin-sabu)
-- **PR #525** (2026-12-05): feat: remove leftover startup items and helper tools after uninstall (#462) (@jithin-sabu)
+- **PR #558** (2026-12-08): docs: list the Turkish README in CLAUDE.md (@jithin-sabu)
+- **PR #555** (closed): feat: show the Git Worktrees card when every worktree is kept (#534) (@jithin-sabu)
+- **PR #554** (2026-12-08): ci: build once for the tests and drop coverage and full logs (#553) (@jithin-sabu)
+- **PR #552** (2026-12-08): refactor: split the largest view files and type-check them faster (#551) (@jithin-sabu)
+- **PR #550** (2026-12-07): test: share version-manager test helpers and trim recap renders (#549) (@jithin-sabu)
+- **PR #548** (2026-12-07): ci: skip the Release build on pull requests (#547) (@jithin-sabu)
 
 ---
 
@@ -1977,59 +1764,33 @@ pt-BR (#517) and startup items (#525) merged back to back, and #525's 22 new str
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. size the open folder first when Everything else is measured again
+## X. test: catch the pipe leak in 60 runs instead of 3,000
 
 **RULE**:
-When implementing operations in `PurgeTests/EverythingElseFolderTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/FolderWalkerTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9ee7e65`: size the open folder first when Everything else is measured again. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cf9b064`: test: catch the pipe leak in 60 runs instead of 3,000. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/EverythingElseFolderTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/FolderWalkerTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Closing Work while the next walk sizes it again drops that sizing,
-        #expect(store.everythingElseFolderContents["\(base)/Work"] == nil)
-        // A folder closed under one that stays open: Renders is sized first
-        // (#527), closed while held, so that sizing is thrown away; Work is
-        // sized after it, and Renders' old sizes go when the walk lands.
-        #expect(fake.everythingElseFolderRequests.last?.path == renders)
-        #expect(fake.everythingElseFolderRequests.count == requests + 2)
-        #expect(store.everythingElseFolderContents[renders] == nil)
-        // Work is sized again before a walk (#527), and the walk is stopped:
-        // Work keeps its new tiles, the map keeps the walk it showed, and Work
-        // is not sized a third time.
-        fake.holdsEverythingElse = true
-        let walks = fake.everythingElseAccesses.count
-        #expect(await eventually { fake.everythingElseAccesses.count == walks + 1 })
-        store.stopEverythingElse()
-        fake.holdsEverythingElse = false
-        f
+        // Without this the pipe stays open until an autorelease pool drains, and
+        // ProcessRunnerTests counts it as a leak when the two run at once.
+        defer { try? pipe.fileHandleForReading.close() }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        // Closing Work while the next walk sizes it again stops that sizing,
-        #expect(store.everythingElseStaleContents.contains("\(base)/Work"))
-        // A folder closed under one that stays open: Work is sized again, the
-        // sizing of Renders is thrown away, and Renders stays stale.
-        #expect(store.everythingElseStaleContents.contains(renders))
-        // A new walk starts while the sizing runs, and is stopped: Work, still
-        // open, is sized again against the figures back on screen.
-        fake.holdsEverythingElse = true
-        store.measureEverythingElseAgain()
-        #expect(await eventually { store.scanQueue.active == .everythingElse })
-        store.stopEverythingElse()
-        #expect(await eventually { isIdle(store) && !store.everythingElseStaleContents.contains("\(base)/Work") })
-        #expect(fake.everythingElseFolderRequests.count == requests + 2)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9ee7e65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cf9b064` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

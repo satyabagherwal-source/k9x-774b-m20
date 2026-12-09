@@ -17436,3 +17436,6 @@ Every entry in this ledger must capture:
 | `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `36d0b1e0` | Multi-dimensional audit evidence | 2026-12-09T06:26:13.781Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `dbe00de7` | Multi-dimensional audit evidence | 2026-12-09T06:26:17.870Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `8f29360f` | Multi-dimensional audit evidence | 2026-12-09T06:26:21.607Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-09T06:36:49.924Z |
+| `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `00812470` | Multi-dimensional audit evidence | 2026-12-09T06:36:58.158Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `c8d6088d` | Multi-dimensional audit evidence | 2026-12-09T06:37:05.032Z |

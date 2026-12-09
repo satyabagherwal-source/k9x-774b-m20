@@ -4,24 +4,24 @@
 {
   "source_repository": "jithin-sabu/purge-app",
   "source_url": "https://github.com/jithin-sabu/purge-app",
-  "source_version": "bf6a4f40",
+  "source_version": "00812470",
   "license": "MIT",
-  "timestamp": "2026-12-03T15:00:49.095Z",
+  "timestamp": "2026-12-09T06:36:58.506Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jithin-sabu-purge-app",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `bf6a4f40`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T15:00:49.095Z`  
+> **Provenance**: Harvested from [jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app) (Revision: `00812470`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T06:36:58.506Z`  
 > **Learning ID**: `learn-github-jithin-sabu-purge-app`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jithin-sabu/purge-app:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jithin-sabu-purge-app-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jithin-sabu/purge-app](https://github.com/jithin-sabu/purge-app))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:00:47.388Z  
+> **Harvest Timestamp**: 2026-12-09T06:36:56.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free up your Mac. Safely. A free, open-source native Mac app that clears the cache and junk your Mac piles up on its own. Files go to the Trash by default, so you can put them back.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 2077 stars
+- **Stars / Engagement**: 2124 stars
 
 ---
 
@@ -64,7 +64,10 @@ import Foundation
 /// Ops: `load`, `asset-type` {assetSet}, `reset` {assetSets}, `unsubscribe`
 /// {subscriber, names}, `subscribe` {subscriber, subscriptions: [{name,
 /// usageAliasCandidates, assetSetUsages}]}, where each alias lists the values
-/// to try in order and gets the first this macOS knows. Every op refuses what it is not given:
+/// to try in order and gets the first this macOS knows. Two ops send nothing
+/// to the service: `validate` takes `subscribe`'s input and only checks it,
+/// and `fingerprint` {assetSets, aliases: {alias: [values]}} reports what this
+/// macOS has (#387). Every op refuses what it is not given:
 /// a reset with no sets is never sent, because the service reads that as all.
 @main
 enum PurgeAssetWorkerMain {
@@ -162,42 +165,44 @@ enum PurgeAssetWorkerMain {
 
         case "subscribe":
             let subscriber = try string(input, "subscriber")
-            guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
-                throw UnifiedAssetCalls.CallError("no subscriptions")
-            }
-            var subscriptions: [AnyObject] = []
-            var sentAliases: [String: [String: String]] = [:]
-            var leftOut: [String: [String]] = [:]
-            for request in requests {
-                let name = try string(request, "name")
-                let usages = request["assetSetUsages"] as? [String: [String: String]] ?? [:]
-                let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
-                // Each alias gets the first value this macOS knows. One it knows
-                // no value for is left out rather than failing the whole request,
-                // the way 27.2's removed GenerativePlayground alias did (#385).
-                var aliases: [String: String] = [:]
-                for alias in candidates.keys.sorted() {
-                    if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
-                        aliases[alias] = value
-                    } else {
-                        leftOut[name, default: []].append(alias)
-                    }
-                }
-                // A subscription with nothing left in it would ask for nothing.
-                guard !aliases.isEmpty || !usages.isEmpty else {
-                    throw UnifiedAssetCalls.CallError(
-                        "this macOS knows none of the usage aliases for \(name): \(candidates.keys.sorted().joined(separator: ", "))")
-                }
-                sentAliases[name] = aliases
-                subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
-            }
+            let checked = try checkedSubscriptions(input)
             try UnifiedAssetCalls.send([
-                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": subscriptions, "UserInitiated": true,
+                "Operation": "Subscribe", "Subscriber": subscriber, "Subscriptions": checked.subscriptions,
+                "UserInitiated": true,
             ], timeout: 60)
             return [
-                "subscribed": requests.compactMap { $0["name"] as? String },
-                "usageAliases": sentAliases,
-                "leftOut": leftOut,
+                "subscribed": checked.names,
+                "usageAliases": checked.aliases,
+                "leftOut": checked.leftOut,
+            ]
+
+        case "validate":
+            // subscribe's checks, and nothing sent: no row is written (#387).
+            let checked = try checkedSubscriptions(input)
+            return ["valid": checked.names, "usageAliases": checked.aliases, "leftOut": checked.leftOut]
+
+        case "fingerprint":
+            let sets = (input["assetSets"] as? [String] ?? []).filter { !$0.isEmpty }
+            let aliases = input["aliases"] as? [String: [String]] ?? [:]
+            var types: [String: Any] = [:]
+            for set in sets { types[set] = ((try? UnifiedAssetCalls.assetType(forSet: set)) ?? nil) ?? NSNull() }
+            // A probe that throws, as when the validator is gone, ends the
+            // probing but keeps the asset types and the interface report,
+            // which say what changed.
+            var accepted: [String: [String]] = [:]
+            var probeError: Any = NSNull()
+            do {
+                for alias in aliases.keys.sorted() {
+                    accepted[alias] = try (aliases[alias] ?? []).sorted().filter {
+                        try UnifiedAssetCalls.accepts(alias: alias, value: $0)
+                    }
+                }
+            } catch {
+                probeError = describe(error)
+            }
+            return [
+                "assetTypes": types, "interface": UnifiedAssetCalls.interfaceReport(sampleSet: sets.first),
+                "acceptedValues": accepted, "probeError": probeError,
             ]
 
         default:
@@ -205,24 +210,56 @@ enum PurgeAssetWorkerMain {
         }
     }
 
-    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
-    /// else a reply carries becomes its description rather than failing the reply.
-    private static func jsonSafe(_ value: Any) -> Any {
-        switch value {
-        case let dictionary as [String: Any]:
-            var out: [String: Any] = [:]
-            for (key, inner) in dictionary { out[key] = jsonSafe(inner) }
-            return out
-        case let array as [Any]:
-            return array.map(jsonSafe)
-        case is String, is NSNumber, is NSNull:
-            return value
-        default:
-            return String(describing: value)
+    /// The subscriptions in `input`, each alias set to the first value this
+    /// macOS knows and each checked with `isValid:error:`. Sends nothing.
+    private static func checkedSubscriptions(_ input: [String: Any]) throws
+        -> (subscriptions: [AnyObject], names: [String], aliases: [String: [String: String]], leftOut: [String: [String]]) {
+        guard let requests = input["subscriptions"] as? [[String: Any]], !requests.isEmpty else {
+            throw UnifiedAssetCalls.CallError("no subscriptions")
         }
+        var subscriptions: [AnyObject] = []
+        var sentAliases: [String: [String: String]] = [:]
+        var leftOut: [String: [String]] = [:]
+        for request in requests {
+            let name = try string(request, "name")
+            // A model this macOS doesn't know would fail the whole request,
+            // so it is left out like an unknown alias (#387).
+            var usages: [String: [String: String]] = [:]
+            for (set, models) in request["assetSetUsages"] as? [String: [String: String]] ?? [:] {
+                for model in models.keys.sorted() {
+                    if try UnifiedAssetCalls.accepts(model: model, inSet: set) {
+                        usages[set, default: [:]][model] = models[model]
+                    } else {
+                        leftOut[name, default: []].append("\(set) \(model)")
+                    }
+                }
+            }
+            let candidates = request["usageAliasCandidates"] as? [String: [String]] ?? [:]
+            // Each alias gets the first value this macOS knows. One it knows
+            // no value for is left out rather than failing the whole request,
+            // the way 27.2's removed GenerativePlayground alias did (#385).
+            var aliases: [String: String] = [:]
+            for alias in candidates.keys.sorted() {
+                if let value = try UnifiedAssetCalls.firstKnownValue(forAlias: alias, candidates: candidates[alias] ?? []) {
+                    aliases[alias] = value
+                } else {
+                    leftOut[name, default: []].append(alias)
+                }
+            }
+            // A subscription with nothing left in it would ask for nothing.
+            guard !aliases.isEmpty || !usages.isEmpty else {
+                throw UnifiedAssetCalls.CallError(
+                    "this macOS knows none of the usage aliases or models for \(name): "
+                        + (leftOut[name] ?? []).joined(separator: ", "))
+            }
+            sentAliases[name] = aliases
+            subscriptions.append(try UnifiedAssetCalls.makeSubscription(name: name, assetSetUsages: usages, usageAliases: aliases))
+        }
+        return (subscriptions, requests.compactMap { $0["name"] as? String }, sentAliases, leftOut)
     }
-}
 
+    /// JSON can hold strings, numbers, bools, arrays and dictionaries; anything
+    /// else a repl
 ```
 
 ### Core Architecture Module: `PurgeAssetWorker/UnifiedAssetCalls.swift`
@@ -303,6 +340,64 @@ enum UnifiedAssetCalls {
         return nil
     }
 
+    /// Whether macOS accepts `value` for `alias`, by the same `isValid:error:`
+    /// check `firstKnownValue` uses. Sends nothing (#387).
+    static func accepts(alias: String, value: String) throws -> Bool {
+        let subscription = try newSubscription(name: "purge.aliasCheck", assetSetUsages: [:], usageAliases: [alias: value])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether macOS knows `model` in `assetSet`, by a subscription that asks
+    /// for it alone. `isValid:error:` refuses a name it doesn't know ("unknown
+    /// usage type", checked on 27.0), and one refused name fails the whole
+    /// request, so names saved on disk are checked one by one first (#387).
+    static func accepts(model: String, inSet assetSet: String) throws -> Bool {
+        let subscription = try newSubscription(
+            name: "purge.modelCheck", assetSetUsages: [assetSet: [model: "ENABLED"]], usageAliases: [:])
+        return try validationError(subscription) == nil
+    }
+
+    /// Whether each class and method Purge calls is there, by name, for the
+    /// fingerprint of a macOS build (#387). Every call goes through `message`,
+    /// which checks `responds(to:)` first, so a renamed method shows as false
+    /// instead of crashing the worker before it replies.
+    static func interfaceReport(sampleSet: String?) -> [String: Bool] {
+        _ = dlopen(frameworkPath, RTLD_NOW)
+        var report: [String: Bool] = [:]
+        let manager: AnyClass? = NSClassFromString("UAFConfigurationManager")
+        report["UAFConfigurationManager"] = manager != nil
+        report["+[UAFConfigurationManager defaultManager]"] = manager.map { class_getClassMethod($0, Selector(("defaultManager"))) != nil } ?? false
+        report["-[UAFConfigurationManager getAssetSet:]"] = manager.map { class_getInstanceMethod($0, Selector(("getAssetSet:"))) != nil } ?? false
+        // The set object's class is private and unnamed here, so the method
+        // is checked on what getAssetSet: returns for a set this macOS knows.
+        let sample = sampleSet.flatMap { name in
+            (try? configurationManager()).flatMap { message($0, "getAssetSet:", name) }
+        }
+        report["autoAssetType on getAssetSet:'s answer"] = sample?.responds(to: Selector(("autoAssetType"))) ?? false
+        let interfaceClass: AnyClass? = NSClassFromString("UAFXPCProxyServiceInterface")
+        report["+[UAFXPCProxyServiceInterface defaultInterface]"] = interfaceClass.map {
+            class_getClassMethod($0, Selector(("defaultInterface"))) != nil
+        } ?? false
+        if let interfaceClass,
+           let interface = message(interfaceClass as AnyObject, "defaultInterface") as? NSXPCInterface {
+            let selector = Selector(("operationWithConfig:completion:"))
+            report["operationWithConfig:completion:"] =
+                protocol_getMethodDescription(interface.protocol, selector, true, true).name != nil
+                || protocol_getMethodDescription(interface.protocol, selector, false, true).name != nil
+        } else {
+            report["operationWithConfig:completion:"] = false
+        }
+        let subscription: AnyClass? = NSClassFromString("UAFAssetSetSubscription")
+        report["UAFAssetSetSubscription NSSecureCoding"] = subscription.map { class_conformsToProtocol($0, NSSecureCoding.self) } ?? false
+        report["-[UAFAssetSetSubscription initWithName:assetSets:usageAliases:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("initWithName:assetSets:usageAliases:"))) != nil
+        } ?? false
+        report["-[UAFAssetSetSubscription isValid:error:]"] = subscription.map {
+            class_getInstanceMethod($0, Selector(("isValid:error:"))) != nil
+        } ?? false
+        return report
+    }
+
     /// Sends one operation to the subscription service and waits for its reply.
     /// `config` carries "Operation" and its arguments. Throws on a missing
     /// interface, a transport error, a timeout, or an error reply.
@@ -348,73 +443,7 @@ enum UnifiedAssetCalls {
         let finish: (Error?) -> Void = { error in
             lock.lock()
             defer { lock.unlock() }
-            guard !finished else { return }
-            finished = true
-            replyError = error
-            done.signal()
-        }
-        let proxy = connection.remoteObjectProxyWithErrorHandler { error in finish(error) } as AnyObject
-        let completion: @convention(block) (NSError?) -> Void = { error in finish(error) }
-        // Blocks are objects; this hands the completion over as one.
-        let completionObject = unsafeBitCast(completion, to: AnyObject.self)
-        // The method is `oneway void`: the returned value means nothing and is left alone.
-        _ = proxy.perform(selector, with: config as NSDictionary, with: completionObject)
-
-        let waited = done.wait(timeout: .now() + timeout)
-        connection.invalidate()
-        guard waited == .success else {
-            throw CallError("no reply from \(service) in \(Int(timeout)) seconds; the request may still have run")
-        }
-        if let replyError { throw replyError }
-    }
-
-    /// A `UAFAssetSetSubscription` for a Subscribe operation, validated by macOS.
-    /// Built with its initializer's implementation directly, since it takes three
-    /// arguments, and checked against the configuration manager before it is sent.
-    static func makeSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                 usageAliases: [String: String]) throws -> AnyObject {
-        let subscription = try newSubscription(name: name, assetSetUsages: assetSetUsages, usageAliases: usageAliases)
-        if let rejection = try validationError(subscription) { throw rejection }
-        return subscription
-    }
-
-    /// A `UAFAssetSetSubscription`, not yet validated.
-    private static func newSubscription(name: String, assetSetUsages: [String: [String: String]],
-                                        usageAliases: [String: String]) throws -> AnyObject {
-        try load()
-        guard let type = NSClassFromString("UAFAssetSetSubscription") else {
-            throw CallError("UAFAssetSetSubscription is missing")
-        }
-        guard class_conformsToProtocol(type, NSSecureCoding.self) else {
-            throw CallError("UAFAssetSetSubscription is not NSSecureCoding, so it cannot cross XPC")
-        }
-        let initSelector = Selector(("initWithName:assetSets:usageAliases:"))
-        guard let initMethod = class_getInstanceMethod(type, initSelector) else {
-            throw CallError("UAFAssetSetSubscription initializer is missing")
-        }
-        guard let allocated = message(type as AnyObject, "alloc") else {
-            throw CallError("UAFAssetSetSubscription could not be allocated")
-        }
-        typealias Initialize = @convention(c) (AnyObject, Selector, NSString, NSDictionary, NSDictionary) -> Unmanaged<AnyObject>?
-        let initialize = unsafeBitCast(method_getImplementation(initMethod), to: Initialize.self)
-        // alloc gave +1, init consumes it and returns +1.
-        guard let subscription = initialize(
-            allocated, initSelector, name as NSString, assetSetUsages as NSDictionary, usageAliases as NSDictionary
-        )?.takeRetainedValue() else {
-            throw CallError("UAFAssetSetSubscription returned nil")
-        }
-        return subscription
-    }
-
-    /// Why macOS rejects `subscription`, or nil when it accepts it. Throws only
-    /// when the validator itself is missing.
-    private static func validationError(_ subscription: AnyObject) throws -> Error? {
-        let validSelector = Selector(("isValid:error:"))
-        guard let validMethod = class_getInstanceMethod(type(of: subscription), validSelector) else {
-            throw CallError("UAFAssetSetSubscription validator is missing")
-        }
-        let manager = try configurationManager()
-        typealias Validate = @convention(c) (AnyObject, Sel
+            guard !finis
 ```
 
 ### Core Architecture Module: `purge/Models/ScanQueue.swift`
@@ -1371,927 +1400,340 @@ nonisolated enum ContainerAccessGate {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46ee0177` (2026-12-02)
-**Commit Message**: fix: delete Time Machine snapshots one at a time on the startup disk (#519) (#520)
+### Incident Patch 1: `2cf9b064` (2026-12-07)
+**Commit Message**: test: catch the pipe leak in 60 runs instead of 3,000 (#539) (#540)
 
-* fix: delete Time Machine snapshots one at a time on the startup disk (#519)
+The leak test counted every open file in the test process, so it needed
+3,000 children to rise above other tests' pipes. That took 180 s and
+201 s on CI, about 65 ms per child.
 
-Remove deleted each snapshot with tmutil deletelocalsnapshots <date>. The
-manual says that form deletes the date on all mounted disks, so a snapshot on
-another disk in the backup could go without ever being listed, including that
-disk's newest one.
+It now counts only pipes whose child has exited and that are still open
+half a second later. Other tests hold such a pipe only for a moment. In
+a full local run up to 15 showed up in one snapshot, and none was still
+open a second later. A leaked pipe stays open. The pause blocks instead
+of awaiting, so the thread can't drain its autorelease pool and close a
+leak before the second count.
 
-Purge now lists the startup disk's Data volume with diskutil apfs
-listSnapshots -plist and deletes with diskutil apfs deleteSnapshot -uuid: one
-snapshot, by APFS's own identifier, on one volume. It needs no password and no
-Full Disk Access, measured on macOS 27.0. diskutil deletes any snapshot it is
-given, so only a name of the form com.apple.TimeMachine.<date>, ending in
-nothing, .local or .backup, is read in, and the name and identifier are
-checked again before each call.
+Against the ProcessRunner from before #500 the test sees 120 leaked
+pipes over 60 runs. With only the stderr read end left open it sees 60.
+The bound is 20.
 
-What Remove keeps is wider. The newest snapshot is now the last one APFS made,
-by transaction number, not the latest date in a name, so a clock that went
-back no longer picks the wrong one. Every .backup snapshot is kept, since Time
-Machine keeps one for each backup disk. A snapshot that is mounted, or tha
+The git helper in TemporaryGitRepository and the du helper in
+FolderWalkerTests now close their read ends, so they can't add pipes to
+the count.
 
-**File**: `CLAUDE.md` (modified, +1/-1)
+**File**: `PurgeTests/FolderWalkerTests.swift` (modified, +3/-0)
 ```diff
-@@ -60,7 +60,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
-   - Package-manager tools (#225) are the fourth exception. Purge deletes no files there either. It runs the manager's own uninstall (`brew uninstall --formula`, `npm uninstall -g`, `pipx uninstall`, `uv tool uninstall`, `cargo uninstall`) for each tool the user ticked and confirmed, one at a time, with an absolute program path, argv and no shell, through `PackageManagerUninstaller`. It never adds a flag that skips the manager's dependency checks. Names come from folders on disk, so `PackageManager.isValidPackageName` checks them first. Nothing a manager owns is ever a `FileDeleter` candidate.
-   - Homebrew cask apps (#254) are the fifth exception, and use the fourth's runner. `HomebrewCaskCatalog` reads the Caskroom link `Caskroom/<token>/<version>/<App>.app -> /Applications/<App>.app` and nothing else; an app is a cask's only when that link points at its bundle and the cask links no other app, re-read at delete time. A cask that installs several apps is never offered, because `brew uninstall --cask` removes them all. Homebrew's uninstall also runs the cask's own `uninstall` stanza (quit, launchctl, pkgutil, delete, scripts), all of it permanent, and the sheet says so. The review sheet offers two buttons when a cask app's bundle is ticked, Remove with Homebrew and Move All to Trash, and its permanent note says Homebrew deletes the app permanently. Return confirms neither. Purge runs `brew uninstall --cask <token>` through `PackageManagerUninstaller`, never `--force` or `--zap`, then `brew cleanup --scrub <token>` to drop the cask's cached download (a plain `brew cleanup` keeps it), and its own leftover review still moves the rest to the Trash. If Homebrew refuses, the app takes the ordinary Trash route and the completion screen shows Homebrew's message. Clean Safe Items and scheduled cleans never reach this.
-   - Keep Only in iCloud (#106), Finder's Remove Download, is the sixth exception. Purge deletes no files there either. `FileManager.evictUbiquitousItem(at:)` drops the copy on this Mac, and the file stays in iCloud and at its path, so opening it downloads it again. `ICloudDownloadPolicy` is the gate, and `ICloudDownloadRemover` runs it again from disk right before each eviction. The file must sit under a folder Large Files walks, be a regular file with one name (not a link, not hard-linked), be in iCloud, be uploaded, have no sync conflict, be downloaded and current, carry the APFS purgeable flag (`EF_IS_PURGEABLE`, which a Keep Downloaded file lacks), be unchanged for five minutes, and not be open in any process (`OpenFileCheck`; when `lsof` can't be read nothing is evicted). Only `PurgeStore.confirmRemoveDownloads` calls the remover, after the user picks the rows and confirms. Clean Safe Items and scheduled cleans never do. Files in iCloud Drive's own folder (`~/Library/Mobile Documents/com~apple~CloudDocs`) are offered for Keep Only in iCloud only, never for the Trash, because trashing them removes them from every device. `PurgeTests/ICloudDownloadTests.swift` checks each gate.
--  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
-+  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's Data volume with `diskutil apfs listSnapshots -plist` and keeps only names of the form `com.apple.TimeMachine.<date>` with nothing, `.local` or `.backup` after the date, so the `com.apple.os.update-*` ones and other tools' snapshots are never counted or removed. It deletes each one by its APFS UUID with `diskutil apfs deleteSnapshot /System/Volumes/Data -uuid <UUID> -wait`: one snapshot on one volume. It never runs `tmutil deletelocalsnapshots` or `thinlocalsnapshots`. The date form of the first deletes that date on every mounted disk, and its volume form deletes every snapshot. `diskutil` deletes any snapshot it is given, so `LocalSnapshotReader.delete` takes the fresh reading, deletes only `reading.targets(of:)`, and `isD
+@@ -51,6 +51,9 @@ struct FolderWalkerTests {
+         let pipe = Pipe()
+         process.standardOutput = pipe
+         process.standardError = FileHandle.nullDevice
++        // Without this the pipe stays open until an autorelease pool drains, and
++        // ProcessRunnerTests counts it as a leak when the two run at once.
++        defer { try? pipe.fileHandleForReading.close() }
+         guard (try? process.run()) != nil else { return nil }
+         let data = pipe.fileHandleForReading.readDataToEndOfFile()
+         process.waitUntilExit()
 ```
 
-**File**: `PurgeTests/LocalSnapshotReaderTests.swift` (modified, +533/-87)
+**File**: `PurgeTests/ProcessRunnerTests.swift` (modified, +38/-12)
 ```diff
-@@ -4,139 +4,581 @@ import Testing
- 
- @Suite("Only Time Machine snapshots are counted")
- struct LocalSnapshotReaderTests {
--    /// `tmutil listlocalsnapshots /` on a Mac with no Time Machine snapshots: only the
--    /// update snapshots macOS manages.
--    private let updateSnapshotsOnly = """
--        Snapshots for volume group containing disk /:
--        com.apple.os.update-5203530F8BB20B9DABC5CE76A0FFE87CCC885EE69B8A5488C24B458A7555E3AB
--        com.apple.os.update-812A4CBD06167AC3F7093454298849D8371BD030C10902FF624EB9871B6117416A494C9C37F4F7351377AE3D81F3EA01
--        com.apple.os.update-MSUPrepareUpdate
-+    /// `diskutil apfs listSnapshots -plist /System/Volumes/Data` on macOS 27.0 after
-+    /// `tmutil localsnapshot`, twice.
-+    private let twoOnTheDataVolume = Data("""
-+        <?xml version="1.0" encoding="UTF-8"?>
-+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+        <plist version="1.0">
-+        <dict>
-+        	<key>Snapshots</key>
-+        	<array>
-+        		<dict>
-+        			<key>LimitingContainerShrink</key>
-+        			<true/>
-+        			<key>Purgeable</key>
-+        			<true/>
-+        			<key>RevertTo</key>
-+        			<false/>
-+        			<key>RootTo</key>
-+        			<false/>
-+        			<key>SnapshotName</key>
-+        			<string>com.apple.TimeMachine.2026-12-02-150353.local</string>
-+        			<key>SnapshotUUID</key>
-+        			<string>AC422A9D-14DA-4F58-88E6-7B6AF2AB16E0</string>
-+        			<key>SnapshotXID</key>
-+        			<integer>15380263</integer>
-+        		</dict>
-+        		<dict>
-+        			<key>LimitingContainerShrink</key>
-+        			<false/>
-+        			<key>Purgeable</key>
-+        			<true/>
-+        			<key>RevertTo</key>
-+        			<false/>
-+        			<key>RootTo</key>
-+        			<false/>
-+        			<key>SnapshotName</key>
-+        			<string>com.apple.TimeMachine.2026-12-02-150405.local</string>
-+        			<key>SnapshotUUID</key>
-+        			<string>187783DC-32B6-4A82-953E-608D081815D3</string>
-+        			<key>SnapshotXID</key>
-+        			<integer>15380286</integer>
-+        		</dict>
-+        	</array>
-+        </dict>
-+        </plist>
-+        """.utf8)
- 
--        """
-+    /// The same command on a volume with no snapshots.
-+    private let none = Data("""
-+        <?xml version="1.0" encoding="UTF-8"?>
-+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+        <plist version="1.0">
-+        <dict>
-+        	<key>Snapshots</key>
-+        	<array/>
-+        </dict>
-+        </plist>
-+        """.utf8)
- 
--    /// The same Mac after `tmutil localsnapshot`, twice.
--    private let mixed = """
--        Snapshots for volume group containing disk /:
--        com.apple.TimeMachine.2026-10-06-112200.local
--        com.apple.TimeMachine.2026-10-01-090503.local
--        com.apple.os.update-5203530F8BB20B9DABC5CE76A0FFE87CCC885EE69B8A5488C24B458A7555E3AB
--        com.apple.os.update-MSUPrepareUpdate
-+    private func parse(_ entries: [SnapshotFixtures.Entry], mounted: [String] = []) -> LocalSnapshots? {
-+        LocalSnapshotReader.parse(plist: SnapshotFixtures.plist(entries), mountSources: mounted, timeZone: .gmt)
-+    }
-+
-+    private func entry(_ ending: String, order: Int) -> SnapshotFixtures.Entry {
-+        SnapshotFixtures.entry(ending, order: order)
-+    }
-+
-+    @Test func readsWhatDiskutilReports() throws {
-+        let snapshots = try #require(LocalSnapshotReader.parse(plist: twoOnTheDataVolume, mountSources: [], timeZone: .gmt))
-+        #expect(snapshots.all.map(\.name) == [
-+            "com.apple.TimeMachine.2026-12-02-150353.local",
-+            "com.apple.TimeMachine.2026-12-02-150405.local"
-+        ])
-+        #expect(snapshots.all.map(\.uuid) == [
-+            "AC422A9D-14DA-4F58-88E6-7B6AF2AB16E0",
-+            "187783DC-32B6-4A82-953E-608D081815D3"
-+        ])
-+        #expect(snapshots.all.map(\.xid) == [15_380_263, 15_380_286])
-+        #expect(snapshots.all.allSatisfy { $0.isPurgeable && !$0.isMounted })
-+        #expect(snapshots.oldest == date(2026, 12, 2, 15, 3, 53))
-+        #expect(snapshots.newest == date(2026, 12, 2, 15, 4, 5))
-+    }
- 
--        """
-+    @Test func noSnapshotsIsAReadingOfNone() throws {
-+        let snapshots = try #require(LocalSnapshotReader.parse(plist: none, mountSources: []))
-+        #expect(snapshots.count == 0)
-+        #expect(snapshots.oldest == nil)
-+    }
- 
--    @Test func updateSnapshotsAreNotCounted() {
--        #expect(LocalSnapshotReader.parse(updateSnapshotsOnly).count == 0)
-+    /// What `diskutil` prints for a volume that isn't APFS, with exit status 0. It is
-+    /// not a reading of no snapshots.
-+    @Test func outputThatIsNotTheListIsNoReading() {
-+        #expect(LocalSnapshotReader.parse(plist: Data("disk6s1 is not an APFS Volume\n".utf8), mountSources: []) == nil)
-+        #expect(LocalSnapshotReader.parse(plist: Data(), mountSources: []) == nil)
-+        le
-```
-
-**File**: `PurgeTests/LocalSnapshotStoreTests.swift` (modified, +328/-82)
-```diff
-@@ -7,43 +7,73 @@ import Testing
- @MainActor
- @Suite("Local snapshot removal")
- struct LocalSnapshotStoreTests {
--    private static let oldest = "com.apple.TimeMachine.2026-11-01-080000.local"
--    private static let older = "com.apple.TimeMachine.2026-11-01-090000.local"
--    private static let fromBackup = "com.apple.TimeMachine.2026-11-01-100000.backup"
--    private static let newest = "com.apple.TimeMachine.2026-11-01-110000.local"
-+    private static let oldest = "2026-11-01-080000.local"
-+    private static let older = "2026-11-01-090000.local"
-+    private static let fromBackup = "2026-11-01-100000.backup"
-+    private static let newest = "2026-11-01-110000.local"
- 
--    /// A Mac's snapshots as `tmutil` would list and delete them.
--    private final class FakeTimeMachine: @unchecked Sendable {
-+    /// A Mac's snapshots as `diskutil` would list and delete them.
-+    private final class FakeMac: @unchecked Sendable {
-         private let lock = NSLock()
--        private var names: [String]
-+        private var entries: [SnapshotFixtures.Entry]
-+        private var mounted: Set<String> = []
-         private var readable = true
-+        private var backingUp: Bool? = false
-         private var stuck: Set<String> = []
--        private var deleted: [[String]] = []
-+        private var deleted: [String] = []
-+        private var afterEachDelete: (@Sendable (Int) -> Void)?
-         private var available: [Int64]
- 
--        init(_ names: [String], available: [Int64] = []) {
--            self.names = names
-+        /// Snapshots named by their endings, taken in the order given.
-+        init(_ endings: [String], available: [Int64] = []) {
-+            entries = endings.enumerated().map { SnapshotFixtures.entry($1, order: $0 + 1) }
-             self.available = available
-         }
- 
--        var deleteCalls: [[String]] { lock.withLock { deleted } }
-+        /// The identifier of each snapshot a delete was asked for, in order.
-+        var deleteCalls: [String] { lock.withLock { deleted } }
-+
-+        /// Runs after each delete, with how many have been asked for so far.
-+        func onDelete(_ action: @escaping @Sendable (Int) -> Void) { lock.withLock { afterEachDelete = action } }
-+        var names: [String] { lock.withLock { entries.map(\.name) } }
- 
-         func failReadings() { lock.withLock { readable = false } }
-+        func setBackingUp(_ value: Bool?) { lock.withLock { backingUp = value } }
-         /// Time Machine dropping a snapshot on its own.
--        func expire(_ name: String) { lock.withLock { names.removeAll { $0 == name } } }
--        func refuse(stamp: String) { lock.withLock { _ = stuck.insert(stamp) } }
-+        func expire(_ ending: String) { lock.withLock { entries.removeAll { $0.name == SnapshotFixtures.prefix + ending } } }
-+        func mount(_ ending: String) { lock.withLock { _ = mounted.insert(SnapshotFixtures.prefix + ending) } }
-+        func refuse(_ ending: String) { lock.withLock { _ = stuck.insert(SnapshotFixtures.prefix + ending) } }
-+        /// The same name on a new snapshot, with its own identifier.
-+        func replace(_ ending: String, order: Int) {
-+            lock.withLock {
-+                entries.removeAll { $0.name == SnapshotFixtures.prefix + ending }
-+                entries.append(SnapshotFixtures.entry(ending, order: order))
-+            }
-+        }
- 
--        func read() -> LocalSnapshots? {
-+        func rename(_ ending: String, to newEnding: String) {
-             lock.withLock {
--                readable ? LocalSnapshotReader.parse(names.joined(separator: "\n"), timeZone: .gmt) : nil
-+                guard let index = entries.firstIndex(where: { $0.name == SnapshotFixtures.prefix + ending }) else { return }
-+                entries[index].name = SnapshotFixtures.prefix + newEnding
+@@ -138,27 +138,53 @@ struct ProcessRunnerTests {
+     /// so each run must give its pipes back as it returns. The first 1.19.0 build reached
+     /// the open-file limit partway through such a clean and spun in `poll`.
+     ///
+-    /// `/dev/fd` counts every open file in the test process, and other tests run at the
+-    /// same time. Over 3,000 runs a leak of even one descriptor per three runs reaches the
+-    /// bound and fails, while other tests hold a few dozen at most, so their pipes can't
+-    /// decide the result. Every run must launch and succeed, or the count would measure
+-    /// nothing.
++    /// That build left both read ends of every run open, and each one was a pipe whose
++    /// child had exited. This counts only those pipes, so it needs dozens of runs, not
++    /// thousands: a child takes about 65 ms to launch and reap on CI. A leak of one
++    /// descriptor per three runs reaches the bound and fails. Every run must launch and
++    /// succeed, or the count would measure nothing.
++    ///
++    /// Tests running alongside this one can each hold such a pipe for a moment, between
++    /// their child's exit and their close. In a full run up to 15 showed up at once, and
++    /// none was still open a second later. A leaked pipe stays open, so only pipes open
++    /// in both snapshots count. The pause blocks rather than awaits: a suspension could end
++    /// this job and drain the thread's autorelease pool, which would close a leak and hide it.
+     @Test("Many runs from one task give their pipes back")
+     func runsGiveTheirPipesBack() async throws {
+-        func openFileCount() throws -> Int {
+-            try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
+-        }
+-        let runs = 3_000
+-        let before = try openFileCount()
++        let runs = 60
++        let before = try Self.pipesFromFinishedChildren()
+         var succeeded = 0
+         for _ in 0..<runs {
+             if ProcessRunner.run(executablePath: "/usr/bin/true", arguments: [], timeout: 10)?.succeeded == true {
+                 succeeded += 1
              }
          }
- 
--        func delete(_ stamps: [String]) {
-+        func read() -> LocalSnapshots? {
-             lock.withLock {
--                deleted.append(stamps)
--                names.removeAll { name in stamps.contains { !stuck.contains($0) && name.contains($0) } }
-+                readable ? SnapshotFixtures.reading(entries, mounted: mounted) : nil
-+            }
+-        let after = try openFileCount()
++        let afterRuns = try Self.pipesFromFinishedChildren()
++        usleep(500_000)
++        let leaked = afterRuns.intersection(try Self.pipesFromFinishedChildren()).subtracting(before)
+         #expect(succeeded == runs)
+-        #expect(after - before < 1_000, "open files grew from \(before) to \(after) over \(runs) runs")
++        #expect(leaked.count < runs / 3, "\(leaked.count) pipes from finished children stayed open over \(runs) runs")
++    }
++
++    private struct OpenPipe: Hashable {
++        let descriptor: Int32
++        let inode: UInt64
++    }
++
++    /// Open pipes in this process whose writing end is closed. `poll` reports these as
++    /// hung up, and a pipe that a running child still writes to is not. The check reads
++    /// nothing, so it can't take data from another test's pipe.
++    private static func pipesFromFinishedChildren() throws -> Set<OpenPipe> {
++        var pipes = Set<OpenPipe>()
++        for name in try FileManager.default.contentsOfDirectory(atPath: "/dev/fd") {
++            guard let descriptor = Int32(name) else { continue }
++            var info = stat()
++            guard fstat(descriptor, &info) == 0, info.st_mode & S_IFMT == S_IFIFO else { continue }
++            var entry = pollfd(fd: descriptor, events: Int16(POLLIN), revents: 0)
++            guard poll(&entry, 1, 0) == 1, entry.revents & Int16(POLLHUP) != 0 else { continue }
++            pipes.insert(OpenPipe(descriptor: descriptor, inode: info.st_ino))
 +        }
-+
-+        func isBackingUp() -> Bool? { lock.withLock { backingUp } }
-+
-+        func delete(_ snapshots: [LocalSnapshot]) {
-+            let (count, action) = lock.withLock { () -> (Int, (@Sendable (Int) -> Void)?) in
-+                deleted.append(contentsOf: snapshots.map(\.uuid))
-+                let uuids = Set(snapshots.map(\.uuid))
-+                entries.removeAll { uuids.contains($0.uuid) && !stuck.contains($0.name) }
-+                return (deleted.count, afterEachDelete)
-             }
-+            action?(count)
-         }
- 
-         /// Free space, one figure per reading; the last one repeats.
-@@ -55,171 +85,387 @@ struct LocalSnapshotStoreTests {
-             }
-         }
- 
-+        /// What a confirmation opened now would list for these endings.
-+        func
-```
-
-**File**: `PurgeTests/SnapshotDayGroupTests.swift` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+import Foundation
-+import Testing
-+@testable import Purge
-+
-+/// The confirmation lists the snapshots to remove a day at a time: the day once,
-+/// then each time.
-+@Suite("Snapshots to remove are listed by day")
-+struct SnapshotDayGroupTests {
-+    private var calendar: Calendar {
-+        var calendar = Calendar(identifier: .gregorian)
-+        calendar.timeZone = .gmt
-+        return calendar
-+    }
-+
-+    /// Noon on 2 December 2026.
-+    private var now: Date {
-+        calendar.date(from: DateComponents(year: 2026, month: 12, day: 2, hour: 12))!
-+    }
-+
-+    private func groups(_ endings: [String]) -> [SnapshotDayGroup] {
-+        SnapshotDayGroup.groups(of: SnapshotFixtures.reading(endings: endings).all, now: now, calendar: calendar)
-+    }
-+
-+    private func endings(_ group: SnapshotDayGroup) -> [String] {
-+        group.snapshots.map { String($0.name.dropFirst(SnapshotFixtures.prefix.count)) }
-+    }
-+
-+    @Test func eachDayIsOneGroupOldestFirst() {
-+        let groups = groups([
-+            "2026-11-30-181200.local",
-+            "2026-12-01-140300.local", "2026-12-01-150400.local", "2026-12-01-180100.local",
-+            "2026-12-02-080200.local", "2026-12-02-090000.local", "2026-12-02-100100.local"
-+        ])
-+        #expect(groups.map(\.snapshots.count) == [1, 3, 3])
-+        #expect(groups[1].day == String(localized: "Yesterday"))
-+        #expect(groups[2].day == String(localized: "Today"))
-+        #expect(endings(groups[2]) == ["2026-12-02-080200.local", "2026-12-02-090000.local", "2026-12-02-100100.local"])
-+    }
-+
-+    /// An older day gets a short date, not a name. The date is written the way the
-+    /// Mac's own language writes it, so the test formats it the same way: Arabic
-+    /// writes 30 as ٣٠.
-+    @Test func anOlderDayIsADate() {
-+        let day = groups(["2026-11-30-181200.local"])[0].day
-+        var style = Date.FormatStyle.dateTime.month(.abbreviated).day()
-+        style.calendar = calendar
-+        style.timeZone = calendar.timeZone
-+        let november30 = calendar.date(from: DateComponents(year: 2026, month: 11, day: 30))!
-+        #expect(day == november30.formatted(style))
-+        #expect(day != String(localized: "Today"))
-+        #expect(day != String(localized: "Yesterday"))
-+    }
-+
-+    /// The reading is in the order APFS made the snapshots. After the clock went
-+    /// back that is not the order of the times in their names, and the list still
-+    /// shows one group for each day with the times in order.
-+    @Test func aDayIsNeverSplitWhenTheClockWentBack() {
-+        let groups = groups([
-+            "2026-12-02-090000.local", "2026-12-01-180100.local",
-+            "2026-12-02-080200.local", "2026-12-01-140300.local"
-+        ])
-+        #expect(groups.map(\.day) == [String(localized: "Yesterday"), String(localized: "Today")])
-+        #expect(endings(groups[0]) == ["2026-12-01-140300.local", "2026-12-01-180100.local"])
-+        #expect(endings(groups[1]) == ["2026-12-02-080200.local", "2026-12-02-090000.local"])
-+    }
-+
-+    /// Midnight in the calendar's time zone is where one day ends.
-+    @Test func midnightSplitsTheDays() {
-+        let groups = groups(["2026-12-01-235900.local", "2026-12-02-000100.local"])
-+        #expect(groups.map(\.day) == [String(localized: "Yesterday"), String(localized: "Today")])
-+    }
-+
-+    /// Every snapshot handed in is listed once: grouping only arranges them.
-+    @Test func groupingKeepsEverySnapshot() {
-+        let all = SnapshotFixtures.reading(endings: [
-+            "2026-11-30-181200.local", "2026-12-01-140300.backup", "2026-12-01-140300.local",
-+            "2026-12-02-080200.local", "2026-12-02-090000.local"
-+        ]).all
-+        let grouped = SnapshotDayGroup.groups(of: all, now: now, calendar: calendar).flatMap(\.snapshots)
-+        #expect(grouped.count == all.count)
-+        #expect(Set(grouped.map(\.uuid)) == Set(all.map(\.uuid)))
-+    }
-+
-+    @Test func noSnapshotsNoGroups() {
-+        #expect(SnapshotDayGroup.groups(of: [], now: now, calendar: calendar).isEmpty)
-+    }
-+}
-```
-
-**File**: `PurgeTests/Support/SnapshotFixtures.swift` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+import Foundation
-+@testable import Purge
-+
-+/// Local Time Machine snapshots for tests, built the way `diskutil` reports them.
-+enum SnapshotFixtures {
-+    static let prefix = "com.apple.TimeMachine."
-+
-+    /// One entry of `diskutil apfs listSnapshots -plist`.
-+    struct Entry {
-+        var name: String
-+        var uuid: String
-+        var xid: Int
-+        var purgeable: Bool? = true
-+    }
-+
-+    /// A valid snapshot UUID that is different for each number.
-+    static func uuid(_ number: Int) -> String {
-+        String(format: "00000000-0000-4000-8000-%012d", number)
-+    }
-+
-+    /// `com.apple.TimeMachine.<ending>` taken as the `order`-th snapshot.
-+    static func entry(_ ending: String, order: Int, purgeable: Bool? = true) -> Entry {
-+        Entry(name: prefix + ending, uuid: uuid(order), xid: 15_380_000 + order, purgeable: purgeable)
-+    }
-+
-+    /// The plist `diskutil apfs listSnapshots -plist` prints for these entries.
-+    static func plist(_ entries: [Entry]) -> Data {
-+        let snapshots = entries.map { entry -> [String: Any] in
-+            var fields: [String: Any] = [
-+                "LimitingContainerShrink": false,
-+                "RevertTo": false,
-+                "RootTo": false,
-+                "SnapshotName": entry.name,
-+                "SnapshotUUID": entry.uuid,
-+                "SnapshotXID": entry.xid
-+            ]
-+            if let purgeable = entry.purgeable { fields["Purgeable"] = purgeable }
-+            return fields
-+        }
-+        return try! PropertyListSerialization.data(fromPropertyList: ["Snapshots": snapshots], format: .xml, options: 0)
-+    }
-+
-+    /// The reading `LocalSnapshotReader` makes of these entries.
-+    static func reading(_ entries: [Entry], mounted: Set<String> = []) -> LocalSnapshots {
-+        LocalSnapshotReader.parse(
-+            plist: plist(entries),
-+            mountSources: mounted.map { "\($0)@/dev/disk3s5" },
-+            timeZone: .gmt
-+        )!
-+    }
-+
-+    /// Snapshots named by their endings, taken in the order given.
-+    static func reading(endings: [String], mounted: Set<String> = []) -> LocalSnapshots {
-+        reading(endings.enumerated().map { entry($1, order: $0 + 1) }, mounted: mounted)
-+    }
-+}
-```
-
-**File**: `README.ar.md` (modified, +1/-1)
-```diff
-@@ -177,7 +177,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
- 
- - أجهزة محاكاة iOS وبيئات تشغيل المحاكاة، عبر أداة `simctl` في Xcode
- - حزمة Metal Toolchain في Xcode، التي ينزّلها Xcode مجددًا عندما يحتاج إليها مشروع
--- اللقطات المحلية لـ Time Machine. يحتفظ Purge بأحدثها وباللقطة الخاصة بآخر نسخة احتياطية
-+- اللقطات المحلية لـ Time Machine. يحتفظ Purge بأحدثها، وبكل لقطة محفوظة من نسخة احتياطية، وبأي لقطة قيد الاستخدام أو يحميها macOS
- - نماذج Apple Intelligence على macOS 27، والتي يستطيع Purge تنزيلها مجددًا
- - أدوات سطر الأوامر وتطبيقات Homebrew، عندما تختار إزالتها بمدير الحزم الخاص بها
- 
-```
-
-**File**: `README.md` (modified, +1/-1)
-```diff
-@@ -167,7 +167,7 @@ Files and folders go to the Trash, and Purge never empties it. A few things can'
- 
- - iOS simulators and simulator runtimes, through Xcode's `simctl`
- - Xcode's Metal Toolchain, which Xcode downloads again when a project needs it
--- Time Machine local snapshots. Purge keeps the newest one and the one from your last backup
-+- Time Machine local snapshots. Purge keeps the newest one, every one kept from a backup, and any that is in use or that macOS protects
- - The Apple Intelligence models on macOS 27, which Purge can download again
- - Command-line tools and Homebrew apps, when you choose to remove them with their package manager
- 
-```
-
-**File**: `README.ru.md` (modified, +1/-1)
-```diff
-@@ -167,7 +167,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
- 
- - Симуляторы iOS и среды выполнения симуляторов, через `simctl` из Xcode
- - Metal Toolchain для Xcode, который Xcode скачивает снова, когда он нужен проекту
--- Локальные снимки Time Machine. Purge оставляет самый новый снимок и снимок вашей последней резервной копии
-+- Локальные снимки Time Machine. Purge оставляет самый новый снимок, все снимки, оставшиеся от резервных копий, и те, что сейчас используются или защищены macOS
- - Модели Apple Intelligence на macOS 27, которые Purge может скачать снова
- - Инструменты командной строки и приложения Homebrew, если вы решите удалить их через их пакетный менеджер
- 
-```
-
----
-
-### Incident Patch 2: `01ead736` (2026-11-29)
-**Commit Message**: feat: offer finished git worktrees and the build folders made from them (#483) (#488)
-
-* feat: offer finished git worktrees and the build folders made from them (#483)
-
-Dev Tools gets a Check First card with one row per finished linked
-worktree. A worktree is finished when its work is in the default branch
-(by ancestry or a merge-tree squash check), git status is empty, no
-commit is missing from its upstream, no stash was made on its branch,
-it is not locked, and no process or editor is using it. Xcode build
-folders built from it are listed under its row and go with it.
-
-Removal moves the worktree to the Trash, then its own folder in
-.git/worktrees, so Git forgets it. Purge never runs git worktree prune.
-Putting both back restores the worktree. Every check runs again right
-before the move.
-
-* fix: tighten the finished worktree checks from review (#483)
-
-A worktree now stays when a .git file or folder sits anywhere inside it,
-when a file is marked assume-unchanged or skip-worktree, when a rebase,
-merge or bisect is under way, when it is in iCloud or a synced folder,
-or when its HEAD moved during the check. An upstream that can't be read
-keeps it. The finish cache tells detached work
-
-**File**: `.github/workflows/site-safety-page.yml` (modified, +4/-0)
-```diff
-@@ -24,6 +24,8 @@ on:
-       - purge/Services/AgentWorktreeScanPolicy.swift
-       - purge/Services/GoModuleCacheScanPolicy.swift
-       - purge/Services/XcodeBuildFolderScanPolicy.swift
-+      - purge/Services/FinishedWorktreeScanPolicy.swift
-+      - purge/Services/GitWorktreeInspector.swift
-       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
-       - purge/Resources/explanations.json
-       - purge/Models/ProjectArtifactCatalog.swift
-@@ -47,6 +49,8 @@ on:
-       - purge/Services/AgentWorktreeScanPolicy.swift
-       - purge/Services/GoModuleCacheScanPolicy.swift
-       - purge/Services/XcodeBuildFolderScanPolicy.swift
-+      - purge/Services/FinishedWorktreeScanPolicy.swift
-+      - purge/Services/GitWorktreeInspector.swift
-       - purge/PrivilegedHelper/MacOSInstallLeftovers.swift
-       - purge/Resources/explanations.json
-       - purge/Models/ProjectArtifactCatalog.swift
-```
-
-**File**: `CLAUDE.md` (modified, +2/-0)
-```diff
-@@ -63,6 +63,7 @@ Cloud sessions run on Linux, so they can build no Swift code. Run the three Linu
-   - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
-   - Uninstall Purge (#330) is the eighth exception: the one place Purge moves its own files. `SelfUninstallPolicy` is the gate, run again from disk right before each move. The app moves only when it is the running copy's own bundle (same bundle ID, and a signature that satisfies the running process's designated requirement), a real `.app` folder and not a link, not translocated, not in a Trash, and on a writable volume. With the box ticked, the data that moves is exactly Purge's Application Support folder and its `Caches` and `HTTPStorages` folders, matched by exact path, plus a copy of its preferences plist; the defaults domain itself is cleared at quit. The data moves all or nothing (`SelfUninstallPolicy.moveAllOrNothing` puts back what already went when one item fails, and when that fails too the sheet offers no way back to a running Purge). The box is off while Launch Services knows another copy of Purge (`SelfUninstallPolicy.otherCopies`), checked again right before the move, because every copy shares that data: an Xcode build with the released bundle ID once took the installed copy's data this way. The Application Support folder moves only for the released bundle ID. Everything goes to the Trash. Only `SelfUninstaller` calls it, after the user confirms the sheet and every background part reads as off, unless the user picks Uninstall Anyway. Clean Safe Items and scheduled cleans never reach it. `PurgeTests/SelfUninstallPolicyTests.swift` and `SelfUninstallerTests.swift` check each gate.
-   - Xcode components (#132), today the Metal Toolchain, are the ninth exception. Purge deletes no files there either. `xcodebuild -deleteComponent metalToolchain` removes the download from Apple's asset store, and the `<id>.asset` folder on the row is only a handle. `XcodeBuildTool` runs `<developer dir>/usr/bin/xcodebuild` only when the selected developer directory is inside an Xcode app, never the `/usr/bin` shim (#298) and never on a Command Line Tools-only Mac. The scan launches nothing unless an `.asset` folder sits in `AssetsV2/com_apple_MobileAsset_MetalToolchain`, because `-showComponent` can mount the toolchain, and it offers the row only when `-showComponent -json` says installed and names an asset folder directly in that folder (`XcodeComponent.parseShowComponent`), and only when that folder is the only `.asset` there (`XcodeComponent.isOnlyDownload`): `-deleteComponent` takes no asset ID, so with a second download it could remove more than the row shows. `FileDeleter.removeXcodeComponent` reads `-showComponent` again right before the delete and refuses when there is no full Xcode, the component is no longer installed, the asset folder differs from the one ticked, or a second download is there. When `xcodebuild` no longer lists it and the ticked folder is gone, it is already gone: nothing is booked, and a Retry drops the row. Exit 0 is not trusted: it waits until `-showComponent` says not installed and the folder is gone, then books what the volume gave back, or the scan's size when the volume can't be read, since the folder is confirmed gone. Rows are always Check First, and the user must pick the row and confirm. Clean Safe Items and scheduled cleans never pass components to `FileDeleter`. A component path that reaches `FileDeleter` without its handle goes to `evaluate`, which refuses it. The download is shared by every account on the Mac and comes back with `xcodebuild -downloadComponent MetalToolchain` or when a build needs it; the explanation says both. `PurgeTests/XcodeComponentTests.swift`, `FileDeleterXcodeComponentTests.swift`, and `XcodeComponentStoreTests.swift` check each gate.
-+- Finished worktrees (#483) go through `evaluate`, which allows a linked worktree git still lists inside home. `FinishedWorktreeScanPolicy.passesImmediateTrashBoundary` reads every listed worktree again right before the move: its work is in the default branch (by histo
-```
-
-**File**: `PurgeTests/FinishedWorktreeGroupTests.swift` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+import Testing
-+@testable import Purge
-+
-+@Suite("The finished worktrees card's checkbox")
-+struct FinishedWorktreeGroupTests {
-+    private func member(_ id: String, _ selected: Bool) -> FinishedWorktreeGroup.Member {
-+        .init(id: id, bytes: 10, isSelected: selected)
-+    }
-+
-+    @Test func emptyMakesNoCard() {
-+        #expect(FinishedWorktreeGroup(members: []) == nil)
-+    }
-+
-+    @Test func ticksTheRestThenClearsAll() throws {
-+        let mixed = try #require(FinishedWorktreeGroup(members: [member("a", true), member("b", false)]))
-+        #expect(mixed.state == .mixed)
-+        #expect(mixed.toggled() == .init(select: ["b"]))
-+        #expect(mixed.bytes == 20)
-+
-+        let all = try #require(FinishedWorktreeGroup(members: [member("a", true), member("b", true)]))
-+        #expect(all.state == .all)
-+        #expect(all.toggled() == .init(deselect: ["a", "b"]))
-+
-+        let none = try #require(FinishedWorktreeGroup(members: [member("a", false)]))
-+        #expect(none.state == .none)
-+        #expect(none.toggled() == .init(select: ["a"]))
-+    }
-+}
-```
-
-**File**: `PurgeTests/FinishedWorktreeTests.swift` (added, +927/-0)
-```diff
-@@ -0,0 +1,927 @@
-+import Foundation
-+import Testing
-+@testable import Purge
-+
-+/// Real repositories, real `git worktree add`, and the real merge strategies,
-+/// so the checks read what git writes (#483).
-+@Suite("A worktree is offered only when everything in it is already in the default branch")
-+struct FinishedWorktreeInspectorTests {
-+    private typealias Inspector = GitWorktreeInspector
-+
-+    private func finish(
-+        _ fixture: TemporaryGitRepository,
-+        _ worktree: URL,
-+        gitVersion: (Int, Int)? = Inspector.installedVersion,
-+        deadline: Date = .distantFuture
-+    ) throws -> Inspector.Finish? {
-+        let repository = try #require(Inspector.repository(at: fixture.repo.path))
-+        let entries = try #require(Inspector.worktrees(ofRepository: fixture.repo.path))
-+        let identity = try #require(FileIdentity(path: worktree.path))
-+        let entry = try #require(entries.first { FileIdentity(path: $0.path) == identity })
-+        return Inspector.finish(of: entry, in: repository, gitVersion: gitVersion, deadline: deadline)
-+    }
-+
-+    @Test func aFastForwardedBranchIsFinished() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addWorktree("wt", branch: "feature")
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
-+        try fixture.git("merge", "-q", "--ff-only", "feature")
-+
-+        #expect(try finish(fixture, worktree) == .contained)
-+    }
-+
-+    @Test(.enabled(if: GitWorktreeInspector.supportsMergeTree(GitWorktreeInspector.installedVersion)))
-+    func aSquashMergedBranchIsFinished() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addWorktree("wt", branch: "feature")
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
-+        try fixture.commit("new.txt", "added\n", in: worktree)
-+        try fixture.squashMerge("feature")
-+        let squash = try fixture.git("rev-parse", "HEAD")
-+
-+        #expect(try finish(fixture, worktree) == .mergedIn(commit: squash))
-+    }
-+
-+    /// Comparing with the default branch's tip alone conflicts once the
-+    /// default branch changed the same lines later. The walk finds the squash.
-+    @Test(.enabled(if: GitWorktreeInspector.supportsMergeTree(GitWorktreeInspector.installedVersion)))
-+    func aSquashFoundBehindLaterChangesToTheSameLines() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addWorktree("wt", branch: "feature")
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
-+        try fixture.squashMerge("feature")
-+        let squash = try fixture.git("rev-parse", "HEAD")
-+        try fixture.commit("file.txt", "one\nTwo, later\nthree\n")
-+
-+        #expect(try finish(fixture, worktree) == .mergedIn(commit: squash))
-+    }
-+
-+    @Test func aDetachedWorktreeInTheHistoryIsFinished() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addDetachedWorktree("wt")
-+        try fixture.commit("later.txt", "later\n")
-+
-+        #expect(try finish(fixture, worktree) == .contained)
-+    }
-+
-+    @Test func aDetachedCommitOutsideTheHistoryIsNot() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addDetachedWorktree("wt")
-+        try fixture.commit("file.txt", "detached work\n", in: worktree)
-+
-+        #expect(try finish(fixture, worktree) == nil)
-+    }
-+
-+    @Test func anUnmergedBranchIsNot() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addWorktree("wt", branch: "feature")
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
-+        try fixture.commit("other.txt", "main moved on\n")
-+
-+        #expect(try finish(fixture, worktree) == nil)
-+    }
-+
-+    /// A squash that left part of the branch out doesn't count: merging the
-+    /// branch there would still change something.
-+    @Test func aSquashMissingPartOfTheBranchIsNot() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addWorktree("wt", branch: "feature")
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", in: worktree)
-+        try fixture.commit("extra.txt", "only on the branch\n", in: worktree)
-+        try fixture.commit("file.txt", "one\nTWO\nthree\n", message: "Part of feature")
-+
-+        #expect(try finish(fixture, worktree) == nil)
-+    }
-+
-+    @Test func aModifiedFileKeepsIt() throws {
-+        let fixture = try TemporaryGitRepository.make()
-+        defer { fixture.remove() }
-+        let worktree = try fixture.addDetachedWorktree("wt")
-+       
-```
-
-**File**: `PurgeTests/Support/TemporaryGitRepository.swift` (added, +114/-0)
-```diff
-@@ -0,0 +1,114 @@
-+import Foundation
-+import Testing
-+
-+/// A real repository made with real `git`, for tests that read what git
-+/// writes (#483). `root` holds the main checkout at `repo` and anything else
-+/// the test adds next to it. The caller removes `root`, or hands a
-+/// `RealHomeFolders` folder in as `root` and lets that remove it.
-+struct TemporaryGitRepository {
-+    let root: URL
-+    let repo: URL
-+
-+    /// A repository with one commit of `file.txt` on `main`.
-+    init(root: URL) throws {
-+        self.root = root
-+        repo = root.appendingPathComponent("repo", isDirectory: true)
-+        try FileManager.default.createDirectory(at: repo, withIntermediateDirectories: true)
-+        try git("init", "-q")
-+        // The developer's own global ignores would hide the test's files.
-+        try git("config", "core.excludesFile", "/dev/null")
-+        try write("file.txt", "one\ntwo\nthree\n")
-+        try git("add", "file.txt")
-+        try git("commit", "-q", "-m", "first")
-+    }
-+
-+    /// A repository in a new temporary folder.
-+    static func make() throws -> TemporaryGitRepository {
-+        let root = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("purge-git-\(UUID().uuidString)", isDirectory: true)
-+        do {
-+            return try TemporaryGitRepository(root: root)
-+        } catch {
-+            // No fixture comes back, so no caller can remove it.
-+            try? FileManager.default.removeItem(at: root)
-+            throw error
-+        }
-+    }
-+
-+    func remove() {
-+        try? FileManager.default.removeItem(at: root)
-+    }
-+
-+    /// Runs git in `directory` (the main checkout by default) and returns
-+    /// its output, trimmed. Fails the test when git does.
-+    @discardableResult
-+    func git(in directory: URL? = nil, _ arguments: String...) throws -> String {
-+        try gitArguments(in: directory, arguments)
-+    }
-+
-+    @discardableResult
-+    func gitArguments(in directory: URL? = nil, _ arguments: [String]) throws -> String {
-+        let process = Process()
-+        process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
-+        process.arguments = [
-+            "-C", (directory ?? repo).path,
-+            "-c", "user.name=Purge Tests",
-+            "-c", "user.email=tests@purge.invalid",
-+            "-c", "commit.gpgsign=false",
-+            "-c", "init.defaultBranch=main",
-+        ] + arguments
-+        // Nothing from the environment points git elsewhere.
-+        process.environment = ProcessInfo.processInfo.environment.filter { !$0.key.hasPrefix("GIT_") }
-+        let output = Pipe()
-+        process.standardOutput = output
-+        process.standardError = FileHandle.nullDevice
-+        try process.run()
-+        let data = output.fileHandleForReading.readDataToEndOfFile()
-+        process.waitUntilExit()
-+        try #require(process.terminationStatus == 0, "git \(arguments.joined(separator: " ")) failed")
-+        return String(decoding: data, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-+    }
-+
-+    /// Writes `text` to `name` in `directory` (the main checkout by default).
-+    func write(_ name: String, _ text: String, in directory: URL? = nil) throws {
-+        let url = (directory ?? repo).appendingPathComponent(name)
-+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-+        try Data(text.utf8).write(to: url)
-+    }
-+
-+    /// Commits `text` as `name` in `directory`.
-+    func commit(_ name: String, _ text: String, in directory: URL? = nil, message: String = "change") throws {
-+        try write(name, text, in: directory)
-+        try git(in: directory, "add", name)
-+        try git(in: directory, "commit", "-q", "-m", message)
-+    }
-+
-+    /// `git worktree add` of a new branch named `branch` at `root/<name>`.
-+    func addWorktree(_ name: String, branch: String) throws -> URL {
-+        let url = root.appendingPathComponent(name, isDirectory: true)
-+        try git("worktree", "add", "-q", "-b", branch, url.path)
-+        return url
-+    }
-+
-+    /// The same, detached at `commit`.
-+    func addDetachedWorktree(_ name: String, at commit: String = "HEAD") throws -> URL {
-+        let url = root.appendingPathComponent(name, isDirectory: true)
-+        try git("worktree", "add", "-q", "--detach", url.path, commit)
-+        return url
-+    }
-+
-+    /// Squash-merges `branch` into `main` in the main checkout.
-+    func squashMerge(_ branch: String) throws {
-+        try git("merge", "-q", "--squash", branch)
-+        try git("commit", "-q", "-m", "Squash \(branch)")
-+    }
-+
-+    /// The objects in the repository's object folder, loose and packed.
-+    func objectFileCount() -> Int {
-+        let objects = repo.appendingPathComponent(".git/objects")
-+        let files = FileManager.default.enumerator(at: objects, includingPropertiesForKeys: [.isRegularFileKey])?
-+            .compactMap { $0 as? URL }
-+            .filter
-```
-
-**File**: `README.ar.md` (modified, +1/-0)
-```diff
-@@ -109,6 +109,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
- 
- - الذاكرة المؤقتة لـ Xcode (Derived Data وArchives وDevice Support) وHomebrew وnpm وpnpm وYarn وCocoaPods وGradle وFlutter وDocker Desktop وVS Code وCursor وJetBrains وCargo وTerraform وغيرها.
- - مجلدات بناء Xcode التي وضعها `xcodebuild -derivedDataPath` خارج Derived Data. كل مجلد منها بتصنيف «افحص أولًا» ويذكر اسم المشروع الذي بُني منه.
-+- مسارات عمل Git المنتهية: مسارات العمل المرتبطة التي صار عملها في الفرع الافتراضي ولا شيء فيها غير مُودَع. كل منها بتصنيف «افحص أولًا»، ومعه مجلدات بناء Xcode التي بُنيت منه. يُنقل مسار العمل وسجل Git الخاص به إلى سلة المهملات معًا.
- - أجهزة محاكاة iOS، وبيئات تشغيل المحاكاة، وحزمة Metal Toolchain الاختيارية في Xcode.
- - مجلدات البناء في المشاريع التي لم تعد تعمل عليها: `node_modules`، والبيئات الافتراضية لـ Python، و`target` في Rust، ومخرجات بناء Flutter، و`Pods` وغيرها، مجمّعة حسب المشروع. تختار أنت العمر الذي يجب أن يبلغه المشروع، من شهر واحد إلى سنتين. يُحسب العمر من آخر تغيير في أي مكان في المشروع، بما في ذلك نشاط git، ولا يظهر أبدًا مشروع تعمل فيه طرفية أو خادم تطوير.
- - مجلدات Git worktree التي تركتها أدوات البرمجة بالذكاء الاصطناعي، متى لم يعد مستودعها يدرجها.
-```
-
-**File**: `README.md` (modified, +1/-0)
-```diff
-@@ -99,6 +99,7 @@ A result ending in `OK` means the file is exactly the one that was published.
- 
- - Caches from Xcode (Derived Data, Archives, Device Support), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform and more.
- - Xcode build folders that `xcodebuild -derivedDataPath` put outside Derived Data. Each one is Check First and names the project it was built from.
-+- Finished Git worktrees: linked worktrees whose work is already in the default branch, with nothing uncommitted. Each is Check First, with the Xcode build folders built from it. The worktree and Git's entry for it go to the Trash together.
- - iOS simulators, simulator runtimes, and Xcode's optional Metal Toolchain.
- - Build folders in projects you no longer work on: `node_modules`, Python virtual environments, Rust `target`, Flutter build output, `Pods` and more, grouped by project. You choose how old a project must be, from 1 month to 2 years. Age counts from the last change anywhere in the project, git activity included, and a project with a terminal or dev server running in it never shows.
- - Git worktrees that AI coding tools left behind, once their repository no longer lists them.
-```
-
-**File**: `README.ru.md` (modified, +1/-0)
-```diff
-@@ -99,6 +99,7 @@ shasum -a 256 -c Purgev*.dmg.sha256
- 
- - Кэши Xcode (Derived Data, Archives, Device Support), Homebrew, npm, pnpm, Yarn, CocoaPods, Gradle, Flutter, Docker Desktop, VS Code, Cursor, JetBrains, Cargo, Terraform и других.
- - Папки сборки Xcode, которые `xcodebuild -derivedDataPath` создал вне Derived Data. Каждая помечена «Сначала проверить» и называет проект, из которого она собрана.
-+- Завершённые рабочие деревья Git: связанные рабочие деревья, чья работа уже в основной ветке и где нет незакоммиченных изменений. Каждое помечено «Сначала проверить» и идёт вместе с папками сборки Xcode, собранными из него. Рабочее дерево и его запись в Git уходят в Корзину вместе.
- - Симуляторы iOS, среды выполнения симуляторов и необязательный Metal Toolchain для Xcode.
- - Папки сборки в проектах, с которыми вы больше не работаете: `node_modules`, виртуальные окружения Python, `target` в Rust, результаты сборки Flutter, `Pods` и другие, сгруппированные по проектам. Вы сами выбираете, насколько старым должен быть проект: от 1 месяца до 2 лет. Возраст отсчитывается от последнего изменения в любом месте проекта, включая активность в git, а проект, в котором запущен терминал или сервер разработки, не показывается никогда.
- - Рабочие деревья git, которые оставили ИИ-инструменты для программирования, после того как они перестали значиться в своём репозитории.
-```
-
----
-
-### Incident Patch 3: `f83fb0f1` (2026-11-30)
-**Commit Message**: fix: give each ProcessRunner run's pipes back as it returns (#500) (#501)
-
-* fix: give each ProcessRunner run's pipes back as it returns (#500)
-
-ProcessRunner made two pipes per child and never closed them; they closed
-only when their autoreleased objects were freed. A Swift concurrency
-thread never drains an autorelease pool on its own, so a clean of many
-finished worktrees, which runs dozens of git and lsof children per
-worktree from one task, reached the open-file limit (about 2,560 open,
-nearly all pipes) and spun in poll at 193% CPU.
-
-The read ends are now closed when the run ends, on every path, and the
-run sits in its own autorelease pool. A test runs 300 children from one
-task: open files grew by 600 before the fix and by 0 after.
-
-* test: measure the pipe leak above other tests' noise (#500)
-
-The open-file test counted /dev/fd with a margin of 50, which pipes from
-tests running in parallel could exceed with no leak. It now runs 1,500
-children and allows growth under 1,000: a leak adds 3,000, other tests a
-few dozen. A failed count throws instead of reading as -1. The test moves
-above the pool saturation test, whose doc comment it had split off.
-
-Against the old ProcessRunn
-
-**File**: `PurgeTests/ProcessRunnerTests.swift` (modified, +28/-0)
-```diff
-@@ -133,6 +133,34 @@ struct ProcessRunnerTests {
-         #expect(result.stdout.isEmpty)
++        return pipes
      }
  
-+    /// A clean of many finished worktrees runs dozens of children per worktree from one
-+    /// task (#500). A cooperative-pool thread never drains an autorelease pool on its own,
-+    /// so each run must give its pipes back as it returns. The first 1.19.0 build reached
-+    /// the open-file limit partway through such a clean and spun in `poll`.
-+    ///
-+    /// `/dev/fd` counts every open file in the test process, and other tests run at the
-+    /// same time. Over 3,000 runs a leak of even one descriptor per three runs reaches the
-+    /// bound and fails, while other tests hold a few dozen at most, so their pipes can't
-+    /// decide the result. Every run must launch and succeed, or the count would measure
-+    /// nothing.
-+    @Test("Many runs from one task give their pipes back")
-+    func runsGiveTheirPipesBack() async throws {
-+        func openFileCount() throws -> Int {
-+            try FileManager.default.contentsOfDirectory(atPath: "/dev/fd").count
-+        }
-+        let runs = 3_000
-+        let before = try openFileCount()
-+        var succeeded = 0
-+        for _ in 0..<runs {
-+            if ProcessRunner.run(executablePath: "/usr/bin/true", arguments: [], timeout: 10)?.succeeded == true {
-+                succeeded += 1
-+            }
-+        }
-+        let after = try openFileCount()
-+        #expect(succeeded == runs)
-+        #expect(after - before < 1_000, "open files grew from \(before) to \(after) over \(runs) runs")
-+    }
-+
      /// The second freeze, caused by the first fix: draining on two helper queues meant every
-     /// `run` blocked its thread waiting for work that needed *more* threads. Callers like
-     /// `CacheScanner.runSizeJobs` invoke this straight from Swift concurrency tasks, so those
 ```
 
-**File**: `purge/Utilities/ProcessRunner.swift` (modified, +22/-0)
+**File**: `PurgeTests/Support/TemporaryGitRepository.swift` (modified, +3/-0)
 ```diff
-@@ -50,11 +50,27 @@ nonisolated enum ProcessRunner {
-     /// against reintroducing the launch freeze: this must never run on the main queue.
-     ///
-     /// `environment`, when given, replaces the inherited one whole.
-+    ///
-+    /// Each run gives its pipes back before it returns (#500). The read ends are closed
-+    /// here, and the run sits in its own autorelease pool, because a Swift concurrency
-+    /// thread never drains one on its own: a clean of many worktrees ran thousands of
-+    /// children from one task, reached the open-file limit, and spun.
-     static func run(
-         executablePath: String,
-         arguments: [String],
-         timeout: TimeInterval,
-         environment: [String: String]? = nil
-+    ) -> Output? {
-+        autoreleasepool {
-+            runInPool(executablePath: executablePath, arguments: arguments, timeout: timeout, environment: environment)
-+        }
-+    }
-+
-+    private static func runInPool(
-+        executablePath: String,
-+        arguments: [String],
-+        timeout: TimeInterval,
-+        environment: [String: String]?
-     ) -> Output? {
-         #if DEBUG
-         dispatchPrecondition(condition: .notOnQueue(.main))
-@@ -79,6 +95,12 @@ nonisolated enum ProcessRunner {
-         }
+@@ -62,6 +62,9 @@ struct TemporaryGitRepository {
+         let output = Pipe()
+         process.standardOutput = output
+         process.standardError = FileHandle.nullDevice
++        // Without this the pipe stays open until an autorelease pool drains, and
++        // ProcessRunnerTests counts it as a leak when the two run at once.
++        defer { try? output.fileHandleForReading.close() }
+         try process.run()
+         let data = output.fileHandleForReading.readDataToEndOfFile()
+         process.waitUntilExit()
+```
+
+---
+
+### Incident Patch 2: `01cf3284` (2026-12-07)
+**Commit Message**: ci: skip the Release build on pull requests (#548)
+
+Pull requests now run the Debug tests and the Linux checks only. Pushes to
+main and v* tags keep the full Release build with dSYMs, and tags now build
+too.
+
+On a pull request that changes Swift, the optimized whole-module compile
+took 6 to 7.5 min of the 7 to 10 min build job. Dropping only the dSYM
+would have saved about 4 s, and the build already ran no clean.
+
+The design-token lint and the translation checks move to a Linux job that
+runs on every event. The repo weight step is dropped here because
+repo-weight.yml already runs it on every pull request and push to main.
+
+What pull requests stop checking is the optimizer. Of 9 pull request runs
+whose Release build failed, 6 were type errors that the Debug build also
+stops on. The other 3 (#96, #450, #457) were EarlyPerfInliner crashes,
+which a Debug build cannot hit. Such a crash now shows up on main after
+the merge.
+
+**File**: `.github/workflows/build.yml` (modified, +42/-17)
+```diff
+@@ -4,10 +4,12 @@ name: Build
+ # or LICENSE builds nothing, so it skips this workflow. Nothing the build or
+ # the tests read lives there: the app's own images are in purge/ and
+ # purge.icon/. The repo weight check still runs on those changes, in
+-# repo-weight.yml.
++# repo-weight.yml. GitHub never applies paths-ignore to a tag, so a release
++# tag always builds.
+ on:
+   push:
+     branches: [main]
++    tags: ["v*"]
+     paths-ignore:
+       - "**/*.md"
+       - "docs/**"
+@@ -21,11 +23,12 @@ on:
+       - "Assets/**"
+       - "LICENSE"
  
-         return withExtendedLifetime((outPipe, errPipe)) {
-+            // Only Purge holds the read ends, so closing them here can't touch a
-+            // descriptor anyone else has reused.
-+            defer {
-+                try? outPipe.fileHandleForReading.close()
-+                try? errPipe.fileHandleForReading.close()
-+            }
-             let stdoutFD = outPipe.fileHandleForReading.fileDescriptor
-             let stderrFD = errPipe.fileHandleForReading.fileDescriptor
-             // Required: `drainReadable` keeps reading until EAGAIN, which a blocking descriptor
+-# A new push to a pull request cancels the run before it. Each run on main
+-# gets its own group, so none is cancelled or left waiting behind another.
++# A new push to a pull request cancels the run before it. Each push to main
++# or a tag gets its own group, so none is cancelled or left waiting behind
++# another.
+ concurrency:
+-  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
+-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
++  group: build-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+ 
+ permissions:
+   contents: read
+@@ -47,7 +50,41 @@ env:
+   DERIVED_DATA: /Users/runner/purge-ci/DerivedData
+ 
+ jobs:
++  # The checks that need no Xcode run on Linux, on every event, so a pull
++  # request still gets them without the Release build.
++  checks:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++        with:
++          persist-credentials: false
++
++      - name: Lint design tokens
++        run: node scripts/lint-design-tokens.mjs
++
++      - name: Check translations
++        run: python3 scripts/check-localization.py
++
++      - name: Test the translation check
++        run: python3 -m unittest discover -s scripts -p 'test_*.py'
++
++  # The Release build runs only on pushes to main and on v* tags. Pull
++  # requests skip it: the test job's Debug build compiles the same targets
++  # and stops on the same type errors, and on a pull request that changed
++  # Swift the optimized whole-module compile took 6 to 7.5 min of this job's
++  # 7 to 10. Making a dSYM took about 4 s.
++  #
++  # What pull requests no longer check is the optimizer, which a Debug build
++  # never runs. It crashed three times on pull requests in November 2026
++  # (#96, #450, #457), each time in EarlyPerfInliner on the deinit of a class
++  # that was generic or nested in a generic type (swiftlang/swift#90150); see
++  # the comments in ScanListKeyboard.swift, SettingsGuidePanel.swift and
++  # UninstallView.swift. A crash like that now fails main's build after the
++  # merge instead. Before merging such a class, run a local
++  # `xcodebuild -configuration Release build`.
+   build:
++    if: github.event_name == 'push'
+     runs-on: macos-26
+     steps:
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+@@ -68,18 +105,6 @@ jobs:
+           key: compile-cache-build-${{ steps.xcode.outputs.build }}-${{ github.sha }}
+           restore-keys: compile-cache-build-${{ steps.xcode.outputs.build }}-
+ 
+-      - name: Lint design tokens
+-        run: node scripts/lint-design-tokens.mjs
+-
+-      - name: Check translations
+-        run: python3 scripts/check-localization.py
+-
+-      - name: Test the translation check
+-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+-
+-      - name: Check repo weight
+-        run: python3 scripts/check-repo-weight.py
+-
+       # No clean: DerivedData starts empty on every run, and the cache lives
+       # inside it.
+       - name: Build (unsigned)
+```
+
+---
+
+### Incident Patch 3: `410d085e` (2026-12-07)
+**Commit Message**: ci: cancel old pull request runs and skip docs-only builds (#541) (#542)
+
+A new push to a pull request now cancels the Build run before it. Runs on
+main each get their own concurrency group, so none is cancelled or left
+waiting.
+
+Build skips changes that only touch markdown, docs/, Assets/ or LICENSE.
+Nothing the build or the tests read lives there.
+
+The repo weight check now also runs in its own workflow on every change,
+because docs-only changes are the ones most likely to add a screenshot or a
+large image.
+
+**File**: `.github/workflows/build.yml` (modified, +21/-0)
+```diff
+@@ -1,10 +1,31 @@
+ name: Build
+ 
++# A change that only touches markdown, docs/, README and DMG art in Assets/,
++# or LICENSE builds nothing, so it skips this workflow. Nothing the build or
++# the tests read lives there: the app's own images are in purge/ and
++# purge.icon/. The repo weight check still runs on those changes, in
++# repo-weight.yml.
+ on:
+   push:
+     branches: [main]
++    paths-ignore:
++      - "**/*.md"
++      - "docs/**"
++      - "Assets/**"
++      - "LICENSE"
+   pull_request:
+     branches: [main]
++    paths-ignore:
++      - "**/*.md"
++      - "docs/**"
++      - "Assets/**"
++      - "LICENSE"
++
++# A new push to a pull request cancels the run before it. Each run on main
++# gets its own group, so none is cancelled or left waiting behind another.
++concurrency:
++  group: build-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+ 
+ permissions:
+   contents: read
+```
+
+**File**: `.github/workflows/repo-weight.yml` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++name: Repo weight
++
++# Keeps screenshots and oversized files out of the repo (#403). It runs on
++# every change, unlike build.yml, which skips docs-only changes: those are
++# the ones most likely to add a screenshot or a large README image.
++on:
++  push:
++    branches: [main]
++  pull_request:
++    branches: [main]
++
++# A new push to a pull request cancels the run before it. Each run on main
++# gets its own group, so none is cancelled or left waiting behind another.
++concurrency:
++  group: repo-weight-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
++
++permissions:
++  contents: read
++
++jobs:
++  repo-weight:
++    runs-on: ubuntu-latest
++    timeout-minutes: 5
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++        with:
++          persist-credentials: false
++
++      - name: Check repo weight
++        run: python3 scripts/check-repo-weight.py
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #521** (2026-12-02): feat: show Logic Pro and GarageBand sound libraries in Everything else (#476) (@jithin-sabu)
-- **PR #520** (2026-12-02): fix: delete Time Machine snapshots one at a time on the startup disk (#519) (@jithin-sabu)
-- **PR #518** (2026-12-02): feat: offer Xcode's copied device logs as Check First (#478) (@jithin-sabu)
-- **PR #515** (2026-12-02): feat: one warning structure on removal confirmation sheets (#508) (@jithin-sabu)
-- **PR #514** (2026-12-01): fix: list what Purge cleans in short About rows (#513) (@jithin-sabu)
-- **PR #512** (2026-12-01): feat: open a clean's details inside the Cleaning history sheet (#507) (@jithin-sabu)
+- **PR #558** (2026-12-08): docs: list the Turkish README in CLAUDE.md (@jithin-sabu)
+- **PR #555** (closed): feat: show the Git Worktrees card when every worktree is kept (#534) (@jithin-sabu)
+- **PR #554** (2026-12-08): ci: build once for the tests and drop coverage and full logs (#553) (@jithin-sabu)
+- **PR #552** (2026-12-08): refactor: split the largest view files and type-check them faster (#551) (@jithin-sabu)
+- **PR #550** (2026-12-07): test: share version-manager test helpers and trim recap renders (#549) (@jithin-sabu)
+- **PR #548** (2026-12-07): ci: skip the Release build on pull requests (#547) (@jithin-sabu)
 
 ---
 
@@ -2311,31 +1753,33 @@ Against the old ProcessRunn
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. delete Time Machine snapshots one at a time on the startup disk
+## X. test: catch the pipe leak in 60 runs instead of 3,000
 
 **RULE**:
-When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `PurgeTests/FolderWalkerTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jithin-sabu/purge-app. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46ee0177`: delete Time Machine snapshots one at a time on the startup disk. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cf9b064`: test: catch the pipe leak in 60 runs instead of 3,000. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `PurgeTests/FolderWalkerTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's Data volume with `diskutil apfs listSnapshots -plist` and keeps only names of the form `com.apple.TimeMachine.<date>` with nothing, `.local` or `.backup` after the date, so the `com.apple.os.update-*` ones and other tools' snapshots are never counted or removed. It deletes each one by its APFS UUID with `diskutil apfs deleteSnapshot /System/Volumes/Data -uuid <UUID> -wait`: one snapshot on one volume. It never runs `tmutil deletelocalsnapshots` or `thinlocalsnapshots`. The date form of the first deletes that date on every mounted disk, and its volume form deletes every snapshot. `diskutil` deletes any snapshot it is given, so `LocalSnapshotReader.delete` takes the fresh reading, deletes only `reading.targets(of:)`, and `isD
+        // Without this the pipe stays open until an autorelease pool drains, and
+        // ProcessRunnerTests counts it as a leak when the two run at once.
+        defer { try? pipe.fileHandleForReading.close() }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  - Time Machine local snapshots (#105) are the seventh exception. Purge deletes no files there either. `LocalSnapshotReader` lists the startup disk's snapshots with `tmutil listlocalsnapshots /` and keeps only `com.apple.TimeMachine.*` names, so the `com.apple.os.update-*` ones are never counted or removed. It deletes each by its date stamp with `tmutil deletelocalsnapshots <stamp>`, never the volume-wide form and never `thinlocalsnapshots`. It never deletes the newest snapshot or the newest one from a backup (`LocalSnapshots.keptStamps`), and `LocalSnapshotStore.remove` reads the list again right before it deletes, so a snapshot that became one of those while the dialog was open is spared. Only the Overview row's confirmation calls it. Clean Safe Items and scheduled cleans never do. `PurgeTests/LocalSnapshotReaderTests.swift` checks the name filter and the kept snapshots, and `PurgeTests/LocalSnapshotStoreTests.swift` checks what Remove deletes and spares.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46ee0177` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cf9b064` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
