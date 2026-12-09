@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T13:47:26.876Z",
-  "total_records": 3714,
+  "last_updated": "2026-12-09T14:00:07.388Z",
+  "total_records": 3716,
   "domains": {
     "A": {
       "total": 38,
@@ -2171,7 +2171,7 @@
       ]
     },
     "H": {
-      "total": 945,
+      "total": 947,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3117,7 +3117,9 @@
         "DOM-H-D46FE13E",
         "DOM-H-C7DE6189",
         "DOM-H-CBCA5CF7",
-        "DOM-H-DB711313"
+        "DOM-H-DB711313",
+        "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva"
       ]
     },
     "I": {
@@ -9529,8 +9531,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "235a337f48a7d8af7ee4edd6649571ef81f7384596777318a9a01d8569fe198c",
-      "created_at": "2026-12-09T13:06:07.149Z"
+      "content_hash": "9fc766147406a4c526bcd9901a32a7d4d2830ceaa3f2c21362d2cb23becf14db",
+      "created_at": "2026-12-09T14:00:07.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -41727,8 +41729,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B-Instruct-2507 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-research-knowledge-intelligence-qwen-qwen3-4b-ins.md",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "content_hash": "9f4454df7150bc62afe32ff085f3abd8d14d5cc60ccafe3d32c6fab7d9658ac9",
-      "created_at": "2026-12-04T23:04:27.540Z"
+      "content_hash": "8c1ce2d7412514f4097e9c4bafe29ceb14bf5fdcce4e278cb3ae5080b0f227e4",
+      "created_at": "2026-12-09T13:59:50.007Z"
     },
     "DOM-D-CBA8A85D": {
       "record_id": "DOM-D-CBA8A85D",
@@ -41778,8 +41780,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-instruct-2507-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-learnings-research-knowledge-intelligence-hf-qwen.md",
       "repository": "hf-qwen-qwen3-4b-instruct-2507-learnings",
-      "content_hash": "0a5af9f0aacd0d0c4968c50b96f31fa15071bb48c643c9dce1d741d1d48d141b",
-      "created_at": "2026-12-04T23:04:49.802Z"
+      "content_hash": "59d6710958cf0e073de34b0a037b52e5d3c3312db9da11704b0b2011fad30010",
+      "created_at": "2026-12-09T14:00:06.061Z"
     },
     "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants",
@@ -65086,6 +65088,24 @@
       "repository": "SeaQL/sea-orm",
       "content_hash": "3ea79cdde2981576fef91b2fe31648a87db1afdaaf4fe945cbed5f74122c499f",
       "created_at": "2026-12-09T13:47:15.109Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: bilalgursen/liquid-glass Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bilalgursen-liquid-glass-technical-construction-intelligence-bilalgursen-liquid-.md",
+      "repository": "bilalgursen/liquid-glass",
+      "content_hash": "aa562e912cfbfcc2e6f4b8ef5dcfa01a2cf48ab16700337bccd9490dfafa24b7",
+      "created_at": "2026-12-09T13:59:52.383Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: bilalgursen-liquid-glass-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bilalgursen-liquid-glass-learnings-technical-construction-intelligence-bilalgurs.md",
+      "repository": "bilalgursen-liquid-glass-learnings",
+      "content_hash": "4aed427b07f892d9da68b40e7f0fbdc278ebf0e2c59a4a9bd0e76fff3d8b916a",
+      "created_at": "2026-12-09T14:00:05.103Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-MTJZ",
-    "timestamp": "2026-12-08T00:55:38.783Z",
-    "repository": "fastapi/fastapi",
-    "learningId": "learn-github-fastapi-fastapi",
-    "contentHash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-MWHN",
-    "timestamp": "2026-12-08T00:55:42.587Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-N0MW",
     "timestamp": "2026-12-08T00:55:47.960Z",
     "repository": "StarRocks/starrocks",
@@ -7490,6 +7460,36 @@
     "repository": "SeaQL/sea-orm",
     "learningId": "learn-github-seaql-sea-orm",
     "contentHash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-34WL",
+    "timestamp": "2026-12-09T13:59:49.653Z",
+    "repository": "Qwen/Qwen3-4B-Instruct-2507",
+    "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
+    "contentHash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-36G4",
+    "timestamp": "2026-12-09T13:59:51.652Z",
+    "repository": "bilalgursen/liquid-glass",
+    "learningId": "learn-github-bilalgursen-liquid-glass",
+    "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

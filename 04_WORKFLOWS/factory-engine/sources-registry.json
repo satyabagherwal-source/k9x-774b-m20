@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T13:05:26.925Z",
+    "lastChecked": "2026-12-09T14:00:01.115Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T13:05:26.925Z"
+    "lastVerified": "2026-12-09T14:00:01.115Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T13:47:18.381Z",
-    "lastVerified": "2026-12-09T13:47:18.381Z",
+    "lastChecked": "2026-12-09T14:00:01.126Z",
+    "lastVerified": "2026-12-09T14:00:01.126Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1706,9 +1706,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-08T13:34:49.462Z",
+    "lastChecked": "2026-12-09T13:59:58.545Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-08T13:34:49.462Z"
+    "lastVerified": "2026-12-09T13:59:58.545Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec/watchexec",
@@ -1747,9 +1747,9 @@
   "infinitered-reactotron": {
     "name": "reactotron",
     "officialUrl": "https://github.com/infinitered/reactotron",
-    "lastChecked": "2026-12-06T13:26:13.751Z",
+    "lastChecked": "2026-12-09T13:59:51.386Z",
     "revisionIdentifier": "acdd7c73",
-    "lastVerified": "2026-12-06T13:26:13.751Z"
+    "lastVerified": "2026-12-09T13:59:51.386Z"
   },
   "loft-sh-vcluster": {
     "name": "loft-sh/vcluster",
@@ -2358,12 +2358,12 @@
     "lastVerified": "2026-12-09T00:28:06.598Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T06:49:07.947Z",
-    "lastVerified": "2026-12-09T06:49:07.947Z",
+    "lastChecked": "2026-12-09T13:59:56.265Z",
+    "lastVerified": "2026-12-09T13:59:56.265Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -2372,7 +2372,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4e608a01"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -6326,12 +6327,12 @@
     "lastVerified": "2026-12-07T04:53:41.562Z"
   },
   "kcl-lang-kcl": {
-    "name": "kcl-lang/kcl",
+    "name": "kcl",
     "officialUrl": "https://github.com/kcl-lang/kcl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T15:19:27.633Z",
-    "lastVerified": "2026-12-08T15:19:27.633Z",
+    "lastChecked": "2026-12-09T13:59:54.014Z",
+    "lastVerified": "2026-12-09T13:59:54.014Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kcl-lang-kcl",
@@ -6340,7 +6341,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ebd6893b"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -15623,12 +15625,12 @@
     "officialUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T23:04:26.488Z",
-    "lastVerified": "2026-12-04T23:04:26.488Z",
+    "lastChecked": "2026-12-09T13:59:48.733Z",
+    "lastVerified": "2026-12-09T13:59:48.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-    "contentHash": "4511740c16226d6a93643dd2e64b5bdd19ca9f975f8c80834f142a941335a1f7",
+    "contentHash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16788,6 +16790,23 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "bilalgursen-liquid-glass": {
+    "name": "bilalgursen/liquid-glass",
+    "officialUrl": "https://github.com/bilalgursen/liquid-glass",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-09T13:59:48.216Z",
+    "lastVerified": "2026-12-09T13:59:48.216Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bilalgursen-liquid-glass",
+    "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

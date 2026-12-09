@@ -13225,8 +13225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
     "sourceVersion": "hf-qwen-qwen3-4b-instruct-2507",
     "license": "Open-Source",
-    "contentHash": "4511740c16226d6a93643dd2e64b5bdd19ca9f975f8c80834f142a941335a1f7",
-    "lastHarvestedAt": "2026-12-04T23:04:27.269Z",
+    "contentHash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
+    "lastHarvestedAt": "2026-12-09T13:59:49.658Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507"
   },
   "el4cteo-fast-anything": {
@@ -14538,5 +14538,15 @@
     "contentHash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
     "lastHarvestedAt": "2026-12-09T13:05:12.935Z",
     "learningId": "learn-huggingface-syzygyresearch-majorana-1"
+  },
+  "bilalgursen-liquid-glass": {
+    "repository": "bilalgursen/liquid-glass",
+    "platform": "github",
+    "sourceUrl": "https://github.com/bilalgursen/liquid-glass",
+    "sourceVersion": "54339a38",
+    "license": "MIT",
+    "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
+    "lastHarvestedAt": "2026-12-09T13:59:51.658Z",
+    "learningId": "learn-github-bilalgursen-liquid-glass"
   }
 }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:47:14.262Z",
-  "total_cycles_completed": 16547,
-  "total_learnings_persisted": 16547,
-  "total_rules_promoted": 14254,
+  "last_updated": "2026-12-09T13:59:51.665Z",
+  "total_cycles_completed": 16549,
+  "total_learnings_persisted": 16549,
+  "total_rules_promoted": 14255,
   "history": [
-    {
-      "timestamp": "2026-12-09T00:56:25.841Z",
-      "repository": "Cactus-Compute/mirage",
-      "learningId": "learn-huggingface-cactus-compute-mirage",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:56:28.655Z",
-      "repository": "oven-sh/bun",
-      "learningId": "learn-github-oven-sh-bun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T00:56:35.775Z",
       "repository": "nats-io/nats.go",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T13:47:14.262Z",
       "repository": "SeaQL/sea-orm",
       "learningId": "learn-github-seaql-sea-orm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:59:49.664Z",
+      "repository": "Qwen/Qwen3-4B-Instruct-2507",
+      "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:59:51.665Z",
+      "repository": "bilalgursen/liquid-glass",
+      "learningId": "learn-github-bilalgursen-liquid-glass",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

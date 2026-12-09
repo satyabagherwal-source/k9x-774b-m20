@@ -17555,3 +17555,5 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `21cb7527` | Multi-dimensional audit evidence | 2026-12-09T13:47:01.379Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `3906d24c` | Multi-dimensional audit evidence | 2026-12-09T13:47:07.903Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `568447b0` | Multi-dimensional audit evidence | 2026-12-09T13:47:14.254Z |
+| `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-09T13:59:49.658Z |
+| `learn-github-bilalgursen-liquid-glass` | `https://github.com/bilalgursen/liquid-glass` | `54339a38` | Multi-dimensional audit evidence | 2026-12-09T13:59:51.658Z |

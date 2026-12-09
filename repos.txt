@@ -5832,3 +5832,7 @@ https://huggingface.co/sergiogmn/Qwen4-35B-A3B-Cyber-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T13:05:06.145Z] ---
 # [HUGGINGFACE-AI-MODELS] SyzygyResearch/Majorana-1 (2631 score) - Verified Hugging Face Model: SyzygyResearch/Majorana-1 (173 likes, 901 downloads
 https://huggingface.co/SyzygyResearch/Majorana-1
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T13:59:40.244Z] ---
+# [FULLSTACK-UI] bilalgursen/liquid-glass (1811 score) - Open-source glass controls for React: every button, switch and slider is a refra
+https://github.com/bilalgursen/liquid-glass

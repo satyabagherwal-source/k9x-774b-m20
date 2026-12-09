@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T13:47:25.947Z",
+  "updated_at": "2026-12-09T14:00:04.330Z",
   "stats": {
-    "total_discovered": 16272,
-    "approved_pending_harvest": 15466,
+    "total_discovered": 16290,
+    "approved_pending_harvest": 15480,
     "harvested_count": 0,
-    "rejected_count": 806,
+    "rejected_count": 810,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15470,
+      "COMMUNITY_AND_EXPERT": 15488,
       "OFFICIAL_DOCUMENTATION": 457,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -352372,6 +352372,374 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
         "fileName": "pubkey-rxdb-learnings.md"
+      }
+    },
+    "SRC-9A78C1AEFD78": {
+      "id": "SRC-9A78C1AEFD78",
+      "url": "https://github.com/bilalgursen/liquid-glass",
+      "title": "https://github.com/bilalgursen/liquid-glass",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:01.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-49E22AF54214": {
+      "id": "SRC-49E22AF54214",
+      "url": "http://127.0.0.1:5211/",
+      "title": "http://127.0.0.1:5211/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T14:00:01.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-4E02987E24FC": {
+      "id": "SRC-4E02987E24FC",
+      "url": "http://127.0.0.1:5212/",
+      "title": "http://127.0.0.1:5212/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T14:00:02.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-9D653BA75562": {
+      "id": "SRC-9D653BA75562",
+      "url": "http://127.0.0.1:5194/",
+      "title": "http://127.0.0.1:5194/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T14:00:02.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-D6399CB8BC70": {
+      "id": "SRC-D6399CB8BC70",
+      "url": "http://127.0.0.1:5193/",
+      "title": "http://127.0.0.1:5193/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T14:00:02.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-0A405553DE26": {
+      "id": "SRC-0A405553DE26",
+      "url": "https://liquidglass.onemorethink.dev/r/liquid-glass.json",
+      "title": "https://liquidglass.onemorethink.dev/r/liquid-glass.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:02.570Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-1B5106CC1C55": {
+      "id": "SRC-1B5106CC1C55",
+      "url": "https://github.com/bilalgursen/liquid-glass/tree/main/src/components",
+      "title": "https://github.com/bilalgursen/liquid-glass/tree/main/src/components",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:02.715Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-E4E5F1F3E172": {
+      "id": "SRC-E4E5F1F3E172",
+      "url": "https://github.com/bilalgursen/liquid-glass/tree/main/src/components/liquid-glass",
+      "title": "https://github.com/bilalgursen/liquid-glass/tree/main/src/components/liquid-glass",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:02.856Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-D63CBCE8EB4A": {
+      "id": "SRC-D63CBCE8EB4A",
+      "url": "https://liquidglass.onemorethink.dev/r",
+      "title": "https://liquidglass.onemorethink.dev/r",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:02.997Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-358A43DC2CBF": {
+      "id": "SRC-358A43DC2CBF",
+      "url": "https://liquidglass.onemorethink.dev/tr/docs",
+      "title": "https://liquidglass.onemorethink.dev/tr/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-E09793615D00": {
+      "id": "SRC-E09793615D00",
+      "url": "https://liquidglass.onemorethink.dev/r/button.json",
+      "title": "https://liquidglass.onemorethink.dev/r/button.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.279Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-88E426BFB697": {
+      "id": "SRC-88E426BFB697",
+      "url": "https://liquidglass.onemorethink.dev/r/action-button.json",
+      "title": "https://liquidglass.onemorethink.dev/r/action-button.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-2CDA0AFB21DF": {
+      "id": "SRC-2CDA0AFB21DF",
+      "url": "https://liquidglass.onemorethink.dev/r/tabs.json",
+      "title": "https://liquidglass.onemorethink.dev/r/tabs.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-F875C70A9FBE": {
+      "id": "SRC-F875C70A9FBE",
+      "url": "https://liquidglass.onemorethink.dev/r/badge.json",
+      "title": "https://liquidglass.onemorethink.dev/r/badge.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-2A034D6E1054": {
+      "id": "SRC-2A034D6E1054",
+      "url": "https://liquidglass.onemorethink.dev/r/slide-to-confirm.json",
+      "title": "https://liquidglass.onemorethink.dev/r/slide-to-confirm.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:03.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-422D25DADB02": {
+      "id": "SRC-422D25DADB02",
+      "url": "https://github.com/bilalgursen",
+      "title": "https://github.com/bilalgursen",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:04.006Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-B2A5067A764E": {
+      "id": "SRC-B2A5067A764E",
+      "url": "https://liquidglass.onemorethink.dev/docs/toast",
+      "title": "https://liquidglass.onemorethink.dev/docs/toast",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:04.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
+      }
+    },
+    "SRC-FFC33A2BA2DB": {
+      "id": "SRC-FFC33A2BA2DB",
+      "url": "https://liquidglass.onemorethink.dev/r/date-reel.json",
+      "title": "https://liquidglass.onemorethink.dev/r/date-reel.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T14:00:04.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bilalgursen-liquid-glass-learnings.md",
+        "fileName": "bilalgursen-liquid-glass-learnings.md"
       }
     }
   }

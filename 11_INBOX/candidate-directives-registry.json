@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:47:26.455Z",
+  "last_updated": "2026-12-09T14:00:07.034Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1885,11 +1885,11 @@
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop"
     },
     {
-      "id": "CD-QBH3",
+      "id": "CD-3GKF",
       "directive_title": "Empirical Invariant Guard in README.md",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "bilalgursen-liquid-glass-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QBH3-empirical-invariant-guard-in-readme-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3GKF-empirical-invariant-guard-in-readme-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-625Y",
+      "id": "CD-3IBE",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-625Y-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-3IBE-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -127457,6 +127457,24 @@
       "source_repo": "pubkey-rxdb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-0BACE8-patch-with-an-undefined-value-must-remov.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-C7E5D7",
+      "directive_title": "Empirical Invariant Guard in README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bilalgursen-liquid-glass",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C7E5D7-empirical-invariant-guard-in-readme-md.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-CCBF8F",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CCBF8F-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-09"
     }
   ]

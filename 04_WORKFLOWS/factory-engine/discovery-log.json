@@ -23731,5 +23731,20 @@
     "downloads": 901,
     "qualityScore": 2631,
     "discoveredAt": "2026-12-09T13:02:57.837Z"
+  },
+  {
+    "name": "liquid-glass",
+    "fullName": "bilalgursen/liquid-glass",
+    "url": "https://github.com/bilalgursen/liquid-glass",
+    "type": "github",
+    "domain": "fullstack-ui",
+    "description": "Open-source glass controls for React: every button, switch and slider is a refracting WebGL lens with spring physics.",
+    "stars": 3006,
+    "forks": 161,
+    "openIssues": 5,
+    "language": "TypeScript",
+    "qualityScore": 1811,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-09T13:56:50.549Z"
   }
 ]
