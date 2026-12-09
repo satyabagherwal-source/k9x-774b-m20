@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T08:38:24.711Z",
+  "last_updated": "2026-12-09T09:09:33.527Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7266,14 +7266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saltstack-salt",
-      "content_hash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
-      "verified_at": "2026-12-08T09:51:06.703Z",
+      "content_hash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
+      "verified_at": "2026-12-09T09:08:24.890Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T09:51:06.703Z"
+      "last_updated": "2026-12-09T09:08:24.890Z"
     },
     "etcd-io/etcd": {
       "repository": "etcd-io/etcd",
@@ -9801,14 +9801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mintplex-labs-anything-llm",
-      "content_hash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
-      "verified_at": "2026-12-08T06:51:50.496Z",
+      "content_hash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
+      "verified_at": "2026-12-09T09:04:45.667Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:51:50.496Z"
+      "last_updated": "2026-12-09T09:04:45.667Z"
     },
     "shadcn-ui/taxonomy": {
       "repository": "shadcn-ui/taxonomy",
@@ -19596,14 +19596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clairic",
-      "content_hash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
-      "verified_at": "2026-12-04T19:41:01.742Z",
+      "content_hash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
+      "verified_at": "2026-12-09T09:09:11.948Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:41:01.742Z"
+      "last_updated": "2026-12-09T09:09:11.948Z"
     },
     "Kianuni/Erosion-CN": {
       "repository": "Kianuni/Erosion-CN",
@@ -21959,6 +21959,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T06:48:54.831Z"
+    },
+    "mengangs/ipadn": {
+      "repository": "mengangs/ipadn",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-mengangs-ipadn",
+      "content_hash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
+      "verified_at": "2026-12-09T09:09:33.526Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T09:09:33.526Z"
     }
   },
   "repos": {

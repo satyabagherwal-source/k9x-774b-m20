@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T08:42:09.705Z",
+  "last_updated": "2026-12-09T09:10:10.023Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -3133,8 +3133,8 @@
       "staged_for_review": 1
     },
     "saltstack-salt-learnings.md": {
-      "processed_at": "2026-12-08T09:51:12.890Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T09:10:07.353Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-robots-txt-tester-learnings.md": {
@@ -3553,9 +3553,9 @@
       "staged_for_review": 1
     },
     "hf-cloudflare-clairic-learnings.md": {
-      "processed_at": "2026-12-04T19:41:25.145Z",
+      "processed_at": "2026-12-09T09:09:39.175Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "kianuni-erosion-cn-learnings.md": {
       "processed_at": "2026-12-06T05:59:14.984Z",
@@ -4636,9 +4636,14 @@
       "processed_at": "2026-12-09T06:49:53.993Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "mengangs-ipadn-learnings.md": {
+      "processed_at": "2026-12-09T09:09:37.251Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9186,
-  "total_canonical_promoted": 836,
-  "total_staged_for_review": 6896
+  "total_dossiers_evaluated": 9189,
+  "total_canonical_promoted": 837,
+  "total_staged_for_review": 6899
 }

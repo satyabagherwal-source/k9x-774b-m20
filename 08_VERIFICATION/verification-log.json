@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-4N6Z",
-    "timestamp": "2026-12-07T15:49:38.027Z",
-    "repository": "darrylmorley/whatcable",
-    "learningId": "learn-github-darrylmorley-whatcable",
-    "contentHash": "e23640d09d1911d98dd358d9118a9c21cecc5545771a5311b7bb4f0d4cc2c181",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-HXOK",
-    "timestamp": "2026-12-07T15:59:58.148Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "9a94a023cd4486ceb4df5f2e808cbbba3dcd0d2a416e45f75d7bcad9c5a3fdaa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-I0RW",
-    "timestamp": "2026-12-07T16:00:02.156Z",
-    "repository": "rollup/rollup",
-    "learningId": "learn-github-rollup-rollup",
-    "contentHash": "722bd86262509bbf165c519be736d512996d4b179315e46d71b333f8afa8eda7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-I9VR",
-    "timestamp": "2026-12-07T16:00:13.959Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "0d6c4d8e1da259efc6674e1141341e704ffea3da5583aa0de0e607eb08eca22d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-W1GM",
     "timestamp": "2026-12-07T16:10:56.230Z",
     "repository": "nginx/kubernetes-ingress",
@@ -7492,6 +7432,66 @@
     "contentHash": "eaccf373b041dfeec399ab9e54be97ac03da4f4b60fd10f5b207d65cea2afa1d",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-JOES",
+    "timestamp": "2026-12-09T09:04:45.652Z",
+    "repository": "Mintplex-Labs/anything-llm",
+    "learningId": "learn-github-mintplex-labs-anything-llm",
+    "contentHash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-ODKC",
+    "timestamp": "2026-12-09T09:08:24.876Z",
+    "repository": "saltstack/salt",
+    "learningId": "learn-github-saltstack-salt",
+    "contentHash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-PDVI",
+    "timestamp": "2026-12-09T09:09:11.934Z",
+    "repository": "Cloudflare/clairic",
+    "learningId": "learn-huggingface-cloudflare-clairic",
+    "contentHash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-PUIX",
+    "timestamp": "2026-12-09T09:09:33.513Z",
+    "repository": "mengangs/ipadn",
+    "learningId": "learn-github-mengangs-ipadn",
+    "contentHash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T08:42:04.177Z",
+  "last_updated": "2026-12-09T09:10:09.238Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126523,6 +126523,112 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8CB157-snapshot-integrity-failure-cascades-on-i.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-JONS",
+      "directive_title": "keep relative links correct after redirects",
+      "source_repo": "Mintplex-Labs/anything-llm",
+      "source_commit": "a5f2585c",
+      "staged_file": "11_INBOX/candidate-directives/CD-JONS-keep-relative-links-correct-after-redirects.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QKWQ",
+      "directive_title": "Pre-Execution Resource-Gating for Dry-Run & Metadata Computations",
+      "source_repo": "saltstack-salt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QKWQ-pre-execution-resource-gating-for-dry-run-metadata-computations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QKWR",
+      "directive_title": "Asynchronous Engine Transport Startup Synchronization",
+      "source_repo": "saltstack-salt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QKWR-asynchronous-engine-transport-startup-synchronization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PUR7",
+      "directive_title": "add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+      "source_repo": "mengangs/ipadn",
+      "source_commit": "40aa8ddc",
+      "staged_file": "11_INBOX/candidate-directives/CD-PUR7-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-PYAX",
+      "directive_title": "docs: add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+      "source_repo": "mengangs-ipadn-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PYAX-docs-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BF375F",
+      "directive_title": "SSM State Dimension Mismatch on Batched Linear Layer Step (BUG-CLAIRIC-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-cloudflare-clairic",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF375F-ssm-state-dimension-mismatch-on-batched-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-PZ51",
+      "directive_title": "Grammar-Constrained Logits Processor Pre-Allocation Invariant",
+      "source_repo": "hf-cloudflare-clairic-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PZ51-grammar-constrained-logits-processor-pre-allocation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-PZ52",
+      "directive_title": "Asymmetric Pad/BOS Token Disjoint Initialization Guard",
+      "source_repo": "hf-cloudflare-clairic-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PZ52-asymmetric-pad-bos-token-disjoint-initialization-guard.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8B83E7",
+      "directive_title": "Path Canonicalization DOS in Master Worker Loop (BUG-SALT-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "saltstack-salt",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B83E7-path-canonicalization-dos-in-master-work.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-QKWQ",
+      "directive_title": "Atomic State Transitions via Fingerprinted Sentinel Files",
+      "source_repo": "saltstack-salt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QKWQ-atomic-state-transitions-via-fingerprinted-sentinel-files.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
     }
   ]
 }

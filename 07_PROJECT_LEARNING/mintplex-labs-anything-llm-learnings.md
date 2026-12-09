@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `98674b0b`  
+> **Source Version**: `a5f2585c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T06:51:49.001Z  
+> **Timestamp**: 2026-12-09T09:04:44.090Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T06:51:48.996Z  
+> **Harvest Timestamp**: 2026-12-09T09:04:40.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 68991 stars
+- **Stars / Engagement**: 69022 stars
 
 ---
 
@@ -186,9 +186,60 @@ class OCRLoader {
   }
 
   /**
+   * Starts a Tesseract worker with this loader's languages, downloading the
+   * language data into the cache if it is missing.
+   * @returns {Promise<import("tesseract.js").Worker>}
+   * @throws {Error} When the language data cannot be downloaded or loaded.
+   */
+  async #startWorker() {
+    const { createWorker, OEM } = require("tesseract.js");
+    // createWorker never settles if its own language load fails, so start the
+    // worker without languages and load them with reinitialize, which rejects.
+    // The no-op errorHandler stops tesseract.js from also rethrowing the error.
+    const worker = await createWorker([], OEM.LSTM_ONLY, {
+      cachePath: this.cacheDir,
+      errorHandler: () => {},
+    });
+    try {
+      await worker.reinitialize(this.language, OEM.LSTM_ONLY);
+      return worker;
+    } catch (error) {
+      // After a failed init tesseract.js still posts a resolve for the job it
+      // already rejected, which crashes its message handler. Detach it first.
+      worker.worker.removeAllListeners("message");
+      await worker.terminate();
+      throw new Error(
+        `Could not load OCR language data (${this.language.join(", ")}): ${
+          error?.message ?? error
+        }`
+      );
+    }
+  }
+
+  /**
+   * Starts `count` workers. If any fails to start, the others are terminated
+   * and that error is thrown.
+   * @param {number} count
+   * @returns {Promise<import("tesseract.js").Worker[]>}
+   */
+  async #startWorkerPool(count) {
+    const results = await Promise.allSettled(
+      Array.from({ length: count }, () => this.#startWorker())
+    );
+    const workers = results
+      .filter((result) => result.status === "fulfilled")
+      .map((result) => result.value);
+    if (workers.length === count) return workers;
+
+    await Promise.all(workers.map((worker) => worker.terminate()));
+    throw results.find((result) => result.status === "rejected").reason;
+  }
+
+  /**
    * Loads a PDF file and returns an array of documents.
    * This function is reserved to parsing for SCANNED documents - digital documents are not supported in this function
    * @returns {Promise<{pageContent: string, metadata: object}[]>} An array of documents with page content and metadata.
+   * @throws {Error} When the OCR language data cannot be loaded.
    */
   async ocrPDF(
     filePath,
@@ -208,7 +259,11 @@ class OCRLoader {
     const pdfjs = await import("pdf-parse/lib/pdf.js/v2.0.550/build/pdf.js");
     let buffer = fs.readFileSync(filePath);
 
-    const pdfDocument = await pdfjs.getDocument({ data: buffer });
+    // Small files are read into a slice of Node's shared buffer pool, and this
+    // pdf.js version ignores the slice's offset, so pass it a standalone copy.
+    const pdfDocument = await pdfjs.getDocument({
+      data: new Uint8Array(buffer),
+    });
 
     const documents = [];
     const meta = await pdfDocument.getMetadata().catch(() => null);
@@ -231,20 +286,11 @@ class OCRLoader {
     });
     await pdfSharp.init();
 
-    const { createWorker, OEM } = require("tesseract.js");
     const BATCH_SIZE = batchSize;
     const MAX_EXECUTION_TIME = maxExecutionTime;
     const NUM_WORKERS = maxWorkers ?? Math.min(os.cpus().length, 4);
     const totalPages = pdfDocument.numPages;
-    const workerPool = await Promise.all(
-      Array(NUM_WORKERS)
-        .fill(0)
-        .map(() =>
-          createWorker(this.language, OEM.LSTM_ONLY, {
-            cachePath: this.cacheDir,
-          })
-        )
-    );
+    const workerPool = await this.#startWorkerPool(NUM_WORKERS);
 
     const startTime = Date.now();
     try {
@@ -291,6 +337,7 @@ class OCRLoader {
               );
               const page = await pdfDocument.getPage(pageNum);
               const imageBuffer = await pdfSharp.pageToBuffer({ page });
+              page.cleanup();
               if (!imageBuffer) continue;
               const { data } = await worker.recognize(imageBuffer, {}, "text");
               this.log(
@@ -339,11 +386,11 @@ class OCRLoader {
    * @param {string} filePath - The path to the image file.
    * @param {Object} options - The options for the OCR.
    * @param {number} options.maxExecutionTime - The maximum execution time of the OCR in milliseconds.
-   * @returns {Promise<string>} The OCRed text.
+   * @returns {Promise<string|null>} The OCRed text, or null if OCR failed.
+   * @throws {Error} When the OCR language data cannot be loaded.
    */
   async ocrImage(filePath, { maxExecutionTime = 300_000 } = {}) {
     let content = "";
-    let worker = null;
     if (
       !filePath ||
       !fs.existsSync(filePath) ||
@@ -354,13 +401,10 @@ class OCRLoader {
     }
 
     const documentTitle = path.basename(filePath);
+    this.log(`Starting OCR of ${documentTitle}`);
+    const worker = await this.#startWorker();
     try {
-      this.log(`Starting OCR of ${documentTitle}`);
       const startTime = Date.now();
-      const { createWorker, OEM } = require("tesseract.js");
-      worker = await createWorker(this.language, OEM.LSTM_ONLY, {
-        cachePath: this.cacheDir,
-      });
 
       // Race the timeout with the OCR
       const timeoutPromise = new Promise((_, reject) => {
@@ -369,73 +413,7 @@ class OCRLoader {
             new Error(
               `OCR job took too long to complete (${
                 maxExecutionTime / 1000
-              } seconds)`
-            )
-          );
-        }, maxExecutionTime);
-      });
-
-      const processImage = async () => {
-        const { data } = await worker.recognize(filePath, {}, "text");
-        content = data.text;
-      };
-
-      await Promise.race([timeoutPromise, processImage()]);
-      this.log(`Completed OCR of ${documentTitle}!`, {
-        executionTime: `${((Date.now() - startTime) / 1000).toFixed(2)}s`,
-      });
-
-      return content;
-    } catch (e) {
-      this.log(`Error: ${e.message}`);
-      return null;
-    } finally {
-      //eslint-disable-next-line
-      if (!worker) return;
-      await worker.terminate();
-    }
-  }
-}
-
-/**
- * pdf.js ImageKind.GRAYSCALE_1BPP. Packed 1-bit rows are ceil(width/8) bytes.
- * @type {number}
- */
-const PDFJS_GRAYSCALE_1BPP = 1;
-
-/**
- * Unpack pdf.js packed 1-bit DeviceGray into 8-bit grayscale Sharp can ingest.
- * Bit 1 is white, bit 0 is black (PDF DeviceGray).
- *
- * @param {Buffer|Uint8Array} packed
- * @param {number} width
- * @param {number} height
- * @returns {Buffer|null}
- */
-function unpackPackedGray1Bpp(packed, width, height) {
-  if (!packed || width <= 0 || height <= 0) return null;
-  const rowBytes = Math.ceil(width / 8);
-  if (packed.length < rowBytes * height) return null;
-
-  const out = Buffer.alloc(width * height);
-  for (let y = 0; y < height; y++) {
-    const rowStart = y * rowBytes;
-    for (let x = 0; x < width; x++) {
-      const byte = packed[rowStart + (x >> 3)];
-      const bit = (byte >> (7 - (x & 7))) & 1;
-      out[y * width + x] = bit ? 255 : 0;
-    }
-  }
-  return out;
-}
-
-/**
- * Build a Sharp `raw` input from a pdf.js image object.
- * Copies the source buffer so concurrent OCR workers cannot share backing memory.
- * 1-bit CCITT/bitonal scans (issue #6118) are expanded to 8-bit gray.
- *
- * @param {{width?: number, height?: number, data?: ArrayLike<number>, kind?: number}} img
- * @returns {{data: Buffer, width: number, h
+           
 ```
 
 ### Core Architecture Module: `collector/utils/OCRLoader/validLangs.js`
@@ -666,8 +644,7 @@ class OpenAiWhisper {
     this.openai = new OpenAIApi({
       apiKey: options.openAiKey,
     });
-    this.model = "whisper-1";
-    this.temperature = 0;
+    this.model = "gpt-transcribe";
     this.#log("Initialized.");
   }
 
@@ -680,7 +657,6 @@ class OpenAiWhisper {
       .create({
         file: fs.createReadStream(fullFilePath),
         model: this.model,
-        temperature: this.temperature,
       })
       .then((response) => {
         if (!response) {
@@ -1321,171 +1297,204 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cc3082b` (2026-12-07)
-**Commit Message**: fix: give a thread a uuid slug when its custom slug slugifies to empty (#7462)
+### Incident Patch 1: `884a658a` (2026-12-09)
+**Commit Message**: fix: keep relative links correct after redirects (#7520)
 
-* fix: give a thread a uuid slug when its custom slug slugifies to empty
+Importing a redirected documentation URL resolved links from the final page against the original address, so the stored Markdown could point to missing pages. Use the final URL from both Puppeteer and the fetch response.
 
-slugify drops every character of a slug it has no mapping for (CJK or Hebrew text, punctuation only), so the thread was stored with slug "". The slug column is unique, so the next such request failed, and no route can address an empty slug.
+Rejected: update the stored source URL — that would change document provenance just to fix links inside the content.
 
-* chore: drop thread slug test and comment
-
----------
-
-Co-authored-by: Israel Kliger <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/models/workspaceThread.js` (modified, +1/-1)
+**File**: `collector/__tests__/processLink/convert/generic.test.js` (modified, +35/-6)
 ```diff
-@@ -40,7 +40,7 @@ const WorkspaceThread = {
-           // Custom slugs keep the caller's casing on purpose. Thread lookups are
-           // exact, case-sensitive matches, so API clients that address a thread
-           // by the slug they supplied would fail to find it if we lowercased it.
--          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
-+          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
-           user_id: userId ? Number(userId) : null,
-           workspace_id: workspace.id,
-         },
-```
-
----
-
-### Incident Patch 2: `85d3b22a` (2026-12-08)
-**Commit Message**: fix: send earlier OpenAI content-part messages to the provider as text and attachments (#7481)
-
-* fix: keep follow-up chats working when earlier OpenAI messages have content parts
-
-The OpenAI-compatible chat endpoint turned only the system message and the
-last user message from OpenAI content parts into text. Every earlier message
-went to the workspace provider as it was sent, so a content array reached
-providers that only take string content or other part types. A normal
-trigger is a follow-up question after sending an image: the client resends
-the earlier user message as [{type: "text"}, {type: "image_url"}]. Ollama
-rejects any message whose content is not a string, and Anthropic rejects the
-image_url part, so every later turn of that conversation fails.
-
-Earlier messages with content parts are now shaped like stored chat history:
-the text joined into a string and, for user messages, the images as
-attachments. Each provider then formats those through formatChatHistory, the
-same way it formats images from the workspace's own chat history. Messages
-with string content are passed on unchanged.
-
-Rejected: convert the history inside OpenAICompatibleChat.chatSync and
-streamChat — the s
-
-**File**: `server/endpoints/api/openai/helpers.js` (modified, +18/-0)
-```diff
-@@ -44,7 +44,25 @@ function extractAttachments(content) {
-     }));
+@@ -32,23 +32,24 @@ const {
+ const LINK = "http://127.0.0.1:8080/page";
+ const PAGE =
+   "<html><head><title>T</title></head><body>" +
+-  '<div id="target"><h1>Hello</h1><p>Some <a href="https://example.com">link</a></p></div>' +
++  '<div id="target"><h1>Hello</h1><p>Some <a href="install.html">link</a></p></div>' +
+   "</body></html>";
+ 
+-function mockFetch({ contentType = "text/html", body = PAGE } = {}) {
+-  return jest.spyOn(global, "fetch").mockImplementation(async () => ({
++function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
++  return jest.spyOn(global, "fetch").mockImplementation(async (url) => ({
+     ok: true,
+     status: 200,
+     statusText: "OK",
++    url: finalUrl ?? url,
+     headers: { get: () => contentType },
+     text: async () => body,
+   }));
  }
  
-+/**
-+ * Converts a content-part history message into stored chat history shape
-+ * (string content + attachments), since some providers only accept string content.
-+ * @param {{role: string, content: string|Array}} message
-+ * @returns {{role: string, content: string, attachments?: import("../../../utils/helpers").Attachment[]}}
-+ */
-+function formatHistoryMessage(message) {
-+  if (!Array.isArray(message?.content)) return message;
-+  const parts = message.content.filter(Boolean);
-+  const attachments = message.role === "user" ? extractAttachments(parts) : [];
-+  return {
-+    ...message,
-+    content: extractTextContent(parts),
-+    ...(attachments.length > 0 ? { attachments } : {}),
-+  };
-+}
+-function mockBrowser() {
+-  PuppeteerWebBaseLoader.mockImplementation((_url, options) => ({
++function mockBrowser({ body = PAGE, finalUrl } = {}) {
++  PuppeteerWebBaseLoader.mockImplementation((url, options) => ({
+     load: async () => {
+-      const page = { evaluate: async () => PAGE };
++      const page = { evaluate: async () => body, url: () => finalUrl ?? url };
+       const browser = { close: async () => {} };
+       return [{ pageContent: await options.evaluate(page, browser) }];
+     },
+@@ -231,6 +232,9 @@ describe("scrapeGenericUrl", () => {
+         "https://example.com/docs/intro%20page"
+       );
+       expect(data.pageContent).toBe(markdown);
++      expect(data.pageContent).toContain(
++        "[link](https://example.com/docs/install.html)"
++      );
+       expect(data.title).toBe("Intro");
+       expect(data.docAuthor).toBe("Ada");
+       expect(data.description).toBe("No description found.");
+@@ -244,6 +248,31 @@ describe("scrapeGenericUrl", () => {
+       expect(filename).toBe(`url-example.com_docs_intro-page-${data.id}`);
+     });
+ 
++    it.each([
++      ["Puppeteer", mockBrowser, false],
++      ["fetch fallback", mockBrowserFailure, true],
++    ])(
++      "stores relative links from the final page URL via %s",
++      async (_transport, setupBrowser, usesFetch) => {
++        const link = "https://docs.python.org/tutorial";
++        const finalUrl = "https://docs.python.org/3/tutorial/";
++        const body =
++          '<p><a href="appetite.html">Whetting Your Appetite</a></p>';
++        setupBrowser({ body, finalUrl });
++        const fetchMock = mockFetch({ body, finalUrl });
++        writeToServerDocuments.mockImplementation(({ data }) => data);
 +
- module.exports = {
-   extractTextContent,
-   extractAttachments,
-+  formatHistoryMessage,
- };
++        const result = await scrapeGenericUrl({ link });
++
++        expect(result.documents[0].pageContent).toBe(
++          "[Whetting Your Appetite](https://docs.python.org/3/tutorial/appetite.html)"
++        );
++        expect(
++          fetchMock.mock.calls.some(([, init]) => init.method === "GET")
++        ).toBe(usesFetch);
++      }
++    );
++
+     it.each([
+       ["a % that starts no escape", "https://example.com/deals/50%-off"],
+       ["a Latin-1 escape", "https://example.com/menu/caf%E9"],
 ```
 
-**File**: `server/endpoints/api/openai/index.js` (modified, +8/-2)
+**File**: `collector/processLink/convert/generic.js` (modified, +5/-4)
 ```diff
-@@ -10,7 +10,11 @@ const {
-   OpenAICompatibleChat,
- } = require("../../../utils/chats/openaiCompatible");
- const { getModelTag } = require("../../utils");
--const { extractTextContent, extractAttachments } = require("./helpers");
-+const {
-+  extractTextContent,
-+  extractAttachments,
-+  formatHistoryMessage,
-+} = require("./helpers");
- const { handleImageGenUpload } = require("../../../utils/files/multer");
+@@ -180,7 +180,7 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+           () => document.documentElement.innerHTML
+         );
+         if (captureAs === "html") return innerHTML;
+-        return htmlToMarkdown(innerHTML, link);
++        return htmlToMarkdown(innerHTML, page.url());
+       },
+     });
  
- function apiOpenAICompatibleEndpoints(app) {
-@@ -132,7 +136,9 @@ function apiOpenAICompatibleEndpoints(app) {
-           extractTextContent(
-             messages.find((chat) => chat.role === "system")?.content
-           ) ?? null;
--        const history = messages.filter((chat) => chat.role !== "system") ?? [];
-+        const history = messages
-+          .filter((chat) => chat.role !== "system")
-+          .map(formatHistoryMessage);
+@@ -195,17 +195,18 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
+   }
  
-         if (!stream) {
-           const chatResult = await OpenAICompatibleChat.chatSync({
+   try {
+-    const pageText = await fetch(link, {
++    const response = await fetch(link, {
+       method: "GET",
+       headers: {
+         "Content-Type": "text/plain",
+         "User-Agent":
+           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36,gzip(gfe)",
+         ...validatedHeaders(headers),
+       },
+-    }).then((res) => res.text());
++    });
++    const pageText = await response.text();
+     if (captureAs === "html") return pageText;
+-    return htmlToMarkdown(pageText, link);
++    return htmlToMarkdown(pageText, response.url);
+   } catch (error) {
+     console.error("getPageContent failed to be fetched by any method.", error);
+   }
 ```
 
 ---
 
-### Incident Patch 3: `98674b0b` (2026-12-08)
-**Commit Message**: fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (#7486)
+### Incident Patch 2: `e822c0b2` (2026-12-09)
+**Commit Message**: fix: keep negative percentages numeric in generated spreadsheets (#7517)
 
-* fix: drop the carriage return from crlf lines in raw filesystem head reads
+The Excel skill stored values such as -5% as text while storing positive percentages as numbers. Calculations over a sales change column could silently omit declines. Allow a leading minus sign in percentage inference so Excel receives a numeric ratio with the existing percentage format.
 
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
+Rejected: Coerce any cell ending in % — that would change how malformed and localized text is preserved.
 
-* fix: drop the carriage return left by a chunk boundary in raw filesystem tail reads
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* test: cover raw filesystem head and tail reads of crlf files
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-
-* Reword tail CRLF comment, drop narrow head/tail test
-
----------
-
-Signed-off-by: dhananjay6561 <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/utils/agents/aibitat/plugins/filesystem/lib.js` (modified, +5/-1)
+**File**: `server/__tests__/utils/agents/aibitat/plugins/create-files/xlsx/utils.test.js` (modified, +2/-1)
 ```diff
-@@ -360,6 +360,10 @@ class FilesystemManager {
+@@ -203,6 +203,8 @@ describe("inferCellType", () => {
+     ["¥1,000", 1000],
+     ["50%", 0.5],
+     ["12.5%", 0.125],
++    ["-5%", -0.05],
++    ["-12.5%", -0.125],
+     ["123456789012345", 123456789012345],
+     ["$ 123,456,789,012,345", 123456789012345],
+   ])("converts %j to the number %j", (input, expected) => {
+@@ -239,7 +241,6 @@ describe("inferCellType", () => {
+     ".5",
+     "1e5",
+     "0x1A",
+-    "-5%",
+     "5 %",
+     "Infinity",
+     "NaN",
+```
+
+**File**: `server/utils/agents/aibitat/plugins/create-files/xlsx/utils.js` (modified, +1/-1)
+```diff
+@@ -196,7 +196,7 @@ function inferCellType(value) {
+     }
+   }
  
-         if (position + size === fileSize && chunkLines.at(-1) === "")
-           chunkLines.pop();
-+        // Before the end of the file, the last line ends right before a \n,
-+        // so a trailing \r is the first half of a CRLF.
-+        if (position + size < fileSize && chunkLines.length > 0)
-+          chunkLines.push(chunkLines.pop().replace(/\r$/, ""));
+-  if (/^\d+(\.\d+)?%$/.test(trimmed)) {
++  if (/^-?\d+(\.\d+)?%$/.test(trimmed)) {
+     const num = parseFloat(trimmed) / 100;
+     if (!isNaN(num) && isFinite(num)) {
+       return num;
+```
+
+---
+
+### Incident Patch 3: `e962c7cb` (2026-12-09)
+**Commit Message**: fix: OCR of scanned PDFs under 32 KiB on Node 24 (#7523)
+
+fix: pass pdf.js a standalone copy of the PDF bytes during OCR
+
+On Node 24, fs.readFileSync returns files under 32 KiB as a slice of a
+shared buffer pool. pdf.js v2.0.550 ignores the slice's byteOffset when it
+reads sub-streams, so small scanned PDFs failed OCR with errors such as
+"bad XRef entry". PDFLoader already passes a Uint8Array copy.
+
+**File**: `collector/utils/OCRLoader/index.js` (modified, +5/-1)
+```diff
+@@ -136,7 +136,11 @@ class OCRLoader {
+     const pdfjs = await import("pdf-parse/lib/pdf.js/v2.0.550/build/pdf.js");
+     let buffer = fs.readFileSync(filePath);
  
-         for (
-           let i = chunkLines.length - 1;
-@@ -403,7 +407,7 @@ class FilesystemManager {
-           const completeLines = buffer.slice(0, newLineIndex).split("\n");
-           buffer = buffer.slice(newLineIndex + 1);
-           for (const line of completeLines) {
--            lines.push(line);
-+            lines.push(line.replace(/\r$/, ""));
-             if (lines.length >= numLines) break;
-           }
-         }
+-    const pdfDocument = await pdfjs.getDocument({ data: buffer });
++    // Small files are read into a slice of Node's shared buffer pool, and this
++    // pdf.js version ignores the slice's offset, so pass it a standalone copy.
++    const pdfDocument = await pdfjs.getDocument({
++      data: new Uint8Array(buffer),
++    });
+ 
+     const documents = [];
+     const meta = await pdfDocument.getMetadata().catch(() => null);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7486** (2026-12-08): fix: drop the carriage return from CRLF lines in raw filesystem head and tail reads (@dhananjay6561)
-- **PR #7483** (closed): fix: report provider errors in streamed OpenAI-compatible chats instead of an empty reply (@xinxuxin)
-- **PR #7481** (2026-12-08): fix: send earlier OpenAI content-part messages to the provider as text and attachments (@xinxuxin)
-- **PR #7479** (closed): fix: validate the Moonshot API key for agents (@leninworld)
-- **PR #7475** (2026-12-07): fix: move OpenAI text-to-speech to the Realtime API (@timothycarambat)
-- **PR #7474** (closed): chore: bump CometAPI default model off deprecated gpt-5-mini (@timothycarambat)
+- **PR #7525** (2026-12-09): fix: keep text from developer API document attachments (@xinxuxin)
+- **PR #7523** (2026-12-09): fix: OCR of scanned PDFs under 32 KiB on Node 24 (@timothycarambat)
+- **PR #7522** (closed): fix: keep search summaries in generated slide decks (@xinxuxin)
+- **PR #7520** (2026-12-09): fix: keep relative links correct after redirects (@xinxuxin)
+- **PR #7518** (closed): docs: add Floo deployment option under cloud-deployments (@pdonohoe02)
+- **PR #7517** (2026-12-09): fix: keep negative percentages numeric in generated spreadsheets (@xinxuxin)
 
 ---
 
@@ -1505,28 +1514,57 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. give a thread a uuid slug when its custom slug slugifies to empty
+## X. keep relative links correct after redirects
 
 **RULE**:
-When implementing operations in `server/models/workspaceThread.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `collector/__tests__/processLink/convert/generic.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cc3082b`: give a thread a uuid slug when its custom slug slugifies to empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `884a658a`: keep relative links correct after redirects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/models/workspaceThread.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/__tests__/processLink/convert/generic.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-          slug: (data.slug && this.slugify(data.slug)) || uuidv4(),
+  '<div id="target"><h1>Hello</h1><p>Some <a href="install.html">link</a></p></div>' +
+function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
+  return jest.spyOn(global, "fetch").mockImplementation(async (url) => ({
+    url: finalUrl ?? url,
+function mockBrowser({ body = PAGE, finalUrl } = {}) {
+  PuppeteerWebBaseLoader.mockImplementation((url, options) => ({
+      const page = { evaluate: async () => body, url: () => finalUrl ?? url };
+      expect(data.pageContent).toContain(
+        "[link](https://example.com/docs/install.html)"
+      );
+    it.each([
+      ["Puppeteer", mockBrowser, false],
+      ["fetch fallback", mockBrowserFailure, true],
+    ])(
+      "stores relative links from the final page URL via %s",
+      async (_transport, setupBrowser, usesFetch) => {
+        const link = "https://docs.python.org/tutorial";
+        const finalUrl = "https://docs.python.org/3/tutorial/";
+        const body =
+          '<p><a href="appetite.html">Whetting Your Appetite</a></p>';
+        setupBrowser({ body, finalUrl });
+        const fetchMock = mockFetch({ body, finalUrl });
+        writeToServerDocuments.mockImplementation(({ data }) => data);
+
+        con
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-          slug: data.slug ? this.slugify(data.slug) : uuidv4(),
+  '<div id="target"><h1>Hello</h1><p>Some <a href="https://example.com">link</a></p></div>' +
+function mockFetch({ contentType = "text/html", body = PAGE } = {}) {
+  return jest.spyOn(global, "fetch").mockImplementation(async () => ({
+function mockBrowser() {
+  PuppeteerWebBaseLoader.mockImplementation((_url, options) => ({
+      const page = { evaluate: async () => PAGE };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cc3082b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `884a658a` are properly handled with clean fallback behavior.

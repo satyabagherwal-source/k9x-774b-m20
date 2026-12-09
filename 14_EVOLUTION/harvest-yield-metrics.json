@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T08:38:24.707Z",
-  "total_cycles_completed": 16481,
-  "total_learnings_persisted": 16481,
-  "total_rules_promoted": 14196,
+  "last_updated": "2026-12-09T09:09:33.524Z",
+  "total_cycles_completed": 16485,
+  "total_learnings_persisted": 16485,
+  "total_rules_promoted": 14204,
   "history": [
-    {
-      "timestamp": "2026-12-08T19:51:23.251Z",
-      "repository": "topgrade-rs/topgrade",
-      "learningId": "learn-github-topgrade-rs-topgrade",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:01:48.542Z",
-      "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:01:50.256Z",
-      "repository": "medialab/xan",
-      "learningId": "learn-github-medialab-xan",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:01:58.375Z",
-      "repository": "nginx/kubernetes-ingress",
-      "learningId": "learn-github-nginx-kubernetes-ingress",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T20:02:00.512Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1375,34 @@
       "repository": "metalbear-co/mirrord",
       "learningId": "learn-github-metalbear-co-mirrord",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:04:45.664Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:08:24.887Z",
+      "repository": "saltstack/salt",
+      "learningId": "learn-github-saltstack-salt",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:09:11.946Z",
+      "repository": "Cloudflare/clairic",
+      "learningId": "learn-huggingface-cloudflare-clairic",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:09:33.524Z",
+      "repository": "mengangs/ipadn",
+      "learningId": "learn-github-mengangs-ipadn",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

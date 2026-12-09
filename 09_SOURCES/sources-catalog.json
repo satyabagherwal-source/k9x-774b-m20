@@ -4763,10 +4763,10 @@
     "repository": "saltstack/salt",
     "platform": "github",
     "sourceUrl": "https://github.com/saltstack/salt",
-    "sourceVersion": "ae46864e",
+    "sourceVersion": "e47a6ed4",
     "license": "Apache-2.0",
-    "contentHash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
-    "lastHarvestedAt": "2026-12-08T09:51:06.693Z",
+    "contentHash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
+    "lastHarvestedAt": "2026-12-09T09:08:24.881Z",
     "learningId": "learn-github-saltstack-salt"
   },
   "etcd-io-etcd": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "98674b0b",
+    "sourceVersion": "a5f2585c",
     "license": "MIT",
-    "contentHash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
-    "lastHarvestedAt": "2026-12-08T06:51:50.488Z",
+    "contentHash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
+    "lastHarvestedAt": "2026-12-09T09:04:45.658Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -13005,8 +13005,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clairic",
     "sourceVersion": "hf-cloudflare-clairic",
     "license": "Open-Source",
-    "contentHash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
-    "lastHarvestedAt": "2026-12-04T19:41:01.733Z",
+    "contentHash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
+    "lastHarvestedAt": "2026-12-09T09:09:11.940Z",
     "learningId": "learn-huggingface-cloudflare-clairic"
   },
   "kianuni-erosion-cn": {
@@ -14508,5 +14508,15 @@
     "contentHash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
     "lastHarvestedAt": "2026-12-09T06:48:54.819Z",
     "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt"
+  },
+  "mengangs-ipadn": {
+    "repository": "mengangs/ipadn",
+    "platform": "github",
+    "sourceUrl": "https://github.com/mengangs/ipadn",
+    "sourceVersion": "40aa8ddc",
+    "license": "GPL-2.0",
+    "contentHash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
+    "lastHarvestedAt": "2026-12-09T09:09:33.518Z",
+    "learningId": "learn-github-mengangs-ipadn"
   }
 }

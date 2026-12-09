@@ -17476,3 +17476,8 @@ Every entry in this ledger must capture:
 | `learn-dom-h-f9cb4fff` | `project://hf-thejagstudio-tessera-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | 2026-12-09T08:39:46.477Z |
 | `learn-dom-h-2faf780d` | `project://hf-thejagstudio-tessera-small` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | 2026-12-09T08:40:37.196Z |
 | `learn-dom-l-5f84c305` | `project://pulumi-pulumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | 2026-12-09T08:41:56.518Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `a5f2585c` | Multi-dimensional audit evidence | 2026-12-09T09:04:45.658Z |
+| `learn-github-saltstack-salt` | `https://github.com/saltstack/salt` | `e47a6ed4` | Multi-dimensional audit evidence | 2026-12-09T09:08:24.881Z |
+| `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-09T09:09:11.940Z |
+| `learn-github-mengangs-ipadn` | `https://github.com/mengangs/ipadn` | `40aa8ddc` | Multi-dimensional audit evidence | 2026-12-09T09:09:33.518Z |
+| `learn-dom-h-c65ae3d3` | `project://saltstack-salt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saltstack-salt-learnings.md` | 2026-12-09T09:10:07.353Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T08:42:08.516Z",
-  "total_records": 3682,
+  "last_updated": "2026-12-09T09:10:09.532Z",
+  "total_records": 3687,
   "domains": {
     "A": {
       "total": 38,
@@ -1572,7 +1572,7 @@
       ]
     },
     "G": {
-      "total": 582,
+      "total": 584,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2155,11 +2155,13 @@
         "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants",
         "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants",
-        "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 934,
+      "total": 937,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3094,7 +3096,10 @@
         "DOM-H-91222811",
         "DOM-H-748C3AD2",
         "DOM-H-F9CB4FFF",
-        "DOM-H-2FAF780D"
+        "DOM-H-2FAF780D",
+        "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
+        "DOM-H-C65AE3D3"
       ]
     },
     "I": {
@@ -10346,8 +10351,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "59089d6a38bc3804f16ce9c9bbf1824569aa5c669eeffa727abfe19c0aeffab3",
-      "created_at": "2026-12-08T06:51:51.048Z"
+      "content_hash": "9f11a4b4f5ccb1fb1f96a78a6f31403e9ee5b35cd3a0b9a3c6d620d36315fb67",
+      "created_at": "2026-12-09T09:04:46.263Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -24757,8 +24762,8 @@
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "repository": "saltstack/salt",
-      "content_hash": "9e9596744983334f364c19d6dafb9a6e3e73950d1e5ae5febf95c8a63cfce8b5",
-      "created_at": "2026-12-08T09:51:07.318Z"
+      "content_hash": "899204712c84849c6eaaa1f5dd90d44ca0ca40e5e4b5cca164e5d26f6676d7e0",
+      "created_at": "2026-12-09T09:08:25.964Z"
     },
     "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-crate-ci-typos-learnings-core-invariants",
@@ -24826,8 +24831,8 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-learnings-architecture-intelligence-saltstack-salt-learnings-core.md",
       "repository": "saltstack-salt-learnings",
-      "content_hash": "0c4a92f057ea6fbf2f2284498bde84ccde11d1cb3fb941a985e3c46920dc7917",
-      "created_at": "2026-12-08T09:51:13.922Z"
+      "content_hash": "504358ca7e27543b52d64d123026b90e1acfc0641f8b3c1b7db83902812ec955",
+      "created_at": "2026-12-09T09:10:09.532Z"
     },
     "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ydb-platform-ydb-learnings-core-invariants",
@@ -64369,6 +64374,76 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T08:41:56.485Z"
+    },
+    "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Cloudflare/clairic Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clairic-architecture-intelligence-cloudflare-clairic-core-invarian.md",
+      "repository": "Cloudflare/clairic",
+      "content_hash": "95fd1c34b2f5ae44c5813e988b6ced7643482877e9ecdefddac774ce1358afe1",
+      "created_at": "2026-12-09T09:09:12.608Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mengangs/ipadn Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-technical-construction-intelligence-mengangs-ipadn-core-invariant.md",
+      "repository": "mengangs/ipadn",
+      "content_hash": "7d6528576e8bf825eedd4e6ec9b18c5bddec09355be55503f9609f9252a35420",
+      "created_at": "2026-12-09T09:09:34.056Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: mengangs-ipadn-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-learnings-technical-construction-intelligence-mengangs-ipadn-lear.md",
+      "repository": "mengangs-ipadn-learnings",
+      "content_hash": "c7b3f582652c95a8b43f506cbb20ba9ab26650e7b54cf3961e3ad30e7e63f93c",
+      "created_at": "2026-12-09T09:09:38.674Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-cloudflare-clairic-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clairic-learnings-architecture-intelligence-hf-cloudflare-clairic-.md",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "content_hash": "ece06625b67358fe781c2925e3a6c9de5292b9dedfef01583244f067f71170d2",
+      "created_at": "2026-12-09T09:09:40.264Z"
+    },
+    "DOM-H-C65AE3D3": {
+      "record_id": "DOM-H-C65AE3D3",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unbounded Memory Exhaustion During Dry-Run Diffs (BUG-SALT-02)",
+      "content": "Always evaluate consumer output filters before invoking data processing or string generation pipelines.",
+      "content_hash": "ad849efe88ff07768ae60837702cd19823df47f565dad8aca726cd9ffe45b44a",
+      "summary": "In `file.managed`, `check_file_meta` detected that file checksums differed. It immediately invoked `get_diff()` unconditionally. For large t -> Always evaluate consumer output filters before invoking data processing or string generation pipelines.",
+      "provenance": {
+        "source_uri": "project://saltstack-salt/saltstack-salt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:09:40.914Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (saltstack-salt)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue #70996, PR against `3006.x`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T09:10:07.311Z"
     }
   }
 }

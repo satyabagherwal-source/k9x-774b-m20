@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T08:42:09.339Z",
-  "total_verified_learnings": 9266,
+  "last_updated": "2026-12-09T09:10:09.795Z",
+  "total_verified_learnings": 9267,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32903,
+  "total_items": 32931,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "98674b0b",
-      "content_hash": "59089d6a38bc3804f16ce9c9bbf1824569aa5c669eeffa727abfe19c0aeffab3",
+      "source_version": "a5f2585c",
+      "content_hash": "9f11a4b4f5ccb1fb1f96a78a6f31403e9ee5b35cd3a0b9a3c6d620d36315fb67",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:51:51.048Z"
+      "persisted_at": "2026-12-09T09:04:46.263Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "98674b0b",
-      "content_hash": "69ed8e82a60377de99ae36613b4118005dff889dc870d1f4b42c55ed5e5a82ce",
+      "source_version": "a5f2585c",
+      "content_hash": "58abde54bb044716efe21cea8f84dcbbef3d70dfd5bd03fa84c0efdb75874eb3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:51:51.294Z"
+      "persisted_at": "2026-12-09T09:04:46.525Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -250149,8 +250149,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "98674b0b",
-      "content_hash": "910144d1ceb8e4200e9f1ed06eff5218ffeb534a6d85709a7bacc92aa344b74e",
+      "source_version": "a5f2585c",
+      "content_hash": "804225ef84fad603a76b19171f08bfbd090b49b519972e7e174ab1611ef26f1d",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -250218,6 +250218,11 @@
           "number": 12903,
           "title": "give a thread a uuid slug when its custom slug slugifies to empty",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13109,
+          "title": "keep relative links correct after redirects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250225,7 +250230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:51:50.165Z",
+      "verified_at": "2026-12-09T09:04:45.312Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265769,8 +265774,8 @@
       "slug": "saltstack-salt",
       "platform": "github",
       "source_url": "https://github.com/saltstack/salt",
-      "source_version": "ae46864e",
-      "content_hash": "f1536700e8d5c71c65fbd59ee358cbf1e5a801ca086530945b33d8d951a2e8e0",
+      "source_version": "e47a6ed4",
+      "content_hash": "6e43838bed0435e5aa417a3e2be632fc21d60fd14648afff04d8f4a56eaffc6a",
       "dossier_path": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/saltstack-salt-learnings.md",
       "promoted_rules": [
@@ -265813,6 +265818,21 @@
           "number": 12915,
           "title": "Fix master-topology publish-injection via lazy inbound session",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13110,
+          "title": "Atomic State Transitions via Fingerprinted Sentinel Files",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13111,
+          "title": "Pre-Execution Resource-Gating for Dry-Run & Metadata Computations",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13112,
+          "title": "Asynchronous Engine Transport Startup Synchronization",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -265820,7 +265840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T09:51:06.349Z",
+      "verified_at": "2026-12-09T09:08:24.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265836,10 +265856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-saltstack-salt-architecture-intelligence-saltstack-salt-core-invariants.md",
       "title": "Architecture Intelligence: saltstack/salt Core Invariants",
       "repository": "saltstack/salt",
-      "source_version": "ae46864e",
-      "content_hash": "9e9596744983334f364c19d6dafb9a6e3e73950d1e5ae5febf95c8a63cfce8b5",
+      "source_version": "e47a6ed4",
+      "content_hash": "899204712c84849c6eaaa1f5dd90d44ca0ca40e5e4b5cca164e5d26f6676d7e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T09:51:07.318Z"
+      "persisted_at": "2026-12-09T09:08:25.964Z"
     },
     "rule-8693": {
       "learning_id": "rule-8693",
@@ -265935,9 +265955,9 @@
       "title": "Architecture Intelligence: saltstack-salt-learnings Core Invariants",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c4a92f057ea6fbf2f2284498bde84ccde11d1cb3fb941a985e3c46920dc7917",
+      "content_hash": "504358ca7e27543b52d64d123026b90e1acfc0641f8b3c1b7db83902812ec955",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T09:51:13.922Z"
+      "persisted_at": "2026-12-09T09:10:09.532Z"
     },
     "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase": {
       "item_id": "candidate_directive-document-extended-dates-and-decimal-precision-for-hibernate-and-liquibase",
@@ -316164,10 +316184,10 @@
       "relative_path": "08_VERIFICATION/saltstack-salt-verification-protocol-empirical-defect-shield-for-saltstack-salt.md",
       "title": "Verification Protocol: Empirical Defect Shield for saltstack/salt",
       "repository": "saltstack/salt",
-      "source_version": "ae46864e",
-      "content_hash": "87f99666b0d459af2a5cee8164d3414b75f37167eebe377022530ab5baf3c260",
+      "source_version": "e47a6ed4",
+      "content_hash": "78c4d3f2e65835369afd968a582a852db1c51a6e994441c85b204e060ade9e69",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T09:51:07.581Z"
+      "persisted_at": "2026-12-09T09:08:26.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saltstack-salt-learnings",
@@ -316177,9 +316197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for saltstack-salt-learnings",
       "repository": "saltstack-salt-learnings",
       "source_version": "HEAD",
-      "content_hash": "57fc3dbde522a6bc2752663da8cc57c5dd86756b1a515914829e758a90a57f23",
+      "content_hash": "8278fbac3f254e1a6559cb8939d939e41b4d303aa5ed5894b565b9d8da114e5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T09:51:14.215Z"
+      "persisted_at": "2026-12-09T09:10:09.795Z"
     },
     "rule-9499": {
       "learning_id": "rule-9499",
@@ -318604,16 +318624,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clairic",
       "source_version": "hf-cloudflare-clairic",
-      "content_hash": "1387e651ea329ea7e23ec44333755cb216f66a457b8d55829522e69840a69489",
+      "content_hash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13113,
+          "title": "Grammar-Constrained Logits Processor Pre-Allocation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13114,
+          "title": "Hybrid Attention-SSM Precision Decoupling Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13115,
+          "title": "Asymmetric Pad/BOS Token Disjoint Initialization Guard",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:41:01.403Z",
+      "verified_at": "2026-12-09T09:09:11.643Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -458172,6 +458208,379 @@
       "content_hash": "9f0321c5694ed5e14a1a9863e14c1723a962404be1ce2311bf668962a9d5fc2e",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T08:42:08.945Z"
+    },
+    "rule-13109": {
+      "learning_id": "rule-13109",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13109,
+      "title": "keep relative links correct after redirects",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "a5f2585c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:04:45.312Z"
+    },
+    "candidate_directive-keep-relative-links-correct-after-redirects": {
+      "item_id": "candidate_directive-keep-relative-links-correct-after-redirects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JONS-keep-relative-links-correct-after-redirects.md",
+      "title": "keep relative links correct after redirects",
+      "repository": "Mintplex-Labs/anything-llm",
+      "source_version": "a5f2585c",
+      "content_hash": "de6aad806ed222f83fe3497c6dd27843cdd166445b5cbf79a5d35c3b417d23a4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:04:45.977Z"
+    },
+    "rule-13110": {
+      "learning_id": "rule-13110",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13110,
+      "title": "Atomic State Transitions via Fingerprinted Sentinel Files",
+      "source_url": "https://github.com/saltstack/salt",
+      "source_version": "e47a6ed4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:08:24.564Z"
+    },
+    "rule-13111": {
+      "learning_id": "rule-13111",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13111,
+      "title": "Pre-Execution Resource-Gating for Dry-Run & Metadata Computations",
+      "source_url": "https://github.com/saltstack/salt",
+      "source_version": "e47a6ed4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:08:24.564Z"
+    },
+    "rule-13112": {
+      "learning_id": "rule-13112",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13112,
+      "title": "Asynchronous Engine Transport Startup Synchronization",
+      "source_url": "https://github.com/saltstack/salt",
+      "source_version": "e47a6ed4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:08:24.564Z"
+    },
+    "candidate_directive-atomic-state-transitions-via-fingerprinted-sentinel-files": {
+      "item_id": "candidate_directive-atomic-state-transitions-via-fingerprinted-sentinel-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QKWQ-atomic-state-transitions-via-fingerprinted-sentinel-files.md",
+      "title": "Atomic State Transitions via Fingerprinted Sentinel Files",
+      "repository": "saltstack-salt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd0e57cfbebce372c987b412fa62cea6afa3ba1738bbe994f956d069fb0f8b90",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:10:07.707Z"
+    },
+    "candidate_directive-pre-execution-resource-gating-for-dry-run-metadata-computations": {
+      "item_id": "candidate_directive-pre-execution-resource-gating-for-dry-run-metadata-computations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QKWQ-pre-execution-resource-gating-for-dry-run-metadata-computations.md",
+      "title": "Pre-Execution Resource-Gating for Dry-Run & Metadata Computations",
+      "repository": "saltstack-salt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f02cad803fb334a69ff5ea30f5f3d2a59c3aeef9d85daf7b9fb14dbb33c28b8e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:10:07.966Z"
+    },
+    "candidate_directive-asynchronous-engine-transport-startup-synchronization": {
+      "item_id": "candidate_directive-asynchronous-engine-transport-startup-synchronization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QKWR-asynchronous-engine-transport-startup-synchronization.md",
+      "title": "Asynchronous Engine Transport Startup Synchronization",
+      "repository": "saltstack-salt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d09110957f3bcc63d1275e575ec00f8165ba2069638f8c5f2510f0149d15df58",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:10:09.238Z"
+    },
+    "rule-13113": {
+      "learning_id": "rule-13113",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13113,
+      "title": "Grammar-Constrained Logits Processor Pre-Allocation Invariant",
+      "source_url": "https://huggingface.co/Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:09:11.643Z"
+    },
+    "rule-13114": {
+      "learning_id": "rule-13114",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13114,
+      "title": "Hybrid Attention-SSM Precision Decoupling Invariant",
+      "source_url": "https://huggingface.co/Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:09:11.643Z"
+    },
+    "rule-13115": {
+      "learning_id": "rule-13115",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13115,
+      "title": "Asymmetric Pad/BOS Token Disjoint Initialization Guard",
+      "source_url": "https://huggingface.co/Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:09:11.643Z"
+    },
+    "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clairic-architecture-intelligence-cloudflare-clairic-core-invarian.md",
+      "title": "Architecture Intelligence: Cloudflare/clairic Core Invariants",
+      "repository": "Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "content_hash": "95fd1c34b2f5ae44c5813e988b6ced7643482877e9ecdefddac774ce1358afe1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:09:12.608Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-cloudflare-clairic": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-cloudflare-clairic",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-cloudflare-clairic-adr-subsystem-boundary-modular-decoupling-in-cloudflare-cl.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Cloudflare/clairic",
+      "repository": "Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "content_hash": "ba250180521fe0ca31c40a38e24a42dd9fdea3978dd1de24e45a6aa587f15d8b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:09:12.837Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-cloudflare-clairic": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cloudflare-clairic",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cloudflare-clairic-verification-protocol-empirical-defect-shield-for-cloudfla.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Cloudflare/clairic",
+      "repository": "Cloudflare/clairic",
+      "source_version": "hf-cloudflare-clairic",
+      "content_hash": "a77d39c0211ee1e8e97fceb6680f7c63f70e36f0bd12df5bac4387dba32e5610",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:13.084Z"
+    },
+    "learn-github-mengangs-ipadn": {
+      "learning_id": "learn-github-mengangs-ipadn",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mengangs/ipadn",
+      "repository": "mengangs/ipadn",
+      "slug": "mengangs-ipadn",
+      "platform": "github",
+      "source_url": "https://github.com/mengangs/ipadn",
+      "source_version": "40aa8ddc",
+      "content_hash": "1095892be33f4489c1d1fceda9daaed23fa8c4bf84a7ce930d5803092dd6cf80",
+      "dossier_path": "07_PROJECT_LEARNING/mengangs-ipadn-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/mengangs-ipadn-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 13116,
+          "title": "add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-09T09:09:33.215Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-13116": {
+      "learning_id": "rule-13116",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13116,
+      "title": "add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+      "source_url": "https://github.com/mengangs/ipadn",
+      "source_version": "40aa8ddc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:09:33.215Z"
+    },
+    "candidate_directive-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci": {
+      "item_id": "candidate_directive-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PUR7-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci.md",
+      "title": "add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+      "repository": "mengangs/ipadn",
+      "source_version": "40aa8ddc",
+      "content_hash": "0ab97ea53bf4f4df9064acb1c338a96e1beb1da7a45efeeaecaef4d05b88e235",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:09:33.815Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-technical-construction-intelligence-mengangs-ipadn-core-invariant.md",
+      "title": "Technical Construction Intelligence: mengangs/ipadn Core Invariants",
+      "repository": "mengangs/ipadn",
+      "source_version": "40aa8ddc",
+      "content_hash": "7d6528576e8bf825eedd4e6ec9b18c5bddec09355be55503f9609f9252a35420",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:09:34.056Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mengangs-ipadn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mengangs-ipadn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mengangs-ipadn-verification-protocol-empirical-defect-shield-for-mengangs-ipadn.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mengangs/ipadn",
+      "repository": "mengangs/ipadn",
+      "source_version": "40aa8ddc",
+      "content_hash": "f428f52a4a60ff3d69b4eeec041c7e8f85dcfbf621b732a85cd4a8fe3e02f0c6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:34.291Z"
+    },
+    "candidate_directive-docs-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci": {
+      "item_id": "candidate_directive-docs-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PYAX-docs-add-security-disclaimer-disavowing-unofficial-site-ipadn-cn-skip-ci.md",
+      "title": "docs: add security disclaimer disavowing unofficial site ipadn.cn [skip ci]",
+      "repository": "mengangs-ipadn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6019deeadd91db85d21a39991eb630405c2d52f9a34b77e0d3a10b1b7ecbe79",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:09:38.413Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mengangs-ipadn-learnings-technical-construction-intelligence-mengangs-ipadn-lear.md",
+      "title": "Technical Construction Intelligence: mengangs-ipadn-learnings Core Invariants",
+      "repository": "mengangs-ipadn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c7b3f582652c95a8b43f506cbb20ba9ab26650e7b54cf3961e3ad30e7e63f93c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:09:38.674Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-mengangs-ipadn-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mengangs-ipadn-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/mengangs-ipadn-learnings-verification-protocol-empirical-defect-shield-for-menga.md",
+      "title": "Verification Protocol: Empirical Defect Shield for mengangs-ipadn-learnings",
+      "repository": "mengangs-ipadn-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f2bd9658e4620964660510dedc8f175949bfdc4526ea767e6a41e69117cc95ce",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:38.926Z"
+    },
+    "candidate_directive-grammar-constrained-logits-processor-pre-allocation-invariant": {
+      "item_id": "candidate_directive-grammar-constrained-logits-processor-pre-allocation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZ51-grammar-constrained-logits-processor-pre-allocation-invariant.md",
+      "title": "Grammar-Constrained Logits Processor Pre-Allocation Invariant",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "877e9de91ddcf309277da402092c352716f70eb33b1012e74a368a0de0b56849",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:39.495Z"
+    },
+    "candidate_directive-hybrid-attention-ssm-precision-decoupling-invariant": {
+      "item_id": "candidate_directive-hybrid-attention-ssm-precision-decoupling-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZ52-hybrid-attention-ssm-precision-decoupling-invariant.md",
+      "title": "Hybrid Attention-SSM Precision Decoupling Invariant",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2602872996d5b2d8ca93b5ac1a92f4c936c2d74f8baaba41cdd654178ad4be4e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:39.749Z"
+    },
+    "candidate_directive-asymmetric-pad-bos-token-disjoint-initialization-guard": {
+      "item_id": "candidate_directive-asymmetric-pad-bos-token-disjoint-initialization-guard",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZ52-asymmetric-pad-bos-token-disjoint-initialization-guard.md",
+      "title": "Asymmetric Pad/BOS Token Disjoint Initialization Guard",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79c5f697a66a462bb1c6b45cb73af926b583550727e771c74d4b7b4e62b23311",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:09:40.016Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-cloudflare-clairic-learnings-architecture-intelligence-hf-cloudflare-clairic-.md",
+      "title": "Architecture Intelligence: hf-cloudflare-clairic-learnings Core Invariants",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ece06625b67358fe781c2925e3a6c9de5292b9dedfef01583244f067f71170d2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:09:40.264Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-cloudflare-clairic-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-cloudflare-clairic-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-cloudflare-clairic-learnings-adr-subsystem-boundary-modular-decoupling-in-hf-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-cloudflare-clairic-learnings",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "751568bd0652f32ce31777322ba2bfa5701535eabf79448779b15f0a03841dd2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:09:40.496Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cloudflare-clairic-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-cloudflare-clairic-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-cloudflare-clairic-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-cloudflare-clairic-learnings",
+      "repository": "hf-cloudflare-clairic-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef8708e6200d24deef0361289096ffbf27932a846e361de07d3f77adb5f2094d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:09:40.711Z"
     }
   },
   "ai-builder-brain": {

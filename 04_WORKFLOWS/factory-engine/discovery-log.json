@@ -23692,5 +23692,20 @@
     "downloads": 2322382,
     "qualityScore": 5950,
     "discoveredAt": "2026-12-09T06:46:39.923Z"
+  },
+  {
+    "name": "ipadn",
+    "fullName": "mengangs/ipadn",
+    "url": "https://github.com/mengangs/ipadn",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "iOS App Store IPA downloader & installer (GPL-2.0). Public repo archived at v2.3.5; v2.3.6+ updates & source via Afdian (afdian.com/a/mengangs) & @ipadn_bot; announcements: t.me/ipadn_official",
+    "stars": 2099,
+    "forks": 179,
+    "openIssues": 0,
+    "language": "Swift",
+    "qualityScore": 1353,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-09T09:02:11.544Z"
   }
 ]

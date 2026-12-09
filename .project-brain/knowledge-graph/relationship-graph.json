@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T08:41:56.515Z",
+  "updated_at": "2026-12-09T09:10:07.349Z",
   "statistics": {
-    "total_nodes": 840,
+    "total_nodes": 841,
     "total_edges": 309,
     "domain_distribution": {
       "D": 460,
       "M": 1,
-      "H": 185,
+      "H": 186,
       "J": 27,
       "K": 69,
       "L": 15,
@@ -18735,6 +18735,28 @@
       ],
       "created_at": "2026-12-09T08:41:56.515Z",
       "updated_at": "2026-12-09T08:41:56.515Z"
+    },
+    "DOM-H-C65AE3D3": {
+      "id": "DOM-H-C65AE3D3",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unbounded Memory Exhaustion During Dry-Run Diffs (BUG-SALT-02)",
+      "summary": "In `file.managed`, `check_file_meta` detected that file checksums differed. It immediately invoked `get_diff()` unconditionally. For large t -> Always evaluate consumer output filters before invoking data processing or string generation pipelines.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://saltstack-salt/saltstack-salt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:09:40.914Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (saltstack-salt)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T09:10:07.349Z",
+      "updated_at": "2026-12-09T09:10:07.349Z"
     }
   },
   "edges": [

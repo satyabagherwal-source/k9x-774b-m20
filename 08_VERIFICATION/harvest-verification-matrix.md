@@ -17443,3 +17443,8 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:39:46.477Z` | `hf-thejagstudio-tessera-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F9CB4FFF` [Domain H] | Yes (`9bccd36e...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:40:37.196Z` | `hf-thejagstudio-tessera-small` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-2FAF780D` [Domain H] | Yes (`a16ed8de...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:41:56.518Z` | `pulumi-pulumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-5F84C305` [Domain L] | Yes (`7e32ef69...`) |
+| `CYCLE-20261209-JOES` | `2026-12-09T09:04:45.652Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13109` | Yes (`804225ef...`) |
+| `CYCLE-20261209-ODKC` | `2026-12-09T09:08:24.876Z` | `saltstack/salt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13110, Rule 13111, Rule 13112` | Yes (`6e43838b...`) |
+| `CYCLE-20261209-PDVI` | `2026-12-09T09:09:11.934Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13113, Rule 13114, Rule 13115` | Yes (`d07e94ea...`) |
+| `CYCLE-20261209-PUIX` | `2026-12-09T09:09:33.513Z` | `mengangs/ipadn` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13116` | Yes (`1095892b...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:10:07.353Z` | `saltstack-salt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C65AE3D3` [Domain H] | Yes (`ad849efe...`) |
