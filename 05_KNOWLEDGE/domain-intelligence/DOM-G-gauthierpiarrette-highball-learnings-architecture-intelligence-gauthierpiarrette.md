@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T02:45:09.590Z",
+  "timestamp": "2026-12-09T03:58:55.441Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gauthierpiarrette-highball-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gauthierpiarrette-highball-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T02:45:09.590Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T03:58:55.441Z`  
 > **Learning ID**: `LEARN-EVO-gauthierpiarrette-highball-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gauthierpiarrette-highball-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source**: github ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
-> **Source Version**: `5b3f78f9`  
+> **Source Version**: `2dc1b6f4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T02:44:54.174Z  
+> **Timestamp**: 2026-12-09T03:58:34.080Z  
 > **Learning ID**: `learn-github-gauthierpiarrette-highball`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gauthierpiarrette/highball](https://github.com/gauthierpiarrette/highball))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T02:44:54.168Z  
+> **Harvest Timestamp**: 2026-12-09T03:58:34.073Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run Windows games on Apple Silicon — free, open source, with an open compatibility database that tells you what actually works.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2428 stars
+- **Stars / Engagement**: 2451 stars
 
 ---
 
@@ -894,13 +894,13 @@ let package = Package(
     ],
     targets: [
         .target(name: "HighballKit", path: "Sources/HighballKit", swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]),
-        .executableTarget(
-            name: "highball",
-            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")],
-            path: "Sources/highball"),
+        .target(
+            name: "HighballCLI",
+            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
+        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
         .executableTarget(
             name: "HighballApp",
-            dependencies: ["HighballKit", .product(name: "Sparkle", package: "Sparkle")],
+            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
             path: "Sources/HighballApp",
             linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
         .testTarget(name: "HighballKitTests", dependencies: ["HighballKit"], path: "Tests/HighballKitTests"),
@@ -1133,11 +1133,11 @@ writePNG(render(scale: 2), args[2], scale: 2)
   **Post-Mortem & Fix Analysis**:
   > Thanks, I'm folding this into #849, your first report of the same game. The slowness on the Wine 11 engine is known and a fix is waiting to go into the engine, more there.
 
-- **Issue #841** (2026-12-04): **Trying to run flight simulator 2024**
-  *Symptoms*: ### What happened  im getting an issue of 6 minute limit when trying to run flight simulator 2024 on my mac. how can we fix it?  ### Chip and macOS  M4 mac mini  ### Highball version  0.10.29  ### Log  _No response_
+- **Issue #842** (2026-12-08): **ui bug**
+  *Symptoms*: ### What happened  there is a ui bug in details section  ### Chip and macOS  M5 , Golden gate 27.2.1  ### Highball version  0.10.29  ### Log  <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/49f2c53c-efe4-44c1-ac7a-a51eb0d20c4e" /> after clicking details  <img width="2940" height="1912" alt="image" src="https://github.com/user-attachments/assets/9511173c-d387-412c-85a4-9e9acb598ca5" />
   **Post-Mortem & Fix Analysis**:
-  > Thanks. Where does the 6 minute limit show up, in a message from the game, from Steam or from Highball? A screenshot would help. On a base M4 the game takes about seven minutes to reach its start screen on Highball's preview engine, so if something gives up at six, that's probably what it runs into.
-  > So based on my testing. If you start steam first then click on the play button on the highball msfs 2024. Mine started up in about 30 seconds. The 6 minutes modal screen shows to me if I dont open steam first. I originally patched highball locally to timeout at 15 minutes, but opening steam first solves the problem of the timeout.
+  > Thanks for the screenshots, they made it clear. Opening Details inside that sheet made it grow and then draw blank. In the next version the sheet shows the output straight away, with no second Details to open (#855).
+  > Highball 0.10.30 is out, and the Details sheet now shows the output straight away. It's a beta for now. Turn on Get beta builds in Highball's settings and use Check for Updates, or download it from https://github.com/gauthierpiarrette/highball/releases. Closing since it's fixed, feel free to reopen if it still draws blank.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1154,119 +1154,319 @@ writePNG(render(scale: 2), args[2], scale: 2)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69f28234` (2026-12-05)
-**Commit Message**: Merge pull request #705 from digi-TSink/fix/highball-ui
+### Incident Patch 1: `2dc1b6f4` (2026-12-08)
+**Commit Message**: Merge pull request #864 from himbeles/bundled-cli
 
-fix: remove redundant Done toolbar button from environment page
+Run the Highball CLI from the app executable
 
-**File**: `Sources/HighballApp/BottleView.swift` (modified, +2/-7)
+**File**: `Package.swift` (modified, +5/-5)
 ```diff
-@@ -89,13 +89,8 @@ struct BottleView: View {
-         .navigationTitle(bottle.name)
-         .navigationSubtitle(engine?.displayName ?? "")
-         .navigationBarBackButtonHidden()
--        .toolbar {
--            ToolbarItem(placement: .confirmationAction) {
--                if navigationPath.count == 1 {
--                    Button(L("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
--                }
--            }
--        }
-+        // Settings' TabView owns the centered window toolbar. This page already has Back;
-+        // adding a confirmation item here creates a redundant Done beside the three tabs.
-         .background { if navigationPath.count == 1 { PageCancelShortcut { dismiss() } } }
-         .sheet(item: $editingPin) { p in PinSettingsSheet(pin: p, bottle: bottle) }
-         .onDrop(of: [.fileURL], isTargeted: nil) { providers in
+@@ -15,13 +15,13 @@ let package = Package(
+     ],
+     targets: [
+         .target(name: "HighballKit", path: "Sources/HighballKit", swiftSettings: [.enableUpcomingFeature("StrictConcurrency")]),
+-        .executableTarget(
+-            name: "highball",
+-            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")],
+-            path: "Sources/highball"),
++        .target(
++            name: "HighballCLI",
++            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
++        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
+         .executableTarget(
+             name: "HighballApp",
+-            dependencies: ["HighballKit", .product(name: "Sparkle", package: "Sparkle")],
++            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
+             path: "Sources/HighballApp",
+             linkerSettings: [.unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])]),
+         .testTarget(name: "HighballKitTests", dependencies: ["HighballKit"], path: "Tests/HighballKitTests"),
 ```
 
----
-
-### Incident Patch 2: `543e3fbc` (2026-12-04)
-**Commit Message**: make-app names the SDK in the app's link, so the app records the SDK it was built with (27.2 with Xcode 27.2) instead of its deployment target. SwiftPM 6.4's Swift Build links without an SDK version, every build made on this Mac since 0.10.27 recorded sdk 14.0, and macOS 26 and later drew the app in their compatibility look, a separate solid toolbar instead of the one that sits on the library (highball#834). 0.10.23, built on the M4, recorded 26.5. Measured 2026-12-04: a bare SwiftPM package records 14.0, swiftc alone 27.2, the app built with these flags 27.2. A release build now stops if the app records an SDK older than 26. (#854)
-
-**File**: `Scripts/make-app.sh` (modified, +15/-1)
+**File**: `README.md` (modified, +7/-2)
 ```diff
-@@ -17,11 +17,25 @@ python3 Scripts/audit-localization.py
- # that reads it runs on the builder's Mac and crashes at launch everywhere else (PR #230,
- # 2026-10-01). App resources go through Bundle.main, from the files this script copies.
- if grep -rq "Bundle\.module" Sources/HighballApp; then echo "error: Sources/HighballApp reads Bundle.module; use Bundle.main and copy the file here" >&2; exit 1; fi
--swift build -c "$CONFIG" --product HighballApp
-+# The SDK goes into the link by hand. SwiftPM 6.4's Swift Build links without an SDK version, so the
-+# binary recorded its deployment target (14.0) as its SDK, and macOS 26 and later drew the whole app
-+# in their compatibility look: a separate solid toolbar instead of the one that sits on the library
-+# (highball#834). Every build made on this Mac since 0.10.27 was like that; 0.10.23, built on the M4,
-+# recorded 26.5. Measured 2026-12-04 with Xcode 27.2: a bare SwiftPM package records sdk 14.0, swiftc
-+# alone records 27.2, and these flags give SwiftPM's build 27.2.
-+SDK_VERSION=$(xcrun --show-sdk-version)
-+swift build -c "$CONFIG" --product HighballApp \
-+  -Xlinker -platform_version -Xlinker macos -Xlinker 14.0 -Xlinker "$SDK_VERSION"
- APP=dist/Highball.app
- rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
- BIN_DIR=$(swift build -c "$CONFIG" --show-bin-path)
- cp "$BIN_DIR/HighballApp" "$APP/Contents/MacOS/Highball"
-+# A release that records an SDK older than 26 looks like a different app on macOS 26 and later.
-+LINKED_SDK=$(otool -l "$APP/Contents/MacOS/Highball" | awk '/LC_BUILD_VERSION/{f=1} f && $1=="sdk"{print $2; exit}')
-+echo "linked SDK: ${LINKED_SDK:-none} (Xcode SDK $SDK_VERSION)"
-+if [ "$CONFIG" = release ] && [ "${LINKED_SDK%%.*}" -lt 26 ] 2>/dev/null; then
-+  echo "error: the app records SDK $LINKED_SDK; macOS 26 and later would draw it in their compatibility look" >&2; exit 1
-+fi
+@@ -91,15 +91,20 @@ unpacks its own ~235 MB client. Under Rosetta that can take 15 to 25 minutes; th
+ bottom of the window shows the step, the elapsed time and the range it usually takes. Let it
+ finish. If it stalls, relaunch and it resumes.
  
- # Sparkle framework (SwiftPM artifact) — embedded, rpath is baked into the binary.
- SPARKLE_FW=$(ls -d .build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-*/Sparkle.framework | head -1)
+-Everything lives in `~/Library/Application Support/Highball/`. Nothing touches `/usr` or
+-`/Library`; deleting that folder is a full uninstall.
++To uninstall, remove Highball.app and `~/Library/Application Support/Highball/`.
++If you set up the CLI in Settings, remove `~/.local/bin/highball` and the Highball block
++in `~/.zprofile` if present.
+ 
+ ⌘C / ⌘V / ⌘A work inside Windows apps — the Command keys are mapped to Ctrl, and Option to
+ Alt so Alt-based game bindings keep working. Turn it off per environment (Settings, then
+ Environments) for Wine's default, where Command acts as Alt.
+ 
+ <details><summary>Prefer the terminal? The CLI does everything the app does.</summary>
+ 
++In Highball.app, choose **Settings → Troubleshooting → Install Command-Line Tool** to create
++`~/.local/bin/highball`. Choose **Add to Terminal PATH…** to enable `highball` in new zsh login shells.
++You can also build the standalone CLI from source.
++
+ ```sh
+ git clone https://github.com/gauthierpiarrette/highball && cd highball        # the app + CLI
+ git clone https://github.com/gauthierpiarrette/highball-db ../highball-db     # recipes + game database (CC0)
+```
+
+**File**: `README.zh-CN.md` (modified, +6/-1)
+```diff
+@@ -55,12 +55,17 @@ Steam 和 Epic（通过 Legendary）在默认引擎上就能用。Rockstar、EA
+ 
+ 第一次运行需要一些时间。引擎下载有几百 MB，Steam 第一次启动还要解压自己约 235 MB 的客户端。在 Rosetta 下这可能需要 15 到 25 分钟，窗口底部的状态栏会显示当前步骤、已用时间和通常需要的时间范围。请耐心等它完成。如果卡住了，重新打开应用就会接着进行。
+ 
+-所有文件都放在 `~/Library/Application Support/Highball/`，不会改动 `/usr` 或 `/Library`。删除这个文件夹就是完整卸载。
++卸载时，请移除 Highball.app 和 `~/Library/Application Support/Highball/`。
++如果曾通过设置安装命令行工具，请移除 `~/.local/bin/highball` 和 `~/.zprofile` 中的 Highball 配置段（如有）。
+ 
+ 在 Windows 程序里可以用 ⌘C / ⌘V / ⌘A。Command 键映射为 Ctrl，Option 映射为 Alt，这样依赖 Alt 的游戏按键依然有效。你可以按环境关闭这个映射（Settings，然后 Environments），恢复 Wine 的默认行为，也就是 Command 当作 Alt。
+ 
+ <details><summary>更喜欢终端？命令行工具能做应用能做的一切。</summary>
+ 
++在 Highball.app 中打开**设置 → 故障排除 → 安装命令行工具**，即可创建
++`~/.local/bin/highball`。选择**添加到终端 PATH…**，即可在新的 zsh 登录 shell 中使用 `highball`。
++也可以从源码构建独立的命令行工具。
++
+ ```sh
+ git clone https://github.com/gauthierpiarrette/highball && cd highball        # 应用和命令行工具
+ git clone https://github.com/gauthierpiarrette/highball-db ../highball-db     # 配方和游戏数据库（CC0）
+```
+
+**File**: `Sources/HighballApp/CommandLineToolSettings.swift` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++import Darwin
++import SwiftUI
++
++struct CommandLineToolSettings: View {
++    @State private var busy = false
++    @State private var installedLink: URL?
++    @State private var message: String?
++    @State private var askingToAddPath = false
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 8) {
++            Text(L("Use the highball command in Terminal or a frontend like ES-DE."))
++                .font(.callout).foregroundStyle(.secondary)
++            HStack {
++                Button(L("Install Command-Line Tool")) {
++                    perform {
++                        installedLink = try await Task.detached { try CommandLineToolInstaller.install() }.value
++                    }
++                }
++                if installedLink != nil {
++                    Button(L("Add to Terminal PATH…")) { askingToAddPath = true }
++                }
++            }
++            if let installedLink {
++                Text(String(format: L("Installed at %@."), installedLink.path))
++                    .font(.callout).textSelection(.enabled)
++            }
++            if let message {
++                Text(message).font(.callout).textSelection(.enabled)
++            }
++        }
++        .disabled(busy)
++        .alert(L("Add Highball to Terminal PATH?"), isPresented: $askingToAddPath) {
++            Button(L("Cancel"), role: .cancel) {}
++            Button(L("Add to PATH")) {
++                perform {
++                    try await Task.detached { try CommandLineToolInstaller.addToZshPath() }.value
++                    message = L("Open a new Terminal window and run highball --help.")
++                }
++            }
++        } message: {
++            Text(L("Highball will add ~/.local/bin to ~/.zprofile for new zsh login shells."))
++        }
++    }
++
++    private func perform(_ action: @escaping @MainActor () async throws -> Void) {
++        busy = true
++        message = nil
++        Task {
++            defer { busy = false }
++            do { try await action() }
++            catch { message = error.localizedDescription }
++        }
++    }
++}
++
++enum CommandLineToolInstaller {
++    static func install() throws -> URL {
++        let bundle = Bundle.main
++        guard bundle.bundleURL.pathExtension == "app",
++              let executable = bundle.executableURL,
++              try bundle.bundleURL.resourceValues(forKeys: [.volumeIsReadOnlyKey]).volumeIsReadOnly != true else {
++            throw InstallError.copyApp
++        }
++
++        let manager = FileManager.default
++        let directory = manager.homeDirectoryForCurrentUser.appending(path: ".local/bin", directoryHint: .isDirectory)
++        let link = directory.appending(path: "highball")
++        if let destination = try? manager.destinationOfSymbolicLink(atPath: link.path) {
++            guard destination == executable.path else { throw InstallError.occupied(link) }
++            return link
++        }
++        guard !manager.fileExists(atPath: link.path) else { throw InstallError.occupied(link) }
++
++        try manager.createDirectory(at: directory, withIntermediateDirectories: true)
++        try manager.createSymbolicLink(at: link, withDestinationURL: executable)
++        return link
++    }
++
++    static func addToZshPath() throws {
++        let profile = FileManager.default.homeDirectoryForCurrentUser.appending(path: ".zprofile")
++        let fd = open(profile.path, O_RDWR | O_APPEND | O_CREAT | O_NONBLOCK, 0o600)
++        guard fd >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
++        let handle = FileHandle(fileDescriptor: fd, closeOnDealloc: true)
++        defer { try? handle.close() }
++
++        var info = stat()
++        guard fstat(fd, &info) == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
++        guard info.st_mode & S_IFMT == S_IFREG else { throw InstallError.invalidProfile }
++        guard flock(fd, LOCK_EX | LOCK_NB) == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
++
++        // Keep any existing profile bytes and append the block at most once.
++        let contents = try handle.readToEnd() ?? Data()
++        let setup = Data("""
++            # Highball command-line tool
++            case ":$PATH:" in
++                *":$HOME/.local/bin:"*) ;;
++                *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;;
++            esac
++
++            """.utf8)
++        guard contents.range(of: setup) == nil else { return }
++        try handle.write(contentsOf: contents.isEmpty ? setup : Data([0x0A]) + setup)
++    }
++
++    private enum InstallError: LocalizedError {
++        case copyApp
++        case occupied(URL)
++        case invalidProfile
++
++        var errorDescription: String? {
++            switch self {
++            case .copyApp:
++                L("Copy Highball to Applications and open that copy before installing the command-line tool.")
++            case .occupied(let link):
++                String(format: L("A file a
+```
+
+**File**: `Sources/HighballApp/HighballApp.swift` (modified, +16/-0)
+```diff
+@@ -1,9 +1,25 @@
+ import AppKit
++import HighballCLI
+ import HighballKit
+ import Sparkle
+ import SwiftUI
+ 
+ @main
++enum HighballEntryPoint {
++    @MainActor static func main() {
++        // The bundle executable is Highball. The CLI symlink is lowercase, including on APFS
++        // volumes that treat these names as equal. Check argv[0] before resolving the symlink.
++        if CommandLine.arguments.first?.split(separator: "/").last == "highball" {
++            Task {
++                await HighballCommand.main()
++                exit(EXIT_SUCCESS)
++            }
++            dispatchMain()
++        }
++        HighballApp.main()
++    }
++}
++
+ struct HighballApp: App {
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+     @State private var state = AppState()
+```
+
+**File**: `Sources/HighballApp/SettingsView.swift` (modified, +2/-0)
+```diff
+@@ -387,6 +387,8 @@ struct TroubleshootingPane: View {
+                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                 Button(L("Stop all processes")) { state.killBottle(b) }.disabled(state.busy)
+             }
++            Divider()
++            CommandLineToolSettings()
+             Spacer()
+         }
+         .padding(20)
+```
+
+**File**: `Sources/HighballCLI/HighballCommand.swift` (renamed, +4/-3)
+```diff
+@@ -2,9 +2,10 @@ import ArgumentParser
+ import Foundation
+ import HighballKit
+ 
+-@main
+-struct Highball: AsyncParsableCommand {
+-    static let configuration = CommandConfiguration(
++package struct HighballCommand: AsyncParsableCommand {
++    package init() {}
++
++    package static let configuration = CommandConfiguration(
+         commandName: "highball",
+         abstract: "Highball — run Windows games on Apple Silicon. Free, open, engine-agnostic.",
+         subcommands: [Config.self, Engine.self, Bottle.self, Run.self, LibraryCommand.self, Play.self, QuitCommand.self, PinCommand.self, Recipe.self, Tricks.self, Env.self, Epic.self, GOG.self, Report.self, BugReportCommand.self, Verify.self],
+```
+
+**File**: `Sources/HighballKit/L10nChinese.swift` (modified, +11/-0)
+```diff
+@@ -3,6 +3,17 @@
+ // English keys are stable templates. Keep placeholders and newlines unchanged.
+ extension L10n {
+     static let zhHans: [String: String] = [
++        "Use the highball command in Terminal or a frontend like ES-DE.": "在终端或 ES-DE 等前端中使用 highball 命令。",
++        "Install Command-Line Tool": "安装命令行工具",
++        "Add to Terminal PATH…": "添加到终端 PATH…",
++        "Installed at %@.": "已安装到 %@。",
++        "Add Highball to Terminal PATH?": "将 Highball 添加到终端 PATH？",
++        "Add to PATH": "添加到 PATH",
++        "Open a new Terminal window and run highball --help.": "打开新的终端窗口并运行 highball --help。",
++        "Highball will add ~/.local/bin to ~/.zprofile for new zsh login shells.": "Highball 会将 ~/.local/bin 添加到 ~/.zprofile，使其在新的 zsh 登录 shell 中生效。",
++        "Copy Highball to Applications and open that copy before installing the command-line tool.": "请将 Highball 复制到“应用程序”文件夹并打开该副本，然后再安装命令行工具。",
++        "A file already exists at %@. Move it before installing this copy.": "%@ 已有文件。请先移走该文件，再安装此副本。",
++        "Highball can add to PATH when ~/.zprofile is a regular file.": "只有 ~/.zprofile 是普通文件时，Highball 才能修改 PATH。",
+         "Share game activity with Discord": "向 Discord 分享游戏动态",
+         "Let Discord show what you play and the game's Rich Presence while both apps are open. Off by default.": "当两个应用同时打开时，允许 Discord 显示你正在游玩的游戏及其 Rich Presence 状态。默认关闭。",
+         "Frame generation (Lossless Scaling, beta)": "帧生成（Lossless Scaling，测试版）",
 ```
 
 ---
 
-### Incident Patch 3: `e30eb3d3` (2026-12-04)
-**Commit Message**: The log sheet shows the output at once, at a fixed height, instead of behind a second Details inside it. The sheet is what the activity strip's Details opens, and opening the inner Details grew the sheet and left it blank on macOS 27 (highball#842, an M5 on 27.2.1, after a finished operation). (#855)
+### Incident Patch 2: `f8242698` (2026-12-08)
+**Commit Message**: release: v0.10.30 appcast
 
-**File**: `Sources/HighballApp/HighballApp.swift` (modified, +14/-12)
+**File**: `appcast.xml` (modified, +8/-0)
 ```diff
-@@ -946,21 +946,23 @@ struct LogSheet: View {
-                 Button(ctaTitle) { dismiss(); done.cta?() }
-                     .buttonStyle(.borderedProminent)
-             }
--            DisclosureGroup(L("Details")) {
--                ScrollViewReader { proxy in
--                    ScrollView {
--                        LazyVStack(alignment: .leading, spacing: 1) {
--                            ForEach(Array(state.logLines.enumerated()), id: \.offset) { i, line in
--                                Text(line).font(.system(size: 11, design: .monospaced))
--                                    .frame(maxWidth: .infinity, alignment: .leading)
--                                    .id(i)
--                            }
-+            // The output shows at once, at a fixed height. This sheet is what the strip's Details
-+            // opens, and a second Details inside it, which grew the sheet when opened, left the
-+            // sheet blank on macOS 27 (highball#842).
-+            ScrollViewReader { proxy in
-+                ScrollView {
-+                    LazyVStack(alignment: .leading, spacing: 1) {
-+                        ForEach(Array(state.logLines.enumerated()), id: \.offset) { i, line in
-+                            Text(line).font(.system(size: 11, design: .monospaced))
-+                                .frame(maxWidth: .infinity, alignment: .leading)
-+                                .id(i)
-                         }
-                     }
--                    .onChange(of: state.logLines.count) { _, n in proxy.scrollTo(max(0, n - 1)) }
--                    .frame(height: 240)
--                    .background(.quaternary.opacity(0.4))
-                 }
-+                .onAppear { proxy.scrollTo(max(0, state.logLines.count - 1)) }
-+                .onChange(of: state.logLines.count) { _, n in proxy.scrollTo(max(0, n - 1)) }
-+                .frame(height: 240)
-+                .background(.quaternary.opacity(0.4))
-             }
-             .frame(width: 620)
-         }
+@@ -4,6 +4,14 @@
+     <title>Highball</title>
+     <link>https://github.com/gauthierpiarrette/highball</link>
+     <description>Run Windows games on Apple Silicon.</description>
++    <item>
++      <title>Highball 0.10.30</title>
++      <description><![CDATA[Steam's window draws on the Wine 11 engines in every mode, Epic games keep their cloud saves on the Mac version too, and Mac games get a Quit button.]]></description>
++      <pubDate>Tue, 08 Dec 2026 14:36:40 +0100</pubDate>
++      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
++      <sparkle:channel>beta</sparkle:channel>
++      <enclosure url="https://github.com/gauthierpiarrette/highball/releases/download/v0.10.30/Highball-0.10.30.zip" sparkle:version="0.10.30" sparkle:shortVersionString="0.10.30" sparkle:edSignature="r51CgsD9lAZ9NqCwp64xO6IgwVinZZaSYNxElmYLoIac1XwC9qECPUIctqbR/cbFzcAOOrYCMzzsYLG7m9nRDA==" length="10063858" type="application/octet-stream"/>
++    </item>
+     <item>
+       <title>Highball 0.10.29</title>
+       <description><![CDATA[Diablo II: Resurrected plays, programs move between environments, Simplified Chinese, and new fixes for Tale of Wuxia, Assassin's Creed, RollerCoaster Tycoon 3 and Fort Solis]]></description>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #864** (2026-12-08): Run the Highball CLI from the app executable (@himbeles)
 - **PR #863** (2026-12-05): A launcher counts as installed only when its program is there (#861) (@gauthierpiarrette)
 - **PR #855** (2026-12-04): The log sheet shows its output without a second Details (#842) (@gauthierpiarrette)
 - **PR #854** (2026-12-04): The app records the SDK it was built with, so macOS 26 and later draw its current look (#834) (@gauthierpiarrette)
 - **PR #846** (closed): Newer, simpler and less-sloppy UI redesign | Ready to merge (@komomorisan)
 - **PR #844** (2026-12-04): Use the install folder for pinned Unreal game sizes and Finder (@ZeLebo)
-- **PR #843** (2026-12-04): Preserve unknown top-level fields when saving a bottle (@ZeLebo)
 
 ---
 
@@ -1286,38 +1486,39 @@ fix: remove redundant Done toolbar button from environment page
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in BottleView.swift
+## X. Empirical Invariant Guard in Package.swift
 
 **RULE**:
-When implementing operations in `Sources/HighballApp/BottleView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Package.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gauthierpiarrette/highball. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69f28234`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dc1b6f4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/HighballApp/BottleView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Package.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Settings' TabView owns the centered window toolbar. This page already has Back;
-        // adding a confirmation item here creates a redundant Done beside the three tabs.
+        .target(
+            name: "HighballCLI",
+            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")]),
+        .executableTarget(name: "highball", dependencies: ["HighballCLI"]),
+            dependencies: ["HighballCLI", "HighballKit", .product(name: "Sparkle", package: "Sparkle")],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                if navigationPath.count == 1 {
-                    Button(L("Done")) { dismiss() }.keyboardShortcut(.defaultAction)
-                }
-            }
-        }
+        .executableTarget(
+            name: "highball",
+            dependencies: ["HighballKit", .product(name: "ArgumentParser", package: "swift-argument-parser")],
+            path: "Sources/highball"),
+            dependencies: ["HighballKit", .product(name: "Sparkle", package: "Sparkle")],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69f28234` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dc1b6f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

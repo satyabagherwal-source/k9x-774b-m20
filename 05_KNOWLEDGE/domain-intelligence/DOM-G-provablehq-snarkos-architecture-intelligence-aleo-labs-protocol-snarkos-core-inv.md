@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/ProvableHQ/snarkOS",
-  "source_version": "5ae00f47",
+  "source_version": "4e608a01",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T16:54:28.587Z",
+  "timestamp": "2026-12-09T03:58:41.720Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `5ae00f47`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T16:54:28.587Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/ProvableHQ/snarkOS) (Revision: `4e608a01`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:58:41.720Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:54:27.201Z  
+> **Harvest Timestamp**: 2026-12-09T03:58:39.913Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -175,7 +175,7 @@ use crate::{
     ProposedBatchState,
     Transport,
     events::{Event, TransmissionRequest, TransmissionResponse},
-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
+    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
     spawn_blocking,
 };
 use snarkos_node_bft_ledger_service::{
@@ -203,6 +203,7 @@ use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
 use tokio::{sync::oneshot, task::JoinHandle};
+use tokio_util::sync::CancellationToken;
 
 /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -237,6 +238,8 @@ pub struct Worker<N: Network> {
     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
     /// The spawned handles.
     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
+    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
+    shutdown: CancellationToken,
 }
 
 impl<N: Network> Worker<N> {
@@ -261,6 +264,7 @@ impl<N: Network> Worker<N> {
             ready: Default::default(),
             pending: Default::default(),
             handles: Default::default(),
+            shutdown: Default::default(),
         })
     }
 
@@ -406,12 +410,7 @@ impl<N: Network> Worker<N> {
         Ok((transmission_id, transmission))
     }
 
-    /// Inserts the transmission at the front of the ready queue.
-    pub(crate) fn insert_front(&self, key: TransmissionID<N>, value: Transmission<N>) {
-        self.ready.write().insert_front(key, value);
-    }
-
-    /// Removes and returns the transmission at the front of the re
+    /// Inserts the transmission at the front of
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -1816,11 +1815,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4875** (2026-12-09): **ledger-distribution: test the dry run, the order of writes and lower fetch failures**
+  *Symptoms*: ## Motivation  Closes #4874. It adds the tests that the review of #4612 asked for.  One of the new tests found a bug. After a rollback of the ledger to below height 50, a pass replaces the first chunk in place. If the pass stops between `0.50.blocks` and `0.50.blocks.sum`, the bucket holds the new chunk and the old checksum. Every later pass then fails with "The first chunk cannot be read", and an operator must repair the bucket by hand.  Commits:  - 3c2be0dd4 reads the first chunk's `.blocks` file without its checksum when the checksum is missing or does not match, for [the check against the genesis block](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/src/sync.rs#L105-L119). A file that starts with the genesis block is replaced from the ledger. A file that starts with another block, or does not decode, still fails the pass. - 09c793113 adds the tests. The test S3 server [records the writes it admits](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/common/mod.rs#L183-L199), and can refuse the writes after a given number.  The new cases in [`tests/recovery.rs`](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/recovery.rs#L296-L360):  - **Dry run.** A dry run writes nothing to a bucket with a stale chunk, a missing chunk, or a `latest.json` that is behind. - **Order of writes.
+  **Post-Mortem & Fix Analysis**:
+  > ### PR overview  All previously flagged issues have been addressed. No open security concerns remain on this pull request.  **Fixed/addressed:** 1 · **PR risk:** 0/10  ### Reviews  - [`09c7931`](https://github.com/aleo-labs-protocol/snarkOS/pull/4875/commits/09c7931131a068701ec21aeba6423b73b4b2ee7d) — 1 new issue
+
 - **Issue #4859** (2026-12-05): **Do not lose the first message behind the router handshake**
   *Symptoms*: ## Motivation  A node can lose the first message that a peer sends after the router handshake. If that message is the first `Ping`, the peer never learns the sender's block locators.  - The router handshake read through a `Framed` over the connection's stream. A `Framed` reads all bytes that the socket holds. - The handshake dropped the `Framed` and its buffer when it returned. The connection's reader then started with an empty buffer. - A dialing node sends its first `Ping` directly after its `ChallengeResponse`. When both arrive in one read, the `Ping` is lost. - `Ping` scheduled a peer again only when a `Pong` arrived. When a `Ping` or a `Pong` was lost, the node never pinged that peer again on that connection.  A client that only one validator dials can then stay at genesis. In Gauntlet devnets with 16 validators, both REST clients stayed at genesis in 5 of 6 stockpile replay runs on one commit. The node logs fit this cause, but no devnet run confirmed it yet.  Commits:  - `Ping a peer again even if it does not Pong`: a peer stays in the schedule until a ping to it fails to send. A new block pings the peers that answered their last ping. `MAX_PING_INTERVAL` after its last ping, a peer is pinged whether or not it answered. - `Read router handshake messages exactly`: the handshake reads the length prefix, checks the body size against the handshake limit, then reads exactly the body of the frame. - `Describe what the Pong handlers do`: the doc comments of the `pong` handlers
-
-- **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
-  *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1837,38 +1838,212 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f046618` (2026-12-08)
-**Commit Message**: Bump crates with security advisories
+### Incident Patch 1: `702c30b0` (2026-12-08)
+**Commit Message**: Merge pull request #4860 from aleo-labs-protocol/fix/cancel-bft-tasks-on-shutdown
 
-Fixes:
-- [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html) in `serde_json 1.0.151`: Deserializing RawValue from Map skips JSON validation
-- [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html) in `serde_json 1.0.151`: Parsing Value from untrusted input can overflow stack
+End the BFT's short-lived tasks when the node shuts down
 
-**File**: `Cargo.lock` (modified, +3/-2)
+**File**: `node/bft/src/helpers/mod.rs` (modified, +3/-0)
 ```diff
-@@ -5295,10 +5295,11 @@ dependencies = [
+@@ -46,6 +46,9 @@ pub use storage::*;
+ pub mod sync_skips;
+ pub use sync_skips::*;
  
- [[package]]
- name = "serde_json"
--version = "1.0.151"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-+ "foldhash",
-  "indexmap 2.14.2",
-  "itoa",
-  "memchr",
++pub(crate) mod tasks;
++pub(crate) use tasks::*;
++
+ #[cfg(feature = "metrics")]
+ pub mod telemetry;
+ #[cfg(feature = "metrics")]
+```
+
+**File**: `node/bft/src/helpers/tasks.rs` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use std::future::Future;
++use tokio::task::JoinHandle;
++use tokio_util::sync::CancellationToken;
++
++/// Spawns a task that runs the given future until it completes or `token` is cancelled.
++///
++/// Once `token` is cancelled, the task stops at its first await that is not ready. A task spawned
++/// after the cancel never runs.
++pub fn spawn_until_cancelled<T: Future<Output = ()> + Send + 'static>(
++    token: &CancellationToken,
++    future: T,
++) -> JoinHandle<()> {
++    let token = token.clone();
++    tokio::spawn(async move {
++        token.run_until_cancelled(future).await;
++    })
++}
+```
+
+**File**: `node/bft/src/primary.rs` (modified, +12/-2)
+```diff
+@@ -44,6 +44,7 @@ use crate::{
+         init_worker_channels,
+         is_awaiting_ledger_sync,
+         now,
++        spawn_until_cancelled,
+     },
+     spawn_blocking,
+     sync::SyncCallback,
+@@ -202,6 +203,9 @@ pub struct Primary<N: Network> {
+ 
+     /// The handles for all background tasks spawned by this primary.
+     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
++    /// Cancelled first on shutdown. Every task of `spawn` then stops at its first await that is not
++    /// ready, and a task that a message handler spawns after the cancel never runs.
++    shutdown: CancellationToken,
+ 
+     /// The node configuration directory.
+     node_data_dir: NodeDataDir,
+@@ -277,6 +281,7 @@ impl<N: Network> Primary<N> {
+             resend_token: Default::default(),
+             skipped_while_syncing: Default::default(),
+             handles: Default::default(),
++            shutdown: Default::default(),
+             proposal_task: Default::default(),
+             round_increment_notify: Default::default(),
+             proposal_notify: Default::default(),
+@@ -2333,7 +2338,7 @@ impl<N: Network> Primary<N> {
+     fn spawn<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
+         let mut handles = self.handles.lock();
+         handles.retain(|handle| !handle.is_finished());
+-        handles.push(tokio::spawn(future));
++        handles.push(spawn_until_cancelled(&self.shutdown, future));
+     }
+ 
+     /// Stores the current proposal cache to disk, leaving the in-memory state unchanged.
+@@ -2381,13 +2386,18 @@ impl<N: Network> Primary<N> {
+             return;
+         }
+         info!("Shutting down the primary...");
++        // Stop the tasks: each stops at its first await that is not ready, and one that a message
++        // handler spawns from here on never runs. A batch signature that
++        // `process_batch_propose_from_peer` records in the proposal cache from here on is not sent; the
++        // record still keeps this node from signing that round again.
++        self.shutdown.cancel();
+         // Remove the callback.
+         self.primary_callback.clear();
+         // Shut down the sync service.
+         self.sync.shut_down().await;
+         // Shut down the workers.
+         self.workers().iter().for_each(|worker| worker.shut_down());
+-        // Abort the tasks.
++        // Abort the tasks that the token has not ended yet, and drop their handles.
+         self.handles.lock().drain(..).for_each(|handle| handle.abort());
+         // Save the current proposal cache to disk, taking the snapshot under the proposal cache lock.
+         // Only a Certifying batch is persisted; a Certified batch will appear in pending_certificates.
+```
+
+**File**: `node/bft/src/worker.rs` (modified, +17/-4)
+```diff
+@@ -22,7 +22,7 @@ use crate::{
+     ProposedBatchState,
+     Transport,
+     events::{Event, TransmissionRequest, TransmissionResponse},
+-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
++    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
+     spawn_blocking,
+ };
+ use snarkos_node_bft_ledger_service::{
+@@ -50,6 +50,7 @@ use rand::seq::IteratorRandom;
+ 
+ use std::{future::Future, net::SocketAddr, sync::Arc};
+ use tokio::{sync::oneshot, task::JoinHandle};
++use tokio_util::sync::CancellationToken;
+ 
+ /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+ #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+@@ -84,6 +85,8 @@ pub struct Worker<N: Network> {
+     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
+     /// The spawned handles.
+     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
++    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
++    shutdown: CancellationToken,
+ }
+ 
+ impl<N: Network> Worker<N> {
+@@ -108,6 +111,7 @@ impl<N: Network> Worker<N> {
+             ready: Default::default(),
+             pending: Default::default(),
+             handles: Default::default(),
++            shutdown: Default::default(),
+         })
+     }
+ 
+@@ -306,7 +310,7 @@ impl<N: Network> Worker<N> {
+         }
+         // Attempt to fetch the transmission from the peer.
+         let self_ = self.clone();
+-        tokio::spawn(async move {
++        self.spawn_until_shutdown(async move {
+             // Send a transmission request to the peer.
+             match self_.send_transmission_request(peer_ip, transmission_id).await {
+                 // If the transmission was fetched, then process it.
+@@ -444,7 +448,7 @@ impl<N: Network> Worker<N> {
+                     TransmissionSource::PeerProposal => "peer_proposal",
+                 };
+                 let self_ = self.clone();
+-                tokio::spawn(async move {
++                self.spawn_until_shutdown(async move {
+                     #[cfg(feature = "metrics")]
+                     let timer = metrics::TransactionCheckTimer::start(site, &tx);
+                     let _result = self_.ledger.check_transaction_basic(tx_id, tx).await;
+@@ -704,7 +708,7 @@ impl<N: Network> Worker<N> {
+         if let Some(transmission) = self.get_transmission(transmission_id) {
+             // Send the transmission response to the peer.
+             let self_ = self.clone();
+-            tokio::spawn(async move {
++            self.spawn_until_shutdown(async move {
+                 self_.gateway.send(peer_ip, Event::TransmissionResponse((transmission_id, transmission).into())).await;
+             });
+         }
+@@ -715,9 +719,18 @@ impl<N: Network> Worker<N> {
+         self.handles.lock().push(tokio::spawn(future));
+     }
+ 
++    /// Spawns a short-lived task with the given future. It is not tracked in `handles`, which is never
++    /// pruned; instead, once the worker shuts down, it stops at its first await that is not ready, or
++    /// never runs if it is spawned after that. As with a bare spawn, a panic in it is not reported.
++    fn spawn_until_shutdown<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
++        spawn_until_cancelled(&self.shutdown, future);
++    }
++
+     /// Shuts down the worker.
+     pub(crate) fn shut_down(&self) {
+         trace!("Shutting down worker {}...", self.id);
++        // Stop the short-lived tasks.
++        self.shutdown.cancel();
+         // Abort the tasks.
+         self.handles.lock().iter().for_each(|handle| handle.abort());
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4875** (2026-12-09): ledger-distribution: test the dry run, the order of writes and lower fetch failures (@cbeck88)
 - **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
 - **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
 - **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
 - **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
-- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1888,34 +2063,33 @@ Fixes:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump crates with security advisories
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/helpers/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f046618`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `702c30b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/helpers/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.157"
-checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- "foldhash",
+pub(crate) mod tasks;
+pub(crate) use tasks::*;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.151"
-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f046618` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `702c30b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

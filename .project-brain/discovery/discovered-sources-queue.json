@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T03:46:16.000Z",
+  "updated_at": "2026-12-09T03:58:55.179Z",
   "stats": {
-    "total_discovered": 16141,
-    "approved_pending_harvest": 15340,
+    "total_discovered": 16147,
+    "approved_pending_harvest": 15346,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15349,
+      "COMMUNITY_AND_EXPERT": 15355,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -349525,6 +349525,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
         "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-0AE094B7FAD1": {
+      "id": "SRC-0AE094B7FAD1",
+      "url": "https://ilinkai.weixin.qq.com/",
+      "title": "https://ilinkai.weixin.qq.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:51.632Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
+        "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-DC4F09416091": {
+      "id": "SRC-DC4F09416091",
+      "url": "https://github.com/user-attachments/assets/49f2c53c-efe4-44c1-ac7a-a51eb0d20c4e",
+      "title": "https://github.com/user-attachments/assets/49f2c53c-efe4-44c1-ac7a-a51eb0d20c4e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:54.454Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
+        "fileName": "gauthierpiarrette-highball-learnings.md"
+      }
+    },
+    "SRC-5CE9D4C1CFD9": {
+      "id": "SRC-5CE9D4C1CFD9",
+      "url": "https://github.com/user-attachments/assets/9511173c-d387-412c-85a4-9e9acb598ca5",
+      "title": "https://github.com/user-attachments/assets/9511173c-d387-412c-85a4-9e9acb598ca5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:54.643Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
+        "fileName": "gauthierpiarrette-highball-learnings.md"
+      }
+    },
+    "SRC-3B44E7E92D96": {
+      "id": "SRC-3B44E7E92D96",
+      "url": "https://github.com/gauthierpiarrette/highball/releases",
+      "title": "https://github.com/gauthierpiarrette/highball/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:54.811Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
+        "fileName": "gauthierpiarrette-highball-learnings.md"
+      }
+    },
+    "SRC-6267E901A63B": {
+      "id": "SRC-6267E901A63B",
+      "url": "https://github.com/gauthierpiarrette/highball-db",
+      "title": "https://github.com/gauthierpiarrette/highball-db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:54.985Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
+        "fileName": "gauthierpiarrette-highball-learnings.md"
+      }
+    },
+    "SRC-4398AF4A4082": {
+      "id": "SRC-4398AF4A4082",
+      "url": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.30/Highball-0.10.30.zip",
+      "title": "https://github.com/gauthierpiarrette/highball/releases/download/v0.10.30/Highball-0.10.30.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:58:55.179Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
+        "fileName": "gauthierpiarrette-highball-learnings.md"
       }
     }
   }

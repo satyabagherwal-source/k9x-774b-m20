@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T03:46:19.588Z",
+  "last_updated": "2026-12-09T03:58:56.018Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -9762,10 +9762,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "e4add12c3eb71f739089be363b6a57313890c03ffde14b0ebd56503a97752190",
-      "created_at": "2026-12-09T01:29:35.099Z"
+      "content_hash": "7e357095b7f2fb24aaeba6d232b93e95125c02d856584090c84e2b9bda3f371c",
+      "created_at": "2026-12-09T03:58:42.101Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10043,8 +10043,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "repository": "gauthierpiarrette/highball",
-      "content_hash": "5fbd4cc0f85bdc8a3570265378b8d797e37d939a926ec323addf60866d445e3c",
-      "created_at": "2026-12-06T02:44:56.248Z"
+      "content_hash": "0b4cc249ebd66227df1bb7bd9efa690f2bd80a7d878708c15d9ae74af3f9c85d",
+      "created_at": "2026-12-09T03:58:36.839Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-core-invariants",
@@ -10121,8 +10121,8 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-learnings-architecture-intelligence-gauthierpiarrette.md",
       "repository": "gauthierpiarrette-highball-learnings",
-      "content_hash": "b477eab04b8505941e071476b3e4202e960f55dbc751fba781fd4ee7ef09e30b",
-      "created_at": "2026-12-06T02:45:10.020Z"
+      "content_hash": "733a453645c1688599b05fc9ba48e270c8c31f9527f59104ddc408a2aefad401",
+      "created_at": "2026-12-09T03:58:56.018Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -22447,8 +22447,8 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-research-knowledge-intelligence-abiray-minimax-h.md",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
-      "content_hash": "4af2476719c38fefcc9fc31b7bf3d8c4e5152099e9eeceb00244cfe8c930a482",
-      "created_at": "2026-12-04T13:35:48.507Z"
+      "content_hash": "3c08ebc4ee7db9eae8504dc32968cfb7d7c4bad51f7fb7d70e49dfd622f6bdc8",
+      "created_at": "2026-12-09T03:58:28.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomi-research-xiaomi-ocr-0-core-invariants",
@@ -22525,8 +22525,8 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abiray-minimax-h3-image-gguf-learnings-research-knowledge-intelligence-hf-abi.md",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
-      "content_hash": "13d4533f25779583a17d60f2f2312ba3fa484f9e2f2dcfa978b598dfcab11ddd",
-      "created_at": "2026-12-04T13:36:07.098Z"
+      "content_hash": "48c3ccd90d32b842eadf4eb96a4acf1a47111d3511960d3d6f03e0a34399952a",
+      "created_at": "2026-12-09T03:58:53.706Z"
     },
     "DOM-D-29746EF6": {
       "record_id": "DOM-D-29746EF6",
@@ -24917,8 +24917,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "f37139bb30408773ffa06db03ffc78ee82f48a7917463a0c10b9a7e6e6c9897a",
-      "created_at": "2026-12-08T02:23:03.295Z"
+      "content_hash": "b5effd40ab1923d82aff082384ceed229ebf6397630e99e2e9bf14f213c666c5",
+      "created_at": "2026-12-09T03:58:47.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -40699,8 +40699,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "af605d7b229a43fc74c7626e1419678f7c0a473fc57d2f8f42a5fcb10c1b4d8d",
-      "created_at": "2026-12-07T15:12:25.365Z"
+      "content_hash": "1f18f553aa82687afebc766d6818d470d767f899d029a9f52829d664e103b1fd",
+      "created_at": "2026-12-09T03:58:31.887Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40708,8 +40708,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "72590c90e935a3bcf5d96145e7b1e33fd79b282d201da1e4a5e588f7da0315bb",
-      "created_at": "2026-12-07T15:13:10.481Z"
+      "content_hash": "15183214fa43709ccbafcc9ac6663f29a470ac821c428bf8f06f1c0169497ae8",
+      "created_at": "2026-12-09T03:58:52.553Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",

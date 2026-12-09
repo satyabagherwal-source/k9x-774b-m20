@@ -17355,3 +17355,8 @@
 | `CYCLE-20261209-5S1Y` | `2026-12-09T03:46:01.414Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`81c54a95...`) |
 | `CYCLE-20261209-5UW8` | `2026-12-09T03:46:05.096Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13040` | Yes (`92ebd003...`) |
 | `CYCLE-20261209-5YLK` | `2026-12-09T03:46:09.896Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13041` | Yes (`56a2fb55...`) |
+| `CYCLE-20261209-LS7S` | `2026-12-09T03:58:28.120Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`d2e929b2...`) |
+| `CYCLE-20261209-LUFG` | `2026-12-09T03:58:30.988Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13042` | Yes (`d9c49403...`) |
+| `CYCLE-20261209-LYBY` | `2026-12-09T03:58:36.046Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13043` | Yes (`9d2dc7a4...`) |
+| `CYCLE-20261209-M2E8` | `2026-12-09T03:58:41.312Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`eeafa68c...`) |
+| `CYCLE-20261209-M6W4` | `2026-12-09T03:58:47.140Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13044` | Yes (`7959c427...`) |

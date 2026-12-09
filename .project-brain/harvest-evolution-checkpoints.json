@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:46:20.247Z",
+  "last_updated": "2026-12-09T03:58:56.740Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -1973,7 +1973,7 @@
       "staged_for_review": 0
     },
     "gauthierpiarrette-highball-learnings.md": {
-      "processed_at": "2026-12-06T02:45:09.301Z",
+      "processed_at": "2026-12-09T03:58:54.135Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2958,7 +2958,7 @@
       "staged_for_review": 1
     },
     "hf-abiray-minimax-h3-image-gguf-learnings.md": {
-      "processed_at": "2026-12-04T13:36:06.729Z",
+      "processed_at": "2026-12-09T03:58:53.289Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3703,9 +3703,9 @@
       "staged_for_review": 1
     },
     "apache-maka-learnings.md": {
-      "processed_at": "2026-12-07T15:13:09.794Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-09T03:58:51.406Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-lakonik-pi-h3-learnings.md": {
       "processed_at": "2026-12-04T22:54:56.188Z",
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9114,
+  "total_dossiers_evaluated": 9117,
   "total_canonical_promoted": 827,
-  "total_staged_for_review": 6845
+  "total_staged_for_review": 6847
 }

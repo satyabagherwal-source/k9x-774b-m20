@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:46:19.200Z",
+  "last_updated": "2026-12-09T03:58:55.628Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1632,13 +1632,13 @@
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base"
     },
     {
-      "id": "CD-AINY",
+      "id": "CD-M2PJ",
       "directive_title": "Empirical Invariant Guard in mod.rs",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AINY-empirical-invariant-guard-in-mod-rs.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "source_repo": "aleo-labs-protocol/snarkOS",
+      "source_commit": "4e608a01",
+      "staged_file": "11_INBOX/candidate-directives/CD-M2PJ-empirical-invariant-guard-in-mod-rs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-09",
       "domain_letter": "D"
     },
@@ -125316,6 +125316,57 @@
       "source_repo": "saffsanity-sill",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C23A0C-merge-main-70896467-set-b-the-tour-pass-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-MAQV",
+      "directive_title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
+      "source_repo": "apache-maka-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MAQV-agent-workbench-queue-messages-during-stop-teardown-and-isolate-explicit-stage.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MDFS",
+      "directive_title": "Empirical Invariant Guard in Package.swift",
+      "source_repo": "gauthierpiarrette-highball-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MDFS-empirical-invariant-guard-in-package-swift.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-M76H",
+      "directive_title": "Fix toggle-boggle behaviour in case of tablet unmount",
+      "source_repo": "ytsaurus/ytsaurus",
+      "source_commit": "2dae1b01",
+      "staged_file": "11_INBOX/candidate-directives/CD-M76H-fix-toggle-boggle-behaviour-in-case-of-tablet-unmount.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F18E72",
+      "directive_title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-maka",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F18E72-agent-workbench-queue-messages-during-st.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-F24649",
+      "directive_title": "Empirical Invariant Guard in Package.swift",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gauthierpiarrette-highball",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F24649-empirical-invariant-guard-in-package-swi.md",
       "staged_date": "2026-12-09"
     }
   ]

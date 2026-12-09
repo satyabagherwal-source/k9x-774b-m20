@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "8d41a4ed",
+    "sourceVersion": "4e608a01",
     "license": "Apache-2.0",
-    "contentHash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
-    "lastHarvestedAt": "2026-12-08T22:32:48.733Z",
+    "contentHash": "eeafa68cf8874fe5591a47504213718871b565a58c8f1d9f18b12d91707ed978",
+    "lastHarvestedAt": "2026-12-09T03:58:41.319Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "af94f10b",
+    "sourceVersion": "2dae1b01",
     "license": "Apache-2.0",
-    "contentHash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
-    "lastHarvestedAt": "2026-12-08T02:23:02.749Z",
+    "contentHash": "7959c4272af3b615d705167679716752f4f24350b64f4e04e7bf2011b3cc154f",
+    "lastHarvestedAt": "2026-12-09T03:58:47.146Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -10563,10 +10563,10 @@
     "repository": "gauthierpiarrette/highball",
     "platform": "github",
     "sourceUrl": "https://github.com/gauthierpiarrette/highball",
-    "sourceVersion": "5b3f78f9",
+    "sourceVersion": "2dc1b6f4",
     "license": "GPL-3.0",
-    "contentHash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
-    "lastHarvestedAt": "2026-12-06T02:44:55.673Z",
+    "contentHash": "9d2dc7a4a405db261a3b3e75025104a0b203e39c394e0d75f442578fe607696c",
+    "lastHarvestedAt": "2026-12-09T03:58:36.052Z",
     "learningId": "learn-github-gauthierpiarrette-highball"
   },
   "hf-minimaxai-minimax-m3.1-flash": {
@@ -12605,8 +12605,8 @@
     "sourceUrl": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
     "sourceVersion": "hf-abiray-minimax-h3-image-gguf",
     "license": "Open-Source",
-    "contentHash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
-    "lastHarvestedAt": "2026-12-04T13:35:48.179Z",
+    "contentHash": "d2e929b282dc0486a6eef2da7f1bb01dd76d52206c550b0fd6da4985699fafac",
+    "lastHarvestedAt": "2026-12-09T03:58:28.126Z",
     "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf"
   },
   "tencent-loopforge": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "11126592",
+    "sourceVersion": "892c7e8b",
     "license": "Apache-2.0",
-    "contentHash": "59afb6c769d5f07c6a301ccb6a4f5fe3a6d8da3fc4c255f6d96b782c2fad1147",
-    "lastHarvestedAt": "2026-12-07T15:12:24.706Z",
+    "contentHash": "d9c49403040e57e4e0fb2b8d1188dbc76695f7de0062bf8faa41736b7b6b690d",
+    "lastHarvestedAt": "2026-12-09T03:58:30.994Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

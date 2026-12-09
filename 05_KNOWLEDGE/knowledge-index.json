@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T03:46:19.934Z",
+  "last_updated": "2026-12-09T03:58:56.413Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32727,
+  "total_items": 32733,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "702c30b0",
-      "content_hash": "e4add12c3eb71f739089be363b6a57313890c03ffde14b0ebd56503a97752190",
+      "source_version": "4e608a01",
+      "content_hash": "7e357095b7f2fb24aaeba6d232b93e95125c02d856584090c84e2b9bda3f371c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T01:29:35.099Z"
+      "persisted_at": "2026-12-09T03:58:42.101Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "702c30b0",
-      "content_hash": "a6e3fb64f3add23c2027207c45dade75f83e93e6a3da1f8de76446d4842a2234",
+      "source_version": "4e608a01",
+      "content_hash": "ed94451ec5e02c20a0222b6f2d86bf884b6a714abd209e88dd2c289aa4509318",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:29:35.340Z"
+      "persisted_at": "2026-12-09T03:58:42.459Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113258,10 +113258,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gauthierpiarrette-highball-architecture-intelligence-gauthierpiarrette-highball-.md",
       "title": "Architecture Intelligence: gauthierpiarrette/highball Core Invariants",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "5b3f78f9",
-      "content_hash": "5fbd4cc0f85bdc8a3570265378b8d797e37d939a926ec323addf60866d445e3c",
+      "source_version": "2dc1b6f4",
+      "content_hash": "0b4cc249ebd66227df1bb7bd9efa690f2bd80a7d878708c15d9ae74af3f9c85d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T02:44:56.248Z"
+      "persisted_at": "2026-12-09T03:58:36.839Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball",
@@ -113270,10 +113270,10 @@
       "relative_path": "08_VERIFICATION/gauthierpiarrette-highball-verification-protocol-empirical-defect-shield-for-gau.md",
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette/highball",
       "repository": "gauthierpiarrette/highball",
-      "source_version": "5b3f78f9",
-      "content_hash": "8567d0bccc6176c1e8463ce253072d58155af3821ee72cc8896cf369f8c5d070",
+      "source_version": "2dc1b6f4",
+      "content_hash": "879e8e0d293f24b881b9595d215f55d9e3773096271390bcedd2935fbcd361b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T02:44:56.504Z"
+      "persisted_at": "2026-12-09T03:58:37.260Z"
     },
     "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733": {
       "item_id": "candidate_directive-build-deps-dev-bump-aquasec-trivy-from-0-76-1-to-0-76-2-in-docker-14733",
@@ -113343,9 +113343,9 @@
       "title": "Architecture Intelligence: gauthierpiarrette-highball-learnings Core Invariants",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "b477eab04b8505941e071476b3e4202e960f55dbc751fba781fd4ee7ef09e30b",
+      "content_hash": "733a453645c1688599b05fc9ba48e270c8c31f9527f59104ddc408a2aefad401",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T02:45:10.020Z"
+      "persisted_at": "2026-12-09T03:58:56.018Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gauthierpiarrette-highball-lea",
@@ -113355,9 +113355,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gauthierpiarrette-highball-learnings",
       "repository": "gauthierpiarrette-highball-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd863239005221fe471050b1b7c51af2a136e6451fdf5a53a5ec7587494cfd99",
+      "content_hash": "55f4edee519ea80bb4040c47faf3b51dd5cbb2a787c68df5aa327380b9b7465d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T02:45:10.287Z"
+      "persisted_at": "2026-12-09T03:58:56.413Z"
     },
     "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-gocd-gocd-learnings-core-invariants",
@@ -213490,26 +213490,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "702c30b0",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "4e608a01",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T01:29:34.215Z"
+      "verified_at": "2026-12-09T03:58:40.812Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AINY-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2PJ-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
-      "source_version": "HEAD",
-      "content_hash": "b9d2a0373a1221132e22e0b2a0567ec252ce0a11414575d9f94a4b2014cd156a",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "4e608a01",
+      "content_hash": "be420186716b74edd3ad30b406b0d3401a8731a153e5eee98ca3d9b4e0623d12",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:29:44.449Z"
+      "persisted_at": "2026-12-09T03:58:41.724Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -217279,13 +217279,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "702c30b0",
-      "content_hash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "4e608a01",
+      "content_hash": "eeafa68cf8874fe5591a47504213718871b565a58c8f1d9f18b12d91707ed978",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -217503,7 +217503,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:29:34.215Z",
+      "verified_at": "2026-12-09T03:58:40.812Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244504,8 +244504,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "af94f10b",
-      "content_hash": "9eb64a5ce5093203deead91a80e48229fd319f9778c85697bac59183ceef4f1c",
+      "source_version": "2dae1b01",
+      "content_hash": "7959c4272af3b615d705167679716752f4f24350b64f4e04e7bf2011b3cc154f",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -244618,6 +244618,11 @@
           "number": 12866,
           "title": "Enable DQ in open-source Strawberry controller builds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13044,
+          "title": "Fix toggle-boggle behaviour in case of tablet unmount",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244625,7 +244630,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:23:02.442Z",
+      "verified_at": "2026-12-09T03:58:46.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244679,10 +244684,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "af94f10b",
-      "content_hash": "91e69b635b810b5840045183371efd0bf98c8ddb782341961f20eed19387155d",
+      "source_version": "2dae1b01",
+      "content_hash": "c340edce974a812ff7a6983605882c38e04d4e716b1255d291d423c15ab284cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:23:03.544Z"
+      "persisted_at": "2026-12-09T03:58:48.264Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -257106,7 +257111,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
+      "content_hash": "d2e929b282dc0486a6eef2da7f1bb01dd76d52206c550b0fd6da4985699fafac",
       "dossier_path": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md",
       "promoted_rules": [],
@@ -257115,7 +257120,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:35:47.760Z",
+      "verified_at": "2026-12-09T03:58:27.607Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257132,9 +257137,9 @@
       "title": "Research & Knowledge Intelligence: Abiray/MiniMax-H3-Image-GGUF Core Invariants",
       "repository": "Abiray/MiniMax-H3-Image-GGUF",
       "source_version": "hf-abiray-minimax-h3-image-gguf",
-      "content_hash": "4af2476719c38fefcc9fc31b7bf3d8c4e5152099e9eeceb00244cfe8c930a482",
+      "content_hash": "3c08ebc4ee7db9eae8504dc32968cfb7d7c4bad51f7fb7d70e49dfd622f6bdc8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:35:48.507Z"
+      "persisted_at": "2026-12-09T03:58:28.488Z"
     },
     "learn-huggingface-xiaomi-research-xiaomi-ocr-0": {
       "learning_id": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
@@ -257317,9 +257322,9 @@
       "title": "Research & Knowledge Intelligence: hf-abiray-minimax-h3-image-gguf-learnings Core Invariants",
       "repository": "hf-abiray-minimax-h3-image-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "13d4533f25779583a17d60f2f2312ba3fa484f9e2f2dcfa978b598dfcab11ddd",
+      "content_hash": "48c3ccd90d32b842eadf4eb96a4acf1a47111d3511960d3d6f03e0a34399952a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:36:07.098Z"
+      "persisted_at": "2026-12-09T03:58:53.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomi-research-xiaomi-ocr-0-learnings-core-i",
@@ -266369,10 +266374,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "af94f10b",
-      "content_hash": "f37139bb30408773ffa06db03ffc78ee82f48a7917463a0c10b9a7e6e6c9897a",
+      "source_version": "2dae1b01",
+      "content_hash": "b5effd40ab1923d82aff082384ceed229ebf6397630e99e2e9bf14f213c666c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T02:23:03.295Z"
+      "persisted_at": "2026-12-09T03:58:47.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -281284,8 +281289,8 @@
       "slug": "gauthierpiarrette-highball",
       "platform": "github",
       "source_url": "https://github.com/gauthierpiarrette/highball",
-      "source_version": "5b3f78f9",
-      "content_hash": "826d0b840017d24ed8dadae162eccc97d77b94c273ddb102bfa3c31e23ee691e",
+      "source_version": "2dc1b6f4",
+      "content_hash": "9d2dc7a4a405db261a3b3e75025104a0b203e39c394e0d75f442578fe607696c",
       "dossier_path": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gauthierpiarrette-highball-learnings.md",
       "promoted_rules": [
@@ -281323,6 +281328,11 @@
           "number": 12514,
           "title": "Empirical Invariant Guard in BottleView.swift",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13043,
+          "title": "Empirical Invariant Guard in Package.swift",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -281330,7 +281340,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T02:44:55.351Z",
+      "verified_at": "2026-12-09T03:58:35.602Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334138,8 +334148,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "11126592",
-      "content_hash": "59afb6c769d5f07c6a301ccb6a4f5fe3a6d8da3fc4c255f6d96b782c2fad1147",
+      "source_version": "892c7e8b",
+      "content_hash": "d9c49403040e57e4e0fb2b8d1188dbc76695f7de0062bf8faa41736b7b6b690d",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -334212,6 +334222,11 @@
           "number": 12781,
           "title": "host-runtime,agent,client): recover async cleanup confirmation and unblock quit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13042,
+          "title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -334219,7 +334234,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:12:24.394Z",
+      "verified_at": "2026-12-09T03:58:30.558Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -334261,10 +334276,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "11126592",
-      "content_hash": "af605d7b229a43fc74c7626e1419678f7c0a473fc57d2f8f42a5fcb10c1b4d8d",
+      "source_version": "892c7e8b",
+      "content_hash": "1f18f553aa82687afebc766d6818d470d767f899d029a9f52829d664e103b1fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:12:25.365Z"
+      "persisted_at": "2026-12-09T03:58:31.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -334273,10 +334288,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "e0fbce1b",
-      "content_hash": "52039007d503fb3f3d40c2b9b7480ab85a3a64c4978d480ae3a30dcac4ea117c",
+      "source_version": "892c7e8b",
+      "content_hash": "0e0a7b22aa50d99472802516f3ea2f9d168f314bbe3f5f3c5da2fe33dc149bf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T03:47:07.699Z"
+      "persisted_at": "2026-12-09T03:58:32.315Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -334286,9 +334301,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "72590c90e935a3bcf5d96145e7b1e33fd79b282d201da1e4a5e588f7da0315bb",
+      "content_hash": "15183214fa43709ccbafcc9ac6663f29a470ac821c428bf8f06f1c0169497ae8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:13:10.481Z"
+      "persisted_at": "2026-12-09T03:58:52.553Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -334298,9 +334313,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdaf553a10d179f6c8eacadec744093da1cce6e0272f511804528fd55e2e7050",
+      "content_hash": "fe7da53e5cd6babde6d76a273a952bc03de2902133932a63647b025c993e5a8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:13:10.733Z"
+      "persisted_at": "2026-12-09T03:58:52.929Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -455574,6 +455589,84 @@
       "content_hash": "87604130b6ceadd424588e407b1ed11ddf0daab40b21e07524110c5acf930a73",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T03:46:16.635Z"
+    },
+    "rule-13042": {
+      "learning_id": "rule-13042",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13042,
+      "title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "892c7e8b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:58:30.558Z"
+    },
+    "candidate_directive-agent-workbench-queue-messages-during-stop-teardown-and-isolate-explicit-stage": {
+      "item_id": "candidate_directive-agent-workbench-queue-messages-during-stop-teardown-and-isolate-explicit-stage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MAQV-agent-workbench-queue-messages-during-stop-teardown-and-isolate-explicit-stage.md",
+      "title": "agent,workbench): queue messages during stop teardown and isolate explicit stage",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "56f90377c6bae10c25f855e3b2807333c7d3ed87545aa0e7d93a322296a7815f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T03:58:52.141Z"
+    },
+    "rule-13043": {
+      "learning_id": "rule-13043",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13043,
+      "title": "Empirical Invariant Guard in Package.swift",
+      "source_url": "https://github.com/gauthierpiarrette/highball",
+      "source_version": "2dc1b6f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:58:35.602Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-package-swift": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-package-swift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MDFS-empirical-invariant-guard-in-package-swift.md",
+      "title": "Empirical Invariant Guard in Package.swift",
+      "repository": "gauthierpiarrette-highball-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be219eddd9c66908436ad902ac22c78d457c3ccca1dd11eb432a33612544f8f3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T03:58:55.628Z"
+    },
+    "rule-13044": {
+      "learning_id": "rule-13044",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13044,
+      "title": "Fix toggle-boggle behaviour in case of tablet unmount",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "2dae1b01",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:58:46.708Z"
+    },
+    "candidate_directive-fix-toggle-boggle-behaviour-in-case-of-tablet-unmount": {
+      "item_id": "candidate_directive-fix-toggle-boggle-behaviour-in-case-of-tablet-unmount",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M76H-fix-toggle-boggle-behaviour-in-case-of-tablet-unmount.md",
+      "title": "Fix toggle-boggle behaviour in case of tablet unmount",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "2dae1b01",
+      "content_hash": "dd5dd8a6bd7da387171b886e70cc510ba0098ad6a3612257aaaf41bc95176b86",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T03:58:47.517Z"
     }
   },
   "ai-builder-brain": {

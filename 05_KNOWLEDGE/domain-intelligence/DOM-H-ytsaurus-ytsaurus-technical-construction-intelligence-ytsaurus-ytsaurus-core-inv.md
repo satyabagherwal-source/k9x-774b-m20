@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "af94f10b",
+  "source_version": "2dae1b01",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T02:23:03.046Z",
+  "timestamp": "2026-12-09T03:58:47.513Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `af94f10b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T02:23:03.046Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `2dae1b01`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:58:47.513Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:23:01.293Z  
+> **Harvest Timestamp**: 2026-12-09T03:58:45.298Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1206,508 +1206,782 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebccedfb` (2026-12-07)
-**Commit Message**: Enable DQ in open-source Strawberry controller builds
+### Incident Patch 1: `4a608fde` (2026-12-08)
+**Commit Message**: YT-29193: Fix toggle-boggle behaviour in case of tablet unmount
 
-* Changelog entry
-Type: feature
-Component: strawberry
+Including the latest local changes, the PR addresses four related problems:
 
-DQ clique support
-commit_hash:17bf9cb4833c7a774ef334c47be4d61671a946a3
+1. **Use-after-free in asynchronous lock operations.** Transaction-start and commit callbacks captured raw `this` and could access a destroyed manager or tablet. We capture immutable IDs before starting asynchronous work and use a weak reference plus the tablet’s epoch invoker for completion handling.
 
-**File**: `yt/chyt/controller/cmd/chyt-controller/dq.go` (renamed, +20/-3)
+2. **Lock acquisition after the locker tablet disappears.** Late prepare previously returned successfully when the locker was missing, allowing the hunk cell to retain a lock without a local manager tracking it. Acquisition now fails if the locker no longer exists. Such leaked locks can retain hunk stores and prevent graceful hunk-storage unmount.
+
+3. **Stale operations affecting a remounted tablet.** The tablet ID can survive remounting, so checking existence alone could apply an old transaction to the new mount, triggering alerts or corrupting local lock bookkeeping. Requests now carry the locker’s mount revision: acquisition rejects mismatches, and stale unlocks skip the new mount’s local bookkeeping while allowing remote cleanup.
+
+4. **New 
+
+**File**: `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp` (modified, +16/-10)
 ```diff
-@@ -3,26 +3,43 @@ package main
- import (
- 	"go.ytsaurus.tech/library/go/core/log"
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/app"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
- 	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
- 	"go.ytsaurus.tech/yt/go/ypath"
- 	"go.ytsaurus.tech/yt/go/yson"
- 	"go.ytsaurus.tech/yt/go/yt"
- )
+@@ -475,29 +475,33 @@ class THunkLockManager
+         YT_ASSERT_THREAD_AFFINITY(AutomatonThread);
  
--func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
-+func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
-+	if dqConfig, ok := config.Controllers["dq"]; ok {
-+		dqFactory := strawberry.ControllerFactory{
-+			Ctor:          dq.NewController,
-+			Config:        dqConfig,
-+			ExtraCommands: dq.AllCommands,
-+		}
-+		cfs["dq"] = dqFactory
-+	}
-+}
+         auto term = Context_->GetAutomatonTerm();
++        auto tabletCellId = Context_->GetCellId();
++        auto tabletId = Tablet_->GetId();
++        auto tabletMountRevision = Tablet_->GetMountRevision();
++        auto epochInvoker = Tablet_->GetEpochAutomatonInvoker();
++
+         auto transactionFuture = Context_->GetClient()->StartNativeTransaction(
+             ETransactionType::Tablet,
+             /*options*/ {});
  
- func registerDQClusterInitializer(
- 	familyToInitializerFactory map[string]strawberry.ClusterInitializerFactory,
- 	families []string,
- 	proxy string,
- 	dqConfig yson.RawValue,
- ) {
-+	for _, family := range families {
-+		if family == "dq" {
-+			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
-+				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
-+			}
-+		}
-+	}
- }
- 
- func dqControllerCtor() func(l log.Logger, ytc yt.Client, root ypath.Path, cluster string, rawConfig yson.RawValue) strawberry.Controller {
--	return nil
-+	return dq.NewController
- }
- 
- func isDQFamily(family string) bool {
--	return false
-+	return family == "dq"
- }
-```
-
-**File**: `yt/chyt/controller/cmd/chyt-controller/ya.make` (modified, +1/-12)
-```diff
-@@ -3,23 +3,12 @@ GO_PROGRAM()
- INCLUDE(${ARCADIA_ROOT}/yt/opensource.inc)
- 
- SRCS(
-+    dq.go
-     helpers.go
-     init_cluster.go
-     main.go
-     one_shot_run.go
-     run.go
- )
- 
--IF (OPENSOURCE)
--    SRCS(
--        dq_opensource.go
--    )
--ENDIF()
+         transactionFuture
+-            .Apply(BIND([=, this] (const NNative::ITransactionPtr& transaction) {
+-                auto tabletCellId = Context_->GetCellId();
 -
--IF (NOT OPENSOURCE)
--    SRCS(
--        dq_internal.go
--    )
--ENDIF()
--
- END()
-```
-
-**File**: `yt/chyt/controller/internal/ya.make` (modified, +1/-6)
-```diff
-@@ -5,16 +5,11 @@ RECURSE(
-     auth
-     chyt
-     discovery
-+    dq
-     httpserver
-     jupyt
-     livy
-     monitoring
-     sleep
-     strawberry
- )
--
--IF (NOT OPENSOURCE)
--    RECURSE(
--        dq
--    )
--ENDIF()
-```
-
-**File**: `yt/chyt/controller/test/integration/dq_test.go` (added, +301/-0)
-```diff
-@@ -0,0 +1,301 @@
-+package integration
-+
-+import (
-+	"context"
-+	"errors"
-+	"io"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
-+	"go.ytsaurus.tech/yt/chyt/controller/internal/strawberry"
-+	"go.ytsaurus.tech/yt/chyt/controller/test/helpers"
-+	"go.ytsaurus.tech/yt/go/ypath"
-+	"go.ytsaurus.tech/yt/go/yson"
-+	"go.ytsaurus.tech/yt/go/yt"
-+)
-+
-+var errDQOperationCaptured = errors.New("DQ operation start captured")
-+
-+// Capture the complete operation spec with the secure vault,
-+// without running a DQ service or allocating scheduler resources.
-+type dqOperationCaptureClient struct {
-+	yt.Client
-+	spec map[string]any
-+}
-+
-+func (c *dqOperationCaptureClient) StartOperation(_ context.Context, _ yt.OperationType, spec any, _ *yt.StartOperationOptions) (yt.OperationID, error) {
-+	c.spec = spec.(map[string]any)
-+	return yt.NullOperationID, errDQOperationCaptured
-+}
-+
-+func TestDQControllerInitializationError(t *testing.T) {
-+	env := helpers.PrepareEnv(t, "dq")
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
-+	controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", yson.RawValue(`{
-+		credentials = [{id="testing"; user="robot-dq-test"; token_env="DQ_INTEGRATION_YT_TOKEN"; clusters=["pythia";];};];
-+	}`))
-+	_, err := controller.UpdateState()
-+	require.ErrorContains(t, err, `environment variable "DQ_INTEGRATION_YT_TOKEN" for credentials "testing" is missing or empty`)
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
-+	changed, err := controller.UpdateState()
-+	require.NoError(t, err)
-+	require.True(t, changed)
-+	snapshot, err := controller.GetControllerSnapshot()
-+	require.NoError(t, err)
-+	changed, err = controller.UpdateState()
-+	require.NoError(t, err)
-+	require.False(t, changed)
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "")
-+	_, err = controller.UpdateState()
-+	require.ErrorContains(t, err, "DQ_INTEGRATION_YT_TOKEN")
-+	previousSnapshot, err := controller.GetControllerSnapshot()
-+	require.NoError(t, err)
-+	require.Equal(t, snapshot, previousSnapshot, "a failed update must preserve the last valid state")
-+}
-+
-+func TestDQOperationCredentials(t *testing.T) {
-+	t.Setenv("DQ_INTEGRATION_YT_TOKEN", "controller-token")
-+	for _, tc := range []struct {
-+		name               string
-+		noSecrets          bool
-+		missingCredentials bool
-+	}{
-+		{name: "without secrets document", noSecrets: true},
-+		{name: "controller replaces user token"},
-+		{name: "no credentials configured", missingCredentials: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			env := helpers.PrepareEnv(t, "dq")
-+			alias := helpers.GenerateAlias()
-+			root := env.StrawberryRoot.Child(alias)
-+			_, err := env.YT.CreateNode(env.Ctx, root, yt.NodeMap, nil)
-+			require.NoError(t, err)
-+			_, err = env.YT.CreateObject(env.Ctx, yt.NodeAccessControlObject, &yt.CreateObjectOptions{
-+				Attributes: map[string]any{"name": alias, "namespace": "dq"},
-+			})
-+			require.NoError(t, err)
-+			speclet := map[string]any{
-+				"family": "dq", "stage": "test", "active": true, "pool": "dq",
-+				"enable_runtime_data": false,
-+			}
-+			var secrets map[string]any
-+			if !tc.noSecrets {
-+				secrets = map[string]any{"OTHER": "other-token", "YT_TOKEN": "user-token"}
-+			}
-+			for name, value := range map[string]any{"speclet": speclet, "secrets": secrets} {
-+				if name == "secrets" && tc.noSecrets {
-+					continue
-+				}
-+				_, err = env.YT.CreateNode(env.Ctx, root.Child(name), yt.NodeDocument, &yt.CreateNodeOptions{
-+					Attributes: map[string]any{"value": value},
-+				})
-+				require.NoError(t, err)
-+			}
-+
-+			var config dq.Config
-+			if !tc.missingCredentials {
-+				config.Credentials = []dq.CredentialsConfig{{ID: "testing", User: "robot-dq-test", TokenEnv: "DQ_INTEGRATION_YT_TOKEN", Clusters: []string{"pythia"}}}
-+			}
-+			rawConfig, err := yson.Marshal(config)
-+			require.NoError(t, err)
-+			controller := dq.NewController(env.L.Logger(), env.YT, env.StrawberryRoot, "pythia", rawConfig)
-+			_, err = controller.UpdateState()
-+			require.NoError(t, err)
-+			client := &dqOperationCaptureClient{Client: env.YT}
-+			oplet := strawberry.NewOplet(strawberry.OpletOptions{
-+				AgentInfo: strawberry.AgentInfo{StrawberryRoot: env.StrawberryRoot, Family: "dq", Stage: "test"},
-+				Alias:     alias, Controller: controller, Logger: env.L.Logger(), SystemClient: client,
-+			})
-+			require.NoError(t, oplet.EnsureUpdatedFromCypress(env.Ctx))
-+			snapshot, err := controller.GetControllerSnapshot()
-+			require.NoError(t, err)
-+			require.NotContains(t, string(snapshot), "controller-token")
-+
-+			if tc.missingCredentials {
-+				require.ErrorContains(t, oplet.EnsureOperationInValidState(env.Ctx), `no credentials configured for DQ cluster "pythia"`)
-+				require.Nil(t, client.spec, "a user token must not allow starting without controller credentials")
-+				return
-+			}
-+
-+			// Retry without rereading Cypress: the controller's pair must still be used.
-+			for range 2 {
-+				require.ErrorIs(t, oplet.Ens
-```
-
-**File**: `yt/chyt/controller/test/integration/ya.make` (modified, +1/-1)
-```diff
-@@ -10,6 +10,7 @@ ENDIF()
++            .Apply(BIND([=] (const NNative::ITransactionPtr& transaction) {
+                 NTabletClient::NProto::TReqToggleHunkTabletStoreLock hunkRequest;
+                 ToProto(hunkRequest.mutable_tablet_id(), hunkTabletId);
+                 ToProto(hunkRequest.mutable_store_id(), hunkStoreId);
+-                ToProto(hunkRequest.mutable_locker_tablet_id(), Tablet_->GetId());
++                ToProto(hunkRequest.mutable_locker_tablet_id(), tabletId);
+                 hunkRequest.set_lock(lock);
+                 hunkRequest.set_mount_revision(ToProto(hunkMountRevision));
+                 transaction->AddAction(hunkCellId, MakeTransactionActionData(hunkRequest));
  
- GO_TEST_SRCS(
-     api_test.go
-+    dq_test.go
-     medium_access_test.go
-     monitoring_test.go
-     resource_access_test.go
-@@ -18,7 +19,6 @@ GO_TEST_SRCS(
+                 NTabletClient::NProto::TReqBoggleHunkTabletStoreLock localRequest;
+                 ToProto(localRequest.mutable_hunk_tablet_id(), hunkTabletId);
+                 ToProto(localRequest.mutable_store_id(), hunkStoreId);
+-                ToProto(localRequest.mutable_tablet_id(), Tablet_->GetId());
++                ToProto(localRequest.mutable_tablet_id(), tabletId);
+                 ToProto(localRequest.mutable_hunk_cell_id(), hunkCellId);
+                 localRequest.set_lock(lock);
+-                localRequest.set_mount_revision(ToProto(hunkMountRevision));
++                localRequest.set_hunk_mount_revision(ToProto(hunkMountRevision));
++                localRequest.set_mount_revision(ToProto(tabletMountRevision));
+                 localRequest.set_term(term);
+                 transaction->AddAction(tabletCellId, MakeTransactionActionData(localRequest));
  
- IF (NOT OPENSOURCE)
-     GO_TEST_SRCS(
--        dq_test.go
-         metrics_test.go
-     )
- ENDIF()
-```
-
----
-
-### Incident Patch 2: `226ea1f1` (2026-12-07)
-**Commit Message**: DRAFT YTFLOW: Report CMake build and test failures in CI
-commit_hash:b0f0fb6785de51ab800074c8856dff3bad80391b
-
-**File**: `yt/yt/flow/tests/run_tests.sh` (modified, +14/-4)
-```diff
-@@ -267,13 +267,19 @@ export FLOW_EXECUTE_TEST_FLOW_CORE_TARGET=1
- # python_files additionally matches plain test.py, which several flow test
- # dirs use (ya-make lists TEST_SRCS explicitly, so the name never mattered).
- run_pytest() {
-+    local session="$1"
-+    shift
-+    local report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-flow-${session}.xml")
-+    fi
-     python3 -m pytest -s -v \
-         --rootdir="${SOURCE_ROOT}" \
-         --confcutdir="${FLOW_SRC}" \
-         --import-mode=importlib \
-         -o "python_files=test_*.py test.py" \
-         -p flow_os_test_env \
--        "$@"
-+        "${report_args[@]}" "$@"
- }
- 
- run_cpp_unittests() {
-@@ -297,7 +303,11 @@ run_cpp_unittests() {
-             continue
-         fi
-         binary_name=$(basename "${binary_path}")
--        "${binary_path}" --gtest_output="xml:${TESTS_SANDBOX}/${binary_name}.xml" || status=$?
-+        local report="${TESTS_SANDBOX}/${binary_name}.xml"
-+        if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+            report="${YT_CMAKE_TEST_REPORTS_DIR}/junit-flow-${relative_dir//\//-}-${binary_name}.xml"
-+        fi
-+        "${binary_path}" --gtest_output="xml:${report}" || status=$?
-     done
- }
- 
-@@ -308,7 +318,7 @@ if [ -n "${CPP_UNITTEST_ROOTS}" ]; then
-     run_cpp_unittests
- fi
- if [ -n "${PYTHON_UNITTEST_ROOTS}" ]; then
--    run_pytest ${PYTHON_UNITTEST_ROOTS} || status=$?
-+    run_pytest unit ${PYTHON_UNITTEST_ROOTS} || status=$?
- fi
- 
- if [ -n "${INTEGRATION_ROOTS}" ]; then
-@@ -360,7 +370,7 @@ with open(recipe_info_path, "w") as recipe_info_file:
-     json.dump(recipe_info, recipe_info_file)
- ' "${TESTS_SANDBOX}/yt_recipe_info.json" "${BUILD_ROOT}/yt/python/yt/local/bin/yt_local"
- 
--    run_pytest ${INTEGRATION_ROOTS} || status=$?
-+    run_pytest integration ${INTEGRATION_ROOTS} || status=$?
- 
-     flow_recipe stop --cluster-names "${YT_CLUSTER_NAMES}" || true
- fi
-```
-
-**File**: `yt/yt/scripts/run_tests.sh` (modified, +25/-6)
-```diff
-@@ -25,6 +25,14 @@ retry() {
-     return 0
- }
- 
-+run_gtest() {
-+    local report="$1"
-+    shift
-+    # A crashed retry must not leave the preceding attempt's failures in the report.
-+    rm -f "${report}"
-+    "$@" --gtest_output="xml:${report}"
-+}
-+
- setup_pytest_env() {
-     export SOURCE_ROOT
-     export BUILD_ROOT="$(realpath ../build)"
-@@ -52,7 +60,7 @@ cmd_unittests() {
-             local unittester_binary="./${unittester_name}"
-             echo "Running ${unittester_binary}"
-             if [[ ${unittester_name} =~ ^unittester- ]]; then
--                retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
-+                retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
-             else
-                 retry "${unittester_binary}"
-             fi
-@@ -76,7 +84,7 @@ cmd_unittests() {
-         echo "Running ${unittester_binary}"
-         local unittester_name
-         unittester_name="$(basename "${unittester_binary}")"
--        retry "${unittester_binary}" --gtest_output="xml:junit-${unittester_name}.xml"
-+        retry run_gtest "${YT_CMAKE_TEST_REPORTS_DIR:-.}/junit-${unittester_name}.xml" "${unittester_binary}"
-     done
- 
-     for unittester_binary in $(find . -name "*-ut" -type f); do
-@@ -120,7 +128,11 @@ cmd_prepare() {
- cmd_integration() {
-     cmd_prepare
-     cd "${SOURCE_ROOT}/yt/yt/tests/integration"
--    ./run_tests.sh -m opensource
-+    local report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-integration.xml")
-+    fi
-+    ./run_tests.sh -m opensource "${report_args[@]}"
- }
- 
- cmd_python() {
-@@ -131,13 +143,20 @@ cmd_python() {
-     export YT_BUILD_ROOT="${BUILD_ROOT}"
-     export YT_TESTS_SANDBOX="${TESTS_SANDBOX}"
- 
-+    local core_report_args=()
-+    local wrapper_report_args=()
-+    if [ -n "${YT_CMAKE_TEST_REPORTS_DIR:-}" ]; then
-+        core_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-core.xml")
-+        wrapper_report_args=(--junitxml="${YT_CMAKE_TEST_REPORTS_DIR}/pytest-python-wrapper.xml")
-+    fi
-+
-     if [ $# -gt 0 ]; then
--        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "$@"
-+        python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}" "$@"
-         return 0
-     fi
- 
--    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff"
--    python3 -m pytest -vs "yt/wrapper/tests" -m opensource
-+    python3 -m pytest -vs "yt/local" "yt/yson" "yt/skiff" "${core_report_args[@]}"
-+    python3 -m pytest -vs "yt/wrapper/tests" -m opensource "${wrapper_report_args[@]}"
- }
- 
- cmd_flow() {
-```
-
----
-
-### Incident Patch 3: `f429044c` (2026-12-07)
-**Commit Message**: YT-30520: fence max document write size 2. fix babenko issues
-
-fix bebenko issues
-commit_hash:446a4ca0fdc97d7572898b3e9fe36b197730659b
-
-**File**: `yt/yt/core/ytree/ypath_detail.cpp` (modified, +8/-0)
-```diff
-@@ -361,6 +361,7 @@ void TSupportsAttributes::TCombinedAttributeDictionary::SetYson(TKeyView key, co
-         if (internedKey != InvalidInternedAttribute) {
-             const auto& builtinKeys = provider->GetBuiltinAttributeKeys();
-             if (builtinKeys.find(internedKey) != builtinKeys.end()) {
-+                Owner_->ValidateBuiltinAttributeUpdate(internedKey, value);
-                 if (!provider->SetBuiltinAttribute(internedKey, value, false)) {
-                     ThrowCannotSetBuiltinAttribute(key);
+@@ -508,12 +512,14 @@ class THunkLockManager
+                 };
+                 return transaction->Commit(commitOptions);
+             }))
+-            .Subscribe(BIND([=, this] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
+-                if (!resultOrError.IsOK()) {
+-                    OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
++            .Subscribe(BIND([
++                weakThis = MakeWeak(this), hunkStoreId, lock
++            ] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
++                if (auto this_ = weakThis.Lock(); this_ && !resultOrError.IsOK()) {
++                    this_->OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
                  }
-@@ -815,6 +816,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
- 
-                         permissionValidator.Validate(descriptor.ModifyPermission);
- 
-+                        ValidateBuiltinAttributeUpdate(internedKey, newAttributeYson);
-                         if (!GuardedSetBuiltinAttribute(internedKey, newAttributeYson, force)) {
-                             ThrowCannotSetBuiltinAttribute(key);
-                         }
-@@ -855,6 +857,7 @@ void TSupportsAttributes::DoSetAttribute(const TYPath& path, const TYsonString&
- 
-                 permissionValidator.Validate(descriptor->ModifyPermission);
- 
-+                ValidateBuiltinAttributeUpdate(internedKey, newYson);
-                 if (tokenizer.Advance() == NYPath::ETokenType::EndOfStream) {
-                     if (!GuardedSetBuiltinAttribute(internedKey, newYson, force)) {
-                         ThrowCannotSetBuiltinAttribute(key);
-@@ -1109,6 +1112,11 @@ ISystemAttributeProvider* TSupportsAttributes::GetBuiltinAttributeProvider()
-     return nullptr;
- }
- 
-+void TSupportsAttributes::ValidateBuiltinAttributeUpdate(
-+    TInternedAttributeKey /*key*/,
-+    const TYsonString& /*value*/)
-+{ }
-+
- bool TSupportsAttributes::GuardedGetBuiltinAttribute(TInternedAttributeKey key, NYson::IYsonConsumer* consumer)
- {
-     auto* provider = GetBuiltinAttributeProvider();
-```
-
-**File**: `yt/yt/core/ytree/ypath_detail.h` (modified, +4/-0)
-```diff
-@@ -285,6 +285,10 @@ class TSupportsAttributes
-     //! Can be |nullptr|.
-     virtual ISystemAttributeProvider* GetBuiltinAttributeProvider();
- 
-+    virtual void ValidateBuiltinAttributeUpdate(
-+        TInternedAttributeKey key,
-+        const NYson::TYsonString& value);
-+
-     TResolveResult ResolveAttributes(
-         const NYPath::TYPath& path,
-         const IYPathServiceContextPtr& context) override;
-```
-
-**File**: `yt/yt/server/master/cypress_server/config.h` (modified, +2/-2)
-```diff
-@@ -42,8 +42,8 @@ struct TDynamicCypressManagerConfig
-     //! This limit concerns the binary YSON representation of attributes.
-     int MaxAttributeSize;
- 
--    //! Maximum allowed of a fragment being written to a document.
--    //! This limit concerns the binary YSON representation of attributes.
-+    //! Maximum allowed size of a document fragment in bytes.
-+    //! This limit concerns the serialized YSON representation of the submitted fragment.
-     std::optional<int> MaxDocumentFragmentSize;
- 
-     //! Maximum allowed length of keys in map nodes.
-```
-
-**File**: `yt/yt/server/master/cypress_server/document_node_proxy.cpp` (modified, +9/-0)
-```diff
-@@ -175,6 +175,15 @@ class TDocumentNodeProxy
-         return TBase::GetBuiltinAttribute(key, consumer);
+             })
+-                .Via(GetCurrentInvoker()));
++                .Via(std::move(epochInvoker)));
      }
  
-+    void ValidateBuiltinAttributeUpdate(TInternedAttributeKey key, const TYsonString& value) override
-+    {
-+        TBase::ValidateBuiltinAttributeUpdate(key, value);
+     void UnlockStaleHunkStores()
+```
+
+**File**: `yt/yt/server/node/tablet_node/tablet_manager.cpp` (modified, +18/-4)
+```diff
+@@ -2795,15 +2795,29 @@ class TTabletManager
+         }
+ 
+         auto tabletId = FromProto<TTabletId>(request->tablet_id());
+-        auto* tablet = FindTablet(tabletId);
++        auto lock = request->lock();
++        // COMPAT(akozhikhov).
++        auto* tablet = lock && request->has_mount_revision()
++            ? GetTabletOrThrow(tabletId)
++            : FindTablet(tabletId);
+         if (!tablet) {
+             return;
+         }
+ 
++        // COMPAT(akozhikhov): In newer version has_mount_revision is always true.
++        if (request->has_mount_revision()) {
++            auto mountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
++            if (lock) {
++                tablet->ValidateMountRevision(mountRevision);
++                ValidateTabletMounted(tablet);
++            } else if (tablet->GetMountRevision() != mountRevision) {
++                return;
++            }
++        }
 +
-+        if (key == EInternedAttributeKey::Value) {
-+            ValidateDocumentFragmentSize(value.AsStringBuf());
+         const auto& hunkLockManager = tablet->GetHunkLockManager();
+ 
+         auto hunkStoreId = FromProto<THunkStoreId>(request->store_id());
+-        auto lock = request->lock();
+         if (!lock) {
+             auto lockCount = hunkLockManager->GetPersistentLockCount(hunkStoreId);
+             if (lockCount > 0) {
+@@ -2818,7 +2832,7 @@ class TTabletManager
+ 
+         auto hunkCellId = FromProto<TCellId>(request->hunk_cell_id());
+         auto hunkTabletId = FromProto<TTabletId>(request->hunk_tablet_id());
+-        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
++        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->hunk_mount_revision());
+ 
+         if (lock) {
+             hunkLockManager->RegisterHunkStore(hunkStoreId, hunkCellId, hunkTabletId, hunkMountRevision);
+@@ -2884,7 +2898,7 @@ class TTabletManager
+ 
+         auto hunkCellId = FromProto<TCellId>(request->hunk_cell_id());
+         auto hunkTabletId = FromProto<TTabletId>(request->hunk_tablet_id());
+-        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->mount_revision());
++        auto hunkMountRevision = FromProto<NHydra::TRevision>(request->hunk_mount_revision());
+         auto hunkStoreId = FromProto<THunkStoreId>(request->store_id());
+         auto lock = request->lock();
+ 
+```
+
+**File**: `yt/yt/tests/integration/dynamic_tables/test_dynamic_tables_hunks.py` (modified, +93/-0)
+```diff
+@@ -2211,6 +2211,99 @@ def test_unlock_hunk_stores_without_periodic_scan(self, state):
+             sync_mount_table("//tmp/t")
+         assert_items_equal(select_rows("key, value from [//tmp/t]"), rows)
+ 
++    def _disable_transactions_prepare(self, target_config=None):
++        old_config = get("//sys/cluster_nodes/@config/%true/rpc_server", default={})
++        if target_config is None:
++            update_nodes_dynamic_config({"concurrency_limit": 0}, path=(
++                "rpc_server/services/TransactionParticipantService/methods/PrepareTransaction"
++            ))
++        else:
++            update_nodes_dynamic_config(target_config, path="rpc_server", replace=True)
++        return old_config
++
++    def _disable_store_flusher(self, target_config=None):
++        old_config = get("//sys/cluster_nodes/@config/%true/tablet_node/store_flusher", default={})
++        if target_config is None:
++            update_nodes_dynamic_config({"enable": False}, path="tablet_node/store_flusher")
++        else:
++            update_nodes_dynamic_config(target_config, path="tablet_node/store_flusher", replace=True)
++        return old_config
++
++    @authors("akozhikhov")
++    @pytest.mark.parametrize("unmount_mode", ["force", "remount", "graceful"])
++    def test_hunk_lock_acquisition_after_locker_unmount(self, unmount_mode):
++        update_nodes_dynamic_config({
++            "unlock_check_period": 600000,
++            "hunk_store_extra_lifetime": 600000,
++        }, path="tablet_node/hunk_lock_manager")
++
++        locker_cell_id, hunk_cell_id = sync_create_cells(2)
++        self._create_table()
++        hunk_storage_id = create("hunk_storage", "//tmp/h", attributes={
++            "store_rotation_period": 600000,
++        })
++        set("//tmp/t/@hunk_storage_id", hunk_storage_id)
++        sync_mount_table("//tmp/h", cell_id=hunk_cell_id)
++        sync_mount_table("//tmp/t", cell_id=locker_cell_id)
++
++        hunk_store_id = self._write_hunks_with_retries("//tmp/h", ["warmup"])[0]["chunk_id"]
++        tablet_id = get("//tmp/t/@tablets/0/tablet_id")
++        tablet_path = f"#{locker_cell_id}/orchid/tablets/{tablet_id}"
++        mount_revision = get("//tmp/t/@tablets/0/mount_revision")
++        hunk_tablet_id = get("//tmp/h/@tablets/0/tablet_id")
++        locks_path = f"//sys/tablets/{hunk_tablet_id}/orchid/stores/{hunk_store_id}/tablet_locks"
++
++        commits_path = f"#{locker_cell_id}/orchid/transaction_supervisor/persistent_commits"
++        wait(lambda: get(commits_path) == {})
++        term_path = f"#{locker_cell_id}/orchid/hydra/term"
++        term = get(term_path)
++        old_rpc_config = None
++        old_flusher_config = None
++        try:
++            if unmount_mode == "graceful":
++                old_flusher_config = self._disable_store_flusher()
++                insert_rows("//tmp/t", [{"key": -1, "value": "inline"}])
++
++            old_rpc_config = self._disable_transactions_prepare()
++            response = insert_rows("//tmp/t", [{"key": 0, "value": "x" * 100}], return_response=True)
++            wait(lambda: len(get(commits_path)) == 1)
++            transaction_id, = get(commits_path)
++            commit_path = f"{commits_path}/{transaction_id}"
++            participant_transaction_path = f"#{hunk_cell_id}/orchid/transactions/{transaction_id}"
++
++            if unmount_mode == "graceful":
++                unmount_table("//tmp/t")
++                wait(lambda: get(f"{tablet_path}/state") == "unmount_flushing")
++            else:
++                sync_unmount_table("//tmp/t", force=True)
++                response.wait()
++                if unmount_mode == "remount":
++                    sync_mount_table("//tmp/t", cell_id=locker_cell_id)
++                    assert get("//tmp/t/@tablets/0/tablet_id") == tablet_id
++                    assert get("//tmp/t/@tablets/0/mount_revision") != mount_revision
++
++            assert get(f"{commit_path}/persistent_state") == "prepare"
++
++            self._disable_transactions_prepare(old_rpc_config)
++            wait(lambda: not exists(commit_path))
++            wait(lambda: not exists(participant_transaction_path))
++            assert get(term_path) == term
++            if unmount_mode == "graceful":
++                assert get(f"{tablet_path}/state") == "unmount_flushing"
++                assert get(f"{tablet_path}/mount_revision") == mount_revision
++            locks = get(locks_path)
++            assert tablet_id not in locks, locks
++        finally:
++            if old_rpc_config is not None:
++                self._disable_transactions_prepare(old_rpc_config)
++            if old_flusher_config is not None:
++                self._disable_store_flusher(old_flusher_config)
++
++        if unmount_mode == "graceful":
++            wait(lambda: get("//tmp/t/@tablet_state") == "unmounted")
++            response.wait()
++        assert not response.is_ok()
++
+     @authors("akozhikhov", "aleksandra-zh")
+     @pytest.mark.parametrize("optimize_for", ["scan", "lookup"])
+    
+```
+
+**File**: `yt/yt/ytlib/tablet_client/proto/tablet_service.proto` (modified, +2/-1)
+```diff
+@@ -158,7 +158,8 @@ message TReqToggleHunkTabletStoreLock
+ message TReqBoggleHunkTabletStoreLock
+ {
+     required NYT.NProto.TGuid hunk_tablet_id = 1;
+-    required uint64 mount_revision = 2;
++    optional uint64 mount_revision = 8;
++    required uint64 hunk_mount_revision = 2;
+     required NYT.NProto.TGuid store_id = 3;
+     required NYT.NProto.TGuid hunk_cell_id = 4;
+     required NYT.NProto.TGuid tablet_id = 6;
+```
+
+---
+
+### Incident Patch 2: `343786fa` (2026-12-08)
+**Commit Message**: YT-29983: Fix invalid experiment exception in mutation
+commit_hash:9561575cd10d86890bbde29944ff781192186204
+
+**File**: `yt/yt/server/lib/tablet_node/table_settings.cpp` (modified, +42/-0)
+```diff
+@@ -5,6 +5,8 @@
+ 
+ #include <yt/yt/library/re2/re2.h>
+ 
++#include <yt/yt/core/ytree/convert.h>
++
+ namespace NYT::NTabletNode {
+ 
+ using namespace NYTree;
+@@ -241,6 +243,42 @@ TTableSettings TTableSettings::CreateNew()
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++void TRawTableSettings::DeserializePatches(
++    const NYson::TYsonString& globalPatch,
++    const NYson::TYsonString& experiments)
++{
++    DeserializationErrors.clear();
++    GlobalPatch = New<TTableConfigPatch>();
++    Experiments.clear();
++
++    if (globalPatch) {
++        try {
++            GlobalPatch = ConvertTo<TTableConfigPatchPtr>(ConvertTo<INodePtr>(globalPatch)->AsMap());
++        } catch (const std::exception& ex) {
++            DeserializationErrors.push_back(TError("Error deserializing global table config patch")
++                .With(ex));
 +        }
 +    }
 +
-     bool SetBuiltinAttribute(TInternedAttributeKey key, const TYsonString& value, bool force) override
++    if (experiments) {
++        try {
++            auto experimentNodes = ConvertTo<std::map<std::string, INodePtr>>(experiments);
++            for (const auto& [name, node] : experimentNodes) {
++                try {
++                    auto experiment = ConvertTo<TTableConfigExperimentPtr>(node->AsMap());
++                    Experiments.emplace(name, std::move(experiment));
++                } catch (const std::exception& ex) {
++                    DeserializationErrors.push_back(TError("Error deserializing table config experiment %Qv", name)
++                        .With(ex));
++                }
++            }
++        } catch (const std::exception& ex) {
++            DeserializationErrors.push_back(TError("Error deserializing table config experiments")
++                .With(ex));
++        }
++    }
++}
++
+ void TRawTableSettings::CreateNewProvidedConfigs()
+ {
+     Provided.StoreReaderConfig = DefaultMapNodeCtor();
+@@ -416,6 +454,10 @@ TTableSettings TRawTableSettings::BuildEffectiveSettings(
+     std::vector<TError>* errors,
+     std::vector<std::string>* unappliedExperimentNames) const
+ {
++    if (errors) {
++        errors->insert(errors->end(), DeserializationErrors.begin(), DeserializationErrors.end());
++    }
++
+     TTableSettings initialSettings{
+         .StoreReaderConfig = DeserializeIOConfig<TTabletStoreReaderConfig>(
+             "store reader",
+```
+
+**File**: `yt/yt/server/lib/tablet_node/table_settings.h` (modified, +6/-0)
+```diff
+@@ -206,6 +206,12 @@ struct TRawTableSettings
+     // set difference and set intersection.
+     std::map<std::string, TTableConfigExperimentPtr> Experiments;
+ 
++    std::vector<TError> DeserializationErrors;
++
++    void DeserializePatches(
++        const NYson::TYsonString& globalPatch,
++        const NYson::TYsonString& experiments);
++
+     void CreateNewProvidedConfigs();
+ 
+     //! Removes from the |Experiments| map all experiments which do not match |descriptor|.
+```
+
+**File**: `yt/yt/server/node/tablet_node/serialize.h` (modified, +1/-0)
+```diff
+@@ -64,6 +64,7 @@ DEFINE_ENUM(ETabletReign,
+     ((ReplicationStreamFences)                     (101608)) // tea-mur
+     ((DiscardHunkChunksOnOverwrite)                (101609)) // akozhikhov
+     ((FixCommitCausalTimeRecovery)                 (101610)) // danilalexeev
++    ((ResilientTableConfigPatches)                 (101611)) // dave11ar
+ );
+ 
+ static_assert(TEnumTraits<ETabletReign>::IsMonotonic, "Tablet reign enum is not monotonic");
+```
+
+**File**: `yt/yt/server/node/tablet_node/tablet_manager.cpp` (modified, +38/-11)
+```diff
+@@ -162,6 +162,30 @@ using NYT::ToProto;
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++namespace {
++
++void DeserializeTableConfigPatches(
++    TRawTableSettings* settings,
++    const TYsonString& globalPatch,
++    const TYsonString& experiments)
++{
++    // COMPAT(dave11ar): Old mutations must still fail before changing tablet state.
++    if (GetCurrentMutationEffectiveReign() < ETabletReign::ResilientTableConfigPatches) {
++        settings->GlobalPatch = globalPatch
++            ? ConvertTo<TTableConfigPatchPtr>(globalPatch)
++            : New<TTableConfigPatch>();
++        settings->Experiments = experiments
++            ? ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(experiments)
++            : std::map<std::string, TTableConfigExperimentPtr>();
++    } else {
++        settings->DeserializePatches(globalPatch, experiments);
++    }
++}
++
++} // namespace
++
++////////////////////////////////////////////////////////////////////////////////
++
+ class TTabletManager
+     : public TTabletAutomatonPart
+     , public virtual ITabletCellWriteManagerHost
+@@ -1859,9 +1883,10 @@ class TTabletManager
+ 
+         TRawTableSettings newRawSettings(tablet->RawSettings());
+ 
+-        newRawSettings.Experiments = ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(
++        DeserializeTableConfigPatches(
++            &newRawSettings,
++            TYsonString(request->global_patch()),
+             TYsonString(request->experiments()));
+-        newRawSettings.GlobalPatch = ConvertTo<TTableConfigPatchPtr>(TYsonString(request->global_patch()));
+ 
+         auto descriptor = GetTableConfigExperimentDescriptor(tablet);
+         newRawSettings.DropIrrelevantExperiments(descriptor);
+@@ -5189,17 +5214,12 @@ class TTabletManager
+                     TYsonString(tableSettings.hunk_writer_options()), tabletId),
+                 .TabletBalancerConfig = tabletBalancerConfig,
+             },
+-            // COMPAT(ifsmirnov)
+-            .GlobalPatch = tableSettings.has_global_patch()
+-                ? ConvertTo<TTableConfigPatchPtr>(TYsonString(tableSettings.global_patch()))
+-                : New<TTableConfigPatch>(),
+         };
+ 
+-        // COMPAT(ifsmirnov)
+-        if (tableSettings.has_experiments()) {
+-            settings.Experiments = ConvertTo<std::map<std::string, TTableConfigExperimentPtr>>(
+-                TYsonString(tableSettings.experiments()));
+-        }
++        DeserializeTableConfigPatches(
++            &settings,
++            TYsonString(tableSettings.global_patch()),
++            TYsonString(tableSettings.experiments()));
+ 
+         // COMPAT(ifsmirnov)
+         if (GetCurrentMutationEffectiveReign() < ETabletReign::RawIOConfigNodes) {
+@@ -5793,6 +5813,7 @@ class TTabletManager
+         // Applying new settings is a rather expensive operation: it is a mutation to say the least.
+         // Even more, this mutation restarts replication pipelines and other background processes,
+         // so we'd like to avoid unnecessary reconfigurations. It is necessary if:
++        //   - previous patches failed to deserialize and now obsolete error should be dropped;
+         //   - global config has changed;
+         //   - the set of matching experiments has changed;
+         //   - a patch of a matching auto-applied experiment has changed.
+@@ -5812,6 +5833,12 @@ class TTabletManager
+ 
+         const auto& currentSettings = tablet->RawSettings();
+ 
++        // Background config updates have already passed deserialization and validation
++        // in the dynamic config manager, so applying one clears stale deserialization errors.
++        if (!currentSettings.DeserializationErrors.empty()) {
++            return scheduleUpdate();
++        }
++
+         // Check for global config changes.
+         if (!static_cast<TTableConfigPatchPtr>(patch)->IsEqual(currentSettings.GlobalPatch)) {
+             return scheduleUpdate();
+```
+
+**File**: `yt/yt/server/node/tablet_node/unittests/CMakeLists.linux-aarch64.txt` (modified, +1/-0)
+```diff
+@@ -89,6 +89,7 @@ target_sources(unittester-tablet-node PRIVATE
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/sorted_store_manager_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/store_context_mock.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_puller_helpers_ut.cpp
++  ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_cell_write_manager_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_context_mock.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_ut.cpp
+```
+
+**File**: `yt/yt/server/node/tablet_node/unittests/CMakeLists.linux-x86_64.txt` (modified, +1/-0)
+```diff
+@@ -90,6 +90,7 @@ target_sources(unittester-tablet-node PRIVATE
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/sorted_store_manager_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/store_context_mock.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_puller_helpers_ut.cpp
++  ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_cell_write_manager_ut.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_context_mock.cpp
+   ${PROJECT_SOURCE_DIR}/yt/yt/server/node/tablet_node/unittests/tablet_ut.cpp
+```
+
+**File**: `yt/yt/server/node/tablet_node/unittests/table_settings_ut.cpp` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++#include <yt/yt/server/lib/tablet_node/config.h>
++#include <yt/yt/server/lib/tablet_node/table_settings.h>
++
++#include <yt/yt/core/test_framework/framework.h>
++
++#include <yt/yt/core/ytree/convert.h>
++
++namespace NYT::NTabletNode {
++namespace {
++
++using namespace NYson;
++using namespace NYTree;
++
++////////////////////////////////////////////////////////////////////////////////
++
++TEST(TTableConfigPatchTest, InvalidExperimentDuration)
++{
++    // 6M is invalid format for TDuration
++    const TYsonString experiments(TStringBuf(R"({
++        bad = {
++            fraction = 1.;
++            patch = {mount_config_patch = {max_old_eden_chunk_partitioning_lag = "6M"}};
++        };
++        good = {
++            fraction = 1.;
++            patch = {mount_config_patch = {max_dynamic_store_row_count = 12345}};
++        };
++    })"));
++    using TExperiments = std::map<std::string, TTableConfigExperimentPtr>;
++    EXPECT_THROW_WITH_SUBSTRING(ConvertTo<TExperiments>(experiments), "6M");
++
++    TRawTableSettings rawSettings;
++    rawSettings.CreateNewProvidedConfigs();
++    rawSettings.Provided.MountConfigNode = GetEphemeralNodeFactory()->CreateMap();
++    ASSERT_NO_THROW(rawSettings.DeserializePatches(TYsonString(), experiments));
++    ASSERT_EQ(1u, rawSettings.Experiments.size());
++    EXPECT_TRUE(rawSettings.Experiments.contains("good"));
++
++    std::vector<TError> errors;
++    auto settings = rawSettings.BuildEffectiveSettings(&errors, nullptr);
++    ASSERT_EQ(1u, errors.size());
++    EXPECT_THAT(ToString(errors.front()), ::testing::HasSubstr("6M"));
++    EXPECT_EQ(12345, settings.MountConfig->MaxDynamicStoreRowCount);
++    EXPECT_FALSE(settings.MountConfig->MaxOldEdenChunkPartitioningLag.has_value());
++}
++
++////////////////////////////////////////////////////////////////////////////////
++
++} // namespace
++} // namespace NYT::NTabletNode
+```
+
+**File**: `yt/yt/server/node/tablet_node/unittests/ya.make` (modified, +1/-0)
+```diff
+@@ -20,6 +20,7 @@ SRCS(
+     sorted_store_manager_ut.cpp
+     store_context_mock.cpp
+     table_puller_helpers_ut.cpp
++    table_settings_ut.cpp
+     tablet_cell_write_manager_ut.cpp
+     tablet_context_mock.cpp
+     tablet_ut.cpp
+```
+
+---
+
+### Incident Patch 3: `f427327b` (2026-12-08)
+**Commit Message**: YT-28925: Support per-bundle limits in master stores update throttler
+commit_hash:5af2fe87c74ec25e75dfccd2d2217cb83d1a8eb3
+
+**File**: `yt/yt/server/master/tablet_server/config.cpp` (modified, +17/-0)
+```diff
+@@ -157,6 +157,21 @@ void TDynamicTabletManagerTestingConfig::Register(TRegistrar registrar)
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++void TStoresUpdateBundleThrottlerConfig::Register(TRegistrar registrar)
++{
++    registrar.Parameter("bundle_limit", &TThis::BundleLimit)
++        .GreaterThanOrEqual(0)
++        .Default();
++    registrar.Parameter("flush_relative_limit", &TThis::FlushRelativeLimit)
++        .InRange(0.0, 1.0)
++        .Default();
++    registrar.Parameter("regular_relative_limit", &TThis::RegularRelativeLimit)
++        .InRange(0.0, 1.0)
++        .Default();
++}
++
++////////////////////////////////////////////////////////////////////////////////
++
+ void TStoresUpdateThrottlerConfig::Register(TRegistrar registrar)
+ {
+     registrar.Parameter("throttler", &TThis::Throttler)
+@@ -170,6 +185,8 @@ void TStoresUpdateThrottlerConfig::Register(TRegistrar registrar)
+     registrar.Parameter("regular_relative_limit", &TThis::RegularRelativeLimit)
+         .Default(0.7)
+         .InRange(0.0, 1.0);
++    registrar.Parameter("bundles", &TThis::Bundles)
++        .Default();
+ 
+     registrar.Postprocessor([] (TThis* config) {
+         if (!config->Throttler->Limit) {
+```
+
+**File**: `yt/yt/server/master/tablet_server/config.h` (modified, +18/-0)
+```diff
+@@ -160,6 +160,22 @@ DEFINE_REFCOUNTED_TYPE(TDynamicTabletNodeTrackerConfig)
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++struct TStoresUpdateBundleThrottlerConfig
++    : public NYTree::TYsonStruct
++{
++    std::optional<int> BundleLimit;
++    std::optional<double> FlushRelativeLimit;
++    std::optional<double> RegularRelativeLimit;
++
++    REGISTER_YSON_STRUCT(TStoresUpdateBundleThrottlerConfig);
++
++    static void Register(TRegistrar registrar);
++};
++
++DEFINE_REFCOUNTED_TYPE(TStoresUpdateBundleThrottlerConfig)
++
++////////////////////////////////////////////////////////////////////////////////
++
+ struct TStoresUpdateThrottlerConfig
+     : public NYTree::TYsonStruct
+ {
+@@ -170,6 +186,8 @@ struct TStoresUpdateThrottlerConfig
+     //! Relative limit for all tablet store update reasons except flushes.
+     double RegularRelativeLimit;
+ 
++    THashMap<std::string, TStoresUpdateBundleThrottlerConfigPtr> Bundles;
++
+     REGISTER_YSON_STRUCT(TStoresUpdateThrottlerConfig);
+ 
+     static void Register(TRegistrar registrar);
+```
+
+**File**: `yt/yt/server/master/tablet_server/public.h` (modified, +1/-0)
+```diff
+@@ -100,6 +100,7 @@ DECLARE_REFCOUNTED_STRUCT(TDynamicTabletManagerTestingConfig)
+ DECLARE_REFCOUNTED_STRUCT(TDynamicTablesMulticellGossipConfig)
+ DECLARE_REFCOUNTED_STRUCT(TDynamicTabletNodeTrackerConfig)
+ DECLARE_REFCOUNTED_STRUCT(TDynamicCellHydraPersistenceSynchronizerConfig)
++DECLARE_REFCOUNTED_STRUCT(TStoresUpdateBundleThrottlerConfig)
+ DECLARE_REFCOUNTED_STRUCT(TStoresUpdateThrottlerConfig)
+ 
+ class TTableReplica;
+```
+
+**File**: `yt/yt/server/master/tablet_server/stores_update_throttler.cpp` (modified, +42/-12)
+```diff
+@@ -61,20 +61,28 @@ class TStoresUpdateThrottler
      {
-         switch (key) {
+         Throttler_->Reconfigure(newConfig->Throttler);
+ 
+-        if (Config_->Throttler->Period != newConfig->Throttler->Period ||
+-            Config_->BundleLimit != newConfig->BundleLimit ||
+-            Config_->FlushRelativeLimit != newConfig->FlushRelativeLimit ||
+-            Config_->RegularRelativeLimit != newConfig->RegularRelativeLimit)
+-        {
+-            for (const auto& [bundleName, bundleThrottler] : BundleThrottlers_) {
+-                bundleThrottler->Reconfigure(newConfig);
++        for (const auto& [bundleName, bundleThrottler] : BundleThrottlers_) {
++            auto newLimits = GetBundleLimits(newConfig, bundleName);
++            if (Config_->Throttler->Period != newConfig->Throttler->Period ||
++                GetBundleLimits(Config_, bundleName) != newLimits)
++            {
++                bundleThrottler->Reconfigure(newConfig, newLimits);
+             }
+         }
+ 
+         Config_ = newConfig;
+     }
+ 
+ private:
++    struct TBundleLimits
++    {
++        int BundleLimit;
++        double FlushRelativeLimit;
++        double RegularRelativeLimit;
++
++        bool operator==(const TBundleLimits&) const = default;
++    };
++
+     struct TBundleThrottler final
+     {
+         const IReconfigurableThroughputThrottlerPtr Throttler;
+@@ -83,6 +91,7 @@ class TStoresUpdateThrottler
+ 
+         TBundleThrottler(
+             const TStoresUpdateThrottlerConfigPtr& config,
++            const TBundleLimits& limits,
+             const TProfiler& profiler,
+             const TLogger& logger)
+             : Throttler(CreateNamedReconfigurableThroughputThrottler(
+@@ -101,21 +110,21 @@ class TStoresUpdateThrottler
+                 logger,
+                 profiler.WithPrefix("/by_reason").WithTag("reason", "regular")))
+         {
+-            Reconfigure(config);
++            Reconfigure(config, limits);
+         }
+ 
+-        void Reconfigure(const TStoresUpdateThrottlerConfigPtr& config)
++        void Reconfigure(const TStoresUpdateThrottlerConfigPtr& config, const TBundleLimits& limits)
+         {
+             auto reconfigure = [&] (const IReconfigurableThroughputThrottlerPtr& throttler, double throttlerLimit) {
+                 auto throttlerConfig = CloneYsonStruct(config->Throttler);
+                 throttlerConfig->Limit = throttlerLimit;
+                 throttler->Reconfigure(std::move(throttlerConfig));
+             };
+ 
+-            int limit = config->BundleLimit;
++            int limit = limits.BundleLimit;
+             reconfigure(Throttler, limit);
+-            reconfigure(FlushThrottler, std::ceil(config->FlushRelativeLimit * limit));
+-            reconfigure(RegularThrottler, std::ceil(config->RegularRelativeLimit * limit));
++            reconfigure(FlushThrottler, std::ceil(limits.FlushRelativeLimit * limit));
++            reconfigure(RegularThrottler, std::ceil(limits.RegularRelativeLimit * limit));
+         }
+     };
+ 
+@@ -127,6 +136,26 @@ class TStoresUpdateThrottler
+     // TODO(alexelexa): Drop throttlers of destroyed bundles.
+     THashMap<std::string, TBundleThrottlerPtr> BundleThrottlers_;
+ 
++    static TBundleLimits GetBundleLimits(
++        const TStoresUpdateThrottlerConfigPtr& config,
++        const std::string& bundleName)
++    {
++        TBundleLimits limits{
++            .BundleLimit = config->BundleLimit,
++            .FlushRelativeLimit = config->FlushRelativeLimit,
++            .RegularRelativeLimit = config->RegularRelativeLimit,
++        };
++
++        if (auto it = config->Bundles.find(bundleName); it != config->Bundles.end()) {
++            const auto& bundleConfig = it->second;
++            limits.BundleLimit = bundleConfig->BundleLimit.value_or(limits.BundleLimit);
++            limits.FlushRelativeLimit = bundleConfig->FlushRelativeLimit.value_or(limits.FlushRelativeLimit);
++            limits.RegularRelativeLimit = bundleConfig->RegularRelativeLimit.value_or(limits.RegularRelativeLimit);
++        }
++
++        return limits;
++    }
++
+     std::vector<IReconfigurableThroughputThrottlerPtr> GetThrottlers(
+         const std::string& bundleName,
+         ETabletStoresUpdateReason updateReason)
+@@ -142,6 +171,7 @@ class TStoresUpdateThrottler
+                 bundleName,
+                 New<TBundleThrottler>(
+                     Config_,
++                    GetBundleLimits(Config_, bundleName),
+                     Profiler_
+                         .WithPrefix("/bundle")
+                         .WithTag("tablet_cell_bundle", bundleName),
+```
+
+**File**: `yt/yt/tests/integration/dynamic_tables/test_sorted_dynamic_tables_master.py` (modified, +12/-1)
+```diff
+@@ -1178,6 +1178,7 @@ class TestSortedDynamicTablesCopyReshardSequoia(TestSortedDynamicTablesCopyResha
+ 
+ class TestUpdateTabletStoresThrottling(TestSortedDynamicTablesBase):
+     ENABLE_MULTIDAEMON = True
++    NUM_TEST_PARTITIONS = 4
+     NUM_NODES = 2
+     NUM_TEST_PARTITIONS = 5
+ 
+@@ -1205,6 +1206,16 @@ def _get_throttler_config(self, bottleneck, rate=1):
+                 return {"bundle_limit": 1000, "regular_relative_limit": rate / 1000}
+             case "flush":
+                 return {"bundle_limit": 1000, "flush_relative_limit": rate / 1000}
++            case "bundle_config_bundle":
++                return {
++                    "regular_relative_limit": 1.,
++                    "bundles": {"default": {"bundle_limit": rate}},
++                }
++            case "bundle_config_regular":
++                return {
++                    "bundle_limit": 1000,
++                    "bundles": {"default": {"regular_relative_limit": rate / 1000}},
++                }
+             case _:
+                 assert False
+ 
+@@ -1242,7 +1253,7 @@ def _check_throttling(self, tables, get_new_count, total_count, duration, store_
+ 
+     @authors("alexelexa")
+     @pytest.mark.parametrize("cell_count", [1, 4])
+-    @pytest.mark.parametrize("bottleneck", ["total", "bundle", "regular"])
++    @pytest.mark.parametrize("bottleneck", ["total", "bundle", "regular", "bundle_config_bundle", "bundle_config_regular"])
+     @pytest.mark.parametrize("with_hunks", [False, True])
+     def test_compaction_throttling(self, bottleneck, cell_count, with_hunks):
+         sync_create_cells(cell_count)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
 - **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
 - **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
 - **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
-- **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 
 ---
 
@@ -1727,52 +2001,55 @@ commit_hash:446a4ca0fdc97d7572898b3e9fe36b197730659b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enable DQ in open-source Strawberry controller builds
+## X. YT-29193: Fix toggle-boggle behaviour in case of tablet unmount
 
 **RULE**:
-When implementing operations in `yt/chyt/controller/cmd/chyt-controller/dq.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebccedfb`: Enable DQ in open-source Strawberry controller builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a608fde`: YT-29193: Fix toggle-boggle behaviour in case of tablet unmount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/controller/cmd/chyt-controller/dq.go`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/tablet_node/hunk_lock_manager.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	"go.ytsaurus.tech/yt/chyt/controller/internal/dq"
-func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {
-	if dqConfig, ok := config.Controllers["dq"]; ok {
-		dqFactory := strawberry.ControllerFactory{
-			Ctor:          dq.NewController,
-			Config:        dqConfig,
-			ExtraCommands: dq.AllCommands,
-		}
-		cfs["dq"] = dqFactory
-	}
-}
-	for _, family := range families {
-		if family == "dq" {
-			familyToInitializerFactory["dq"] = func(l log.Logger, ytc yt.Client, familyRoot ypath.Path) strawberry.ClusterInitializer {
-				return dq.NewClusterInitializer(l, ytc, familyRoot, proxy, dqConfig)
-			}
-		}
-	}
-	return dq.NewController
-	return family == "dq"
+        auto tabletCellId = Context_->GetCellId();
+        auto tabletId = Tablet_->GetId();
+        auto tabletMountRevision = Tablet_->GetMountRevision();
+        auto epochInvoker = Tablet_->GetEpochAutomatonInvoker();
+
+            .Apply(BIND([=] (const NNative::ITransactionPtr& transaction) {
+                ToProto(hunkRequest.mutable_locker_tablet_id(), tabletId);
+                ToProto(localRequest.mutable_tablet_id(), tabletId);
+                localRequest.set_hunk_mount_revision(ToProto(hunkMountRevision));
+                localRequest.set_mount_revision(ToProto(tabletMountRevision));
+            .Subscribe(BIND([
+                weakThis = MakeWeak(this), hunkStoreId, lock
+            ] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
+                if (auto this_ = weakThis.Lock(); this_ && !resultOrError.IsOK()) {
+                    this_->OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
+                .Via(std::move(epochInvoker)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-func registerDQController(cfs map[string]strawberry.ControllerFactory, config app.Config) {}
-	return nil
-	return false
+            .Apply(BIND([=, this] (const NNative::ITransactionPtr& transaction) {
+                auto tabletCellId = Context_->GetCellId();
+
+                ToProto(hunkRequest.mutable_locker_tablet_id(), Tablet_->GetId());
+                ToProto(localRequest.mutable_tablet_id(), Tablet_->GetId());
+                localRequest.set_mount_revision(ToProto(hunkMountRevision));
+            .Subscribe(BIND([=, this] (const TErrorOr<NApi::TTransactionCommitResult>& resultOrError) {
+                if (!resultOrError.IsOK()) {
+                    OnBoggleLockFailed(hunkStoreId, lock, resultOrError);
+                .Via(GetCurrentInvoker()));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebccedfb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a608fde` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

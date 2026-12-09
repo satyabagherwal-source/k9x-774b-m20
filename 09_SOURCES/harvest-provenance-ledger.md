@@ -17388,3 +17388,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-09T03:46:01.420Z |
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `1382e0b8` | Multi-dimensional audit evidence | 2026-12-09T03:46:05.102Z |
 | `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `1d4cbe30` | Multi-dimensional audit evidence | 2026-12-09T03:46:09.902Z |
+| `learn-huggingface-abiray-minimax-h3-image-gguf` | `https://huggingface.co/Abiray/MiniMax-H3-Image-GGUF` | `hf-abiray-` | Multi-dimensional audit evidence | 2026-12-09T03:58:28.126Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `892c7e8b` | Multi-dimensional audit evidence | 2026-12-09T03:58:30.994Z |
+| `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `2dc1b6f4` | Multi-dimensional audit evidence | 2026-12-09T03:58:36.052Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `4e608a01` | Multi-dimensional audit evidence | 2026-12-09T03:58:41.319Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `2dae1b01` | Multi-dimensional audit evidence | 2026-12-09T03:58:47.146Z |
