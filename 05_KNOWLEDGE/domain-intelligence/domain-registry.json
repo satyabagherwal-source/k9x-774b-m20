@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T05:52:46.713Z",
+  "last_updated": "2026-12-09T06:03:50.782Z",
   "total_records": 3660,
   "domains": {
     "A": {
@@ -17009,8 +17009,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "7296ee74db5412534ea548aee901108ec767d2889b9056e024084a362e5d6247",
-      "created_at": "2026-12-08T19:14:11.794Z"
+      "content_hash": "6ab8610643bff6aa7a375ec10780994042647f1fd96399712c71a4de9dfdcc50",
+      "created_at": "2026-12-09T06:03:37.466Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -21558,8 +21558,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "c717888c42dcdb73265ab856502a92ed636df10a8a83edef4721d2dd4717f33b",
-      "created_at": "2026-12-08T19:14:18.191Z"
+      "content_hash": "a90dc86933c4cffc245e3cd5e831fa4c6f97cf22c5ee7c712c565370506a5f29",
+      "created_at": "2026-12-09T06:03:49.111Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -29685,8 +29685,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-research-knowledge-intelligence-sensenova-senseno.md",
       "repository": "sensenova/SenseNova-Loop-9B",
-      "content_hash": "11db0a8b88b40e3075ea4595ae4ec3eacd9c906ee43522a4d0fe1795ee2901f2",
-      "created_at": "2026-12-04T16:37:33.634Z"
+      "content_hash": "a2f6c2fa9b8d0c03cd1c94c253140953eb2411bb5e88c17620793627ac67c958",
+      "created_at": "2026-12-09T06:03:26.005Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internscience-sage-a1-5-core-invariants",
@@ -29754,8 +29754,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-learnings-research-knowledge-intelligence-hf-sens.md",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
-      "content_hash": "0583cd597f7abd073ff634a3a46327a88d9683241cf2deadefcf66a1cfdf12e1",
-      "created_at": "2026-12-04T16:37:48.188Z"
+      "content_hash": "7298f0aac85cfcda7e053850eced9817671d539e364d38cf981055115e9d1152",
+      "created_at": "2026-12-09T06:03:47.717Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",
@@ -42335,8 +42335,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "63826e362e011e42a6b402a4966fd9ffc66b4f259b04de9fd17fa7d1fb3eb2d2",
-      "created_at": "2026-12-08T04:28:59.062Z"
+      "content_hash": "99087c3be6991b93c90c2580358be27faafc2ab642f3f315b9a38ff1595484a9",
+      "created_at": "2026-12-09T06:03:43.898Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -59996,8 +59996,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "5d4c57db653a0e116f654a569971b2433ba8f03c5ac9e98b087df10282eb5eea",
-      "created_at": "2026-12-08T04:29:05.400Z"
+      "content_hash": "08b0bf63ec18dbf9c15f0e9fe82359d34eb2a616d7ce5ae67351c9f322450d7e",
+      "created_at": "2026-12-09T06:03:50.782Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",

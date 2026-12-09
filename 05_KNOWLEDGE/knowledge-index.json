@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T05:52:47.001Z",
+  "last_updated": "2026-12-09T06:03:51.089Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32781,
+  "total_items": 32786,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "08af968b",
-      "content_hash": "f89e54435091a1a1bde2a9b903196bfd5dbec11ecc6ac80e5a3adc675ea3d533",
+      "source_version": "79694317",
+      "content_hash": "a1f394d8d60f44b5e2b35c4e2aeb87c29271d13015c405dcfe498a94e43f702d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:28:59.305Z"
+      "persisted_at": "2026-12-09T06:03:44.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -236603,8 +236603,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "ab8bc7fc",
-      "content_hash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
+      "source_version": "70251677",
+      "content_hash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -236772,6 +236772,11 @@
           "number": 12970,
           "title": "offlinehttp panic",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13009,
+          "title": "do not panic or over-allocate in net Recv for negative or huge counts",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236779,7 +236784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:14:10.917Z",
+      "verified_at": "2026-12-09T06:03:36.344Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236821,10 +236826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "ab8bc7fc",
-      "content_hash": "7296ee74db5412534ea548aee901108ec767d2889b9056e024084a362e5d6247",
+      "source_version": "70251677",
+      "content_hash": "6ab8610643bff6aa7a375ec10780994042647f1fd96399712c71a4de9dfdcc50",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:14:11.794Z"
+      "persisted_at": "2026-12-09T06:03:37.466Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -236833,10 +236838,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "ab8bc7fc",
-      "content_hash": "da049b6339e78ebea2fd4479c5d8b18d1f9a9bf8189e4ef1da35c55c337c2571",
+      "source_version": "70251677",
+      "content_hash": "57bae7b9b948df52a09dc7e39fab5bbc6cf1125cba40ab31cb42d3455da0cafc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:14:12.048Z"
+      "persisted_at": "2026-12-09T06:03:37.810Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -247861,8 +247866,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "08af968b",
-      "content_hash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
+      "source_version": "79694317",
+      "content_hash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -247970,6 +247975,11 @@
           "number": 12675,
           "title": "`BackfillDistroless`: run `clickhouse local` without `--tmp` in the distroless D",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13064,
+          "title": "Empirical Invariant Guard in Types.h",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247977,7 +247987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:28:58.127Z",
+      "verified_at": "2026-12-09T06:03:42.688Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248083,9 +248093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "8759e12d60df8fbcdee3fa2218fcabb2aa51cc2f51d9e6b0138dd9e7cf16328e",
+      "content_hash": "92e0e46964073b286d6d05f8e9fedfb0fb339a1b6367f8ba84c96294fedf69a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:29:05.639Z"
+      "persisted_at": "2026-12-09T06:03:51.089Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -254213,9 +254223,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "c717888c42dcdb73265ab856502a92ed636df10a8a83edef4721d2dd4717f33b",
+      "content_hash": "a90dc86933c4cffc245e3cd5e831fa4c6f97cf22c5ee7c712c565370506a5f29",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T19:14:18.191Z"
+      "persisted_at": "2026-12-09T06:03:49.111Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -254225,9 +254235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "158eef59952fe21cdaa8f968338df3194da8eeec13f07839660d37b5aab5db1e",
+      "content_hash": "324934f4e333a07b077775623f49291e3ac0e8639e47988584a320272d26866a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:14:18.459Z"
+      "persisted_at": "2026-12-09T06:03:49.470Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -290730,7 +290740,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
+      "content_hash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "promoted_rules": [],
@@ -290739,7 +290749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:37:33.097Z",
+      "verified_at": "2026-12-09T06:03:25.168Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290756,9 +290766,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "11db0a8b88b40e3075ea4595ae4ec3eacd9c906ee43522a4d0fe1795ee2901f2",
+      "content_hash": "a2f6c2fa9b8d0c03cd1c94c253140953eb2411bb5e88c17620793627ac67c958",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:37:33.634Z"
+      "persisted_at": "2026-12-09T06:03:26.005Z"
     },
     "learn-huggingface-internscience-sage-a1-5": {
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
@@ -290923,9 +290933,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0583cd597f7abd073ff634a3a46327a88d9683241cf2deadefcf66a1cfdf12e1",
+      "content_hash": "7298f0aac85cfcda7e053850eced9817671d539e364d38cf981055115e9d1152",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:37:48.188Z"
+      "persisted_at": "2026-12-09T06:03:47.717Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",
@@ -343836,10 +343846,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "08af968b",
-      "content_hash": "63826e362e011e42a6b402a4966fd9ffc66b4f259b04de9fd17fa7d1fb3eb2d2",
+      "source_version": "79694317",
+      "content_hash": "99087c3be6991b93c90c2580358be27faafc2ab642f3f315b9a38ff1595484a9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:28:59.062Z"
+      "persisted_at": "2026-12-09T06:03:43.898Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -434608,9 +434618,9 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d4c57db653a0e116f654a569971b2433ba8f03c5ac9e98b087df10282eb5eea",
+      "content_hash": "08b0bf63ec18dbf9c15f0e9fe82359d34eb2a616d7ce5ae67351c9f322450d7e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:29:05.400Z"
+      "persisted_at": "2026-12-09T06:03:50.782Z"
     },
     "rule-12486": {
       "learning_id": "rule-12486",
@@ -456376,6 +456386,70 @@
       "content_hash": "aeb6d70b89d965abf5fb14321ceae2b86cc85fad6a5350a5ddea29cf7d7a5580",
       "domain_letter": "B",
       "persisted_at": "2026-12-09T05:52:46.404Z"
+    },
+    "rule-13009": {
+      "learning_id": "rule-13009",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13009,
+      "title": "do not panic or over-allocate in net Recv for negative or huge counts",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "70251677",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T06:03:36.344Z"
+    },
+    "candidate_directive-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts": {
+      "item_id": "candidate_directive-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Q89-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts.md",
+      "title": "do not panic or over-allocate in net Recv for negative or huge counts",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "70251677",
+      "content_hash": "90eff363df0bd88122b1d74abb733f09679ff51c9ea6f988b6737608e16b8d20",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T06:03:37.168Z"
+    },
+    "rule-13064": {
+      "learning_id": "rule-13064",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13064,
+      "title": "Empirical Invariant Guard in Types.h",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "79694317",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T06:03:42.688Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-types-h": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-types-h",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-30H0-empirical-invariant-guard-in-types-h.md",
+      "title": "Empirical Invariant Guard in Types.h",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9da1463a80ca4919c280f489331da7d208b8c16de22d4357a273c49f8369cde1",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T06:03:50.442Z"
+    },
+    "candidate_directive-js-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts": {
+      "item_id": "candidate_directive-js-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Z7E-js-do-not-panic-or-over-allocate-in-net-recv-for-negative-or-huge-counts.md",
+      "title": "js): do not panic or over-allocate in net Recv for negative or huge counts",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "995fd3c227f80af672c8730203821f3fbf083cd31e781937b9d12fdc5c0beafe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T06:03:48.801Z"
     }
   },
   "ai-builder-brain": {

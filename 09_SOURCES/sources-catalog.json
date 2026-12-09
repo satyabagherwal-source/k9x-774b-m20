@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "ab8bc7fc",
+    "sourceVersion": "70251677",
     "license": "MIT",
-    "contentHash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
-    "lastHarvestedAt": "2026-12-08T19:14:11.228Z",
+    "contentHash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
+    "lastHarvestedAt": "2026-12-09T06:03:36.758Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "08af968b",
+    "sourceVersion": "79694317",
     "license": "Apache-2.0",
-    "contentHash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
-    "lastHarvestedAt": "2026-12-08T04:28:58.446Z",
+    "contentHash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
+    "lastHarvestedAt": "2026-12-09T06:03:43.176Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
-    "lastHarvestedAt": "2026-12-04T16:37:33.367Z",
+    "contentHash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
+    "lastHarvestedAt": "2026-12-09T06:03:25.644Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

@@ -17392,3 +17392,6 @@
 | `CYCLE-20261209-NX2N` | `2026-12-09T05:52:06.191Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13062` | Yes (`64bfda2c...`) |
 | `CYCLE-20261209-NYTS` | `2026-12-09T05:52:08.464Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13063` | Yes (`4ba7e1b8...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T05:52:43.379Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7ACBF149` [Domain K] | Yes (`089e6ec3...`) |
+| `CYCLE-20261209-2HC7` | `2026-12-09T06:03:25.639Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`301cebb8...`) |
+| `CYCLE-20261209-2PWW` | `2026-12-09T06:03:36.752Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13009` | Yes (`b25a268c...`) |
+| `CYCLE-20261209-2UV7` | `2026-12-09T06:03:43.171Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13064` | Yes (`1e8a7d3d...`) |

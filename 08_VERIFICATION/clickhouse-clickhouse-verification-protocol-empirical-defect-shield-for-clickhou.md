@@ -4,22 +4,22 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "08af968b",
+  "source_version": "79694317",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T04:28:58.811Z",
+  "timestamp": "2026-12-09T06:03:43.548Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `08af968b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T04:28:58.811Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `79694317`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T06:03:43.548Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `08af968b`)
+- **Target Repository**: `ClickHouse/ClickHouse` (Commit: `79694317`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:28:57.773Z  
+> **Harvest Timestamp**: 2026-12-09T06:03:41.480Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51445 stars
+- **Stars / Engagement**: 51479 stars
 
 ---
 
@@ -1560,11 +1560,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #138119** (2026-12-07): **`DateTime64` at the maximum `DateTime` timestamp is rejected under `date_time_overflow_behavior = 'throw'`**
-  *Symptoms*: ### Describe what's wrong  Converting a typed `DateTime64` value at exactly `2106-02-07 06:28:15 UTC` (`4294967295` seconds) into `DateTime` raises `VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE` under `date_time_overflow_behavior = 'throw'`. The value fits the target: a numeric conversion of the same timestamp succeeds.  The `values` table function rejects the same typed constant as well.  ### How to reproduce  ```sql SET session_timezone = 'UTC'; SET date_time_overflow_behavior = 'throw';  SELECT toUInt32(CAST(4294967295 AS DateTime('UTC'))); -- 4294967295  SELECT CAST(toDateTime64('2106-02-07 06:28:15', 0, 'UTC') AS DateTime('UTC')); -- Actual: VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE (321). -- Expected: 2106-02-07 06:28:15.  SELECT c FROM values('c DateTime(''UTC'')', toDateTime64('2106-02-07 06:28:15', 0, 'UTC')); -- Actual: VALUE_IS_OUT_OF_RANGE_OF_DATA_TYPE (321). -- Expected: 2106-02-07 06:28:15. ```  ### Verification and origin  Reproduced with master `Build (arm_release)` of `c3ad4ccf51488727639ea8180a03cac4f4a92606` and `Fast test` of PR head `21fd96d6452a4eb1b49f897b85b4399ecf484a44`. The master binary differs from the PR base only in release metadata. Released binaries have not been tested.  `ToDateTimeImpl::execute` in `src/Functions/FunctionsConversion.h:326` rejects `dt64 >= MAX_DATETIME_TIMESTAMP` even though `MAX_DATETIME_TIMESTAMP` is the inclusive `UInt32` maximum. The `seconds_to_datetime` conversion in `src/Interpreters/convertFieldToType.cpp:813` repeats that comparison
+- **Issue #138814** (2026-12-08): **26.10: Multi-step PREWHERE reads the non-selective column first, ~2-3x more bytes, TOO_MANY_BYTES**
+  *Symptoms*: Reproduces on `26.10.24.5` and on the newest release `26.11.13.2`, not on `26.8.58.3`.  Caused by: unknown.  ### Description  A SELECT DISTINCT with several AND conditions on a MergeTree-family table now reads about 2x (original) to 2.9x (repro) more bytes, with the same rows and granules selected. NEW puts the non-selective `c3 != ...` condition first in the multi-step PREWHERE, ahead of the selective `splitByChar(...)[1] IN (...)` filter, so granules that the selective filter would drop are read for both columns. The query now exceeds a max_bytes_to_read limit it used to pass. Unverified analysis: the order appears to follow per-selected-part column sizes on NEW and table-wide sizes on OLD. _(Mechanism inferred from the measurements, not verified.)_  ### How to reproduce  Run the setup once, then measure only the SELECT on each version.  ```sql CREATE TABLE default.t1 (c4 String, c2 String, c3 String, c8 DateTime, c7 String, c10 AggregateFunction(avg, Nullable(Float64)), c5 String, c6 String, c1 String) ENGINE = AggregatingMergeTree PARTITION BY toYYYYMMDD(c8) ORDER BY (c1, c2, c3, c4, c5, c6, c7, c8) SETTINGS index_granularity = 8192, min_bytes_for_wide_part = 0, min_rows_for_wide_part = 0; INSERT INTO default.t1 (c1, c2, c3, c4, c5, c6, c7, c8, c10) SELECT 'r1', 'k0', concat('schema_name_long_value_', toString(intHash32(number) % 7), '.0'), concat('p-', toString(intHash32(number + 7) % 40), '_', 'sx', toString(intHash32(number + 13) % 1000)), 'o', 'q', 'w', toDateTime('20
 
-- **Issue #138050** (2026-12-07): **arrayShiftRight with zero shift and a Dynamic default produces inconsistent Array cardinality**
-  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `arrayShiftRight` fails when shifting an `Array(Dynamic(max_types=1))` by zero positions with an explicit `Dynamic(max_types=1)` default containing a String followed by NULL. Although the default is unused for a zero shift, the query raises `LOGICAL_ERROR` because the nested data size becomes inconsistent with the Array offset.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run with `clickhouse-client --multiquery`:  ```sql SELECT arrayShiftRight([CAST(number AS Dynamic(max_types=1))], 0) FROM numbers(2) ORDER BY number FORMAT TSVRaw;  -- Returns: -- [0] -- [1]  WITH     CAST(number AS Dynamic(max_types=1)) AS value,     CAST(if(number = 0, 'unused', NULL) AS Dynamic(max_types=1)) AS unused_default,     [value] AS original,     arrayShiftRight(original, 0, unused_default) AS shifted SELECT     number,     original,     shifted,     original = shifted AS values_equal,     dumpColumnStructure(original) AS original_structure,     dumpColumnStructure(shifted) AS shifted_structure FROM numbers(2) ORDER BY number FORMAT TSVRaw; ```  The second query fails with error 49 instead of returning both original arrays unchanged.  ### Expected behavior  `arrayShiftRight(array, 0, default)` should be an identity operation. The explicit default should not be accessed or inserted, and the query should return `[0]` and `[1]` unchanged without altering nested cardinality.  ### Error message and/or stacktrace  `
+- **Issue #138548** (2026-12-08): **quantileDeterministic state counter overflow breaks serialization round trip**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, merging a deserialized `quantileDeterministic` state whose counter is `UInt64` maximum with a state whose counter is 1 wraps the counter to zero. The merged state directly finalizes to 7, but a lossless `groupArray` serialization round trip fails with `INCORRECT_DATA` because 32 bytes remain after deserialization.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run as the default user:  ```sql SELECT 'before_serialization' AS phase, finalizeAggregation(overflowed) AS result, hex(overflowed) AS serialized_state FROM (     SELECT max_state + one_state AS overflowed     FROM     (         SELECT             CAST(unhex('0100000000000000FFFFFFFFFFFFFFFF0700000000000000DDD168E400000000'),                 'AggregateFunction(quantileDeterministic, UInt64, UInt64)') AS max_state,             CAST(unhex('010000000000000001000000000000000700000000000000DDD168E400000000'),                 'AggregateFunction(quantileDeterministic, UInt64, UInt64)') AS one_state     ) ) UNION ALL SELECT 'after_serialization' AS phase, finalizeAggregation(arrayJoin(states)) AS result, hex(arrayJoin(states)) AS serialized_state FROM (     SELECT groupArray(overflowed) AS states     FROM     (         SELECT max_state + one_state AS overflowed         FROM         (             SELECT                 CAST(unhex('0100000000000000FFFFFFFFFFFFFFFF0700000000000000DDD168E400000000'),                     'AggregateFunction(quantile
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1581,113 +1581,387 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4505ac8f` (2026-12-07)
-**Commit Message**: Docs: Add explicit security contacts heading anchor
+### Incident Patch 1: `79694317` (2026-12-09)
+**Commit Message**: Merge pull request #139117 from groeneai/fix-paimon-empty-precision-crash
 
-Related: https://github.com/ClickHouse/ClickHouse/pull/138603
+Fix the server crash on a Paimon type with empty parentheses, like `CHAR()`
 
-**File**: `docs/products/cloud/guides/production-readiness.mdx` (modified, +1/-1)
+**File**: `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h` (modified, +13/-2)
 ```diff
-@@ -193,7 +193,7 @@ Document your recovery time objectives (RTO) and recovery point objectives (RPO)
+@@ -1,5 +1,6 @@
+ #pragma once
  
- **Cross-region backup storage**: Organizations with geographic disaster recovery requirements can configure ClickHouse Cloud to export backups to customer-owned storage buckets in alternate regions. This provides protection against regional outages but requires manual restoration procedures. Contact ClickHouse support to implement cross-region backup exports. Future platform releases will provide automated multi-region replication capabilities.
++#include <charconv>
+ #include <memory>
+ #include <utility>
+ #include <Core/ColumnWithTypeAndName.h>
+@@ -120,6 +121,14 @@ struct DataType
+                 {
+                     throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
+                 }
++                auto parse_number = [&type_](const char * first, const char * last)
++                {
++                    size_t value = 0;
++                    auto [ptr, ec] = std::from_chars(first, last, value);
++                    if (ec != std::errc{} || ptr != last)
++                        throw Exception(ErrorCodes::BAD_ARGUMENTS, "precision is out of range: {}", type_);
++                    return value;
++                };
+                 std::vector<size_t> precision_infos;
+                 String precision_str = type_.substr(start + 1, end - start - 1);
+                 const char * token_start = nullptr;
+@@ -146,16 +155,18 @@ struct DataType
+                     {
+                         if (token_start && p > token_start)
+                         {
+-                            precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
++                            precision_infos.emplace_back(parse_number(token_start, p));
+                             LOG_TEST(&Poco::Logger::get("parse_precision"), "precision_infos back {}", precision_infos.back());
+                             token_start = nullptr;
+                         }
+                     }
+                 }
+                 if (token_start && p > token_start)
+                 {
+-                    precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
++                    precision_infos.emplace_back(parse_number(token_start, p));
+                 }
++                if (precision_infos.empty())
++                    throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
+                 return precision_infos;
+             };
  
--### Designate security contacts
-+### Designate security contacts {#designate-security-contacts}
- Under your organization settings, designate up to three users or email aliases as your organization's security contacts. ClickHouse will contact these users and aliases about security matters affecting your organization. New contacts become active 24 hours after they are added.
- 
- ### Production support integration {#production-support}
 ```
 
----
-
-### Incident Patch 2: `0e02917f` (2026-12-07)
-**Commit Message**: Add security contacts designation instructions
-
-Added section on designating security contacts for organizations.
-
-**File**: `docs/products/cloud/guides/production-readiness.mdx` (modified, +3/-0)
+**File**: `tests/queries/0_stateless/04401_paimon_unsupported_type_error.reference` (modified, +11/-0)
 ```diff
-@@ -193,6 +193,9 @@ Document your recovery time objectives (RTO) and recovery point objectives (RPO)
+@@ -1 +1,12 @@
+ OK: descriptive error
++"CHAR()": BAD_ARGUMENTS
++"CHAR( )": BAD_ARGUMENTS
++"BINARY()": BAD_ARGUMENTS
++"TIME()": BAD_ARGUMENTS
++"TIMESTAMP()": BAD_ARGUMENTS
++"TIMESTAMP() WITH LOCAL TIME ZONE": BAD_ARGUMENTS
++"DECIMAL()": BAD_ARGUMENTS
++{"type": "ARRAY", "element": "BINARY()"}: BAD_ARGUMENTS
++"CHAR(3)": c	Nullable(FixedString(3))
++"CHAR(99999999999999999999)": BAD_ARGUMENTS, out of range
++"DECIMAL(99999999999999999999, 2)": BAD_ARGUMENTS, out of range
+```
+
+**File**: `tests/queries/0_stateless/04401_paimon_unsupported_type_error.sh` (modified, +22/-0)
+```diff
+@@ -25,3 +25,25 @@ ${CLICKHOUSE_CLIENT} -q "SELECT * FROM paimonLocal('${TABLE_DIR}')" 2>&1 \
+     | grep -q "Unsupported Paimon type: MULTISET.*(BAD_ARGUMENTS)" && echo "OK: descriptive error"
  
- **Cross-region backup storage**: Organizations with geographic disaster recovery requirements can configure ClickHouse Cloud to export backups to customer-owned storage buckets in alternate regions. This provides protection against regional outages but requires manual restoration procedures. Contact ClickHouse support to implement cross-region backup exports. Future platform releases will provide automated multi-region replication capabilities.
- 
-+### Designate security contacts
-+Under your organization settings, designate up to three users or email aliases as your organization's security contacts. ClickHouse will contact these users and aliases about security matters affecting your organization. New contacts become active 24 hours after they are added.
+ rm -rf "${TABLE_DIR}"
 +
- ### Production support integration {#production-support}
- 
- Understand your current support tier's SLA expectations and escalation procedures. Create internal runbooks defining when to engage ClickHouse support and integrate these procedures with your existing incident management processes.
++# A type whose length or precision is empty or does not fit into 64 bits must be rejected, not abort the server.
++i=0
++for paimon_type in '"CHAR()"' '"CHAR( )"' '"BINARY()"' '"TIME()"' '"TIMESTAMP()"' \
++    '"TIMESTAMP() WITH LOCAL TIME ZONE"' '"DECIMAL()"' '{"type": "ARRAY", "element": "BINARY()"}' '"CHAR(3)"' \
++    '"CHAR(99999999999999999999)"' '"DECIMAL(99999999999999999999, 2)"'
++do
++    i=$((i + 1))
++    dir="${CLICKHOUSE_USER_FILES_UNIQUE}/paimon_empty_precision_${i}"
++    rm -rf "${dir}"
++    mkdir -p "${dir}/schema"
++    echo "{\"version\": 3, \"id\": 0, \"fields\": [{\"id\": 0, \"name\": \"c\", \"type\": ${paimon_type}}], \"highestFieldId\": 0, \"partitionKeys\": [], \"primaryKeys\": [], \"options\": {}, \"timeMillis\": 1751900000000}" > "${dir}/schema/schema-0"
++    out=$(${CLICKHOUSE_CLIENT} --send_logs_level=fatal -q "DESCRIBE paimonLocal('${dir}')" 2>&1)
++    if grep -q "not found precision.*(BAD_ARGUMENTS)" <<< "${out}"; then
++        echo "${paimon_type}: BAD_ARGUMENTS"
++    elif grep -q "precision is out of range.*(BAD_ARGUMENTS)" <<< "${out}"; then
++        echo "${paimon_type}: BAD_ARGUMENTS, out of range"
++    else
++        echo "${paimon_type}: $(cut -f1,2 <<< "${out}")"
++    fi
++    rm -rf "${dir}"
++done
 ```
 
 ---
 
-### Incident Patch 3: `4f567965` (2026-12-08)
-**Commit Message**: Pin the commit of musl that the toolchain is built against
+### Incident Patch 2: `e84ae2f6` (2026-12-09)
+**Commit Message**: Merge pull request #138927 from ClickHouse/fix/gh-api-diff-escape-sequences
 
-The toolchain job cloned the tip of the branch `ClickHouse/v1.2.6` of the fork of musl.
-Since https://github.com/ClickHouse/musl/pull/31 (2026-12-06) that branch has no locale support
-and none of the functions that the code of ClickHouse must not call, but the compiler, the linker
-and Ninja are ordinary programs that need them, so the job fails to link Ninja:
+Store the change diff when it contains terminal escape sequences
 
-    ld.lld: error: undefined symbol: getopt_long
-    ld.lld: error: undefined symbol: mbsrtowcs
-    ld.lld: error: undefined symbol: catgets
-    ld.lld: error: undefined symbol: localeconv
-
-https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=138613&sha=28d26f8192f6c379a85a2a15ed5279373649912b&name_0=PR&name_1=Build%20Toolchain%20%28PGO%2C%20BOLT%29%20%28amd64%29
-https://github.com/ClickHouse/ClickHouse/pull/138613
-
-Nothing noticed it, because the job is cached by the digest of `ci/jobs/build_toolchain.py` and
-did not run after that change of the branch.
-
-The commit of musl is now pinned, as the commit of LLVM: b107d563dda6, the one that the toolchain
-of the builder image (842c354337b6) and the last successful toolchain job were built against.
-
-Co-Author
-
-**File**: `ci/jobs/build_toolchain.py` (modified, +10/-5)
+**File**: `ci/praktika/gh.py` (modified, +7/-1)
 ```diff
-@@ -38,10 +38,13 @@
- # regardless of its libc. They are static position-independent executables (`-static-pie`), which
- # keeps ASLR and a read-only `PT_GNU_RELRO`: musl's `rcrt1.o` relocates the executable at startup
- # and then protects that segment. Their dependencies (the C++ runtime, compiler-rt, zlib, zstd) are built
--# against musl into a sysroot of their own. musl is ClickHouse's patched fork, at the tip of its
--# release branch.
-+# against musl into a sysroot of their own. musl is ClickHouse's patched fork. The commit is pinned,
-+# as for LLVM. It is the last one of the branch `ClickHouse/v1.2.6` that has the locale support and
-+# the functions that the code of ClickHouse must not call (https://github.com/ClickHouse/musl/pull/31
-+# removed them): the compiler, the linker and Ninja are ordinary programs that need `getopt_long`,
-+# `localeconv`, `mbrtowc` and others.
- MUSL_REPO = "https://github.com/ClickHouse/musl.git"
--MUSL_BRANCH = "ClickHouse/v1.2.6"
-+MUSL_COMMIT = "b107d563dda6fb743b0f57856909566eca7e9c16"
- MUSL_SOURCE_DIR = f"{TEMP}/musl"
- MUSL_BUILD_DIR = f"{TEMP}/musl-build"
- ZLIB_VERSION = "1.3.2"
-@@ -335,9 +338,11 @@ def main():
+@@ -1594,12 +1594,18 @@ def get_change_diff(cls, pr, head_sha="", repo=None) -> Dict[str, str]:
+         merge_base_sha = cls.get_output_with_retries(
+             f"{compare} --jq .merge_base_commit.sha", strict=True
+         )
++        # A diff can contain terminal escape sequences (e.g. in the reference files of
++        # tests of terminal output), which a recent `gh` refuses to output without
++        # `--allow-escape-sequences`. An older `gh` has no such check and rejects the flag.
++        allow_escape_sequences = ""
++        if Shell.check("gh api --allow-escape-sequences --help > /dev/null 2>&1"):
++            allow_escape_sequences = " --allow-escape-sequences"
+         with tempfile.TemporaryDirectory() as tmp_dir:
+             # Written to a file, so that the diff is not stripped as the output is.
+             diff_path = Path(tmp_dir) / "change.diff"
+             # GitHub generates a large diff in the background for a later request.
+             cls.get_output_with_retries(
+-                f"{compare} -H 'Accept: application/vnd.github.diff' > {shlex.quote(str(diff_path))}",
++                f"{compare}{allow_escape_sequences} -H 'Accept: application/vnd.github.diff' > {shlex.quote(str(diff_path))}",
+                 strict=True,
+                 retries=6,
+             )
+```
+
+---
+
+### Incident Patch 3: `93190da8` (2026-12-08)
+**Commit Message**: Merge pull request #138242 from groeneai/fix-commit-wait-visible-kill-query
+
+Let KILL QUERY end a COMMIT that waits for its changes to become visible
+
+**File**: `src/Interpreters/InterpreterTransactionControlQuery.cpp` (modified, +16/-3)
+```diff
+@@ -4,6 +4,7 @@
+ #include <Interpreters/TransactionManager.h>
+ #include <Interpreters/Context.h>
+ #include <Core/Settings.h>
++#include <Common/CurrentThread.h>
  
-         results.append(
-             Result.from_commands_run(
--                name=f"Clone musl {MUSL_BRANCH}",
-+                name="Clone musl",
-                 command=[
--                    f"git clone --depth 1 --branch {MUSL_BRANCH} {MUSL_REPO} {MUSL_SOURCE_DIR}",
-+                    f"git init --quiet {MUSL_SOURCE_DIR}",
-+                    f"git -C {MUSL_SOURCE_DIR} fetch --depth 1 {MUSL_REPO} {MUSL_COMMIT}",
-+                    f"git -C {MUSL_SOURCE_DIR} checkout --quiet --detach FETCH_HEAD",
-                     f"git -C {MUSL_SOURCE_DIR} log -1 --format='musl commit %H'",
-                 ],
-                 retries=3,
+ namespace DB
+ {
+@@ -121,11 +122,23 @@ BlockIO InterpreterTransactionControlQuery::executeCommit(ContextMutablePtr sess
+         csn = txn->getCSN();
+     }
+ 
++    /// Committed, so detach it even if the wait below is cancelled.
++    session_context->setCurrentTransaction(NO_TRANSACTION_PTR);
++
+     /// Wait for committed changes to become actually visible, so the next transaction in this session will see the changes
+-    if (mode != TransactionsWaitCSNMode::ASYNC)
+-        TransactionManager::instance().waitForCSNLoaded(csn);
++    if (mode != TransactionsWaitCSNMode::ASYNC && !TransactionManager::instance().waitForCSNLoaded(csn))
++    {
++        try
++        {
++            CurrentThread::checkIfNotCancelled();
++        }
++        catch (Exception & e)
++        {
++            e.addMessage("transaction {} is committed, but its changes may not be visible yet", txn->tid);
++            throw;
++        }
++    }
+ 
+-    session_context->setCurrentTransaction(NO_TRANSACTION_PTR);
+     return {};
+ }
+ 
+```
+
+**File**: `src/Interpreters/TransactionLog.cpp` (modified, +25/-8)
+```diff
+@@ -11,8 +11,10 @@
+ #include <base/defines.h>
+ #include <base/sort.h>
+ #include <fmt/ranges.h>
++#include <Common/CurrentThread.h>
+ #include <Common/Exception.h>
+ #include <Common/FailPoint.h>
++#include <Common/ThreadStatus.h>
+ #include <Common/ZooKeeper/KeeperException.h>
+ #include <Common/ZooKeeper/Types.h>
+ #include <Common/ZooKeeper/ZooKeeperPathUtils.h>
+@@ -47,7 +49,14 @@ TransactionLog::TransactionLog(
+ void TransactionLog::notifyUpdated()
+ {
+     log_updated_event->set();
+-    latest_snapshot.notify_all();
++    notifySnapshotWaiters();
++}
++
++void TransactionLog::notifySnapshotWaiters()
++{
++    /// Under the mutex, so a waiter cannot miss the notify.
++    std::lock_guard lock{latest_snapshot_mutex};
++    latest_snapshot_changed.notify_all();
+ }
+ 
+ void TransactionLog::initLogRoot(const zkutil::ZooKeeperPtr & zookeeper)
+@@ -109,7 +118,7 @@ void TransactionLog::publishSnapshot(CSN csn)
+ {
+     latest_snapshot = csn;
+     /// Wakes `waitForCSNLoaded`, which a synchronous COMMIT blocks on.
+-    latest_snapshot.notify_all();
++    notifySnapshotWaiters();
+ }
+ 
+ void TransactionLog::assertLoaded() const
+@@ -623,13 +632,20 @@ void TransactionLog::advanceAffectedTablesStamps(const std::vector<MergeTreeTran
+ 
+ bool TransactionLog::waitForCSNLoaded(CSN csn) const
+ {
+-    auto current_latest_snapshot = latest_snapshot.load();
+-    while (current_latest_snapshot < csn && !stop_flag)
++    /// KILL QUERY has no notifier, so poll for it.
++    static constexpr auto poll_interval = std::chrono::milliseconds(100);
++    const auto loaded_or_stopped = [&] { return csn <= latest_snapshot.load() || stop_flag.load(); };
++    while (true)
+     {
+-        latest_snapshot.wait(current_latest_snapshot);
+-        current_latest_snapshot = latest_snapshot.load();
++        {
++            std::unique_lock lock{latest_snapshot_mutex};
++            latest_snapshot_changed.wait_for(lock, poll_interval, loaded_or_stopped);
++        }
++        if (csn <= latest_snapshot.load())
++            return true;
++        if (stop_flag.load() || (CurrentThread::isInitialized() && CurrentThread::get().isQueryCanceled()))
++            return false;
+     }
+-    return csn <= current_latest_snapshot;
+ }
+ 
+ CSN TransactionLog::lookupCSNInMap(const TIDHash & tid_hash) const
+@@ -742,7 +758,8 @@ void TransactionLog::sync(const GetZooKeeper & get_zookeeper) const
+     CSN newest_csn = Tx::UnknownCSN;
+     for (const auto & name : entries_list)
+         newest_csn = std::max(newest_csn, Tx::deserializeCSN(name));
+-    waitForCSNLoaded(newest_csn);
++    if (!waitForCSNLoaded(newest_csn))
++        CurrentThread::checkIfNotCancelled();
+ }
+ 
+ 
+```
+
+**File**: `src/Interpreters/TransactionLog.h` (modified, +5/-1)
+```diff
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include <atomic>
++#include <condition_variable>
+ #include <functional>
+ #include <mutex>
+ #include <optional>
+@@ -61,7 +62,7 @@ class TransactionLog
+     void publishSnapshot(CSN csn);
+     void assertLoaded() const;
+ 
+-    /// Waits for `csn` and everything before it. False if interrupted by shutdown.
++    /// Waits for `csn` and everything before it. False if interrupted by shutdown or a cancelled query.
+     bool waitForCSNLoaded(CSN csn) const;
+     void sync(const GetZooKeeper & get_zookeeper) const;
+ 
+@@ -92,6 +93,7 @@ class TransactionLog
+     std::optional<CSN> loadEntries(const zkutil::ZooKeeperPtr & zookeeper, Strings::const_iterator beg, Strings::const_iterator end);
+     std::optional<CSN> processCSNLogs(const Strings & names, const Strings & data);
+     std::optional<CSN> computeGlobalMinTailPtr(const zkutil::ZooKeeperPtr & zookeeper) const;
++    void notifySnapshotWaiters();
+ 
+     const String zookeeper_path_log;
+     const String zookeeper_path_tables;
+@@ -102,6 +104,8 @@ class TransactionLog
+     LoggerPtr log;
+ 
+     std::atomic<CSN> latest_snapshot;
++    mutable std::mutex latest_snapshot_mutex;
++    mutable std::condition_variable latest_snapshot_changed;
+     Coordination::EventPtr log_updated_event = std::make_shared<Poco::Event>();
+ 
+     mutable std::mutex mutex;
+```
+
+**File**: `src/Interpreters/TransactionManager.h` (modified, +1/-1)
+```diff
+@@ -225,7 +225,7 @@ class TransactionManager final : public SingletonHelper<TransactionManager>
+     TransactionsList getTransactionsList() const;
+ 
+     /// Waits for provided CSN (and all previous ones) to be loaded from the log.
+-    /// Returns false if waiting was interrupted (e.g. by shutdown)
++    /// Returns false if waiting was interrupted by shutdown or a cancelled query.
+     bool waitForCSNLoaded(CSN csn) const { return txn_log.waitForCSNLoaded(csn); }
+ 
+     bool isShuttingDown() const { return stop_flag.load(); }
+```
+
+**File**: `src/Storages/MergeTree/UniqueKey/UniqueKeyDelete.cpp` (modified, +3/-1)
+```diff
+@@ -23,6 +23,7 @@
+ #include <Storages/MutationCommands.h>
+ #include <Storages/StorageMergeTree.h>
+ 
++#include <Common/CurrentThread.h>
+ #include <Common/FailPoint.h>
+ #include <Common/ProfileEvents.h>
+ #include <Common/assert_cast.h>
+@@ -286,7 +287,8 @@ struct DeleteStatement
+         for (size_t attempt = 1;; ++attempt)
+         {
+             /// The winner releases the guard before `latest_snapshot` loads its csn; a snapshot below it rescans the same rows.
+-            TransactionManager::instance().waitForCSNLoaded(conflict_csn);
++            if (!TransactionManager::instance().waitForCSNLoaded(conflict_csn))
++                CurrentThread::checkIfNotCancelled();
+             auto uk_txn = beginUniqueKeyTransaction(query_context, "DELETE");
+             const auto rows_by_part = findRowsInPartition(uk_txn.getTransaction(), partition_id);
+             if (rows_by_part.empty())
+```
+
+**File**: `tests/queries/0_stateless/06057_transaction_commit_wait_visible_kill_query.reference` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++commit_waiting	1
++commit_running	0
++1
+```
+
+**File**: `tests/queries/0_stateless/06057_transaction_commit_wait_visible_kill_query.sh` (added, +36/-0)
+```diff
+@@ -0,0 +1,36 @@
++#!/usr/bin/env bash
++# KILL QUERY ends a COMMIT that waits for its changes to become visible; the transaction stays committed.
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++# shellcheck source=./transactions.lib
++. "$CUR_DIR"/transactions.lib
++
++tx 1 "BEGIN TRANSACTION"
++# The COMMIT of a read-only transaction waits for its snapshot, and no commit reaches this one.
++tx 1 "SET TRANSACTION SNAPSHOT 1000000000000"
++
++commit_output="${CLICKHOUSE_TMP}/${CLICKHOUSE_TEST_UNIQUE_NAME}_commit.out"
++tx_async 1 "COMMIT" > "$commit_output" 2>&1
++
++commit_query_ids="query_id LIKE '${CLICKHOUSE_TEST_ZOOKEEPER_PREFIX}_tx1_%'"
++for _ in {1..600}; do
++    [[ $($CLICKHOUSE_CLIENT -q "SELECT count() FROM system.processes WHERE $commit_query_ids") -gt 0 ]] && break
++    sleep 0.1
++done
++$CLICKHOUSE_CLIENT -q "SELECT 'commit_waiting', count() FROM system.processes WHERE $commit_query_ids"
++
++$CLICKHOUSE_CLIENT -q "KILL QUERY WHERE $commit_query_ids ASYNC FORMAT Null"
++for _ in {1..300}; do
++    [[ $($CLICKHOUSE_CLIENT -q "SELECT count() FROM system.processes WHERE $commit_query_ids") -eq 0 ]] && break
++    sleep 0.1
++done
++$CLICKHOUSE_CLIENT -q "SELECT 'commit_running', count() FROM system.processes WHERE $commit_query_ids"
++
++tx_wait 1
++grep -c "Query was cancelled: transaction .* is committed, but its changes may not be visible yet.*QUERY_WAS_CANCELLED" "$commit_output"
++
++# The session can begin a new transaction.
++tx 1 "BEGIN TRANSACTION"
++tx 1 "ROLLBACK"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #138669** (2026-12-08): Document connecting AI functions to OpenRouter (@george-larionov)
-- **PR #138640** (2026-12-08): Backport #129055 to 26.10: Forbid using a lightweight snapshot as the base of an incremental backup (@robot-clickhouse-ci-2)
-- **PR #138636** (2026-12-08): Backport #128020 to 26.10: Don't keep the name of a backup entry twice (@robot-clickhouse-ci-1)
-- **PR #138613** (2026-12-08): Build the toolchain with the fix of `MemoryDependenceAnalysis` for `!invariant.group` (@alexey-milovidov)
-- **PR #138603** (2026-12-07): Docs: Add security contacts designation instructions (@mihir119CH)
-- **PR #138573** (2026-12-07): Backport #133777 to 26.11: Limit the ranges automatic parallel replicas count to measure the input bytes (@robot-ch-test-poll4)
+- **PR #139214** (closed): Cherry pick #139163 to 26.9: 26.11: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
+- **PR #139212** (closed): Cherry pick #139163 to 26.8: 26.11: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
+- **PR #139211** (closed): Cherry pick #139164 to 26.9: 26.10: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
+- **PR #139210** (closed): Cherry pick #139164 to 26.8: 26.10: Update `libhdfs3` to fix a use-after-free in reading erasure-coded files (@robot-clickhouse-ci-1)
+- **PR #139190** (2026-12-09): Backport #136977 to 26.11: Fix a bad cast for `t.*` over a tuple alias containing a lambda with `join_use_nulls` (@robot-ch-test-poll4)
+- **PR #139189** (2026-12-09): Backport #136977 to 26.10: Fix a bad cast for `t.*` over a tuple alias containing a lambda with `join_use_nulls` (@robot-ch-test-poll4)
 
 ---
 
@@ -1707,31 +1981,44 @@ Co-Author
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Docs: Add explicit security contacts heading anchor
+## X. Empirical Invariant Guard in Types.h
 
 **RULE**:
-When implementing operations in `docs/products/cloud/guides/production-readiness.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4505ac8f`: Docs: Add explicit security contacts heading anchor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79694317`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/products/cloud/guides/production-readiness.mdx`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/ObjectStorage/DataLakes/Paimon/Types.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-### Designate security contacts {#designate-security-contacts}
+#include <charconv>
+                auto parse_number = [&type_](const char * first, const char * last)
+                {
+                    size_t value = 0;
+                    auto [ptr, ec] = std::from_chars(first, last, value);
+                    if (ec != std::errc{} || ptr != last)
+                        throw Exception(ErrorCodes::BAD_ARGUMENTS, "precision is out of range: {}", type_);
+                    return value;
+                };
+                            precision_infos.emplace_back(parse_number(token_start, p));
+                    precision_infos.emplace_back(parse_number(token_start, p));
+                if (precision_infos.empty())
+                    throw Exception(ErrorCodes::BAD_ARGUMENTS, "not found precision: {}", type_);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-### Designate security contacts
+                            precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
+                    precision_infos.emplace_back(std::stoul(String(token_start, p - token_start)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4505ac8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79694317` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

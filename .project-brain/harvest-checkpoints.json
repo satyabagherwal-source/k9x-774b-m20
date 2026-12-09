@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T05:52:08.477Z",
+  "last_updated": "2026-12-09T06:03:43.186Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5298,17 +5298,17 @@
     "projectdiscovery/nuclei": {
       "repository": "projectdiscovery/nuclei",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "PROMOTED",
-      "status": "FAILED_PERSISTENCE",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "149a90fb63e8e4ffc6699ddd604897860925bd568b2286967ae87bda6880eecd",
-      "verified_at": null,
+      "content_hash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
+      "verified_at": "2026-12-09T06:03:36.768Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": false,
-      "last_updated": "2026-12-09T00:43:52.719Z"
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T06:03:36.768Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
-      "verified_at": "2026-12-08T04:28:58.519Z",
+      "content_hash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
+      "verified_at": "2026-12-09T06:03:43.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:28:58.519Z"
+      "last_updated": "2026-12-09T06:03:43.185Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -19296,14 +19296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "content_hash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
-      "verified_at": "2026-12-04T16:37:33.379Z",
+      "content_hash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
+      "verified_at": "2026-12-09T06:03:25.654Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:37:33.379Z"
+      "last_updated": "2026-12-09T06:03:25.654Z"
     },
     "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored": {
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",

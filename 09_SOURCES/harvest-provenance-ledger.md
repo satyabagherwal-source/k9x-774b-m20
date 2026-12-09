@@ -17425,3 +17425,6 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f6f749f4` | Multi-dimensional audit evidence | 2026-12-09T05:52:06.197Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `f8ed17cc` | Multi-dimensional audit evidence | 2026-12-09T05:52:08.469Z |
 | `learn-dom-k-7acbf149` | `project://max-sixty-worktrunk` | `d0ca8d12` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-09T05:52:43.379Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-09T06:03:25.644Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `70251677` | Multi-dimensional audit evidence | 2026-12-09T06:03:36.758Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `79694317` | Multi-dimensional audit evidence | 2026-12-09T06:03:43.176Z |

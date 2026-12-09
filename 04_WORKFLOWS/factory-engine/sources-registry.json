@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T05:19:03.018Z",
+    "lastChecked": "2026-12-09T06:03:37.212Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T05:19:03.018Z"
+    "lastVerified": "2026-12-09T06:03:37.212Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T05:52:12.051Z",
-    "lastVerified": "2026-12-09T05:52:12.051Z",
+    "lastChecked": "2026-12-09T06:03:47.060Z",
+    "lastVerified": "2026-12-09T06:03:47.060Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -953,12 +953,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ducaale-xh": {
-    "name": "ducaale/xh",
+    "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T17:18:23.599Z",
-    "lastVerified": "2026-12-07T17:18:23.599Z",
+    "lastChecked": "2026-12-09T06:03:22.019Z",
+    "lastVerified": "2026-12-09T06:03:22.019Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ducaale-xh",
@@ -967,7 +967,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "086015df"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -2057,22 +2058,21 @@
     "revisionIdentifier": "fb29bf5e"
   },
   "projectdiscovery-nuclei": {
-    "name": "nuclei",
+    "name": "projectdiscovery/nuclei",
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T00:43:44.854Z",
-    "lastVerified": "2026-12-09T00:43:44.854Z",
+    "lastChecked": "2026-12-09T06:03:35.557Z",
+    "lastVerified": "2026-12-09T06:03:35.557Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
+    "contentHash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 6,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "ab8bc7fc"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lancedb-lancedb": {
     "name": "lancedb/lancedb",
@@ -4261,12 +4261,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "agent-field-agentfield": {
-    "name": "Agent-Field/agentfield",
+    "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T06:08:19.763Z",
-    "lastVerified": "2026-12-08T06:08:19.763Z",
+    "lastChecked": "2026-12-09T06:03:29.540Z",
+    "lastVerified": "2026-12-09T06:03:29.540Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-field-agentfield",
@@ -4275,7 +4275,8 @@
     "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "43ee81c5"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -7234,13 +7235,13 @@
     "officialUrl": "https://github.com/ClickHouse/ClickHouse",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-08T04:28:57.773Z",
-    "lastVerified": "2026-12-08T04:28:57.773Z",
+    "lastChecked": "2026-12-09T06:03:41.480Z",
+    "lastVerified": "2026-12-09T06:03:41.480Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "2f444329a8db149c673f9c9815129b6216c9254bdc01e9f48b7881fde77cc31d",
-    "promotedRulesCount": 0,
+    "contentHash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
+    "promotedRulesCount": 1,
     "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -12600,12 +12601,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "wquguru-cicada": {
-    "name": "wquguru/cicada",
+    "name": "cicada",
     "officialUrl": "https://github.com/wquguru/cicada",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-06T04:41:10.753Z",
-    "lastVerified": "2026-12-06T04:41:10.753Z",
+    "lastChecked": "2026-12-09T06:03:27.212Z",
+    "lastVerified": "2026-12-09T06:03:27.212Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wquguru-cicada",
@@ -12614,7 +12615,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c69f6bf0"
   },
   "unjs-h3": {
     "name": "h3",
@@ -15019,12 +15021,12 @@
     "officialUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T16:37:32.662Z",
-    "lastVerified": "2026-12-04T16:37:32.662Z",
+    "lastChecked": "2026-12-09T06:03:24.607Z",
+    "lastVerified": "2026-12-09T06:03:24.607Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
-    "contentHash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
+    "contentHash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

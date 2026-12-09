@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T05:52:43.783Z",
+  "updated_at": "2026-12-09T06:03:48.364Z",
   "stats": {
-    "total_discovered": 16173,
+    "total_discovered": 16174,
     "approved_pending_harvest": 15372,
     "harvested_count": 0,
-    "rejected_count": 801,
+    "rejected_count": 802,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15381,
+      "COMMUNITY_AND_EXPERT": 15382,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350229,6 +350229,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
         "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-0054CADE3AF4": {
+      "id": "SRC-0054CADE3AF4",
+      "url": "http://x.test/",
+      "title": "http://x.test/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T06:03:48.363Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
+        "fileName": "projectdiscovery-nuclei-learnings.md"
       }
     }
   }
