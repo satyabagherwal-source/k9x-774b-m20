@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T09:37:32.710Z",
+  "last_updated": "2026-12-09T09:57:24.445Z",
   "total_verified_learnings": 9267,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32949,
+  "total_items": 32964,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114266,10 +114266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "repository": "storybookjs/storybook",
-      "source_version": "d6fce043",
-      "content_hash": "41c3671db69a1e054b285641b03033584fe7a5a53a6d4e334f1f8a546b1bd9b8",
+      "source_version": "8de8df39",
+      "content_hash": "fe425b93f7e0b700501ca922370211785d9040a08e05c5a0097fb7db0e97427f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:34:02.422Z"
+      "persisted_at": "2026-12-09T09:55:19.881Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook",
@@ -114278,10 +114278,10 @@
       "relative_path": "12_DECISIONS/ADR-storybookjs-storybook-adr-subsystem-boundary-modular-decoupling-in-storybookjs-s.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "925c7d74",
-      "content_hash": "85c03785342b86dcc80dcf597919c359b4f6db7968b71b482ea12ddd6ce40ef6",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-06T07:38:44.688Z"
+      "source_version": "8de8df39",
+      "content_hash": "0194a5afe794de1ca00a8442b5b1de93624f35b169822fd018c1fe9f5040b3b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:55:20.209Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook",
@@ -114290,10 +114290,10 @@
       "relative_path": "08_VERIFICATION/storybookjs-storybook-verification-protocol-empirical-defect-shield-for-storyboo.md",
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs/storybook",
       "repository": "storybookjs/storybook",
-      "source_version": "925c7d74",
-      "content_hash": "6a4dddc04ada498e95a43864c46c5eddd952cf033c1e7129fd819261dd6b7af5",
+      "source_version": "8de8df39",
+      "content_hash": "0ae3eb4c6fc2d929bb7f9732758f8f9c6456cf310aae4f5367ce9f00c25d51cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:38:44.928Z"
+      "persisted_at": "2026-12-09T09:55:20.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akatz-ai-minimax-h3-character-swap-lora-learn",
@@ -114315,9 +114315,9 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bc682b4f3f43ff1d8a8b92502f95f07717d7b59f755756b66de76f51b3f7680",
+      "content_hash": "3447729d1d54c65e74272219e1a7360bbc3ca5a4762ff6e2d66d2fd0d7291fec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:34:14.804Z"
+      "persisted_at": "2026-12-09T09:57:23.761Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-storybookjs-storybook-learnings",
@@ -114327,9 +114327,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "d005222214c0d493d89a948326732f178f89afdd798199efe26106b46dd11462",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-06T07:38:49.763Z"
+      "content_hash": "b35ff464d96a484954e0aac8dfde0686f909db2925de040f713291804e21063e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:57:24.119Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-storybookjs-storybook-learning",
@@ -114339,9 +114339,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for storybookjs-storybook-learnings",
       "repository": "storybookjs-storybook-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c4f4d5be60ac61d33c17566ad920377d563b895ff2d82b03f878187ecee18c2",
+      "content_hash": "2ca8468649c4fef2f618d1171a2eeb4c5e9fd79e59318c9ecbf1ce280089aa88",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:38:50.131Z"
+      "persisted_at": "2026-12-09T09:57:24.445Z"
     },
     "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766": {
       "item_id": "candidate_directive-deps-bump-the-npm-dependencies-group-in-packages-ui-with-6-updates-766",
@@ -251509,8 +251509,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "35751b0b",
-      "content_hash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
+      "source_version": "54bb32bf",
+      "content_hash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -251580,7 +251580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:44:18.822Z",
+      "verified_at": "2026-12-09T09:55:14.356Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251608,10 +251608,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "509885e3",
-      "content_hash": "97df39ceed6ec7d6c02235216d8f33e4a09509b91c8742a6da2710da2b40be46",
+      "source_version": "54bb32bf",
+      "content_hash": "32351a3c61c3682b8ef05132b30fe02173135b12a37d8417a258063be9d3d629",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:25:28.963Z"
+      "persisted_at": "2026-12-09T09:55:15.679Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow",
@@ -251620,10 +251620,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "35751b0b",
-      "content_hash": "c27c4ce2f74679dcc3a74af0a42a41bbfcac9cefc6db8c7a4d62c9fa9f73fe8e",
+      "source_version": "54bb32bf",
+      "content_hash": "ec7c30c112c4ab29ff5669840b7a43f95fcd7a7c532a9ff08fdd5dfecb744ea7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:19.986Z"
+      "persisted_at": "2026-12-09T09:55:16.040Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -251745,9 +251745,9 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "25be548271f1f07f4ab8fea79d971d10527fcfc48801dcd865cb7a784eb1afaf",
+      "content_hash": "8dc7611f907ca4c4f3762cd7dde46fc002980806e25955092342753c6b9d9dcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:25:45.930Z"
+      "persisted_at": "2026-12-09T09:56:42.281Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fallow-rs-fallow-learnings",
@@ -251757,9 +251757,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "a123098e001c4527cbd28aa730a0820dc19533c39e43e86a5ee31b1473a56711",
+      "content_hash": "3f584fb83c2f51eba232e305244ec066fe6d125491b048b4b3afb06f296fa28e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:33.999Z"
+      "persisted_at": "2026-12-09T09:56:42.607Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -283744,8 +283744,8 @@
       "slug": "storybookjs-storybook",
       "platform": "github",
       "source_url": "https://github.com/storybookjs/storybook",
-      "source_version": "925c7d74",
-      "content_hash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
+      "source_version": "8de8df39",
+      "content_hash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
       "dossier_path": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
       "promoted_rules": [
@@ -283793,6 +283793,11 @@
           "number": 12560,
           "title": "Empirical Invariant Guard in resolver-factory.test.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13123,
+          "title": "Give the ack window a grace tick past 10 ms of lateness",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283800,7 +283805,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:38:43.471Z",
+      "verified_at": "2026-12-09T09:55:18.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -426737,16 +426742,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
+      "content_hash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13124,
+          "title": "Symmetric Residual Space Projection Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13125,
+          "title": "GGUF Memory Alignment and Padding Boundary Contract",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13126,
+          "title": "Special Token Vocabulary Invariant for Chat-Trained Architectures",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:55:07.773Z",
+      "verified_at": "2026-12-09T09:56:35.574Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -458840,6 +458861,194 @@
       "content_hash": "aa6b751292d5e19e23e27f2a3eb5d8a08646087f31811a5250d4fda18b1c411b",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T09:37:21.744Z"
+    },
+    "candidate_directive-retry-transient-failures-of-the-cloud-upload-commands": {
+      "item_id": "candidate_directive-retry-transient-failures-of-the-cloud-upload-commands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CM3R-retry-transient-failures-of-the-cloud-upload-commands.md",
+      "title": "retry transient failures of the cloud upload commands",
+      "repository": "fallow-rs/fallow",
+      "source_version": "54bb32bf",
+      "content_hash": "e4676961a1949332ea8d39e0faae087a8ec007c7d9c565a5acf02b3371938640",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:55:15.311Z"
+    },
+    "rule-13123": {
+      "learning_id": "rule-13123",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13123,
+      "title": "Give the ack window a grace tick past 10 ms of lateness",
+      "source_url": "https://github.com/storybookjs/storybook",
+      "source_version": "8de8df39",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:55:18.639Z"
+    },
+    "candidate_directive-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness": {
+      "item_id": "candidate_directive-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CPBT-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness.md",
+      "title": "Give the ack window a grace tick past 10 ms of lateness",
+      "repository": "storybookjs/storybook",
+      "source_version": "8de8df39",
+      "content_hash": "69e37748f5187c8fcde333d1587505f6d1c77e9c5d370f37accece9e9a199ab3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:55:19.482Z"
+    },
+    "rule-13124": {
+      "learning_id": "rule-13124",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13124,
+      "title": "Symmetric Residual Space Projection Invariant",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:56:35.574Z"
+    },
+    "rule-13125": {
+      "learning_id": "rule-13125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13125,
+      "title": "GGUF Memory Alignment and Padding Boundary Contract",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:56:35.574Z"
+    },
+    "rule-13126": {
+      "learning_id": "rule-13126",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13126,
+      "title": "Special Token Vocabulary Invariant for Chat-Trained Architectures",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T09:56:35.574Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-technical-construction-intelligence.md",
+      "title": "Technical Construction Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "content_hash": "962638613f5bab0100806154339731e9da95d2d74f9a74b9617eae47ead58fb5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:56:36.863Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-orcarouter-qwen4-35b-a3b-ablit": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-orcarouter-qwen4-35b-a3b-ablit",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "content_hash": "6165bbf1e9b5b544bf30baa896ed48fd1f4fdc897d8907742d8d6b9af99d6a32",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:56:37.253Z"
+    },
+    "candidate_directive-coverage-retry-transient-failures-of-the-cloud-upload-commands": {
+      "item_id": "candidate_directive-coverage-retry-transient-failures-of-the-cloud-upload-commands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EGXK-coverage-retry-transient-failures-of-the-cloud-upload-commands.md",
+      "title": "coverage): retry transient failures of the cloud upload commands",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2579e7f0d9ea064ca88f96fcbf882b8d6e889272312b4659ad974a06f9c5407",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:56:41.913Z"
+    },
+    "candidate_directive-symmetric-residual-space-projection-invariant": {
+      "item_id": "candidate_directive-symmetric-residual-space-projection-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FAOX-symmetric-residual-space-projection-invariant.md",
+      "title": "Symmetric Residual Space Projection Invariant",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3060b057fff7559bfc3c9724d5f6eea4a0838ca5b6340b0b7de7c2d01534e615",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:57:20.483Z"
+    },
+    "candidate_directive-gguf-memory-alignment-and-padding-boundary-contract": {
+      "item_id": "candidate_directive-gguf-memory-alignment-and-padding-boundary-contract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FAOY-gguf-memory-alignment-and-padding-boundary-contract.md",
+      "title": "GGUF Memory Alignment and Padding Boundary Contract",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4876f3125f7308e0b531702a0e8e6ad0f61d91fa26f95654180d4513695c28f9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T09:57:20.865Z"
+    },
+    "candidate_directive-special-token-vocabulary-invariant-for-chat-trained-architectures": {
+      "item_id": "candidate_directive-special-token-vocabulary-invariant-for-chat-trained-architectures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FAOZ-special-token-vocabulary-invariant-for-chat-trained-architectures.md",
+      "title": "Special Token Vocabulary Invariant for Chat-Trained Architectures",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4429e2685871f5271ce232b178325fcbc74d4b92692380f76e6f38daf4d5e49",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:57:21.246Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-technical-construction-in.md",
+      "title": "Technical Construction Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d118839e695a40a263e3f8cfe0fd0077216cfcb0b7f2a40198fa3bfa765c144",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:57:21.626Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-qwen4-35b-a3b-ab": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-qwen4-35b-a3b-ab",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-verification-protocol-emp.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c59326fc2fd37b6de60102f9616afa18cbbc3f4215dc1b560c5aaa5541e93dd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T09:57:21.989Z"
+    },
+    "candidate_directive-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness": {
+      "item_id": "candidate_directive-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FCXG-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness.md",
+      "title": "Core: Give the ack window a grace tick past 10 ms of lateness",
+      "repository": "storybookjs-storybook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6f53fc396580b7ca4c9d325e3d33f1780779ad700790d14856183991bc534292",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T09:57:23.381Z"
     }
   },
   "ai-builder-brain": {

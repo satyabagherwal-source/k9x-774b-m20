@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T09:34:36.908Z",
+  "last_updated": "2026-12-09T09:56:35.982Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "61bb10df8fc9b60f03022b853a23afe50ec33768e2221ce5da4a987092e60307",
-      "verified_at": "2026-12-08T00:44:19.165Z",
+      "content_hash": "94a801162650496d306be9063010dbf30a41d19ab0bc96425d4fce72dee1197d",
+      "verified_at": "2026-12-09T09:55:14.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:44:19.165Z"
+      "last_updated": "2026-12-09T09:55:14.864Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -15456,14 +15456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-storybookjs-storybook",
-      "content_hash": "f185bcd66032b61b21bcf2962468957799b6911f4c8821090a8e7ff253222a70",
-      "verified_at": "2026-12-06T07:38:43.802Z",
+      "content_hash": "d56f3b0f88f60dca6bdaea17d375d859b0e4268b8f909e446f6f363d14da42a2",
+      "verified_at": "2026-12-09T09:55:19.066Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:38:43.802Z"
+      "last_updated": "2026-12-09T09:55:19.066Z"
     },
     "enaqx/awesome-react": {
       "repository": "enaqx/awesome-react",
@@ -21381,14 +21381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
-      "verified_at": "2026-12-04T19:55:08.064Z",
+      "content_hash": "13c4482693f8560193254af8281fb9505124f3389ad64450297c086f73b62e27",
+      "verified_at": "2026-12-09T09:56:35.981Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:55:08.064Z"
+      "last_updated": "2026-12-09T09:56:35.981Z"
     },
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": {
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",

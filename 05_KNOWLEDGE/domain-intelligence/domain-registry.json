@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T09:37:32.278Z",
-  "total_records": 3692,
+  "last_updated": "2026-12-09T09:57:23.761Z",
+  "total_records": 3695,
   "domains": {
     "A": {
       "total": 38,
@@ -1406,7 +1406,7 @@
       ]
     },
     "F": {
-      "total": 161,
+      "total": 162,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1568,7 +1568,8 @@
         "DOM-F-8753F02F",
         "DOM-F-706800C5",
         "domain_intelligence-design-intelligence-thejagstudio-tessera-small-core-invariants",
-        "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants",
+        "DOM-F-A5336A68"
       ]
     },
     "G": {
@@ -2161,7 +2162,7 @@
       ]
     },
     "H": {
-      "total": 939,
+      "total": 941,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3101,7 +3102,9 @@
         "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
         "DOM-H-C65AE3D3",
         "DOM-H-8A320B71",
-        "DOM-H-BCFFCA5C"
+        "DOM-H-BCFFCA5C",
+        "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co",
+        "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf"
       ]
     },
     "I": {
@@ -10797,8 +10800,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "41c3671db69a1e054b285641b03033584fe7a5a53a6d4e334f1f8a546b1bd9b8",
-      "created_at": "2026-12-03T17:34:02.422Z"
+      "content_hash": "fe425b93f7e0b700501ca922370211785d9040a08e05c5a0097fb7db0e97427f",
+      "created_at": "2026-12-09T09:55:19.881Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -10857,8 +10860,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "6bc682b4f3f43ff1d8a8b92502f95f07717d7b59f755756b66de76f51b3f7680",
-      "created_at": "2026-12-03T17:34:14.804Z"
+      "content_hash": "3447729d1d54c65e74272219e1a7360bbc3ca5a4762ff6e2d66d2fd0d7291fec",
+      "created_at": "2026-12-09T09:57:23.761Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -20828,8 +20831,8 @@
       "title": "Technical Construction Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-technical-construction-intelligence-fallow-rs-fallow-core-invar.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "97df39ceed6ec7d6c02235216d8f33e4a09509b91c8742a6da2710da2b40be46",
-      "created_at": "2026-12-02T17:25:28.963Z"
+      "content_hash": "32351a3c61c3682b8ef05132b30fe02173135b12a37d8417a258063be9d3d629",
+      "created_at": "2026-12-09T09:55:15.679Z"
     },
     "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -20846,8 +20849,8 @@
       "title": "Technical Construction Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fallow-rs-fallow-learnings-technical-construction-intelligence-fallow-rs-fallow-.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "25be548271f1f07f4ab8fea79d971d10527fcfc48801dcd865cb7a784eb1afaf",
-      "created_at": "2026-12-02T17:25:45.930Z"
+      "content_hash": "8dc7611f907ca4c4f3762cd7dde46fc002980806e25955092342753c6b9d9dcf",
+      "created_at": "2026-12-09T09:56:42.281Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-liquidai-lfm2-5-24b-a2b-gguf-learnings-co",
@@ -64577,6 +64580,58 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T09:37:19.293Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-technical-construction-intelligence.md",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "content_hash": "962638613f5bab0100806154339731e9da95d2d74f9a74b9617eae47ead58fb5",
+      "created_at": "2026-12-09T09:56:36.863Z"
+    },
+    "DOM-F-A5336A68": {
+      "record_id": "DOM-F-A5336A68",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Infinite Generative Runaway via Dropped ChatML Stop Token (BUG-GGUF-02)",
+      "content": "Tokenizer metadata must capture all multi-turn delimiting tokens; chat models require stopping rules for both turn-end and sequence-end tokens.",
+      "content_hash": "5373b1bb73ca2ac8a3b8d9c8f94e2f5455edd6bd480f2c6c863a968c5a583337",
+      "summary": "Standard conversion tools defaulted `eos_token_id` to Hugging Face `config.eos_token_id` without setting the GGUF array of stop tokens or fa -> Tokenizer metadata must capture all multi-turn delimiting tokens; chat models require stopping rules for both turn-end and sequence-end toke",
+      "provenance": {
+        "source_uri": "project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:56:42.897Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-qwen4-35b-a3b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "GGUF metadata missing `tokenizer.ggml.eos_token_id = 151645` or mapping `eos_token_id` to generic `151643` (`<|endoftext|>`)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T09:57:19.913Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-technical-construction-in.md",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "content_hash": "9d118839e695a40a263e3f8cfe0fd0077216cfcb0b7f2a40198fa3bfa765c144",
+      "created_at": "2026-12-09T09:57:21.626Z"
     }
   }
 }

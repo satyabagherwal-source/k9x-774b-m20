@@ -4,17 +4,17 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "925c7d74",
+  "source_version": "8de8df39",
   "license": "MIT",
-  "timestamp": "2026-12-06T07:38:44.130Z",
+  "timestamp": "2026-12-09T09:55:19.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `925c7d74`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T07:38:44.130Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `8de8df39`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T09:55:19.481Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
@@ -30,7 +30,7 @@ During deep inspection of storybookjs/storybook, modular boundaries, performance
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:38:42.305Z  
+> **Harvest Timestamp**: 2026-12-09T09:55:17.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of storybookjs/storybook, modular boundaries, performance
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91896 stars
+- **Stars / Engagement**: 91945 stars
 
 ---
 
@@ -568,11 +568,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38039** (2026-12-04): **Vue3-vite: Alias only the bare vue specifier**
-  *Symptoms*: Closes #38038  ## What I did  - Alias only the bare `vue` specifier to `vue/dist/vue.esm-bundler.js`, with `{ find: /^vue$/, replacement: ... }`, so `vue/server-renderer` and other `vue/*` subpaths resolve to the files of the `vue` package. - Add `vue-template.test.ts`, which resolves `vue` and `vue/server-renderer` through a Vite server that uses the plugin.  <details> <summary>Detailed changes</summary>  `@storybook/vue3-vite` set `alias: { vue: 'vue/dist/vue.esm-bundler.js' }`. Vite string aliases also match subpaths, so `vue/server-renderer` became `vue/dist/vue.esm-bundler.js/server-renderer`, which does not exist.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected, so every story that imports an SFC was selected whatever file changed. In a Vue app with about 100 stories, a change to one unrelated file selected 106 of 109 stories. With `vue/server-renderer` resolving, it selected none, and a component change still selected its own stories.  The alias is now in array form. Vite merges it with the alias of the user's config, in object or array form, as before. The `vue` key does not match `vue/...` anymore, and nothing in the repo imports a `vue/*` subpath that relied on the rewrite.  The new test uses the `ssr` environment, as the module graph of `vitest related` does. With the old 
+- **Issue #38185** (2026-12-09): **Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code**
+  *Symptoms*: Part of Linear SB-2741 (Svelte). Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn-svelte example (#38177).  ## What I did  Two bugs of Svelte's live editing:  1. **A render error showed no message.** Svelte calls a boundary's `onerror` with the error and a `reset` function. `TypedMarkup.svelte` handed both to the preview's `onError(error, said)`, whose second argument is the message, so the message under the code was the `reset` function. Now it hands on the error only, and the message says what was thrown: "This does not render: currency is not defined". 2. **The shown code changed the text of a string that spans lines.** A story's code drops the indentation its lines share. It dropped it from every line, also from a line inside a string, a template literal or an attribute's value, where those spaces are part of the value. In shadcn-svelte's Code Block "Destructive" the markup is indented with tabs and the error text inside `` code={`…`} `` with four spaces; one space of each line of the text was dropped. Now a line that starts inside such a value keeps its spaces, and the indentation is that of the other lines, also where the story wraps its children in its component.  ![A render error says what was thrown](https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575)  Production lines: +64 −18 (net +46). Tests: +85 −1.  ## What is not fixed here  The round-trip check of the example also reports Trace "Whole Turn" as d
 
-- **Issue #38038** (2026-12-04): **[Bug]: vue3-vite alias rewrites vue/server-renderer, so vitest related selects every story**
-  *Symptoms*: ### Describe the bug  `@storybook/vue3-vite` sets the Vite alias `vue: 'vue/dist/vue.esm-bundler.js'` in `code/frameworks/vue3-vite/src/plugins/vue-template.ts`. Vite string aliases also match subpaths, so `vue/server-renderer` is rewritten to `vue/dist/vue.esm-bundler.js/server-renderer`, which does not resolve.  Every Vue SFC compiled for SSR imports `vue/server-renderer`. In Vitest browser mode with `@storybook/addon-vitest`, `vitest related` walks the `ssr` module graph. Vitest marks a module with an unresolved import as failed, and a module that fails to load counts as affected. So every story that imports any SFC is selected, whatever file changed.  In a Vue app with about 100 stories, changing one unrelated file selected 106 of 109 stories. With the alias below added it selected none, and changing a component still selected its own stories.  I think the fix is to alias only the bare specifier: `{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }`. I'll open a PR.  ### Reproduction link  https://github.com/seanogdev/storybook-vue-alias-subpath-repro  ### Reproduction steps  1. Clone the repo, run `pnpm install` and `pnpm exec playwright install chromium`. 2. Run `pnpm check:resolve`. `vue/server-renderer` resolves to `vue/dist/vue.esm-bundler.js/server-renderer`. 3. Run `pnpm related`, which is `vitest related src/unrelated.ts --run --project storybook`. `src/unrelated.ts` is imported by nothing, so no story should run. Both stories run (`Affected 2 of 2 test 
+- **Issue #38183** (2026-12-09): **CSF: Read the JSDoc above a CSF factories meta as the component's description**
+  *Symptoms*: Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn example (#38143), whose stories are CSF factories with the component's description as JSDoc above the meta and no MDX.  ## What I did  A JSDoc block above a CSF3 meta (`export default { … }`, or `const meta = { … }; export default meta`) is the component's description: on its docs page, and in what the docgen server says of the component. Above a CSF factories meta, `const meta = preview.meta({ … })`, it was not read at all.  Every reader finds that JSDoc through `CsfFile._metaStatement`: the docs description in `enrichCsfMeta`, and the component description of the docgen server for React (`buildReactComponentDocgen`), Vue 3 and Web Components (their `build-docgen.ts`). `CsfFile` set it only for `export default`. Now it also sets it for a factories meta, to the top-level statement around the `preview.meta(…)` call, so both readers take the same path as for CSF3, without a second mechanism.  | Before | After | | -- | -- | | ![The Accordion docs page before: no description under the title](https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6) | ![The Accordion docs page after: the meta's JSDoc under the title](https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8) |  The docgen server's `core/docgen` service and `manifests/components.json` of the same builds: Accordion's `description` is absent before, and "A vertically stacked set of intera
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -589,341 +589,550 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0385498` (2026-12-04)
-**Commit Message**: Merge pull request #38026 from abdul-karim-mia/fix/38023-strip-resolver-query
+### Incident Patch 1: `939d1eee` (2026-12-08)
+**Commit Message**: Core: Give the ack window a grace tick past 10 ms of lateness
 
-Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory
+A block that ended 1-50 ms after the deadline still rejected, because the
+grace tick needed the last tick to be a whole tick late. It now only has to
+be later than ordinary timer jitter.
 
-**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts` (modified, +56/-0)
+The blocked-requester tests now block the thread with clock.jump, so the
+window's tick fires late, and forward the ack in a task that starts after
+the block, as the manager does. Each case fails on the code it covers: the
+single timer, the chain without grace, the 50 ms threshold and two ticks.
+
+**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +33/-19)
 ```diff
-@@ -49,6 +49,62 @@ describe('ChangeDetectionResolverFactory', () => {
-       expect(await r.resolve(a, './b')).toBe(b);
-     });
+@@ -264,11 +264,22 @@ describe('remote command requester (no local handler)', () => {
+   });
  
-+    it('strips query and fragment suffixes from resolved file paths', async () => {
-+      const a = write('src/a.ts');
-+      const css = write('src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
-+      expect(await r.resolve(a, './styles.css#section')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
-+    });
+   it.each([
+-    { name: 'from the start of the window', blockAtMs: 0 },
+-    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
+-  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
++    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
++    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
++    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
++    {
++      name: 'several times in a row',
++      blocks: [
++        [0, 200],
++        [280, 400],
++        [420, 520],
++      ],
++      ackSentAtMs: 430,
++    },
++  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
+     vi.useFakeTimers();
+-    const blockMs = 400;
++    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
++    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
+ 
+     const channel = createTestChannel();
+     installTestChannel(channel);
+@@ -278,21 +289,24 @@ describe('remote command requester (no local handler)', () => {
+     promise.catch(() => {});
+ 
+     const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
+-    await vi.advanceTimersByTimeAsync(blockAtMs);
+-
+-    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
+-    // order), and queue the ack that arrived during the block right behind the window's deadline.
+-    vi.setSystemTime(Date.now() + blockMs);
+-    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
+-    setTimeout(() => {
+-      channel.emitExternal(SERVICE_COMMAND_ACK, {
+-        serviceId: remoteOnlyServiceDef.id,
+-        callId,
+-        runtimeId: 'peer',
+-      });
+-    }, ackDelayMs);
+-
+-    await vi.advanceTimersByTimeAsync(ackDelayMs);
++    const startedAt = Date.now();
 +
-+    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
-+      const a = write('pkg#1/src/a.ts');
-+      const css = write('pkg#1/src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './styles.css')).toBe(css);
-+      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-+    });
-+
-+    it('preserves real filenames containing `#`', async () => {
-+      const a = write('src/a.ts');
-+      const button = write('src/Button#v2.tsx');
-+      const css = write('src/x#y.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(a, './Button#v2')).toBe(button);
-+      expect(await r.resolve(a, './Button#v2.tsx')).toBe(button);
-+      expect(await r.resolve(a, './x#y.css')).toBe(css);
-+    });
-+
-+    it('strips queries on package subpath imports and node_modules resolutions', async () => {
-+      const internalCss = write('src/s.css', '.btn {}');
-+      writeFileSync(
-+        join(dir, 'package.json'),
-+        JSON.stringify({ name: 'app', imports: { '#internal/*': './src/*' } })
-+      );
-+      const pkgCss = write('node_modules/query-pkg/styles.css', '.pkg {}');
-+      writeFileSync(
-+        join(dir, 'node_modules/query-pkg/package.json'),
-+        JSON.stringify({ name: 'query-pkg', exports: { './style.css': './styles.css' } })
-+      );
-+      const from = write('src/a.ts');
-+      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-+      expect(await r.resolve(from, '#internal/s.css?raw')).toBe(internalCss);
-+      expect(await r.resolve(from, 'query-pkg/style.css?inline')).toBe(pkgCss);
-+    });
-+
-+    it('strips queries contributed by alias targets', async () => {
-+      const from = write('src/a.ts');
-+      const css = write('src/styles.css', '.btn {}');
-+      const r = new ChangeDetectionResolverFactory({
-+        projectRoot: dir,
-+        alias: { '@s': join(dir, 'src/styles.css?inline') },
-+      });
-+      expect(await r.resolve(from, '@s')).toBe(css);
-+      expect(await r.resolve(from, '@s?raw')).toBe(css);
-+    });
-+
-     it('returns null for bare specifiers without node_modules', async () => {
-       const a = write('src/a.ts');
-       const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
++    for (const [blockStartMs, blockEndMs] of blocks) {
++      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
++      clock.jump(blockEndMs - blockStartMs);
++      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
++        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
++        // once the block is over, after the window's overdue tick has run.
++        setTimeout(() => {
++          channel.emitExternal(SERVICE_COMMAND_ACK, {
++            serviceId: remoteOnlyServiceDef.id,
++            callId,
++            runtimeId: 'peer',
++          });
++        }, 0);
++      }
++    }
++    await vi.advanceTimersByTimeAsync(0);
+ 
+     channel.emitExternal(SERVICE_COMMAND_RESULT, {
+       serviceId: remoteOnlyServiceDef.id,
 ```
 
-**File**: `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.ts` (modified, +29/-3)
+**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +7/-4)
 ```diff
-@@ -1,3 +1,5 @@
-+import { statSync } from 'node:fs';
-+
- import { join } from 'pathe';
+@@ -83,6 +83,9 @@ const REMOTE_COMMAND_ACK_TICK_MS = 50;
+ /** Number of chained ticks the remote command ack window is split into. */
+ const REMOTE_COMMAND_ACK_TICKS = 6;
  
- import { ResolverFactory as OxcResolverFactory } from 'oxc-resolver';
-@@ -11,6 +13,28 @@ import type { ImportEdge } from '../parser-registry/types.ts';
- 
- const DEFAULT_EXTENSIONS = ['.tsx', '.ts', '.d.ts', '.jsx', '.js', '.mjs', '.cjs', '.json'];
- 
-+const isFile = (filePath: string): boolean =>
-+  statSync(filePath, { throwIfNoEntry: false })?.isFile() ?? false;
-+
-+/**
-+ * `oxc-resolver` returns `<file><?query><#fragment>`; keep the longest prefix
-+ * that exists as a file on disk so query/fragment suffixes collapse to the real
-+ * file while filenames or ancestor directories containing `#` stay intact.
-+ */
-+function toFilePath(resolvedPath: string): string {
-+  if (!/[?#]/.test(resolvedPath) || isFile(resolvedPath)) {
-+    return resolvedPath;
-+  }
-+  const markers = Array.from(resolvedPath.matchAll(/[?#]/g), (m) => m.index);
-+  for (let i = markers.length - 1; i >= 0; i -= 1) {
-+    const candidate = resolvedPath.slice(0, markers[i]);
-+    if (isFile(candidate)) {
-+      return candidate;
-+    }
-+  }
-+  return resolvedPath;
-+}
++/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
++const REMOTE_COMMAND_ACK_LATE_MS = 10;
 +
  /**
-  * `ModuleResolveConfig.alias` accepts both Vite shapes:
-  *   - `Record<string, string>` (object form)
-@@ -138,7 +162,9 @@ export class ChangeDetectionResolverFactory {
-    * per-package tsconfig does not extend it. Only then does package resolution run through
-    * `node_modules`, from `from` and then from the project root.
-    *
--   * Returns the absolute resolved path, or `null` if every attempt fails.
-+   * Returns the absolute resolved file path with any trailing query or fragment
-+   * collapsed to the underlying file (including `?raw` and `?url` imports, so edits
-+   * invalidate dependent stories conservatively), or `null` if every attempt fails.
-    * Never throws — internal errors are converted to `null` and a debug-level log
-    * line is emitted.
-    */
-@@ -153,15 +179,15 @@ export class ChangeDetectionResolverFactory {
-       for (const origin of origins) {
-         const { path } = await paths.resolveFileAsync(origin, specifier);
-         if (path) {
--          return path;
-+          return toFilePath(path);
-         }
-       }
+  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
+  *
+@@ -105,9 +108,9 @@ const REMOTE_COMMAND_ACK_TICKS = 6;
+  * The requester's own thread can starve the window the same way: an ack that arrives while it is
+  * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
+  * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
+- * before the next one. A last tick that fires more than a tick late gets one more tick, so a long
+- * block over the end of the window is covered too. This is best-effort: it relies on the ack being
+- * handled within a tick of the block ending.
++ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
++ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
++ * on the ack being handled within a tick of the block ending.
+  */
+ export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
  
-       let error: string | undefined;
-       for (const origin of origins) {
-         const result = await packages.resolveFileAsync(origin, specifier);
-         if (result.path) {
--          return result.path;
-+          return toFilePath(result.path);
-         }
-         error ??= result.error;
+@@ -740,7 +743,7 @@ function startNoAckWindow(onExpire: () => void): () => void {
        }
+       // A late last tick means this thread was blocked and an ack may be queued behind it.
+       // Only once, so a runtime whose timers always run late (hidden tab) still rejects.
+-      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_TICK_MS) {
++      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_LATE_MS) {
+         graceTickUsed = true;
+         armTick(1);
+         return;
 ```
 
 ---
 
-### Incident Patch 2: `f44ab403` (2026-12-03)
-**Commit Message**: fix(docs): show-story resolves in full when a component has no story docs
+### Incident Patch 2: `c01ee435` (2026-12-08)
+**Commit Message**: Build: Upgrade react-aria-components to 1.23
 
-Web Components build no story docs when docgen throws. show-story then
-answered "Story not found" for a story that exists; it now fails with
-the docgen error, as on next.
+From 1.23.0 on, `TreeItem` passes `hasChildItems` on to `useTreeItem`. The
+sidebar needs that to keep a collapsed branch expandable while its rows are
+out of the collection.
+
+react-aria and react-stately are published in lockstep with it, so their
+resolutions move to 3.54.0 and 3.52.0. The five packages of that release are
+six days old, one day short of the age gate, so `.yarnrc.yml` preapproves
+those exact versions.
 
 Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-local.ts` (modified, +2/-2)
+**File**: `.yarnrc.yml` (modified, +7/-0)
 ```diff
-@@ -18,7 +18,7 @@ import { getRegisteredServices, getService } from '../../service-registry.ts';
- import type { ToolsetGetService } from '../../toolset-definition.ts';
- import { createManifestDocsAccess, type RawManifests } from './access-manifest.ts';
- import { createServiceDocsAccess } from './access-service.ts';
--import { listEntryNames, resolveStories, type DocsAccess } from './access.ts';
-+import { listEntryNames, resolveStoryEntry, type DocsAccess } from './access.ts';
+@@ -24,6 +24,13 @@ npmMinimalAgeGate: 10080
+ npmPreapprovedPackages:
+   - "typescript"
+   - "@typescript/typescript-*"
++  # react-aria-components 1.23.0 and the packages published with it on 2 December 2026. The age
++  # gate lets them through by itself from 9 December 2026 on, and these entries then do nothing.
++  - "react-aria-components@1.23.0"
++  - "react-aria@3.54.0"
++  - "react-stately@3.52.0"
++  - "@internationalized/number@3.6.10"
++  - "@react-types/shared@3.37.1"
  
- export type LocalDocsAccessOptions = {
-   /** Reads the live inline manifests, e.g. core-server's `loadManifests`. */
-@@ -40,7 +40,7 @@ export function createLocalDocsAccess({ getManifests }: LocalDocsAccessOptions):
-   return {
-     list: (options) => pick().list(options),
-     resolve: (id) => pick().resolve(id),
--    resolveStories: (id) => resolveStories(pick(), id),
-+    resolveStories: (id) => resolveStoryEntry(pick(), id),
-     listNames: () => listEntryNames(pick()),
-   };
- }
-```
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.test.ts` (modified, +13/-0)
-```diff
-@@ -404,6 +404,19 @@ describe('showStory over createServiceDocsAccess', () => {
-     expect(docgen).not.toHaveBeenCalled();
-     expect(mdxForComponent).not.toHaveBeenCalled();
-   });
-+
-+  it('fails with the docgen error when a listed component has no story docs', async () => {
-+    storyDocs.mockResolvedValue(undefined);
-+    docgen.mockRejectedValue(new Error('docgen failed'));
-+    const toolset = createDocsToolset({ docsAccess: createAccess() });
-+
-+    await expect(
-+      toolset.methods.showStory.handler(
-+        { storyId: 'alpha--primary' },
-+        { transport: 'mcp', getService: () => ({}) as never }
-+      )
-+    ).rejects.toThrow('docgen failed');
-+  });
- });
- 
- describe('a story without the manifest tag, read from the registered services', () => {
-```
-
-**File**: `code/core/src/shared/open-service/toolsets/docs/access-service.ts` (modified, +8/-7)
-```diff
-@@ -196,20 +196,21 @@ export function createServiceDocsAccess({ getService }: ServiceDocsAccessOptions
-     // Story docs name the component and carry its import, so a story is shown without docgen.
-     async resolveStories(id) {
-       const manifestIndex = await getManifestIndex();
--      if (!manifestIndex.components.some((entry) => entry.id === id)) {
-+      const component = manifestIndex.components.find((entry) => entry.id === id);
-+      if (!component) {
-         return undefined;
-       }
-       const storyDocs = await loadOptionalComponentPayload(
-         getStoryDocs().queries.storyDocs.loaded({ id, scope: 'manifest' })
-       );
-+      // Web Components build no story docs when docgen throws: `resolve` then fails with that error.
-+      if (!storyDocs) {
-+        return resolveComponent(component);
-+      }
-+      const { name, import: componentImport, stories } = storyDocs;
-       return {
-         kind: 'component',
--        component: adaptCoreComponent({
--          id,
--          name: storyDocs?.name ?? id,
--          import: storyDocs?.import,
--          stories: storyDocs?.stories,
--        }),
-+        component: adaptCoreComponent({ id, name, import: componentImport, stories }),
-       };
-     },
+ npmPublishAccess: public
  
 ```
 
-**File**: `code/core/src/shared/open-service/toolsets/docs/access.ts` (modified, +1/-1)
+**File**: `code/core/package.json` (modified, +3/-3)
 ```diff
-@@ -50,7 +50,7 @@ export async function listEntryNames(access: DocsAccess): Promise<EntryName[]> {
-   ];
- }
- 
--export async function resolveStories(
-+export async function resolveStoryEntry(
-   access: DocsAccess,
-   id: string
- ): Promise<ResolvedDocsEntry | undefined> {
+@@ -399,13 +399,13 @@
+     "pretty-hrtime": "^1.0.3",
+     "qrcode.react": "^4.2.0",
+     "react": "^18.2.0",
+-    "react-aria": "^3.52.1",
+-    "react-aria-components": "^1.21.1",
++    "react-aria": "^3.54.0",
++    "react-aria-components": "^1.23.0",
+     "react-dom": "^18.2.0",
+     "react-helmet-async": "^1.3.0",
+     "react-inspector": "^6.0.0",
+     "react-router-dom": "6.15.0",
+-    "react-stately": "^3.50.0",
++    "react-stately": "^3.52.0",
+     "react-syntax-highlighter": "^15.4.5",
+     "react-textarea-autosize": "^8.3.0",
+     "react-transition-state": "^2.3.1",
 ```
 
-**File**: `code/core/src/shared/open-service/toolsets/docs/definition.ts` (modified, +3/-3)
+**File**: `package.json` (modified, +2/-2)
 ```diff
-@@ -4,7 +4,7 @@ import { defineToolset, type ToolsetCtx, type ToolsetOutcome } from '../../tools
- import { getToolName, type ToolsetMethodId } from '../../toolset-names.ts';
- import {
-   listEntryNames,
--  resolveStories,
-+  resolveStoryEntry,
-   type DocsAccess,
-   type ResolvedDocsEntry,
- } from './access.ts';
-@@ -638,7 +638,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
-             selected.access && resolveId !== undefined
-               ? {
-                   ...request,
--                  ...(await resolveFromSource(selected.access, resolveId, resolveStories)),
-+                  ...(await resolveFromSource(selected.access, resolveId, resolveStoryEntry)),
-                 }
-               : { ...request, sourceError: selected.sourceError };
-           if (
-@@ -648,7 +648,7 @@ export function createDocsToolset(options: CreateDocsToolsetOptions) {
-           ) {
-             data = {
-               ...data,
--              ...(await resolveInOtherSource(resolveId, storybookId, resolveStories)),
-+              ...(await resolveInOtherSource(resolveId, storybookId, resolveStoryEntry)),
-             };
-           }
+@@ -63,9 +63,9 @@
+     "playwright-core": "1.58.2",
+     "polka@npm:1.0.0-next.28/@polka/url": "1.0.0-next.29",
+     "react": "^18.2.0",
+-    "react-aria": "3.52.1",
++    "react-aria": "3.54.0",
+     "react-joyride/type-fest": "~2.19",
+-    "react-stately": "3.50.0",
++    "react-stately": "3.52.0",
+     "rxjs": "^7.8.2",
+     "typescript": "^6.0.3",
+     "valibot": "^1.4.0"
+```
+
+**File**: `yarn.lock` (modified, +48/-31)
+```diff
+@@ -3371,12 +3371,12 @@ __metadata:
+   languageName: node
+   linkType: hard
  
+-"@internationalized/number@npm:^3.6.8":
+-  version: 3.6.8
+-  resolution: "@internationalized/number@npm:3.6.8"
++"@internationalized/number@npm:^3.6.10":
++  version: 3.6.10
++  resolution: "@internationalized/number@npm:3.6.10"
+   dependencies:
+     "@swc/helpers": "npm:^0.5.0"
+-  checksum: 10c0/c43ed927ef718be6caebfbcb3e5bb7dbb84ad49028a4433c704eacdf810b48da22d889efadb1eddcd995fd83102089a8b53e143a9cd23694b2d00d73032cd8c3
++  checksum: 10c0/6c893546f5336bddd231d14167801b7d83a052f86bac0f2a1d7493becf29ae52d1a3d298e6275dae7dca4f7de4d217a425c946d97f4839e73d875e54c43eda4c
+   languageName: node
+   linkType: hard
+ 
+@@ -6733,12 +6733,16 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.36.1":
+-  version: 3.36.1
+-  resolution: "@react-types/shared@npm:3.36.1"
++"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.37.1":
++  version: 3.37.1
++  resolution: "@react-types/shared@npm:3.37.1"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/377e9287025f046f3b088e73655a53813ce60f08d569094c098fd46f45d4eac1d288c5005bcb8a5a388aa9d1245763ef11e6fa86c00a2355b43f24fde447ca54
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/3adc34223221a9253f3e4c24b53cc08afefb6d745ac1d3dda13c2dbb8d5092baac1f6bb37e3126da07981d2fddb42691721f4271ec0ad6b7e6e9dbbac2021f15
+   languageName: node
+   linkType: hard
+ 
+@@ -25492,41 +25496,50 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"react-aria-components@npm:^1.21.1":
+-  version: 1.21.1
+-  resolution: "react-aria-components@npm:1.21.1"
++"react-aria-components@npm:^1.23.0":
++  version: 1.23.0
++  resolution: "react-aria-components@npm:1.23.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     client-only: "npm:^0.0.1"
+-    react-aria: "npm:3.52.1"
+-    react-stately: "npm:3.50.0"
++    react-aria: "npm:3.54.0"
++    react-stately: "npm:3.52.0"
++    use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/ce719a2f97909eb670760cc0143e9d63f70fb0458c931984803e7598db8e405b2e11f8327b35fac2334d9e93b95208647459920a98925403f926a4b0a2991909
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/49ddacabbc4654f2ad519f8cca295651141e083d7c1edc623109b3bc8953653b67bc61b0040643495c1360b1baf29ff0166cab50a7b181ad86f38df5e4b6e20f
+   languageName: node
+   linkType: hard
+ 
+-"react-aria@npm:3.52.1":
+-  version: 3.52.1
+-  resolution: "react-aria@npm:3.52.1"
++"react-aria@npm:3.54.0":
++  version: 3.54.0
++  resolution: "react-aria@npm:3.54.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+-    "@internationalized/number": "npm:^3.6.8"
++    "@internationalized/number": "npm:^3.6.10"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     aria-hidden: "npm:^1.2.3"
+     clsx: "npm:^2.0.0"
+-    react-stately: "npm:3.50.0"
++    react-stately: "npm:3.52.0"
+     use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/cb03653bbbfb047e4ffb4ba0ec63d64878261f6695c6cdff112ff6f19f95c22a20ea9893ae454c1782119ad98763f8f76d86e00334ca93d39dd53e7105ff8d1b
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/9980ac3b4698b603828ecb5e426649ab77eb4b390045bc1eefaa418c24861c64a7ef0634e19592975c3a78ee18b5cb80d99c1b178ff1618f81b4f28f5b0d57c2
+   languageName: node
+   linkType: hard
+ 
+@@ -25794,19 +25807,23 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"react-stately@npm:3.50.0":
+-  version: 3.50.0
+-  resolution: "react-stately@npm:3.50.0"
++"react-stately@npm:3.52.0":
++  version: 3.52.0
++  resolution: "react-stately@npm:3.52.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+-    "@internationalized/number": "npm:^3.6.8"
++    "@internationalized/number": "npm:^3.6.10"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/878a
 ```
 
 ---
 
-### Incident Patch 3: `f233debf` (2026-12-04)
-**Commit Message**: fix(vue3-vite): alias only the bare vue specifier
+### Incident Patch 3: `5d114642` (2026-12-08)
+**Commit Message**: Merge pull request #38090 from storybookjs/julien/osa_ack_timeout
 
-**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.test.ts` (added, +29/-0)
+Core: Split the remote command ack window into chained ticks
+
+**File**: `code/core/src/shared/open-service/README.md` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,29 @@
-+import { describe, expect, it } from 'vitest';
-+import { createServer } from 'vite';
-+
-+import { templateCompilation } from './vue-template.ts';
-+
-+async function resolve(id: string) {
-+  const server = await createServer({
-+    configFile: false,
-+    logLevel: 'silent',
-+    server: { middlewareMode: true },
-+    plugins: [await templateCompilation()],
-+  });
-+  try {
-+    const resolved = await server.environments.ssr.pluginContainer.resolveId(id);
-+    return resolved?.id.replaceAll('\\', '/');
-+  } finally {
-+    await server.close();
-+  }
-+}
-+
-+describe('templateCompilation', () => {
-+  it('resolves vue to the build that includes the template compiler', async () => {
-+    expect(await resolve('vue')).toMatch(/\/vue\/dist\/vue\.esm-bundler\.js$/);
-+  });
-+
-+  it('resolves vue subpaths to the files of the vue package', async () => {
-+    expect(await resolve('vue/server-renderer')).toMatch(/\/vue\/server-renderer\/index\.mjs$/);
-+  });
-+});
+@@ -931,9 +931,11 @@ calls through the manager, or implement the command on a directly-connected peer
+ 
+ If no peer emits `services:command-ack` within a short window, the requester
+ rejects with `OpenServiceRemoteCommandUnhandledError` — the common case in a static build when a
+-query's `load` calls a server-only command. Once a peer acknowledges, the requester waits for
+-`services:command-result` or `services:command-error` as before. Unregistering the service still
+-rejects outstanding calls with `OpenServiceRemoteCommandDisconnectedError`.
++query's `load` calls a server-only command. The window runs as chained short ticks, so a requester
++whose own thread was blocked past it usually still handles an ack that arrived meanwhile. Once a
++peer acknowledges, the requester waits for `services:command-result` or `services:command-error` as
++before. Unregistering the service still rejects outstanding calls with
++`OpenServiceRemoteCommandDisconnectedError`.
+ 
+ A peer that receives an invoke it cannot dispatch does not stay silent: a non-delegated runtime
+ replies `services:command-unhandled` — per-service when it hosts the service but lacks that
 ```
 
-**File**: `code/frameworks/vue3-vite/src/plugins/vue-template.ts` (modified, +1/-3)
+**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +55/-0)
 ```diff
-@@ -5,9 +5,7 @@ export async function templateCompilation(): Promise<Plugin> {
-     name: 'storybook:vue-template-compilation',
-     config: () => ({
-       resolve: {
--        alias: {
--          vue: 'vue/dist/vue.esm-bundler.js',
--        },
-+        alias: [{ find: /^vue$/, replacement: 'vue/dist/vue.esm-bundler.js' }],
-       },
-     }),
-   } satisfies Plugin;
+@@ -263,6 +263,61 @@ describe('remote command requester (no local handler)', () => {
+     await expect(promise).resolves.toBe('done');
+   });
+ 
++  it.each([
++    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
++    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
++    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
++    {
++      name: 'several times in a row',
++      blocks: [
++        [0, 200],
++        [280, 400],
++        [420, 520],
++      ],
++      ackSentAtMs: 430,
++    },
++  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
++    vi.useFakeTimers();
++    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
++    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
++
++    const channel = createTestChannel();
++    installTestChannel(channel);
++
++    const service = registerService(remoteOnlyServiceDef);
++    const promise = service.commands.doThing({ value: 'hi' });
++    promise.catch(() => {});
++
++    const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
++    const startedAt = Date.now();
++
++    for (const [blockStartMs, blockEndMs] of blocks) {
++      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
++      clock.jump(blockEndMs - blockStartMs);
++      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
++        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
++        // once the block is over, after the window's overdue tick has run.
++        setTimeout(() => {
++          channel.emitExternal(SERVICE_COMMAND_ACK, {
++            serviceId: remoteOnlyServiceDef.id,
++            callId,
++            runtimeId: 'peer',
++          });
++        }, 0);
++      }
++    }
++    await vi.advanceTimersByTimeAsync(0);
++
++    channel.emitExternal(SERVICE_COMMAND_RESULT, {
++      serviceId: remoteOnlyServiceDef.id,
++      callId,
++      result: 'done',
++      runtimeId: 'peer',
++    });
++
++    await expect(promise).resolves.toBe('done');
++  });
++
+   it('rejects in-flight remote calls when the service is unregistered', async () => {
+     const channel = createTestChannel();
+     installTestChannel(channel);
+```
+
+**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +61/-17)
+```diff
+@@ -77,6 +77,15 @@ import type { ServiceId } from './types.ts';
+ /** A runtime command as seen by the transport layer: `(input) => Promise<result>`. */
+ type RuntimeCommand = (input: unknown) => Promise<unknown>;
+ 
++/** Length of one tick of the remote command ack window. */
++const REMOTE_COMMAND_ACK_TICK_MS = 50;
++
++/** Number of chained ticks the remote command ack window is split into. */
++const REMOTE_COMMAND_ACK_TICKS = 6;
++
++/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
++const REMOTE_COMMAND_ACK_LATE_MS = 10;
++
+ /**
+  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
+  *
+@@ -95,8 +104,15 @@ type RuntimeCommand = (input: unknown) => Promise<unknown>;
+  * guarantee: on an async channel the emitted ack needs an event-loop turn, which the responder's
+  * own handler can starve for the length of its synchronous prefix. Deferring handler execution to
+  * a macrotask (see `onInvoke`) is what keeps acks inside the window regardless of the handler.
++ *
++ * The requester's own thread can starve the window the same way: an ack that arrives while it is
++ * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
++ * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
++ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
++ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
++ * on the ack being handled within a tick of the block ending.
+  */
+-export const REMOTE_COMMAND_ACK_TIMEOUT_MS = 300;
++export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
+ 
+ /** A reply, or this much silence, clears the one outstanding `sync-request` per service. */
+ export const SYNC_REQUEST_SILENCE_MS = 1000;
+@@ -105,7 +121,7 @@ type PendingRemoteCommand = {
+   commandName: string;
+   resolve: (value: unknown) => void;
+   reject: (error: unknown) => void;
+-  noAckTimer: ReturnType<typeof setTimeout>;
++  cancelNoAckWindow: () => void;
+ };
+ 
+ /** The shared bits both helpers need: which service, who we are, and our sync state. */
+@@ -414,7 +430,7 @@ export function connectCommandTransport(context: {
+       return;
+     }
+     pending.delete(callId);
+-    clearTimeout(entry.noAckTimer);
++    entry.cancelNoAckWindow();
+     apply(entry);
+   };
+ 
+@@ -503,7 +519,7 @@ export function connectCommandTransport(context: {
+       return;
+     }
+ 
+-    clearTimeout(entry.noAckTimer);
++    entry.cancelNoAckWindow();
+   };
+ 
+   // Only for a delegated requester is one peer's report authoritative (the attached Storybook is
+@@ -536,19 +552,22 @@ export function connectCommandTransport(context: {
+     return new Promise<unknown>((resolve, reject) => {
+       // Reject if no peer acknowledges in time. See REMOTE_COMMAND_ACK_TIMEOUT_MS for the
+       // best-effort semantics: a slow peer may still execute the command after we reject here.
+-      const noAckTimer = setTimeout(() => {
+-        settle(callId, (entry) =>
+-          entry.reject(
+-            new OpenServiceRemoteCommandUnhandledError({
+-              serviceId,
+-              commandName: entry.commandName,
+-              delegated,
+-            })
++      pending.set(callId, {
++        commandName,
++        resolve,
++        reject,
++        cancelNoAckWindow: startNoAckWindow(() =>
++          settle(callId, (entry) =>
++            entry.reject(
++              new OpenServiceRemoteCommandUnhandledError({
++                serviceId,
++                commandName: entry.commandName,
++                delegated,
++              })
++            )
+           )
+-        );
+-      }, REMOTE_COMMAND_ACK_TIMEOUT_MS);
+-
+-      pending.set(callId, { commandName, resolve, reject, noAckTimer });
++        ),
++      });
+       channel.emit(SERVICE_COMMAND_INVOKE, {
+         serviceId,
+         commandName,
+@@ -577,7 +596,7 @@ export function connectCommandTransport(context: {
+ 
+       // Fail any still-pending remote calls so awaiters don't hang forever past teardown.
+       for (const [, entry] of pending) {
+-        clearTimeout(entry.noAckTimer);
++        entry.cancelNoAckWindow();
+         entry.reject(new OpenServiceRemoteCommandDisconnectedError({ serviceId }));
+       }
+       pending.clear();
+@@ -710,3 +729,28 @@ export function connectServiceToChannel(
+     },
+   };
+ }
++
++/** Runs the no-ack window in chained ticks and returns a function that cancels it. */
++function startNoAckWindow(onExpire: () => void): () => void {
++  let timer: ReturnType<typeof setTimeout>;
++  let graceTickUsed = false;
++  const armTick = (ticksLeft: number): void => {
++    const dueAt = Date.now() + REMOTE_COMMAND_ACK_TICK_MS;
++    timer = setTimeout(() => {
++      if (ticksLeft > 1) {
++        armTick(ticksLeft - 1);
++        return;
++      }
++      // A late last tick means this thread was blocked and an ack may
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38039** (2026-12-04): Vue3-vite: Alias only the bare vue specifier (@seanogdev)
-- **PR #38035** (2026-12-04): WC: Enable component manifest  by default (@huang-julien)
-- **PR #38029** (closed): Builder-Vite: Warm up the preview entry once the dev server listens (first story 50–150 ms sooner, manager about 45 ms later) (@kasperpeulen)
-- **PR #38026** (2026-12-04): Core: Strip query and fragment suffixes in ChangeDetectionResolverFactory (@abdul-karim-mia)
-- **PR #38024** (2026-12-04): React: Print $-prefixed args as JSX attributes in snippets (@Samsong1018)
-- **PR #38018** (2026-12-04): Skills: Leave storybook-init out of the skills repository so the install needs no skill list (@kasperpeulen)
+- **PR #38185** (2026-12-09): Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code (@kasperpeulen)
+- **PR #38183** (2026-12-09): CSF: Read the JSDoc above a CSF factories meta as the component's description (@kasperpeulen)
+- **PR #38182** (2026-12-09): Vue: Keep what the components of a typed template hold from one edit to the next (@kasperpeulen)
+- **PR #38180** (2026-12-09): CI: Keep the jobs live editing broke green (@kasperpeulen)
+- **PR #38176** (2026-12-09): Preview: Draw the first edit of a story's code in place, and drop the replay it needed (@kasperpeulen)
+- **PR #38174** (2026-12-09): Docs: Send a story's markup ready to fill, and drop what no one reads (@kasperpeulen)
 
 ---
 
@@ -943,53 +1152,73 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in resolver-factory.test.ts
+## X. Core: Give the ack window a grace tick past 10 ms of lateness
 
 **RULE**:
-When implementing operations in `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/core/src/shared/open-service/service-command-transport.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0385498`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `939d1eee`: Core: Give the ack window a grace tick past 10 ms of lateness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/services/module-graph/engine/dependency-graph/resolver-factory.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/service-command-transport.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    it('strips query and fragment suffixes from resolved file paths', async () => {
-      const a = write('src/a.ts');
-      const css = write('src/styles.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-      expect(await r.resolve(a, './styles.css?raw#section')).toBe(css);
-      expect(await r.resolve(a, './styles.css#section')).toBe(css);
-      expect(await r.resolve(a, './styles.css?url=/foo/bar')).toBe(css);
-    });
+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
+    {
+      name: 'several times in a row',
+      blocks: [
+        [0, 200],
+        [280, 400],
+        [420, 520],
+      ],
+      ackSentAtMs: 430,
+    },
+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
+    const startedAt = Date.now();
 
-    it('preserves hash characters in ancestor directories when stripping suffixes', async () => {
-      const a = write('pkg#1/src/a.ts');
-      const css = write('pkg#1/src/styles.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ projectRoot: dir });
-      expect(await r.resolve(a, './styles.css')).toBe(css);
-      expect(await r.resolve(a, './styles.css?inline')).toBe(css);
-    });
-
-    it('preserves real filenames containing `#`', async () => {
-      const a = write('src/a.ts');
-      const button = write('src/Button#v2.tsx');
-      const css = write('src/x#y.css', '.btn {}');
-      const r = new ChangeDetectionResolverFactory({ pro
+    for (const [blockStartMs, blockEndMs] of blocks) {
+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
+      clock.jump(blockEndMs - blockStartMs);
+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
+        // once the block is over, after the window's overdue tick has run.
+        setTimeout(() => {
+          chann
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    { name: 'from the start of the window', blockAtMs: 0 },
+    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
+  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
+    const blockMs = 400;
+    await vi.advanceTimersByTimeAsync(blockAtMs);
+
+    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
+    // order), and queue the ack that arrived during the block right behind the window's deadline.
+    vi.setSystemTime(Date.now() + blockMs);
+    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
+    setTimeout(() => {
+      channel.emitExternal(SERVICE_COMMAND_ACK, {
+        serviceId: remoteOnlyServiceDef.id,
+        callId,
+        runtimeId: 'peer',
+      });
+    }, ackDelayMs);
+
+    await vi.advanceTimersByTimeAsync(ackDelayMs);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0385498` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `939d1eee` are properly handled with clean fallback behavior.
 
 
 ## Consequences

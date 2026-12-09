@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T09:09:38.047Z",
+  "updated_at": "2026-12-09T09:57:22.877Z",
   "stats": {
-    "total_discovered": 16217,
-    "approved_pending_harvest": 15413,
+    "total_discovered": 16223,
+    "approved_pending_harvest": 15419,
     "harvested_count": 0,
     "rejected_count": 804,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15419,
+      "COMMUNITY_AND_EXPERT": 15425,
       "OFFICIAL_DOCUMENTATION": 455,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -351176,6 +351176,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mengangs-ipadn-learnings.md",
         "fileName": "mengangs-ipadn-learnings.md"
+      }
+    },
+    "SRC-BDA194BA1EA1": {
+      "id": "SRC-BDA194BA1EA1",
+      "url": "https://fallow.tools/docs/analysis/runtime-coverage/%60",
+      "title": "https://fallow.tools/docs/analysis/runtime-coverage/%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:56:41.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-6DAF88E259F7": {
+      "id": "SRC-6DAF88E259F7",
+      "url": "https://github.com/fallow-rs/fallow/issues/5999",
+      "title": "https://github.com/fallow-rs/fallow/issues/5999",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:56:41.200Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-D8546C4AB539": {
+      "id": "SRC-D8546C4AB539",
+      "url": "https://github.com/fallow-rs/fallow/issues/6007",
+      "title": "https://github.com/fallow-rs/fallow/issues/6007",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:56:41.377Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-33A6F7FA2178": {
+      "id": "SRC-33A6F7FA2178",
+      "url": "https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575",
+      "title": "https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:57:22.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
+      }
+    },
+    "SRC-5823D0D24989": {
+      "id": "SRC-5823D0D24989",
+      "url": "https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6",
+      "title": "https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:57:22.705Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
+      }
+    },
+    "SRC-3BF530675B83": {
+      "id": "SRC-3BF530675B83",
+      "url": "https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8",
+      "title": "https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T09:57:22.877Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
+        "fileName": "storybookjs-storybook-learnings.md"
       }
     }
   }

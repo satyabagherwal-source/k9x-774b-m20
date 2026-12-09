@@ -17453,3 +17453,7 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:35:26.332Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-8AF77D82` [Domain L] | Yes (`7a2568af...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:36:18.665Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8A320B71` [Domain H] | Yes (`5f559acf...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:37:19.347Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BCFFCA5C` [Domain H] | Yes (`c3d2f095...`) |
+| `CYCLE-20261209-CLO9` | `2026-12-09T09:55:14.745Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`94a80116...`) |
+| `CYCLE-20261209-COZU` | `2026-12-09T09:55:19.050Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13123` | Yes (`d56f3b0f...`) |
+| `CYCLE-20261209-ECCC` | `2026-12-09T09:56:35.964Z` | `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13124, Rule 13125, Rule 13126` | Yes (`13c44826...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:57:19.974Z` | `hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A5336A68` [Domain F] | Yes (`5373b1bb...`) |

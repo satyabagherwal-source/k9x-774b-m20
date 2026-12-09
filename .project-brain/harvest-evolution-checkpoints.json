@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:37:33.108Z",
+  "last_updated": "2026-12-09T09:57:24.768Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -448,7 +448,7 @@
       "staged_for_review": 1
     },
     "fallow-rs-fallow-learnings.md": {
-      "processed_at": "2026-12-08T00:44:32.423Z",
+      "processed_at": "2026-12-09T09:56:40.873Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2033,7 +2033,7 @@
       "staged_for_review": 0
     },
     "storybookjs-storybook-learnings.md": {
-      "processed_at": "2026-12-06T07:38:48.641Z",
+      "processed_at": "2026-12-09T09:57:22.368Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4383,9 +4383,9 @@
       "staged_for_review": 1
     },
     "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md": {
-      "processed_at": "2026-12-04T19:56:26.843Z",
+      "processed_at": "2026-12-09T09:57:19.974Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md": {
       "processed_at": "2026-12-04T19:57:10.402Z",
@@ -4643,7 +4643,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9192,
-  "total_canonical_promoted": 840,
-  "total_staged_for_review": 6901
+  "total_dossiers_evaluated": 9195,
+  "total_canonical_promoted": 841,
+  "total_staged_for_review": 6904
 }

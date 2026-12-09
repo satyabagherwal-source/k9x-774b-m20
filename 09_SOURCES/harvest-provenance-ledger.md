@@ -17486,3 +17486,7 @@ Every entry in this ledger must capture:
 | `learn-dom-l-8af77d82` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-09T09:35:26.332Z |
 | `learn-dom-h-8a320b71` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-09T09:36:18.665Z |
 | `learn-dom-h-bcffca5c` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-09T09:37:19.347Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `54bb32bf` | Multi-dimensional audit evidence | 2026-12-09T09:55:14.751Z |
+| `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `8de8df39` | Multi-dimensional audit evidence | 2026-12-09T09:55:19.055Z |
+| `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-09T09:56:35.970Z |
+| `learn-dom-f-a5336a68` | `project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | 2026-12-09T09:57:19.974Z |

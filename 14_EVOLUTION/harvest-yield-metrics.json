@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:34:36.903Z",
-  "total_cycles_completed": 16487,
-  "total_learnings_persisted": 16487,
-  "total_rules_promoted": 14210,
+  "last_updated": "2026-12-09T09:56:35.977Z",
+  "total_cycles_completed": 16490,
+  "total_learnings_persisted": 16490,
+  "total_rules_promoted": 14214,
   "history": [
-    {
-      "timestamp": "2026-12-08T20:13:01.946Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:26:45.895Z",
-      "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:26:56.599Z",
-      "repository": "open-policy-agent/gatekeeper",
-      "learningId": "learn-github-open-policy-agent-gatekeeper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T20:42:08.929Z",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T09:34:36.903Z",
       "repository": "google/medgemma-2-E4B-it",
       "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:55:14.858Z",
+      "repository": "fallow-rs/fallow",
+      "learningId": "learn-github-fallow-rs-fallow",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:55:19.063Z",
+      "repository": "storybookjs/storybook",
+      "learningId": "learn-github-storybookjs-storybook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:56:35.977Z",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

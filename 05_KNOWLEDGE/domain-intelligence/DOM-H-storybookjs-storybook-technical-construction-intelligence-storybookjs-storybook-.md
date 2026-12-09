@@ -4,23 +4,23 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "d6fce043",
+  "source_version": "8de8df39",
   "license": "MIT",
-  "timestamp": "2026-12-03T17:34:02.178Z",
+  "timestamp": "2026-12-09T09:55:19.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `d6fce043`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T17:34:02.178Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `8de8df39`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T09:55:19.481Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), C (Market & Business Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:34:00.442Z  
+> **Harvest Timestamp**: 2026-12-09T09:55:17.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91869 stars
+- **Stars / Engagement**: 91945 stars
 
 ---
 
@@ -569,11 +569,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38014** (2026-12-03): **[Bug]: Server docgen builds a TypeScript program for every tsconfig in the project-reference graph and runs out of memory (Vue 3, 11.0.1)**
-  *Symptoms*: ### Describe the bug  In a pnpm monorepo that uses TypeScript project references, `storybook build` with server docgen ends with `docgen worker died … ERR_WORKER_OUT_OF_MEMORY`, at the default heap and with `--max-old-space-size=8192`. Same symptom as #37401. This issue reports two causes that I measured, and what happened when I took them out.  **Cause 1: a program for every referenced tsconfig, built when the project is created.** `findMatchTSConfig` → `getReferencesChains` calls `getOrCreateConfiguredProject` for every tsconfig in the reference graph, to read its command line. `getOrCreateConfiguredProject` then runs `this.watchProgramSourceDirs(project)`, which calls `getSourceFilePaths()` → `getProgram()`. So each referenced tsconfig gets a full program at once, whether or not a component is ever extracted from it. This also happens in `storybook build`. The call is still there on `next`.  ``` getSourceFilePaths ← watchProgramSourceDirs ← getOrCreateConfiguredProject ← getCommandLine ← getReferencesChains ← findTSConfig ← findDirectIncludeTsconfig ← findMatchTSConfig ← getProjectForFile ```  **Cause 2: one file that no tsconfig lists builds every remaining program.** When `findDirectIncludeTsconfig` finds nothing, `findIndirectReferenceTsconfig` calls `hasSourceFile` on every configured project, and `hasSourceFile` builds each project's program. Here the file was a `.ts` component file next to stories, in a folder its `tsconfig.json` did not include.  ### Measurements  M
+- **Issue #38185** (2026-12-09): **Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code**
+  *Symptoms*: Part of Linear SB-2741 (Svelte). Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn-svelte example (#38177).  ## What I did  Two bugs of Svelte's live editing:  1. **A render error showed no message.** Svelte calls a boundary's `onerror` with the error and a `reset` function. `TypedMarkup.svelte` handed both to the preview's `onError(error, said)`, whose second argument is the message, so the message under the code was the `reset` function. Now it hands on the error only, and the message says what was thrown: "This does not render: currency is not defined". 2. **The shown code changed the text of a string that spans lines.** A story's code drops the indentation its lines share. It dropped it from every line, also from a line inside a string, a template literal or an attribute's value, where those spaces are part of the value. In shadcn-svelte's Code Block "Destructive" the markup is indented with tabs and the error text inside `` code={`…`} `` with four spaces; one space of each line of the text was dropped. Now a line that starts inside such a value keeps its spaces, and the indentation is that of the other lines, also where the story wraps its children in its component.  ![A render error says what was thrown](https://github.com/user-attachments/assets/251183fa-174a-4be0-9fa3-a30016119575)  Production lines: +64 −18 (net +46). Tests: +85 −1.  ## What is not fixed here  The round-trip check of the example also reports Trace "Whole Turn" as d
 
-- **Issue #38010** (2026-12-03): **Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s**
-  *Symptoms*: ## What I did  Docgen's worker thread now gets a memory limit derived from the machine: half of what the process may use (a container's limit if there is one), at most 8 GB, and only when that is more than Node's default. This helps large TypeScript 6 projects, whose TypeScript program is bigger than 70% of Node's default limit.  A large Next.js project, TypeScript 6, Node 26.14, a 60 GB machine (worker limit 8 GB instead of 4 GB), medians of 6 pairs. In `storybook dev`, four `docs show` calls alternate between the app's tsconfig and the root tsconfig:  | | `next` | This PR | | -- | -- | -- | | 1. A component of the app | 8.0 s | 7.4 s | | 2. A component under the root tsconfig | 19.3 s | 19.3 s | | 3. Another component of the app | 5.6 s | 2.1 s | | 4. Another component under the root tsconfig | 21.9 s | 2.1 s | | `storybook build` | 95.6 s | 58.2 s | | Peak memory, `storybook build` | 7.3 GB | 7.2 GB | | `storybook dev` in an 8 GB container | worker dies, root-tsconfig docs fail | all docs work |  On `next`, every switch disposes and rebuilds the TypeScript program ("recycled its TypeScript program" in 6 of 6 runs, 0 of 6 with this PR).  Memory use does not go down: the program is kept instead of rebuilt. An explicit `--max-old-space-size` still decides the worker's limit. A container's limit is respected, so a 4 GB container behaves as before. On TypeScript 7.1 nothing changes.  <details> <summary>Detailed changes</summary>  **Change** (`docgen-worker-client.ts`, one funct
+- **Issue #38183** (2026-12-09): **CSF: Read the JSDoc above a CSF factories meta as the component's description**
+  *Symptoms*: Targets the integration branch `kasper/live-editing`, not `next`. Found by the shadcn example (#38143), whose stories are CSF factories with the component's description as JSDoc above the meta and no MDX.  ## What I did  A JSDoc block above a CSF3 meta (`export default { … }`, or `const meta = { … }; export default meta`) is the component's description: on its docs page, and in what the docgen server says of the component. Above a CSF factories meta, `const meta = preview.meta({ … })`, it was not read at all.  Every reader finds that JSDoc through `CsfFile._metaStatement`: the docs description in `enrichCsfMeta`, and the component description of the docgen server for React (`buildReactComponentDocgen`), Vue 3 and Web Components (their `build-docgen.ts`). `CsfFile` set it only for `export default`. Now it also sets it for a factories meta, to the top-level statement around the `preview.meta(…)` call, so both readers take the same path as for CSF3, without a second mechanism.  | Before | After | | -- | -- | | ![The Accordion docs page before: no description under the title](https://github.com/user-attachments/assets/392c3a35-03c6-4b5a-9376-d92563536cf6) | ![The Accordion docs page after: the meta's JSDoc under the title](https://github.com/user-attachments/assets/c48369cf-1ae7-4b06-82fc-6025aadcd7a8) |  The docgen server's `core/docgen` service and `manifests/components.json` of the same builds: Accordion's `description` is absent before, and "A vertically stacked set of intera
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -590,679 +590,550 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9414dc6` (2026-12-03)
-**Commit Message**: test(change-detection): make the filename cases catch the bugs they name
+### Incident Patch 1: `939d1eee` (2026-12-08)
+**Commit Message**: Core: Give the ack window a grace tick past 10 ms of lateness
 
-The leading-space case used a path under src/, which the old trimming never touched, and the
-non-ASCII name made the test fail on next for that reason alone. Split it: non-ASCII names, a
-leading space at the repository root, and a quote in a path, each failing on next for its own
-reason.
+A block that ended 1-50 ms after the deadline still rejected, because the
+grace tick needed the last tick to be a whole tick late. It now only has to
+be later than ordinary timer jitter.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The blocked-requester tests now block the thread with clock.jump, so the
+window's tick fires late, and forward the ack in a task that starts after
+the block, as the manager does. Each case fails on the code it covers: the
+single timer, the chain without grace, the 50 ms threshold and two ticks.
 
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +34/-6)
+**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +33/-19)
 ```diff
-@@ -203,18 +203,46 @@ describe('GitDiffProvider.getChangedFiles()', () => {
-     });
+@@ -264,11 +264,22 @@ describe('remote command requester (no local handler)', () => {
    });
  
--  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-+  it('keeps paths with non-ASCII characters as git stores them', async () => {
-     write('src/Größe.tsx', 'initial');
--    write('src/ Leading.tsx', 'initial');
--    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
--    git('commit', '-qm', 'add non-ascii and leading-space files');
-+    git('add', 'src/Größe.tsx');
-+    git('commit', '-qm', 'add non-ascii file');
-     write('src/Größe.tsx', 'edited');
--    write('src/ Leading.tsx', 'edited');
-     write('src/Knöpfe.tsx', 'untracked');
+   it.each([
+-    { name: 'from the start of the window', blockAtMs: 0 },
+-    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
+-  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
++    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
++    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
++    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
++    {
++      name: 'several times in a row',
++      blocks: [
++        [0, 200],
++        [280, 400],
++        [420, 520],
++      ],
++      ackSentAtMs: 430,
++    },
++  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
+     vi.useFakeTimers();
+-    const blockMs = 400;
++    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
++    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
  
-     expect(await changedFiles()).toEqual({
--      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
-+      changed: ['src/Größe.tsx'],
-       new: ['src/Knöpfe.tsx'],
-     });
+     const channel = createTestChannel();
+     installTestChannel(channel);
+@@ -278,21 +289,24 @@ describe('remote command requester (no local handler)', () => {
+     promise.catch(() => {});
+ 
+     const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
+-    await vi.advanceTimersByTimeAsync(blockAtMs);
+-
+-    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
+-    // order), and queue the ack that arrived during the block right behind the window's deadline.
+-    vi.setSystemTime(Date.now() + blockMs);
+-    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
+-    setTimeout(() => {
+-      channel.emitExternal(SERVICE_COMMAND_ACK, {
+-        serviceId: remoteOnlyServiceDef.id,
+-        callId,
+-        runtimeId: 'peer',
+-      });
+-    }, ackDelayMs);
+-
+-    await vi.advanceTimersByTimeAsync(ackDelayMs);
++    const startedAt = Date.now();
++
++    for (const [blockStartMs, blockEndMs] of blocks) {
++      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
++      clock.jump(blockEndMs - blockStartMs);
++      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
++        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
++        // once the block is over, after the window's overdue tick has run.
++        setTimeout(() => {
++          channel.emitExternal(SERVICE_COMMAND_ACK, {
++            serviceId: remoteOnlyServiceDef.id,
++            callId,
++            runtimeId: 'peer',
++          });
++        }, 0);
++      }
++    }
++    await vi.advanceTimersByTimeAsync(0);
+ 
+     channel.emitExternal(SERVICE_COMMAND_RESULT, {
+       serviceId: remoteOnlyServiceDef.id,
+```
+
+**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +7/-4)
+```diff
+@@ -83,6 +83,9 @@ const REMOTE_COMMAND_ACK_TICK_MS = 50;
+ /** Number of chained ticks the remote command ack window is split into. */
+ const REMOTE_COMMAND_ACK_TICKS = 6;
+ 
++/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
++const REMOTE_COMMAND_ACK_LATE_MS = 10;
++
+ /**
+  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
+  *
+@@ -105,9 +108,9 @@ const REMOTE_COMMAND_ACK_TICKS = 6;
+  * The requester's own thread can starve the window the same way: an ack that arrives while it is
+  * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
+  * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
+- * before the next one. A last tick that fires more than a tick late gets one more tick, so a long
+- * block over the end of the window is covered too. This is best-effort: it relies on the ack being
+- * handled within a tick of the block ending.
++ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
++ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
++ * on the ack being handled within a tick of the block ending.
+  */
+ export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
+ 
+@@ -740,7 +743,7 @@ function startNoAckWindow(onExpire: () => void): () => void {
+       }
+       // A late last tick means this thread was blocked and an ack may be queued behind it.
+       // Only once, so a runtime whose timers always run late (hidden tab) still rejects.
+-      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_TICK_MS) {
++      if (!graceTickUsed && Date.now() - dueAt > REMOTE_COMMAND_ACK_LATE_MS) {
+         graceTickUsed = true;
+         armTick(1);
+         return;
+```
+
+---
+
+### Incident Patch 2: `c01ee435` (2026-12-08)
+**Commit Message**: Build: Upgrade react-aria-components to 1.23
+
+From 1.23.0 on, `TreeItem` passes `hasChildItems` on to `useTreeItem`. The
+sidebar needs that to keep a collapsed branch expandable while its rows are
+out of the collection.
+
+react-aria and react-stately are published in lockstep with it, so their
+resolutions move to 3.54.0 and 3.52.0. The five packages of that release are
+six days old, one day short of the age gate, so `.yarnrc.yml` preapproves
+those exact versions.
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `.yarnrc.yml` (modified, +7/-0)
+```diff
+@@ -24,6 +24,13 @@ npmMinimalAgeGate: 10080
+ npmPreapprovedPackages:
+   - "typescript"
+   - "@typescript/typescript-*"
++  # react-aria-components 1.23.0 and the packages published with it on 2 December 2026. The age
++  # gate lets them through by itself from 9 December 2026 on, and these entries then do nothing.
++  - "react-aria-components@1.23.0"
++  - "react-aria@3.54.0"
++  - "react-stately@3.52.0"
++  - "@internationalized/number@3.6.10"
++  - "@react-types/shared@3.37.1"
+ 
+ npmPublishAccess: public
+ 
+```
+
+**File**: `code/core/package.json` (modified, +3/-3)
+```diff
+@@ -399,13 +399,13 @@
+     "pretty-hrtime": "^1.0.3",
+     "qrcode.react": "^4.2.0",
+     "react": "^18.2.0",
+-    "react-aria": "^3.52.1",
+-    "react-aria-components": "^1.21.1",
++    "react-aria": "^3.54.0",
++    "react-aria-components": "^1.23.0",
+     "react-dom": "^18.2.0",
+     "react-helmet-async": "^1.3.0",
+     "react-inspector": "^6.0.0",
+     "react-router-dom": "6.15.0",
+-    "react-stately": "^3.50.0",
++    "react-stately": "^3.52.0",
+     "react-syntax-highlighter": "^15.4.5",
+     "react-textarea-autosize": "^8.3.0",
+     "react-transition-state": "^2.3.1",
+```
+
+**File**: `package.json` (modified, +2/-2)
+```diff
+@@ -63,9 +63,9 @@
+     "playwright-core": "1.58.2",
+     "polka@npm:1.0.0-next.28/@polka/url": "1.0.0-next.29",
+     "react": "^18.2.0",
+-    "react-aria": "3.52.1",
++    "react-aria": "3.54.0",
+     "react-joyride/type-fest": "~2.19",
+-    "react-stately": "3.50.0",
++    "react-stately": "3.52.0",
+     "rxjs": "^7.8.2",
+     "typescript": "^6.0.3",
+     "valibot": "^1.4.0"
+```
+
+**File**: `yarn.lock` (modified, +48/-31)
+```diff
+@@ -3371,12 +3371,12 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@internationalized/number@npm:^3.6.8":
+-  version: 3.6.8
+-  resolution: "@internationalized/number@npm:3.6.8"
++"@internationalized/number@npm:^3.6.10":
++  version: 3.6.10
++  resolution: "@internationalized/number@npm:3.6.10"
+   dependencies:
+     "@swc/helpers": "npm:^0.5.0"
+-  checksum: 10c0/c43ed927ef718be6caebfbcb3e5bb7dbb84ad49028a4433c704eacdf810b48da22d889efadb1eddcd995fd83102089a8b53e143a9cd23694b2d00d73032cd8c3
++  checksum: 10c0/6c893546f5336bddd231d14167801b7d83a052f86bac0f2a1d7493becf29ae52d1a3d298e6275dae7dca4f7de4d217a425c946d97f4839e73d875e54c43eda4c
+   languageName: node
+   linkType: hard
+ 
+@@ -6733,12 +6733,16 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.36.1":
+-  version: 3.36.1
+-  resolution: "@react-types/shared@npm:3.36.1"
++"@react-types/shared@npm:^3.34.0, @react-types/shared@npm:^3.37.1":
++  version: 3.37.1
++  resolution: "@react-types/shared@npm:3.37.1"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/377e9287025f046f3b088e73655a53813ce60f08d569094c098fd46f45d4eac1d288c5005bcb8a5a388aa9d1245763ef11e6fa86c00a2355b43f24fde447ca54
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/3adc34223221a9253f3e4c24b53cc08afefb6d745ac1d3dda13c2dbb8d5092baac1f6bb37e3126da07981d2fddb42691721f4271ec0ad6b7e6e9dbbac2021f15
+   languageName: node
+   linkType: hard
+ 
+@@ -25492,41 +25496,50 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"react-aria-components@npm:^1.21.1":
+-  version: 1.21.1
+-  resolution: "react-aria-components@npm:1.21.1"
++"react-aria-components@npm:^1.23.0":
++  version: 1.23.0
++  resolution: "react-aria-components@npm:1.23.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     client-only: "npm:^0.0.1"
+-    react-aria: "npm:3.52.1"
+-    react-stately: "npm:3.50.0"
++    react-aria: "npm:3.54.0"
++    react-stately: "npm:3.52.0"
++    use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/ce719a2f97909eb670760cc0143e9d63f70fb0458c931984803e7598db8e405b2e11f8327b35fac2334d9e93b95208647459920a98925403f926a4b0a2991909
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/49ddacabbc4654f2ad519f8cca295651141e083d7c1edc623109b3bc8953653b67bc61b0040643495c1360b1baf29ff0166cab50a7b181ad86f38df5e4b6e20f
+   languageName: node
+   linkType: hard
+ 
+-"react-aria@npm:3.52.1":
+-  version: 3.52.1
+-  resolution: "react-aria@npm:3.52.1"
++"react-aria@npm:3.54.0":
++  version: 3.54.0
++  resolution: "react-aria@npm:3.54.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+-    "@internationalized/number": "npm:^3.6.8"
++    "@internationalized/number": "npm:^3.6.10"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     aria-hidden: "npm:^1.2.3"
+     clsx: "npm:^2.0.0"
+-    react-stately: "npm:3.50.0"
++    react-stately: "npm:3.52.0"
+     use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+     react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/cb03653bbbfb047e4ffb4ba0ec63d64878261f6695c6cdff112ff6f19f95c22a20ea9893ae454c1782119ad98763f8f76d86e00334ca93d39dd53e7105ff8d1b
++  peerDependenciesMeta:
++    "@types/react":
++      optional: true
++  checksum: 10c0/9980ac3b4698b603828ecb5e426649ab77eb4b390045bc1eefaa418c24861c64a7ef0634e19592975c3a78ee18b5cb80d99c1b178ff1618f81b4f28f5b0d57c2
+   languageName: node
+   linkType: hard
+ 
+@@ -25794,19 +25807,23 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"react-stately@npm:3.50.0":
+-  version: 3.50.0
+-  resolution: "react-stately@npm:3.50.0"
++"react-stately@npm:3.52.0":
++  version: 3.52.0
++  resolution: "react-stately@npm:3.52.0"
+   dependencies:
+     "@internationalized/date": "npm:^3.12.4"
+-    "@internationalized/number": "npm:^3.6.8"
++    "@internationalized/number": "npm:^3.6.10"
+     "@internationalized/string": "npm:^3.2.10"
+-    "@react-types/shared": "npm:^3.36.1"
++    "@react-types/shared": "npm:^3.37.1"
+     "@swc/helpers": "npm:^0.5.0"
+     use-sync-external-store: "npm:^1.6.0"
+   peerDependencies:
++    "@types/react": ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+     react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
+-  checksum: 10c0/878a
+```
+
+---
+
+### Incident Patch 3: `5d114642` (2026-12-08)
+**Commit Message**: Merge pull request #38090 from storybookjs/julien/osa_ack_timeout
+
+Core: Split the remote command ack window into chained ticks
+
+**File**: `code/core/src/shared/open-service/README.md` (modified, +5/-3)
+```diff
+@@ -931,9 +931,11 @@ calls through the manager, or implement the command on a directly-connected peer
+ 
+ If no peer emits `services:command-ack` within a short window, the requester
+ rejects with `OpenServiceRemoteCommandUnhandledError` — the common case in a static build when a
+-query's `load` calls a server-only command. Once a peer acknowledges, the requester waits for
+-`services:command-result` or `services:command-error` as before. Unregistering the service still
+-rejects outstanding calls with `OpenServiceRemoteCommandDisconnectedError`.
++query's `load` calls a server-only command. The window runs as chained short ticks, so a requester
++whose own thread was blocked past it usually still handles an ack that arrived meanwhile. Once a
++peer acknowledges, the requester waits for `services:command-result` or `services:command-error` as
++before. Unregistering the service still rejects outstanding calls with
++`OpenServiceRemoteCommandDisconnectedError`.
+ 
+ A peer that receives an invoke it cannot dispatch does not stay silent: a non-delegated runtime
+ replies `services:command-unhandled` — per-service when it hosts the service but lacks that
+```
+
+**File**: `code/core/src/shared/open-service/service-command-transport.test.ts` (modified, +55/-0)
+```diff
+@@ -263,6 +263,61 @@ describe('remote command requester (no local handler)', () => {
+     await expect(promise).resolves.toBe('done');
    });
+ 
++  it.each([
++    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
++    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
++    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
++    {
++      name: 'several times in a row',
++      blocks: [
++        [0, 200],
++        [280, 400],
++        [420, 520],
++      ],
++      ackSentAtMs: 430,
++    },
++  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
++    vi.useFakeTimers();
++    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
++    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
 +
-+  it('keeps the leading space of a path at the repository root', async () => {
-+    write(' Leading.tsx', 'initial');
-+    git('add', ' Leading.tsx');
-+    git('commit', '-qm', 'add leading-space file');
-+    write(' Leading.tsx', 'edited');
-+    write(' Untracked.tsx', 'untracked');
++    const channel = createTestChannel();
++    installTestChannel(channel);
 +
-+    expect(await changedFiles()).toEqual({
-+      changed: [' Leading.tsx'],
-+      new: [' Untracked.tsx'],
++    const service = registerService(remoteOnlyServiceDef);
++    const promise = service.commands.doThing({ value: 'hi' });
++    promise.catch(() => {});
++
++    const { callId } = emittedCalls(channel, SERVICE_COMMAND_INVOKE)[0][1] as CommandInvokePayload;
++    const startedAt = Date.now();
++
++    for (const [blockStartMs, blockEndMs] of blocks) {
++      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
++      clock.jump(blockEndMs - blockStartMs);
++      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
++        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
++        // once the block is over, after the window's overdue tick has run.
++        setTimeout(() => {
++          channel.emitExternal(SERVICE_COMMAND_ACK, {
++            serviceId: remoteOnlyServiceDef.id,
++            callId,
++            runtimeId: 'peer',
++          });
++        }, 0);
++      }
++    }
++    await vi.advanceTimersByTimeAsync(0);
++
++    channel.emitExternal(SERVICE_COMMAND_RESULT, {
++      serviceId: remoteOnlyServiceDef.id,
++      callId,
++      result: 'done',
++      runtimeId: 'peer',
 +    });
++
++    await expect(promise).resolves.toBe('done');
 +  });
 +
-+  // Windows file names cannot contain `"`.
-+  it.skipIf(process.platform === 'win32')(
-+    'keeps a quote in a path, which git would otherwise quote',
-+    async () => {
-+      write('src/q"uote.tsx', 'initial');
-+      git('add', 'src/q"uote.tsx');
-+      git('commit', '-qm', 'add a file with a quote');
-+      write('src/q"uote.tsx', 'edited');
-+      write('src/un"tracked.tsx', 'untracked');
-+
-+      expect(await changedFiles()).toEqual({
-+        changed: ['src/q"uote.tsx'],
-+        new: ['src/un"tracked.tsx'],
-+      });
-+    }
-+  );
- });
+   it('rejects in-flight remote calls when the service is unregistered', async () => {
+     const channel = createTestChannel();
+     installTestChannel(channel);
 ```
 
----
-
-### Incident Patch 2: `0742ac2d` (2026-12-03)
-**Commit Message**: Merge pull request #37464 from storybookjs/norbert/storybook-ghost-story-bug-ec4867
-
-Addon Docs: Hide the Stories block when only one story is shown
-
-**File**: `code/addons/docs/src/blocks/blocks/DocsPage.stories.tsx` (modified, +36/-0)
+**File**: `code/core/src/shared/open-service/service-transport.ts` (modified, +61/-17)
 ```diff
-@@ -1,5 +1,7 @@
- import type { Meta, StoryObj } from '@storybook/react-vite';
+@@ -77,6 +77,15 @@ import type { ServiceId } from './types.ts';
+ /** A runtime command as seen by the transport layer: `(input) => Promise<result>`. */
+ type RuntimeCommand = (input: unknown) => Promise<unknown>;
  
-+import { expect } from 'storybook/test';
++/** Length of one tick of the remote command ack window. */
++const REMOTE_COMMAND_ACK_TICK_MS = 50;
 +
- import { DocsPage } from './DocsPage';
++/** Number of chained ticks the remote command ack window is split into. */
++const REMOTE_COMMAND_ACK_TICKS = 6;
++
++/** Lateness of the last tick that counts as a blocked thread rather than ordinary timer jitter. */
++const REMOTE_COMMAND_ACK_LATE_MS = 10;
++
+ /**
+  * Window for a requester to receive a `services:command-ack` before rejecting as unhandled.
+  *
+@@ -95,8 +104,15 @@ type RuntimeCommand = (input: unknown) => Promise<unknown>;
+  * guarantee: on an async channel the emitted ack needs an event-loop turn, which the responder's
+  * own handler can starve for the length of its synchronous prefix. Deferring handler execution to
+  * a macrotask (see `onInvoke`) is what keeps acks inside the window regardless of the handler.
++ *
++ * The requester's own thread can starve the window the same way: an ack that arrives while it is
++ * blocked waits behind the expired timer. The window is therefore counted in chained ticks of
++ * {@link REMOTE_COMMAND_ACK_TICK_MS}, so a long block usually costs one tick and the queued ack runs
++ * before the next one. A last tick that fires more than {@link REMOTE_COMMAND_ACK_LATE_MS} late gets
++ * one more tick, so a block over the end of the window is covered too. This is best-effort: it relies
++ * on the ack being handled within a tick of the block ending.
+  */
+-export const REMOTE_COMMAND_ACK_TIMEOUT_MS = 300;
++export const REMOTE_COMMAND_ACK_TIMEOUT_MS = REMOTE_COMMAND_ACK_TICK_MS * REMOTE_COMMAND_ACK_TICKS;
  
- const meta = {
-@@ -27,3 +29,37 @@ export const SingleStory: Story = {
-     relativeCsfPaths: ['../examples/DocsPageParameters.stories'],
-   },
+ /** A reply, or this much silence, clears the one outstanding `sync-request` per service. */
+ export const SYNC_REQUEST_SILENCE_MS = 1000;
+@@ -105,7 +121,7 @@ type PendingRemoteCommand = {
+   commandName: string;
+   resolve: (value: unknown) => void;
+   reject: (error: unknown) => void;
+-  noAckTimer: ReturnType<typeof setTimeout>;
++  cancelNoAckWindow: () => void;
  };
-+export const SingleStoryWithHiddenStory: Story = {
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageHiddenStory.stories'],
-+    chromatic: { disableSnapshot: false },
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByText('This is the description for the visible story')
-+    ).toBeVisible();
-+    await expect(
-+      canvas.queryByText('This is the description for the hidden story')
-+    ).not.toBeInTheDocument();
-+    await expect(
-+      canvas.queryByRole('heading', { level: 2, name: /Stories/ })
-+    ).not.toBeInTheDocument();
-+  },
-+};
-+export const PrimaryStoryLeftOutOfStories: Story = {
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
-+    chromatic: { disableSnapshot: false },
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByRole('heading', { level: 2, name: /Stories/ })
-+    ).toBeInTheDocument();
-+    await expect(
-+      await canvas.findByText('This is the description for the other story')
-+    ).toBeVisible();
-+    await expect(
-+      canvas.queryByText('This is the description for the mount story')
-+    ).not.toBeInTheDocument();
-+  },
-+};
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/DocsPage.tsx` (modified, +5/-5)
-```diff
-@@ -7,19 +7,19 @@ import { Primary } from './Primary';
- import { Stories } from './Stories';
- import { Subtitle } from './Subtitle';
- import { Title } from './Title';
--import { useOf } from './useOf';
-+import { useDocsStories } from './useDocsStories.ts';
-+import { usePrimaryStory } from './usePrimaryStory.ts';
  
- export const DocsPage: FC = () => {
--  const resolvedOf = useOf('meta', ['meta']);
--  const { stories } = resolvedOf.csfFile;
--  const isSingleStory = Object.keys(stories).length === 1;
-+  const primaryStory = usePrimaryStory();
-+  const isSingleStory = useDocsStories({ includePrimary: false }).length === 0;
+ /** The shared bits both helpers need: which service, who we are, and our sync state. */
+@@ -414,7 +430,7 @@ export function connectCommandTransport(context: {
+       return;
+     }
+     pending.delete(callId);
+-    clearTimeout(entry.noAckTimer);
++    entry.cancelNoAckWindow();
+     apply(entry);
+   };
  
-   return (
-     <>
-       <Title />
-       <Subtitle />
-       <Description of="meta" />
--      {isSingleStory ? <Description of="story" /> : null}
-+      {isSingleStory && primaryStory ? <Description of={primaryStory.moduleExport} /> : null}
-       <Primary />
-       <Controls />
-       {isSingleStory ? null : <Stories />}
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/Stories.stories.tsx` (modified, +13/-0)
-```diff
-@@ -1,5 +1,7 @@
- import type { Meta, StoryObj } from '@storybook/react-vite';
+@@ -503,7 +519,7 @@ export function connectCommandTransport(context: {
+       return;
+     }
  
-+import { expect } from 'storybook/test';
-+
- import { Stories } from './Stories';
+-    clearTimeout(entry.noAckTimer);
++    entry.cancelNoAckWindow();
+   };
  
- const meta = {
-@@ -28,6 +30,17 @@ export const WithoutPrimary: Story = {
-     relativeCsfPaths: ['../examples/Button.stories'],
-   },
- };
-+export const WithoutPrimaryWhenPrimaryUsesMount: Story = {
-+  args: { includePrimary: false },
-+  parameters: {
-+    relativeCsfPaths: ['../examples/DocsPageMountPrimary.stories'],
-+  },
-+  play: async ({ canvas }) => {
-+    await expect(
-+      await canvas.findByText('This is the description for the other story')
-+    ).toBeVisible();
-+  },
-+};
- export const DifferentToolbars: Story = {
-   parameters: {
-     relativeCsfPaths: ['../examples/StoriesParameters.stories'],
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/Stories.tsx` (modified, +3/-30)
-```diff
-@@ -1,45 +1,18 @@
- import type { FC, ReactElement } from 'react';
--import React, { useContext } from 'react';
-+import React from 'react';
- 
--import { Tag } from 'storybook/internal/preview-api';
+   // Only for a delegated requester is one peer's report authoritative (the attached Storybook is
+@@ -536,19 +552,22 @@ export function connectCommandTransport(context: {
+     return new Promise<unknown>((resolve, reject) => {
+       // Reject if no peer acknowledges in time. See REMOTE_COMMAND_ACK_TIMEOUT_MS for the
+       // best-effort semantics: a slow peer may still execute the command after we reject here.
+-      const noAckTimer = setTimeout(() => {
+-        settle(callId, (entry) =>
+-          entry.reject(
+-            new OpenServiceRemoteCommandUnhandledError({
+-              serviceId,
+-              commandName: entry.commandName,
+-              delegated,
+-            })
++      pending.set(callId, {
++        commandName,
++        resolve,
++        reject,
++        cancelNoAckWindow: startNoAckWindow(() =>
++          settle(callId, (entry) =>
++            entry.reject(
++              new OpenServiceRemoteCommandUnhandledError({
++                serviceId,
++                commandName: entry.commandName,
++                delegated,
++              })
++            )
+           )
+-        );
+-      }, REMOTE_COMMAND_ACK_TIMEOUT_MS);
 -
--import { DocsContext } from './DocsContext';
- import { DocsStory } from './DocsStory';
- import { Heading } from './Heading';
-+import { useDocsStories } from './useDocsStories.ts';
- import { withMdxComponentOverride } from './with-mdx-component-override';
--import type { DocsParameters } from '../../types.ts';
- 
- interface StoriesProps {
-   title?: ReactElement | string;
-   includePrimary?: boolean;
- }
- 
- const StoriesImpl: FC<StoriesProps> = ({ title = 'Stories', includePrimary = true }) => {
--  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
--
--  let stories = componentStories();
--  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
--    ?.filter;
--  if (filter) {
--    stories = stories.filter((story) => filter(story, getStoryContext(story)));
--  }
--  // NOTE: this should be part of the default filter function. However, there is currently
--  // no way to distinguish a Stories block in an autodocs page from Stories in an MDX file
--  // making https://github.com/storybookjs/storybook/pull/26634 an unintentional breaking change.
--  //
--  // The new behavior here is that if NONE of the stories in the autodocs page are tagged
--  // with 'autodocs', we show all stories. If ANY of the stories have autodocs then we use
--  // the new behavior.
--  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
--  if (hasAutodocsTaggedStory) {
--    // Don't show stories where mount is used in docs.
--    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
--    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
--  }
--
--  if (!includePrimary) {
--    stories = stories.slice(1);
--  }
-+  const stories = useDocsStories({ includePrimary });
- 
-   if (!stories || stories.length === 0) {
-     return null;
-```
-
-**File**: `code/addons/docs/src/blocks/blocks/useDocsStories.ts` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+import { useContext } from 'react';
-+
-+import { Tag } from 'storybook/internal/preview-api';
-+import type { PreparedStory } from 'storybook/internal/types';
-+
-+import { DocsContext } from './DocsContext.ts';
-+import { usePrimaryStory } from './usePrimaryStory.ts';
-+import type { DocsParameters } from '../../types.ts';
-+
-+// The stories the `Stories` block lists on the current docs page.
-+export const useDocsStories = ({ includePrimary = true } = {}): PreparedStory[] => {
-+  const { componentStories, projectAnnotations, getStoryContext } = useContext(DocsContext);
-+  const primaryStory = usePrimaryStory();
-+
-+  let stories = componentStories();
-+  const filter = (projectAnnotations.parameters as DocsParameters | undefined)?.docs?.stories
-+    ?.filter;
-+  if (filter) {
-+    stories = stories.filter((story) => filter(story, getStoryContext(story)));
-+  }
-+  // NOTE: `DocsContext.filterByAutodocs` tells autodocs pages from MDX pages, and `usePrimaryStory`
-+  // uses it. This list still keys off whether ANY story has the 'autodocs' tag: when none does, all
-+  // stories are shown, as before https://github.com/storybookjs/storybook/pull/26634. Switching to
-+  // `filterByAutodocs` would change which stories `Stories` lists on MDX pages.
-+  const hasAutodocsTaggedStory = stories.some((story) => story.tags?.includes(Tag.AUTODOCS));
-+  if (hasAutodocsTaggedStory) {
-+    // Don't show stories where mount is used in docs.
-+    // As the play function is not running in docs, and when mount is used, the mounting is happening in play itself.
-+    stories = stories.filter((story) => story.tags?.includes(Tag.AUTODOCS) && !story.usesMount);
-+  }
-+  return includePrimary ? stories : stories.filter((story) => story.id !== primaryStory?.id);
-+};
-```
-
-**File**: `code/addons/docs/src/blocks/examples/DocsPageHiddenStory.stories.tsx` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import type { Meta, StoryObj } from '@storybook/react-vite';
-+
-+import { EmptyExample } from './EmptyExample.tsx';
-+
-+/** One story on the docs page, one story opted out of it with `!autodocs` */
-+const meta = {
-+  title: 'examples/DocsPage with a hidden story',
-+  component: EmptyExample,
-+  parameters: { chromatic: { disableSnapshot: true } },
-+  tags: ['autodocs'],
-+} satisfies Meta<typeof EmptyExample>;
-+export default meta;
-+
-+type Story = StoryObj<typeof meta>;
-+
-+/** This is the description for the hidden story */
-+export const Hidden: Story = {
-+  tags: ['!autodocs'],
-+};
-+
-+/** This is the description for the visible story */
-+export const Visible: Story = {};
-```
-
-**File**: `code/addons/docs/src/blocks/examples/DocsPageMountPrimary.stories.tsx` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+import type { Meta, StoryObj } from '@storybook/react-vite';
-+
-+import { EmptyExample } from './EmptyExample.tsx';
-+
-+/** The primary story uses mount, so the Stories block leaves it out */
-+const meta = {
-+  title: 'examples/DocsPage with a mount primary story',
-+  component: EmptyExample,
-+  parameters: { chromatic: { disableSnapshot: true } },
-+  tags: ['autodocs'],
-+} satisfies Meta<typeof EmptyExample>;
-+export default meta;
-+
-+type Story = StoryObj<typeof meta>;
-+
-+/** This is the description for the mount story */
-+export const WithMount: Story = {
-+  play: async ({ mount }) => {
-+    await mount();
-+  },
-+};
-+
-+/** This is the description for the other story */
-+export const Other: Story = {};
-```
-
-**File**: `code/e2e-sandbox/tags.spec.ts` (modified, +2/-2)
-```diff
-@@ -25,8 +25,8 @@ test.describe('tags', () => {
-     const preview = sbPage.previewRoot();
- 
-     await expect(preview.locator('#anchor--core-tags-add--dev')).toHaveCount(0);
--    // FIXME: shows as primary story and also in stories, inconsistent btw dev/CI?
--    await expect(preview.locator('#anchor--core-tags-add--autodocs')).not.toHaveCount(0);
-+    await expect(preview.locator('#anchor--primary--core-tags-add--autodocs')).toHaveCount(1);
-+    await expect(preview.locator('#anchor--core-tags-add--autodocs')).toHaveCount(0);
-     await expect(preview.locator('#anchor--core-tags-add--test')).toHaveCount(0);
-   });
- 
-```
-
----
-
-### Incident Patch 3: `c287d260` (2026-12-03)
-**Commit Message**: fix(change-detection): use -z on existing git commands instead of porcelain v2
-
-Pass -z to the existing git diff --name-only and git ls-files calls and split on NUL without trimming. This fixes non-ASCII, quoted, and space-padded filenames without rewriting GitDiffProvider to parse git status --porcelain=v2, keeping git config behavior, ordering, and git version compatibility identical to next.
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.since.test.ts` (modified, +3/-2)
-```diff
-@@ -28,7 +28,7 @@ async function changedFiles(since?: string, cwd = repo) {
- }
- 
- beforeEach(() => {
--  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
-+  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
-   // what these tests see.
-   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
-   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
-@@ -113,13 +113,14 @@ describe('GitDiffProvider.getChangedFiles(since)', () => {
-   });
- 
-   it('keeps paths with non-ASCII characters as git stores them', async () => {
-+    git('mv', 'app/src/Button.tsx', 'app/src/Über.tsx');
-     write('app/src/Größe.tsx', 'committed');
-     git('add', '-A');
-     git('commit', '-qm', 'feature work');
-     write('app/src/Knöpfe.tsx', 'untracked');
- 
-     expect(await changedFiles('main')).toEqual({
--      changed: [],
-+      changed: ['app/src/Über.tsx'],
-       new: ['app/src/Größe.tsx', 'app/src/Knöpfe.tsx'],
-     });
-   });
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.test.ts` (modified, +35/-31)
-```diff
-@@ -126,21 +126,22 @@ function getLatestWatcherByPath(
- 
- describe('GitDiffProvider', () => {
-   let repoRootResult: ExecaMockResult;
--  let changedFilesResult: ExecaMockResult;
-+  let stagedResult: ExecaMockResult;
-+  let unstagedResult: ExecaMockResult;
-+  let untrackedResult: ExecaMockResult;
-+  let stagedAddedResult: ExecaMockResult;
-+  let intentToAddResult: ExecaMockResult;
-   let headCommitResult: ExecaMockResult;
-   let statusPorcelainResult: ExecaMockResult;
- 
-   beforeEach(() => {
-     vi.clearAllMocks();
-     repoRootResult = resolved('/repo');
--    changedFilesResult = resolved(
--      [
--        '1 MM N... 100644 100644 100644 1111111 2222222 src/Button.tsx',
--        '1 A. N... 000000 100644 100644 0000000 3333333 src/NewButton.stories.tsx',
--        '? src/Button.css',
--        '',
--      ].join('\0')
--    );
-+    stagedResult = resolved('src/Button.tsx\0');
-+    unstagedResult = resolved('src/Button.tsx\0');
-+    untrackedResult = resolved('src/Button.css\0');
-+    stagedAddedResult = resolved('src/NewButton.stories.tsx\0');
-+    intentToAddResult = resolved('');
-     headCommitResult = resolved('abc123\n');
-     statusPorcelainResult = resolved('');
- 
-@@ -150,13 +151,21 @@ describe('GitDiffProvider', () => {
-       const result =
-         gitArgs === 'rev-parse --show-toplevel'
-           ? repoRootResult
--          : gitArgs === 'status --porcelain=v2 -z -uall'
--            ? changedFilesResult
--            : gitArgs === 'rev-parse HEAD'
--              ? headCommitResult
--              : gitArgs === 'status --porcelain'
--                ? statusPorcelainResult
--                : undefined;
-+          : gitArgs === 'diff --name-only -z --diff-filter=ad --cached'
-+            ? stagedResult
-+            : gitArgs === 'diff --name-only -z --diff-filter=ad'
-+              ? unstagedResult
-+              : gitArgs === 'ls-files --others --exclude-standard -z'
-+                ? untrackedResult
-+                : gitArgs === 'diff --name-only -z --diff-filter=A --cached'
-+                  ? stagedAddedResult
-+                  : gitArgs === 'diff --name-only -z --diff-filter=A'
-+                    ? intentToAddResult
-+                    : gitArgs === 'rev-parse HEAD'
-+                      ? headCommitResult
-+                      : gitArgs === 'status --porcelain'
-+                        ? statusPorcelainResult
-+                        : undefined;
- 
-       if (!result) {
-         throw new Error(`Unexpected git args: ${gitArgs}`);
-@@ -174,7 +183,7 @@ describe('GitDiffProvider', () => {
-     vi.clearAllMocks();
-   });
- 
--  it('returns changed and new files', async () => {
-+  it('returns changed and new files without overlap', async () => {
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).resolves.toEqual({
-@@ -183,20 +192,13 @@ describe('GitDiffProvider', () => {
-     });
-   });
- 
--  it('reads renamed files by their new path, and paths with spaces whole', async () => {
--    changedFilesResult = resolved(
--      [
--        '2 R. N... 100644 100644 100644 1111111 1111111 R100 src/New Name.tsx',
--        'src/Old Name.tsx',
--        '1 .A N... 000000 000000 100644 0000000 0000000 src/Intent To Add.ts',
--        '',
--      ].join('\0')
--    );
-+  it('includes intent-to-add files in new', async () => {
-+    intentToAddResult = resolved('src/IntentToAdd.ts\0');
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).resolves.toEqual({
--      changed: new Set(['src/New Name.tsx']),
--      new: new Set(['src/Intent To Add.ts']),
-+      changed: new Set(['src/Button.tsx']),
-+      new: new Set(['src/Button.css', 'src/NewButton.stories.tsx', 'src/IntentToAdd.ts']),
-     });
-   });
- 
-@@ -231,15 +233,17 @@ describe('GitDiffProvider', () => {
-     );
-   });
- 
--  it('attributes git status failures to the specific git command', async () => {
--    changedFilesResult = rejected(new Error('index is locked'));
-+  it('attributes staged diff failures to the specific git command', async () => {
-+    stagedResult = rejected(new Error('index is locked'));
- 
-     const provider = new GitDiffProvider('/repo');
- 
-     await expect(provider.getChangedFiles()).rejects.toEqual(
-       expect.objectContaining({
-         name: 'ChangeDetectionFailureError',
--        message: expect.stringContaining('git status --porcelain=v2 -z -uall failed'),
-+        message: expect.stringContaining(
-+          'git diff --name-only -z --diff-filter=ad --cached failed'
+-      pending.set(callId, { commandName, resolve, reject, noAckTimer });
 +        ),
-       })
-     );
-     await expect(provider.getChangedFiles()).rejects.toBeInstanceOf(ChangeDetectionFailureError);
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.ts` (modified, +33/-120)
-```diff
-@@ -21,114 +21,9 @@ type GitFileSystem = {
-   stat: typeof stat;
- };
++      });
+       channel.emit(SERVICE_COMMAND_INVOKE, {
+         serviceId,
+         commandName,
+@@ -577,7 +596,7 @@ export function connectCommandTransport(context: {
  
--// Git's `-z` output: NUL-separated fields, paths as stored, never quoted.
--function splitNul(stdout: string): string[] {
--  return stdout.split('\0').filter(Boolean);
--}
--
--// The entry's path, after the given number of space-separated fields.
--function pathAfterFields(entry: string, fields: number): string {
--  let start = 0;
--  for (let field = 0; field < fields; field++) {
--    start = entry.indexOf(' ', start) + 1;
--  }
--  return entry.slice(start);
--}
--
--// The status code of a file that changed but was not added or deleted: modified, type-changed,
--// renamed or copied.
--function isChange(code: string): boolean {
--  return 'MTRC'.includes(code);
--}
--
--// Merges two lists of paths that are each in git's byte order.
--function mergeInPathOrder(a: string[], b: string[]): string[] {
--  const merged: string[] = [];
--  let [i, j] = [0, 0];
--  while (i < a.length && j < b.length) {
--    merged.push(Buffer.compare(Buffer.from(a[i]), Buffer.from(b[j])) <= 0 ? a[i++] : b[j++]);
--  }
--  return [...merged, ...a.slice(i), ...b.slice(j)];
--}
--
--// Sorts `git status --porcelain=v2 -z -uall` entries: modified, type-changed, renamed or copied
--// files, staged or not, are changed (by their new path); added, intent-to-add and untracked files
--// are new; files with a merge conflict are changed; deleted files are left out; a submodule with
--// only untracked files is not changed. The sets are in the order `git diff` lists them (staged
--// before unstaged, each in path order; added before intent-to-add before untracked), because
--// callers show only the first files.
--function parseStatus(stdout: string): GitDiffResult {
--  const stagedChanged: string[] = [];
--  const unmerged: string[] = [];
--  const unstagedChanged: string[] = [];
--  const stagedAdded: string[] = [];
--  const intentToAdd: string[] = [];
--  const untracked: string[] = [];
--  const addTracked = (entry: string, path: string) => {
--    const [staged, unstaged] = [entry[2], entry[3]];
--    // `N...` for a file; `S<commit><tracked><untracked>` for a submodule.
--    const submodule = entry.slice(5, 9);
--    const worktreeChanged =
--      submodule[0] === 'S' ? submodule[1] === 'C' || submodule[2] === 'M' : isChange(unstaged);
--    if (isChange(staged)) {
--      stagedChanged.push(path);
--    } else if (staged === 'A') {
--      stagedAdded.push(path);
--    }
--    if (worktreeChanged) {
--      unstagedChanged.push(path);
--    } else if (unstaged === 'A') {
--      intentToAdd.push(path);
--    }
--  };
--  const entries = splitNul(stdout);
--  for (let i = 0; i < entries.length; i++) {
--    const entry = entries[i];
--    switch (entry[0]) {
--      case '1':
--        addTracked(entry, pathAfterFields(entry, 8));
--        break;
--      case '2':
--        addTracked(entry, pathAfterFields(entry, 9));
--        // A rename or copy is followed by its original path.
--        i++;
--        break;
--      case 'u':
--        unmerged.push(pathAfterFields(entry, 10));
--        break;
--      case '?':
--        untracked.push(pathAfterFields(entry, 1));
--        break;
--      default:
--      // Headers (`#`) are not changes.
--    }
--  }
--  return {
--    // Git lists unmerged files after the others; `git diff` lists them in path order.
--    changed: new Set([...mergeInPathOrder(stagedChanged, unmerged), ...unstagedChanged]),
--    new: new Set([...stagedAdded, ...intentToAdd, ...untracked]),
--  };
--}
--
--// Sorts `git diff --name-status -z` entries: added files are new, deleted files are left out, and
--// every other file is changed (a rename or copy by its new path).
--function parseNameStatus(stdout: string): GitDiffResult {
--  const result: GitDiffResult = { changed: new Set(), new: new Set() };
--  const fields = splitNul(stdout);
--  let i = 0;
--  while (i < fields.length) {
--    const status = fields[i][0];
--    // A rename or copy names the original path, then the new one.
--    const entryLength = 'RC'.includes(status) ? 3 : 2;
--    const path = fields[i + entryLength - 1];
--    i += entryLength;
--    if (status === 'A') {
--      result.new.add(path);
--    } else if (status !== 'D') {
--      result.changed.add(path);
--    }
--  }
--  return result;
-+// Git's `-z` output is NUL-separated and unquoted, preserving spaces and non-ASCII paths.
-+function parseChangedFiles(stdout: string): Set<string> {
-+  return new Set(stdout.split('\0').filter(Boolean));
+       // Fail any still-pending remote calls so awaiters don't hang forever past teardown.
+       for (const [, entry] of pending) {
+-        clearTimeout(entry.noAckTimer);
++        entry.cancelNoAckWindow();
+         entry.reject(new OpenServiceRemoteCommandDisconnectedError({ serviceId }));
+       }
+       pending.clear();
+@@ -710,3 +729,28 @@ export function connectServiceToChannel(
+     },
+   };
  }
- 
- export class GitDiffProvider {
-@@ -179,22 +74,40 @@ export class GitDiffProvider {
-     const repoRoot = await this.getRepoRoot();
-     const runGitCommand = (args: string[]) => this.runGitCommand(repoRoot, args);
- 
--    if (since === undefined) {
--      return parseStatus((await runGitCommand(['status', '--porcelain=v2', '-z', '-uall'])).stdout);
-+    if (since !== undefined) {
-+      // The working tree against the fork point, so a file that was committed on the branch and
-+      // deleted since is left out, as any other deleted file.
-+      const forkPoi
-```
-
-**File**: `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts` (modified, +12/-3)
-```diff
-@@ -35,7 +35,7 @@ async function changedFiles(cwd = repo) {
- }
- 
- beforeEach(() => {
--  // The developer's own git config, such as `status.renames` or `core.quotePath`, must not change
-+  // The developer's own git config, such as `diff.renames` or `core.quotePath`, must not change
-   // what these tests see.
-   vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
-   vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
-@@ -203,9 +203,18 @@ describe('GitDiffProvider.getChangedFiles()', () => {
-     });
-   });
- 
--  it('keeps a path with non-ASCII characters as git stores it', async () => {
-+  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-+    write('src/Größe.tsx', 'initial');
-+    write('src/ Leading.tsx', 'initial');
-+    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
-+    git('commit', '-qm', 'add non-ascii and leading-space files');
-+    write('src/Größe.tsx', 'edited');
-+    write('src/ Leading.tsx', 'edited');
-     write('src/Knöpfe.tsx', 'untracked');
- 
--    expect(await changedFiles()).toEqual({ changed: [], new: ['src/Knöpfe.tsx'] });
-+    expect(await changedFiles()).toEqual({
-+      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
-+      new: ['src/Knöpfe.tsx'],
-+    });
-   });
- });
++
++/** Runs the no-ack window in chained ticks and returns a function that cancels it. */
++function startNoAckWindow(onExpire: () => void): () => void {
++  let timer: ReturnType<typeof setTimeout>;
++  let graceTickUsed = false;
++  const armTick = (ticksLeft: number): void => {
++    const dueAt = Date.now() + REMOTE_COMMAND_ACK_TICK_MS;
++    timer = setTimeout(() => {
++      if (ticksLeft > 1) {
++        armTick(ticksLeft - 1);
++        return;
++      }
++      // A late last tick means this thread was blocked and an ack may
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38010** (2026-12-03): Docgen: Size the worker's heap from the machine, build 95.6 s → 58.2 s (@kasperpeulen)
-- **PR #38006** (2026-12-03): Docgen: Add typescript.docgenTsconfig to select the tsconfig of server docgen (@seanogdev)
-- **PR #38005** (2026-12-03): CI: Refresh chromatic lockfile resolution to 18.15.6 to fix nightly E2BIG (@obvious-autobuild[bot])
-- **PR #38000** (closed): CI: Start CircleCI for fork PRs only on a team member's label (@ndelangen)
-- **PR #37997** (2026-12-03): Core: Cut the dev server's freeze after a file edit from 39 s to 2.2 s in large projects (@kasperpeulen)
-- **PR #37996** (closed): Core: Skip re-reading built snapshots and needless re-parses in storybook build, 0.5 s faster on TS 6 and no measurable change on TS 7.1 in a large project (@kasperpeulen)
+- **PR #38185** (2026-12-09): Svelte: Say what drawing typed markup throws, and keep the spaces of a string in a story's code (@kasperpeulen)
+- **PR #38183** (2026-12-09): CSF: Read the JSDoc above a CSF factories meta as the component's description (@kasperpeulen)
+- **PR #38182** (2026-12-09): Vue: Keep what the components of a typed template hold from one edit to the next (@kasperpeulen)
+- **PR #38180** (2026-12-09): CI: Keep the jobs live editing broke green (@kasperpeulen)
+- **PR #38176** (2026-12-09): Preview: Draw the first edit of a story's code in place, and drop the replay it needed (@kasperpeulen)
+- **PR #38174** (2026-12-09): Docs: Send a story's markup ready to fill, and drop what no one reads (@kasperpeulen)
 
 ---
 
@@ -1282,69 +1153,73 @@ Pass -z to the existing git diff --name-only and git ls-files calls and split on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(change-detection): make the filename cases catch the bugs they name
+## X. Core: Give the ack window a grace tick past 10 ms of lateness
 
 **RULE**:
-When implementing operations in `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/core/src/shared/open-service/service-command-transport.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9414dc6`: test(change-detection): make the filename cases catch the bugs they name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `939d1eee`: Core: Give the ack window a grace tick past 10 ms of lateness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/core-server/change-detection/GitDiffProvider.uncommitted.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/core/src/shared/open-service/service-command-transport.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  it('keeps paths with non-ASCII characters as git stores them', async () => {
-    git('add', 'src/Größe.tsx');
-    git('commit', '-qm', 'add non-ascii file');
-      changed: ['src/Größe.tsx'],
+    { name: 'from the start of the window', blocks: [[0, 400]], ackSentAtMs: 100 },
+    { name: 'over the end of the window', blocks: [[260, 700]], ackSentAtMs: 270 },
+    { name: 'until just after the end of the window', blocks: [[260, 340]], ackSentAtMs: 270 },
+    {
+      name: 'several times in a row',
+      blocks: [
+        [0, 200],
+        [280, 400],
+        [420, 520],
+      ],
+      ackSentAtMs: 430,
+    },
+  ])('resolves when the requester is blocked $name', async ({ blocks, ackSentAtMs }) => {
+    // `jump` blocks the thread: timers due meanwhile fire once, late, when the block ends.
+    const { clock } = setTimeout as unknown as { clock: { jump: (ms: number) => void } };
+    const startedAt = Date.now();
 
-  it('keeps the leading space of a path at the repository root', async () => {
-    write(' Leading.tsx', 'initial');
-    git('add', ' Leading.tsx');
-    git('commit', '-qm', 'add leading-space file');
-    write(' Leading.tsx', 'edited');
-    write(' Untracked.tsx', 'untracked');
-
-    expect(await changedFiles()).toEqual({
-      changed: [' Leading.tsx'],
-      new: [' Untracked.tsx'],
-    });
-  });
-
-  // Windows file names cannot contain `"`.
-  it.skipIf(process.platform === 'win32')(
-    'keeps a quote in a path, which git would otherwise quote',
-    async () => {
-      write('src/q"uote.tsx', 'initial');
-      git('add', 'src/q"uote.tsx');
-      git('commit', '-qm', 'add a file with a quote');
-      write('src/q"uote.tsx', 'edited');
-      write('src/un"tracked.tsx', 'untracked');
-
-      expect(await changedFiles()).toEqual({
-        changed: ['src/q"uote.tsx'],
-        new: ['src/un"tracked.tsx'],
-      });
-    }
-  );
+    for (const [blockStartMs, blockEndMs] of blocks) {
+      await vi.advanceTimersByTimeAsync(blockStartMs - (Date.now() - startedAt));
+      clock.jump(blockEndMs - blockStartMs);
+      if (ackSentAtMs >= blockStartMs && ackSentAtMs < blockEndMs) {
+        // The ack sent during the block is forwarded (manager -> preview) by a task that only starts
+        // once the block is over, after the window's overdue tick has run.
+        setTimeout(() => {
+          chann
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  it('keeps paths with non-ASCII characters and leading spaces as git stores them', async () => {
-    write('src/ Leading.tsx', 'initial');
-    git('add', 'src/Größe.tsx', 'src/ Leading.tsx');
-    git('commit', '-qm', 'add non-ascii and leading-space files');
-    write('src/ Leading.tsx', 'edited');
-      changed: ['src/ Leading.tsx', 'src/Größe.tsx'],
+    { name: 'from the start of the window', blockAtMs: 0 },
+    { name: 'over the end of the window', blockAtMs: REMOTE_COMMAND_ACK_TIMEOUT_MS - 10 },
+  ])('resolves when the requester is blocked $name', async ({ blockAtMs }) => {
+    const blockMs = 400;
+    await vi.advanceTimersByTimeAsync(blockAtMs);
+
+    // Fake timers cannot block the thread: jump the wall clock (pending timers keep their relative
+    // order), and queue the ack that arrived during the block right behind the window's deadline.
+    vi.setSystemTime(Date.now() + blockMs);
+    const ackDelayMs = REMOTE_COMMAND_ACK_TIMEOUT_MS - blockAtMs;
+    setTimeout(() => {
+      channel.emitExternal(SERVICE_COMMAND_ACK, {
+        serviceId: remoteOnlyServiceDef.id,
+        callId,
+        runtimeId: 'peer',
+      });
+    }, ackDelayMs);
+
+    await vi.advanceTimersByTimeAsync(ackDelayMs);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9414dc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `939d1eee` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

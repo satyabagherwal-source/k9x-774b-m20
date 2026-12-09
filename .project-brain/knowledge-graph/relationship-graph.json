@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T09:37:19.342Z",
+  "updated_at": "2026-12-09T09:57:19.968Z",
   "statistics": {
-    "total_nodes": 844,
+    "total_nodes": 845,
     "total_edges": 310,
     "domain_distribution": {
       "D": 460,
@@ -14,7 +14,7 @@
       "K": 69,
       "L": 16,
       "G": 1,
-      "F": 49,
+      "F": 50,
       "B": 9,
       "E": 3,
       "I": 19,
@@ -18824,6 +18824,28 @@
       ],
       "created_at": "2026-12-09T09:37:19.342Z",
       "updated_at": "2026-12-09T09:37:19.342Z"
+    },
+    "DOM-F-A5336A68": {
+      "id": "DOM-F-A5336A68",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Infinite Generative Runaway via Dropped ChatML Stop Token (BUG-GGUF-02)",
+      "summary": "Standard conversion tools defaulted `eos_token_id` to Hugging Face `config.eos_token_id` without setting the GGUF array of stop tokens or fa -> Tokenizer metadata must capture all multi-turn delimiting tokens; chat models require stopping rules for both turn-end and sequence-end toke",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:56:42.897Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-qwen4-35b-a3b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-09T09:57:19.968Z",
+      "updated_at": "2026-12-09T09:57:19.968Z"
     }
   },
   "edges": [

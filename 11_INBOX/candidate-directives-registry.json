@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:37:31.826Z",
+  "last_updated": "2026-12-09T09:57:23.381Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107853,14 +107853,14 @@
     },
     {
       "id": "CD-CPBT",
-      "directive_title": "Regression gate: machines, suite 38, instruction counts, eviction soak, probabil",
-      "source_repo": "kividbio-kividb-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-CPBT-regression-gate-machines-suite-38-instruction-counts-eviction-soak-probabil.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
-      "domain_letter": "K"
+      "directive_title": "Give the ack window a grace tick past 10 ms of lateness",
+      "source_repo": "storybookjs/storybook",
+      "source_commit": "8de8df39",
+      "staged_file": "11_INBOX/candidate-directives/CD-CPBT-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-0F3AB2",
@@ -126713,6 +126713,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9FD568-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-CM3R",
+      "directive_title": "retry transient failures of the cloud upload commands",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "54bb32bf",
+      "staged_file": "11_INBOX/candidate-directives/CD-CM3R-retry-transient-failures-of-the-cloud-upload-commands.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EGXK",
+      "directive_title": "coverage): retry transient failures of the cloud upload commands",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EGXK-coverage-retry-transient-failures-of-the-cloud-upload-commands.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1299F6",
+      "directive_title": "Unaligned Tensor Payload SIGBUS on ARM64 / Apple Silicon (BUG-GGUF-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1299F6-unaligned-tensor-payload-sigbus-on-arm64.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-FAOX",
+      "directive_title": "Symmetric Residual Space Projection Invariant",
+      "source_repo": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FAOX-symmetric-residual-space-projection-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FAOY",
+      "directive_title": "GGUF Memory Alignment and Padding Boundary Contract",
+      "source_repo": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FAOY-gguf-memory-alignment-and-padding-boundary-contract.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FAOZ",
+      "directive_title": "Special Token Vocabulary Invariant for Chat-Trained Architectures",
+      "source_repo": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FAOZ-special-token-vocabulary-invariant-for-chat-trained-architectures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FCXG",
+      "directive_title": "Core: Give the ack window a grace tick past 10 ms of lateness",
+      "source_repo": "storybookjs-storybook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FCXG-core-give-the-ack-window-a-grace-tick-past-10-ms-of-lateness.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     }
   ]
 }
