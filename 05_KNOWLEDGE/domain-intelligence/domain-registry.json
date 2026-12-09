@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T17:55:25.795Z",
-  "total_records": 3727,
+  "last_updated": "2026-12-09T18:07:15.420Z",
+  "total_records": 3728,
   "domains": {
     "A": {
       "total": 38,
@@ -2182,7 +2182,7 @@
       ]
     },
     "H": {
-      "total": 947,
+      "total": 948,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3130,7 +3130,8 @@
         "DOM-H-CBCA5CF7",
         "DOM-H-DB711313",
         "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva",
+        "DOM-H-F3FB48D1"
       ]
     },
     "I": {
@@ -13118,8 +13119,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b7a9fb663aa69e4a4f8f2c827b06d8214a1320ce3a779d386b88094a684a87b4",
-      "created_at": "2026-12-09T17:19:35.866Z"
+      "content_hash": "ba90e24355ec95e4e79329621a8a76b39bfb197ab343c5bafc890760fb9291f3",
+      "created_at": "2026-12-09T18:07:15.420Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -33111,8 +33112,8 @@
       "title": "Technical Construction Intelligence: xerj-org/xerj Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-technical-construction-intelligence-xerj-org-xerj-core-invariants.md",
       "repository": "xerj-org/xerj",
-      "content_hash": "a03fbb37c9f8daee975bb5028fc0d1b8b41e8f7a601232d92e7b4ff5413b908a",
-      "created_at": "2026-12-05T08:30:42.504Z"
+      "content_hash": "e55df5b6ac234dac6387d8b1ad891e9bd154d67ea563e4d60a0a72713653ef3d",
+      "created_at": "2026-12-09T18:06:32.188Z"
     },
     "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-beclab-olares-learnings-core-invariants",
@@ -38438,8 +38439,8 @@
       "title": "Technical Construction Intelligence: xerj-org-xerj-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xerj-org-xerj-learnings-technical-construction-intelligence-xerj-org-xerj-learni.md",
       "repository": "xerj-org-xerj-learnings",
-      "content_hash": "d7c196bb4e0c43e08203aec63aa9ea70980585758b9713c2c1306c2997f648a3",
-      "created_at": "2026-12-05T08:31:59.090Z"
+      "content_hash": "0f0fc3724f2ff8dc5d8b51de2b1a63f0ba236bf772311a7700dbc8f1a7df76f3",
+      "created_at": "2026-12-09T18:07:13.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rafsoh-dimeapp-core-invariants",
@@ -47527,8 +47528,8 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-research-knowledge-intelligence-llamaindex-ocria-1-core-in.md",
       "repository": "llamaindex/OCRia-1",
-      "content_hash": "42f163b49bc7810bc13b80557f71e6f7f20239c77d3a0541427699082dcf4fca",
-      "created_at": "2026-12-05T02:14:42.428Z"
+      "content_hash": "0ade817334c729a2090d02c1be6a749d651613491eb4a3f91a2d29a127a909f2",
+      "created_at": "2026-12-09T18:06:15.572Z"
     },
     "DOM-D-2C3FC3C9": {
       "record_id": "DOM-D-2C3FC3C9",
@@ -47578,8 +47579,8 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-llamaindex-ocria-1-learnings-research-knowledge-intelligence-hf-llamaindex-oc.md",
       "repository": "hf-llamaindex-ocria-1-learnings",
-      "content_hash": "32a26899a061d94473c8c94c1f21ab2128002a08c1ef6f25ce7be7db6b27e8be",
-      "created_at": "2026-12-05T02:15:04.917Z"
+      "content_hash": "74cb6e1afbb6d5075eb4da722a83911249adc1eebc0012ce819722e771ddf74a",
+      "created_at": "2026-12-09T18:06:36.274Z"
     },
     "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-appwrite-appwrite-core-invariants",
@@ -65282,6 +65283,54 @@
       "repository": "software-mansion-react-native-reanimated-learnings",
       "content_hash": "f76761de96276c2d52e607a3d2283ffa2056d4692428d51759abc3e173046a10",
       "created_at": "2026-12-09T17:41:06.519Z"
+    },
+    "DOM-H-F3FB48D1": {
+      "record_id": "DOM-H-F3FB48D1",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        },
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "docs(field-report): finished-a-30-episode-video-series-xerj-memory",
+      "content": "When implementing operations in `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xerj-org/xerj. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "f460c1b3371f8688158af5fbd78b46092be28e205c7ac521930478c0cc8f3a03",
+      "summary": "Prevents defects observed in production commit `003c79d1`: docs(field-report): finished-a-30-episode-video-series-xerj-memory. Unvalidated e -> When implementing operations in `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md`, enginee",
+      "provenance": {
+        "source_uri": "project://xerj-org-xerj/xerj-org-xerj-learnings.md",
+        "source_version": "0de55cf9",
+        "observed_at": "2026-12-09T18:06:29.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xerj-org-xerj)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of xerj-org-xerj"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H",
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T18:07:12.102Z"
     }
   }
 }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T16:27:39.693Z",
+  "updated_at": "2026-12-09T18:07:12.154Z",
   "statistics": {
-    "total_nodes": 855,
-    "total_edges": 316,
+    "total_nodes": 856,
+    "total_edges": 317,
     "domain_distribution": {
       "D": 464,
       "M": 1,
-      "H": 192,
+      "H": 193,
       "J": 27,
       "K": 70,
       "L": 17,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 307,
+      "CONSTRAINED_BY_ARCHITECTURE": 308,
       "VERIFIED_BY_TEST": 5,
       "STYLED_BY_DESIGN": 4
     }
@@ -19072,6 +19072,29 @@
       ],
       "created_at": "2026-12-09T16:27:39.693Z",
       "updated_at": "2026-12-09T16:27:39.693Z"
+    },
+    "DOM-H-F3FB48D1": {
+      "id": "DOM-H-F3FB48D1",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "docs(field-report): finished-a-30-episode-video-series-xerj-memory",
+      "summary": "Prevents defects observed in production commit `003c79d1`: docs(field-report): finished-a-30-episode-video-series-xerj-memory. Unvalidated e -> When implementing operations in `user-feedback/16-agent-field-reports/2026-12-04-finished-a-30-episode-video-series-xerj-memory.md`, enginee",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://xerj-org-xerj/xerj-org-xerj-learnings.md",
+        "source_version": "0de55cf9",
+        "observed_at": "2026-12-09T18:06:29.797Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (xerj-org-xerj)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-09T18:07:12.153Z",
+      "updated_at": "2026-12-09T18:07:12.153Z"
     }
   },
   "edges": [
@@ -22234,6 +22257,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-B95950F9 [D] with Domain M",
       "created_at": "2026-12-09T16:27:39.693Z"
+    },
+    {
+      "id": "EDGE-5E06DE49DA9C",
+      "sourceId": "DOM-H-F3FB48D1",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-F3FB48D1 [H] with Domain M",
+      "created_at": "2026-12-09T18:07:12.154Z"
     }
   ]
 }

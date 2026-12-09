@@ -2763,10 +2763,10 @@
     "repository": "xerj-org/xerj",
     "platform": "github",
     "sourceUrl": "https://github.com/xerj-org/xerj",
-    "sourceVersion": "6dc137b1",
+    "sourceVersion": "0de55cf9",
     "license": "Apache-2.0",
-    "contentHash": "6efd0e01e9e718a98ca70e23addd68d380eb7f6224d9c6c4d3ae86e3a465fbea",
-    "lastHarvestedAt": "2026-12-05T08:30:41.688Z",
+    "contentHash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
+    "lastHarvestedAt": "2026-12-09T18:06:31.463Z",
     "learningId": "learn-github-xerj-org-xerj"
   },
   "markmead-hyperui": {
@@ -13555,8 +13555,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-1",
     "sourceVersion": "hf-llamaindex-ocria-1",
     "license": "Open-Source",
-    "contentHash": "5c62d9b9b6fdceccb19132b1c051da9c2e416db1ab61284ed69c11c920296a40",
-    "lastHarvestedAt": "2026-12-05T02:14:42.001Z",
+    "contentHash": "3521e52d213c4b5b1e9dbaf37f3e34d22cf5ac2d8aff8c12052c1cb39ac062e3",
+    "lastHarvestedAt": "2026-12-09T18:06:15.210Z",
     "learningId": "learn-huggingface-llamaindex-ocria-1"
   },
   "open-wa-wa-automate-nodejs": {

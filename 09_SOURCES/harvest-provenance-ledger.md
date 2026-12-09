@@ -17611,3 +17611,6 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `3b57c014` | Multi-dimensional audit evidence | 2026-12-09T17:41:01.953Z |
 | `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-09T17:55:07.965Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `e8e7b1f8` | Multi-dimensional audit evidence | 2026-12-09T17:55:17.790Z |
+| `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-09T18:06:15.210Z |
+| `learn-github-xerj-org-xerj` | `https://github.com/xerj-org/xerj` | `0de55cf9` | Multi-dimensional audit evidence | 2026-12-09T18:06:31.463Z |
+| `learn-dom-h-f3fb48d1` | `project://xerj-org-xerj` | `0de55cf9` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xerj-org-xerj-learnings.md` | 2026-12-09T18:07:12.158Z |

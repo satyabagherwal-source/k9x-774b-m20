@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-LHDA",
-    "timestamp": "2026-12-08T04:38:33.262Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "6b07119da8e100291046b7eb0bc469d27776d774aebd18fc72cce11b83ede748",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-LI5I",
-    "timestamp": "2026-12-08T04:38:34.278Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "b59cfa5cc90457189e65aa79f3195e20a3b51358faba042095f6780d8b07353f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-LKXP",
     "timestamp": "2026-12-08T04:38:37.885Z",
     "repository": "tursodatabase/libsql",
@@ -7490,6 +7460,36 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-W1ID",
+    "timestamp": "2026-12-09T18:06:15.205Z",
+    "repository": "llamaindex/OCRia-1",
+    "learningId": "learn-huggingface-llamaindex-ocria-1",
+    "contentHash": "3521e52d213c4b5b1e9dbaf37f3e34d22cf5ac2d8aff8c12052c1cb39ac062e3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WE1U",
+    "timestamp": "2026-12-09T18:06:31.458Z",
+    "repository": "xerj-org/xerj",
+    "learningId": "learn-github-xerj-org-xerj",
+    "contentHash": "32340245e70e4ddf60327644cea32817702382732e27368ac6957e858e34de31",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

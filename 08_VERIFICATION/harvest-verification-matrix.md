@@ -17578,3 +17578,6 @@
 | `CYCLE-20261209-ZLVF` | `2026-12-09T17:41:01.947Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`8cd65a6e...`) |
 | `CYCLE-20261209-HQNS` | `2026-12-09T17:55:07.960Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`1f312c08...`) |
 | `CYCLE-20261209-HY8O` | `2026-12-09T17:55:17.784Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13050` | Yes (`ce1852aa...`) |
+| `CYCLE-20261209-W1ID` | `2026-12-09T18:06:15.205Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`3521e52d...`) |
+| `CYCLE-20261209-WE1U` | `2026-12-09T18:06:31.458Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13195` | Yes (`32340245...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:07:12.158Z` | `xerj-org-xerj` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F3FB48D1` [Domain H] | Yes (`f460c1b3...`) |
