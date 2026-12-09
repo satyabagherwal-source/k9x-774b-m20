@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:33:22.023Z",
-  "total_cycles_completed": 16560,
-  "total_learnings_persisted": 16560,
-  "total_rules_promoted": 14263,
+  "last_updated": "2026-12-09T14:46:33.689Z",
+  "total_cycles_completed": 16564,
+  "total_learnings_persisted": 16564,
+  "total_rules_promoted": 14266,
   "history": [
-    {
-      "timestamp": "2026-12-09T01:18:36.425Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:29:24.278Z",
-      "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-      "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:29:25.995Z",
-      "repository": "apache/arrow",
-      "learningId": "learn-github-apache-arrow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:29:34.530Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T01:29:38.106Z",
       "repository": "apple/foundationdb",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T14:33:22.023Z",
       "repository": "streetwriters/notesnook",
       "learningId": "learn-github-streetwriters-notesnook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:46:18.469Z",
+      "repository": "strata-engine/Inkling-2-Mini-Strata",
+      "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:46:25.600Z",
+      "repository": "callstack/react-native-paper",
+      "learningId": "learn-github-callstack-react-native-paper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:46:28.635Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:46:33.689Z",
+      "repository": "lancedb/lancedb",
+      "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

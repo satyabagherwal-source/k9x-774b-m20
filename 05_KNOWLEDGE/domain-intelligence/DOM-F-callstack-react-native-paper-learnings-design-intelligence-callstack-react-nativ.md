@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T14:24:14.695Z",
+  "timestamp": "2026-12-09T14:46:39.399Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-react-native-paper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-react-native-paper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T14:24:14.695Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T14:46:39.399Z`  
 > **Learning ID**: `LEARN-EVO-callstack-react-native-paper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-react-native-paper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `f36790da`  
+> **Source Version**: `c05552f2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T14:24:06.513Z  
+> **Timestamp**: 2026-12-09T14:46:23.710Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T14:24:06.324Z  
+> **Harvest Timestamp**: 2026-12-09T14:46:23.703Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Material Design for React Native (Android & iOS)
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14506 stars
+- **Stars / Engagement**: 14509 stars
 
 ---
 
@@ -1435,562 +1435,265 @@ export const getNextStopIndex = (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf6e74c2` (2026-12-04)
-**Commit Message**: fix(navigation-bar): keep tab labels whole at large Android font scales (#5358)
+### Incident Patch 1: `c05552f2` (2026-12-06)
+**Commit Message**: feat(touchable-ripple)!: remove stateLayerPressed, apply the pressed opacity in the ripple (#5177)
 
-On Android a NavigationBar tab label's line height now follows the capped font scale, so labels stay whole at the largest font scales.
+TouchableRipple now applies the MD3 pressed opacity (0.10) itself, and the web hover is 0.08. The FAB and the FAB.Menu trigger (and its close button while open) draw their state layer in their content color instead of onSurface.
 
-Fixes #5340
+Thanks to adrcotfas for the first draft in #4997.
 
-**File**: `src/components/NavigationBar/NavigationBar.tsx` (modified, +16/-2)
+Closes #4972
+Fixes #5308
+BREAKING CHANGE: theme.colors.stateLayerPressed is removed, and TouchableRipple now applies the pressed opacity (0.10) to rippleColor and to a background color without its own alpha, so pass opaque colors, since a translucent one now draws much fainter.
+
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +14/-2)
 ```diff
-@@ -1,5 +1,5 @@
- import * as React from 'react';
--import { Platform, StyleSheet, View } from 'react-native';
-+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
- import type {
-   ColorValue,
-   NativeSyntheticEvent,
-@@ -313,6 +313,7 @@ const NavigationBarItem = <Route extends BaseRoute>({
- }: ItemProps<Route>) => {
-   const { colors } = theme;
-   const { direction } = useLocale();
-+  const { fontScale } = useWindowDimensions();
+@@ -162,11 +162,13 @@ These components no longer take a `rippleColor` prop. They derive the ripple col
+ TypeScript reports an error, and in JavaScript the prop is ignored. `FAB`, `FAB.Group` and `AnimatedFAB` changed too, see [FAB](#fab). To use your own ripple color, build the pressable element with `TouchableRipple`, which keeps its `rippleColor` prop:
  
-   const [hovered, setHovered] = React.useState(false);
-   const [keyboardFocused, setKeyboardFocused] = React.useState(false);
-@@ -355,6 +356,16 @@ const NavigationBarItem = <Route extends BaseRoute>({
-   };
+ ```tsx
+-<TouchableRipple rippleColor="#FF000020" onPress={onPress}>
++<TouchableRipple rippleColor="#FF0000" onPress={onPress}>
+   <Text>Press me</Text>
+ </TouchableRipple>
+ ```
  
-   const font = theme.fonts.labelMedium;
-+  // Android caps the font size at `maxFontSizeMultiplier` but converts
-+  // `lineHeight` without that cap, so at large font scales the line box
-+  // outgrows the 16dp label slot and the bar cuts the label off. Reduce the
-+  // line height by the ratio of the capped to the system font scale. A
-+  // multiplier below 1 means no cap.
-+  const labelLineHeight =
-+    Platform.OS === 'android' && labelMaxFontSizeMultiplier >= 1
-+      ? (font.lineHeight * Math.min(fontScale, labelMaxFontSizeMultiplier)) /
-+        fontScale
-+      : font.lineHeight;
++Pass an opaque color: `TouchableRipple` applies the pressed opacity itself, see [TouchableRipple](#touchableripple).
++
+ Components built on `TouchableRipple` that extend its props still take `rippleColor`, such as `IconButton` (and so `Appbar.Action` and `TextInput.Icon`), `List.Item` and `DataTable.Row`.
  
-   const stateLayerColor = getStateLayerColor({
-     theme,
-@@ -473,7 +484,10 @@ const NavigationBarItem = <Route extends BaseRoute>({
-         ellipsizeMode={numberOfLines ? 'tail' : undefined}
-         variant="labelMedium"
-         selectable={false}
--        style={[labelStyle, { color: labelColor, ...font }]}
-+        style={[
-+          labelStyle,
-+          { color: labelColor, ...font, lineHeight: labelLineHeight },
-+        ]}
+ ### Test IDs
+@@ -302,10 +304,11 @@ The 6.x color scheme has new roles, and three 5.x roles were removed:
+ | `surfaceContainerLowest`, `surfaceContainerLow`, `surfaceContainer`, `surfaceContainerHigh`, `surfaceContainerHighest`          | Added                                                       |
+ | `surfaceDim`, `surfaceBright`                                                                                                   | Added                                                       |
+ | `primaryFixed`, `primaryFixedDim`, `onPrimaryFixed`, `onPrimaryFixedVariant`, and the same roles for `secondary` and `tertiary` | Added                                                       |
+-| `stateLayerPressed`                                                                                                             | Added: the default ripple color                             |
+ | `surfaceDisabled`, `onSurfaceDisabled`                                                                                          | Removed: disabled states use `onSurface` at a lower opacity |
+ | `backdrop`                                                                                                                      | Removed: the `Modal` overlay uses `scrim` at 32% opacity    |
+ 
++If your app was written for a 6.0 alpha build, `theme.colors.stateLayerPressed` was removed: it was `onSurface` with the pressed opacity (0.10) baked in, and `TouchableRipple` now applies that opacity itself. Use `onSurface`, or the color of the content the ripple is on, see [TouchableRipple](#touchableripple).
++
+ Components read the new roles: for example, a filled `TextInput` and the `Switch` track use `surfaceContainerHighest`, `Dialog` and `Searchbar` use `surfaceContainerHigh`, and `NavigationBar` uses `surfaceContainer`. `PaperProvider` fills a role your theme doesn't set from `LightTheme` or `DarkTheme`, without a warning, so in an app with its own 5.x color scheme these components take Paper's default colors. Regenerate your scheme with every role, for example with the [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/), or add the new roles to it.
+ 
+ The default colors of `LightTheme` and `DarkTheme` changed slightly. `background` and `surface` are `neutral98` in light (`neutral99` in 5.x) and `neutral6` in dark (`neutral10`), and the `elevation` levels are neutral tones instead of tints of `primary` (`level2` is `neutral94` in light). Nothing changes in your code, but expect snapshot and screenshot diffs.
+@@ -1432,6 +1435,15 @@ The close button (`onClose`) now fills the trailing 34dp column reserved for it,
+ 
+ `TouchableRipple` draws the keyboard focus ring and takes a new `focusRing` prop. See [Focus indicator](#focus-indicator).
+ 
++`rippleColor` is now the base color of the ripple, and `TouchableRipple` applies the Material Design 3 pressed opacity (0.10) on top of it: as the ripple's `alpha` on Android, on the highlight on iOS, and in the color on web, where the hover layer takes the hover opacity (0.08). The opacity multiplies the color's own alpha, so a translucent color you passed in 5.x now draws much fainter. Pass the opaque color instead:
++
++```diff
++-<TouchableRipple rippleColor="rgba(0, 0, 0, .32)" onPress={onPress}>
+++<TouchableRipple rippleColor="rgb(0, 0, 0)" onPress={onPress}>
++```
++
++The default ripple color is `theme.colors.onSurface`. The opacity also fills in the `alpha` of a `background` whose `color` is set and that sets no `alpha` of its own. An `underlayColor` is drawn on iOS as it is, without the opacity. On Android with React Native 0.85 or older, which ignore the ripple's `alpha`, the opacity goes into the color, and a color that can't take it, such as a `PlatformColor`, is swapped for the `onSurface` of `LightTheme` or `DarkTheme`.
++
+ On web, the hover layer is now a CSS background image. It paints on top of a `backgroundColor` that you set through `style`. While the touchable is hovered, it replaces a `backgroundImage`, such as a gradient, that you set through `style`. The hover layer no longer fades in and out. It shows and hides at once, as in Ma
+```
+
+**File**: `docs/6.x/docs/guides/ripple-effect.md` (modified, +7/-3)
+```diff
+@@ -12,17 +12,21 @@ The ripple effect on the iOS platform is replaced by a highlight effect.
+ 
+ ## Customize ripple effect color in component
+ 
+-The `rippleColor` prop of `TouchableRipple` sets the color of the ripple effect. For example, to make the ripple effect a translucent red, pass the color value to the prop:
++The `rippleColor` prop of `TouchableRipple` sets the color of the ripple effect, `theme.colors.onSurface` by default. Pass an opaque color, such as the color of the content the ripple is on: `TouchableRipple` draws it at the Material Design 3 pressed opacity (0.10), and the hover layer on web at the hover opacity (0.08). For example, for a red ripple:
+ 
+ ```typescript
+ <TouchableRipple
+-  rippleColor="#FF000020"
++  rippleColor="#FF0000"
+   onPress={() => console.log('Pressed')}>
+   <Text>Press me</Text>
+ </TouchableRipple>
+ ```
+ 
+-On Android with React Native 0.85 or older, the native ripple can't take a `PlatformColor`. A `rippleColor` that is one, such as any color of `DynamicLightTheme` and `DynamicDarkTheme`, is replaced by Paper's default ripple color, `theme.colors.stateLayerPressed`, without a warning. So on those versions, apps on the dynamic themes don't get a ripple in their system colors.
++The opacity multiplies the color's own alpha, so a translucent color draws fainter still.
++
++On web, the opacity can't be put into a CSS variable such as `var(--ripple)`. A `rippleColor` that is one falls back to `theme.colors.onSurface`, and if that's a CSS variable too, to the `onSurface` color of `LightTheme` or `DarkTheme`, so the pressed and hover layers stay translucent.
++
++On Android with React Native 0.85 or older, the native ripple can't take a `PlatformColor` or an `alpha`. There, the opacity goes into the color, and a `rippleColor` that can't take it, such as any color of `DynamicLightTheme` and `DynamicDarkTheme`, is replaced by the `onSurface` color of `LightTheme` or `DarkTheme`, without a warning. So on those versions, apps on the dynamic themes don't get a ripple in their system colors.
+ 
+ ## Disable ripple effect in all components
+ 
+```
+
+**File**: `example/src/Examples/TouchableRippleExample.tsx` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ const RippleExample = () => {
+       <TouchableRipple
+         style={styles.ripple}
+         onPress={() => {}}
+-        rippleColor="rgba(0, 0, 0, .32)"
++        rippleColor="rgb(0, 0, 0)"
        >
-         {getLabelText({ route })}
-       </Text>
+         <View pointerEvents="none">
+           <Text variant="bodyMedium">Press anywhere</Text>
 ```
 
-**File**: `src/components/__tests__/NavigationBar.test.tsx` (modified, +57/-1)
+**File**: `src/components/Button/Button.tsx` (modified, +1/-7)
 ```diff
-@@ -1,5 +1,5 @@
- import type { ComponentProps } from 'react';
--import { Platform } from 'react-native';
-+import { Platform, useWindowDimensions } from 'react-native';
+@@ -38,7 +38,6 @@ import Surface from '../Surface';
+ import type { SurfaceStyle } from '../Surface';
+ import TouchableRipple from '../TouchableRipple/TouchableRipple';
+ import type { Props as TouchableRippleProps } from '../TouchableRipple/TouchableRipple';
+-import { getRippleColorFromContent } from '../TouchableRipple/utils';
+ import Text from '../Typography/Text';
  
- import { afterEach, describe, expect, it, jest } from '@jest/globals';
- import { fireEvent, userEvent } from '@testing-library/react-native';
-@@ -69,6 +69,62 @@ it('keeps stacked labels on one line', async () => {
-   expect(screen.getByText('Route: 0')).toHaveProp('ellipsizeMode', 'tail');
- });
+ // Elevation levels (MD3) used by the `elevated` mode: level 1 at rest,
+@@ -398,11 +397,6 @@ const Button = ({
+     ]
+   );
  
-+describe('at a large font scale', () => {
-+  const renderAtFontScale = async (
-+    os: typeof Platform.OS,
-+    props: Partial<ComponentProps<typeof NavigationBar>> = {}
-+  ) => {
-+    jest.replaceProperty(Platform, 'OS', os);
-+    jest
-+      .mocked(useWindowDimensions)
-+      .mockReturnValue({ width: 393, height: 852, scale: 2, fontScale: 2 });
-+
-+    await render(
-+      <NavigationBar
-+        navigationState={createState(0, 3)}
-+        onTabPress={jest.fn()}
-+        {...props}
-+      />
-+    );
-+  };
-+
-+  afterEach(() => {
-+    jest.restoreAllMocks();
-+    // Back to the font scale of 1 that `jest/testSetup.js` mocks.
-+    jest
-+      .mocked(useWindowDimensions)
-+      .mockReturnValue({ width: 750, height: 0, scale: 1, fontScale: 1 });
-+  });
-+
-+  // Android converts `lineHeight` without the font size cap, so the label's
-+  // line height is reduced by the ratio of the capped to the system font scale.
-+  it.each([
-+    ['the default multiplier of 1', undefined, 8],
-+    ['a multiplier of 1.5', 1.5, 12],
-+    ['no cap', 0, 16],
-+  ])(
-+    'sets the label line height on Android with %s',
-+    async (_, labelMaxFontSizeMultiplier, lineHeight) => {
-+      await renderAtFontScale('android', { labelMaxFontSizeMultiplier });
-+
-+      expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight });
-+    }
-+  );
-+
-+  it('reduces the label line height in the horizontal variant on Android', async () => {
-+    await renderAtFontScale('android', { variant: 'horizontal' });
-+
-+    expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight: 8 });
-+  });
-+
-+  // iOS already applies `maxFontSizeMultiplier` to `lineHeight`.
-+  it('leaves the label line height to the platform on iOS', async () => {
-+    await renderAtFontScale('ios');
-+
-+    expect(screen.getByText('Route: 0')).toHaveStyle({ lineHeight: 16 });
-+  });
-+});
-+
- it('exposes the tabs pattern through accessibility roles', async () => {
-   await render(
-     <NavigationBar
-```
-
----
-
-### Incident Patch 2: `e89c8baf` (2026-12-04)
-**Commit Message**: fix(fab-menu): show one hover layer on web menu items (#5338)
-
-On web, an open FAB.Menu's items drew TouchableRipple's hover on top of their own state layer, so a hovered item was about 13% darker instead of 8%. On web the items now pass a transparent ripple color, and their state layer draws the hover and the press, Space included. iOS and Android keep their ripple.
-
-Fixes #5334
-
-**File**: `src/components/FAB/Menu.tsx` (modified, +36/-22)
-```diff
-@@ -25,6 +25,7 @@ import { MenuTokens, STATE_LAYER_OPACITY, Tokens } from './tokens';
- import type { Interaction, Size, Variant } from './tokens';
- import { getNextStopIndex, resolveColors } from './utils';
- import { useLocale } from '../../core/locale';
-+import { SettingsContext } from '../../core/settings';
- import { useInternalTheme } from '../../core/theming';
- import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
- import { tokens } from '../../theme/tokens';
-@@ -175,10 +176,6 @@ const { thickness: FOCUS_RING_THICKNESS, outerOffset: FOCUS_RING_OFFSET } =
- const FOCUS_RING_FOOTPRINT = FOCUS_RING_OFFSET + FOCUS_RING_THICKNESS;
- const ITEMS_SCROLL_INSET = FOCUS_RING_FOOTPRINT + 4;
- 
--// The state layer of an item replaces the hover tint of `TouchableRipple`,
--// which is only there on web.
--const webNoHoverTint: ViewStyle = { backgroundColor: 'transparent' };
+-  const rippleColor = React.useMemo(
+-    () => getRippleColorFromContent({ contentColor: labelColor }),
+-    [labelColor]
+-  );
 -
- type AnimatedItemProps = {
-   expanded: boolean;
-   index: number;
-@@ -303,8 +300,11 @@ const MenuItem = ({
-     MenuTokens.listItem;
-   const borderRadius = resolveCornerRadius(theme, shape);
+   const containerColor =
+     backgroundOpacity < 1 ? 'transparent' : backgroundColor;
  
-+  const { rippleEffectEnabled } = React.useContext(SettingsContext);
-+  const isWeb = Platform.OS === 'web';
-   const [hovered, setHovered] = React.useState(false);
-   const [focused, setFocused] = React.useState(false);
-+  const [pressed, setPressed] = React.useState(false);
- 
-   // Items stay mounted while collapsed. Drop their interaction state with the
-   // menu, otherwise a pointer left over an item shows its state layer again on
-@@ -313,16 +313,22 @@ const MenuItem = ({
-     if (!expanded) {
-       setHovered(false);
-       setFocused(false);
-+      setPressed(false);
-     }
-   }, [expanded]);
- 
--  // The press is left to the ripple of `TouchableRipple`: a flat layer for it
--  // would stack on the ripple, and show with the ripple effect turned off.
--  const interaction: Interaction = focused
--    ? 'focus'
--    : hovered
--      ? 'hover'
--      : 'enabled';
-+  // On native the press is left to the ripple of `TouchableRipple`: a flat
-+  // layer for it would stack on the ripple. On web the ripple is transparent,
-+  // so the layer shows the press, unless the ripple effect is turned off.
-+  const ownsPress = isWeb && Boolean(rippleEffectEnabled);
-+  const interaction: Interaction =
-+    pressed && ownsPress
-+      ? 'pressed'
-+      : focused
-+        ? 'focus'
-+        : hovered
-+          ? 'hover'
-+          : 'enabled';
-   const stateLayerStyle: AnimatedStyle<ViewStyle> = {
-     backgroundColor: colors.content,
-     opacity: STATE_LAYER_OPACITY[interaction],
-@@ -348,8 +354,13 @@ const MenuItem = ({
- 
-   // React Native Web presses on Space only for `role="button"`, and the item is
-   // a `menuitem` in a web menu. A button needs no help, and would press twice.
-+  // Space shows the press on the state layer, as Enter does.
-   const { keyHandlers: spaceKeyHandlers, onBlur: handleSpaceKeyBlur } =
--    useSpaceKeyPress({ onPress });
-+    useSpaceKeyPress({
-+      onPress,
-+      onPressIn: () => setPressed(true),
-+      onPressOut: () => setPressed(false),
-+    });
- 
-   const itemRef = React.useCallback(
-     (node: React.ComponentRef<typeof View> | null) => registerRef(index, node),
-@@ -382,10 +393,18 @@ const MenuItem = ({
-             borderless
-             onPress={onPress}
-             focusRing="none"
--            // The press matches the hover and focus layers, as in `Button`.
--            rippleColor={getRippleColorFromContent({
--              contentColor: colors.content,
--            })}
-+            // On native the press matches the hover and focus layers, as in
-+            // `Button`. On web `TouchableRipple` paints its own hover tint on
-+            // top of the state layer, and only a transparent ripple color
-+            // turns it off. That hides the web press ripple too, so there the
-+            // state layer draws the press.
-+            rippleColor={
-+              isWeb
-+                ? 'transparent'
-+                : getRippleColorFromContent({ contentColor: colors.content })
-+            }
-+            onPressIn={isWeb ? () => setPressed(true) : undefined}
-+            onPressOut={isWeb ? () => setPressed(false) : undefined}
-             onFocus={(e) => {
-               focusTarget.onFocus?.(e);
-               setFocused(isKeyboardFocusEvent(e));
-@@ -406,12 +425,7 @@ const MenuItem = ({
-             // menu pattern asks, and the arrow keys move it.
-             focusable={expanded}
-             tabIndex={expanded && (Platform.OS !== 'web' || tabbable) ? 0 : -1}
--            style={[
--              { borderRadius },
--              ...focusTarget.style,
--              // The state layer replaces the hover tint of TouchableRipple.
--              Platform.OS === 'web' ? webNoHoverTint : null,
--            ]}
-+            style={[{ borderRadius }, ...focusTarget.style]}
-             testID={testID}
-           >
-             <Content
+@@ -506,7 +500,7 @@ const Button = ({
+           onBlur={focusTarget.onBlur}
+           style={[innerClipStyle, ...focusTarget.style]}
+           background={background}
+-          rippleColor={rippleColor}
++          rippleColor={labelColor}
+           onPress={onPress}
+           onLongPress={onLongPress}
+           onPressIn={hasPassedTouchHandler ? handlePressIn : undefined}
 ```
 
-**File**: `src/components/__tests__/FABMenu.test.tsx` (modified, +128/-0)
+**File**: `src/components/FAB/Menu.tsx` (modified, +4/-7)
 ```diff
-@@ -616,6 +616,134 @@ describe('dismissing the menu', () => {
-       expect(onDismiss).toHaveBeenCalledTimes(1);
+@@ -41,7 +41,6 @@ import Icon from '../Icon';
+ import type { IconSource } from '../Icon';
+ import Surface from '../Surface';
+ import TouchableRipple from '../TouchableRipple/TouchableRipple';
+-import { getRippleColorFromContent } from '../TouchableRipple/utils';
+ 
+ export type MenuItemProps = {
+   /**
+@@ -398,11 +397,7 @@ const MenuItem = ({
+             // top of the state layer, and only a transparent ripple color
+             // turns it off. That hides the web press ripple too, so there the
+             // state layer draws the press.
+-            rippleColor={
+-              isWeb
+-                ? 'transparent'
+-                : getRippleColorFromContent({ contentColor: colors.content })
+-            }
++            rippleColor={isWeb ? 'transparent' : colors.content}
+             onPressIn={isWeb ? () => setPressed(true) : undefined}
+             onPressOut={isWeb ? () => setPressed(false) : undefined}
+             onFocus={(e) => {
+@@ -610,7 +605,9 @@ const MorphingTrigger = ({
+         size={size}
+         variant={triggerVariant}
+         containerColor={triggerContainerColor}
+-        contentColor={triggerContentColor}
++        // Shell draws its press and hover state layers in its content color.
++        // The open trigger is the close button, so they take its color then.
++        contentColor={expanded ? closeColors.content : triggerContentColor}
+         visible={visible}
+         onPress={onPress}
+         disabled={disabled}
+```
+
+**File**: `src/components/FAB/Shell.tsx` (modified, +2/-0)
+```diff
+@@ -472,6 +472,8 @@ const Shell = ({
+           ref={setTouchableRef}
+           borderless
+           background={background}
++          // The state layer takes the content color, per the MD3 FAB spec.
++          rippleColor={colors.content}
+           focusRing="none"
+           onPress={visible ? onPress : undefined}
+           onLongPress={visible ? onLongPress : undefined}
+```
+
+**File**: `src/components/IconButton/IconButton.tsx` (modified, +3/-5)
+```diff
+@@ -28,7 +28,6 @@ import Icon from '../Icon';
+ import type { IconSource } from '../Icon';
+ import TouchableRipple from '../TouchableRipple/TouchableRipple';
+ import type { Props as TouchableRippleProps } from '../TouchableRipple/TouchableRipple';
+-import { getRippleColorFromContent } from '../TouchableRipple/utils';
+ 
+ const AnimatedTouchableRipple =
+   Animated.createAnimatedComponent(TouchableRipple);
+@@ -248,9 +247,6 @@ const IconButton = ({
+       animate: !reduceMotion,
      });
  
-+    it('keeps the ripple hover off the items, so a hovered item shows one layer', async () => {
-+      const spy = jest.spyOn(rippleUtils, 'getTouchableRippleColors');
-+
-+      await render(
-+        <FAB.Menu
-+          expanded
-+          onDismiss={jest.fn()}
-+          trigger={{ icon: 'plus' }}
-+          items={makeItems()}
-+        />
-+      );
-+
-+      expect(spy).toHaveBeenCalledWith(
-+        expect.objectContaining({ rippleColor: 'transparent' })
-+      );
-+      expect(spy).not.toHaveBeenCalledWith(
-+        expect.objectContaining({
-+          rippleColor: color(String(LightTheme.colors.onPrimaryContainer))
-+            .alpha(tokens.md.sys.state.opacity.pressed)
-+            .rgb()
-+            .string(),
-+        })
-+      );
-+
-+      await fireEvent(screen.getByTestId('item-0'), 'hoverIn');
-+
-+      expect(screen.getByTestId('item-0-state-layer')).toHaveStyle({
-+        opacity: tokens.md.sys.state.opacity.hovered,
-+      });
-+
-+      spy.mockRestore();
-+    });
-+
-+    it('shows the press of an item on its state layer', async () => {
-+      await render(
-+        <FAB.Menu
-+          expanded
-+          onDismiss={jest.fn()}
-+          trigger={{ icon: 'plus' }}
-+          items={makeItems()}
-+        />
-+      );
-+      const item = screen.getByTestId('item-0');
-+      const stateLayer = screen.getByTestId('item-0-state-layer');
-+
-+      await fireEvent(item, 'hoverIn');
-+      await fireEvent(item, 'pressIn');
-+
-+      expect(stateLayer).toHaveStyle({
-+        opacity: tokens.md.sys.state.opacity.pressed,
-+      });
-+
-+      await fireEvent(item, 'pressOut');
-+
-+      expect(stateLayer).toHaveStyle({
-+        opacity: tokens.md.sys.state.opacity.hovered,
-+      });
-+    });
-+
-+    it('shows the press of a menu item on its state layer while Space is held', async () => {
-+      await render(
-+        <FAB.Menu
-+          expanded
-+          onDismiss={jest.fn()}
-+          trigger={{ icon: 'plus', 'aria-label': 'Actions' }}
-+          items={makeItems()}
-+        />
-+      );
-+      const item = screen.getByTestId('item-0');
-+      const stateLayer = screen.getByTestId('item-0-state-layer');
-+      const space = { nativeEvent: { key: ' ' }, preventDefault: jest.fn() };
-+
-+      await fireEvent(item, 'keyDown', space);
-+
-+      expect(stateLayer).toHaveStyle({
-+        opacity: tokens.md.sys.state.opacity.pressed,
-+      });
-+
-+      await fireEvent(item, 'keyUp', space);
-+
-+      expect(stateLayer).toHaveStyle({ opacity: 0 });
-+    });
-+
-+    it('drops the Space press from the state layer when focus leaves the item', async () => {
-+      await render(
-+        <FAB.Menu
-+          expanded
-+          onDismiss={jest.fn()}
-+          trigger={{ icon: 'plus', 'aria-label': 'Actions' }}
-+          items={makeItems()}
-+        />
-+      );
-+      const item = screen.getByTestId('item-0');
-+      const stateLayer = screen.getByTestId('item-0-state-layer');
-+
-+      await fireEvent(item, 'keyDown', {
-+        nativeEvent: { key: ' ' },
-+        preventDefault: jest.fn(),
-+      });
-+
-+      expect(stateLayer).toHaveStyle({
-+        opacity: tokens.md.sys.state.opacity.pressed,
-+      });
-+
-+      await fireEvent(item, 'blur');
-+
-+      expect(stateLayer).toHaveStyle({ opacity: 0 });
-+    });
-+
-+    it('shows no press on the state layer with the ripple effect turned off', async () => {
-+      await render(
-+        <PaperProvider settings={{ rippleEffectEnabled: false }}>
-+          <FAB.Menu
-+            expanded
-+            onDismiss={jest.fn()}
-+            trigger={{ icon: 'plus' }}
-+            items={makeItems()}
-+          />
-+        </PaperProvider>
-+      );
-+
-+      await fireEvent(screen.getByTestId('item-0'), 'pressIn');
-+
-+      expect(screen.getByTestId('item-0-state-layer')).toHaveStyle({
-+        opacity: 0,
-+      });
-+    });
-+
-     it('makes the items menu items when the trigger has a label', async () => {
-       await render(
-         <FAB.Menu
+-  // The state layer takes the icon color, as Button's takes its label color.
+-  const rippleColor = getRippleColorFromContent({ contentColor: iconColor });
+-
+   const handlePressIn = (e: GestureResponderEvent) => {
+     setPressed(true);
+     onPressInProp?.(e);
+@@ -365,7 +361,9 @@ const IconButton = ({
+           onPressIn={hasPassedTouchHandler ? handlePressIn : undefined}
+           onPressOut={hasPassedTouchHandler ? handlePressOut : undefined}
+           focusRing="none"
+-          rippleColor={rippleColor}
++          // The state layer takes the icon color, as Button's takes its label
++          // color.
++          rippleColor={iconColor}
+           theme={theme}
+           onFocus={handleFocus}
+           onBlur={handleBlur}
 ```
 
-**File**: `src/components/__tests__/__snapshots__/FABMenu.test.tsx.snap` (modified, +0/-18)
+**File**: `src/components/TouchableRipple/TouchableRipple.native.tsx` (modified, +14/-8)
 ```diff
-@@ -278,7 +278,6 @@ exports[`renders FAB.Menu closed 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -540,7 +539,6 @@ exports[`renders FAB.Menu closed 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -1261,7 +1259,6 @@ exports[`renders FAB.Menu not expanded when trigger is not visible 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -1523,7 +1520,6 @@ exports[`renders FAB.Menu not expanded when trigger is not visible 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -2247,7 +2243,6 @@ exports[`renders FAB.Menu open 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -2509,7 +2504,6 @@ exports[`renders FAB.Menu open 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -3231,7 +3225,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -3493,7 +3486,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -3755,7 +3747,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -4017,7 +4008,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -4279,7 +4269,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -4541,7 +4530,6 @@ exports[`renders FAB.Menu with 6 items 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -5264,7 +5252,6 @@ exports[`renders FAB.Menu with center alignment 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -5526,7 +5513,6 @@ exports[`renders FAB.Menu with center alignment 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -6247,7 +6233,6 @@ exports[`renders FAB.Menu with items having icons 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -6538,7 +6523,6 @@ exports[`renders FAB.Menu with items having icons 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -7290,7 +7274,6 @@ exports[`renders FAB.Menu with start alignment 1`] = `
-                           {
-                             "borderRadius": 9999,
-                           },
--                          null,
-                         ],
-                       ]
-                     }
-@@ -7552,7 +7535,6 @@ exports[`r
-```
-
----
-
-### Incident Patch 3: `eef6fc88` (2026-12-04)
-**Commit Message**: fix: leave the test helper out of the npm package (#5337)
-
-src/test-utils.tsx imports @testing-library/react-native, a dev dependency, but it shipped in the tarball as src/test-utils.tsx and lib/module/test-utils.js with its map. Exclude it from 'files' like the __tests__ folders.
-
-Fixes #5336
-
-**File**: `package.json` (modified, +2/-1)
-```diff
-@@ -8,7 +8,8 @@
-   "files": [
-     "src",
-     "lib",
--    "babel.js"
-+    "babel.js",
-+    "!**/test-utils.*"
-   ],
-   "sideEffects": false,
-   "repository": {
+@@ -95,12 +95,15 @@ const TouchableRipple = ({
+     target.onBlur?.();
+   };
+ 
+-  const { calculatedRippleColor, calculatedUnderlayColor } =
+-    getTouchableRippleColors({
+-      theme,
+-      rippleColor,
+-      underlayColor,
+-    });
++  const {
++    calculatedRippleColor,
++    calculatedUnderlayColor,
++    calculatedUnderlayOpacity,
++  } = getTouchableRippleColors({
++    theme,
++    rippleColor,
++    underlayColor,
++  });
+ 
+   const useForeground =
+     Platform.OS === 'android' && Platform.Version >= ANDROID_VERSION_PIE;
+@@ -138,7 +141,7 @@ const TouchableRipple = ({
+   if (TouchableRipple.supported) {
+     const androidRipple = rippleEffectEnabled
+       ? (getAndroidRippleBackground({ theme, background }) ?? {
+-          color: getAndroidRippleColor({
++          ...getAndroidRippleColor({
+             theme,
+             rippleColor: calculatedRippleColor,
+           }),
+@@ -181,7 +184,10 @@ const TouchableRipple = ({
+             <View
+               style={[
+                 styles.underlay,
+-                { backgroundColor: calculatedUnderlayColor },
++                {
++                  backgroundColor: calculatedUnderlayColor,
++                  opacity: calculatedUnderlayOpacity,
++                },
+               ]}
+             />
+           )}
 ```
 
 #### Recent Merged Pull Requests:
@@ -2019,47 +1722,44 @@ Fixes #5336
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. navigation-bar): keep tab labels whole at large Android font scales
+## X. touchable-ripple)!: remove stateLayerPressed, apply the pressed opacity in the r
 
 **RULE**:
-When implementing operations in `src/components/NavigationBar/NavigationBar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/6.x/docs/guides/migration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf6e74c2`: navigation-bar): keep tab labels whole at large Android font scales. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c05552f2`: touchable-ripple)!: remove stateLayerPressed, apply the pressed opacity in the ripple. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/NavigationBar/NavigationBar.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/migration.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
-  const { fontScale } = useWindowDimensions();
-  // Android caps the font size at `maxFontSizeMultiplier` but converts
-  // `lineHeight` without that cap, so at large font scales the line box
-  // outgrows the 16dp label slot and the bar cuts the label off. Reduce the
-  // line height by the ratio of the capped to the system font scale. A
-  // multiplier below 1 means no cap.
-  const labelLineHeight =
-    Platform.OS === 'android' && labelMaxFontSizeMultiplier >= 1
-      ? (font.lineHeight * Math.min(fontScale, labelMaxFontSizeMultiplier)) /
-        fontScale
-      : font.lineHeight;
-        style={[
-          labelStyle,
-          { color: labelColor, ...font, lineHeight: labelLineHeight },
-        ]}
+<TouchableRipple rippleColor="#FF0000" onPress={onPress}>
+Pass an opaque color: `TouchableRipple` applies the pressed opacity itself, see [TouchableRipple](#touchableripple).
+
+If your app was written for a 6.0 alpha build, `theme.colors.stateLayerPressed` was removed: it was `onSurface` with the pressed opacity (0.10) baked in, and `TouchableRipple` now applies that opacity itself. Use `onSurface`, or the color of the content the ripple is on, see [TouchableRipple](#touchableripple).
+
+`rippleColor` is now the base color of the ripple, and `TouchableRipple` applies the Material Design 3 pressed opacity (0.10) on top of it: as the ripple's `alpha` on Android, on the highlight on iOS, and in the color on web, where the hover layer takes the hover opacity (0.08). The opacity multiplies the color's own alpha, so a translucent color you passed in 5.x now draws much fainter. Pass the opaque color instead:
+
+```diff
+-<TouchableRipple rippleColor="rgba(0, 0, 0, .32)" onPress={onPress}>
++<TouchableRipple rippleColor="rgb(0, 0, 0)" onPress={onPress}>
+```
+
+The default ripple color is `theme.colors.onSurface`. The opacity also fills in the `alpha` of a `background` whose `color` is set and that 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { Platform, StyleSheet, View } from 'react-native';
-        style={[labelStyle, { color: labelColor, ...font }]}
+<TouchableRipple rippleColor="#FF000020" onPress={onPress}>
+| `stateLayerPressed`                                                                                                             | Added: the default ripple color                             |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf6e74c2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c05552f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

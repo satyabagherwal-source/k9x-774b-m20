@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:33:30.966Z",
+  "last_updated": "2026-12-09T14:46:45.379Z",
   "total_records": 3718,
   "domains": {
     "A": {
@@ -12698,8 +12698,8 @@
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "repository": "callstack/react-native-paper",
-      "content_hash": "60eb006ac2c08af2a78f661e7488980a05666285ee71c60b44fe1e9bb844114f",
-      "created_at": "2026-12-06T14:24:09.096Z"
+      "content_hash": "ead26595aac29cc9ff85c5ca22873dff86b8e2a90da8b16cd39f8cb300c57d7f",
+      "created_at": "2026-12-09T14:46:26.393Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-core-invariants",
@@ -12785,8 +12785,8 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-learnings-design-intelligence-callstack-react-nativ.md",
       "repository": "callstack-react-native-paper-learnings",
-      "content_hash": "1d8b507e0c38df1d6f5b91de504aebed5a15049504d86b8554614c10d2d7b96b",
-      "created_at": "2026-12-06T14:24:15.218Z"
+      "content_hash": "473bbf0a8eb14cae5c5aa5ba1daa8ad180dd362cf5200872fe63ed8c583ac2e5",
+      "created_at": "2026-12-09T14:46:39.937Z"
     },
     "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xudong-huang-may-core-invariants",
@@ -22212,8 +22212,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "d1ba74cca8b0cdac8ff1288e54c80abe258bab34946b8f55aacddc69e54cc061",
-      "created_at": "2026-12-08T14:23:18.846Z"
+      "content_hash": "d639d049fdc39f9dee227629eeb4799bcaadc76676eedf831fd5beafe0d35835",
+      "created_at": "2026-12-09T14:46:34.472Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -42061,8 +42061,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "2a2157eed019dda7f067f92c87df6a9d6f6073dc7f60f0520fd2a9246fd2efd7",
-      "created_at": "2026-12-08T16:15:09.300Z"
+      "content_hash": "078262284f4c2e8dd65627a28c9de7596fab5e5e0cfb2d0925a9e6756d828005",
+      "created_at": "2026-12-09T14:46:29.431Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42070,8 +42070,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "b3e310bee3de8cfff4b97a184af01bf457fc8a7295bc6cd91c3533e1e779854f",
-      "created_at": "2026-12-08T16:16:01.440Z"
+      "content_hash": "769bfaca8aaf3501f46611276b437b1d90a8cedb3648396fc7e37b6087b5912f",
+      "created_at": "2026-12-09T14:46:45.379Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -42854,8 +42854,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-research-knowledge-intelligence-strata-en.md",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "content_hash": "15c1e1f776a83408a8deeaee7c0521ea366f9a45d223ae4ffb93a8c2518f6195",
-      "created_at": "2026-12-04T23:44:52.406Z"
+      "content_hash": "882ed4e9665f6f66488caf02ecd3994c10bc666643c804e0b0c960f91a6a6532",
+      "created_at": "2026-12-09T14:46:18.892Z"
     },
     "DOM-D-7EDCAC07": {
       "record_id": "DOM-D-7EDCAC07",
@@ -42905,8 +42905,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-learnings-research-knowledge-intelligence.md",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
-      "content_hash": "deccca4efb29b4a7ee8cd3186f90246ac9b9ffe0f32cc2d311205703ce3bfd36",
-      "created_at": "2026-12-04T23:45:12.852Z"
+      "content_hash": "6f9e3e61450faaffba158dd6fac5a2f641122cd5be8916d7bd764c9ad6003e50",
+      "created_at": "2026-12-09T14:46:38.459Z"
     },
     "DOM-K-AA8CD5C4": {
       "record_id": "DOM-K-AA8CD5C4",

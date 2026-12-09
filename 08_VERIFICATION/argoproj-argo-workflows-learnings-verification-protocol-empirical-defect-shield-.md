@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T16:16:00.833Z",
+  "timestamp": "2026-12-09T14:46:44.832Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T16:16:00.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T14:46:44.832Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `d2c3ecad`  
+> **Source Version**: `bbf80a4d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T16:15:06.557Z  
+> **Timestamp**: 2026-12-09T14:46:26.590Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T16:15:06.554Z  
+> **Harvest Timestamp**: 2026-12-09T14:46:26.583Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17146 stars
+- **Stars / Engagement**: 17150 stars
 
 ---
 
@@ -1141,11 +1141,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17876** (2026-12-08): **chore(deps): update dependency sass-loader to v17 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [sass-loader](https://redirect.github.com/webpack/sass-loader) | [`^13.3.2` → `^17.0.0`](https://renovatebot.com/diffs/npm/sass-loader/13.3.3/17.1.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/sass-loader/17.1.1?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/sass-loader/17.1.1?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/sass-loader/13.3.3/17.1.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/sass-loader/13.3.3/17.1.1?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/sass-loader (sass-loader)</summary>  ### [`v17.1.1`](https://redirect.github.com/webpack/sass-loader/blob/HEAD/CHANGELOG.md#1711)  [Compare Source](https://redirect.github.com/webpack/sass-loader/compare/v17.1.0...v17.1.1)  ##### Patch Changes  - Pass a precompiled options check to `this.getOptions`, so webpack versions that accept it skip compiling the options schema. (by [@&#8203;alexander-akait](https://redirect.github.com/alexander-akait) in [#&#8203;1357](https://redirect.github.com/webpack/sass-loader/pull/1357))  ### [`v17.1.0`](https://redirect.github.
+- **Issue #17907** (2026-12-09): **chore(deps): update dependency webpack-cli to v7 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [webpack-cli](https://redirect.github.com/webpack/webpack-cli/tree/main/packages/webpack-cli) ([source](https://redirect.github.com/webpack/webpack-cli)) | [`^5.1.4` → `^7.0.0`](https://renovatebot.com/diffs/npm/webpack-cli/5.1.4/7.3.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/webpack-cli/7.3.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/webpack-cli/7.3.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/webpack-cli/5.1.4/7.3.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/webpack-cli/5.1.4/7.3.3?slim=true) |  ---  ### Release Notes  <details> <summary>webpack/webpack-cli (webpack-cli)</summary>  ### [`v7.3.3`](https://redirect.github.com/webpack/webpack-cli/blob/HEAD/CHANGELOG.md#733)  [Compare Source](https://redirect.github.com/webpack/webpack-cli/compare/webpack-cli@7.3.2...webpack-cli@7.3.3)  ##### Patch Changes  - fix: track the config path of every configuration exported as an array from a file passed with `--config`, so `configtest` validates the file, the filesystem cache depends on it and `--merge` keeps it (by [@&#8203;alexan
 
-- **Issue #17875** (2026-12-08): **chore(deps): update dependency eslint-config-prettier to v10.2.0 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [eslint-config-prettier](https://redirect.github.com/prettier/eslint-config-prettier) | [`10.1.9` → `10.2.0`](https://renovatebot.com/diffs/npm/eslint-config-prettier/10.1.9/10.2.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/eslint-config-prettier/10.2.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/eslint-config-prettier/10.2.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/eslint-config-prettier/10.1.9/10.2.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/eslint-config-prettier/10.1.9/10.2.0?slim=true) |  ---  ### Release Notes  <details> <summary>prettier/eslint-config-prettier (eslint-config-prettier)</summary>  ### [`v10.2.0`](https://redirect.github.com/prettier/eslint-config-prettier/blob/HEAD/CHANGELOG.md#1020)  [Compare Source](https://redirect.github.com/prettier/eslint-config-prettier/compare/v10.1.9...425d6324f3107abec212e78b9cbc918d2b56e0c5)  ##### Minor Changes  - [#&#8203;390](https://redirect.github.com/prettier/eslint-config-prettier/pull/390) [`f71f1e5`](https://redirect.github.com/prettier/eslint-config-prettier/commit/
+- **Issue #17906** (2026-12-09): **chore(deps): update dependency uuid to v14 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [uuid](https://redirect.github.com/uuidjs/uuid) | [`^11.1.1` → `^14.0.0`](https://renovatebot.com/diffs/npm/uuid/11.1.1/14.0.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/uuid/14.0.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/uuid/14.0.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/uuid/11.1.1/14.0.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/uuid/11.1.1/14.0.3?slim=true) |  ---  ### Release Notes  <details> <summary>uuidjs/uuid (uuid)</summary>  ### [`v14.0.3`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1403-2026-10-09)  [Compare Source](https://redirect.github.com/uuidjs/uuid/compare/v14.0.2...v14.0.3)  ##### Bug Fixes  - fix CITGM [#&#8203;1154](https://redirect.github.com/uuidjs/uuid/issues/1154) ([#&#8203;981](https://redirect.github.com/uuidjs/uuid/issues/981)) ([b44f159](https://redirect.github.com/uuidjs/uuid/commit/b44f159d5a4af4eb7a144ab35dcabcfd58ef0aac))  ### [`v14.0.2`](https://redirect.github.com/uuidjs/uuid/blob/HEAD/CHANGELOG.md#1402-2026-08-18)  [Compare Source](https://redirect.github.com/uui
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1162,1035 +1162,475 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6aed5e84` (2026-12-08)
-**Commit Message**: test(controller): move engine regression fixtures into testdata (#17798)
+### Incident Patch 1: `de9bf710` (2026-12-09)
+**Commit Message**: fix(controller): record workflow phase metrics only after the update is persisted (#17581)
 
-Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
+Signed-off-by: SHESHU45 <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/engine_regression_test.go` (modified, +19/-553)
+**File**: `workflow/controller/operator.go` (modified, +46/-7)
 ```diff
-@@ -41,38 +41,8 @@ func nodeExists(woc *wfOperationCtx, name string) bool {
- // 1. Dependants must not be dispatched before a completed task's exit hook
- // finishes (#12192), and a task that already succeeded must never get a second
- // retry attempt.
--var regDependantWaitsForHook = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: reg-hook
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    dag:
--      tasks:
--      - name: z
--        template: retried
--        hooks:
--          exit:
--            template: echo
--      - name: b
--        template: echo
--        depends: z
--  - name: retried
--    retryStrategy:
--      limit: 1
--    container:
--      image: argoproj/argosay:v2
--  - name: echo
--    container:
--      image: argoproj/argosay:v2
--`
--
- func TestRegression_DependantWaitsForExitHookOfRetriedTask(t *testing.T) {
--	wf := wfv1.MustUnmarshalWorkflow(regDependantWaitsForHook)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/dependant-waits-for-hook.yaml")
- 	ctx := logging.TestContext(t.Context())
- 	cancel, controller := newController(ctx, wf)
- 	defer cancel()
-@@ -94,35 +64,8 @@ func TestRegression_DependantWaitsForExitHookOfRetriedTask(t *testing.T) {
- // retried dependency must not be dispatched in the pass that finalizes the
- // retry node, or the retry node sees an unfulfilled descendant and starts a
- // second attempt for a task that already succeeded.
--var regNoSecondAttempt = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: reg-retry
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    dag:
--      tasks:
--      - name: z
--        template: retried
--      - name: b
--        template: echo
--        depends: z
--  - name: retried
--    retryStrategy:
--      limit: 1
--    container:
--      image: argoproj/argosay:v2
--  - name: echo
--    container:
--      image: argoproj/argosay:v2
--`
--
- func TestRegression_NoSecondAttemptAfterSuccessWithDependant(t *testing.T) {
--	wf := wfv1.MustUnmarshalWorkflow(regNoSecondAttempt)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/no-second-attempt.yaml")
- 	ctx := logging.TestContext(t.Context())
- 	cancel, controller := newController(ctx, wf)
- 	defer cancel()
-@@ -142,30 +85,8 @@ func TestRegression_NoSecondAttemptAfterSuccessWithDependant(t *testing.T) {
+@@ -84,6 +84,10 @@ type wfOperationCtx struct {
+ 	// It is transient, in-memory only, and never persisted; the throttler uses it to
+ 	// keep the parallelism slot until a later successful reconciliation.
+ 	reapplyFailed bool
++	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
++	// update has persisted yet. Their metrics are recorded only once the update carrying
++	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
++	pendingPhaseChanges []wfv1.WorkflowPhase
+ 	// log is a logging interfacg to correlate logs with a workflow
+ 	log logging.Logger
+ 	// controller reference to workflow controller
+@@ -910,6 +914,11 @@ func (woc *wfOperationCtx) persistUpdates(ctx context.Context) {
+ 		woc.controller.hydrator.HydrateWithNodes(woc.wf, nodes)
+ 	}
  
- // 2. A Steps template whose earlier group failed must end Failed even when a
- // step in a later group carries continueOn.
--var regStepsFailedGroupThenContinueOn = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: reg-steps-cont
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    steps:
--    - - name: A
--        template: echo
--    - - name: B
--        template: echo
--        continueOn:
--          failed: true
--  - name: echo
--    container:
--      image: argoproj/argosay:v2
--`
--
- func TestRegression_StepsFailedGroupIsNotExcusedByLaterContinueOn(t *testing.T) {
--	wf := wfv1.MustUnmarshalWorkflow(regStepsFailedGroupThenContinueOn)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/steps-failed-group-then-continue-on.yaml")
- 	ctx := logging.TestContext(t.Context())
- 	cancel, controller := newController(ctx, wf)
- 	defer cancel()
-@@ -179,52 +100,8 @@ func TestRegression_StepsFailedGroupIsNotExcusedByLaterContinueOn(t *testing.T)
++	// The update carrying these phase transitions is now persisted, so it is safe to
++	// count them. Failure paths above return without counting: the next reconcile
++	// re-derives the transition and counts it exactly once.
++	woc.recordPendingPhaseChanges(ctx)
++
+ 	woc.controller.recordWorkflowWrite(woc.wf)
+ 	// The workflow returned from wfClient.Update doesn't have a TypeMeta associated
+ 	// with it, so copy from the original workflow.
+@@ -972,13 +981,19 @@ func (woc *wfOperationCtx) persistWorkflowSizeLimitErr(ctx context.Context, wfCl
+ 	// TaskSets it enqueued exist, and must be deleted before it completes.
+ 	woc.unpersistedPooledTaskSets = woc.pooledTaskSetRefs()
+ 	woc.wf = woc.orig.DeepCopy()
++	// The update carrying the queued transitions failed and woc.wf has been reset to the
++	// persisted original, so those transitions never reached the API server: drop them
++	// rather than count them. Only the Error transition below is persisted, so only that
++	// one is counted.
++	woc.pendingPhaseChanges = nil
+ 	ctx = woc.markWorkflowError(ctx, err)
  
- // 3. With failFast: false, one task's hard error must not end the DAG while a
- // sibling branch is still running.
--var regTaskErrorKeepsSiblingsRunning = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: reg-ff
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    dag:
--      failFast: false
--      tasks:
--      - name: A
--        template: producer
--      - name: B
--        template: consumer
--        depends: A
--        arguments:
--          artifacts:
--          - name: nope
--            from: "{{tasks.A.outputs.artifacts.nope}}"
--      - name: C
--        template: echo
--        depends: A
--  - name: producer
--    container:
--      image: argoproj/argosay:v2
--    outputs:
--      artifacts:
--      - name: nope
--        path: /tmp/nope
--  - name: consumer
--    inputs:
--      artifacts:
--      - name: nope
--        path: /tmp/nope
--    container:
--      image: argoproj/argosay:v2
--  - name: echo
--    container:
--      image: argoproj/argosay:v2
--`
--
- func TestRegression_TaskErrorDoesNotAbortDAGWithFailFastFalse(t *testing.T) {
--	wf := wfv1.MustUnmarshalWorkflow(regTaskErrorKeepsSiblingsRunning)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/task-error-keeps-siblings-running.yaml")
- 	ctx := logging.TestContext(t.Context())
- 	cancel, controller := newController(ctx, wf)
- 	defer cancel()
-@@ -245,31 +122,8 @@ func TestRegression_TaskErrorDoesNotAbortDAGWithFailFastFalse(t *testing.T) {
+ 	wf, err := wfClient.Update(ctx, woc.wf, metav1.UpdateOptions{})
+ 	if err != nil {
+ 		woc.markInMemoryReapplyFailed()
+ 		woc.log.WithError(err).Warn(ctx, "Error updating workflow with size error")
+ 	} else {
++		woc.recordPendingPhaseChanges(ctx)
+ 		woc.controller.recordWorkflowWrite(wf)
+ 	}
+ }
+@@ -2712,19 +2727,30 @@ func getTimeoutAsDeadline(startedAt *time.Time, timeoutVal string) (*time.Time,
+ 	return &tmplDeadline, nil
  }
  
- // 4. An exit hook on an expanded task runs once per item, on the item node.
--var regExitHookPerItem = `
--apiVersion: argoproj.io/v1al
+-// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
+-func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
+-	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
+-	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
++// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
++// It is only called once the update carrying the transition has been persisted, so a failed
++// update is not counted (it will be re-derived and counted by the reconcile that persists it).
++func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context, phase wfv1.WorkflowPhase) {
++	metricPhase := metrics.ConvertWorkflowPhase(phase)
++	woc.controller.metrics.ChangeWorkflowPhase(ctx, metricPhase, woc.wf.Namespace)
+ 	if woc.wf.Spec.WorkflowTemplateRef != nil { //nolint:forbidigo // not-woc-misuse
+-		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
+-		if woc.wf.Status.Phase.Completed() {
++		woc.controller.metrics.CountWorkflowTemplate(ctx, metricPhase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
++		if phase.Completed() {
+ 			duration := time.Since(woc.wf.Status.StartedAt.Time)
+ 			woc.controller.metrics.RecordWorkflowTemplateTime(ctx, duration, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
+ 		}
+ 	}
+ }
+ 
++// recordPendingPhaseChanges emits the metrics for every phase transition markWorkflowPhase
++// queued, once the update carrying them has been persisted.
++func (woc *wfOperationCtx) recordPendingPhaseChanges(ctx context.Context) {
++	for _, phase := range woc.pendingPhaseChanges {
++		woc.recordWorkflowPhaseChange(ctx, phase)
++	}
++	woc.pendingPhaseChanges = nil
++}
++
+ // traceWorkflowPhaseChange records workflow phase transitions as tracing spans.
+ func (woc *wfOperationCtx) traceWorkflowPhaseChange(ctx context.Context) {
+ 	switch woc.wf.Status.Phase {
+@@ -2761,7 +2787,10 @@ func (woc *wfOperationCtx) markWorkflowPhase(ctx context.Context, phase wfv1.Wor
+ 		woc.updated = true
+ 		woc.wf.Status.Phase = phase
+ 		woc.traceWorkflowPhaseChange(ctx)
+-		woc.recordWorkflowPhaseChange(ctx)
++		// Queue the metrics rather than emitting them: if this update fails to persist,
++		// the next reconcile re-derives the same transition and would double count it.
++		// persistUpdates emits them once the update has succeeded.
++		woc.pend
 ```
 
-**File**: `workflow/controller/testdata/engine_regression/dag-message.yaml` (added, +26/-0)
+**File**: `workflow/controller/operator_persist_test.go` (modified, +243/-0)
 ```diff
-@@ -0,0 +1,26 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-dagmsg
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      failFast: false
-+      tasks:
-+      - name: a
-+        template: retried
-+      - name: b
-+        template: echo
-+      - name: c
-+        template: echo
-+  - name: retried
-+    retryStrategy:
-+      limit: 1
-+    container:
-+      image: argoproj/argosay:v2
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/dependant-waits-for-hook.yaml` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-hook
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: z
-+        template: retried
-+        hooks:
-+          exit:
-+            template: echo
-+      - name: b
-+        template: echo
-+        depends: z
-+  - name: retried
-+    retryStrategy:
-+      limit: 1
-+    container:
-+      image: argoproj/argosay:v2
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/depends-waits-for-all.yaml` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-waitall
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: a
-+        template: echo
-+      - name: b
-+        template: echo
-+      - name: either
-+        template: echo
-+        depends: a || b
-+      - name: never
-+        template: echo
-+        depends: a.Failed && b
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/exit-hook-per-item.yaml` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-items
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: A
-+        template: echo
-+        withItems: [alpha, beta]
-+        hooks:
-+          exit:
-+            template: echo
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/expansion-globals.yaml` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-glob
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  arguments:
-+    parameters:
-+    - name: suffix
-+      value: "-x"
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: a
-+        template: echo
-+        withItems: [alpha, beta]
-+        arguments:
-+          parameters:
-+          - name: v
-+            value: "{{= item + workflow.parameters.suffix }}"
-+  - name: echo
-+    inputs:
-+      parameters:
-+      - name: v
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/hook-not-an-item.yaml` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-hookitem
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: a
-+        template: echo
-+        withItems: [alpha, beta]
-+        hooks:
-+          running:
-+            expression: "true"
-+            template: instant
-+      - name: b
-+        template: echo
-+        depends: a.AnySucceeded
-+      - name: c
-+        template: echo
-+        depends: a.AllFailed
-+  - name: instant
-+    dag:
-+      tasks:
-+      - name: never
-+        template: echo
-+        when: "false"
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
-```
-
-**File**: `workflow/controller/testdata/engine_regression/hook-throttled.yaml` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: reg-throttle
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  parallelism: 2
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: a-long
-+        template: echo
-+      - name: b-nested
-+        template: nested
-+        hooks:
-+          exit:
-+            template: echo
-+      - name: c-x
-+        template: echo
-+  - name: nested
-+    dag:
-+      tasks:
-+      - name: skip
-+        template: echo
-+        when: "false"
-+  - name: echo
-+    container:
-+      image: argoproj/argosay:v2
+@@ -7,9 +7,12 @@ import (
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
++	"go.opentelemetry.io/otel/attribute"
+ 	apierr "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/client-go/kubernetes/fake"
+ 	k8stesting "k8s.io/client-go/testing"
+ 
+ 	"github.com/argoproj/argo-workflows/v4/errors"
+@@ -183,3 +186,243 @@ func TestPersistUpdatesMarksReapplyFailedOnNonConflictError(t *testing.T) {
+ 
+ 	assert.True(t, woc.reapplyFailed, "non-conflict persist error should mark reapply-failed to keep the throttler slot")
+ }
++
++// TestPhaseCounterNotDoubleCountedOnFailedUpdate verifies that total_count only counts a
++// workflow phase transition once the update carrying it has been persisted: an Update that
++// fails must not count the transition, and the later reconcile that persists the same
++// transition must count it exactly once.
++// https://github.com/argoproj/argo-workflows/issues/17571
++func TestPhaseCounterNotDoubleCountedOnFailedUpdate(t *testing.T) {
++	for _, tt := range []struct {
++		name            string
++		failWith        func() error
++		reapplySucceeds bool
++	}{
++		{
++			name: "non-conflict error",
++			failWith: func() error {
++				return apierr.NewInternalError(fmt.Errorf("connection reset by peer"))
++			},
++		},
++		{
++			name: "conflict",
++			failWith: func() error {
++				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
++			},
++		},
++		{
++			// Only the first Update fails, so the conflict is resolved by a
++			// re-apply that persists within the same operation: this is the
++			// conflict-then-reapply path, which must count the transition too.
++			name: "conflict resolved by a successful re-apply",
++			failWith: func() error {
++				return apierr.NewConflict(schema.GroupResource{Group: "argoproj.io", Resource: "workflows"}, "hello-world", fmt.Errorf("the object has been modified"))
++			},
++			reapplySucceeds: true,
++		},
++	} {
++		t.Run(tt.name, func(t *testing.T) {
++			cancel, controller := newController(logging.TestContext(t.Context()))
++			defer cancel()
++
++			ctx := logging.TestContext(t.Context())
++			wfcset := controller.wfclientset.ArgoprojV1alpha1().Workflows("")
++			wf := wfv1.MustUnmarshalWorkflow(helloWorldWfPersist)
++			wf, err := wfcset.Create(ctx, wf, metav1.CreateOptions{})
++			require.NoError(t, err)
++
++			controller.offloadNodeStatusRepo, controller.hydrator = getMockDBCtx(nil, false)
++
++			// Fail workflow Updates until the retry below, then let them through.
++			// With reapplySucceeds only the first Update fails, so the conflict is
++			// resolved by the re-apply within the same operation.
++			failing := true
++			updates := 0
++			controller.wfclientset.(*fakewfclientset.Clientset).PrependReactor("update", "workflows", func(k8stesting.Action) (bool, runtime.Object, error) {
++				updates++
++				if failing && (!tt.reapplySucceeds || updates == 1) {
++					return true, nil, tt.failWith()
++				}
++				return false, nil, nil
++			})
++
++			runningCount := func() int64 {
++				t.Helper()
++				attribs := attribute.NewSet(attribute.String("phase", "Running"), attribute.String("namespace", wf.Namespace))
++				val, metricErr := testExporter.GetInt64CounterValue(ctx, "total_count", &attribs)
++				if metricErr != nil {
++					return 0
++				}
++				return val
++			}
++
++			// First reconcile: the workflow enters Running but the update fails, so the
++			// transition never reaches the API server and must not be counted.
++			woc := newWorkflowOperationCtx(ctx, wf, controller)
++			woc.operate(ctx)
++			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
++			if tt.reapplySucceeds {
++				// The conflict was resolved by a re-apply that persisted in the same
++				// operation: that flush counts the transition, exactly once. This is
++				// the path that breaks if the flush is moved into the plain-success
++				// branch only.
++				assert.Equal(t, int64(1), runningCount(), "a conflict resolved by a re-apply must count the transition exactly once")
++				return
++			}
++			assert.Equal(t, int64(0), runningCount(), "a phase transition whose update failed must not be counted")
++
++			// Second reconcile starts from the stored phase, makes the same transition
++			// again and this time persists it: it must be counted exactly once.
++			failing = false
++			stored, err := wfcset.Get(ctx, wf.Name, metav1.GetOptions{})
++			require.NoError(t, err)
++			require.Equal(t, wfv1.WorkflowUnknown, stored.Status.Phase)
++
++			woc = newWorkflowOperationCtx(ctx, stored, controller)
++			woc.operate(ctx)
++			require.Equal(t, wfv1.WorkflowRunning, woc.wf.Status.Phase)
++			assert.Equal(t, int64(1), runningCount(), "the persisted phase transition must be counted exactly once")
++		})
++	}
++}
++
++// TestPhaseCounterOnSizeLimitErr verifies the oversized-Updat
 ```
 
 ---
 
-### Incident Patch 2: `868b70bc` (2026-12-08)
-**Commit Message**: test(controller): move memoized resubmit fixtures into testdata (#17800)
+### Incident Patch 2: `921f36f1` (2026-12-09)
+**Commit Message**: fix(controller): release the throttler slot when a delete arrives as a tombstone (#17242)
 
-Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
+Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
 
-**File**: `workflow/controller/resubmit_memoized_test.go` (modified, +3/-140)
+**File**: `workflow/controller/controller.go` (modified, +51/-18)
 ```diff
-@@ -198,62 +198,9 @@ func TestMemoizedResubmitFanoutRetryBudget(t *testing.T) {
- // Before memoized resubmit shared the retry reset logic this stayed Running forever: the omitted
- // "after" node was deleted, but the leaf pods of every inner DAG still listed it as a child, so the
- // inner DAGs' phase assessment never completed.
--const memoizedNestedFanoutWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: nested
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    dag:
--      tasks:
--      - name: fan
--        template: inner
--        withItems: [a, b, c]
--        arguments:
--          parameters:
--          - name: item
--            value: "{{item}}"
--      - name: after
--        template: run
--        dependencies: [fan]
--        arguments:
--          parameters:
--          - name: item
--            value: after
--  - name: inner
--    inputs:
--      parameters:
--      - name: item
--    dag:
--      tasks:
--      - name: first
--        template: run
--        arguments:
--          parameters:
--          - name: item
--            value: "{{inputs.parameters.item}}-first"
--      - name: second
--        template: run
--        dependencies: [first]
--        arguments:
--          parameters:
--          - name: item
--            value: "{{inputs.parameters.item}}-second"
--  - name: run
--    inputs:
--      parameters:
--      - name: item
--    container:
--      image: busybox
--`
--
- func TestMemoizedResubmitNestedFanout(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
--	wf := wfv1.MustUnmarshalWorkflow(memoizedNestedFanoutWf)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/nested-fanout.yaml")
- 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
- 		if strings.Contains(node.Name, "(1:b).second") {
- 			return apiv1.PodFailed
-@@ -271,44 +218,9 @@ func TestMemoizedResubmitNestedFanout(t *testing.T) {
- 
- // A "when"-skipped fanout item followed by a failed dependant. The skipped item is off the failed
- // path, so it is carried over as Skipped rather than re-evaluated or run.
--const memoizedWhenFanoutWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: whenfan
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    dag:
--      tasks:
--      - name: fan
--        template: run
--        withItems: [a, b, c]
--        when: "{{item}} != a"
--        arguments:
--          parameters:
--          - name: item
--            value: "{{item}}"
--      - name: after
--        template: run
--        dependencies: [fan]
--        arguments:
--          parameters:
--          - name: item
--            value: after
--  - name: run
--    inputs:
--      parameters:
--      - name: item
--    container:
--      image: busybox
--`
--
- func TestMemoizedResubmitFanoutWhenSkipped(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
--	wf := wfv1.MustUnmarshalWorkflow(memoizedWhenFanoutWf)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/when-fanout.yaml")
- 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
- 		if strings.HasSuffix(node.Name, ".after") {
- 			return apiv1.PodFailed
-@@ -328,58 +240,9 @@ func TestMemoizedResubmitFanoutWhenSkipped(t *testing.T) {
+@@ -1277,6 +1277,20 @@ func (wfc *WorkflowController) getWorkflowByKey(ctx context.Context, key string)
+ 	return obj, true
  }
  
- // The same fanout expressed as steps with withItems, failing item b.
--const memoizedStepsFanoutWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: stepsfan
--  namespace: default
--spec:
--  entrypoint: main
--  templates:
--  - name: main
--    steps:
--    - - name: fan
--        template: inner
--        withItems: [a, b, c]
--        arguments:
--          parameters:
--          - name: item
--            value: "{{item}}"
--    - - name: after
--        template: run
--        arguments:
--          parameters:
--          - name: item
--            value: after
--  - name: inner
--    inputs:
--      parameters:
--      - name: item
--    steps:
--    - - name: first
--        template: run
--        arguments:
--          parameters:
--          - name: item
--            value: "{{inputs.parameters.item}}-first"
--    - - name: second
--        template: run
--        arguments:
--          parameters:
--          - name: item
--            value: "{{inputs.parameters.item}}-second"
--  - name: run
--    inputs:
--      parameters:
--      - name: item
--    container:
--      image: busybox
--`
--
- func TestMemoizedResubmitStepsNestedFanout(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
--	wf := wfv1.MustUnmarshalWorkflow(memoizedStepsFanoutWf)
-+	wf := wfv1.MustUnmarshalWorkflow("@testdata/resubmit_memoized/steps-fanout.yaml")
- 	cancel, controller, newWf := memoizedResubmit(ctx, t, wf, func(node *wfv1.NodeStatus) apiv1.PodPhase {
- 		if strings.Contains(node.Name, "(1:b)") && strings.Contains(node.Name, ".second") {
- 			return apiv1.PodFailed
-```
-
-**File**: `workflow/controller/testdata/resubmit_memoized/nested-fanout.yaml` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: nested
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: fan
-+        template: inner
-+        withItems: [a, b, c]
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{item}}"
-+      - name: after
-+        template: run
-+        dependencies: [fan]
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: after
-+  - name: inner
-+    inputs:
-+      parameters:
-+      - name: item
-+    dag:
-+      tasks:
-+      - name: first
-+        template: run
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{inputs.parameters.item}}-first"
-+      - name: second
-+        template: run
-+        dependencies: [first]
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{inputs.parameters.item}}-second"
-+  - name: run
-+    inputs:
-+      parameters:
-+      - name: item
-+    container:
-+      image: busybox
-```
-
-**File**: `workflow/controller/testdata/resubmit_memoized/steps-fanout.yaml` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: stepsfan
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    steps:
-+    - - name: fan
-+        template: inner
-+        withItems: [a, b, c]
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{item}}"
-+    - - name: after
-+        template: run
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: after
-+  - name: inner
-+    inputs:
-+      parameters:
-+      - name: item
-+    steps:
-+    - - name: first
-+        template: run
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{inputs.parameters.item}}-first"
-+    - - name: second
-+        template: run
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{inputs.parameters.item}}-second"
-+  - name: run
-+    inputs:
-+      parameters:
-+      - name: item
-+    container:
-+      image: busybox
-```
-
-**File**: `workflow/controller/testdata/resubmit_memoized/when-fanout.yaml` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: whenfan
-+  namespace: default
-+spec:
-+  entrypoint: main
-+  templates:
-+  - name: main
-+    dag:
-+      tasks:
-+      - name: fan
-+        template: run
-+        withItems: [a, b, c]
-+        when: "{{item}} != a"
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: "{{item}}"
-+      - name: after
-+        template: run
-+        dependencies: [fan]
-+        arguments:
-+          parameters:
-+          - name: item
-+            value: after
-+  - name: run
-+    inputs:
-+      parameters:
-+      - name: item
-+    container:
-+      image: busybox
-```
-
----
-
-### Incident Patch 3: `3a82ab78` (2026-12-08)
-**Commit Message**: test(controller): move template default fixtures into testdata (#17799)
-
-Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
-
-**File**: `workflow/controller/operator_tmpl_default_test.go` (modified, +5/-118)
-```diff
-@@ -12,119 +12,6 @@ import (
- 	"github.com/argoproj/argo-workflows/v4/util/logging"
- )
++// workflowFromInformerObj returns the workflow an informer event carries. A
++// delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
++// holding the last known state, so unwrap that rather than asserting the type.
++func workflowFromInformerObj(obj any) (*unstructured.Unstructured, bool) {
++	switch x := obj.(type) {
++	case *unstructured.Unstructured:
++		return x, true
++	case cache.DeletedFinalStateUnknown:
++		un, ok := x.Obj.(*unstructured.Unstructured)
++		return un, ok
++	}
++	return nil, false
++}
++
+ func reconciliationNeeded(wf metav1.Object) bool {
+ 	return wf.GetLabels()[common.LabelKeyCompleted] != "true" || slices.Contains(wf.GetFinalizers(), common.FinalizerArtifactGC)
+ }
+@@ -1428,11 +1442,22 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
+ 			// the cache. When they are rejected (this returns false)
+ 			// they will be deleted.
+ 			FilterFunc: func(obj any) bool {
+-				un, ok := obj.(*unstructured.Unstructured)
++				un, ok := workflowFromInformerObj(obj)
+ 				if !ok {
+ 					logger.WithField("obj", obj).Warn(ctx, "Workflow FilterFunc: is not an unstructured")
+ 					return false
+ 				}
++				// A delete delivered after a watch gap arrives as a
++				// cache.DeletedFinalStateUnknown tombstone holding the last
++				// known state, which workflowFromInformerObj unwraps. That is
++				// the whole fix for #14750: a tombstone for a running workflow
++				// now passes this filter on its own merits, so DeleteFunc runs
++				// and releases the throttler slot.
++				//
++				// A completed workflow is deliberately still rejected here. It
++				// already went through DeleteFunc when it completed, because
++				// FilteringResourceEventHandler.OnUpdate calls OnDelete(old)
++				// as the filter flips true->false, so its slot is long gone.
+ 				needed := reconciliationNeeded(un)
+ 				if !needed {
+ 					wfc.recordWorkflowCompleted(un)
+@@ -1472,10 +1497,18 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
+ 					// IndexerInformer uses a delta queue, therefore for deletes we have to use this
+ 					// key function.
  
--const stepWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  generateName: steps-
--spec:
--  entrypoint: hello-hello-hello
--  templates:
--  - name: hello-hello-hello
--    steps:
--    - - name: hello1
--        template: whalesay
--        arguments:
--          parameters: [{name: message, value: "hello1"}]
--    - - name: hello2a
--        template: whalesay
--        arguments:
--          parameters: [{name: message, value: "hello2a"}]
--      - name: hello2b
--        template: whalesay
--        arguments:
--          parameters: [{name: message, value: "hello2b"}]
--
--  - name: whalesay
--    inputs:
--      parameters:
--      - name: message
--    container:
--      image: docker/whalesay
--      command: [cowsay]
--      args: ["{{inputs.parameters.message}}"]
--`
--
--const dagWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  generateName: dag-diamond-coinflip-
--spec:
--  entrypoint: diamond
--  templates:
--  - name: diamond
--    dag:
--      tasks:
--      - name: A
--        template: coinflip
--      - name: B
--        dependencies: [A]
--        template: coinflip
--      - name: C
--        dependencies: [A]
--        template: coinflip
--      - name: D
--        dependencies: [B, C]
--        template: coinflip
--
--  - name: coinflip
--    steps:
--    - - name: flip-coin
--        template: flip-coin
--    - - name: heads
--        template: heads
--        when: "{{steps.flip-coin.outputs.result}} == heads"
--      - name: tails
--        template: coinflip
--        when: "{{steps.flip-coin.outputs.result}} == tails"
--
--  - name: flip-coin
--    script:
--      image: python:alpine3.23
--      command: [python]
--      source: |
--        import random
--        result = "heads" if random.randint(0,1) == 0 else "tails"
--        print(result)
--
--  - name: heads
--    container:
--      image: alpine:3.23
--      command: [sh, -c]
--      args: ["echo \"it was heads\""]
--`
--
--const defaultWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  generateName: hello-world-
--  labels:
--    workflows.argoproj.io/archive-strategy: "false"
--spec:
--  entrypoint: whalesay
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--`
--
--const httpWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  generateName: http-
--spec:
--  entrypoint: http-template
--  templates:
--  - name: http-template
--    http:
--      url: http://dummy.rest.api/endpoint
--`
--
- func TestSetTemplateDefault(t *testing.T) {
++					// obj may be a cache.DeletedFinalStateUnknown tombstone, so
++					// unwrap it rather than asserting the type (#14750).
++					un, ok := workflowFromInformerObj(obj)
++					if !ok {
++						logger.WithField("obj", obj).Warn(ctx, "Workflow DeleteFunc: is not an unstructured")
++						return
++					}
++
+ 					// Remove finalizers from Pods if they exist before deletion
+ 					pods := wfc.kubeclientset.CoreV1().Pods(wfc.GetManagedNamespace())
+ 					podList, err := pods.List(ctx, metav1.ListOptions{
+-						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, obj.(*unstructured.Unstructured).GetName()),
++						LabelSelector: fmt.Sprintf("%s=%s", common.LabelKeyWorkflow, un.GetName()),
+ 					})
+ 					if err != nil {
+ 						logger.WithError(err).Error(ctx, "Failed to list pods")
+@@ -1488,13 +1521,13 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
+ 
+ 					key, err := cache.DeletionHandlingMetaNamespaceKeyFunc(obj)
+ 					if err == nil {
+-						wfc.releaseAllWorkflowLocks(ctx, obj)
++						wfc.releaseAllWorkflowLocks(ctx, un)
+ 						// no need to add to the queue - this workflow is done
+ 						wfc.throttler.Remove(key)
+ 					}
+-					wfc.recordWorkflowCompleted(obj.(*unstructured.Unstructured))
++					wfc.recordWorkflowCompleted(un)
+ 					// Called too when the workflow completes, which the filter then rejects.
+-					wfc.pooledTaskSetsGone.forget(obj.(*unstructured.Unstructured).GetUID())
++					wfc.pooledTaskSetsGone.forget(un.GetUID())
+ 				},
+ 			},
+ 		},
+@@ -1537,14 +1570,7 @@ func (wfc *WorkflowController) addWorkflowInformerHandlers(ctx context.Context)
+ 	}
+ 	_, err = wfc.wfInformer.AddEventHandler(cache.ResourceEventHandlerFuncs{
+ 		DeleteFunc: func(obj any) {
+-			var wf *unstructured.Unstructured
+-			switch x := obj.(type) {
+-			case *unstructured.Unstructured:
+-				wf = x
+-			case cache.DeletedFinalStateUnknown:
+-				wf, _ = x.Obj.(*unstructured.Unstructured)
+-			}
+-			if wf != nil {
++			if wf, ok := workflowFromInformerObj(obj); ok {
+ 				wfc.metrics.DeleteRealtimeMetricsForWfUID(string(wf.GetUID()))
+ 			}
+ 		},
+@@ -1748,16 +1774,23 @@ func (wfc *WorkflowController) getMetricsServerConfig() *telemetry.MetricsConfig
+ 	return &metricsConfig
+ }
+ 
+-func (wfc *WorkflowController) releaseAllWorkflowLocks(ctx context.Context, obj any) {
+-	un, ok := obj.(*unstructured.Unstructured)
++// releaseAllWorkflowLocks takes the unwrapped workflow rather than the raw
++// informer object. It used to assert the type itself and warn-and-return on
++// anything else (#3504, for the tombstone case in #3503), which meant that on
++// a tombstone it logged and never called ReleaseAll -- semaphore and mutex
++// holders then waited for CheckWorkflowExistence to clean up instead.
++fun
+```
+
+**File**: `workflow/controller/controller_test.go` (modified, +166/-3)
+```diff
+@@ -1168,16 +1168,27 @@ func TestReleaseAllWorkflowLocks(t *testing.T) {
+ 
  	cancel, controller := newController(logging.TestContext(t.Context()))
  	defer cancel()
-@@ -140,7 +27,7 @@ func TestSetTemplateDefault(t *testing.T) {
- 		},
- 	}
- 	t.Run("tmplDefaultInConfig", func(t *testing.T) {
--		wf := wfv1.MustUnmarshalWorkflow(defaultWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/default.yaml")
- 		woc := newWorkflowOperationCtx(ctx, wf, controller)
- 		_, err := woc.setExecWorkflow(ctx)
- 		require.NoError(t, err)
-@@ -152,7 +39,7 @@ func TestSetTemplateDefault(t *testing.T) {
- 		assert.Equal(t, apiv1.PullNever, tmpl.Container.ImagePullPolicy)
++	// The "otherObject" case this used to carry is gone: the parameter is
++	// typed now, so a non-workflow cannot reach here for the function to
++	// warn about. What is left is what it can still be handed.
+ 	t.Run("nilObject", func(t *testing.T) {
+ 		controller.releaseAllWorkflowLocks(ctx, nil)
  	})
- 	t.Run("tmplDefaultInWf", func(t *testing.T) {
--		wf := wfv1.MustUnmarshalWorkflow(defaultWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/default.yaml")
- 		envs := []apiv1.EnvVar{
- 			{
- 				Name: "test",
-@@ -182,7 +69,7 @@ func TestSetTemplateDefault(t *testing.T) {
- 		assert.Nil(t, tmpl.Script)
+ 	t.Run("unStructuredObject", func(t *testing.T) {
+ 		un := &unstructured.Unstructured{}
+ 		controller.releaseAllWorkflowLocks(ctx, un)
  	})
- 	t.Run("stepTmplDefaultWf", func(t *testing.T) {
--		wf := wfv1.MustUnmarshalWorkflow(stepWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/step.yaml")
- 		envs := []apiv1.EnvVar{
- 			{
- 				Name: "test",
-@@ -221,7 +108,7 @@ func TestSetTemplateDefault(t *testing.T) {
- 		assert.Nil(t, tmpl1.Script)
+-	t.Run("otherObject", func(t *testing.T) {
+-		un := &wfv1.Workflow{}
+-		controller.releaseAllWorkflowLocks(ctx, un)
++	t.Run("releasesAHeldSemaphore", func(t *testing.T) {
++		wf := wfv1.MustUnmarshalWorkflow(wfWithSema)
++		wf.Status.Synchronization = &wfv1.SynchronizationStatus{
++			Semaphore: &wfv1.SemaphoreStatus{
++				Holding: []wfv1.SemaphoreHolding{{
++					Semaphore: "default/configmap/my-config/workflow",
++					Holders:   []string{wf.Name},
++				}},
++			},
++		}
++		controller.releaseAllWorkflowLocks(ctx, unstructuredWorkflow(t, wf))
  	})
- 	t.Run("DagTmplDefaultWf", func(t *testing.T) {
--		wf := wfv1.MustUnmarshalWorkflow(dagWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/dag.yaml")
- 		envs := []apiv1.EnvVar{
- 			{
- 				Name: "test",
-@@ -271,7 +158,7 @@ func TestSetTemplateDefault(t *testing.T) {
- 		assert.Nil(t, tmpl2.Script)
- 	})
- 	t.Run("HTTPTmplDefaultWf", func(t *testing.T) {
--		wf := wfv1.MustUnmarshalWorkflow(httpWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/operator_tmpl_default/http.yaml")
- 		wf.Spec.TemplateDefaults = &wfv1.Template{
- 			Container: &apiv1.Container{
- 				ImagePullPolicy: apiv1.PullIfNotPresent,
-```
-
-**File**: `workflow/controller/testdata/operator_tmpl_default/dag.yaml` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  generateName: dag-diamond-coinflip-
-+spec:
-+  entrypoint: diamond
-+  templates:
-+  - name: diamond
-+    dag:
-+      tasks:
-+      - name: A
-+        template: coinflip
-+      - name: B
-+        dependencies: [A]
-+        template: coinflip
-+      - name: C
-+        dependencies: [A]
-+        template: coinflip
-+      - name: D
-+        dependencies: [B, C]
-+        template: coinflip
+ }
+ 
+@@ -1862,6 +1873,158 @@ func TestExpireCompletedVersions(t *testing.T) {
+ 	assert.True(t, outdated, "in-flight records must not expire")
+ }
+ 
++// A delete delivered after a watch gap arrives as a cache.DeletedFinalStateUnknown
++// holding the last known object. Before #14750 the workflow informer's FilterFunc
++// asserted *unstructured.Unstructured directly and returned false for a tombstone,
++// which made client-go's FilteringResourceEventHandler.OnDelete return early, so
++// DeleteFunc never ran and throttler.Remove was never called. The workflow then
++// counted against total parallelism for as long as the controller lived.
++func TestWorkflowFromInformerObj(t *testing.T) {
++	wf := &unstructured.Unstructured{Object: map[string]any{
++		"apiVersion": "argoproj.io/v1alpha1",
++		"kind":       "Workflow",
++		"metadata":   map[string]any{"name": "my-wf", "namespace": "argo"},
++	}}
 +
-+  - name: coinflip
-+    steps:
-+    - - name: flip-coin
-+        template: flip-coin
-+    - - name: heads
-+        template: heads
-+        when: "{{steps.flip-coin.outputs.result}} == heads"
-+      - name: tails
-+        template: coinflip
-+        when: "{{steps.flip-coin.outputs.result}} == tails"
++	t.Run("unstructured", func(t *testing.T) {
++		got, ok := workflowFromInformerObj(wf)
++		require.True(t, ok)
++		assert.Same(t, wf, got)
++	})
++	t.Run("tombstone carrying the last known workflow", func(t *testing.T) {
++		got, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: wf})
++		require.True(t, ok, "a tombstone delete must not be dropped, or the throttler slot leaks")
++		assert.Same(t, wf, got)
++		assert.Equal(t, "my-wf", got.GetName(), "DeleteFunc needs the name to clear pod finalizers")
++	})
++	t.Run("tombstone carrying something else", func(t *testing.T) {
++		_, ok := workflowFromInformerObj(cache.DeletedFinalStateUnknown{Key: "argo/my-wf", Obj: "not a workflow"})
++		assert.False(t, ok)
++	})
++	t.Run("neither", func(t *testing.T) {
++		_, ok := workflowFromInformerObj("not a workflow")
++		assert.False(t, ok)
++	})
++}
 +
-+  - name: flip-coin
-+    script:
-+      image: python:alpine3.23
-+      command: [python]
-+      source: |
-+        import random
-+        result = "heads" if random.randint(0,1) == 0 else "tails"
-+        print(result)
++// recordingInformer captures the handlers addWorkflowInformerHandlers registers
++// so a test can deliver an event to the real ones.
++type recordingInformer struct {
++	cache.SharedIndexInformer
++	handlers []cache.ResourceEventHandler
++}
 +
-+  - name: heads
-+    container:
-+      image: alpine:3.23
-+      command: [sh, -c]
-+      args: ["echo \"it was heads\""]
-```
-
-**File**: `workflow/controller/testdata/operator_tmpl_default/default.yaml` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  generateName: hello-world-
-+  labels:
-+    workflows.argoproj.io/archive-strategy: "false"
-+spec:
-+  entrypoint: whalesay
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
-```
-
-**File**: `workflow/controller/testdata/operator_tmpl_default/http.yaml` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  generateName: http-
-+spec:
-+  entrypoint: http-template
-+  templates:
-+  - name: http-template
-+    http:
-+      url: http://dummy.rest.api/endpoint
-```
-
-**File**: `workflow/controller/testdata/operator_tmpl_default/step.yaml` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  generateName: steps-
-+spec:
-+  entrypoint: hello-hello-hello
-+  templates:
-+  - name: hello-hello-hello
-+    steps:
-+    - - name: hello1
-+        template: whalesay
-+        arguments:
-+          parameters: [{name: message, value: "hello1"}]
-+    - - name: hello2a
-+        template: whalesay
-+        arguments:
-+          parameters: [{name: message, value: "hello2a"}]
-+      - name: hello2b
-+        template: whalesay
-+        arguments:
-+          parameters: [{name: message, value: "hello2b"}]
++func (r *recordingInformer) AddEventHandler(h cache.ResourceEventHandler) (cache.ResourceEventHandlerRegistration, error) {
++	r.handlers = append(r.handlers, h)
++	return nil, nil
++}
 +
-+  - name: whalesay
-+    inputs:
-+      parameters:
-+      - name: message
-+    container:
-+      image: docker/whalesay
-+      command: [cowsay]
-+      args: ["{{inputs.parameters.message}}"]
++func unstructuredWorkflow(t *testing.T, wf *wfv1.Workflow) *unstructured.Unstructured {
++	t.Helper()
++	obj, err := runtime.DefaultUnstructuredConverter.ToUnstructured(wf)
++	require.NoError(t, err)
++	return &unstructured.Unstructured{Object: obj}
++}
++
++// TestTombstoneDeleteReleasesThrottlerSlot drives the handler the controller
++// actually registers, with a tombstone of the kind a watch gap produces.
++//
++// The earlier version of this test only exercised client-go: it checked that
++// DeletionHandlingMetaNamespaceKeyFunc returns the tombstone's Key, which it
++// does by construction, so the test could not fail even with the bare type
++// assertion back in FilterFunc.
++func TestTombstoneDeleteReleasesThrottlerSlot(t *testing.T) {
++	deliverTombstone := func(t *testing.T, running *wfv1.Workflow) *WorkflowController {
++		t.Helper()
++		ctx := logging.TestContext(t.Context())
++		cancel, controller := newController(ctx, func(c *WorkflowController) {
++			c.Config.Parallelism = 1
++		})
++		defer cancel()
++
++		recorder := &recordingInformer{SharedIndexInformer: controller.wfInformer}
++		controller.wfInformer = recorder
++		_, err := controller.addWorkflowInformerHandlers(ctx)
++		require.NoError(t, err)
++		require.NotEmpty(t, recorder.handlers)
++
++		un := unstructuredWorkflow(t, running)
++		key, err := cache.MetaNamespaceKeyFunc(un)
++		require.NoError(t, err)
++		controller.throttler.Add(key, 0, time.Now())
++		controller.throttler.Add("argo/wf-2", 0, time.Now())
++		require.True(t, controller.throttler.Admit(key), "wf-1 should hold the only slot")
++		require.False(t, controller.throttler.Admit("argo/wf-2"), "wf-2 should be throttled beh
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17876** (closed): chore(deps): update dependency sass-loader to v17 (main) (@renovate[bot])
-- **PR #17875** (2026-12-08): chore(deps): update dependency eslint-config-prettier to v10.2.0 (main) (@renovate[bot])
-- **PR #17874** (2026-12-08): chore(deps): update dependency remark-gfm to v4 (main) (@renovate[bot])
-- **PR #17873** (2026-12-08): chore(deps): update dependency remark-breaks to v4 (main) (@renovate[bot])
-- **PR #17872** (closed): chore(deps): update dependency react-router-dom to v7 (main) (@renovate[bot])
-- **PR #17871** (closed): chore(deps): update dependency react-router to v8 (main) (@renovate[bot])
+- **PR #17907** (closed): chore(deps): update dependency webpack-cli to v7 (main) (@renovate[bot])
+- **PR #17906** (closed): chore(deps): update dependency uuid to v14 (main) (@renovate[bot])
+- **PR #17905** (2026-12-09): chore(deps): update dependency ubuntu to v26 (main) (@renovate[bot])
+- **PR #17904** (2026-12-09): chore(deps): update dependency sass to v1.109.0 (main) (@renovate[bot])
+- **PR #17903** (2026-12-09): chore(deps): update stefanzweifel/git-auto-commit-action action to v7.3.1 (main) (@renovate[bot])
+- **PR #17902** (2026-12-09): chore(deps): update module google.golang.org/grpc to v1.85.1 (main) (@renovate[bot])
 
 ---
 
@@ -2210,96 +1650,55 @@ Signed-off-by: Luca Marsella <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(controller): move engine regression fixtures into testdata
+## X. controller): record workflow phase metrics only after the update is persisted
 
 **RULE**:
-When implementing operations in `workflow/controller/engine_regression_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `workflow/controller/operator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6aed5e84`: test(controller): move engine regression fixtures into testdata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de9bf710`: controller): record workflow phase metrics only after the update is persisted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/engine_regression_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `workflow/controller/operator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/dependant-waits-for-hook.yaml")
-	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/no-second-attempt.yaml")
-	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/steps-failed-group-then-continue-on.yaml")
-	wf := wfv1.MustUnmarshalWorkflow("@testdata/engine_regression/task-error-keeps-siblings-running.yaml")
+	// pendingPhaseChanges holds the workflow phase transitions made in memory that no
+	// update has persisted yet. Their metrics are recorded only once the update carrying
+	// them succeeds, so a failed update cannot be counted twice by a later reconcile.
+	pendingPhaseChanges []wfv1.WorkflowPhase
+	// The update carrying these phase transitions is now persisted, so it is safe to
+	// count them. Failure paths above return without counting: the next reconcile
+	// re-derives the transition and counts it exactly once.
+	woc.recordPendingPhaseChanges(ctx)
+
+	// The update carrying the queued transitions failed and woc.wf has been reset to the
+	// persisted original, so those transitions never reached the API server: drop them
+	// rather than count them. Only the Error transition below is persisted, so only that
+	// one is counted.
+	woc.pendingPhaseChanges = nil
+		woc.recordPendingPhaseChanges(ctx)
+// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing.
+// It is only called once the update carrying the transition has been persisted, so a failed
+// update is not counted (it will be re-derived and counted by the reconcile that persists it).
+func (woc *wfOpe
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-var regDependantWaitsForHook = `
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-metadata:
-  name: reg-hook
-  namespace: default
-spec:
-  entrypoint: main
-  templates:
-  - name: main
-    dag:
-      tasks:
-      - name: z
-        template: retried
-        hooks:
-          exit:
-            template: echo
-      - name: b
-        template: echo
-        depends: z
-  - name: retried
-    retryStrategy:
-      limit: 1
-    container:
-      image: argoproj/argosay:v2
-  - name: echo
-    container:
-      image: argoproj/argosay:v2
-`
-
-	wf := wfv1.MustUnmarshalWorkflow(regDependantWaitsForHook)
-var regNoSecondAttempt = `
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-metadata:
-  name: reg-retry
-  namespace: default
-spec:
-  entrypoint: main
-  templates:
-  - name: main
-    dag:
-      tasks:
-      - name: z
-        template: retried
-      - name: b
-        template: echo
-        depends: z
-  - name: retried
-    retryStrategy:
-      limit: 1
-    container:
-      image: argoproj/argosay:v2
-  - name: echo
-    container:
-      image: argoproj/argosay:v2
-`
-
-	wf := wfv1.MustUnmarshalWorkflow(regNoSecondAttempt)
-var regStepsFailedGroupThenContinueOn = `
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-met
+// recordWorkflowPhaseChange stores the metrics associated with the workflow phase changing
+func (woc *wfOperationCtx) recordWorkflowPhaseChange(ctx context.Context) {
+	phase := metrics.ConvertWorkflowPhase(woc.wf.Status.Phase)
+	woc.controller.metrics.ChangeWorkflowPhase(ctx, phase, woc.wf.Namespace)
+		woc.controller.metrics.CountWorkflowTemplate(ctx, phase, woc.wf.Spec.WorkflowTemplateRef.Name, woc.wf.Namespace, woc.wf.Spec.WorkflowTemplateRef.ClusterScope) //nolint:forbidigo // not-woc-misuse
+		if woc.wf.Status.Phase.Completed() {
+		woc.recordWorkflowPhaseChange(ctx)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6aed5e84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de9bf710` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

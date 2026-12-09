@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T14:33:30.659Z",
+  "last_updated": "2026-12-09T14:46:45.028Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127628,6 +127628,61 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-R2LU",
+      "directive_title": "!: remove stateLayerPressed, apply the pressed opacity in the r",
+      "source_repo": "callstack/react-native-paper",
+      "source_commit": "c05552f2",
+      "staged_file": "11_INBOX/candidate-directives/CD-R2LU-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-R4Y7",
+      "directive_title": "record workflow phase metrics only after the update is persisted",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "bbf80a4d",
+      "staged_file": "11_INBOX/candidate-directives/CD-R4Y7-record-workflow-phase-metrics-only-after-the-update-is-persisted.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-R8U5",
+      "directive_title": "preserve row_id and row_address options across async query transitions",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "b5eb696e",
+      "staged_file": "11_INBOX/candidate-directives/CD-R8U5-preserve-row_id-and-row_address-options-across-async-query-transitions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RD23",
+      "directive_title": "touchable-ripple)!: remove stateLayerPressed, apply the pressed opacity in the r",
+      "source_repo": "callstack-react-native-paper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RD23-touchable-ripple-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-RH98",
+      "directive_title": "controller): record workflow phase metrics only after the update is persisted",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RH98-controller-record-workflow-phase-metrics-only-after-the-update-is-persisted.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "A"
     }
   ]
 }

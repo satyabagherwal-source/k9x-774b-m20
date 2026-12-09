@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T14:33:22.028Z",
+  "last_updated": "2026-12-09T14:46:33.694Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "95f61104e49d929db72e5f67a86e5eb028d023c4b6d83c17f6d9e085e1c1ded6",
-      "verified_at": "2026-12-06T14:24:08.328Z",
+      "content_hash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
+      "verified_at": "2026-12-09T14:46:25.604Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T14:24:08.328Z"
+      "last_updated": "2026-12-09T14:46:25.604Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
-      "verified_at": "2026-12-08T16:15:08.522Z",
+      "content_hash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
+      "verified_at": "2026-12-09T14:46:28.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:15:08.522Z"
+      "last_updated": "2026-12-09T14:46:28.642Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
-      "verified_at": "2026-12-08T14:23:18.266Z",
+      "content_hash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
+      "verified_at": "2026-12-09T14:46:33.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T14:23:18.266Z"
+      "last_updated": "2026-12-09T14:46:33.693Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -20076,14 +20076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-strata-engine-inkling-2-mini-strata",
-      "content_hash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
-      "verified_at": "2026-12-04T23:44:52.080Z",
+      "content_hash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
+      "verified_at": "2026-12-09T14:46:18.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:44:52.080Z"
+      "last_updated": "2026-12-09T14:46:18.473Z"
     },
     "XinaTian/MROffice": {
       "repository": "XinaTian/MROffice",

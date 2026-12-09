@@ -17568,3 +17568,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T14:33:13.263Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `42363624` | Multi-dimensional audit evidence | 2026-12-09T14:33:16.682Z |
 | `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `dc211f0a` | Multi-dimensional audit evidence | 2026-12-09T14:33:22.016Z |
+| `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-09T14:46:18.461Z |
+| `learn-github-callstack-react-native-paper` | `https://github.com/callstack/react-native-paper` | `c05552f2` | Multi-dimensional audit evidence | 2026-12-09T14:46:25.592Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `bbf80a4d` | Multi-dimensional audit evidence | 2026-12-09T14:46:28.628Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `b5eb696e` | Multi-dimensional audit evidence | 2026-12-09T14:46:33.682Z |

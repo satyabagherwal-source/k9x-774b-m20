@@ -3033,10 +3033,10 @@
     "repository": "callstack/react-native-paper",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-paper",
-    "sourceVersion": "f36790da",
+    "sourceVersion": "c05552f2",
     "license": "MIT",
-    "contentHash": "95f61104e49d929db72e5f67a86e5eb028d023c4b6d83c17f6d9e085e1c1ded6",
-    "lastHarvestedAt": "2026-12-06T14:24:08.317Z",
+    "contentHash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
+    "lastHarvestedAt": "2026-12-09T14:46:25.592Z",
     "learningId": "learn-github-callstack-react-native-paper"
   },
   "tensorchord-pgvecto.rs": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "d2c3ecad",
+    "sourceVersion": "bbf80a4d",
     "license": "Apache-2.0",
-    "contentHash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
-    "lastHarvestedAt": "2026-12-08T16:15:08.511Z",
+    "contentHash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
+    "lastHarvestedAt": "2026-12-09T14:46:28.628Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "6a19ad65",
+    "sourceVersion": "b5eb696e",
     "license": "Apache-2.0",
-    "contentHash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
-    "lastHarvestedAt": "2026-12-08T14:23:18.257Z",
+    "contentHash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
+    "lastHarvestedAt": "2026-12-09T14:46:33.682Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -13305,8 +13305,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
     "sourceVersion": "hf-strata-engine-inkling-2-mini-strata",
     "license": "Open-Source",
-    "contentHash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
-    "lastHarvestedAt": "2026-12-04T23:44:52.070Z",
+    "contentHash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
+    "lastHarvestedAt": "2026-12-09T14:46:18.461Z",
     "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata"
   },
   "xinatian-mroffice": {

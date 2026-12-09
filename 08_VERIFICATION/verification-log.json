@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-9F6E",
-    "timestamp": "2026-12-08T01:41:12.854Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "625d329f4242095bbab40636f0803c161dc19cd2e854685fd980c4bc4dc84bfb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-9KCF",
-    "timestamp": "2026-12-08T01:41:19.551Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-MW96",
-    "timestamp": "2026-12-08T01:51:41.514Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ZZ32",
-    "timestamp": "2026-12-08T02:01:51.710Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-04K2",
     "timestamp": "2026-12-08T02:01:58.802Z",
     "repository": "kgateway-dev/kgateway",
@@ -7490,6 +7430,66 @@
     "repository": "streetwriters/notesnook",
     "learningId": "learn-github-streetwriters-notesnook",
     "contentHash": "c3c2a273fabc335239510b0d1642ba929eda00369d6a1f4257d203e3e7739d62",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-QWRB",
+    "timestamp": "2026-12-09T14:46:18.455Z",
+    "repository": "strata-engine/Inkling-2-Mini-Strata",
+    "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata",
+    "contentHash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-R29F",
+    "timestamp": "2026-12-09T14:46:25.587Z",
+    "repository": "callstack/react-native-paper",
+    "learningId": "learn-github-callstack-react-native-paper",
+    "contentHash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-R4LQ",
+    "timestamp": "2026-12-09T14:46:28.622Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-R8I4",
+    "timestamp": "2026-12-09T14:46:33.676Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

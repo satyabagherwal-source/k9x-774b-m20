@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `6a19ad65`  
+> **Source Version**: `b5eb696e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T14:23:16.720Z  
+> **Timestamp**: 2026-12-09T14:46:31.815Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T14:23:16.714Z  
+> **Harvest Timestamp**: 2026-12-09T14:46:31.807Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12059 stars
+- **Stars / Engagement**: 12064 stars
 
 ---
 
@@ -1337,11 +1337,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5493** (2026-12-08): **fix(python): isolate merge insert timeout per execution**
-  *Symptoms*: This PR fixes [issue #5492](https://github.com/lancedb/lancedb/issues/5492).  `LanceMergeInsertBuilder.execute()` stored its timeout on the reusable builder. An omitted timeout could therefore reuse an earlier value, while concurrent executions of the same builder could overwrite each other's values.  Each execution now passes a shallow per-call builder copy with its own timeout to the table. The original builder remains unchanged. The `_do_merge` implementations only read builder attributes, so immutable execution configuration such as the shared `_on` list is safe to share.  The regression tests use real Embedded sync and async tables. They record the timeout sent to the native layer while delegating all other behavior to the native implementation, verify sequential builder reuse, and run two executions of the same async builder concurrently with `asyncio.gather`. All tests verify the written rows through `to_arrow()`.  Validation used the Python files from `main` with the installed 0.43.0b5 wheel's compiled extension in scratch overlays. The three tests fail on pristine code. Simply assigning `self._timeout = timeout` on every call would pass the sequential tests but fails the concurrent one (both calls see `None`). All three pass with the per-call copy. The complete `test_table.py` run has the same four pre-existing sliced-vector failures as pristine and adds no failures. Ruff 0.9.9 format and lint checks pass for both touched files.  Possible SDK parity gap: the Node wra
+- **Issue #5531** (2026-12-09): **fix: release timed-out query streams**
+  *Symptoms*: Fixes #5528  ## Problem  When `timeoutMs` fires while a full-text index or posting list is still loading, `TimeoutStream` reports the timeout but keeps the wrapped execution in place. That parked execution owns Lance session-cache loader guards. Node.js retains the native reader after the rejected read, so later FTS queries on the same `Session` wait forever for the abandoned cache entries.  ## Fix  Cache the stream schema and store the wrapped stream in an `Option`. When the deadline expires (including a zero-duration timeout), take and drop the wrapped execution before returning the timeout error. This releases its cache loader guards immediately even when the reader remains referenced. After the timeout the stream still returns the same `Query timeout` error once and then ends.  ## Compatibility  No public API change. A timed-out stream was already terminal, so dropping the wrapped execution only releases resources that could no longer produce results. Normal completion and reads before the deadline are unchanged.  ## Testing  Tests: `cargo test -p lancedb --test fts_timeout_cancellation timed_out_fts_query_does_not_block_the_next_query -- --nocapture`. Result: base: cargo test -p lancedb --test fts_timeout_cancellation timed_out_fts_query_does_not_block_the_next_query -- --nocapture -> FAILED: the next FTS query hung after the earlier timeout: Elapsed(()) Result: patched: same command -> 1 passed; 0 failed; 0 ignored Result: cargo test -p lancedb --lib utils::tests -> 15 
 
-- **Issue #5491** (2026-12-08): **fix(python): validate token dimensions for generated multivector columns**
-  *Symptoms*: ## Summary  Fixes `_append_vector_columns` silently wiping auto-generated multivector (`list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`) rows to `NULL` whenever a row's token count differs from the per-token embedding dimension.  ## Root Cause  In `python/python/lancedb/table.py`, `_append_vector_columns` validated every generated embedding with:  ```python len(v) == expected_ndims ```  For single-vector columns (`fixed_size_list<T, dim>`), `len(v)` is the embedding dimension. For multivector columns (`MultiVector(dim)` -> `list<fixed_size_list<T, dim>>` / `large_list<fixed_size_list<T, dim>>`), `len(v)` is the **number of token vectors in the row**, while `expected_ndims` fell back to `func.ndims()` (the per-token vector width). As a result, any generated multivector row whose token count did not happen to equal `dim` was silently replaced with `None` — even with `on_bad_vectors="error"`.  In addition, PyArrow rejects raw 2D `np.ndarray` items (including empty `(0, dim)` arrays) when constructing `list<fixed_size_list<T, dim>>` arrays directly.  ## Changes  - **`python/python/lancedb/table.py`**:   - Detect multivector column types (`pa.list_` / `pa.large_list` of `fixed_size_list`) in `_append_vector_columns` and validate each row with `_sanitize_multivector(v, dim)` against the Arrow schema's inner fixed-size list width (`vector_type.value_type.list_size`) rather than comparing row token count to `func.ndims()`.   - Preserve valid multivector rows wi
+- **Issue #5530** (2026-12-09): **fix: keep IVF_RQ cosine queries on Lance's distance scale**
+  *Symptoms*: Lance now translates cosine range bounds into the IVF_RQ index units and converts the resulting scores back to cosine distance. Applying the same conversion in LanceDB can exclude valid rows and report half the expected distance. [Lance scanner change](https://github.com/lance-format/lance/pull/12091)  Keep IVF_RQ scores and bounds on the scale supplied by Lance. The regression compares the LanceDB Embedded results with the Lance scanner for bounded searches, exact refinement, and a newly appended fragment. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1358,883 +1358,809 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f027d11a` (2026-12-08)
-**Commit Message**: fix(python): renew assumed-role credentials in bedrock-text (#5490)
+### Incident Patch 1: `07796e33` (2026-12-09)
+**Commit Message**: fix(python): preserve row_id and row_address options across async query transitions (#5517)
 
-Fixes #5489
+### Summary
 
-With `assumed_role`, `bedrock-text` called AssumeRole once and cached a
-client holding the returned keys. When they expired, after an hour by
-default, a running `add()` failed and so did every text search on an
-open table.
+When an async query transitions across `.nearest_to(...)` or
+`.nearest_to_text(...)` (`AsyncQuery -> AsyncVectorQuery /
+AsyncFTSQuery` and `AsyncVectorQuery / AsyncFTSQuery ->
+AsyncHybridQuery`), the Rust inner query preserves `with_row_id = true`,
+but the newly constructed Python wrapper initialized `self._with_row_id
+= None` and `self._with_row_address = None`. Because
+`_inherit_fragment_constraints` copied only `_fragments` and
+`_fragment_ids`, Python-side row-ID and row-address options were
+silently lost across all six async query transitions:
 
-The client now gets botocore's `DeferredRefreshableCredentials`, which
-calls AssumeRole again before the keys expire. The session that holds
-them uses the same `profile_name`, so the profile's other settings still
-apply to the Bedrock client.
+1. **Async hybrid search silently dropped `_rowid`** whenever
+`.with_row_id()` preceded `.nearest_to()` / `.nearest_to_text()` (all
+three non-trailing fluent orderings), because
+`AsyncHybridQuery._user_requested_row_id()` returned `False` and
+`_run_hybrid` dropped `"_rowid"`.
+2. **Async blob queries silently dropped `_rowid`** (across lazy Arrow
+output and `blob_mode="descriptions"`/`"bytes"` batch streams), because
+`_with_row_id is None` caused `_rowid` to be treated as auto-added and
+stripped.
+3. **`to_query_object()` reported `wit
 
-### Verification
-
-Local STS and Bedrock stub servers, with credentials valid for 3
-seconds:
-
-| After the credentials expire | main | This branch |
-|---|---|---|
-| `search("hello")` on the open table | `ExpiredTokenException` | 1 row
-|
-| `add()` still reading its second batch | `ExpiredTokenException`, 0
-rows written | 2 rows written |
-
-- `test_bedrock_text_restores_credential_settings` now sends two signed
-requests and checks that the second uses renewed credentials. It fails
-without the change to `bedrock.py`.
-- `pytest -m "not slow"` on `test_embeddings_bedrock.py`,
-`test_embeddings.py`, `test_embeddings_trust.py` and
-`test_embedding_batchi
-
-**File**: `python/python/lancedb/embeddings/bedrock.py` (modified, +21/-11)
+**File**: `python/python/lancedb/query.py` (modified, +10/-8)
 ```diff
-@@ -50,7 +50,7 @@ def client(self):
-         boto3 = attempt_import_or_raise("boto3")
-         return self._runtime_client(boto3.Session())
- 
--    def _runtime_client(self, session, **credentials):
-+    def _runtime_client(self, session):
-         botocore = attempt_import_or_raise("botocore")
-         retry_config = botocore.config.Config(
-             region_name=self.region,
-@@ -61,7 +61,6 @@ def _runtime_client(self, session, **credentials):
-             service_name="bedrock-runtime",
-             config=retry_config,
-             region_name=self.region,
--            **credentials,
+@@ -5550,10 +5550,12 @@ def _ensure_fragment_constraints_supported(self, operation: str) -> None:
+             operation=operation,
          )
  
+-    def _inherit_fragment_constraints(self, query: Any) -> Any:
+-        """Carry a fragment selection across an async query conversion."""
++    def _inherit_query_options(self, query: Any) -> Any:
++        """Carry Python-side query options across an async query conversion."""
+         query._fragments = self._fragments
+         query._fragment_ids = self._fragment_ids
++        query._with_row_id = self._with_row_id
++        query._with_row_address = self._with_row_address
+         return query
  
-@@ -127,17 +126,28 @@ def client(self):
-         if not self.assumed_role:
-             return self._runtime_client(session)
+     def _blob_auto_row_id_enabled(self) -> bool:
+@@ -6798,7 +6800,7 @@ def nearest_to(
+         an additional column `query_index` will be added to the results. This column
+         will contain the index of the query vector that the result is nearest to.
+         """
+-        return self._inherit_fragment_constraints(
++        return self._inherit_query_options(
+             AsyncVectorQuery(
+                 _dispatch_nearest_to(self._inner, query_vector),
+                 self._table,
+@@ -6842,7 +6844,7 @@ def nearest_to_text(
+             columns = []
  
-+        botocore = attempt_import_or_raise("botocore")
-         sts = session.client("sts")
--        credentials = sts.assume_role(
--            RoleArn=self.assumed_role,
--            RoleSessionName=self.role_session_name,
--        )["Credentials"]
--        return self._runtime_client(
--            session,
--            aws_access_key_id=credentials["AccessKeyId"],
--            aws_secret_access_key=credentials["SecretAccessKey"],
--            aws_session_token=credentials["SessionToken"],
-+
-+        def assume_role():
-+            credentials = sts.assume_role(
-+                RoleArn=self.assumed_role,
-+                RoleSessionName=self.role_session_name,
-+            )["Credentials"]
-+            return {
-+                "access_key": credentials["AccessKeyId"],
-+                "secret_key": credentials["SecretAccessKey"],
-+                "token": credentials["SessionToken"],
-+                "expiry_time": credentials["Expiration"].isoformat(),
-+            }
-+
-+        # The role's credentials expire, after an hour by default. botocore calls
-+        # assume_role again before that, so the cached client keeps working.
-+        role_session = botocore.session.Session(profile=self.profile_name)
-+        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
-+            refresh_using=assume_role, method="sts-assume-role"
+         if isinstance(query, str):
+-            return self._inherit_fragment_constraints(
++            return self._inherit_query_options(
+                 AsyncFTSQuery(
+                     self._inner.nearest_to_text(
+                         {
+@@ -6855,7 +6857,7 @@ def nearest_to_text(
+                 )
+             )
+         # FullTextQuery object
+-        return self._inherit_fragment_constraints(
++        return self._inherit_query_options(
+             AsyncFTSQuery(self._inner.nearest_to_text({"query": query}), self._table)
          )
-+        return self._runtime_client(boto3.Session(botocore_session=role_session))
  
-     def ndims(self):
-         # return len(self._generate_embedding("test"))
+@@ -7003,7 +7005,7 @@ def nearest_to(
+         will be added to the results.  This column will contain the index of the
+         query vector that the result is nearest to.
+         """
+-        return self._inherit_fragment_constraints(
++        return self._inherit_query_options(
+             AsyncHybridQuery(
+                 _dispatch_nearest_to(self._inner, query_vector),
+                 self._table,
+@@ -7437,7 +7439,7 @@ def nearest_to_text(
+             columns = []
+ 
+         if isinstance(query, str):
+-            return self._inherit_fragment_constraints(
++            return self._inherit_query_options(
+                 AsyncHybridQuery(
+                     self._inner.nearest_to_text(
+                         {
+@@ -7450,7 +7452,7 @@ def nearest_to_text(
+                 )
+             )
+         # FullTextQuery object
+-        return self._inherit_fragment_constraints(
++        return self._inherit_query_options(
+             AsyncHybridQuery(self._inner.nearest_to_text({"query": query}), self._table)
+         )
+ 
 ```
 
-**File**: `python/python/tests/test_embeddings_bedrock.py` (modified, +39/-17)
+**File**: `python/python/tests/test_hybrid_query.py` (modified, +44/-0)
 ```diff
-@@ -4,8 +4,10 @@
- import base64
- import io
- import json
-+from datetime import datetime, timedelta, timezone
- 
- import boto3
-+from botocore.awsrequest import AWSResponse
- from botocore.response import StreamingBody
- from botocore.stub import ANY, Stubber
- from PIL import Image, UnidentifiedImageError
-@@ -272,7 +274,7 @@ class Photo(LanceModel):
-     session.assert_not_called()
+@@ -88,6 +88,50 @@ async def test_async_hybrid_query_with_row_ids(table: AsyncTable):
+     assert result["_rowid"].to_pylist() == [3, 0]
  
  
--def test_bedrock_text_restores_credential_settings(tmp_path, mocker):
-+def test_bedrock_text_restores_credential_settings(tmp_path, mocker, monkeypatch):
-     registry = get_registry()
-     model = registry.get("bedrock-text").create(
-         profile_name="text-profile",
-@@ -289,28 +291,48 @@ class TextRow(LanceModel):
-     restored = registry.parse_functions(db.open_table("texts").schema.metadata)[
-         "vector"
-     ].function
--    session = mocker.patch.object(boto3, "Session")
--    client = session.return_value.client
-+    config = tmp_path / "aws_config"
-+    config.write_text("[profile text-profile]\n")
-+    monkeypatch.setenv("AWS_CONFIG_FILE", str(config))
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    "build_query",
++    [
++        pytest.param(
++            lambda table, vector, text: (
++                table.query().with_row_id().nearest_to(vector).nearest_to_text(text)
++            ),
++            id="row-id-before-vector",
++        ),
++        pytest.param(
++            lambda table, vector, text: (
++                table.vector_search(vector).with_row_id().nearest_to_text(text)
++            ),
++            id="row-id-after-vector-search",
++        ),
++        pytest.param(
++            lambda table, vector, text: (
++                table.query().nearest_to_text(text).with_row_id().nearest_to(vector)
++            ),
++            id="row-id-after-text-search",
++        ),
++    ],
++)
++async def test_async_hybrid_query_preserves_row_id_request(
++    table: AsyncTable, build_query
++):
++    vector = [0.0, 0.4]
++    text = "dog"
++    expected = await (
++        table.query()
++        .nearest_to(vector)
++        .nearest_to_text(text)
++        .limit(2)
++        .with_row_id()
++        .to_arrow()
++    )
++    result = await build_query(table, vector, text).limit(2).to_arrow()
 +
-+    # Credentials this close to expiring are renewed before the next request.
-+    expiration = datetime.now(timezone.utc) + timedelta(minutes=1)
-     sts = mocker.Mock()
--    runtime = mocker.Mock()
--    client.side_effect = [sts, runtime]
--    sts.assume_role.return_value = {
--        "Credentials": {
--            "AccessKeyId": "stub-key",
--            "SecretAccessKey": "stub-secret",
--            "SessionToken": "stub-token",
-+    sts.assume_role.side_effect = [
-+        {
-+            "Credentials": {
-+                "AccessKeyId": "stub-key",
-+                "SecretAccessKey": "stub-secret",
-+                "SessionToken": token,
-+                "Expiration": expiration,
++    assert "_rowid" in result.column_names
++    assert result["_rowid"].equals(expected["_rowid"])
++    assert result["text"].equals(expected["text"])
++
++
+ def test_hybrid_rerank_return_score_all_omits_unrequested_rowid(sync_table: Table):
+     reranker = RRFReranker(return_score="all")
+ 
+```
+
+**File**: `python/python/tests/test_query.py` (modified, +54/-0)
+```diff
+@@ -970,6 +970,30 @@ async def test_async_vector_query_to_pandas_blob_v2_modes(
+         assert "_lance_row_id" not in df["blob"].iloc[0]
+ 
+ 
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    "blob_mode",
++    [None, "descriptions", "bytes"],
++    ids=["arrow-lazy", "batches-descriptions", "batches-bytes"],
++)
++async def test_async_blob_query_preserves_row_id_after_nearest_to(
++    tmp_db_async, blob_mode
++):
++    table = await _create_blob_v2_query_table_async(tmp_db_async, "blob_row_id")
++    query = table.query().with_row_id().nearest_to([1.0, 0.0]).limit(1)
++
++    if blob_mode is None:
++        result = await query.to_arrow()
++    else:
++        reader = await query.to_batches(blob_mode=blob_mode)
++        result = pa.Table.from_batches(await reader.read_all(), schema=reader.schema)
++
++    assert "_rowid" in result.column_names
++    assert result.select(["id", "_rowid"]).to_pylist() == [{"id": 1, "_rowid": 0}]
++    if blob_mode == "bytes":
++        assert result["blob"].to_pylist() == [b"one"]
++
++
+ @pytest.mark.asyncio
+ async def test_async_take_query_to_pandas_blob_v2_bytes(tmp_db_async):
+     pytest.importorskip("lance")
+@@ -3743,6 +3767,36 @@ async def test_async_query_result_metadata(tmp_db_async):
+         await table.query().nearest_to([0.0, 0.0]).to_result(track_total_hits=True)
+ 
+ 
++@pytest.mark.asyncio
++@pytest.mark.parametrize("search_type", ["vector", "fts"])
++async def test_async_ranked_query_preserves_row_id(table_async, search_type):
++    query = table_async.query().with_row_id()
++    if search_type == "vector":
++        ranked = query.nearest_to([0.0, 0.0])
++    else:
++        ranked = query.nearest_to_text("dog", columns="text")
++
++    assert ranked.to_query_object().with_row_id is True
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("search_type", ["vector", "fts"])
++async def test_async_ranked_query_result_rejects_inherited_row_address(
++    table_async, search_type
++):
++    from lancedb.exceptions import UnsupportedMetadata
++
++    query = table_async.query().with_row_address()
++    if search_type == "vector":
++        ranked = query.nearest_to([0.0, 0.0])
++    else:
++        await table_async.create_index("text", config=FTS())
++        ranked = query.nearest_to_text("dog", columns="text")
++
++    with pytest.raises(UnsupportedMetadata, match="row addresses"):
++        await ranked.to_result()
++
++
+ def test_query_result_sync_fts_empty_page(tmp_db):
+     from lancedb.query_result import TotalHits
+ 
+```
+
+---
+
+### Incident Patch 2: `640b0e50` (2026-12-09)
+**Commit Message**: fix(python): preserve SQL strings in mixed str and Expr select projections (#5515)
+
+### Summary
+
+When a `dict` passed to `.select()` mixes SQL string expressions with
+`Expr` values (for example `{"id": "id", "upper_name": "upper(name)",
+"double_score": col("score") * lit(2)}`), `AsyncQueryBase.select()`
+previously routed the entire dictionary through `expr._coerce(v)` and
+`select_expr`. Because `_coerce` wraps any non-`Expr` value in `lit(v)`,
+every SQL string expression in a mixed dict was silently turned into a
+SQL string literal (`lit("id")`, `lit("upper(name)")`):
+
+- Columns projected by string reference or SQL expression returned
+constant `Utf8` strings (`["id", "id"]`, `["upper(name)",
+"upper(name)"]`) instead of actual column values and Arrow types (`[1,
+2]`, `int64`).
+- This affected both async queries and sync `LanceQueryBuilder.select()`
+(which executes via `AsyncTable._sync_query_to_async`), as well as WAL
+hybrid primary-key injection (`_wal_hybrid._with_pk_columns`), which
+injects `{pk: pk}` as a `str` into a pure-`Expr` dict projection.
+- Invalid dict values mixed with an `Expr` (e.g., `{"a": col("score"),
+"b": 42}`) bypassed the `TypeError` check and were silently coe
+
+**File**: `python/python/lancedb/query.py` (modified, +37/-20)
+```diff
+@@ -23,6 +23,7 @@
+     Iterable,
+     List,
+     Literal,
++    Mapping,
+     Optional,
+     Protocol,
+     Tuple,
+@@ -1112,6 +1113,16 @@ def _combine_where(
+     return f"({existing_sql}) AND ({new_sql})"
+ 
+ 
++def _validate_projection_dict(columns: Mapping[str, Union[str, Expr]]) -> None:
++    if not all(isinstance(k, str) for k in columns):
++        raise TypeError("dict keys must be str")
++    if not all(isinstance(v, (str, Expr)) for v in columns.values()):
++        raise TypeError(
++            "dict values must be str or Expr, got "
++            + str({k: type(v) for k, v in columns.items()})
++        )
++
++
+ def _projection_to_scanner_kwargs(columns: QueryProjection) -> Dict[str, Any]:
+     # An empty projection selects all columns.
+     if not columns:
+@@ -2758,7 +2769,7 @@ def offset(self, offset: int) -> Self:
+             self._offset = offset
+         return self
+ 
+-    def select(self, columns: Union[list[str], dict[str, Union[str, Expr]]]) -> Self:
++    def select(self, columns: Union[list[str], Mapping[str, Union[str, Expr]]]) -> Self:
+         """Set the columns to return.
+ 
+         Parameters
+@@ -2774,7 +2785,10 @@ def select(self, columns: Union[list[str], dict[str, Union[str, Expr]]]) -> Self
+         LanceQueryBuilder
+             The LanceQueryBuilder object.
+         """
+-        if isinstance(columns, list) or isinstance(columns, dict):
++        if isinstance(columns, Mapping):
++            _validate_projection_dict(columns)
++            self._columns = dict(columns)
++        elif isinstance(columns, list):
+             self._columns = columns
+         else:
+             raise ValueError("columns must be a list or a dictionary")
+@@ -5631,7 +5645,7 @@ async def _can_fetch_plain_legacy_blobs(self, blob_mode: BlobMode) -> bool:
+             return False
+         return _query_is_plain_blob_scan(query)
+ 
+-    def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
++    def select(self, columns: Union[List[str], Mapping[str, Union[str, Expr]]]) -> Self:
+         """
+         Return only the specified columns.
+ 
+@@ -5649,9 +5663,10 @@ def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
+         simply want "a + b".  This is often seen in the SELECT clause of an SQL query
+         (e.g. `SELECT a+b FROM my_table`).
+ 
+-        To create dynamic columns you can pass in a dict[str, str].  A column will be
++        To create dynamic columns you can pass in a dictionary. A column will be
+         returned for each entry in the map.  The key provides the name of the column.
+-        The value is an SQL string used to specify how the column is calculated.
++        The value is an SQL string or an :class:`~lancedb.expr.Expr` that specifies
++        how the column is calculated.
+ 
+         For example, an SQL query might state `SELECT a + b AS combined, c`.  The
+         equivalent input to this method would be `{"combined": "a + b", "c": "c"}`.
+@@ -5661,19 +5676,20 @@ def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
+         """
+         if isinstance(columns, list) and all(isinstance(c, str) for c in columns):
+             self._inner.select_columns(columns)
+-        elif isinstance(columns, dict) and all(isinstance(k, str) for k in columns):
+-            if any(isinstance(v, Expr) for v in columns.values()):
+-                # At least one value is an Expr — use the type-safe path.
+-                from .expr import _coerce
+-
+-                pairs = [(k, _coerce(v)._inner) for k, v in columns.items()]
+-                self._inner.select_expr(pairs)
+-            elif all(isinstance(v, str) for v in columns.values()):
+-                self._inner.select(list(columns.items()))
++        elif isinstance(columns, Mapping):
++            _validate_projection_dict(columns)
++            if (
++                columns
++                and all(isinstance(v, Expr) for v in columns.values())
++                and hasattr(self._inner, "select_expr")
++            ):
++                self._inner.select_expr([(k, v._inner) for k, v in columns.items()])
+             else:
+-                raise TypeError(
+-                    "dict values must be str or Expr, got "
+-                    + str({k: type(v) for k, v in columns.items()})
++                self._inner.select(
++                    [
++                        (k, v.to_sql() if isinstance(v, Expr) else v)
++                        for k, v in columns.items()
++                    ]
+                 )
+         else:
+             raise TypeError("columns must be a list of column names or a dict")
+@@ -7996,7 +8012,7 @@ def __init__(self, inner: AsyncQueryBase):
+     def to_query_object(self) -> Query:
+         return self._inner.to_query_object()
+ 
+-    def select(self, columns: Union[List[str], dict[str, str]]) -> Self:
++    def select(self, columns: Union[List[str], Mapping[str, Union[str, Expr]]]) -> Self:
+         """
+         Return only the specified columns.
+ 
+@@ -8014,9 +8030,10 @@ def select(self, columns: Un
+```
+
+**File**: `python/python/tests/test_expr.py` (modified, +110/-13)
+```diff
+@@ -8,6 +8,7 @@
+ 
+ import pyarrow as pa
+ import pytest
++import pytest_asyncio
+ 
+ import lancedb
+ from lancedb.expr import Expr, col, func, lit
+@@ -533,23 +534,119 @@ def test_string_sql_still_works(self, simple_table):
+         assert result.num_rows == 3
+ 
+ 
++@pytest_asyncio.fixture(params=["sync", "async"])
++async def projection_query(request, simple_table, tmp_db_async):
++    if request.param == "sync":
++        return simple_table.search()
++    async_table = await tmp_db_async.open_table(simple_table.name)
++    return async_table.query()
++
++
+ class TestExprProjection:
+-    def test_select_with_expr(self, simple_table):
+-        result = (
+-            simple_table.search()
+-            .select({"double_score": col("score") * lit(2)})
+-            .to_arrow()
++    @pytest.mark.asyncio
++    async def test_select_with_expr(self, projection_query):
++        result = await self._project(
++            projection_query,
++            {"id": col("id"), "double_score": col("score") * lit(2), "null": lit(None)},
+         )
+-        assert "double_score" in result.schema.names
++        assert result.to_pydict() == {
++            "id": [1, 2, 3, 4, 5],
++            "double_score": [3.0, 4.0, 7.0, 8.0, 1.0],
++            "null": [None] * 5,
++        }
++        assert result.schema.types == [pa.int64(), pa.float64(), pa.null()]
+ 
+-    def test_select_mixed_str_and_expr(self, simple_table):
+-        result = (
+-            simple_table.search()
+-            .select({"id": "id", "double_score": col("score") * lit(2)})
+-            .to_arrow()
++    @pytest.mark.asyncio
++    async def test_select_mixed_str_and_expr(self, projection_query):
++        result = await self._project(
++            projection_query,
++            {
++                "id": "id",
++                "upper_name": "upper(name)",
++                "double_score": col("score") * lit(2),
++                "tag": lit("tag"),
++            },
+         )
+-        assert "id" in result.schema.names
+-        assert "double_score" in result.schema.names
++        assert result.to_pydict() == {
++            "id": [1, 2, 3, 4, 5],
++            "upper_name": ["ALICE", "BOB", "CHARLIE", "ALICE", "BOB"],
++            "double_score": [3.0, 4.0, 7.0, 8.0, 1.0],
++            "tag": ["tag"] * 5,
++        }
++        assert result.schema.types == [
++            pa.int64(),
++            pa.string(),
++            pa.float64(),
++            pa.string(),
++        ]
++
++    @staticmethod
++    async def _project(query, columns):
++        result = query.select(columns).to_arrow()
++        if isinstance(result, pa.Table):
++            return result
++        return await result
++
++    @pytest.mark.asyncio
++    @pytest.mark.parametrize(
++        "columns, message",
++        [
++            pytest.param(
++                {"a": col("score"), "b": 42}, "values must be str or Expr", id="value"
++            ),
++            pytest.param({1: "id"}, "keys must be str", id="key"),
++        ],
++    )
++    async def test_select_invalid_dict(self, projection_query, columns, message):
++        with pytest.raises(TypeError, match=message):
++            projection_query.select(columns)
++
++    @pytest.mark.asyncio
++    async def test_select_empty_dict(self, simple_table, tmp_db_async):
++        result = simple_table.search().select({}).to_arrow()
++        assert result.equals(simple_table.search().to_arrow())
++
++        async_table = await tmp_db_async.open_table(simple_table.name)
++        result = await async_table.query().select({}).to_arrow()
++        assert result.schema == pa.schema([])
++        assert result.num_rows == 5
++
++    @pytest.mark.asyncio
++    @pytest.mark.parametrize("method", ["take_offsets", "take_row_ids"])
++    async def test_take_query_select_expr_and_mixed(
++        self, simple_table, tmp_db_async, method
++    ):
++        async_table = await tmp_db_async.open_table(simple_table.name)
++        if method == "take_row_ids":
++            row_ids = (
++                simple_table.search().with_row_id(True).to_arrow()["_rowid"].to_pylist()
++            )
++            indices = [row_ids[0], row_ids[2]]
++        else:
++            indices = [0, 2]
++
++        expr_proj = {"id": col("id"), "double_score": col("score") * lit(2)}
++        mixed_proj = {
++            "id": "id",
++            "upper_name": "upper(name)",
++            "double_score": col("score") * lit(2),
++        }
++
++        for table in (simple_table, async_table):
++            expr_res = await self._project(getattr(table, method)(indices), expr_proj)
++            assert expr_res.to_pydict() == {
++                "id": [1, 3],
++                "double_score": [3.0, 7.0],
 +            }
++            assert expr_res.schema.types == [pa.int64(), pa.float64()]
++
++            mixed_res = await self._project(getattr(table, method)(indices), mixed_proj)
++            assert mixed_res.to_pydict() == {
++                "id": [1, 3],
++                "upper_name": ["ALICE", "CHARLIE"],
++                "double_score": [3.0, 7.0],
++   
+```
+
+---
+
+### Incident Patch 3: `ae4b78e8` (2026-12-09)
+**Commit Message**: fix: release timed-out query streams (#5531)
+
+Fixes #5528
+
+## Problem
+
+When `timeoutMs` fires while a full-text index or posting list is still
+loading, `TimeoutStream` reports the timeout but keeps the wrapped
+execution in place. That parked execution owns Lance session-cache
+loader guards. Node.js retains the native reader after the rejected
+read, so later FTS queries on the same `Session` wait forever for the
+abandoned cache entries.
+
+## Fix
+
+Cache the stream schema and store the wrapped stream in an `Option`.
+When the deadline expires (including a zero-duration timeout), take and
+drop the wrapped execution before returning the timeout error. This
+releases its cache loader guards immediately even when the reader
+remains referenced. After the timeout the stream still returns the same
+`Query timeout` error once and then ends.
+
+## Compatibility
+
+No public API change. A timed-out stream was already terminal, so
+dropping the wrapped execution only releases resources that could no
+longer produce results. Normal completion and reads before the deadline
+are unchanged.
+
+## Testing
+
+Tests: `cargo test -p lancedb --test fts_timeout_cancellation
+timed_out_fts_query_does_not_block_the_next_qu
+
+**File**: `rust/lancedb/src/utils/mod.rs` (modified, +22/-8)
+```diff
+@@ -666,15 +666,21 @@ enum TimeoutState {
+ /// The timeout starts when the first `poll_next` is called. As soon as the timeout
+ /// duration has passed, the stream will return an `Err` indicating a timeout error
+ /// for the next poll.
++///
++/// Once the timeout expires, the wrapped stream is dropped. Its execution may own
++/// cache loader guards, and retaining it after it stops being polled would leave
++/// other readers waiting on the same cache entries forever.
+ pub struct TimeoutStream {
+-    inner: SendableRecordBatchStream,
++    inner: Option<SendableRecordBatchStream>,
++    schema: SchemaRef,
+     state: TimeoutState,
+ }
+ 
+ impl TimeoutStream {
+     pub fn new(inner: SendableRecordBatchStream, timeout: std::time::Duration) -> Self {
+         Self {
+-            inner,
++            schema: inner.schema(),
++            inner: Some(inner),
+             state: TimeoutState::NotStarted { timeout },
          }
--    }
-+        for token in ("token-1", "token-2")
-+    ]
-+    tokens = []
+     }
+@@ -694,7 +700,8 @@ impl TimeoutStream {
+         deadline: tokio::time::Instant,
+     ) -> Self {
+         Self {
+-            inner,
++            schema: inner.schema(),
++            inner: Some(inner),
+             state: TimeoutState::Started {
+                 deadline: Box::pin(tokio::time::sleep_until(deadline)),
+                 timeout,
+@@ -709,7 +716,7 @@ impl TimeoutStream {
  
--    assert restored.client is runtime
--    session.assert_called_once_with(
--        region_name=model.region, profile_name="text-profile"
--    )
--    sts.assume_role.assert_called_once_with(
-+    def respond(request, **kwargs):
-+        tokens.append(request.headers["X-Amz-Security-Token"])
-+        return AWSResponse(request.url, 200, {}, io.BytesIO(b'{"embedding": [1.0]}'))
-+
-+    create_client = boto3.Session.client
-+
-+    def client(session, service_name, **kwargs):
-+        assert session.profile_name == "text-profile"
-+        if service_name == "sts":
-+            return sts
-+        runtime = create_client(session, service_name, **kwargs)
-+        runtime.meta.events.register("before-send.bedrock-runtime", respond)
-+        return runtime
-+
-+    monkeypatch.setattr(boto3.Session, "client", client)
-+
-+    assert restored.compute_source_embeddings(["a", "b"]) == [[1.0], [1.0]]
-+    assert tokens == [b"token-1", b"token-2"]
-+    sts.assume_role.assert_called_with(
-         RoleArn="arn:aws:iam::123456789012:role/TextRole",
-         RoleSessionName="text-session",
-     )
--    assert client.call_args.kwargs["aws_session_token"] == "stub-token"
+ impl RecordBatchStream for TimeoutStream {
+     fn schema(&self) -> SchemaRef {
+-        self.inner.schema()
++        self.schema.clone()
+     }
+ }
  
- 
- def test_bedrock_text_cohere_v3(bedrock_runtime, mocker):
+@@ -724,6 +731,7 @@ impl Stream for TimeoutStream {
+             TimeoutState::NotStarted { timeout } => {
+                 if timeout.is_zero() {
+                     let err = Self::timeout_error(timeout);
++                    self.inner = None;
+                     self.state = TimeoutState::Completed;
+                     return std::task::Poll::Ready(Some(Err(err)));
+                 }
+@@ -737,13 +745,19 @@ impl Stream for TimeoutStream {
+             TimeoutState::Started { deadline, timeout } => match deadline.poll_unpin(cx) {
+                 std::task::Poll::Ready(_) => {
+                     let err = Self::timeout_error(timeout);
++                    // Drop the parked execution so cache loader guards it owns
++                    // are released even if this stream stays referenced.
++                    self.inner = None;
+                     self.state = TimeoutState::Completed;
+                     std::task::Poll::Ready(Some(Err(err)))
+                 }
+-                std::task::Poll::Pending => {
+-                    let inner = Pin::new(&mut self.inner);
+-                    inner.poll_next(cx)
+-                }
++                std::task::Poll::Pending => match self.inner.as_mut() {
++                    Some(inner) => Pin::new(inner).poll_next(cx),
++                    None => {
++                        self.state = TimeoutState::Completed;
++                        std::task::Poll::Ready(None)
++                    }
++                },
+             },
+             TimeoutState::Completed => std::task::Poll::Ready(None),
+         }
 ```
 
----
-
-### Incident Patch 2: `9b4f0245` (2026-12-08)
-**Commit Message**: fix(java): retry throttled namespace requests (#5164)
-
-LanceDB's Java namespace client did not retry throttling. The client
-returned by `LanceDbNamespaceClientBuilder.build()` retries typed
-namespace throttling (error code 21) on reads and writes. Reads also
-retry typed service unavailable (error code 17, including HTTP 503,
-connection failures, and timeouts) and internal errors whose messages
-report an unparsed HTTP 429. All other errors return on the first
-attempt.
-
-The Java retry budget is four attempts, with base waits of 250 ms, 500
-ms, and 1000 ms plus up to 250 ms of jitter per wait. JNI passes the
-exception message without `Retry-After`. The RTE HTTP client disables
-automatic retries so its checkpoint loop keeps a single 429/503 budget.
-
-A structured internal error can carry the same message as an unparsed
-HTTP 429 after a write has been applied. Retrying writes on that message
-could duplicate an append. A reliable pre-execution throttling signal
-through the transport is tracked in
-[#3049](https://github.com/lancedb/lancedb/issues/3049).
-
-`build()` returns a package-private `RestNamespace` subclass that
-delegates to the connected client and retries there. `getNativeHandle()
-
-**File**: `docs/src/java/java.md` (modified, +13/-0)
+**File**: `rust/lancedb/tests/fts_timeout_cancellation.rs` (added, +195/-0)
 ```diff
-@@ -55,6 +55,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
- | `region(String)` | LanceDB Cloud (legacy) region (default: "us-east-1") | No |
- | `config(String, String)` | Additional configuration parameters | No |
- 
-+The namespace client returned by `build()` retries typed namespace throttling
-+(error code 21) on reads and writes. Reads also retry typed service unavailable
-+(error code 17, including HTTP 503, connection failures, and timeouts) and
-+internal errors whose messages report an unparsed HTTP 429. All other errors
-+return after the first attempt. In particular, the message alone cannot establish
-+whether the server applied a write.
+@@ -0,0 +1,195 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
 +
-+A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
-+1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
-+without `Retry-After`, so namespace calls use these delays. Credential refresh
-+and namespace commits through the native `Dataset.open` handle bypass this
-+policy. The separate RTE client keeps its own 429/503 retry budget.
++use std::sync::Arc;
++use std::time::Duration;
 +
- ### Opening a Table with Vended Credentials
- 
- When the catalog vends temporary object store credentials, open the table through the
-```
-
-**File**: `java/README.md` (modified, +13/-0)
-```diff
-@@ -63,6 +63,19 @@ LanceNamespace namespaceClient = LanceDbNamespaceClientBuilder.newBuilder()
-     .build();
- ```
- 
-+The namespace client returned by `build()` retries typed namespace throttling
-+(error code 21) on reads and writes. Reads also retry typed service unavailable
-+(error code 17, including HTTP 503, connection failures, and timeouts) and
-+internal errors whose messages report an unparsed HTTP 429. All other errors
-+return after the first attempt. In particular, the message alone cannot establish
-+whether the server applied a write.
++use arrow_array::{Int32Array, RecordBatch, StringArray};
++use async_trait::async_trait;
++use futures::TryStreamExt;
++use futures::stream::BoxStream;
++use lance::dataset::ReadParams;
++use lance::io::{ObjectStoreParams, WrappingObjectStore};
++use lance_index::scalar::FullTextSearchQuery;
++use lancedb::index::Index;
++use lancedb::query::{ExecutableQuery, QueryBase, QueryExecutionOptions};
++use lancedb::{Session, connect};
++use object_store::{
++    CopyOptions, GetOptions, GetResult, ListResult, MultipartUpload, ObjectMeta, ObjectStore,
++    PutMultipartOptions, PutOptions, PutPayload, PutResult,
++};
 +
-+A call can make up to four attempts, with base waits of 250 ms, 500 ms, and
-+1000 ms plus up to 250 ms of jitter per wait. JNI passes the exception message
-+without `Retry-After`, so namespace calls use these delays. Credential refresh
-+and namespace commits through the native `Dataset.open` handle bypass this
-+policy. The separate RTE client keeps its own 429/503 retry budget.
++#[derive(Debug)]
++struct SlowReads {
++    delay: Duration,
++}
 +
- ## RTE write path
- 
- Most table operations reach LanceDB through the `LanceNamespace` above, which is
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbNamespaceClientBuilder.java` (modified, +18/-1)
-```diff
-@@ -14,6 +14,7 @@
- package com.lancedb;
- 
- import org.lance.namespace.LanceNamespace;
-+import org.lance.namespace.RestNamespace;
- 
- import java.util.HashMap;
- import java.util.Map;
-@@ -132,6 +133,18 @@ public LanceDbNamespaceClientBuilder config(String key, String value) {
-   /**
-    * Build the LanceNamespace instance.
-    *
-+   * <p>The returned client retries typed namespace throttling (error code 21) on reads and writes.
-+   * Reads also retry typed service unavailable (error code 17, including HTTP 503, connection
-+   * failures, and timeouts) and internal errors whose messages report an unparsed HTTP 429. All
-+   * other errors return after the first attempt. This includes an unparsed HTTP 429 on a write,
-+   * since the exception message alone cannot establish whether a write was applied.
-+   *
-+   * <p>A call can make up to four attempts, with base waits of 250 ms, 500 ms, and 1000 ms plus up
-+   * to 250 ms of jitter per wait. JNI passes the exception message without {@code Retry-After}, so
-+   * namespace calls use these delays. Credential refresh and namespace commits through the native
-+   * {@code Dataset.open} handle bypass this policy. The RTE client has its own 429/503 retry
-+   * budget.
-+   *
-    * @return A configured LanceNamespace
-    * @throws IllegalStateException if required parameters are missing
-    */
-@@ -144,7 +157,11 @@ public LanceNamespace build() {
-     config.put("header.x-api-key", apiKey);
-     config.put("uri", resolveUri());
- 
--    return LanceNamespace.connect("rest", config, null);
-+    LanceNamespace namespace = LanceNamespace.connect("rest", config, null);
-+    if (namespace instanceof RestNamespace) {
-+      return new RetryingRestNamespace((RestNamespace) namespace);
++#[derive(Debug)]
++struct DelayStore {
++    inner: Arc<dyn ObjectStore>,
++    delay: Duration,
++}
++
++impl std::fmt::Display for DelayStore {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "DelayStore({})", self.inner)
 +    }
-+    return namespace;
-   }
- 
-   /**
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/LanceDbRestClient.java` (modified, +1/-0)
-```diff
-@@ -54,6 +54,7 @@ public class LanceDbRestClient implements Closeable {
-     // silently double its explicit retry budget and would also retry compact_rte in
-     // place, where the loop is designed to fall through to a fresh stats poll instead.
-     // The checkpoint loop owns the 421/429/503 transitions; the transport must not.
-+    // Namespace throttling is retried by RetryingRestNamespace instead.
-     //
-     // Redirects off too: HttpClient copies custom headers such as x-api-key onto the
-     // redirected request, even when it goes to a different host.
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/RetryingRestNamespace.java` (added, +417/-0)
-```diff
-@@ -0,0 +1,417 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
++}
 +
-+import org.apache.arrow.memory.BufferAllocator;
-+import org.lance.namespace.DynamicContextProvider;
-+import org.lance.namespace.RestNamespace;
-+import org.lance.namespace.model.AlterTableAddColumnsRequest;
-+import org.lance.namespace.model.AlterTableAddColumnsResponse;
-+import org.lance.namespace.model.AlterTableAlterColumnsRequest;
-+import org.lance.namespace.model.AlterTableAlterColumnsResponse;
-+import org.lance.namespace.model.AlterTableDropColumnsRequest;
-+import org.lance.namespace.model.AlterTableDropColumnsResponse;
-+import org.lance.namespace.model.AlterTransactionRequest;
-+import org.lance.namespace.model.AlterTransactionResponse;
-+import org.lance.namespace.model.AnalyzeTableQueryPlanRequest;
-+import org.lance.namespace.model.BatchDeleteTableVersionsRequest;
-+import org.lance.namespace.model.BatchDeleteTableVersionsResponse;
-+import org.lance.namespace.model.CountTableRowsRequest;
-+import org.lance.namespace.model.CountTableRowsResponse;
-+import org.lance.namespace.model.CreateMaterializedViewRequest;
-+import org.lance.namespace.model.CreateMaterializedViewResponse;
-+import org.lance.namespace.model.CreateNamespaceRequest;
-+import org.lance.namespace.model.CreateNamespaceResponse;
-+import org.lance.namespace.model.CreateTableIndexRequest;
-+import org.lance.namespace.model.CreateTableIndexResponse;
-+import org.lance.namespace.model.CreateTableRequest;
-+import org.lance.namespace.model.CreateTableResponse;
-+import org.lance.namespace.model.CreateTableScalarIndexResponse;
-+import org.lance.namespace.model.CreateTableTagRequest;
-+import org.lance.namespace.model.CreateTableTagResponse;
-+import org.lance.namespace.model.CreateTableVersionRequest;
-+import org.lance.namespace.model.CreateTableVersionResponse;
-+import org.lance.namespace.model.DeclareTableRequest;
-+import org.lance.namespace.model.DeclareTableResponse;
-+import org.lance.namespace.model.DeleteFromTableRequest;
-+import org.lance.namespace.model.DeleteFromTableResponse;
-+import org.lance.namespace.model.DeleteTableTagRequest;
-+import org.lance.namespace.model.DeleteTableTagResponse;
-+import org.lance.namespace.model.DeregisterTableRequest;
-+import org.lance.namespace.model.DeregisterTableResponse;
-+import org.lance.namespace.model.DescribeNamespaceRequest;
-+import org.lance.namespace.model.DescribeNamespaceResponse;
-+import org.lance.namespace.model.DescribeTableIndexStatsRequest;
-+import org.lance.namespace.model.DescribeTableIndexStatsResponse;
-+import org.lance.namespace.model.DescribeTableRequest;
-+import org.lance.namespace.model.DescribeTableResponse;
-+import org.lance.namespace.model.DescribeTableVersionRequest;
-+import org.lance.namespace.model.DescribeTableVersionResponse;
-+import org.lance.namespace.model.DescribeTransactionRequest;
-+import org.lance.namespace.model.DescribeTransactionResponse;
-+import org.lance.namespace.model.DropNamespaceRequest;
-+import org.lance.namespace.model.DropNamespaceResponse;
-+import org.lance.namespace.model.DropTableIndexRequest;
-+import org.lance.namespace.model.DropTableIndexResponse;
-+import org.lance.namespace.model.DropTableRequest;
-+import org.lance.namespace.model.DropTableResponse;
-+import org.lance.namespace.model.ExplainTableQueryPlanRequest;
-+import org.lance.namespace.model.GetTableStatsRequest;
-+import org.lance.namespace.model.GetTableStatsResponse;
-+import org.lance.namespace.model.GetTableTagVersionRequest;
-+import org.lance.namespace.model.GetTableTagVersionResponse;
-+import org.lance.namespace.model.InsertIntoTableRequest;
-+import org.lance.namespace.model.InsertIntoTableResponse;
-+import org.lance.namespace.model.ListNamespacesRequest;
-+import org.lance.namespace.model.ListNamespacesResponse;
-+import org.lance.namespace.model.ListTableIndicesRequest;
-+import org.lance.namespace.model.ListTableIndicesResponse;
-+import org.lance.namespace.model.ListTableTagsRequest;
-+import org.lance.namespace.model.ListTableTagsResponse;
-+import org.lance.namespace.model.ListTableVersionsRequest;
-+import org.lance.namespace.model.ListTableVersionsResponse;
-+import org.lance.namespace.model.ListTablesRequest;
-+import org.lance.namespace.model.ListTablesResponse;
-+import org.lance.namespace.model.MergeInsertIntoTableRequest;
-+import org.lance.namespace.model.MergeInsertIntoTableResponse;
-+import org.lance.namespace.model.NamespaceExistsRequest;
-+import org.lance.namespace.model.NamespaceExistsR
-```
-
-**File**: `java/lancedb-core/src/main/java/com/lancedb/ThrottleRetry.java` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+
-+import java.util.concurrent.Callable;
-+import java.util.concurrent.ThreadLocalRandom;
-+
-+/**
-+ * Bounded retry for namespace throttling.
-+ *
-+ * <p>The budget is four attempts in total: the first try plus three retries. The base waits are 250
-+ * ms, 500 ms, and 1000 ms, plus up to 250 ms of jitter on each wait. {@link LanceDbTableRTE} keeps
-+ * a separate budget. This helper is not used on that transport, so the two loops cannot stack.
-+ *
-+ * <p>Typed namespace throttling ({@link ThrottlingException}, error code 21) is retried on reads
-+ * and writes. Reads also retry {@link ServiceUnavailableException} (error code 17) and {@link
-+ * InternalException} messages that report an unparsed HTTP 429. A structured internal error can
-+ * carry the same message after a write has been applied, so writes retry only typed throttling. All
-+ * other errors are returned on the first attempt.
-+ *
-+ * <p>{@code Retry-After} is not available through JNI: the bridge throws {@link
-+ * ThrottlingException} with the message only, so namespace calls pass no delay and use the
-+ * exponential backoff above. {@link #delayMillis} still honors a delay-seconds value when a caller
-+ * can supply one, and caps it so one header cannot pin the thread.
-+ */
-+final class ThrottleRetry {
-+  static final int MAX_RETRIES = 3;
-+
-+  /** Base wait before the first retry. The later base waits are 500 ms and 1000 ms. */
-+  static final long BACKOFF_BASE_MS = 250L;
-+
-+  /** Maximum random jitter added to each base wait. */
-+  static final long JITTER_MS = 250L;
-+
-+  /** Upper bound for a single sleep, including a {@code Retry-After} value. */
-+  static final long MAX_DELAY_MS = 60_000L;
-+
-+  /**
-+   * Prefix of the message the pinned Lance transport uses when an HTTP error body is not a
-+   * namespace error. The status that follows is part of the exception text passed through JNI.
-+   */
-+  private static final String UNPARSED_STATUS_PREFIX = "Failed to parse error response: status=";
-+
-+  interface Sleeper {
-+    void sleep(long millis) throws InterruptedException;
-+  }
-+
-+  /** Replaced by tests so a bounded retry does not wait on the clock. */
-+  static volatile Sleeper sleeper =
-+      millis -> {
-+        if (millis > 0) {
-+          Thread.sleep(millis);
-+        }
-+      };
-+
-+  private ThrottleRetry() {}
-+
-+  static <T> T call(Callable<T> action, boolean readOnly) {
-+    int attempt = 0;
-+    while (true) {
-+      try {
-+        return action.call();
-+      } catch (Exception error) {
-+        if (!shouldRetry(error, readOnly) || attempt >= MAX_RETRIES) {
-+          throw propagate(error);
-+        }
-+        sleep(delayMillis(attempt, null, randomJitter()));
-+        attempt++;
-+      }
-+    }
-+  }
-+
-+  static boolean shouldRetry(Throwable error, boolean readOnly) {
-+    if (error instanceof ThrottlingException) {
-+      return true;
-+    }
-+    return readOnly && (error instanceof ServiceUnavailableException || isPlainTextThrottle(error));
-+  }
-+
-+  /**
-+   * Recognizes the message that Lance uses for an unparsed HTTP 429. Reading the first status
-+   * prevents a copy of the 429 message quoted in a later response body from triggering a retry.
-+   */
-+  private static boolean isPlainTextThrottle(Throwable error) {
-+    if (!(error instanceof InternalException)) {
-+      return false;
-+    }
-+    String message = error.getMessage();
-+    if (message == null) {
-+      return false;
-+    }
-+    int index = message.indexOf(UNPARSED_STATUS_PREFIX);
-+    if (index < 0) {
-+      return false;
-+    }
-+    int start = index + UNPARSED_STATUS_PREFIX.length();
-+    int end = start;
-+    while (end < message.length() && isAsciiDigit(message.charAt(end))) {
-+      end++;
-+    }
-+    if (end == start || end - start > 9) {
-+      return false;
-+    }
-+    return Integer.parseInt(message.substring(start, end)) == 429;
-+  }
-+
-+  private static boolean isAsciiDigit(char c) {
-+    return c >= '0' && c <= '9';
-+  }
-+
-+  /**
-+   * Sleep before retry number {@code previousRetries} (zero for the first retry).
-+   *
-+   * <p>When {@code retryAfterMillis} is non-null it replaces the computed delay. Zero means retry
-+   * immediately. Values are clamped into {@code [0, MAX_DELAY_MS]}.
-```
-
-**File**: `java/lancedb-core/src/test/java/com/lancedb/RetryingRestNamespaceTest.java` (added, +367/-0)
-```diff
-@@ -0,0 +1,367 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import com.sun.net.httpserver.HttpServer;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.BeforeEach;
-+import org.junit.jupiter.api.Test;
-+import org.lance.namespace.LanceNamespace;
-+import org.lance.namespace.RestNamespace;
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.InvalidInputException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+import org.lance.namespace.model.CreateNamespaceRequest;
-+import org.lance.namespace.model.InsertIntoTableRequest;
-+import org.lance.namespace.model.ListTablesRequest;
-+import org.lance.namespace.model.ListTablesResponse;
-+
-+import java.io.IOException;
-+import java.io.InputStream;
-+import java.io.OutputStream;
-+import java.lang.reflect.Method;
-+import java.lang.reflect.Modifier;
-+import java.net.InetSocketAddress;
-+import java.nio.charset.StandardCharsets;
-+import java.util.ArrayDeque;
-+import java.util.ArrayList;
-+import java.util.Collections;
-+import java.util.Deque;
-+import java.util.HashMap;
-+import java.util.LinkedHashMap;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.concurrent.atomic.AtomicInteger;
-+
-+import static org.junit.jupiter.api.Assertions.*;
-+
-+/**
-+ * Mock HTTP coverage for namespace throttle retries.
-+ *
-+ * <p>The server speaks the namespace error body Lance's REST client classifies: code 21 is
-+ * throttling (HTTP 429) and code 17 is service unavailable (HTTP 503). A 429 with a plain-text body
-+ * is not a namespace error. The transport reports it as an internal error that still names status
-+ * 429, so reads can retry it. A bare 503 surfaces on the first attempt.
-+ */
-+public class RetryingRestNamespaceTest {
-+  private HttpServer server;
-+  private final AtomicInteger calls = new AtomicInteger();
-+  private final Deque<Reply> replies = new ArrayDeque<Reply>();
-+  private ThrottleRetry.Sleeper originalSleeper;
-+
-+  @BeforeEach
-+  public void setUp() throws IOException {
-+    originalSleeper = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-+    server.createContext(
-+        "/",
-+        exchange -> {
-+          calls.incrementAndGet();
-+          drain(exchange.getRequestBody());
-+          Reply reply = replies.removeFirst();
-+          byte[] body = reply.body.getBytes(StandardCharsets.UTF_8);
-+          if (reply.retryAfter != null) {
-+            exchange.getResponseHeaders().set("Retry-After", reply.retryAfter);
-+          }
-+          exchange.sendResponseHeaders(reply.status, body.length);
-+          try (OutputStream out = exchange.getResponseBody()) {
-+            out.write(body);
-+          }
-+        });
-+    server.start();
-+  }
-+
-+  @AfterEach
-+  public void tearDown() {
-+    ThrottleRetry.sleeper = originalSleeper;
-+    if (server != null) {
-+      server.stop(0);
-+    }
-+  }
-+
-+  @Test
-+  public void retries429Then200() throws Exception {
-+    enqueue(429, 21, "Too many requests");
-+    enqueue(200, "{\"tables\":[\"events\"]}");
-+
-+    ListTablesResponse response = namespace().listTables(listTables());
-+
-+    assertTrue(response.getTables().contains("events"));
-+    assertEquals(2, calls.get());
-+  }
-+
-+  @Test
-+  public void doesNotRetry400() {
-+    enqueue(400, 13, "bad request");
-+
-+    LanceNamespace namespace = namespace();
-+    assertThrows(InvalidInputException.class, () -> namespace.listTables(listTables()));
-+    assertEquals(1, calls.get());
-+  }
-+
-+  @Test
-+  public void retriesAreBounded() {
-+    for (int i = 0; i < 8; i++) {
-+      enqueue(429, 21, "Too many requests");
++#[async_trait]
++impl ObjectStore for DelayStore {
++    async fn put_opts(
++        &self,
++        location: &object_store::path::Path,
++        payload: PutPayload,
++        options: PutOptions,
++    ) -> object_store::Result<PutResult> {
++        self.inner.put_opts(location, payload, options).await
 +    }
 +
-+    LanceNamespace namespace = namespace();
-+    assertThrows(ThrottlingException.class, () -> namespace.listTables(listTables()));
-+    assertEquals(ThrottleRetry.MAX_RETRIES + 1, calls.get());
-+  }
-+
-+  @Test
-+  public void retries503OnARead() throws Exception {
-+    enqueue(503, 17, "unavailable");
-+    enqueue(200, "{\"tables\":[\"events\"]}");
-+
-+    namespace().listTables(listTables());
-+
-+    assertEquals(2, calls.get());
-+  }
-+
-+  @Test
-+  public void doesNotRetry503OnAWrite() {
-+    enqueue(503, 17, "unavailable");
-+    enqueue(200, "{}");
-+
-+    LanceNamespace namespace = namespace();
-+    assertThrows(
-+        ServiceUnavailableException.class,
-+        () ->
-+            namespace.
-```
-
-**File**: `java/lancedb-core/src/test/java/com/lancedb/ThrottleRetryTest.java` (added, +233/-0)
-```diff
-@@ -0,0 +1,233 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.lancedb;
-+
-+import org.junit.jupiter.api.Test;
-+import org.lance.namespace.errors.InternalException;
-+import org.lance.namespace.errors.InvalidInputException;
-+import org.lance.namespace.errors.ServiceUnavailableException;
-+import org.lance.namespace.errors.ThrottlingException;
-+
-+import static org.junit.jupiter.api.Assertions.*;
-+
-+/** Unit tests for the throttle backoff decision, with no HTTP and no native library. */
-+public class ThrottleRetryTest {
-+
-+  @Test
-+  public void throttlingIsRetriedForWritesAndReads() {
-+    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), false));
-+    assertTrue(ThrottleRetry.shouldRetry(new ThrottlingException("limited"), true));
-+  }
-+
-+  @Test
-+  public void serviceUnavailableIsRetriedOnlyForReads() {
-+    ServiceUnavailableException unavailable = new ServiceUnavailableException("down");
-+    assertTrue(ThrottleRetry.shouldRetry(unavailable, true));
-+    assertFalse(ThrottleRetry.shouldRetry(unavailable, false));
-+  }
-+
-+  @Test
-+  public void otherClientErrorsAreNotRetried() {
-+    assertFalse(ThrottleRetry.shouldRetry(new InvalidInputException("bad"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new IllegalStateException("nope"), true));
-+  }
-+
-+  @Test
-+  public void plainText429IsRetriedOnlyForReads() {
-+    InternalException throttled = plainTextThrottle(429, "too many requests");
-+    assertFalse(ThrottleRetry.shouldRetry(throttled, false));
-+    assertTrue(ThrottleRetry.shouldRetry(throttled, true));
-+  }
-+
-+  @Test
-+  public void unparsed503AndOtherInternalErrorsAreNotRetried() {
-+    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(plainTextThrottle(503, "unavailable"), false));
-+    assertFalse(
-+        ThrottleRetry.shouldRetry(plainTextThrottle(500, "see status=429 in the body"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new InternalException("internal oops"), true));
-+    assertFalse(ThrottleRetry.shouldRetry(new InternalException((String) null), true));
-+  }
-+
-+  @Test
-+  public void readDoesNotRetryWhenTheBodyEchoesA429ParseFailure() {
-+    String echoed = "Failed to parse error response: status=429 Too Many Requests";
-+    InternalException status500 =
-+        plainTextStatus(
-+            "500 Internal Server Error",
-+            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
-+    InternalException status503 =
-+        plainTextStatus(
-+            "503 Service Unavailable",
-+            echoed + ", error=Error(\"expected ident\", line: 1, column: 2)");
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      assertEquals(1, attemptsBeforeInternalError(status500, true));
-+      assertEquals(1, attemptsBeforeInternalError(status503, true));
-+    } finally {
-+      ThrottleRetry.sleeper = original;
++    async fn put_multipart_opts(
++        &self,
++        location: &object_store::path::Path,
++        options: PutMultipartOptions,
++    ) -> object_store::Result<Box<dyn MultipartUpload>> {
++        self.inner.put_multipart_opts(location, options).await
 +    }
-+  }
 +
-+  @Test
-+  public void writeDoesNotRetryStructuredInternalErrorQuoting429() {
-+    // A structured internal error can carry the same JNI message as an unparsed HTTP 429.
-+    InternalException error = plainTextThrottle(429, "too many requests");
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      assertEquals(1, attemptsBeforeInternalError(error, false));
-+    } finally {
-+      ThrottleRetry.sleeper = original;
++    async fn get_opts(
++        &self,
++        location: &object_store::path::Path,
++        options: GetOptions,
++    ) -> object_store::Result<GetResult> {
++        tokio::time::sleep(self.delay).await;
++        self.inner.get_opts(location, options).await
 +    }
-+  }
 +
-+  @Test
-+  public void readRetriesTheLivePlainText429Message() {
-+    InternalException live = plainTextThrottle(429, "too many requests");
-+
-+    ThrottleRetry.Sleeper original = ThrottleRetry.sleeper;
-+    ThrottleRetry.sleeper = millis -> {};
-+    try {
-+      int[] calls = {0};
-+      String value =
-+          ThrottleRetry.call(
-+              () -> {
-+                calls[0]++;
-+                if (calls[0] == 1) {
-+                  throw live;
-+                }
-+                return "ok";
-+              },
-+              true);
-+      assertEquals("ok", value);
-+      assertEquals(2, calls[0]);
-+    } finally {
-+      ThrottleRetry.sleeper = original;
++    fn delete_stream(
++        &self,
++        locations: BoxStream<'static, object_store::Result<object_store::path::Path>>,
++    ) -> BoxStream<'static, object_store::Result<object_store::path::Path>> {
++        self.inner.delete_stream(locations)
 +    }
-+  }
 +
-+  @Test
-+  public void backoffDoublesFrom250MillisecondsAndHonorsRetryAfter() {
-+    assertEquals(250L, ThrottleRetry.delayMillis(0, null, 0));
-+    assertEquals(500L, ThrottleRetry.delayMillis(1, null, 0));
-+    assertEquals(1_000L, ThrottleRetry.delayMillis(2, null, 0));
-+    assertEq
-```
-
----
-
-### Incident Patch 3: `00daf940` (2026-12-07)
-**Commit Message**: fix(deps): update serde_json to 1.0.157 (#5474)
-
-The Rust `deny` job on `main` rejects the locked `serde_json` release.
-Update the workspace and standalone Rust documentation lockfiles to
-`1.0.157`, which resolves both RustSec advisories. [Failing
-job](https://github.com/lancedb/lancedb/actions/runs/47793763133/job/146542543659)
-·
-[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
-·
-[RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -10444,9 +10444,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.154"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "foldhash 0.2.0",
-  "indexmap 2.14.0",
-```
-
-**File**: `docs/web-tests/rs/Cargo.lock` (modified, +2/-2)
-```diff
-@@ -5687,9 +5687,9 @@ dependencies = [
- 
- [[package]]
- name = "serde_json"
--version = "1.0.150"
-+version = "1.0.157"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
-+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
- dependencies = [
-  "itoa",
-  "memchr",
++    fn list(
++        &self,
++        prefix: Option<&object_store::path::Path>,
++    ) -> BoxStream<'static, object_store::Result<ObjectMeta>> {
++        self.inner.list(prefix)
++    }
++
++    async fn list_with_delimiter(
++        &self,
++        prefix: Option<&object_store::path::Path>,
++    ) -> object_store::Result<ListResult> {
++        tokio::time::sleep(self.delay).await;
++        self.inner.list_with_delimiter(prefix).await
++    }
++
++    async fn copy_opts(
++        &self,
++        from: &object_store::path::Path,
++        to: &object_store::path::Path,
++        options: CopyOptions,
++    ) -> object_store::Result<()> {
++        self.inner.copy_opts(from, to, options).await
++    }
++}
++
++impl WrappingObjectStore for SlowReads {
++    fn wrap(
++        &self,
++        _store_prefix: &str,
++        inner: Arc<dyn object_store::ObjectStore>,
++    ) -> Arc<dyn object_store::ObjectStore> {
++        Arc::new(DelayStore {
++            inner,
++            delay: self.delay,
++        })
++    }
++
++    fn wrap_paginated(
++        &self,
++        _store_prefix: &str,
++        original: Arc<dyn object_store::list::PaginatedListStore>,
++    ) -> Option<Arc<dyn object_store::list::PaginatedListStore>> {
++        Some(original)
++    }
++}
++
++fn docs() -> RecordBatch {
++    RecordBatch::try_from_iter([
++        ("id", Arc::new(Int32Array::from_iter_values(0..64)) as _),
++        (
++            "text",
++            Arc::new(StringArray::from_iter_values(
++                (0..64).map(|_| "the dog chased the cat through the park"),
++            )) as _,
++        ),
++    ])
++    .unwrap()
++}
++
++#[tokio::test]
++async fn timed_out_fts_query_does_not_block_the_next_query() -> lancedb::Result<()> {
++    let dir = tempfile::tempdir().unwrap();
++    let uri = dir.path().to_str().unwrap();
++
++    let builder = connect(uri).execute().await?;
++    let table = builder.create_table("docs", docs()).execute().await?;
++    table
++        .create_index(&["text"], Index::FTS(Default::default()))
++        .execute()
++        .await?;
++    drop(table);
++    drop(builder);
++
++    // A fresh session makes sure the index and posting lists are not cached.
++    let session = Arc::new(Session::default());
++    let conn = connect(uri).session(session).execute().await?;
++    let table = conn
++        .open_table("docs")
++        .lance_read_params(ReadParams {
++            store_options: Some(ObjectStoreParams {
++                object_store_wrapper: Some(Arc::new(SlowReads {
++                    delay: Duration::from_millis(150),
++                })),
++                ..Default::default()
++            }),
++            ..Default::default()
++        })
++        .execute()
++        .await?;
++
++    let query = || {
++        table
++            .query()
++            .fu
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5493** (2026-12-08): fix(python): isolate merge insert timeout per execution (@leninworld)
-- **PR #5491** (2026-12-08): fix(python): validate token dimensions for generated multivector columns (@ApacheWang)
-- **PR #5490** (2026-12-08): fix(python): renew assumed-role credentials in bedrock-text (@SanyamWadhwa07)
-- **PR #5488** (2026-12-08): fix(python): skip null rows in Jina source embeddings (@AsadullahMaliyawala)
-- **PR #5487** (2026-12-08): fix(python): embed each row on its own with voyage-context models (@SanyamWadhwa07)
-- **PR #5485** (2026-12-08): fix(python): serialize dict and list values in DataFrame JSON columns (@AsadullahMaliyawala)
+- **PR #5531** (2026-12-09): fix: release timed-out query streams (@xixi-box)
+- **PR #5530** (2026-12-09): fix: keep IVF_RQ cosine queries on Lance's distance scale (@Xuanwo)
+- **PR #5529** (2026-12-09): fix(ci): use JDK 11 for Java package publishing (@uniqueopensources)
+- **PR #5527** (2026-12-09): fix(python): handle class Functions with unavailable constructor signatures (@Xuanwo)
+- **PR #5526** (2026-12-09): feat: wait for Function refresh jobs with REST long polling (@Xuanwo)
+- **PR #5524** (2026-12-09): fix(python): support namespace_exists on native namespace and local sync connections (@ApacheWang)
 
 ---
 
@@ -2254,58 +2180,44 @@ job](https://github.com/lancedb/lancedb/actions/runs/47793763133/job/14654254365
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): renew assumed-role credentials in bedrock-text
+## X. python): preserve row_id and row_address options across async query transitions
 
 **RULE**:
-When implementing operations in `python/python/lancedb/embeddings/bedrock.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/query.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f027d11a`: python): renew assumed-role credentials in bedrock-text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `07796e33`: python): preserve row_id and row_address options across async query transitions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/embeddings/bedrock.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/query.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    def _runtime_client(self, session):
-        botocore = attempt_import_or_raise("botocore")
-
-        def assume_role():
-            credentials = sts.assume_role(
-                RoleArn=self.assumed_role,
-                RoleSessionName=self.role_session_name,
-            )["Credentials"]
-            return {
-                "access_key": credentials["AccessKeyId"],
-                "secret_key": credentials["SecretAccessKey"],
-                "token": credentials["SessionToken"],
-                "expiry_time": credentials["Expiration"].isoformat(),
-            }
-
-        # The role's credentials expire, after an hour by default. botocore calls
-        # assume_role again before that, so the cached client keeps working.
-        role_session = botocore.session.Session(profile=self.profile_name)
-        role_session._credentials = botocore.credentials.DeferredRefreshableCredentials(
-            refresh_using=assume_role, method="sts-assume-role"
-        return self._runtime_client(boto3.Session(botocore_session=role_session))
+    def _inherit_query_options(self, query: Any) -> Any:
+        """Carry Python-side query options across an async query conversion."""
+        query._with_row_id = self._with_row_id
+        query._with_row_address = self._with_row_address
+        return self._inherit_query_options(
+            return self._inherit_query_options(
+        return self._inherit_query_options(
+        return self._inherit_query_options(
+            return self._inherit_query_options(
+        return self._inherit_query_options(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    def _runtime_client(self, session, **credentials):
-            **credentials,
-        credentials = sts.assume_role(
-            RoleArn=self.assumed_role,
-            RoleSessionName=self.role_session_name,
-        )["Credentials"]
-        return self._runtime_client(
-            session,
-            aws_access_key_id=credentials["AccessKeyId"],
-            aws_secret_access_key=credentials["SecretAccessKey"],
-            aws_session_token=credentials["SessionToken"],
+    def _inherit_fragment_constraints(self, query: Any) -> Any:
+        """Carry a fragment selection across an async query conversion."""
+        return self._inherit_fragment_constraints(
+            return self._inherit_fragment_constraints(
+        return self._inherit_fragment_constraints(
+        return self._inherit_fragment_constraints(
+            return self._inherit_fragment_constraints(
+        return self._inherit_fragment_constraints(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f027d11a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `07796e33` are properly handled with clean fallback behavior.

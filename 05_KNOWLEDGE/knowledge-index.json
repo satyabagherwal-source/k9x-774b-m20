@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T14:33:31.269Z",
+  "last_updated": "2026-12-09T14:46:45.735Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33096,
+  "total_items": 33104,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212394,8 +212394,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "d2c3ecad",
-      "content_hash": "fcbf557b35b27c2290441092692f8a0db582d8d3b5a9f2e1ae47ee2c192b0cd1",
+      "source_version": "bbf80a4d",
+      "content_hash": "e71c749a684aa6b91e3f48123b09e4e3bb244fa87daca88a3bbf5d093a8a88fd",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212498,6 +212498,11 @@
           "number": 12947,
           "title": "test(controller): move engine regression fixtures into testdata",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13174,
+          "title": "record workflow phase metrics only after the update is persisted",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212505,7 +212510,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:15:08.037Z",
+      "verified_at": "2026-12-09T14:46:28.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212559,10 +212564,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "d2c3ecad",
-      "content_hash": "15133ef2572a00482d8edc3b6ef04267288c4196bd6a57cc184c1b2db8832298",
+      "source_version": "bbf80a4d",
+      "content_hash": "5ad312006332755620a17f6c757eb8d1877c109ad9281bfb2481dceae9bd8590",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:15:09.636Z"
+      "persisted_at": "2026-12-09T14:46:29.826Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212608,9 +212613,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c0a4b3a416274089509f48c713ec54407bbf5b135270d3e566241a677266490",
+      "content_hash": "6843ed778dc78976ea84c81643c6f47335ad3ebe32c3bde08df1c0d3fa8f952a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:16:01.823Z"
+      "persisted_at": "2026-12-09T14:46:45.735Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -218702,8 +218707,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "6a19ad65",
-      "content_hash": "9d6a69764b8d34966dcb5833d2f323679efb615bc7e0b1630a911b6d8216d409",
+      "source_version": "b5eb696e",
+      "content_hash": "dc9da2ec985d4c7e4c52a48a333c2c16083db0f4c45899701f52814bfd81d9ef",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218836,6 +218841,11 @@
           "number": 12936,
           "title": "renew assumed-role credentials in bedrock-text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13175,
+          "title": "preserve row_id and row_address options across async query transitions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218843,7 +218853,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T14:23:17.929Z",
+      "verified_at": "2026-12-09T14:46:33.274Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218897,10 +218907,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "6a19ad65",
-      "content_hash": "cd48e2487274dab643c43db54213bb8a7c5e9cc9952fbc5aa725c6e15af142de",
+      "source_version": "b5eb696e",
+      "content_hash": "9192fe6653d78b4b595da0cdb7b21687c900a4696f324a16e2328ea18e181617",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T14:23:19.102Z"
+      "persisted_at": "2026-12-09T14:46:34.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -219432,8 +219442,8 @@
       "slug": "callstack-react-native-paper",
       "platform": "github",
       "source_url": "https://github.com/callstack/react-native-paper",
-      "source_version": "f36790da",
-      "content_hash": "95f61104e49d929db72e5f67a86e5eb028d023c4b6d83c17f6d9e085e1c1ded6",
+      "source_version": "c05552f2",
+      "content_hash": "18f345a603a998f294c9996d9a43a11a428eec5278487dc1fa543d80b6e1b24c",
       "dossier_path": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md",
       "promoted_rules": [
@@ -219476,6 +219486,11 @@
           "number": 12632,
           "title": "keep tab labels whole at large Android font scales",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13173,
+          "title": "!: remove stateLayerPressed, apply the pressed opacity in the r",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219483,7 +219498,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T14:24:07.924Z",
+      "verified_at": "2026-12-09T14:46:25.180Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219511,10 +219526,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-callstack-react-native-paper-design-intelligence-callstack-react-native-paper-co.md",
       "title": "Design Intelligence: callstack/react-native-paper Core Invariants",
       "repository": "callstack/react-native-paper",
-      "source_version": "f36790da",
-      "content_hash": "60eb006ac2c08af2a78f661e7488980a05666285ee71c60b44fe1e9bb844114f",
+      "source_version": "c05552f2",
+      "content_hash": "ead26595aac29cc9ff85c5ca22873dff86b8e2a90da8b16cd39f8cb300c57d7f",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T14:24:09.096Z"
+      "persisted_at": "2026-12-09T14:46:26.393Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper",
@@ -219523,10 +219538,10 @@
       "relative_path": "08_VERIFICATION/callstack-react-native-paper-verification-protocol-empirical-defect-shield-for-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/react-native-paper",
       "repository": "callstack/react-native-paper",
-      "source_version": "0d474347",
-      "content_hash": "2d870e3ef52a2eba0ce258c2d660cd7d6e79e6cf2ede27b92eeb5ea50d6ebfa6",
+      "source_version": "c05552f2",
+      "content_hash": "5d6b3796dd013e50f4d229e8adc1e117d5082004fccb6475769eefba64d0dd63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T21:11:46.990Z"
+      "persisted_at": "2026-12-09T14:46:26.742Z"
     },
     "learn-github-databendlabs-databend": {
       "learning_id": "learn-github-databendlabs-databend",
@@ -219830,9 +219845,9 @@
       "title": "Design Intelligence: callstack-react-native-paper-learnings Core Invariants",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d8b507e0c38df1d6f5b91de504aebed5a15049504d86b8554614c10d2d7b96b",
+      "content_hash": "473bbf0a8eb14cae5c5aa5ba1daa8ad180dd362cf5200872fe63ed8c583ac2e5",
       "domain_letter": "F",
-      "persisted_at": "2026-12-06T14:24:15.218Z"
+      "persisted_at": "2026-12-09T14:46:39.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-react-native-paper-l",
@@ -219842,9 +219857,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-react-native-paper-learnings",
       "repository": "callstack-react-native-paper-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d51dbd77ea5fea86e8919ccaf75a70d7e557c82803beede91a7900345d3f88d",
+      "content_hash": "7d925088af1b2f774824d8673a23d3028de01736db957005b4a9257417584daa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T14:24:15.544Z"
+      "persisted_at": "2026-12-09T14:46:40.308Z"
     },
     "learn-github-xudong-huang-may": {
       "learning_id": "learn-github-xudong-huang-may",
@@ -256618,10 +256633,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "6a19ad65",
-      "content_hash": "d1ba74cca8b0cdac8ff1288e54c80abe258bab34946b8f55aacddc69e54cc061",
+      "source_version": "b5eb696e",
+      "content_hash": "d639d049fdc39f9dee227629eeb4799bcaadc76676eedf831fd5beafe0d35835",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T14:23:18.846Z"
+      "persisted_at": "2026-12-09T14:46:34.472Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -342000,10 +342015,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "d2c3ecad",
-      "content_hash": "2a2157eed019dda7f067f92c87df6a9d6f6073dc7f60f0520fd2a9246fd2efd7",
+      "source_version": "bbf80a4d",
+      "content_hash": "078262284f4c2e8dd65627a28c9de7596fab5e5e0cfb2d0925a9e6756d828005",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:15:09.300Z"
+      "persisted_at": "2026-12-09T14:46:29.431Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -342025,9 +342040,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "b3e310bee3de8cfff4b97a184af01bf457fc8a7295bc6cd91c3533e1e779854f",
+      "content_hash": "769bfaca8aaf3501f46611276b437b1d90a8cedb3648396fc7e37b6087b5912f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:16:01.440Z"
+      "persisted_at": "2026-12-09T14:46:45.379Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -346386,7 +346401,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "302e58c525c4d751e570f1978860fa815963c72a18558be225e8a424d0de6235",
+      "content_hash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
       "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "promoted_rules": [],
@@ -346395,7 +346410,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:44:51.691Z",
+      "verified_at": "2026-12-09T14:46:18.031Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -346412,9 +346427,9 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "15c1e1f776a83408a8deeaee7c0521ea366f9a45d223ae4ffb93a8c2518f6195",
+      "content_hash": "882ed4e9665f6f66488caf02ecd3994c10bc666643c804e0b0c960f91a6a6532",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:44:52.406Z"
+      "persisted_at": "2026-12-09T14:46:18.892Z"
     },
     "rule-10180": {
       "learning_id": "rule-10180",
@@ -346450,9 +346465,9 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "deccca4efb29b4a7ee8cd3186f90246ac9b9ffe0f32cc2d311205703ce3bfd36",
+      "content_hash": "6f9e3e61450faaffba158dd6fac5a2f641122cd5be8916d7bd764c9ad6003e50",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:45:12.852Z"
+      "persisted_at": "2026-12-09T14:46:38.459Z"
     },
     "rule-10181": {
       "learning_id": "rule-10181",
@@ -461011,6 +461026,108 @@
       "content_hash": "42d9b76618ba726fcf2d4c49fed8422a46c29c1db332187045ffe8ef7f897dfd",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T14:33:30.659Z"
+    },
+    "rule-13173": {
+      "learning_id": "rule-13173",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13173,
+      "title": "!: remove stateLayerPressed, apply the pressed opacity in the r",
+      "source_url": "https://github.com/callstack/react-native-paper",
+      "source_version": "c05552f2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:46:25.180Z"
+    },
+    "candidate_directive-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r": {
+      "item_id": "candidate_directive-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R2LU-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r.md",
+      "title": "!: remove stateLayerPressed, apply the pressed opacity in the r",
+      "repository": "callstack/react-native-paper",
+      "source_version": "c05552f2",
+      "content_hash": "be5bad3ada7271e29f8b0524a6d2eb8f74635f838881a2801b13eda57e5d936a",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T14:46:26.035Z"
+    },
+    "rule-13174": {
+      "learning_id": "rule-13174",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13174,
+      "title": "record workflow phase metrics only after the update is persisted",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "bbf80a4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:46:28.218Z"
+    },
+    "candidate_directive-record-workflow-phase-metrics-only-after-the-update-is-persisted": {
+      "item_id": "candidate_directive-record-workflow-phase-metrics-only-after-the-update-is-persisted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R4Y7-record-workflow-phase-metrics-only-after-the-update-is-persisted.md",
+      "title": "record workflow phase metrics only after the update is persisted",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "bbf80a4d",
+      "content_hash": "2dda851a503c50ef800d7b9052252238c1267bd0cdfc8c6cb3189c23779659ea",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T14:46:29.079Z"
+    },
+    "rule-13175": {
+      "learning_id": "rule-13175",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13175,
+      "title": "preserve row_id and row_address options across async query transitions",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "b5eb696e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:46:33.274Z"
+    },
+    "candidate_directive-preserve-row_id-and-row_address-options-across-async-query-transitions": {
+      "item_id": "candidate_directive-preserve-row_id-and-row_address-options-across-async-query-transitions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R8U5-preserve-row_id-and-row_address-options-across-async-query-transitions.md",
+      "title": "preserve row_id and row_address options across async query transitions",
+      "repository": "lancedb/lancedb",
+      "source_version": "b5eb696e",
+      "content_hash": "10073ff93577c2ee3e928214ead89d60c2c799f2339077f1d48c2b1be512b8bb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T14:46:34.117Z"
+    },
+    "candidate_directive-touchable-ripple-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r": {
+      "item_id": "candidate_directive-touchable-ripple-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RD23-touchable-ripple-remove-statelayerpressed-apply-the-pressed-opacity-in-the-r.md",
+      "title": "touchable-ripple)!: remove stateLayerPressed, apply the pressed opacity in the r",
+      "repository": "callstack-react-native-paper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c9cdd18dff2a3c31d539451a49a6560d454ef17325dae8b67a25accfd0b1b96",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T14:46:39.579Z"
+    },
+    "candidate_directive-controller-record-workflow-phase-metrics-only-after-the-update-is-persisted": {
+      "item_id": "candidate_directive-controller-record-workflow-phase-metrics-only-after-the-update-is-persisted",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RH98-controller-record-workflow-phase-metrics-only-after-the-update-is-persisted.md",
+      "title": "controller): record workflow phase metrics only after the update is persisted",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53a5dbeb63f816c7cf2e488032ef83bb0ff5a56bb92f7c4c8419385a3a9c2618",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T14:46:45.028Z"
     }
   },
   "ai-builder-brain": {

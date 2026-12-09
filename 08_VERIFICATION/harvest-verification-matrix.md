@@ -17535,3 +17535,7 @@
 | `CYCLE-20261209-A2WA` | `2026-12-09T14:33:13.258Z` | `inclusionAI/Ling-3.2-air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md` | Yes (`0f4a4443...`) |
 | `CYCLE-20261209-A5J9` | `2026-12-09T14:33:16.677Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13171` | Yes (`53657b71...`) |
 | `CYCLE-20261209-A9NF` | `2026-12-09T14:33:22.011Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13172` | Yes (`c3c2a273...`) |
+| `CYCLE-20261209-QWRB` | `2026-12-09T14:46:18.455Z` | `strata-engine/Inkling-2-Mini-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md` | Yes (`4ce5ef95...`) |
+| `CYCLE-20261209-R29F` | `2026-12-09T14:46:25.587Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13173` | Yes (`18f345a6...`) |
+| `CYCLE-20261209-R4LQ` | `2026-12-09T14:46:28.622Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13174` | Yes (`e71c749a...`) |
+| `CYCLE-20261209-R8I4` | `2026-12-09T14:46:33.676Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13175` | Yes (`dc9da2ec...`) |
