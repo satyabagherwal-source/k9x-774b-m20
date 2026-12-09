@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "3a8d67da",
+    "sourceVersion": "2993eb07",
     "license": "Apache-2.0",
-    "contentHash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
-    "lastHarvestedAt": "2026-12-08T00:55:42.592Z",
+    "contentHash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
+    "lastHarvestedAt": "2026-12-09T00:43:51.284Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -7763,10 +7763,10 @@
     "repository": "tokio-rs/tokio",
     "platform": "github",
     "sourceUrl": "https://github.com/tokio-rs/tokio",
-    "sourceVersion": "d64421a1",
+    "sourceVersion": "feddb7f7",
     "license": "MIT",
-    "contentHash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
-    "lastHarvestedAt": "2026-12-03T12:09:26.351Z",
+    "contentHash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
+    "lastHarvestedAt": "2026-12-09T00:43:41.498Z",
     "learningId": "learn-github-tokio-rs-tokio"
   },
   "simonschubert-linuxcommandlibrary": {
@@ -12345,8 +12345,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
     "sourceVersion": "hf-conwayresearch-underdog-woof",
     "license": "Open-Source",
-    "contentHash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
-    "lastHarvestedAt": "2026-12-04T07:39:54.332Z",
+    "contentHash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
+    "lastHarvestedAt": "2026-12-09T00:43:38.873Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-woof"
   },
   "caviraoss-longmemory": {

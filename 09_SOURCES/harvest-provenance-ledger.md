@@ -17329,3 +17329,6 @@ Every entry in this ledger must capture:
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `ca06ff07` | Multi-dimensional audit evidence | 2026-12-09T00:28:06.556Z |
 | `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `18c670a9` | Multi-dimensional audit evidence | 2026-12-09T00:28:11.487Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `8479637b` | Multi-dimensional audit evidence | 2026-12-09T00:28:17.432Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-09T00:43:38.873Z |
+| `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `feddb7f7` | Multi-dimensional audit evidence | 2026-12-09T00:43:41.498Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `2993eb07` | Multi-dimensional audit evidence | 2026-12-09T00:43:51.284Z |

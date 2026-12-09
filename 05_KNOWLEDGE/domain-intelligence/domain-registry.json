@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T00:28:26.009Z",
+  "last_updated": "2026-12-09T00:44:00.136Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -18205,8 +18205,8 @@
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "repository": "tokio-rs/tokio",
-      "content_hash": "bb2e369b67b2adcd6a75936f2c12ba796ade9111742e32b08988b026a4d8ab9e",
-      "created_at": "2026-12-03T12:09:26.891Z"
+      "content_hash": "f12bbe98d660c5a48a07a3f3238f254c0be238b089a62ce45c839e36bcc7abe1",
+      "created_at": "2026-12-09T00:43:42.386Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-core-invariants",
@@ -18232,8 +18232,8 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-learnings-technical-construction-intelligence-tokio-rs-tokio-lear.md",
       "repository": "tokio-rs-tokio-learnings",
-      "content_hash": "7c4814d494b62de391bc909f99c7d3a598363693d2ffb01b2095739dc48bdc42",
-      "created_at": "2026-12-03T12:09:36.961Z"
+      "content_hash": "b929b507cc58cb40a2220fc4b507be2c38df94b526d781196df0d428376f2da5",
+      "created_at": "2026-12-09T00:43:57.224Z"
     },
     "DOM-D-65E545AD": {
       "record_id": "DOM-D-65E545AD",
@@ -24048,8 +24048,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-learnings-research-knowledge-intelligence-hf-con.md",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
-      "content_hash": "164b013936f11c98968837373775b64ddedb7d6ea57ccc094b98f84f278b731f",
-      "created_at": "2026-12-04T07:40:10.214Z"
+      "content_hash": "fa46857a7f308991e52d9ed319f4e657b29f9125e7dcacb7662bb2922c4be8ac",
+      "created_at": "2026-12-09T00:43:58.415Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -45809,8 +45809,8 @@
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "1bff77441b55a1c575df6cabc81a6458d5cbe25401a7a744614c1cfe4bd2b6e0",
-      "created_at": "2026-12-08T00:55:43.320Z"
+      "content_hash": "9f88a3e06ed4002b33d3c19c8a0970622c28af46dcffa7c2c04d13247006872b",
+      "created_at": "2026-12-09T00:43:52.124Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -45818,8 +45818,8 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-learnings-architecture-intelligence-authzed-spicedb-learnings-co.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "2c658c3122e2aec7ce4b61cac2125544d66e6b989e358e3f3dba682f2782bd57",
-      "created_at": "2026-12-08T00:55:55.765Z"
+      "content_hash": "1219cfabfad7b013c1edf073b1bf9fe1def2785d6846089792f02c0459d30689",
+      "created_at": "2026-12-09T00:44:00.136Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i",
@@ -51180,8 +51180,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
       "repository": "LoyalAI/Underdog-Woof",
-      "content_hash": "52192144f0d1ee392adfff3820041d75457fb223d30532a9e6471d514c057da3",
-      "created_at": "2026-12-04T07:39:54.723Z"
+      "content_hash": "4aaa3017a68e1f158912751474290871f2f248fd5e97814b144affe9187bcddf",
+      "created_at": "2026-12-09T00:43:39.276Z"
     },
     "DOM-D-54846C0D": {
       "record_id": "DOM-D-54846C0D",

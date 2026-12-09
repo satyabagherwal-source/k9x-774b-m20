@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T00:28:26.301Z",
+  "last_updated": "2026-12-09T00:44:00.541Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32638,
+  "total_items": 32644,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229421,8 +229421,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "3a8d67da",
-      "content_hash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
+      "source_version": "2993eb07",
+      "content_hash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -229510,6 +229510,11 @@
           "number": 12850,
           "title": "clone SubjectSet in non-merge branch of SubjectByTypeSet.Map",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13008,
+          "title": "reject out-of-range HLC logical clocks instead of corrupting or leaki",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229517,7 +229522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:55:42.226Z",
+      "verified_at": "2026-12-09T00:43:50.822Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229635,10 +229640,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "3a8d67da",
-      "content_hash": "f0236574d5ff051899fdb7ddcce6bf35604f6f590c1045069b40cfd70d086cc0",
+      "source_version": "2993eb07",
+      "content_hash": "3b605b35cae65ea2fb82b6352c535e4361bb78ebd1e2ead9b2c181ad1f7e527b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:55:43.697Z"
+      "persisted_at": "2026-12-09T00:43:52.623Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -240432,8 +240437,8 @@
       "slug": "tokio-rs-tokio",
       "platform": "github",
       "source_url": "https://github.com/tokio-rs/tokio",
-      "source_version": "d64421a1",
-      "content_hash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
+      "source_version": "feddb7f7",
+      "content_hash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
       "dossier_path": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md",
       "promoted_rules": [
@@ -240491,6 +240496,11 @@
           "number": 11988,
           "title": "fix \"an signed\" wording in extension trait docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13007,
+          "title": "test `max_frame_length` is checked before `length_adjustment`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240498,7 +240508,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:09:26.062Z",
+      "verified_at": "2026-12-09T00:43:41.001Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240540,10 +240550,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tokio-rs-tokio-technical-construction-intelligence-tokio-rs-tokio-core-invariant.md",
       "title": "Technical Construction Intelligence: tokio-rs/tokio Core Invariants",
       "repository": "tokio-rs/tokio",
-      "source_version": "d64421a1",
-      "content_hash": "bb2e369b67b2adcd6a75936f2c12ba796ade9111742e32b08988b026a4d8ab9e",
+      "source_version": "feddb7f7",
+      "content_hash": "f12bbe98d660c5a48a07a3f3238f254c0be238b089a62ce45c839e36bcc7abe1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T12:09:26.891Z"
+      "persisted_at": "2026-12-09T00:43:42.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio",
@@ -240552,10 +240562,10 @@
       "relative_path": "08_VERIFICATION/tokio-rs-tokio-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio.md",
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs/tokio",
       "repository": "tokio-rs/tokio",
-      "source_version": "d64421a1",
-      "content_hash": "ffc9e1d3bb933999e098065b6f733d527eb401548ade6285ff350ce8bb274af1",
+      "source_version": "feddb7f7",
+      "content_hash": "91df443daa401fb2fc5091929c26a944d296cbbfe158e8e572209dd592e62dec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:09:27.118Z"
+      "persisted_at": "2026-12-09T00:43:42.847Z"
     },
     "learn-github-starrocks-starrocks": {
       "learning_id": "learn-github-starrocks-starrocks",
@@ -240830,9 +240840,9 @@
       "title": "Technical Construction Intelligence: tokio-rs-tokio-learnings Core Invariants",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c4814d494b62de391bc909f99c7d3a598363693d2ffb01b2095739dc48bdc42",
+      "content_hash": "b929b507cc58cb40a2220fc4b507be2c38df94b526d781196df0d428376f2da5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T12:09:36.961Z"
+      "persisted_at": "2026-12-09T00:43:57.224Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tokio-rs-tokio-learnings",
@@ -240842,9 +240852,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tokio-rs-tokio-learnings",
       "repository": "tokio-rs-tokio-learnings",
       "source_version": "HEAD",
-      "content_hash": "14914bc3d8a14096c8d10033ab98c54788bd293576003e0c9e353075b1bab3d9",
+      "content_hash": "21fce6eadba5a936c62d37ce098c0e1bc9d47d962bcbb050a4d0aaa9a2bf744a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:09:37.181Z"
+      "persisted_at": "2026-12-09T00:43:57.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invariant",
@@ -261900,7 +261910,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConwayResearch/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
+      "content_hash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
       "dossier_path": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "promoted_rules": [],
@@ -261909,7 +261919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T07:39:53.909Z",
+      "verified_at": "2026-12-09T00:43:38.330Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262061,9 +262071,9 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
       "source_version": "HEAD",
-      "content_hash": "164b013936f11c98968837373775b64ddedb7d6ea57ccc094b98f84f278b731f",
+      "content_hash": "fa46857a7f308991e52d9ed319f4e657b29f9125e7dcacb7662bb2922c4be8ac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:40:10.214Z"
+      "persisted_at": "2026-12-09T00:43:58.415Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -276678,9 +276688,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "edb24f305222a95987c597c666e86251ec360bdd1f6d9595c0128b9390a37540",
+      "content_hash": "7cbead87d35c20f065939783525e6aefa4ac5293f6800ee30810bdcfc1ec5949",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:55:56.079Z"
+      "persisted_at": "2026-12-09T00:44:00.541Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -359612,10 +359622,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "3a8d67da",
-      "content_hash": "1bff77441b55a1c575df6cabc81a6458d5cbe25401a7a744614c1cfe4bd2b6e0",
+      "source_version": "2993eb07",
+      "content_hash": "9f88a3e06ed4002b33d3c19c8a0970622c28af46dcffa7c2c04d13247006872b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:55:43.320Z"
+      "persisted_at": "2026-12-09T00:43:52.124Z"
     },
     "rule-10517": {
       "learning_id": "rule-10517",
@@ -359663,9 +359673,9 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c658c3122e2aec7ce4b61cac2125544d66e6b989e358e3f3dba682f2782bd57",
+      "content_hash": "1219cfabfad7b013c1edf073b1bf9fe1def2785d6846089792f02c0459d30689",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T00:55:55.765Z"
+      "persisted_at": "2026-12-09T00:44:00.136Z"
     },
     "learn-huggingface-thinkingmachines-tml-d24-varloop-research": {
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
@@ -387332,9 +387342,9 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "repository": "LoyalAI/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "52192144f0d1ee392adfff3820041d75457fb223d30532a9e6471d514c057da3",
+      "content_hash": "4aaa3017a68e1f158912751474290871f2f248fd5e97814b144affe9187bcddf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T07:39:54.723Z"
+      "persisted_at": "2026-12-09T00:43:39.276Z"
     },
     "rule-11240": {
       "learning_id": "rule-11240",
@@ -454272,6 +454282,82 @@
       "content_hash": "43271186c31e1d90a57e7511c0f52755c9856237219f89f63cfadf0ed8f6e09b",
       "domain_letter": "F",
       "persisted_at": "2026-12-09T00:28:25.691Z"
+    },
+    "rule-13007": {
+      "learning_id": "rule-13007",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13007,
+      "title": "test `max_frame_length` is checked before `length_adjustment`",
+      "source_url": "https://github.com/tokio-rs/tokio",
+      "source_version": "feddb7f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:43:41.001Z"
+    },
+    "candidate_directive-test-max_frame_length-is-checked-before-length_adjustment": {
+      "item_id": "candidate_directive-test-max_frame_length-is-checked-before-length_adjustment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NB37-test-max_frame_length-is-checked-before-length_adjustment.md",
+      "title": "test `max_frame_length` is checked before `length_adjustment`",
+      "repository": "tokio-rs/tokio",
+      "source_version": "feddb7f7",
+      "content_hash": "fb263273b1f0d4d6fd11891dd8b9c471d19638100ea830cd53997711542e1e1a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T00:43:41.928Z"
+    },
+    "rule-13008": {
+      "learning_id": "rule-13008",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13008,
+      "title": "reject out-of-range HLC logical clocks instead of corrupting or leaki",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "2993eb07",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T00:43:50.822Z"
+    },
+    "candidate_directive-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki": {
+      "item_id": "candidate_directive-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NIN6-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki.md",
+      "title": "reject out-of-range HLC logical clocks instead of corrupting or leaki",
+      "repository": "authzed/spicedb",
+      "source_version": "2993eb07",
+      "content_hash": "336a0c9a519bbb489e4148a06869eaabb68aa3eaf2e05720e1848cf2bfb92902",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T00:43:51.715Z"
+    },
+    "candidate_directive-codec-test-max_frame_length-is-checked-before-length_adjustment": {
+      "item_id": "candidate_directive-codec-test-max_frame_length-is-checked-before-length_adjustment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NMKO-codec-test-max_frame_length-is-checked-before-length_adjustment.md",
+      "title": "codec: test `max_frame_length` is checked before `length_adjustment`",
+      "repository": "tokio-rs-tokio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "505f382e800ba8db996114908ec06e16c45c1b65febb297d6fe41ce575ed9d63",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T00:43:56.813Z"
+    },
+    "candidate_directive-datastore-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki": {
+      "item_id": "candidate_directive-datastore-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NOTN-datastore-reject-out-of-range-hlc-logical-clocks-instead-of-corrupting-or-leaki.md",
+      "title": "datastore: reject out-of-range HLC logical clocks instead of corrupting or leaki",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8145c5d1f33d9f0c57d3b704a42a3a8c7a8661356523199aab99dc7562592e28",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T00:43:59.724Z"
     }
   },
   "ai-builder-brain": {

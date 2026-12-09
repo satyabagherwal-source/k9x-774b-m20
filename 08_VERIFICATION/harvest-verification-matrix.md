@@ -17296,3 +17296,6 @@
 | `CYCLE-20261209-39CM` | `2026-12-09T00:28:06.550Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13005` | Yes (`841ee0f9...`) |
 | `CYCLE-20261209-3D5L` | `2026-12-09T00:28:11.481Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13006` | Yes (`c245a9ba...`) |
 | `CYCLE-20261209-3HQQ` | `2026-12-09T00:28:17.426Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`aadc7ab6...`) |
+| `CYCLE-20261209-N8QA` | `2026-12-09T00:43:38.866Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`bae4c5b5...`) |
+| `CYCLE-20261209-NAR7` | `2026-12-09T00:43:41.491Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13007` | Yes (`c32d43c6...`) |
+| `CYCLE-20261209-NIB1` | `2026-12-09T00:43:51.277Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13008` | Yes (`ad91ee62...`) |

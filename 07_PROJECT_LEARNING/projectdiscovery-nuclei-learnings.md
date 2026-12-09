@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `ab8bc7fc`  
+> **Source Version**: `70251677`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T19:14:09.690Z  
+> **Timestamp**: 2026-12-09T00:43:50.575Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T19:14:09.684Z  
+> **Harvest Timestamp**: 2026-12-09T00:43:50.568Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33635 stars
+- **Stars / Engagement**: 33640 stars
 
 ---
 
@@ -1950,455 +1950,662 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `244880cb` (2026-12-08)
-**Commit Message**: offlinehttp panic
+### Incident Patch 1: `b410bffa` (2026-12-08)
+**Commit Message**: fix(js): do not panic or over-allocate in net Recv for negative or huge counts (#8642)
 
-**File**: `pkg/protocols/offlinehttp/request.go` (modified, +2/-1)
+**File**: `pkg/js/generated/ts/net.ts` (modified, +3/-3)
 ```diff
-@@ -145,7 +145,8 @@ func (request *Request) executeRawInput(data, inputString string, input *context
- 		return errors.Wrap(err, "could not read raw http response body")
- 	}
- 	reqURL := inputString
--	if inputString == "" {
-+	if inputString == "" && resp.Request != nil {
-+		// a bare response has no request to take the url from
- 		reqURL = getURLFromRequest(resp.Request)
- 	}
+@@ -199,7 +199,7 @@ export class NetConn {
  
+     /**
+     * Recv is similar to RecvFull but does not guarantee full read instead
+-    * it creates a buffer of N bytes and returns whatever is returned by the connection
++    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+     * for reading headers or initial bytes from the server this is usually used.
+     * for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFull.
+     * When a read returns data together with an error (e.g. the server closed
+@@ -236,7 +236,7 @@ export class NetConn {
+ 
+     /**
+     * RecvString is similar to RecvFullString but does not guarantee full read, instead
+-    * it creates a buffer of N bytes and returns whatever is returned by the connection
++    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+     * for reading headers or initial bytes from the server this is usually used.
+     * for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFullString.
+     * Like Recv, data that arrives with a read error is returned first and
+@@ -272,7 +272,7 @@ export class NetConn {
+ 
+     /**
+     * RecvHex is similar to RecvFullHex but does not guarantee full read instead
+-    * it creates a buffer of N bytes and returns whatever is returned by the connection
++    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+     * for reading headers or initial bytes from the server this is usually used.
+     * for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFull.
+     * Like Recv, data that arrives with a read error is returned first and
 ```
 
-**File**: `pkg/protocols/offlinehttp/request_rawinput_test.go` (added, +53/-0)
+**File**: `pkg/js/libs/net/net.go` (modified, +13/-3)
 ```diff
-@@ -0,0 +1,53 @@
-+package offlinehttp //nolint:testpackage // it builds the unexported Request
+@@ -680,8 +680,12 @@ func (c *NetConn) RecvFull(N int) ([]byte, error) {
+ 	return bin, nil
+ }
+ 
++// maxRecvBuffer is the most one Recv call allocates, the 8MB RecvFull names.
++// Recv returns whatever the read produced, so a larger N only trims the buffer.
++const maxRecvBuffer = 8 << 20
++
+ // Recv is similar to RecvFull but does not guarantee full read instead
+-// it creates a buffer of N bytes and returns whatever is returned by the connection
++// it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+ // for reading headers or initial bytes from the server this is usually used.
+ // for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFull.
+ // When a read returns data together with an error (e.g. the server closed
+@@ -701,6 +705,12 @@ func (c *NetConn) Recv(N int) ([]byte, error) {
+ 	if N == 0 {
+ 		N = 4096
+ 	}
++	// N usually comes from a length the server sent. A negative one made
++	// make() panic, and a huge one asked for gigabytes of buffer up front.
++	if N < 0 {
++		return []byte{}, fmt.Errorf("cannot read %d bytes: the count is negative", N)
++	}
++	N = min(N, maxRecvBuffer)
+ 	if err := c.pendingErr; err != nil {
+ 		c.pendingErr = nil
+ 		return []byte{}, errkit.Wrapf(err, "failed to read %d bytes", N)
+@@ -742,7 +752,7 @@ func (c *NetConn) RecvFullString(N int) (string, error) {
+ }
+ 
+ // RecvString is similar to RecvFullString but does not guarantee full read, instead
+-// it creates a buffer of N bytes and returns whatever is returned by the connection
++// it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+ // for reading headers or initial bytes from the server this is usually used.
+ // for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFullString.
+ // Like Recv, data that arrives with a read error is returned first and
+@@ -780,7 +790,7 @@ func (c *NetConn) RecvFullHex(N int) (string, error) {
+ }
+ 
+ // RecvHex is similar to RecvFullHex but does not guarantee full read instead
+-// it creates a buffer of N bytes and returns whatever is returned by the connection
++// it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+ // for reading headers or initial bytes from the server this is usually used.
+ // for reading a fixed number of already known bytes (ex: body based on content-length) use RecvFull.
+ // Like Recv, data that arrives with a read error is returned first and
+```
+
+**File**: `pkg/js/libs/net/net_recv_test.go` (modified, +47/-0)
+```diff
+@@ -112,3 +112,50 @@ func TestRecvTLSDeliversBytesBeforeClose(t *testing.T) {
+ 	}
+ 	require.Equal(t, string(want), string(got))
+ }
++
++// readLenConn records the buffer length each Read call is offered, so a test
++// can see how much Recv was willing to allocate.
++type readLenConn struct {
++	net.Conn
++	lens []int
++}
++
++func (c *readLenConn) Read(b []byte) (int, error) {
++	c.lens = append(c.lens, len(b))
++	return 0, io.EOF
++}
++
++func (c *readLenConn) SetDeadline(time.Time) error { return nil }
++func (c *readLenConn) Close() error                { return nil }
++
++func TestRecvClampsBufferAtTheRecvFullLimit(t *testing.T) {
++	fc := &readLenConn{}
++	c := &NetConn{conn: fc, timeout: time.Second}
++
++	// A huge count is clamped to the 8MB RecvFull limit before the buffer is
++	// allocated; without the clamp Read would be offered 1GB here.
++	_, _ = c.Recv(1 << 30)
++	require.Equal(t, []int{maxRecvBuffer}, fc.lens)
++
++	// A count under the limit is offered as is.
++	_, _ = c.Recv(64)
++	require.Equal(t, []int{maxRecvBuffer, 64}, fc.lens)
++}
++
++func TestRecvRejectsNegativeAndClampsHugeCounts(t *testing.T) {
++	server, client := net.Pipe()
++	defer func() { _ = server.Close(); _ = client.Close() }()
++	conn := &NetConn{conn: client}
++
++	require.NotPanics(t, func() {
++		_, err := conn.Recv(-1)
++		require.Error(t, err)
++	})
++
++	go func() { _, _ = server.Write([]byte("hello")) }()
++	require.NotPanics(t, func() {
++		got, err := conn.Recv(1 << 30)
++		require.NoError(t, err)
++		require.Equal(t, []byte("hello"), got)
++	})
++}
+```
+
+---
+
+### Incident Patch 2: `0c5fe856` (2026-12-08)
+**Commit Message**: fix(extractors): do not report empty xpath results as extractions (#8415)
+
+* fix(extractors): do not report empty xpath results as extractions
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* test(extractors): cover empty xpath results
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(extractors): count an empty but present xpath attribute as an extraction
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(extractors): keep xpath attribute-node results and match xml attribute names by prefix
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(extractors): keep empty xpath attribute-node results when no attribute is set
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(extractors): apply De Morgan's law in the xpath empty-value check
+
+Silences the staticcheck QF1001 finding on the empty-value guard. The
+condition is logically unchanged.
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+**File**: `pkg/operators/extractors/extract.go` (modified, +52/-0)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"github.com/antchfx/htmlquery"
+ 	"github.com/antchfx/xmlquery"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/operators/common/dsl"
++	"golang.org/x/net/html"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
+@@ -117,9 +118,19 @@ func (e *Extractor) ExtractHTML(corpus string) map[string]struct{} {
+ 			var value string
+ 
+ 			if e.Attribute != "" {
++				// A node without the attribute is not an extraction, but an
++				// attribute that is present and empty (value="") is.
++				if !htmlHasAttr(node, e.Attribute) {
++					continue
++				}
+ 				value = htmlquery.SelectAttr(node, e.Attribute)
+ 			} else {
+ 				value = htmlquery.InnerText(node)
++				// A node with no text is not an extraction. A synthetic
++				// attribute-axis result (//a/@href) keeps its value, even when empty.
++				if value == "" && (node.Type != html.ElementNode || node.Parent != nil) {
++					continue
++				}
+ 			}
+ 			if _, ok := results[value]; !ok {
+ 				results[value] = struct{}{}
+@@ -156,9 +167,15 @@ func (e *Extractor) extractXML(corpus string) (map[string]struct{}, error) {
+ 			var value string
+ 
+ 			if e.Attribute != "" {
++				if !xmlHasAttr(node, e.Attribute) {
++					continue
++				}
+ 				value = node.SelectAttr(e.Attribute)
+ 			} else {
+ 				value = node.InnerText()
++				if value == "" && node.Type != xmlquery.AttributeNode {
++					continue
++				}
+ 			}
+ 			if _, ok := results[value]; !ok {
+ 				results[value] = struct{}{}
+@@ -231,3 +248,38 @@ func (e *Extractor) ExtractDSLWithOptions(data map[string]interface{}, options *
+ 	}
+ 	return results
+ }
++
++// htmlHasAttr reports whether the node carries the attribute, even when its
++// value is empty. An XPath attribute match such as //a/@href comes back as a
++// synthetic parentless element named after the attribute, which carries no
++// attributes itself; SelectAttr reads its value, so it counts as present.
++func htmlHasAttr(n *html.Node, name string) bool {
++	if n == nil {
++		return false
++	}
++	if n.Type == html.ElementNode && n.Parent == nil && n.Data == name {
++		return true
++	}
++	return htmlquery.ExistsAttr(n, name)
++}
++
++// xmlHasAttr reports whether the node carries the attribute, even when its
++// value is empty, resolving the name the way SelectAttr does: a prefixed name
++// matches the prefix and local name, an unprefixed one only an attribute with
++// no prefix. An XPath attribute match such as //item/@id is a synthetic
++// AttributeNode named after the attribute.
++func xmlHasAttr(n *xmlquery.Node, name string) bool {
++	if n.Type == xmlquery.AttributeNode {
++		return n.Data == name
++	}
++	space, local := "", name
++	if i := strings.IndexByte(name, ':'); i > 0 {
++		space, local = name[:i], name[i+1:]
++	}
++	for _, attr := range n.Attr {
++		if attr.Name.Local == local && attr.Name.Space == space {
++			return true
++		}
++	}
++	return false
++}
+```
+
+**File**: `pkg/operators/extractors/extract_xpath_empty_test.go` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++package extractors
 +
 +import (
 +	"testing"
 +
 +	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
 +)
 +
-+// In raw input mode an SDK caller can hand over a bare response, which has no
-+// request. Deriving the URL from it must not panic on the nil request.
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; the test options are global
-+func TestExecuteRawInputBareResponseHasNoRequest(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "offline-raw-bare",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "offline-raw-bare"},
-+	})
-+	ops := &operators.Operators{
-+		Matchers: []*matchers.Matcher{{
-+			Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+			Words: []string{"hello"},
-+		}},
-+	}
-+	require.NoError(t, ops.Compile())
-+	executerOpts.Operators = []*operators.Operators{ops}
-+
-+	request := &Request{}
-+	require.NoError(t, request.Compile(executerOpts))
-+
-+	bareResponse := "HTTP/1.1 200 OK\r\nContent-Length: 5\r\nConnection: close\r\n\r\nhello"
-+	input := contextargs.NewWithInput(t.Context(), "raw-input")
-+
-+	var matched int
-+	require.NotPanics(t, func() {
-+		err := request.executeRawInput(bareResponse, "", input, func(event *output.InternalWrappedEvent) {
-+			matched += len(event.Results)
-+		})
-+		require.NoError(t, err)
-+	})
-+	require.Equal(t, 1, matched)
-+}
-```
-
----
-
-### Incident Patch 2: `85310912` (2026-12-08)
-**Commit Message**: dns trace
-
-**File**: `pkg/protocols/dns/request.go` (modified, +1/-1)
-```diff
-@@ -195,7 +195,7 @@ func (request *Request) execute(input *contextargs.Context, domain string, metad
- 	// perform trace if necessary (excluded from duration — only the query RTT is measured)
- 	var traceData *retryabledns.TraceData
- 	if request.Trace {
--		traceData, err = trace(request.options.Options.ExecutionId, request.dnsClient, domain, request.question, request.TraceMaxRecursion)
-+		traceData, err = trace(input.Context(), request.options.Options.ExecutionId, request.dnsClient, domain, request.question, request.TraceMaxRecursion)
- 		if err != nil {
- 			request.options.Output.Request(request.options.TemplatePath, domain, "dns", err)
- 		}
-```
-
-**File**: `pkg/protocols/dns/trace.go` (modified, +13/-6)
-```diff
-@@ -20,13 +20,16 @@ var traceNameServerPort = "53"
- // as retryabledns.Client.Trace, but it skips name server addresses that the
- // network policy denies. The name servers come from the answers, so the owner
- // of a zone could otherwise send the queries of a trace to internal addresses.
--func trace(executionID string, client *dnsclientpool.Client, host string, requestType uint16, maxRecursion int) (*retryabledns.TraceData, error) {
-+func trace(ctx context.Context, executionID string, client *dnsclientpool.Client, host string, requestType uint16, maxRecursion int) (*retryabledns.TraceData, error) {
- 	var traceData retryabledns.TraceData
- 	host = dns.CanonicalName(host)
- 	servers := retryabledns.RootDNSServersIPv4
- 	seenNS := make(map[string]struct{})
- 	seenCName := make(map[string]int)
- 	for i := 1; i < maxRecursion; i++ {
-+		if err := ctx.Err(); err != nil {
-+			return nil, err
++func TestExtractXPathSkipsEmptyResults(t *testing.T) {
++	compile := func(t *testing.T, xpath, attribute string) *Extractor {
++		e := &Extractor{
++			Type:      ExtractorTypeHolder{ExtractorType: XPathExtractor},
++			XPath:     []string{xpath},
++			Attribute: attribute,
 +		}
- 		responses, err := client.QueryParallel(host, requestType, servers)
- 		if err != nil {
- 			return nil, err
-@@ -50,15 +53,19 @@ func trace(executionID string, client *dnsclientpool.Client, host string, reques
- 				continue
- 			}
- 			for _, ns := range dnsData.NS {
--				ips, err := net.DefaultResolver.LookupIP(context.Background(), "ip4", ns)
--				if err != nil {
-+				if ctx.Err() != nil {
-+					return nil, ctx.Err()
-+				}
-+				// resolve through the scan resolvers (-r), not the system resolver
-+				nsData, err := client.A(ns)
-+				if err != nil || nsData == nil {
- 					continue
- 				}
--				for _, ip := range ips {
--					if !protocolstate.IsHostAllowed(executionID, ip.String()) {
-+				for _, ip := range nsData.A {
-+					if !protocolstate.IsHostAllowed(executionID, ip) {
- 						continue
- 					}
--					nameServers = append(nameServers, net.JoinHostPort(ip.String(), traceNameServerPort))
-+					nameServers = append(nameServers, net.JoinHostPort(ip, traceNameServerPort))
- 				}
- 			}
- 			if nextCname == "" && len(dnsData.CNAME) > 0 {
-```
-
-**File**: `pkg/protocols/dns/trace_test.go` (modified, +33/-3)
-```diff
-@@ -2,6 +2,7 @@ package dns
- 
- import (
- 	"context"
-+	"errors"
- 	"net"
- 	"sync/atomic"
- 	"testing"
-@@ -14,6 +15,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/dns/dnsclientpool"
- 	"github.com/projectdiscovery/retryabledns"
- )
- 
-@@ -33,14 +35,14 @@ func TestDNSTraceObeysNetworkPolicy(t *testing.T) {
- 	// test can see a trace that ignores the policy, and must skip it when the
- 	// policy denies the address.
- 	t.Run("allowed", func(t *testing.T) {
--		require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil), "trace did not query the allowed name server")
-+		require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil, false), "trace did not query the allowed name server")
- 	})
- 	t.Run("denied", func(t *testing.T) {
--		require.Zero(t, runTraceAgainstLoopbackNameServer(t, []string{"127.0.0.1"}), "trace queried a denied name server")
-+		require.Zero(t, runTraceAgainstLoopbackNameServer(t, []string{"127.0.0.1"}, false), "trace queried a denied name server")
- 	})
- }
- 
--func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) int32 {
-+func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string, brokenSystemResolver bool) int32 {
- 	t.Helper()
- 	var internalHits atomic.Int32
- 	internal := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-@@ -84,6 +86,9 @@ func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) in
- 	net.DefaultResolver = &net.Resolver{
- 		PreferGo: true,
- 		Dial: func(ctx context.Context, network, _ string) (net.Conn, error) {
-+			if brokenSystemResolver {
-+				return nil, errors.New("system resolver must not be used by a trace")
-+			}
- 			var d net.Dialer
- 			return d.DialContext(ctx, "udp", public)
- 		},
-@@ -122,3 +127,28 @@ func runTraceAgainstLoopbackNameServer(t *testing.T, excludeTargets []string) in
- 	require.Contains(t, event["trace"], "ns.nuclei-test", "trace did not query the root servers")
- 	return internalHits.Load()
- }
++		require.NoError(t, e.CompileExtractors())
++		return e
++	}
 +
-+// The name servers of a trace are looked up through the scan resolvers, so a
-+// trace works when the system resolver is unusable or not the one in -r.
-+func TestDNSTraceResolvesNameServersThroughScanResolvers(t *testing.T) {
-+	require.NotZero(t, runTraceAgainstLoopbackNameServer(t, nil, true), "trace did not query the name server resolved by the scan resolvers")
-+}
-+
-+func TestDNSTraceStopsWhenContextIsDone(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	var hits atomic.Int32
-+	server := serveTraceDNS(t, "127.0.0.1:0", func(w dns.ResponseWriter, q *dns.Msg) {
-+		hits.Add(1)
-+		_ = w.WriteMsg(new(dns.Msg).SetReply(q))
++	t.Run("html node without the attribute", func(t *testing.T) {
++		e := compile(t, "//a", "href")
++		require.Empty(t, e.ExtractXPath(`<html><a name="x">t</a></html>`))
++		require.Equal(t, map[string]struct{}{"/p": {}}, e.ExtractXPath(`<html><a name="x">t</a><a href="/p">t</a></html>`))
 +	})
-+	previousRoots := retryabledns.RootDNSServersIPv4
-+	retryabledns.RootDNSServersIPv4 = []string{server}
-+	t.Cleanup(func() { retryabledns.RootDNSServersIPv4 = previousRoots })
-+	client, err := retryabledns.New([]string{server}, 1)
-+	require.NoError(t, err)
-+
-+	_, err = trace(ctx, t.Name(), &dnsclientpool.Client{Client: client}, "trace.nuclei-test", dns.TypeTXT, 5)
-+	require.ErrorIs(t, err, context.Canceled)
-+	require.Zero(t, hits.Load(), "a canceled trace still queried name servers")
++	t.Run("html node without text", func(t *testing.T) {
++		e := compile(t, "//title", "")
++		require.Empty(t, e.ExtractXPath(`<html><title></title></html>`))
++	})
++	t.Run("xml node without the attribute", func(t *testing.T) {
++		e := compile(t, "//item", "id")
++		require.Empty(t, e.ExtractXML(`<?xml version="1.0"?><r><item name="x"/></r>`))
++		require.Equal(t, map[string]struct{}{"7": {}}, e.ExtractXML(`<?xml version="1.0"?><r><item name="x"/><item id="7"/></r>`))
++	})
++	t.Run("html attribute present but empty is an extraction", func(t *testing.T) {
++		e := compile(t, "//input", "value")
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractXPath(`<html><input name="__EVENTTARGET" value=""></html>`))
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractHTML(`<html><input name="a" value=""><input name="b"></html>`))
++	})
++	t.Run("xml attribute present but empty is an extraction", func(t *testing.T) {
++		e := compile(t, "//item", "id")
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractXML(`<?xml version="1.0"?><r><item id=""/><item name="x"/></r>`))
++	})
++	t.Run("xpath attribute-node results are extractions", func(t *testing.T) {
++		e := compile(t, "//a/@href", "href")
++		require.Equal(t, map[string]struct{}{"/p": {}}, e.ExtractHTML(`<html><a href="/p">x</a></html>`))
++		e = compile(t, "//item/@id", "id")
++		require.Equal(t, map[string]struct{}{"7": {}}, e.ExtractXML(`<?xml version="1.0"?><r><item id="7"/></r>`))
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractXML(`<?xml version="1.0"?><r><item id=""/></r>`))
++	})
++	t.Run("xml namespaced attribute does not satisfy an unprefixed name", func(t *testing.T) {
++		doc := `<?xml version="1.0"?><r xmlns:foo="urn:foo"><item foo:id="7"/></r>`
++		require.Empty(t, compile(t, "//item", "id").ExtractXML(doc))
++		require.Equal(t, map[string]struct{}{"7": {}}, compile(t, "//item", "foo:id").ExtractXML(doc))
++	})
++	t.Run("empty xpath attribute-node results are kept when no attribute is set", func(t *testing.T) {
++		e := compile(t, "//a/@href", "")
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractHTML(`<html><a href="">x</a></html>`))
++		require.Equal(t, map[string]struct{}{"/p": {}}, e.ExtractHTML(`<html><a href="/p">x</a></html>`))
++		e = compile(t, "//item/@id", "")
++		require.Equal(t, map[string]struct{}{"": {}}, e.ExtractXML(`<?xml version="1.0"?><r><item id=""/></r>`))
++		// element nodes without text are still skipped
++		require.Empty(t, compile(t, "//title", "").ExtractHTML(`<html><title></title></html>`))
++	})
 +}
 ```
 
 ---
 
-### Incident Patch 3: `e58fc51f` (2026-12-08)
-**Commit Message**: fuzz rebuilds
+### Incident Patch 3: `70251677` (2026-12-08)
+**Commit Message**: fix(openapi): build request bodies for schemas the example generator dropped (#8608)
 
-**File**: `pkg/fuzz/component/headers.go` (modified, +6/-2)
+* fix(openapi): build request bodies for schemas the example generator dropped
+
+Four schema shapes made the example generator drop part of a body or the whole
+request, with no message:
+
+- an optional array of the schema itself (a tree node with children) failed the
+  whole body, because the recursion error was wrapped and the parent could not
+  skip the optional property
+- properties declared next to allOf, oneOf or anyOf were left out
+- an OpenAPI 3.1 type list such as ["string", "null"] had no example, so the
+  request was dropped
+- an exclusive minimum or maximum of 0 produced 0, which the spec excludes
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(openapi): keep recursion errors cached and let the combined example win
+
+- the example cache stored the example of a schema but not its error, so a
+  shared recursive required array came out as null the second time it was
+  looked up; store the error with it
+- an own property of the same name as a key of the oneOf, anyOf or allOf
+  example no longer replaces it (the enum value of the candidate is kept)
+- when the schema has own properties
+
+**File**: `pkg/input/formats/openapi/examples.go` (modified, +250/-81)
 ```diff
-@@ -2,6 +2,7 @@ package component
+@@ -1,8 +1,10 @@
+ package openapi
  
  import (
- 	"context"
-+	"fmt"
- 	"net/http"
- 	"strings"
++	"encoding/json"
+ 	"fmt"
+ 	"maps"
++	"math"
+ 	"slices"
  
-@@ -95,12 +96,15 @@ func (q *Header) Rebuild() (*retryablehttp.Request, error) {
- 			value = vx
- 		}
- 		if v, ok := value.([]interface{}); ok {
-+			// the clone already carries the original values, drop them
-+			// first so Add does not duplicate every value
-+			cloned.Header.Del(key)
- 			for _, vv := range v {
--				cloned.Header.Add(key, vv.(string))
-+				cloned.Header.Add(key, fmt.Sprint(vv))
- 			}
- 			return true
- 		}
--		cloned.Header.Set(key, value.(string))
-+		cloned.Header.Set(key, fmt.Sprint(value))
- 		return true
- 	})
- 	return cloned, nil
-```
-
-**File**: `pkg/fuzz/component/headers_test.go` (modified, +36/-0)
-```diff
-@@ -69,3 +69,39 @@ func TestHeaderComponentSkipsIgnored(t *testing.T) {
- 	})
- 	require.ElementsMatch(t, []string{"User-Agent", "X-Custom"}, keys)
+ 	"github.com/getkin/kin-openapi/openapi3"
+@@ -84,6 +86,77 @@ func excludeFromMode(schema *openapi3.Schema) bool {
+ 	return false
  }
-+
-+func TestHeaderRebuildMultiValue(t *testing.T) {
-+	newReq := func(t *testing.T) *retryablehttp.Request {
-+		req, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com", nil)
-+		require.NoError(t, err)
-+		req.Header.Add("X-Multi", "1")
-+		req.Header.Add("X-Multi", "2")
-+		req.Header.Set("X-Single", "s")
-+		return req
+ 
++// numberExample picks a number inside the bounds of the schema: zero when it
++// fits, else the nearest bound, or a value between two exclusive bounds. It
++// honours OpenAPI 3.0 boolean and 3.1 numeric exclusive bounds, whole numbers
++// for integers and multipleOf, which may be fractional.
++func numberExample(schema *openapi3.Schema, integer bool) float64 {
++	lo, hi := math.Inf(-1), math.Inf(1)
++	loExclusive, hiExclusive := false, false
++	if schema.Min != nil {
++		lo, loExclusive = *schema.Min, schema.ExclusiveMin.IsTrue()
++	}
++	if v := schema.ExclusiveMin.Value; v != nil && *v >= lo {
++		lo, loExclusive = *v, true
++	}
++	if schema.Max != nil {
++		hi, hiExclusive = *schema.Max, schema.ExclusiveMax.IsTrue()
++	}
++	if v := schema.ExclusiveMax.Value; v != nil && *v <= hi {
++		hi, hiExclusive = *v, true
++	}
++	valid := func(x float64) bool {
++		return (x > lo || (!loExclusive && x == lo)) && (x < hi || (!hiExclusive && x == hi))
 +	}
 +
-+	t.Run("fuzzing another header keeps multi values once", func(t *testing.T) {
-+		req := newReq(t)
-+		h := NewHeader()
-+		_, err := h.Parse(req)
-+		require.NoError(t, err)
-+		require.NoError(t, h.SetValue("X-Single", "payload"))
-+
-+		rebuilt, err := h.Rebuild()
-+		require.NoError(t, err)
-+		require.Equal(t, []string{"1", "2"}, rebuilt.Header.Values("X-Multi"))
-+		require.Equal(t, []string{"payload"}, rebuilt.Header.Values("X-Single"))
-+		require.Equal(t, []string{"1", "2"}, req.Header.Values("X-Multi"), "original request must not change")
-+	})
-+
-+	t.Run("fuzzing the multi value header replaces only the last value", func(t *testing.T) {
-+		h := NewHeader()
-+		_, err := h.Parse(newReq(t))
-+		require.NoError(t, err)
-+		require.NoError(t, h.SetValue("X-Multi", "payload"))
-+
-+		rebuilt, err := h.Rebuild()
-+		require.NoError(t, err)
-+		require.Equal(t, []string{"1", "payload"}, rebuilt.Header.Values("X-Multi"))
-+	})
-+}
-```
-
-**File**: `pkg/fuzz/component/path.go` (modified, +3/-1)
-```diff
-@@ -105,7 +105,9 @@ func (q *Path) Rebuild() (*retryablehttp.Request, error) {
- 	for i := 1; i < len(originalSplit); i++ {
- 		originalSegment := originalSplit[i]
- 		if originalSegment == "" {
--			// Skip empty segments
-+			// Keep empty segments (trailing slash, "//") so the fuzzed
-+			// path has the same shape as the original one.
-+			rebuiltSegments = append(rebuiltSegments, "")
- 			continue
- 		}
- 
-```
-
-**File**: `pkg/fuzz/component/path_test.go` (modified, +30/-0)
-```diff
-@@ -170,3 +170,33 @@ func TestPathComponent_SQLInjection(t *testing.T) {
- 	// Let's also test what the actual URL looks like
- 	t.Logf("Full URL: %s", newReq.String())
- }
-+
-+func TestPathRebuildPreservesShape(t *testing.T) {
-+	tests := []struct {
-+		name, in, key, payload, want string
-+	}{
-+		{"trailing slash", "http://example.com/api/users/?q=1", "2", "zzz", "/api/zzz/"},
-+		{"trailing slash first segment", "http://example.com/api/users/", "1", "zzz", "/zzz/users/"},
-+		{"double slash", "http://example.com/a//b", "2", "zzz", "/a//zzz"},
-+		{"no trailing slash", "http://example.com/a/b", "2", "zzz", "/a/zzz"},
-+		{"root", "http://example.com/", "", "", "/"},
-+		{"encoded payload keeps trailing slash", "http://example.com/a/b/", "2", "x y", "/a/x y/"},
++	value := 0.0
++	if !valid(value) {
++		below := value < lo || (value == lo && loExclusive)
++		switch {
++		case below && !loExclusive:
++			value = lo
++		case below && !math.IsInf(hi, 1):
++			// both bounds exclusive: half way
++			value = (lo + hi) / 2.0
++		case below:
++			value = lo + 1
++		case !hiExclusive:
++			value = hi
++		case !math.IsInf(lo, -1):
++			value = (lo + hi) / 2.0
++		default:
++			value = hi - 1
++		}
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			req, err := retryablehttp.NewRequest(http.MethodGet, tt.in, nil)
-+			require.NoError(t, err)
-+
-+			c := NewPath()
-+			_, err = c.Parse(req)
-+			require.NoError(t, err)
-+			if tt.key != "" {
-+				require.NoError(t, c.SetValue(tt.key, tt.payload))
++	if integer && value != math.Trunc(value) {
++		for _, candidate := range []float64{math.Ceil(value), math.Floor(value)} {
++			if valid(candidate) {
++				value = candidate
++				break
 +			}
-+			rebuilt, err := c.Rebuild()
-+			require.NoError(t, err)
-+			require.Equal(t, tt.want, rebuilt.Path)
-+			require.Equal(t, req.RawQuery, rebuilt.RawQuery)
-+		})
++		}
 +	}
++	if schema.MultipleOf != nil && *schema.MultipleOf > 0 {
++		step := *schema.MultipleOf
++		base := math.Ceil(value / step)
++		for i := 0.0; i <= 1000; i++ {
++			for _, k := range []float64{base + i, base - 1 - i} {
++				candidate := k * step
++				if valid(candidate) && (!integer || candidate == math.Trunc(candidate)) {
++					return candidate
++				}
++			}
++		}
++	}
++	return value
 +}
-```
-
-**File**: `pkg/fuzz/component/value.go` (modified, +4/-1)
-```diff
-@@ -3,6 +3,7 @@ package component
- import (
- 	stdjson "encoding/json"
- 	"reflect"
-+	"slices"
- 	"strconv"
++
++// hasType reports whether the schema declares typ. OpenAPI 3.1 allows a list
++// such as ["string", "null"], which a single-type check does not match.
++func hasType(schema *openapi3.Schema, typ string) bool {
++	return schema.Type != nil && slices.Contains(schema.Type.Slice(), typ)
++}
++
+ // isRequired checks whether a key is actually required.
+ func isRequired(schema *openapi3.Schema, key string) bool {
+ 	return slices.Contains(schema.Required, key)
+@@ -92,6 +165,7 @@ func isRequired(schema *openapi3.Schema, key string) bool {
+ type cachedSchema struct {
+ 	pending bool
+ 	out     interface{}
++	err     error
+ }
  
- 	"github.com/leslie-qiwa/flat"
-@@ -97,7 +98,9 @@ func (v *Value) SetParsedValue(key, value string) bool {
- 	// otherwise replace it
- 	switch v := origValue.(type) {
- 	case []interface{}:
--		// update last value
-+		// update last value on a copy, the slice is shared with every
-+		// clone of this value and with the request it was parsed from
-+		v = slices.Clone(v)
- 		if len(v) > 0 {
- 			v[len(v)-1] = value
+ var (
+@@ -116,38 +190,35 @@ func openAPIExample(schema *openapi3.Schema, cache map[*openapi3.Schema]*cachedS
+ 	} else if cached.pending {
+ 		return nil, ErrRecursive
+ 	} else {
+-		return cached.out, nil
++		// a schema that failed fails the same way each time it is looked up
++		return cached.out, cached.err
+ 	}
+ 
+ 	defer func() {
+ 		cached.pending = false
+ 		cached.out = out
++		cached.err = err
++		if err == ErrRecursive {
++			// the recursion belongs to the schemas being built right now, so a
++			// later lookup, once they are done, must try again
++			delete(cache, schema)
++		}
+ 	}()
+ 
+ 	// Handle combining keywords
+ 	if len(schema.OneOf) > 0 {
+-		var ex interface{}
+-		var err error
+-
+-		for _, candidate := range schema.OneOf {
+-			ex, err = openAPIExample(candidate.Value, cache)
+-			if err == nil {
+-				break
+-			}
++		ex, selected, err := firstCandidateExample(schema, schema.OneOf, cache)
++		if err != nil {
++			return ex, err
  		}
+-		return ex, err
++		return withOwnProperties(schema, ex, selected, cache)
+ 	}
+ 	if len(schema.AnyOf) > 0 {
+-		var ex interface{}
+-		var err error
+-
+-		for _, candidate := range schema.AnyOf {
+-			ex, err = openAPIExample(candidate.Value, cache)
+-			if err == nil {
+-				break
+-			}
++		ex, selected, err := firstCandidateExample(schema, schema.AnyOf, cache)
++		if err != nil {
++			return ex, err
+ 		}
+-		return ex, err
++		return withOwnProperties(schema, ex, selected, cache)
+ 	}
+ 	if len(schema.AllOf) > 0 {
+ 		example := map[string]interface{}{}
+@@ -163,50 +234,28 @@ func openAPIExample(schema *openapi3.Schema, cache map[*openapi3.Schema]*cachedS
+ 				return nil, ErrNoExample
+ 			}
+ 
+-			maps.Copy(example, value)
++			for k, v := range value {
++				if current, exists := example[k]; exists {
++					v = compatibleValue(k, current, v, schema, nil)
++				}
++				example[k] = v
++			}
+ 		}
+-		return example, nil
++		return withOwnProperties(schema, example, nil, cache)
+ 	}
+ 
+ 	switch {
+-	case schema.Type.Is("boolean"):
++	case hasType(schema, "boolean"):
+ 		return true, nil
+-	case schema.Type.Is("number"), schema.Type.Is("integer"):
+-		value := 0.0
+-
+-		if schema.Min != nil && *schema.Min > value {
+-			value = *schema.Min
+-			if schema.Exclu
 ```
 
-**File**: `pkg/fuzz/component/value_clone_test.go` (added, +65/-0)
+**File**: `pkg/input/formats/openapi/recursive_array_test.go` (added, +211/-0)
 ```diff
-@@ -0,0 +1,65 @@
-+package component
+@@ -0,0 +1,211 @@
++package openapi
 +
 +import (
-+	"net/http"
++	"encoding/json"
 +	"strings"
 +	"testing"
 +
-+	"github.com/projectdiscovery/retryablehttp-go"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/formats"
++	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func parseMultipartBody(t *testing.T) *Body {
++func recursiveSpec(required string) string {
++	return `{"openapi":"3.0.0","info":{"title":"t","version":"1"},"servers":[{"url":"http://x.test"}],
++"paths":{"/a":{"post":{"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Node"}}}},"responses":{"200":{"description":"ok"}}}}},
++"components":{"schemas":{"Node":{"type":"object",` + required + `"properties":{"name":{"type":"string"},"children":{"type":"array","items":{"$ref":"#/components/schemas/Node"}}}}}}}`
++}
++
++func parseRecursive(t *testing.T, spec string) []string {
 +	t.Helper()
-+	body := "--XB\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.txt\"\r\nContent-Type: text/plain\r\n\r\nAAA\r\n" +
-+		"--XB\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\nbob\r\n--XB--\r\n"
-+	req, err := retryablehttp.NewRequest(http.MethodPost, "http://example.com/upload", strings.NewReader(body))
++	format := New()
++	format.SetOptions(formats.InputFormatOptions{SkipFormatValidation: true})
++	var bodies []string
++	err := format.Parse(strings.NewReader(spec), func(rr *types.RequestResponse) bool {
++		bodies = append(bodies, rr.Request.Method+" "+rr.Request.Body)
++		return true
++	}, "spec.json")
 +	require.NoError(t, err)
-+	req.Header.Set("Content-Type", "multipart/form-data; boundary=XB")
-+
-+	b := NewBody()
-+	ok, err := b.Parse(req)
-+	require.NoError(t, err)
-+	require.True(t, ok)
-+	return b
++	return bodies
 +}
 +
-+func fieldValue(t *testing.T, c Component, field string) any {
++// A tree node holding an optional list of nodes used to drop the whole
++// request, because the recursion inside the array was not told apart from a
++// real error.
++func TestOpenAPIOptionalRecursiveArrayKeepsRequest(t *testing.T) {
++	got := parseRecursive(t, recursiveSpec(""))
++	require.Len(t, got, 1, "the request must still be generated")
++	require.Contains(t, got[0], `"name"`)
++}
++
++// A required list of the same node cannot be built, so there is no request.
++func TestOpenAPIRequiredRecursiveArrayStillSkipped(t *testing.T) {
++	require.Empty(t, parseRecursive(t, recursiveSpec(`"required":["children"],`)))
++}
++
++func bodyOfTop(t *testing.T, version, schemas string) map[string]interface{} {
 +	t.Helper()
-+	var got any
-+	require.NoError(t, c.Iterate(func(key string, value interface{}) error {
-+		if key == field {
-+			got = value
-+		}
-+		return nil
-+	}))
-+	return got
++	spec := `{"openapi":"` + version + `","info":{"title":"t","version":"1"},"servers":[{"url":"http://x.test"}],
++"paths":{"/a":{"post":{"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Top"}}}},"responses":{"200":{"description":"ok"}}}}},
++"components":{"schemas":{` + schemas + `}}}`
++	got := parseRecursive(t, spec)
++	require.Len(t, got, 1, "the request must be generated")
++	var body map[string]interface{}
++	require.NoError(t, json.Unmarshal([]byte(strings.TrimPrefix(got[0], "POST ")), &body))
++	return body
 +}
 +
-+func TestCloneSetValueDoesNotLeakIntoOriginalList(t *testing.T) {
-+	original := parseMultipartBody(t)
-+
-+	first := original.Clone()
-+	second := original.Clone()
-+	require.NoError(t, first.SetValue("f", "payload-1"))
-+	require.NoError(t, second.SetValue("f", "payload-2"))
-+
-+	require.Equal(t, []interface{}{"AAA"}, fieldValue(t, original, "f"))
-+	require.Equal(t, []interface{}{"payload-1"}, fieldValue(t, first, "f"))
-+	require.Equal(t, []interface{}{"payload-2"}, fieldValue(t, second, "f"))
-+
-+	rebuilt, err := original.Rebuild()
-+	require.NoError(t, err)
-+	got := make([]byte, 4096)
-+	n, _ := rebuilt.Body.Read(got)
-+	require.Contains(t, string(got[:n]), "AAA")
-+	require.NotContains(t, string(got[:n]), "payload")
++// Properties declared next to allOf, oneOf or anyOf are part of the body.
++func TestOpenAPIPropertiesBesideCombinators(t *testing.T) {
++	base := `"Base":{"type":"object","properties":{"a":{"type":"string"}}},`
++	for name, top := range map[string]string{
++		"allOf": `"Top":{"allOf":[{"$ref":"#/components/schemas/Base"}],"properties":{"extra":{"type":"integer"}}}`,
++		"oneOf": `"Top":{"oneOf":[{"$ref":"#/components/schemas/Base"}],"properties":{"extra":{"type":"integer"}}}`,
++		"anyOf": `"Top":{"anyOf":[{"$ref":"#/components/schemas/Base"}],"properties":{"extra":{"type":"integer"}}}`,
++	} {
++		t.Run(name, func(t *testing.T) {
++			body := bodyOfTop(t, "3.0.0", base+top)
++			require.Contains(t, body, "a")
++			require.Contains(t, body, "extra")
++		})
++	}
 +}
 +
-+func TestSetValueOnPlainFieldStillWorks(t *testing.T) {
-+	b := parseMultipartBody(t)
-+	c := b.Clone()
-+	require.NoError(t, c.SetValue("name", "alice"))
-+	require.Equal(t, "alice", fieldValue(t, c, "name"))
-+	require.Equal(t, "bob", fieldValue(t, b, "name"))
++// OpenAPI 3.1 lists types, as in ["string", "null"]; the property used to make
++// the whole request unbuildable.
++func TestOpenAPITypeList(t *testing.T) {
++	body := bodyOfTop(t, "3.1.0", `"Top":{"type":"object","properties":{"n":{"type":["string","null"]},"i":{"type":["null","integer"]}}}`)
++	require.Equal(t, "string", body["n"])
++	require.EqualValues(t, 0, body["i"])
 +}
++
++// An exclusive bound is not a valid value: 0 is not above an exclusive minimum of 0.
++func TestOpenAPIExclusiveBoundAtZero(t *testing.T) {
++	body := bodyOfTop(t, "3.0.0", `"Top":{"type":"object","properties":{"lo":{"type":"integer","minimum":0,"exclusiveMinimum":true},"hi":{"type":"integer","maximum":0,"exclusiveMaximum":true}}}`)
++	require.Greater(t, body["lo"], float64(0))
++	require.Less(t, body["hi"], float64(0))
++}
++
++// A required recursive array shared by two properties must not turn into null
++// the second time the schema is looked up: the request cannot be built.
++func TestOpenAPISharedRecursiveRequiredArrayIsNotNull(t *testing.T) {
++	spec := `{"openapi":"3.0.0","info":{"title":"t","version":"1"},"servers":[{"url":"http://x.test"}],
++"paths":{"/a":{"post":{"requestBody":{"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Top"}}}},"responses":{"200":{"description":"ok"}}}}},
++"components":{"schemas":{
++"Node":{"type":"object","properties":{"name":{"type":"string"},"children":{"$ref":"#/components/schemas/NodeList"}}},
++"NodeList":{"type":"array","items":{"$ref":"#/components/schemas/Node"}},
++"Top":{"type":"object","required":["list"],"properties":{"node":{"$ref":"#/components/schemas/Node"},"list":{"$ref":"#/components/schemas/NodeList"}}}}}}`
++	for _, body := range parseRecursive(t, spec) {
++		require.NotContains(t, body, `"list":null`)
++	}
++}
++
++// The exam
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8642** (2026-12-08): fix(js): do not panic or over-allocate in net Recv for negative or huge counts (@hakarrr)
+- **PR #8613** (2026-12-08): fix(extractors): treat XML with a BOM or leading whitespace as XML for xpath (@hakarrr)
 - **PR #8611** (2026-12-08): fix(reporting): keep issue tracker report text valid and stable (@hakarrr)
 - **PR #8609** (2026-12-08): fix(tmplexec): honor stop-at-first-match per target in all template engines (@hakarrr)
+- **PR #8608** (2026-12-08): fix(openapi): build request bodies for schemas the example generator dropped (@hakarrr)
 - **PR #8604** (2026-12-08): fix(headless): honor credentials, default ports and TLS of upstream proxies (@hakarrr)
-- **PR #8595** (2026-12-07): chore(deps): bump projectdiscovery/actions/goreleaser from 1.30.0 to 1.31.0 (@dependabot[bot])
-- **PR #8593** (2026-12-07): chore(deps): bump crate-ci/typos from 1.52.2 to 1.53.0 in the workflows group (@dependabot[bot])
-- **PR #8592** (2026-12-07): chore(deps): bump the modules group with 5 updates (@dependabot[bot])
 
 ---
 
@@ -2418,29 +2625,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. offlinehttp panic
+## X. js): do not panic or over-allocate in net Recv for negative or huge counts
 
 **RULE**:
-When implementing operations in `pkg/protocols/offlinehttp/request.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/js/generated/ts/net.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `244880cb`: offlinehttp panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b410bffa`: js): do not panic or over-allocate in net Recv for negative or huge counts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/offlinehttp/request.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/js/generated/ts/net.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if inputString == "" && resp.Request != nil {
-		// a bare response has no request to take the url from
+    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
+    * it creates a buffer of N bytes (capped at 8MB, the RecvFull limit) and returns whatever is returned by the connection
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if inputString == "" {
+    * it creates a buffer of N bytes and returns whatever is returned by the connection
+    * it creates a buffer of N bytes and returns whatever is returned by the connection
+    * it creates a buffer of N bytes and returns whatever is returned by the connection
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `244880cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b410bffa` are properly handled with clean fallback behavior.

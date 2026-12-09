@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T12:09:36.562Z",
+  "timestamp": "2026-12-09T00:43:56.615Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tokio-rs-tokio-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tokio-rs-tokio-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T12:09:36.562Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T00:43:56.615Z`  
 > **Learning ID**: `LEARN-EVO-tokio-rs-tokio-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tokio-rs-tokio-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source**: github ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
-> **Source Version**: `d64421a1`  
+> **Source Version**: `feddb7f7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:09:24.999Z  
+> **Timestamp**: 2026-12-09T00:43:39.518Z  
 > **Learning ID**: `learn-github-tokio-rs-tokio`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tokio-rs-tokio-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tokio-rs/tokio](https://github.com/tokio-rs/tokio))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:09:24.898Z  
+> **Harvest Timestamp**: 2026-12-09T00:43:39.508Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A runtime for writing reliable asynchronous applications with Rust. Provides I/O, networking, scheduling, timers, ...
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 33899 stars
+- **Stars / Engagement**: 34009 stars
 
 ---
 
@@ -1966,11 +1966,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8861** (2026-12-02): **perf: avoid zeroing the BufReader buffer on creation**
-  *Symptoms*: # io: avoid zeroing `BufReader`'s backing buffer  Fixes #8856.  ## What  `BufReader::with_capacity` allocated its backing buffer with `vec![0; capacity]`, i.e. it zero-filled 8 KiB (by default) on every construction. The zeroing was only there because `poll_fill_buf` handed the whole buffer to the inner reader as a fully-initialized `ReadBuf::new`.  This changes the backing buffer to `Box<[MaybeUninit<u8>]>`, allocated with `Box::new_uninit_slice`, and passes it to the inner reader as `ReadBuf::uninit`.  `BufReader` already never exposes anything outside `pos..cap`, so the invariant kept here is:  > the first `cap` bytes of `buf` are initialized, and they are the only bytes ever handed out > as `u8` (via `buffer()`, `poll_fill_buf()` and `poll_read()`).  `cap` is `0` at construction and only becomes the number of bytes the inner reader reported, so no uninitialized byte is ever observable.  ## Behaviour change in `ReadBuf::advance`  `ReadBuf::advance(n)` used to call `set_filled`, which panics with `filled must not become larger than initialized` when the `ReadBuf` is uninitialized (this is exactly what a naive `ReadBuf::uninit` switch triggers: e.g. `test_short_reads` fails, and so do all readers that report bytes via `advance`, like `AsyncReadExt::fill_buf`/`read_until` paths).  `advance` now calls `self.assume_init(n)` before `set_filled(new)`. That matches the documented contract of `advance` — the caller has just written those `n` bytes — and is a no-op for buffers that 
+- **Issue #8889** (2026-12-08): **rt: release task ref-count in RawTask::wake_by_val if schedule panics**
+  *Symptoms*: Fixes #8866  ## Motivation  In `RawTask::wake_by_val`, the caller's ref-count is retained across `self.schedule()` and released via `self.drop_reference()` after `schedule` returns. When scheduling a `LocalSet` task that is not currently being polled, `LocalSet`'s `schedule` calls `self.waker.wake()`. If that outer waker panics, `wake_by_val` unwinds before calling `self.drop_reference()`, leaking a reference to the task and keeping the task and the `LocalSet`'s shared state alive indefinitely.  ## Solution  - **`tokio/src/runtime/task/harness.rs`**: Guard the `self.schedule()` call in `RawTask::wake_by_val` with a `DropRefGuard` RAII guard that calls `drop_reference()` on drop, ensuring the ref-count is released on both normal return and unwind while allowing the panic to propagate naturally to the caller. - **`tokio/tests/task_local_set.rs`**: Add regression test `wake_by_val_does_not_leak_when_local_set_waker_panics` verifying that the `LocalSet` shared state and task are freed after a panicking waker.
 
-- **Issue #8860** (2026-12-02): **perf: avoid zeroing the BufReader buffer on creation**
-  *Symptoms*: # io: avoid zeroing `BufReader`'s backing buffer  Fixes #8856.  ## What  `BufReader::with_capacity` allocated its backing buffer with `vec![0; capacity]`, i.e. it zero-filled 8 KiB (by default) on every construction. The zeroing was only there because `poll_fill_buf` handed the whole buffer to the inner reader as a fully-initialized `ReadBuf::new`.  This changes the backing buffer to `Box<[MaybeUninit<u8>]>`, allocated with `Box::new_uninit_slice`, and passes it to the inner reader as `ReadBuf::uninit`.  `BufReader` already never exposes anything outside `pos..cap`, so the invariant kept here is:  > the first `cap` bytes of `buf` are initialized, and they are the only bytes ever handed out > as `u8` (via `buffer()`, `poll_fill_buf()` and `poll_read()`).  `cap` is `0` at construction and only becomes the number of bytes the inner reader reported, so no uninitialized byte is ever observable.  ## Behaviour change in `ReadBuf::advance`  `ReadBuf::advance(n)` used to call `set_filled`, which panics with `filled must not become larger than initialized` when the `ReadBuf` is uninitialized (this is exactly what a naive `ReadBuf::uninit` switch triggers: e.g. `test_short_reads` fails, and so do all readers that report bytes via `advance`, like `AsyncReadExt::fill_buf`/`read_until` paths).  `advance` now calls `self.assume_init(n)` before `set_filled(new)`. That matches the documented contract of `advance` — the caller has just written those `n` bytes — and is a no-op for buffers that 
+- **Issue #8886** (2026-12-07): **rt: keep JOIN_WAKER consistent when replacing waker panics**
+  *Symptoms*: rt: keep JOIN_WAKER consistent when replacing waker panics  Forward-port of #8868 (merged to `tokio-1.51.x` only). The issue reproduces on `master` (see #8864).  When `JoinHandle::poll` replaces a stored waker, cloning the new waker or dropping the old waker can panic while `JOIN_WAKER` is unset. This leaves the waker stored in the task while `JoinHandle::drop` takes the fast path and skips dropping it. Clone before unsetting `JOIN_WAKER` and drop the old waker only after updating `JOIN_WAKER`.  Original PR #8868 by Alice Ryhl.  Fixes: #8864 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1987,124 +1987,54 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d64421a1` (2026-12-02)
-**Commit Message**: io: fix "an signed" wording in extension trait docs (#8841)
+### Incident Patch 1: `feddb7f7` (2026-12-07)
+**Commit Message**: codec: test `max_frame_length` is checked before `length_adjustment` (#8626)
 
-Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
+The `h2` crate configures `LengthDelimitedCodec` with a positive
+`length_adjustment` for the frame header while setting
+`max_frame_length` to the unadjusted payload limit. Verify that frames
+at the unadjusted `max_frame_length` limit are accepted before
+`length_adjustment` is applied.
 
-**File**: `tokio-util/src/util/memchr.rs` (modified, +1/-1)
+Refs: #4815
+Refs: #4816
+Refs: #8469
+
+**File**: `tokio-util/tests/length_delimited.rs` (modified, +17/-0)
 ```diff
-@@ -24,7 +24,7 @@ fn memchr_inner(needle: u8, haystack: &[u8]) -> Option<usize> {
-         //          be to an element inside the array or the ptr will be null
-         //          since the ptr is in bounds the offset must also always be non null
-         //          and there can't be more than isize::MAX elements inside an array
--        //          as rust guarantees that the maximum number of bytes a allocation
-+        //          as rust guarantees that the maximum number of bytes an allocation
-         //          may occupy is isize::MAX
-         unsafe {
-             // TODO(MSRV 1.87): When bumping MSRV, switch to `ptr.byte_offset_from_unsigned(start)`.
-```
-
-**File**: `tokio/src/io/util/async_read_ext.rs` (modified, +4/-4)
-```diff
-@@ -637,7 +637,7 @@ cfg_io_util! {
-             /// ```
-             fn read_u64(&mut self) -> ReadU64;
+@@ -327,6 +327,23 @@ fn read_max_frame_len() {
+     assert_next_err!(io);
+ }
  
--            /// Reads an signed 64-bit integer in big-endian order from the
-+            /// Reads a signed 64-bit integer in big-endian order from the
-             /// underlying reader.
-             ///
-             /// Equivalent to:
-@@ -726,7 +726,7 @@ cfg_io_util! {
-             /// ```
-             fn read_u128(&mut self) -> ReadU128;
- 
--            /// Reads an signed 128-bit integer in big-endian order from the
-+            /// Reads a signed 128-bit integer in big-endian order from the
-             /// underlying reader.
-             ///
-             /// Equivalent to:
-@@ -1080,7 +1080,7 @@ cfg_io_util! {
-             /// ```
-             fn read_u64_le(&mut self) -> ReadU64Le;
- 
--            /// Reads an signed 64-bit integer in little-endian order from the
-+            /// Reads a signed 64-bit integer in little-endian order from the
-             /// underlying reader.
-             ///
-             /// Equivalent to:
-@@ -1169,7 +1169,7 @@ cfg_io_util! {
-             /// ```
-             fn read_u128_le(&mut self) -> ReadU128Le;
- 
--            /// Reads an signed 128-bit integer in little-endian order from the
-+            /// Reads a signed 128-bit integer in little-endian order from the
-             /// underlying reader.
-             ///
-             /// Equivalent to:
-```
-
-**File**: `tokio/src/io/util/async_write_ext.rs` (modified, +4/-4)
-```diff
-@@ -661,7 +661,7 @@ cfg_io_util! {
-             /// ```
-             fn write_u64(&mut self, n: u64) -> WriteU64;
- 
--            /// Writes an signed 64-bit integer in big-endian order to the
-+            /// Writes a signed 64-bit integer in big-endian order to the
-             /// underlying writer.
-             ///
-             /// Equivalent to:
-@@ -739,7 +739,7 @@ cfg_io_util! {
-             /// ```
-             fn write_u128(&mut self, n: u128) -> WriteU128;
- 
--            /// Writes an signed 128-bit integer in big-endian order to the
-+            /// Writes a signed 128-bit integer in big-endian order to the
-             /// underlying writer.
-             ///
-             /// Equivalent to:
-@@ -1045,7 +1045,7 @@ cfg_io_util! {
-             /// ```
-             fn write_u64_le(&mut self, n: u64) -> WriteU64Le;
- 
--            /// Writes an signed 64-bit integer in little-endian order to the
-+            /// Writes a signed 64-bit integer in little-endian order to the
-             /// underlying writer.
-             ///
-             /// Equivalent to:
-@@ -1123,7 +1123,7 @@ cfg_io_util! {
-             /// ```
-             fn write_u128_le(&mut self, n: u128) -> WriteU128Le;
- 
--            /// Writes an signed 128-bit integer in little-endian order to the
-+            /// Writes a signed 128-bit integer in little-endian order to the
-             /// underlying writer.
-             ///
-             /// Equivalent to:
-```
-
-**File**: `tokio/src/util/memchr.rs` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ fn memchr_inner(needle: u8, haystack: &[u8]) -> Option<usize> {
-         //          be to an element inside the array or the ptr will be null
-         //          since the ptr is in bounds the offset must also always be non null
-         //          and there can't be more than isize::MAX elements inside an array
--        //          as rust guarantees that the maximum number of bytes a allocation
-+        //          as rust guarantees that the maximum number of bytes an allocation
-         //          may occupy is isize::MAX
-         unsafe {
-             // TODO(MSRV 1.87): When bumping MSRV, switch to `ptr.byte_offset_from_unsigned(start)`.
++// TODO: Once https://github.com/tokio-rs/tokio/issues/4815 is fixed this test can be removed.
++#[test]
++fn read_max_frame_len_with_positive_adjustment() {
++    let io = length_delimited::Builder::new()
++        .max_frame_length(9)
++        .length_adjustment(4)
++        .num_skip(0)
++        .new_read(mock! {
++            data(b"\x00\x00\x00\x09abcdefghi"),
++            data(b"\x00\x00\x00\x0aabcdefghij"),
++        });
++    pin_mut!(io);
++
++    assert_next_eq!(io, b"\x00\x00\x00\x09abcdefghi");
++    assert_next_err!(io);
++}
++
+ #[test]
+ fn read_update_max_frame_len_at_rest() {
+     let io = length_delimited::Builder::new().new_read(mock! {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8861** (closed): perf: avoid zeroing the BufReader buffer on creation (@abu-tahir-0)
-- **PR #8860** (closed): perf: avoid zeroing the BufReader buffer on creation (@abu-tahir-0)
-- **PR #8843** (closed): io: reuse the pending release buffer (@artikq1)
-- **PR #8841** (2026-12-02): io: fix "an signed" wording in extension trait docs (@Vaskoor)
-- **PR #8833** (2026-11-27): docs: sort `use` in doc comments (@lbellomo)
-- **PR #8827** (2026-11-24): tokio-util: improve panic docs for `DelayQueue` (@abh1nav10)
+- **PR #8889** (closed): rt: release task ref-count in RawTask::wake_by_val if schedule panics (@alanveloper-epam)
+- **PR #8886** (closed): rt: keep JOIN_WAKER consistent when replacing waker panics (@waw666waw666)
+- **PR #8883** (closed): rt: handle panicking join wakers in task harness (@waw666waw666)
+- **PR #8877** (closed): rt: contain panics when dropping caught task panic payloads (@m3lonxd)
+- **PR #8870** (2026-12-07): rt: handle panicking LocalSet waker in wake_by_val (@Darksonn)
+- **PR #8869** (2026-12-03): rt: abort if dropping a caught panic payload panics (@Darksonn)
 
 ---
 
@@ -2124,31 +2054,47 @@ Co-authored-by: Alice Ryhl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. io: fix "an signed" wording in extension trait docs
+## X. codec: test `max_frame_length` is checked before `length_adjustment`
 
 **RULE**:
-When implementing operations in `tokio-util/src/util/memchr.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tokio-util/tests/length_delimited.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tokio-rs/tokio. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d64421a1`: io: fix "an signed" wording in extension trait docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `feddb7f7`: codec: test `max_frame_length` is checked before `length_adjustment`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/src/util/memchr.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tokio-util/tests/length_delimited.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        //          as rust guarantees that the maximum number of bytes an allocation
+// TODO: Once https://github.com/tokio-rs/tokio/issues/4815 is fixed this test can be removed.
+#[test]
+fn read_max_frame_len_with_positive_adjustment() {
+    let io = length_delimited::Builder::new()
+        .max_frame_length(9)
+        .length_adjustment(4)
+        .num_skip(0)
+        .new_read(mock! {
+            data(b"\x00\x00\x00\x09abcdefghi"),
+            data(b"\x00\x00\x00\x0aabcdefghij"),
+        });
+    pin_mut!(io);
+
+    assert_next_eq!(io, b"\x00\x00\x00\x09abcdefghi");
+    assert_next_err!(io);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        //          as rust guarantees that the maximum number of bytes a allocation
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d64421a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `feddb7f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

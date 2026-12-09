@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T00:28:17.439Z",
-  "total_cycles_completed": 16344,
-  "total_learnings_persisted": 16344,
-  "total_rules_promoted": 14087,
+  "last_updated": "2026-12-09T00:43:51.293Z",
+  "total_cycles_completed": 16347,
+  "total_learnings_persisted": 16347,
+  "total_rules_promoted": 14089,
   "history": [
-    {
-      "timestamp": "2026-12-08T07:38:38.820Z",
-      "repository": "briaai/Fibo-2.0-dev",
-      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T07:38:55.113Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T07:48:17.073Z",
-      "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T07:48:19.838Z",
       "repository": "jonnyoo/glance",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T00:28:17.439Z",
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T00:43:38.881Z",
+      "repository": "LoyalAI/Underdog-Woof",
+      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T00:43:41.505Z",
+      "repository": "tokio-rs/tokio",
+      "learningId": "learn-github-tokio-rs-tokio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T00:43:51.293Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T00:28:17.443Z",
+  "last_updated": "2026-12-09T00:43:52.720Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "b6841ef9747c65b041eadb348e66c8401f43ba7a81ecd668b8875000da12d5f7",
-      "verified_at": "2026-12-08T00:55:42.603Z",
+      "content_hash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
+      "verified_at": "2026-12-09T00:43:51.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:55:42.603Z"
+      "last_updated": "2026-12-09T00:43:51.297Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -5298,17 +5298,17 @@
     "projectdiscovery/nuclei": {
       "repository": "projectdiscovery/nuclei",
       "pipeline_mode": "CLOUD_HARVEST",
-      "stage": "VERIFIED",
-      "status": "VERIFIED_LEARNING",
+      "stage": "PROMOTED",
+      "status": "FAILED_PERSISTENCE",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "537d33115a47a9c8b3ff592fafadce99608272f1cb6dcd0fa940983da07ab099",
-      "verified_at": "2026-12-08T19:14:11.236Z",
+      "content_hash": "149a90fb63e8e4ffc6699ddd604897860925bd568b2286967ae87bda6880eecd",
+      "verified_at": null,
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
-      "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:14:11.236Z"
+      "knowledge_index_updated": false,
+      "last_updated": "2026-12-09T00:43:52.719Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11691,14 +11691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tokio-rs-tokio",
-      "content_hash": "306748b6fb118edf0bfa2ce1400e8b37cfc7cc8a80d6e91c992f63d7e22ff3cb",
-      "verified_at": "2026-12-03T12:09:26.359Z",
+      "content_hash": "c32d43c629cd568f7539707b0bcaa9e582db7bf0242ee2cf4f6a690141e3073a",
+      "verified_at": "2026-12-09T00:43:41.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:09:26.359Z"
+      "last_updated": "2026-12-09T00:43:41.509Z"
     },
     "SimonSchubert/LinuxCommandLibrary": {
       "repository": "SimonSchubert/LinuxCommandLibrary",
@@ -20646,14 +20646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
-      "content_hash": "00762550b6e3a438460e4e685c3723c2aebe9690cd8d07035c563a5c9c43741e",
-      "verified_at": "2026-12-04T07:39:54.346Z",
+      "content_hash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
+      "verified_at": "2026-12-09T00:43:38.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T07:39:54.346Z"
+      "last_updated": "2026-12-09T00:43:38.885Z"
     },
     "GeoPortApp/geoport-desktop": {
       "repository": "GeoPortApp/geoport-desktop",
