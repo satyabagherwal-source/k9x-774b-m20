@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "f51c106c",
+  "source_version": "7e66adba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T01:41:19.978Z",
+  "timestamp": "2026-12-09T03:08:17.825Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `f51c106c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T01:41:19.978Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `7e66adba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:08:17.825Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:41:17.736Z  
+> **Harvest Timestamp**: 2026-12-09T03:08:15.320Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4792 stars
+- **Stars / Engagement**: 4793 stars
 
 ---
 
@@ -2058,11 +2058,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
+  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
+
 - **Issue #62037** (2026-12-07): **ALTER TABLE silently loses earlier changes when ALTER COLUMN targets the same column twice**
   *Symptoms*: An `ALTER TABLE` statement containing two `ALTER COLUMN` actions for different properties of the same column succeeds without an error or warning, but an earlier change is silently lost. This can cause subsequent successful inserts to store an unexpected default value.  ## Reproduction  Execute each SQL statement as a **separate request**. Do not pass the entire example to one `ydb sql -f` invocation: mixing schema and data operations in one query is rejected for an unrelated reason.  ```sql CREATE TABLE alter_column_bug (     id Uint64 NOT NULL,     value Int32 NOT NULL DEFAULT 5,     PRIMARY KEY (id) );  ALTER TABLE alter_column_bug     ALTER COLUMN value DROP DEFAULT,     ALTER COLUMN value DROP NOT NULL;  INSERT INTO alter_column_bug (id) VALUES (1u);  SELECT id, value FROM alter_column_bug; ```  ### Expected  Both changes are applied: `value` becomes nullable and has no default. The query returns:  ```json [{"id":1,"value":null}] ```  If combining these actions is unsupported, the `ALTER TABLE` statement should fail explicitly without partially applying the requested changes.  ### Actual  All four requests return success (CLI exit code `0`). The `ALTER TABLE` request produces no error or warning. The query returns:  ```json [{"id":1,"value":5}] ```  `scheme describe --format proto-json-base64` confirms that `value` became nullable, so `DROP NOT NULL` was applied. However, the subsequent insert still uses the original `DEFAULT 5`, demonstrating that `DROP DEFAULT` was los
-
-- **Issue #61018** (2026-12-01): **Bug: Race between the dnameserver subscription and the first Console update in ConfigsDispatcher**
-  *Symptoms*: ### Problem  With YAML enabled, `ConfigsDispatcher` could select the wrong source for the static node list sent to `dnameserver`. A subscription to `NameserviceConfigItem` should receive the list from the Console tablet’s protobuf configuration (`Yaml: 0`). Before the fix, the source of the first notification depended on which event the dispatcher processed first.  1. **The dispatcher processed the `dnameserver` subscription first.** It registered the subscriber in `StateInit`. When the first Console update arrived, the update handler checked the subscription’s `Yaml: 0` flag and sent the protobuf node list. 2. **The dispatcher processed the Console update first.** It stored the configuration and entered `StateWork`. When `dnameserver` subscribed, the subscription handler built the first notification from the stored configuration. **This handler checked only the global `YamlConfigEnabled` flag and ignored the subscription’s `Yaml: 0` flag.** As a result, `dnameserver` received the YAML node list even though the dispatcher already had the complete `NameserviceConfig` from Console.  ### Impact  If the static node table omits nodes that host VDisks for a required BlobStorage group, the local DSProxy may be unable to connect to enough VDisks to complete reads or writes. Operations on running tablets can fail, and tablets may fail to start after a host reboot.  During the incident, tablets failed to start on the affected nodes after a reboot, and `CreateVolume` requests did not co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2079,533 +2079,608 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63febda7` (2026-12-07)
-**Commit Message**: Fix exception on empty system-view scans and preserve access checks. (#62060)
+### Incident Patch 1: `f617bf45` (2026-12-08)
+**Commit Message**: Fix CLI paths in export, import and workload cleanup (#61860)
 
-**File**: `ydb/core/kqp/compile_service/kqp_compile_service.cpp` (modified, +10/-2)
+Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
+Co-authored-by: sisyphus-dev-ai <[REDACTED_EMAIL]>
+
+**File**: `ydb/apps/ydb/CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -389,7 +389,8 @@ class TKqpCompileService : public TActorBootstrapped<TKqpCompileService> {
-     }
+@@ -5,6 +5,9 @@
+ ## 2.36.0 ##
  
-     void Handle(TEvKqp::TEvListQueryCacheQueriesRequest::TPtr& ev) {
--        const auto& tenant = ev->Get()->Record.GetTenantName();
-+        const auto& request = ev->Get()->Record;
-+        const auto& tenant = request.GetTenantName();
-         auto response = std::make_unique<TEvKqp::TEvListQueryCacheQueriesResponse>();
+ * Added support for relative database paths in CLI commands. Workload and backup commands still require an absolute database path.
++* Fixed `ydb import s3` stripping trailing dots from destination table names.
++* Fixed `ydb export s3` and `ydb export nfs` incorrectly excluding absolute `--include` paths when using a relative database name. Empty `--exclude` patterns are now rejected.
++* Workload cleanup now rejects paths ending in a standalone `.` even when followed by trailing slashes.
+ * `ydb tools dump` now prefetches the next result part while writing the current part of a column-oriented table to CSV.
+ * On servers that support `PRAGMA kikimr.OptEnableOlapSortedRead`, `ydb tools dump` uses it to reduce server memory used to sort large column-oriented tables during a dump.
+ * Added support for exporting table data in Apache Parquet format with the `ydb export s3` command. Added the `--file-format` option to select the data file format and `--parquet-row-group-size` to set the number of rows per Parquet row group.
+```
+
+**File**: `ydb/apps/ydb/ut/export.cpp` (modified, +122/-6)
+```diff
+@@ -3,7 +3,9 @@
+ #include <ydb/public/api/grpc/ydb_export_v1.grpc.pb.h>
  
-         // Only expose cache entries for the node's tenant.
-@@ -424,6 +425,14 @@ class TKqpCompileService : public TActorBootstrapped<TKqpCompileService> {
-             return;
+ #include <library/cpp/json/json_reader.h>
++#include <library/cpp/regex/pcre/regexp.h>
+ 
++#include <algorithm>
+ #include <type_traits>
+ 
+ const TString TEST_BUCKET = "test-bucket";
+@@ -93,6 +95,38 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
+             CHECK_EXP(settings.exclude_regexps(i) == ExcludeRegexps[i],
+                 "Incorrect exclude regexp at " << i << ": \"" << settings.exclude_regexps(i) << "\" instead of \"" << ExcludeRegexps[i] << "\"");
          }
- 
-+        // An empty scan checks database eligibility without taking a cache snapshot.
-+        if (request.HasLimit() && request.GetLimit() == 0) {
-+            response->Record.SetFinished(true);
-+            response->Record.SetNodeId(SelfId().NodeId());
-+            Send(ev->Sender, response.release());
-+            return;
++        if (LegacySelectedItem) {
++            CheckLegacySelection(settings);
++        }
++    }
++
++    template <typename TSettings>
++    void CheckLegacySelection(const TSettings& settings) {
++        std::vector<TRegExMatch> regexps;
++        TString combined;
++        for (const auto& pattern : settings.exclude_regexps()) {
++            regexps.emplace_back(pattern);
++            combined += (combined.empty() ? "(?:" : "|(?:") + TString(pattern) + ")";
++        }
++        try {
++            TRegExMatch regexp(combined);
++            regexps = {std::move(regexp)};
++        } catch (const yexception&) {
++            // Legacy servers fall back to the original expressions if the alternation fails to compile.
 +        }
 +
-         auto snapshot = QueryCache->GetSnapshot();
-         YDB_LOG_DEBUG("Got query compile cache request",
-             {"snapshotSize", snapshot.size()});
-@@ -433,7 +442,6 @@ class TKqpCompileService : public TActorBootstrapped<TKqpCompileService> {
-             Send(ev->Sender, response.release());
-             return;
-         }
--        auto request = ev->Get()->Record;
- 
-         std::sort(snapshot.begin(), snapshot.end(), TKqpQueryCacheSnapshot::TUidComparator{});
- 
-```
-
-**File**: `ydb/core/kqp/compute_actor/kqp_pure_compute_actor.cpp` (modified, +0/-1)
-```diff
-@@ -42,7 +42,6 @@ TKqpComputeActor::TKqpComputeActor(
-         Meta.ConstructInPlace();
-         YQL_ENSURE(GetTask().GetMeta().UnpackTo(Meta.Get()), "Invalid task meta: " << GetTask().GetMeta().DebugString());
-         YQL_ENSURE(Meta->GetReads().size() == 1);
--        YQL_ENSURE(!Meta->GetReads()[0].GetKeyRanges().empty());
-         YQL_ENSURE(!Meta->GetTable().GetSysViewInfo().empty() || Meta->GetTable().HasSysViewInfo());
-     }
- 
-```
-
-**File**: `ydb/core/kqp/runtime/kqp_sys_view_source.cpp` (modified, +0/-8)
-```diff
-@@ -90,14 +90,6 @@ class TKqpSysViewSource : public TActorBootstrapped<TKqpSysViewSource>, public I
-             ranges.emplace_back(protoRange);
-         }
- 
--        if (ranges.empty()) {
--            // Full scan — construct a range with NULL cells in From so scan actors
--            // don't interpret empty From as +inf.
--            ui32 keyColumnCount = Settings->GetKeyColumns().size();
--            TVector<TCell> fromCells(keyColumnCount ? keyColumnCount : 1); // at least one NULL cell
--            ranges.emplace_back(TSerializedTableRange(fromCells, true, TConstArrayRef<TCell>(), true));
--        }
--
-         // Deserialize user token for access control checks in scan actors
-         TIntrusiveConstPtr<NACLib::TUserToken> userToken;
-         if (Settings->HasUserToken()) {
-```
-
-**File**: `ydb/core/kqp/ut/sysview/kqp_sys_view_ut.cpp` (modified, +38/-0)
-```diff
-@@ -9,6 +9,7 @@
- #include <unordered_set>
- #include <util/system/getpid.h>
- #include <ydb/core/sys_view/service/query_history.h>
-+#include <ydb/core/sys_view/scan_factory/scan_factory.h>
- #include <ydb/public/sdk/cpp/src/client/impl/internal/grpc_connections/grpc_connections.h>
- #include <ydb/core/kqp/common/events/events.h>
- #include <ydb/core/kqp/common/simple/services.h>
-@@ -1909,6 +1910,43 @@ order by SessionId;)", "%Y-%m-%d %H:%M:%S %Z", sessionsSet.front().GetId().data(
-             ydb->WaitFor(TDuration::Seconds(65), "compile cache database type", checkCache);
-         }
- 
-+        // A shared-resource database passes the scanner's local serverless check.
-+        // Its compile service must still reject an empty range list.
-+        {
-+            const auto tenant = ydb->GetSharedTenantInfo();
-+            const auto& database = ydb->GetSettings().GetSharedTenantName();
-+            auto& appData = runtime.GetAppData(tenant.NodeIdx);
-+            auto owner = runtime.AllocateEdgeActor(tenant.NodeIdx);
-+            const TString path = database + "/.sys/compile_cache_queries";
-+            using TNavigate = NSchemeCache::TSchemeCacheNavigate;
-+            auto request = MakeHolder<TNavigate>();
-+            request->DatabaseName = database;
-+            auto& lookup = request->ResultSet.emplace_back();
-+            lookup.Path = SplitPath(path);
-+            lookup.Operation = TNavigate::OpTable;
-+            runtime.Send(new IEventHandle(MakeSchemeCacheID(), owner,
-+                new TEvTxProxySchemeCache::TEvNavigateKeySet(request.Release())), tenant.NodeIdx);
-+            auto metadata = runtime.GrabEdgeEvent<TEvTxProxySchemeCache::TEvNavigateKeySetResult>(owner, TDuration::Seconds(10));
-+            UNIT_ASSERT(metadata);
-+            const auto& entry = metadata->Get()->Request->ResultSet.at(0);
-+            UNIT_ASSERT_VALUES_EQUAL(entry.Status, TNavigate::EStatus::Ok);
-+            TMaybe<NKikimrSysView::TSysViewDescription> view;
-+            if (entry.SysViewInfo) {
-+                auto& description = view.ConstructInPlace();
-+                description.SetType(entry.SysViewInfo->Description.GetType());
-+                *description.MutableSourceObject() = entry.SysViewInfo->Description.GetSourceObject();
++        std::vector<TString> selected;
++        for (const auto& item : settings.items()) {
++            // Both test tables are direct children of the export root.
++            const TString name(TStringBuf(item.source_path()).RNextTok('/'));
++            if (std::none_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
++                return regexp.Match(name.c_str());
++            })) {
++                selected.emplace_back(item.source_path());
 +            }
-+            auto scan = appData.SystemViewScanFactory->Create(owner, 0, database, view, entry.TableId,
-+                path, TVector<TSerializedTableRange>{}, {}, nullptr, false);
-+            UNIT_ASSERT(scan);
-+            auto scanner = runtime.Register(scan.Release(), tenant.NodeIdx);
-+            runtime.Send(new IEventHandle(scanner, owner, new TEvKqpCompute::TEvScanDataAck(1024)), tenant.NodeIdx);
-+            auto error = runtime.GrabEdgeEvent<TEvKqpCompute::TEvScanError>(owner, TDuration::Seconds(10));
-+            UNIT_ASSERT(error);
-+            UNIT_ASSERT_VALUES_EQUAL(error->Get()->Record.GetStatus(), Ydb::StatusIds::UNSUPPORTED);
-+            UNIT_ASSERT_STRING_CONTAINS(error->Get()->Record.ShortDebugString(), "shared resource databases");
 +        }
-+
-         auto checkWarmup = [&](const TString& database, ui32 nodeIndex, EStatus expected, TStringBuf reason) {
-             auto edge = runtime.AllocateEdgeActor(nodeIndex);
-             TKqpWarmupConfig config;
-```
-
-**File**: `ydb/core/sys_view/auth/auth_scan_base.h` (modified, +8/-1)
-```diff
-@@ -82,9 +82,12 @@ class TAuthScanBase : public TScanActorBase<TDerived> {
++        CHECK_EXP(selected.size() == 1 && selected.front() == *LegacySelectedItem,
++            "Legacy regex evaluation must select only " << *LegacySelectedItem << ", selected " << selected.size() << " items");
      }
  
- protected:
-+    void OnEmptyScan() override {
-+        ProceedToScan();
+     template <typename TResult, typename TResponse>
+@@ -136,6 +170,7 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
+         SymmetricKey.clear();
+         IncludeIndexData = false;
+         ExcludeRegexps.clear();
++        LegacySelectedItem.Clear();
+         ExpectedExportCalls = 1;
+         ExportCalls = 0;
+         BadRequestMessage.clear();
+@@ -242,6 +277,11 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
+         return *this;
+     }
+ 
++    TExportImpl& ExpectLegacySelectedItem(TString source) {
++        LegacySelectedItem = std::move(source);
++        return *this;
 +    }
 +
-     void ProceedToScan() override {
-         TBase::Become(&TAuthScanBase::StateScan);
--
-         //NOTE: here is the earliest point when Base::DatabaseOwner is already set
-         bool isClusterAdmin = IsAdministrator(AppData(), UserToken.Get());
-         bool isDatabaseAdmin = (AppData()->FeatureFlags.GetEnableDatabaseAdmin() && IsDatabaseAdministrator(UserToken.Get(), TBase::DatabaseOwner));
-@@ -102,6 +105,10 @@ class TAuthScanBase : public TScanActorBase<TDerived> {
-             return;
+     std::vector<std::pair<TString, TString>> Items;
+     TString Bucket;
+     TString S3Endpoint;
+@@ -261,6 +301,7 @@ class TExportImpl : public TMockGrpcServiceBase<Ydb::Export::V1::ExportService::
+     TString SymmetricKey;
+     bool IncludeIndexData = false;
+     std::vector<TString> ExcludeRegexps;
++    TMaybe<TString> LegacySelectedItem;
+     int ExpectedExportCalls = 1;
+     int ExportCalls = 0;
+     TString BadRequestMessage;
+@@ -379,27 +420,53 @@ Y_UNIT_TEST_SUITE(ExportTest) {
+                     .ExpectS3AccessKey("test-key").ExpectS3SecretKey("test-access-key")
+                     .ExpectCommonSourcePrefix(root).ExpectCommonDstPrefix(nfs ? "/dst" : "dst")
+                     .ExpectExcludeRegexp(excludeAll ? "^.*$" : "^skip$");
++                if (root == "table") {
++                    service.ExpectItem(".", nfs ? "" : "dst");
++                } else {
++                    service.ExpectItem("keep", nfs ? "" : "dst/keep")
++                        .ExpectItem("skip", nfs ? "" : "dst/skip");
++                }
+                 if (excludeAll) {
+-                    service.ExpectNoExportCall();
++                    service.ReplyWithBadRequest("Nothing to export");
+                     ExpectFail();
+-                } else {
+-                    service.ExpectItem(root == "table" ? "." : "keep", nfs ? "" : root == "table" ? "dst" : "dst/keep");
+                 }
+                 auto args = ExportArgs({"--exclude", excludeAll ? "^.*$" : "^skip$"}, "tenant", nfs);
+                 if (!root.empty()) {
+                     args.insert(args.end(), {"--root-path", root});
+                 }
+-                RunCli(args);
++                TString error;
++                RunCli(args, {}, {}, &error);
++                if (excludeAll) {
++                    UNIT_ASSERT_STRING_CONTAINS(error, "Nothing to export");
++                }
+             }
          }
+     }
  
-+        if (TBase::FinishIfEmpty()) {
-+            return;
-+        }
-+
-         auto& last = DeepFirstSearchStack.emplace_back();
-         last.Index = Max<size_t>(); // tenant root
- 
++    Y_UNIT_TEST_F(RelativeDatabaseEmptyExpansionDoesNotStartExport, TExportFixture) {
++        for (const bool nfs : {false, true}) {
++            Service<TSchemeImpl>().ExpectedDatabase = "tenant";
++            Service<TSchemeImpl>().ExpectListDirectory("reports");
++            Service<TExportImpl>().ExpectNoExportCall();
++            ExpectFail();
++            TString error;
++          
 ```
 
-**File**: `ydb/core/sys_view/common/common.h` (modified, +15/-0)
+**File**: `ydb/apps/ydb/ut/import.cpp` (modified, +21/-0)
 ```diff
-@@ -12,5 +12,20 @@ enum class EProcessorMode {
- 
- constexpr size_t TOP_PARTITIONS_COUNT = 10;
- 
-+class TSystemViewScanMode {
-+public:
-+    void SetEmptyScan() {
-+        EmptyScan = true;
-+    }
+@@ -857,4 +857,25 @@ Y_UNIT_TEST_SUITE(ImportTest) {
+             );
+         }
+     }
 +
-+protected:
-+    bool IsEmptyScan() const {
-+        return EmptyScan;
-+    }
++    Y_UNIT_TEST_F(PreservesTrailingDotInDestinationTableName, TImportFixture) {
++        PutS3TableExport("source/orders");
++        PutS3TableExport("source/orders_absolute");
++        const TString s3Endpoint = GetS3Endpoint();
++        const TString absoluteDestination = GetDatabase() + "/orders.";
 +
-+private:
-+    bool EmptyScan = false;
++        Service<TImportImpl>().ExpectBucket(TEST_BUCKET).ExpectS3Endpoint(s3Endpoint)
++            .ExpectScheme(Ydb::Import::ImportFromS3Settings::HTTP)
++            .ExpectS3AccessKey("test-key").ExpectS3SecretKey("test-access-key")
++            .ExpectDisableVirtualAddressing(true)
++            .ExpectItem("source/orders", "orders.")
++            .ExpectItem("source/orders_absolute", absoluteDestination);
++
++        RunCli({"-e", GetEndpoint(), "-d", "tenant", "import", "s3",
++            "--bucket", TEST_BUCKET, "--s3-endpoint", s3Endpoint, "--scheme", "http",
++            "--access-key", "test-key", "--secret-key", "test-access-key",
++            "--use-virtual-addressing", "false",
++            "--item", "src=source/orders,dst=orders.",
++            "--item", "src=source/orders_absolute,dst=" + absoluteDestination});
++    }
+ }
+```
+
+**File**: `ydb/apps/ydb/ut/relative_paths.cpp` (modified, +33/-6)
+```diff
+@@ -26,6 +26,12 @@ class TInferenceFixture : public TCliTestFixture {
+     }
+ };
+ 
++class TNoRpcFixture : public TCliTestFixture {
++    void AddServices() override {
++        // Route every RPC, including discovery, to the failing generic service.
++    }
 +};
 +
- } // NSysView
- } // NKikimr
-```
-
-**File**: `ydb/core/sys_view/compile_cache/compile_cache.cpp` (modified, +9/-8)
-```diff
-@@ -178,6 +178,10 @@ class TCompileCacheQueriesScan : public NKikimr::NSysView::TScanActorBase<TCompi
-     }
+ } // namespace
  
- private:
-+    void OnEmptyScan() override {
-+        ProceedToScan();
-+    }
-+
-     void ProceedToScan() override {
-         if (IsServerlessDatabase) {
-             ReplyUnsupportedDatabase("serverless");
-@@ -210,8 +214,8 @@ class TCompileCacheQueriesScan : public NKikimr::NSysView::TScanActorBase<TCompi
-             return;
+ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
+@@ -76,13 +82,30 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
          }
- 
--        // if feature flag is not set -- return only for self node
--        if (!AppData()->FeatureFlags.GetEnableCompileCacheView()) {
-+        // An empty scan only needs the local service's database eligibility check.
-+        if (IsEmptyScan() || !AppData()->FeatureFlags.GetEnableCompileCacheView()) {
-             PendingNodesInitialized = true;
-             ui32 selfNodeId = SelfId().NodeId();
- 
-@@ -323,11 +327,6 @@ class TCompileCacheQueriesScan : public NKikimr::NSysView::TScanActorBase<TCompi
      }
  
-     void StartScan() {
--        if (IsEmptyRange) {
--            ReplyEmptyAndDie();
--            return;
--        }
--
-         // Keep the node/tenant locality check separate from database type.
-         if (TenantName != AppData()->TenantName) {
-             ReplyErrorAndDie(Ydb::StatusIds::UNAVAILABLE, "Compile cache view is not available for this database");
-@@ -352,6 +351,9 @@ class TCompileCacheQueriesScan : public NKikimr::NSysView::TScanActorBase<TCompi
-             auto kqpProxyId = NKqp::MakeKqpCompileServiceID(nodeId);
-             auto req = std::make_unique<NKikimr::NKqp::TEvKqp::TEvListQueryCacheQueriesRequest>();
-             req->Record.SetTenantName(TenantName);
-+            if (IsEmptyScan()) {
-+                req->Record.SetLimit(0);
-+            }
-             if (!ContinuationToken.empty()) {
-                 req->Record.SetQueryIdStart(ContinuationToken);
-                 req->Record.SetQueryIdStartInclusive(true);
-@@ -566,7 +568,6 @@ class TCompileCacheQueriesScan : public NKikimr::NSysView::TScanActorBase<TCompi
-     TString ContinuationToken;
- 
-     bool PendingRequest = false;
--    bool IsEmptyRange = false;
-     std::vector<ui32> MissingSchemaColumns;
-     std::deque<ui32> PendingNodes;
-     i64 FreeSpace = 0;
-```
-
-**File**: `ydb/core/sys_view/resource_pool_classifiers/resource_pool_classifiers.cpp` (modified, +8/-0)
-```diff
-@@ -62,9 +62,14 @@ class TResourcePoolClassifiersScan: public TScanActorWithoutBackPressure<TResour
-     }
- 
- private:
-+    void OnEmptyScan() override {
-+        ProceedToScan();
-+    }
-+
-     void StartScan() final {
-         if (!NMetadata::NProvider::TServiceOperator::IsEnabled()) {
-             ReplyEmptyAndDie();
-+            return;
-         }
-         Register(NWorkloadManager::CreateDatabaseFetcherActor(SelfId(), TenantName, UserToken, NACLib::EAccessRights::GenericUse));
-     }
-@@ -75,6 +80,9 @@ class TResourcePoolClassifiersScan: public TScanActorWithoutBackPressure<TResour
-             ReplyErrorAndDie(event.Status, event.Issues.ToOneLineString());
-             return;
-         }
-+        if (FinishIfEmpty()) {
-+            return;
+-    Y_UNIT_TEST_F(WorkloadCleanupRejectsDotTargets, TInferenceFixture) {
++    Y_UNIT_TEST_F(WorkloadCleanupRejectsDotTargets, TCliTestFixture) {
+         for (const TString path : {".", "./", "bench/."}) {
+             ExpectFail();
+-            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(), "workload", "kv", "clean", "--path", path});
++            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(), "workload", "kv", "clean", "--path", path, "--dry-run"});
 +        }
-         DatabaseId = event.DatabaseId;
-         Send(NMetadata::NProvider::MakeServiceId(SelfId().NodeId()),
-             new NMetadata::NProvider::TEvAskSnapshot(std::make_shared<NWorkloadManager::TResourcePoolClassifierSnapshotsFetcher>()));
-```
-
----
-
-### Incident Patch 2: `212a06f7` (2026-12-07)
-**Commit Message**: Fix viewer_groups missing AllocationUnits (#62199)
-
-**File**: `ydb/core/viewer/tests/canondata/result.json` (modified, +8/-6)
-```diff
-@@ -1175,7 +1175,7 @@
-                 ]
-             },
-             {
--                "AllocationUnits": "34",
-+                "AllocationUnits": "not-zero-number-text",
-                 "Available": "not-zero-number-text",
-                 "BridgeMode": false,
-                 "BridgeSyncStatus": "NOT_REQUIRED",
-@@ -1295,7 +1295,7 @@
-                 ]
-             },
-             {
--                "AllocationUnits": "54",
-+                "AllocationUnits": "not-zero-number-text",
-                 "Available": "not-zero-number-text",
-                 "BridgeMode": false,
-                 "BridgeSyncStatus": "NOT_REQUIRED",
-@@ -9291,11 +9291,11 @@
-                 "GroupId": "2181038081"
-             },
-             {
--                "AllocationUnits": "34",
-+                "AllocationUnits": "not-zero-number-text",
-                 "GroupId": "2181038082"
-             },
-             {
--                "AllocationUnits": "54",
-+                "AllocationUnits": "not-zero-number-text",
-                 "GroupId": "2181038083"
-             }
-         ],
-@@ -9323,8 +9323,8 @@
-             "TotalGroups": 5
-         },
-         {
--            "FieldsAvailable": "11111111111111111110111111011111111111111",
--            "FieldsRequired": "11111111111110100000000010000000000000011",
-+            "FieldsAvailable": "11111111111111111110111111111111111111111",
-+            "FieldsRequired": "00100000000010100000000010100000000000011",
-             "FoundGroups": 5,
-             "StorageGroups": [
-                 {
-@@ -9346,12 +9346,14 @@
-                     "GroupId": "2181038081"
-                 },
-                 {
-+                    "AllocationUnits": "not-zero-number",
-                     "BridgeMode": false,
-                     "BridgeSyncStatus": "NOT_REQUIRED",
-                     "CapacityAlert": "GREEN",
-                     "GroupId": "2181038082"
-                 },
-                 {
-+                    "AllocationUnits": "not-zero-number",
-                     "BridgeMode": false,
-                     "BridgeSyncStatus": "NOT_REQUIRED",
-                     "CapacityAlert": "GREEN",
-```
-
-**File**: `ydb/core/viewer/tests/test.py` (modified, +4/-1)
-```diff
-@@ -655,6 +655,7 @@ def normalize_result(cls, result):
-                                    'MaxVDiskRawUsage',
-                                    })
-         replace_with_values.update({'Available',
-+                                    'AllocationUnits',
-                                     'Limit',
-                                     'MaxPDiskUsage',
-                                     'MaxNormalizedOccupancy',
-@@ -1044,7 +1045,9 @@ def test_viewer_groups_group_by_capacity_alert(cls):
-             }),
-             cls.get_viewer_normalized("/viewer/groups", {
-                 'filter_group_by': 'CapacityAlert',
--                'filter_group': 'GREEN'
-+                'filter_group': 'GREEN',
-+                'fields_required': 'AllocationUnits,BridgeMode,BridgeSyncStatus',
-+                'ui64': 'true',
-             })
-         ]
- 
-```
-
-**File**: `ydb/core/viewer/viewer_groups.h` (modified, +1/-1)
-```diff
-@@ -1943,7 +1943,7 @@ class TStorageGroups : public TViewerPipeClient {
-             if (FieldsNeeded(FieldsHive) && !CollectedHiveData && !NeedToWaitBeforeCollectingHiveData()) {
-                 CollectHiveData();
-             }
--            if (FieldsAvailable.test(+EGroupFields::GroupId) && FieldsNeeded(FieldsHive) && NavigateKeySetInFlight == 0 && HiveStorageStatsInFlight == 0) {
-+            if (CollectedHiveData && FieldsAvailable.test(+EGroupFields::GroupId) && FieldsNeeded(FieldsHive) && NavigateKeySetInFlight == 0 && HiveStorageStatsInFlight == 0) {
-                 if (GroupsByGroupId.empty()) {
-                     RebuildGroupsByGroupId();
-                 }
-```
-
----
-
-### Incident Patch 3: `fe88c18e` (2026-12-07)
-**Commit Message**: bufferization has been fixed (#61970)
-
-**File**: `ydb/core/protos/config.proto` (modified, +2/-2)
-```diff
-@@ -3061,7 +3061,7 @@ message TColumnShardConfig {
-     optional bool CompactionEnabled = 5 [default = true];
-     optional bool TTLEnabled = 6 [default = true];
-     optional bool WritingEnabled = 7 [default = true];
--    optional uint32 WritingBufferDurationMs = 8 [default = 1000];
-+    optional uint32 WritingBufferDurationMs = 8 [default = 100];
-     optional uint64 CompactionMemoryLimit = 10 [default = 536870912];
-     optional uint64 TieringsMemoryLimit = 11 [default = 536870912];
-     message TIndexMetadataMemoryLimit {
-@@ -3118,7 +3118,7 @@ message TColumnShardConfig {
-     optional bool DeduplicationEnabled = 46 [default = true];
-     optional bool BulkUpsertRequireAllColumns = 47 [default = true];
-     optional uint64 ProxyMemoryInFlightLimit = 48;
--    optional uint64 WritingBufferVolumeBytes = 49 [default = 524288];
-+    optional uint64 WritingBufferVolumeBytes = 49 [default = 4194304];  // 4 MiB
-     optional bool OnlyBulkUpsertWritingBuffer = 50 [default = true];
-     optional uint64 BadPortionSizeLimit = 51 [default = 524288];
-     optional uint64 BadPortionsLimit = 52;
-```
-
-**File**: `ydb/core/tx/columnshard/backup/import/ut/ut_import.cpp` (modified, +9/-0)
-```diff
-@@ -230,6 +230,11 @@ NKikimrTxColumnShard::TRestoreTxBody MakeRestoreTxBody(const ui64 tableId, const
- Y_UNIT_TEST_SUITE(Restore) {
-     using EDataFormat = NDataShard::NBackupRestoreTraits::EDataFormat;
- 
-+    // The periodic buffer flush keeps rescheduling itself and exhausts the test runtime event limit.
-+    void DisableWritingBuffer(TTestBasicRuntime & runtime) {
-+        runtime.GetAppData().ColumnShardConfig.SetWritingBufferDurationMs(0);
-+    }
-+
-     [[nodiscard]] TPlanStep ProposeTx(TTestBasicRuntime & runtime, TActorId & sender, NKikimrTxColumnShard::ETransactionKind txKind,
-         const TString& txBody, const ui64 txId, std::optional<TMessageSeqNo> seqNo = std::nullopt) {
-         auto event = std::make_unique<TEvColumnShard::TEvProposeTransaction>(txKind, sender, txId, txBody);
-@@ -314,6 +319,7 @@ Y_UNIT_TEST_SUITE(Restore) {
-         {
-             TTestBasicRuntime runtime;
-             TTester::Setup(runtime);
-+            DisableWritingBuffer(runtime);
-             runtime.GetAppData().FeatureFlags.SetEnableExportInParquet(true);
- 
-             auto csControllerGuard = NKikimr::NYDBTest::TControllers::RegisterCSControllerGuard<NOlap::TWaitCompactionController>();
-@@ -342,6 +348,7 @@ Y_UNIT_TEST_SUITE(Restore) {
-         {
-             TTestBasicRuntime runtime;
-             TTester::Setup(runtime);
-+            DisableWritingBuffer(runtime);
-             runtime.GetAppData().FeatureFlags.SetEnableImportInParquet(true);
- 
-             auto csControllerGuard = NKikimr::NYDBTest::TControllers::RegisterCSControllerGuard<NOlap::TWaitCompactionController>();
-@@ -413,6 +420,7 @@ Y_UNIT_TEST_SUITE(Restore) {
- 
-         TTestBasicRuntime runtime;
-         TTester::Setup(runtime);
-+        DisableWritingBuffer(runtime);
-         auto csControllerGuard = NKikimr::NYDBTest::TControllers::RegisterCSControllerGuard<NOlap::TWaitCompactionController>();
-         Y_UNUSED(PrepareTablet(runtime, 1, MakeRestoreSchema(), 2));
-         const auto sender = runtime.AllocateEdgeActor();
-@@ -500,6 +508,7 @@ Y_UNIT_TEST_SUITE(Restore) {
- 
-         TTestBasicRuntime runtime;
-         TTester::Setup(runtime);
-+        DisableWritingBuffer(runtime);
-         // The first write is accepted and exhausts the byte limit. Subsequent writes
-         // are rejected until it finishes, regardless of their own payload size.
-         runtime.GetAppData().ColumnShardConfig.SetWritingInFlightRequestBytesLimit(1);
-```
-
-**File**: `ydb/core/tx/columnshard/engines/writer/buffer/actor2.cpp` (modified, +15/-10)
-```diff
-@@ -7,6 +7,19 @@
- 
- namespace NKikimr::NOlap::NWritingPortions {
- 
-+namespace {
-+
-+// Zero disables bufferization; an unset value falls back to the proto default.
-+std::optional<TDuration> GetConfiguredFlushDuration() {
-+    const ui32 durationMs = AppDataVerified().ColumnShardConfig.GetWritingBufferDurationMs();
-+    if (!durationMs) {
-+        return std::nullopt;
-+    }
-+    return TDuration::MilliSeconds(durationMs);
-+}
-+
-+}   // namespace
-+
- TActor::TActor(ui64 tabletId, const TActorId& parent)
-     : TabletId(tabletId)
-     , ParentActorId(parent)
-@@ -15,11 +28,7 @@ TActor::TActor(ui64 tabletId, const TActorId& parent)
- 
- void TActor::Bootstrap() {
-     Become(&TThis::StateWait);
--    if (AppDataVerified().ColumnShardConfig.HasWritingBufferDurationMs()) {
--        FlushDuration = TDuration::MilliSeconds(AppDataVerified().ColumnShardConfig.GetWritingBufferDurationMs());
--    } else {
--        FlushDuration = std::nullopt;
--    }
-+    FlushDuration = GetConfiguredFlushDuration();
-     if (FlushDuration) {
-         Schedule(*FlushDuration, new TEvFlushBuffer);
++        for (const TString path : {"bench/./", "bench/.//"}) {
++            ExpectFail();
++            RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
++                "workload", "fulltext", "--path", path, "init", "--clear", "--dry-run"});
+         }
      }
-@@ -34,11 +43,7 @@ void TActor::Flush() {
- }
  
- void TActor::Handle(TEvFlushBuffer::TPtr& /*ev*/) {
--    if (AppDataVerified().ColumnShardConfig.HasWritingBufferDurationMs() && AppDataVerified().ColumnShardConfig.GetWritingBufferDurationMs()) {
--        FlushDuration = TDuration::MilliSeconds(AppDataVerified().ColumnShardConfig.GetWritingBufferDurationMs());
--    } else {
--        FlushDuration = std::nullopt;
--    }
-+    FlushDuration = GetConfiguredFlushDuration();
-     Flush();
-     if (FlushDuration) {
-         Schedule(*FlushDuration, new TEvFlushBuffer);
++    Y_UNIT_TEST_F(WorkloadCleanupPreservesExplicitTargets, TCliTestFixture) {
++        const auto directory = RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
++            "workload", "query", "--path", "bench", "clean", "--dry-run"});
++        UNIT_ASSERT_STRING_CONTAINS(directory, "Remove " + GetDatabase() + "/bench\n");
++
++        const auto fulltext = RunCli({"-e", GetEndpoint(), "-d", GetDatabase(),
++            "workload", "fulltext", "--path", "bench/docs.v1", "init", "--clear", "--dry-run"});
++        const auto table = GetDatabase() + "/bench/docs.v1";
++        UNIT_ASSERT_STRING_CONTAINS(fulltext, "Remove " + table + "\n");
++        UNIT_ASSERT_STRING_CONTAINS(fulltext, "CREATE TABLE `" + table + "`");
++    }
++
+     Y_UNIT_TEST(WorkloadCleanupRemovesOnlySelectedPaths) {
+         NYdb::TDriver driver(NYdb::TDriverConfig().SetEndpoint(GetYdbEndpoint()).SetDatabase(GetYdbDatabase()));
+         NYdb::NScheme::TSchemeClient scheme(driver);
+@@ -101,7 +124,7 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
+         RunYdb({}, {"scheme", "rmdir", "coverage_cleanup_sentinel"});
+     }
+ 
+-    Y_UNIT_TEST_F(BackupCommandsRequireAbsoluteDatabase, TInferenceFixture) {
++    Y_UNIT_TEST_F(BackupCommandsRequireAbsoluteDatabase, TNoRpcFixture) {
+         const auto metadata = EnvHomeFile(std::string("backup/") + NYdb::NDump::NFiles::Database().FileName,
+             "path: \"/test_database/Root\" resources {}");
+         const auto input = TFsPath(metadata).Parent().GetPath();
+@@ -112,15 +135,19 @@ Y_UNIT_TEST_SUITE(RelativePathCompatibility) {
+                                    TList<TString>{"admin", "database", "restore", "-i", input}}) {
+             TList<TString> args = {"-e", GetEndpoint(), "-d", "Root", "-y"};
+             args.insert(args.end(), command.begin(), command.end());
++            TString error;
+             ExpectFail();
+-            RunCli(args);
++            RunCli(args, {}, {}, &error);
++            UNIT_ASSERT_STRING_CONTAINS(error, "require an absolute database path");
+         }
+     }
+ 
+-    Y_UNIT_TEST_F(ClusterRootRemovalRejectedBeforeRpc, TInferenceFixture) {
++    Y_UNIT_TEST_F(ClusterRootRemovalRejectedBeforeRpc, TNoRpcFixture) {
+         for (const TString path : {"/", "//", "/./"}) {
++            TString error;
+             ExpectFail();
+-            RunCli({"-e", GetEndpoint(), "-d", "tenant", "scheme", "rmdir", "-rf", path});
++            RunCli({"-e", GetEndpoint(), "-d", "tenant", "scheme", "rmdir", "-rf", path}, {}, {}, &error);
++            UNIT_ASSERT_STRING_CONTAINS(error, "Cannot remove the cluster root");
+         }
+     }
+ 
 ```
 
-**File**: `ydb/tests/olap/data_read_correctness.py` (modified, +2/-0)
+**File**: `ydb/apps/ydb/ut/ya.make` (modified, +1/-0)
 ```diff
-@@ -122,6 +122,8 @@ def setup_class(cls):
-         config = KikimrConfigGenerator(
-             column_shard_config={
-                 "compaction_enabled": False,
-+                # 10k sequential single-row bulk upserts each wait for a buffer flush and exceed the test timeout.
-+                "writing_buffer_duration_ms": 0,
-             }
-         )
-         cls.cluster = KiKiMR(config)
+@@ -37,6 +37,7 @@ PEERDIR(
+     contrib/libs/jwt-cpp
+     library/cpp/json
+     library/cpp/json/writer
++    library/cpp/regex/pcre
+     ydb/core/security/certificate_check/test_utils
+     ydb/core/wrappers/ut_helpers
+     ydb/public/api/client/yc_public/iam
 ```
 
-**File**: `ydb/tests/olap/order_by_with_limit.py` (modified, +2/-0)
+**File**: `ydb/core/backup/regexp/regexp.cpp` (modified, +13/-8)
 ```diff
-@@ -30,6 +30,8 @@ def setup_class(cls):
-                 "compaction_enabled": False,
-                 "deduplication_enabled": True,
-                 "reader_class_name": "SIMPLE",
-+                # test_stress_sorting runs 10k sequential single-row bulk upserts; each waits for a buffer flush.
-+                "writing_buffer_duration_ms": 0,
-             }
-         )
-         cls.cluster = KiKiMR(config)
+@@ -3,34 +3,39 @@
+ namespace NKikimr::NBackup {
+ 
+ std::vector<TRegExMatch> CombineRegexps(const google::protobuf::RepeatedPtrField<TString>& regexps) {
++    // Combining can renumber captures or change the target of recursion.
++    // PCRE verbs can affect sibling alternatives. Scan conservatively, even for literal occurrences.
++    static const TRegExMatch unsafeToCombineSyntax(R"(\\[1-9gk]|\(\?(?:[0-9R&(]|[+-][0-9]|P[=>])|\(\*)");
++
+     std::vector<TRegExMatch> compiled;
+     compiled.reserve(regexps.size());
+ 
+     size_t estimatedCombinedSize = 0;
++    bool needsIndependentMatching = false;
+     for (const auto& regexp : regexps) {
+         if (regexp) {
+             compiled.emplace_back(regexp); // can throw
+             estimatedCombinedSize += regexp.size() + 5; // wrap each regexp with (?:...)
++            needsIndependentMatching = needsIndependentMatching || unsafeToCombineSyntax.Match(regexp.c_str());
+         }
+     }
+ 
+-    if (compiled.empty()) {
++    if (compiled.empty() || needsIndependentMatching) {
+         return compiled;
+     }
+ 
+     TString combined;
+     combined.reserve(estimatedCombinedSize);
+ 
+-    for (size_t i = 0; i < static_cast<size_t>(regexps.size()); ++i) {
+-        if (!regexps[i]) {
++    for (const auto& regexp : regexps) {
++        if (!regexp) {
+             continue;
+         }
+-        if (i) {
+-            combined.append("|(?:");
+-        } else {
+-            combined.append("(?:");
++        if (!combined.empty()) {
++            combined.append("|");
+         }
+-        combined.append(regexps[i]);
++        combined.append("(?:");
++        combined.append(regexp);
+         combined.append(")");
+     }
+ 
+```
+
+**File**: `ydb/core/backup/regexp/regexp.h` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@
+ namespace NKikimr::NBackup {
+ 
+ // Tries to combine a set of regexps into one regexp that matches a string when at least one of inputs matches.
+-// When it is impossible, retuns a set of separate regexps for every nonempty input.
++// When combination is unsafe or fails, returns separate regexps for every nonempty input.
+ // Throws when one of regexps is invalid.
+ std::vector<TRegExMatch> CombineRegexps(const google::protobuf::RepeatedPtrField<TString>& regexps);
+ 
+```
+
+**File**: `ydb/core/backup/regexp/regexp_ut.cpp` (modified, +39/-0)
+```diff
+@@ -1,6 +1,8 @@
+ #include "regexp.h"
+ #include <library/cpp/testing/unittest/registar.h>
+ 
++#include <algorithm>
++
+ namespace NKikimr::NBackup {
+ 
+ std::vector<TRegExMatch> CallCombineRegexps(const std::vector<TString>& regexps) {
+@@ -24,6 +26,15 @@ Y_UNIT_TEST_SUITE(CallCombineRegexpsTest) {
+         UNIT_ASSERT(regexps.empty());
+     }
+ 
++    Y_UNIT_TEST(EmptyPatternsDoNotMatchEverything) {
++        auto regexps = CallCombineRegexps({"", "foo", "", "bar"});
++
++        UNIT_ASSERT_VALUES_EQUAL(regexps.size(), 1);
++        UNIT_ASSERT(regexps.front().Match("foo"));
++        UNIT_ASSERT(regexps.front().Match("bar"));
++        UNIT_ASSERT(!regexps.front().Match("qux"));
++    }
++
+     Y_UNIT_TEST(InvalidRegexpThrows) {
+         UNIT_ASSERT_EXCEPTION(CallCombineRegexps({"(", ".*"}), std::exception);
+         UNIT_ASSERT_EXCEPTION(CallCombineRegexps({"foo", "("}), std::exception);
+@@ -48,6 +59,34 @@ Y_UNIT_TEST_SUITE(CallCombineRegexpsTest) {
+         UNIT_ASSERT(regexps.front().Match("bar"));
+     }
+ 
++    Y_UNIT_TEST(CaptureReferencesKeepTheirOriginalTargets) {
++        for (const char* pattern : {R"((?<name>private)-\1$)", R"((?<name>private)-(?1)$)", R"((?<name>private)-\g<1>$)"}) {
++            const auto regexps = CallCombineRegexps({"(?<other>scratch)", pattern});
++            const auto matches = [&](const char* path) {
++                return std::any_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
++                    return regexp.Match(path);
++                });
++            };
++
++            UNIT_ASSERT_C(matches("private-private"), pattern);
++            UNIT_ASSERT_C(matches("scratch"), pattern);
++            UNIT_ASSERT_C(!matches("private-public"), pattern);
++        }
++    }
++
++    Y_UNIT_TEST(SkipVerbDoesNotSuppressSiblingPattern) {
++        const auto regexps = CallCombineRegexps({"foo(*SKIP)(*F)|bar", "foo"});
++        const auto matches = [&](const char* path) {
++            return std::any_of(regexps.begin(), regexps.end(), [&](const TRegExMatch& regexp) {
++                return regexp.Match(path);
++            });
++        };
++
++        UNIT_ASSERT(matches("foo"));
++        UNIT_ASSERT(matches("bar"));
++        UNIT_ASSERT(!matches("qux"));
++    }
++
+     Y_UNIT_TEST(SpecialCharactersPreservedInCombinedRegexp) {
+         auto regexps = CallCombineRegexps({"n|m", "(s)", "^abc", "xyz$"});
+ 
+```
+
+---
+
+### Incident Patch 2: `f7b4be6a` (2026-12-08)
+**Commit Message**: fix(cdc): back off repeated layout refreshes on an unchanged topic version (#62310)
+
+**File**: `ydb/core/tx/datashard/change_sender_cdc_stream.cpp` (modified, +18/-5)
+```diff
+@@ -420,20 +420,23 @@ class TCdcChangeSenderMain
+         }
+     }
+ 
+-    void Retry() {
+-        Schedule(TDuration::Seconds(1), new TEvents::TEvWakeup());
++    static constexpr TDuration ResolveRetryInterval = TDuration::Seconds(1);
++
++    template <typename T>
++    void Retry(T delay) {
++        Schedule(delay, new TEvents::TEvWakeup());
+     }
+ 
+     void LogCritAndRetry(const TString& error) {
+         YDB_LOG_CRIT("Critical error during change exchange operation, retrying",
+             {"errorMessage", error});
+-        Retry();
++        Retry(ResolveRetryInterval);
+     }
+ 
+     void LogWarnAndRetry(const TString& error) {
+         YDB_LOG_WARN("Recoverable error during change exchange operation, retrying",
+             {"errorMessage", error});
+-        Retry();
++        Retry(ResolveRetryInterval);
+     }
+ 
+     template <typename CheckFunc, typename FailFunc, typename T, typename... Args>
+@@ -616,6 +619,9 @@ class TCdcChangeSenderMain
+ 
+         const auto topicVersion = entry.Self->Info.GetVersion().GetGeneralVersion();
+         if (TopicVersion && TopicVersion == topicVersion) {
++            // PQ may have retired a partition before SchemeCache received the new layout.
++            // Recreate the writer now and space out lookups if it fails again.
++            EarliestLayoutRefresh = TActivationContext::Monotonic() + ResolveRetryInterval;
+             CreateSenders();
+             return Become(&TThis::StateMain);
+         }
+@@ -653,6 +659,7 @@ class TCdcChangeSenderMain
+             SetPartitionResolver(new TMd5PartitionResolver(KeyDesc->GetPartitions().size()));
+         }
+ 
++        EarliestLayoutRefresh = TMonotonic::Zero();
+         CreateSenders(shouldUseKeyRangePartitioning
+             ? MakeIntersectingPartitionIds(KeyDesc->GetPartitions(), ShardKeyRange, entry.PQGroupInfo->Schema)
+             : NChangeExchange::MakePartitionIds(KeyDesc->GetPartitions()));
+@@ -670,7 +677,12 @@ class TCdcChangeSenderMain
+     }
+ 
+     void Resolve() override {
+-        ResolveCdcStream();
++        if (TActivationContext::Monotonic() >= EarliestLayoutRefresh) {
++            return ResolveCdcStream();
++        }
++
++        Become(&TThis::StateResolveCdcStream);
++        Retry(EarliestLayoutRefresh);
+     }
+ 
+     bool IsResolved() const override {
+@@ -828,6 +840,7 @@ class TCdcChangeSenderMain
+     TUserTable::TCdcStream Stream;
+     TPathId TopicPathId;
+     ui64 TopicVersion;
++    TMonotonic EarliestLayoutRefresh;
+     THolder<NKikimr::TKeyDesc> KeyDesc;
+     THashMap<ui32, ui64> PartitionToShard;
+ 
+```
+
+**File**: `ydb/core/tx/datashard/datashard_ut_change_exchange.cpp` (modified, +56/-0)
+```diff
+@@ -6814,6 +6814,62 @@ Y_UNIT_TEST_SUITE(Cdc) {
+         UNIT_ASSERT(!childRegisteredWithoutKeyRange);
+     }
+ 
++    Y_UNIT_TEST(RepeatedWriterFailureBacksOffOnUnchangedLayout) {
++        TTestPqEnv env(SimpleTable(), Updates(NKikimrSchemeOp::ECdcStreamFormatJson), false);
++        auto server = env.GetServer();
++        auto& runtime = *server->GetRuntime();
++        const auto edge = env.GetEdgeActor();
++        const auto shard = ResolveTablet(runtime, GetTableShards(server, edge, "/Root/Table").at(0));
++        TActorId sender;
++        TVector<TMonotonic> failures;
++        TVector<TMonotonic> refreshes;
++
++        auto deliveries = runtime.AddObserver<NChangeExchange::TEvChangeExchange::TEvRecords>([&](auto& ev) {
++            if (ev->Sender == shard) {
++                sender = ev->Recipient;
++            } else if (ev->Sender == sender && failures.size() < 2) {
++                // Disconnect two consecutive writers before they can send the same record.
++                failures.push_back(runtime.GetCurrentMonotonicTime());
++                using TWriter = NPQ::TEvPartitionWriter;
++                runtime.Send(new IEventHandle(ev->Recipient, edge,
++                    new TWriter::TEvDisconnected(TWriter::TEvWriteResponse::EErrorCode::PartitionDisconnected)), 0, true);
++                ev.Reset();
++            }
++        });
++        auto lookups = runtime.AddObserver<TEvTxProxySchemeCache::TEvNavigateKeySet>([&](auto& ev) {
++            if (ev->Sender == sender && ev->Get()->Request->ResultSet.at(0).Operation == NSchemeCache::TSchemeCacheNavigate::OpList) {
++                refreshes.push_back(runtime.GetCurrentMonotonicTime());
++            }
++        });
++        using TTopicReply = TEvTxProxySchemeCache::TEvNavigateKeySetResult;
++        TBlockEvents<TTopicReply> topicReply(runtime, [&](const auto& ev) {
++            return failures.size() == 1 && ev->GetRecipientRewrite() == sender
++                && ev->Get()->Request->ResultSet.at(0).Operation == NSchemeCache::TSchemeCacheNavigate::OpTopic;
++        });
++
++        ExecSQL(server, edge, "UPSERT INTO `/Root/Table` (key, value) VALUES (1, 10);");
++        runtime.WaitFor("topic reply after the first disconnect", [&] { return !topicReply.empty(); }, TDuration::Seconds(5));
++        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 1);
++        UNIT_ASSERT_LT(refreshes.front() - failures.front(), TDuration::Seconds(1));
++
++        runtime.SimulateSleep(TDuration::MilliSeconds(200));
++        const auto replyAt = runtime.GetCurrentMonotonicTime();
++        topicReply.Stop().Unblock();
++
++        runtime.SimulateSleep(TDuration::MilliSeconds(999));
++        UNIT_ASSERT_VALUES_EQUAL(failures.size(), 2);
++        UNIT_ASSERT_GE(failures[1], replyAt);
++        UNIT_ASSERT_LT(failures[1] - replyAt, TDuration::Seconds(1));
++        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 1);
++        runtime.WaitFor("layout lookup when the cooldown expires", [&] { return refreshes.size() >= 2; }, TDuration::MilliSeconds(20));
++        const auto retryDelay = refreshes[1] - replyAt;
++        UNIT_ASSERT_GE(retryDelay, TDuration::Seconds(1));
++        UNIT_ASSERT_LE(retryDelay, TDuration::MilliSeconds(1020));
++
++        WaitForContent(server, edge, "/Root/Table/Stream", { R"({"update":{"value":10},"key":[1]})" });
++        UNIT_ASSERT_VALUES_EQUAL(refreshes.size(), 2);
++    }
++
+     Y_UNIT_TEST(ShouldDeliverChangesAfterPartitionWriterFailsWhenKeyRangePartitioning) {
+         // given
+         TPortManager portManager;
+```
+
+---
+
+### Incident Patch 3: `75b387f7` (2026-12-09)
+**Commit Message**: Fix dstool cluster balance --max-replicating-pdisks --pdisk-type options together (#61982)
+
+**File**: `ydb/apps/dstool/lib/dstool_cmd_cluster_balance.py` (modified, +6/-1)
+```diff
+@@ -37,7 +37,10 @@ def apply_args(cls, args):
+ 
+ 
+ def add_options(p):
+-    p.add_argument('--max-replicating-pdisks', type=int, help='Limit number of maximum replicating PDisks in the cluster')
++    p.add_argument(
++        '--max-replicating-pdisks', type=int,
++        help='Wait when the number of replicating PDisks exceeds this limit. Counts only the selected --pdisk-type when set.',
++    )
+     p.add_argument('--only-from-overpopulated-pdisks', action='store_true', help='Move vdisks out only from pdisks with over expected slot count')
+     p.add_argument(
+         '--sort-by',
+@@ -237,6 +240,8 @@ def check_waiting_conditions(self):
+ 
+         if self.args.max_replicating_pdisks is not None:
+             replicating_pdisks = self.cluster_info.list_replicating_pdisks()
++            if self.args.pdisk_type is not None:
++                replicating_pdisks = replicating_pdisks & self.selected_pdisks
+             if len(replicating_pdisks) > self.args.max_replicating_pdisks:
+                 over_replication_count = len(replicating_pdisks) - self.args.max_replicating_pdisks
+                 common.print_if_not_quiet(self.args, f'Waiting for {over_replication_count} pdisks to finish replication...', sys.stdout)
+```
+
+**File**: `ydb/apps/dstool/lib/ut/test_cluster_balance.py` (modified, +17/-0)
+```diff
+@@ -79,6 +79,23 @@ def test_pdisk_type_selection(strategy, pdisk_type, expected_groups, expected_hi
+     assert by_group_ids.list_candidate_vslots()[0] == candidates
+ 
+ 
++@pytest.mark.parametrize('pdisk_type, limit, expect_wait', [
++    (None, 2, True),
++    ('NVME', 2, False),
++    ('NVME', 1, True),
++])
++def test_replication_limit_respects_pdisk_type(strategy, pdisk_type, limit, expect_wait):
++    info = strategy.cluster_info
++    for pdisk, vslot, media_type in zip(info.base_config.PDisk, info.base_config.VSlot, ('NVME', 'NVME', 'SSD')):
++        pdisk.Type = balance.common.EPDiskType.Value(media_type)
++        vslot.Status = 'REPLICATING'
++
++    strategy.args.pdisk_type = pdisk_type
++    strategy.args.max_replicating_pdisks = limit
++    by_type = balance.VSlotBalancingStrategy(strategy.args, info, strategy.groups_info)
++    assert bool(by_type.check_waiting_conditions()) == expect_wait
++
++
+ @pytest.fixture
+ def inferred_settings_strategy(strategy, monkeypatch):
+     base_config = balance.common.kikimr_bsconfig.TBaseConfig()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #62224** (2026-12-08): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #62223** (2026-12-08): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #62222** (2026-12-08): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #62221** (2026-12-08): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #62220** (2026-12-08): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #62212** (2026-12-07): Isolate the KV volume in Hive tablet lookup tests (@iddqdex)
+- **PR #62404** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62398** (2026-12-09): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #62391** (2026-12-09): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #62390** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #62389** (2026-12-09): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #62388** (2026-12-09): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
 
 ---
 
@@ -2625,41 +2700,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. exception on empty system-view scans and preserve access checks.
+## X. CLI paths in export, import and workload cleanup
 
 **RULE**:
-When implementing operations in `ydb/core/kqp/compile_service/kqp_compile_service.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/apps/ydb/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63febda7`: exception on empty system-view scans and preserve access checks.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f617bf45`: CLI paths in export, import and workload cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/kqp/compile_service/kqp_compile_service.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/ydb/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        const auto& request = ev->Get()->Record;
-        const auto& tenant = request.GetTenantName();
-        // An empty scan checks database eligibility without taking a cache snapshot.
-        if (request.HasLimit() && request.GetLimit() == 0) {
-            response->Record.SetFinished(true);
-            response->Record.SetNodeId(SelfId().NodeId());
-            Send(ev->Sender, response.release());
-            return;
-        }
-
+* Fixed `ydb import s3` stripping trailing dots from destination table names.
+* Fixed `ydb export s3` and `ydb export nfs` incorrectly excluding absolute `--include` paths when using a relative database name. Empty `--exclude` patterns are now rejected.
+* Workload cleanup now rejects paths ending in a standalone `.` even when followed by trailing slashes.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        const auto& tenant = ev->Get()->Record.GetTenantName();
-        auto request = ev->Get()->Record;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63febda7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f617bf45` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

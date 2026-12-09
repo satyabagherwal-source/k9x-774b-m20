@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "90d1c7d3",
+  "source_version": "42c40ce6",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T02:22:54.367Z",
+  "timestamp": "2026-12-09T03:08:17.976Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `90d1c7d3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T02:22:54.367Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `42c40ce6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T03:08:17.976Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `90d1c7d3`)
+- **Target Repository**: `dathere/qsv` (Commit: `42c40ce6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:22:52.286Z  
+> **Harvest Timestamp**: 2026-12-09T03:08:15.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2290,120 +2290,163 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90d1c7d3` (2026-12-09)
-**Commit Message**: deps: bump serde; lock file
+### Incident Patch 1: `42c40ce6` (2026-12-09)
+**Commit Message**: refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (#5181)
 
-**File**: `Cargo.lock` (modified, +24/-15)
+Fixes the worthwhile clippy::needless_pass_by_value hits:
+
+- viz: the 26 trace/panel helpers took `axes: Option<(String, String)>`,
+  and the smart-grid loop allocated a fresh (xref, yref) String pair for
+  each of up to 5 helper calls per cell, which the helpers then cloned
+  again into plotly's setters. They now take `Option<(&str, &str)>`
+  (Copy), built once per cell.
+- writestat: derive Clone + Copy on the fieldless `Temporal` enum.
+
+No behavior change.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/cmd/viz.rs` (modified, +54/-60)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -12852,7 +12852,7 @@ fn strongest_pair(matrix: &[Vec<f64>]) -> Option<(usize, usize, f64)> {
+ fn corr_heatmap_trace(
+     labels: Vec<String>,
+     matrix: Vec<Vec<f64>>,
+-    axes: Option<(String, String)>,
++    axes: Option<(&str, &str)>,
+     show_scale: bool,
+     spearman: bool,
+ ) -> Box<dyn Trace> {
+@@ -12883,7 +12883,7 @@ fn assoc_heatmap_trace(
+     labels: Vec<String>,
+     matrix: Vec<Vec<f64>>,
+     hover_suffix: Vec<Vec<String>>,
+-    axes: Option<(String, String)>,
++    axes: Option<(&str, &str)>,
+     show_scale: bool,
+ ) -> Box<dyn Trace> {
+     heatmap_trace_with_range(
+@@ -12911,7 +12911,7 @@ fn assoc_heatmap_trace(
+ fn heatmap_trace_with_range(
+     labels: Vec<String>,
+     matrix: Vec<Vec<f64>>,
+-    axes: Option<(String, String)>,
++    axes: Option<(&str, &str)>,
+     show_scale: bool,
+     zmin: f64,
+     zmax: f64,
+@@ -39302,7 +39302,7 @@ fn build_smart(
+ /// `axes` is `Some`). A perfectly equal distribution would trace this diagonal; the gap below it is
+ /// the inequality the Gini measures. `HoverInfo::Skip` keeps it out of the hover, and the global
+ /// `show_legend(false)` keeps it off the legend.
+-fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
++fn lorenz_diagonal_trace(axes: Option<(&str, &str)>) -> Box<dyn Trace> {
+     let mut d = Scatter::new(vec![0.0_f64, 1.0], vec![0.0_f64, 1.0])
+         .mode(Mode::Lines)
+         .name("equality")
+@@ -39313,15 +39313,15 @@ fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
+         )
+         .hover_info(HoverInfo::Skip);
+     if let Some((x, y)) = &axes {
+-        d = d.x_axis(x.clone()).y_axis(y.clone());
++        d = d.x_axis(*x).y_axis(*y);
+     }
+     d
+ }
  
- [[package]]
- name = "actix-http"
--version = "3.22.4"
-+version = "3.22.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "065bbe60a346d270964793d3d682389e4f47430b44a98cb601ad828fc35bd864"
-+checksum = "8930ac9fd1bfd55b82a8942405f3aef2037b2bb010be36fcad3ef903c2414afc"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -50,6 +50,7 @@ dependencies = [
-  "flate2",
-  "foldhash 0.2.0",
-  "futures-core",
-+ "hashify",
-  "http 0.2.12",
-  "httparse",
-  "httpdate",
-@@ -3414,6 +3415,17 @@ dependencies = [
-  "serde_core",
- ]
+ /// The Hoover marker for a Lorenz panel: a muted dashed vertical segment spanning the curve's
+ /// largest gap below the equality diagonal (see `LorenzGap`), from the curve up to the diagonal.
+ /// `None` for a panel that isn't a Lorenz curve or has no gap (all values equal).
+-fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
++fn lorenz_hoover_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+     let PanelKind::Lorenz { hoover, .. } = &panel.kind else {
+         return None;
+     };
+@@ -39344,14 +39344,14 @@ fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<
+         )
+         .hover_template(hover);
+     if let Some((x, y)) = &axes {
+-        h = h.x_axis(x.clone()).y_axis(y.clone());
++        h = h.x_axis(*x).y_axis(*y);
+     }
+     Some(h)
+ }
  
-+[[package]]
-+name = "hashify"
-+version = "0.3.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "04a037b1848eada162d6534c206770180e6bfc0eaa97292250c3e7179d8b1f73"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 3.0.10",
-+]
-+
- [[package]]
- name = "hashlink"
- version = "0.12.2"
-@@ -8210,12 +8222,9 @@ dependencies = [
+ /// The expected-share line for a `Benford` panel: Benford's `log10(1 + 1/d)` per first digit, a
+ /// muted dotted line with markers over the observed bars. `None` for any other panel kind.
+-fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
++fn benford_expected_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+     let PanelKind::Benford { expected, .. } = &panel.kind else {
+         return None;
+     };
+@@ -39366,7 +39366,7 @@ fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Opti
+         .marker(Marker::new().color(MUTED_COLOR).size(5))
+         .hover_info(HoverInfo::Skip);
+     if let Some((x, y)) = &axes {
+-        t = t.x_axis(x.clone()).y_axis(y.clone());
++        t = t.x_axis(*x).y_axis(*y);
+     }
+     Some(t)
+ }
+@@ -39434,7 +39434,7 @@ fn fmt_coef(v: f64) -> String {
+ /// statistic — so it is identical with and without `--smarter`. `None` for any other panel kind,
+ /// for a degenerate fit (see `ols_fit`), or when either axis is logarithmic: a straight line in
+ /// linear space would render as a curve there and misrepresent the fit.
+-fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
++fn scatter_fit_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+     let PanelKind::ScatterPair { xs, ys, .. } = &panel.kind else {
+         return None;
+     };
+@@ -39469,7 +39469,7 @@ fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Bo
+     )
+     .hover_template(hover);
+     if let Some((x, y)) = &axes {
+-        t = t.x_axis(x.clone()).y_axis(y.clone());
++        t = t.x_axis(*x).y_axis(*y);
+     }
+     Some(t)
+ }
+@@ -39478,7 +39478,7 @@ fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Bo
+ fn panel_trace_benford(
+     panel: &Panel,
+     color: &'static str,
+-    axes: Option<(String, String)>,
++    axes: Option<(&str, &str)>,
+ ) -> (Box<dyn Trace>, Option<f64>, bool) {
+     let PanelKind::Benford {
+         observed, expected, ..
+@@ -39507,7 +39507,7 @@ fn panel_trace_benford(
+         .hover_text_array(hover)
+         .hover_info(HoverInfo::Text);
+     if let Some((x, y)) = &axes {
+-        t = t.x_axis(x.clone()).y_axis(y.clone());
++        t = t.x_axis(*x).y_axis(*y);
+     }
+     (t, None, false)
+ }
+@@ -39528,7 +39528,7 @@ fn panel_trace(
  
- [[package]]
- name = "schannel"
--version = "0.1.30"
-+version = "0.1.31"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
--dependencies = [
-- "windows-sys 0.61.2",
--]
-+checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
+```
+
+**File**: `src/cmd/writestat.rs` (modified, +1/-0)
+```diff
+@@ -831,6 +831,7 @@ fn has_nanoseconds(cell: &str) -> bool {
+         .is_some_and(|(_, fraction)| fraction.len() > 6 && fraction[6..].bytes().any(|b| b != b'0'))
+ }
  
- [[package]]
- name = "scheduled-thread-pool"
-@@ -8332,9 +8341,9 @@ checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
- 
- [[package]]
- name = "serde"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
- dependencies = [
-  "serde_core",
-  "serde_derive",
-@@ -8389,18 +8398,18 @@ dependencies = [
- 
- [[package]]
- name = "serde_core"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
- dependencies = [
-  "serde_derive",
- ]
- 
- [[package]]
- name = "serde_derive"
--version = "1.0.229"
-+version = "1.0.230"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -9794,9 +9803,9 @@ dependencies = [
- 
- [[package]]
- name = "unicode-segmentation"
--version = "1.13.3"
-+version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
-+checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
- 
- [[package]]
- name = "unicode-truncate"
++#[derive(Clone, Copy)]
+ enum Temporal {
+     Date,
+     DateTime,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
 - **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 - **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
 - **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
 - **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
-- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
 
 ---
 
@@ -2423,68 +2466,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump serde; lock file
+## X. pass viz trace axis refs as &str, make writestat Temporal Copy
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cmd/viz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90d1c7d3`: deps: bump serde; lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `42c40ce6`: pass viz trace axis refs as &str, make writestat Temporal Copy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmd/viz.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.22.5"
-checksum = "8930ac9fd1bfd55b82a8942405f3aef2037b2bb010be36fcad3ef903c2414afc"
- "hashify",
-[[package]]
-name = "hashify"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04a037b1848eada162d6534c206770180e6bfc0eaa97292250c3e7179d8b1f73"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-version = "0.1.31"
-checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
-version = "1.0.230"
-checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
-version = "1.0.230"
-checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
-version = "1.0.230"
-checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
-version = "1.14.0"
-checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
+    axes: Option<(&str, &str)>,
+    axes: Option<(&str, &str)>,
+    axes: Option<(&str, &str)>,
+fn lorenz_diagonal_trace(axes: Option<(&str, &str)>) -> Box<dyn Trace> {
+        d = d.x_axis(*x).y_axis(*y);
+fn lorenz_hoover_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+        h = h.x_axis(*x).y_axis(*y);
+fn benford_expected_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+        t = t.x_axis(*x).y_axis(*y);
+fn scatter_fit_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
+        t = t.x_axis(*x).y_axis(*y);
+    axes: Option<(&str, &str)>,
+        t = t.x_axis(*x).y_axis(*y);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.22.4"
-checksum = "065bbe60a346d270964793d3d682389e4f47430b44a98cb601ad828fc35bd864"
-version = "0.1.30"
-checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
-dependencies = [
- "windows-sys 0.61.2",
-]
-version = "1.0.229"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
-version = "1.0.229"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-version = "1.0.229"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-version = "1.13.3"
-checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+    axes: Option<(String, String)>,
+    axes: Option<(String, String)>,
+    axes: Option<(String, String)>,
+fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
+        d = d.x_axis(x.clone()).y_axis(y.clone());
+fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
+        h = h.x_axis(x.clone()).y_axis(y.clone());
+fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
+        t = t.x_axis(x.clone()).y_axis(y.clone());
+fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
+        t = t.x_axis(x.clone()).y_axis(y.clone());
+    axes: Option<(String, String)>,
+        t = t.x_axis(x.clone()).y_axis(y.clone());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90d1c7d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `42c40ce6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

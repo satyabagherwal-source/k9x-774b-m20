@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T02:56:02.783Z",
+  "updated_at": "2026-12-09T03:08:26.411Z",
   "stats": {
-    "total_discovered": 16118,
-    "approved_pending_harvest": 15317,
+    "total_discovered": 16129,
+    "approved_pending_harvest": 15328,
     "harvested_count": 0,
     "rejected_count": 801,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15326,
+      "COMMUNITY_AND_EXPERT": 15337,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -349019,6 +349019,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
         "fileName": "tauri-apps-tauri-learnings.md"
+      }
+    },
+    "SRC-18954A1D6AED": {
+      "id": "SRC-18954A1D6AED",
+      "url": "https://tuist.dev/tuist/server/tests/test-runs/5d4d7e6b-2236-4290-96a8-3829fcb79bf9",
+      "title": "https://tuist.dev/tuist/server/tests/test-runs/5d4d7e6b-2236-4290-96a8-3829fcb79bf9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:22.136Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-CB81FE7FAADD": {
+      "id": "SRC-CB81FE7FAADD",
+      "url": "https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a",
+      "title": "https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:22.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-99222F33E316": {
+      "id": "SRC-99222F33E316",
+      "url": "https://tuist.dev/tuist/server/tests/coverage/commits/ad5b84e6edbe4b470009a057e6f4102c54f7940a",
+      "title": "https://tuist.dev/tuist/server/tests/coverage/commits/ad5b84e6edbe4b470009a057e6f4102c54f7940a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:22.482Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-DB1C592E37B8": {
+      "id": "SRC-DB1C592E37B8",
+      "url": "https://tuist.dev/tuist/server/tests/coverage/pulls/15875",
+      "title": "https://tuist.dev/tuist/server/tests/coverage/pulls/15875",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:22.657Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-260E57052D22": {
+      "id": "SRC-260E57052D22",
+      "url": "https://ampcode.com/threads/T-01a254f3-c616-7300-8955-ff6163fd9d52",
+      "title": "https://ampcode.com/threads/T-01a254f3-c616-7300-8955-ff6163fd9d52",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:22.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-094357206430": {
+      "id": "SRC-094357206430",
+      "url": "https://ampcode.com/threads/T-01a255bd-2a14-7592-a6e1-67b0b873963a",
+      "title": "https://ampcode.com/threads/T-01a255bd-2a14-7592-a6e1-67b0b873963a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:23.027Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-940E6CF06261": {
+      "id": "SRC-940E6CF06261",
+      "url": "https://ampcode.com/threads/T-01a25662-b1b0-7489-9fe0-86cc5bb04d42",
+      "title": "https://ampcode.com/threads/T-01a25662-b1b0-7489-9fe0-86cc5bb04d42",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:23.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-14D32D606FFA": {
+      "id": "SRC-14D32D606FFA",
+      "url": "https://chromium.googlesource.com/chromium/src/+log/161.0.8206.0..161.0.8207.0?n=10000&pretty=fuller",
+      "title": "https://chromium.googlesource.com/chromium/src/+log/161.0.8206.0..161.0.8207.0?n=10000&pretty=fuller",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:25.816Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-CF2734BA304C": {
+      "id": "SRC-CF2734BA304C",
+      "url": "https://chromium-review.googlesource.com/c/chromium/src/+/1637040",
+      "title": "https://chromium-review.googlesource.com/c/chromium/src/+/1637040",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:25.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-E64CD11D2326": {
+      "id": "SRC-E64CD11D2326",
+      "url": "https://github.com/nodejs/node/pull/22110",
+      "title": "https://github.com/nodejs/node/pull/22110",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:26.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-E4FBE1D02E1B": {
+      "id": "SRC-E4FBE1D02E1B",
+      "url": "https://api.datadoghq.com/api/v2/series",
+      "title": "https://api.datadoghq.com/api/v2/series",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T03:08:26.411Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
+        "fileName": "electron-electron-learnings.md"
       }
     }
   }

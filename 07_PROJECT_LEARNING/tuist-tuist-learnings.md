@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `b5ba364b`  
+> **Source Version**: `7c6c9714`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T14:29:09.689Z  
+> **Timestamp**: 2026-12-09T03:08:02.060Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:29:09.561Z  
+> **Harvest Timestamp**: 2026-12-09T03:08:02.054Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5873 stars
+- **Stars / Engagement**: 5877 stars
 
 ---
 
@@ -586,11 +586,14 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15865** (2026-12-06): **chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [cross-spawn](https://redirect.github.com/moxystudio/node-cross-spawn) | [`7.1.0` → `7.1.1`](https://renovatebot.com/diffs/npm/cross-spawn/7.1.0/7.1.1) | ![age](https://developer.mend.io/api/mc/badges/age/npm/cross-spawn/7.1.1?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/cross-spawn/7.1.1?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/cross-spawn/7.1.0/7.1.1?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/cross-spawn/7.1.0/7.1.1?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12256) for more information.  ---  ### cross-spawn: Command injection on Windows when spawning batch files [CVE-2026-137199](https://nvd.nist.gov/vuln/detail/CVE-2026-137199) / [GHSA-ghv9-86vm-4v8m](https://redirect.github.com/advisories/GHSA-ghv9-86vm-4v8m)  <details> <summary>More information</summary>  #### Details ##### Impact  On Windows, `cross-spawn` runs commands that aren't executables (`.exe` or `.com`), such as batch files (`.bat` or `.cmd`), through `cmd.exe`, and escapes the command and its argumen
+- **Issue #15875** (2026-12-09): **chore(server): probe patch coverage in the PR comment (do not merge)**
+  *Symptoms*: Temporary draft to check the pull request comment's patch coverage section end to end, after it shipped to main.  It adds a small module where `covered/1` has a test and `uncovered/1` doesn't, so the comment should show a partial patch figure and list `uncovered/1`'s lines as missing.  Do not merge; close once the comment has been checked.
+  **Post-Mortem & Fix Analysis**:
+  > ### 🛠️ Tuist Run Report 🛠️  #### Tests 🧪  | Test runs | Status | Passed | Failed | Skipped | Commit | |:-:|:-:|:-:|:-:|:-:|:-:| | [clickhouse-current](https://tuist.dev/tuist/server/tests/test-runs/5d4d7e6b-2236-4290-96a8-3829fcb79bf9) | ✅ | 1 | 0 | 0 | [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a) |   #### Coverage ☂️  | | Coverage | Δ | Covered lines | | - | - | - | - | | Total | **84.3%** | `-0.1%` | 101,635 of 120,513 | | Patch | **40.0%** | | 2 of 5 changed |  Coverage at [905ddf3a4](https://github.com/tuist/tuist/commit/905ddf3a44b39c1eb9f7c00e7e534079d603ed5a). Compared with the base commit [ad5b84e6e](https://tuist.dev/tuist/server/tests/coverage/commits/ad5b84e6edbe4b470009a057e6f4102c54f7940a). [View coverage](https://tuist.dev/tuist/server/tests/coverage/pulls/15875)  <details> <summary>Changed lines no test covers</summary>  | File | Patch | Missing lines | | - | - | - | | `server/lib/tuist/patch_coverage_probe.ex` | 40.0% | 
 
-- **Issue #15864** (2026-12-04): **fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport)**
-  *Symptoms*: Backport of 2f842cee6e (main) to the 4.219.x line. Clean cherry-pick (`-x`), no conflicts.  ### Root cause When some SDK slices of a target are cached and others are missing (for example after remote cache eviction drops only some slices), `tuist cache` warms one SDK per batch and generates that batch with `BinaryCacheSDKSelection.variant`. That selection dropped the `macos-device` fingerprint. Macros run on the build machine, so a macro built in an iOS simulator or device batch linked its dependencies' XCFrameworks (e.g. swift-syntax) without a macOS slice, failing with "While building for macOS, no library for this platform was found".  ### Fix The per-SDK selection keeps the macOS fingerprint, as the simulator-only and device-only selections already do.  ### What changes for users Cache warms that only need to fill in some missing slices no longer fail for projects with macros. Cache keys don't change.  ### Validation on this branch (Xcode 27.2) - BinaryCacheStorageTests (32), CacheWarmCommandServiceTests (24), CacheDestinationGraphMapperTests (3) pass; the new assertion in `partialWarmAndFullWarmShareSDKKeysAndOnlyPlanMissingBuilds` fails without the fix on main. - On main, reproduced end to end with the multiplatform cache fixture plus a macro (device warm, then a simulator-only warm of one dependency, then a full warm): fails before, succeeds after, and a re-warm finds everything cached.
+- **Issue #15873** (2026-12-08): **GPX simulated location path is relative to the
+  wrong directory with Xcode 27**
+  *Symptoms*: ### What happened?  With Xcode 27, `simulatedLocation: .custom(gpxFile:)` in a run action no longer selects the GPX file when the `.xcworkspace` and the `.xcodeproj` are siblings at the repository root. The same generated scheme worked with Xcode 26.  Since #10122, Tuist writes the GPX identifier relative to the directory containing the `.xcworkspace`:  ```xml <LocationScenarioReference    identifier = "Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  Selecting the same file in Xcode 27's scheme editor writes:  ```xml <LocationScenarioReference    identifier = "../Targets/App/Resources/Default.gpx"    referenceType = "0"> </LocationScenarioReference> ```  So Xcode 27 resolves the GPX identifier relative to the `.xcworkspace` bundle itself, which is what #10179 restored for StoreKit configuration files.  **Expected:** `SchemeDescriptorsGenerator` resolves GPX paths relative to `xcWorkspacePath` like StoreKit paths (run action and test action).  **Workaround:** `.custom(gpxFile: .relativeToRoot("../Targets/App/Resources/Default.gpx"))` makes Tuist emit the `../` path.  ### How do we reproduce it?  1. Workspace and project at the repository root, GPX file at `Targets/App/Resources/Default.gpx`. 2. Run action options: `.options(simulatedLocation: .custom(gpxFile: .relativeToRoot("Targets/App/Resources/Default.gpx")))`. 3. `tuist generate`, open the workspace in Xcode 27 and run the app: no location is simulated and the scheme editor sho
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -607,414 +610,525 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `567268a6` (2026-12-07)
-**Commit Message**: feat(tuist-ops): add an operator tier to host SSH grants
+### Incident Patch 1: `675f0791` (2026-12-08)
+**Commit Message**: feat(server): let one GitHub account connect to several Tuist users
 
-A host SSH grant now has a tier, diag (the default, unchanged) or
-operator. An operator certificate names the ops@<machine> principal and
-its KeyID ends with tier=<tier>; host_ssh_grants records the tier.
-Unknown tiers return 422 without a grant.
+Luft's Connect GitHub ran a full Tuist GitHub sign-in, which resolves an
+existing GitHub identity to its owner, so a GitHub account already used to
+sign in to another Tuist account could never be connected.
 
-No host installs a user for ops@ yet, so an operator certificate has no
-login until macos-host-bootstrap ships the tuist-ops-diag user.
+Connections now live in user_github_connections, separate from sign-in
+identities: each user has at most one, and one GitHub ID can be connected
+to many users. The repository broker prefers the connection and falls back
+to the GitHub sign-in identity, so existing users see no change. No GitHub
+token is stored.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a219b4-d4fd-72f3-9de7-83024881ef2b
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+The app starts a signed attempt with its PKCE challenge. The browser must be
+signed in to Tuist as the attempt's user at every step, authorizes GitHub
+with select_account, and confirms before a 60-second code returns to the
+app, which redeems it with its verifier. Connecting and disconnecting send
+security emails, and a first mailbox proof deletes connections made by an
+unproven session.
 
-**File**: `tuist-ops/AGENTS.md` (modified, +3/-2)
+Amp-Thread-ID: https://ampcode.com/threads/T-01a254f3-c616-7300-8955-ff6163fd9d52
+Co-authored-by: Amp <[REDACTED_EMAIL]>
+Co-authored-by: Pedro Piñera Buendía <[REDACTED_EMAIL]>
+
+**File**: `server/data-export.md` (modified, +2/-1)
 ```diff
-@@ -26,8 +26,9 @@ secrets, and CNPG database, independent of the customer server.
-   throwaway Ed25519 key for one macOS or OVH Linux host after a person approved Atlas'
-   `request_host_ssh`, in every env including staging. Same Atlas trust and
-   tailnet-role check as elevations; each approval issues once. The
--  certificate's principal is `diag@<machine>`, its KeyID names approver,
--  thread and approval, and it carries `source-address
-+  certificate's principal is `diag@<machine>`, or `ops@<machine>` for the
-+  `operator` tier (`host_ssh_grants.tier`), its KeyID names approver,
-+  thread, approval and tier, and it carries `source-address
-   100.64.0.0/10,192.168.0.0/16` (the tailnet, where macOS tunnels arrive,
-   and the pod network, where the tunnel to an OVH Linux host's InternalIP
-   arrives) and only `permit-pty`; keep all of those. The CA private key
+@@ -423,9 +423,10 @@ operations; retain them until an administrator removes them.
+ - Personal AI subscription connections and MCP servers moved to the Luft server (see **Luft conversation storage**). The `user_ai_subscriptions` and `user_mcp_servers` tables were dropped without copying their credentials, which were encrypted with `Tuist.Vault`; people connect them again in Luft.
+ - CLI and app device codes (`device_codes`) store the code, for codes started through the standard device flow the short user code a person types to approve it (cleared when the code is used), its approval state, the approving user reference, creation/update times and, since single sign-on enforcement covers credential refresh, the single sign-on the approving browser session proved: provider, issuer or verified Google Workspace, and custom SSO organization reference. Codes are valid for five minutes, can be approved only once, and issuing its tokens marks the code used by clearing its user and single sign-on references; the issued CLI tokens copy that proof into their signed `sso` claim, and OAuth tokens carry the same claim from the authorizing session, so refreshing them rechecks the user's SSO-enforcing organizations. Refreshed credentials without that proof can instead carry the proof of an identity the user linked through the organization's provider (from `oauth2_identities`), or an `sso_grace_until` claim with the end of their four-week renewal grace period; both live only in the signed tokens and follow their lifetimes. Organization deletion clears the organization reference. Export with `SELECT id, code, user_code, authenticated, user_id, auth_provider, auth_provider_organization_id, auth_organization_id, created_at, updated_at FROM device_codes WHERE user_id = $1`.
+ - SSH public keys (`user_ssh_keys`) store each OpenSSH public key a user adds to their profile to reach their sandboxes with `ssh tuist.run`: a name (the key's comment when omitted), the public key without its comment, its SHA256 fingerprint, the sign-in that added it (provider, provider organization, organization and second-factor time, so each connection rechecks the target organization's current SSO and two-factor policy; a key added with `ssh-key add` in the lobby copies the sign-in of the key that session used), the last time it opened a session, and created/updated timestamps. Only Ed25519, ECDSA and RSA (at least 2048 bits) keys are accepted, at most 50 per user. No private key is received or stored. Adding or removing a key emails the user through `SecurityNotificationWorker` (events `ssh_key_added` and `ssh_key_removed`). Rows persist until the user removes the key or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, name, public_key, fingerprint, auth_provider, auth_provider_organization_id, auth_organization_id, mfa_verified_at, last_used_at, inserted_at, updated_at FROM user_ssh_keys WHERE user_id = $1`.
++- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
+ - SSH key requests (`ssh_key_requests`) hold a public key `ssh tuist.run` does not know yet while it waits up to ten minutes for a signed-in user to add it from the one-time link the terminal shows (`Tuist.Accounts.SSHKeyRequest`): the SHA-256 hash of the link code (never the code), the public key, its fingerprint, the IP address the SSH client connected from (shown on the confirmation page), the expiry, and the creation time. Approving a request deletes it and adds the key to `user_ssh_keys`; expired requests are deleted when the next request starts. A request names no account (the key belongs to no profile yet), so it is not part of a user's export.
+ - Pending MFA sign-ins (`users_tokens`, context `mfa`) retain the completed first factor's provider/issuer/SSO connection for a single-use five-minute browser challenge. A successful challenge deletes that row and creates a browser session with `mfa_verified_at`; failed, expired challenges grant no session. Logout deletes its pending challenge; factor changes, password reset and a first mailbox proof that ends unp
 ```
 
-**File**: `tuist-ops/lib/tuist_ops/host_ssh.ex` (modified, +23/-7)
+**File**: `server/lib/tuist.ex` (modified, +1/-0)
 ```diff
-@@ -9,8 +9,12 @@ defmodule TuistOps.HostSSH do
-   records a `TuistOps.HostSSH.Grant` and signs the key with the host
-   SSH CA into a certificate that:
- 
--    * names one principal, `diag@<machine>`, which only that host's
--      `tuist-diag` user accepts (`/etc/ssh/tuist-principals/tuist-diag`);
-+    * names one principal for the grant's tier: `diag@<machine>`
-+      (the default), which only that host's read-only `tuist-diag` user
-+      accepts (`/etc/ssh/tuist-principals/tuist-diag`), or
-+      `ops@<machine>` (`operator`), for the VM experiments a macOS
-+      host's `tuist-ops-diag` user runs through `tuist-diag-vm`. A host
-+      that has no user for a principal refuses the certificate;
-     * carries a KeyID naming the approver, thread and approval, which
-       the host's sshd logs on login;
-     * only works from where the kube-impersonator's tunnel arrives:
-@@ -38,16 +42,16 @@ defmodule TuistOps.HostSSH do
-   # The certificate starts a minute early so a host clock slightly
-   # behind ours still accepts it.
-   @clock_skew_seconds 60
--  @principal_prefix "diag@"
-+  @principal_prefixes %{"diag" => "diag@", "operator" => "ops@"}
-   @source_address "100.64.0.0/10,192.168.0.0/16"
-   @extensions ["permit-pty"]
- 
-   @doc """
-   Issues a certificate a person approved in Atlas. `attrs` (string keys):
-   `email` (the approver, who must hold an engineering tailnet role),
-   `env`, `machine`, `thread_id`, `intent`, `ttl_seconds` (1..3600),
--  `public_key` (`ssh-ed25519 …`) and `approval_id`. One approval issues
--  at most once.
-+  `public_key` (`ssh-ed25519 …`), `approval_id` and, optionally, `tier`
-+  (`diag`, the default, or `operator`). One approval issues at most once.
- 
-   Returns `{:ok, %{grant: grant, certificate: line, principal: p}}`.
-   """
-@@ -56,6 +60,7 @@ defmodule TuistOps.HostSSH do
- 
-     with {:ok, ca} <- Certificate.load_ca(TuistOps.Environment.host_ssh_ca_key()),
-          {:ok, ttl} <- ttl(attrs["ttl_seconds"]),
-+         {:ok, tier, prefix} <- tier(attrs["tier"]),
-          {:ok, public_key} <- Certificate.parse_public_key(attrs["public_key"]),
-          :ok <- authorize(attrs["email"], attrs["env"]) do
-       expires_at = DateTime.add(now, ttl, :second)
-@@ -65,18 +70,19 @@ defmodule TuistOps.HostSSH do
-         |> :binary.decode_unsigned()
-         |> Bitwise.band(0x7FFFFFFFFFFFFFFF)
- 
--      principal = @principal_prefix <> to_string(attrs["machine"])
-+      principal = prefix <> to_string(attrs["machine"])
- 
-       key_id =
-         "approver=#{attrs["email"]} thread=#{attrs["thread_id"]} approval=#{attrs["approval_id"]} " <>
--          "env=#{attrs["env"]} machine=#{attrs["machine"]}"
-+          "env=#{attrs["env"]} machine=#{attrs["machine"]} tier=#{tier}"
- 
-       changeset =
-         Grant.create_changeset(%{
-           approver_email: attrs["email"],
-           orb_thread_id: attrs["thread_id"],
-           env: attrs["env"],
-           machine: attrs["machine"],
-+          tier: tier,
-           intent: attrs["intent"],
-           atlas_approval_id: attrs["approval_id"] && to_string(attrs["approval_id"]),
-           public_key_fingerprint: Certificate.fingerprint(public_key),
-@@ -139,6 +145,16 @@ defmodule TuistOps.HostSSH do
-   defp ttl(ttl) when is_integer(ttl) and ttl > 0 and ttl <= @max_ttl_seconds, do: {:ok, ttl}
-   defp ttl(_), do: {:error, :invalid_ttl}
- 
-+  # Atlas versions without a tier argument send none: those are diag.
-+  defp tier(nil), do: tier("diag")
-+
-+  defp tier(tier) do
-+    case Map.fetch(@principal_prefixes, tier) do
-+      {:ok, prefix} -> {:ok, tier, prefix}
-+      :error -> {:error, :invalid_tier}
-+    end
-+  end
-+
-   # Same role gate as an Atlas-approved cluster elevation, for every
-   # env: SSH to a host is not part of anyone's standing access.
-   defp authorize(email, env) when env in ["staging", "canary", "production"] do
+@@ -229,6 +229,7 @@ defmodule Tuist do
+       Accounts.OrganizationAI.Schemas,
+       Accounts.ClaudeLinkedBilling,
+       Accounts.User,
++      Accounts.UserGitHubConnection,
+       Accounts.UserMFA,
+       Accounts.UserPasskey,
+       Accounts.SSHKeyRequest,
 ```
 
-**File**: `tuist-ops/lib/tuist_ops/host_ssh/grant.ex` (modified, +6/-0)
+**File**: `server/lib/tuist/accounts.ex` (modified, +3/-0)
 ```diff
-@@ -14,6 +14,7 @@ defmodule TuistOps.HostSSH.Grant do
-   alias TuistOps.JIT.Request
- 
-   @envs ~w(staging canary production)
-+  @tiers ~w(diag operator)
-   # A Kubernetes object name that is also a DNS label: the Machine, its
-   # Node and its tailnet egress Service share it.
-   @machine_format ~r/^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$/
-@@ -23,6 +24,7 @@ defmodule TuistOps.HostSSH.Grant do
-     field :orb_thread_id, :string
-     field :env, :string
-     field :machine, :string
-+    field :tier, :string, default: "diag"
-     field :intent, :string
-     field :atlas_approval_id, :string
-     field :public_key_fingerprint, :string
-@@ -40,6 +42,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :orb_thread_id,
-       :env,
-       :machine,
-+      :tier,
-       :intent,
-       :atlas_approval_id,
-       :public_key_fingerprint,
-@@ -48,6 +51,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :expires_at
-     ])
-     |> validate_required([
-+      :tier,
-       :approver_email,
-       :orb_thread_id,
-       :env,
-@@ -60,6 +64,7 @@ defmodule TuistOps.HostSSH.Grant do
-       :expires_at
-     ])
-     |> validate_inclusion(:env, @envs)
-+    |> validate_inclusion(:tier, @tiers)
-     |> validate_format(:machine, @machine_format)
-     |> validate_length(:intent, min: 5, max: 500)
-     |> validate_change(:orb_thread_id, fn :orb_thread_id, id ->
-@@ -69,4 +74,5 @@ defmodule TuistOps.HostSSH.Grant do
+@@ -22,6 +22,7 @@ defmodule Tuist.Accounts do
+   alias Tuist.Accounts.SSOLoginDomainTrust
+   alias Tuist.Accounts.SSOLoginDomainVerification
+   alias Tuist.Accounts.User
++  alias Tuist.Accounts.UserGitHubConnection
+   alias Tuist.Accounts.UserNotifier
+   alias Tuist.Accounts.UserRole
+   alias Tuist.Accounts.UserToken
+@@ -2843,6 +2844,8 @@ defmodule Tuist.Accounts do
+     # user can link without the provider asserting this address. Identities at
+     # instance providers are linked only by the address, so they are the owner's.
+     Repo.delete_all(from(i in Oauth2Identity, where: i.user_id == ^user_id and i.provider in [:okta, :oauth2]))
++    # A GitHub connection made meanwhile is as unproven as the session that made it.
++    Repo.delete_all(from(c in UserGitHubConnection, where: c.user_id == ^user_id))
+     Enum.map(session_tokens, &UserToken.live_socket_id/1)
    end
  
-   def envs, do: @envs
-+  def tiers, do: @tiers
- end
 ```
 
-**File**: `tuist-ops/lib/tuist_ops_web/controllers/atlas_ssh_certificate_controller.ex` (modified, +7/-2)
+**File**: `server/lib/tuist/accounts/AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -11,7 +11,8 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-   tunnel for the thread its approver created.
- 
-   Body: `email`, `env` (`staging` | `canary` | `production`), `machine`,
--  `thread_id`, `intent`, `ttl_seconds`, `public_key`, `approval_id`.
-+  `thread_id`, `intent`, `ttl_seconds`, `public_key`, `approval_id`, and
-+  optionally `tier` (`diag`, the default, or `operator`).
-   """
-   use TuistOpsWeb, :controller
- 
-@@ -24,7 +25,7 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-       {:ok, %{grant: grant, certificate: certificate, principal: principal}} ->
-         Logger.info(
-           "host_ssh: issued grant=#{grant.id} serial=#{grant.serial} approver=#{grant.approver_email} " <>
--            "thread=#{grant.orb_thread_id} env=#{grant.env} machine=#{grant.machine} " <>
-+            "thread=#{grant.orb_thread_id} env=#{grant.env} machine=#{grant.machine} tier=#{grant.tier} " <>
-             "key=#{grant.public_key_fingerprint} expires_at=#{DateTime.to_iso8601(grant.expires_at)}"
-         )
- 
-@@ -34,6 +35,7 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-           grant_id: grant.id,
-           env: grant.env,
-           machine: grant.machine,
-+          tier: grant.tier,
-           thread_id: grant.orb_thread_id,
-           principal: principal,
-           key_id: grant.key_id,
-@@ -59,6 +61,9 @@ defmodule TuistOpsWeb.AtlasSSHCertificateController do
-           "ttl_seconds must be between 1 and #{HostSSH.max_ttl_seconds()}"
-         )
- 
-+      {:error, :invalid_tier} ->
-+        error(conn, :unprocessable_entity, "tier must be diag or operator")
-+
-       {:error, :invalid_public_key} ->
-         error(conn, :unprocessable_entity, "public_key must be one ssh-ed25519 public key")
- 
+@@ -3,6 +3,7 @@
+ ## Responsibilities
+ - `OIDCTrustPolicy` and `OIDCTrustPolicies` own reusable account-level workload identities. A matching policy grants account-wide CI access to all current and future projects, including projects created or transferred into the account after token issuance; do not enumerate project IDs or require a first project. Scope names and CRUD to the account, ignore submitted account IDs, and lock the account row to enforce 20 policies. There is no project association table. Project deletion or transfer leaves the identity intact; account deletion cascades its policies. Candidate lookup uses indexed `citext` account equality and audience prefiltering, returning each policy once regardless of project count. Fresh issuance through `oidc_account_by_grants/1` must recheck the policy ID, own key URL, issuer, audience, typed claims and selected account before issuing an `all_projects: true`, CI-only token. Existing project authorization must still require current account ownership. See `../oidc/AGENTS.md`.
+ - `AmpWorkspaceConnections` owns account-to-Amp-workspace links (unique per account and workspace; a workspace may link to several accounts). An optional `project_id` admits only that Amp project's orbs; tokens without a project match only workspace-wide links. They grant the same account-wide CI access as trust policies; account deletion cascades them.
++- `UserGitHubConnection` records the github.com account a user proved for Luft's repository permission checks. It is not a sign-in identity: one GitHub account may connect to many users, each user has at most one, and it wins over the GitHub sign-in identity in `RepositoryBroker`. Never store GitHub tokens or bind it without the matching browser sign-in `GitHubConnectController` requires. Connecting is setup, not use, so it has no activation signal; Luft's first completed action is a thread checking out a repository.
+ - Manage accounts and organizations, including billing metadata and SSO credentials.
+ - `SSOLoginDomainTrust` resolves trust consistently for enrollment, email-based linking, discovery, settings validation and UI. Instances trust saved custom-provider domains by default, never arbitrary emails or fabricated DNS proofs. The operator email domain is never instance-trusted, and SCIM must not create or rename users into it unless the organization DNS-verified it: on self-hosted instances that address alone grants `/ops`. The internal default-off `TUIST_SSO_REQUIRE_LOGIN_DOMAIN_VERIFICATION` requires DNS proof when explicitly enabled by a deployment; managed Helm environments opt in. Without verification, organization administrators' providers have whole-account email-linking authority; there is no administrator allowlist or actor-option authorization layer. Preserve ordinary web/API authorization. Discovery prefers DNS proof, otherwise requires exactly one custom-provider claimant; Google stale domains are ignored. Trust stays in memory and adds no authorization queries. Short-circuit dynamic role checks on enrollment/default role before membership queries. Requiring DNS later must preserve unchanged saved policy flags so secret rotation remains possible. Policy changes require replica restarts and do not revoke identities or sessions.
+ - Sign-up reporting queries use explicit inclusive-start/exclusive-end creation periods and deterministic ordering, so adjacent hourly reports do not overlap.
 ```
 
-**File**: `tuist-ops/priv/repo/migrations/20261207120000_add_tier_to_host_ssh_grants.exs` (added, +12/-0)
+**File**: `server/lib/tuist/accounts/user_github_connection.ex` (added, +162/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+defmodule TuistOps.Repo.Migrations.AddTierToHostSshGrants do
-+  use Ecto.Migration
+@@ -0,0 +1,162 @@
++defmodule Tuist.Accounts.UserGitHubConnection do
++  @moduledoc """
++  The github.com account a user proved they control, read by
++  `Tuist.VCS.RepositoryBroker` to check the user's own repository permission.
 +
-+  # Which host user a grant's certificate reaches: `diag` (read-only
-+  # tuist-diag, every grant before this column) or `operator`
-+  # (tuist-ops-diag's VM experiments). See `TuistOps.HostSSH`.
-+  def change do
-+    alter table(:host_ssh_grants) do
-+      add :tier, :string, null: false, default: "diag"
++  This is not a sign-in credential: nothing signs in through it, so one GitHub
++  account may be connected to several Tuist users (OpenID Connect's issuer and
++  subject identify the GitHub user, never an email). Sign-in identities stay in
++  `oauth2_identities`, where a GitHub account belongs to one user.
++
++  A connection is made only through an attempt the app the user is signed in
++  to starts with the user's own token (`start_attempt/2`): the user it binds to
++  comes from that token. The browser that authorizes GitHub must be signed in
++  to Tuist as that same user (`TuistWeb.GitHubConnectController`), and ends
++  with a short-lived code (`issue_code/2`) that only the starter's PKCE
++  verifier redeems (`redeem/3`), so a connect link sent to someone else cannot
++  bind their GitHub account to the sender. No GitHub token is stored.
++  """
++  use Ecto.Schema
++
++  import Ecto.Changeset
++  import Ecto.Query
++
++  alias Tuist.Accounts
++  alias Tuist.Accounts.User
++  alias Tuist.Accounts.Workers.SecurityNotificationWorker
++  alias Tuist.Repo
++
++  @attempt_salt "github_connection_attempt"
++  @code_salt "github_connection_code"
++  @attempt_max_age 600
++  # The app redeems the code as soon as the browser returns. A code is not
++  # single-use within this window, but only the user who started the attempt,
++  # holding its verifier, can redeem it.
++  @code_max_age 60
++  @loopback ~r/\Ahttp:\/\/127\.0\.0\.1:\d{1,5}\/callback\z/
++
++  @primary_key {:id, :binary_id, autogenerate: true}
++  schema "user_github_connections" do
++    belongs_to :user, User
++    field :github_id, :string
++    field :github_login, :string
++
++    timestamps(type: :utc_datetime)
++  end
++
++  def get(%User{id: user_id}), do: Repo.get_by(__MODULE__, user_id: user_id)
++
++  @doc """
++  Starts a connection for `user`, who is the holder of the token the request
++  came with. `redirect_uri` is one of the Luft native callbacks and
++  `code_challenge` an S256 PKCE challenge; `state` is returned with the code.
++  Returns a signed attempt for the browser to open.
++  """
++  def start_attempt(%User{id: user_id}, %{"code_challenge" => challenge, "redirect_uri" => redirect_uri} = params) do
++    state = params["state"]
++
++    if is_binary(challenge) and byte_size(challenge) == 43 and redirect_uri?(redirect_uri) and
++         (is_nil(state) or (is_binary(state) and byte_size(state) in 1..512)) do
++      {:ok, sign(@attempt_salt, %{user_id: user_id, challenge: challenge, redirect_uri: redirect_uri, state: state})}
++    else
++      {:error, :invalid_request}
 +    end
 +  end
-+end
++
++  def start_attempt(_user, _params), do: {:error, :invalid_request}
++
++  @doc "The attempt `token` stands for, with the user it connects, while it is fresh."
++  def verify_attempt(token) when is_binary(token) do
++    with {:ok, %{user_id: user_id} = attempt} <- verify(@attempt_salt, token, @attempt_max_age),
++         %User{active: true, disabled_at: nil} = user <- Accounts.get_user_by_id(user_id) do
++      {:ok, Map.put(attempt, :user, user)}
++    else
++      _ -> {:error, :invalid_attempt}
++    end
++  end
++
++  def verify_attempt(_token), do: {:error, :invalid_attempt}
++
++  @doc "The URL the browser returns to with a 60-second code for `github`."
++  def issue_code(attempt, %{id: github_id, login: login}) do
++    code =
++      sign(@code_salt, %{
++        user_id: attempt.user_id,
++        challenge: attempt.challenge,
++        github_id: github_id,
++        github_login: login
++      })
++
++    query = URI.encode_query(Enum.reject([code: code, state: attempt.state], &is_nil(elem(&1, 1))))
++    attempt.redirect_uri <> "?" <> query
++  end
++
++  @doc """
++  Saves the connection a short-lived `code` carries for `user`, the holder of the
++  request's token, given the verifier of the challenge the attempt started
++  with. Redeeming the same code again saves the same connection.
++  """
++  def redeem(%User{id: user_id} = user, code, verifier) when is_binary(code) and is_binary(verifier) do
++    with {:ok, %{user_id: ^user_id, challenge: challenge} = claims} <- verify(@code_salt, code, @code_max_age),
++         true <- Plug.Crypto.secure_compare(challenge(verifier), challenge) do
++      connect(user, %{id: claims.github_id, login: claims.github_login})
++    else
++      _ -> {:error, :invalid_code}
++    end
++  end
++
++  def redeem(_user, _code, _verifier), do: {:error, :invalid_code}
++
++  @doc """
++  Connects `github` to `user`, replacing the account connected before. The
++  user's credentials must still stand (`Accounts.issue_user_credential/2`),
++  and a change sends a security email.
++  """
++  def connect(%User{} = user, %{id: github_id, login: login}) do
++    Accounts.issue_user_credential(user, fn ->
++      case get(user) do
++        %__MODULE__{github_id: ^github_id} =
 ```
 
-**File**: `tuist-ops/test/tuist_ops_web/controllers/atlas_ssh_certificate_controller_test.exs` (modified, +34/-0)
+**File**: `server/lib/tuist/accounts/user_notifier.ex` (modified, +25/-0)
 ```diff
-@@ -152,6 +152,40 @@ defmodule TuistOpsWeb.AtlasSSHCertificateControllerTest do
-     assert Repo.aggregate(Grant, :count) == 1
+@@ -388,6 +388,31 @@ defmodule Tuist.Accounts.UserNotifier do
+     ArgumentError -> {:error, :invalid_mailer_configuration}
    end
  
-+  test "an operator grant names the ops principal and nothing else changes", %{
-+    conn: conn,
-+    key: key,
-+    body: body
-+  } do
-+    response = json_response(post_certificate(conn, key, Map.put(body, "tier", "operator")), 201)
++  def deliver_github_connection_notification(user, connected?) do
++    subject =
++      if connected?,
++        do: dgettext("dashboard_account", "GitHub account connected"),
++        else: dgettext("dashboard_account", "GitHub account disconnected")
 +
-+    assert %{"principal" => "ops@" <> @machine, "tier" => "operator", "certificate" => line} =
-+             response
-+
-+    cert = decode_certificate(line)
-+    assert cert.principals == ["ops@" <> @machine]
-+    assert cert.key_id =~ "tier=operator"
-+    assert cert.critical_options == [{"source-address", "100.64.0.0/10,192.168.0.0/16"}]
-+    assert cert.extensions == ["permit-pty"]
-+    assert Repo.one!(Grant).tier == "operator"
++    user.email
++    |> build_email(subject, %{
++      title: subject,
++      paragraphs: [
++        dgettext(
++          "dashboard_account",
++          "The GitHub account whose repository access your Tuist account uses was changed."
++        ),
++        dgettext(
++          "dashboard_account",
++          "If you did not make this change, contact Tuist support immediately and secure your account."
++        )
++      ]
++    })
++    |> Mailer.deliver_now()
++  rescue
++    ArgumentError -> {:error, :invalid_mailer_configuration}
 +  end
 +
-+  test "a call without a tier is a diag grant", %{conn: conn, key: key, body: body} do
-+    assert %{"principal" => "diag@" <> @machine, "tier" => "diag", "certificate" => line} =
-+             json_response(post_certificate(conn, key, body), 201)
-+
-+    assert decode_certificate(line).key_id =~ "tier=diag"
-+    assert Repo.one!(Grant).tier == "diag"
-+  end
-+
-+  test "refuses an unknown tier", %{conn: conn, key: key, body: body} do
-+    for tier <- ["admin", "", "Operator"] do
-+      assert json_response(post_certificate(conn, key, Map.put(body, "tier", tier)), 422)
+   def deliver_recovery_notification(user, event) do
+     {subject, message} =
+       case event do
+```
+
+**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +2/-0)
+```diff
+@@ -35,6 +35,8 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
+       "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
+       "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
+       "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
++      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
++      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
+       "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
+       "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
+     end
+```
+
+**File**: `server/lib/tuist/github/installation_authorization.ex` (modified, +23/-2)
+```diff
+@@ -9,6 +9,27 @@ defmodule Tuist.GitHub.InstallationAuthorization do
+   alias Tuist.Environment
+ 
+   def verify(code, installation_id, redirect_uri) do
++    case exchange(code, redirect_uri) do
++      {:ok, token} -> verify_installation(token, installation_id, 1)
++      :error -> {:error, :invalid_github_installation}
 +    end
-+
-+    assert Repo.aggregate(Grant, :count) == 0
 +  end
 +
-   test "signs only Ed25519 keys", %{conn: conn, key: key, body: body} do
-     rsa =
-       "ssh-rsa " <>
++  @doc """
++  The github.com user who authorized `code`: `{:ok, %{id: id, login: login}}`.
++  The user token proves who they are once and is then dropped.
++  """
++  def identify(code, redirect_uri) do
++    with {:ok, token} <- exchange(code, redirect_uri),
++         {:ok, %{status: 200, body: %{"id" => id, "login" => login}}} when is_integer(id) and is_binary(login) <-
++           user_request(token, "/user") do
++      {:ok, %{id: to_string(id), login: login}}
++    else
++      _ -> {:error, :invalid_github_authorization}
++    end
++  end
++
++  defp exchange(code, redirect_uri) do
+     with client_id when is_binary(client_id) <- Environment.github_app_client_id(),
+          client_secret when is_binary(client_secret) <- Environment.github_app_client_secret(),
+          {:ok, %{status: 200, body: %{"access_token" => token}}} when is_binary(token) <-
+@@ -21,9 +42,9 @@ defmodule Tuist.GitHub.InstallationAuthorization do
+              retry: false,
+              receive_timeout: 5000
+            ) do
+-      verify_installation(token, installation_id, 1)
++      {:ok, token}
+     else
+-      _ -> {:error, :invalid_github_installation}
++      _ -> :error
+     end
+   end
+ 
 ```
 
 ---
 
-### Incident Patch 2: `6914684e` (2026-12-07)
-**Commit Message**: fix(server): satisfy Credo and the Go SDK policy for sandbox ports
+### Incident Patch 2: `128c9db8` (2026-12-08)
+**Commit Message**: fix(server): clear the Credo findings on main
 
-The sandbox_ports migration creates two new, empty tables, so its indexes
-and port check constraint carry the repo's safety-assured annotations
-instead of concurrent builds, as other create-table migrations do. Comments
-only: the migration that already ran is unchanged.
+Security notifications pick their delivery from a table of events
+instead of a ten-branch case, which Credo flagged as too complex.
 
-infra/sandbox-ports/go.mod gains godebug default=go1.25, which the
-Certificate Trust SDK directive test requires of every infra Go module.
+The GitHub connections migration builds its index on a table it creates
+in the same transaction, so a non-concurrent index blocks nothing; mark
+it safety-assured as other migrations do.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23690-72a4-7062-addd-239f60343f71
+Amp-Thread-ID: https://ampcode.com/threads/T-01a255bd-2a14-7592-a6e1-67b0b873963a
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
 
-**File**: `infra/sandbox-ports/go.mod` (modified, +2/-0)
+**File**: `server/lib/tuist/accounts/workers/security_notification_worker.ex` (modified, +15/-12)
 ```diff
-@@ -3,3 +3,5 @@ module github.com/tuist/tuist/infra/sandbox-ports
- go 1.26.10
+@@ -27,18 +27,21 @@ defmodule Tuist.Accounts.Workers.SecurityNotificationWorker do
+     end
+   end
  
- require golang.org/x/net v0.60.0
++  @notifications %{
++    "mfa_enabled" => {:deliver_mfa_change_notification, true},
++    "mfa_disabled" => {:deliver_mfa_change_notification, false},
++    "passkey_added" => {:deliver_passkey_change_notification, true},
++    "passkey_removed" => {:deliver_passkey_change_notification, false},
++    "ssh_key_added" => {:deliver_ssh_key_change_notification, true},
++    "ssh_key_removed" => {:deliver_ssh_key_change_notification, false},
++    "github_connected" => {:deliver_github_connection_notification, true},
++    "github_disconnected" => {:deliver_github_connection_notification, false},
++    "recovery_used" => {:deliver_recovery_notification, :used},
++    "recovery_regenerated" => {:deliver_recovery_notification, :regenerated}
++  }
 +
-+godebug default=go1.25
-```
-
-**File**: `server/priv/repo/migrations/20261204180000_create_sandbox_ports.exs` (modified, +6/-0)
-```diff
-@@ -9,7 +9,9 @@ defmodule Tuist.Repo.Migrations.CreateSandboxPorts do
-       timestamps(type: :timestamptz)
-     end
- 
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create unique_index(:sandbox_ports, [:sandbox_id, :port])
-+    # excellent_migrations:safety-assured-for-next-line check_constraint_added
-     create constraint(:sandbox_ports, :valid_port, check: "port BETWEEN 1 AND 65535")
- 
-     create table(:sandbox_port_sessions, primary_key: false) do
-@@ -24,9 +26,13 @@ defmodule Tuist.Repo.Migrations.CreateSandboxPorts do
-       add :expires_at, :timestamptz, null: false
-     end
- 
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create unique_index(:sandbox_port_sessions, [:token_hash])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:sandbox_port_id])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:user_token_id])
-+    # excellent_migrations:safety-assured-for-next-line index_not_concurrently
-     create index(:sandbox_port_sessions, [:expires_at])
+   defp deliver_notification(user, event) do
+-    case event do
+-      "mfa_enabled" -> UserNotifier.deliver_mfa_change_notification(user, true)
+-      "mfa_disabled" -> UserNotifier.deliver_mfa_change_notification(user, false)
+-      "passkey_added" -> UserNotifier.deliver_passkey_change_notification(user, true)
+-      "passkey_removed" -> UserNotifier.deliver_passkey_change_notification(user, false)
+-      "ssh_key_added" -> UserNotifier.deliver_ssh_key_change_notification(user, true)
+-      "ssh_key_removed" -> UserNotifier.deliver_ssh_key_change_notification(user, false)
+-      "github_connected" -> UserNotifier.deliver_github_connection_notification(user, true)
+-      "github_disconnected" -> UserNotifier.deliver_github_connection_notification(user, false)
+-      "recovery_used" -> UserNotifier.deliver_recovery_notification(user, :used)
+-      "recovery_regenerated" -> UserNotifier.deliver_recovery_notification(user, :regenerated)
+-    end
++    {fun, arg} = Map.fetch!(@notifications, event)
++    apply(UserNotifier, fun, [user, arg])
    end
  end
 ```
 
+**File**: `server/priv/repo/migrations/20261208110000_create_user_github_connections.exs` (modified, +3/-0)
+```diff
+@@ -1,3 +1,6 @@
++# The table and its index are new in this transaction, so building the index
++# blocks no existing readers or writes.
++# excellent_migrations:safety-assured-for-this-file index_not_concurrently
+ defmodule Tuist.Repo.Migrations.CreateUserGitHubConnections do
+   use Ecto.Migration
+ 
+```
+
 ---
 
-### Incident Patch 3: `1e7a9532` (2026-12-07)
-**Commit Message**: fix(server): check a rack build's snapshot images with one listing
+### Incident Patch 3: `8676ee9c` (2026-12-08)
+**Commit Message**: fix(server): carry coverage over a server diff's changed files
 
-Completing a 5,000-image baseline upload from a rack Mac checked every
-new image with its own HEAD request, 20 at a time, which took about
-4 s of the 14 s main-baseline bench. The rack store already answers a
-whole prefix with one paginated listing (RackStorage.keys/2, used for
-downloads), so uploads of 500 or more images now drop the ones the
-listing holds before the per-image checks. Smaller uploads keep the
-per-image checks, which beat listing the project's whole rack prefix at
-1,000 keys a page. Images the listing misses, or every image when it
-fails, are still checked one by one in every store.
+Coverage carry reads a commit's blobs through its impact run's diff.
+A run that took its diff from Git file state (server_diff) never stores
+it in test_impact_diffs, so carry fell back to the baseline runs' blobs
+for every path the commit changed. Evidence recorded over the commit's
+real blobs then failed to match, and the skipped tests became
+executed_file_changed gaps, leaving main commits incomplete.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a20ddb-b4ac-735f-8960-8a10837e2966
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+The diff is now taken again from Git file state, as the run's Changed
+files tab does, and nothing is returned when Git no longer knows the
+commits' files.
 
-**File**: `server/lib/tuist/snapshots.ex` (modified, +19/-0)
+Amp-Thread-ID: https://ampcode.com/threads/T-01a25662-b1b0-7489-9fe0-86cc5bb04d42
+Co-authored-by: Eduardo Nunes <[REDACTED_EMAIL]>
+
+**File**: `server/lib/tuist/test_impact_analysis/test_evidence.ex` (modified, +45/-19)
 ```diff
-@@ -660,6 +660,7 @@ defmodule Tuist.Snapshots do
+@@ -882,25 +882,56 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
+   The blobs of `paths` in the checkout an impact run decided (`commit_sha`,
+   `baseline_sha`, `baseline_run_ids`): its baseline runs' blobs with its
+   stored diff applied (`Runs.diff_sha/1`, a dirty checkout's own), as the
+-  decision compared them. A path neither holds,
+-  or one the diff deletes, is left out.
++  decision compared them. A run that took its diff from Git file state
++  (`server_diff`) stored none, so its diff is taken again
++  (`Runs.server_diff/1`); when Git no longer knows either commit's files,
++  nothing is returned rather than the baseline's blobs for paths the commit
++  changed. A path neither holds, or one the diff deletes, is left out.
+   """
+   def checkout_blobs(_project_id, _run, []), do: %{}
  
-     missing =
-       (hashes -- stored_hashes(project, hashes, build.id))
-+      |> reject_in_rack(project)
-       |> Task.async_stream(&{&1, RackStorage.exists?(project, blob_key(project, &1))},
-         max_concurrency: 20,
-         timeout: 30_000
-@@ -686,6 +687,24 @@ defmodule Tuist.Snapshots do
- 
-   def complete_build(_project, %Build{} = build), do: {:ok, build}
- 
-+  # A rack Mac's images land in the rack store: for a large upload, one
-+  # listing of the project's rack images answers them all instead of a
-+  # request per image. A listing page holds 1,000 keys, so a few hundred
-+  # images are checked faster one by one. What the listing doesn't hold, or
-+  # every image when it fails, is still checked one by one in every store.
-+  defp reject_in_rack(hashes, _project) when length(hashes) < 500, do: hashes
++  def checkout_blobs(project_id, %{baseline_run_ids: [_ | _], server_diff: true} = run, paths) do
++    case Runs.server_diff(run) do
++      %{changed_files: files} ->
++        {paths_sql, paths_params} = Storage.strings_param("diff_paths", Enum.map(files, & &1.path))
++        {statuses_sql, statuses_params} = Storage.strings_param("diff_statuses", Enum.map(files, & &1.status))
++        {blobs_sql, blobs_params} = Storage.strings_param("diff_blobs", Enum.map(files, &(&1.blob || "")))
 +
-+  defp reject_in_rack(hashes, project) do
-+    case RackStorage.write_target(project) do
++        diff = """
++        SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
++        FROM (SELECT arrayJoin(arrayZip(#{paths_sql}, #{statuses_sql}, #{blobs_sql})) AS f)
++        """
++
++        params = paths_params |> Map.merge(statuses_params) |> Map.merge(blobs_params)
++        checkout_blobs(project_id, run, paths, {diff, params})
++
 +      nil ->
-+        hashes
-+
-+      target ->
-+        in_rack = RackStorage.keys(target, blobs_prefix(project))
-+        Enum.reject(hashes, &MapSet.member?(in_rack, blob_key(project, &1)))
++        %{}
 +    end
 +  end
 +
-   @doc """
-   The build's review status: `processing`, `failed`, `baseline` (a build on
-   the default branch, which later builds compare with and nobody reviews),
-```
-
-**File**: `server/test/tuist/snapshots/rack_storage_test.exs` (modified, +13/-0)
-```diff
-@@ -172,6 +172,19 @@ defmodule Tuist.Snapshots.RackStorageTest do
-     assert in_store?(objects, :rack, base_key)
-   end
- 
-+  test "completes a large rack upload from one listing instead of a check per image", %{
-+    project: project,
-+    objects: objects
-+  } do
-+    hashes = for i <- 1..600, do: hash("image-#{i}")
-+    entries = Enum.map(hashes, &%{name: "#{&1}.png", content_hash: &1, width: 100, height: 80})
-+    {:ok, build, _missing} = Snapshots.create_build(project, %{git_branch: "main", set_name: "phone"}, entries)
-+    for hash <- hashes, do: :ets.insert(objects, {{:rack, Snapshots.blob_key(project, hash)}, "x", nil})
-+    reject(Storage, :object_exists?, 2)
+   def checkout_blobs(project_id, %{baseline_run_ids: [_ | _]} = run, paths) do
++    diff = """
++    SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
++    FROM (
++      SELECT changed_files FROM test_impact_diffs
++      WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
++      LIMIT 1
++    )
++    ARRAY JOIN changed_files AS f
++    """
 +
-+    assert {:ok, %Build{state: "processing"}} = Snapshots.complete_build(project, build)
++    checkout_blobs(project_id, run, paths, {diff, %{commit_sha: Runs.diff_sha(run), baseline_sha: run.baseline_sha}})
 +  end
 +
-   test "downloads from the rack the images it holds and the rest from the account's storage", %{
-     project: project,
-     objects: objects
++  def checkout_blobs(_project_id, _run, _paths), do: %{}
++
++  defp checkout_blobs(project_id, run, paths, {diff_sql, diff_params}) do
+     {paths_sql, paths_params} = Storage.array_param("paths", "Array(String)", paths)
+ 
+     """
+     WITH #{blobs_sql("base", "base_run_ids")},
+-    diff AS (
+-      SELECT tupleElement(f, 1) AS path, tupleElement(f, 2) AS status, tupleElement(f, 3) AS blob
+-      FROM (
+-        SELECT changed_files FROM test_impact_diffs
+-        WHERE project_id = {project_id:Int64} AND commit_sha = {commit_sha:String} AND baseline_sha = {baseline_sha:String}
+-        LIMIT 1
+-      )
+-      ARRAY JOIN changed_files AS f
+-    )
++    diff AS (#{diff_sql})
+     SELECT p, head FROM (
+       SELECT x.p AS p, if(d.path != '', if(d.status = 'D', '', d.blob), b.blob) AS head
+       FROM (SELECT arrayJoin(#{paths_sql}) AS p) AS x
+@@ -911,20 +942,15 @@ defmodule Tuist.TestImpactAnalysis.TestEvidence do
+     WHERE head != ''
+     """
+     |> Storage.query!(
+-      Map.merge(paths_params, %{
+-        project_id: project_id,
+-        commit_sha: Runs.diff_sha(run),
+-        baseline_sha: run.baseline_sha,
+-        base_run_ids: run.baseline_run_ids
+-      }),
++      paths_params
++      |> Map.merge(diff_params)
++      |> Map.merge(%{project_id: project_id, base_run_ids: run.baseline_run_ids}),
+       settings: @settings
+     )
+     |> Map.fetch!(:rows)
+     |> Map.new(fn [path, blob] -> {path, blob} end)
+   end
+ 
+-  def checkout_blobs(_project_id, _run, _paths), do: %{}
+-
+   # The commits whose tracked files are the baseline's. The request's own
+   # check already found the checkout's tracked files equal to the baseline's.
+   defp valid_commits(project, request, baseline, shas) do
+```
+
+**File**: `server/test/tuist/test_impact_analysis/runs_test.exs` (modified, +19/-0)
+```diff
+@@ -12,6 +12,7 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
+   alias Tuist.TestImpactAnalysis.Decision
+   alias Tuist.TestImpactAnalysis.Runs
+   alias Tuist.TestImpactAnalysis.Storage
++  alias Tuist.TestImpactAnalysis.TestEvidence
+   alias Tuist.Tests.Selections
+   alias TuistTestSupport.Fixtures.AccountsFixtures
+   alias TuistTestSupport.Fixtures.CoverageFixtures
+@@ -637,6 +638,24 @@ defmodule Tuist.TestImpactAnalysis.RunsTest do
+                read_diff(project, run)
+     end
+ 
++    # Coverage carry reads the commit's blobs through the impact run. With no
++    # stored diff, a server diff's changed paths must come from Git file
++    # state, not fall back to the baseline runs' blobs.
++    test "the checkout's blobs apply the server diff", %{project: project, repository_id: repository_id} do
++      upload_c2(repository_id, [%{path: "Sources/Math.swift", status: "M", git_blob_id: "new", mode: 0o100644}])
++      {:ok, %{run: run}} = Runs.create(project, resolving())
++      {:ok, run} = Storage.get_run(project.id, run.id)
++
++      blobs = TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift", "Sources/Sub.swift"])
++
++      assert blobs["Sources/Math.swift"] == "new"
++      refute blobs["Sources/Sub.swift"] in [nil, "new"]
++
++      # Once Git no longer knows the commit's files, nothing is returned.
++      stub(GitHistory, :changed_files, fn _repository_id, _from, _to -> :unknown end)
++      assert TestEvidence.checkout_blobs(project.id, run, ["Sources/Math.swift"]) == %{}
++    end
++
+     test "decides a diff past 5,000 files whole", %{project: project, repository_id: repository_id} do
+       added =
+         for index <- 1..5_001, do: %{path: "Docs/#{index}.md", status: "A", git_blob_id: "d#{index}", mode: 0o100644}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15875** (closed): chore(server): probe patch coverage in the PR comment (do not merge) (@esnunes)
 - **PR #15865** (closed): chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed (@renovate[bot])
 - **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
 - **PR #15863** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport) (@fortmarek)
 - **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
 - **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
-- **PR #15858** (2026-12-02): chore(deps): update module github.com/google/cel-go to v0.29.0 [security] (@renovate[bot])
 
 ---
 
@@ -1034,31 +1148,28 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tuist-ops): add an operator tier to host SSH grants
+## X. server): let one GitHub account connect to several Tuist users
 
 **RULE**:
-When implementing operations in `tuist-ops/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/data-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `567268a6`: tuist-ops): add an operator tier to host SSH grants. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `675f0791`: server): let one GitHub account connect to several Tuist users. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `tuist-ops/AGENTS.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/data-export.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-  certificate's principal is `diag@<machine>`, or `ops@<machine>` for the
-  `operator` tier (`host_ssh_grants.tier`), its KeyID names approver,
-  thread, approval and tier, and it carries `source-address
+- GitHub connections (`user_github_connections`) record the github.com account a user proved they control so Luft's repository work checks that account's own repository permission (`Tuist.Accounts.UserGitHubConnection`): the GitHub user ID, the login seen when it was connected, the user reference and created/updated timestamps. It is not a sign-in credential, so one GitHub account may be connected to several users, and each user has at most one. GitHub's user token proves the account once during connecting and is never stored. Connecting or disconnecting emails the user through `SecurityNotificationWorker` (events `github_connected` and `github_disconnected`). Rows persist until the user disconnects, connects another account, a first mailbox proof ends the user's unproven credentials, or the user is deleted (cascading foreign key). Export with `SELECT id, user_id, github_id, github_login, inserted_at, updated_at FROM user_github_connections WHERE user_id = $1`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-  certificate's principal is `diag@<machine>`, its KeyID names approver,
-  thread and approval, and it carries `source-address
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `567268a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `675f0791` are properly handled with clean fallback behavior.

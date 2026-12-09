@@ -4,24 +4,24 @@
 {
   "source_repository": "electron/electron",
   "source_url": "https://github.com/electron/electron",
-  "source_version": "bca345b7",
+  "source_version": "6e002f82",
   "license": "MIT",
-  "timestamp": "2026-12-03T11:59:39.611Z",
+  "timestamp": "2026-12-09T03:08:08.873Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-electron-electron",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `bca345b7`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T11:59:39.611Z`  
+> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `6e002f82`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T03:08:08.873Z`  
 > **Learning ID**: `learn-github-electron-electron`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from electron/electron:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/electron-electron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/electron/electron](https://github.com/electron/electron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:59:37.818Z  
+> **Harvest Timestamp**: 2026-12-09T03:08:06.449Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 124278 stars
+- **Stars / Engagement**: 124379 stars
 
 ---
 
@@ -341,14 +341,13 @@ export default sharedTexture;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56152** (2026-12-03): **docs: add openSUSE install instructions to the C++ Linux tutorial**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ⚠️ This PR contains unsigned commits. This repository enforces [commit signatures](https://docs.github.com/en/authentication/managing-commit-signature-verification) for all incoming PRs. To get your PR merged, please sign those commits (`git rebase --exec 'git commit -S --amend --no-edit -n' @{upstream}`) and force push them to this branch (`git push --force-with-lease`)  For more information on signing commits, see GitHub's documentation on [Telling Git about your signing key](https://docs.github.com/en/authentication/managing-commit-signature-verification/telling-git-about-your-signing-key).  
-  > This PR was automatically closed because the PR template was not properly filled out. The following required sections are missing:  - `#### Description of Change` - `#### Checklist` - `#### Release Notes`  Please update your PR description to include all required sections and reopen the PR.
+- **Issue #56254** (2026-12-08): **fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage**
+  *Symptoms*: #### Description of Change  Fixes #56072.  Since #52964, every subframe with `nodeIntegrationInSubFrames` gets its own `ElectronBindings`, freed together with the frame. `BindTo()` bound `process.activateUvLoop` and `process.getCPUUsage` to that object with `base::Unretained`, but the JS functions can outlive the frame: another frame can hold one and call it after the subframe is removed, which runs on freed memory and crashes the renderer (`Detected dangling raw_ptr in unretained`).  - **`activateUvLoop`** is bound through a `WeakPtr`, so it does nothing once its `ElectronBindings` is freed. It also returns early when the calling context's `node::Environment` is gone or can no longer call into JS. That covers a reloaded first main frame, which borrows the process-lifetime `ElectronBindings`: a `window.open()` child holding the opener's `activateUvLoop` would otherwise queue a null environment and crash in `OnCallNextTick`. - **`getCPUUsage`** now measures with one process-wide `base::ProcessMetrics` behind a lock, as the docs already describe ("Every caller in the process shares that interval"). It always returns a `CPUUsage` object and no longer depends on per-object metrics, so `ElectronBindings`, the sandboxed renderer client and the service-worker preload realm drop their `metrics_` members.  Specs in `spec/node.spec.ts` keep a removed iframe's `process.activateUvLoop` / `process.getCPUUsage` and call it, and have a `window.open()` child call a reloaded opener's `process
 
-- **Issue #56151** (2026-12-03): **chore: cherry-pick 109 changes from angle, chromium, dawn, dxc, leveldb, skia and v8**
-  *Symptoms*: #### Description of Change  Backports the following changes:  * [`068becc8e39b`](https://chromium-review.googlesource.com/c/angle/angle/+/8785027) from angle — GL: Read the last row separately when a pack fills its buffer * [`686adbb2a398`](https://chromium-review.googlesource.com/c/angle/angle/+/8811041) from angle — [M156] Translator: Wrap struct constructors after return * [`0ffc161d3955`](https://chromium-review.googlesource.com/c/angle/angle/+/8762798) from angle — GL: Pause transform feedback before forcing program binding * [`19db44ea67cf`](https://chromium-review.googlesource.com/c/angle/angle/+/8466369) from angle — GL: Read pixels via scratch FBO for MRT * [`1e26cb4cf2d7`](https://chromium-review.googlesource.com/c/angle/angle/+/8770418) from angle — GL: Don't skip 3D texture recreation without glCopyImageSubData * [`2bc9dd59aead`](https://chromium-review.googlesource.com/c/angle/angle/+/8750101) from angle — Vulkan: Reset all cached default attribs on VAO bind * [`30a546e7880a`](https://chromium-review.googlesource.com/c/angle/angle/+/8717648) from angle — GL: Recreate 3D texture on depth increase from zero-extent level * [`6f9142504805`](https://chromium-review.googlesource.com/c/angle/angle/+/8834436) from angle — Translator: Don't multiply variable field counts by array size * [`745ee992bd53`](https://chromium-review.googlesource.com/c/angle/angle/+/8750102) from angle — Vulkan: Skip streamed attribs in XFB write hazard check * [`8cf27555267d`](https://chromium-
+- **Issue #56250** (2026-12-08): **chore: bump chromium to 161.0.8207.0 (main)**
+  *Symptoms*: Updating Chromium to 161.0.8207.0.  See [all changes in 161.0.8206.0..161.0.8207.0](https://chromium.googlesource.com/chromium/src/+log/161.0.8206.0..161.0.8207.0?n=10000&pretty=fuller)  <!-- Original-Version: 161.0.8206.0 -->  Notes: Updated Chromium to 161.0.8207.0.
+  **Post-Mortem & Fix Analysis**:
+  > **Release Notes Persisted**  > Updated Chromium to 161.0.8207.0.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -365,399 +364,665 @@ export default sharedTexture;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2398db9` (2026-12-01)
-**Commit Message**: fix: position the video Picture-in-Picture mute button (#56089)
+### Incident Patch 1: `6e002f82` (2026-12-08)
+**Commit Message**: fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage (#56254)
 
-* fix: position the video Picture-in-Picture mute button
+* fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage
 
-Chromium 148 (CL 7682308), shipped in Electron 42, added a mute button
-to the video Picture-in-Picture window and positioned it relative to
-the live caption button. picture-in-picture.patch compiles the live
-caption code out with #if 0, and the mute button's SetPosition() call
-sits inside that same block. The button was still created, since
-media::kPictureInPictureMuteControl is enabled by default, but it was
-never positioned. It stayed at (0,0), on top of the favicon and source
-title.
+Each subframe with nodeIntegrationInSubFrames gets its own ElectronBindings,
+which is freed with the frame. Its process.activateUvLoop and
+process.getCPUUsage were bound with base::Unretained, so another frame holding
+one of those functions could call it after the subframe was removed and run
+on freed memory.
 
-Close the #if 0 block before the live caption code and position the
-mute button in the slot the live caption button would have used, at
-the trailing edge of the bottom controls. Views mirrors it to the
-bottom-left in right-to-left locales.
+Bind both through a WeakPtr instead: a stale activateUvLoop does nothing and a
+stale getCPUUsage returns undefined.
 
-Add a testing-only getVideoPictureInPictureLayoutForTesting() binding
-that returns the logical bounds of the window's controls, and a spec
-that checks the mute button is on the bottom row at the trailing edge,
-below the source title. The spec fails without the fix (the button is
-at x = 0) and passes with it.
+Fixes #56072.
 
-Fixes #56006
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Assisted-By: Claude
+* fix: share one process-wide ProcessMetrics and guard a torn-down environment
 
-**File**: `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch` (modified, +5/-5)
+- process.getCPUUsage now measures with a single process-wide, locked
+  base::ProcessMetrics, so it always returns a CPUUsage object (never
+  undefined), matches the documented shared interval, and no longer binds to
+  per-object metrics in ElectronBindings, the sandboxed renderer client or the
+  service-worker preload realm.
+- process.activateUvLoop returns early when the calling context's
+  node::Environment is gone or can no longer call i
+
+**File**: `shell/common/api/electron_bindings.cc` (modified, +43/-27)
 ```diff
-@@ -163,7 +163,7 @@ index 7c391b3c037e891a6c190a283ed06afc7d9c38f6..d84a22bb14a8100182bd6ccc716812bb
-  
-    // The display of the opener window, cached during
- diff --git a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
--index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562cd83a7644 100644
-+index f65754495ecce2694a4b47eb45e4c06311c06899..39be540a20c43b01cb7eee2ee998d2844a8ed179 100644
- --- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
- +++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
- @@ -118,8 +118,10 @@ constexpr gfx::Size kMinWindowSize(284, 160);
-@@ -276,23 +276,23 @@ index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562c
-  
-    // Notify the controller that the bounds have changed.
-    controller_->UpdateLayerBounds();
--@@ -1814,6 +1830,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-+@@ -1825,6 +1841,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-    non_client_view()->frame_view()->UpdateWindowRoundedCorners();
-  #endif
-  
- +#if BUILDFLAG(GOOGLE_CHROME_BRANDING)
-    // If there is an existing overlay view, remove it now.
-    RemoveOverlayViewIfExists();
-  
--@@ -1835,6 +1852,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-+@@ -1846,6 +1863,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-      overlay_view_->ShowBubble(GetNativeView());
-      SetBounds(CalculateAndUpdateWindowBounds());
-    }
- +#endif
-  
-    // When the window is first shown, make the title and top controls
-    // visible for a few seconds.
--@@ -2432,10 +2450,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
-+@@ -2443,10 +2461,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
-  }
-  
-  bool VideoOverlayWindowViews::IsOverlayViewShown() const {
-@@ -308,7 +308,7 @@ index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562c
-    if (overlay_view_) {
-      // Remove and delete the outgoing view.  Note the trailing `T` on the method
-      // name -- this removes `overlay_view_` and returns a unique_ptr to it which
--@@ -2444,6 +2467,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
-+@@ -2455,6 +2478,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
-      GetContentsView()->RemoveChildViewT(overlay_view_.ExtractAsDangling());
-      OnSizeConstraintsChanged();
-    }
-```
-
-**File**: `patches/chromium/picture-in-picture.patch` (modified, +19/-8)
-```diff
-@@ -46,7 +46,7 @@ index ffaf5f5f5f68ab6811c115ef66c8eb8f7f370027..6a43f6b515aacac600e3928a33bda6ed
-                  ui::ImageModel::FromVectorIcon(*icon, kColorPipWindowForeground,
-                                                 kCloseButtonIconSize));
- diff --git a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
--index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683c4a8147e 100644
-+index b402f16f5c694bf54ce554f832ef556878603376..f65754495ecce2694a4b47eb45e4c06311c06899 100644
- --- a/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
- +++ b/chrome/browser/ui/views/overlay/video_overlay_window_views.cc
- @@ -18,14 +18,18 @@
-@@ -168,15 +168,26 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
-    live_status_->SetPosition(timestamp_position);
-    live_status_->SetMaximumWidthSingleLine(max_timestamp_width);
-    live_status_->SetSize(
--@@ -1727,7 +1740,6 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
-+@@ -1727,7 +1740,17 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
-             .width(),
-         kTimestampHeight});
-    live_status_->SetVisible(is_live_);
- -
-++#endif
-++  // Electron does not create the live caption button, so place the mute
-++  // button in its spot at the trailing edge of the bottom controls.
-++  if (toggle_mute_button_) {
-++    toggle_mute_button_->SetPosition(
-++        {bottom_controls_bounds.right() - kBottomControlsHorizontalMargin -
-++             kActionButtonSize.width(),
-++         bottom_controls_bounds.bottom() - kBottomControlsVerticalMargin -
-++             kActionButtonSize.height()});
-++  }
-++#if 0
-    gfx::Rect live_caption_button_bounds(
-        bottom_controls_bounds.right() - kBottomControlsHorizontalMargin -
-            kActionButtonSize.width(),
--@@ -1746,7 +1758,7 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
-+@@ -1746,7 +1769,7 @@ void VideoOverlayWindowViews::OnUpdateControlsBounds() {
-    live_caption_dialog_->SetPosition(
-        {live_caption_button_bounds.right() - live_caption_dialog_->width(),
-         live_caption_button_bounds.y() - live_caption_dialog_->height()});
-@@ -185,7 +196,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
-    // The play/pause button and replay/forward 10 seconds buttons should not be
-    // visible while dragging the progress bar or for live media.
-    const bool is_dragging_progress_bar =
--@@ -2176,14 +2188,20 @@ gfx::Rect VideoOverlayWindowViews::GetProgressViewBounds() {
-+@@ -2176,14 +2199,20 @@ gfx::Rect VideoOverlayWindowViews::GetProgressViewBounds() {
-  }
-  
-  gfx::Rect VideoOverlayWindowViews::GetLiveCaptionButtonBounds() {
-@@ -206,15 +217,15 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
-  }
-  
-  gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
--@@ -2195,6 +2213,7 @@ gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
-+@@ -2195,6 +2224,7 @@ gfx::Rect VideoOverlayWindowViews::GetToggleMuteButtonBounds() {
-  
-  bool VideoOverlayWindowViews::HasHighMediaEngagement(
-      const url::Origin& origin) const {
- +#if 0
-    MediaEngagementService* service =
-        MediaEngagementService::Get(Profile::FromBrowserContext(
-            GetController()->GetWebContents()->GetBrowserContext()));
--@@ -2203,6 +2222,8 @@ bool VideoOverlayWindowViews::HasHighMediaEngagement(
-+@@ -2203,6 +2233,8 @@ bool VideoOverlayWindowViews::HasHighMediaEngagement(
-    }
-  
-    return service->HasHighEngagement(origin);
-@@ -223,7 +234,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
-  }
-  
-  bool VideoOverlayWindowViews::IsTrustedForMediaPlayback() const {
--@@ -2469,11 +2490,14 @@ void VideoOverlayWindowViews::UpdateTimestampLabel(base::TimeDelta current_time,
-+@@ -2469,11 +2501,14 @@ void VideoOverlayWindowViews::UpdateTimestampLabel(base::TimeDelta current_time,
-  }
-  
-  void VideoOverlayWindowViews::OnLiveCaptionButtonPressed() {
-@@ -238,7 +249,7 @@ index b402f16f5c694bf54ce554f832ef556878603376..b46c56ac49219df7be1fd3b158539683
-    if (wanted_visibility == live_caption_dialog_->GetVisible()) {
-      return;
-    }
--@@ -2506,6 +2530,7 @@ void VideoOverlayWindowViews::SetLiveCaptionDialogVisibility(
-+@@ -2506,6 +2541,7 @@ void VideoOverlayWindowViews::SetLiveCaptionDialogVisibility(
-    if (toggle_mute_button_) {
-      toggle_mute_button_->SetEnabled(!wanted_visibility);
-    }
-```
-
-**File**: `shell/common/api/electron_api_testing.cc` (modified, +45/-0)
-```diff
-@@ -23,14 +23,19 @@
- #include "base/task/sequenced_task_runner.h"
- #include "build/build_config.h"
- #include "chrome/browser/browser_process.h"
-+#include "chrome/browser/picture_in_picture/picture_in_picture_window_manager.h"
-+#include "chrome/browser/ui/views/overlay/toggle_mute_button.h"
-+#include "chrome/browser/ui/views/overlay/video_overlay_window_views.h"
- #include "components/prefs/pref_service.h"
- #include "content/browser/media/capture/screenshot_capture_request_impl.h"  // nogncheck
- #include "content/browser/network_service_instance_impl.h"  // nogncheck
- #include "content/public/browser/browser_task_traits.h"
- #include "content/public/browser/browser_thread.h"
- #include "content/public/browser/desktop_capture.h"
- #include "content/public/browser/network_service_instance.h"
-+#include "content/public/browser/picture_in_picture_window_controller.h"
- #include "content/public/browser/storage_partition.h"
-+#include "content/public/browser/video_picture_in_picture_window_controller.h"
- #include "content/public/common/content_switches.h"
- #include "gin/array_buffer.h"
- #include "shell/browser/api/electron_api_session.h"
-@@ -43,6 +48,8 @@
- #include "shell/browser/window_list.h"
- #include "shell/common/callback_util.h"
- #include "shell/common/gin_converters/callback_converter.h"
-+#include "shell/common/gin_converters/content_converter.h"
-+#include "shell/common/gin_converters/gfx_converter.h"
- #include "shell/common/gin_helper/dictionary.h"
- #include "shell/common/gin_helper/error_thrower.h"
- #include "shell/common/gin_helper/function_template.h"
-@@ -51,6 +58,7 @@
- #include "shell/common/node_includes.h"
- #include "shell/common/v8_code_cache_test_helpers.h"  // nogncheck
- #include "ui/accessibility/platform/ax_platform.h"
-+#include "ui/views/controls/label.h"
- #include "v8/include/cppgc/allocation.h"
- #include "v8/include/cppgc/persistent.h"
- #include "v8/include/v8-cppgc.h"
-@@ -607,6 +615,41 @@ void TriggerV8FatalError(v8::Isolate* isolate) {
-   v8::Object::New(isolate)->SetInternalField(0, v8::Undefined(isolate));
+@@ -5,11 +5,16 @@
+ #include "shell/common/api/electron_bindings.h"
+ 
+ #include <algorithm>
++#include <memory>
++#include <optional>
+ #include <utility>
+ 
+ #include "base/files/file.h"
++#include "base/no_destructor.h"
+ #include "base/process/process.h"
+ #include "base/process/process_handle.h"
++#include "base/process/process_metrics.h"
++#include "base/synchronization/lock.h"
+ #include "base/system/sys_info.h"
+ #include "electron/mas.h"
+ #include "services/resource_coordinator/public/cpp/memory_instrumentation/global_memory_dump.h"
+@@ -34,15 +39,13 @@ namespace electron {
+ ElectronBindings::ElectronBindings(uv_loop_t* loop) {
+   uv_async_init(loop, call_next_tick_async_.get(), OnCallNextTick);
+   call_next_tick_async_.get()->data = this;
+-  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
  }
  
-+// Lays out the video Picture-in-Picture window opened by |web_contents| and
-+// returns the logical (unmirrored, so the same in RTL locales) bounds of its
-+// controls. The title and playback control containers both cover the window
-+// from its origin, so their children's bounds are window-relative. Returns
-+// null if |web_contents| has no video Picture-in-Picture window open.
-+v8::Local<v8::Value> GetVideoPictureInPictureLayoutForTesting(
-+    v8::Isolate* isolate,
-+    content::WebContents* web_contents) {
-+  // Check that |web_contents| owns the active session, and that it is a video
-+  // session (a document session has a child WebContents), so that this getter
-+  // never attaches a new Picture-in-Picture controller to |web_contents|.
-+  auto* manager = PictureInPictureWindowManager::GetInstance();
-+  if (!web_contents || manager->GetWebContents() != web_contents ||
-+      manager->GetChildWebContents())
-+    return v8::Null(isolate);
-+  auto* controller = content::PictureInPictureWindowController::
-+      GetOrCreateVideoPictureInPictureController(web_contents);
-+  // Electron always creates video Picture-in-Picture windows with
-+  // CreateVideoOverlayWindow(), which returns a VideoOverlayWindowViews.
-+  auto* window =
-+      static_cast<VideoOverlayWindowViews*>(controller->GetWindowForTesting());
-+  if (!window || !window->IsVisible())
-+    return v8::Null(isolate);
+ ElectronBindings::~ElectronBindings() = default;
+ 
+ // static
+ void ElectronBindings::BindProcess(v8::Isolate* isolate,
+-                                   gin_helper::Dictionary* process,
+-                                   base::ProcessMetrics* metrics) {
++                                   gin_helper::Dictionary* process) {
+   // These bindings are shared between sandboxed & unsandboxed renderers
+   process->SetMethod("crash", &Crash);
+   process->SetMethod("hang", &Hang);
+@@ -55,9 +58,7 @@ void ElectronBindings::BindProcess(v8::Isolate* isolate,
+   process->SetMethod("getSystemMemoryInfo", &GetSystemMemoryInfo);
+   process->SetMethod("getSystemVersion",
+                      &base::SysInfo::OperatingSystemVersion);
+-  process->SetMethod("getCPUUsage",
+-                     base::BindRepeating(&ElectronBindings::GetCPUUsage,
+-                                         base::Unretained(metrics)));
++  process->SetMethod("getCPUUsage", &GetCPUUsage);
+ 
+ #if IS_MAS_BUILD()
+   process->SetReadOnly("mas", true);
+@@ -72,15 +73,15 @@ void ElectronBindings::BindProcess(v8::Isolate* isolate,
+ void ElectronBindings::BindTo(v8::Isolate* isolate,
+                               v8::Local<v8::Object> process) {
+   gin_helper::Dictionary dict(isolate, process);
+-  BindProcess(isolate, &dict, metrics_.get());
++  BindProcess(isolate, &dict);
+ 
+   dict.SetMethod<&TakeHeapSnapshot>("takeHeapSnapshot");
+ #if BUILDFLAG(IS_POSIX)
+   dict.SetMethod<&base::IncreaseFdLimitTo>("setFdLimit");
+ #endif
+   dict.SetMethod("activateUvLoop",
+                  base::BindRepeating(&ElectronBindings::ActivateUVLoop,
+-                                     base::Unretained(this)));
++                                     weak_factory_.GetWeakPtr()));
+ }
+ 
+ void ElectronBindings::EnvironmentDestroyed(node::Environment* env) {
+@@ -89,6 +90,10 @@ void ElectronBindings::EnvironmentDestroyed(node::Environment* env) {
+ 
+ void ElectronBindings::ActivateUVLoop(v8::Isolate* isolate) {
+   node::Environment* env = node::Environment::GetCurrent(isolate);
++  // A function held past its frame's teardown runs in a context whose
++  // environment is already freed, or about to be.
++  if (!env || !env->can_call_into_js())
++    return;
+   if (std::ranges::contains(pending_next_ticks_, env))
+     return;
+ 
+@@ -272,29 +277,40 @@ void ElectronBindings::DidReceiveMemoryDump(
+ }
+ 
+ // static
+-v8::Local<v8::Value> ElectronBindings::GetCPUUsage(
+-    base::ProcessMetrics* metrics,
+-    v8::Isolate* isolate) {
+-  auto dict = gin_helper::Dictionary::CreateEmpty(isolate);
+-  int processor_count = base::SysInfo::NumberOfProcessors();
+-
++v8::Local<v8::Value> ElectronBindings::GetCPUUsage(v8::Isolate* isolate) {
++  // One measurement interval for the whole process, shared by every caller on
++  // every thread, and never freed underneath a function that outlives a frame.
++  struct LockedMetrics {
++    base::Lock lock;
++    std::unique_ptr<base::ProcessMetrics> metrics =
++        base::ProcessMetrics::CreateCurrentProcessMetrics();
++  };
++  static base::NoDestructor<LockedMetrics> state;
 +
-+  window->OnUpdateControlsBounds();
++  std::optional<double> cumulative_cpu_usage;
+   // Default usage percentage to 0 for compatibility
+-  double usagePercent = 0;
+-  if (auto usage = metrics->GetCumulativeCPUUsage(); usage.has_value()) {
+-    dict.Set("cumulativeCPUUsage", usage->InSecondsF());
+-    usagePercent = metrics->GetPlatformIndependentCPUUsage(*usage);
+-  }
+-
+-  dict.Set("percentCPUUsage", usagePercent / processor_count);
+-
+-  // NB: This will throw NOTIMPLEMENTED() on Windows
+-  // For backwards compatibility, we'll return 0
++  double usage_percent = 0;
++  int idle_wakeups = 0;
++  {
++    base::AutoLock auto_lock(state->lock);
++    if (auto usage = state->metrics->GetCumulativeCPUUsage();
++        usage.has_value()) {
++      cumulative_cpu_usage = usage->InSecondsF();
++      usage_percent = state->metrics->GetPlatformIndependentCPUUsage(*usage);
++    }
++    // NB: This will throw NOTIMPLEMENTED() on Windows
++    // For backwards compatibility, we'll return 0
+ #if !BUILDFLAG(IS_WIN)
+-  dict.Set("idleWakeupsPerSecond", metrics->GetIdleWakeupsPerSecond());
+-#else
+-  dict.Set("idleWakeupsPerSecond", 0);
++    idle_wakeups
+```
+
+**File**: `shell/common/api/electron_bindings.h` (modified, +8/-6)
+```diff
+@@ -9,7 +9,7 @@
+ #include <memory>
+ 
+ #include "base/memory/raw_ptr.h"
+-#include "base/process/process_metrics.h"
++#include "base/memory/weak_ptr.h"
+ #include "services/resource_coordinator/public/mojom/memory_instrumentation/memory_instrumentation.mojom-forward.h"
+ #include "shell/common/node_bindings.h"
+ #include "shell/common/uv_includes.h"
+@@ -51,8 +51,7 @@ class ElectronBindings {
+   void EnvironmentDestroyed(node::Environment* env);
+ 
+   static void BindProcess(v8::Isolate* isolate,
+-                          gin_helper::Dictionary* process,
+-                          base::ProcessMetrics* metrics);
++                          gin_helper::Dictionary* process);
+ 
+   static void Crash();
+ 
+@@ -69,8 +68,7 @@ class ElectronBindings {
+   static v8::Local<v8::Value> GetSystemMemoryInfo(v8::Isolate* isolate);
+   static v8::Local<v8::Promise> GetProcessMemoryInfo(v8::Isolate* isolate);
+   static v8::Local<v8::Value> GetBlinkMemoryInfo(v8::Isolate* isolate);
+-  static v8::Local<v8::Value> GetCPUUsage(base::ProcessMetrics* metrics,
+-                                          v8::Isolate* isolate);
++  static v8::Local<v8::Value> GetCPUUsage(v8::Isolate* isolate);
+   static bool TakeHeapSnapshot(v8::Isolate* isolate,
+                                const base::FilePath& file_path);
+ 
+@@ -80,7 +78,11 @@ class ElectronBindings {
+ 
+   UvHandle<uv_async_t> call_next_tick_async_;
+   std::list<raw_ptr<node::Environment>> pending_next_ticks_;
+-  std::unique_ptr<base::ProcessMetrics> metrics_;
 +
-+  auto result = gin_helper::Dictionary::CreateEmpty(isolate);
-+  result.Set("windowSize", window->GetBounds().size());
-+  result.Set("originBounds", window->origin_for_testing()->bounds());
-+  if (window->toggle_mute_button_for_testing())
-+    result.Set("muteButtonBounds",
-+               window->toggle_mute_button_for_testing()->bounds());
-+  return result.GetHandle();
++  // A subframe's ElectronBindings is freed with the frame, but the
++  // activateUvLoop function BindTo() installs can outlive it, so it holds a
++  // weak reference.
++  base::WeakPtrFactory<ElectronBindings> weak_factory_{this};
+ };
+ 
+ }  // namespace electron
+```
+
+**File**: `shell/renderer/electron_sandboxed_renderer_client.cc` (modified, +2/-3)
+```diff
+@@ -7,7 +7,7 @@
+ #include <iterator>
+ 
+ #include "base/command_line.h"
+-#include "base/process/process_metrics.h"
++#include "base/process/process_handle.h"
+ #include "components/cdm/renderer/key_system_support_update.h"
+ #include "content/public/renderer/render_frame.h"
+ #include "shell/common/api/electron_bindings.h"
+@@ -39,7 +39,6 @@ constinit thread_local ServiceWorkerData* service_worker_data = nullptr;
+ ElectronSandboxedRendererClient::ElectronSandboxedRendererClient() {
+   // Explicitly register electron's builtin bindings.
+   NodeBindings::RegisterBuiltinBindings();
+-  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
+ }
+ 
+ ElectronSandboxedRendererClient::~ElectronSandboxedRendererClient() = default;
+@@ -50,7 +49,7 @@ void ElectronSandboxedRendererClient::SetUpPreloadEnvironment(
+     content::RenderFrame* render_frame,
+     const mojom::RendererStartupDataPtr& startup_data) {
+   auto process = gin_helper::Dictionary::CreateEmpty(isolate);
+-  ElectronBindings::BindProcess(isolate, &process, metrics_.get());
++  ElectronBindings::BindProcess(isolate, &process);
+   BindProcess(isolate, &process, render_frame);
+   process.SetMethod<&preload_utils::Uptime>("uptime");
+   process.Set("argv", base::CommandLine::ForCurrentProcess()->argv());
+```
+
+**File**: `shell/renderer/electron_sandboxed_renderer_client.h` (modified, +0/-6)
+```diff
+@@ -10,10 +10,6 @@
+ #include "shell/renderer/renderer_client_base.h"
+ #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+ 
+-namespace base {
+-class ProcessMetrics;
+-}
+-
+ namespace electron {
+ 
+ class ElectronSandboxedRendererClient : public RendererClientBase {
+@@ -67,8 +63,6 @@ class ElectronSandboxedRendererClient : public RendererClientBase {
+   void EmitProcessEvent(content::RenderFrame* render_frame,
+                         const char* event_name);
+ 
+-  std::unique_ptr<base::ProcessMetrics> metrics_;
+-
+   // Getting main script context from web frame would lazily initializes
+   // its script context. Doing so in a web page without scripts would trigger
+   // assertion, so we have to keep a book of injected web frames.
+```
+
+**File**: `shell/renderer/preload_realm_context.cc` (modified, +2/-4)
+```diff
+@@ -6,7 +6,7 @@
+ 
+ #include "base/command_line.h"
+ #include "base/containers/span.h"
+-#include "base/process/process_metrics.h"
++#include "base/process/process_handle.h"
+ #include "mojo/public/cpp/base/big_buffer.h"
+ #include "shell/common/api/electron_bindings.h"
+ #include "shell/common/gin_helper/dictionary.h"
+@@ -63,7 +63,6 @@ class PreloadRealmLifetimeController
+     blink::Supplement<blink::ExecutionContext>::ProvideTo(
+         *preload_realm_global_scope, this);
+ 
+-    metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
+     RunInitScript();
+   }
+ 
+@@ -175,7 +174,7 @@ class PreloadRealmLifetimeController
+     }
+ 
+     gin_helper::Dictionary process = gin::Dictionary::CreateEmpty(isolate);
+-    ElectronBindings::BindProcess(isolate, &process, metrics_.get());
++    ElectronBindings::BindProcess(isolate, &process);
+     process.SetMethod<&preload_utils::Uptime>("uptime");
+     process.Set("argv", base::CommandLine::ForCurrentProcess()->argv());
+     process.Set("pid", base::GetCurrentProcId());
+@@ -207,7 +206,6 @@ class PreloadRealmLifetimeController
+   blink::Member<blink::PreloadRealmGlobalScope> preload_realm_global_scope_;
+   blink::Member<blink::ScriptState> preload_realm_script_state_;
+ 
+-  std::unique_ptr<base::ProcessMetrics> metrics_;
+   raw_ptr<ServiceWorkerData, DanglingUntriaged> service_worker_data_;
+ };
+ 
+```
+
+**File**: `spec/node.spec.ts` (modified, +70/-0)
+```diff
+@@ -720,6 +720,76 @@ describe('node feature', () => {
+       });
+     }
+ 
++    // A subframe has its own ElectronBindings, freed with the frame, while the
++    // process methods bound to it can be kept alive by another frame.
++    for (const method of ['activateUvLoop', 'getCPUUsage']) {
++      it(`does not crash when calling a removed iframe's process.${method}`, async () => {
++        const w = new BrowserWindow({
++          show: false,
++          webPreferences: {
++            sandbox: false,
++            nodeIntegration: true,
++            contextIsolation: false,
++            nodeIntegrationInSubFrames: true
++          }
++        });
++        const gone = once(w.webContents, 'render-process-gone') as Promise<
++          [Electron.Event, Electron.RenderProcessGoneDetails]
++        >;
++        await w.loadFile(path.join(fixtures, 'pages', 'blank.html'));
++        const called = w.webContents.executeJavaScript(`new Promise((resolve, reject) => {
++          const frame = document.createElement('iframe');
++          frame.src = 'base-page.html';
++          frame.onload = () => {
++            try {
++              const fn = frame.contentWindow.process.${method};
++              fn();
++              frame.remove();
++              // Let the frame's environment be freed, if that was deferred.
++              setTimeout(() => {
++                try {
++                  const value = fn();
++                  resolve(${method === 'getCPUUsage'} ? typeof value.percentCPUUsage : 'called');
++                } catch (error) {
++                  reject(error);
++                }
++              }, 100);
++            } catch (error) {
++              reject(error);
++            }
++          };
++          document.body.appendChild(frame);
++        })`);
++        const result = await Promise.race([called, gone.then(([, details]) => `render process ${details.reason}`)]);
++        // getCPUUsage still returns a CPUUsage object.
++        expect(result).toBe(method === 'getCPUUsage' ? 'number' : 'called');
++      });
++    }
++
++    // The first main frame borrows the process-lifetime ElectronBindings, so
++    // its activateUvLoop stays bound after a reload while its node::Environment
++    // is gone.
++    it("does not crash when calling a reloaded opener's process.activateUvLoop", async () => {
++      const { w, errors } = await openWindow();
++      const child = await openChild(w, 'base-page.html');
++      const gone = once(w.webContents, 'render-process-gone') as Promise<
++        [Electron.Event, Electron.RenderProcessGoneDetails]
++      >;
++      await child.webContents.executeJavaScript(
++        'window.openerActivate = window.opener.process.activateUvLoop; undefined'
++      );
++      w.webContents.reload();
++      await once(w.webContents, 'did-finish-load');
++      const called = (async () => {
++        await child.webContents.executeJavaScript('window.openerActivate(); undefined');
++        await exerciseLoop(w.webContents);
++        return 'called';
++      })();
++      const result = await Promise.race([called, gone.then(([, details]) => `render process ${details.reason}`)]);
++      expect(result).toBe('called');
++      expect(errors).toEqual([]);
++    });
++
+     it('runs preload promise reactions and nextTick callbacks before page scripts', async () => {
+       const w = new BrowserWindow({
+         show: false,
+```
+
+---
+
+### Incident Patch 2: `7cb7e3e9` (2026-12-08)
+**Commit Message**: docs: add patch-hygiene guidelines to minimize upstream merge conflicts (#56247)
+
+docs: add patch-shear guidelines to CLAUDE.md, patch docs, and upgrade skills
+
+Document concrete techniques for crafting patches that minimize upstream
+merge conflicts ("patch shear") across Chromium, Node.js, and V8 rolls:
+avoiding upstream edits when Electron-side hooks work, preferring new
+files over editing upstream files, minimizing hunk count, preferring pure
+insertions over modifying existing lines, anchoring at low-churn
+boundaries, avoiding intra-stack patch coupling, and isolating
+upstreamable fixes.
+
+Place the concise rules in root CLAUDE.md so they are always loaded when
+editing upstream trees outside patches/, the full guidance in
+docs/development/patches.md for human and agent reference, and a brief
+cross-reference in both upgrade skills' patch-analysis references.
+
+Co-authored-by: Copilot <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/electron-chromium-upgrade/references/patch-analysis.md` (modified, +7/-0)
+```diff
+@@ -33,6 +33,13 @@ When resolving a patch conflict, do NOT blindly preserve the patch's old code. I
+    purpose is "add a feature flag guard", add only the guard — don't also
+    restore old code inside the guard that upstream separately removed.
+ 
++4. **Minimize patch shear while adapting.** When re-anchoring or adapting a
++   conflicting patch, follow the patch-hygiene rules in
++   `docs/development/patches.md#minimizing-patch-shear`: prefer fewer hunks,
++   pure insertions over editing existing upstream lines, new files for
++   substantial new logic, and upstream context anchors rather than coupling to
++   adjacent Electron patches.
++
+ ### Lesson: Upstream Removals Break Patch References
+ 
+ - **Trigger:** Patch conflict involves an upstream refactor (not just context drift)
+```
+
+**File**: `.claude/skills/electron-node-upgrade/references/patch-analysis.md` (modified, +7/-0)
+```diff
+@@ -34,6 +34,13 @@ When resolving a patch conflict, do NOT blindly preserve the patch's old code. I
+    purpose is "add BoringSSL compatibility", add only the compatibility
+    layer — don't also restore old code that upstream separately removed.
+ 
++4. **Minimize patch shear while adapting.** When re-anchoring or adapting a
++   conflicting patch, follow the patch-hygiene rules in
++   `docs/development/patches.md#minimizing-patch-shear`: prefer fewer hunks,
++   pure insertions over editing existing upstream lines, new files for
++   substantial new logic, and upstream context anchors rather than coupling to
++   adjacent Electron patches.
++
+ ### Lesson: Upstream Removals Break Patch References
+ 
+ - **Trigger:** Patch conflict involves an upstream refactor (not just context drift)
+```
+
+**File**: `CLAUDE.md` (modified, +12/-0)
+```diff
+@@ -130,6 +130,18 @@ patches/{target}/*.patch  →  [e sync --3]  →  target repo commits
+ - Never change TODO assignees (`TODO(name)` must retain original name)
+ - Each patch file includes commit message explaining its purpose
+ 
++**Minimizing patch shear** (see `docs/development/patches.md#minimizing-patch-shear`):
++
++Craft patches to lower the odds of upstream merge conflicts across Chromium and Node.js rolls:
++
++- Avoid patching upstream when an Electron-side mechanism (subclassing, delegates, GN overrides/deps) works cleanly; be cautious about copying upstream files into `chromium_src/`, since forked copies silently miss upstream fixes instead of failing loudly on roll — prefer a small patch over a forked copy
++- Prefer **new files** over editing upstream files: put new logic in Electron or a new file and leave a minimal call-site or include hook in the upstream file
++- Prefer **fewer hunks** over more hunks
++- Prefer **pure insertions** over modifying existing lines (e.g., append a separate `defines += [...]` block instead of adding a trailing comma to the last item of an upstream list)
++- Anchor hunks at **low-churn boundaries** (`git log` the target file first) rather than inside frequently edited lists or blocks
++- Avoid **intra-stack patch coupling**: do not anchor a new patch's context on lines added by another Electron patch (especially temporary or upstreamed ones) when a nearby upstream anchor exists
++- Keep **upstreamable fixes** in their own small patch rather than bundling them into a permanent Electron-only patch, so they drop cleanly once merged upstream
++
+ **Creating/modifying patches:**
+ 
+ 1. Make changes in the target repo (e.g., `../` for Chromium)
+```
+
+**File**: `docs/development/patches.md` (modified, +12/-0)
+```diff
+@@ -12,6 +12,18 @@ Every patch in Electron is a maintenance burden. When upstream code changes, pat
+ 
+ In general, all the upstream projects we work with are friendly folks and are often happy to accept refactorings that allow the code in question to be compatible with both Electron and the upstream project. (See e.g. [this](https://chromium-review.googlesource.com/c/chromium/src/+/1637040) change in Chromium, which allowed us to remove a patch that did the same thing, or [this](https://github.com/nodejs/node/pull/22110) change in Node, which was a no-op for Node but fixed a bug in Electron.) **We should aim to upstream changes whenever we can, and avoid indefinite-lifetime patches**.
+ 
++## Minimizing patch shear
++
++When a patch is unavoidable, craft it to lower the odds of merge conflicts ("patch shear") during future Chromium, Node.js, and V8 rolls:
++
++- **Avoid upstream edits when an Electron-side hook works—but beware forked copies.** Prefer subclassing, embedder delegates, or GN overrides/dependencies in `electron/` over editing upstream files when they achieve the same result cleanly. Be cautious about copying upstream files into `chromium_src/`: unlike a patch (which inherits upstream bug and security fixes and fails loudly when upstream changes), a forked copy silently drifts out of sync. Reserve `chromium_src/` for Electron-owned implementations or thin shims rather than forked copies of upstream code.
++- **Prefer new files over editing upstream files.** If a change needs substantial new code, place the implementation in Electron or in a new file added by the patch and leave only a minimal call-site, hook, or `#include` in the upstream file. Upstream refactors then rarely collide with Electron's logic.
++- **Prefer fewer hunks over more hunks.** Every separate hunk adds another 3-line context window that can drift and conflict. Consolidate related edits into a single clean hunk where readability allows.
++- **Prefer pure insertions over modifying existing lines.** Modifying an upstream line—even just adding a trailing comma to the last entry of a list—causes a 3-way merge conflict whenever upstream appends to that list or edits that line. Prefer a separate additive statement (for example, a standalone `defines += [...]` block) at a stable boundary so 3-way merge succeeds automatically.
++- **Anchor hunks away from high-churn sections.** Run `git log` on the upstream file before choosing where to insert. Prefer stable boundaries (such as the end of a block or file) over frequently edited dependency lists, source lists, or switch statements.
++- **Avoid intra-stack patch coupling.** Do not anchor a new patch's diff context on lines added by _another_ Electron patch—especially a temporary or upstreamed one—when a nearby upstream anchor is available. When an earlier patch in `.patches` is dropped, every downstream patch whose context depends on it will shear.
++- **Isolate upstreamable fixes.** Keep fixes intended for upstream in their own small, focused patch rather than folding them into an existing permanent Electron-only mega-patch, so the patch can be deleted cleanly once the upstream change rolls in.
++
+ ## Patch system
+ 
+ If you find yourself in the unfortunate position of having to make a change which can only be made through patching an upstream project, you'll need to know how to manage patches in Electron.
+```
+
+---
+
+### Incident Patch 3: `77309b1d` (2026-12-08)
+**Commit Message**: build: add hourly GitHub issue/PR metrics for Datadog (#56241)
+
+**File**: `.github/workflows/github-metrics.yml` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++name: GitHub Metrics
++
++# Description:
++# This workflow snapshots open issue and pull request metrics for the public
++# repos in the electron org every hour and submits them to Datadog. See script/github-metrics.mjs for the metrics it emits.
++
++on:
++  schedule:
++    # Run a little after the hour so the search index has caught up with the
++    # previous hour, which the opened/closed/merged counts cover.
++    - cron: '17 * * * *'
++  workflow_dispatch:
++
++permissions: {}
++
++concurrency:
++  group: github-metrics
++  cancel-in-progress: false
++
++jobs:
++  github-metrics:
++    name: Submit GitHub Metrics
++    if: github.repository == 'electron/electron'
++    runs-on: ubuntu-slim
++    timeout-minutes: 15
++    permissions:
++      contents: read
++      issues: read
++      pull-requests: read
++    steps:
++      - name: Setup Node.js
++        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        with:
++          node-version: 22.23.4
++      - name: Sparse checkout repository
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          sparse-checkout: |
++            script/github-metrics.mjs
++          sparse-checkout-cone-mode: false
++          persist-credentials: false
++      - name: Submit metrics to Datadog
++        env:
++          DD_API_KEY: ${{ secrets.DD_API_KEY }}
++          GITHUB_TOKEN: ${{ github.token }}
++        run: node script/github-metrics.mjs
+```
+
+**File**: `script/github-metrics.mjs` (added, +391/-0)
+```diff
+@@ -0,0 +1,391 @@
++// Snapshots issue and pull request metrics for the public, non-archived,
++// non-fork repositories in the electron GitHub org and submits them to
++// Datadog. Run hourly by .github/workflows/github-metrics.yml.
++//
++// Gauges (timestamped at run time, one series per repo and tag combination
++// that has at least one item, plus zero-valued series described below):
++//   electron.github.issues.open            tags: age, author_type
++//   electron.github.issues.open_by_label   tags: label (an item counts once per allowlisted label)
++//   electron.github.prs.open               tags: age, author_type, draft
++//   electron.github.prs.open_by_label      tags: label, draft
++//   electron.github.prs.awaiting_review    tags: age, author_type
++//     Open, non-draft PRs with no submitted review from anyone other than the
++//     PR author or a bot. GitHub's `review:none` search narrows the
++//     candidates (a PR with an approval or change request already has a human
++//     review), then each candidate's reviews are checked, since `review:none`
++//     still matches PRs that only have comment reviews.
++// So that gauges fall to 0 instead of going stale, every repo also gets a
++// zero-valued series tagged only with repo for each gauge, and one per label
++// for issues.open_by_label. A full cross product of every tag would be
++// thousands of series.
++//
++// Counts for the previous full UTC hour, timestamped at the end of that hour
++// so a re-run overwrites its points instead of adding to them. Datadog drops
++// points more than an hour old, so a run must submit before the next hour
++// starts (interval 3600):
++//   electron.github.issues.opened / electron.github.issues.closed   tags: author_type
++//   electron.github.prs.opened / electron.github.prs.merged         tags: author_type
++// Every series is also tagged with repo (owner/name).
++//
++// If listing a repo, checking a repo's PR reviews or running a search still
++// fails after retries, that repo or metric is skipped with a warning;
++// everything else is still submitted and the script exits non-zero.
++//
++// Without DD_API_KEY the series are printed instead of submitted.
++
++import { setTimeout } from 'node:timers/promises';
++import { fileURLToPath } from 'node:url';
++
++const ORG = 'electron';
++const METRIC_PREFIX = 'electron.github';
++const GITHUB_API = 'https://api.github.com';
++const DATADOG_SERIES_URL = 'https://api.datadoghq.com/api/v2/series';
++// Datadog rejects payloads over 500 KB (uncompressed); leave headroom.
++const MAX_PAYLOAD_BYTES = 400 * 1024;
++
++const GAUGE = 3;
++const COUNT = 1;
++
++// Label name → `label:` tag value. Only these labels are reported, which
++// keeps tag cardinality fixed no matter what labels repos add.
++const LABEL_TAGS = new Map([
++  ['bug', 'bug'],
++  ['bug :beetle:', 'bug'],
++  ['bug/regression :leftwards_arrow_with_hook:', 'regression'],
++  ['crash :boom:', 'crash'],
++  ['enhancement', 'enhancement'],
++  ['enhancement :sparkles:', 'enhancement'],
++  ['blocked/need-info ❌', 'need-info'],
++  ['blocked/need-repro', 'need-repro'],
++  ['blocked/upstream ❌', 'upstream'],
++  ['status/confirmed', 'confirmed']
++]);
++
++const DAY_MS = 24 * 60 * 60 * 1000;
++const HOUR_MS = 60 * 60 * 1000;
++
++const MAX_RETRIES = 2;
++
++let githubRequestCount = 0;
++
++// Seconds to wait before retrying a rate-limited response, or undefined when
++// the response is not rate limited or the wait is too long for an hourly job.
++function rateLimitWait(response, body) {
++  const isRateLimited =
++    response.status === 429 ||
++    (response.status === 403 && (response.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test(body)));
++  if (!isRateLimited) return undefined;
++
++  let seconds = 60; // GitHub asks for at least a minute when it gives no hint
++  if (response.headers.has('retry-after')) {
++    seconds = Number(response.headers.get('retry-after'));
++  } else if (response.headers.get('x-ratelimit-remaining') === '0') {
++    seconds = Number(response.headers.get('x-ratelimit-reset')) - Date.now() / 1000 + 1;
++  }
++  return seconds <= 120 ? Math.max(seconds, 1) : undefined;
 +}
 +
- void Initialize(v8::Local<v8::Object> exports,
-                 v8::Local<v8::Value> unused,
-                 v8::Local<v8::Context> context,
-@@ -660,6 +703,8 @@ void Initialize(v8::Local<v8::Object> exports,
-       "commitPendingLocalStateWrites");
-   dict.SetMethod<&ClearHeldPromiseForTesting>("clearHeldPromiseForTesting");
-   dict.SetMethod<&TriggerV8FatalError>("triggerV8FatalError");
-+  dict.SetMethod<&GetVideoPictureInPictureLayoutForTesting>(
-+      "getVideoPictureInPictureLayoutForTesting");
-   dict.SetMethod<&SetSystemPickerStubForTesting>(
-       "setSystemPickerStubForTesting");
-   dict.SetMethod<&GetSystemPickerStubOpenCount>("getSystemPickerStubOpenCount");
-```
-
-**File**: `spec/api-web-contents.spec.ts` (modified, +36/-0)
-```diff
-@@ -6845,6 +6845,42 @@ describe('webContents module', { retry: 0 }, () => {
-       const result = await w.webContents.executeJavaScript('runTest(true)', true);
-       expect(result).toBe(true);
-     });
++// Retries rate limits, 5xx responses and network errors up to MAX_RETRIES
++// times; anything else fails immediately.
++async function githubGet(url, attempt = 0) {
++  githubRequestCount++;
++  const headers = {
++    Accept: 'application/vnd.github+json',
++    'X-GitHub-Api-Version': '2022-11-28'
++  };
++  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 +
-+    ifit(isTestingBindingAvailable())(
-+      'places the mute button at the trailing edge of the bottom controls',
-+      async () => {
-+        const w = new BrowserWindow({ show: false });
-+        await w.loadFile(path.join(fixturesPath, 'api', 'picture-in-picture.html'));
-+        await w.webContents.executeJavaScript(
-+          `(async () => {
-+          if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
-+            await new Promise((resolve) => video.addEventListener('loadedmetadata', resolve, { once: true }));
-+          }
-+          await video.requestPictureInPicture();
-+          return true;
-+        })()`,
-+          true
-+        );
-+
-+        const testing = process._linkedBinding('electron_common_testing');
-+        let layout: any = null;
-+        await waitUntil(() => {
-+          layout = testing.getVideoPictureInPictureLayoutForTesting(w.webContents);
-+          return layout !== null;
-+        });
-+
-+        const { windowSize, originBounds, muteButtonBounds: mute } = layout;
-+        expect(mute).toBeDefined();
-+        // The bounds are logical (unmirrored), so in every locale the mute button
-+        // belongs on the bottom row at the trailing edge, not over the source
-+        // title at the leading edge of the top row.
-+        expect(mute.x).toBeGreaterThan(windowSize.width / 2);
-+        expect(mute.y).toBeGreaterThan(windowSize.height / 2);
-+        expect(mute.x + mute.width).toBeLessThanOrEqual(windowSize.width);
-+        expect(mute.y + mute.height).toBeLessThanOrEqual(windowSize.height);
-+        expect(mute.y).toBeGreaterThanOrEqual(originBounds.y + originBounds.height);
-+      }
-+    );
-   });
- 
-   describe('Shared Workers', () => {
-```
-
----
-
-### Incident Patch 2: `1699a86a` (2026-12-02)
-**Commit Message**: build(deps): bump slackapi/slack-github-action from 4.0.0 to 4.1.0 (#56142)
-
-Bumps [slackapi/slack-github-action](https://github.com/slackapi/slack-github-action) from 4.0.0 to 4.1.0.
-- [Release notes](https://github.com/slackapi/slack-github-action/releases)
-- [Changelog](https://github.com/slackapi/slack-github-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/slackapi/slack-github-action/compare/dcb1066f776dd043e64d0e8ba94ca15cc7e1875d...0bc3581177d9a0f8d555e07689384b376528e8fa)
-
----
-updated-dependencies:
-- dependency-name: slackapi/slack-github-action
-  dependency-version: 4.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/audit-branch-ci.yml` (modified, +1/-1)
-```diff
-@@ -175,7 +175,7 @@ jobs:
-           if-no-files-found: warn
-       - name: Send Slack message if errors
-         if: ${{ always() && steps.audit-errors.outputs.errorsFound && github.ref == 'refs/heads/main' }}
--        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
-+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
-         with:
-           payload: |
-             link: "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-```
-
-**File**: `.github/workflows/pull-request-labeled.yml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ jobs:
-     permissions: {}
-     steps:
-       - name: Trigger Slack workflow
--        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
-+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
-         with:
-           webhook: ${{ secrets.BACKPORT_REQUESTED_SLACK_WEBHOOK_URL }} 
-           webhook-type: webhook-trigger
-```
-
----
-
-### Incident Patch 3: `42f6cd4b` (2026-12-02)
-**Commit Message**: build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (#56139)
-
-build(deps): bump github/codeql-action/upload-sarif
-
-Bumps [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) from 4.39.3 to 4.39.5.
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
-
----
-updated-dependencies:
-- dependency-name: github/codeql-action/upload-sarif
-  dependency-version: 4.39.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
-```diff
-@@ -51,6 +51,6 @@ jobs:
- 
-       # Upload the results to GitHub's code scanning dashboard.
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           sarif_file: results.sarif
++  const backoff = 5 * 2 ** attempt;
++  let response;
++  let error;
++  let wait;
++  try {
++    response = await fetch(url, { headers });
++  } catch (err) {
++    error = err.message;
++    wait = backoff;
++  }
++  if (response && !response.ok) {
++    const body = await response.text();
++    error = `${response.status} ${body}`;
++    wait = rateLimitWait(response, body) ?? (response.status >= 500 ? backoff : undefined);
++  }
++  if (error) {
++    if (wait !== und
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56152** (closed): docs: add openSUSE install instructions to the C++ Linux tutorial (@Avinesh)
-- **PR #56151** (2026-12-03): chore: cherry-pick 109 changes from angle, chromium, dawn, dxc, leveldb, skia and v8 (@electron-security-backports[bot])
-- **PR #56149** (2026-12-03): chore: cherry-pick 232 changes from angle, chromium, dawn, dxc, icu, leveldb, libvpx, skia and v8 (@electron-security-backports[bot])
-- **PR #56147** (2026-12-03): chore: cherry-pick 63 changes from angle, chromium, dawn, dxc, libvpx, skia and v8 (@electron-security-backports[bot])
-- **PR #56145** (2026-12-02): build: update PGO profiles (@electron-pgo-updater[bot])
-- **PR #56144** (2026-12-02): chore: bump chromium to 156.0.8078.129 (45-x-y) (@electron-roller[bot])
+- **PR #56254** (2026-12-08): fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage (@jkleinsc)
+- **PR #56250** (2026-12-08): chore: bump chromium to 161.0.8207.0 (main) (@electron-roller[bot])
+- **PR #56248** (2026-12-07): fix: use BoringSSL for V8 code cache source hash (@claude[bot])
+- **PR #56247** (2026-12-08): docs: add patch-hygiene guidelines to minimize upstream merge conflicts (@ckerr)
+- **PR #56241** (2026-12-08): build: add hourly GitHub issue/PR metrics for Datadog (@jkleinsc)
+- **PR #56235** (2026-12-07): build: update build-images to 9541dfd (@electron-roller[bot])
 
 ---
 
@@ -777,39 +1042,85 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. position the video Picture-in-Picture mute button
+## X. crash when calling a removed subframe's process.activateUvLoop or getCPUUsage
 
 **RULE**:
-When implementing operations in `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shell/common/api/electron_bindings.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2398db9`: position the video Picture-in-Picture mute button. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e002f82`: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `patches/chromium/fix_move_autopipsettingshelper_behind_branding_buildflag.patch`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `shell/common/api/electron_bindings.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-index f65754495ecce2694a4b47eb45e4c06311c06899..39be540a20c43b01cb7eee2ee998d2844a8ed179 100644
-@@ -1825,6 +1841,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-@@ -1846,6 +1863,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-@@ -2443,10 +2461,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
-@@ -2455,6 +2478,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
+#include <memory>
+#include <optional>
+#include "base/no_destructor.h"
+#include "base/process/process_metrics.h"
+#include "base/synchronization/lock.h"
+                                   gin_helper::Dictionary* process) {
+  process->SetMethod("getCPUUsage", &GetCPUUsage);
+  BindProcess(isolate, &dict);
+                                     weak_factory_.GetWeakPtr()));
+  // A function held past its frame's teardown runs in a context whose
+  // environment is already freed, or about to be.
+  if (!env || !env->can_call_into_js())
+    return;
+v8::Local<v8::Value> ElectronBindings::GetCPUUsage(v8::Isolate* isolate) {
+  // One measurement interval for the whole process, shared by every caller on
+  // every thread, and never freed underneath a function that outlives a frame.
+  struct LockedMetrics {
+    base::Lock lock;
+    std::unique_ptr<base::ProcessMetrics> metrics =
+        base::ProcessMetrics::CreateCurrentProcessMetrics();
+  };
+  static base::NoDestructor<LockedMetrics> state;
+
+  std::optional<double> cumulative_cpu_usage;
+  double usage_percent = 0;
+  int idle_wakeups = 0;
+  {
+    base::AutoLock auto_lock(state->lock);
+    if (auto usage = state->metrics->GetCumulativeCPUUsage();
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-index b46c56ac49219df7be1fd3b158539683c4a8147e..568bad687e00cfe6ad20a061fd55562cd83a7644 100644
-@@ -1814,6 +1830,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-@@ -1835,6 +1852,7 @@ void VideoOverlayWindowViews::ShowInactive() {
-@@ -2432,10 +2450,15 @@ void VideoOverlayWindowViews::MaybeUnregisterFrameSinkHierarchy() {
-@@ -2444,6 +2467,7 @@ void VideoOverlayWindowViews::RemoveOverlayViewIfExists() {
+  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
+                                   gin_helper::Dictionary* process,
+                                   base::ProcessMetrics* metrics) {
+  process->SetMethod("getCPUUsage",
+                     base::BindRepeating(&ElectronBindings::GetCPUUsage,
+                                         base::Unretained(metrics)));
+  BindProcess(isolate, &dict, metrics_.get());
+                                     base::Unretained(this)));
+v8::Local<v8::Value> ElectronBindings::GetCPUUsage(
+    base::ProcessMetrics* metrics,
+    v8::Isolate* isolate) {
+  auto dict = gin_helper::Dictionary::CreateEmpty(isolate);
+  int processor_count = base::SysInfo::NumberOfProcessors();
+
+  double usagePercent = 0;
+  if (auto usage = metrics->GetCumulativeCPUUsage(); usage.has_value()) {
+    dict.Set("cumulativeCPUUsage", usage->InSecondsF());
+    usagePercent = metrics->GetPlatformIndependentCPUUsage(*usage);
+  }
+
+  dict.Set("percentCPUUsage", usagePercent / processor_count);
+
+  // NB: This will throw NOTIMPLEMENTED() on Windows
+  // For backwards compatibility, we'll return 0
+  dict.Set("idleWakeupsPerSecond", metrics->GetIdleWakeupsPerSecond());
+#el
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2398db9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e002f82` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

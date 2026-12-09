@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "90d1c7d3",
+    "sourceVersion": "42c40ce6",
     "license": "NOASSERTION",
-    "contentHash": "0921969807707e45f50fd117dec5264b0367402f7e59b21b832ca1792f8a8aa5",
-    "lastHarvestedAt": "2026-12-09T02:22:53.973Z",
+    "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
+    "lastHarvestedAt": "2026-12-09T03:08:17.493Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "f51c106c",
+    "sourceVersion": "7e66adba",
     "license": "Apache-2.0",
-    "contentHash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
-    "lastHarvestedAt": "2026-12-08T01:41:19.556Z",
+    "contentHash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
+    "lastHarvestedAt": "2026-12-09T03:08:17.315Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -8443,10 +8443,10 @@
     "repository": "electron/electron",
     "platform": "github",
     "sourceUrl": "https://github.com/electron/electron",
-    "sourceVersion": "ec6e0494",
+    "sourceVersion": "6e002f82",
     "license": "MIT",
-    "contentHash": "d47d92da6b425baff6f70ab5cefcada628f1582a19dffeec5d04a0b5dc38554d",
-    "lastHarvestedAt": "2026-12-06T02:00:55.556Z",
+    "contentHash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
+    "lastHarvestedAt": "2026-12-09T03:08:08.425Z",
     "learningId": "learn-github-electron-electron"
   },
   "hf-mistralai-timestral-209m": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "b5ba364b",
+    "sourceVersion": "7c6c9714",
     "license": "NOASSERTION",
-    "contentHash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
-    "lastHarvestedAt": "2026-12-07T14:29:11.058Z",
+    "contentHash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
+    "lastHarvestedAt": "2026-12-09T03:08:03.988Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
-    "lastHarvestedAt": "2026-12-04T12:30:51.302Z",
+    "contentHash": "99fdec7006edb64f94ef60536a70e50e09ac31966591b1b16a975e8d2652b912",
+    "lastHarvestedAt": "2026-12-09T03:07:58.648Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {

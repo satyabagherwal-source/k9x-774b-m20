@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T02:55:55.329Z",
+  "last_updated": "2026-12-09T03:08:17.507Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0921969807707e45f50fd117dec5264b0367402f7e59b21b832ca1792f8a8aa5",
-      "verified_at": "2026-12-09T02:22:53.984Z",
+      "content_hash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
+      "verified_at": "2026-12-09T03:08:17.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:22:53.984Z"
+      "last_updated": "2026-12-09T03:08:17.506Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "24d16918eb50967e6f963cbdc8d5f288436dd5f472a29e6687a5b50bada1ed8a",
-      "verified_at": "2026-12-08T01:41:19.568Z",
+      "content_hash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
+      "verified_at": "2026-12-09T03:08:17.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:41:19.568Z"
+      "last_updated": "2026-12-09T03:08:17.327Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -12711,14 +12711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-electron-electron",
-      "content_hash": "d47d92da6b425baff6f70ab5cefcada628f1582a19dffeec5d04a0b5dc38554d",
-      "verified_at": "2026-12-06T02:00:55.565Z",
+      "content_hash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
+      "verified_at": "2026-12-09T03:08:08.436Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:00:55.565Z"
+      "last_updated": "2026-12-09T03:08:08.436Z"
     },
     "mistralai/Timestral-209M": {
       "repository": "mistralai/Timestral-209M",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "7c9e96dd1e00936822c02f4f7e9150a157c6e337d6082ec94fd3ce1582780dc6",
-      "verified_at": "2026-12-07T14:29:11.068Z",
+      "content_hash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
+      "verified_at": "2026-12-09T03:08:04.000Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:29:11.068Z"
+      "last_updated": "2026-12-09T03:08:04.000Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -18891,14 +18891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "content_hash": "fff7995f55c1302a57932525e72d59abe1232200326236bde11362d48f58ba34",
-      "verified_at": "2026-12-04T12:30:51.311Z",
+      "content_hash": "99fdec7006edb64f94ef60536a70e50e09ac31966591b1b16a975e8d2652b912",
+      "verified_at": "2026-12-09T03:07:58.659Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T12:30:51.311Z"
+      "last_updated": "2026-12-09T03:07:58.659Z"
     },
     "deepseek-ai/DeepSeek-V3.2": {
       "repository": "deepseek-ai/DeepSeek-V3.2",

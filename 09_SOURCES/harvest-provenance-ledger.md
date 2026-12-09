@@ -17374,3 +17374,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-09T02:55:39.319Z |
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `4d6afebc` | Multi-dimensional audit evidence | 2026-12-09T02:55:46.508Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c757d00c` | Multi-dimensional audit evidence | 2026-12-09T02:55:55.318Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-09T03:07:58.648Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `7c6c9714` | Multi-dimensional audit evidence | 2026-12-09T03:08:03.988Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `6e002f82` | Multi-dimensional audit evidence | 2026-12-09T03:08:08.425Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `7e66adba` | Multi-dimensional audit evidence | 2026-12-09T03:08:17.315Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `42c40ce6` | Multi-dimensional audit evidence | 2026-12-09T03:08:17.493Z |

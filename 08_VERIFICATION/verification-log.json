@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-KQXE",
-    "timestamp": "2026-12-07T06:42:17.042Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8d1271984c6664b9fb8972d22d3aa8cf473478b7f47c3b6c6602f0e1ed02aa75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-WLOX",
-    "timestamp": "2026-12-07T06:51:30.129Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "f81b073ca061f1f5c1b5df1e169c9670c98a7da565f06fdf82445e8840c00a5b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-WT2N",
-    "timestamp": "2026-12-07T06:51:39.695Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "203fececc984a24cc9a1ce73082937a36e10f0a00b1519159ab99c31f25d8b87",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-9T63",
-    "timestamp": "2026-12-07T07:01:46.347Z",
-    "repository": "lxml/lxml",
-    "learningId": "learn-github-lxml-lxml",
-    "contentHash": "ac9024a0a564d1a2392b3e7ae340b0cc42ac759763c03211d08c47dfb49d1228",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-9VRY",
-    "timestamp": "2026-12-07T07:01:49.726Z",
-    "repository": "onejs/one",
-    "learningId": "learn-github-onejs-one",
-    "contentHash": "a51a550266f231221f80b54197c88e1bbc7d03bb47072557d31a0207e372dbfb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-RBON",
     "timestamp": "2026-12-07T07:15:23.495Z",
     "repository": "meshery/meshery",
@@ -7490,6 +7415,81 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-SUNM",
+    "timestamp": "2026-12-09T03:07:58.642Z",
+    "repository": "adventists-ai/Sophon-Realtime-v1",
+    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+    "contentHash": "99fdec7006edb64f94ef60536a70e50e09ac31966591b1b16a975e8d2652b912",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-SYRY",
+    "timestamp": "2026-12-09T03:08:03.982Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "977e5888c1a0737644b4c566b2cfab0b04908695f7b1617528a2a8fb252cdca2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-T277",
+    "timestamp": "2026-12-09T03:08:08.419Z",
+    "repository": "electron/electron",
+    "learningId": "learn-github-electron-electron",
+    "contentHash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-T924",
+    "timestamp": "2026-12-09T03:08:17.308Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "87d1bb0763b67f75f0792eb2fb17c0f13b8fa64c837b9ffa7ae2b902da1f6377",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-T971",
+    "timestamp": "2026-12-09T03:08:17.485Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

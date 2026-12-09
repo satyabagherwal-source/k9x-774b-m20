@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T02:56:05.102Z",
-  "total_records": 3656,
+  "last_updated": "2026-12-09T03:08:27.289Z",
+  "total_records": 3658,
   "domains": {
     "A": {
-      "total": 34,
+      "total": 36,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -40,7 +40,9 @@
         "domain_intelligence-human-need-intelligence-revenuecat-purchases-ios-core-invariants",
         "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants",
         "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-core-invariants",
-        "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",
+        "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants"
       ]
     },
     "B": {
@@ -9525,8 +9527,8 @@
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "repository": "electron/electron",
-      "content_hash": "5b3a1ae86417ad3778872817d4eec48e02bb6ec006f8b04d7c3de9771b7f26e6",
-      "created_at": "2026-12-03T11:59:39.937Z"
+      "content_hash": "1994076cfee2943e968bdbd2e13de1a2d60e37ab722a5982e37a217bfddfb797",
+      "created_at": "2026-12-09T03:08:09.284Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants",
@@ -9612,8 +9614,8 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-learnings-architecture-intelligence-electron-electron-learning.md",
       "repository": "electron-electron-learnings",
-      "content_hash": "d6250101a66f8c5cc7e721b874ba3a9be7d9aaf0692ed2dbb635ef979d439c32",
-      "created_at": "2026-12-03T11:59:50.099Z"
+      "content_hash": "6ef3c850e0c5bdf941ca6237013a539ec85e4e73e3f729adf021a944549e04f7",
+      "created_at": "2026-12-09T03:08:27.289Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -13713,8 +13715,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "90568caf0ac6862ddcd7230da96e5957e49e847d5d22e53cac584d2368d0c5ed",
-      "created_at": "2026-12-09T02:22:54.670Z"
+      "content_hash": "c0c5d976880e6733980b372003c9448a054fce4ff7332b0927c3aa300a6f7e24",
+      "created_at": "2026-12-09T03:08:18.341Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -16465,8 +16467,8 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-research-knowledge-intelligence-adventists-a.md",
       "repository": "adventists-ai/Sophon-Realtime-v1",
-      "content_hash": "c296ca5d609d88ca9bdb97bceab728626c95ce788ec31af5a2e72f0b439c00b2",
-      "created_at": "2026-12-04T12:30:51.588Z"
+      "content_hash": "731fecff9f34096ee5a0c77b85724ad9d4e2258dbdff83c1a2c4363edbfd6727",
+      "created_at": "2026-12-09T03:07:59.088Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv",
@@ -16543,8 +16545,8 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
-      "content_hash": "1ff69e042492d9cbc123c33bf5b82824c68a726cc3597f178f213d39fbfc78d0",
-      "created_at": "2026-12-04T12:31:03.473Z"
+      "content_hash": "6ce3e9db26aa4ccac1c6da62d11ece81a7abd3cc96f479b280d225bed6b7a540",
+      "created_at": "2026-12-09T03:08:25.238Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -18748,8 +18750,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "b5f086fd72e00df056361f54a8504a3a0a2f196bc70faa00b6edf76b3b441460",
-      "created_at": "2026-12-08T01:41:20.332Z"
+      "content_hash": "b154a6ef6f5a3a8fa860054b269858a9124494017e3d6372a7dbd711a4effc4b",
+      "created_at": "2026-12-09T03:08:18.196Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -63868,6 +63870,24 @@
       "repository": "vercel-labs-agent-desktop-learnings",
       "content_hash": "31a427531f4ac1c1f1599c5f43d87c73081eb1a2ae1e931fd2cb1462e986e7ee",
       "created_at": "2026-12-09T02:33:54.879Z"
+    },
+    "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: tuist/tuist Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-tuist-tuist-human-need-intelligence-tuist-tuist-core-invariants.md",
+      "repository": "tuist/tuist",
+      "content_hash": "56d299ecdcfbb4546f192749ac72d1d19f98ff47a7a1987e04c326eeb359c2d6",
+      "created_at": "2026-12-09T03:08:04.881Z"
+    },
+    "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: tuist-tuist-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-tuist-tuist-learnings-human-need-intelligence-tuist-tuist-learnings-core-invaria.md",
+      "repository": "tuist-tuist-learnings",
+      "content_hash": "d972dc049a8ab53b87d22161873b0bd56a428dc0d2f0524baf2a45a116fdf3c0",
+      "created_at": "2026-12-09T03:08:24.070Z"
     }
   }
 }
