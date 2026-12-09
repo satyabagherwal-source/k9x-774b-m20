@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:11:25.519Z",
+  "last_updated": "2026-12-09T07:24:37.598Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
-      "verified_at": "2026-12-08T05:45:45.819Z",
+      "content_hash": "c349ef58b553125837d016f4fbea808df84f6806d69feb21decc2dfe92f26355",
+      "verified_at": "2026-12-09T07:24:37.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:45:45.819Z"
+      "last_updated": "2026-12-09T07:24:37.597Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",
@@ -19446,14 +19446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
-      "verified_at": "2026-12-04T18:11:12.537Z",
+      "content_hash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
+      "verified_at": "2026-12-09T07:24:22.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:11:12.537Z"
+      "last_updated": "2026-12-09T07:24:22.935Z"
     },
     "erkamyaman/rust-anything": {
       "repository": "erkamyaman/rust-anything",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:11:32.071Z",
+  "last_updated": "2026-12-09T07:24:46.619Z",
   "total_records": 3667,
   "domains": {
     "A": {
@@ -13058,8 +13058,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "c4472496d4d71e41d488088277cf011d0ed104ae2e34c59e750e81c92a82821c",
-      "created_at": "2026-12-08T18:27:10.573Z"
+      "content_hash": "719d82f7b8883953215bc5534b1b29f54a1979640712d1722d38b9f92a0dd46c",
+      "created_at": "2026-12-09T07:24:46.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -33249,8 +33249,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-research-knowledge-intelligence-hu.md",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "content_hash": "77f41f436dd363eb3d095fef79a6b864a10abb85e3c078ed9f987e652a68664a",
-      "created_at": "2026-12-04T18:11:12.909Z"
+      "content_hash": "b7051a81f24af273216a3fcfbda29d03a292d27ca3677b80acdd28b302ad2a5a",
+      "created_at": "2026-12-09T07:24:23.348Z"
     },
     "DOM-D-9D26CBBB": {
       "record_id": "DOM-D-9D26CBBB",
@@ -33300,8 +33300,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-research-knowledge-intel.md",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
-      "content_hash": "51847f11281cfdb27c48bb31143d234b4070ce6154c52fc933b0ce182d8cf465",
-      "created_at": "2026-12-04T18:11:35.416Z"
+      "content_hash": "35dc2f642f8063f63df5aeeb75d3a0b822fbb2c0f811caa0505200a7f1eca601",
+      "created_at": "2026-12-09T07:24:42.318Z"
     },
     "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants",
@@ -47407,8 +47407,8 @@
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "f4c8f8a3251f2aaebb57b90c9806dc232b1aa3655e3f996ea0f188b6ea468400",
-      "created_at": "2026-11-26T15:11:55.814Z"
+      "content_hash": "cc1a13cfd69d320b85af8965aaaf62d63f48094d741d5dddf85ed29b0889d032",
+      "created_at": "2026-12-09T07:24:38.381Z"
     },
     "DOM-H-CC34C8D8": {
       "record_id": "DOM-H-CC34C8D8",
@@ -47458,8 +47458,8 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-learnings-technical-construction-intelligence-apache-pinot-learning.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "37310ed351c1fa0627e9cd41fb110a02c8f6ab0ac233686af8abf02c8fef06a6",
-      "created_at": "2026-11-26T15:12:43.345Z"
+      "content_hash": "691a397251e150e7314f723ae195ea90aab0cf7a1d7a6abd38f7c2ff98559f3c",
+      "created_at": "2026-12-09T07:24:44.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-1-core-invariants",

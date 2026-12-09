@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
   "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T18:11:12.908Z",
+  "timestamp": "2026-12-09T07:24:23.347Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [HuggingFaceTB/SmolVLM2-256M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct) (Revision: `hf-hugging`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T18:11:12.908Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:24:23.347Z`  
 > **Learning ID**: `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:11:11.424Z  
+> **Harvest Timestamp**: 2026-12-09T07:24:21.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 47772 downloads | 282 likes
+- **Stars / Engagement**: 48276 downloads | 282 likes
 
 ---
 

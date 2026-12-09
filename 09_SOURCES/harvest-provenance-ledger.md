@@ -17450,3 +17450,5 @@ Every entry in this ledger must capture:
 | `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `b98897d3` | Multi-dimensional audit evidence | 2026-12-09T07:11:17.390Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `e167878a` | Multi-dimensional audit evidence | 2026-12-09T07:11:20.230Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f7f75f32` | Multi-dimensional audit evidence | 2026-12-09T07:11:25.509Z |
+| `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-09T07:24:22.924Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `698d35c4` | Multi-dimensional audit evidence | 2026-12-09T07:24:37.586Z |

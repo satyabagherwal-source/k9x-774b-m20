@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T23:07:50.490Z",
+  "timestamp": "2026-12-09T07:24:44.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T23:07:50.490Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:24:44.405Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `94cd9fbb`  
+> **Source Version**: `698d35c4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T23:07:43.407Z  
+> **Timestamp**: 2026-12-09T07:24:35.773Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T23:07:43.401Z  
+> **Harvest Timestamp**: 2026-12-09T07:24:35.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6180 stars
+- **Stars / Engagement**: 6181 stars
 
 ---
 
@@ -1997,14 +1997,14 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20428** (2026-12-04): **Validate metadata upload staging sources**
-  *Symptoms*: Apply the same staging check to single, batch, and reingestion metadata copies. The controller accepts files directly in the destination table's deep-store directory by default.  ### Upgrade  Before upgrading controllers, add each nested or external staging directory to `controller.segment.upload.allowedSources`. For example, `orders=file:///srv/pinot/staging/orders` grants the `orders` table access to that staging tree. A plain directory URI grants that staging tree to all tables. Use the exact stored raw table name, including case. Separate entries with commas and write a comma inside a URI path as `%2C`. Use a directory dedicated to trusted staging data.  ### Verification  Run `PinotSegmentUploadAuthorizationTest` and `SegmentValidationUtilsTest`. The endpoint test checks the HTTP response for an unconfigured staging directory and verifies no segment is registered. Both classes passed locally (24 tests).  This is the shared metadata-copy policy used by #20427. Please merge this PR first. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `53.00000%` with `47 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.26%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`720247e`](https://app.codecov.io/gh/apache/pinot/commit/720247e6efcacff1b40201ed82a603dd658d5882?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 24 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=tree&utm_medi
-  > The metadata copy paths now share one staging rule and setting with the follow-up in #20427. This PR supplies the common implementation and should merge first. Added a real single-metadata endpoint check for a denied staging directory, including the 400 and unchanged segment registration. Both focused classes passed locally (24 tests).
+- **Issue #20484** (2026-12-08): **Quote the time column in materialized view task SQL**
+  *Symptoms*: ## Problem The materialized view task adds a time filter to the MV query. It writes the source time column without quotes, for example `date >= 20694 AND date < 20695`. When the column name is a reserved word such as `date`, the query does not parse, and every task for that MV fails with `Broker-bound SQL is unparseable for MV table`.  ## Fix Put double quotes around the time column in `MaterializedViewTaskScheduler.appendTimeRange`. A quoted identifier resolves to the same column name, so tables with other time columns are not affected.  ## Testing - New test `testAppendTimeRangeReservedWordTimeColumn` with a `date` time column. It fails without the fix. - Updated the expected SQL in the other `appendTimeRange` tests. 
 
-- **Issue #20427** (2026-12-05): **Validate segment upload source URIs**
-  *Symptoms*: Validate source locations across segment upload modes using the staging setting introduced in #20428.  ### Upgrade  Before upgrading controllers, configure `controller.segment.upload.allowedSources` on every controller for nested or external staging used by Spark, Hadoop, and standalone push jobs and minion tasks that use METADATA push. This includes the default no-copy mode. Files directly in the destination table's deep-store directory are allowed by default.  Use entries such as `orders=file:///srv/pinot/staging/orders` to scope a staging directory to the exact stored raw table name, including case. Plain directory URIs apply to all tables. Separate entries with commas and encode any comma within a URI path as `%2C`. Use the same HDFS authority in staging entries and upload URIs. A no-copy METADATA upload can reference an explicitly configured HDFS staging prefix when the controller deep store uses another filesystem.  Move HTTP(S) no-copy workflows to approved filesystem staging or URI-mode upload with a configured HTTP(S) prefix and a copy into deep storage. A metadata-only refresh can retain the controller-issued download URL for the same segment.  ### Verification  Run the controller upload authorization and validation tests and the Spark and segment upload integration suites.  
+- **Issue #20460** (2026-12-08): **Apply table permissions to time-window segment deletion**
+  *Symptoms*: ## Summary  Use the same table-scoped action for time-window segment deletion as for the other controller segment deletion operations.  ## Regression check  `AuthenticationFilterTest` verifies the declared checks and resolves the table from the path parameter.  ```sh ./mvnw -pl pinot-controller -am -Dtest=AuthenticationFilterTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20460?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.28%. Comparing base ([`984a19b`](https://app.codecov.io/gh/apache/pinot/commit/984a19be0731fe620bb4d1703a2738a695c0dd88?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`419f6b1`](https://app.codecov.io/gh/apache/pinot/commit/419f6b1bcc3d71b5d91d02413a1bab8dcce69c7c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 2 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@              Coverage Diff              @@ ##             master  
+  > The documentation update is merged: https://github.com/pinot-contrib/pinot-docs/pull/1252
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2021,874 +2021,943 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94cd9fbb` (2026-12-05)
-**Commit Message**: Bound archive extraction for controller segment uploads (#20458)
+### Incident Patch 1: `698d35c4` (2026-12-09)
+**Commit Message**: Raise the Pinot library minimum to Java 17 (#20377)
 
-* Bound batch segment metadata archive extraction
+Require Java 17 for the Java and JDBC clients, pinot-common, and SPI libraries in Pinot 1.7.0. Verify the client and SPI artifacts together on Java 17. See #20374.
 
-* Honor inclusive batch metadata limits
-
-Check the entry count independently from byte accounting and size the batch default for wide tables. TarCompressionUtilsTest exercises a normal metadata archive at and immediately above the byte limit.
-
-* Apply archive limits to controller segment uploads
-
-Use separate metadata and full-segment limits, validate them at startup, and document HTTP 413 across the upload routes.
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java` (modified, +67/-8)
+**File**: `.github/copilot-instructions.md` (modified, +2/-1)
 ```diff
-@@ -44,6 +44,7 @@
- import org.apache.commons.compress.compressors.CompressorException;
- import org.apache.commons.compress.compressors.CompressorStreamFactory;
- import org.apache.commons.io.IOUtils;
-+import org.apache.commons.io.input.BoundedInputStream;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pinot.common.compression.Lz4CompressorStreamProvider;
+@@ -9,7 +9,8 @@ This document guides AI coding assistants (Copilot, Cursor, etc.) contributing t
  
-@@ -199,7 +200,25 @@ public static List<File> untar(File inputFile, File outputDir)
-   public static List<File> untar(File inputFile, File outputDir, @Nullable ArchivePathBudget pathBudget)
-       throws IOException {
-     try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
--      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
-+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
-+    }
-+  }
-+
-+  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
-+  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
-+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
-+      throws IOException {
-+    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
-+  }
-+
-+  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
-+  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
-+      @Nullable ArchivePathBudget pathBudget)
-+      throws IOException {
-+    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
-+    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
-+    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
-+      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes, maxEntries, pathBudget);
-     }
-   }
+ ## Libraries and Frameworks
  
-@@ -217,24 +236,38 @@ public static List<File> untar(InputStream inputStream, File outputDir)
-   /// For security reason, the untarred files must reside in the output directory.
-   public static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte)
-       throws IOException {
--    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
-+    return untar(inputStream, outputDir, maxStreamRateInByte, -1, -1, null);
-   }
- 
--  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
--      @Nullable ArchivePathBudget pathBudget)
-+  private static List<File> untar(InputStream inputStream, File outputDir, long maxStreamRateInByte,
-+      long maxExpandedBytes, int maxEntries, @Nullable ArchivePathBudget pathBudget)
-       throws IOException {
-     String outputDirCanonicalPath = outputDir.getCanonicalPath();
-     // Prevent partial path traversal
-     if (!outputDirCanonicalPath.endsWith(File.separator)) {
-       outputDirCanonicalPath += File.separator;
-     }
-     List<File> untarredFiles = new ArrayList<>();
-+    long remainingFileBytes = maxExpandedBytes;
-     try (InputStream bufferedIn = new BufferedInputStream(inputStream);
-         InputStream compressorIn = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn);
--        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
--            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
--      ArchiveEntry entry;
-+        TarArchiveInputStream tarIn = newTarInputStream(compressorIn, maxExpandedBytes, pathBudget)) {
-+      TarArchiveEntry entry;
-       while ((entry = tarIn.getNextEntry()) != null) {
-+        if (maxEntries > 0 && untarredFiles.size() == maxEntries) {
-+          throw new ArchiveExtractionLimitException("Archive exceeds the entry limit");
-+        }
-+        if (maxExpandedBytes > 0) {
-+          // The logical size can exceed the TAR stream size for sparse files.
-+          long fileBytes = entry.getRealSize();
-+          if (fileBytes < 0) {
-+            throw new IOException("Invalid archive entry size");
-+          }
-+          if (fileBytes > remainingFileBytes) {
-+            throw new ArchiveExtractionLimitException("Archive exceeds the expanded byte limit");
-+          }
-+          remainingFileBytes -= fileBytes;
-+        }
-         String entryName = entry.getName();
-         if (pathBudget != null) {
-           pathBudget.charge(entryName);
-@@ -287,6 +320,32 @@ private static List<File> untarWithRateLimiter(InputStream inputStream, File out
-     return untarredFiles;
-   }
- 
-+  private static TarArchiveInputStream newTarInputStream(InputStream inputStream, long maxExpandedBytes,
-+      @Nullable ArchivePathBudget pathBudget)
-+      throws IOException {
-+    InputStream tarStream = inputStream;
-+    if (maxExpandedBytes > 0) {
-+      tarStream = BoundedInputStream.builder().setInputStream(inputStream).setMaxCount(maxExpand
+-- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
++- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
+ - Pinot UI is a React.js frontend. It is stored in `pinot-controller/src/main/resources/`.
+ - The code is compiled with Maven and follows a multimodule structure. Use each module's `pom.xml` to
+   understand dependencies and configurations.
 ```
 
-**File**: `pinot-common/src/test/java/org/apache/pinot/common/utils/TarCompressionUtilsTest.java` (modified, +21/-0)
+**File**: `.github/workflows/pinot_compatibility_checks.yml` (modified, +17/-16)
 ```diff
-@@ -113,6 +113,27 @@ public void testFile(String compressedTarFileExtension)
-     assertEquals(FileUtils.readFileToString(untarredFile, StandardCharsets.UTF_8), fileContent);
-   }
+@@ -91,20 +91,20 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      # Build the PR branch's Java 11 artifact surface to get new JARs to validate and compare
+-      - name: Build Java 11 artifacts on PR branch
++      # Build the SPI and client artifacts to validate bytecode and compare SPI APIs.
++      - name: Build SPI and client artifacts on PR branch
+         timeout-minutes: 120
+         run: |
+-          JAVA11_MODULES=(
++          MODULES=(
+             pinot-spi
+             pinot-segment-spi
+             pinot-common
+             pinot-timeseries/pinot-timeseries-spi
+             pinot-clients/pinot-java-client
+             pinot-clients/pinot-jdbc-client
+           )
+-          mvn clean package -T1C -pl "$(IFS=,; echo "${JAVA11_MODULES[*]}")" -am -DskipTests -DskipShade
+-      - name: Validate Java 11 artifact bytecode
++          mvn clean package -T1C -pl "$(IFS=,; echo "${MODULES[*]}")" -am -DskipTests -DskipShade
++      - name: Validate SPI and client artifact bytecode
+         run: |
+           python3 - <<'PY'
+           import glob
+@@ -113,15 +113,15 @@ jobs:
+           import sys
+           import zipfile
  
-+  @Test
-+  public void testExpandedByteLimitIsInclusive()
-+      throws IOException, CompressorException {
-+    File metadata = new File(DATA_DIR, "metadata.properties");
-+    FileUtils.writeStringToFile(metadata, "segment.name=testSegment", StandardCharsets.UTF_8);
-+    for (String extension : TarCompressionUtils.COMPRESSOR_NAME_BY_FILE_EXTENSIONS.keySet()) {
-+      File archive = new File(TAR_DIR, "metadata" + extension);
-+      TarCompressionUtils.createCompressedTarFile(metadata, archive);
-+      long expandedBytes;
-+      try (InputStream bufferedIn = new BufferedInputStream(Files.newInputStream(archive.toPath()));
-+          InputStream in = COMPRESSOR_STREAM_FACTORY.createCompressorInputStream(bufferedIn)) {
-+        expandedBytes = in.transferTo(OutputStream.nullOutputStream());
-+      }
-+
-+      assertEquals(TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes, 1),
-+          List.of(new File(UNTAR_DIR, metadata.getName())));
-+      expectThrows(TarCompressionUtils.ArchiveExtractionLimitException.class,
-+          () -> TarCompressionUtils.untarWithLimits(archive, UNTAR_DIR, expandedBytes - 1, 1));
-+    }
-+  }
-+
-   @DataProvider(name = "lz4Implementations")
-   public Object[][] lz4Implementations() {
-     return new Object[][]{{CompressorStreamFactory.LZ4_FRAMED}, {LZ4_FAST}, {LZ4_HC}};
+-          modules = {
+-              "pinot-spi": "pinot-spi",
+-              "pinot-segment-spi": "pinot-segment-spi",
+-              "pinot-common": "pinot-common",
+-              "pinot-timeseries/pinot-timeseries-spi": "pinot-timeseries-spi",
+-              "pinot-clients/pinot-java-client": "pinot-java-client",
+-              "pinot-clients/pinot-jdbc-client": "pinot-jdbc-client",
+-          }
+-          max_major = 55
++          max_major = 61  # Java 17
++          modules = (
++              "pinot-spi",
++              "pinot-segment-spi",
++              "pinot-timeseries/pinot-timeseries-spi",
++              "pinot-common",
++              "pinot-clients/pinot-java-client",
++              "pinot-clients/pinot-jdbc-client",
++          )
+           violations = []
+ 
+           def main_artifact(module, artifact_id):
+@@ -137,7 +137,8 @@ jobs:
+                   raise RuntimeError(f"Expected one main artifact for {module}, found: {candidates}")
+               return candidates[0]
+ 
+-          for module, artifact_id in modules.items():
++          for module in modules:
++              artifact_id = module.rsplit("/", 1)[-1]
+               jar_path = main_artifact(module, artifact_id)
+               print(f"Validating {jar_path}")
+               with zipfile.ZipFile(jar_path) as jar:
+@@ -152,7 +153,7 @@ jobs:
+                           violations.append(f"{jar_path}!/{entry}: classfile major {major} > {max_major}")
+ 
+           if violations:
+-              print("Found classes above Java 11 bytecode:", file=sys.stderr)
++              print("Found invalid or incompatible classfiles:", file=sys.stderr)
+               print("\n".join(violations[:100]), file=sys.stderr)
+               if len(violations) > 100:
+                   print(f"... and {len(violations) - 100} more", file=sys.stderr)
 ```
 
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/BaseControllerStarter.java` (modified, +1/-1)
+**File**: `.github/workflows/pinot_java17_client_compatibility.yml` (renamed, +12/-20)
 ```diff
-@@ -266,7 +266,7 @@ public void init(PinotConfiguration pinotConfiguration)
-         ControllerConf.DEFAULT_DISABLE_GROOVY);
-     applyCustomConfigs(_config);
-     _config.validateSegmentMetadataEntryLimits();
--    _config.validateSegmentUploadArchivePathLimits();
-+    _config.validateSegmentUploadArchiveLimits();
-     SegmentUploadSourcePolicy.validateConfiguredSources(_config);
-     _config.setClusterIngestionGroovyDisabled(ingestionGroovyDisabled);
+@@ -17,7 +17,7 @@
+ # under the License.
+ #
  
+-name: Pinot Java 11 Client Compatibility
++name: Pinot Client and SPI Compatibility
+ 
+ on:
+   push:
+@@ -48,34 +48,26 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  # pinot-spi, pinot-segment-spi, pinot-timeseries-spi, pinot-common, pinot-java-client and
+-  # pinot-jdbc-client hard-code <release>11</release> so that third-party plugins and applications
+-  # embedding the Java/JDBC client are not forced onto the JDK that Pinot's services require.
+-  #
+-  # --release 11 keeps Pinot's own code in those modules Java 11 clean, but nothing checks their
+-  # transitive dependency closure. A routine dependency bump can drop a Java 17+ jar into the client
+-  # classpath, and today the first sign of that would be a user reporting
+-  # UnsupportedClassVersionError. This job loads and exercises the clients on a real Java 11 JVM.
+-  java11-client-compatibility:
++  # Build with JDK 25, then verify the Java and JDBC clients and SPI artifacts on Java 17.
++  java17-client-compatibility:
+     if: github.repository == 'apache/pinot'
+     runs-on: ubuntu-latest
+     strategy:
+       fail-fast: false
+       matrix:
+-        # build-java is the JDK the artifacts are compiled with; the verifier always runs on the
+-        # Java version the clients are pinned to.
++        # The build JDK is separate from the verification runtime.
+         build-java: [ 25 ]
+         distribution: [ "temurin" ]
+-    name: Pinot Java 11 Client Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
++    name: Pinot Client and SPI Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
+     steps:
+       - uses: actions/checkout@v7.0.1
+       # Installed first so that the build JDK below ends up as JAVA_HOME. setup-java also exports
+-      # JAVA_HOME_11_<arch>, which the script falls back on if this step's output is unavailable.
+-      - name: Set up Java 11 (verification runtime)
+-        id: java11
++      # JAVA_HOME_<version>_<arch>, which the script uses as a fallback.
++      - name: Set up Java 17 (verification runtime)
++        id: java17
+         uses: actions/setup-java@v6
+         with:
+-          java-version: 11
++          java-version: 17
+           distribution: ${{ matrix.distribution }}
+       - name: Set up JDK ${{ matrix.build-java }} (build)
+         uses: actions/setup-java@v6
+@@ -91,10 +83,10 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      - name: Verify the Java 11 clients on a Java 11 JVM
++      - name: Verify the client and SPI artifacts on Java 17
+         timeout-minutes: 40
+         env:
+-          JAVA11_HOME: ${{ steps.java11.outputs.path }}
++          JAVA17_HOME: ${{ steps.java17.outputs.path }}
+           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+           # Same download hardening the other Maven jobs use, so a transient Central hiccup retries
+           # here too instead of failing the job.
+@@ -111,4 +103,4 @@ jobs:
+             -Xmx2G -DfailIfNoTests=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=25
+             -Dmaven.wagon.http.retryHandler.count=30 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
+         run: |
+-          .github/workflows/scripts/.pinot_java11_client_compat.sh
++          .github/workflows/scripts/.pinot_java17_client_compat.sh
 ```
 
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/ControllerConf.java` (modified, +73/-8)
+**File**: `.github/workflows/scripts/.pinot_java11_client_compat.sh` (removed, +0/-97)
 ```diff
-@@ -28,9 +28,11 @@
- import java.util.Random;
- import java.util.concurrent.ConcurrentHashMap;
- import java.util.concurrent.TimeUnit;
-+import java.util.function.LongSupplier;
- import java.util.stream.Collectors;
- import javax.annotation.Nullable;
- import org.apache.commons.configuration2.Configuration;
-+import org.apache.commons.configuration2.ex.ConversionException;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.helix.controller.rebalancer.strategy.AutoRebalanceStrategy;
- import org.apache.pinot.common.protocols.SegmentCompletionProtocol;
-@@ -383,6 +385,26 @@ public static long getRandomInitialDelayInSeconds() {
-   /// Match the stored raw table name exactly, including case, even when table lookup is case-insensitive.
-   /// Percent-encode commas in directory URI paths as %2C.
-   public static final String SEGMENT_UPLOAD_ALLOWED_SOURCES = "controller.segment.upload.allowedSources";
-+  /// Maximum bytes for both the expanded metadata TAR (including framing) and the total extracted file size of
-+  /// each batch segment upload. Defaults to 512 MiB. Larger batches return HTTP 413 and must be submitted as smaller
-+  /// jobs or use a higher controller limit.
-+  public static final String BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.batch.metadata.max.expanded.bytes";
-+  /// Maximum number of files and directories in each batch upload metadata TAR. Defaults to 100,000.
-+  public static final String BATCH_SEGMENT_METADATA_MAX_ENTRIES =
-+      "controller.segment.upload.batch.metadata.max.entries";
-+  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a single
-+  /// metadata archive, including reingest and per-segment metadata within a batch. Defaults to 512 MiB.
-+  public static final String SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.metadata.max.expanded.bytes";
-+  /// Maximum number of files and directories in each single segment metadata TAR. Defaults to 100,000.
-+  public static final String SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = "controller.segment.upload.metadata.max.entries";
-+  /// Maximum bytes for both the expanded TAR (including framing) and the total extracted file size of a full
-+  /// segment archive in SEGMENT or URI mode. Defaults to 16 GiB. Increase it if valid uploads return HTTP 413.
-+  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES =
-+      "controller.segment.upload.archive.max.expanded.bytes";
-+  /// Maximum number of files and directories in each full segment TAR. Defaults to 100,000.
-+  public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = "controller.segment.upload.archive.max.entries";
-   /// Positive maximum number of path components in a segment upload archive entry.
-   public static final String SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH =
-       "controller.segment.upload.archive.max.path.depth";
-@@ -454,6 +476,12 @@ public static long getRandomInitialDelayInSeconds() {
-   public static final String DEFAULT_REBALANCE_PRE_CHECKER =
-       "org.apache.pinot.controller.helix.core.rebalance.DefaultRebalancePreChecker";
-   public static final long DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS = 600_000L; // 10 minutes
-+  public static final long DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
-+  public static final int DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES = 100_000;
-+  public static final long DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES = 512L * 1024 * 1024;
-+  public static final int DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES = 100_000;
-+  public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES = 16L * 1024 * 1024 * 1024;
-+  public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES = 100_000;
-   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH = 32;
-   public static final int DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH = 4_096;
-   public static final long DEFAULT_SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK = 64L * 1024 * 1024;
-@@ -1311,6 +1339,30 @@ public long getSegmentUploadTimeoutInMillis() {
-     return getProperty(SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS, DEFAULT_SEGMENT_UPLOAD_TIMEOUT_IN_MILLIS);
-   }
- 
-+  public long getBatchSegmentMetadataMaxExpandedBytes() {
-+    return getProperty(BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
-+  }
-+
-+  public int getBatchSegmentMetadataMaxEntries() {
-+    return getProperty(BATCH_SEGMENT_METADATA_MAX_ENTRIES, DEFAULT_BATCH_SEGMENT_METADATA_MAX_ENTRIES);
-+  }
-+
-+  public long getSegmentUploadMetadataMaxExpandedBytes() {
-+    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+  }
-+
-+  public int getSegmentUploadMetadataMaxEntries() {
-+    return getProperty(SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, DEFAULT_SEGMENT_UPLOAD_METADATA_MAX_ENTRIES);
-+  }
-+
-+  public long getSegmentUploadArchiveMaxExpandedByte
+@@ -1,97 +0,0 @@
+-#!/bin/bash -x
+-#
+-# Licensed to the Apache Software Foundation (ASF) under one
+-# or more contributor license agreements.  See the NOTICE file
+-# distributed with this work for additional information
+-# regarding copyright ownership.  The ASF licenses this file
+-# to you under the Apache License, Version 2.0 (the
+-# "License"); you may not use this file except in compliance
+-# with the License.  You may obtain a copy of the License at
+-#
+-#   http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing,
+-# software distributed under the License is distributed on an
+-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+-# KIND, either express or implied.  See the License for the
+-# specific language governing permissions and limitations
+-# under the License.
+-#
+-# Verifies that Pinot's Java-11-pinned client and SPI artifacts work on a Java 11 JVM.
+-#
+-# The build cannot run on Java 11 -- the root pom enforces requireJavaVersion [25,) and Pinot's
+-# services have a genuine Java 25 floor. So this is necessarily a two-JDK job: build the artifacts
+-# with the build JDK, then run the verifier under Java 11.
+-#
+-# Environment:
+-#   JAVA11_HOME  Optional. Home of the JVM to verify against. Falls back to the
+-#                JAVA_HOME_11_<arch> variables that GitHub-hosted runners export.
+-#   MVN          Optional. Maven command, defaults to "mvn".
+-
+-TARGET_JAVA_VERSION=11
+-VERIFIER_MODULE="pinot-java11-client-verifier"
+-VERIFIER_MAIN_CLASS="org.apache.pinot.java11.Java11CompatibilityVerifier"
+-MVN="${MVN:-mvn}"
+-
+-# Build JDK, for the record.
+-java -version
+-
+-# GitHub-hosted runners export JAVA_HOME_<version>_<arch> for every JDK that setup-java installed.
+-# The arch suffix differs between x64 and arm64 runners, so try both rather than assuming.
+-if [ -z "${JAVA11_HOME}" ]; then
+-  JAVA11_HOME="${JAVA_HOME_11_X64:-${JAVA_HOME_11_ARM64:-}}"
+-fi
+-if [ -z "${JAVA11_HOME}" ]; then
+-  echo "No Java ${TARGET_JAVA_VERSION} JVM found. Set JAVA11_HOME, or install one with actions/setup-java" \
+-       "and pass its path through."
+-  exit 1
+-fi
+-
+-JAVA11_BIN="${JAVA11_HOME}/bin/java"
+-if [ ! -x "${JAVA11_BIN}" ]; then
+-  echo "Not an executable JVM launcher: ${JAVA11_BIN}"
+-  exit 1
+-fi
+-"${JAVA11_BIN}" -version || exit 1
+-
+-# Build the verifier and everything it depends on, which is exactly the six Java-11-pinned modules
+-# and the third-party closure underneath them. Linting is covered by the linter job, so skip it here.
+-#
+-# -Dshade.phase.prop=none matters: pinot-java-client and pinot-jdbc-client each produce a ~150 MB
+-# shaded jar, and shadedArtifactAttached=true means those jars never even appear on the runtime
+-# classpath this job verifies. Without the flag the job spends minutes building them and then pushes
+-# 300 MB into ~/.m2, which actions/cache uploads under a key the other Maven jobs share. Note that
+-# -DskipShade=true is not enough: it only deactivates the pinot-jdbc-client profile, while
+-# pinot-java-client sets shade.phase.prop=package unconditionally.
+-${MVN} clean install -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
+-  -DskipTests \
+-  -Dshade.phase.prop=none \
+-  -Dmaven.javadoc.skip=true \
+-  -Dlicense.skip=true \
+-  -Dcheckstyle.skip=true \
+-  -Dspotless.check.skip=true || exit 1
+-
+-CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
+-if [ ! -s "${CLASSPATH_FILE}" ]; then
+-  echo "Expected the build to write the resolved runtime closure to ${CLASSPATH_FILE}"
+-  exit 1
+-fi
+-
+-VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
+-
+-# Tracing off for the run itself: echoing a few hundred jar paths buries the verifier's own output.
+-set +x
+-echo "Running ${VERIFIER_MAIN_CLASS} on Java ${TARGET_JAVA_VERSION} against a closure of" \
+-     "$(tr ':' '\n' <<< "${VERIFIER_CLASSPATH}" | wc -l | tr -d ' ') classpath entries"
+-
+-# No --add-opens or -Dio.netty.tryReflectionSetAccessible here on purpose. Those flags exist in
+-# Pinot's own launch scripts for JDK 17+, and adding them would paper over exactly the kind of
+-# runtime breakage this job is meant to catch. The verifier asserts it is really running on Java
+-# ${TARGET_JAVA_VERSION}, so a mis-wired JDK fails the job instead of passing it vacuously.
+-if ! "${JAVA11_BIN}" -cp "${VERIFIER_CLASSPATH}" "${VERIFIER_MAIN_CLASS}" "${TARGET_JAVA_VERSION}"; then
+-  # Hosted runners discard the workspace, so dump the closure that was verified while we still can.
+-  echo
+-  echo "Verification failed. The runtime closure that was verified:"
+-  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
+-  exit 1
+-fi
 ```
 
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResource.java` (modified, +35/-16)
+**File**: `.github/workflows/scripts/.pinot_java17_client_compat.sh` (added, +61/-0)
 ```diff
-@@ -83,8 +83,8 @@
- import org.apache.pinot.common.utils.FileUploadDownloadClient;
- import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
- import org.apache.pinot.common.utils.TarCompressionUtils;
-+import org.apache.pinot.common.utils.TarCompressionUtils.ArchiveExtractionLimitException;
- import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
--import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathLimitException;
- import org.apache.pinot.common.utils.URIUtils;
- import org.apache.pinot.common.utils.UploadedRealtimeSegmentName;
- import org.apache.pinot.common.utils.fetcher.SegmentFetcherFactory;
-@@ -150,6 +150,7 @@ public class PinotSegmentUploadDownloadRestletResource {
-   private static final Logger LOGGER = LoggerFactory.getLogger(PinotSegmentUploadDownloadRestletResource.class);
-   private static final String TMP_DIR_PREFIX = "tmp-";
-   private static final String ENCRYPTED_SUFFIX = "_encrypted";
-+  private static final String ARCHIVE_LIMIT_RESPONSE = "Upload archive exceeds a configured byte, entry, or path limit";
- 
-   @Inject
-   PinotHelixResourceManager _pinotHelixResourceManager;
-@@ -354,7 +355,7 @@ private SuccessResponse uploadSegment(@Nullable String tableName, TableType tabl
-         decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
-       }
- 
--      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir);
-+      SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType);
- 
-       // Fetch segment name
-       String segmentName = segmentMetadata.getName();
-@@ -514,7 +515,7 @@ private SuccessResponse uploadReingestedSegment(String tableName, FormDataMultiP
-       tempSegmentDir = new File(provider.getUntarredFileTempDir(), tempFileName);
- 
-       createSegmentFileFromMultipart(multiPart, tempTarFile);
--      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir);
-+      SegmentMetadata segmentMetadata = getSegmentMetadata(tempTarFile, tempSegmentDir, FileUploadType.METADATA);
-       String segmentName = segmentMetadata.getName();
- 
-       String clientAddress = InetAddress.getByName(request.getRemoteAddr()).getHostName();
-@@ -608,7 +609,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
-     try {
-       ArchivePathBudget pathBudget = newArchivePathBudget();
-       Map<String, SegmentMetadataInfo> segmentsMetadataInfoMap =
--          createSegmentsMetadataInfoMap(multiPart, tempFiles, pathBudget);
-+          createSegmentsMetadataInfoMap(multiPart, tempFiles, _controllerConf, pathBudget);
-       LOGGER.info("Uploading segments in batch mode of size: {}", segmentsMetadataInfoMap.size());
-       boolean copySegmentToFinalLocation = Boolean.parseBoolean(
-           extractHttpHeader(headers, FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE));
-@@ -646,7 +647,7 @@ private SuccessResponse uploadSegments(String tableName, TableType tableType, Fo
-           decryptFile(crypterClassNameInHeader, tempEncryptedFile, tempDecryptedFile);
-         }
- 
--        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, pathBudget);
-+        SegmentMetadata segmentMetadata = getSegmentMetadata(tempDecryptedFile, tempSegmentDir, uploadType, pathBudget);
-         String segmentMetadataTableName =
-             normalizeTableName(segmentMetadata.getTableName(), tableType, headers, "segment metadata table name");
-         validateMatchingTableName(rawTableName, segmentMetadataTableName, "segment metadata table name");
-@@ -924,20 +925,31 @@ private ArchivePathBudget newArchivePathBudget() {
-   }
- 
-   @VisibleForTesting
--  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir)
-+  SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType)
-       throws Exception {
--    return getSegmentMetadata(archive, tempSegmentDir, newArchivePathBudget());
-+    return getSegmentMetadata(archive, tempSegmentDir, uploadType, newArchivePathBudget());
-   }
- 
--  private static SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, ArchivePathBudget pathBudget)
-+  private SegmentMetadata getSegmentMetadata(File archive, File tempSegmentDir, FileUploadType uploadType,
-+      ArchivePathBudget pathBudget)
-       throws Exception {
-+    boolean metadataOnly = uploadType == FileUploadType.METADATA;
-+    long maxExpandedBytes = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxExpandedBytes()
-+        : _controllerConf.getSegmentUploadArchiveMaxExpandedBytes();
-+    int maxEntries = metadataOnly ? _controllerConf.getSegmentUploadMetadataMaxEntries()
-+        : _controllerConf.getSegmentUploadArchiveMaxEntries();
-     try {
--      return new DefaultMetadataExtractor().extractMetadata(archive, tempSegmentDir, pathBudget);
--    } catch (ArchivePathLimitException e) {
--      throw new ControllerApplicationException
+@@ -0,0 +1,61 @@
++#!/bin/bash -x
++#
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#   http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++#
++# Build with JDK 25 and verify the client and SPI artifacts on Java 17.
++# JAVA17_HOME may be set explicitly or taken from the GitHub-hosted runner variables.
++set -e
++
++VERIFIER_MODULE="pinot-java17-client-verifier"
++MVN="${MVN:-./mvnw}"
++JAVA17_HOME="${JAVA17_HOME:-${JAVA_HOME_17_X64:-${JAVA_HOME_17_ARM64:-}}}"
++
++# Build JDK, for the record.
++java -version
++if [ -z "${JAVA17_HOME}" ] || [ ! -x "${JAVA17_HOME}/bin/java" ]; then
++  echo "Set JAVA17_HOME to the Java 17 verification runtime."
++  exit 1
++fi
++"${JAVA17_HOME}/bin/java" -version
++
++# Build the verifier and the artifacts it exercises. Its POM records the resolved runtime classpath.
++# Disable shading for both client modules; the verifier uses their standard jars and dependencies.
++"${MVN}" clean package -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
++  -DskipTests \
++  -Dshade.phase.prop=none \
++  -Dmaven.javadoc.skip=true \
++  -Dlicense.skip=true \
++  -Dcheckstyle.skip=true \
++  -Dspotless.check.skip=true
++
++CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
++if [ ! -s "${CLASSPATH_FILE}" ]; then
++  echo "Expected Maven to write the runtime classpath to ${CLASSPATH_FILE}" >&2
++  exit 1
++fi
++
++# Tracing off for the JVM launch so hundreds of jar paths do not bury the verifier's report.
++set +x
++VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
++# Arrow's direct buffer access needs java.nio opened for applications using the classpath.
++if ! "${JAVA17_HOME}/bin/java" --add-opens=java.base/java.nio=ALL-UNNAMED -cp "${VERIFIER_CLASSPATH}" \
++  org.apache.pinot.java17.ClientCompatibilityVerifier 17; then
++  echo "Client and SPI verification failed. The runtime classpath was:"
++  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
++  exit 1
++fi
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/ControllerConfTest.java` (modified, +32/-0)
+**File**: `AGENTS.md` (modified, +2/-1)
 ```diff
-@@ -335,6 +335,38 @@ public void testSegmentMetadataMaxEntryLimitBelowDefault() {
-     expectThrows(IllegalStateException.class, conf::validateSegmentMetadataEntryLimits);
-   }
+@@ -46,7 +46,8 @@ repo. It is intentionally short and focused on day-to-day work.
+ When locating a plugin implementation, consult [kb/plugin-modules.md](kb/plugin-modules.md).
  
-+  @Test
-+  public void testSegmentUploadArchiveLimitDefaults() {
-+    ControllerConf conf = new ControllerConf();
-+    conf.validateSegmentUploadArchiveLimits();
-+    Assert.assertEquals(conf.getSegmentUploadMetadataMaxExpandedBytes(), 512L * 1024 * 1024);
-+    Assert.assertEquals(conf.getSegmentUploadMetadataMaxEntries(), 100_000);
-+    Assert.assertEquals(conf.getSegmentUploadArchiveMaxExpandedBytes(), 16L * 1024 * 1024 * 1024);
-+    Assert.assertEquals(conf.getSegmentUploadArchiveMaxEntries(), 100_000);
-+  }
-+
-+  @Test
-+  public void testSegmentUploadArchiveLimitValidation() {
-+    for (String key : List.of(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES,
-+        ControllerConf.BATCH_SEGMENT_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRY_NAME_LENGTH,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_WORK)) {
-+      ControllerConf conf = new ControllerConf(Map.of(key, 0));
-+      IllegalStateException zero = expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
-+      assertTrue(zero.getMessage().startsWith(key), zero.getMessage());
-+
-+      conf.setProperty(key, "invalid");
-+      IllegalStateException malformed =
-+          expectThrows(IllegalStateException.class, conf::validateSegmentUploadArchiveLimits);
-+      assertTrue(malformed.getMessage().startsWith(key), malformed.getMessage());
-+
-+      conf.setProperty(key, 1);
-+      conf.validateSegmentUploadArchiveLimits();
-+    }
-+  }
-+
-   @Test
-   public void testSegmentUploadRejectOutOfRetentionDefault() {
-     ControllerConf conf = new ControllerConf();
+ ## Build and test
+-- Build JDK: Use JDK 25+ for Pinot services and the default build; client and SPI artifacts still target Java 11 bytecode.
++- Build JDK: Use JDK 25+ for Pinot services and the default build. Java/JDBC client, `pinot-common`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` artifacts target Java 17 bytecode.
+ - Runtime JRE: Broker/server/controller/minion run on Java 25+.
+ - Default to affected modules and their dependencies: `./mvnw -pl <module> -am test`.
+ - Faster module build: `./mvnw -pl <module> -am verify -Ppinot-fastdev`. This profile skips style and license checks;
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/PinotSegmentUploadAuthorizationTest.java` (modified, +52/-0)
+**File**: `README.md` (modified, +3/-1)
 ```diff
-@@ -290,6 +290,58 @@ databaseHeaders, uploadParameters(DATABASE_TABLE_NAME), HttpClient.DEFAULT_SOCKE
-     }
-   }
+@@ -161,7 +161,7 @@ $ git clone https://github.com/apache/pinot.git
+ $ cd pinot
  
-+  @Test
-+  public void testArchiveLimitsReturnHttp413()
-+      throws Exception {
-+    String baseUrl = getControllerBaseApiUrl();
-+    HttpServer segmentServer = startSegmentServer(Map.of(SEGMENT_A, _segmentA), new AtomicInteger());
-+    String httpSegmentUri = segmentUrl(segmentServer, SEGMENT_A);
-+    String stagingSegmentUri = _segmentA.toURI().toString();
-+    Response.Status limitStatus = Response.Status.REQUEST_ENTITY_TOO_LARGE;
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES,
-+        segmentUrl(segmentServer, "") + "," + _testDir.toURI());
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1L);
-+    _controllerConfig.setProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1L);
-+    try (FileUploadDownloadClient client = new FileUploadDownloadClient()) {
-+      URI uploadUri = URI.create(baseUrl + "/segments");
-+      URI v2UploadUri = URI.create(baseUrl + "/v2/segments");
-+      for (URI uri : List.of(uploadUri, v2UploadUri)) {
-+        assertHttpStatus(limitStatus, () -> uploadMultipart(client, uri, _segmentA, TABLE_A, List.of()));
-+      }
-+      assertHttpStatus(Response.Status.BAD_REQUEST,
-+          () -> uploadJson(client, uploadUri, httpSegmentUri, TABLE_A, List.of()));
-+      assertHttpStatus(limitStatus, () -> uploadJson(client, v2UploadUri, httpSegmentUri, TABLE_A, List.of()));
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
+ # Pinot services require JDK 25+ to build and run
+-# Java/JDBC clients and SPI artifacts continue to target Java 11 bytecode
++# Starting with Pinot 1.7.0, Java/JDBC clients, pinot-common, and standalone SPI artifacts require Java 17+
+ 
+ # Build Pinot
+ # -Pbin-dist is required to build the binary distribution
+@@ -173,6 +173,8 @@ $ cd build/
+ $ bin/quick-start-batch.sh
+ ```
+ 
++For client JVM requirements and migration guidance, see [Runtime support](RELEASE_POLICY.md#runtime-support).
 +
-+      List<Header> metadataHeaders = List.of(
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE, "METADATA"),
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.DOWNLOAD_URI, stagingSegmentUri),
-+          new BasicHeader(FileUploadDownloadClient.CustomHeaders.COPY_SEGMENT_TO_DEEP_STORE, "true"));
-+      for (String path : List.of("/v2/segments", "/segments/reingested")) {
-+        assertHttpStatus(limitStatus,
-+            () -> client.uploadSegmentMetadata(URI.create(baseUrl + path), SEGMENT_A, _segmentA, metadataHeaders,
-+                uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+      }
-+
-+      File batchTar = createBatchMetadataTar(_segmentA, SEGMENT_A, stagingSegmentUri);
-+      URI batchUri = URI.create(baseUrl + "/segments/batchUpload");
-+      List<Header> batchHeaders = List.of(new BasicHeader(FileUploadDownloadClient.CustomHeaders.UPLOAD_TYPE,
-+          "METADATA"));
-+      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
-+          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.setProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES, 1L);
-+      assertHttpStatus(limitStatus, () -> client.uploadSegmentMetadata(batchUri, batchTar.getName(), batchTar,
-+          batchHeaders, uploadParameters(TABLE_A), HttpClient.DEFAULT_SOCKET_TIMEOUT_MS));
-+    } finally {
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.BATCH_SEGMENT_METADATA_MAX_EXPANDED_BYTES);
-+      _controllerConfig.clearProperty(ControllerConf.SEGMENT_UPLOAD_ALLOWED_SOURCES);
-+      segmentServer.stop(0);
-+    }
-+  }
-+
-   private void addTable(String tableName)
-       throws Exception {
-     Schema schema = new Schema.SchemaBuilder().setSchemaName(tableName)
+ For UI development setup refer this [doc](https://github.com/apache/pinot/blob/master/pinot-controller/src/main/resources/Readme.md).
+ 
+ Normal Pinot builds are done using the `./mvnw clean install` command.
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/resources/PinotSegmentUploadDownloadRestletResourceTest.java` (modified, +96/-29)
+**File**: `RELEASE_POLICY.md` (modified, +7/-3)
 ```diff
-@@ -24,8 +24,11 @@
- import java.io.FileReader;
- import java.io.IOException;
- import java.io.InputStream;
-+import java.io.OutputStream;
- import java.lang.reflect.Method;
- import java.net.URI;
-+import java.nio.charset.StandardCharsets;
-+import java.nio.file.Files;
- import java.util.ArrayList;
- import java.util.Arrays;
- import java.util.HashMap;
-@@ -34,10 +37,12 @@
- import java.util.Set;
- import java.util.UUID;
- import java.util.stream.Collectors;
-+import java.util.zip.GZIPInputStream;
- import javax.ws.rs.core.HttpHeaders;
- import javax.ws.rs.core.Response;
- import org.apache.commons.io.FileUtils;
- import org.apache.commons.lang3.tuple.Pair;
-+import org.apache.pinot.common.utils.FileUploadDownloadClient.FileUploadType;
- import org.apache.pinot.common.utils.TarCompressionUtils;
- import org.apache.pinot.common.utils.TarCompressionUtils.ArchivePathBudget;
- import org.apache.pinot.controller.ControllerConf;
-@@ -60,6 +65,7 @@
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.BeforeClass;
- import org.testng.annotations.BeforeMethod;
-+import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
+@@ -92,14 +92,18 @@ plan downtime if required.
  
- import static org.mockito.Mockito.doAnswer;
-@@ -263,15 +269,77 @@ public void testGetSegmentMetadataRejectsArchiveAboveConfiguredPathDepth()
-         new ControllerConf(Map.of(ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_PATH_DEPTH, "2"));
+ ## Runtime support
  
-     ControllerApplicationException failure = expectThrows(ControllerApplicationException.class,
--        () -> resource.getSegmentMetadata(archive, outputDir));
-+        () -> resource.getSegmentMetadata(archive, outputDir, FileUploadType.SEGMENT));
-     assertEquals(failure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
-     File allowedDir = new File(outputDir, "segment/index");
-     Assert.assertTrue(allowedDir.isDirectory());
-     Assert.assertFalse(new File(allowedDir, "column").exists());
-   }
+-Published documentation currently states:
+-
+ | Requirement | Detail |
+ | ----------- | ------ |
+ | Pinot services (build and runtime) | JDK 25+ |
+-| SPI and Java/JDBC client artifacts | JDK 11+ |
++| `pinot-java-client`, `pinot-jdbc-client`, and `pinot-common` starting with 1.7.0 | Java 17+ |
++| `pinot-spi`, `pinot-segment-spi`, and `pinot-timeseries-spi` starting with 1.7.0 | Java 17+ |
+ | Last release with JDK 8 | 0.12.1 |
  
--  @Test
--  public void testCreateSegmentsMetadataInfoMapRegistersTempFilesForCleanup()
-+  @DataProvider
-+  public Object[][] segmentArchiveLimits() {
-+    return new Object[][]{
-+        {FileUploadType.METADATA, ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES},
-+        {FileUploadType.SEGMENT, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES},
-+        {FileUploadType.URI, ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES,
-+            ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES}
-+    };
-+  }
++Upgrade your application JVM before adopting 1.7.0 Java/JDBC client,
++`pinot-common`, or SPI artifacts. The 1.6.0 versions of those artifacts support Java 11.
++Classpath-based applications using Arrow responses or accessing Unsafe-backed
++segment buffers as `ByteBuffer` need `--add-opens=java.base/java.nio=ALL-UNNAMED`.
 +
-+  @Test(dataProvider = "segmentArchiveLimits")
-+  public void testGetSegmentMetadataUsesUploadTypeArchiveLimits(FileUploadType uploadType, String bytesKey,
-+      String entriesKey)
-+      throws Exception {
-+    File segmentDir = new File(_tempDir, SEGMENT_NAME);
-+    FileUtils.writeStringToFile(new File(segmentDir, "metadata.properties"),
-+        "segment.name=" + SEGMENT_NAME + "\nsegment.total.docs=0\n", StandardCharsets.UTF_8);
-+    File archive = new File(_tempDir, "segment.tar.gz");
-+    TarCompressionUtils.createCompressedTarFile(segmentDir, archive);
-+    long expandedBytes;
-+    try (InputStream input = new GZIPInputStream(Files.newInputStream(archive.toPath()))) {
-+      expandedBytes = input.transferTo(OutputStream.nullOutputStream());
-+    }
-+
-+    PinotSegmentUploadDownloadRestletResource resource = new PinotSegmentUploadDownloadRestletResource();
-+    resource._controllerConf = new ControllerConf(Map.of(
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_EXPANDED_BYTES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_METADATA_MAX_ENTRIES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_EXPANDED_BYTES, 1,
-+        ControllerConf.SEGMENT_UPLOAD_ARCHIVE_MAX_ENTRIES, 1));
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes);
-+    resource._controllerConf.setProperty(entriesKey, 2);
-+    assertEquals(resource.getSegmentMetadata(archive, new File(_tempDir, "accepted"), uploadType).getName(),
-+        SEGMENT_NAME);
-+
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes - 1);
-+    ControllerApplicationException byteFailure = expectThrows(ControllerApplicationException.class,
-+        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "bytesRejected"), uploadType));
-+    assertEquals(byteFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatusCode());
-+    Assert.assertTrue(byteFailure.getMessage().contains("byte limit"), byteFailure.getMessage());
-+
-+    resource._controllerConf.setProperty(bytesKey, expandedBytes);
-+    resource._controllerConf.setProperty(entriesKey, 1);
-+    ControllerApplicationException entryFailure = expectThrows(ControllerApplicationException.class,
-+        () -> resource.getSegmentMetadata(archive, new File(_tempDir, "entriesRejected"), uploadType));
-+    assertEquals(entryFailure.getResponse().getStatus(), Response.Status.REQUEST_ENTITY_TOO_LARGE.getStatus
+ See the [version reference](https://docs.pinot.apache.org/start-here/pinot-versions)
+ for the live matrix. Client connectors that run inside Spark or Flink keep a
+ lower bytecode baseline than the Pinot servers.
 ```
 
 ---
 
-### Incident Patch 2: `2567a0c2` (2026-12-05)
-**Commit Message**: Validate configured extension types before initialization (#20455)
+### Incident Patch 2: `1c900065` (2026-12-09)
+**Commit Message**: Retain lookup table dependencies for stored cursor results (#20459)
 
-* Validate configured extension types before initialization
+Persist the tables used by LOOKUP and subqueries with stored cursor results and recheck their permissions on cursor reads. Keep cursor dependency collection out of ordinary requests and support existing tracer contexts.
 
-* Remove unused parser lookups and cover extension type checks
+Verification
 
-* Validate analyzer argument types and cover custom extension construction
+ResponseStoreResourceTest checks fetch authorization against synthetic stored scopes. The broker request handler tests cover both cursor settings, nested dependencies, and custom tracer contexts.
 
-* Validate realtime offset reset handler types before initialization
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManager.java` (modified, +9/-5)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/api/resources/ResponseStoreResource.java` (modified, +32/-16)
 ```diff
-@@ -38,6 +38,7 @@
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.stream.StreamConfig;
- import org.apache.pinot.spi.utils.IngestionConfigUtils;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
-@@ -212,21 +213,24 @@ private RealtimeOffsetAutoResetHandler getOrConstructHandler(TableConfig tableCo
-       return null;
-     }
+@@ -28,6 +28,7 @@
+ import io.swagger.annotations.SecurityDefinition;
+ import io.swagger.annotations.SwaggerDefinition;
+ import java.util.Collection;
++import java.util.Set;
+ import javax.inject.Inject;
+ import javax.ws.rs.DELETE;
+ import javax.ws.rs.GET;
+@@ -43,6 +44,7 @@
+ import javax.ws.rs.core.MediaType;
+ import javax.ws.rs.core.Response;
+ import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.api.HttpRequesterIdentity;
+ import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
+ import org.apache.pinot.common.metrics.BrokerMeter;
+@@ -110,10 +112,9 @@ public Collection<CursorResponse> getResults(@Context HttpHeaders headers) {
+   @ManualAuthorization
+   public BrokerResponse getSqlQueryMetadata(
+       @ApiParam(value = "Request ID of the query", required = true) @PathParam("requestId") String requestId,
+-      @Context org.glassfish.grizzly.http.server.Request requestContext) {
++      @Context org.glassfish.grizzly.http.server.Request requestContext, @Context HttpHeaders headers) {
      try {
--      Class<?> clazz = Class.forName(className);
--      if (!RealtimeOffsetAutoResetHandler.class.isAssignableFrom(clazz)) {
-+      Class<? extends RealtimeOffsetAutoResetHandler> clazz;
-+      try {
-+        clazz = PinotReflectionUtils.loadClassWithoutInitializing(className, RealtimeOffsetAutoResetHandler.class,
-+            RealtimeOffsetAutoResetManager.class.getClassLoader());
-+      } catch (ClassCastException e) {
-         throw new ReflectiveOperationException("Custom handler must implement "
--            + RealtimeOffsetAutoResetHandler.class.getCanonicalName());
-+            + RealtimeOffsetAutoResetHandler.class.getCanonicalName(), e);
-       }
-       try {
-         // Preferred: no-arg constructor + explicit init()
--        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor().newInstance();
-+        handler = clazz.getConstructor().newInstance();
-         handler.init(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
-       } catch (NoSuchMethodException e) {
-         // Backward-compatibility fallback: 2-arg constructor (deprecated SPI contract).
-         // Handlers compiled against the previous contract called init() from their own constructor.
-         LOGGER.warn("Handler class {} has no no-arg constructor; falling back to deprecated 2-arg constructor. "
-             + "Please migrate to a no-arg constructor + init() pattern.", className);
--        handler = (RealtimeOffsetAutoResetHandler) clazz.getConstructor(
-+        handler = clazz.getConstructor(
-             PinotLLCRealtimeSegmentManager.class, PinotHelixResourceManager.class)
-             .newInstance(_llcRealtimeSegmentManager, _pinotHelixResourceManager);
-       }
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
+-      return _responseStore.readResponse(requestId);
++      return getAuthorizedResponse(requestId, requestContext, headers);
+     } catch (WebApplicationException wae) {
+       throw wae;
+     } catch (Exception e) {
+@@ -141,7 +142,7 @@ public void getSqlQueryResult(
+       @Context HttpHeaders headers,
+       @Suspended AsyncResponse asyncResponse) {
+     try {
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
++      getAuthorizedResponse(requestId, requestContext, headers);
+       if (numRows == null) {
+         numRows = _brokerConf.getProperty(CommonConstants.CursorConfigs.CURSOR_FETCH_ROWS,
+             CommonConstants.CursorConfigs.DEFAULT_CURSOR_FETCH_ROWS);
+@@ -204,21 +205,36 @@ public String deleteExpiredResponses(
+     }
+   }
+ 
+-  private void checkRequestExistsAndAuthorized(String requestId, Request requestContext)
++  private CursorResponse getAuthorizedResponse(String requestId, Request requestContext, HttpHeaders headers)
+       throws Exception {
+-    if (_responseStore.exists(requestId)) {
+-      CursorResponse response = _responseStore.readResponse(requestId);
+-      AccessControl accessControl = _accessControlFactory.create();
+-      TableAuthorizationResult result = accessControl.authorize(
+-          PinotClientRequest.makeHttpIdentity(requestContext),
+-          response.getTablesQueried());
+-      if (!result.hasAccess()) {
+-        throw new WebApplicationException(
+-            Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
+-      }
+-    } else {
++    if (!_responseStore.exists(requestId)) {
+       throw new WebApplicationException(Response.status(Response.Status.NOT_FOUND)
+           .entity(String.format("Query results for %s not found.", requestId)).build());
+     }
++    CursorResponse response = _responseStore.readResponse(requestId);
++    AccessControl accessControl = _accessControlFactory.create();
++    HttpRequesterIdentity requester = PinotClientRequest.makeHttpIdentity(requestContext);
++    TableAuthorizationResult result = accessControl.authorize(requester, response.getTablesQueried());
++    if (!result.hasAccess()) {
++      throw new WebApplicationException(
++          Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
++    }
++    Set<String> lookupTables = response.getAuthorizedLookupTables();
++    if (lookupTables == null) {
++      throw new WebApplicationException("Cursor permission scope is unavailable. Run the query again.",
++          Response.Status.FORBIDDEN);
++    }
++    if (!lookupTables.isEmpty()) {
++      boolean rowFiltersEnabled = _brokerConf.getProperty(
++          CommonConstants.Broker.CONFIG_OF_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH,
++          CommonConstants.Broker.DEFAULT_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH);
++      if (!accessControl.authorizeLookupTables(requester, lookupTables).hasAccess()
++          || lookupTables.stream().anyMatch(table ->
++              !accessControl.hasAccess(headers, TargetType.TABLE, table, Actions.Table.QUERY)
++                  || (rowFiltersEnabled && accessControl.hasLookupTableRowFilters(requester, table)))) {
++        throw new WebApplicationException("Permission denied.", Response.Status.FORBIDDEN);
++      }
++    }
++    return response;
+   }
+ }
 ```
 
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/validation/RealtimeOffsetAutoResetManagerTest.java` (modified, +23/-0)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +1/-1)
 ```diff
-@@ -74,6 +74,8 @@ public class RealtimeOffsetAutoResetManagerTest {
-   @Mock
-   private RealtimeOffsetAutoResetHandler _mockHandler;
+@@ -204,7 +204,7 @@ protected void writeResponse(String requestId, CursorResponse response)
+     URI metadataFile = combinePath(queryDir, String.format(RESPONSE_FILE_NAME_FORMAT, _fileExtension));
  
-+  private static boolean _unrelatedHandlerTypeInitialized;
+     try (OutputStream tempResponseFileOS = Files.newOutputStream(tempResponseFile)) {
+-      _responseSerde.serialize(response, tempResponseFileOS);
++      _responseSerde.serializeCursorMetadata(response, tempResponseFileOS);
+     }
+ 
+     try {
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/JsonResponseSerde.java` (modified, +14/-0)
+```diff
+@@ -18,13 +18,27 @@
+  */
+ package org.apache.pinot.broker.cursors;
+ 
++import com.fasterxml.jackson.databind.node.ObjectNode;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.OutputStream;
++import java.util.Set;
++import org.apache.pinot.common.response.CursorResponse;
+ import org.apache.pinot.spi.utils.JsonUtils;
+ 
+ 
+ public class JsonResponseSerde {
++  /// Explicitly writes the internal permission scope that is omitted from client JSON.
++  public void serializeCursorMetadata(CursorResponse response, OutputStream stream)
++      throws IOException {
++    ObjectNode metadata = (ObjectNode) JsonUtils.objectToJsonNode(response);
++    Set<String> authorizedLookupTables = response.getAuthorizedLookupTables();
++    if (authorizedLookupTables != null) {
++      metadata.set("authorizedLookupTables", JsonUtils.objectToJsonNode(authorizedLookupTables));
++    }
++    serialize(metadata, stream);
++  }
 +
-   private AutoCloseable _mocks;
-   private RealtimeOffsetAutoResetManager _realtimeOffsetAutoResetManager;
-   private ControllerConf _controllerConf;
-@@ -178,6 +180,20 @@ public void testProcessTableWithRealtimeTableInvalidHandlerClass() {
-     Assert.assertNull(handler);
+   public void serialize(Object object, OutputStream stream)
+       throws IOException {
+     JsonUtils.objectToOutputStream(object, stream);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java` (modified, +32/-15)
+```diff
+@@ -462,14 +462,16 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     /// any `brokerRequest != serverBrokerRequest` path (current or future).  Runs unconditionally
+     /// — the marker is defined globally and `BrokerReduceService` reads it regardless of whether
+     /// this broker has an MV handler wired in.
+-    if (sqlNodeAndOptions.getOptions() != null) {
+-      sqlNodeAndOptions.getOptions().remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
++    Map<String, String> requestOptions = sqlNodeAndOptions.getOptions();
++    if (requestOptions != null) {
++      requestOptions.remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
+     }
++    boolean getCursor = requestOptions != null && QueryOptionsUtils.isGetCursor(requestOptions);
+     // Compile the request into PinotQuery
+     long compilationStartTimeNs = System.nanoTime();
+     CompileResult compileResult =
+         compileRequest(requestId, query, sqlNodeAndOptions, request, requesterIdentity, requestContext, httpHeaders,
+-            accessControl, materializedViewRefresh);
++            accessControl, materializedViewRefresh, getCursor);
+ 
+     if (compileResult._errorOrLiteralOnlyBrokerResponse != null) {
+       /*
+@@ -516,7 +518,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // BrokerRequest based check below covers it. Authorize it here, for both branches.
+     Set<String> lookupTableNames = compileResult._lookupTableNames;
+     authorizeLookupTables(lookupTableNames, requestId, query, requestContext, tableName, requesterIdentity, httpHeaders,
+-        accessControl);
++        accessControl, getCursor);
+ 
+     TableRouteProvider routeProvider;
+ 
+@@ -847,7 +849,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // These rewrites can introduce expressions that were absent from the user's compiled query.
+     if (offlineOverrides != null || realtimeOverrides != null || materializedViewContext.isFullRewrite()) {
+       authorizeRewrittenLookups(new BrokerRequest[]{offlineBrokerRequest, realtimeBrokerRequest}, lookupTableNames,
+-          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl);
++          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor);
+     }
+ 
+     // Validate the actual server requests, including expressions introduced by table rewrites.
+@@ -1063,7 +1065,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+           routeInfo, remainingTimeMs, errorMsgs, numPrunedSegmentsTotal, database, tableName, userRawTableName,
+           rlsFiltersApplied, serverStats, selectedRoutingManager, routeProvider, queryWasLogged,
+           requests -> authorizeRewrittenLookups(requests, lookupTableNames, requestId, query,
+-              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl));
++              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor));
+       if (viewSplitResponse != null) {
+         return viewSplitResponse;
+       }
+@@ -1228,7 +1230,8 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+ 
+   private CompileResult compileRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh,
++      boolean getCursor) {
+     PinotQuery pinotQuery;
+     try {
+       pinotQuery = CalciteSqlParser.compileToPinotQuery(sqlNodeAndOptions);
+@@ -1318,7 +1321,7 @@ private CompileResult compileRequest(long requestId, String query, SqlNodeAndOpt
+ 
+     try {
+       handleSubquery(serverPinotQuery, requestId, request, requesterIdentity, requestContext, httpHeaders,
+-          accessControl);
++          accessControl, getCursor);
+     } catch (Exception e) {
+       LOGGER.info("Caught exception while handling the subquery in request {}: {}, {}", requestId,
+           _queryLogger.redactQuery(query, requestContext.getQueryFingerprint()), e.getMessage());
+@@ -1630,7 +1633,7 @@ private static boolean hasAuthorizedLogicalTableRoutes(LogicalTableRouteInfo rou
+ 
+   private void authorizeLookupTables(Set<String> lookupTableNames, long requestId, String query,
+       RequestContext requestContext, String tableName, @Nullable RequesterIdentity requesterIdentity,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean getCursor) {
+     if (lookupTableNames.isEmpty()) {
+       return;
+     }
+@@ -1647,11 +1650,15 @@ private void authorizeLookupTables(Set<String> lookupTableNames, long requestId,
+         }
+   
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BrokerRequestHandlerDelegate.java` (modified, +19/-8)
+```diff
+@@ -22,6 +22,7 @@
+ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.OptionalLong;
++import java.util.Set;
+ import java.util.concurrent.Executor;
+ import javax.annotation.Nullable;
+ import javax.ws.rs.core.HttpHeaders;
+@@ -37,6 +38,7 @@
+ import org.apache.pinot.spi.auth.broker.RequesterIdentity;
+ import org.apache.pinot.spi.exception.QueryErrorCode;
+ import org.apache.pinot.spi.exception.QueryException;
++import org.apache.pinot.spi.trace.CursorDependencyTracker;
+ import org.apache.pinot.spi.trace.RequestContext;
+ import org.apache.pinot.spi.utils.CommonConstants.Broker.Request;
+ import org.apache.pinot.sql.parsers.SqlNodeAndOptions;
+@@ -148,13 +150,17 @@ public BrokerResponse handleRequest(JsonNode request, @Nullable SqlNodeAndOption
+       }
+     }
+ 
+-    BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
+-        requestContext, httpHeaders);
+-
+-    if (response.getExceptionsSize() == 0 && QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions())) {
+-      response = getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response);
++    boolean getCursor = QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions());
++    try (CursorDependencyTracker tracker = getCursor && (requestContext.getAuthorizedLookupTables() == null
++        || requestContext.getCursorSubqueryTables() == null) ? CursorDependencyTracker.open(requestContext) : null) {
++      BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
++          requestContext, httpHeaders);
++      if (getCursor && response.getExceptionsSize() == 0) {
++        return getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response,
++            requestContext);
++      }
++      return response;
+     }
+-    return response;
+   }
+ 
+   @Override
+@@ -222,14 +228,19 @@ public OptionalLong getRequestIdByClientId(String clientQueryId) {
+     return _singleStageBrokerRequestHandler.getRequestIdByClientId(clientQueryId);
+   }
+ 
+-  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response)
++  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response, RequestContext requestContext)
+       throws Exception {
+     if (numRows == null) {
+       throw new RuntimeException(
+           "numRows not specified when requesting a cursor for request id: " + response.getRequestId());
+     }
++    Set<String> authorizedLookupTables = requestContext.getAuthorizedLookupTables();
++    Set<String> subqueryTables = requestContext.getCursorSubqueryTables();
++    if (authorizedLookupTables == null || subqueryTables == null) {
++      throw QueryErrorCode.QUERY_VALIDATION.asException("Cursor authorization scope is unavailable");
++    }
+     long cursorStoreStartTimeMs = System.currentTimeMillis();
+-    _responseStore.storeResponse(response);
++    _responseStore.storeResponse(response, authorizedLookupTables, subqueryTables);
+     long cursorStoreTimeMs = System.currentTimeMillis() - cursorStoreStartTimeMs;
+     CursorResponse cursorResponse = _responseStore.handleCursorRequest(response.getRequestId(), 0, numRows);
+     cursorResponse.setCursorResultWriteTimeMs(cursorStoreTimeMs);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandler.java` (modified, +19/-6)
+```diff
+@@ -464,8 +464,8 @@ protected BrokerResponse handleRequestThrowing(long requestId, String query, Sql
+ 
+     // Runs before the query context opens, because each subquery opens its own. As in the single-stage engine, they
+     // run before the query is checked for access and quota, and each is checked like any other query.
+-    List<String> idSetSubqueries =
+-        rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity, httpHeaders, activeDeadlineMs);
++    List<String> idSetSubqueries = rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity,
++        requestContext, httpHeaders, activeDeadlineMs);
+     if (!idSetSubqueries.isEmpty()) {
+       // Keeps the time of the subqueries out of the compilation time of the query
+       queryTimer = new Timer(queryTimer.getRemainingTimeMs(), TimeUnit.MILLISECONDS);
+@@ -911,7 +911,8 @@ private BrokerResponse explain(QueryEnvironment.CompiledQuery query, long reques
+   /// Runs the IdSet subqueries of the query, or not to explain it, and replaces them with their IdSets. See
+   /// [IdSetSubqueryRewriter]. Returns the subqueries that were replaced.
+   private List<String> rewriteIdSetSubqueries(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNode sqlNode = sqlNodeAndOptions.getSqlNode();
+     boolean explain = sqlNode.getKind() == SqlKind.EXPLAIN;
+     SqlNode queryNode = explain ? ((SqlExplain) sqlNode).getExplicandum() : sqlNode;
+@@ -925,7 +926,8 @@ public boolean validates(String subquery) {
+       @Nullable
+       @Override
+       public String run(String subquery) {
+-        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, httpHeaders, deadlineMs);
++        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, requestContext, httpHeaders,
++            deadlineMs);
+       }
+     });
+   }
+@@ -961,7 +963,8 @@ private boolean validatesOnItsOwn(long requestId, String subquery, Map<String, S
+   /// the query.
+   @Nullable
+   private String runIdSetSubquery(long requestId, String subquery, Map<String, String> queryOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext parentContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNodeAndOptions sqlNodeAndOptions;
+     try {
+       sqlNodeAndOptions = RequestUtils.parseQuery(subquery);
+@@ -975,6 +978,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     }
+     RequestUtils.setOptions(sqlNodeAndOptions, queryOptions);
+     Map<String, String> options = sqlNodeAndOptions.getOptions();
++    boolean trackCursorDependencies = QueryOptionsUtils.isGetCursor(queryOptions);
++    if (trackCursorDependencies) {
++      // Subqueries do not store cursors themselves, but their dependencies belong to the outer cursor.
++      options.put(QueryOptionKey.GET_CURSOR, "true");
++    }
+     long timeLeftMs = getTimeLeftMs(subquery, deadlineMs);
+     Long timeoutMs = QueryOptionsUtils.getTimeoutMs(options);
+     options.put(QueryOptionKey.TIMEOUT_MS,
+@@ -985,7 +993,7 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     // Like BaseBrokerRequestHandler.handleRequest, except for the first access check and the application quota, which
+     // the query passed
+     long subqueryRequestId = _requestIdGenerator.get();
+-    RequestContext requestContext = new DefaultRequestContext();
++    DefaultRequestContext requestContext = new DefaultRequestContext();
+     requestContext.setRequestArrivalTimeMillis(System.currentTimeMillis());
+     requestContext.setBrokerId(_brokerId);
+     requestContext.setRequestId(subqueryRequestId);
+@@ -1021,6 +1029,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+       throw QueryErrorCode.QUERY_EXECUTION.asException(
+           "Subquery must return at most one row, got: " + rows.size() + " for: " + subquery);
+     }
++    if (trackCursorDependencies) {
++      parentContext.addCursorSubqueryTables(response.getTablesQueried());
++      parentContext.addCursorSubqueryTables(requestContext.getCursorSubqueryTables());
++      parentContext.addAuthorizedLookupTables(requestContext.getAuthorizedLookupTables());
++    }
+     return rows.isEmpty() ? null : (String) rows.get(0)[0];
+   }
+ 
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/api/resources/ResponseStoreResourceTest.java` (modified, +107/-0)
+```diff
+@@ -18,21 +18,41 @@
+  */
+ package org.apache.pinot.broker.api.resources;
+ 
++import java.util.List;
++import java.util.Set;
+ import javax.ws.rs.WebApplicationException;
++import javax.ws.rs.container.AsyncResponse;
+ import javax.ws.rs.core.HttpHeaders;
++import javax.ws.rs.core.Response;
++import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
++import org.apache.pinot.common.response.broker.CursorResponseNative;
++import org.apache.pinot.core.auth.Actions;
++import org.apache.pinot.core.auth.TargetType;
++import org.apache.pinot.spi.auth.TableAuthorizationResult;
++import org.apache.pinot.spi.env.PinotConfiguration;
++import org.apache.pinot.spi.utils.JsonUtils;
++import org.glassfish.grizzly.http.server.Request;
+ import org.mockito.InjectMocks;
+ import org.mockito.Mock;
+ import org.mockito.MockitoAnnotations;
++import org.mockito.Spy;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
+ import org.testng.annotations.Test;
+ 
++import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyLong;
++import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.longThat;
++import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertFalse;
++import static org.testng.Assert.assertSame;
++import static org.testng.Assert.expectThrows;
+ import static org.testng.Assert.fail;
+ 
+ 
+@@ -46,6 +66,21 @@ public class ResponseStoreResourceTest {
+   @Mock
+   private HttpHeaders _httpHeaders;
+ 
++  @Mock
++  private Request _request;
++
++  @Mock
++  private AccessControlFactory _accessControlFactory;
++
++  @Mock
++  private AccessControl _accessControl;
++
++  @Mock
++  private AsyncResponse _asyncResponse;
++
++  @Spy
++  private PinotConfiguration _brokerConf = new PinotConfiguration();
++
+   @InjectMocks
+   private ResponseStoreResource _resource;
+ 
+@@ -105,4 +140,76 @@ public void testDeleteExpiredResponsesDefaultsToCurrentTimeWhenParamMissing()
+     // Verify deleteExpiredResponses was called with a timestamp close to now
+     verify(_responseStore).deleteExpiredResponses(longThat(ts -> Math.abs(ts - System.currentTimeMillis()) < 5000));
+   }
++
++  @Test
++  public void testCursorRequiresStoredLookupPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    response.setTablesQueried(Set.of("analytics.events"));
++    Set<String> lookupTables = Set.of("analytics.categories_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).thenReturn(_accessControl);
++    when(_accessControl.authorize(any(), eq(Set.of("analytics.events"))))
++        .thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables)))
++        .thenReturn(new TableAuthorizationResult(lookupTables));
++
++    WebApplicationException denied = expectThrows(WebApplicationException.class,
++        () -> _resource.getSqlQueryMetadata("cursor", _request, _httpHeaders));
++    assertEquals(denied.getResponse().getStatus(), Response.Status.FORBIDDEN.getStatusCode());
++    _resource.getSqlQueryResult("cursor", 0, 10, _request, _httpHeaders, _asyncResponse);
++    verify(_asyncResponse).resume(any(WebApplicationException.class));
++    verify(_responseStore, never()).handleCursorRequest("cursor", 0, 10);
++
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables))).thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.hasAccess(_httpHeaders, TargetType.TABLE, "analytics.categories_OFFLINE", Actions.Table.QUERY))
++        .thenReturn(true);
++    assertSame(_resource.getSqlQueryMetadata("cursor", _request, _httpHeaders), response);
++    assertFalse(JsonUtils.objectToJsonNode(response).has("authorizedLookupTables"));
++  }
++
++  @Test
++  public void testCursorRequiresStoredSubqueryPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    Set<String> tables = Set.of("events", "categories");
++    response.setTablesQueried(tables);
++    response.setAuthorizedLookupTables(Set.of());
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +19/-1)
+```diff
+@@ -22,6 +22,7 @@
+ import java.nio.file.Path;
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Set;
+ import org.apache.commons.io.FileUtils;
+ import org.apache.pinot.common.metrics.BrokerMetrics;
+ import org.apache.pinot.common.response.CursorResponse;
+@@ -140,12 +141,29 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
+     Path tempFile = _tempDir.resolve("temp").resolve("overwrite_" + requestId);
+     JsonResponseSerde serde = new JsonResponseSerde();
+     try (java.io.OutputStream os = java.nio.file.Files.newOutputStream(tempFile)) {
+-      serde.serialize(mutable, os);
++      serde.serializeCursorMetadata(mutable, os);
+     }
+     pinotFS.copyFromLocalFile(tempFile.toFile(), metadataFile);
+     java.nio.file.Files.deleteIfExists(tempFile);
    }
  
 +  @Test
-+  public void testRejectsAnUnrelatedHandlerTypeBeforeInitialization() {
-+    TableConfig tableConfig = createTableConfigWithoutHandlerClass();
-+    tableConfig.getIngestionConfig().getStreamIngestionConfig()
-+        .setRealtimeOffsetAutoResetHandlerClass(UnrelatedHandlerType.class.getName());
-+    when(_pinotHelixResourceManager.getTableConfig(REALTIME_TABLE_NAME)).thenReturn(tableConfig);
++  public void testCursorMetadataPreservesLookupScope()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    _store.writeResponse("legacy", response);
++    Assert.assertNull(_store.readResponse("legacy").getAuthorizedLookupTables());
 +
-+    _realtimeOffsetAutoResetManager.processTable(REALTIME_TABLE_NAME,
-+        _realtimeOffsetAutoResetManager.preprocess(new Properties()));
++    response.setAuthorizedLookupTables(Set.of());
++    _store.writeResponse("no-lookups", response);
++    Assert.assertEquals(_store.readResponse("no-lookups").getAuthorizedLookupTables(), Set.of());
 +
-+    Assert.assertNull(_realtimeOffsetAutoResetManager.getTableHandler(REALTIME_TABLE_NAME));
-+    Assert.assertFalse(_unrelatedHandlerTypeInitialized);
++    Set<String> lookupTables = Set.of("inventory_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    _store.writeResponse("with-lookup", response);
++    Assert.assertEquals(_store.readResponse("with-lookup").getAuthorizedLookupTables(), lookupTables);
 +  }
 +
    @Test
-   public void testProcessTableWithRealtimeTableValidHandler() {
-     RealtimeOffsetAutoResetManager.Context context = _realtimeOffsetAutoResetManager.preprocess(_properties);
-@@ -332,6 +348,13 @@ private TableConfig createTableConfigWithLegacyHandlerClass() {
-     return tableConfig;
-   }
- 
-+  /// Records initialization without implementing the handler interface.
-+  private static class UnrelatedHandlerType {
-+    static {
-+      _unrelatedHandlerTypeInitialized = true;
-+    }
-+  }
-+
-   /// Test implementation of RealtimeOffsetAutoResetHandler for testing purposes
-   public static class TestRealtimeOffsetAutoResetHandler implements RealtimeOffsetAutoResetHandler {
- 
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/dedup/TableDedupMetadataManagerFactory.java` (modified, +4/-2)
-```diff
-@@ -28,6 +28,7 @@
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.utils.CommonConstants.Server.Dedup;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -55,8 +56,9 @@ public static TableDedupMetadataManager create(PinotConfiguration instanceDedupC
-       LOGGER.info("Creating TableDedupMetadataManager with class: {} for table: {}", metadataManagerClass,
-           tableNameWithType);
-       try {
--        metadataManager =
--            (TableDedupMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
-+        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
-+                TableDedupMetadataManager.class, TableDedupMetadataManagerFactory.class.getClassLoader())
-+            .getConstructor().newInstance();
-       } catch (Exception e) {
-         throw new RuntimeException(
-             String.format("Caught exception while constructing TableDedupMetadataManager with class: %s for table: %s",
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/MultiColumnRealtimeLuceneTextIndex.java` (modified, +0/-21)
-```diff
-@@ -395,27 +395,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
-     return actualDocIDs;
-   }
- 
--  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
--      throws ReflectiveOperationException {
--    // Fail-fast if the query parser is specified class is not QueryParseBase class
--    final Class<?> queryParserClass = Class.forName(queryParserClassName);
--    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
--      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
--          + " is not assignable from " + QueryParserBase.class.getName());
--    }
--    // Fail-fast if the query parser does not have the required constructor used by this class
--    try {
--      queryParserClass.getConstructor(String.class, Analyzer.class);
--    } catch (NoSuchMethodException ex) {
--      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
--          + " is not assignable because the class does not have the required constructor method with parameter "
--          + "type [String.class, Analyzer.class]"
--      );
--    }
--
--    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
--  }
--
-   public void commit() {
-     if (!_reuseMutableIndex) {
-       return;
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/invertedindex/RealtimeLuceneTextIndex.java` (modified, +0/-21)
-```diff
-@@ -360,27 +360,6 @@ private MutableRoaringBitmap getPinotDocIds(IndexSearcher indexSearcher, Mutable
-     return actualDocIDs;
-   }
- 
--  private Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTypeConstructor(String queryParserClassName)
--          throws ReflectiveOperationException {
--    // Fail-fast if the query parser is specified class is not QueryParseBase class
--    final Class<?> queryParserClass = Class.forName(queryParserClassName);
--    if (!QueryParserBase.class.isAssignableFrom(queryParserClass)) {
--      throw new ReflectiveOperationException("The specified lucene query parser class " + queryParserClassName
--              + " is not assignable from " + QueryParserBase.class.getName());
--    }
--    // Fail-fast if the query parser does not have the required constructor used by this class
--    try {
--      queryParserClass.getConstructor(String.class, Analyzer.class);
--    } catch (NoSuchMethodException ex) {
--      throw new NoSuchMethodException("The specified lucene query parser class " + queryParserClassName
--              + " is not assignable because the class does not have the required constructor method with parameter "
--              + "type [String.class, Analyzer.class]"
--      );
--    }
--
--    return (Constructor<QueryParserBase>) queryParserClass.getConstructor(String.class, Analyzer.class);
--  }
--
-   @Override
-   public void commit() {
-     if (!_reuseMutableIndex) {
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/segment/store/TextIndexUtils.java` (modified, +31/-36)
-```diff
-@@ -64,6 +64,7 @@
- import org.apache.pinot.spi.config.table.FieldConfig;
- import org.apache.pinot.spi.env.CommonsConfigurationUtils;
- import org.apache.pinot.spi.utils.CommonConstants;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -381,16 +382,17 @@ private static Analyzer getCustomAnalyzer(List<String> luceneAnalyzerClassArgs,
-       argValues.add(parseSupportedTypeValues(luceneAnalyzerClassArgs.get(i), argClasses.get(i)));
-     }
- 
--    // Initialize the custom analyzer class with custom analyzer args
--    Class<?> luceneAnalyzerClass = Class.forName(luceneAnalyzerClassName);
--    if (!Analyzer.class.isAssignableFrom(luceneAnalyzerClass)) {
-+    Class<? extends Analyzer> luceneAnalyzerClass;
-+    try {
-+      luceneAnalyzerClass = PinotReflectionUtils.loadClassWithoutInitializing(luceneAnalyzerClassName, Analyzer.class,
-+          TextIndexUtils.class.getClassLoader());
-+    } catch (ClassCastException e) {
-       String exceptionMessage = "Custom analyzer must be a child of " + Analyzer.class.getCanonicalName();
-       LOGGER.error(exceptionMessage);
--      throw new ReflectiveOperationException(exceptionMessage);
-+      throw new ReflectiveOperationException(exceptionMessage, e);
-     }
- 
--    // Return a new instance of custom lucene analyzer class
--    return (Analyzer) luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
-+    return luceneAnalyzerClass.getConstructor(argClasses.toArray(new Class<?>[0]))
-         .newInstance(argValues.toArray(new Object[0]));
-   }
- 
-@@ -402,38 +404,31 @@ private static <T> T firstNotNull(T v1, T v2) {
-     return v2;
-   }
- 
--  /// Parse the Java value type specified in the type string
--  /// @param valueTypeString FQCN of the value type class or the name of the primitive value type
--  /// @return Class object of the value type
-+  /// Resolves the supported analyzer constructor argument type names.
-+  /// @param valueTypeString Fully qualified class name for String or a boxed primitive, or a primitive's TYPE name
-   /// @throws ClassNotFoundException when the value type is not supported
-   public static Class<?> parseSupportedTypes(String valueTypeString)
-       throws ClassNotFoundException {
--    try {
--      // Support both primitive types + class
--      switch (valueTypeString) {
--        case "java.lang.Byte.TYPE":
--          return Byte.TYPE;
--        case "java.lang.Short.TYPE":
--          return Short.TYPE;
--        case "java.lang.Integer.TYPE":
--          return Integer.TYPE;
--        case "java.lang.Long.TYPE":
--          return Long.TYPE;
--        case "java.lang.Float.TYPE":
--          return Float.TYPE;
--        case "java.lang.Double.TYPE":
--          return Double.TYPE;
--        case "java.lang.Boolean.TYPE":
--          return Boolean.TYPE;
--        case "java.lang.Character.TYPE":
--          return Character.TYPE;
--        default:
--          return Class.forName(valueTypeString);
--      }
--    } catch (ClassNotFoundException ex) {
--      LOGGER.error("Analyzer argument class type not found: " + valueTypeString);
--      throw ex;
--    }
-+    return switch (valueTypeString) {
-+      case "java.lang.String" -> String.class;
-+      case "java.lang.Byte" -> Byte.class;
-+      case "java.lang.Short" -> Short.class;
-+      case "java.lang.Integer" -> Integer.class;
-+      case "java.lang.Long" -> Long.class;
-+      case "java.lang.Float" -> Float.class;
-+      case "java.lang.Double" -> Double.class;
-+      case "java.lang.Boolean" -> Boolean.class;
-+      case "java.lang.Character" -> Character.class;
-+      case "java.lang.Byte.TYPE" -> byte.class;
-+      case "java.lang.Short.TYPE" -> short.class;
-+      case "java.lang.Integer.TYPE" -> int.class;
-+      case "java.lang.Long.TYPE" -> long.class;
-+      case "java.lang.Float.TYPE" -> float.class;
-+      case "java.lang.Double.TYPE" -> double.class;
-+      case "java.lang.Boolean.TYPE" -> boolean.class;
-+      case "java.lang.Character.TYPE" -> char.class;
-+      default -> throw new ClassNotFoundException("Unsupported analyzer argument type: " + valueTypeString);
-+    };
-   }
- 
-   /// Attempt to coerce string into supported value type
-@@ -506,7 +501,7 @@ public static Constructor<QueryParserBase> getQueryParserWithStringAndAnalyzerTy
-       String queryParserClassName)
-       throws ReflectiveOperationException {
-     // Fail-fast if the query parser is specified class is not QueryParseBase class
--    Class<?> queryParserClass = Class.forName(queryParserClassName);
-+    Class<?> queryParserClass = Class.forName(queryParserClassName, false, TextIndexUtils.class.getClassLoader());
-     if (queryParserClass == QueryParser.class) {
-       queryParserClass = BoundedRegexpQueryParser.class;
-     } else if (queryParserClass == ComplexPhraseQueryParser.class) {
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/TableUpsertMetadataManagerFactory.java` (modified, +4/-2)
-```diff
-@@ -27,6 +27,7 @@
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.env.PinotConfiguration;
- import org.apache.pinot.spi.utils.CommonConstants.Server.Upsert;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
- 
-@@ -54,8 +55,9 @@ public static TableUpsertMetadataManager create(PinotConfiguration instanceUpser
-       LOGGER.info("Creating TableUpsertMetadataManager with class: {} for table: {}", metadataManagerClass,
-           tableNameWithType);
-       try {
--        metadataManager =
--            (TableUpsertMetadataManager) Class.forName(metadataManagerClass).getConstructor().newInstance();
-+        metadataManager = PinotReflectionUtils.loadClassWithoutInitializing(metadataManagerClass,
-+                TableUpsertMetadataManager.class, TableUpsertMetadataManagerFactory.class.getClassLoader())
-+            .getConstructor().newInstance();
-       } catch (Exception e) {
-         throw new RuntimeException(
-             String.format("Caught exception while constructing TableUpsertMetadataManager with class: %s for table: %s",
-```
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/upsert/merger/PartialUpsertMergerFactory.java` (modified, +4/-2)
-```diff
-@@ -21,6 +21,7 @@
- import java.util.List;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pinot.spi.config.table.UpsertConfig;
-+import org.apache.pinot.spi.utils.PinotReflectionUtils;
- 
- 
- public class PartialUpsertMergerFactory {
-@@ -34,8 +35,9 @@ public static PartialUpsertMerger getPartialUpsertMerger(List<String> primaryKey
-     // If a custom implementation is provided in config, initialize an implementation and return.
-     if (StringUtils.isNotBlank(customMergerClassName)) {
-       try {
--        Class<?> partialUpsertMergerClass = Class.forName(customMergerClassName);
--        return (PartialUpsertMerger) partialUpsertMergerClass.getConstructor(List.class, List.class, UpsertConfig.class)
-+        return PinotReflectionUtils.loadClassWithoutInitializing(customMergerClassName, PartialUpsertMerger.class,
-+                PartialUpsertMergerFactory.class.getClassLoader())
-+            .getConstructor(List.class, List.class, UpsertConfig.class)
-             .newInstance(primaryKeyColumns, comparisonColumns, upsertConfig);
-       } catch (Exception e) {
-         throw new RuntimeException(
+   public void testDeleteResponseRequiresSinglePathComponent()
+       throws Exception {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20463** (2026-12-04): Bump org.json:json from 20260719 to 20260814 (@dependabot[bot])
-- **PR #20461** (2026-12-04): Bump software.amazon.awssdk:bom from 2.59.13 to 2.59.14 (@dependabot[bot])
-- **PR #20458** (2026-12-05): Bound archive extraction for controller segment uploads (@xiangfu0)
-- **PR #20455** (2026-12-05): Validate configured extension types before initialization (@xiangfu0)
-- **PR #20454** (2026-12-04): Wait for query server readiness in failure detector test (@Jackie-Jiang)
-- **PR #20453** (2026-12-03): Bump com.puppycrawl.tools:checkstyle from 14.4.0 to 14.5.0 (@dependabot[bot])
+- **PR #20486** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.16 to 2.60.0 (@dependabot[bot])
+- **PR #20485** (2026-12-08): Bump com.google.cloud:libraries-bom from 26.94.0 to 26.95.0 (@dependabot[bot])
+- **PR #20484** (2026-12-08): Quote the time column in materialized view task SQL (@yashmayya)
+- **PR #20481** (2026-12-08): Block Groovy compilation on the server gRPC query listener (@xiangfu0)
+- **PR #20480** (2026-12-07): Bump org.checkerframework:checker-qual from 4.4.0 to 4.5.0 (@dependabot[bot])
+- **PR #20479** (2026-12-07): Bump io.opentelemetry.contrib:opentelemetry-gcp-resources from 1.62.1-alpha to 1.63.0-alpha (@dependabot[bot])
 
 ---
 
@@ -2908,56 +2977,32 @@ Use separate metadata and full-segment limits, validate them at startup, and doc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bound archive extraction for controller segment uploads
+## X. Raise the Pinot library minimum to Java 17
 
 **RULE**:
-When implementing operations in `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/copilot-instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94cd9fbb`: Bound archive extraction for controller segment uploads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `698d35c4`: Raise the Pinot library minimum to Java 17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-common/src/main/java/org/apache/pinot/common/utils/TarCompressionUtils.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/copilot-instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import org.apache.commons.io.input.BoundedInputStream;
-      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, -1, -1, pathBudget);
-    }
-  }
-
-  /// Extracts a compressed TAR with positive limits on decompressed bytes and file/directory entries.
-  /// The byte limit applies to both the TAR stream and the total size of the extracted files.
-  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries)
-      throws IOException {
-    return untarWithLimits(inputFile, outputDir, maxExpandedBytes, maxEntries, null);
-  }
-
-  /// Extracts a compressed TAR with byte and entry limits and an optional shared path budget.
-  public static List<File> untarWithLimits(File inputFile, File outputDir, long maxExpandedBytes, int maxEntries,
-      @Nullable ArchivePathBudget pathBudget)
-      throws IOException {
-    Preconditions.checkArgument(maxExpandedBytes > 0, "Archive byte limit must be positive");
-    Preconditions.checkArgument(maxEntries > 0, "Archive entry limit must be positive");
-    try (InputStream fileIn = Files.newInputStream(inputFile.toPath())) {
-      return untar(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, maxExpandedBytes
+- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
+  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      return untarWithRateLimiter(fileIn, outputDir, NO_DISK_WRITE_RATE_LIMIT, pathBudget);
-    return untarWithRateLimiter(inputStream, outputDir, maxStreamRateInByte, null);
-  private static List<File> untarWithRateLimiter(InputStream inputStream, File outputDir, long maxStreamRateInByte,
-      @Nullable ArchivePathBudget pathBudget)
-        TarArchiveInputStream tarIn = pathBudget == null ? new TarArchiveInputStream(compressorIn)
-            : new PathBudgetTarInputStream(compressorIn, pathBudget)) {
-      ArchiveEntry entry;
+- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94cd9fbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `698d35c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

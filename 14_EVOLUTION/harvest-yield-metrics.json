@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:11:25.515Z",
-  "total_cycles_completed": 16461,
-  "total_learnings_persisted": 16461,
-  "total_rules_promoted": 14164,
+  "last_updated": "2026-12-09T07:24:37.593Z",
+  "total_cycles_completed": 16463,
+  "total_learnings_persisted": 16463,
+  "total_rules_promoted": 14165,
   "history": [
-    {
-      "timestamp": "2026-12-08T18:26:41.644Z",
-      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T18:47:12.300Z",
-      "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T18:47:24.740Z",
       "repository": "sigstore/cosign",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T07:11:25.515Z",
       "repository": "volcengine/OpenViking",
       "learningId": "learn-github-volcengine-openviking",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:24:22.931Z",
+      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:24:37.593Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

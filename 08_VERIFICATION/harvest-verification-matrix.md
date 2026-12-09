@@ -17417,3 +17417,5 @@
 | `CYCLE-20261209-HR49` | `2026-12-09T07:11:17.385Z` | `yazinsai/OpenOats` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13074` | Yes (`c1b52599...`) |
 | `CYCLE-20261209-HTB5` | `2026-12-09T07:11:20.225Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13075` | Yes (`c9e19f38...`) |
 | `CYCLE-20261209-HXDS` | `2026-12-09T07:11:25.504Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13076` | Yes (`837b44ab...`) |
+| `CYCLE-20261209-YL8M` | `2026-12-09T07:24:22.918Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`bc6460df...`) |
+| `CYCLE-20261209-YWJW` | `2026-12-09T07:24:37.580Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13077` | Yes (`c349ef58...`) |

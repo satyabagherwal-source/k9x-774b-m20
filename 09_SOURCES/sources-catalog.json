@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "f8b9a8ac",
+    "sourceVersion": "698d35c4",
     "license": "Apache-2.0",
-    "contentHash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
-    "lastHarvestedAt": "2026-12-08T05:45:45.807Z",
+    "contentHash": "c349ef58b553125837d016f4fbea808df84f6806d69feb21decc2dfe92f26355",
+    "lastHarvestedAt": "2026-12-09T07:24:37.586Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
@@ -12905,8 +12905,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
     "sourceVersion": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
     "license": "Open-Source",
-    "contentHash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
-    "lastHarvestedAt": "2026-12-04T18:11:12.526Z",
+    "contentHash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
+    "lastHarvestedAt": "2026-12-09T07:24:22.924Z",
     "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct"
   },
   "erkamyaman-rust-anything": {

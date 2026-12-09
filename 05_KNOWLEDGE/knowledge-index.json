@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:11:32.339Z",
+  "last_updated": "2026-12-09T07:24:46.971Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32822,
+  "total_items": 32824,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221278,9 +221278,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4472496d4d71e41d488088277cf011d0ed104ae2e34c59e750e81c92a82821c",
+      "content_hash": "719d82f7b8883953215bc5534b1b29f54a1979640712d1722d38b9f92a0dd46c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T18:27:10.573Z"
+      "persisted_at": "2026-12-09T07:24:46.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -221290,9 +221290,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a1d22bd22566fd3978ca695fe8294a90d1eae956d2e8df6db92e0d3569359ee",
+      "content_hash": "44ba647d493e1fb7331b9b208ad7e8225bf2991456ed6bdb320426b906a16c82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T18:27:10.836Z"
+      "persisted_at": "2026-12-09T07:24:46.971Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -241559,8 +241559,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "f8b9a8ac",
-      "content_hash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
+      "source_version": "698d35c4",
+      "content_hash": "c349ef58b553125837d016f4fbea808df84f6806d69feb21decc2dfe92f26355",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -241658,6 +241658,11 @@
           "number": 12896,
           "title": "IN subqueries that return a NULL in the multi-stage engine",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13077,
+          "title": "Raise the Pinot library minimum to Java 17",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241665,7 +241670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:45:45.392Z",
+      "verified_at": "2026-12-09T07:24:37.183Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241719,10 +241724,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "f8b9a8ac",
-      "content_hash": "56acd6f50b8b7afdc3246b8c14da49ca50287bb96a309418d11e55cc53c90d91",
+      "source_version": "698d35c4",
+      "content_hash": "8a3f0085bf221b33e81835cc6e1d61fdbfee9ee6c3a73eb93d7fe037af5b77df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:45:46.961Z"
+      "persisted_at": "2026-12-09T07:24:38.711Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -286521,9 +286526,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "817ca15ed0c88035e19f1d29658e71d41a7925a6dd9bcb2cd6ef15b0490dfd62",
+      "content_hash": "0184113a0307cf93b4ebd347c5bd4ad48ba0b957b722d02f801e5bb96f8b9c48",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T23:07:51.360Z"
+      "persisted_at": "2026-12-09T07:24:45.297Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -305573,7 +305578,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
+      "content_hash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "promoted_rules": [],
@@ -305582,7 +305587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:11:12.135Z",
+      "verified_at": "2026-12-09T07:24:22.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305599,9 +305604,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "77f41f436dd363eb3d095fef79a6b864a10abb85e3c078ed9f987e652a68664a",
+      "content_hash": "b7051a81f24af273216a3fcfbda29d03a292d27ca3677b80acdd28b302ad2a5a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:11:12.909Z"
+      "persisted_at": "2026-12-09T07:24:23.348Z"
     },
     "rule-9257": {
       "learning_id": "rule-9257",
@@ -305637,9 +305642,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "51847f11281cfdb27c48bb31143d234b4070ce6154c52fc933b0ce182d8cf465",
+      "content_hash": "35dc2f642f8063f63df5aeeb75d3a0b822fbb2c0f811caa0505200a7f1eca601",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:11:35.416Z"
+      "persisted_at": "2026-12-09T07:24:42.318Z"
     },
     "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed": {
       "item_id": "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed",
@@ -367626,10 +367631,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-pinot-technical-construction-intelligence-apache-pinot-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "d197e0b5",
-      "content_hash": "f4c8f8a3251f2aaebb57b90c9806dc232b1aa3655e3f996ea0f188b6ea468400",
+      "source_version": "698d35c4",
+      "content_hash": "cc1a13cfd69d320b85af8965aaaf62d63f48094d741d5dddf85ed29b0889d032",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:11:55.814Z"
+      "persisted_at": "2026-12-09T07:24:38.381Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-pinot-learnings-core-invariants",
@@ -367639,9 +367644,9 @@
       "title": "Technical Construction Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "37310ed351c1fa0627e9cd41fb110a02c8f6ab0ac233686af8abf02c8fef06a6",
+      "content_hash": "691a397251e150e7314f723ae195ea90aab0cf7a1d7a6abd38f7c2ff98559f3c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T15:12:43.345Z"
+      "persisted_at": "2026-12-09T07:24:44.967Z"
     },
     "rule-10714": {
       "learning_id": "rule-10714",
@@ -450720,13 +450725,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JQTY-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z394-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "5aadab5f144a874ec4f0356c8de0df48e0248cfadd837d0a6625a5279e0b977b",
+      "content_hash": "984ba15125098a21ffcd3cf5e89eaacff91ae50c299baf21d7f2ec0eb2019eed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:24:58.390Z"
+      "persisted_at": "2026-12-09T07:24:46.264Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -456981,6 +456986,32 @@
       "content_hash": "daa94d1c116da5333921c6c1a1ffc0981e78bf61d9b51324bbbb619696d81f44",
       "domain_letter": "L",
       "persisted_at": "2026-12-09T07:11:31.815Z"
+    },
+    "rule-13077": {
+      "learning_id": "rule-13077",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13077,
+      "title": "Raise the Pinot library minimum to Java 17",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "698d35c4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:24:37.183Z"
+    },
+    "candidate_directive-raise-the-pinot-library-minimum-to-java-17": {
+      "item_id": "candidate_directive-raise-the-pinot-library-minimum-to-java-17",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z1YO-raise-the-pinot-library-minimum-to-java-17.md",
+      "title": "Raise the Pinot library minimum to Java 17",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b3bdfa9882110c54bfaec94c886901687309cbd65b98934db6ea9063a975461e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T07:24:44.599Z"
     }
   },
   "ai-builder-brain": {

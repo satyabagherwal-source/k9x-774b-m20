@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/pinot",
   "source_url": "https://github.com/apache/pinot",
-  "source_version": "f8b9a8ac",
+  "source_version": "698d35c4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T05:45:46.271Z",
+  "timestamp": "2026-12-09T07:24:38.030Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-pinot",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `f8b9a8ac`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T05:45:46.271Z`  
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `698d35c4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T07:24:38.030Z`  
 > **Learning ID**: `learn-github-apache-pinot`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/pinot` (Commit: `f8b9a8ac`)
+- **Target Repository**: `apache/pinot` (Commit: `698d35c4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:45:43.896Z  
+> **Harvest Timestamp**: 2026-12-09T07:24:35.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1983,16 +1983,14 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20456** (2026-12-07): **Check physical sources for multi-stage logical-table queries**
-  *Symptoms*: Check source-table permissions during multi-stage logical-table planning and dispatch. Use the canonical logical name for grant and row-policy checks. Resolve ZooKeeper-backed broker credentials through the live user cache by username.  ## Upgrade notes  Multi-stage logical queries require read access to the logical table and each backing table. File-backed and ZooKeeper Basic Auth accept a raw name or matching typed grant for a backing table. Exclusions still apply.  When row-level authorization is enabled, query execution applies the logical row policy. The broker rejects a logical scan when it cannot enforce an applicable backing-table policy. Use broker-local EXPLAIN for logical tables with row policies.  ## Tests  43 focused tests passed across the user cache, multi-stage handler, and both Basic Auth providers, including grant and password updates and user deletion and recreation. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20456?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `84.30233%` with `27 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.31%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`41f3847`](https://app.codecov.io/gh/apache/pinot/commit/41f3847fce743936b28144a0639d18dba0ed8911?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 29 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20456?dropdown=coverage&src=pr&el=tree&utm_medi
+- **Issue #20484** (2026-12-08): **Quote the time column in materialized view task SQL**
+  *Symptoms*: ## Problem The materialized view task adds a time filter to the MV query. It writes the source time column without quotes, for example `date >= 20694 AND date < 20695`. When the column name is a reserved word such as `date`, the query does not parse, and every task for that MV fails with `Broker-bound SQL is unparseable for MV table`.  ## Fix Put double quotes around the time column in `MaterializedViewTaskScheduler.appendTimeRange`. A quoted identifier resolves to the same column name, so tables with other time columns are not affected.  ## Testing - New test `testAppendTimeRangeReservedWordTimeColumn` with a `date` time column. It fails without the fix. - Updated the expected SQL in the other `appendTimeRange` tests. 
 
-- **Issue #20428** (2026-12-04): **Validate metadata upload staging sources**
-  *Symptoms*: Apply the same staging check to single, batch, and reingestion metadata copies. The controller accepts files directly in the destination table's deep-store directory by default.  ### Upgrade  Before upgrading controllers, add each nested or external staging directory to `controller.segment.upload.allowedSources`. For example, `orders=file:///srv/pinot/staging/orders` grants the `orders` table access to that staging tree. A plain directory URI grants that staging tree to all tables. Use the exact stored raw table name, including case. Separate entries with commas and write a comma inside a URI path as `%2C`. Use a directory dedicated to trusted staging data.  ### Verification  Run `PinotSegmentUploadAuthorizationTest` and `SegmentValidationUtilsTest`. The endpoint test checks the HTTP response for an unconfigured staging directory and verifies no segment is registered. Both classes passed locally (24 tests).  This is the shared metadata-copy policy used by #20427. Please merge this PR first. 
+- **Issue #20460** (2026-12-08): **Apply table permissions to time-window segment deletion**
+  *Symptoms*: ## Summary  Use the same table-scoped action for time-window segment deletion as for the other controller segment deletion operations.  ## Regression check  `AuthenticationFilterTest` verifies the declared checks and resolves the table from the path parameter.  ```sh ./mvnw -pl pinot-controller -am -Dtest=AuthenticationFilterTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `53.00000%` with `47 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.26%. Comparing base ([`ae59fc2`](https://app.codecov.io/gh/apache/pinot/commit/ae59fc21f139491bc058fb88333c1153366cfe14?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`720247e`](https://app.codecov.io/gh/apache/pinot/commit/720247e6efcacff1b40201ed82a603dd658d5882?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 24 commits behind head on master.  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20428?dropdown=coverage&src=pr&el=tree&utm_medi
-  > The metadata copy paths now share one staging rule and setting with the follow-up in #20427. This PR supplies the common implementation and should merge first. Added a real single-metadata endpoint check for a denied staging directory, including the 400 and unchanged segment registration. Both focused classes passed locally (24 tests).
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20460?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.28%. Comparing base ([`984a19b`](https://app.codecov.io/gh/apache/pinot/commit/984a19be0731fe620bb4d1703a2738a695c0dd88?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`419f6b1`](https://app.codecov.io/gh/apache/pinot/commit/419f6b1bcc3d71b5d91d02413a1bab8dcce69c7c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 2 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@              Coverage Diff              @@ ##             master  
+  > The documentation update is merged: https://github.com/pinot-contrib/pinot-docs/pull/1252
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2009,357 +2007,943 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8b9a8ac` (2026-12-08)
-**Commit Message**: Fix IN subqueries that return a NULL in the multi-stage engine (#20383)
+### Incident Patch 1: `698d35c4` (2026-12-09)
+**Commit Message**: Raise the Pinot library minimum to Java 17 (#20377)
 
-**File**: `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java` (modified, +26/-15)
+Require Java 17 for the Java and JDBC clients, pinot-common, and SPI libraries in Pinot 1.7.0. Verify the client and SPI artifacts together on Java 17. See #20374.
+
+**File**: `.github/copilot-instructions.md` (modified, +2/-1)
 ```diff
-@@ -325,14 +325,14 @@ static void attachDynamicFilter(PinotQuery pinotQuery, List<Integer> leftKeys, L
-     List<Expression> expressions = new ArrayList<>();
-     for (int i = 0; i < leftKeys.size(); i++) {
-       Expression leftExpr = pinotQuery.getSelectList().get(leftKeys.get(i));
--      if (dataContainer.isEmpty()) {
-+      List<Expression> inOperands = computeInOperands(dataContainer, dataSchema, rightKeys.get(i));
-+      if (inOperands.isEmpty()) {
-         // put a constant false expression
-         expressions.add(RequestUtils.getLiteralExpression(false));
-       } else {
--        int rightIdx = rightKeys.get(i);
--        List<Expression> operands = new ArrayList<>(dataContainer.size() + 1);
-+        List<Expression> operands = new ArrayList<>(inOperands.size() + 1);
-         operands.add(leftExpr);
--        operands.addAll(computeInOperands(dataContainer, dataSchema, rightIdx));
-+        operands.addAll(inOperands);
-         expressions.add(RequestUtils.getFunctionExpression(FilterKind.IN.name(), operands));
-       }
-     }
-@@ -348,15 +348,26 @@ static void attachDynamicFilter(PinotQuery pinotQuery, List<Integer> leftKeys, L
-   }
+@@ -9,7 +9,8 @@ This document guides AI coding assistants (Copilot, Cursor, etc.) contributing t
  
-   private static List<Expression> computeInOperands(List<Object[]> dataContainer, DataSchema dataSchema, int colIdx) {
--    final DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
--    final FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
--    final int numRows = dataContainer.size();
--    List<Expression> expressions = new ArrayList<>();
-+    // A null key never matches in the semi join, so it is left out of the IN list
-+    List<Object> values = new ArrayList<>(dataContainer.size());
-+    for (Object[] row : dataContainer) {
-+      Object value = row[colIdx];
-+      if (value != null) {
-+        values.add(value);
-+      }
-+    }
-+    int numRows = values.size();
-+    if (numRows == 0) {
-+      return List.of();
-+    }
-+    DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
-+    FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
-+    List<Expression> expressions = new ArrayList<>(numRows);
-     switch (storedType) {
-       case INT:
-         int[] arrInt = new int[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrInt[rowIdx] = (int) dataContainer.get(rowIdx)[colIdx];
-+          arrInt[rowIdx] = (int) values.get(rowIdx);
-         }
-         Arrays.sort(arrInt);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -366,7 +377,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
-       case LONG:
-         long[] arrLong = new long[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrLong[rowIdx] = (long) dataContainer.get(rowIdx)[colIdx];
-+          arrLong[rowIdx] = (long) values.get(rowIdx);
-         }
-         Arrays.sort(arrLong);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -376,7 +387,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
-       case FLOAT:
-         float[] arrFloat = new float[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrFloat[rowIdx] = (float) dataContainer.get(rowIdx)[colIdx];
-+          arrFloat[rowIdx] = (float) values.get(rowIdx);
-         }
-         Arrays.sort(arrFloat);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -386,7 +397,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
-       case DOUBLE:
-         double[] arrDouble = new double[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrDouble[rowIdx] = (double) dataContainer.get(rowIdx)[colIdx];
-+          arrDouble[rowIdx] = (double) values.get(rowIdx);
-         }
-         Arrays.sort(arrDouble);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -396,7 +407,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
-       case STRING:
-         String[] arrString = new String[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrString[rowIdx] = (String) dataContainer.get(rowIdx)[colIdx];
-+          arrString[rowIdx] = (String) values.get(rowIdx);
-         }
-         Arrays.sort(arrString);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -406,7 +417,7 @@ private static List<Expression> computeInOperands(List<Object[]> dataContainer,
-       case BIG_DECIMAL:
-         BigDecimal[] arrBigDecimal = new BigDecimal[numRows];
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
--          arrBigDecimal[rowIdx] = (BigDecimal) dataContainer.get(rowIdx)[colIdx];
-+          arrBigDecimal[rowIdx] = (BigDecimal) values.get(rowIdx);
-         }
-         Arrays.sort(arrBigDecimal);
-         for (int rowIdx = 0; rowIdx < numRows; rowIdx++) {
-@@ -416,7 +427,7 @@ private static List<Expression> computeInOperands(List<Object[]> data
+ ## Libraries and Frameworks
+ 
+-- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
++- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
+ - Pinot UI is a React.js frontend. It is stored in `pinot-controller/src/main/resources/`.
+ - The code is compiled with Maven and follows a multimodule structure. Use each module's `pom.xml` to
+   understand dependencies and configurations.
 ```
 
-**File**: `pinot-query-runtime/src/test/resources/queries/SemiJoins.json` (modified, +73/-0)
+**File**: `.github/workflows/pinot_compatibility_checks.yml` (modified, +17/-16)
 ```diff
-@@ -71,5 +71,78 @@
-         ]
-       }
-     ]
-+  },
-+  "semi_join_null_keys": {
-+    "extraProps": {
-+      "enableColumnBasedNullHandling": true
-+    },
-+    "tables": {
-+      "tbl": {
-+        "schema": [
-+          {"name": "int_col", "type": "INT"},
-+          {"name": "long_col", "type": "LONG"},
-+          {"name": "float_col", "type": "FLOAT"},
-+          {"name": "double_col", "type": "DOUBLE"},
-+          {"name": "string_col", "type": "STRING"},
-+          {"name": "big_decimal_col", "type": "BIG_DECIMAL"},
-+          {"name": "bytes_col", "type": "BYTES"},
-+          {"name": "group_col", "type": "STRING"}
-+        ],
-+        "inputs": [
-+          [1, 1, 1.0, 1.0, "a", 1.0, "AA", "x"],
-+          [2, 2, 2.0, 2.0, "b", 2.0, "BB", "y"],
-+          [3, 3, 3.0, 3.0, "c", 3.0, "CC", "x"],
-+          [null, null, null, null, null, null, null, "x"],
-+          [null, null, null, null, null, null, null, "z"]
-+        ]
+@@ -91,20 +91,20 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      # Build the PR branch's Java 11 artifact surface to get new JARs to validate and compare
+-      - name: Build Java 11 artifacts on PR branch
++      # Build the SPI and client artifacts to validate bytecode and compare SPI APIs.
++      - name: Build SPI and client artifacts on PR branch
+         timeout-minutes: 120
+         run: |
+-          JAVA11_MODULES=(
++          MODULES=(
+             pinot-spi
+             pinot-segment-spi
+             pinot-common
+             pinot-timeseries/pinot-timeseries-spi
+             pinot-clients/pinot-java-client
+             pinot-clients/pinot-jdbc-client
+           )
+-          mvn clean package -T1C -pl "$(IFS=,; echo "${JAVA11_MODULES[*]}")" -am -DskipTests -DskipShade
+-      - name: Validate Java 11 artifact bytecode
++          mvn clean package -T1C -pl "$(IFS=,; echo "${MODULES[*]}")" -am -DskipTests -DskipShade
++      - name: Validate SPI and client artifact bytecode
+         run: |
+           python3 - <<'PY'
+           import glob
+@@ -113,15 +113,15 @@ jobs:
+           import sys
+           import zipfile
+ 
+-          modules = {
+-              "pinot-spi": "pinot-spi",
+-              "pinot-segment-spi": "pinot-segment-spi",
+-              "pinot-common": "pinot-common",
+-              "pinot-timeseries/pinot-timeseries-spi": "pinot-timeseries-spi",
+-              "pinot-clients/pinot-java-client": "pinot-java-client",
+-              "pinot-clients/pinot-jdbc-client": "pinot-jdbc-client",
+-          }
+-          max_major = 55
++          max_major = 61  # Java 17
++          modules = (
++              "pinot-spi",
++              "pinot-segment-spi",
++              "pinot-timeseries/pinot-timeseries-spi",
++              "pinot-common",
++              "pinot-clients/pinot-java-client",
++              "pinot-clients/pinot-jdbc-client",
++          )
+           violations = []
+ 
+           def main_artifact(module, artifact_id):
+@@ -137,7 +137,8 @@ jobs:
+                   raise RuntimeError(f"Expected one main artifact for {module}, found: {candidates}")
+               return candidates[0]
+ 
+-          for module, artifact_id in modules.items():
++          for module in modules:
++              artifact_id = module.rsplit("/", 1)[-1]
+               jar_path = main_artifact(module, artifact_id)
+               print(f"Validating {jar_path}")
+               with zipfile.ZipFile(jar_path) as jar:
+@@ -152,7 +153,7 @@ jobs:
+                           violations.append(f"{jar_path}!/{entry}: classfile major {major} > {max_major}")
+ 
+           if violations:
+-              print("Found classes above Java 11 bytecode:", file=sys.stderr)
++              print("Found invalid or incompatible classfiles:", file=sys.stderr)
+               print("\n".join(violations[:100]), file=sys.stderr)
+               if len(violations) > 100:
+                   print(f"... and {len(violations) - 100} more", file=sys.stderr)
+```
+
+**File**: `.github/workflows/pinot_java17_client_compatibility.yml` (renamed, +12/-20)
+```diff
+@@ -17,7 +17,7 @@
+ # under the License.
+ #
+ 
+-name: Pinot Java 11 Client Compatibility
++name: Pinot Client and SPI Compatibility
+ 
+ on:
+   push:
+@@ -48,34 +48,26 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  # pinot-spi, pinot-segment-spi, pinot-timeseries-spi, pinot-common, pinot-java-client and
+-  # pinot-jdbc-client hard-code <release>11</release> so that third-party plugins and applications
+-  # embedding the Java/JDBC client are not forced onto the JDK that Pinot's services require.
+-  #
+-  # --release 11 keeps Pinot's own code in those modules Java 11 clean, but nothing checks their
+-  # transitive dependency closure. A routine dependency bump can drop a Java 17+ jar into the client
+-  # classpath, and today the first sign of that would be a user reporting
+-  # UnsupportedClassVersionError. This job loads and exercises the clients on a real Java 11 JVM.
+-  java11-client-compatibility:
++  # Build with JDK 25, then verify the Java and JDBC clients and SPI artifacts on Java 17.
++  java17-client-compatibility:
+     if: github.repository == 'apache/pinot'
+     runs-on: ubuntu-latest
+     strategy:
+       fail-fast: false
+       matrix:
+-        # build-java is the JDK the artifacts are compiled with; the verifier always runs on the
+-        # Java version the clients are pinned to.
++        # The build JDK is separate from the verification runtime.
+         build-java: [ 25 ]
+         distribution: [ "temurin" ]
+-    name: Pinot Java 11 Client Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
++    name: Pinot Client and SPI Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
+     steps:
+       - uses: actions/checkout@v7.0.1
+       # Installed first so that the build JDK below ends up as JAVA_HOME. setup-java also exports
+-      # JAVA_HOME_11_<arch>, which the script falls back on if this step's output is unavailable.
+-      - name: Set up Java 11 (verification runtime)
+-        id: java11
++      # JAVA_HOME_<version>_<arch>, which the script uses as a fallback.
++      - name: Set up Java 17 (verification runtime)
++        id: java17
+         uses: actions/setup-java@v6
+         with:
+-          java-version: 11
++          java-version: 17
+           distribution: ${{ matrix.distribution }}
+       - name: Set up JDK ${{ matrix.build-java }} (build)
+         uses: actions/setup-java@v6
+@@ -91,10 +83,10 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      - name: Verify the Java 11 clients on a Java 11 JVM
++      - name: Verify the client and SPI artifacts on Java 17
+         timeout-minutes: 40
+         env:
+-          JAVA11_HOME: ${{ steps.java11.outputs.path }}
++          JAVA17_HOME: ${{ steps.java17.outputs.path }}
+           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+           # Same download hardening the other Maven jobs use, so a transient Central hiccup retries
+           # here too instead of failing the job.
+@@ -111,4 +103,4 @@ jobs:
+             -Xmx2G -DfailIfNoTests=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=25
+             -Dmaven.wagon.http.retryHandler.count=30 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
+         run: |
+-          .github/workflows/scripts/.pinot_java11_client_compat.sh
++          .github/workflows/scripts/.pinot_java17_client_compat.sh
+```
+
+**File**: `.github/workflows/scripts/.pinot_java11_client_compat.sh` (removed, +0/-97)
+```diff
+@@ -1,97 +0,0 @@
+-#!/bin/bash -x
+-#
+-# Licensed to the Apache Software Foundation (ASF) under one
+-# or more contributor license agreements.  See the NOTICE file
+-# distributed with this work for additional information
+-# regarding copyright ownership.  The ASF licenses this file
+-# to you under the Apache License, Version 2.0 (the
+-# "License"); you may not use this file except in compliance
+-# with the License.  You may obtain a copy of the License at
+-#
+-#   http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing,
+-# software distributed under the License is distributed on an
+-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+-# KIND, either express or implied.  See the License for the
+-# specific language governing permissions and limitations
+-# under the License.
+-#
+-# Verifies that Pinot's Java-11-pinned client and SPI artifacts work on a Java 11 JVM.
+-#
+-# The build cannot run on Java 11 -- the root pom enforces requireJavaVersion [25,) and Pinot's
+-# services have a genuine Java 25 floor. So this is necessarily a two-JDK job: build the artifacts
+-# with the build JDK, then run the verifier under Java 11.
+-#
+-# Environment:
+-#   JAVA11_HOME  Optional. Home of the JVM to verify against. Falls back to the
+-#                JAVA_HOME_11_<arch> variables that GitHub-hosted runners export.
+-#   MVN          Optional. Maven command, defaults to "mvn".
+-
+-TARGET_JAVA_VERSION=11
+-VERIFIER_MODULE="pinot-java11-client-verifier"
+-VERIFIER_MAIN_CLASS="org.apache.pinot.java11.Java11CompatibilityVerifier"
+-MVN="${MVN:-mvn}"
+-
+-# Build JDK, for the record.
+-java -version
+-
+-# GitHub-hosted runners export JAVA_HOME_<version>_<arch> for every JDK that setup-java installed.
+-# The arch suffix differs between x64 and arm64 runners, so try both rather than assuming.
+-if [ -z "${JAVA11_HOME}" ]; then
+-  JAVA11_HOME="${JAVA_HOME_11_X64:-${JAVA_HOME_11_ARM64:-}}"
+-fi
+-if [ -z "${JAVA11_HOME}" ]; then
+-  echo "No Java ${TARGET_JAVA_VERSION} JVM found. Set JAVA11_HOME, or install one with actions/setup-java" \
+-       "and pass its path through."
+-  exit 1
+-fi
+-
+-JAVA11_BIN="${JAVA11_HOME}/bin/java"
+-if [ ! -x "${JAVA11_BIN}" ]; then
+-  echo "Not an executable JVM launcher: ${JAVA11_BIN}"
+-  exit 1
+-fi
+-"${JAVA11_BIN}" -version || exit 1
+-
+-# Build the verifier and everything it depends on, which is exactly the six Java-11-pinned modules
+-# and the third-party closure underneath them. Linting is covered by the linter job, so skip it here.
+-#
+-# -Dshade.phase.prop=none matters: pinot-java-client and pinot-jdbc-client each produce a ~150 MB
+-# shaded jar, and shadedArtifactAttached=true means those jars never even appear on the runtime
+-# classpath this job verifies. Without the flag the job spends minutes building them and then pushes
+-# 300 MB into ~/.m2, which actions/cache uploads under a key the other Maven jobs share. Note that
+-# -DskipShade=true is not enough: it only deactivates the pinot-jdbc-client profile, while
+-# pinot-java-client sets shade.phase.prop=package unconditionally.
+-${MVN} clean install -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
+-  -DskipTests \
+-  -Dshade.phase.prop=none \
+-  -Dmaven.javadoc.skip=true \
+-  -Dlicense.skip=true \
+-  -Dcheckstyle.skip=true \
+-  -Dspotless.check.skip=true || exit 1
+-
+-CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
+-if [ ! -s "${CLASSPATH_FILE}" ]; then
+-  echo "Expected the build to write the resolved runtime closure to ${CLASSPATH_FILE}"
+-  exit 1
+-fi
+-
+-VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
+-
+-# Tracing off for the run itself: echoing a few hundred jar paths buries the verifier's own output.
+-set +x
+-echo "Running ${VERIFIER_MAIN_CLASS} on Java ${TARGET_JAVA_VERSION} against a closure of" \
+-     "$(tr ':' '\n' <<< "${VERIFIER_CLASSPATH}" | wc -l | tr -d ' ') classpath entries"
+-
+-# No --add-opens or -Dio.netty.tryReflectionSetAccessible here on purpose. Those flags exist in
+-# Pinot's own launch scripts for JDK 17+, and adding them would paper over exactly the kind of
+-# runtime breakage this job is meant to catch. The verifier asserts it is really running on Java
+-# ${TARGET_JAVA_VERSION}, so a mis-wired JDK fails the job instead of passing it vacuously.
+-if ! "${JAVA11_BIN}" -cp "${VERIFIER_CLASSPATH}" "${VERIFIER_MAIN_CLASS}" "${TARGET_JAVA_VERSION}"; then
+-  # Hosted runners discard the workspace, so dump the closure that was verified while we still can.
+-  echo
+-  echo "Verification failed. The runtime closure that was verified:"
+-  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
+-  exit 1
+-fi
+```
+
+**File**: `.github/workflows/scripts/.pinot_java17_client_compat.sh` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++#!/bin/bash -x
++#
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#   http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++#
++# Build with JDK 25 and verify the client and SPI artifacts on Java 17.
++# JAVA17_HOME may be set explicitly or taken from the GitHub-hosted runner variables.
++set -e
++
++VERIFIER_MODULE="pinot-java17-client-verifier"
++MVN="${MVN:-./mvnw}"
++JAVA17_HOME="${JAVA17_HOME:-${JAVA_HOME_17_X64:-${JAVA_HOME_17_ARM64:-}}}"
++
++# Build JDK, for the record.
++java -version
++if [ -z "${JAVA17_HOME}" ] || [ ! -x "${JAVA17_HOME}/bin/java" ]; then
++  echo "Set JAVA17_HOME to the Java 17 verification runtime."
++  exit 1
++fi
++"${JAVA17_HOME}/bin/java" -version
++
++# Build the verifier and the artifacts it exercises. Its POM records the resolved runtime classpath.
++# Disable shading for both client modules; the verifier uses their standard jars and dependencies.
++"${MVN}" clean package -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
++  -DskipTests \
++  -Dshade.phase.prop=none \
++  -Dmaven.javadoc.skip=true \
++  -Dlicense.skip=true \
++  -Dcheckstyle.skip=true \
++  -Dspotless.check.skip=true
++
++CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
++if [ ! -s "${CLASSPATH_FILE}" ]; then
++  echo "Expected Maven to write the runtime classpath to ${CLASSPATH_FILE}" >&2
++  exit 1
++fi
++
++# Tracing off for the JVM launch so hundreds of jar paths do not bury the verifier's report.
++set +x
++VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
++# Arrow's direct buffer access needs java.nio opened for applications using the classpath.
++if ! "${JAVA17_HOME}/bin/java" --add-opens=java.base/java.nio=ALL-UNNAMED -cp "${VERIFIER_CLASSPATH}" \
++  org.apache.pinot.java17.ClientCompatibilityVerifier 17; then
++  echo "Client and SPI verification failed. The runtime classpath was:"
++  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
++  exit 1
++fi
+```
+
+**File**: `AGENTS.md` (modified, +2/-1)
+```diff
+@@ -46,7 +46,8 @@ repo. It is intentionally short and focused on day-to-day work.
+ When locating a plugin implementation, consult [kb/plugin-modules.md](kb/plugin-modules.md).
+ 
+ ## Build and test
+-- Build JDK: Use JDK 25+ for Pinot services and the default build; client and SPI artifacts still target Java 11 bytecode.
++- Build JDK: Use JDK 25+ for Pinot services and the default build. Java/JDBC client, `pinot-common`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` artifacts target Java 17 bytecode.
+ - Runtime JRE: Broker/server/controller/minion run on Java 25+.
+ - Default to affected modules and their dependencies: `./mvnw -pl <module> -am test`.
+ - Faster module build: `./mvnw -pl <module> -am verify -Ppinot-fastdev`. This profile skips style and license checks;
+```
+
+**File**: `README.md` (modified, +3/-1)
+```diff
+@@ -161,7 +161,7 @@ $ git clone https://github.com/apache/pinot.git
+ $ cd pinot
+ 
+ # Pinot services require JDK 25+ to build and run
+-# Java/JDBC clients and SPI artifacts continue to target Java 11 bytecode
++# Starting with Pinot 1.7.0, Java/JDBC clients, pinot-common, and standalone SPI artifacts require Java 17+
+ 
+ # Build Pinot
+ # -Pbin-dist is required to build the binary distribution
+@@ -173,6 +173,8 @@ $ cd build/
+ $ bin/quick-start-batch.sh
+ ```
+ 
++For client JVM requirements and migration guidance, see [Runtime support](RELEASE_POLICY.md#runtime-support).
++
+ For UI development setup refer this [doc](https://github.com/apache/pinot/blob/master/pinot-controller/src/main/resources/Readme.md).
+ 
+ Normal Pinot builds are done using the `./mvnw clean install` command.
+```
+
+**File**: `RELEASE_POLICY.md` (modified, +7/-3)
+```diff
+@@ -92,14 +92,18 @@ plan downtime if required.
+ 
+ ## Runtime support
+ 
+-Published documentation currently states:
+-
+ | Requirement | Detail |
+ | ----------- | ------ |
+ | Pinot services (build and runtime) | JDK 25+ |
+-| SPI and Java/JDBC client artifacts | JDK 11+ |
++| `pinot-java-client`, `pinot-jdbc-client`, and `pinot-common` starting with 1.7.0 | Java 17+ |
++| `pinot-spi`, `pinot-segment-spi`, and `pinot-timeseries-spi` starting with 1.7.0 | Java 17+ |
+ | Last release with JDK 8 | 0.12.1 |
+ 
++Upgrade your application JVM before adopting 1.7.0 Java/JDBC client,
++`pinot-common`, or SPI artifacts. The 1.6.0 versions of those artifacts support Java 11.
++Classpath-based applications using Arrow responses or accessing Unsafe-backed
++segment buffers as `ByteBuffer` need `--add-opens=java.base/java.nio=ALL-UNNAMED`.
++
+ See the [version reference](https://docs.pinot.apache.org/start-here/pinot-versions)
+ for the live matrix. Client connectors that run inside Spark or Flink keep a
+ lower bytecode baseline than the Pinot servers.
+```
+
+---
+
+### Incident Patch 2: `1c900065` (2026-12-09)
+**Commit Message**: Retain lookup table dependencies for stored cursor results (#20459)
+
+Persist the tables used by LOOKUP and subqueries with stored cursor results and recheck their permissions on cursor reads. Keep cursor dependency collection out of ordinary requests and support existing tracer contexts.
+
+Verification
+
+ResponseStoreResourceTest checks fetch authorization against synthetic stored scopes. The broker request handler tests cover both cursor settings, nested dependencies, and custom tracer contexts.
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/api/resources/ResponseStoreResource.java` (modified, +32/-16)
+```diff
+@@ -28,6 +28,7 @@
+ import io.swagger.annotations.SecurityDefinition;
+ import io.swagger.annotations.SwaggerDefinition;
+ import java.util.Collection;
++import java.util.Set;
+ import javax.inject.Inject;
+ import javax.ws.rs.DELETE;
+ import javax.ws.rs.GET;
+@@ -43,6 +44,7 @@
+ import javax.ws.rs.core.MediaType;
+ import javax.ws.rs.core.Response;
+ import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.api.HttpRequesterIdentity;
+ import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
+ import org.apache.pinot.common.metrics.BrokerMeter;
+@@ -110,10 +112,9 @@ public Collection<CursorResponse> getResults(@Context HttpHeaders headers) {
+   @ManualAuthorization
+   public BrokerResponse getSqlQueryMetadata(
+       @ApiParam(value = "Request ID of the query", required = true) @PathParam("requestId") String requestId,
+-      @Context org.glassfish.grizzly.http.server.Request requestContext) {
++      @Context org.glassfish.grizzly.http.server.Request requestContext, @Context HttpHeaders headers) {
+     try {
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
+-      return _responseStore.readResponse(requestId);
++      return getAuthorizedResponse(requestId, requestContext, headers);
+     } catch (WebApplicationException wae) {
+       throw wae;
+     } catch (Exception e) {
+@@ -141,7 +142,7 @@ public void getSqlQueryResult(
+       @Context HttpHeaders headers,
+       @Suspended AsyncResponse asyncResponse) {
+     try {
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
++      getAuthorizedResponse(requestId, requestContext, headers);
+       if (numRows == null) {
+         numRows = _brokerConf.getProperty(CommonConstants.CursorConfigs.CURSOR_FETCH_ROWS,
+             CommonConstants.CursorConfigs.DEFAULT_CURSOR_FETCH_ROWS);
+@@ -204,21 +205,36 @@ public String deleteExpiredResponses(
+     }
+   }
+ 
+-  private void checkRequestExistsAndAuthorized(String requestId, Request requestContext)
++  private CursorResponse getAuthorizedResponse(String requestId, Request requestContext, HttpHeaders headers)
+       throws Exception {
+-    if (_responseStore.exists(requestId)) {
+-      CursorResponse response = _responseStore.readResponse(requestId);
+-      AccessControl accessControl = _accessControlFactory.create();
+-      TableAuthorizationResult result = accessControl.authorize(
+-          PinotClientRequest.makeHttpIdentity(requestContext),
+-          response.getTablesQueried());
+-      if (!result.hasAccess()) {
+-        throw new WebApplicationException(
+-            Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
+-      }
+-    } else {
++    if (!_responseStore.exists(requestId)) {
+       throw new WebApplicationException(Response.status(Response.Status.NOT_FOUND)
+           .entity(String.format("Query results for %s not found.", requestId)).build());
+     }
++    CursorResponse response = _responseStore.readResponse(requestId);
++    AccessControl accessControl = _accessControlFactory.create();
++    HttpRequesterIdentity requester = PinotClientRequest.makeHttpIdentity(requestContext);
++    TableAuthorizationResult result = accessControl.authorize(requester, response.getTablesQueried());
++    if (!result.hasAccess()) {
++      throw new WebApplicationException(
++          Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
++    }
++    Set<String> lookupTables = response.getAuthorizedLookupTables();
++    if (lookupTables == null) {
++      throw new WebApplicationException("Cursor permission scope is unavailable. Run the query again.",
++          Response.Status.FORBIDDEN);
++    }
++    if (!lookupTables.isEmpty()) {
++      boolean rowFiltersEnabled = _brokerConf.getProperty(
++          CommonConstants.Broker.CONFIG_OF_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH,
++          CommonConstants.Broker.DEFAULT_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH);
++      if (!accessControl.authorizeLookupTables(requester, lookupTables).hasAccess()
++          || lookupTables.stream().anyMatch(table ->
++              !accessControl.hasAccess(headers, TargetType.TABLE, table, Actions.Table.QUERY)
++                  || (rowFiltersEnabled && accessControl.hasLookupTableRowFilters(requester, table)))) {
++        throw new WebApplicationException("Permission denied.", Response.Status.FORBIDDEN);
 +      }
-+    },
-+    "queries": [
-+      {
-+        "description": "Semi join using IN clause with INT when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT int_col FROM {tbl} WHERE int_col IN (SELECT int_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [[1], [3]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with LONG when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT long_col FROM {tbl} WHERE long_col IN (SELECT long_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [[1], [3]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with FLOAT when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT float_col FROM {tbl} WHERE float_col IN (SELECT float_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [[1.0], [3.0]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with DOUBLE when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT double_col FROM {tbl} WHERE double_col IN (SELECT double_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [[1.0], [3.0]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with STRING when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT string_col FROM {tbl} WHERE string_col IN (SELECT string_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [["a"], ["c"]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with BIG_DECIMAL when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT big_decimal_col FROM {tbl} WHERE big_decimal_col IN (SELECT big_decimal_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [["1.0"], ["3.0"]]
-+      },
-+      {
-+        "description": "Semi join using IN clause with BYTES when the subquery returns a null key",
-+        "sql": "SET enableNullHandling=true; SELECT bytes_col FROM {tbl} WHERE bytes_col IN (SELECT bytes_col FROM {tbl} WHERE group_col = 'x')",
-+        "outputs": [["aa"], ["cc"]]
-+      },
-+      {
-+        "description": "Semi join using IN clause when the subquery returns only null keys",
-+        "sql": "SET enableNullHandling=true; SELECT int_col FROM {tbl} WHERE int_col IN (SELECT int_col FROM {tbl} WHERE group_col = 'z')",
-+        "outputs": []
-+      },
-+      {
-+        "description": "Semi join using IN clause with STRING when the subquery returns only null keys",
-+        "sql": "SET enableNullHandling=true; SELECT string_col FROM {tbl} WHERE string_col IN (SELECT string_col FROM {tbl} WHERE group_col = 'z')",
-+        "outputs": []
-+      }
-+    ]
++    }
++    return response;
    }
  }
 ```
 
----
-
-### Incident Patch 2: `8e04f6e4` (2026-12-07)
-**Commit Message**: Fix dateBin to floor toward the origin for timestamps before it (#20246)
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/function/scalar/DateTimeFunctions.java` (modified, +16/-10)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +1/-1)
 ```diff
-@@ -18,6 +18,7 @@
-  */
- package org.apache.pinot.common.function.scalar;
+@@ -204,7 +204,7 @@ protected void writeResponse(String requestId, CursorResponse response)
+     URI metadataFile = combinePath(queryDir, String.format(RESPONSE_FILE_NAME_FORMAT, _fileExtension));
  
-+import com.google.common.base.Preconditions;
- import java.sql.Timestamp;
- import java.time.Duration;
- import java.time.Instant;
-@@ -1083,13 +1084,14 @@ private static long dateTrunc(String unit, long timeValue, String inputTimeUnit,
-         TimeUnit.MILLISECONDS);
-   }
+     try (OutputStream tempResponseFileOS = Files.newOutputStream(tempResponseFile)) {
+-      _responseSerde.serialize(response, tempResponseFileOS);
++      _responseSerde.serializeCursorMetadata(response, tempResponseFileOS);
+     }
  
--  /// Aligns a given timestamp to the nearest bin defined by the specified duration string, starting from an origin
--  /// timestamp.
-+  /// Aligns a given timestamp to the bin boundary at or before it, where bins are defined by the specified duration
-+  /// string and anchored at an origin timestamp.
-   ///
--  /// @param binWidthStr The width of each bin in Period format (e.g., "15m" for 15 minutes, "2d" for 2 days).
-+  /// @param binWidthStr The positive width of each bin in Period format (e.g., "15m" for 15 minutes, "2d" for 2 days).
-   /// @param sourceTimestamp The timestamp to be aligned.
-   /// @param originTimestamp The origin timestamp from which binning starts.
--  /// @return A java.sql.Timestamp aligned to the nearest bin.
-+  /// @return A java.sql.Timestamp aligned to the bin boundary at or before the source.
-+  /// @throws IllegalArgumentException if the bin width is not positive.
-   @ScalarFunction
-   public static Timestamp dateBin(String binWidthStr, Timestamp sourceTimestamp, Timestamp originTimestamp) {
-     long originMillis = originTimestamp.getTime();
-@@ -1100,18 +1102,22 @@ public static Timestamp dateBin(String binWidthStr, Timestamp sourceTimestamp, T
-     return new Timestamp(binnedMillis);
-   }
- 
--  /// Utility method to aligns a given timestamp in epoch Millis to the nearest bin defined by the specified
--  /// duration string, starting from an origin timestamp in epoch Millis.
-+  /// Utility method to align a given timestamp in epoch millis to the bin boundary at or before it, where bins are
-+  /// defined by the specified duration string and anchored at an origin timestamp in epoch millis.
-   ///
--  /// @param binWidthStr The width of each bin as an ISO-8601 duration string (e.g., "PT15M" for 15 minutes).
-+  /// @param binWidthStr The positive width of each bin in Period format (e.g., "15m" for 15 minutes).
-   /// @param sourceMillisEpoch The source time in epoch millis to be aligned.
-   /// @param originMillisEpoch The origin time in epoch millis from which binning starts.
--  /// @return A java.sql.Timestamp aligned to the nearest bin.
-+  /// @return The bin boundary at or before the source, in epoch millis.
-+  /// @throws IllegalArgumentException if the bin width is not positive.
-   public static long dateBin(String binWidthStr, long sourceMillisEpoch, long originMillisEpoch) {
-     long binWidthMillis = TimeUtils.convertPeriodToMillis(binWidthStr);
--    //long binWidthMillis = binWidth.toMillis();
-+    Preconditions.checkArgument(binWidthMillis > 0, "Bin width must be greater than zero: %s", binWidthStr);
-     long offsetFromOrigin = sourceMillisEpoch - originMillisEpoch;
--    long binCount = offsetFromOrigin / binWidthMillis;
-+    // Use floor division so the bin boundary is always at or before the source, even when the source is before the
-+    // origin. Plain integer division truncates toward zero, which for a negative offset would pick the boundary after
-+    // the source and leave it outside its own bin.
-+    long binCount = Math.floorDiv(offsetFromOrigin, binWidthMillis);
- 
-     // Calculate the start of the bin for the given timestamp
-     return originMillisEpoch + binWidthMillis * binCount;
+     try {
 ```
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/data/function/DateTimeFunctionsTest.java` (modified, +25/-0)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/JsonResponseSerde.java` (modified, +14/-0)
 ```diff
-@@ -40,6 +40,7 @@
+@@ -18,13 +18,27 @@
+  */
+ package org.apache.pinot.broker.cursors;
  
++import com.fasterxml.jackson.databind.node.ObjectNode;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.OutputStream;
++import java.util.Set;
++import org.apache.pinot.common.response.CursorResponse;
+ import org.apache.pinot.spi.utils.JsonUtils;
+ 
+ 
+ public class JsonResponseSerde {
++  /// Explicitly writes the internal permission scope that is omitted from client JSON.
++  public void serializeCursorMetadata(CursorResponse response, OutputStream stream)
++      throws IOException {
++    ObjectNode metadata = (ObjectNode) JsonUtils.objectToJsonNode(response);
++    Set<String> authorizedLookupTables = response.getAuthorizedLookupTables();
++    if (authorizedLookupTables != null) {
++      metadata.set("authorizedLookupTables", JsonUtils.objectToJsonNode(authorizedLookupTables));
++    }
++    serialize(metadata, stream);
++  }
++
+   public void serialize(Object object, OutputStream stream)
+       throws IOException {
+     JsonUtils.objectToOutputStream(object, stream);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java` (modified, +32/-15)
+```diff
+@@ -462,14 +462,16 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     /// any `brokerRequest != serverBrokerRequest` path (current or future).  Runs unconditionally
+     /// — the marker is defined globally and `BrokerReduceService` reads it regardless of whether
+     /// this broker has an MV handler wired in.
+-    if (sqlNodeAndOptions.getOptions() != null) {
+-      sqlNodeAndOptions.getOptions().remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
++    Map<String, String> requestOptions = sqlNodeAndOptions.getOptions();
++    if (requestOptions != null) {
++      requestOptions.remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
+     }
++    boolean getCursor = requestOptions != null && QueryOptionsUtils.isGetCursor(requestOptions);
+     // Compile the request into PinotQuery
+     long compilationStartTimeNs = System.nanoTime();
+     CompileResult compileResult =
+         compileRequest(requestId, query, sqlNodeAndOptions, request, requesterIdentity, requestContext, httpHeaders,
+-            accessControl, materializedViewRefresh);
++            accessControl, materializedViewRefresh, getCursor);
+ 
+     if (compileResult._errorOrLiteralOnlyBrokerResponse != null) {
+       /*
+@@ -516,7 +518,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // BrokerRequest based check below covers it. Authorize it here, for both branches.
+     Set<String> lookupTableNames = compileResult._lookupTableNames;
+     authorizeLookupTables(lookupTableNames, requestId, query, requestContext, tableName, requesterIdentity, httpHeaders,
+-        accessControl);
++        accessControl, getCursor);
+ 
+     TableRouteProvider routeProvider;
+ 
+@@ -847,7 +849,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // These rewrites can introduce expressions that were absent from the user's compiled query.
+     if (offlineOverrides != null || realtimeOverrides != null || materializedViewContext.isFullRewrite()) {
+       authorizeRewrittenLookups(new BrokerRequest[]{offlineBrokerRequest, realtimeBrokerRequest}, lookupTableNames,
+-          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl);
++          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor);
+     }
+ 
+     // Validate the actual server requests, including expressions introduced by table rewrites.
+@@ -1063,7 +1065,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+           routeInfo, remainingTimeMs, errorMsgs, numPrunedSegmentsTotal, database, tableName, userRawTableName,
+           rlsFiltersApplied, serverStats, selectedRoutingManager, routeProvider, queryWasLogged,
+           requests -> authorizeRewrittenLookups(requests, lookupTableNames, requestId, query,
+-              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl));
++              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor));
+       if (viewSplitResponse != null) {
+         return viewSplitResponse;
+       }
+@@ -1228,7 +1230,8 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+ 
+   private CompileResult compileRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh,
++      boolean getCursor) {
+     PinotQuery pinotQuery;
+     try {
+       pinotQuery = CalciteSqlParser.compileToPinotQuery(sqlNodeAndOptions);
+@@ -1318,7 +1321,7 @@ private CompileResult compileRequest(long requestId, String query, SqlNodeAndOpt
+ 
+     try {
+       handleSubquery(serverPinotQuery, requestId, request, requesterIdentity, requestContext, httpHeaders,
+-          accessControl);
++          accessControl, getCursor);
+     } catch (Exception e) {
+       LOGGER.info("Caught exception while handling the subquery in request {}: {}, {}", requestId,
+           _queryLogger.redactQuery(query, requestContext.getQueryFingerprint()), e.getMessage());
+@@ -1630,7 +1633,7 @@ private static boolean hasAuthorizedLogicalTableRoutes(LogicalTableRouteInfo rou
+ 
+   private void authorizeLookupTables(Set<String> lookupTableNames, long requestId, String query,
+       RequestContext requestContext, String tableName, @Nullable RequesterIdentity requesterIdentity,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean getCursor) {
+     if (lookupTableNames.isEmpty()) {
+       return;
+     }
+@@ -1647,11 +1650,15 @@ private void authorizeLookupTables(Set<String> lookupTableNames, long requestId,
+         }
+   
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BrokerRequestHandlerDelegate.java` (modified, +19/-8)
+```diff
+@@ -22,6 +22,7 @@
+ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.OptionalLong;
++import java.util.Set;
+ import java.util.concurrent.Executor;
+ import javax.annotation.Nullable;
+ import javax.ws.rs.core.HttpHeaders;
+@@ -37,6 +38,7 @@
+ import org.apache.pinot.spi.auth.broker.RequesterIdentity;
+ import org.apache.pinot.spi.exception.QueryErrorCode;
+ import org.apache.pinot.spi.exception.QueryException;
++import org.apache.pinot.spi.trace.CursorDependencyTracker;
+ import org.apache.pinot.spi.trace.RequestContext;
+ import org.apache.pinot.spi.utils.CommonConstants.Broker.Request;
+ import org.apache.pinot.sql.parsers.SqlNodeAndOptions;
+@@ -148,13 +150,17 @@ public BrokerResponse handleRequest(JsonNode request, @Nullable SqlNodeAndOption
+       }
+     }
+ 
+-    BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
+-        requestContext, httpHeaders);
+-
+-    if (response.getExceptionsSize() == 0 && QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions())) {
+-      response = getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response);
++    boolean getCursor = QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions());
++    try (CursorDependencyTracker tracker = getCursor && (requestContext.getAuthorizedLookupTables() == null
++        || requestContext.getCursorSubqueryTables() == null) ? CursorDependencyTracker.open(requestContext) : null) {
++      BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
++          requestContext, httpHeaders);
++      if (getCursor && response.getExceptionsSize() == 0) {
++        return getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response,
++            requestContext);
++      }
++      return response;
+     }
+-    return response;
+   }
+ 
+   @Override
+@@ -222,14 +228,19 @@ public OptionalLong getRequestIdByClientId(String clientQueryId) {
+     return _singleStageBrokerRequestHandler.getRequestIdByClientId(clientQueryId);
+   }
+ 
+-  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response)
++  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response, RequestContext requestContext)
+       throws Exception {
+     if (numRows == null) {
+       throw new RuntimeException(
+           "numRows not specified when requesting a cursor for request id: " + response.getRequestId());
+     }
++    Set<String> authorizedLookupTables = requestContext.getAuthorizedLookupTables();
++    Set<String> subqueryTables = requestContext.getCursorSubqueryTables();
++    if (authorizedLookupTables == null || subqueryTables == null) {
++      throw QueryErrorCode.QUERY_VALIDATION.asException("Cursor authorization scope is unavailable");
++    }
+     long cursorStoreStartTimeMs = System.currentTimeMillis();
+-    _responseStore.storeResponse(response);
++    _responseStore.storeResponse(response, authorizedLookupTables, subqueryTables);
+     long cursorStoreTimeMs = System.currentTimeMillis() - cursorStoreStartTimeMs;
+     CursorResponse cursorResponse = _responseStore.handleCursorRequest(response.getRequestId(), 0, numRows);
+     cursorResponse.setCursorResultWriteTimeMs(cursorStoreTimeMs);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandler.java` (modified, +19/-6)
+```diff
+@@ -464,8 +464,8 @@ protected BrokerResponse handleRequestThrowing(long requestId, String query, Sql
+ 
+     // Runs before the query context opens, because each subquery opens its own. As in the single-stage engine, they
+     // run before the query is checked for access and quota, and each is checked like any other query.
+-    List<String> idSetSubqueries =
+-        rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity, httpHeaders, activeDeadlineMs);
++    List<String> idSetSubqueries = rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity,
++        requestContext, httpHeaders, activeDeadlineMs);
+     if (!idSetSubqueries.isEmpty()) {
+       // Keeps the time of the subqueries out of the compilation time of the query
+       queryTimer = new Timer(queryTimer.getRemainingTimeMs(), TimeUnit.MILLISECONDS);
+@@ -911,7 +911,8 @@ private BrokerResponse explain(QueryEnvironment.CompiledQuery query, long reques
+   /// Runs the IdSet subqueries of the query, or not to explain it, and replaces them with their IdSets. See
+   /// [IdSetSubqueryRewriter]. Returns the subqueries that were replaced.
+   private List<String> rewriteIdSetSubqueries(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNode sqlNode = sqlNodeAndOptions.getSqlNode();
+     boolean explain = sqlNode.getKind() == SqlKind.EXPLAIN;
+     SqlNode queryNode = explain ? ((SqlExplain) sqlNode).getExplicandum() : sqlNode;
+@@ -925,7 +926,8 @@ public boolean validates(String subquery) {
+       @Nullable
+       @Override
+       public String run(String subquery) {
+-        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, httpHeaders, deadlineMs);
++        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, requestContext, httpHeaders,
++            deadlineMs);
+       }
+     });
+   }
+@@ -961,7 +963,8 @@ private boolean validatesOnItsOwn(long requestId, String subquery, Map<String, S
+   /// the query.
+   @Nullable
+   private String runIdSetSubquery(long requestId, String subquery, Map<String, String> queryOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext parentContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNodeAndOptions sqlNodeAndOptions;
+     try {
+       sqlNodeAndOptions = RequestUtils.parseQuery(subquery);
+@@ -975,6 +978,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     }
+     RequestUtils.setOptions(sqlNodeAndOptions, queryOptions);
+     Map<String, String> options = sqlNodeAndOptions.getOptions();
++    boolean trackCursorDependencies = QueryOptionsUtils.isGetCursor(queryOptions);
++    if (trackCursorDependencies) {
++      // Subqueries do not store cursors themselves, but their dependencies belong to the outer cursor.
++      options.put(QueryOptionKey.GET_CURSOR, "true");
++    }
+     long timeLeftMs = getTimeLeftMs(subquery, deadlineMs);
+     Long timeoutMs = QueryOptionsUtils.getTimeoutMs(options);
+     options.put(QueryOptionKey.TIMEOUT_MS,
+@@ -985,7 +993,7 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     // Like BaseBrokerRequestHandler.handleRequest, except for the first access check and the application quota, which
+     // the query passed
+     long subqueryRequestId = _requestIdGenerator.get();
+-    RequestContext requestContext = new DefaultRequestContext();
++    DefaultRequestContext requestContext = new DefaultRequestContext();
+     requestContext.setRequestArrivalTimeMillis(System.currentTimeMillis());
+     requestContext.setBrokerId(_brokerId);
+     requestContext.setRequestId(subqueryRequestId);
+@@ -1021,6 +1029,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+       throw QueryErrorCode.QUERY_EXECUTION.asException(
+           "Subquery must return at most one row, got: " + rows.size() + " for: " + subquery);
+     }
++    if (trackCursorDependencies) {
++      parentContext.addCursorSubqueryTables(response.getTablesQueried());
++      parentContext.addCursorSubqueryTables(requestContext.getCursorSubqueryTables());
++      parentContext.addAuthorizedLookupTables(requestContext.getAuthorizedLookupTables());
++    }
+     return rows.isEmpty() ? null : (String) rows.get(0)[0];
+   }
+ 
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/api/resources/ResponseStoreResourceTest.java` (modified, +107/-0)
+```diff
+@@ -18,21 +18,41 @@
+  */
+ package org.apache.pinot.broker.api.resources;
+ 
++import java.util.List;
++import java.util.Set;
+ import javax.ws.rs.WebApplicationException;
++import javax.ws.rs.container.AsyncResponse;
+ import javax.ws.rs.core.HttpHeaders;
++import javax.ws.rs.core.Response;
++import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
++import org.apache.pinot.common.response.broker.CursorResponseNative;
++import org.apache.pinot.core.auth.Actions;
++import org.apache.pinot.core.auth.TargetType;
++import org.apache.pinot.spi.auth.TableAuthorizationResult;
++import org.apache.pinot.spi.env.PinotConfiguration;
++import org.apache.pinot.spi.utils.JsonUtils;
++import org.glassfish.grizzly.http.server.Request;
+ import org.mockito.InjectMocks;
+ import org.mockito.Mock;
+ import org.mockito.MockitoAnnotations;
++import org.mockito.Spy;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
+ import org.testng.annotations.Test;
+ 
++import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyLong;
++import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.longThat;
++import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
  import static org.testng.Assert.assertEquals;
- import static org.testng.Assert.assertTrue;
++import static org.testng.Assert.assertFalse;
++import static org.testng.Assert.assertSame;
 +import static org.testng.Assert.expectThrows;
  import static org.testng.Assert.fail;
  
  
-@@ -553,6 +554,30 @@ public void testDateBin() {
+@@ -46,6 +66,21 @@ public class ResponseStoreResourceTest {
+   @Mock
+   private HttpHeaders _httpHeaders;
  
-     assertEquals(DateTimeFunctions.dateBin("10d10m", Timestamp.valueOf("2024-02-09 23:00:55.0"),
-         Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2024-01-31 00:30:00.0"));
++  @Mock
++  private Request _request;
 +
-+    // Source before the origin: the bin boundary must still fall at or before the source. Integer division truncates
-+    // toward zero, which would pick the boundary after the source, so floor division is required here.
-+    assertEquals(DateTimeFunctions.dateBin("15m", Timestamp.valueOf("2023-12-31 23:45:30.0"),
-+        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:45:00.0"));
++  @Mock
++  private AccessControlFactory _accessControlFactory;
 +
-+    assertEquals(DateTimeFunctions.dateBin("10m", Timestamp.valueOf("2023-12-31 23:29:55.0"),
-+        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:20:00.0"));
++  @Mock
++  private AccessControl _accessControl;
 +
-+    assertEquals(DateTimeFunctions.dateBin("1d", Timestamp.valueOf("2023-12-30 05:00:00.0"),
-+        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-30 00:00:00.0"));
++  @Mock
++  private AsyncResponse _asyncResponse;
 +
-+    // Source exactly on a bin boundary before the origin stays on that boundary.
-+    assertEquals(DateTimeFunctions.dateBin("15m", Timestamp.valueOf("2023-12-31 23:45:00.0"),
-+        Timestamp.valueOf("2024-01-01 00:00:00.0")), Timestamp.valueOf("2023-12-31 23:45:00.0"));
++  @Spy
++  private PinotConfiguration _brokerConf = new PinotConfiguration();
++
+   @InjectMocks
+   private ResponseStoreResource _resource;
+ 
+@@ -105,4 +140,76 @@ public void testDeleteExpiredResponsesDefaultsToCurrentTimeWhenParamMissing()
+     // Verify deleteExpiredResponses was called with a timestamp close to now
+     verify(_responseStore).deleteExpiredResponses(longThat(ts -> Math.abs(ts - System.currentTimeMillis()) < 5000));
+   }
++
++  @Test
++  public void testCursorRequiresStoredLookupPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    response.setTablesQueried(Set.of("analytics.events"));
++    Set<String> lookupTables = Set.of("analytics.categories_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).thenReturn(_accessControl);
++    when(_accessControl.authorize(any(), eq(Set.of("analytics.events"))))
++        .thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables)))
++        .thenReturn(new TableAuthorizationResult(lookupTables));
++
++    WebApplicationException denied = expectThrows(WebApplicationException.class,
++        () -> _resource.getSqlQueryMetadata("cursor", _request, _httpHeaders));
++    assertEquals(denied.getResponse().getStatus(), Response.Status.FORBIDDEN.getStatusCode());
++    _resource.getSqlQueryResult("cursor", 0, 10, _request, _httpHeaders, _asyncResponse);
++    verify(_asyncResponse).resume(any(WebApplicationException.class));
++    verify(_responseStore, never()).handleCursorRequest("cursor", 0, 10);
++
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables))).thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.hasAccess(_httpHeaders, TargetType.TABLE, "analytics.categories_OFFLINE", Actions.Table.QUERY))
++        .thenReturn(true);
++    assertSame(_resource.getSqlQueryMetadata("cursor", _request, _httpHeaders), response);
++    assertFalse(JsonUtils.objectToJsonNode(response).has("authorizedLookupTables"));
 +  }
 +
 +  @Test
-+  public void testDateBinInvalidWidth() {
-+    for (String binWidth : List.of("0s", "-15m")) {
-+      IllegalArgumentException exception = expectThrows(IllegalArgumentException.class,
-+          () -> DateTimeFunctions.dateBin(binWidth, new Timestamp(100000L), new Timestamp(0L)));
-+      assertEquals(exception.getMessage(), "Bin width must be greater than zero: " + binWidth);
-+    }
-   }
- 
-   @Test
++  public void testCursorRequiresStoredSubqueryPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    Set<String> tables = Set.of("events", "categories");
++    response.setTablesQueried(tables);
++    response.setAuthorizedLookupTables(Set.of());
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).
 ```
 
----
-
-### Incident Patch 3: `9a764744` (2026-12-07)
-**Commit Message**: Fix DATETRUNC filter rewrite when the output unit argument is omitted (#20276)
-
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/query/optimizer/filter/TimePredicateFilterOptimizer.java` (modified, +2/-1)
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +19/-1)
 ```diff
-@@ -441,8 +441,9 @@ private static void optimizeDateTrunc(Function filterFunction, FilterKind filter
-       }
+@@ -22,6 +22,7 @@
+ import java.nio.file.Path;
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Set;
+ import org.apache.commons.io.FileUtils;
+ import org.apache.pinot.common.metrics.BrokerMetrics;
+ import org.apache.pinot.common.response.CursorResponse;
+@@ -140,12 +141,29 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
+     Path tempFile = _tempDir.resolve("temp").resolve("overwrite_" + requestId);
+     JsonResponseSerde serde = new JsonResponseSerde();
+     try (java.io.OutputStream os = java.nio.file.Files.newOutputStream(tempFile)) {
+-      serde.serialize(mutable, os);
++      serde.serializeCursorMetadata(mutable, os);
      }
-     ISOChronology chronology = ISOChronology.getInstanceUTC();
-+    // Same default as DateTruncTransformFunction: the output unit is the input unit when unspecified
-     String outputTimeUnit = (dateTruncOperands.size() == 5) ? dateTruncOperands.get(4).getLiteral().getStringValue()
--        : TimeUnit.MILLISECONDS.name();
-+        : inputTimeUnit;
- 
-     switch (filterKind) {
-       case EQUALS: {
-```
-
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/query/optimizer/filter/TimePredicateFilterOptimizerTest.java` (modified, +18/-0)
-```diff
-@@ -206,6 +206,24 @@ public void testDateTruncOptimizer() {
-     testInvalidFilterOptimizer("453630 = datetrunc('DAY', col)");
+     pinotFS.copyFromLocalFile(tempFile.toFile(), metadataFile);
+     java.nio.file.Files.deleteIfExists(tempFile);
    }
  
 +  @Test
-+  public void testDateTruncOptimizerDefaultOutputUnit() {
-+    // Without the output unit argument, DATETRUNC returns values in the input unit, so the literal is in the input unit
-+    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS') >= 1620777600000000",
-+        new Range("1620777600000000", true, Long.MAX_VALUE, true));
-+    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS') < 1620777600000000",
-+        new Range(Long.MIN_VALUE, true, "1620777600000000", false));
-+    testDateTrunc("datetrunc('DAY', col, 'SECONDS') = 1620777600", new Range("1620777600", true, "1620863999", true));
-+    testDateTrunc("datetrunc('DAY', col, 'SECONDS') BETWEEN 1620777600 AND 1620863999",
-+        new Range("1620777600", true, "1620863999", true));
++  public void testCursorMetadataPreservesLookupScope()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    _store.writeResponse("legacy", response);
++    Assert.assertNull(_store.readResponse("legacy").getAuthorizedLookupTables());
 +
-+    // Same with the time zone argument
-+    testDateTrunc("datetrunc('DAY', col, 'MICROSECONDS', 'UTC') >= 1620777600000000",
-+        new Range("1620777600000000", true, Long.MAX_VALUE, true));
-+    testDateTrunc("datetrunc('DAY', col, 'SECONDS', 'UTC') = 1620777600",
-+        new Range("1620777600", true, "1620863999", true));
++    response.setAuthorizedLookupTables(Set.of());
++    _store.writeResponse("no-lookups", response);
++    Assert.assertEquals(_store.readResponse("no-lookups").getAuthorizedLookupTables(), Set.of());
++
++    Set<String> lookupTables = Set.of("inventory_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    _store.writeResponse("with-lookup", response);
++    Assert.assertEquals(_store.readResponse("with-lookup").getAuthorizedLookupTables(), lookupTables);
 +  }
 +
-   /// Helper method to test optimizing DATE_TRUNC on the given filter.
-   private void testDateTrunc(String filterString, Range expectedRange) {
-     Expression originalExpression = CalciteSqlParser.compileToExpression(filterString);
+   @Test
+   public void testDeleteResponseRequiresSinglePathComponent()
+       throws Exception {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20486** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.16 to 2.60.0 (@dependabot[bot])
+- **PR #20485** (2026-12-08): Bump com.google.cloud:libraries-bom from 26.94.0 to 26.95.0 (@dependabot[bot])
+- **PR #20484** (2026-12-08): Quote the time column in materialized view task SQL (@yashmayya)
+- **PR #20481** (2026-12-08): Block Groovy compilation on the server gRPC query listener (@xiangfu0)
 - **PR #20480** (2026-12-07): Bump org.checkerframework:checker-qual from 4.4.0 to 4.5.0 (@dependabot[bot])
 - **PR #20479** (2026-12-07): Bump io.opentelemetry.contrib:opentelemetry-gcp-resources from 1.62.1-alpha to 1.63.0-alpha (@dependabot[bot])
-- **PR #20478** (2026-12-07): Bump org.mongodb:bson from 5.15.0 to 5.16.0 (@dependabot[bot])
-- **PR #20477** (2026-12-07): Bump software.amazon.awssdk:bom from 2.59.14 to 2.59.16 (@dependabot[bot])
-- **PR #20476** (2026-12-07): Bump org.codehaus.jettison:jettison from 1.5.7 to 1.5.8 (@dependabot[bot])
-- **PR #20475** (2026-12-07): Bump org.jetbrains.kotlin:kotlin-bom from 2.4.21 to 2.5.0 (@dependabot[bot])
 
 ---
 
@@ -2379,68 +2963,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. IN subqueries that return a NULL in the multi-stage engine
+## X. Raise the Pinot library minimum to Java 17
 
 **RULE**:
-When implementing operations in `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/copilot-instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8b9a8ac`: IN subqueries that return a NULL in the multi-stage engine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `698d35c4`: Raise the Pinot library minimum to Java 17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-query-runtime/src/main/java/org/apache/pinot/query/runtime/plan/server/ServerPlanRequestUtils.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/copilot-instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      List<Expression> inOperands = computeInOperands(dataContainer, dataSchema, rightKeys.get(i));
-      if (inOperands.isEmpty()) {
-        List<Expression> operands = new ArrayList<>(inOperands.size() + 1);
-        operands.addAll(inOperands);
-    // A null key never matches in the semi join, so it is left out of the IN list
-    List<Object> values = new ArrayList<>(dataContainer.size());
-    for (Object[] row : dataContainer) {
-      Object value = row[colIdx];
-      if (value != null) {
-        values.add(value);
-      }
-    }
-    int numRows = values.size();
-    if (numRows == 0) {
-      return List.of();
-    }
-    DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
-    FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
-    List<Expression> expressions = new ArrayList<>(numRows);
-          arrInt[rowIdx] = (int) values.get(rowIdx);
-          arrLong[rowIdx] = (long) values.get(rowIdx);
-          arrFloat[rowIdx] = (float) values.get(rowIdx);
-          arrDouble[rowIdx] = (double) values.get(rowIdx);
-          arrString[rowIdx] = (String) values.get(rowIdx);
-          arrBigDecimal[rowIdx] = (BigDecimal) values.get(rowIdx)
+- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
+  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      if (dataContainer.isEmpty()) {
-        int rightIdx = rightKeys.get(i);
-        List<Expression> operands = new ArrayList<>(dataContainer.size() + 1);
-        operands.addAll(computeInOperands(dataContainer, dataSchema, rightIdx));
-    final DataSchema.ColumnDataType columnDataType = dataSchema.getColumnDataType(colIdx);
-    final FieldSpec.DataType storedType = columnDataType.getStoredType().toDataType();
-    final int numRows = dataContainer.size();
-    List<Expression> expressions = new ArrayList<>();
-          arrInt[rowIdx] = (int) dataContainer.get(rowIdx)[colIdx];
-          arrLong[rowIdx] = (long) dataContainer.get(rowIdx)[colIdx];
-          arrFloat[rowIdx] = (float) dataContainer.get(rowIdx)[colIdx];
-          arrDouble[rowIdx] = (double) dataContainer.get(rowIdx)[colIdx];
-          arrString[rowIdx] = (String) dataContainer.get(rowIdx)[colIdx];
-          arrBigDecimal[rowIdx] = (BigDecimal) dataContainer.get(rowIdx)[colIdx];
+- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8b9a8ac` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `698d35c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

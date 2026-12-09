@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T15:12:42.863Z",
+  "timestamp": "2026-12-09T07:24:44.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T15:12:42.863Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:24:44.405Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-pinot-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `d197e0b5`  
+> **Source Version**: `698d35c4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T15:11:53.610Z  
+> **Timestamp**: 2026-12-09T07:24:35.773Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T15:11:53.601Z  
+> **Harvest Timestamp**: 2026-12-09T07:24:35.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6177 stars
+- **Stars / Engagement**: 6181 stars
 
 ---
 
@@ -2000,14 +2000,14 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20371** (2026-11-26): **Register time-series plan node types and validate worker expressions**
-  *Symptoms*: ## Changes  Resolve time-series plan nodes by their existing wire names using the built-in leaf type and the types declared by installed language plugins. M3QL registers its `KeepLastValuePlanNode` and `TransformNullPlanNode`. The broker and worker continue to use the same plan format.  Validate leaf expressions during worker planning. Groovy calls in filter, grouping, time, and value expressions now produce a planning error. Ordinary transforms remain supported.  ## Plugin compatibility  Upgrade the M3QL plugin with the worker. A third-party language that dispatches custom nodes must supply a `TimeSeriesPlanNodeProvider` on the worker classpath and list its implementation in `META-INF/services/org.apache.pinot.tsdb.spi.plan.serde.TimeSeriesPlanNodeProvider`.  ## Regression coverage  The decoder test checks the same unregistered type at the root and in a child node. The worker planner test checks the four expression positions. Both exercise local Java APIs.  ```sh ./mvnw -pl :pinot-query-runtime,:pinot-timeseries-m3ql -am \   -Dtest=TimeSeriesPlanSerdeTest,PhysicalTimeSeriesServerPlanVisitorTest,M3qlParserTest \   -Dsurefire.failIfNoSpecifiedTests=false test ``` 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :x: Patch coverage is `76.66667%` with `7 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 71.46%. Comparing base ([`ed05b38`](https://app.codecov.io/gh/apache/pinot/commit/ed05b3875971a63ffad9fc1c0f738f152809383b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`0e170da`](https://app.codecov.io/gh/apache/pinot/commit/0e170da8bfb3c6e7e950bfb278d64b6390dd569e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)).  | [Files with missing lines](https://app.codecov.io/gh/apache/pinot/pull/20371?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm_c
-  > Documentation follow-up (merged): https://github.com/pinot-contrib/pinot-docs/pull/1223
+- **Issue #20484** (2026-12-08): **Quote the time column in materialized view task SQL**
+  *Symptoms*: ## Problem The materialized view task adds a time filter to the MV query. It writes the source time column without quotes, for example `date >= 20694 AND date < 20695`. When the column name is a reserved word such as `date`, the query does not parse, and every task for that MV fails with `Broker-bound SQL is unparseable for MV table`.  ## Fix Put double quotes around the time column in `MaterializedViewTaskScheduler.appendTimeRange`. A quoted identifier resolves to the same column name, so tables with other time columns are not affected.  ## Testing - New test `testAppendTimeRangeReservedWordTimeColumn` with a `date` time column. It fails without the fix. - Updated the expected SQL in the other `appendTimeRange` tests. 
 
-- **Issue #20370** (2026-11-24): **Reuse broker principal validation for requests without a table**
-  *Symptoms*: ## Summary  Use the existing empty-table-set authorization path when a broker request has no table context. This gives the ZooKeeper-backed provider one place to validate the caller and apply table restrictions.  ## How to reproduce in the unit test  Run `ZkBasicAuthAccessControlFactoryTest#testQueryAuthorization` with the updated assertions. The test covers the identity-only overload for valid, missing, and incorrect credentials, along with the existing named-table cases.  ```sh ./mvnw -pl pinot-broker -am -Dtest=ZkBasicAuthAccessControlFactoryTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+- **Issue #20460** (2026-12-08): **Apply table permissions to time-window segment deletion**
+  *Symptoms*: ## Summary  Use the same table-scoped action for time-window segment deletion as for the other controller segment deletion operations.  ## Regression check  `AuthenticationFilterTest` verifies the declared checks and resolves the table from the path parameter.  ```sh ./mvnw -pl pinot-controller -am -Dtest=AuthenticationFilterTest -Dsurefire.failIfNoSpecifiedTests=false test ``` 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20460?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.28%. Comparing base ([`984a19b`](https://app.codecov.io/gh/apache/pinot/commit/984a19be0731fe620bb4d1703a2738a695c0dd88?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`419f6b1`](https://app.codecov.io/gh/apache/pinot/commit/419f6b1bcc3d71b5d91d02413a1bab8dcce69c7c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 2 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@              Coverage Diff              @@ ##             master  
+  > The documentation update is merged: https://github.com/pinot-contrib/pinot-docs/pull/1252
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2024,991 +2024,943 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df69b9f8` (2026-11-25)
-**Commit Message**: Add a Foreign Function & Memory (Panama) based PinotDataBuffer implementation (#19021)
+### Incident Patch 1: `698d35c4` (2026-12-09)
+**Commit Message**: Raise the Pinot library minimum to Java 17 (#20377)
 
-* Add java.lang.foreign (Panama) PinotDataBuffer implementation
+Require Java 17 for the Java and JDBC clients, pinot-common, and SPI libraries in Pinot 1.7.0. Verify the client and SPI artifacts together on Java 17. See #20374.
 
-Add an opt-in off-heap buffer implementation backed by the Foreign
-Function & Memory API (MemorySegment/Arena) in a new Java 25 module
-pinot-segment-spi-foreign, as an alternative to the sun.misc.Unsafe
-based buffer. It is selected via the pinot.offheap.buffer.factory
-config or the PINOT_BUFFER_LIBRARY environment variable; the default
-(Unsafe wrapped in SmallWithFallback) is unchanged.
-
-The code lives in a separate module so that pinot-segment-spi can stay
-Java 11 bytecode for the JDBC/Java driver dependency closure
-(pinot-jdbc-client -> pinot-java-client -> pinot-common ->
-pinot-segment-spi), while the FFM code (which requires Java 21+) is
-compiled at Java 25.
-
-Also extend pinot-perf: BenchmarkPinotDataBuffer gains foreign options
-and BenchmarkQueriesSSQE gains an opt-in _bufferLibrary parameter to
-compare backends end-to-end.
-
-* Address review: rename module to pinot-foreign-buffers, add Cleaner leak safety net
-
-- Rename module pinot-segment-spi-foreign -> pinot-foreign-buffers and move the
-  classes to package org.apache.pinot.
-
-**File**: `pinot-bom/pom.xml` (modified, +11/-0)
+**File**: `.github/copilot-instructions.md` (modified, +2/-1)
 ```diff
-@@ -139,6 +139,11 @@
-         <artifactId>pinot-segment-spi</artifactId>
-         <version>${project.version}</version>
-       </dependency>
-+      <dependency>
-+        <groupId>org.apache.pinot</groupId>
-+        <artifactId>pinot-foreign-buffers</artifactId>
-+        <version>${project.version}</version>
-+      </dependency>
-       <dependency>
-         <groupId>org.apache.pinot</groupId>
-         <artifactId>pinot-common</artifactId>
-@@ -446,6 +451,12 @@
-         <version>${project.version}</version>
-         <type>test-jar</type>
-       </dependency>
-+      <dependency>
-+        <groupId>org.apache.pinot</groupId>
-+        <artifactId>pinot-segment-spi</artifactId>
-+        <version>${project.version}</version>
-+        <type>test-jar</type>
-+      </dependency>
-       <dependency>
-         <groupId>org.apache.pinot</groupId>
-         <artifactId>pinot-common</artifactId>
-```
-
-**File**: `pinot-foreign-buffers/pom.xml` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+<?xml version="1.0" encoding="UTF-8"?>
-+<!--
-+
-+    Licensed to the Apache Software Foundation (ASF) under one
-+    or more contributor license agreements.  See the NOTICE file
-+    distributed with this work for additional information
-+    regarding copyright ownership.  The ASF licenses this file
-+    to you under the Apache License, Version 2.0 (the
-+    "License"); you may not use this file except in compliance
-+    with the License.  You may obtain a copy of the License at
-+
-+      http://www.apache.org/licenses/LICENSE-2.0
-+
-+    Unless required by applicable law or agreed to in writing,
-+    software distributed under the License is distributed on an
-+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+    KIND, either express or implied.  See the License for the
-+    specific language governing permissions and limitations
-+    under the License.
-+
-+-->
-+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-+  <modelVersion>4.0.0</modelVersion>
-+  <parent>
-+    <artifactId>pinot</artifactId>
-+    <groupId>org.apache.pinot</groupId>
-+    <version>1.7.0-SNAPSHOT</version>
-+  </parent>
-+  <artifactId>pinot-foreign-buffers</artifactId>
-+  <name>Pinot Foreign (Panama) Buffers</name>
-+  <url>https://pinot.apache.org/</url>
-+  <properties>
-+    <pinot.root>${basedir}/..</pinot.root>
-+  </properties>
-+
-+  <!--
-+    This module provides a java.lang.foreign (Panama FFM) based PinotDataBuffer implementation. It is kept separate
-+    from pinot-segment-spi (which is pinned to Java 11 bytecode for driver/client consumers) because the Foreign
-+    Function & Memory API requires Java 21+. It therefore inherits the project-wide Java 25 release level and must not
-+    be depended on by any Java 11 artifact. The factory is selected at runtime by class name via the
-+    pinot.offheap.buffer.factory config or the PINOT_BUFFER_LIBRARY environment variable.
-+  -->
-+
-+  <dependencies>
-+    <dependency>
-+      <groupId>org.apache.pinot</groupId>
-+      <artifactId>pinot-segment-spi</artifactId>
-+    </dependency>
-+
-+    <dependency>
-+      <groupId>org.apache.pinot</groupId>
-+      <artifactId>pinot-segment-spi</artifactId>
-+      <type>test-jar</type>
-+      <scope>test</scope>
-+    </dependency>
-+    <dependency>
-+      <groupId>commons-io</groupId>
-+      <artifactId>commons-io</artifactId>
-+      <scope>test</scope>
-+    </dependency>
-+    <dependency>
-+      <groupId>org.testng</groupId>
-+      <artifactId>testng</artifactId>
-+      <scope>test</scope>
-+    </dependency>
-+  </dependencies>
-+</project>
-```
-
-**File**: `pinot-foreign-buffers/src/main/java/org/apache/pinot/segment/memory/foreign/ForeignPinotBuffer.java` (added, +263/-0)
-```diff
-@@ -0,0 +1,263 @@
-+/**
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *   http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+package org.apache.pinot.segment.memory.foreign;
-+
-+import java.lang.foreign.Arena;
-+import java.lang.foreign.MemorySegment;
-+import java.lang.foreign.ValueLayout;
-+import java.lang.ref.Cleaner;
-+import java.nio.ByteBuffer;
-+import java.nio.ByteOrder;
-+import javax.annotation.Nullable;
-+import org.apache.pinot.segment.spi.memory.NonNativePinotDataBuffer;
-+import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
-+import org.slf4j.Logger;
-+import org.slf4j.LoggerFactory;
-+
-+
-+/// A [PinotDataBuffer] backed by the Foreign Function &amp; Memory API ([MemorySegment]).
-+///
-+/// This is the Java 21+ replacement for the `sun.misc.Unsafe` based buffer. Like the Unsafe implementation it only
-+/// reads and writes in [native byte order][ByteOrder#nativeOrder()]; non-native order is provided by wrapping it in a
-+/// [NonNativePinotDataBuffer]. Because [MemorySegment] natively supports `long` indexing, a single implementation
-+/// covers buffers larger than [Integer#MAX_VALUE] without any of the manual pointer arithmetic, page alignment or
-+/// reflective `DirectByteBuffer` construction the Unsafe path required.
-+///
-+/// All accessors use the `*_UNALIGNED` [ValueLayout] constants because callers read and write at arbitrary byte
-+/// offsets. Bounds checking is performed by [MemorySegment] itself (throwing [IndexOutOfBoundsException]), so this
-+/// class does not add its own checks. Access is memory-safe: reads and writes after the backing [Arena] is closed fail
-+/// deterministically instead of corrupting memory.
-+///
-+/// Thread-safety: instances created through [ForeignPinotBufferFactory] use a [shared arena][Arena#ofShared()], so the
-+/// buffer may be read, written and closed from any thread. As with every [PinotDataBuffer], closing a buffer while
-+/// another thread accesses it is a caller error. Closing does not wait for other threads, and it stays memory-safe:
-+/// a concurrent read or write on this buffer or its views fails with [IllegalStateException]. If an I/O operation
-+/// still uses a [ByteBuffer] from [#toDirectByteBuffer(long, int, ByteOrder)], [#release()] throws
-+/// [IllegalStateException] and the memory stays allocated. The inherited synchronized [#close()] serialises
-+/// concurrent close calls on the same instance.
-+public class ForeignPinotBuffer extends PinotDataBuffer {
-+
-+  private static final Logger LOGGER = LoggerFactory.getLogger(ForeignPinotBuffer.class);
-+  /// Leak safety net for owning buffers. A shared [Arena] is not GC-managed (unlike [Arena#ofAuto()]), so if a buffer
-+  /// is never closed the native memory would leak. This cleaner closes the arena on collection, mirroring the
-+  /// `finalize()` safety net the `Unsafe` implementation used (but without the deprecated finalizer).
-+  private static final Cleaner CLEANER = Cleaner.create();
-+
-+  // Native-order, byte-aligned (alignment == 1) layouts. Single-byte access is always aligned.
-+  private static final ValueLayout.OfByte BYTE = ValueLayout.JAVA_BYTE;
-+  private static final ValueLayout.OfChar CHAR = ValueLayout.JAVA_CHAR_UNALIGNED;
-+  private static final ValueLayout.OfShort SHORT = ValueLayout.JAVA_SHORT_UNALIGNED;
-+  private static final ValueLayout.OfInt INT = ValueLayout.JAVA_INT_UNALIGNED;
-+  private static final ValueLayout.OfLong LONG = ValueLayout.JAVA_LONG_UNALIGNED;
-+  private static final ValueLayout.OfFloat FLOAT = ValueLayout.JAVA_FLOAT_UNALIGNED;
-+  private static final ValueLayout.OfDouble DOUBLE = ValueLayout.JAVA_DOUBLE_UNALIGNED;
-+
-+  private final MemorySegment _segment;
-+  /// The cleanup action registered with the [Cleaner] for owning buffers, or {@code null} for a non-owning view.
-+  @Nullable
-+  private final ArenaCleanup _cleanup;
-+  /// The handle to the registered cleaning action, used to free eagerly (and de-register) on explicit close.
-+  @Nullable
-+  private final Cleaner.Cleanable _cleanable;
-+  /// For a view, the owning buffer whose arena backs this view, or {@code null} for an owning buffer. The field is
-+  /// never read. It keeps the owner reachable while the view is reachable, so the leak safety net of a leaked owner
-+  /// cannot close the arena under a vie
-```
-
-**File**: `pinot-foreign-buffers/src/main/java/org/apache/pinot/segment/memory/foreign/ForeignPinotBufferFactory.java` (added, +92/-0)
-```diff
-@@ -0,0 +1,92 @@
-+/**
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *   http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+package org.apache.pinot.segment.memory.foreign;
-+
-+import java.io.File;
-+import java.io.IOException;
-+import java.lang.foreign.Arena;
-+import java.lang.foreign.MemorySegment;
-+import java.nio.ByteOrder;
-+import java.nio.channels.FileChannel;
-+import java.nio.file.StandardOpenOption;
-+import org.apache.pinot.segment.spi.memory.NonNativePinotDataBuffer;
-+import org.apache.pinot.segment.spi.memory.PinotBufferFactory;
-+import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
-+
-+
-+/// A [PinotBufferFactory] that creates buffers backed by the Foreign Function &amp; Memory API.
-+///
-+/// This is the Java 21+ alternative to
-+/// [org.apache.pinot.segment.spi.memory.unsafe.UnsafePinotBufferFactory]. It produces [ForeignPinotBuffer] instances
-+/// backed by a [MemorySegment]. Every buffer owns a dedicated [shared arena][Arena#ofShared()] so that the buffer can
-+/// be accessed and closed from any thread; closing the buffer closes the arena, which frees the native memory or
-+/// unmaps the file.
-+///
-+/// Unlike the Unsafe factory this works on every operating system (including Windows), needs no reflection, and maps
-+/// files larger than [Integer#MAX_VALUE] directly through [FileChannel#map(FileChannel.MapMode, long, long, Arena)].
-+///
-+/// To select this factory set the `pinot.offheap.buffer.factory` configuration (or the `PINOT_BUFFER_LIBRARY`
-+/// environment variable) to this class' fully qualified name.
-+public class ForeignPinotBufferFactory implements PinotBufferFactory {
-+
-+  @Override
-+  public PinotDataBuffer allocateDirect(long size, ByteOrder byteOrder) {
-+    Arena arena = Arena.ofShared();
-+    try {
-+      MemorySegment segment = arena.allocate(size);
-+      return wrap(new ForeignPinotBuffer(segment, arena), byteOrder);
-+    } catch (RuntimeException | Error e) {
-+      arena.close();
-+      throw e;
-+    }
-+  }
-+
-+  @Override
-+  public PinotDataBuffer mapFile(File file, boolean readOnly, long offset, long size, ByteOrder byteOrder)
-+      throws IOException {
-+    FileChannel.MapMode mapMode = readOnly ? FileChannel.MapMode.READ_ONLY : FileChannel.MapMode.READ_WRITE;
-+    // The channel can be closed right after mapping; the mapping outlives it (as with MappedByteBuffer). The mapping
-+    // itself is kept alive by the arena and released when the arena is closed.
-+    Arena arena = Arena.ofShared();
-+    try (FileChannel channel = openChannel(file, readOnly)) {
-+      MemorySegment segment = channel.map(mapMode, offset, size, arena);
-+      return wrap(new ForeignPinotBuffer(segment, arena), byteOrder);
-+    } catch (RuntimeException | Error | IOException e) {
-+      arena.close();
-+      throw e;
-+    }
-+  }
-+
-+  private static FileChannel openChannel(File file, boolean readOnly)
-+      throws IOException {
-+    if (readOnly) {
-+      return FileChannel.open(file.toPath(), StandardOpenOption.READ);
-+    }
-+    return FileChannel.open(file.toPath(), StandardOpenOption.READ, StandardOpenOption.WRITE,
-+        StandardOpenOption.CREATE);
-+  }
-+
-+  private static PinotDataBuffer wrap(ForeignPinotBuffer buffer, ByteOrder byteOrder) {
-+    if (byteOrder == ByteOrder.nativeOrder()) {
-+      return buffer;
-+    } else {
-+      return new NonNativePinotDataBuffer(buffer);
-+    }
-+  }
-+}
-```
-
-**File**: `pinot-foreign-buffers/src/test/java/org/apache/pinot/segment/memory/foreign/ForeignMemoryPinotDataBufferTest.java` (added, +188/-0)
-```diff
-@@ -0,0 +1,188 @@
-+/**
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *   http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+package org.apache.pinot.segment.memory.foreign;
-+
-+import java.io.RandomAccessFile;
-+import java.lang.ref.WeakReference;
-+import java.nio.ByteBuffer;
-+import java.nio.ByteOrder;
-+import org.apache.commons.io.FileUtils;
-+import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
-+import org.apache.pinot.segment.spi.memory.PinotDataBufferTest;
-+import org.testng.Assert;
-+import org.testng.annotations.Test;
-+
-+
-+public class ForeignMemoryPinotDataBufferTest extends PinotDataBufferTest {
-+  public ForeignMemoryPinotDataBufferTest() {
-+    super(new ForeignPinotBufferFactory());
-+  }
-+
-+  @Override
-+  protected boolean prioritizeByteBuffer() {
-+    return false;
-+  }
-+
-+  /// Verifies that {@link PinotDataBuffer#toDirectByteBuffer} returns a zero-copy, live view over the same native
-+  /// memory (not a copy). This is what lets consumers such as RoaringBitmap read a buffer region in place (e.g. via
-+  /// {@link PinotDataBuffer#viewAsRoaringBitmap}) without materialising a copy on the query path. The check writes
-+  /// through the buffer AFTER the view is obtained and asserts the change is visible through the view, and vice versa.
-+  @Test
-+  public void testToDirectByteBufferIsZeroCopyView()
-+      throws Exception {
-+    try (PinotDataBuffer buffer = _factory.allocateDirect(BUFFER_SIZE, PinotDataBuffer.NATIVE_ORDER)) {
-+      ByteBuffer view = buffer.toDirectByteBuffer(0, BUFFER_SIZE);
-+      Assert.assertTrue(view.isDirect(), "view must be a direct ByteBuffer over native memory");
-+      Assert.assertEquals(view.capacity(), BUFFER_SIZE);
-+      // Write through the buffer after the view exists -> must be visible through the view (proves it is not a copy).
-+      buffer.putInt(0, 0x0A0B0C0D);
-+      Assert.assertEquals(view.getInt(0), 0x0A0B0C0D);
-+      // Write through the view -> must be visible through the buffer.
-+      view.putInt(Integer.BYTES, 0x01020304);
-+      Assert.assertEquals(buffer.getInt(Integer.BYTES), 0x01020304);
-+    }
-+  }
-+
-+  /// Verifies the headline memory-safety guarantee: reading or writing after the backing arena is closed fails
-+  /// deterministically with {@link IllegalStateException} instead of corrupting memory (as the {@code Unsafe}
-+  /// implementation would).
-+  @Test
-+  public void testUseAfterCloseFailsDeterministically() {
-+    PinotDataBuffer buffer = _factory.allocateDirect(BUFFER_SIZE, PinotDataBuffer.NATIVE_ORDER);
-+    buffer.putInt(0, 42);
-+    Assert.assertEquals(buffer.getInt(0), 42);
-+    try {
-+      buffer.close();
-+    } catch (Exception e) {
-+      throw new AssertionError("close() should not throw", e);
-+    }
-+    Assert.assertThrows(IllegalStateException.class, () -> buffer.getInt(0));
-+    Assert.assertThrows(IllegalStateException.class, () -> buffer.putInt(0, 7));
-+  }
-+
-+  /// Verifies that {@code long} offset addressing is correct beyond {@link Integer#MAX_VALUE}. A narrowing bug in the
-+  /// offset arithmetic would silently read/write the wrong location; this writes distinct values at offsets below, on
-+  /// and above the 2^31 boundary and reads them back.
-+  @Test
-+  public void testLargeOffsetAddressing()
-+      throws Exception {
-+    // A few bytes beyond Integer.MAX_VALUE so that an 8-byte long can be addressed strictly above the int range.
-+    // Offsets are chosen so that the four written regions do not overlap.
-+    long size = Integer.MAX_VALUE + 32L;
-+    long lowOffset = 0;                             // bytes [0, 8)
-+    long straddlingOffset = Integer.MAX_VALUE - 3L; // bytes span the 2^31 boundary: [MAX-3, MAX+5)
-+    long highOffset = Integer.MAX_VALUE + 8L;       // fully above the int range: [MAX+8, MAX+16)
-+    long lastByteOffset = size - 1;                 // last addressable byte
-+
-+    try (PinotDataBuffer buffer = _factory.allocateDirect(size, PinotDataBuffer.NATIVE_ORDER)) {
-+      Assert.assertEquals(buffer.size(), size);
-+      buffer.putLong(lowOffset, 0x0102030405060708L);
-+      buffer.putLong(straddlingOffset, 0x1112131415161718L);
-+      buffer.putLong(highOffset, 0x2122232425262728L);
-+      buffer.putByte(lastByteOffset, (byte) 0x5A);
-+
-+      Assert.assertEquals(buffer.getLong(low
-```
-
-**File**: `pinot-perf/pom.xml` (modified, +4/-0)
-```diff
-@@ -45,6 +45,10 @@
-       <groupId>org.apache.pinot</groupId>
-       <artifactId>pinot-segment-local</artifactId>
-     </dependency>
-+    <dependency>
-+      <groupId>org.apache.pinot</groupId>
-+      <artifactId>pinot-foreign-buffers</artifactId>
-+    </dependency>
-     <dependency>
-       <groupId>org.apache.pinot</groupId>
-       <artifactId>pinot-server</artifactId>
-```
-
-**File**: `pinot-perf/src/main/java/org/apache/pinot/perf/BenchmarkPinotDataBuffer.java` (modified, +17/-2)
-```diff
-@@ -22,6 +22,7 @@
- import java.nio.ByteOrder;
- import java.util.Random;
- import java.util.concurrent.TimeUnit;
-+import org.apache.pinot.segment.memory.foreign.ForeignPinotBufferFactory;
- import org.apache.pinot.segment.spi.memory.ByteBufferPinotBufferFactory;
- import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
- import org.apache.pinot.segment.spi.memory.SmallWithFallbackPinotBufferFactory;
-@@ -49,9 +50,16 @@
- @OutputTimeUnit(TimeUnit.NANOSECONDS)
- @Warmup(iterations = 3, time = 1)
- @Measurement(iterations = 3, time = 1)
-+// Mirror the --add-opens that the production launcher (appAssemblerScriptTemplate) and surefire pass on JDK 11+. The
-+// Unsafe/Chronicle mmap path (sun.nio.ch) and Netty's zero-copy path require them; without them the "unsafe" factory
-+// fails in the forked JVM.
- @Fork(value = 1, jvmArgsPrepend = {
-     "--add-opens=java.base/java.nio=ALL-UNNAMED",
--    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED"
-+    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
-+    "--add-opens=java.base/java.util=ALL-UNNAMED",
-+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-+    "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED"
- })
- @State(Scope.Benchmark)
- public class BenchmarkPinotDataBuffer {
-@@ -60,7 +68,7 @@ public class BenchmarkPinotDataBuffer {
+@@ -9,7 +9,8 @@ This document guides AI coding assistants (Copilot, Cursor, etc.) contributing t
  
-   @Param({"1", "32", "1024"})
-   private int _valueLength;
--  @Param({"bytebuffer", "unsafe", "wrapper+unsafe"})
-+  @Param({"bytebuffer", "unsafe", "wrapper+unsafe", "foreign", "wrapper+foreign"})
-   private String _bufferLibrary;
-   private byte[] _bytes;
-   private PinotDataBuffer _buffer;
-@@ -102,6 +110,13 @@ public void setupBufferLibrary() {
-         PinotDataBuffer.useFactory(new SmallWithFallbackPinotBufferFactory(
-             new ByteBufferPinotBufferFactory(), new UnsafePinotBufferFactory()));
-         break;
-+      case "foreign":
-+        PinotDataBuffer.useFactory(new ForeignPinotBufferFactory());
-+        break;
-+      case "wrapper+foreign":
-+        PinotDataBuffer.useFactory(new SmallWithFallbackPinotBufferFactory(
-+            new ByteBufferPinotBufferFactory(), new ForeignPinotBufferFactory()));
-+        break;
-       default:
-         throw new IllegalArgumentException("Unrecognized buffer library \"" + _bufferLibrary + "\"");
-     }
+ ## Libraries and Frameworks
+ 
+-- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
++- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
+ - Pinot UI is a React.js frontend. It is stored in `pinot-controller/src/main/resources/`.
+ - The code is compiled with Maven and follows a multimodule structure. Use each module's `pom.xml` to
+   understand dependencies and configurations.
 ```
 
-**File**: `pinot-perf/src/main/java/org/apache/pinot/perf/BenchmarkQueriesSSQE.java` (modified, +49/-1)
+**File**: `.github/workflows/pinot_compatibility_checks.yml` (modified, +17/-16)
 ```diff
-@@ -36,6 +36,7 @@
- import org.apache.pinot.segment.spi.IndexSegment;
- import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
- import org.apache.pinot.segment.spi.index.startree.AggregationFunctionColumnPair;
-+import org.apache.pinot.segment.spi.memory.PinotDataBuffer;
- import org.apache.pinot.spi.config.table.FieldConfig;
- import org.apache.pinot.spi.config.table.StarTreeIndexConfig;
- import org.apache.pinot.spi.config.table.TableConfig;
-@@ -44,6 +45,8 @@
- import org.apache.pinot.spi.data.Schema;
- import org.apache.pinot.spi.data.readers.GenericRow;
- import org.apache.pinot.spi.data.readers.RecordReader;
-+import org.apache.pinot.spi.env.PinotConfiguration;
-+import org.apache.pinot.spi.utils.ReadMode;
- import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
- import org.openjdk.jmh.annotations.Benchmark;
- import org.openjdk.jmh.annotations.BenchmarkMode;
-@@ -64,7 +67,17 @@
+@@ -91,20 +91,20 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      # Build the PR branch's Java 11 artifact surface to get new JARs to validate and compare
+-      - name: Build Java 11 artifacts on PR branch
++      # Build the SPI and client artifacts to validate bytecode and compare SPI APIs.
++      - name: Build SPI and client artifacts on PR branch
+         timeout-minutes: 120
+         run: |
+-          JAVA11_MODULES=(
++          MODULES=(
+             pinot-spi
+             pinot-segment-spi
+             pinot-common
+             pinot-timeseries/pinot-timeseries-spi
+             pinot-clients/pinot-java-client
+             pinot-clients/pinot-jdbc-client
+           )
+-          mvn clean package -T1C -pl "$(IFS=,; echo "${JAVA11_MODULES[*]}")" -am -DskipTests -DskipShade
+-      - name: Validate Java 11 artifact bytecode
++          mvn clean package -T1C -pl "$(IFS=,; echo "${MODULES[*]}")" -am -DskipTests -DskipShade
++      - name: Validate SPI and client artifact bytecode
+         run: |
+           python3 - <<'PY'
+           import glob
+@@ -113,15 +113,15 @@ jobs:
+           import sys
+           import zipfile
  
- @BenchmarkMode(Mode.AverageTime)
- @OutputTimeUnit(TimeUnit.MILLISECONDS)
--@Fork(1)
-+// Mirror the --add-opens that the production launcher (appAssemblerScriptTemplate) and surefire pass on JDK 11+. These
-+// are required by the Unsafe/Chronicle mmap path (sun.nio.ch) and Netty's zero-copy path; without them the "unsafe"
-+// _bufferLibrary and other reflective JDK access fail in the forked JVM.
-+@Fork(value = 1, jvmArgsPrepend = {
-+    "--add-opens=java.base/java.nio=ALL-UNNAMED",
-+    "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
-+    "--add-opens=java.base/java.util=ALL-UNNAMED",
-+    "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED",
-+    "--add-opens=java.base/jdk.internal.misc=ALL-UNNAMED"
-+})
- @Warmup(iterations = 5, time = 1)
- @Measurement(iterations = 5, time = 1)
- @State(Scope.Benchmark)
-@@ -230,18 +243,53 @@ public static void main(String[] args)
-       FILTERING_ON_TIMESTAMP_QUERY, REGEXP_REPLACE_QUERY, JSON_MATCH_QUERY
-   })
-   String _query;
-+  // Off-heap buffer backend used for mmap'd segment reads. Defaults to "default" (the JVM default factory, Unsafe
-+  // wrapped in SmallWithFallback) so the standard matrix is unaffected. Override on the CLI to compare backends, e.g.
-+  // -p _bufferLibrary=foreign,bytebuffer,unsafe . The non-default values force a single factory for ALL buffer sizes
-+  // (prioritize.bytebuffer=false) so the query read path is exercised entirely through that implementation.
-+  @Param({"default"})
-+  String _bufferLibrary;
-   private IndexSegment _indexSegment;
-   private List<IndexSegment> _indexSegments;
-   private Distribution.DataSupplier _supplier;
+-          modules = {
+-              "pinot-spi": "pinot-spi",
+-              "pinot-segment-spi": "pinot-segment-spi",
+-              "pinot-common": "pinot-common",
+-              "pinot-timeseries/pinot-timeseries-spi": "pinot-timeseries-spi",
+-              "pinot-clients/pinot-java-client": "pinot-java-client",
+-              "pinot-clients/pinot-jdbc-client": "pinot-jdbc-client",
+-          }
+-          max_major = 55
++          max_major = 61  # Java 17
++          modules = (
++              "pinot-spi",
++              "pinot-segment-spi",
++              "pinot-timeseries/pinot-timeseries-spi",
++              "pinot-common",
++              "pinot-clients/pinot-java-client",
++              "pinot-clients/pinot-jdbc-client",
++          )
+           violations = []
  
-+  /// Sets the process-wide default {@link PinotDataBuffer} factory according to {@link #_bufferLibrary}. Uses
-+  /// {@code prioritize.bytebuffer=false} so a single factory backs ALL buffer sizes (otherwise buffers below 2GB fall
-+  /// back to ByteBuffer and the chosen implementation is never exercised).
-+  private void configureBufferFactory() {
-+    String className;
-+    switch (_bufferLibrary) {
-+      case "default":
-+        return; // keep the JVM default factory (Unsafe wrapped in SmallWithFallback)
-+      case "unsafe":
-+        className = "org.apache.pinot.segment.spi.memory.unsafe.UnsafePinotBufferFactory";
-+        break;
-+      case "foreign":
-+        className = "org.apache.pinot.segment.memory.foreign.ForeignPinotBufferFactory";
-+        break;
-+      case "bytebuffer":
-+        className = "org.apache.pinot.segment.spi.memory.ByteBufferPinotBufferFactory";
-+        break;
-+      default:
-+        throw new IllegalArgumentException("Unknown buffer library: " + _bufferLibrary);
-+    }
-+    Map<String, String> props = new HashMap<>();
-+    props.put("pinot.offheap.buffer.factory", className);
-+    props.put("pinot.offheap.prioritize.bytebuffer", "false");
-+    PinotDataBuffer.loadDefaultFactory(new PinotConfiguration(props));
-+  }
+           def main_artifact(module, artifact_id):
+@@ -137,7 +137,8 @@ jobs:
+                   raise RuntimeError(f"Expected one main artifact for {module}, found: {candidates}")
+               return candidates[0]
+ 
+-          for module, artifact_id in modules.items():
++          for module in modules:
++              artifact_id = module.rsplit("/", 1)[-1]
+               jar_path = main_artifact(module, artifact_id)
+               print(f"Validating {jar_path}")
+               with zipfile.ZipFile(jar_path) as jar:
+@@ -152,7 +153,7 @@ jobs:
+                           violations.append(f"{jar_path}!/{entry}: classfile major {major} > {max_major}")
+ 
+           if violations:
+-              print("Found classes above Java 11 bytecode:", file=sys.stderr)
++              print("Found invalid or incompatible classfiles:", file=sys.stderr)
+               print("\n".join(violations[:100]), file=sys.stderr)
+               if len(violations) > 100:
+                   print(f"... and {len(violations) - 100} more", file=sys.stderr)
+```
+
+**File**: `.github/workflows/pinot_java17_client_compatibility.yml` (renamed, +12/-20)
+```diff
+@@ -17,7 +17,7 @@
+ # under the License.
+ #
+ 
+-name: Pinot Java 11 Client Compatibility
++name: Pinot Client and SPI Compatibility
+ 
+ on:
+   push:
+@@ -48,34 +48,26 @@ concurrency:
+   cancel-in-progress: true
+ 
+ jobs:
+-  # pinot-spi, pinot-segment-spi, pinot-timeseries-spi, pinot-common, pinot-java-client and
+-  # pinot-jdbc-client hard-code <release>11</release> so that third-party plugins and applications
+-  # embedding the Java/JDBC client are not forced onto the JDK that Pinot's services require.
+-  #
+-  # --release 11 keeps Pinot's own code in those modules Java 11 clean, but nothing checks their
+-  # transitive dependency closure. A routine dependency bump can drop a Java 17+ jar into the client
+-  # classpath, and today the first sign of that would be a user reporting
+-  # UnsupportedClassVersionError. This job loads and exercises the clients on a real Java 11 JVM.
+-  java11-client-compatibility:
++  # Build with JDK 25, then verify the Java and JDBC clients and SPI artifacts on Java 17.
++  java17-client-compatibility:
+     if: github.repository == 'apache/pinot'
+     runs-on: ubuntu-latest
+     strategy:
+       fail-fast: false
+       matrix:
+-        # build-java is the JDK the artifacts are compiled with; the verifier always runs on the
+-        # Java version the clients are pinned to.
++        # The build JDK is separate from the verification runtime.
+         build-java: [ 25 ]
+         distribution: [ "temurin" ]
+-    name: Pinot Java 11 Client Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
++    name: Pinot Client and SPI Compatibility (built on JDK ${{ matrix.build-java }}-${{ matrix.distribution }})
+     steps:
+       - uses: actions/checkout@v7.0.1
+       # Installed first so that the build JDK below ends up as JAVA_HOME. setup-java also exports
+-      # JAVA_HOME_11_<arch>, which the script falls back on if this step's output is unavailable.
+-      - name: Set up Java 11 (verification runtime)
+-        id: java11
++      # JAVA_HOME_<version>_<arch>, which the script uses as a fallback.
++      - name: Set up Java 17 (verification runtime)
++        id: java17
+         uses: actions/setup-java@v6
+         with:
+-          java-version: 11
++          java-version: 17
+           distribution: ${{ matrix.distribution }}
+       - name: Set up JDK ${{ matrix.build-java }} (build)
+         uses: actions/setup-java@v6
+@@ -91,10 +83,10 @@ jobs:
+           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+           restore-keys: |
+             ${{ runner.os }}-maven-
+-      - name: Verify the Java 11 clients on a Java 11 JVM
++      - name: Verify the client and SPI artifacts on Java 17
+         timeout-minutes: 40
+         env:
+-          JAVA11_HOME: ${{ steps.java11.outputs.path }}
++          JAVA17_HOME: ${{ steps.java17.outputs.path }}
+           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+           # Same download hardening the other Maven jobs use, so a transient Central hiccup retries
+           # here too instead of failing the job.
+@@ -111,4 +103,4 @@ jobs:
+             -Xmx2G -DfailIfNoTests=false -Dmaven.wagon.httpconnectionManager.ttlSeconds=25
+             -Dmaven.wagon.http.retryHandler.count=30 -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
+         run: |
+-          .github/workflows/scripts/.pinot_java11_client_compat.sh
++          .github/workflows/scripts/.pinot_java17_client_compat.sh
+```
+
+**File**: `.github/workflows/scripts/.pinot_java11_client_compat.sh` (removed, +0/-97)
+```diff
+@@ -1,97 +0,0 @@
+-#!/bin/bash -x
+-#
+-# Licensed to the Apache Software Foundation (ASF) under one
+-# or more contributor license agreements.  See the NOTICE file
+-# distributed with this work for additional information
+-# regarding copyright ownership.  The ASF licenses this file
+-# to you under the Apache License, Version 2.0 (the
+-# "License"); you may not use this file except in compliance
+-# with the License.  You may obtain a copy of the License at
+-#
+-#   http://www.apache.org/licenses/LICENSE-2.0
+-#
+-# Unless required by applicable law or agreed to in writing,
+-# software distributed under the License is distributed on an
+-# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+-# KIND, either express or implied.  See the License for the
+-# specific language governing permissions and limitations
+-# under the License.
+-#
+-# Verifies that Pinot's Java-11-pinned client and SPI artifacts work on a Java 11 JVM.
+-#
+-# The build cannot run on Java 11 -- the root pom enforces requireJavaVersion [25,) and Pinot's
+-# services have a genuine Java 25 floor. So this is necessarily a two-JDK job: build the artifacts
+-# with the build JDK, then run the verifier under Java 11.
+-#
+-# Environment:
+-#   JAVA11_HOME  Optional. Home of the JVM to verify against. Falls back to the
+-#                JAVA_HOME_11_<arch> variables that GitHub-hosted runners export.
+-#   MVN          Optional. Maven command, defaults to "mvn".
+-
+-TARGET_JAVA_VERSION=11
+-VERIFIER_MODULE="pinot-java11-client-verifier"
+-VERIFIER_MAIN_CLASS="org.apache.pinot.java11.Java11CompatibilityVerifier"
+-MVN="${MVN:-mvn}"
+-
+-# Build JDK, for the record.
+-java -version
+-
+-# GitHub-hosted runners export JAVA_HOME_<version>_<arch> for every JDK that setup-java installed.
+-# The arch suffix differs between x64 and arm64 runners, so try both rather than assuming.
+-if [ -z "${JAVA11_HOME}" ]; then
+-  JAVA11_HOME="${JAVA_HOME_11_X64:-${JAVA_HOME_11_ARM64:-}}"
+-fi
+-if [ -z "${JAVA11_HOME}" ]; then
+-  echo "No Java ${TARGET_JAVA_VERSION} JVM found. Set JAVA11_HOME, or install one with actions/setup-java" \
+-       "and pass its path through."
+-  exit 1
+-fi
+-
+-JAVA11_BIN="${JAVA11_HOME}/bin/java"
+-if [ ! -x "${JAVA11_BIN}" ]; then
+-  echo "Not an executable JVM launcher: ${JAVA11_BIN}"
+-  exit 1
+-fi
+-"${JAVA11_BIN}" -version || exit 1
+-
+-# Build the verifier and everything it depends on, which is exactly the six Java-11-pinned modules
+-# and the third-party closure underneath them. Linting is covered by the linter job, so skip it here.
+-#
+-# -Dshade.phase.prop=none matters: pinot-java-client and pinot-jdbc-client each produce a ~150 MB
+-# shaded jar, and shadedArtifactAttached=true means those jars never even appear on the runtime
+-# classpath this job verifies. Without the flag the job spends minutes building them and then pushes
+-# 300 MB into ~/.m2, which actions/cache uploads under a key the other Maven jobs share. Note that
+-# -DskipShade=true is not enough: it only deactivates the pinot-jdbc-client profile, while
+-# pinot-java-client sets shade.phase.prop=package unconditionally.
+-${MVN} clean install -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
+-  -DskipTests \
+-  -Dshade.phase.prop=none \
+-  -Dmaven.javadoc.skip=true \
+-  -Dlicense.skip=true \
+-  -Dcheckstyle.skip=true \
+-  -Dspotless.check.skip=true || exit 1
+-
+-CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
+-if [ ! -s "${CLASSPATH_FILE}" ]; then
+-  echo "Expected the build to write the resolved runtime closure to ${CLASSPATH_FILE}"
+-  exit 1
+-fi
+-
+-VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
+-
+-# Tracing off for the run itself: echoing a few hundred jar paths buries the verifier's own output.
+-set +x
+-echo "Running ${VERIFIER_MAIN_CLASS} on Java ${TARGET_JAVA_VERSION} against a closure of" \
+-     "$(tr ':' '\n' <<< "${VERIFIER_CLASSPATH}" | wc -l | tr -d ' ') classpath entries"
+-
+-# No --add-opens or -Dio.netty.tryReflectionSetAccessible here on purpose. Those flags exist in
+-# Pinot's own launch scripts for JDK 17+, and adding them would paper over exactly the kind of
+-# runtime breakage this job is meant to catch. The verifier asserts it is really running on Java
+-# ${TARGET_JAVA_VERSION}, so a mis-wired JDK fails the job instead of passing it vacuously.
+-if ! "${JAVA11_BIN}" -cp "${VERIFIER_CLASSPATH}" "${VERIFIER_MAIN_CLASS}" "${TARGET_JAVA_VERSION}"; then
+-  # Hosted runners discard the workspace, so dump the closure that was verified while we still can.
+-  echo
+-  echo "Verification failed. The runtime closure that was verified:"
+-  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
+-  exit 1
+-fi
+```
+
+**File**: `.github/workflows/scripts/.pinot_java17_client_compat.sh` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++#!/bin/bash -x
++#
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#   http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++#
++# Build with JDK 25 and verify the client and SPI artifacts on Java 17.
++# JAVA17_HOME may be set explicitly or taken from the GitHub-hosted runner variables.
++set -e
 +
-   @Setup
-   public void setUp()
-       throws Exception {
-+    configureBufferFactory();
-     _supplier = Distribution.createSupplier(42, _scenario);
-     FileUtils.deleteQuietly(INDEX_DIR);
++VERIFIER_MODULE="pinot-java17-client-verifier"
++MVN="${MVN:-./mvnw}"
++JAVA17_HOME="${JAVA17_HOME:-${JAVA_HOME_17_X64:-${JAVA_HOME_17_ARM64:-}}}"
++
++# Build JDK, for the record.
++java -version
++if [ -z "${JAVA17_HOME}" ] || [ ! -x "${JAVA17_HOME}/bin/java" ]; then
++  echo "Set JAVA17_HOME to the Java 17 verification runtime."
++  exit 1
++fi
++"${JAVA17_HOME}/bin/java" -version
++
++# Build the verifier and the artifacts it exercises. Its POM records the resolved runtime classpath.
++# Disable shading for both client modules; the verifier uses their standard jars and dependencies.
++"${MVN}" clean package -B -ntp -T1C -pl "${VERIFIER_MODULE}" -am \
++  -DskipTests \
++  -Dshade.phase.prop=none \
++  -Dmaven.javadoc.skip=true \
++  -Dlicense.skip=true \
++  -Dcheckstyle.skip=true \
++  -Dspotless.check.skip=true
++
++CLASSPATH_FILE="${VERIFIER_MODULE}/target/runtime-classpath.txt"
++if [ ! -s "${CLASSPATH_FILE}" ]; then
++  echo "Expected Maven to write the runtime classpath to ${CLASSPATH_FILE}" >&2
++  exit 1
++fi
++
++# Tracing off for the JVM launch so hundreds of jar paths do not bury the verifier's report.
++set +x
++VERIFIER_CLASSPATH="${VERIFIER_MODULE}/target/classes:$(cat "${CLASSPATH_FILE}")"
++# Arrow's direct buffer access needs java.nio opened for applications using the classpath.
++if ! "${JAVA17_HOME}/bin/java" --add-opens=java.base/java.nio=ALL-UNNAMED -cp "${VERIFIER_CLASSPATH}" \
++  org.apache.pinot.java17.ClientCompatibilityVerifier 17; then
++  echo "Client and SPI verification failed. The runtime classpath was:"
++  tr ':' '\n' <<< "${VERIFIER_CLASSPATH}"
++  exit 1
++fi
+```
+
+**File**: `AGENTS.md` (modified, +2/-1)
+```diff
+@@ -46,7 +46,8 @@ repo. It is intentionally short and focused on day-to-day work.
+ When locating a plugin implementation, consult [kb/plugin-modules.md](kb/plugin-modules.md).
  
-     _indexSegments = new ArrayList<>();
-     IndexLoadingConfig indexLoadingConfig = new IndexLoadingConfig(TABLE_CONFIG, SCHEMA);
-+    // Force mmap so segment reads go through PinotDataBuffer (the configured off-heap factory), not on-heap.
-+    indexLoadingConfig.setReadMode(ReadMode.mmap);
-     for (int i = 0; i < _numSegments; i++) {
-       buildSegment(String.format(SEGMENT_NAME_TEMPLATE, i));
-       _indexSegments.add(ImmutableSegmentLoader.load(new File(INDEX_DIR, String.format(SEGMENT_NAME_TEMPLATE, i)),
+ ## Build and test
+-- Build JDK: Use JDK 25+ for Pinot services and the default build; client and SPI artifacts still target Java 11 bytecode.
++- Build JDK: Use JDK 25+ for Pinot services and the default build. Java/JDBC client, `pinot-common`, `pinot-spi`,
++  `pinot-segment-spi`, and `pinot-timeseries-spi` artifacts target Java 17 bytecode.
+ - Runtime JRE: Broker/server/controller/minion run on Java 25+.
+ - Default to affected modules and their dependencies: `./mvnw -pl <module> -am test`.
+ - Faster module build: `./mvnw -pl <module> -am verify -Ppinot-fastdev`. This profile skips style and license checks;
+```
+
+**File**: `README.md` (modified, +3/-1)
+```diff
+@@ -161,7 +161,7 @@ $ git clone https://github.com/apache/pinot.git
+ $ cd pinot
+ 
+ # Pinot services require JDK 25+ to build and run
+-# Java/JDBC clients and SPI artifacts continue to target Java 11 bytecode
++# Starting with Pinot 1.7.0, Java/JDBC clients, pinot-common, and standalone SPI artifacts require Java 17+
+ 
+ # Build Pinot
+ # -Pbin-dist is required to build the binary distribution
+@@ -173,6 +173,8 @@ $ cd build/
+ $ bin/quick-start-batch.sh
+ ```
+ 
++For client JVM requirements and migration guidance, see [Runtime support](RELEASE_POLICY.md#runtime-support).
++
+ For UI development setup refer this [doc](https://github.com/apache/pinot/blob/master/pinot-controller/src/main/resources/Readme.md).
+ 
+ Normal Pinot builds are done using the `./mvnw clean install` command.
+```
+
+**File**: `RELEASE_POLICY.md` (modified, +7/-3)
+```diff
+@@ -92,14 +92,18 @@ plan downtime if required.
+ 
+ ## Runtime support
+ 
+-Published documentation currently states:
+-
+ | Requirement | Detail |
+ | ----------- | ------ |
+ | Pinot services (build and runtime) | JDK 25+ |
+-| SPI and Java/JDBC client artifacts | JDK 11+ |
++| `pinot-java-client`, `pinot-jdbc-client`, and `pinot-common` starting with 1.7.0 | Java 17+ |
++| `pinot-spi`, `pinot-segment-spi`, and `pinot-timeseries-spi` starting with 1.7.0 | Java 17+ |
+ | Last release with JDK 8 | 0.12.1 |
+ 
++Upgrade your application JVM before adopting 1.7.0 Java/JDBC client,
++`pinot-common`, or SPI artifacts. The 1.6.0 versions of those artifacts support Java 11.
++Classpath-based applications using Arrow responses or accessing Unsafe-backed
++segment buffers as `ByteBuffer` need `--add-opens=java.base/java.nio=ALL-UNNAMED`.
++
+ See the [version reference](https://docs.pinot.apache.org/start-here/pinot-versions)
+ for the live matrix. Client connectors that run inside Spark or Flink keep a
+ lower bytecode baseline than the Pinot servers.
 ```
 
 ---
 
-### Incident Patch 2: `7f1fded6` (2026-11-26)
-**Commit Message**: Require controller admin for ZooKeeper-backed Basic Auth user creation (#20368)
+### Incident Patch 2: `1c900065` (2026-12-09)
+**Commit Message**: Retain lookup table dependencies for stored cursor results (#20459)
 
-* Require a controller admin to create users with ZooKeeper Basic Auth
+Persist the tables used by LOOKUP and subqueries with stored cursor results and recheck their permissions on cursor reads. Keep cursor dependency collection out of ordinary requests and support existing tracer contexts.
 
-The controller authorization filter already dispatches CREATE_USER to the configured provider. Check the authenticated controller role in the ZooKeeper provider and delegate all other actions to the existing policy.
+Verification
 
-Regression coverage: BasicAuthAccessControlFactoryTest#testCreateUserAuthorization checks the authorization decision for a ZooKeeper user, a ZooKeeper administrator, and a file-backed principal.
+ResponseStoreResourceTest checks fetch authorization against synthetic stored scopes. The broker request handler tests cover both cursor settings, nested dependencies, and custom tracer contexts.
 
-* Centralize the user creation check in the final Basic Auth method
-
-* Protect ZooKeeper-backed account metadata mutations
-
-Apply the controller administrator check to account updates and deletes, and authorize raw metadata targets before writing. For non-admin recursive deletes, remove only the preflighted nodes using leaf deletes.
-
-Regression coverage: BasicAuthAccessControlFactoryTest#testUserMutationAuthorization and ZookeeperResourceTest#testUserMetadataWriteAuthorization exercise the policy and storage guard.
-
-**File**: `pinot-common/src/main/java/org/apache/pinot/common/metadata/ZKMetadataProvider.java` (modified, +4/-0)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/api/resources/ResponseStoreResource.java` (modified, +32/-16)
 ```diff
-@@ -236,6 +236,10 @@ public static String constructPropertyStorePathForResourceConfig(String resource
-     return StringUtil.join("/", PROPERTYSTORE_TABLE_CONFIGS_PREFIX, resourceName);
-   }
- 
-+  public static String getPropertyStorePathForUserConfigs() {
-+    return PROPERTYSTORE_USER_CONFIGS_PREFIX;
-+  }
-+
-   public static String constructPropertyStorePathForUserConfig(String resourceName) {
-     return StringUtil.join("/", PROPERTYSTORE_USER_CONFIGS_PREFIX, resourceName);
-   }
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/access/BaseBasicAuthAccessControl.java` (modified, +19/-6)
-```diff
-@@ -25,8 +25,12 @@
- import javax.annotation.Nullable;
- import javax.ws.rs.NotAuthorizedException;
- import javax.ws.rs.core.HttpHeaders;
-+import org.apache.pinot.core.auth.Actions;
- import org.apache.pinot.core.auth.BasicAuthPrincipal;
- import org.apache.pinot.core.auth.TargetType;
-+import org.apache.pinot.core.auth.ZkBasicAuthPrincipal;
-+import org.apache.pinot.spi.config.user.ComponentType;
-+import org.apache.pinot.spi.config.user.RoleType;
- import org.apache.pinot.spi.utils.builder.TableNameBuilder;
- import org.slf4j.Logger;
- import org.slf4j.LoggerFactory;
-@@ -100,12 +104,21 @@ private void warnOnceAboutTableScope(P principal, String endpointUrl) {
- 
-   @Override
-   public final boolean hasAccess(HttpHeaders httpHeaders, TargetType targetType, String targetId, String action) {
--    // Basic auth permissions are CRUD access types, not action names. AuthenticationFilter enforces the resolved
--    // AccessType before invoking this fine-grained check, so this overload must only prevent unauthenticated access.
--    // In particular it must not require unrestricted table scope for TargetType.CLUSTER: several table-scoped
--    // endpoints declare a cluster action, and for those the filter already resolved the table name and ran the
--    // table-scoped check above. Endpoints that name no table go through the cluster-wide check above instead.
--    return getPrincipal(httpHeaders).isPresent();
-+    Optional<P> principal = getPrincipal(httpHeaders);
-+    if (targetType == TargetType.CLUSTER && (Actions.Cluster.CREATE_USER.equals(action)
-+        || Actions.Cluster.UPDATE_USER.equals(action) || Actions.Cluster.DELETE_USER.equals(action))) {
-+      return principal.filter(BaseBasicAuthAccessControl::canManageUsers).isPresent();
-+    }
-+    // AuthenticationFilter already checked CRUD and table scope, including for table requests with cluster actions.
-+    return principal.isPresent();
-+  }
-+
-+  private static boolean canManageUsers(BasicAuthPrincipal principal) {
-+    if (principal instanceof ZkBasicAuthPrincipal zkPrincipal) {
-+      return zkPrincipal.hasPermission(RoleType.ADMIN, ComponentType.CONTROLLER);
-+    }
-+    // Only the file-backed principal relies solely on the preceding CRUD and table-scope checks.
-+    return principal.getClass() == BasicAuthPrincipal.class;
-   }
- 
-   /// Reports whether the principal may act on the given target type at all, without a specific target or action.
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/ZookeeperResource.java` (modified, +76/-1)
-```diff
-@@ -50,15 +50,20 @@
- import javax.ws.rs.Path;
- import javax.ws.rs.Produces;
- import javax.ws.rs.QueryParam;
-+import javax.ws.rs.core.Context;
- import javax.ws.rs.core.HttpHeaders;
+@@ -28,6 +28,7 @@
+ import io.swagger.annotations.SecurityDefinition;
+ import io.swagger.annotations.SwaggerDefinition;
+ import java.util.Collection;
++import java.util.Set;
+ import javax.inject.Inject;
+ import javax.ws.rs.DELETE;
+ import javax.ws.rs.GET;
+@@ -43,6 +44,7 @@
  import javax.ws.rs.core.MediaType;
  import javax.ws.rs.core.Response;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.helix.AccessOption;
-+import org.apache.helix.PropertyType;
- import org.apache.helix.zookeeper.datamodel.ZNRecord;
- import org.apache.helix.zookeeper.introspect.CodehausJacksonIntrospector;
-+import org.apache.pinot.common.metadata.ZKMetadataProvider;
-+import org.apache.pinot.controller.api.access.AccessControlFactory;
- import org.apache.pinot.controller.api.access.AccessType;
- import org.apache.pinot.controller.api.access.Authenticate;
-+import org.apache.pinot.controller.api.access.ZkBasicAuthAccessControlFactory;
- import org.apache.pinot.controller.api.exception.ControllerApplicationException;
- import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
- import org.apache.pinot.core.auth.Actions;
-@@ -79,6 +84,11 @@
- @Path("/")
- public class ZookeeperResource {
-   private static final Logger LOGGER = LoggerFactory.getLogger(ZookeeperResource.class);
-+  private static final String USER_CONFIGS = "/" + PropertyType.PROPERTYSTORE
-+      + ZKMetadataProvider.getPropertyStorePathForUserConfigs();
-+  // Helix can also read existing user configs from its legacy fallback property store.
-+  private static final String LEGACY_USER_CONFIGS = "/HELIX_PROPERTYSTORE"
-+      + ZKMetadataProvider.getPropertyStorePathForUserConfigs();
- 
-   // Helix uses codehaus.jackson.map.ObjectMapper, hence we can't use pinot JsonUtils here.
-   @VisibleForTesting
-@@ -94,6 +104,12 @@ public class ZookeeperResource {
-   @Inject
-   PinotHelixResourceManager _pinotHelixResourceManager;
- 
-+  @Inject
-+  AccessControlFactory _accessControlFactory;
-+
-+  @Context
-+  HttpHeaders _httpHeaders;
-+
-   @GET
-   @Path("/zk/get")
-   @Authorize(targetType = TargetType.CLUSTER, action = Actions.Cluster.GET_ZNODE)
-@@ -140,7 +156,7 @@ public SuccessResponse delete(
- 
-     path = validateAndNormalizeZKPath(path, true);
- 
--    boolean success = _pinotHelixResourceManager.deleteZKPath(path);
-+    boolean success = deleteAuthorizedPath(path);
-     if (success) {
-       return new SuccessResponse("Successfully deleted path: " + path);
-     } else {
-@@ -188,6 +204,10 @@ public SuccessResponse putChildren(
-           e);
-     }
- 
-+    // Authorize the whole batch before writing its first child.
-+    for (ZNRecord znRecord : znRecords) {
-+      authorizeUserMetadataWrite(path + "/" + znRecord.getId());
-+    }
-     for (ZNRecord znRecord : znRecords) {
-       String childPath = path + "/" + znRecord.getId();
-       try {
-@@ -227,6 +247,7 @@ public SuccessResponse putData(
-       @Nullable String payload) {
- 
-     path = validateAndNormalizeZKPath(path, false);
-+    authorizeUserMetadataWrite(path);
- 
-     if (StringUtils.isEmpty(data)) {
-       data = payload;
-@@ -277,6 +298,7 @@ public SuccessResponse createNode(
-       int accessOption, String payload) {
- 
-     path = validateAndNormalizeZKPath(path, false);
-+    authorizeUserMetadataWrite(path);
- 
-     //validate ttl range
-     if ((accessOption == AccessOption.PERSISTENT_WITH_TTL
-@@ -424,6 +446,59 @@ public String stat(
+ import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.api.HttpRequesterIdentity;
+ import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
+ import org.apache.pinot.common.metrics.BrokerMeter;
+@@ -110,10 +112,9 @@ public Collection<CursorResponse> getResults(@Context HttpHeaders headers) {
+   @ManualAuthorization
+   public BrokerResponse getSqlQueryMetadata(
+       @ApiParam(value = "Request ID of the query", required = true) @PathParam("requestId") String requestId,
+-      @Context org.glassfish.grizzly.http.server.Request requestContext) {
++      @Context org.glassfish.grizzly.http.server.Request requestContext, @Context HttpHeaders headers) {
+     try {
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
+-      return _responseStore.readResponse(requestId);
++      return getAuthorizedResponse(requestId, requestContext, headers);
+     } catch (WebApplicationException wae) {
+       throw wae;
+     } catch (Exception e) {
+@@ -141,7 +142,7 @@ public void getSqlQueryResult(
+       @Context HttpHeaders headers,
+       @Suspended AsyncResponse asyncResponse) {
+     try {
+-      checkRequestExistsAndAuthorized(requestId, requestContext);
++      getAuthorizedResponse(requestId, requestContext, headers);
+       if (numRows == null) {
+         numRows = _brokerConf.getProperty(CommonConstants.CursorConfigs.CURSOR_FETCH_ROWS,
+             CommonConstants.CursorConfigs.DEFAULT_CURSOR_FETCH_ROWS);
+@@ -204,21 +205,36 @@ public String deleteExpiredResponses(
      }
    }
  
-+  private boolean deleteAuthorizedPath(String path) {
-+    if (canManageUserMetadata()) {
-+      return _pinotHelixResourceManager.deleteZKPath(path);
-+    }
-+    if (path.equals("/")) {
-+      throw userMetadataAccessDenied();
-+    }
-+    // The raw accessor can reach multiple clusters. Check the whole subtree before making any changes.
-+    List<String> paths = new ArrayList<>();
-+    paths.add(path);
-+    for (int i = 0; i < paths.size(); i++) {
-+      String node = paths.get(i);
-+      if (isUserMetadata(node)) {
-+        throw userMetadataAccessDenied();
-+      }
-+      List<String> children = _pinotHelixResourceManager.getZKChildNames(node);
-+      if (children == null) {
-+        return false;
-+      }
-+      for (String child : children) {
-+        paths.add(node + "/" + child);
-+      }
-+    }
-+    // Never recursively remove a child that appeared after authorization.
-+    for (String node : paths.reversed()) {
-+      if (!_pinotHelixResourceManager.deleteZKLeaf(node)) {
-+        return false;
-+      }
-+    }
-+    return true;
-+  }
-+
-+  private void authorizeUserMetadataWrite(String path) {
-+    if (isUserMetadata(path) && !canManageUserMetadata()) {
-+      throw userMetadataAccessDenied();
-+    }
-+  }
-+
-+  private boolean canManageUserMetadata() {
-+    return !(_accessControlFactory instanceof ZkBasicAuthAccessControlFactory) || _accessControlFactory.create()
-+        .hasAccess(_httpHeaders, TargetType.CLUSTER, null, Actions.Cluster.UPDATE_USER);
-+  }
-+
-+  private static ControllerApplicationException userMetadataAccessDenied() {
-+    return new ControllerApplicationException(LOGGER, "Permission denied to modify user metadata",
-+        Response.Statu
-```
-
-**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/helix/core/PinotHelixResourceManager.java` (modified, +5/-0)
-```diff
-@@ -2386,6 +2386,11 @@ public boolean deleteZKPath(String path) {
-     return _helixDataAccessor.getBaseDataAccessor().remove(path, -1);
-   }
- 
-+  /// Removes only a leaf, even if children are added concurrently.
-+  public boolean deleteZKLeaf(String path) {
-+    return _helixDataAccessor.getBaseDataAccessor().removeWithExpectedVersion(path, AccessOption.PERSISTENT, -1);
-+  }
-+
-   public ZNRecord readZKData(String path) {
-     return _helixDataAccessor.getBaseDataAccessor().get(path, null, -1);
-   }
-```
-
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/access/BasicAuthAccessControlFactoryTest.java` (modified, +17/-0)
-```diff
-@@ -143,6 +143,21 @@ public void testAuthenticationProbeRemainsNonThrowing(AccessControl accessContro
-     assertTrue(accessControl.hasAccess(headers(SCOPED_ADMIN_USER, SCOPED_ADMIN_PASSWORD), TargetType.CLUSTER));
-   }
- 
-+  @Test
-+  public void testUserMutationAuthorization()
-+      throws Exception {
-+    AccessControl zk = createZkAccessControl();
-+    AccessControl file = createStaticAccessControl();
-+    HttpHeaders fullUser = headers(FULL_USER, FULL_PASSWORD);
-+    HttpHeaders admin = headers("admin", FULL_PASSWORD);
-+    for (String action : List.of(Actions.Cluster.CREATE_USER, Actions.Cluster.UPDATE_USER,
-+        Actions.Cluster.DELETE_USER)) {
-+      assertFalse(zk.hasAccess(fullUser, TargetType.CLUSTER, null, action), action);
-+      assertTrue(zk.hasAccess(admin, TargetType.CLUSTER, null, action), action);
-+      assertTrue(file.hasAccess(fullUser, TargetType.CLUSTER, null, action), action);
-+    }
-+  }
-+
-   @Test(dataProvider = "accessControls")
-   public void testBasicAuthWorkflow(AccessControl accessControl) {
-     assertFalse(accessControl.protectAnnotatedOnly());
-@@ -270,6 +285,8 @@ private static AccessControl createZkAccessControl()
-         user(FULL_USER, FULL_PASSWORD, null,
-             List.of(org.apache.pinot.spi.config.user.AccessType.values())),
-         user(WILDCARD_USER, WILDCARD_PASSWORD, null, null),
-+        new UserConfig("admin", BcryptUtils.encrypt(FULL_PASSWORD), ComponentType.CONTROLLER.name(),
-+            RoleType.ADMIN.name(), null, null, null),
-         user(SCOPED_ADMIN_USER, SCOPED_ADMIN_PASSWORD, List.of(ALLOWED_TABLE),
-             List.of(org.apache.pinot.spi.config.user.AccessType.values())),
-         user(EXCLUDED_USER, EXCLUDED_PASSWORD, null, List.of("otherTable"), null),
-```
-
-**File**: `pinot-controller/src/test/java/org/apache/pinot/controller/api/resources/ZookeeperResourceTest.java` (modified, +66/-7)
-```diff
-@@ -21,26 +21,34 @@
- import com.fasterxml.jackson.core.type.TypeReference;
- import java.nio.charset.StandardCharsets;
- import java.util.List;
-+import javax.ws.rs.core.HttpHeaders;
-+import javax.ws.rs.core.Response;
-+import org.apache.helix.AccessOption;
-+import org.apache.helix.PropertyPathBuilder;
- import org.apache.helix.zookeeper.datamodel.ZNRecord;
- import org.apache.pinot.client.admin.PinotAdminClient;
-+import org.apache.pinot.controller.api.access.AccessControl;
-+import org.apache.pinot.controller.api.access.BasicAuthAccessControlFactory;
-+import org.apache.pinot.controller.api.access.ZkBasicAuthAccessControlFactory;
-+import org.apache.pinot.controller.api.exception.ControllerApplicationException;
- import org.apache.pinot.controller.helix.ControllerTest;
-+import org.apache.pinot.controller.helix.core.PinotHelixResourceManager;
-+import org.apache.pinot.core.auth.Actions;
-+import org.apache.pinot.core.auth.TargetType;
-+import org.apache.zookeeper.data.Stat;
-+import org.mockito.InOrder;
-+import org.mockito.Mockito;
- import org.testng.Assert;
--import org.testng.annotations.BeforeClass;
- import org.testng.annotations.Test;
- 
- import static org.testng.Assert.expectThrows;
- 
- 
- public class ZookeeperResourceTest extends ControllerTest {
--  @BeforeClass
--  public void setUp()
--      throws Exception {
--    setupSharedStateAndValidate();
--  }
--
-   @Test
-   public void testZookeeperDataEndpoints()
+-  private void checkRequestExistsAndAuthorized(String requestId, Request requestContext)
++  private CursorResponse getAuthorizedResponse(String requestId, Request requestContext, HttpHeaders headers)
        throws Exception {
-+    setupSharedStateAndValidate();
-     PinotAdminClient adminClient = getOrCreateAdminClient();
-     String path = "/zookeeper";
-     int expectedVersion = -1;
-@@ -118,4 +126,55 @@ public void testZookeeperDataEndpoints()
-     Assert.assertEquals(recordList4.get(0), recordList3.get(0));
-     Assert.assertEquals(recordList4.get(1), recordList3.get(1));
+-    if (_responseStore.exists(requestId)) {
+-      CursorResponse response = _responseStore.readResponse(requestId);
+-      AccessControl accessControl = _accessControlFactory.create();
+-      TableAuthorizationResult result = accessControl.authorize(
+-          PinotClientRequest.makeHttpIdentity(requestContext),
+-          response.getTablesQueried());
+-      if (!result.hasAccess()) {
+-        throw new WebApplicationException(
+-            Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
+-      }
+-    } else {
++    if (!_responseStore.exists(requestId)) {
+       throw new WebApplicationException(Response.status(Response.Status.NOT_FOUND)
+           .entity(String.format("Query results for %s not found.", requestId)).build());
+     }
++    CursorResponse response = _responseStore.readResponse(requestId);
++    AccessControl accessControl = _accessControlFactory.create();
++    HttpRequesterIdentity requester = PinotClientRequest.makeHttpIdentity(requestContext);
++    TableAuthorizationResult result = accessControl.authorize(requester, response.getTablesQueried());
++    if (!result.hasAccess()) {
++      throw new WebApplicationException(
++          Response.status(Response.Status.FORBIDDEN).entity(result.getFailureMessage()).build());
++    }
++    Set<String> lookupTables = response.getAuthorizedLookupTables();
++    if (lookupTables == null) {
++      throw new WebApplicationException("Cursor permission scope is unavailable. Run the query again.",
++          Response.Status.FORBIDDEN);
++    }
++    if (!lookupTables.isEmpty()) {
++      boolean rowFiltersEnabled = _brokerConf.getProperty(
++          CommonConstants.Broker.CONFIG_OF_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH,
++          CommonConstants.Broker.DEFAULT_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH);
++      if (!accessControl.authorizeLookupTables(requester, lookupTables).hasAccess()
++          || lookupTables.stream().anyMatch(table ->
++              !accessControl.hasAccess(headers, TargetType.TABLE, table, Actions.Table.QUERY)
++                  || (rowFiltersEnabled && accessControl.hasLookupTableRowFilters(requester, table)))) {
++        throw new WebApplicationException("Permission denied.", Response.Status.FORBIDDEN);
++      }
++    }
++    return response;
    }
-+
-+  @Test
-+  public void testUserMetadataWriteAuthorization()
-+      throws Exception {
-+    ZookeeperResource resource = new ZookeeperResource();
-+    PinotHelixResourceManager manager = Mockito.mock(PinotHelixResourceManager.class);
-+    AccessControl accessControl = Mockito.mock(AccessControl.class);
-+    resource._pinotHelixResourceManager = manager;
-+    resource._accessControlFactory = Mockito.mock(ZkBasicAuthAccessControlFactory.class);
-+    resource._httpHeaders = Mockito.mock(HttpHeaders.class);
-+    Mockito.when(resource._accessControlFactory.create()).thenReturn(accessControl);
-+
-+    String configRoot = PropertyPathBuilder.propertyStore("testCluster") + "/CONFIGS";
-+    String userPath = configRoot + "/USER/fixture";
-+    Mockito.when(manager.getZKStat(configRoot)).thenReturn(new Stat());
-+    Mockito.when(manager.getZKChildNames(configRoot)).thenReturn(List.of("USER"));
-+    String record = ZookeeperResource.MAPPER.writeValueAsString(new ZNRecord("fixture"));
-+    String batch = ZookeeperResource.MAPPER.writeValueAsString(List.of(new ZNRecord("other"), new ZNRecord("USER")));
-+    assertForbidden(() -> resource.createNode(userPath, -1, AccessOption.PERSISTENT, record));
-+    assertForbidden(() -> resource.putData(userPath, null, -1, AccessOption.PERSISTENT, record));
-+    assertForbidden(() -> resource.putData("/peers/testCluster/HELIX_PROPERTYSTORE/CONFIGS/USER/fixture", null, -1,
-+        AccessOption.PERSISTENT, record));
-+    assertForbidden(() -> resource.putChildren(configRoot, null, -1, AccessOption.PERSISTENT, batch));
-+    assertForbidden(() -> resource.delete(configRoot));
-+    Mockito.verifyNoMoreInteractions(Mockito.ignoreStubs(manager));
-+
-+    String topLevel = "/fixture";
-+    Mockito.when(manager.getZKStat(topLevel)).thenReturn(new Stat());
-+    Mockito.when(manager.getZKChildNames(topLevel)).thenReturn(List.of("child"));
-+    Mockito.when(manager.deleteZKLeaf(topLevel + "/child")).thenReturn(true);
-+    Mockito.when(manager.deleteZKLeaf(topLevel)).thenReturn(true);
-+    resource.delete(topLevel);
-+    InOrder deletes = Mockito.inOrder(manager);
-+    deletes.verify(manager).deleteZKLeaf(topLevel + "/child");
-+    deletes.verify(manager).deleteZKLeaf(topLevel);
-+    Mockito.verify(manager, Mockito.never()).deleteZKPath(topLevel);
-+
-+    Mockito.when(accessControl.hasAccess(resource._httpHeaders, TargetType.CLUSTER, null, Actions.Cluster.UPDATE_USER))
-+        .thenReturn(true);
-+    Mockito.when(manager.deleteZKPath(configRoot)).thenReturn(true);
-+    resource.delete(configRoot);
-+    Mockito.verify(manager).deleteZKPath(configRoot);
-+    resource._accessControlFactory = Mockito.mock(BasicAuthAccessControlFactory.class);
-+    resource.delete(configRoot);
-+    Mockito.verify(manager, Mockito.times(2)).deleteZKPath(configRoot);
-+  }
-+
-+  private static void assertForbidden(Runnable operation) {
-+    ControllerApplicationException exception = expectThrows(ControllerApplicationException.class, operation::run);
-+    Assert.assertEquals(exception.getResponse().getStatus(), Response.Status.FORBIDDEN.getStatusCode());
-+  }
  }
 ```
 
----
-
-### Incident Patch 3: `3be12a28` (2026-11-26)
-**Commit Message**: Bump org.webjars:swagger-ui from 5.35.1 to 5.36.0 (#20392)
-
-Bumps [org.webjars:swagger-ui](https://github.com/swagger-api/swagger-ui) from 5.35.1 to 5.36.0.
-- [Release notes](https://github.com/swagger-api/swagger-ui/releases)
-- [Commits](https://github.com/swagger-api/swagger-ui/compare/v5.35.1...v5.36.0)
-
----
-updated-dependencies:
-- dependency-name: org.webjars:swagger-ui
-  dependency-version: 5.36.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +1/-1)
 ```diff
-@@ -199,7 +199,7 @@
-     <jersey.version>2.48</jersey.version>
-     <hk2.version>2.6.1</hk2.version>
-     <swagger.version>1.6.17</swagger.version>
--    <swagger-ui.version>5.35.1</swagger-ui.version>
-+    <swagger-ui.version>5.36.0</swagger-ui.version>
-     <hadoop.version>3.4.3</hadoop.version>
-     <jsonpath.version>2.10.0</jsonpath.version>
-     <jsonsmart.version>2.6.1</jsonsmart.version>
+@@ -204,7 +204,7 @@ protected void writeResponse(String requestId, CursorResponse response)
+     URI metadataFile = combinePath(queryDir, String.format(RESPONSE_FILE_NAME_FORMAT, _fileExtension));
+ 
+     try (OutputStream tempResponseFileOS = Files.newOutputStream(tempResponseFile)) {
+-      _responseSerde.serialize(response, tempResponseFileOS);
++      _responseSerde.serializeCursorMetadata(response, tempResponseFileOS);
+     }
+ 
+     try {
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/JsonResponseSerde.java` (modified, +14/-0)
+```diff
+@@ -18,13 +18,27 @@
+  */
+ package org.apache.pinot.broker.cursors;
+ 
++import com.fasterxml.jackson.databind.node.ObjectNode;
+ import java.io.IOException;
+ import java.io.InputStream;
+ import java.io.OutputStream;
++import java.util.Set;
++import org.apache.pinot.common.response.CursorResponse;
+ import org.apache.pinot.spi.utils.JsonUtils;
+ 
+ 
+ public class JsonResponseSerde {
++  /// Explicitly writes the internal permission scope that is omitted from client JSON.
++  public void serializeCursorMetadata(CursorResponse response, OutputStream stream)
++      throws IOException {
++    ObjectNode metadata = (ObjectNode) JsonUtils.objectToJsonNode(response);
++    Set<String> authorizedLookupTables = response.getAuthorizedLookupTables();
++    if (authorizedLookupTables != null) {
++      metadata.set("authorizedLookupTables", JsonUtils.objectToJsonNode(authorizedLookupTables));
++    }
++    serialize(metadata, stream);
++  }
++
+   public void serialize(Object object, OutputStream stream)
+       throws IOException {
+     JsonUtils.objectToOutputStream(object, stream);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java` (modified, +32/-15)
+```diff
+@@ -462,14 +462,16 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     /// any `brokerRequest != serverBrokerRequest` path (current or future).  Runs unconditionally
+     /// — the marker is defined globally and `BrokerReduceService` reads it regardless of whether
+     /// this broker has an MV handler wired in.
+-    if (sqlNodeAndOptions.getOptions() != null) {
+-      sqlNodeAndOptions.getOptions().remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
++    Map<String, String> requestOptions = sqlNodeAndOptions.getOptions();
++    if (requestOptions != null) {
++      requestOptions.remove(QueryOptionKey.MATERIALIZED_VIEW_REWRITE);
+     }
++    boolean getCursor = requestOptions != null && QueryOptionsUtils.isGetCursor(requestOptions);
+     // Compile the request into PinotQuery
+     long compilationStartTimeNs = System.nanoTime();
+     CompileResult compileResult =
+         compileRequest(requestId, query, sqlNodeAndOptions, request, requesterIdentity, requestContext, httpHeaders,
+-            accessControl, materializedViewRefresh);
++            accessControl, materializedViewRefresh, getCursor);
+ 
+     if (compileResult._errorOrLiteralOnlyBrokerResponse != null) {
+       /*
+@@ -516,7 +518,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // BrokerRequest based check below covers it. Authorize it here, for both branches.
+     Set<String> lookupTableNames = compileResult._lookupTableNames;
+     authorizeLookupTables(lookupTableNames, requestId, query, requestContext, tableName, requesterIdentity, httpHeaders,
+-        accessControl);
++        accessControl, getCursor);
+ 
+     TableRouteProvider routeProvider;
+ 
+@@ -847,7 +849,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+     // These rewrites can introduce expressions that were absent from the user's compiled query.
+     if (offlineOverrides != null || realtimeOverrides != null || materializedViewContext.isFullRewrite()) {
+       authorizeRewrittenLookups(new BrokerRequest[]{offlineBrokerRequest, realtimeBrokerRequest}, lookupTableNames,
+-          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl);
++          requestId, query, requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor);
+     }
+ 
+     // Validate the actual server requests, including expressions introduced by table rewrites.
+@@ -1063,7 +1065,7 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+           routeInfo, remainingTimeMs, errorMsgs, numPrunedSegmentsTotal, database, tableName, userRawTableName,
+           rlsFiltersApplied, serverStats, selectedRoutingManager, routeProvider, queryWasLogged,
+           requests -> authorizeRewrittenLookups(requests, lookupTableNames, requestId, query,
+-              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl));
++              requestContext, userTableName, requesterIdentity, httpHeaders, accessControl, getCursor));
+       if (viewSplitResponse != null) {
+         return viewSplitResponse;
+       }
+@@ -1228,7 +1230,8 @@ protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAn
+ 
+   private CompileResult compileRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean materializedViewRefresh,
++      boolean getCursor) {
+     PinotQuery pinotQuery;
+     try {
+       pinotQuery = CalciteSqlParser.compileToPinotQuery(sqlNodeAndOptions);
+@@ -1318,7 +1321,7 @@ private CompileResult compileRequest(long requestId, String query, SqlNodeAndOpt
+ 
+     try {
+       handleSubquery(serverPinotQuery, requestId, request, requesterIdentity, requestContext, httpHeaders,
+-          accessControl);
++          accessControl, getCursor);
+     } catch (Exception e) {
+       LOGGER.info("Caught exception while handling the subquery in request {}: {}, {}", requestId,
+           _queryLogger.redactQuery(query, requestContext.getQueryFingerprint()), e.getMessage());
+@@ -1630,7 +1633,7 @@ private static boolean hasAuthorizedLogicalTableRoutes(LogicalTableRouteInfo rou
+ 
+   private void authorizeLookupTables(Set<String> lookupTableNames, long requestId, String query,
+       RequestContext requestContext, String tableName, @Nullable RequesterIdentity requesterIdentity,
+-      @Nullable HttpHeaders httpHeaders, AccessControl accessControl) {
++      @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean getCursor) {
+     if (lookupTableNames.isEmpty()) {
+       return;
+     }
+@@ -1647,11 +1650,15 @@ private void authorizeLookupTables(Set<String> lookupTableNames, long requestId,
+         }
+   
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BrokerRequestHandlerDelegate.java` (modified, +19/-8)
+```diff
+@@ -22,6 +22,7 @@
+ import java.util.HashMap;
+ import java.util.Map;
+ import java.util.OptionalLong;
++import java.util.Set;
+ import java.util.concurrent.Executor;
+ import javax.annotation.Nullable;
+ import javax.ws.rs.core.HttpHeaders;
+@@ -37,6 +38,7 @@
+ import org.apache.pinot.spi.auth.broker.RequesterIdentity;
+ import org.apache.pinot.spi.exception.QueryErrorCode;
+ import org.apache.pinot.spi.exception.QueryException;
++import org.apache.pinot.spi.trace.CursorDependencyTracker;
+ import org.apache.pinot.spi.trace.RequestContext;
+ import org.apache.pinot.spi.utils.CommonConstants.Broker.Request;
+ import org.apache.pinot.sql.parsers.SqlNodeAndOptions;
+@@ -148,13 +150,17 @@ public BrokerResponse handleRequest(JsonNode request, @Nullable SqlNodeAndOption
+       }
+     }
+ 
+-    BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
+-        requestContext, httpHeaders);
+-
+-    if (response.getExceptionsSize() == 0 && QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions())) {
+-      response = getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response);
++    boolean getCursor = QueryOptionsUtils.isGetCursor(sqlNodeAndOptions.getOptions());
++    try (CursorDependencyTracker tracker = getCursor && (requestContext.getAuthorizedLookupTables() == null
++        || requestContext.getCursorSubqueryTables() == null) ? CursorDependencyTracker.open(requestContext) : null) {
++      BrokerResponse response = requestHandler.handleRequest(request, sqlNodeAndOptions, requesterIdentity,
++          requestContext, httpHeaders);
++      if (getCursor && response.getExceptionsSize() == 0) {
++        return getCursorResponse(QueryOptionsUtils.getCursorNumRows(sqlNodeAndOptions.getOptions()), response,
++            requestContext);
++      }
++      return response;
+     }
+-    return response;
+   }
+ 
+   @Override
+@@ -222,14 +228,19 @@ public OptionalLong getRequestIdByClientId(String clientQueryId) {
+     return _singleStageBrokerRequestHandler.getRequestIdByClientId(clientQueryId);
+   }
+ 
+-  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response)
++  private CursorResponse getCursorResponse(Integer numRows, BrokerResponse response, RequestContext requestContext)
+       throws Exception {
+     if (numRows == null) {
+       throw new RuntimeException(
+           "numRows not specified when requesting a cursor for request id: " + response.getRequestId());
+     }
++    Set<String> authorizedLookupTables = requestContext.getAuthorizedLookupTables();
++    Set<String> subqueryTables = requestContext.getCursorSubqueryTables();
++    if (authorizedLookupTables == null || subqueryTables == null) {
++      throw QueryErrorCode.QUERY_VALIDATION.asException("Cursor authorization scope is unavailable");
++    }
+     long cursorStoreStartTimeMs = System.currentTimeMillis();
+-    _responseStore.storeResponse(response);
++    _responseStore.storeResponse(response, authorizedLookupTables, subqueryTables);
+     long cursorStoreTimeMs = System.currentTimeMillis() - cursorStoreStartTimeMs;
+     CursorResponse cursorResponse = _responseStore.handleCursorRequest(response.getRequestId(), 0, numRows);
+     cursorResponse.setCursorResultWriteTimeMs(cursorStoreTimeMs);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandler.java` (modified, +19/-6)
+```diff
+@@ -464,8 +464,8 @@ protected BrokerResponse handleRequestThrowing(long requestId, String query, Sql
+ 
+     // Runs before the query context opens, because each subquery opens its own. As in the single-stage engine, they
+     // run before the query is checked for access and quota, and each is checked like any other query.
+-    List<String> idSetSubqueries =
+-        rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity, httpHeaders, activeDeadlineMs);
++    List<String> idSetSubqueries = rewriteIdSetSubqueries(requestId, query, sqlNodeAndOptions, requesterIdentity,
++        requestContext, httpHeaders, activeDeadlineMs);
+     if (!idSetSubqueries.isEmpty()) {
+       // Keeps the time of the subqueries out of the compilation time of the query
+       queryTimer = new Timer(queryTimer.getRemainingTimeMs(), TimeUnit.MILLISECONDS);
+@@ -911,7 +911,8 @@ private BrokerResponse explain(QueryEnvironment.CompiledQuery query, long reques
+   /// Runs the IdSet subqueries of the query, or not to explain it, and replaces them with their IdSets. See
+   /// [IdSetSubqueryRewriter]. Returns the subqueries that were replaced.
+   private List<String> rewriteIdSetSubqueries(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNode sqlNode = sqlNodeAndOptions.getSqlNode();
+     boolean explain = sqlNode.getKind() == SqlKind.EXPLAIN;
+     SqlNode queryNode = explain ? ((SqlExplain) sqlNode).getExplicandum() : sqlNode;
+@@ -925,7 +926,8 @@ public boolean validates(String subquery) {
+       @Nullable
+       @Override
+       public String run(String subquery) {
+-        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, httpHeaders, deadlineMs);
++        return runIdSetSubquery(requestId, subquery, queryOptions, requesterIdentity, requestContext, httpHeaders,
++            deadlineMs);
+       }
+     });
+   }
+@@ -961,7 +963,8 @@ private boolean validatesOnItsOwn(long requestId, String subquery, Map<String, S
+   /// the query.
+   @Nullable
+   private String runIdSetSubquery(long requestId, String subquery, Map<String, String> queryOptions,
+-      @Nullable RequesterIdentity requesterIdentity, @Nullable HttpHeaders httpHeaders, long deadlineMs) {
++      @Nullable RequesterIdentity requesterIdentity, RequestContext parentContext, @Nullable HttpHeaders httpHeaders,
++      long deadlineMs) {
+     SqlNodeAndOptions sqlNodeAndOptions;
+     try {
+       sqlNodeAndOptions = RequestUtils.parseQuery(subquery);
+@@ -975,6 +978,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     }
+     RequestUtils.setOptions(sqlNodeAndOptions, queryOptions);
+     Map<String, String> options = sqlNodeAndOptions.getOptions();
++    boolean trackCursorDependencies = QueryOptionsUtils.isGetCursor(queryOptions);
++    if (trackCursorDependencies) {
++      // Subqueries do not store cursors themselves, but their dependencies belong to the outer cursor.
++      options.put(QueryOptionKey.GET_CURSOR, "true");
++    }
+     long timeLeftMs = getTimeLeftMs(subquery, deadlineMs);
+     Long timeoutMs = QueryOptionsUtils.getTimeoutMs(options);
+     options.put(QueryOptionKey.TIMEOUT_MS,
+@@ -985,7 +993,7 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+     // Like BaseBrokerRequestHandler.handleRequest, except for the first access check and the application quota, which
+     // the query passed
+     long subqueryRequestId = _requestIdGenerator.get();
+-    RequestContext requestContext = new DefaultRequestContext();
++    DefaultRequestContext requestContext = new DefaultRequestContext();
+     requestContext.setRequestArrivalTimeMillis(System.currentTimeMillis());
+     requestContext.setBrokerId(_brokerId);
+     requestContext.setRequestId(subqueryRequestId);
+@@ -1021,6 +1029,11 @@ private String runIdSetSubquery(long requestId, String subquery, Map<String, Str
+       throw QueryErrorCode.QUERY_EXECUTION.asException(
+           "Subquery must return at most one row, got: " + rows.size() + " for: " + subquery);
+     }
++    if (trackCursorDependencies) {
++      parentContext.addCursorSubqueryTables(response.getTablesQueried());
++      parentContext.addCursorSubqueryTables(requestContext.getCursorSubqueryTables());
++      parentContext.addAuthorizedLookupTables(requestContext.getAuthorizedLookupTables());
++    }
+     return rows.isEmpty() ? null : (String) rows.get(0)[0];
+   }
+ 
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/api/resources/ResponseStoreResourceTest.java` (modified, +107/-0)
+```diff
+@@ -18,21 +18,41 @@
+  */
+ package org.apache.pinot.broker.api.resources;
+ 
++import java.util.List;
++import java.util.Set;
+ import javax.ws.rs.WebApplicationException;
++import javax.ws.rs.container.AsyncResponse;
+ import javax.ws.rs.core.HttpHeaders;
++import javax.ws.rs.core.Response;
++import org.apache.pinot.broker.api.AccessControl;
++import org.apache.pinot.broker.broker.AccessControlFactory;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
++import org.apache.pinot.common.response.broker.CursorResponseNative;
++import org.apache.pinot.core.auth.Actions;
++import org.apache.pinot.core.auth.TargetType;
++import org.apache.pinot.spi.auth.TableAuthorizationResult;
++import org.apache.pinot.spi.env.PinotConfiguration;
++import org.apache.pinot.spi.utils.JsonUtils;
++import org.glassfish.grizzly.http.server.Request;
+ import org.mockito.InjectMocks;
+ import org.mockito.Mock;
+ import org.mockito.MockitoAnnotations;
++import org.mockito.Spy;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
+ import org.testng.annotations.Test;
+ 
++import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.ArgumentMatchers.anyLong;
++import static org.mockito.ArgumentMatchers.eq;
+ import static org.mockito.ArgumentMatchers.longThat;
++import static org.mockito.Mockito.never;
+ import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertFalse;
++import static org.testng.Assert.assertSame;
++import static org.testng.Assert.expectThrows;
+ import static org.testng.Assert.fail;
+ 
+ 
+@@ -46,6 +66,21 @@ public class ResponseStoreResourceTest {
+   @Mock
+   private HttpHeaders _httpHeaders;
+ 
++  @Mock
++  private Request _request;
++
++  @Mock
++  private AccessControlFactory _accessControlFactory;
++
++  @Mock
++  private AccessControl _accessControl;
++
++  @Mock
++  private AsyncResponse _asyncResponse;
++
++  @Spy
++  private PinotConfiguration _brokerConf = new PinotConfiguration();
++
+   @InjectMocks
+   private ResponseStoreResource _resource;
+ 
+@@ -105,4 +140,76 @@ public void testDeleteExpiredResponsesDefaultsToCurrentTimeWhenParamMissing()
+     // Verify deleteExpiredResponses was called with a timestamp close to now
+     verify(_responseStore).deleteExpiredResponses(longThat(ts -> Math.abs(ts - System.currentTimeMillis()) < 5000));
+   }
++
++  @Test
++  public void testCursorRequiresStoredLookupPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    response.setTablesQueried(Set.of("analytics.events"));
++    Set<String> lookupTables = Set.of("analytics.categories_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).thenReturn(_accessControl);
++    when(_accessControl.authorize(any(), eq(Set.of("analytics.events"))))
++        .thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables)))
++        .thenReturn(new TableAuthorizationResult(lookupTables));
++
++    WebApplicationException denied = expectThrows(WebApplicationException.class,
++        () -> _resource.getSqlQueryMetadata("cursor", _request, _httpHeaders));
++    assertEquals(denied.getResponse().getStatus(), Response.Status.FORBIDDEN.getStatusCode());
++    _resource.getSqlQueryResult("cursor", 0, 10, _request, _httpHeaders, _asyncResponse);
++    verify(_asyncResponse).resume(any(WebApplicationException.class));
++    verify(_responseStore, never()).handleCursorRequest("cursor", 0, 10);
++
++    when(_accessControl.authorizeLookupTables(any(), eq(lookupTables))).thenReturn(TableAuthorizationResult.success());
++    when(_accessControl.hasAccess(_httpHeaders, TargetType.TABLE, "analytics.categories_OFFLINE", Actions.Table.QUERY))
++        .thenReturn(true);
++    assertSame(_resource.getSqlQueryMetadata("cursor", _request, _httpHeaders), response);
++    assertFalse(JsonUtils.objectToJsonNode(response).has("authorizedLookupTables"));
++  }
++
++  @Test
++  public void testCursorRequiresStoredSubqueryPermissions()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    Set<String> tables = Set.of("events", "categories");
++    response.setTablesQueried(tables);
++    response.setAuthorizedLookupTables(Set.of());
++    when(_responseStore.exists("cursor")).thenReturn(true);
++    when(_responseStore.readResponse("cursor")).thenReturn(response);
++    when(_request.getHeaderNames()).thenReturn(List.of());
++    when(_request.getRequestURL()).thenReturn(new StringBuilder("http://localhost/responseStore/cursor"));
++    when(_accessControlFactory.create()).
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +19/-1)
+```diff
+@@ -22,6 +22,7 @@
+ import java.nio.file.Path;
+ import java.util.ArrayList;
+ import java.util.List;
++import java.util.Set;
+ import org.apache.commons.io.FileUtils;
+ import org.apache.pinot.common.metrics.BrokerMetrics;
+ import org.apache.pinot.common.response.CursorResponse;
+@@ -140,12 +141,29 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
+     Path tempFile = _tempDir.resolve("temp").resolve("overwrite_" + requestId);
+     JsonResponseSerde serde = new JsonResponseSerde();
+     try (java.io.OutputStream os = java.nio.file.Files.newOutputStream(tempFile)) {
+-      serde.serialize(mutable, os);
++      serde.serializeCursorMetadata(mutable, os);
+     }
+     pinotFS.copyFromLocalFile(tempFile.toFile(), metadataFile);
+     java.nio.file.Files.deleteIfExists(tempFile);
+   }
+ 
++  @Test
++  public void testCursorMetadataPreservesLookupScope()
++      throws Exception {
++    CursorResponseNative response = new CursorResponseNative();
++    _store.writeResponse("legacy", response);
++    Assert.assertNull(_store.readResponse("legacy").getAuthorizedLookupTables());
++
++    response.setAuthorizedLookupTables(Set.of());
++    _store.writeResponse("no-lookups", response);
++    Assert.assertEquals(_store.readResponse("no-lookups").getAuthorizedLookupTables(), Set.of());
++
++    Set<String> lookupTables = Set.of("inventory_OFFLINE");
++    response.setAuthorizedLookupTables(lookupTables);
++    _store.writeResponse("with-lookup", response);
++    Assert.assertEquals(_store.readResponse("with-lookup").getAuthorizedLookupTables(), lookupTables);
++  }
++
+   @Test
+   public void testDeleteResponseRequiresSinglePathComponent()
+       throws Exception {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20394** (2026-11-26): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.2 to 2.25.3 (@dependabot[bot])
-- **PR #20393** (2026-11-26): Bump org.codehaus.mojo:animal-sniffer-annotations from 1.29.1 to 1.29.2 (@dependabot[bot])
-- **PR #20392** (2026-11-26): Bump org.webjars:swagger-ui from 5.35.1 to 5.36.0 (@dependabot[bot])
-- **PR #20387** (2026-11-25): Bump com.github.jnr:jnr-posix from 3.2.8 to 3.2.9 (@dependabot[bot])
-- **PR #20379** (2026-11-25): Stop leftover MSE mailboxes and finished tasks from keeping queries in memory (@yashmayya)
-- **PR #20378** (2026-11-26): Restrict the locations ProtoBufCodeGenMessageDecoder loads jar files from (@xiangfu0)
+- **PR #20486** (2026-12-08): Bump software.amazon.awssdk:bom from 2.59.16 to 2.60.0 (@dependabot[bot])
+- **PR #20485** (2026-12-08): Bump com.google.cloud:libraries-bom from 26.94.0 to 26.95.0 (@dependabot[bot])
+- **PR #20484** (2026-12-08): Quote the time column in materialized view task SQL (@yashmayya)
+- **PR #20481** (2026-12-08): Block Groovy compilation on the server gRPC query listener (@xiangfu0)
+- **PR #20480** (2026-12-07): Bump org.checkerframework:checker-qual from 4.4.0 to 4.5.0 (@dependabot[bot])
+- **PR #20479** (2026-12-07): Bump io.opentelemetry.contrib:opentelemetry-gcp-resources from 1.62.1-alpha to 1.63.0-alpha (@dependabot[bot])
 
 ---
 
@@ -3028,41 +2980,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a Foreign Function & Memory (Panama) based PinotDataBuffer implementation
+## X. Raise the Pinot library minimum to Java 17
 
 **RULE**:
-When implementing operations in `pinot-bom/pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/copilot-instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df69b9f8`: Add a Foreign Function & Memory (Panama) based PinotDataBuffer implementation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `698d35c4`: Raise the Pinot library minimum to Java 17. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-bom/pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/copilot-instructions.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      <dependency>
-        <groupId>org.apache.pinot</groupId>
-        <artifactId>pinot-foreign-buffers</artifactId>
-        <version>${project.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.pinot</groupId>
-        <artifactId>pinot-segment-spi</artifactId>
-        <version>${project.version}</version>
-        <type>test-jar</type>
-      </dependency>
+- Pinot services build and run on JDK 25+. `pinot-common`, `pinot-java-client`, `pinot-jdbc-client`, `pinot-spi`,
+  `pinot-segment-spi`, and `pinot-timeseries-spi` target Java 17 bytecode.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Most source code is written in Java 21. `pinot-spi`, `pinot-segment-spi`, `pinot-timeseries-spi`, `pinot-common`, `pinot-java-client`, and `pinot-jdbc-client` target Java 11 bytecode for external consumers.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df69b9f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `698d35c4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
