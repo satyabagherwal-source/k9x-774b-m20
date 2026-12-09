@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source**: github ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
-> **Source Version**: `638fd3b6`  
+> **Source Version**: `0d8cc150`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T01:25:25.147Z  
+> **Timestamp**: 2026-12-09T23:25:15.632Z  
 > **Learning ID**: `learn-github-zseven-w-openpencil`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T01:25:25.141Z  
+> **Harvest Timestamp**: 2026-12-09T23:25:15.626Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The world's first open-source AI-native vector design tool and the first to feature concurrent Agent Teams. Design-as-Code. Turn prompts into UI directly on the live canvas. A modern alternative to Pencil.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7381 stars
+- **Stars / Engagement**: 7516 stars
 
 ---
 
@@ -1777,8 +1777,8 @@ mod tests {
   > Hi Chris! To switch the interface to German in OpenPencil 0.8.5, click the globe icon 🌐 near the top-right corner of the editor toolbar. Its tooltip reads **语言** in Chinese. Then select **Deutsch** from the list. You can also select **English** from the same menu.  If the globe icon is missing or the interface stays in Chinese after selecting Deutsch, please share a screenshot of the toolbar so we can take a closer look.
   > <img width="1512" height="898" alt="image" src="https://github.com/user-attachments/assets/5dd39aeb-d00b-4a87-b137-ed9dd4285159" />  <img width="64" height="46" alt="image" src="https://github.com/user-attachments/assets/b99b7a12-9c6b-46a9-9978-ad8e2cd6c9ba" />  you can get pro canvas   next version we will Improve 
 
-- **Issue #280** (2026-11-06): **Memory cross-boundary**
-  *Symptoms*: ### Version  0.16  ### Platform  Web (browser)  ### Bug Description  macOS desktop client, codex often encounters memory over-boundary errors when calling mcp.  ### Steps to Reproduce  1. open openpencil 2. codex connects mcp for design   ### Expected Behavior  macOS desktop client, codex often encounters memory over-boundary errors when calling mcp.  ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
+- **Issue #283** (2026-12-09): **The CMD+Z, SHIFT+CMD+Z, etc. shortcuts under macOS have trouble working.**
+  *Symptoms*: ### Version  V0.7.0  ### Platform  macOS (native desktop)  ### Bug Description  On macOS, common keyboard shortcuts such as ⌘Z (Undo) and ⇧⌘Z (Redo) sometimes fail to work. The issue appears intermittent and may affect other shortcuts as well. This makes it difficult to undo or redo actions consistently. Expected behavior:Keyboard shortcuts should work reliably whenever they’re available. Actual behavior:Shortcuts occasionally do nothing or fail to trigger the expected action.    ### Steps to Reproduce  Steps to reproduce:    Perform an action that can be undone.   Press ⌘Z.   Try ⇧⌘Z to redo the action.   Repeat and note when the shortcuts fail.  ### Expected Behavior  Keyboard shortcuts should work reliably whenever they’re available.   ### Screenshots / Recordings  _No response_  ### Additional Context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1795,104 +1795,501 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `638fd3b6` (2026-11-25)
-**Commit Message**: fix(renderer): refuse last-error reads off the engine owner thread
+### Incident Patch 1: `3f273deb` (2026-12-09)
+**Commit Message**: fix(ai): show the server output when OpenCode never announces its listener
 
-op_last_error was the one engine call that skipped the owner-thread
-check. The error slot is a RefCell the owner writes after every failed
-call, so a shell reading it from another thread raced that write. It
-now returns WrongThread like the rest of the ABI, as the threading
-contract in op_engine.h already promises.
+A listen timeout reported only "Timeout waiting for server to start
+after 5000ms", even when the server had started and printed a banner
+OpenPencil did not recognise. Append the captured stdout/stderr, as the
+early-exit error already does, so a changed banner is visible.
 
-**File**: `crates/op-engine-ffi/include/op_engine.h` (modified, +2/-1)
+**File**: `crates/op-host-services/src/chat_http_server_error.rs` (modified, +12/-5)
 ```diff
-@@ -219,7 +219,8 @@ OpStatus op_create(const OpCreateDesc *desc, OpEngine **out);
- OpStatus op_destroy(OpEngine *engine);
- 
- /* Copy the last error into a caller-owned byte buffer. With a NULL
-- * engine, reports the op_create error. */
-+ * engine, reports the op_create error; a non-NULL engine must be called
-+ * on its owner thread (OpStatus_WrongThread otherwise). */
- OpStatus op_last_error(OpEngine *engine, uint8_t *buffer, size_t length, size_t *required);
- 
- /* Select GPU mode using a borrowed platform surface. */
+@@ -37,9 +37,12 @@ pub enum OpenCodeError {
+     /// captured stderr/stdout diagnostic buffer; it is appended only when
+     /// non-blank, matching the TS message exactly.
+     ServerExited { code: String, output: String },
+-    /// stdout stayed open but never carried the `opencode server listening
+-    /// on <url>` line within the platform listen budget.
+-    ListenTimeout { millis: u128 },
++    /// stdout stayed open but never carried a listen announcement
++    /// (`opencode server listening on <url>` on 1.x, `server listening on
++    /// <url>` on 2.x) within the platform listen budget. `output` is the
++    /// captured diagnostic buffer, appended only when non-blank so an
++    /// unrecognised banner shows up in the error.
++    ListenTimeout { millis: u128, output: String },
+     /// The server announced a different listener than the explicit loopback
+     /// port OpenPencil reserved and passed on its command line.
+     UnexpectedListenUrl { expected: String, announced: String },
+@@ -73,8 +76,12 @@ impl fmt::Display for OpenCodeError {
+                 }
+                 Ok(())
+             }
+-            OpenCodeError::ListenTimeout { millis } => {
+-                write!(f, "Timeout waiting for server to start after {millis}ms")
++            OpenCodeError::ListenTimeout { millis, output } => {
++                write!(f, "Timeout waiting for server to start after {millis}ms")?;
++                if !output.trim().is_empty() {
++                    write!(f, "\nServer output: {output}")?;
++                }
++                Ok(())
+             }
+             OpenCodeError::UnexpectedListenUrl {
+                 expected,
 ```
 
-**File**: `crates/op-engine-ffi/src/lib.rs` (modified, +7/-1)
+**File**: `crates/op-host-services/src/chat_http_server_startup.rs` (modified, +1/-0)
 ```diff
-@@ -276,7 +276,8 @@ pub unsafe extern "C" fn op_destroy(engine: *mut OpEngine) -> OpStatus {
- ///
- /// # Safety
- ///
--/// A non-null `engine` must be live; output pointers must cover their sizes.
-+/// A non-null `engine` must be live and called on its owner thread; output
-+/// pointers must cover their sizes.
- #[no_mangle]
- pub unsafe extern "C" fn op_last_error(
-     engine: *mut OpEngine,
-@@ -297,6 +298,11 @@ pub unsafe extern "C" fn op_last_error(
-         };
-     }
-     let engine = unsafe { &*engine };
-+    // The error slot is a `RefCell` the owner writes after every failed
-+    // call; reading it from another thread would race that write.
-+    if !engine.on_owner_thread() {
-+        return OpStatus::WrongThread;
-+    }
-     let message = engine.last_error();
-     match unsafe { write_bytes(message.as_bytes(), buffer, length, required) } {
-         Ok(()) => OpStatus::Ok,
+@@ -244,6 +244,7 @@ async fn spawn_opencode_server_once<T>(
+         Err(_) => AttemptOutcome::Failed {
+             error: OpenCodeError::ListenTimeout {
+                 millis: timeout.as_millis(),
++                output: output.lock().map(|text| text.clone()).unwrap_or_default(),
+             },
+             address_in_use: false,
+         },
 ```
 
-**File**: `crates/op-engine-ffi/src/lifecycle_engine.rs` (modified, +7/-2)
+---
+
+### Incident Patch 2: `0d8cc150` (2026-12-09)
+**Commit Message**: fix(desktop): refresh pinned linux release prerequisites for the 20261207 runner image
+
+The ubuntu-24.04-arm 20261207 runner image ships libuuid1
+2.39.3-9ubuntu6.7, but the 20261129 snapshot only carries uuid-dev
+6.6, so libfontconfig1-dev could not be installed and the v0.9.1
+linux-aarch64 release build failed on every attempt. The 20261209
+snapshot carries 6.7 and keeps mesa at 25.2.8-0ubuntu0.24.04.5.
+
+**File**: `.github/workflows/rust-release.yml` (modified, +1/-1)
 ```diff
-@@ -37,6 +37,11 @@ impl OpEngine {
-         }
-     }
+@@ -240,7 +240,7 @@ jobs:
+         shell: bash
+         run: |
+           set -euo pipefail
+-          snapshot_url=https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/ # Matches the 20261129 runner libraries (mesa 25.2.8-0ubuntu0.24.04.5).
++          snapshot_url=https://snapshot.ubuntu.com/ubuntu/20261209T000000Z/ # Matches the 20261207 runner libraries (mesa 25.2.8-0ubuntu0.24.04.5, util-linux 2.39.3-9ubuntu6.7).
+           sources_file=$RUNNER_TEMP/openpencil-release.sources
+           apt_lists=$RUNNER_TEMP/openpencil-apt-lists
+           cat > "$sources_file" <<EOF
+```
+
+**File**: `tools/check-release-workflow-policy.test.sh` (modified, +2/-2)
+```diff
+@@ -37,10 +37,10 @@ elif str(mode) == "mutable-package-assets":
+     old = "tools/package-manager-handoff.sh download"
+     new = 'gh release download "$GITHUB_REF_NAME"'
+ elif str(mode) == "mutable-apt-source":
+-    old = "https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/"
++    old = "https://snapshot.ubuntu.com/ubuntu/20261209T000000Z/"
+     new = "http://ports.ubuntu.com/ubuntu-ports/"
+ elif str(mode) == "stale-apt-snapshot":
+-    old = "https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/"
++    old = "https://snapshot.ubuntu.com/ubuntu/20261209T000000Z/"
+     new = "https://snapshot.ubuntu.com/ubuntu/20261027T000000Z/"
+ elif str(mode) == "apt-removal-allowed":
+     old = 'install --yes --no-remove "${packages[@]}"'
+```
+
+**File**: `tools/check-rust-release-auth-workflow.sh` (modified, +1/-1)
+```diff
+@@ -592,7 +592,7 @@ reject_literal 'docker/setup-buildx-action@' "$workflow"
+ require_literal 'docker buildx create --name openpencil-release --driver docker-container' "$workflow"
+ require_literal '--driver-opt "image=$buildkit" --use' "$workflow"
+ require_literal 'moby/buildkit:v0.32.2@sha256:28a898719c18a33f4e8000685287fa36fd0dd9560c6440227d3a732d79bb41d8' "$workflow"
+-require_literal 'snapshot_url=https://snapshot.ubuntu.com/ubuntu/20261129T000000Z/' "$workflow"
++require_literal 'snapshot_url=https://snapshot.ubuntu.com/ubuntu/20261209T000000Z/' "$workflow"
+ require_literal 'Dir::Etc::sourcelist=$sources_file' "$workflow"
+ require_literal 'Dir::Etc::sourceparts=-' "$workflow"
+ require_literal '--print-uris update' "$workflow"
+```
+
+---
+
+### Incident Patch 3: `8d52b1d3` (2026-12-09)
+**Commit Message**: fix(sdk): drop canvaskit from the op-dsh runtime and viewer
+
+OpenPencil 0.9.0 renders with wgpu, so the editor runtime no longer ships
+a canvaskit directory and the Web SDK wasm no longer imports the CanvasKit
+bridge. The DSH sync script failed on the missing bridge import, and the
+runtime resolver rejected staged runtimes without bin/web-bundle/canvaskit.
+
+The runtime override is now the binary plus the web bundle directory, the
+viewer grant drops canvasKitBaseUrl, and the sync script only repoints the
+SDK's virtual wasm import.
+
+**File**: `packages/op-dsh/scripts/sync-viewer-assets.mjs` (modified, +6/-72)
+```diff
+@@ -8,8 +8,10 @@
+  *   3. the enclosing OpenPencil monorepo root (`../..`) or a sibling `../openpencil` checkout
+  *
+  * A checkout build uses its own esbuild installation, copies no files back to
+- * OpenPencil, and patches CanvasKit URL resolution only in the temporary DSH
+- * bundle. Output is an immutable, checksummed `lib/viewer-assets` directory.
++ * OpenPencil, and only repoints the SDK's virtual wasm import inside the
++ * temporary DSH bundle. The wgpu renderer WASM is self-contained, so no
++ * sidecar assets are staged. Output is an immutable, checksummed
++ * `lib/viewer-assets` directory.
+  */
  
-+    /// Whether the calling thread is the one that created this engine.
-+    pub(crate) fn on_owner_thread(&self) -> bool {
-+        self.owner == std::thread::current().id()
-+    }
-+
-     /// Clone of the last call error (for `op_last_error`).
-     pub(crate) fn last_error(&self) -> String {
-         self.last_error.borrow().clone()
-@@ -65,7 +70,7 @@ pub(crate) unsafe fn call_session(
-         return OpStatus::InvalidArg;
+ import { createHash, randomUUID } from 'node:crypto'
+@@ -23,8 +25,6 @@ const projectRoot = resolve(here, '..')
+ const REQUIRED_FILES = [
+   'sdk.js',
+   'op_web_sdk_bg.wasm',
+-  'canvaskit/canvaskit.js',
+-  'canvaskit/canvaskit.wasm',
+ ]
+ 
+ function parseArgs(argv) {
+@@ -120,66 +120,6 @@ async function patchCheckoutSources(tempRoot) {
+     `'virtual:op_web_sdk_wasm'`,
+     `'../wasm/op_web_sdk.js'`,
+   ))
+-
+-  const typesSource = join(tempRoot, 'src', 'types.ts')
+-  const typesText = await readFile(typesSource, 'utf8')
+-  if (!typesText.includes('  wasmUrl?: string;')) {
+-    throw new Error('OpenPencil SDK CreateViewerOptions changed; update the DSH sync script')
+-  }
+-  await writeFile(typesSource, typesText.replace(
+-    '  wasmUrl?: string;',
+-    '  wasmUrl?: string;\n  /** DSH extension: namespaced CanvasKit asset directory. */\n  canvasKitBaseUrl?: string;',
+-  ))
+-
+-  const viewerSource = join(tempRoot, 'src', 'viewer.ts')
+-  const viewerText = await readFile(viewerSource, 'utf8')
+-  const createMarker = 'export async function createViewer(opts: CreateViewerOptions): Promise<OpViewer> {\n  await ensureWasm(opts.wasmUrl);'
+-  if (!viewerText.includes(createMarker)) {
+-    throw new Error('OpenPencil SDK createViewer seam changed; update the DSH sync script')
+-  }
+-  await writeFile(viewerSource, viewerText.replace(createMarker, [
+-    'export async function createViewer(opts: CreateViewerOptions): Promise<OpViewer> {',
+-    '  if (opts.canvasKitBaseUrl !== undefined) {',
+-    `    if (!/^\\/?[^?#]*\\/$/.test(opts.canvasKitBaseUrl)) throw new Error('op-web-sdk: canvasKitBaseUrl must end with /');`,
+-    `    globalThis.__OPENPENCIL_CANVASKIT_BASE_URL__ = opts.canvasKitBaseUrl;`,
+-    '  }',
+-    '  await ensureWasm(opts.wasmUrl);',
+-  ].join('\n')))
+-
+-  const wasmEntry = join(tempRoot, 'wasm', 'op_web_sdk.js')
+-  const wasmEntryText = await readFile(wasmEntry, 'utf8')
+-  const bridgeImport = /from ['"]\.\/snippets\/([^/'"]+)\/src\/op_ck_bridge\.js['"]/.exec(wasmEntryText)
+-  if (bridgeImport?.[1] === undefined) {
+-    throw new Error('OpenPencil wasm-bindgen bridge import changed; update the DSH sync script')
+-  }
+-  const bridgeSource = join(tempRoot, 'wasm', 'snippets', bridgeImport[1], 'src', 'op_ck_bridge.js')
+-  const bridgeText = await readFile(bridgeSource, 'utf8')
+-  const scriptMarker = `  await loadScript('/canvaskit/canvaskit.js');`
+-  const locateMarker = `  const CK = await CanvasKitInit({ locateFile: (f) => '/canvaskit/' + f });`
+-  if (!bridgeText.includes(scriptMarker) || !bridgeText.includes(locateMarker)) {
+-    throw new Error('OpenPencil CanvasKit URL seam changed; update the DSH sync script')
+-  }
+-  const assetHelper = [
+-    '',
+-    'function openPencilCanvasKitAsset(filename) {',
+-    `  const configured = globalThis.__OPENPENCIL_CANVASKIT_BASE_URL__;`,
+-    `  const base = typeof configured === 'string' && configured.length > 0 ? configured : '/canvaskit/';`,
+-    '  return new URL(filename, new URL(base, globalThis.location.href)).href;',
+-    '}',
+-  ].join('\n')
+-  await writeFile(bridgeSource, bridgeText
+-    .replace('function copyBytes(u8) {', `${assetHelper}\n\nfunction copyBytes(u8) {`)
+-    .replace(scriptMarker, `  await loadScript(openPencilCanvasKitAsset('canvaskit.js'));`)
+-    .replace(locateMarker, `  const CK = await CanvasKitInit({ locateFile: (f) => openPencilCanvasKitAsset(f) });`))
+-
+-  const globalTypes = [
+-    'export {};',
+-    'declare global {',
+-    '  var __OPENPENCIL_CANVASKIT_BASE_URL__: string | undefined;',
+-    '}',
+-    '',
+-  ].join('\n')
+-  await writeFile(join(tempRoot, 'src', 'dsh-viewer-assets.d.ts'), globalTypes)
+ }
+ 
+ async function stageFromCheckout(checkout, destination, configuredEsbuild) {
+@@ -221,19 +161,13 @@ async function stageFromCheckout(checkout, destination, configuredEsbuild) {
      }
-     let engine = unsafe { &*pointer };
--    if engine.owner != std::thread::current().id() || engine.in_call.get() {
-+    if !engine.on_owner_thread() || engine.in_call.get() {
-         return OpStatus::WrongThread;
-     }
-     if engine.poisoned.get() {
-@@ -124,7 +129,7 @@ pub(crate) unsafe fn destroy_engine(pointer: *mut OpEngine) -> OpStatus {
-         return OpStatus::InvalidArg;
-     }
-     let engine = unsafe { &*pointer };
--    if engine.owner != std::thread::current().id() || engine.in_call.get() {
-+    if !engine.on_owner_thread() || engine.in_call.get() {
-         return OpStatus::WrongThread;
-     }
-     engine.in_call.set(true);
+   }
+   await copyFileTree(await requireFile(wasm, 'OpenPencil viewer WASM'), join(destination, 'op_web_sdk_bg.wasm'))
+-  const canvasKitRoot = join(checkout, 'crates', 'op-host-web', 'assets', 'canvaskit')
+-  await copyFileTree(await requireFile(join(canvasKitRoot, 'canvaskit.js'), 'CanvasKit JS'), join(destination, 'canvaskit', 'canvaskit.js'))
+-  await copyFileTree(await requireFile(join(canvasKitRoot, 'canvaskit.wasm'), 'CanvasKit WASM'), join(destination, 'canvaskit', 'canvaskit.wasm'))
+   await rm(tempRoot, { recursive: true, force: 
 ```
 
-**File**: `crates/op-engine-ffi/tests/abi.rs` (modified, +6/-0)
+**File**: `packages/op-dsh/scripts/test-viewer-assets.mjs` (modified, +1/-1)
 ```diff
-@@ -157,6 +157,12 @@ fn engine_is_bound_to_its_creator_thread() {
-     });
-     let status = handle.join().unwrap();
-     assert_eq!(status, OpStatus::WrongThread);
-+    // So is reading the error slot, which the owner writes after a call.
-+    let handle = std::thread::spawn(move || {
-+        let mut required = 0usize;
-+        unsafe { op_last_error(raw as *mut OpEngine, ptr::null_mut(), 0, &mut required) }
-+    });
-+    assert_eq!(handle.join().unwrap(), OpStatus::WrongThread);
-     // Destroying from the wrong thread is also refused.
-     let handle = std::thread::spawn(move || unsafe { op_destroy(raw as *mut OpEngine) });
-     assert_eq!(handle.join().unwrap(), OpStatus::WrongThread);
+@@ -27,7 +27,7 @@ try {
+   if (!controller.available || controller.viewerGrant !== undefined) throw new Error('controller availability lifecycle failed')
+   const detach = controller.attachRoute()
+   const grant = controller.viewerGrant
+-  if (!grant || !grant.canvasKitBaseUrl.endsWith('/canvaskit/')) throw new Error('viewer grant is invalid')
++  if (!grant || !grant.wasmUrl.endsWith('/op_web_sdk_bg.wasm') || 'canvasKitBaseUrl' in grant) throw new Error('viewer grant is invalid')
+ 
+   const server = createServer((req, res) => void controller.handle(req, res))
+   await new Promise((resolveListen, reject) => {
+```
+
+**File**: `packages/op-dsh/scripts/verify-platform-packages.mjs` (modified, +0/-1)
+```diff
+@@ -281,7 +281,6 @@ function withoutEditorDiscoveryEnv(source) {
+   // no plugin-provided source or asset override may mask a broken deploy layout.
+   for (const name of [
+     'OPENPENCIL_WEB_BUNDLE_DIR',
+-    'OPENPENCIL_CANVASKIT_DIR',
+     'OPENPENCIL_SOURCE_ROOT',
+     'DSH_OPENPENCIL_SOURCE_ROOT',
+   ]) delete env[name]
+```
+
+**File**: `packages/op-dsh/scripts/verify-selective-install.mjs` (modified, +0/-1)
+```diff
+@@ -64,7 +64,6 @@ async function verifySelection(platform, dependencies, root) {
+     const expectedRuntime = {
+       binary: join(packageRoot, 'bin', platform.binaryName),
+       webBundleDir: join(packageRoot, 'bin', 'web-bundle'),
+-      canvasKitDir: join(packageRoot, 'bin', 'web-bundle', 'canvaskit'),
+       openPencilVersion: openPencil.version,
+       revision: openPencil.revision,
+       source: 'optional-package',
+```
+
+**File**: `packages/op-dsh/src/client/index.tsx` (modified, +4/-9)
+```diff
+@@ -385,7 +385,6 @@ export interface DocumentGrant {
+ export interface ViewerGrant {
+   sdkUrl: string
+   wasmUrl: string
+-  canvasKitBaseUrl: string
+ }
+ 
+ export interface EditorGrant {
+@@ -481,10 +480,8 @@ function viewerGrantOf(value: unknown): ViewerGrant | undefined {
+   if (!isRecord(value)) return undefined
+   const sdkUrl = optionalString(value, 'sdkUrl')
+   const wasmUrl = optionalString(value, 'wasmUrl')
+-  const canvasKitBaseUrl = optionalString(value, 'canvasKitBaseUrl')
+-    ?? optionalString(value, 'assetBaseUrl')
+-  if (sdkUrl === undefined || wasmUrl === undefined || canvasKitBaseUrl === undefined) return undefined
+-  return { sdkUrl, wasmUrl, canvasKitBaseUrl }
++  if (sdkUrl === undefined || wasmUrl === undefined) return undefined
++  return { sdkUrl, wasmUrl }
+ }
+ 
+ function editorGrantOf(value: unknown): EditorGrant | undefined {
+@@ -594,7 +591,6 @@ interface OpenPencilSdk {
+     canvas: HTMLCanvasElement
+     doc: string | Uint8Array
+     wasmUrl?: string
+-    canvasKitBaseUrl?: string
+   }): Promise<OpViewer>
+ }
+ 
+@@ -717,7 +713,7 @@ function baseName(path: string): string {
+   return normalized.slice(normalized.lastIndexOf('/') + 1) || path
+ }
+ 
+-/** Size the canvas backing store to its CSS box before CanvasKit attaches. */
++/** Size the canvas backing store to its CSS box before the renderer attaches. */
+ export function sizeCanvasForDisplay(
+   canvas: Pick<HTMLCanvasElement, 'clientWidth' | 'clientHeight' | 'width' | 'height'>,
+   devicePixelRatio = window.devicePixelRatio,
+@@ -791,7 +787,6 @@ function CanvasModal({ grant, onClose, locale }: {
+           canvas,
+           doc: source,
+           wasmUrl: viewerGrant.wasmUrl,
+-          canvasKitBaseUrl: viewerGrant.canvasKitBaseUrl,
+         })
+         if (cancelled) {
+           created.destroy()
+@@ -815,7 +810,7 @@ function CanvasModal({ grant, onClose, locale }: {
+       viewerRef.current = undefined
+       created?.destroy()
+     }
+-  }, [documentGrant?.url, fit, viewerGrant?.canvasKitBaseUrl, viewerGrant?.sdkUrl, viewerGrant?.wasmUrl])
++  }, [documentGrant?.url, fit, viewerGrant?.sdkUrl, viewerGrant?.wasmUrl])
+ 
+   const pointerDown = (event: ReactPointerEvent<HTMLCanvasElement>): void => {
+     const viewer = viewerRef.current
+```
+
+**File**: `packages/op-dsh/src/editor-runtime.ts` (modified, +12/-32)
+```diff
+@@ -13,26 +13,23 @@ import { pluginEnv, pluginEnvName } from './plugin-env.js'
+ 
+ export const EDITOR_RUNTIME_SCHEMA_VERSION = 1
+ 
+-/** Suffixes of the three editor-runtime overrides — see plugin-env.ts. */
++/** Suffixes of the two editor-runtime overrides — see plugin-env.ts. */
+ export const EDITOR_RUNTIME_ENV_SUFFIX = Object.freeze({
+   binary: 'OPENPENCIL_EDITOR_BINARY',
+   webBundleDir: 'OPENPENCIL_EDITOR_WEB_BUNDLE_DIR',
+-  canvasKitDir: 'OPENPENCIL_EDITOR_CANVASKIT_DIR',
+ })
+ 
+ /** Current names of those overrides; the legacy DSH_ names are still read. */
+ export const EDITOR_RUNTIME_ENV = Object.freeze({
+   binary: pluginEnvName(EDITOR_RUNTIME_ENV_SUFFIX.binary),
+   webBundleDir: pluginEnvName(EDITOR_RUNTIME_ENV_SUFFIX.webBundleDir),
+-  canvasKitDir: pluginEnvName(EDITOR_RUNTIME_ENV_SUFFIX.canvasKitDir),
+ })
+ 
+ export type EditorRuntimeSource = 'override' | 'optional-package' | 'development-package'
+ 
+ export interface EditorRuntime {
+   binary: string
+   webBundleDir: string
+-  canvasKitDir: string
+   openPencilVersion: string
+   revision: string
+   source: EditorRuntimeSource
+@@ -271,19 +268,16 @@ export function editorRuntimePlatformKey(
+   return `${platform}-${arch}`
+ }
+ 
+-/** The five files that make one atomic staged runtime minimally bootable. */
++/** The three files that make one atomic staged runtime minimally bootable. */
+ export function editorRuntimeRequiredFiles(
+   binaryName: string,
+   layout: EditorRuntimeLayout = 'canonical',
+ ): readonly string[] {
+   const webRoot = layout === 'canonical' ? 'bin/web-bundle' : 'web/pkg'
+-  const canvasKitRoot = layout === 'canonical' ? `${webRoot}/canvaskit` : 'web/canvaskit'
+   return Object.freeze([
+     `bin/${binaryName}`,
+     `${webRoot}/op_host_web.js`,
+     `${webRoot}/op_host_web_bg.wasm`,
+-    `${canvasKitRoot}/canvaskit.js`,
+-    `${canvasKitRoot}/canvaskit.wasm`,
+   ])
+ }
+ 
+@@ -347,7 +341,6 @@ function sha256(path: string, io: RuntimeIo): string {
+ interface RuntimeLayoutPaths {
+   kind: EditorRuntimeLayout
+   webBundleDir: string
+-  canvasKitDir: string
+   requiredFiles: readonly string[]
+ }
+ 
+@@ -362,9 +355,6 @@ function runtimeLayoutPaths(
+   return {
+     kind,
+     webBundleDir,
+-    canvasKitDir: kind === 'canonical'
+-      ? join(webBundleDir, 'canvaskit')
+-      : join(root, 'web', 'canvaskit'),
+     requiredFiles: editorRuntimeRequiredFiles(binaryName, kind),
+   }
+ }
+@@ -374,15 +364,14 @@ function layoutHasEvidence(
+   manifest: EditorRuntimeManifest,
+   io: RuntimeIo,
+ ): boolean {
+-  if (isDirectory(layout.webBundleDir, io) || isDirectory(layout.canvasKitDir, io)) return true
++  if (isDirectory(layout.webBundleDir, io)) return true
+   const assetPaths = new Set(layout.requiredFiles.slice(1))
+   return Object.keys(manifest.files).some(path => assetPaths.has(path))
+ }
+ 
+ function layoutPayloadIsComplete(root: string, layout: RuntimeLayoutPaths, io: RuntimeIo): boolean {
+   return (
+     isDirectory(layout.webBundleDir, io)
+-    && isDirectory(layout.canvasKitDir, io)
+     && layout.requiredFiles.slice(1).every(relativePath => (
+       isFile(join(root, ...relativePath.split('/')), io)
+     ))
+@@ -416,13 +405,11 @@ function selectRuntimeLayout(
+   if (layout === undefined) {
+     throw new EditorRuntimeUnavailableError(
+       'invalid-runtime',
+-      `OpenPencil runtime under ${root} has neither the canonical bin/web-bundle layout nor the legacy web/{pkg,canvaskit} layout`,
++      `OpenPencil runtime under ${root} has neither the canonical bin/web-bundle layout nor the legacy web/pkg layout`,
+     )
+   }
+-  if (!isDirectory(layout.webBundleDir, io) || !isDirectory(layout.canvasKitDir, io)) {
+-    const description = layout.kind === 'canonical'
+-      ? 'bin/web-bundle with its canvaskit subdirectory'
+-      : 'web/pkg and web/canvaskit directories'
++  if (!isDirectory(layout.webBundleDir, io)) {
++    const description = layout.kind === 'canonical' ? 'bin/web-bundle directory' : 'web/pkg directory'
+     throw new EditorRuntimeUnavailableError(
+       'invalid-runtime',
+       `OpenPencil runtime under ${root} must contain the complete ${description}`,
+@@ -510,7 +497,6 @@ function validateRuntimeRoot(
+   return Object.freeze({
+     binary,
+     webBundleDir: layout.webBundleDir,
+-    canvasKitDir: layout.canvasKitDir,
+     openPencilVersion: expected.version,
+     revision: expected.revision,
+     source,
+@@ -519,52 +505,46 @@ function validateRuntimeRoot(
+ 
+ function overridePaths(
+   env: Readonly<Record<string, string | undefined>>,
+-): { binary: string; webBundleDir: string; canvasKitDir: string } | undefined {
++): { binary: string; webBundleDir: string } | undefined {
+   const values = {
+     binary: pluginEnv(EDITOR_RUNTIME_ENV_SUFFIX.binary, { env })?.trim(),
+     webBundleDir: pluginEnv(EDITOR_RUNTIME_ENV_SUFFIX.webBundleDir, { env })?.trim(),
+-    canvasKitDir: pluginEnv(EDITOR_RUNTIME_ENV_SUFFIX.canvasKitDir, { env })?.trim(),
+   }
+   const present = Object.entries(values).filter(([, value]) => value !== undefined &&
+```
+
+**File**: `packages/op-dsh/src/managed-editor-process.ts` (modified, +1/-1)
+```diff
+@@ -13,6 +13,6 @@ export async function managedEditorProcessOptions(runtime: EditorRuntime, source
+   await mkdir(configRoot, { recursive: true, mode: 0o700 })
+   return {
+     args: ['--serve-web', '--managed', '--port', '0', '--file', sourcePath, '--allow-origin', allowOrigin, '--config-root', configRoot],
+-    env: { ...process.env, OPENPENCIL_WEB_BUNDLE_DIR: runtime.webBundleDir, OPENPENCIL_CANVASKIT_DIR: runtime.canvasKitDir },
++    env: { ...process.env, OPENPENCIL_WEB_BUNDLE_DIR: runtime.webBundleDir },
+   }
+ }
+```
+
+**File**: `packages/op-dsh/src/viewer-assets.ts` (modified, +2/-6)
+```diff
+@@ -2,8 +2,8 @@
+  * Staged OpenPencil Web SDK assets + same-origin HTTP delivery.
+  *
+  * DSH only publishes the plugin's `client.js` automatically. The OpenPencil
+- * viewer additionally needs its browser ESM bundle, the renderer WASM, and
+- * CanvasKit's JS/WASM pair. `scripts/sync-viewer-assets.mjs` copies/builds
++ * viewer additionally needs its browser ESM bundle and the self-contained
++ * wgpu renderer WASM. `scripts/sync-viewer-assets.mjs` copies/builds
+  * those files into `lib/viewer-assets`; this module validates that immutable
+  * staging manifest and exposes a fixed, traversal-proof route.
+  *
+@@ -41,8 +41,6 @@ const SHA256_PATTERN = /^[a-f0-9]{64}$/
+ export const VIEWER_ASSET_FILES = [
+   'sdk.js',
+   'op_web_sdk_bg.wasm',
+-  'canvaskit/canvaskit.js',
+-  'canvaskit/canvaskit.wasm',
+ ] as const
+ 
+ export type ViewerAssetName = typeof VIEWER_ASSET_FILES[number]
+@@ -51,7 +49,6 @@ export type ViewerAssetName = typeof VIEWER_ASSET_FILES[number]
+ export interface ViewerGrant {
+   sdkUrl: string
+   wasmUrl: string
+-  canvasKitBaseUrl: string
+ }
+ 
+ interface ManifestFile {
+@@ -246,7 +243,6 @@ export class ViewerAssetController {
+     return {
+       sdkUrl: `${base}/sdk.js`,
+       wasmUrl: `${base}/op_web_sdk_bg.wasm`,
+-      canvasKitBaseUrl: `${base}/canvaskit/`,
+     }
+   }
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1921,29 +2318,43 @@ contract in op_engine.h already promises.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. renderer): refuse last-error reads off the engine owner thread
+## X. ai): show the server output when OpenCode never announces its listener
 
 **RULE**:
-When implementing operations in `crates/op-engine-ffi/include/op_engine.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/openpencil. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/op-host-services/src/chat_http_server_error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ZSeven-W/openpencil. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `638fd3b6`: renderer): refuse last-error reads off the engine owner thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f273deb`: ai): show the server output when OpenCode never announces its listener. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/op-engine-ffi/include/op_engine.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/op-host-services/src/chat_http_server_error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- * engine, reports the op_create error; a non-NULL engine must be called
- * on its owner thread (OpStatus_WrongThread otherwise). */
+    /// stdout stayed open but never carried a listen announcement
+    /// (`opencode server listening on <url>` on 1.x, `server listening on
+    /// <url>` on 2.x) within the platform listen budget. `output` is the
+    /// captured diagnostic buffer, appended only when non-blank so an
+    /// unrecognised banner shows up in the error.
+    ListenTimeout { millis: u128, output: String },
+            OpenCodeError::ListenTimeout { millis, output } => {
+                write!(f, "Timeout waiting for server to start after {millis}ms")?;
+                if !output.trim().is_empty() {
+                    write!(f, "\nServer output: {output}")?;
+                }
+                Ok(())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- * engine, reports the op_create error. */
+    /// stdout stayed open but never carried the `opencode server listening
+    /// on <url>` line within the platform listen budget.
+    ListenTimeout { millis: u128 },
+            OpenCodeError::ListenTimeout { millis } => {
+                write!(f, "Timeout waiting for server to start after {millis}ms")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `638fd3b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f273deb` are properly handled with clean fallback behavior.

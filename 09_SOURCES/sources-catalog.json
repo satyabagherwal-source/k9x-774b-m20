@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "2993eb07",
+    "sourceVersion": "eef93572",
     "license": "Apache-2.0",
-    "contentHash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
-    "lastHarvestedAt": "2026-12-09T00:43:51.284Z",
+    "contentHash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
+    "lastHarvestedAt": "2026-12-09T23:25:19.465Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/openpencil",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "638fd3b6",
+    "sourceVersion": "0d8cc150",
     "license": "MIT",
-    "contentHash": "05e34a0fb4938b19d894028179576d8e43f69344c1e1db538f751e81120319e8",
-    "lastHarvestedAt": "2026-11-27T01:25:26.390Z",
+    "contentHash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
+    "lastHarvestedAt": "2026-12-09T23:25:17.130Z",
     "learningId": "learn-github-zseven-w-openpencil"
   },
   "diggerhq-digger": {
@@ -14215,8 +14215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flung-8b",
     "sourceVersion": "hf-black-forest-labs-flung-8b",
     "license": "Open-Source",
-    "contentHash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
-    "lastHarvestedAt": "2026-12-05T07:02:20.096Z",
+    "contentHash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
+    "lastHarvestedAt": "2026-12-09T23:25:09.027Z",
     "learningId": "learn-huggingface-black-forest-labs-flung-8b"
   },
   "uzairansaruzi-hermex": {

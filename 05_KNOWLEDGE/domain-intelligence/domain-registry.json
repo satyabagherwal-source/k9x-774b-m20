@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T23:14:39.878Z",
+  "last_updated": "2026-12-09T23:25:26.311Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -10480,8 +10480,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "681162cb0166364777ef373d68f65a6bd268cab3c0dc473af7e270550e2ea455",
-      "created_at": "2026-12-09T23:14:39.878Z"
+      "content_hash": "ebe807a1114e9c8ee264f02f8d2a25f7f9752e5a976374265e35114fc1d241a8",
+      "created_at": "2026-12-09T23:25:25.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -40391,8 +40391,8 @@
       "title": "Technical Construction Intelligence: ZSeven-W/openpencil Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-openpencil-core.md",
       "repository": "ZSeven-W/openpencil",
-      "content_hash": "582ce40a5092226dfe94f6e02b4c5e81328b631ea216776587d8a14b0ffb8b49",
-      "created_at": "2026-11-27T01:25:26.888Z"
+      "content_hash": "17088267afb43000f3d12d572a75c154859b33616523d0f75b729a83ad8bcd9c",
+      "created_at": "2026-12-09T23:25:17.719Z"
     },
     "DOM-D-60FE0061": {
       "record_id": "DOM-D-60FE0061",
@@ -45903,8 +45903,8 @@
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "9f88a3e06ed4002b33d3c19c8a0970622c28af46dcffa7c2c04d13247006872b",
-      "created_at": "2026-12-09T00:43:52.124Z"
+      "content_hash": "ca8685e543b5236da64e0cb1ad4bb3e872413a48bb9f001a71fa226e97fe003a",
+      "created_at": "2026-12-09T23:25:20.034Z"
     },
     "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -45912,8 +45912,8 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-learnings-architecture-intelligence-authzed-spicedb-learnings-co.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "1219cfabfad7b013c1edf073b1bf9fe1def2785d6846089792f02c0459d30689",
-      "created_at": "2026-12-09T00:44:00.136Z"
+      "content_hash": "35577fcaa5488210f14132d5ce7b3985272af7ddfb3252e9463301fbbf564ad2",
+      "created_at": "2026-12-09T23:25:26.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-tml-d24-varloop-research-core-i",
@@ -58791,8 +58791,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-research-knowledge-intelligence-black-forest-labs-.md",
       "repository": "black-forest-labs/flung-8b",
-      "content_hash": "13f87ae1bfd54d26b1aa9fe438c492f5306fbac150843b40a7437101555623ba",
-      "created_at": "2026-12-05T07:02:20.347Z"
+      "content_hash": "9e3c4a191e8e31ac4defc29714878e509760264640ef1be01fcf9b123d550a82",
+      "created_at": "2026-12-09T23:25:09.336Z"
     },
     "DOM-D-D60D1B95": {
       "record_id": "DOM-D-D60D1B95",
@@ -58842,8 +58842,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-learnings-research-knowledge-intelligence-hf-black.md",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
-      "content_hash": "1ae77e82f050a21a4acbb9b48c5b99340ac02b1b9f43fa15c0cb2cb0ce82a33f",
-      "created_at": "2026-12-05T07:03:03.740Z"
+      "content_hash": "606eb80bf167539aa49010324d746bea8659cd2a2c3e372ab9f5f0c8490ba1b4",
+      "created_at": "2026-12-09T23:25:23.585Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants",

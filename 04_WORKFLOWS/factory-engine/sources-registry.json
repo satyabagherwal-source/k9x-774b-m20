@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T23:14:36.934Z",
-    "lastVerified": "2026-12-09T23:14:36.934Z",
+    "lastChecked": "2026-12-09T23:25:23.043Z",
+    "lastVerified": "2026-12-09T23:25:23.043Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -245,9 +245,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T22:42:18.760Z",
+    "lastChecked": "2026-12-09T23:25:20.655Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T22:42:18.760Z"
+    "lastVerified": "2026-12-09T23:25:20.655Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1556,9 +1556,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-09T17:55:14.272Z",
+    "lastChecked": "2026-12-09T23:25:15.488Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-09T17:55:14.272Z"
+    "lastVerified": "2026-12-09T23:25:15.488Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2472,14 +2472,14 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T00:43:49.299Z",
-    "lastVerified": "2026-12-09T00:43:49.299Z",
+    "lastChecked": "2026-12-09T23:25:17.934Z",
+    "lastVerified": "2026-12-09T23:25:17.934Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
+    "contentHash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4819,9 +4819,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-08T22:43:26.241Z",
+    "lastChecked": "2026-12-09T23:25:17.931Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-08T22:43:26.241Z"
+    "lastVerified": "2026-12-09T23:25:17.931Z"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -4848,11 +4848,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zseven-w-openpencil": {
-    "name": "openpencil",
+    "name": "ZSeven-W/openpencil",
     "officialUrl": "https://github.com/ZSeven-W/openpencil",
-    "lastChecked": "2026-12-07T00:18:19.898Z",
-    "revisionIdentifier": "638fd3b6",
-    "lastVerified": "2026-12-07T00:18:19.898Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-09T23:25:15.626Z",
+    "lastVerified": "2026-12-09T23:25:15.626Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zseven-w-openpencil",
+    "contentHash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "openyurtio-openyurt": {
     "name": "openyurtio/openyurt",
@@ -6367,8 +6377,8 @@
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T16:02:47.922Z",
-    "lastVerified": "2026-12-08T16:02:47.922Z",
+    "lastChecked": "2026-12-09T23:25:05.334Z",
+    "lastVerified": "2026-12-09T23:25:05.334Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -16332,12 +16342,12 @@
     "officialUrl": "https://huggingface.co/black-forest-labs/flung-8b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T07:02:19.264Z",
-    "lastVerified": "2026-12-05T07:02:19.264Z",
+    "lastChecked": "2026-12-09T23:25:08.182Z",
+    "lastVerified": "2026-12-09T23:25:08.182Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-black-forest-labs-flung-8b",
-    "contentHash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
+    "contentHash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

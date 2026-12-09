@@ -17687,3 +17687,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-09T23:03:50.416Z |
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-09T23:14:25.314Z |
 | `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `f96a2c2b` | Multi-dimensional audit evidence | 2026-12-09T23:14:26.525Z |
+| `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-09T23:25:09.027Z |
+| `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `0d8cc150` | Multi-dimensional audit evidence | 2026-12-09T23:25:17.130Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `eef93572` | Multi-dimensional audit evidence | 2026-12-09T23:25:19.465Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T23:14:40.152Z",
+  "last_updated": "2026-12-09T23:25:26.563Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33286,
+  "total_items": 33292,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "681162cb0166364777ef373d68f65a6bd268cab3c0dc473af7e270550e2ea455",
+      "content_hash": "ebe807a1114e9c8ee264f02f8d2a25f7f9752e5a976374265e35114fc1d241a8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:14:39.878Z"
+      "persisted_at": "2026-12-09T23:25:25.108Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "72df268befa10a2205bf1a34ea6f2e89fbe56cfdaa36f45600eede9c3438d0c8",
+      "content_hash": "c784e8838a26ee4488a53aa1b7d915b69692cde230ccad818aaf6685a4d3109e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:14:40.152Z"
+      "persisted_at": "2026-12-09T23:25:25.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -229761,8 +229761,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "2993eb07",
-      "content_hash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
+      "source_version": "eef93572",
+      "content_hash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -229855,6 +229855,11 @@
           "number": 13008,
           "title": "reject out-of-range HLC logical clocks instead of corrupting or leaki",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13238,
+          "title": "register the expired-relationships GC metric",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229862,7 +229867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:43:50.822Z",
+      "verified_at": "2026-12-09T23:25:19.153Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229980,10 +229985,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "2993eb07",
-      "content_hash": "3b605b35cae65ea2fb82b6352c535e4361bb78ebd1e2ead9b2c181ad1f7e527b",
+      "source_version": "eef93572",
+      "content_hash": "e3539d4b005141c9261384d9d6af07233924e3ef42abe80c7fe7aa37ff4f41d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:43:52.623Z"
+      "persisted_at": "2026-12-09T23:25:20.289Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -277468,9 +277473,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cbead87d35c20f065939783525e6aefa4ac5293f6800ee30810bdcfc1ec5949",
+      "content_hash": "d3a81a952922390cbc39b48f4c5d282a40252ddd3f2053ee720f7a8f46750488",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:44:00.541Z"
+      "persisted_at": "2026-12-09T23:25:26.563Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -333681,8 +333686,8 @@
       "slug": "zseven-w-openpencil",
       "platform": "github",
       "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "638fd3b6",
-      "content_hash": "05e34a0fb4938b19d894028179576d8e43f69344c1e1db538f751e81120319e8",
+      "source_version": "0d8cc150",
+      "content_hash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
       "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
@@ -333700,6 +333705,11 @@
           "number": 10808,
           "title": "refuse last-error reads off the engine owner thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13237,
+          "title": "show the server output when OpenCode never announces its listener",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -333707,7 +333717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T01:25:26.118Z",
+      "verified_at": "2026-12-09T23:25:16.812Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -333749,10 +333759,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-technical-construction-intelligence-zseven-w-openpencil-core.md",
       "title": "Technical Construction Intelligence: ZSeven-W/openpencil Core Invariants",
       "repository": "ZSeven-W/openpencil",
-      "source_version": "638fd3b6",
-      "content_hash": "582ce40a5092226dfe94f6e02b4c5e81328b631ea216776587d8a14b0ffb8b49",
+      "source_version": "0d8cc150",
+      "content_hash": "17088267afb43000f3d12d572a75c154859b33616523d0f75b729a83ad8bcd9c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T01:25:26.888Z"
+      "persisted_at": "2026-12-09T23:25:17.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil",
@@ -333761,10 +333771,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/openpencil",
       "repository": "ZSeven-W/openpencil",
-      "source_version": "638fd3b6",
-      "content_hash": "d083100078a0315b12660b0a0c573c177d6bcd5f3d7655fc16a7196132a120ee",
+      "source_version": "0d8cc150",
+      "content_hash": "fbd48f2003f529d27abf54ad687736977d52e5789f403904c394a3428a3a2715",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T01:25:27.112Z"
+      "persisted_at": "2026-12-09T23:25:17.980Z"
     },
     "rule-9880": {
       "learning_id": "rule-9880",
@@ -360635,10 +360645,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-authzed-spicedb-architecture-intelligence-authzed-spicedb-core-invariants.md",
       "title": "Architecture Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "2993eb07",
-      "content_hash": "9f88a3e06ed4002b33d3c19c8a0970622c28af46dcffa7c2c04d13247006872b",
+      "source_version": "eef93572",
+      "content_hash": "ca8685e543b5236da64e0cb1ad4bb3e872413a48bb9f001a71fa226e97fe003a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T00:43:52.124Z"
+      "persisted_at": "2026-12-09T23:25:20.034Z"
     },
     "rule-10517": {
       "learning_id": "rule-10517",
@@ -360686,9 +360696,9 @@
       "title": "Architecture Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1219cfabfad7b013c1edf073b1bf9fe1def2785d6846089792f02c0459d30689",
+      "content_hash": "35577fcaa5488210f14132d5ce7b3985272af7ddfb3252e9463301fbbf564ad2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T00:44:00.136Z"
+      "persisted_at": "2026-12-09T23:25:26.311Z"
     },
     "learn-huggingface-thinkingmachines-tml-d24-varloop-research": {
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
@@ -430838,7 +430848,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
+      "content_hash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "promoted_rules": [],
@@ -430847,7 +430857,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:02:19.803Z",
+      "verified_at": "2026-12-09T23:25:08.710Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -430864,9 +430874,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "repository": "black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "13f87ae1bfd54d26b1aa9fe438c492f5306fbac150843b40a7437101555623ba",
+      "content_hash": "9e3c4a191e8e31ac4defc29714878e509760264640ef1be01fcf9b123d550a82",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:02:20.347Z"
+      "persisted_at": "2026-12-09T23:25:09.336Z"
     },
     "rule-12373": {
       "learning_id": "rule-12373",
@@ -430928,9 +430938,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ae77e82f050a21a4acbb9b48c5b99340ac02b1b9f43fa15c0cb2cb0ce82a33f",
+      "content_hash": "606eb80bf167539aa49010324d746bea8659cd2a2c3e372ab9f5f0c8490ba1b4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:03:03.740Z"
+      "persisted_at": "2026-12-09T23:25:23.585Z"
     },
     "rule-12375": {
       "learning_id": "rule-12375",
@@ -463798,6 +463808,82 @@
       "content_hash": "bcc16284581c5d388d9c02ef5e35294ca5e6587f671473351f649f0c95cc3166",
       "domain_letter": "F",
       "persisted_at": "2026-12-09T23:14:37.664Z"
+    },
+    "rule-13237": {
+      "learning_id": "rule-13237",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13237,
+      "title": "show the server output when OpenCode never announces its listener",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "0d8cc150",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T23:25:16.812Z"
+    },
+    "candidate_directive-show-the-server-output-when-opencode-never-announces-its-listener": {
+      "item_id": "candidate_directive-show-the-server-output-when-opencode-never-announces-its-listener",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ABRD-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "title": "show the server output when OpenCode never announces its listener",
+      "repository": "ZSeven-W/openpencil",
+      "source_version": "0d8cc150",
+      "content_hash": "9462036cf10ecdb7b49621851caa8addb6e25c00aad5f5e8fa815bd04dc88c15",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:25:17.453Z"
+    },
+    "rule-13238": {
+      "learning_id": "rule-13238",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13238,
+      "title": "register the expired-relationships GC metric",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "eef93572",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T23:25:19.153Z"
+    },
+    "candidate_directive-register-the-expired-relationships-gc-metric": {
+      "item_id": "candidate_directive-register-the-expired-relationships-gc-metric",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ADJK-register-the-expired-relationships-gc-metric.md",
+      "title": "register the expired-relationships GC metric",
+      "repository": "authzed/spicedb",
+      "source_version": "eef93572",
+      "content_hash": "837ff2b1c769b9992b56905e177a48cb4870db7bf5e76c1de7e8064fbf0e7ad6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T23:25:19.761Z"
+    },
+    "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener": {
+      "item_id": "candidate_directive-ai-show-the-server-output-when-opencode-never-announces-its-listener",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AHGP-ai-show-the-server-output-when-opencode-never-announces-its-listener.md",
+      "title": "ai): show the server output when OpenCode never announces its listener",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55d56528d3a32aafb14592bfcc5dbf20d0e2eede102d7927fa1cbd95877d3918",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:25:24.844Z"
+    },
+    "candidate_directive-datastore-register-the-expired-relationships-gc-metric": {
+      "item_id": "candidate_directive-datastore-register-the-expired-relationships-gc-metric",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AIDJ-datastore-register-the-expired-relationships-gc-metric.md",
+      "title": "datastore): register the expired-relationships GC metric",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d70ef81779719356f06cb60a22ad1c0da8d315106246647d0ebc48f00aeefdb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T23:25:26.023Z"
     }
   },
   "ai-builder-brain": {

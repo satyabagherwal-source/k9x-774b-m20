@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `2993eb07`  
+> **Source Version**: `eef93572`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T00:43:49.306Z  
+> **Timestamp**: 2026-12-09T23:25:17.940Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:43:49.299Z  
+> **Harvest Timestamp**: 2026-12-09T23:25:17.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7269 stars
+- **Stars / Engagement**: 7270 stars
 
 ---
 
@@ -1166,218 +1166,84 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3fde268` (2026-12-05)
-**Commit Message**: datastore: reject out-of-range HLC logical clocks instead of corrupting or leaking
+### Incident Patch 1: `c7cc4087` (2026-11-27)
+**Commit Message**: fix(datastore): register the expired-relationships GC metric
 
-A ZedToken carrying an HLC logical clock larger than the stored uint32 can hold
-reached parseHLCRevisionString via zedtoken.DecodeRevision and either overflowed
-the offset add (silent corruption: "1234567890.4000000000" round-tripped to
-"1234567890.-294967296") or hit spiceerrors.MustBugf, whose "BUG: "+stack was
-formatted into the Watch gRPC status and leaked to the client. Both are malformed
-client input, so reject them with the same clean "invalid revision string" error
-(InvalidArgument), no panic, no stack. The stored offset value is preserved (it is
-baked into durable sort keys); widening to uint64 for the full fraction range is a
-documented follow-up.
-
-**File**: `internal/datastore/revisions/hlcrevision.go` (modified, +52/-4)
+**File**: `pkg/datastore/gc.go` (modified, +1/-0)
 ```diff
-@@ -20,7 +20,27 @@ var zeroHLC = HLCRevision{}
- // NOTE: This *must* match the length defined in CRDB or the implementation below will break.
- const logicalClockLength = 10
- 
--var logicalClockOffset = uint32(math.Pow10(logicalClockLength + 1))
-+// logicalClockOffset is the fixed bias added to a parsed logical clock before it is stored in
-+// HLCRevision.logicalclock, and subtracted back by String() and InexactFloat64(). It is added to
-+// EVERY logical clock, so it cancels out of all comparisons and of the String() round trip for
-+// valid revisions.
-+//
-+// Its value is load-bearing and MUST NOT change: it is baked into durable HLC sort keys as their
-+// last four bytes (0x48 0x76 0xe8 0x00, pinned by TestHLCSortKeyEncodingIsStable) and into every
-+// ZedToken already emitted. Changing it would reinterpret stored sort keys and tokens.
-+//
-+// History: this was written as uint32(math.Pow10(logicalClockLength + 1)), i.e. uint32(1e11). 1e11
-+// does NOT fit a uint32 (max 4294967295), so Go truncated it at build time to 1e11 mod 2^32 =
-+// 1215752192. The HLCRevision doc comment intends an 11-digit sentinel, but an 11-digit sentinel
-+// cannot fit a uint32 at ALL. The value is now written out explicitly so the real stored offset is
-+// visible and no longer depends on silent overflow; widening the stored clock to fit the full
-+// sentinel is the uint64 follow-up noted in parseHLCRevisionString, NOT this change.
-+const logicalClockOffset uint32 = 1215752192
-+
-+// maxLogicalClock is the largest logical clock a revision string may carry. parseHLCRevisionString
-+// stores logicalClockOffset + logicalClock in a uint32, so any larger logical clock would overflow
-+// that uint32; such values are rejected as invalid input rather than wrapped or treated as a bug.
-+const maxLogicalClock = uint64(math.MaxUint32) - uint64(logicalClockOffset)
- 
- // hlcSortKeyLength is the width of an HLC sort key: 8 bytes of wall time, then 4 of logical clock.
- const hlcSortKeyLength = 12
-@@ -55,8 +75,16 @@ func parseHLCRevisionString(revisionStr string) (datastore.Revision, error) {
- 		return datastore.NoRevision, fmt.Errorf("invalid revision string: %q", revisionStr)
- 	}
- 
-+	// A revision string reaches here from CLIENTS: a hand-crafted or corrupted ZedToken decodes
-+	// through zedtoken.DecodeRevision -> RevisionFromString -> here. A fraction wider than the CRDB
-+	// contract (logicalClockLength digits) is therefore malformed INPUT, NOT a bug in SpiceDB.
-+	// Return the same clean "invalid revision string" error as the other parse failures above so it
-+	// maps to InvalidArgument (pkg/middleware/consistency maps any decode error to InvalidArgument;
-+	// internal/services/v1/watch.go formats it into the status message). MustBugf here would instead
-+	// capture a full stack trace in production — leaked to the client by watch.go — and panic under
-+	// tests: the wrong fail decision for client input.
- 	if len(pieces[1]) > logicalClockLength {
--		return datastore.NoRevision, spiceerrors.MustBugf("invalid revision string due to unexpected logical clock size (%d): %q", len(pieces[1]), revisionStr)
-+		return datastore.NoRevision, fmt.Errorf("invalid revision string: %q", revisionStr)
- 	}
- 
- 	paddedLogicalClockStr := pieces[1] + strings.Repeat("0", logicalClockLength-len(pieces[1]))
-@@ -65,10 +93,30 @@ func parseHLCRevisionString(revisionStr string) (datastore.Revision, error) {
- 		return datastore.NoRevision, fmt.Errorf("invalid revision string: %q", revisionStr)
- 	}
- 
--	if logicalclock > math.MaxUint32 {
--		return datastore.NoRevision, spiceerrors.MustBugf("received logical lock that exceeds MaxUint32 (%d > %d): revision %q", logicalclock, math.MaxUint32, revisionStr)
-+	// Reject logical clocks that do not fit the stored representation. The parser adds
-+	// logicalClockOffset and keeps the sum in a uint32 (HLCRevision.logicalclock), so any logical
-+	// clock above maxLogicalClock would overflow that uint32. Before this guard two ranges broke:
-+	//   - (maxLogicalClock, MaxUint32]      wrapped silently at the offset add below and round-tripped
-+	//                                        through String() to garbage, e.g.
-+	//                                        "1234567890.4000000000" -> "1234567890.-294967296".
-+	//   - (MaxUint32, 10^logicalClockLength) hit a MustBugf (BUG: + stack in prod, panic in tests),
-+	//                                        e.g. "1234567890.5" (fixed-point fraction 5000000000).
-+	// Both are malformed CLIENT input, so both now return the clean "invalid revision string" error
-+	// -> InvalidArgument, with no stack trace and no panic.
-+	//
-+	// Known limitation: the CRDB contract allows a logicalClockLength-digit fraction (up to
-+	// 9999999999), which does NOT fit a uint32 even without the offset. Real CRDB logical clocks are
-+	// small per-nanosecond counters that sit far inside maxLogicalClock, so no valid revision is
-+	// rejected. Accepting the full range needs HLCRevision.logicalclock widened to uint64, which
-
+@@ -67,6 +67,7 @@ func RegisterGCMetrics() ([]prometheus.Collector, error) {
+ 	collectors := []prometheus.Collector{
+ 		gcDurationHistogram,
+ 		gcRelationshipsCounter,
++		gcExpiredRelationshipsCounter,
+ 		gcTransactionsCounter,
+ 		gcNamespacesCounter,
+ 		gcFailureCounter,
 ```
 
----
-
-### Incident Patch 2: `d50e84f2` (2026-12-05)
-**Commit Message**: datastore: test HLC logical-clock bounds, stack-leak absence, and round-trip identity
-
-**File**: `internal/datastore/revisions/hlcrevision_test.go` (modified, +95/-10)
+**File**: `pkg/datastore/gc_test.go` (modified, +57/-0)
 ```diff
-@@ -292,18 +292,103 @@ func TestHLCToFromDecimal(t *testing.T) {
- 	}
+@@ -269,3 +269,60 @@ func TestGCUnlockOnTimeout(t *testing.T) {
+ 	require.True(t, gc.fakeGC.wasLocked, "GC should have been locked")
+ 	require.True(t, gc.fakeGC.wasUnlocked, "GC should have been unlocked")
  }
- 
--func TestFailsIfLogicalClockExceedsMaxUin32(t *testing.T) {
--	expectedError := "received logical lock that exceeds MaxUint32 (9999999999 > 4294967295): revision \"0.9999999999\""
--	require.PanicsWithValue(t, expectedError, func() {
--		_, _ = HLCRevisionFromString("0.9999999999")
--	})
-+// TestRejectsOutOfRangeLogicalClock is the fixed counterpart of what used to be
-+// TestFailsIfLogicalClockExceedsMaxUin32. A logical clock that will not fit the stored uint32 is
-+// malformed CLIENT input (these strings reach the parser from ZedTokens), so the parser now returns
-+// the clean "invalid revision string" error instead of a MustBugf.
-+//
-+// Before the fix, the first case ("0.9999999999") PANICKED under test (MustBugf) and emitted a
-+// "BUG: <stack trace>" error in production, while the last case ("1234567890.4000000000") was
-+// ACCEPTED and round-tripped through String() to the garbage "1234567890.-294967296": the offset
-+// add overflowed the uint32 silently. Both are now rejected the same clean way.
-+func TestRejectsOutOfRangeLogicalClock(t *testing.T) {
-+	tcs := []string{
-+		"0.9999999999",          // fixed-point 9999999999 > MaxUint32 (old MustBugf panic)
-+		"1234567890.5",          // fixed-point 5000000000 > MaxUint32 (old MustBugf panic)
-+		"1234567890.9999999999", // fixed-point 9999999999 > MaxUint32 (old MustBugf panic)
-+		"1234567890.4000000000", // in (maxLogicalClock, MaxUint32] (old silent corruption)
-+		"0.3079215104",          // maxLogicalClock + 1: first value that overflows the stored uint32
-+		"0.00000000000",         // 11-digit fraction, wider than the CRDB contract (old MustBugf)
-+	}
 +
-+	for _, tc := range tcs {
-+		t.Run(tc, func(t *testing.T) {
-+			// MUST NOT panic: a bad ZedToken is client input, not a bug.
-+			require.NotPanics(t, func() {
-+				_, err := HLCRevisionFromString(tc)
-+				require.Error(t, err)
-+				require.ErrorContains(t, err, "invalid revision string")
-+				// The error MUST be the clean input error, NOT MustBugf: no "BUG:" label and no
-+				// captured stack (MustBugf's ErrorStack would leak goroutine frames to the client).
-+				require.NotContains(t, err.Error(), "BUG:")
-+				require.NotContains(t, err.Error(), "goroutine")
-+				require.NotContains(t, err.Error(), ".go:")
-+			})
-+		})
-+	}
++// expiredOnlyDeleter reports a fixed number of expired relationships and
++// otherwise deletes nothing, so a GC run isolates the expired-relationship
++// counter.
++type expiredOnlyDeleter struct{ expired int64 }
++
++func (expiredOnlyDeleter) DeleteBeforeTx(uint64) (DeletionCounts, error) {
++	return DeletionCounts{}, nil
 +}
 +
-+// TestAcceptsBoundaryLogicalClock pins the inclusive upper boundary: the largest logical clock that
-+// still fits the stored uint32 (maxLogicalClock) is accepted and its stored value is exactly
-+// MaxUint32. One above it is rejected by TestRejectsOutOfRangeLogicalClock. This is the line between
-+// a valid revision and invalid input, so it is asserted directly.
-+func TestAcceptsBoundaryLogicalClock(t *testing.T) {
-+	require.Equal(t, uint64(3079215103), maxLogicalClock, "maxLogicalClock changed; the offset or stored width moved")
++func (d expiredOnlyDeleter) DeleteExpiredRels() (int64, error) { return d.expired, nil }
 +
-+	rev, err := HLCRevisionFromString("0.3079215103")
++// TestGCMetricsReportExpiredRelationships asserts that the expired-relationship
++// counter is registered with the GC metrics and carries the count reported by
++// DeleteExpiredRels. Registering it was previously missed, so the metric stayed
++// invisible to Prometheus even though GC updated it.
++func TestGCMetricsReportExpiredRelationships(t *testing.T) {
++	collectors, err := RegisterGCMetrics()
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		for _, collector := range collectors {
++			prometheus.Unregister(collector)
++		}
++	})
++
++	const metricName = "spicedb_datastore_gc_expired_relationships_total"
++	before := gatherGCCounter(t, metricName)
++
++	require.NoError(t, RunGarbageCollection(
++		context.Background(),
++		newFakeGCStore(expiredOnlyDeleter{expired: 5}),
++		time.Minute,
++	))
++
++	require.InDelta(t, 5.0, gatherGCCounter(t, metricName)-before, 1e-9)
++}
++
++func gatherGCCounter(t *testing.T, name string) float64 {
++	t.Helper()
++
++	families, err := prometheus.DefaultGatherer.Gather()
 +	require.NoError(t, err)
 +
-+	require.Equal(t, uint32(math.MaxUint32), rev.logicalclock,
-+		"boundary logical clock must fill the uint32 exactly: %d", rev.logicalclock)
-+	require.Equal(t, "0.3079215103", rev.String())
++	for _, family := range families {
++		if family.GetName() != name {
++			continue
++		}
++		var total float64
++		for _, metric := range family.GetMetric() {
++			total += metric.GetCounter().GetValue()
++		}
++		return total
++	}
++
++	t.Fatalf("%s is not registered", name)
++	return 0
 +}
-+
-+// TestValidRevisionRoundTripIdentity proves the fix did NOT change behavior for good input: every
-+// revision string in canonical form (the form CRDB emits and String() produces, with a
-+// logicalClockLength-digit fraction) parses and re-serializes byte-identically, and re-parsing that
-+// output yields the same revision. These are the real-world logical clocks (small per-nanosecond
-+// counters) that the out-of-range guard must leave untouched. If the offset value or the stored
-+// representation ever drifts, these round trips break.
-+func TestValidRevisionRoundTripIdentity(t *testing.T) {
-+	canonical := []string{
-+		"0.0000000000",
-+		"1.0000000000",
-+		"42.0000000000",
-+		"-1.0000000000",
-+		"1.0000000023",
-+		"1703283409994227985.0000000004",
-+		"1703283409994227985.0000000040",
-+		"1703283409994227985.0010000000",
-+		"1730898575294981085.0000000000",
-+		"9223372036854775807.0000000000",
-+		"-9223372036854775808.0000000000",
-+		"0.0000000001",
-+		"0.0000001000",
-+		"0.3079215103", // the inclusive upper boundary (maxLogicalClock)
-+	}
-+
-+	for _, tc := range canonical {
-+		t.Run(tc, func(t *testing.T) {
-+			rev, err := HLCRevisionFromString(tc)
-+			require.NoError(t, err)
-+
-+			// Byte-identical round trip: the stored form re-emits exactly what came in.
-+			require.Equal(t, tc, rev.String(), "String() must reproduce the canonical input byte for byte")
-+
-+			// Re-parsing the emitted string yields the same revision (String() is stable).
-+			rev2, err := HLCRevisionFromString(rev.String())
-+			require.NoError(t, err)
-+			require.True(t, rev.Equal(rev2), "re-parse of String() differs: %v vs %v", rev, rev2)
-+		})
-+	}
- }
- 
--// maxLogicalClockInString is the largest logical clock a revision string can carry before the
--// stored value wraps: the parser adds logicalClockOffset to whatever it reads and k
-```
-
----
-
-### Incident Patch 3: `9a5a8b3d` (2026-12-05)
-**Commit Message**: changelog: note the HLC revision out-of-range fix
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - LookupSubjects: no longer intermittently omits subjects when a group is reached through multiple parent groups. Subjects granted by CheckPermission could previously be missing from some LookupSubjects responses while present in others for the same data. (https://github.com/authzed/spicedb/pull/3522)
- - WriteSchema: WriteSchema calls under the new Single Schema Store contend with WriteRelationships calls for locks on the schema hash row during relation removal validation. In Postgres, WriteSchema now does two validation passes, one without a lock over all relationships, then another with a lock over only those relationships written since the first check started, which should significantly reduce contention. (https://github.com/authzed/spicedb/pull/3528)
- - Caveats: `map.isSubtreeOf` no longer fails with an internal error when a map holds a list value. The subtree check compared leaf values with `!=`, which panics on a slice, and CEL list values arrive as slices (`[]any`), so a valid `map.isSubtreeOf(...)` over any map containing a list evaluated to an `internal error` instead of returning a boolean. Leaf values are now compared by value. (https://github.com/authzed/spicedb/pull/3512)
-+- CockroachDB: a ZedToken carrying an out-of-range or malformed HLC logical clock no longer corrupts the revision or leaks an internal stack trace. The parser stores the logical clock plus a fixed offset in a `uint32`. A logical clock in the range that overflowed that `uint32` on the offset add was accepted and then round-tripped through `String()` to a negative value such as `1234567890.-294967296`, and a larger one returned a `BUG:`-prefixed error whose stack trace a Watch resume surfaced to the client. Both are malformed client input and now return a clean `InvalidArgument` "invalid revision string" error with no stack trace, matching the parser's other input errors. Valid revisions are unchanged.
- 
- ## [1.57.1] - 2026-11-10
- ### Fixed
 ```
 
 #### Recent Merged Pull Requests:
@@ -1406,46 +1272,28 @@ documented follow-up.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. datastore: reject out-of-range HLC logical clocks instead of corrupting or leaki
+## X. datastore): register the expired-relationships GC metric
 
 **RULE**:
-When implementing operations in `internal/datastore/revisions/hlcrevision.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/datastore/gc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3fde268`: datastore: reject out-of-range HLC logical clocks instead of corrupting or leaking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7cc4087`: datastore): register the expired-relationships GC metric. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datastore/revisions/hlcrevision.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datastore/gc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// logicalClockOffset is the fixed bias added to a parsed logical clock before it is stored in
-// HLCRevision.logicalclock, and subtracted back by String() and InexactFloat64(). It is added to
-// EVERY logical clock, so it cancels out of all comparisons and of the String() round trip for
-// valid revisions.
-//
-// Its value is load-bearing and MUST NOT change: it is baked into durable HLC sort keys as their
-// last four bytes (0x48 0x76 0xe8 0x00, pinned by TestHLCSortKeyEncodingIsStable) and into every
-// ZedToken already emitted. Changing it would reinterpret stored sort keys and tokens.
-//
-// History: this was written as uint32(math.Pow10(logicalClockLength + 1)), i.e. uint32(1e11). 1e11
-// does NOT fit a uint32 (max 4294967295), so Go truncated it at build time to 1e11 mod 2^32 =
-// 1215752192. The HLCRevision doc comment intends an 11-digit sentinel, but an 11-digit sentinel
-// cannot fit a uint32 at ALL. The value is now written out explicitly so the real stored offset is
-// visible and no longer depends on silent overflow; widening the stored clock to fit the full
-// sentinel is the uint64 follow-up noted in parseHLCRevisionString, NOT this change.
-const logicalClockOffset ui
+		gcExpiredRelationshipsCounter,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-var logicalClockOffset = uint32(math.Pow10(logicalClockLength + 1))
-		return datastore.NoRevision, spiceerrors.MustBugf("invalid revision string due to unexpected logical clock size (%d): %q", len(pieces[1]), revisionStr)
-	if logicalclock > math.MaxUint32 {
-		return datastore.NoRevision, spiceerrors.MustBugf("received logical lock that exceeds MaxUint32 (%d > %d): revision %q", logicalclock, math.MaxUint32, revisionStr)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3fde268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7cc4087` are properly handled with clean fallback behavior.

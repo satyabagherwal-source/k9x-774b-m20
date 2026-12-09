@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/black-forest-labs/flung-8b",
   "source_version": "hf-black-forest-labs-flung-8b",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T07:02:20.346Z",
+  "timestamp": "2026-12-09T23:25:09.335Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-black-forest-labs-flung-8b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b) (Revision: `hf-black-f`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T07:02:20.346Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T23:25:09.335Z`  
 > **Learning ID**: `learn-huggingface-black-forest-labs-flung-8b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/black-forest-labs/flung-8b](https://huggingface.co/black-forest-labs/flung-8b))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T07:02:19.264Z  
+> **Harvest Timestamp**: 2026-12-09T23:25:08.182Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 223 downloads | 125 likes
+- **Stars / Engagement**: 3656 downloads | 495 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T23:14:26.535Z",
+  "last_updated": "2026-12-09T23:25:19.474Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "ad91ee620e5d6a515d015d293f7682a84871c526b6456491212c0ec9ae339a27",
-      "verified_at": "2026-12-09T00:43:51.297Z",
+      "content_hash": "ab393fc52378641158fe2d62154ab248ac33b244f44ebc5f4a861b13e6748e1c",
+      "verified_at": "2026-12-09T23:25:19.474Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:43:51.297Z"
+      "last_updated": "2026-12-09T23:25:19.474Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -8001,14 +8001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zseven-w-openpencil",
-      "content_hash": "05e34a0fb4938b19d894028179576d8e43f69344c1e1db538f751e81120319e8",
-      "verified_at": "2026-11-27T01:25:26.417Z",
+      "content_hash": "4a3ecdd2666d89657f877f0b2e9ddf78470685090d9b51bdc8a6dcd43d6a87db",
+      "verified_at": "2026-12-09T23:25:17.138Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:25:26.417Z"
+      "last_updated": "2026-12-09T23:25:17.138Z"
     },
     "diggerhq/digger": {
       "repository": "diggerhq/digger",
@@ -21501,14 +21501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flung-8b",
-      "content_hash": "22276e6251ef41fb092c77986a9a5c1e1fd2aefba75bbf36d52c4ae5713855df",
-      "verified_at": "2026-12-05T07:02:20.103Z",
+      "content_hash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
+      "verified_at": "2026-12-09T23:25:09.037Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T07:02:20.103Z"
+      "last_updated": "2026-12-09T23:25:09.037Z"
     },
     "uzairansaruzi/hermex": {
       "repository": "uzairansaruzi/hermex",

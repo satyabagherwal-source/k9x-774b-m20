@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T23:14:26.531Z",
-  "total_cycles_completed": 16671,
-  "total_learnings_persisted": 16671,
-  "total_rules_promoted": 14332,
+  "last_updated": "2026-12-09T23:25:19.471Z",
+  "total_cycles_completed": 16674,
+  "total_learnings_persisted": 16674,
+  "total_rules_promoted": 14334,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:56:37.885Z",
-      "repository": "NihilDigit/piko",
-      "learningId": "learn-github-nihildigit-piko",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:56:38.741Z",
-      "repository": "hashicorp/terraform",
-      "learningId": "learn-github-hashicorp-terraform",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T08:15:11.333Z",
-      "repository": "RadixArk/DaisyRose-27B",
-      "learningId": "learn-huggingface-radixark-daisyrose-27b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T08:15:15.367Z",
       "repository": "alejandrobujan/tendedero",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T23:14:26.531Z",
       "repository": "nezhahq/nezha",
       "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:25:09.034Z",
+      "repository": "black-forest-labs/flung-8b",
+      "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:25:17.136Z",
+      "repository": "ZSeven-W/openpencil",
+      "learningId": "learn-github-zseven-w-openpencil",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:25:19.471Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

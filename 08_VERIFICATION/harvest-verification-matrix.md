@@ -17654,3 +17654,6 @@
 | `CYCLE-20261209-IQOB` | `2026-12-09T23:03:50.411Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`53317114...`) |
 | `CYCLE-20261209-WCKC` | `2026-12-09T23:14:25.308Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`1794fab4...`) |
 | `CYCLE-20261209-WDHZ` | `2026-12-09T23:14:26.519Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13236` | Yes (`9cab08fe...`) |
+| `CYCLE-20261209-A599` | `2026-12-09T23:25:09.021Z` | `black-forest-labs/flung-8b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | Yes (`824f22a6...`) |
+| `CYCLE-20261209-ABID` | `2026-12-09T23:25:17.125Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13237` | Yes (`4a3ecdd2...`) |
+| `CYCLE-20261209-ADB8` | `2026-12-09T23:25:19.460Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13238` | Yes (`ab393fc5...`) |

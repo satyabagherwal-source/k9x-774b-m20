@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T22:31:38.010Z",
+  "updated_at": "2026-12-09T23:25:24.478Z",
   "stats": {
-    "total_discovered": 16528,
-    "approved_pending_harvest": 15710,
+    "total_discovered": 16532,
+    "approved_pending_harvest": 15713,
     "harvested_count": 0,
-    "rejected_count": 818,
+    "rejected_count": 819,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15680,
+      "COMMUNITY_AND_EXPERT": 15684,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357920,6 +357920,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
         "fileName": "cloudwego-volo-learnings.md"
+      }
+    },
+    "SRC-49B06ECABB6D": {
+      "id": "SRC-49B06ECABB6D",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261129T000000Z",
+      "title": "https://snapshot.ubuntu.com/ubuntu/20261129T000000Z",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T23:25:24.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-12787CF18B59": {
+      "id": "SRC-12787CF18B59",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261209T000000Z",
+      "title": "https://snapshot.ubuntu.com/ubuntu/20261209T000000Z",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T23:25:24.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-300C32012684": {
+      "id": "SRC-300C32012684",
+      "url": "http://ports.ubuntu.com/ubuntu-ports",
+      "title": "http://ports.ubuntu.com/ubuntu-ports",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T23:25:24.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
+      }
+    },
+    "SRC-614782BACFC2": {
+      "id": "SRC-614782BACFC2",
+      "url": "https://snapshot.ubuntu.com/ubuntu/20261027T000000Z",
+      "title": "https://snapshot.ubuntu.com/ubuntu/20261027T000000Z",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T23:25:24.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
+        "fileName": "zseven-w-openpencil-learnings.md"
       }
     }
   }
