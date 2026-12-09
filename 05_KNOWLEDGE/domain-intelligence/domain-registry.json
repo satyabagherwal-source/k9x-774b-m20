@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T17:41:17.740Z",
+  "last_updated": "2026-12-09T17:55:25.795Z",
   "total_records": 3727,
   "domains": {
     "A": {
@@ -9542,8 +9542,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9fc766147406a4c526bcd9901a32a7d4d2830ceaa3f2c21362d2cb23becf14db",
-      "created_at": "2026-12-09T14:00:07.388Z"
+      "content_hash": "9137d028088329b3e79e172864afd23732601b3bb84d137ef8e20f79e4b5f7ef",
+      "created_at": "2026-12-09T17:55:25.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -38567,10 +38567,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "9345538cf23702b1e82b940b087b86b2693600fd265f05277672a903f770446e",
-      "created_at": "2026-12-09T04:32:16.238Z"
+      "content_hash": "0285c1763703f5714fa65d77f9e437b457e5b7070d523c8d4647a09ff0a45c9f",
+      "created_at": "2026-12-09T17:55:18.478Z"
     },
     "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-learnings-core-invariants",
@@ -38578,8 +38578,8 @@
       "title": "Technical Construction Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-learnings-technical-construction-intelligence-dosco-deeporg-learni.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "994ffa8dd9831003715bb51850e2bbf538b01b1a89e5089dcb2a7742d9cb8656",
-      "created_at": "2026-12-03T00:09:09.624Z"
+      "content_hash": "20c4d820c962f74aab8e6905444495c12e2fb371cdf67f6de1a2b7c1b8609967",
+      "created_at": "2026-12-09T17:55:24.120Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-core-invariants",
@@ -47023,8 +47023,8 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-research-knowledge-intelligence-sand-ai-magi-2-preview.md",
       "repository": "sand-ai/MAGI-2-preview",
-      "content_hash": "4b42a528c8bb7daa9a203e629442307a5ce6ebe3b20bdb4fb3a566cb8d971a9c",
-      "created_at": "2026-12-05T02:02:37.452Z"
+      "content_hash": "3124a91a4ac0b817dc4106808b2443d4fcd2f1a6fa614eedf0a4c0fc2d5479f7",
+      "created_at": "2026-12-09T17:55:08.333Z"
     },
     "DOM-D-B8D29B23": {
       "record_id": "DOM-D-B8D29B23",
@@ -47074,8 +47074,8 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-learnings-research-knowledge-intelligence-hf-sand-ai-m.md",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
-      "content_hash": "6ba18e5b3f7a3fcf4ab8cfa0a8c531e1b3077ba174edeb92ce1c3a41f575e26b",
-      "created_at": "2026-12-05T02:02:56.256Z"
+      "content_hash": "b859277f074da9886d050d1fc977736d7552b843ba651aa80d2f392df9aeaa6d",
+      "created_at": "2026-12-09T17:55:22.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-",

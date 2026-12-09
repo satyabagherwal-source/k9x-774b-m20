@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:41:06.265Z",
+  "last_updated": "2026-12-09T17:55:25.432Z",
   "directives": [
     {
       "id": "CD-001",
@@ -125474,11 +125474,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-T8WS",
+      "id": "CD-HYJE",
       "directive_title": "help cards stop pointing non-admins at the configuration",
       "source_repo": "dosco/deeporg",
-      "source_commit": "3f105de9",
-      "staged_file": "11_INBOX/candidate-directives/CD-T8WS-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "source_commit": "e8e7b1f8",
+      "staged_file": "11_INBOX/candidate-directives/CD-HYJE-help-cards-stop-pointing-non-admins-at-the-configuration.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-09",
@@ -125505,11 +125505,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-TDCI",
+      "id": "CD-I2W7",
       "directive_title": "catalog): help cards stop pointing non-admins at the configuration",
-      "source_repo": "dosco-graphjin-learnings",
+      "source_repo": "dosco-deeporg-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TDCI-catalog-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I2W7-catalog-help-cards-stop-pointing-non-admins-at-the-configuration.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-3IBE",
+      "id": "CD-I453",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-3IBE-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-I453-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128128,6 +128128,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-0E9F2B",
+      "directive_title": "catalog): help cards stop pointing non-admins at the configuration",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-deeporg",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0E9F2B-catalog-help-cards-stop-pointing-non-adm.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-AFC7D1",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AFC7D1-buddy-list-fix-duplicate-and-missing-row.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

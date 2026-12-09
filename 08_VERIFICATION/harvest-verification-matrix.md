@@ -17576,3 +17576,5 @@
 | `CYCLE-20261209-ZC00` | `2026-12-09T17:40:49.152Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`10153655...`) |
 | `CYCLE-20261209-ZITF` | `2026-12-09T17:40:57.987Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13194` | Yes (`65a19cf9...`) |
 | `CYCLE-20261209-ZLVF` | `2026-12-09T17:41:01.947Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`8cd65a6e...`) |
+| `CYCLE-20261209-HQNS` | `2026-12-09T17:55:07.960Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`1f312c08...`) |
+| `CYCLE-20261209-HY8O` | `2026-12-09T17:55:17.784Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13050` | Yes (`ce1852aa...`) |

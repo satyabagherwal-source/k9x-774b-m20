@@ -17609,3 +17609,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-09T17:40:49.157Z |
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `b667e7bc` | Multi-dimensional audit evidence | 2026-12-09T17:40:57.993Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `3b57c014` | Multi-dimensional audit evidence | 2026-12-09T17:41:01.953Z |
+| `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-09T17:55:07.965Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `e8e7b1f8` | Multi-dimensional audit evidence | 2026-12-09T17:55:17.790Z |

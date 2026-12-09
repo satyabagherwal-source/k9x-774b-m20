@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T17:41:17.740Z",
+  "last_updated": "2026-12-09T17:55:26.448Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fc766147406a4c526bcd9901a32a7d4d2830ceaa3f2c21362d2cb23becf14db",
+      "content_hash": "9137d028088329b3e79e172864afd23732601b3bb84d137ef8e20f79e4b5f7ef",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:00:07.388Z"
+      "persisted_at": "2026-12-09T17:55:25.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "10f163c53b6ca60414f3c4930721e7f1e969b6dfdfe9d6a709876148b6594dc5",
+      "content_hash": "7dbd21063d31595b53836b9d03c511bc9400b3a279ad6499688824edad820fd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T14:00:07.936Z"
+      "persisted_at": "2026-12-09T17:55:26.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -325669,13 +325669,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "3f105de9",
-      "content_hash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "e8e7b1f8",
+      "content_hash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -325795,7 +325795,7 @@
         {
           "number": 13050,
           "title": "help cards stop pointing non-admins at the configuration",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -325803,7 +325803,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:32:15.318Z",
+      "verified_at": "2026-12-09T17:55:17.399Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -325816,25 +325816,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-graphjin-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dosco-deeporg-technical-construction-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Technical Construction Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "3f105de9",
-      "content_hash": "9345538cf23702b1e82b940b087b86b2693600fd265f05277672a903f770446e",
+      "source_version": "e8e7b1f8",
+      "content_hash": "0285c1763703f5714fa65d77f9e437b457e5b7070d523c8d4647a09ff0a45c9f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:32:16.238Z"
+      "persisted_at": "2026-12-09T17:55:18.478Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "3f105de9",
-      "content_hash": "fefff6cc676d04e19432c0168b29dd53715daa0eee422c789390e2bfd3b620e2",
+      "source_version": "e8e7b1f8",
+      "content_hash": "f8dac738e5afd922df9ce1f423f67b7990ce9cef051fc7df2188e0ed23b1eae7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T04:32:16.498Z"
+      "persisted_at": "2026-12-09T17:55:18.766Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -325896,9 +325896,9 @@
       "title": "Technical Construction Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "994ffa8dd9831003715bb51850e2bbf538b01b1a89e5089dcb2a7742d9cb8656",
+      "content_hash": "20c4d820c962f74aab8e6905444495c12e2fb371cdf67f6de1a2b7c1b8609967",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T00:09:09.624Z"
+      "persisted_at": "2026-12-09T17:55:24.120Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg-learnings",
@@ -325908,9 +325908,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "970ddf8a8590143da3705701bbdd5d1a98f6c673738f4f3833aecd7d3e60281f",
+      "content_hash": "ed0132608373e956b93ecee917157b7da0b6d79f09e6cbd7f158039d220b6267",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:14:16.556Z"
+      "persisted_at": "2026-12-09T17:55:24.513Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -365193,7 +365193,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
+      "content_hash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
       "dossier_path": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md",
       "promoted_rules": [],
@@ -365202,7 +365202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:02:36.651Z",
+      "verified_at": "2026-12-09T17:55:07.602Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -365219,9 +365219,9 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "repository": "sand-ai/MAGI-2-preview",
       "source_version": "hf-sand-ai-magi-2-preview",
-      "content_hash": "4b42a528c8bb7daa9a203e629442307a5ce6ebe3b20bdb4fb3a566cb8d971a9c",
+      "content_hash": "3124a91a4ac0b817dc4106808b2443d4fcd2f1a6fa614eedf0a4c0fc2d5479f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:02:37.452Z"
+      "persisted_at": "2026-12-09T17:55:08.333Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sand-ai-magi-2-preview-learnings-core-invaria",
@@ -365231,9 +365231,9 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ba18e5b3f7a3fcf4ab8cfa0a8c531e1b3077ba174edeb92ce1c3a41f575e26b",
+      "content_hash": "b859277f074da9886d050d1fc977736d7552b843ba651aa80d2f392df9aeaa6d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:02:56.256Z"
+      "persisted_at": "2026-12-09T17:55:22.775Z"
     },
     "rule-10637": {
       "learning_id": "rule-10637",
@@ -456577,26 +456577,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13050,
       "title": "help cards stop pointing non-admins at the configuration",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "3f105de9",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "e8e7b1f8",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-09T04:32:15.318Z"
+      "verified_at": "2026-12-09T17:55:17.399Z"
     },
     "candidate_directive-help-cards-stop-pointing-non-admins-at-the-configuration": {
       "item_id": "candidate_directive-help-cards-stop-pointing-non-admins-at-the-configuration",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T8WS-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HYJE-help-cards-stop-pointing-non-admins-at-the-configuration.md",
       "title": "help cards stop pointing non-admins at the configuration",
       "repository": "dosco/deeporg",
-      "source_version": "3f105de9",
-      "content_hash": "d34dee56b4d2a873ad55299d6cac1c6aefd230245d41d775590a2ef5ea3a591c",
+      "source_version": "e8e7b1f8",
+      "content_hash": "15cc6b88e9ebd6b7a33735b3104281e3ec12d8439d10ae9c68c8be0d5fc52778",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:32:15.969Z"
+      "persisted_at": "2026-12-09T17:55:18.176Z"
     },
     "candidate_directive-mobile-ios-swiftui-form-avaudioengine": {
       "item_id": "candidate_directive-mobile-ios-swiftui-form-avaudioengine",
@@ -456614,13 +456614,13 @@
       "item_id": "candidate_directive-catalog-help-cards-stop-pointing-non-admins-at-the-configuration",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TDCI-catalog-help-cards-stop-pointing-non-admins-at-the-configuration.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I2W7-catalog-help-cards-stop-pointing-non-admins-at-the-configuration.md",
       "title": "catalog): help cards stop pointing non-admins at the configuration",
-      "repository": "dosco-graphjin-learnings",
+      "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "59a503b25e5578f66a26fd8328c18c59cf61a386bdb849c814195866c3b406a3",
+      "content_hash": "f9ecdb6f3fe55715031644c13521a20503670a909cf4cd03010ca05ed29e3516",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T04:32:21.718Z"
+      "persisted_at": "2026-12-09T17:55:23.822Z"
     },
     "rule-13051": {
       "learning_id": "rule-13051",
@@ -460456,13 +460456,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3IBE-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-I453-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "032a46035eb513300aef1b23af2c1e4aee1ca7ae862010e2c09ffe7eae7f97e8",
+      "content_hash": "f169628212b6df8c490e3a87982823ec4cb4f86c1f2373611714b549a79d276f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:00:07.034Z"
+      "persisted_at": "2026-12-09T17:55:25.432Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460472,9 +460472,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2d8b36554ecd3b3f86cfa50a0fcf10130d85c04ae5eeb70a2e2a8478b7af17b",
+      "content_hash": "65db81b07ec7ce5ea0ad3e292f71a414c1e2a4ab8650e29fd88ca0f964f2932d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T14:00:07.685Z"
+      "persisted_at": "2026-12-09T17:55:26.188Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",

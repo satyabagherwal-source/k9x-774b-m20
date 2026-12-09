@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T17:41:01.963Z",
+  "last_updated": "2026-12-09T17:55:17.801Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "80e18b2aca94db018215c854f4ab93ed3f8ae419d756700df018c919e1b5778a",
-      "verified_at": "2026-12-09T04:32:15.660Z",
+      "content_hash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
+      "verified_at": "2026-12-09T17:55:17.800Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:32:15.660Z"
+      "last_updated": "2026-12-09T17:55:17.800Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
@@ -20391,14 +20391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sand-ai-magi-2-preview",
-      "content_hash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
-      "verified_at": "2026-12-05T02:02:37.060Z",
+      "content_hash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
+      "verified_at": "2026-12-09T17:55:07.976Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:02:37.060Z"
+      "last_updated": "2026-12-09T17:55:07.976Z"
     },
     "kividbio/kividb": {
       "repository": "kividbio/kividb",

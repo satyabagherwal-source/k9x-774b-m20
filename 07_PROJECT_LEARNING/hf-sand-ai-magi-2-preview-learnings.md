@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sand-ai-m`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T02:02:36.180Z  
+> **Timestamp**: 2026-12-09T17:55:07.129Z  
 > **Learning ID**: `learn-huggingface-sand-ai-magi-2-preview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sand-ai/MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T02:02:36.050Z  
+> **Harvest Timestamp**: 2026-12-09T17:55:07.004Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 523 likes
+- **Stars / Engagement**: 0 downloads | 590 likes
 
 ---
 

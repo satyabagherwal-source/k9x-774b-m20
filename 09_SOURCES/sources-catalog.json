@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "f6ed5718",
+    "sourceVersion": "e8e7b1f8",
     "license": "Apache-2.0",
-    "contentHash": "9832de5e9ea6712609bbb9575a2214d5de2dffe005ebd3d240081ccb64037889",
-    "lastHarvestedAt": "2026-12-08T19:14:08.649Z",
+    "contentHash": "ce1852aa9b2520238652e2125a4e1c7d4fb671e432addfcee1ad87af8e81ca77",
+    "lastHarvestedAt": "2026-12-09T17:55:17.790Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {
@@ -13515,8 +13515,8 @@
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2-preview",
     "sourceVersion": "hf-sand-ai-magi-2-preview",
     "license": "Open-Source",
-    "contentHash": "4cb144abd85f141eb0d40e29a98608ed9f4d8fdbb9234f6aa26ba2fee6b94f26",
-    "lastHarvestedAt": "2026-12-05T02:02:37.048Z",
+    "contentHash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
+    "lastHarvestedAt": "2026-12-09T17:55:07.965Z",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview"
   },
   "kividbio-kividb": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:41:01.959Z",
-  "total_cycles_completed": 16599,
-  "total_learnings_persisted": 16599,
-  "total_rules_promoted": 14286,
+  "last_updated": "2026-12-09T17:55:17.797Z",
+  "total_cycles_completed": 16601,
+  "total_learnings_persisted": 16601,
+  "total_rules_promoted": 14287,
   "history": [
-    {
-      "timestamp": "2026-12-09T03:46:01.428Z",
-      "repository": "ConceptCountry/qwen-concept-27b",
-      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:46:05.111Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T03:46:09.911Z",
       "repository": "Saffsanity/sill",
@@ -1403,6 +1389,20 @@
       "repository": "RustCrypto/hashes",
       "learningId": "learn-github-rustcrypto-hashes",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:55:07.973Z",
+      "repository": "sand-ai/MAGI-2-preview",
+      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:55:17.797Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
