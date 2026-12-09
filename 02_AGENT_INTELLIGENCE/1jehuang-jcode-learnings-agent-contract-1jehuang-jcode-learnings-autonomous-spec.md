@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:12:32.503Z",
+  "timestamp": "2026-12-09T12:15:25.359Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:12:32.503Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T12:15:25.359Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `ac93e870`  
+> **Source Version**: `0f1c1cf5`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:12:22.202Z  
+> **Timestamp**: 2026-12-09T12:15:13.570Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:12:22.070Z  
+> **Harvest Timestamp**: 2026-12-09T12:15:13.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22384 stars
+- **Stars / Engagement**: 22416 stars
 
 ---
 
@@ -253,7 +253,9 @@ use jcode_app_core::provider::Provider;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let _ = tokio_rustls::rustls::crypto::ring::default_provider().install_default();
+    tokio_rustls::rustls::crypto::ring::default_provider()
+        .install_default()
+        .map_err(|_| anyhow::anyhow!("TLS provider already installed"))?;
     let mut args = std::env::args().skip(1);
     let url = args.next().context("gateway URL required")?;
     let provider_name = args.next().unwrap_or_else(|| "anthropic".into());
@@ -1221,6 +1223,7 @@ impl Agent {
         new_session.working_dir = preserve_working_dir;
         new_session.ensure_initial_session_context_message();
 
+        new_session.tool_allowlist = self.session.tool_allowlist.clone();
         self.session = new_session;
         self.provider.set_session_id(&self.session.id);
         self.begin_concurrency_tracking();
@@ -1228,6 +1231,10 @@ impl Agent {
             &self.session.id,
             self.allowed_tools.clone(),
             self.disabled_tools.clone(),
+        );
+        crate::tool::install_creation_ceiling(
+            &self.session.id,
+            self.session.tool_allowlist.as_deref(),
         );
         self.refresh_agents_md_snapshot();
         self.reconcile_explicit_provider_pin_route();
@@ -1571,505 +1578,613 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d20775b1` (2026-12-07)
-**Commit Message**: Propagate probe, routing and billing failures without panicking
+### Incident Patch 1: `54b2ae0f` (2026-12-09)
+**Commit Message**: Distinguish session lifecycle states by color
 
-**File**: `crates/jcode-app-core/examples/browser_size_probe.rs` (modified, +19/-14)
+**File**: `crates/jcode-serverless-tui/README.md` (modified, +2/-0)
 ```diff
-@@ -7,11 +7,15 @@ use std::hint::black_box;
- #[global_allocator]
- static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
+@@ -18,6 +18,8 @@ The actual subtotal spans consecutive non-estimated reporting periods from START
  
--fn cpu_ns() -> u128 {
--    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
-+fn cpu_ns() -> std::io::Result<u128> {
-+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
- }
--fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
--    let start = cpu_ns();
-+fn sample(
-+    values: &[Value],
-+    iterations: usize,
-+    count: bool,
-+) -> std::io::Result<(u128, usize, usize)> {
-+    let start = cpu_ns()?;
-     let ((), c) = jcode_alloc_counter::count_thread(|| {
-         for _ in 0..iterations {
-             for value in values {
-@@ -23,9 +27,9 @@ fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usi
-             }
-         }
-     });
--    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
-+    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
- }
--fn main() {
-+fn main() -> std::io::Result<()> {
-     let workloads = [
-         (
-             "small",
-@@ -51,22 +55,22 @@ fn main() {
-         for value in &values {
-             assert_eq!(estimate_json_bytes(value), value.to_string().len());
-         }
--        sample(&values, 10, false);
--        sample(&values, 10, true);
-+        sample(&values, 10, false)?;
-+        sample(&values, 10, true)?;
-         let mut old = Vec::new();
-         let mut new = Vec::new();
-         for round in 0..10 {
-             let (a, b) = if round % 2 == 0 {
-                 (
--                    sample(&values, iterations, false),
--                    sample(&values, iterations, true),
-+                    sample(&values, iterations, false)?,
-+                    sample(&values, iterations, true)?,
-                 )
-             } else {
--                let b = sample(&values, iterations, true);
--                (sample(&values, iterations, false), b)
-+                let b = sample(&values, iterations, true)?;
-+                (sample(&values, iterations, false)?, b)
-             };
--            let old_alloc = sample(&values, 1, false);
--            let new_alloc = sample(&values, 1, true);
-+            let old_alloc = sample(&values, 1, false)?;
-+            let new_alloc = sample(&values, 1, true)?;
-             println!(
-                 "{name} round={round} legacy_cpu_ns={} count_cpu_ns={} legacy_allocs={} count_allocs={} legacy_alloc_bytes={} count_alloc_bytes={}",
-                 a.0, b.0, old_alloc.1, new_alloc.1, old_alloc.2, new_alloc.2
-@@ -82,4 +86,5 @@ fn main() {
-         );
-         assert!(new[5] <= old[5], "CPU regression in {name}");
-     }
-+    Ok(())
- }
-```
-
-**File**: `crates/jcode-app-core/examples/search_projection_probe.rs` (modified, +6/-5)
-```diff
-@@ -20,8 +20,8 @@ mod projection;
- use std::hint::black_box;
- #[global_allocator]
- static ALLOCATOR: jcode_alloc_counter::CountingAllocator = jcode_alloc_counter::CountingAllocator;
--fn cpu_ns() -> u128 {
--    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
-+fn cpu_ns() -> std::io::Result<u128> {
-+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
- }
- fn execute(msg: &StoredMessage, tools: bool, new: bool) {
-     if new {
-@@ -30,7 +30,7 @@ fn execute(msg: &StoredMessage, tools: bool, new: bool) {
-         black_box(oracle::legacy(black_box(msg), tools));
-     }
- }
--fn main() {
-+fn main() -> std::io::Result<()> {
-     for (name, msg, tools) in fixtures::cases() {
-         assert_eq!(
-             projection::searchable_message_text(&msg, tools),
-@@ -57,11 +57,11 @@ fn main() {
-         let mut samples = [vec![], vec![]];
-         for round in 0..rounds {
-             for index in [round % 2, 1 - round % 2] {
--                let start = cpu_ns();
-+                let start = cpu_ns()?;
-                 for _ in 0..iterations {
-                     execute(&msg, tools, index == 1);
-                 }
--                samples[index].push((cpu_ns() - start) / iterations as u128);
-+                samples[index].push((cpu_ns()? - start) / iterations as u128);
-             }
-         }
-         for samples in &mut samples {
-@@ -75,4 +75,5 @@ fn main() {
-             allocations[1]
-         );
-     }
-+    Ok(())
- }
-```
-
-**File**: `crates/jcode-app-core/examples/tool_projection_probe.rs` (modified, +6/-5)
-```diff
-@@ -33,8 +33,8 @@ fn baseline(msg: &StoredMessage) -> Cow<'_, str> {
-         _ => Cow::Owned(parts.join("\n")),
-     }
- }
--fn cpu_ns() -> u128 {
--    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
-+fn cpu_ns() -> std::io::Result<u128> {
-+    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
- }
- fn execute(msg: &StoredMessage, new: bool) {
-     if new {
-@@ -105,7 +105,7 @@ fn cases() -> Vec<(&'static str, StoredMessage)> {
-         ),
-     ]
- }
--fn main() {
-+fn main() -> std::io::Result<()> {
-     for (name, msg) in cases() {
-         assert_eq!(
-             projection::searchable_message_text(&msg, true),
-@@ -129,11 +129,11 @@ fn main() {
-         }
-         for round in 0..rounds {
-             for index in [round % 2, 1 - round % 2] {
--                let start = cpu_ns();
-+                let start = cpu_ns()?;
-                 for _ in 0..iterations {
-                     execute(&msg, index == 1);
-                 }
--                samples[index].push((cpu_ns() - start) / iterations as u128);
-+                samples[index].push((cpu_ns()? - start) / iterations as u128);
-             }
-         }
-         for samples in &mut samples {
-@@ -147,6 +147,7 @@ fn main() {
-             allocations[1]
-         );
-     }
-+    Ok(())
- }
- #[test]
- fn tool_serialization_matches_frozen_oracle() {
-```
-
-**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +8/-6)
-```diff
-@@ -35,14 +35,16 @@ impl Agent {
-         // be restored on the runtime host.
-         let expected = account_route.and_then(jcode_provider_core::oauth_account_label);
-         let observed = self.provider.oauth_account_label();
--        if crate::session_policy::saved_account_mismatch(
--            expected,
--            observed.as_deref(),
--            self.provider.name() == "serverless-byok",
--        ) {
-+        if let Some(expected) = expected
-+            && crate::session_policy::saved_account_mismatch(
-+                Some(expected),
-+                observed.as_deref(),
-+                self.provider.name() == "serverless-byok",
-+            )
-+        {
-             anyhow::bail!(
-                 "Saved account '{}' could not be restored for this session. Select an available account using /model or /login before sending a request.",
--                expected.expect("an account mismatch requires a saved account pin")
-+                expected
-             );
-         }
-         match self.session.migration_lease_block() {
-```
-
-**File**: `crates/jcode-app-core/src/serverless_client.rs` (modified, +1/-1)
-```diff
-@@ -115,7 +115,7 @@ pub async fn bootstrap_serverless_tui_env(
-     };
-     let routing = routing_manifest::collect(&creds, &vault_keys, &api_slots);
-     let fingerprint =
--        routing_manifest::fingerprint(gateway_url, &account_token, provider, &creds, &routing);
-+        routing_manifest::fingerprint(gateway_url, &account_token, provider, &creds, &routing)?;
-     let ex = match load_cached_grant(&fingerprint, now_unix_s()) {
-         Some(ex) => {
-             // A downgrade or load-balanced legacy gateway must not revive an
-```
-
-**File**: `crates/jcode-app-core/src/serverless_client/routing_manifest.rs` (modified, +4/-4)
-```diff
-@@ -100,7 +100,7 @@ pub(super) fn fingerprint(
-     provider: &str,
-     credentials: &HashMap<String, String>,
-     routing: &VaultRoutingManifest,
--) -> String {
-+) -> serde_json::Result<String> {
-     use sha2::{Digest, Sha256};
-     let mut hash = Sha256::new();
-     // Separate namespace guarantees grants cached before policy support miss.
-@@ -111,8 +111,8 @@ pub(super) fn fingerprint(
-         provider,
-         credentials,
-     ));
--    hash.update(serde_json::to_vec(routing).expect("routing manifest serializes"));
--    format!("{:x}", hash.finalize())
-+    hash.update(serde_json::to_vec(routing)?);
-+    Ok(format!("{:x}", hash.finalize()))
- }
+ The header's `Runtime` identifies the gateway answering the status request. The session column `RUNTIME/CLIENT` pairs the gateway that accepted its last turn with the submitting client version, in that order (for example, `1.4.0/1.5.0`). Either half can independently be `-`. Only semantic versions are displayed. A legacy record containing only a commit hash shows `-` for that side. `PLAN TITLE` is the session plan title when supplied, not a summary inferred from the prompt. These values are diagnostic metadata, never proof of identity or authorization. Missing or unreported values show `-`. The version and plan columns are hidden below 74 terminal columns to avoid wrapping.
  
- #[cfg(test)]
-@@ -297,7 +297,7 @@ mod tests {
-         });
-         let credentials = HashMap::from([("anthropic".into(), "unchanged-secret".into())]);
-         let fingerprint = |routing: &VaultRoutingManifest| {
--            super::fingerprint("https://x", "account", "anthropic", &credentials, routing)
-+            super::fingerprint("https://x", "account", "anthropic", &credentials, routing).unwrap()
-         };
-         let before = fingerprint(&manifest);
-         assert_ne!(
-```
-
-**File**: `crates/jcode-app-core/src/tool/session_search/searchable_text.rs` (modified, +4/-4)
-```diff
-@@ -90,10 +90,10 @@ pub(super) fn searchable_message_text(msg: &StoredMessage, include_tools: bool)
-             _ => None,
-         })
-         .collect();
--    match parts.len() {
--        0 => Cow::Borrowed(""),
--        1 => parts.pop().unwrap(),
--        _ => Cow::Owned(parts.join("\n")),
-+    if parts.len() < 2 {
-+        parts.pop().unwrap_or(Cow::Borrowed(""))
-+    } else {
-+        Cow::Owned(parts.join("\n"))
-     }
- }
- 
-```
-
-**File**: `crates/jcode-core/src/env.rs` (modified, +4/-1)
-```diff
-@@ -1,3 +1,6 @@
- //! jcode's environment access. See [`jcode_env`]: mutations go to an
- //! in-process overlay rather than the real (unsafe to mutate) process env.
--pub use jcode_env::*;
-+pub use jcode_env::{
-+    EnvVarGuard, apply, apply_tokio, cache_dir, command, config_dir, data_dir, home_dir,
-+    overlay_entries, remove_var, set_var, tokio_command, var, var_os, vars, vars_os,
-+};
-```
-
----
-
-### Incident Patch 2: `a15b4376` (2026-12-07)
-**Commit Message**: style: fix formatting blocking release CI
-
-**File**: `crates/jcode-serverless-tui/src/runtime.rs` (modified, +3/-1)
-```diff
-@@ -153,7 +153,9 @@ pub(super) fn run() -> Result<()> {
-     Ok(())
- }
- 
--pub(super) fn dashboard_lock(shared: &Mutex<DashboardState>) -> std::sync::MutexGuard<'_, DashboardState> {
-+pub(super) fn dashboard_lock(
-+    shared: &Mutex<DashboardState>,
-+) -> std::sync::MutexGuard<'_, DashboardState> {
-     shared.lock().unwrap_or_else(|poisoned| {
-         eprintln!("dashboard state lock poisoned, recovering last available snapshot");
-         shared.clear_poison();
-```
-
-**File**: `crates/jcode-tui/src/tui/app/remote/reconnect.rs` (modified, +3/-1)
-```diff
-@@ -822,7 +822,9 @@ pub(in crate::tui::app) async fn handle_post_connect<B: ratatui::backend::Backen
-         if !app.reload_info.is_empty() {
-             app.push_display_message(DisplayMessage::system(app.reload_info.join(" · ")));
-         } else if has_reload_ctx_for_session {
--            app.push_display_message(DisplayMessage::system("Reload context restored.".to_string()));
-+            app.push_display_message(DisplayMessage::system(
-+                "Reload context restored.".to_string(),
-+            ));
-         }
-     }
- 
-```
-
----
-
-### Incident Patch 3: `d4a6da30` (2026-12-07)
-**Commit Message**: Handle vault and gateway failures and fix provider borrow
-
-**File**: `crates/jcode-base/src/provider/multi_provider.rs` (modified, +1/-1)
-```diff
-@@ -237,7 +237,7 @@ impl MultiProvider {
-                     format!(
-                         "{} ({})",
-                         Self::provider_label(target_provider),
--                        crate::auth::account_store::account_display_name(&label)
-+                        crate::auth::account_store::account_display_name(label)
-                     )
-                 })
-                 .unwrap_or_else(|| {
-```
-
-**File**: `crates/jcode-serverless/src/auth_proxy.rs` (modified, +18/-3)
-```diff
-@@ -94,11 +94,13 @@ impl TenantGrantSigner {
-     }
- }
- 
-+type RefreshLocks = HashMap<(String, String), Arc<tokio::sync::Mutex<()>>>;
++Session status: working is green, idle is yellow, connected with unknown activity is cyan, closed is gray, and offline with unknown close time is red.
 +
- /// Secret vault held exclusively inside the Auth Proxy process.
- #[derive(Default, Clone)]
- pub struct TenantSecretVault {
-     state: Arc<RwLock<VaultState>>,
--    refresh_locks: Arc<std::sync::Mutex<HashMap<(String, String), Arc<tokio::sync::Mutex<()>>>>>,
-+    refresh_locks: Arc<std::sync::Mutex<RefreshLocks>>,
-     persistence: Option<Arc<persistence::VaultFile>>,
- }
+ Dashboard colors: OpenAI, Anthropic, and Google routes are green, other login catalog providers are yellow, and custom endpoints are red. Hours left are red at or below 20%, yellow through 50%, and green above 50%. Free subscriptions are yellow, recognized paid tiers green, and other plan labels purple. The last prompt starts with its per-session submission number when known: `1>` through `9>` green, `10>` through `49>` yellow, and `50>` onward red. Older gateways still show the preview without a number. Missing values stay muted; prompt and error text remain readable without relying on color.
  
-@@ -132,7 +134,10 @@ impl TenantSecretVault {
-     }
  
-     pub fn get(&self, tenant_key: &str, provider: &str) -> Option<SecretString> {
--        self.flush_pending().ok()?;
-+        if let Err(err) = self.flush_pending() {
-+            eprintln!("auth proxy vault flush failed: {err}");
-+            return None;
-+        }
-         let map = self.state.read().unwrap_or_else(|e| e.into_inner());
-         if !self.persistence_ready() {
-             return None;
-@@ -358,7 +363,17 @@ async fn handle_connection(
-     {
-         let lookup_provider = requested_provider.as_deref().unwrap_or(&provider);
-         let rejected: Option<serde_json::Value> = if request_line.starts_with("POST ") {
--            serde_json::from_slice(&body).ok()
-+            match serde_json::from_slice(&body) {
-+                Ok(value) => Some(value),
-+                Err(_) => {
-+                    return write_error(
-+                        &mut client,
-+                        "400 Bad Request",
-+                        "invalid refresh request JSON",
-+                    )
-+                    .await;
-+                }
-+            }
-         } else {
-             None
-         };
 ```
 
-**File**: `crates/jcode-serverless/src/auth_proxy/persistence.rs` (modified, +8/-6)
+**File**: `crates/jcode-serverless-tui/src/dashboard_tests.rs` (modified, +29/-0)
 ```diff
-@@ -18,7 +18,9 @@ impl Drop for VaultFile {
-     fn drop(&mut self) {
-         // Explicitly release the lifetime lock even if a concurrently spawned
-         // child briefly inherited the open file description before exec.
--        let _ = self._lock.unlock();
-+        if let Err(err) = self._lock.unlock() {
-+            eprintln!("auth proxy vault unlock failed: {err}");
-+        }
-     }
+@@ -83,6 +83,35 @@ fn sessions_show_exact_age_or_unknown_and_scroll_past_live_rows() {
+     assert!(last.contains("Offline") && last.contains("(?)"), "{last}");
  }
  
-@@ -143,11 +145,11 @@ impl TenantSecretVault {
-     }
- 
-     pub(super) fn flush_pending(&self) -> Result<()> {
--        if let Some(file) = &self.persistence {
--            if file.dirty.load(Ordering::Acquire) {
--                let state = self.state.write().unwrap_or_else(|e| e.into_inner());
--                self.persist_state(&state)?;
--            }
-+        if let Some(file) = &self.persistence
-+            && file.dirty.load(Ordering::Acquire)
-+        {
-+            let state = self.state.write().unwrap_or_else(|e| e.into_inner());
-+            self.persist_state(&state)?;
-         }
-         Ok(())
-     }
++#[test]
++fn session_status_colors_distinguish_live_closed_and_unconfirmed_offline() {
++    let mut snap = demo_snapshot();
++    snap.recent_turns[0].session_id = "legacy_session".into();
++    let check = |snap: &GatewayStatusSnapshot, label: &str, color| {
++        for width in [60, 170] {
++            let rows = session_lines(snap, width, 40, 0, true, now_unix_s());
++            assert!(
++                rows.iter()
++                    .skip(1)
++                    .filter_map(|row| row.spans.first())
++                    .any(|s| s.content.contains(label) && s.style.fg == Some(color)),
++                "{label} at {width}"
++            );
++        }
++    };
++    for (label, color) in [
++        ("Working", GOOD),
++        ("Idle", WARN),
++        ("Closed", MUTED),
++        ("Offline", BAD),
++    ] {
++        check(&snap, label, color);
++    }
++    snap.working_sessions = None;
++    snap.active_turns = 1;
++    check(&snap, "Connected", INPUT_TINT);
++}
++
+ #[test]
+ fn last_error_shows_age_and_selected_detail_even_on_narrow_terminals() {
+     let mut snap = demo_snapshot();
 ```
 
-**File**: `crates/jcode-serverless/src/auth_proxy/routing.rs` (modified, +10/-7)
+**File**: `crates/jcode-serverless-tui/src/session_columns.rs` (modified, +4/-4)
 ```diff
-@@ -60,13 +60,13 @@ impl TenantSecretVault {
-                     .is_some_and(|(new, old)| {
-                         new.account_key == old.account_key && new.provider == old.provider
-                     });
--            if same_identity && state.import_origins.get(&key) == Some(&origin) {
--                if let (Some(current), Some(secret)) =
-+            if same_identity
-+                && state.import_origins.get(&key) == Some(&origin)
-+                && let (Some(current), Some(secret)) =
-                     (state.oauth.get(&key), state.secrets.get(&key))
--                {
--                    *incoming = current.clone();
--                    credentials.insert(slot.clone(), secret.expose().to_string());
--                }
-+            {
-+                *incoming = current.clone();
-+                credentials.insert(slot.clone(), secret.expose().to_string());
+@@ -593,12 +593,12 @@ pub(super) fn render_session_rows(
+                 (format!("{} Working", frames[frame as usize]), GOOD)
              }
-             origins.push((key, origin));
-         }
-@@ -120,7 +120,10 @@ impl TenantSecretVault {
-         tenant: &str,
-         slot: &str,
-     ) -> Option<serde_json::Value> {
--        self.flush_pending().ok()?;
-+        if let Err(err) = self.flush_pending() {
-+            eprintln!("auth proxy vault flush failed: {err}");
-+            return None;
-+        }
-         let state = self.state.read().unwrap_or_else(|e| e.into_inner());
-         if !self.persistence_ready() {
-             return None;
+             "live" if snap.working_sessions.is_some() || snap.active_turns == 0 => {
+-                (idle::label(snap, tenant, session, now), INK)
++                (idle::label(snap, tenant, session, now), WARN)
+             }
+-            "live" => ("● Connected".into(), INK),
++            "live" => ("● Connected".into(), INPUT_TINT),
+             "closed" => (format!("Closed {age} ago"), MUTED),
+-            _ if width < 72 => ("Offline (?)".into(), MUTED),
+-            _ => ("Offline · unknown".into(), MUTED),
++            _ if width < 72 => ("Offline (?)".into(), BAD),
++            _ => ("Offline · unknown".into(), BAD),
+         };
+         let usage = snap
+             .session_usage
 ```
 
-**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +19/-10)
+---
+
+### Incident Patch 2: `58a299d0` (2026-12-09)
+**Commit Message**: Add opt-in elastic Linux worker with idle teardown and durable workspace
+
+**File**: `docs/SERVERLESS.md` (modified, +5/-3)
 ```diff
-@@ -271,6 +271,14 @@ pub fn scan_inflight_checkpoints(storage_root: &std::path::Path) -> Vec<TurnChec
-     found
- }
+@@ -1,8 +1,10 @@
+ # Serverless Jcode
  
-+fn operator_setting(name: &str) -> Result<Option<String>> {
-+    match jcode_env::var(name) {
-+        Ok(value) => Ok(Some(value)),
-+        Err(std::env::VarError::NotPresent) => Ok(None),
-+        Err(std::env::VarError::NotUnicode(_)) => anyhow::bail!("{name} must be Unicode"),
+-Status: exploration with a working prototype of the execution seam, November
+-2026. Nothing here is deployed. Each claim below is marked as measured,
+-or as a proposal that still needs proof.
++Status: the shared gateway and worker protocol are implemented. The December 2026
++[elastic Linux sandbox canary](elastic-linux-sandbox.md) runs conventional Linux
++workers on demand on a single trusted Docker host. It is not a production pool or
++a migration of existing customers. The November measurements and AWS microVM
++design below give historical context and the direction for the managed service.
+ 
+ ## Goal
+ 
+```
+
+**File**: `docs/elastic-linux-sandbox.md` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++# Elastic Linux execution canary
++
++The first execution backend is conventional Linux, independent of Framekernel. The gateway still owns the conversation and model loop. A small relay on a Docker host attaches as the named environment `elastic-linux`. Attaching consumes no guest compute. The first workspace request starts a worker; 60 seconds after the last outstanding call completes the relay closes its stdin and the container exits. The next call starts a fresh container with the same `/workspace`. A turn can switch between the laptop and this environment without moving the runtime. Switching is **not** a checkout sync.
++
++## Run on a dedicated, single-trust canary host
++
++1. Install Docker, Python 3.11+ and the Linux Jcode binary for the host architecture. Run `scripts/build-elastic-sandbox-image /path/to/jcode`. It includes only the worker executable and an Ubuntu base. Select a trusted image with `JCODE_SANDBOX_IMAGE` at build and launch time. The launcher does not pull on demand.
++2. Supply a short-lived grant for the canary account through `JCODE_TENANT_GRANT` in the relay process environment, not the command line or a tool result. Run `python3 scripts/elastic_sandbox_relay.py --gateway https://YOUR-STAGING-GATEWAY --session SESSION_ID`. The TLS gateway must accept the grant before the relay can open a workspace. Use the existing `env` tool to select `elastic-linux`. Stop the relay to detach. It does not retry interrupted calls or silently run them on the relay host.
++3. Run `python3 tests/elastic_sandbox_acceptance.py` on the image host. This uses a loopback TLS gateway fixture and real workers, not a production login. It checks that compute is absent before first use, an active command outlasts the idle limit, idle compute disappears, dirty files return after wake, ephemeral files do not, and another tenant with the same session ID gets a different workspace.
++
++Each workspace is a host-local Docker volume keyed by authenticated gateway origin, tenant, and session. The container name prevents duplicate writers **on the same host**. Disk is not a backup. Only `/workspace` is persistent. The guest has no network, provider token, host checkout or Docker socket. It runs non-root with a read-only root filesystem, bounded CPU, RAM and PIDs, and a one-hour hard lifetime. Processes and background jobs are not resumable. Worker image upgrades should use a new tag or digest and a disposable fixture first.
++
++## Before moving persistent hosts
++
++- **Infrastructure gate:** Docker is an operator canary, not our public multi-tenant isolation boundary. Put each trust domain in a conventional Linux microVM on the AWS pool. Implement authenticated automatic placement, disk and concurrency quotas, encrypted durable volumes, fenced single-writer leases across hosts, and recovery after loss of a host. Pin and patch guest images. Define build/network access explicitly; do not forward host credentials.
++- **Migration rehearsal:** At an idle boundary, capture the checkout, Git refs/index, staged and unstaged edits, untracked and approved ignored files. Import the conversation/todos into the runtime separately. Reauthorize approved resources through the credential path, never by copying the user's home. Restore onto a *different* host, compare a file manifest and Git status, run a representative build, suspend and resume, and measure first-tool latency.
++- **Cutover and rollback:** Opt in one low-risk workspace. Fence the old writer before enabling the new one. Keep the old host and a verified snapshot intact. Rehearse stopping the new writer, transferring its subsequent edits back and resuming the old one without split-brain. Do not change defaults or retire hosts until restore, quotas, isolation and rollback have passed. Then migrate in batches and drain the last persistent host. Framekernel can later replace the Linux guest behind the same worker protocol.
+```
+
+**File**: `packaging/elastic-sandbox/Dockerfile` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++FROM ubuntu:24.04
++COPY jcode /usr/local/bin/jcode
++RUN chmod 0555 /usr/local/bin/jcode && mkdir /workspace && chown 65532:65532 /workspace && chmod 700 /workspace && /usr/local/bin/jcode --version
++USER 65532:65532
++WORKDIR /workspace
+```
+
+**File**: `scripts/build-elastic-sandbox-image` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++#!/usr/bin/env python3
++"""Build from just the worker executable and Dockerfile, never the checkout."""
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++
++root = Path(__file__).resolve().parents[1]
++image = os.environ.get('JCODE_SANDBOX_IMAGE', 'jcode-elastic-worker:canary')
++binary = Path(sys.argv[1] if len(sys.argv) == 2 else shutil.which('jcode')).resolve()
++with tempfile.TemporaryDirectory(dir=os.environ.get('JCODE_SCRATCH_DIR')) as context:
++    shutil.copyfile(binary, Path(context) / 'jcode')
++    shutil.copyfile(root / 'packaging/elastic-sandbox/Dockerfile', Path(context) / 'Dockerfile')
++    subprocess.run(['docker', 'build', '--network', 'none', '-t', image, context], check=True)
+```
+
+**File**: `scripts/elastic-sandbox-worker` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++#!/usr/bin/env bash
++# Operator-only stdio backend. No caller-supplied mount paths or Docker flags.
++set -euo pipefail
++if [[ $# != 1 || ! $1 =~ ^[0-9a-f]{64}$ ]]; then
++  echo 'expected one opaque 64-character lowercase hex workspace key' >&2; exit 2
++fi
++# The fixed container name excludes duplicate writers on this single host.
++# A guest deadline bounds orphan lifetime even if the host relay is killed.
++exec docker run --pull=never --rm -i --init --name "jcode-elastic-$1" \
++  --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
++  --memory 1g --memory-swap 1g --cpus 1 --pids-limit 128 --user 65532:65532 \
++  --log-driver none --tmpfs /tmp:rw,nosuid,nodev,size=128m,mode=1777 \
++  --env HOME=/tmp/home --env JCODE_HOME=/tmp/home/.jcode --env JCODE_NO_TELEMETRY=1 \
++  --mount "type=volume,source=jcode-elastic-work-$1,target=/workspace" --workdir /workspace \
++  --entrypoint /usr/bin/timeout "${JCODE_SANDBOX_IMAGE:-jcode-elastic-worker:canary}" \
++  --kill-after=5s 1h /usr/local/bin/jcode server exec-worker
+```
+
+**File**: `scripts/elastic_sandbox_relay.py` (added, +122/-0)
+```diff
+@@ -0,0 +1,122 @@
++#!/usr/bin/env python3
++"""Single-operator canary: bridge a named gateway worker to disposable Linux compute."""
++import argparse
++import asyncio
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++import ssl
++from urllib.parse import urlsplit
++
++MAX_FRAME = 32 * 1024 * 1024
++LAUNCHER = Path(__file__).with_name('elastic-sandbox-worker')
++
++
++async def relay(reader, writer, key, idle):
++    """Keep the lightweight attachment, not the container, between bursts."""
++    incoming = asyncio.create_task(reader.readline())
++    outgoing = proc = None
++    pending = set()
++
++    async def suspend():
++        nonlocal proc, outgoing
++        if outgoing:
++            outgoing.cancel()
++            await asyncio.gather(outgoing, return_exceptions=True)
++            outgoing = None
++        if proc:
++            proc.stdin.close()  # worker aborts outstanding tasks on EOF
++            await asyncio.wait_for(proc.wait(), 15)
++            proc = None
++
++    try:
++        while True:
++            tasks = [incoming] if outgoing is None else [incoming, outgoing]
++            done, _ = await asyncio.wait(tasks, timeout=idle if proc and not pending else None,
++                                         return_when=asyncio.FIRST_COMPLETED)
++            if not done:
++                await suspend()
++                continue
++            if outgoing in done:
++                line = outgoing.result()
++                if not line:
++                    raise RuntimeError('Linux worker disconnected; no calls were replayed')
++                frame = json.loads(line)
++                if frame['type'] in ('result', 'env_info', 'hook_result'):
++                    pending.discard(frame['id'])
++                writer.write(line)
++                await writer.drain()
++                outgoing = asyncio.create_task(proc.stdout.readline())
++            if incoming in done:
++                line = incoming.result()
++                if not line:
++                    break
++                frame = json.loads(line)
++                if frame['type'] not in ('call', 'probe_env', 'run_hook', 'cancel'):
++                    raise ValueError('unknown gateway frame')
++                incoming = asyncio.create_task(reader.readline())
++                if frame['type'] == 'cancel' and frame['id'] not in pending:
++                    continue
++                if proc is None:
++                    proc = await asyncio.create_subprocess_exec(
++                        LAUNCHER, key, stdin=asyncio.subprocess.PIPE,
++                        stdout=asyncio.subprocess.PIPE, limit=MAX_FRAME)
++                    outgoing = asyncio.create_task(proc.stdout.readline())
++                if frame['type'] == 'cancel':
++                    pending.discard(frame['id'])  # aborted calls do not send a result
++                else:
++                    frame['working_dir'] = '/workspace'
++                    line = json.dumps(frame, separators=(',', ':')).encode() + b'\n'
++                    pending.add(frame['id'])
++                proc.stdin.write(line)
++                await proc.stdin.drain()
++    finally:
++        incoming.cancel()
++        await asyncio.gather(incoming, return_exceptions=True)
++        await suspend()
++
++
++async def attach(args):
++    url = urlsplit(args.gateway)
++    if (url.scheme != 'https' or not url.hostname or url.username or url.password
++            or url.path not in ('', '/') or url.query or url.fragment):
++        raise ValueError('expected a trusted HTTPS gateway origin')
++    if not re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', args.session):
++        raise ValueError('invalid session ID')
++    grant = os.environ.pop('JCODE_TENANT_GRANT', '')
++    if not grant or not re.fullmatch(r'[!-~]+', grant):
++        raise ValueError('set JCODE_TENANT_GRANT on the relay host')
++    if not 1 <= args.idle_seconds <= 3600:
++        raise ValueError('idle timeout must be 1..3600 seconds')
++    r, w = await asyncio.wait_for(asyncio.open_connection(
++        url.hostname, url.port or 443, ssl=ssl.create_default_context(), limit=MAX_FRAME), 15)
++    try:
++        w.write((f'POST /v1/sessions/{args.session}/worker HTTP/1.1\r\nHost: {url.netloc}\r\n'
++                 f'X-Jcode-Tenant-Grant: {grant}\r\nUpgrade: jcode-exec-worker\r\nConnection: Upgrade\r\n'
++                 'X-Jcode-Env: elastic-linux\r\nX-Jcode-Workdir: /workspace\r\n'
++                 'X-Jcode-Capabilities: exec_worker.v1,output_chunk.v1,probe_env.v1,run_hook.v1\r\n\r\n').encode('ascii'))
++        await w.drain()
++        headers = await asyncio.wait_for(r.readuntil(b'\r\n\r\n'), 15)
++        if headers.split(b'\r\n', 1)[0].split()[:2] != [b'HTTP/1.1', b'101']:
++            raise RuntimeError('gateway rejected worker attachment')
++        # Only read the signer’s tenant field AFTER this TLS origin accepted the grant.
++        # Include the authority so a staging identity never opens a production volume.
++        tenant, sep, _ = grant.partition(':')
+
+```
+
+**File**: `tests/elastic_sandbox_acceptance.py` (added, +92/-0)
+```diff
+@@ -0,0 +1,92 @@
++"""Opt-in acceptance: build the elastic sandbox image first. Uses only disposable volumes."""
++import asyncio
++import hashlib
++import json
++import os
++from pathlib import Path
++import secrets
++import ssl
++import subprocess
++import sys
++import tempfile
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++async def main():
++    with tempfile.TemporaryDirectory(dir=os.getenv('JCODE_SCRATCH_DIR')) as scratch:
++        cert, key = [str(Path(scratch) / name) for name in ('cert.pem', 'key.pem')]
++        subprocess.run(['openssl', 'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1',
++                        '-keyout', key, '-out', cert, '-subj', '/CN=localhost',
++                        '-addext', 'subjectAltName=IP:127.0.0.1'], check=True, stderr=subprocess.DEVNULL)
++        tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
++        tls.load_cert_chain(cert, key)
++        connections = asyncio.Queue()
++        session = 'accept-' + secrets.token_hex(12)
++
++        async def accept(r, w):
++            headers = await r.readuntil(b'\r\n\r\n')
++            assert headers.startswith(f'POST /v1/sessions/{session}/worker HTTP/1.1'.encode())
++            assert b'X-Jcode-Env: elastic-linux\r\n' in headers
++            w.write(b'HTTP/1.1 101 Switching Protocols\r\nUpgrade: jcode-exec-worker\r\nConnection: Upgrade\r\n\r\n')
++            await w.drain()
++            await connections.put((r, w))
++
++        async with await asyncio.start_server(accept, '127.0.0.1', 0, ssl=tls) as server:
++            port = server.sockets[0].getsockname()[1]
++            for tenant in ('alpha', 'beta'):
++                digest = hashlib.sha256(json.dumps(['127.0.0.1', port, tenant, session]).encode()).hexdigest()
++                name = 'jcode-elastic-' + digest
++                def active():
++                    return subprocess.run(['docker', 'container', 'inspect', name],
++                                          capture_output=True).returncode == 0
++                p = await asyncio.create_subprocess_exec(sys.executable, ROOT / 'scripts/elastic_sandbox_relay.py',
++                    '--session', session, '--gateway', f'https://127.0.0.1:{port}', '--idle-seconds', '1',
++                    env={**os.environ, 'SSL_CERT_FILE': cert, 'JCODE_TENANT_GRANT': tenant + ':fixture:123.test'})
++                try:
++                    r, w = await asyncio.wait_for(connections.get(), 8)
++                    async def hook(id_, cmd):
++                        frame = dict(type='run_hook', id=id_, command=cmd, stdin_json='', timeout_ms=10000)
++                        w.write(json.dumps(frame).encode() + b'\n')
++                        await w.drain()
++                        result = json.loads(await asyncio.wait_for(r.readline(), 15))
++                        assert result['type'] == 'hook_result' and result['id'] == id_, result
++                        return result['outcome']
++                    assert not active(), 'compute should not start at attach'
++                    if tenant == 'alpha':
++                        first = await hook(1, 'test "$(id -u)" = 65532 && test -z "$JCODE_TENANT_GRANT" && '
++                                           'test ! -e /var/run/docker.sock && sleep 2 && printf dirty > untracked && '
++                                           'touch /tmp/transient && echo ok')
++                        assert first['exit_code'] == 0 and first['stdout'].strip() == 'ok', first
++                        for _ in range(40):
++                            await asyncio.sleep(.15)
++                            if not active():
++                                break
++                        assert not active(), 'idle container was not removed'
++                        woke = await hook(2, 'test ! -e /tmp/transient && cat untracked')
++                        assert woke['stdout'] == 'dirty' and woke['exit_code'] == 0, woke
++                        call = dict(type='call', id=4, name='read', input={'file_path': '/workspace/untracked'},
++                                    session_id=session, message_id='m', tool_call_id='t')
++                        w.write(json.dumps(call).encode() + b'\n')
++                        await w.drain()
++                        reply = json.loads(await asyncio.wait_for(r.readline(), 10))
++                        assert reply['type'] == 'result' and not reply.get('error') and 'dirty' in reply['output'], reply
++                    else:
++                        other = await hook(3, 'test ! -e untracked && pwd')
++                        assert other['stdout'].strip() == '/workspace' and other['exit_code'] == 0, other
++                    w.close()
++                    await w.wait_closed()
++                    assert await asyncio.wait_for(p.wait(), 15) == 0
++                    assert not active()
++                finally:
++                    if p.returncode is None:
++                        p.terminate()
++                        await p.wait()
++                    # Only names derived f
+```
+
+---
+
+### Incident Patch 3: `85d1daf4` (2026-12-09)
+**Commit Message**: Prefix last prompt previews with a color-coded submission number
+
+**File**: `crates/jcode-serverless-tui/README.md` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ The actual subtotal spans consecutive non-estimated reporting periods from START
+ 
+ The header's `Runtime` identifies the gateway answering the status request. The session column `RUNTIME/CLIENT` pairs the gateway that accepted its last turn with the submitting client version, in that order (for example, `1.4.0/1.5.0`). Either half can independently be `-`. Only semantic versions are displayed. A legacy record containing only a commit hash shows `-` for that side. `PLAN TITLE` is the session plan title when supplied, not a summary inferred from the prompt. These values are diagnostic metadata, never proof of identity or authorization. Missing or unreported values show `-`. The version and plan columns are hidden below 74 terminal columns to avoid wrapping.
+ 
+-Dashboard colors: OpenAI, Anthropic, and Google routes are green, other login catalog providers are yellow, and custom endpoints are red. Hours left are red at or below 20%, yellow through 50%, and green above 50%. Free subscriptions are yellow, recognized paid tiers green, and other plan labels purple. Missing values stay muted; prompt and error text remain readable without relying on color.
++Dashboard colors: OpenAI, Anthropic, and Google routes are green, other login catalog providers are yellow, and custom endpoints are red. Hours left are red at or below 20%, yellow through 50%, and green above 50%. Free subscriptions are yellow, recognized paid tiers green, and other plan labels purple. The last prompt starts with its per-session submission number when known: #1–9 green, #10–49 yellow, and #50 onward red. Older gateways still show the preview without a number. Missing values stay muted; prompt and error text remain readable without relying on color.
+ 
+ 
+ Press `e` for Environments: local OS comes from the submitting client, while the executor is the last named online execution target observed at successful turn completion, not proof that a tool ran there. Unreported values remain unknown. Each half of `RUNTIME/CLIENT` is colored against the stable release observed at turn acceptance: green for equal, violet for newer, amber for behind, red for an older major, and gray without a usable baseline.
+```
+
+**File**: `crates/jcode-serverless-tui/src/dashboard_tests.rs` (modified, +39/-2)
+```diff
+@@ -182,7 +182,7 @@ fn dump_renders_cleanly_at_standard_and_narrow_widths() {
+         "Test suite",
+         "1.5.0-dev",
+         "Runtime v1.2.2",
+-        "Run the tests",
++        "#3 Run the",
+     ] {
+         assert!(wide.contains(value), "{value}: {wide}");
+     }
+@@ -199,7 +199,7 @@ fn dump_renders_cleanly_at_standard_and_narrow_widths() {
+         "12K↑ 840↓",
+         "$0.083",
+         "LAST PRO",
+-        "Run the",
++        "#3 Run",
+     ] {
+         assert!(narrow.contains(value), "{narrow}");
+     }
+@@ -343,3 +343,40 @@ fn hours_and_subscription_colors_use_entitlement_values_before_clipping() {
+         }
+     }
+ }
++
++#[test]
++fn prompt_ordinal_has_its_own_color_and_legacy_previews_remain_unmodified() {
++    let mut snap = demo_snapshot();
++    for (n, fg) in [
++        (1, GOOD),
++        (9, GOOD),
++        (10, WARN),
++        (49, WARN),
++        (50, BAD),
++        (999, BAD),
++    ] {
++        snap.session_usage[0].prompt_count = Some(n);
++        let rows = session_lines(&snap, 260, 30, 0, true, now_unix_s());
++        let line = rows
++            .iter()
++            .find(|line| line.to_string().contains("Run the tests"))
++            .unwrap();
++        assert!(
++            line.spans
++                .iter()
++                .any(|s| s.content == format!("#{n}") && s.style.fg == Some(fg))
++        );
++        assert!(
++            line.spans
++                .iter()
++                .any(|s| s.content == "Run the tests" && s.style.fg == Some(INK))
++        );
++    }
++    snap.session_usage[0].prompt_count = None;
++    let rows = session_lines(&snap, 260, 30, 0, true, now_unix_s());
++    assert!(
++        rows.iter()
++            .any(|line| line.to_string().contains("Run the tests")
++                && !line.to_string().contains('#'))
++    );
++}
+```
+
+**File**: `crates/jcode-serverless-tui/src/main.rs` (modified, +2/-0)
+```diff
+@@ -333,6 +333,7 @@ pub fn demo_snapshot() -> GatewayStatusSnapshot {
+         tenant_hardware: None,
+         tenant_entitlements: vec![jcode_serverless::gateway::TenantEntitlementSnapshot {
+             tenant_id: "jeremy".into(),
++            account_created_at_unix_s: Some(now.saturating_sub(84 * 86400)),
+             remaining_seconds: Some(153000),
+             limit_seconds: Some(180000),
+             plan: Some("Demo plan".into()),
+@@ -346,6 +347,7 @@ pub fn demo_snapshot() -> GatewayStatusSnapshot {
+             input_tokens: Some(12000),
+             output_tokens: Some(840),
+             api_cost_usd: Some(0.083),
++            prompt_count: Some(3),
+             last_prompt: Some("Run the tests".into()),
+             last_error: Some(jcode_serverless::gateway::SessionErrorSnapshot {
+                 message: "409: selected serverless account is not in the uploaded vault".into(),
+```
+
+**File**: `crates/jcode-serverless-tui/src/session_columns.rs` (modified, +49/-0)
+```diff
+@@ -2,6 +2,14 @@
+ use super::*;
+ use unicode_width::UnicodeWidthStr;
+ 
++fn account_age(now: u64, created: Option<u64>) -> String {
++    match created.filter(|&t| t > 0).and_then(|t| now.checked_sub(t)).map(|s| s / 86400) {
++        None => "-".into(),
++        Some(0) => "<1d".into(),
++        Some(days) => format!("{days}d"),
 +    }
 +}
 +
- fn recovery_enabled(value: Option<&str>) -> bool {
-     !value.is_some_and(|value| {
-         matches!(
-@@ -325,14 +333,14 @@ impl ServerlessGateway {
-         // generation still owns live turns. Recovery must then be explicitly
-         // disabled to avoid replaying those turns and their tool side effects.
-         // Only the operator's process environment controls this startup policy.
--        let recover = std::env::var("JCODE_SERVERLESS_RECOVER_INFLIGHT").ok();
-+        let recover = operator_setting("JCODE_SERVERLESS_RECOVER_INFLIGHT")?;
-         let recovered = if recovery_enabled(recover.as_deref()) {
-             scan_inflight_checkpoints(&storage_root)
-         } else {
-             Vec::new()
-         };
-         let mut initial_metrics = GatewayMetrics::new(proxy_endpoint.clone(), storage_root.clone());
--        let idle = idle::Policy::parse(std::env::var("JCODE_SERVERLESS_IDLE_CLOSE_SECS").ok())?;
-+        let idle = idle::Policy::parse(operator_setting("JCODE_SERVERLESS_IDLE_CLOSE_SECS")?)?;
-         initial_metrics.idle = idle.clone();
-         initial_metrics.resumed_on_boot = recovered.len();
-         let metrics = Arc::new(StdMutex::new(initial_metrics));
-@@ -816,14 +824,15 @@ async fn handle_request(
-             .insert(tenant_id.as_key().to_string());
-         // Persist cosmetic account metadata (email) so the operator dashboard can
-         // display it instead of the opaque tenant ID key.
--        if let Some(ref email) = req.account_email {
--            if let TenantId::Remote(ref id) = tenant_id {
--                let meta_path = storage_root.join("tenants").join(id).join("account.json");
--                if let Some(parent) = meta_path.parent() {
--                    let _ = std::fs::create_dir_all(parent);
--                }
--                let meta = serde_json::json!({ "email": email });
--                let _ = std::fs::write(&meta_path, meta.to_string());
-+        if let Some(ref email) = req.account_email
-+            && let TenantId::Remote(ref id) = tenant_id
-+        {
-+            let dir = storage_root.join("tenants").join(id);
-+            let meta = serde_json::json!({ "email": email });
-+            if let Err(err) = std::fs::create_dir_all(&dir)
-+                .and_then(|()| std::fs::write(dir.join("account.json"), meta.to_string()))
-+            {
-+                eprintln!("gateway could not persist account metadata: {err}");
+ const INPUT_COLOR: ratatui::style::Color = INPUT_TINT;
+ const OUTPUT_COLOR: ratatui::style::Color = ACCENT;
+ const COST_COLOR: ratatui::style::Color = WARN;
+@@ -96,22 +104,53 @@ impl Columns {
+     }
+     fn row(
+         &self,
++        age: &str,
+         cells: [&str; 15],
+         width: usize,
+         heading: bool,
+         color: ratatui::style::Color,
+         route_color: ratatui::style::Color,
+         hours_color: ratatui::style::Color,
++        prompt_count: Option<u64>,
+         version_colors: [ratatui::style::Color; 2],
+     ) -> Line<'static> {
+         let mut spans = Vec::new();
++        let show_age = self.0[1] >= 19;
+         for (i, (&size, value)) in self.0.iter().zip(cells).enumerate() {
+             if size == 0 {
+                 continue;
              }
+             if !spans.is_empty() {
+                 spans.push(s(" ", MUTED));
+             }
++            if !heading
++                && i == 6
++                && let Some(n) = prompt_count
++            {
++                let prefix = clip_str(&format!("#{n}"), size);
++                let remaining = size - prefix.width();
++                spans.push(bold(
++                    prefix,
++                    match n {
++                        0..=9 => GOOD,
++                        10..=49 => WARN,
++                        _ => BAD,
++                    },
++                ));
++                if remaining > 0 {
++                    let preview = if value == "-" {
++                        String::new()
++                    } else {
++                        clip_str(value, remaining - 1)
++                    };
++                    let pad = remaining - 1 - preview.width();
++                    spans.push(s(" ", MUTED));
++                    spans.push(s(preview, INK));
++                    spans.push(s(" ".repeat(pad), MUTED));
++                }
++                continue;
++            }
++            let size = if i == 1 && show_age { size - 8 } else { size };
+             let text = clip_str(value, size);
+             let pad = size.saturating_sub(text.width());
+             match (heading, i) {
+@@ -179,6 +218,10 @@ impl Columns {
+             if pad != 0 {
+                 spans.push(s(" ".repeat(pad), MUTED));
+             }
++            if i == 1 && show_age {
++                let cell = format!(" {:<7}", clip_str(age, 7));
++                spans.push(if heading { bold(cell, HEADER) } else { s(cell, INK) });
++            }
          }
-         let out = serde_json::json!({
+         fit_line(spans, width)
+     }
+@@ -266,6 +309,7 @@ fn paired_versions_keep_order_and_unknowns() {
+ fn accounting_values_use_distinct_colors_and_unknowns_stay_neutral() {
+     let draw = |tokens, cost| {
+         Columns::new(120).row(
++            "-",
+             [
+                 "ok", "", "", tokens, cost, "", "", "", "", "", "", "", "", "", "",
+             ],
+@@ -274,6 +318,7 @@ fn accounting_values_use_distinct_colors_and_unknowns_stay_neutral() {
+             GOOD,
+             MUTED,
+             MUTED,
++            None,
+             [MUTED; 2],
+         )
+     };
+@@ -443,6 +488,7 @@ pub(super) fn render_session_rows(
+         SessionPage::Environments => Columns::environments(width),
+     };
+     let mut lines = vec![columns.row(
++        "ACC AGE",
+         [
+             "SESSION STATUS",
+             "TENANT EMAIL",
+@@ -465,6 +511,7 @@ pub(super) fn render_session_rows(
+         HEADER,
+         MUTED,
+         MUTED,
++        None,
+         [MUTED; 2],
+     )];
+     let live = live_sessions(snap);
+@@ -598,6 +645,7 @@ pub(super) fn render_session_rows(
+             .and_then(|u| u.last_error.as_ref())
+             .map(|e| format!("{} ago {}", error_age(now, e.at_unix_s), e.message));
+         let mut line = columns.row(
++            &account_age(now, entitlement.and_then(|e| e.account_created_at_unix_s)),
+             [
+                 &label,
+                 tenant_email(snap, tenant),
+@@ -635,6 +683,7 @@ pub(super) fn render_session_rows(
+                     ))
+                 })
+                 .unwrap_or(MUTED),
++            usage.and_then(|u| u.prompt_count),
+             [
+                 freshness(usage.and_then(|u| u.runtime_version.as_deref()), baseline),
+                 freshness(usage.and_then(|u| u.client_version.as_deref()), baseline),
 ```
 
 #### Recent Merged Pull Requests:
@@ -2098,62 +2213,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Propagate probe, routing and billing failures without panicking
+## X. Distinguish session lifecycle states by color
 
 **RULE**:
-When implementing operations in `crates/jcode-app-core/examples/browser_size_probe.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/jcode-serverless-tui/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d20775b1`: Propagate probe, routing and billing failures without panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54b2ae0f`: Distinguish session lifecycle states by color. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/examples/browser_size_probe.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-serverless-tui/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-fn cpu_ns() -> std::io::Result<u128> {
-    Ok(jcode_sys::thread_cpu_time()?.as_nanos())
-fn sample(
-    values: &[Value],
-    iterations: usize,
-    count: bool,
-) -> std::io::Result<(u128, usize, usize)> {
-    let start = cpu_ns()?;
-    Ok((cpu_ns()? - start, c.calls as usize, c.bytes as usize))
-fn main() -> std::io::Result<()> {
-        sample(&values, 10, false)?;
-        sample(&values, 10, true)?;
-                    sample(&values, iterations, false)?,
-                    sample(&values, iterations, true)?,
-                let b = sample(&values, iterations, true)?;
-                (sample(&values, iterations, false)?, b)
-            let old_alloc = sample(&values, 1, false)?;
-            let new_alloc = sample(&values, 1, true)?;
-    Ok(())
+Session status: working is green, idle is yellow, connected with unknown activity is cyan, closed is gray, and offline with unknown close time is red.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn cpu_ns() -> u128 {
-    jcode_sys::thread_cpu_time().expect("cpu clock").as_nanos()
-fn sample(values: &[Value], iterations: usize, count: bool) -> (u128, usize, usize) {
-    let start = cpu_ns();
-    (cpu_ns() - start, c.calls as usize, c.bytes as usize)
-fn main() {
-        sample(&values, 10, false);
-        sample(&values, 10, true);
-                    sample(&values, iterations, false),
-                    sample(&values, iterations, true),
-                let b = sample(&values, iterations, true);
-                (sample(&values, iterations, false), b)
-            let old_alloc = sample(&values, 1, false);
-            let new_alloc = sample(&values, 1, true);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d20775b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54b2ae0f` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

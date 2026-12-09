@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-1UEB",
-    "timestamp": "2026-12-07T19:03:24.707Z",
-    "repository": "Blackfrost-AI/Cyber-Frost-35B",
-    "learningId": "learn-huggingface-blackfrost-ai-cyber-frost-35b",
-    "contentHash": "6dc6612526ff185da7fdb5dd12957df3466921761aa862abf46896d9be057830",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-20FI",
-    "timestamp": "2026-12-07T19:03:32.526Z",
-    "repository": "mochajs/mocha",
-    "learningId": "learn-github-mochajs-mocha",
-    "contentHash": "596b081c0c6326e2ca5952f2d38aa1d23858900b8fe5ea08ea20a93ef54bb289",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-25YT",
-    "timestamp": "2026-12-07T19:03:39.701Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "b13b68e71707a8bf83ff263e85f1d49ff72f51510138c2840d361ece4857ca27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-GE1V",
     "timestamp": "2026-12-07T19:14:43.363Z",
     "repository": "FalkorDB/FalkorDB",
@@ -7490,6 +7445,51 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CLN0",
+    "timestamp": "2026-12-09T12:15:12.780Z",
+    "repository": "apple/DepthPro2",
+    "learningId": "learn-huggingface-apple-depthpro2",
+    "contentHash": "ce0ad87594cc03b250fb819ccba2546602ad32aa78a2beabb9ce84ff9c4ae70f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CNQG",
+    "timestamp": "2026-12-09T12:15:15.496Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "5b2c231d92f547b3e6ef9db8934734665d5880a5fa13fd6ed9479bde2d3c2a1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CRHH",
+    "timestamp": "2026-12-09T12:15:20.357Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

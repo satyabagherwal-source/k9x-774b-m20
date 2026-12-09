@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:03:05.308Z",
-  "total_cycles_completed": 16516,
-  "total_learnings_persisted": 16516,
-  "total_rules_promoted": 14233,
+  "last_updated": "2026-12-09T12:15:20.371Z",
+  "total_cycles_completed": 16519,
+  "total_learnings_persisted": 16519,
+  "total_rules_promoted": 14235,
   "history": [
-    {
-      "timestamp": "2026-12-08T22:32:36.475Z",
-      "repository": "Viggle/Viggle-Remake",
-      "learningId": "learn-huggingface-viggle-viggle-remake",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:32:48.738Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:43:17.166Z",
-      "repository": "audio-cpp/audio.cpp-gguf",
-      "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T22:43:20.106Z",
       "repository": "agent-of-empires/agent-of-empires",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T12:03:05.308Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:15:12.794Z",
+      "repository": "apple/DepthPro2",
+      "learningId": "learn-huggingface-apple-depthpro2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:15:15.509Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:15:20.371Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

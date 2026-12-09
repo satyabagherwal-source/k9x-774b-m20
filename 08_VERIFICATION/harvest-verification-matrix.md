@@ -17486,3 +17486,7 @@
 | `CYCLE-20261209-WQGA` | `2026-12-09T12:02:52.522Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13142` | Yes (`274bd4ed...`) |
 | `CYCLE-20261209-WVER` | `2026-12-09T12:02:58.947Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13143` | Yes (`7edc58b6...`) |
 | `CYCLE-20261209-X0B2` | `2026-12-09T12:03:05.294Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13144` | Yes (`3e56e2e3...`) |
+| `CYCLE-20261209-CLN0` | `2026-12-09T12:15:12.780Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`ce0ad875...`) |
+| `CYCLE-20261209-CNQG` | `2026-12-09T12:15:15.496Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13145` | Yes (`5b2c231d...`) |
+| `CYCLE-20261209-CRHH` | `2026-12-09T12:15:20.357Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13146` | Yes (`21f8b2ab...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T12:16:08.534Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C7DE6189` [Domain H] | Yes (`06b04814...`) |

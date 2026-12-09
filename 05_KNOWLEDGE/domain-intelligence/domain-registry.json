@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T12:03:14.242Z",
-  "total_records": 3702,
+  "last_updated": "2026-12-09T12:16:10.195Z",
+  "total_records": 3703,
   "domains": {
     "A": {
       "total": 38,
@@ -2165,7 +2165,7 @@
       ]
     },
     "H": {
-      "total": 942,
+      "total": 943,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3108,7 +3108,8 @@
         "DOM-H-BCFFCA5C",
         "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co",
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-        "DOM-H-D46FE13E"
+        "DOM-H-D46FE13E",
+        "DOM-H-C7DE6189"
       ]
     },
     "I": {
@@ -11533,8 +11534,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "fa6b3496b1d3b2a636d1b27890cb5820f5e868c06760ac7606ee09ec37e81783",
-      "created_at": "2026-12-06T10:27:15.336Z"
+      "content_hash": "918d3931914be6ae50b27823c91fe0f103d8718b2434a2b560a9ad455a562b28",
+      "created_at": "2026-12-09T12:15:21.153Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -11620,8 +11621,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "1b4ee69011d016e6331c8bee232ec446df80d1b56c127898108c1ac5c1e9598a",
-      "created_at": "2026-12-06T10:29:25.635Z"
+      "content_hash": "3d5efa99b8f9bce013605446123fcbf3d57d5d9e8434912c384511fe68fd95ad",
+      "created_at": "2026-12-09T12:16:10.195Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -31607,8 +31608,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "98c891c6ebfb38e3499bc4dc0de12077351c90797c6f23d5257b2f5ae69203b9",
-      "created_at": "2026-12-08T02:12:24.165Z"
+      "content_hash": "80efebc4eee5df86e21509fbf9cfd349e42e3fde43bff642da5013b8606b7f1e",
+      "created_at": "2026-12-09T12:15:16.300Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -31616,8 +31617,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "7faa15e6aecfff17202adc63f3130b11ae60e2ef120d6e70087a70766485699b",
-      "created_at": "2026-12-08T02:12:32.912Z"
+      "content_hash": "e0e64fb8715c5c7843a16bad126367128f4471298926a7d1f41019c11bc0bffd",
+      "created_at": "2026-12-09T12:15:25.935Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",
@@ -37753,8 +37754,8 @@
       "title": "Research & Knowledge Intelligence: apple/DepthPro2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-research-knowledge-intelligence-apple-depthpro2-core-invarian.md",
       "repository": "apple/DepthPro2",
-      "content_hash": "ebae3ac2643b1503139143b8d519aec25cce0197b2b630f1b5be19361b5fbdd6",
-      "created_at": "2026-12-04T21:40:11.165Z"
+      "content_hash": "34911f7ab981870b7329ba69b6faa45c44919fb13dba97375bd8c4d03024c202",
+      "created_at": "2026-12-09T12:15:13.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants",
@@ -37813,8 +37814,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-depthpro2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-learnings-research-knowledge-intelligence-hf-apple-depthpro2-.md",
       "repository": "hf-apple-depthpro2-learnings",
-      "content_hash": "d75302ccdee1e3d84aacc6398e023539285991b2b977ec6e21841dfd34c47412",
-      "created_at": "2026-12-04T21:40:24.702Z"
+      "content_hash": "b2f2ccb4c29c582d466687343630dd560999829a1fe1d93f67843f578aca05fc",
+      "created_at": "2026-12-09T12:15:27.394Z"
     },
     "DOM-D-FE8131E1": {
       "record_id": "DOM-D-FE8131E1",
@@ -64801,6 +64802,48 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T11:34:26.501Z"
+    },
+    "DOM-H-C7DE6189": {
+      "record_id": "DOM-H-C7DE6189",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "runtime): avoid duplicate class in classList.replace",
+      "content": "When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "06b04814dfa068441f61a5a0afbb76370a91db5d887bdb01ba2ed56651f76122",
+      "summary": "Prevents defects observed in production commit `f07a2b05`: runtime): avoid duplicate class in classList.replace. Unvalidated execution paths -> When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "b138cc2d",
+        "observed_at": "2026-12-09T12:15:18.455Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nervjs-taro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T12:16:08.476Z"
     }
   }
 }

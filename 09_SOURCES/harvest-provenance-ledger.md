@@ -17519,3 +17519,7 @@ Every entry in this ledger must capture:
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `9998415a` | Multi-dimensional audit evidence | 2026-12-09T12:02:52.530Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `adc5eeda` | Multi-dimensional audit evidence | 2026-12-09T12:02:58.952Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `944a4a4a` | Multi-dimensional audit evidence | 2026-12-09T12:03:05.300Z |
+| `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-09T12:15:12.786Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `0f1c1cf5` | Multi-dimensional audit evidence | 2026-12-09T12:15:15.501Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `b138cc2d` | Multi-dimensional audit evidence | 2026-12-09T12:15:20.363Z |
+| `learn-dom-h-c7de6189` | `project://nervjs-taro` | `b138cc2d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-09T12:16:08.534Z |

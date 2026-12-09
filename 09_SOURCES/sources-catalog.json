@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "6b097905",
+    "sourceVersion": "b138cc2d",
     "license": "NOASSERTION",
-    "contentHash": "fb57cc954fc2aa249595b1fec284c7b496dfa15fb7ba9a870ad339beefa1de79",
-    "lastHarvestedAt": "2026-12-06T10:27:14.280Z",
+    "contentHash": "21f8b2ab2c12b1cf66e7da613414eda597f86786a7bcf99cac0c4276bb16f957",
+    "lastHarvestedAt": "2026-12-09T12:15:20.363Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "ac93e870",
+    "sourceVersion": "0f1c1cf5",
     "license": "MIT",
-    "contentHash": "efae775f3299c054584e98f538cf8c89f8e019292b1b717649a608f27f67925c",
-    "lastHarvestedAt": "2026-12-08T02:12:23.589Z",
+    "contentHash": "5b2c231d92f547b3e6ef9db8934734665d5880a5fa13fd6ed9479bde2d3c2a1c",
+    "lastHarvestedAt": "2026-12-09T12:15:15.501Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -13085,8 +13085,8 @@
     "sourceUrl": "https://huggingface.co/apple/DepthPro2",
     "sourceVersion": "hf-apple-depthpro2",
     "license": "Open-Source",
-    "contentHash": "0d0a6732df118a2d1cab502868ccb3a17e2e3ecadaf6de20409741be9cd4bcb9",
-    "lastHarvestedAt": "2026-12-04T21:40:10.790Z",
+    "contentHash": "ce0ad87594cc03b250fb819ccba2546602ad32aa78a2beabb9ce84ff9c4ae70f",
+    "lastHarvestedAt": "2026-12-09T12:15:12.786Z",
     "learningId": "learn-huggingface-apple-depthpro2"
   },
   "hf-ovhaillm-olala-v1.0-mini-7a1b": {
