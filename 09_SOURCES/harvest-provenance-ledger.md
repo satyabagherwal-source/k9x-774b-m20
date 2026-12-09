@@ -17631,3 +17631,5 @@ Every entry in this ledger must capture:
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `7a161f56` | Multi-dimensional audit evidence | 2026-12-09T19:10:39.019Z |
 | `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `134f98ca` | Multi-dimensional audit evidence | 2026-12-09T19:10:46.440Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `05a81614` | Multi-dimensional audit evidence | 2026-12-09T19:10:48.463Z |
+| `learn-huggingface-ai-sage-gigachat4-37b-a4b` | `https://huggingface.co/ai-sage/GigaChat4-37B-A4B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-09T19:21:25.249Z |
+| `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `9874f44e` | Multi-dimensional audit evidence | 2026-12-09T19:21:34.978Z |

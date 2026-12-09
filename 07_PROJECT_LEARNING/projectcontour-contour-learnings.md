@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source**: github ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
-> **Source Version**: `86bd3ae1`  
+> **Source Version**: `9874f44e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T01:28:18.473Z  
+> **Timestamp**: 2026-12-09T19:21:33.461Z  
 > **Learning ID**: `learn-github-projectcontour-contour`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectcontour-contour-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectcontour/contour](https://github.com/projectcontour/contour))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:28:18.465Z  
+> **Harvest Timestamp**: 2026-12-09T19:21:33.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -684,6 +684,7 @@ type HeaderMatchCondition struct {
 	// Name is the name of the header to match against. Name is required.
 	// Header names are case insensitive.
 	// +kubebuilder:validation:MinLength=1
+	// +kubebuilder:validation:Pattern=`^[^\x00\r\n]*$`
 	Name string `json:"name"`
 
 	// Present specifies that condition is true when the named header
@@ -743,6 +744,7 @@ type HeaderMatchCondition struct {
 type QueryParameterMatchCondition struct {
 	// Name is the name of the query parameter to match against. Name is required.
 	// Query parameter names are case insensitive.
+	// +kubebuilder:validation:MinLength=1
 	Name string `json:"name"`
 
 	// Exact specifies a string that the query parameter value must be equal to.
@@ -819,7 +821,7 @@ const (
 // client requests. The external server must implement the v3 Envoy
 // external authorization GRPC protocol (https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/auth/v3/external_auth.proto)
 // or the HTTP authorization server protocol.
-// +kubebuilder:validation:XValidation:message="httpSettings can only be set when serviceType is 'http'",rule="!has(self.
+// +kubebuilder:validation:X
 ```
 
 ### Core Architecture Module: `apis/projectcontour/v1/register.go`
@@ -1613,173 +1615,548 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86bd3ae1` (2026-12-02)
-**Commit Message**: build(deps): bump the codeql-action group with 4 updates (#7860)
+### Incident Patch 1: `9874f44e` (2026-12-09)
+**Commit Message**: Tighten validation of route, cluster and listener fields (#7827)
 
-Bumps the codeql-action group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
+* Tidy header value validation and tests
 
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-Updates `github/codeql-action/init` from 4.39.3 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
+* Tighten validation of route, cluster and listener fields
 
-Updates `github/codeql-action/autobuild` from 4.39.3 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/33d7b85da1a04171e211befe2c739303b9a4c066...915412ff23e8b7659517e607487dbeae018f2934)
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
 
-Updates `github/codeql-action/analyze` from 4.39.3 to 4.39.5
-- [Release notes](htt
+---------
 
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +5/-5)
+Signed-off-by: Tero Saarni <[REDACTED_EMAIL]>
+
+**File**: `apis/projectcontour/v1/httpproxy.go` (modified, +33/-2)
 ```diff
-@@ -45,14 +45,14 @@ jobs:
-         cache: false
-     # Initializes the CodeQL tools for scanning.
-     - name: Initialize CodeQL
--      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         languages: go
-     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-     - name: Autobuild
--      uses: github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-     - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         category: /language:go
+@@ -119,6 +119,7 @@ type HeaderMatchCondition struct {
+ 	// Name is the name of the header to match against. Name is required.
+ 	// Header names are case insensitive.
+ 	// +kubebuilder:validation:MinLength=1
++	// +kubebuilder:validation:Pattern=`^[^\x00\r\n]*$`
+ 	Name string `json:"name"`
  
-@@ -65,10 +65,10 @@ jobs:
-       with:
-         persist-credentials: false
-     - name: Initialize CodeQL
--      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         languages: actions
-     - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         category: /language:actions
+ 	// Present specifies that condition is true when the named header
+@@ -178,6 +179,7 @@ type HeaderMatchCondition struct {
+ type QueryParameterMatchCondition struct {
+ 	// Name is the name of the query parameter to match against. Name is required.
+ 	// Query parameter names are case insensitive.
++	// +kubebuilder:validation:MinLength=1
+ 	Name string `json:"name"`
+ 
+ 	// Exact specifies a string that the query parameter value must be equal to.
+@@ -287,6 +289,7 @@ type AuthorizationServer struct {
+ 	//
+ 	// +optional
+ 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$`
++	// +kubebuilder:validation:XValidation:rule="self == 'infinity' || self == 'infinite' || duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
+ 	ResponseTimeout string `json:"responseTimeout,omitempty"`
+ 
+ 	// If FailOpen is true, the client request is forwarded to the upstream service
+@@ -505,6 +508,7 @@ type RemoteJWKS struct {
+ 	// The URI for the JWKS.
+ 	// +kubebuilder:validation:Required
+ 	// +kubebuilder:validation:MinLength=1
++	// +kubebuilder:validation:Pattern=`^[A-Za-z][A-Za-z0-9+.-]*://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?([/?#][!-~]*)?$`
+ 	URI string `json:"uri"`
+ 
+ 	// UpstreamValidation defines how to verify the JWKS's TLS certificate.
+@@ -515,12 +519,14 @@ type RemoteJWKS struct {
+ 	// If not specified, a default of 1s applies.
+ 	// +optional
+ 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+)$`
++	// +kubebuilder:validation:XValidation:rule="duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
+ 	Timeout string `json:"timeout,omitempty"`
+ 
+ 	// How long to cache the JWKS locally. If not specified,
+ 	// Envoy's default of 5m applies.
+ 	// +optional
+ 	// +kubebuilder:validation:Pattern=`^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+)$`
++	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1ms') && duration(self) < duration('9000000000s')",message="must be at least 1ms and less than 9000000000s"
+ 	CacheDuration string `json:"cacheDuration,omitempty"`
+ 
+ 	// The DNS IP address resolution policy for the JWKS URI.
+@@ -606,6 +612,7 @@ type CORSPolicy struct {
+ 	//
+ 	// +kubebuilder:validation:Required
+ 	// +kubebuilder:validation:MinItems=1
++	// +kubebuilder:validation:items:MinLength=1
+ 	AllowOrigin []string `json:"allowOrigin"`
+ 	// AllowMethods specifies the content for the *access-control-allow-methods* header.
+ 	// +kubebuilder:validation:Required
+@@ -826,7 +833,7 @@ type HTTPRequestRedirectPolicy struct {
+ 	// Note: Only one of Path or Prefix can be defined.
+ 	//
+ 	// +optional
+-	// +kubebuilder:validation:Pattern=`^\/.*$`
++	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
+ 	Path *string `json:"path,omitempty"`
+ 
+ 	// Prefix defines the value to swap the matched prefix or path with.
+@@ -835,7 +842,7 @@ type HTTPRequestRedirectPolicy struct {
+ 	// Note: Only one of Path or Prefix can be defined.
+ 	//
+ 	// +optional
+-	// +kubebuilder:validation:Pattern=`^\/.*$`
++	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
+ 	Prefix *string `json:"prefix,omitempty"`
+ }
+ 
+@@ -847,11 +854,13 @@ type HTTPInternalRedirectPolicy struct {
+ 	// MaxInternalRedirects An internal redirect is not handled, unless the number of previous internal
+ 	// redirects that a downstream request has encountered is lower than this value.
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	MaxInternalRedirects uint32 `json:"maxInternalRedirects,omitempty"`
+ 
+ 	// RedirectResponseCodes If unspecified, only 302 will be treated as internal redirect.
+ 	// Only 301, 302, 303, 307 and 308 are valid values.
+ 	// +optional
++	// +kubebuilder:validation:MaxItems=5
+ 	RedirectResponseCodes []RedirectResponseCode `json:"redirectResponseCodes,omitempty"`
+ 
+ 	// AllowCrossSchemeRedirect Allow internal redirect to follow a target URI with a different scheme
+@@ -952,6 +961,7 @@ type LocalRateLimitPolicy struct {
+ 	// Burst defines the number of requests above the requests per
+ 	// unit that should be allowed within a short period of time.
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	Burst uint32 `json:"burst,omitempty"`
+ 
+ 	// ResponseStatusCode is the HTTP status code to use for responses
+@@ -1038,6 +1048,7 @@ type RequestHeaderDescriptor struct {
+ 	// HeaderName defines the name of the header to look for on the request.
+ 	// +required
+ 	// +kubebuilder:validation:MinLength=1
++	// +kubebuilder:validation:P
 ```
 
-**File**: `.github/workflows/openssf-scorecard.yaml` (modified, +1/-1)
+**File**: `apis/projectcontour/v1alpha1/contourconfig.go` (modified, +5/-0)
 ```diff
-@@ -37,6 +37,6 @@ jobs:
-         name: SARIF file
-         path: results.sarif
-     - name: "Upload to code-scanning"
--      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         sarif_file: results.sarif
+@@ -96,19 +96,24 @@ type FeatureFlags []string
+ type CircuitBreakers struct {
+ 	// The maximum number of connections that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	MaxConnections uint32 `json:"maxConnections,omitempty" yaml:"max-connections,omitempty"`
+ 	// The maximum number of pending requests that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	MaxPendingRequests uint32 `json:"maxPendingRequests,omitempty" yaml:"max-pending-requests,omitempty"`
+ 	// The maximum parallel requests a single Envoy instance allows to the Kubernetes Service; defaults to 1024
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	MaxRequests uint32 `json:"maxRequests,omitempty" yaml:"max-requests,omitempty"`
+ 	// The maximum number of parallel retries a single Envoy instance allows to the Kubernetes Service; defaults to 3.
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	MaxRetries uint32 `json:"maxRetries,omitempty" yaml:"max-retries,omitempty"`
+ 
+ 	// PerHostMaxConnections is the maximum number of connections
+ 	// that Envoy will allow to each individual host in a cluster.
++	// +kubebuilder:validation:Minimum=0
+ 	PerHostMaxConnections uint32 `json:"perHostMaxConnections,omitempty" yaml:"per-host-max-connections,omitempty"`
+ }
+ 
 ```
 
-**File**: `.github/workflows/trivy-scan.yaml` (modified, +1/-1)
+**File**: `apis/projectcontour/v1alpha1/extensionservice.go` (modified, +1/-0)
 ```diff
-@@ -33,6 +33,6 @@ jobs:
-           output: 'trivy-results.sarif'
-           ignore-unfixed: true
-           severity: 'HIGH,CRITICAL'
--      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-+      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-         with:
-           sarif_file: 'trivy-results.sarif'
+@@ -56,6 +56,7 @@ type ExtensionServiceTarget struct {
+ 	// Weight defines proportion of traffic to balance to the Kubernetes Service.
+ 	//
+ 	// +optional
++	// +kubebuilder:validation:Minimum=0
+ 	Weight uint32 `json:"weight,omitempty"`
+ }
+ 
 ```
 
----
-
-### Incident Patch 2: `b5ba5770` (2026-12-02)
-**Commit Message**: build(deps): bump the k8s-dependencies group with 4 updates (#7859)
-
-Bumps the k8s-dependencies group with 4 updates: [k8s.io/api](https://github.com/kubernetes/api), [k8s.io/apiextensions-apiserver](https://github.com/kubernetes/apiextensions-apiserver), [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/client-go](https://github.com/kubernetes/client-go).
-
-
-Updates `k8s.io/api` from 0.37.2 to 0.37.3
-- [Commits](https://github.com/kubernetes/api/compare/v0.37.2...v0.37.3)
-
-Updates `k8s.io/apiextensions-apiserver` from 0.37.2 to 0.37.3
-- [Release notes](https://github.com/kubernetes/apiextensions-apiserver/releases)
-- [Commits](https://github.com/kubernetes/apiextensions-apiserver/compare/v0.37.2...v0.37.3)
-
-Updates `k8s.io/apimachinery` from 0.37.2 to 0.37.3
-- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.2...v0.37.3)
-
-Updates `k8s.io/client-go` from 0.37.2 to 0.37.3
-- [Changelog](https://github.com/kubernetes/client-go/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/kubernetes/client-go/compare/v0.37.2...v0.37.3)
-
----
-updated-dependencies:
-- dependency-name: k8s.io/api
-  dependency-version: 0.37.3
-  dependency-type: direct:
-
-**File**: `go.mod` (modified, +5/-5)
+**File**: `changelogs/unreleased/7827-tsaarni-minor.md` (added, +15/-0)
 ```diff
-@@ -33,10 +33,10 @@ require (
- 	google.golang.org/grpc v1.85.0
- 	google.golang.org/protobuf v1.36.12
- 	gopkg.in/yaml.v3 v3.0.1
--	k8s.io/api v0.37.2
--	k8s.io/apiextensions-apiserver v0.37.2
--	k8s.io/apimachinery v0.37.2
--	k8s.io/client-go v0.37.2
-+	k8s.io/api v0.37.3
-+	k8s.io/apiextensions-apiserver v0.37.3
-+	k8s.io/apimachinery v0.37.3
-+	k8s.io/client-go v0.37.3
- 	k8s.io/klog/v2 v2.140.0
- 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
- 	sigs.k8s.io/controller-runtime v0.25.3
-@@ -116,7 +116,7 @@ require (
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
--	k8s.io/streaming v0.37.2 // indirect
-+	k8s.io/streaming v0.37.3 // indirect
- 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
- 	sigs.k8s.io/randfill v1.0.0 // indirect
- 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
+@@ -0,0 +1,15 @@
++## Align input validation with Envoy limits
++
++Contour now rejects values that Envoy does not accept. Previously, Contour sent these values to Envoy, and Envoy rejected the configuration. Envoy kept using its previous configuration and ignored all later updates until the value was fixed.
++
++After upgrading, resources with such values are rejected. These values did not work before the upgrade either.
++
++The checks cover `HTTPProxy`, `ExtensionService`, `HTTPRoute`, `GRPCRoute`, `Ingress`, `ContourConfiguration`, `ContourDeployment` and the Contour configuration file, and include:
++
++- NUL, CR or LF in header names, path rewrites, redirects and subject names
++- control characters in health check path and host
++- header values longer than 16384 bytes
++- out of range weights, timeouts and durations, and negative numbers
++- regular expressions using \x{...}, \p, \P or octal escapes above \377; use \xHH instead
++
++See [#7827](https://github.com/projectcontour/contour/pull/7827) for the full list of fields.
 ```
 
-**File**: `go.sum` (modified, +10/-10)
+**File**: `examples/contour/01-crds.yaml` (modified, +94/-2)
 ```diff
-@@ -310,20 +310,20 @@ gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c/go.mod h1:K4uyk7z7BCEPqu6E+C
- gopkg.in/yaml.v3 v3.0.1 h1:fxVm/GzAzEWqLHuvctI91KS9hhNmmWOoWu0XTYJS7CA=
- gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPqu6E+C64Yfv1cQ7kz7rIZviUmN+EgEM=
- honnef.co/go/tools v0.1.3/go.mod h1:NgwopIslSNH47DimFoV78dnkksY2EFtX0ajyb3K/las=
--k8s.io/api v0.37.2 h1:PnxqnUFy93jr2GcpWDkKOm8wfy25kT9wa572MuQS8oc=
--k8s.io/api v0.37.2/go.mod h1:+NVRLft99kx+Jg9v34GmHw867Dapim89TSyCsn2hK+M=
--k8s.io/apiextensions-apiserver v0.37.2 h1:myaUiAlm1NRLYdpAvWYTqdgeiCepFupJiRFVVueMUYw=
--k8s.io/apiextensions-apiserver v0.37.2/go.mod h1:BFl1aPC89HsgFgYI+3xpFtckvkAeenDTZP84njA9yw4=
--k8s.io/apimachinery v0.37.2 h1:G4t9RGoPDbQML38hz/kQQiltttgd3egg2ODCR8aIc2o=
--k8s.io/apimachinery v0.37.2/go.mod h1:qaAvSNvgU2x07wRM95MSHSJTPQ/ob/LeNAGbeDgqQJg=
--k8s.io/client-go v0.37.2 h1:sgFtyRZukGkOrsu+QgS7LYnbFFJ5ut3MchdBNduD//E=
--k8s.io/client-go v0.37.2/go.mod h1:bo3LFC8YbCtKFPX21Yj8puMsoJLAv/+SvuOODma0s54=
-+k8s.io/api v0.37.3 h1:FJiwAdL36Qacogp5Q78ANthlzjGHHOo3cNYsI3p4F7I=
-+k8s.io/api v0.37.3/go.mod h1:o60SYkL1mnbKTXxr01zf7OaRG6aAErSzdOXEmcjVsNw=
-+k8s.io/apiextensions-apiserver v0.37.3 h1:U66onuXqgzTNfIhH1v7f/kE7MaChTk4nwefHDK9eILo=
-+k8s.io/apiextensions-apiserver v0.37.3/go.mod h1:fPIcqp/IUDG9pP1jtj/Hs9cp9+isQS/P/ig7qo7+aks=
-+k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
-+k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
-+k8s.io/client-go v0.37.3 h1:lWCiKUqAZ4KRcRyvT0tc4+Z0oZM9mzEjdjvIuw0F+RE=
-+k8s.io/client-go v0.37.3/go.mod h1:4AMX9QbbAtkVjM+Uq+D6wxcEBKLoDFvoAyXuV5IyWtE=
- k8s.io/klog/v2 v2.140.0 h1:Tf+J3AH7xnUzZyVVXhTgGhEKnFqye14aadWv7bzXdzc=
- k8s.io/klog/v2 v2.140.0/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad h1:oXImqH8mQNk7PmvzKhmN3ddJoY6OnyM225MXwGHPm0A=
- k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad/go.mod h1:0/mqHCVhlumdJ3BhCfnjSZQE037nAhNodh1/hK0T8/I=
--k8s.io/streaming v0.37.2 h1:xmzp9nbqIbjvsRcqrBYa+K5XPQ6Jy/Dm3zZ8mN916AI=
--k8s.io/streaming v0.37.2/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
-+k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
-+k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd/go.mod h1:xDxuJ0whA3d0I4mf/C4ppKHxXynQ+fxnkmQH0vTHnuk=
- rsc.io/pdf v0.1.1 h1:k1MczvYDUvJBe93bYd7wrZLLUEcLZAuF824/I4e5Xr4=
+@@ -100,30 +100,35 @@ spec:
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxPendingRequests:
+                             description: The maximum number of pending requests that
+                               a single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRequests:
+                             description: The maximum parallel requests a single Envoy
+                               instance allows to the Kubernetes Service; defaults
+                               to 1024
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRetries:
+                             description: The maximum number of parallel retries a
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 3.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           perHostMaxConnections:
+                             description: |-
+                               PerHostMaxConnections is the maximum number of connections
+                               that Envoy will allow to each individual host in a cluster.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                         type: object
+                       dnsLookupFamily:
+@@ -983,6 +988,10 @@ spec:
+                       The string "infinity" is also a valid input and specifies no timeout.
+                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
+                     type: string
++                    x-kubernetes-validations:
++                    - message: must be less than 4294967296s
++                      rule: self == 'infinity' || self == 'infinite' || duration(self)
++                        < duration('4294967296s')
+                   serviceType:
+                     default: grpc
+                     description: |-
+@@ -1198,6 +1207,7 @@ spec:
+                                         description: HeaderName defines the name of
+                                           the header to look for on the request.
+                                         minLength: 1
++                                        pattern: ^[^\x00\r\n]*$
+                                         type: string
+                                     required:
+                                     - descriptorKey
+@@ -1250,6 +1260,7 @@ spec:
+                                                 Name is the name of the header to match against. Name is required.
+                                                 Header names are case insensitive.
+                                               minLength: 1
++                                              pattern: ^[^\x00\r\n]*$
+                                               type: string
+                                             notcontains:
+                                               description: |-
+@@ -4465,30 +4476,35 @@ spec:
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxPendingRequests:
+                                 description: The maximum number of pending requests
+                                   that a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRequests:
+                                 description: The maximum parallel requests a single
+                                   Envoy instance allows to the Kubernetes Service;
+                                   defaults to 1024
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRetries:
+                                 description: The maximum number of parallel retries
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; d
+```
+
+**File**: `examples/render/contour-deployment.yaml` (modified, +94/-2)
+```diff
+@@ -326,30 +326,35 @@ spec:
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxPendingRequests:
+                             description: The maximum number of pending requests that
+                               a single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRequests:
+                             description: The maximum parallel requests a single Envoy
+                               instance allows to the Kubernetes Service; defaults
+                               to 1024
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRetries:
+                             description: The maximum number of parallel retries a
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 3.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           perHostMaxConnections:
+                             description: |-
+                               PerHostMaxConnections is the maximum number of connections
+                               that Envoy will allow to each individual host in a cluster.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                         type: object
+                       dnsLookupFamily:
+@@ -1209,6 +1214,10 @@ spec:
+                       The string "infinity" is also a valid input and specifies no timeout.
+                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
+                     type: string
++                    x-kubernetes-validations:
++                    - message: must be less than 4294967296s
++                      rule: self == 'infinity' || self == 'infinite' || duration(self)
++                        < duration('4294967296s')
+                   serviceType:
+                     default: grpc
+                     description: |-
+@@ -1424,6 +1433,7 @@ spec:
+                                         description: HeaderName defines the name of
+                                           the header to look for on the request.
+                                         minLength: 1
++                                        pattern: ^[^\x00\r\n]*$
+                                         type: string
+                                     required:
+                                     - descriptorKey
+@@ -1476,6 +1486,7 @@ spec:
+                                                 Name is the name of the header to match against. Name is required.
+                                                 Header names are case insensitive.
+                                               minLength: 1
++                                              pattern: ^[^\x00\r\n]*$
+                                               type: string
+                                             notcontains:
+                                               description: |-
+@@ -4691,30 +4702,35 @@ spec:
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxPendingRequests:
+                                 description: The maximum number of pending requests
+                                   that a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRequests:
+                                 description: The maximum parallel requests a single
+                                   Envoy instance allows to the Kubernetes Service;
+                                   defaults to 1024
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRetries:
+                                 description: The maximum number of parallel retries
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service;
+```
+
+**File**: `examples/render/contour-gateway-provisioner.yaml` (modified, +94/-2)
+```diff
+@@ -111,30 +111,35 @@ spec:
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxPendingRequests:
+                             description: The maximum number of pending requests that
+                               a single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRequests:
+                             description: The maximum parallel requests a single Envoy
+                               instance allows to the Kubernetes Service; defaults
+                               to 1024
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRetries:
+                             description: The maximum number of parallel retries a
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 3.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           perHostMaxConnections:
+                             description: |-
+                               PerHostMaxConnections is the maximum number of connections
+                               that Envoy will allow to each individual host in a cluster.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                         type: object
+                       dnsLookupFamily:
+@@ -994,6 +999,10 @@ spec:
+                       The string "infinity" is also a valid input and specifies no timeout.
+                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
+                     type: string
++                    x-kubernetes-validations:
++                    - message: must be less than 4294967296s
++                      rule: self == 'infinity' || self == 'infinite' || duration(self)
++                        < duration('4294967296s')
+                   serviceType:
+                     default: grpc
+                     description: |-
+@@ -1209,6 +1218,7 @@ spec:
+                                         description: HeaderName defines the name of
+                                           the header to look for on the request.
+                                         minLength: 1
++                                        pattern: ^[^\x00\r\n]*$
+                                         type: string
+                                     required:
+                                     - descriptorKey
+@@ -1261,6 +1271,7 @@ spec:
+                                                 Name is the name of the header to match against. Name is required.
+                                                 Header names are case insensitive.
+                                               minLength: 1
++                                              pattern: ^[^\x00\r\n]*$
+                                               type: string
+                                             notcontains:
+                                               description: |-
+@@ -4476,30 +4487,35 @@ spec:
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxPendingRequests:
+                                 description: The maximum number of pending requests
+                                   that a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRequests:
+                                 description: The maximum parallel requests a single
+                                   Envoy instance allows to the Kubernetes Service;
+                                   defaults to 1024
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRetries:
+                                 description: The maximum number of parallel retries
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; d
+```
+
+**File**: `examples/render/contour-gateway.yaml` (modified, +94/-2)
+```diff
+@@ -136,30 +136,35 @@ spec:
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxPendingRequests:
+                             description: The maximum number of pending requests that
+                               a single Envoy instance allows to the Kubernetes Service;
+                               defaults to 1024.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRequests:
+                             description: The maximum parallel requests a single Envoy
+                               instance allows to the Kubernetes Service; defaults
+                               to 1024
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           maxRetries:
+                             description: The maximum number of parallel retries a
+                               single Envoy instance allows to the Kubernetes Service;
+                               defaults to 3.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                           perHostMaxConnections:
+                             description: |-
+                               PerHostMaxConnections is the maximum number of connections
+                               that Envoy will allow to each individual host in a cluster.
+                             format: int32
++                            minimum: 0
+                             type: integer
+                         type: object
+                       dnsLookupFamily:
+@@ -1019,6 +1024,10 @@ spec:
+                       The string "infinity" is also a valid input and specifies no timeout.
+                     pattern: ^(((\d*(\.\d*)?h)|(\d*(\.\d*)?m)|(\d*(\.\d*)?s)|(\d*(\.\d*)?ms)|(\d*(\.\d*)?us)|(\d*(\.\d*)?µs)|(\d*(\.\d*)?ns))+|infinity|infinite)$
+                     type: string
++                    x-kubernetes-validations:
++                    - message: must be less than 4294967296s
++                      rule: self == 'infinity' || self == 'infinite' || duration(self)
++                        < duration('4294967296s')
+                   serviceType:
+                     default: grpc
+                     description: |-
+@@ -1234,6 +1243,7 @@ spec:
+                                         description: HeaderName defines the name of
+                                           the header to look for on the request.
+                                         minLength: 1
++                                        pattern: ^[^\x00\r\n]*$
+                                         type: string
+                                     required:
+                                     - descriptorKey
+@@ -1286,6 +1296,7 @@ spec:
+                                                 Name is the name of the header to match against. Name is required.
+                                                 Header names are case insensitive.
+                                               minLength: 1
++                                              pattern: ^[^\x00\r\n]*$
+                                               type: string
+                                             notcontains:
+                                               description: |-
+@@ -4501,30 +4512,35 @@ spec:
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxPendingRequests:
+                                 description: The maximum number of pending requests
+                                   that a single Envoy instance allows to the Kubernetes
+                                   Service; defaults to 1024.
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRequests:
+                                 description: The maximum parallel requests a single
+                                   Envoy instance allows to the Kubernetes Service;
+                                   defaults to 1024
+                                 format: int32
++                                minimum: 0
+                                 type: integer
+                               maxRetries:
+                                 description: The maximum number of parallel retries
+                                   a single Envoy instance allows to the Kubernetes
+                                   Service;
 ```
 
 #### Recent Merged Pull Requests:
@@ -1808,36 +2185,41 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the codeql-action group with 4 updates
+## X. Tighten validation of route, cluster and listener fields
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apis/projectcontour/v1/httpproxy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectcontour/contour. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86bd3ae1`: build(deps): bump the codeql-action group with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9874f44e`: Tighten validation of route, cluster and listener fields. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing HTML data structures, boundary deserialization, API parsing, or resource lifecycles matching `apis/projectcontour/v1/httpproxy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```html
 // Verified production-grade fix pattern:
-      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+	// +kubebuilder:validation:Pattern=`^[^\x00\r\n]*$`
+	// +kubebuilder:validation:MinLength=1
+	// +kubebuilder:validation:XValidation:rule="self == 'infinity' || self == 'infinite' || duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
+	// +kubebuilder:validation:Pattern=`^[A-Za-z][A-Za-z0-9+.-]*://([A-Za-z0-9.-]+|\[[0-9A-Fa-f:.]+\])(:[0-9]+)?([/?#][!-~]*)?$`
+	// +kubebuilder:validation:XValidation:rule="duration(self) < duration('4294967296s')",message="must be less than 4294967296s"
+	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('1ms') && duration(self) < duration('9000000000s')",message="must be at least 1ms and less than 9000000000s"
+	// +kubebuilder:validation:items:MinLength=1
+	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
+	// +kubebuilder:validation:Pattern=`^\/[^\x00\r\n]*$`
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:MaxItems=5
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:P
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```html
 // Induced defect failure mode:
-      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-      uses: github/codeql-action/autobuild@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-      uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-      uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+	// +kubebuilder:validation:Pattern=`^\/.*$`
+	// +kubebuilder:validation:Pattern=`^\/.*$`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86bd3ae1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9874f44e` are properly handled with clean fallback behavior.

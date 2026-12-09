@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T19:10:52.110Z",
-    "lastVerified": "2026-12-09T19:10:52.110Z",
+    "lastChecked": "2026-12-09T19:21:38.560Z",
+    "lastVerified": "2026-12-09T19:21:38.560Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -139,12 +139,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T18:35:57.681Z",
-    "lastVerified": "2026-12-09T18:35:57.681Z",
+    "lastChecked": "2026-12-09T19:21:37.028Z",
+    "lastVerified": "2026-12-09T19:21:37.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -153,7 +153,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c6a84ee9"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -651,22 +652,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectcontour-contour": {
-    "name": "contour",
+    "name": "projectcontour/contour",
     "officialUrl": "https://github.com/projectcontour/contour",
     "sourceType": "github",
     "technology": "HTML",
-    "lastChecked": "2026-12-08T20:42:13.149Z",
-    "lastVerified": "2026-12-08T20:42:13.149Z",
+    "lastChecked": "2026-12-09T19:21:33.456Z",
+    "lastVerified": "2026-12-09T19:21:33.456Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectcontour-contour",
-    "contentHash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
+    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "86bd3ae1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -2128,12 +2128,12 @@
     "lastVerified": "2026-12-08T23:54:00.605Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T13:18:48.815Z",
-    "lastVerified": "2026-12-09T13:18:48.815Z",
+    "lastChecked": "2026-12-09T19:21:31.901Z",
+    "lastVerified": "2026-12-09T19:21:31.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2142,7 +2142,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3bb6ee84"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -3483,9 +3484,9 @@
   "margelo-react-native-vision-camera": {
     "name": "react-native-vision-camera",
     "officialUrl": "https://github.com/margelo/react-native-vision-camera",
-    "lastChecked": "2026-12-06T19:45:56.325Z",
+    "lastChecked": "2026-12-09T19:21:26.985Z",
     "revisionIdentifier": "d54fc486",
-    "lastVerified": "2026-12-06T19:45:56.325Z"
+    "lastVerified": "2026-12-09T19:21:26.985Z"
   },
   "okteto-okteto": {
     "name": "okteto",
@@ -3506,12 +3507,12 @@
     "revisionIdentifier": "cb8b0d5f"
   },
   "neuron-core-neuron-ai": {
-    "name": "neuron-core/neuron-ai",
+    "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
     "sourceType": "github",
     "technology": "PHP",
-    "lastChecked": "2026-12-08T18:47:25.830Z",
-    "lastVerified": "2026-12-08T18:47:25.830Z",
+    "lastChecked": "2026-12-09T19:21:34.356Z",
+    "lastVerified": "2026-12-09T19:21:34.356Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-neuron-core-neuron-ai",
@@ -3520,7 +3521,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e335d8ca"
   },
   "ekzhang-bore": {
     "name": "bore",
@@ -4787,9 +4789,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-08T10:47:26.302Z",
+    "lastChecked": "2026-12-09T19:21:21.839Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-08T10:47:26.302Z"
+    "lastVerified": "2026-12-09T19:21:21.839Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -16078,12 +16080,12 @@
     "officialUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T03:15:05.748Z",
-    "lastVerified": "2026-12-05T03:15:05.748Z",
+    "lastChecked": "2026-12-09T19:21:24.374Z",
+    "lastVerified": "2026-12-09T19:21:24.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-    "contentHash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
+    "contentHash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

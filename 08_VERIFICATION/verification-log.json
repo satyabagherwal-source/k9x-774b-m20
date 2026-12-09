@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-K726",
-    "timestamp": "2026-12-08T05:33:32.478Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ZK74",
-    "timestamp": "2026-12-08T05:45:29.344Z",
-    "repository": "Comfy-Org/Z-Image-Turbo",
-    "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-    "contentHash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-ZQ74",
     "timestamp": "2026-12-08T05:45:37.120Z",
     "repository": "rainbow-me/rainbow",
@@ -7490,6 +7460,36 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-KPH7",
+    "timestamp": "2026-12-09T19:21:25.243Z",
+    "repository": "ai-sage/GigaChat4-37B-A4B",
+    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+    "contentHash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-KWZH",
+    "timestamp": "2026-12-09T19:21:34.973Z",
+    "repository": "projectcontour/contour",
+    "learningId": "learn-github-projectcontour-contour",
+    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:10:48.469Z",
-  "total_cycles_completed": 16618,
-  "total_learnings_persisted": 16618,
-  "total_rules_promoted": 14301,
+  "last_updated": "2026-12-09T19:21:34.984Z",
+  "total_cycles_completed": 16620,
+  "total_learnings_persisted": 16620,
+  "total_rules_promoted": 14302,
   "history": [
-    {
-      "timestamp": "2026-12-09T04:44:36.196Z",
-      "repository": "sxyazi/yazi",
-      "learningId": "learn-github-sxyazi-yazi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:44:49.766Z",
-      "repository": "MariaDB/server",
-      "learningId": "learn-github-mariadb-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T04:55:24.851Z",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T19:10:48.469Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:21:25.256Z",
+      "repository": "ai-sage/GigaChat4-37B-A4B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:21:34.984Z",
+      "repository": "projectcontour/contour",
+      "learningId": "learn-github-projectcontour-contour",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

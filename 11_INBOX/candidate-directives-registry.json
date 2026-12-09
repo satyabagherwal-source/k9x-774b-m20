@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:10:55.689Z",
+  "last_updated": "2026-12-09T19:21:42.413Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127312,11 +127312,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-DBAL",
+      "id": "CD-L2Q5",
       "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DBAL-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L2Q5-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128386,6 +128386,35 @@
       "source_repo": "open-policy-agent-gatekeeper",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-307079-bump-the-all-group-with-3-updates.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-L1PT",
+      "directive_title": "Tighten validation of route, cluster and listener fields",
+      "source_repo": "projectcontour-contour-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1PT-tighten-validation-of-route-cluster-and-listener-fields.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-1ED23E",
+      "directive_title": "Tighten validation of route, cluster and listener fields",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectcontour-contour",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1ED23E-tighten-validation-of-route-cluster-and-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-CDFDF6",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CDFDF6-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-09"
     }
   ]

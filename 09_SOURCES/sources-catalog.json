@@ -6793,10 +6793,10 @@
     "repository": "projectcontour/contour",
     "platform": "github",
     "sourceUrl": "https://github.com/projectcontour/contour",
-    "sourceVersion": "86bd3ae1",
+    "sourceVersion": "9874f44e",
     "license": "Apache-2.0",
-    "contentHash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
-    "lastHarvestedAt": "2026-12-03T01:28:19.909Z",
+    "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
+    "lastHarvestedAt": "2026-12-09T19:21:34.978Z",
     "learningId": "learn-github-projectcontour-contour"
   },
   "topoteretes-cognee": {
@@ -13655,8 +13655,8 @@
     "sourceUrl": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
     "sourceVersion": "hf-ai-sage-gigachat4-37b-a4b",
     "license": "Open-Source",
-    "contentHash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
-    "lastHarvestedAt": "2026-12-05T03:15:06.565Z",
+    "contentHash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
+    "lastHarvestedAt": "2026-12-09T19:21:25.249Z",
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b"
   },
   "gitroomhq-postiz-app": {

@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:10:56.488Z",
+  "last_updated": "2026-12-09T19:21:43.358Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-09T18:19:40.336Z",
+      "processed_at": "2026-12-09T19:21:41.906Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -333,7 +333,7 @@
       "staged_for_review": 1
     },
     "projectcontour-contour-learnings.md": {
-      "processed_at": "2026-12-03T01:28:29.591Z",
+      "processed_at": "2026-12-09T19:21:39.381Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4058,7 +4058,7 @@
       "staged_for_review": 1
     },
     "hf-ai-sage-gigachat4-37b-a4b-learnings.md": {
-      "processed_at": "2026-12-05T03:15:24.609Z",
+      "processed_at": "2026-12-09T19:21:38.752Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4668,7 +4668,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9318,
+  "total_dossiers_evaluated": 9321,
   "total_canonical_promoted": 854,
-  "total_staged_for_review": 6975
+  "total_staged_for_review": 6977
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T19:10:48.473Z",
+  "last_updated": "2026-12-09T19:21:34.987Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10251,14 +10251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectcontour-contour",
-      "content_hash": "53116ae3d9fd038adc73b6af10a5b07ebfc9eb294668cb7656119b38c9a06c19",
-      "verified_at": "2026-12-03T01:28:19.918Z",
+      "content_hash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
+      "verified_at": "2026-12-09T19:21:34.986Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:28:19.918Z"
+      "last_updated": "2026-12-09T19:21:34.987Z"
     },
     "topoteretes/cognee": {
       "repository": "topoteretes/cognee",
@@ -20616,14 +20616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-      "content_hash": "55cb8eb14aa5ed31f491db2a4bcf2780490b49fe34bd5ef5b17b84726b7c9e5f",
-      "verified_at": "2026-12-05T03:15:06.574Z",
+      "content_hash": "674c4b42ce2c2b45d69eeac75b8c681ca8760fd2fa1945d060e8247e48479b40",
+      "verified_at": "2026-12-09T19:21:25.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:15:06.574Z"
+      "last_updated": "2026-12-09T19:21:25.259Z"
     },
     "gitroomhq/postiz-app": {
       "repository": "gitroomhq/postiz-app",

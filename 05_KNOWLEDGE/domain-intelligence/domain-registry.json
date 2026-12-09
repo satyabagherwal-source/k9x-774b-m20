@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T19:10:55.988Z",
+  "last_updated": "2026-12-09T19:21:42.669Z",
   "total_records": 3732,
   "domains": {
     "A": {
@@ -9547,8 +9547,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "be6731448f515bb89afcfdf24b16eddb505df51c3e1c2f8765070de2c57b7dca",
-      "created_at": "2026-12-09T18:19:41.397Z"
+      "content_hash": "ec984097510abba5423315b141698fb3277b53d935248007785fac07bc4142e2",
+      "created_at": "2026-12-09T19:21:42.669Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -32579,8 +32579,8 @@
       "title": "Content & Information Intelligence: projectcontour/contour Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-content-information-intelligence-projectcontour-contour-c.md",
       "repository": "projectcontour/contour",
-      "content_hash": "70a50408f30f1bbd0fbd3b237ce6e3b6c2c63a4a082b83dd75a3ccb87e6786f9",
-      "created_at": "2026-12-03T01:28:20.568Z"
+      "content_hash": "8864a2cdfbf52803e715e6225942a98f5a5d6acf178fc45c10569fb571217046",
+      "created_at": "2026-12-09T19:21:35.551Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-learnings-core-invariant",
@@ -32588,8 +32588,8 @@
       "title": "Content & Information Intelligence: projectcontour-contour-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-projectcontour-contour-learnings-content-information-intelligence-projectcontour.md",
       "repository": "projectcontour-contour-learnings",
-      "content_hash": "5ef1f6b5e59c9ce411b07cecfb9b4be7ed69143539171aa358184be853c2ce27",
-      "created_at": "2026-12-03T01:28:32.571Z"
+      "content_hash": "9b990d727acb96141ff45799af1b9c6594e08ff15f37f47b4c1f4a544f560f70",
+      "created_at": "2026-12-09T19:21:41.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-core-invariants",
@@ -49532,8 +49532,8 @@
       "title": "Research & Knowledge Intelligence: ai-sage/GigaChat4-37B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-37b-a4b-research-knowledge-intelligence-ai-sage-gigachat4-3.md",
       "repository": "ai-sage/GigaChat4-37B-A4B",
-      "content_hash": "a76a6499a21ea535a189b2b847c1be71d9353c8a993fe141eeed00b195ec5aec",
-      "created_at": "2026-12-05T03:15:06.847Z"
+      "content_hash": "9794da0583e72ca6e1618959e8c03d91e75d71cce4351b875186b78f0394c786",
+      "created_at": "2026-12-09T19:21:25.556Z"
     },
     "DOM-D-174E1CF1": {
       "record_id": "DOM-D-174E1CF1",
@@ -49583,8 +49583,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-sage-gigachat4-37b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigachat4-37b-a4b-learnings-research-knowledge-intelligence-hf-ai-sag.md",
       "repository": "hf-ai-sage-gigachat4-37b-a4b-learnings",
-      "content_hash": "ce27f5ebd67c408e9259e068d94570e9ad8d73c2d5b6c9819f6abc6753523302",
-      "created_at": "2026-12-05T03:15:24.921Z"
+      "content_hash": "24f7fe95a47ca727d0404463884ac4afa88a179a02071eeb912834b45af23bf3",
+      "created_at": "2026-12-09T19:21:39.098Z"
     },
     "domain_intelligence-architecture-intelligence-chroma-core-chroma-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-chroma-core-chroma-core-invariants",
