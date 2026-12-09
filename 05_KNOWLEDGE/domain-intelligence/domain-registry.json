@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T02:12:08.089Z",
+  "last_updated": "2026-12-09T02:23:05.800Z",
   "total_records": 3654,
   "domains": {
     "A": {
@@ -13711,8 +13711,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "7998a79f7f202a206dd1e64336a7e013b28e5488d87daebd51a3443c61ac99df",
-      "created_at": "2026-12-08T15:08:48.243Z"
+      "content_hash": "90568caf0ac6862ddcd7230da96e5957e49e847d5d22e53cac584d2368d0c5ed",
+      "created_at": "2026-12-09T02:22:54.670Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -14682,8 +14682,8 @@
       "title": "Research & Knowledge Intelligence: chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-research-knowledge-intelli.md",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "content_hash": "19d84f1ed4f2a4d8cbdcd46509adb11d2e4b290d9f83d5d96def22b3e318425c",
-      "created_at": "2026-12-04T10:39:44.850Z"
+      "content_hash": "2af90df56792afe612c70811f461507b419cee3be98049d4ef33802961c9c425",
+      "created_at": "2026-12-09T02:22:38.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-llama-2-7b-chat-hf-core-invariants",
@@ -14700,8 +14700,8 @@
       "title": "Research & Knowledge Intelligence: hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-chatrlabs-qwen-image-2-1-uncensored-omni-quantized-learnings-research-knowled.md",
       "repository": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings",
-      "content_hash": "ec6609398a8252f10d768a02c9d6f724d9fcc9b38a734d5d8447601a4f5027a2",
-      "created_at": "2026-12-04T10:40:08.506Z"
+      "content_hash": "e55c5d6b219df4c38d91db95567f7b22d6ea84dfd1c3996ac76b8b6570052134",
+      "created_at": "2026-12-09T02:22:58.491Z"
     },
     "DOM-J-2672FCA2": {
       "record_id": "DOM-J-2672FCA2",
@@ -15570,10 +15570,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "25c25556e57ccd046addf319ef56a127eff57d32602ba846ea39d111ee27dafc",
-      "created_at": "2026-12-04T02:32:40.911Z"
+      "content_hash": "7b543be03ed1d3d92ce6f3ffd09d034e7bc5f7d0fc73bbdb346f9a3c89b709b7",
+      "created_at": "2026-12-09T02:22:45.064Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -16038,8 +16038,8 @@
       "title": "Technical Construction Intelligence: beclab/Olares Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-technical-construction-intelligence-beclab-olares-core-invariants.md",
       "repository": "beclab/Olares",
-      "content_hash": "b8bc20acdd50c71689598c671dd8b8938ecf845633e2a585c9e981eb350724e8",
-      "created_at": "2026-12-08T02:33:30.057Z"
+      "content_hash": "b2e736da01e3af0008c872b3e41f1aa29c37d805fd723315498e00521e3f46b8",
+      "created_at": "2026-12-09T02:22:48.824Z"
     },
     "DOM-D-01385688": {
       "record_id": "DOM-D-01385688",
@@ -16098,8 +16098,8 @@
       "title": "Technical Construction Intelligence: beclab-olares-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-beclab-olares-learnings-technical-construction-intelligence-beclab-olares-learni.md",
       "repository": "beclab-olares-learnings",
-      "content_hash": "ddabe11299be099e7acaf5ae3bfb8e53a480c1b6c2ea8ed693f34e645de3a104",
-      "created_at": "2026-12-08T02:33:36.908Z"
+      "content_hash": "d3a99b5412e816ac70ed55fc20a7316a2c85bf9d8a7102c320a938b8a8dfcc35",
+      "created_at": "2026-12-09T02:23:05.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-mpnet-base-v2-core-inv",
@@ -18215,8 +18215,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "216ff01243f1c311bda6b95bd4537ec29bd780e769ed52b0ecbfdab67dbb53de",
-      "created_at": "2026-12-08T00:55:48.744Z"
+      "content_hash": "3f8787472ac6828291f446ad146899180e724b21ba6f3531d330fec2b5544724",
+      "created_at": "2026-12-09T02:22:53.704Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -27207,8 +27207,8 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-learnings-technical-construction-intelligence-wcand.md",
       "repository": "wcandillon-react-native-skia-learnings",
-      "content_hash": "2bcf5f7abd2adb141d803ad6d7362c5e5c82b465328f10f86123b3a0f3d1636b",
-      "created_at": "2026-12-03T11:12:29.488Z"
+      "content_hash": "297c087fbebae4ac4baf3581dbee63a158118aff72620af6a5be1f2fbc375fc2",
+      "created_at": "2026-12-09T02:23:03.009Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants",

@@ -17361,3 +17361,8 @@ Every entry in this ledger must capture:
 | `learn-dom-d-20dce393` | `project://kgateway-dev-kgateway` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-09T01:50:39.894Z |
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-09T02:01:03.781Z |
 | `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-09T02:11:53.390Z |
+| `learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized` | `https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | `hf-chatrla` | Multi-dimensional audit evidence | 2026-12-09T02:22:37.772Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `97efb063` | Multi-dimensional audit evidence | 2026-12-09T02:22:44.341Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `8fa1cbf3` | Multi-dimensional audit evidence | 2026-12-09T02:22:48.118Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `0bc28a4a` | Multi-dimensional audit evidence | 2026-12-09T02:22:52.976Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `90d1c7d3` | Multi-dimensional audit evidence | 2026-12-09T02:22:53.973Z |

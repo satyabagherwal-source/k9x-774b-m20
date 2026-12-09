@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T02:11:53.400Z",
+  "last_updated": "2026-12-09T02:22:53.984Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "511dc8f43cdc79a801f8eff4c3c766ee92b6f2c2daad1bcc443a47fc54bac16e",
-      "verified_at": "2026-12-08T15:08:47.688Z",
+      "content_hash": "0921969807707e45f50fd117dec5264b0367402f7e59b21b832ca1792f8a8aa5",
+      "verified_at": "2026-12-09T02:22:53.984Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:08:47.688Z"
+      "last_updated": "2026-12-09T02:22:53.984Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4581,14 +4581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-beclab-olares",
-      "content_hash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
-      "verified_at": "2026-12-08T02:33:29.541Z",
+      "content_hash": "7911e7d3180670d162627fb2dbc3e8ac7fd0a9f51e9efe7ed8a066d6a206b7a9",
+      "verified_at": "2026-12-09T02:22:48.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:33:29.541Z"
+      "last_updated": "2026-12-09T02:22:48.128Z"
     },
     "cryfs/cryfs": {
       "repository": "cryfs/cryfs",
@@ -7251,14 +7251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wcandillon-react-native-skia",
-      "content_hash": "eb14af3739803d6c05091167d469c01d71c57da5adcfbd327a8979a0d45f259c",
-      "verified_at": "2026-12-04T02:32:40.395Z",
+      "content_hash": "0005f70a0700ce836881cd225c9b714bd482300a0d2506e9cca372e2d278d671",
+      "verified_at": "2026-12-09T02:22:44.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T02:32:40.395Z"
+      "last_updated": "2026-12-09T02:22:44.352Z"
     },
     "saltstack/salt": {
       "repository": "saltstack/salt",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
-      "verified_at": "2026-12-08T00:55:47.977Z",
+      "content_hash": "89cd29bd14d1495f1ba451be37ae957e5c534e28a72d5c03f619a21a370e7651",
+      "verified_at": "2026-12-09T02:22:52.987Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:55:47.977Z"
+      "last_updated": "2026-12-09T02:22:52.987Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -18801,14 +18801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "content_hash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
-      "verified_at": "2026-12-04T10:39:44.447Z",
+      "content_hash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
+      "verified_at": "2026-12-09T02:22:37.783Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T10:39:44.447Z"
+      "last_updated": "2026-12-09T02:22:37.783Z"
     },
     "Edge0/Edge0-145B-NVFP4": {
       "repository": "Edge0/Edge0-145B-NVFP4",

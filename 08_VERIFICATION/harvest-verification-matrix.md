@@ -17328,3 +17328,8 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T01:50:39.894Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-20DCE393` [Domain D] | Yes (`fa57cf60...`) |
 | `CYCLE-20261209-ESRK` | `2026-12-09T02:01:03.776Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`9ba557ba...`) |
 | `CYCLE-20261209-SQ09` | `2026-12-09T02:11:53.385Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`5e89ea96...`) |
+| `CYCLE-20261209-6J7R` | `2026-12-09T02:22:37.767Z` | `chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized-learnings.md` | Yes (`e7f0f8c7...`) |
+| `CYCLE-20261209-6OA8` | `2026-12-09T02:22:44.336Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13026` | Yes (`0005f70a...`) |
+| `CYCLE-20261209-6R75` | `2026-12-09T02:22:48.113Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13027` | Yes (`7911e7d3...`) |
+| `CYCLE-20261209-6UY2` | `2026-12-09T02:22:52.970Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13028` | Yes (`89cd29bd...`) |
+| `CYCLE-20261209-6VPS` | `2026-12-09T02:22:53.968Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13029` | Yes (`09219698...`) |

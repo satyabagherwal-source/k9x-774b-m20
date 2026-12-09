@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "2820fab7",
+    "sourceVersion": "90d1c7d3",
     "license": "NOASSERTION",
-    "contentHash": "511dc8f43cdc79a801f8eff4c3c766ee92b6f2c2daad1bcc443a47fc54bac16e",
-    "lastHarvestedAt": "2026-12-08T15:08:47.680Z",
+    "contentHash": "0921969807707e45f50fd117dec5264b0367402f7e59b21b832ca1792f8a8aa5",
+    "lastHarvestedAt": "2026-12-09T02:22:53.973Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "7f7a3bda",
+    "sourceVersion": "8fa1cbf3",
     "license": "AGPL-3.0",
-    "contentHash": "055375365fcac7e2547da5b67de6bb597af0fd0961e64bcd6b3aaabc9c9ea650",
-    "lastHarvestedAt": "2026-12-08T02:33:29.533Z",
+    "contentHash": "7911e7d3180670d162627fb2dbc3e8ac7fd0a9f51e9efe7ed8a066d6a206b7a9",
+    "lastHarvestedAt": "2026-12-09T02:22:48.118Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "f25ec0f1",
+    "sourceVersion": "0bc28a4a",
     "license": "Apache-2.0",
-    "contentHash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
-    "lastHarvestedAt": "2026-12-08T00:55:47.966Z",
+    "contentHash": "89cd29bd14d1495f1ba451be37ae957e5c534e28a72d5c03f619a21a370e7651",
+    "lastHarvestedAt": "2026-12-09T02:22:52.976Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -10193,10 +10193,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/wcandillon/react-native-skia",
-    "sourceVersion": "b3530ee6",
+    "sourceVersion": "97efb063",
     "license": "MIT",
-    "contentHash": "e934d04fbed451a096fc9d0f285319808ae83fdf1999e49e07829e9db1dd6d5a",
-    "lastHarvestedAt": "2026-12-03T11:12:20.589Z",
+    "contentHash": "0005f70a0700ce836881cd225c9b714bd482300a0d2506e9cca372e2d278d671",
+    "lastHarvestedAt": "2026-12-09T02:22:44.341Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "testing-library-dom-testing-library": {
@@ -12495,8 +12495,8 @@
     "sourceUrl": "https://huggingface.co/chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
     "sourceVersion": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
     "license": "Open-Source",
-    "contentHash": "31272d7ef65fea4413ddfd0c9edf91714c328d968b3bb06d47e0d00ea805c795",
-    "lastHarvestedAt": "2026-12-04T10:39:44.435Z",
+    "contentHash": "e7f0f8c769ebb0b0e4e3d4a59f15c9bc80afc18cfd70bf3d322ba8eea501a6d9",
+    "lastHarvestedAt": "2026-12-09T02:22:37.772Z",
     "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized"
   },
   "hf-edge0-edge0-145b-nvfp4": {

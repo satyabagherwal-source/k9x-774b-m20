@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T02:12:07.745Z",
+  "last_updated": "2026-12-09T02:23:05.437Z",
   "directives": [
     {
       "id": "CD-001",
@@ -124935,6 +124935,81 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D1B986-tooltips-fix-exception-when-a-hovered-ch.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-6OKC",
+      "directive_title": "bump actions/setup-node from 7.1.0 to 7.2.0",
+      "source_repo": "wcandillon/react-native-skia",
+      "source_commit": "97efb063",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OKC-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6RHR",
+      "directive_title": "fix BFL and Isaac Lab documentation links",
+      "source_repo": "beclab/Olares",
+      "source_commit": "8fa1cbf3",
+      "staged_file": "11_INBOX/candidate-directives/CD-6RHR-fix-bfl-and-isaac-lab-documentation-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-6V8W",
+      "directive_title": "[BugFix] Fail ParallelTaskRunner::join() when a pool shutdown drops queued tasks",
+      "source_repo": "StarRocks/starrocks",
+      "source_commit": "0bc28a4a",
+      "staged_file": "11_INBOX/candidate-directives/CD-6V8W-bugfix-fail-paralleltaskrunner-join-when-a-pool-shutdown-drops-queued-tasks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6W0P",
+      "directive_title": "bump serde; lock file",
+      "source_repo": "dathere/qsv",
+      "source_commit": "90d1c7d3",
+      "staged_file": "11_INBOX/candidate-directives/CD-6W0P-bump-serde-lock-file.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6CF4CB",
+      "directive_title": "Forensic Learning Record (Deep Inspection): chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6CF4CB-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-72EE",
+      "directive_title": "deps): bump actions/setup-node from 7.1.0 to 7.2.0",
+      "source_repo": "wcandillon-react-native-skia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-72EE-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-74KC",
+      "directive_title": "docs: fix BFL and Isaac Lab documentation links",
+      "source_repo": "beclab-olares-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-74KC-docs-fix-bfl-and-isaac-lab-documentation-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
     }
   ]
 }
