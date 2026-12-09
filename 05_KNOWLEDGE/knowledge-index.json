@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T02:33:57.463Z",
+  "last_updated": "2026-12-09T02:45:00.587Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32695,
+  "total_items": 32700,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224604,13 +224604,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
+      "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "e801d8b58214be980130a8f4a5d98a3be70dec72e488a7404f0732c3dba23fc4",
+      "content_hash": "d2039e979bfed4e39ef87cfadadaf613f872583dee33c4bb75ffdaef51e75f55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T18:08:59.232Z"
+      "persisted_at": "2026-12-09T02:44:58.697Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -233324,7 +233324,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
+      "content_hash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -233364,7 +233364,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T11:49:38.759Z",
+      "verified_at": "2026-12-09T02:44:34.508Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241958,8 +241958,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "ee11d26c",
-      "content_hash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
+      "source_version": "b463ce1e",
+      "content_hash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -242072,6 +242072,11 @@
           "number": 12856,
           "title": "[#40506] YSQL: Fix PgAnalyzeReadBufferLimitTest.AnalyzeWithBigRequest hangs from",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13032,
+          "title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242079,7 +242084,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T01:18:49.659Z",
+      "verified_at": "2026-12-09T02:44:51.739Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242145,10 +242150,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "ee11d26c",
-      "content_hash": "76d378528f62c76243667cdd8cddb2df52b39948450f10957b26151a1f5a4185",
+      "source_version": "b463ce1e",
+      "content_hash": "a90f5101575b8bff69b1b319507176e825814ba44a49a3872ed61237e3b8d002",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:18:50.737Z"
+      "persisted_at": "2026-12-09T02:44:53.186Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -242218,9 +242223,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "284d7f67b9f471a53a40ba26b3588d1fe6357af3edc13fa03070d4b49cc61408",
+      "content_hash": "e4e397d9daef6fd978d63e42102ceff1ada98dad57d7938c2a36b1ea45d4819a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:18:58.217Z"
+      "persisted_at": "2026-12-09T02:45:00.587Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -279871,8 +279876,8 @@
       "slug": "software-mansion-react-native-screens",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-screens",
-      "source_version": "ad6f2c68",
-      "content_hash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
+      "source_version": "037604d0",
+      "content_hash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "promoted_rules": [
@@ -279910,6 +279915,11 @@
           "number": 12507,
           "title": "iOS, Sheet v5): move iOS-only props of Modal, FormSheet and PageSheet under the",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13031,
+          "title": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -279917,7 +279927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:40:41.534Z",
+      "verified_at": "2026-12-09T02:44:43.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286466,10 +286476,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "f54bb65f",
-      "content_hash": "04cf5a9195be45fbfa3bb2b694a116dc3a5bebaffaf00cec912963ae7c2edc15",
+      "source_version": "b463ce1e",
+      "content_hash": "ef774e4d493acb56a9a939dc65f362d5fa23d965847fd43b0f01707a63944113",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T19:41:19.113Z"
+      "persisted_at": "2026-12-09T02:44:52.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -301716,9 +301726,9 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "46c55ca89ebd51f616927a7351cd4772842900664a061e050e95d4a6f288dc4f",
+      "content_hash": "902e68bf848fac5917af8019621aee98094593a2b530b5d38e14090840de0a1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:16:27.658Z"
+      "persisted_at": "2026-12-09T02:45:00.311Z"
     },
     "rule-9183": {
       "learning_id": "rule-9183",
@@ -334755,9 +334765,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "1f60a95145ad215e4f605279460bd2772bfbae7a8417b1ad0ed1fe45cdccc374",
+      "content_hash": "0e07c72fa3533eebf88f5ffa91b349762f28165f4a32acb0db096da431d537ee",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:33:37.285Z"
+      "persisted_at": "2026-12-09T02:44:35.246Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -334767,9 +334777,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8caf78fd35deb7b021dac5edcc7e655e57abdf42ec1fb11c0d803de280328f36",
+      "content_hash": "28df41af516943d9d6a1491df5f98a0791246e87dbbb960223786c0fbdf9992f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T17:33:50.205Z"
+      "persisted_at": "2026-12-09T02:44:56.636Z"
     },
     "candidate_directive-nuc-132-rust-string-boundary-method-aliases": {
       "item_id": "candidate_directive-nuc-132-rust-string-boundary-method-aliases",
@@ -435194,10 +435204,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-architecture-intelligence-software-mansion.md",
       "title": "Architecture Intelligence: software-mansion/react-native-screens Core Invariants",
       "repository": "software-mansion/react-native-screens",
-      "source_version": "ad6f2c68",
-      "content_hash": "28687e0592d6f4ded47089f9fb50496917edc44f2917ccd7e6dd5e70eb1cf433",
+      "source_version": "037604d0",
+      "content_hash": "c7650070030ca43787fd253a6e1d6f989bdf12457ea396518dee3649e0f2e82a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:40:42.417Z"
+      "persisted_at": "2026-12-09T02:44:44.192Z"
     },
     "candidate_directive-iobufqueue-prepend-dereferencing-a-null-head": {
       "item_id": "candidate_directive-iobufqueue-prepend-dereferencing-a-null-head",
@@ -435219,9 +435229,9 @@
       "title": "Architecture Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
+      "content_hash": "5f085f977e90ed5aa14e4e3ac8db1b006069640ac59a956ec9c7f727eafb6381",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T01:40:49.203Z"
+      "persisted_at": "2026-12-09T02:44:58.420Z"
     },
     "rule-12508": {
       "learning_id": "rule-12508",
@@ -455115,6 +455125,70 @@
       "content_hash": "96c9673be078beb30a56a6e911f8005a703821d09e959f7ea4cb6055ca6e590c",
       "domain_letter": "K",
       "persisted_at": "2026-12-09T02:33:55.100Z"
+    },
+    "rule-13031": {
+      "learning_id": "rule-13031",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13031,
+      "title": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "source_version": "037604d0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T02:44:43.047Z"
+    },
+    "candidate_directive-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex": {
+      "item_id": "candidate_directive-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YYEF-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex.md",
+      "title": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+      "repository": "software-mansion/react-native-screens",
+      "source_version": "037604d0",
+      "content_hash": "463e824c990f47b7d4fcd236c0df0ddffdf062d4ab6849f6327f8d3b44f94b99",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T02:44:43.816Z"
+    },
+    "rule-13032": {
+      "learning_id": "rule-13032",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13032,
+      "title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "b463ce1e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T02:44:51.739Z"
+    },
+    "candidate_directive-35828-ysql-fix-single-row-update-not-rolled-back-when-an-after-statement-tri": {
+      "item_id": "candidate_directive-35828-ysql-fix-single-row-update-not-rolled-back-when-an-after-statement-tri",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAUO-35828-ysql-fix-single-row-update-not-rolled-back-when-an-after-statement-tri.md",
+      "title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a59f9945d4dfe24416b448fef0ba045c4ef4de6e250690e09b91bd329360ca62",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T02:44:59.958Z"
+    },
+    "candidate_directive-ios-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex": {
+      "item_id": "candidate_directive-ios-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z9DP-ios-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex.md",
+      "title": "iOS): build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae78e997ac851dc77adc390211762dc893fc7f3b48dc1ccb3aeb6daabe55cb7a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T02:44:58.045Z"
     }
   },
   "ai-builder-brain": {

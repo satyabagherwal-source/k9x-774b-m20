@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T02:33:45.698Z",
+  "last_updated": "2026-12-09T02:44:52.160Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
-      "verified_at": "2026-12-08T01:18:49.990Z",
+      "content_hash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
+      "verified_at": "2026-12-09T02:44:52.159Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:18:49.990Z"
+      "last_updated": "2026-12-09T02:44:52.159Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -12741,14 +12741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-screens",
-      "content_hash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
-      "verified_at": "2026-12-06T01:40:41.866Z",
+      "content_hash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
+      "verified_at": "2026-12-09T02:44:43.448Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:40:41.866Z"
+      "last_updated": "2026-12-09T02:44:43.448Z"
     },
     "speedyapply/JobSpy": {
       "repository": "speedyapply/JobSpy",
@@ -18846,14 +18846,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
-      "verified_at": "2026-12-04T11:49:39.072Z",
+      "content_hash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
+      "verified_at": "2026-12-09T02:44:34.909Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T11:49:39.072Z"
+      "last_updated": "2026-12-09T02:44:34.909Z"
     },
     "laion/clap-htsat-fused": {
       "repository": "laion/clap-htsat-fused",

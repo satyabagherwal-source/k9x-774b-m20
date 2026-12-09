@@ -17368,3 +17368,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `90d1c7d3` | Multi-dimensional audit evidence | 2026-12-09T02:22:53.973Z |
 | `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-09T02:33:42.102Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `6956fe07` | Multi-dimensional audit evidence | 2026-12-09T02:33:45.690Z |
+| `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-09T02:44:34.898Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `037604d0` | Multi-dimensional audit evidence | 2026-12-09T02:44:43.437Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `b463ce1e` | Multi-dimensional audit evidence | 2026-12-09T02:44:52.149Z |

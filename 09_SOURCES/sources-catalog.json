@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "ee11d26c",
+    "sourceVersion": "b463ce1e",
     "license": "NOASSERTION",
-    "contentHash": "640e212a40a317e8cd4ce3e41dc202e0c74dd0b7b4dd3eadaeabdb560f6c4b3a",
-    "lastHarvestedAt": "2026-12-08T01:18:49.983Z",
+    "contentHash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
+    "lastHarvestedAt": "2026-12-09T02:44:52.149Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "ad6f2c68",
+    "sourceVersion": "037604d0",
     "license": "MIT",
-    "contentHash": "4a44b65440fd1ce01544403f9436b2629a86c88a03a87063ade24d00494859a4",
-    "lastHarvestedAt": "2026-12-06T01:40:41.857Z",
+    "contentHash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
+    "lastHarvestedAt": "2026-12-09T02:44:43.437Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {
@@ -12525,8 +12525,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
-    "lastHarvestedAt": "2026-12-04T11:49:39.064Z",
+    "contentHash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
+    "lastHarvestedAt": "2026-12-09T02:44:34.898Z",
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf"
   },
   "hf-laion-clap-htsat-fused": {

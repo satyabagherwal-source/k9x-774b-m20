@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T02:33:57.035Z",
+  "last_updated": "2026-12-09T02:45:00.311Z",
   "total_records": 3656,
   "domains": {
     "A": {
@@ -28607,8 +28607,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "04cf5a9195be45fbfa3bb2b694a116dc3a5bebaffaf00cec912963ae7c2edc15",
-      "created_at": "2026-12-04T19:41:19.113Z"
+      "content_hash": "ef774e4d493acb56a9a939dc65f362d5fa23d965847fd43b0f01707a63944113",
+      "created_at": "2026-12-09T02:44:52.913Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -32312,8 +32312,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "46c55ca89ebd51f616927a7351cd4772842900664a061e050e95d4a6f288dc4f",
-      "created_at": "2026-12-02T01:16:27.658Z"
+      "content_hash": "902e68bf848fac5917af8019621aee98094593a2b530b5d38e14090840de0a1d",
+      "created_at": "2026-12-09T02:45:00.311Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -40829,8 +40829,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "content_hash": "1f60a95145ad215e4f605279460bd2772bfbae7a8417b1ad0ed1fe45cdccc374",
-      "created_at": "2026-11-29T17:33:37.285Z"
+      "content_hash": "0e07c72fa3533eebf88f5ffa91b349762f28165f4a32acb0db096da431d537ee",
+      "created_at": "2026-12-09T02:44:35.246Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -40838,8 +40838,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
-      "content_hash": "8caf78fd35deb7b021dac5edcc7e655e57abdf42ec1fb11c0d803de280328f36",
-      "created_at": "2026-11-29T17:33:50.205Z"
+      "content_hash": "28df41af516943d9d6a1491df5f98a0791246e87dbbb960223786c0fbdf9992f",
+      "created_at": "2026-12-09T02:44:56.636Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-core-invariants",
@@ -60155,8 +60155,8 @@
       "title": "Architecture Intelligence: software-mansion/react-native-screens Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-architecture-intelligence-software-mansion.md",
       "repository": "software-mansion/react-native-screens",
-      "content_hash": "28687e0592d6f4ded47089f9fb50496917edc44f2917ccd7e6dd5e70eb1cf433",
-      "created_at": "2026-12-06T01:40:42.417Z"
+      "content_hash": "c7650070030ca43787fd253a6e1d6f989bdf12457ea396518dee3649e0f2e82a",
+      "created_at": "2026-12-09T02:44:44.192Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-screens-learnings-core-i",
@@ -60164,8 +60164,8 @@
       "title": "Architecture Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-screens-learnings-architecture-intelligence-softwa.md",
       "repository": "software-mansion-react-native-screens-learnings",
-      "content_hash": "3503c0686f365c30769365558cc81ca6375e3f3622fe6f572ba2dc4cf2da03ef",
-      "created_at": "2026-12-06T01:40:49.203Z"
+      "content_hash": "5f085f977e90ed5aa14e4e3ac8db1b006069640ac59a956ec9c7f727eafb6381",
+      "created_at": "2026-12-09T02:44:58.420Z"
     },
     "DOM-K-225C7595": {
       "record_id": "DOM-K-225C7595",

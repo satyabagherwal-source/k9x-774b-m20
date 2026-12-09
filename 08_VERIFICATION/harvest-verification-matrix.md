@@ -17335,3 +17335,6 @@
 | `CYCLE-20261209-6VPS` | `2026-12-09T02:22:53.968Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13029` | Yes (`09219698...`) |
 | `CYCLE-20261209-KRTE` | `2026-12-09T02:33:42.098Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`af2fb41c...`) |
 | `CYCLE-20261209-KUL2` | `2026-12-09T02:33:45.686Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13030` | Yes (`097e9e14...`) |
+| `CYCLE-20261209-YRIL` | `2026-12-09T02:44:34.893Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`54d720f3...`) |
+| `CYCLE-20261209-YY3O` | `2026-12-09T02:44:43.428Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13031` | Yes (`522fd1a7...`) |
+| `CYCLE-20261209-Z4TS` | `2026-12-09T02:44:52.144Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13032` | Yes (`34b2b149...`) |

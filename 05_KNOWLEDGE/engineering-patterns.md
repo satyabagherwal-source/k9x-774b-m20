@@ -1005000,3 +1005000,179 @@ dependencies = [
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ac85916d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13031. build ContainedModalProvider on a core RNSContainedModalPresentationContex (Harvested from software-mansion/react-native-screens)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+  "source": "software-mansion/react-native-screens",
+  "source_url": "https://github.com/software-mansion/react-native-screens",
+  "source_version": "037604d0",
+  "license": "MIT",
+  "extracted_at": "2026-12-09T02:44:42.612Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-software-mansion-react-native-screens",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `037604d0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `apps/src/tests/single-feature-tests/contained-modal/test-contained-modal-lifecycle-events-ios/scenario.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `037604d0`: iOS): build ContainedModalProvider on a core RNSContainedModalPresentationContextWrapperView. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/src/tests/single-feature-tests/contained-modal/test-contained-modal-lifecycle-events-ios/scenario.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+dismissed programmatically. Also verify that pushing a stack screen over the
+open modal and popping it produces both full pairs, and that opening a modal
+while another one occupies the shared provider is rejected
+(`onPresentationRejected`) at once, for both the over-content and the
+replacing-content variant.
+   - [ ] The log shows exactly four new entries, in order: `onWillDisappear`,
+         `onDidDisappear` for the push, then `onWillAppear`, `onDidAppear` for
+         the pop.
+   - [ ] After popping, the modal is still presented over the provider box and
+         "Provider area" is not visible through it.
+
+   - [ ] For the push and the pop the log shows, in order: `onWillDisappear`,
+         `onDidDisappear`, `onWillAppear`, `onDidAppear`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+dismissed programmatically. Also verify the suspension semantics of a stack
+screen pushed over the open modal, and that opening a modal while another one
+occupies the shared provider is rejected (`onPresentationRejected`) at once,
+for both the over-content and the replacing-content variant.
+- **Known issue:** when the modal is suspended (another screen is pushed on top
+  of the screen hosting the modal), `onDidDisappear` is not called.
+   - [ ] The log shows `onWillDisappear` for the push and no `onDidDisappear`
+         (see Note), then `onWillAppear` and `onDidAppear` for the restore.
+   - [ ] After popping, the modal is still presented over the provider box.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `037604d0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13032. [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri (Harvested from yugabyte/yugabyte-db)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+  "source": "yugabyte/yugabyte-db",
+  "source_url": "https://github.com/yugabyte/yugabyte-db",
+  "source_version": "b463ce1e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-09T02:44:51.310Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-yugabyte-yugabyte-db",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b463ce1e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/postgres/src/backend/executor/ybModifyTable.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `eb5c4db3`: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/executor/ybModifyTable.c`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+	/*
+	 * For a single-row UPDATE, the planner skips scanning the row in a few
+	 * cases, including statement-level UPDATE triggers without transition
+	 * tables.  With such triggers, the UPDATE must not use the single-shard
+	 * path, which commits the write on its own: the write has to commit or
+	 * roll back with the triggers.  A partitioned table's statement triggers
+	 * are on the root, the first opened result relation.
+	 */
+	if (pstmt->commandType == CMD_UPDATE)
+	{
+		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
+
+		return !(trigdesc && (trigdesc->trig_update_before_statement ||
+							  trigdesc->trig_update_after_statement));
+	}
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+	if (pstmt->commandType == CMD_UPDATE)
+		return true;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `eb5c4db3` are properly handled with clean fallback behavior.

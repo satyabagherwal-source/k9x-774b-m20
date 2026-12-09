@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-FM00",
-    "timestamp": "2026-12-07T06:10:17.760Z",
-    "repository": "valeriansaliou/sonic",
-    "learningId": "learn-github-valeriansaliou-sonic",
-    "contentHash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-UINW",
-    "timestamp": "2026-12-07T06:21:53.276Z",
-    "repository": "webrecorder/pywb",
-    "learningId": "learn-github-webrecorder-pywb",
-    "contentHash": "09cd30bb4eabe47da36b8f513825b1de30c07d59c7be0d9fa1e74a40f1c64667",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-ULW5",
-    "timestamp": "2026-12-07T06:21:57.461Z",
-    "repository": "saltstack/salt",
-    "learningId": "learn-github-saltstack-salt",
-    "contentHash": "ad5b3f35df7594797477344c4b6e8a18f6c7cada0fd757d91c1ac0a471b9151e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-7N1B",
     "timestamp": "2026-12-07T06:32:05.471Z",
     "repository": "kotest/kotest",
@@ -7490,6 +7445,51 @@
     "repository": "vercel-labs/agent-desktop",
     "learningId": "learn-github-vercel-labs-agent-desktop",
     "contentHash": "097e9e14468048fb47ef9d2b76be88fa27f8f027c4797a5c391d3807be8e5880",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YRIL",
+    "timestamp": "2026-12-09T02:44:34.893Z",
+    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YY3O",
+    "timestamp": "2026-12-09T02:44:43.428Z",
+    "repository": "software-mansion/react-native-screens",
+    "learningId": "learn-github-software-mansion-react-native-screens",
+    "contentHash": "522fd1a791418dbf10c20eb8a98f025d76126459795748b56bc0b16cf860b195",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-Z4TS",
+    "timestamp": "2026-12-09T02:44:52.144Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "34b2b1492c8e750407bb9421c51030579db1d7baaf16a1e87614344f4c838608",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T02:33:56.784Z",
+  "last_updated": "2026-12-09T02:44:59.958Z",
   "directives": [
     {
       "id": "CD-001",
@@ -125040,6 +125040,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9269A4-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-YYEF",
+      "directive_title": "build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+      "source_repo": "software-mansion/react-native-screens",
+      "source_commit": "037604d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-YYEF-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ZAUO",
+      "directive_title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZAUO-35828-ysql-fix-single-row-update-not-rolled-back-when-an-after-statement-tri.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-7A0DC3",
+      "directive_title": "Forensic Learning Record (Deep Inspection): DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A0DC3-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-Z9DP",
+      "directive_title": "iOS): build ContainedModalProvider on a core RNSContainedModalPresentationContex",
+      "source_repo": "software-mansion-react-native-screens-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z9DP-ios-build-containedmodalprovider-on-a-core-rnscontainedmodalpresentationcontex.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-D6EFA2",
+      "directive_title": "[#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D6EFA2--35828-ysql-fix-single-row-update-not-ro.md",
       "staged_date": "2026-12-09"
     }
   ]

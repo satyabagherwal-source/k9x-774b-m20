@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T01:16:27.277Z",
+  "timestamp": "2026-12-09T02:44:59.795Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T01:16:27.277Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T02:44:59.795Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `0d493382`  
+> **Source Version**: `b463ce1e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T01:16:20.969Z  
+> **Timestamp**: 2026-12-09T02:44:50.536Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:16:20.963Z  
+> **Harvest Timestamp**: 2026-12-09T02:44:50.530Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10681 stars
+- **Stars / Engagement**: 10689 stars
 
 ---
 
@@ -2271,11 +2271,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39940** (2026-12-02): **[#38807] lint: run lint script tests in pr-lint**
-  *Symptoms*: ## Summary  #38598 (commit 3eaf4ee99f36c81e017f985e1b149b64dbb23d3b) added the first tests of the lint scripts, src/lint/tests/test_upstream_file.py, but nothing runs them.  Jenkins does not collect them, since pytest python/ in run_python_tests covers only python/, and it should not: Jenkins runs those tests before it compiles anything, so a failing test of the lint scripts would stop the whole build.  In the pr-lint job, after lint.py, run python3 -m pytest on src/lint/tests.  The tests run in the same docker run as lint, so they get the tools that lint uses, and the image has had pytest since yugabyte/build-infra#80 (commit yugabyte/build-infra@2a22ac3a7c2dd8ab2621d6ab35cb7453fa918d8b).  They run even when lint.py fails so that one run reports both, and the step fails if either does.  The tests run on every PR that pr-lint checks, not only on PRs that change the lint scripts, because their result can also change without such a change: build-infra republishes the pr-lint image on every merge, and tests can depend on files outside src/lint.  That stays cheap only while the tests are fast and do not use the network.  If they take more than about 15 seconds in total, or a test needs the network, run the slow or networked ones only when the lint scripts change.  ## Test plan  - Look at the pr-lint check on this PR and see it run the 27 tests in   src/lint/tests and pass. - Run the step's script with lint.py and pytest stubbed to pass or fail,   and see pytest run after a lint f
+- **Issue #40657** (2026-12-09): **[#40656] lint: fix eslint-ui regex and how lint.py parses it**
+  *Symptoms*: ## Summary  Fix two problems:  - Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui   name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the   regex with PHP's preg_match, which ends the pattern at the first   unescaped delimiter, even inside a character class.  It read `-]+)$/m`   as modifiers, so every arc lint run failed before linting anything:        Error in parsing '.arclint' file, for linter 'eslint-ui'.       ... preg_match(): Unknown modifier '-'    Escape the slash.  The character class matches the same characters.  - Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added   build-support/lint.py, which runs the .arclint linters without   arcanist, and its _parse_perl_regex, which translates each regex for   Python's re.  _parse_perl_regex ended the pattern at the last   delimiter rather than the first unescaped one, so it accepted the   regex above, and the tests that commit   5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the   error.  It also ignored every modifier other than i, m, and s, so even   with the first delimiter, a regex such as `/a/b/m` would compile,   though arcanist rejects it with "Unknown modifier 'b'".    End the pattern at the first unescaped delimiter, as PHP does.  Skip a   space, LF, or CR among the modifiers, as PHP does, and raise on any   other modifier outside i, m, and s.  Also raise on a letter, digit, or   backslash as the delimiter, which PHP rejects.   test_every_configured_regex_compiles 
 
-- **Issue #39891** (2026-12-01): **[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe**
-  *Symptoms*: ## Summary  When the source universe of a db-scoped DR config is destroyed (for example, a destroy whose first attempt fails and is then rerun), the xCluster config is left in `DeletedUniverse` with a null source universe. From that state:  - `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`: `DeleteReplicationOnSource`   looked up the source universe unconditionally and hit an NPE on the null UUID. - `GET /customers/{c}/tasks_list` then returned 500 for the whole customer. Building the list   runs the xCluster retryability check for each failed xCluster task, which looked up the same   null UUID. The exception is not handled per task, so one such task failed the entire list.   The paged list and the single-task status go through the same check.  Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a null id.  Changes:  - `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null reference means the   universe no longer exists, which is what callers of `maybeGet` already handle. This fixes the   task list endpoints, and a failed xCluster task is evaluated for retryability against the   universe that still exists. - `DeleteReplicationOnSource` skips when the source universe is destroyed, since the outbound   replication group went with it. This matches `DeleteReplication` and `DeleteBootstrapIds`,   which already skip when their universe is gone. - `DeleteReplicationOnSource` no longer requires the target unive
+- **Issue #40656** (2026-12-09): **[Build] arc lint fails to parse the eslint-ui regex in .arclint**
+  *Symptoms*: ## Description  Category: bug (error). Every `arc lint` run fails before it lints anything, whatever files it is given:  ``` Error in parsing '.arclint' file, for linter 'eslint-ui'. Parameter 'script-and-regex.regex' has invalid type. Expected a regular expression, but '/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m' is not valid: preg_match(): Unknown modifier '-' ```  This is a regression on master from commit 5064f7bb641050c34025ed5b403d4e3320519400 (#38406), which widened the `eslint-ui` name group in `.arclint` to `[@a-zA-Z0-9_/-]`.  No release branch has that commit.  arcanist matches the regex with PHP's `preg_match`, which ends the pattern at the first unescaped delimiter, even inside a character class.  So it reads `-]+)$/m` as modifiers and rejects `-`.  `build-support/lint.py` does not hit the error, so the tests that commit added did not catch it.  Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 (#31201) added `lint.py`, which runs the `.arclint` linters without arcanist, and its `_parse_perl_regex`, which translates each regex for Python's `re`.  `_parse_perl_regex` ends the pattern at the last delimiter, so the `/` inside the class stays in the pattern, and `re` treats it as an ordinary character.  ## Repro  At 8dc0c4b10a6cdcdabcad9404008df502f7317b78:  ``` arc lint build-support/lint.py ```  Environment: AlmaLinux 8.8, arcanist b998711e41551660066aad9178b569b08d0b7961, PHP 7.2.24.  Related: #36703, which #38406 was part of.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2292,744 +2292,641 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfb2241c` (2026-12-01)
-**Commit Message**: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (#39891)
+### Incident Patch 1: `eb5c4db3` (2026-12-08)
+**Commit Message**: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails (#37941)
 
 ## Summary
 
-When the source universe of a db-scoped DR config is destroyed (for
-example, a destroy whose
-first attempt fails and is then rerun), the xCluster config is left in
-`DeletedUniverse` with a
-null source universe. From that state:
+A single-row `UPDATE` on a table with an `AFTER UPDATE ... FOR EACH
+STATEMENT` trigger kept its change when the trigger raised an error.
+PostgreSQL rolls the whole statement back:
 
-- `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`:
-`DeleteReplicationOnSource`
-looked up the source universe unconditionally and hit an NPE on the null
-UUID.
-- `GET /customers/{c}/tasks_list` then returned 500 for the whole
-customer. Building the list
-runs the xCluster retryability check for each failed xCluster task,
-which looked up the same
-null UUID. The exception is not handled per task, so one such task
-failed the entire list.
-  The paged list and the single-task status go through the same check.
-
-Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a
-null id.
-
-Changes:
-
-- `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null
-reference means the
-universe no longer exists, which is what callers of `maybeGet` already
-handle. This fixes the
-task list endpoints, and a failed xClu
-
-**File**: `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go` (modified, +5/-2)
-```diff
-@@ -927,8 +927,11 @@ func TestResolveOCIDrivesRefusesRequestedDisk(t *testing.T) {
- 		wantError string
- 	}{
- 		{
--			name:      "lsblk fails on the requested disk",
--			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
-+			name: "lsblk fails on the requested disk",
-+			disks: []ociDisk{
-+				ociBootDisk("sda"),
-+				{name: "sdb", tree: "sdb \n", lsblkFails: true},
-+			},
- 			requested: "sdb",
- 			wantError: "Cannot tell whether requested disk sdb is the boot volume",
- 		},
+```sql
+CREATE TABLE t (k int PRIMARY KEY, v int);
+INSERT INTO t VALUES (1, 1), (2, 2);
+CREATE FUNCTION ff() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'ff'; END $$;
+CREATE TRIGGER tf AFTER UPDATE ON t FOR EACH STATEMENT EXECUTE FUNCTION ff();
+UPDATE t SET v = 100 WHERE k = 1;  -- ERROR:  ff
+SELECT * FROM t ORDER BY k;        -- PG: (1,1) (2,2)   YB: (1,100) (2,2)
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/xcluster/DeleteReplicationOnSource.java` (modified, +46/-24)
+Outside a transaction block, a primary-key `UPDATE` with a single-row
+plan uses the single-shard fast path, which commits the write on its
+own, so aborting the statement after the AFTER STATEMENT trigger fails
+has nothing left to undo. `YbIsSingleRowModifyTxnPlanned` refuses the
+fast path for `INSERT` and `DELETE` when the table has triggers, but
+since 4b5e59df3d9 (#11806) it skips that check for `UPDATE`: it relies
+on the planner to refuse the single-row plan when a trigger needs the
+statement's transaction. Th
+
+**File**: `src/postgres/src/backend/executor/ybModifyTable.c` (modified, +16/-2)
 ```diff
-@@ -58,8 +58,16 @@ public void run() {
-     long startTime = System.nanoTime();
+@@ -120,12 +120,26 @@ YbIsSingleRowModifyTxnPlanned(PlannedStmt *pstmt, EState *estate)
  
-     XClusterConfig xClusterConfig = getXClusterConfigFromTaskParams();
-+    if (xClusterConfig.getSourceUniverseUUID() == null) {
-+      // The outbound replication group was destroyed along with the source universe.
-+      log.info("Skipped {}: the source universe is destroyed", getName());
-+      return;
-+    }
-     Universe sourceUniverse = Universe.getOrBadRequest(xClusterConfig.getSourceUniverseUUID());
--    Universe targetUniverse = Universe.getOrBadRequest(xClusterConfig.getTargetUniverseUUID());
-+    // The target universe might be destroyed; the outbound replication group on the source
-+    // universe must still be deleted in that case.
-+    Optional<Universe> targetUniverseOptional =
-+        Universe.maybeGet(xClusterConfig.getTargetUniverseUUID());
-     String sourceUniverseMasterAddresses = sourceUniverse.getMasterAddresses();
-     String sourceUniverseCertificate = sourceUniverse.getCertificateNodetoNode();
-     YbClientConfig clientConfig;
-@@ -100,32 +108,46 @@ public void run() {
-     }
-     try (YBClientApi client =
-         ybService.getClientWithConfig(clientConfig.withClientCertOf(sourceUniverse))) {
--      Set<CommonNet.HostPortPB> targetMasterAddresses =
--          new HashSet<>(
--              NetUtil.parseStringsAsPB(
--                  targetUniverse.getMasterAddresses(
--                      false /* mastersQueryable */, true /* getSecondary */)));
-       try {
-         XClusterDeleteOutboundReplicationGroupResponse response;
--        try {
--          response =
--              client.xClusterDeleteOutboundReplicationGroup(
--                  xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
--          if (response.hasError()) {
--            throw new RuntimeException(response.errorMessage());
--          }
--        } catch (Exception e) {
--          // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
--          // succeed with the target master addresses so the OID on the new primary universe is
--          // bumped. Older DB versions used by non-automatic mode do not support this argument.
--          if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
--            throw new RuntimeException(e);
-+        if (targetUniverseOptional.isPresent()) {
-+          // Compute the addresses outside the fallback below so that only a failure of the RPC
-+          // itself is retried without the target master addresses.
-+          Set<CommonNet.HostPortPB> targetMasterAddresses =
-+              new HashSet<>(
-+                  NetUtil.parseStringsAsPB(
-+                      targetUniverseOptional
-+                          .get()
-+                          .getMasterAddresses(
-+                              false /* mastersQueryable */, true /* getSecondary */)));
-+          try {
-+            response =
-+                client.xClusterDeleteOutboundReplicationGroup(
-+                    xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
-+            if (response.hasError()) {
-+              throw new RuntimeException(response.errorMessage());
-+            }
-+          } catch (Exception e) {
-+            // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
-+            // succeed with the target master addresses so the OID on the new primary universe is
-+            // bumped. Older DB versions used by non-automatic mode do not support this argument.
-+            if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
-+              throw new RuntimeException(e);
-+            }
-+            log.warn(
-+                "Failed to delete outbound replication group {} with target master addresses."
-+                    + " Error: {}. Retrying without target master addresses",
-+                xClusterConfig.getReplicationGroupName(),
-+                e.getMessage());
-+            response =
-+                client.xClusterDeleteOutboundReplicationGroup(
-+                    xClusterConfig.getReplicationGroupName());
-           }
--          log.warn(
--              "Failed to delete outbound replication group {} with target master addresses. Error:"
--                  + " {}. Retrying without target master addresses",
--              xClusterConfig.getReplicationGroupName(),
--              e.getMessage());
-+        } else {
-+          log.info(
-+              "The target universe is destroyed; deleting outbound replication group {} without"
-+                  + " target master addresses",
-+              xClusterConfig.getReplicationGroupName());
-           response =
-               client.xClusterDeleteOutboundReplicationGroup(
-                   xClusterConfig.getReplicationGroupName());
+ 	if (ActivePortal->stmts->length != 1 || !YBCIsSingleRowModify(pstmt))
+ 		return false;
+-	if (pstmt->commandType == CMD_UPDATE)
+-		return true;
+ 
+ 	ResultRelInfo *resultRelInfo =
+ 		(ResultRelInfo *) linitial(estate->es_opened_result_relations);
+ 
++	/*
++	 * For a single-row UPDATE, the planner skips scanning the row in a few
++	 * cases, including statement-level UPDATE triggers without transition
++	 * tables.  With such triggers, the UPDATE must not use the single-shard
++	 * path, which commits the write on its own: the write has to commit or
++	 * roll back with the triggers.  A partitioned table's statement triggers
++	 * are on the root, the first opened result relation.
++	 */
++	if (pstmt->commandType == CMD_UPDATE)
++	{
++		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
++
++		return !(trigdesc && (trigdesc->trig_update_before_statement ||
++							  trigdesc->trig_update_after_statement));
++	}
++
+ 	if (!YBCIsSingleRowTxnCapableRel(resultRelInfo))
+ 		return false;
+ 
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/Universe.java` (modified, +6/-1)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.dml_single_row.out` (modified, +112/-0)
 ```diff
-@@ -495,7 +495,12 @@ public static Universe getOrNotFound(UUID universeUUID) {
-     return getOrHttpError(universeUUID, NOT_FOUND);
-   }
+@@ -3610,6 +3610,118 @@ SELECT * FROM t_temp ORDER BY k;
+  10 | 10
+ (9 rows)
  
--  public static Optional<Universe> maybeGet(UUID universeUUID) {
-+  public static Optional<Universe> maybeGet(@Nullable UUID universeUUID) {
-+    // A null UUID is a reference to a universe that no longer exists, e.g., the source or target
-+    // of an xCluster config whose universe is destroyed. Ebean throws NPE on a null id.
-+    if (universeUUID == null) {
-+      return Optional.empty();
-+    }
-     // Find the universe.
-     Universe universe = find.byId(universeUUID);
-     if (universe == null) {
++--
++-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
++-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
++-- use the fast path.
++--
++CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
++INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
++CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
++CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
++        QUERY PLAN         
++---------------------------
++ Update on sr_stmt_trig
++   ->  Result sr_stmt_trig
++(2 rows)
++
++UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
++ERROR:  statement trigger failed
++CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
++SELECT * FROM sr_stmt_trig ORDER BY k;
++ k | v 
++---+---
++ 1 | 1
++ 2 | 2
++(2 rows)
++
++DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
++-- Statement triggers of a partitioned table are on the root, not on the
++-- partition that the update goes to.
++CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
++CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
++  FOR VALUES FROM (0) TO (100);
++INSERT INTO sr_stmt_trig_part VALUES (1, 1);
++CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
++                    QUERY PLAN                    
++--------------------------------------------------
++ Update on sr_stmt_trig_part
++   Update on sr_stmt_trig_part1 sr_stmt_trig_part
++   ->  Result sr_stmt_trig_part
++(3 rows)
++
++UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
++ERROR:  statement trigger failed
++CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
++SELECT * FROM sr_stmt_trig_part;
++ k | v 
++---+---
++ 1 | 1
++(1 row)
++
++-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
++-- path too, also for a statement planned before the trigger was created.
++CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN RETURN NULL; END $$;
++PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
++EXECUTE sr_stmt_trig_upd;
++CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
++DEALLOCATE sr_stmt_trig_upd;
++DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
++-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
++CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
++DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
++-- Statement triggers for other events, such as AFTER INSERT, keep the fast
++-- path.
++CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
++-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
++-- back together, also when the update fails after its write.
++CREATE TABLE sr_stmt_trig_log (op text);
++CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
++CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
++INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
++CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
++            QUERY PLAN             
++-----------------------------------
++ Update on sr_stmt_trig_notnull
++   ->  Result sr_stmt_trig_notnull
++(2 rows)
++
++CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
++UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
++ERROR:  null value in column "v" of relation "sr_stmt_trig_notnull" violates not-null constraint
++DETAIL:  Failing row contains (1, null).
++UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
++ERROR:  division by zero
++SELECT * FROM sr_stmt_trig_notnull;
++ k | v 
++---+---
++ 1 | 2
++(1 row)
++
++SELECT * FROM sr_stmt_trig_log;
++   op   
++--------
++ UPDATE
++(1 row)
++
++DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
++  sr_stmt_trig_log;
++DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
+ -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
+ CREATE TABLE single_row_
 ```
 
-**File**: `managed/src/test/java/com/yugabyte/yw/commissioner/tasks/DeleteXClusterConfigTest.java` (modified, +74/-0)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.dml_single_row.sql` (modified, +66/-0)
 ```diff
-@@ -20,6 +20,8 @@
- import static org.mockito.ArgumentMatchers.anyString;
- import static org.mockito.Mockito.lenient;
- import static org.mockito.Mockito.mock;
-+import static org.mockito.Mockito.never;
-+import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.when;
+@@ -1121,6 +1121,72 @@ COMMIT;
+ SELECT * FROM t_simple ORDER BY k;
+ SELECT * FROM t_temp ORDER BY k;
  
- import com.google.common.collect.ImmutableList;
-@@ -38,6 +40,7 @@
- import com.yugabyte.yw.models.Universe;
- import com.yugabyte.yw.models.Users;
- import com.yugabyte.yw.models.XClusterConfig;
-+import com.yugabyte.yw.models.XClusterConfig.ConfigType;
- import com.yugabyte.yw.models.XClusterConfig.XClusterConfigStatusType;
- import com.yugabyte.yw.models.helpers.TaskType;
- import java.util.ArrayList;
-@@ -48,6 +51,7 @@
- import java.util.List;
- import java.util.Set;
- import java.util.UUID;
-+import java.util.stream.Collectors;
- import org.apache.commons.lang3.tuple.ImmutablePair;
- import org.junit.Before;
- import org.junit.Test;
-@@ -59,6 +63,7 @@
- import org.yb.client.DeleteUniverseReplicationResponse;
- import org.yb.client.GetMasterClusterConfigResponse;
- import org.yb.client.PromoteAutoFlagsResponse;
-+import org.yb.client.XClusterDeleteOutboundReplicationGroupResponse;
- import org.yb.client.YBClientApi;
- import org.yb.master.CatalogEntityInfo;
- import org.yb.master.MasterClusterOuterClass;
-@@ -393,4 +398,73 @@ public void testDeleteXClusterFailure() {
- 
-     xClusterConfig.delete();
-   }
++--
++-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
++-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
++-- use the fast path.
++--
++CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
++INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
++CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
++CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
++UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
++SELECT * FROM sr_stmt_trig ORDER BY k;
++DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
++-- Statement triggers of a partitioned table are on the root, not on the
++-- partition that the update goes to.
++CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
++CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
++  FOR VALUES FROM (0) TO (100);
++INSERT INTO sr_stmt_trig_part VALUES (1, 1);
++CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
++UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
++SELECT * FROM sr_stmt_trig_part;
++-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
++-- path too, also for a statement planned before the trigger was created.
++CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN RETURN NULL; END $$;
++PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
++EXECUTE sr_stmt_trig_upd;
++CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
++DEALLOCATE sr_stmt_trig_upd;
++DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
++-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
++CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
++DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
++-- Statement triggers for other events, such as AFTER INSERT, keep the fast
++-- path.
++CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
++CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
++-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
++-- back together, also when the update fails after its write.
++CREATE TABLE sr_stmt_trig_log (op text);
++CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
++  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
++CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
++INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
++CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
++  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
++EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
++CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
++UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
++UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
++SELECT * FROM sr_stmt_trig_notnull;
++SELECT * FROM sr_stmt_trig_log;
++DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
++  sr_stmt_trig_log;
++DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
 +
-+  @Test
-+  public void testDeleteDbScopedWithDestroyedSourceUniverse() throws Exception {
-+    // Destroying the source universe leaves the config in DeletedUniverse with a null source.
-+    XClusterConfig xClusterConfig =
-+        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
-+    // The create method does not set the Db type.
-+    xClusterConfig.setType(ConfigType.Db);
-+    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
-+    xClusterConfig.setSourceUniverseUUID(null);
-+    xClusterConfig.update();
-+
-+    when(mockClient.deleteUniverseReplication(
-+            xClusterConfig.getReplicationGroupName(), true /* ignoreErrors */))
-+        .thenReturn(new DeleteUniverseReplicationResponse(0, "", null, null));
-+
-+    TaskInfo taskInfo = submitTask(xClusterConfig);
-+    assertNotNull(taskInfo);
-+    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
-+    assertTrue(
-+        taskInfo.getSubTasks().stream()
-+            .anyMatch(subtask -> subtask.getTaskType() == TaskType.DeleteReplicationOnSource));
-+
-+    // There is no source universe to delete the outbound replication group from.
-+    verify(mockYBClient, never()).getClientWithConfig(any());
-+    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
-+
-+    targetUniverse = Universe.getOrBadRequest(targetUniverseUUID);
-+    assertFalse("universe unlocked", targetUniverse.universeIsLocked());
-+    assertTrue("update successful", targetUniverse.getUniverseDetails().updateSucceeded);
-+  }
-+
-+  @Test
-+  public void testDeleteDbScopedWithDestroyedTargetUniverse() throws Exception {
-+    XClusterConfig xClusterConfig =
-+        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
-+    // The create method does not set the Db type.
-+    xClusterConfig.setType(ConfigType.Db);
-+    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
-+    xClusterConfig.setTargetUniverseUUID(null);
-+    xClusterConfig.update();
-+
-+    when(mockYBClient.getClientWithConfig(any())).thenReturn(mockClient);
-+    when(mockClient.xClusterDeleteOutboundReplicationGroup(
-+            xClusterConfig.getReplicationGroupName()))
-+        .thenReturn(new XClusterDeleteOutboundReplicationGroupResponse(0, "", null));
-+
-+    TaskInfo taskInfo = submitTask(xClusterConfig);
-+    assertNotNull(taskInfo);
-+    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
-+
-+    // The outbound replication group is still deleted on the source universe, without the
-+    // master addresses of the destroyed target universe.
-+    verify(mockClient)
-+        .xClusterDeleteOutboundReplicationGroup(xClusterConfig.getReplicationGroupName());
-+    verify(mockClient, never()).xClusterDeleteOutboundReplicationGroup(anyString(), any());
-+    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
-+
-+    sourceUniverse = Universe.getOrBadRequest(sourceUniverseUUID);
-+    assertFalse("universe unlocked", sourceUniverse.universeIsLocked());
-+    assertTrue("update successful", sourceUniverse.getUniverseDetails().updateSucceeded);
-+  }
-+
-+  private static String getTaskErrors(TaskInfo taskInfo) {
-+    return taskInfo.getSubTasks().stream()
-+        .filter(subtask -> subtask.getTaskState() != Success)
-+        .map(subtask -> subtask.getTaskType() + ": " + subtask.getErrorMessage())
-+        .collect(Collectors.joining("; "));
-+  }
- }
-```
-
-**File**: `managed/src/test/java/com/yugabyte/yw/common/CustomerTaskManagerTest.java` (modified, +30/-0)
-```diff
-@@ -1135,6 +1135,36 @@ public void testRollbackAddNodeSubmitsRollbackAddNodeWhenEnabled() {
-     assertEquals(rollbackTaskUUID, rollbackTask.getTaskUUID());
-   }
- 
-+  @Test
-+  public void testIsXClusterTaskRetryableWithDestroyedUniverse() {
-+    // A destroyed universe leaves a null source/target reference on the xCluster config. The
-+    // retryability check runs for every failed xCluster task in the task list, so it must not
-+    // throw for such a config.
-+    UUID taskUuid = UUID.randomUUID();
-+    universe =
-+        Universe.saveDetails(
-+            ModelFactory.createUniverse(customer.getId()).getUniverseUUID(),
-+            u -> {
-+              UniverseDefinitionTaskParams details = u.getUniverseDetails();
-+              details.updatingTaskUUID = taskUuid;
-+              u.setUniverseDetails(details);
-+            });
-+
-+    XClusterConfig sourceDestroyed = new XClusterConfig();
-+    sourceDestroyed.setSourceUniverseUUID(null);
-+    sourceDestroyed.setTargetUniverseUUID(universe.getUniverseUUID());
-+    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, sourceDestroyed));
-+    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(UUID.randomUUID(), sourceDestroyed));
-+
-+    XClusterConfig targetDestroyed = new XClusterConfig();
-+    targetDestroyed.setSourceUniverseUUID(universe.getUniverseUUID());
-+    targetDestroyed.setTargetUniverseUUID(null);
-+    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, targetDestroyed));
-+
-+    XClusterConfig bothDestroyed = new XClusterConfig();
-+    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, bothDestroyed));
-+  }
-+
-   @Test
-   public void testRollbackAddNodeCarriesRootOriginalTaskUUID() {
-     mutableConfigFactory.globalRuntimeConf().setValue("yb.task.allow_add_node_rollback", "true");
+ -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
+ CREATE TABLE single_row_not_null_constraints_partitioned (k int PRIMARY KEY, v1 int NOT NULL, v2 int NOT NULL) PARTITION BY RANGE (k);
+ CREATE TABLE not_null_constraints_partitioned_1 PARTITION OF single_row_not_null_constraints_partitioned FOR VALUES FROM (1) TO (10);
 ```
 
 ---
 
-### Incident Patch 2: `1172b9a2` (2026-12-01)
-**Commit Message**: [#39462] DocDB: Fix flaky LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport (#39463)
+### Incident Patch 2: `77f2a949` (2026-12-08)
+**Commit Message**: [#35998] YSQL: Fix lock-status-waiters isolation test on release builds (#40454)
 
 ## Summary
 
-`LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport`, added by
-25ca1a7fb5e/#36849, fails most runs on every Linux build type on master:
-its last step sends 0 `AlterTabletTier` where 11 are expected.
+The isolation test `yb.orig.lock-status-waiters` prints the locks two
+transactions hold and wait for. Three build-type defaults change the
+output, so the test has one expected file per combination:
+- Object locking (on by default only in release) adds table-level locks,
+including an `AccessShareLock` for each catalog read in the transaction.
+- Packed rows (on by default only in release, forced on by
+`testPgRegressWithSkipPrefixLocks`) lock the whole row instead of
+columns.
+ - ASAN and TSAN builds number columns from 10 instead of 0.
 
-`TEST_ExpireTierMigrationsAwaitingReport` aged the awaiting-report
-entries by setting `sent_at` to `MonoTime::kMin`. That is one tick after
-the steady clock's epoch, which on Linux is boot, so `now - sent_at` is
-the host's uptime. On a host up for less than
-`unresponsive_ts_rpc_timeout_ms` (15 minutes) the entries did not
-expire.
+| File | Object locking | Packed rows | First column ID | Produced by |
+|---|---|---|---|---|
+| `.out` | off | on | any (no column locks) | non-release builds,
+`testPgRegressWithSkipPrefixLocks` |
+| `_1.out` | off | off | 0 | debug and fastdebug,
+`testPgRegressWithoutSkipPrefixLocks` |
+| `_2.out` | off | off | 10 | ASAN and TSAN,
+`testPgRegressWithoutSkipPrefixLocks` |
+| `_3.out` | on | on | any (no column locks) | release, both methods |
+| `_4.out` (removed) | on | off | 0 | unreachable today |
+| `_5.out` (removed) | on | off | 10 | unreachable today |
 
-The helper now moves `sent_at` back by the deadline plus a second.
-Test-only: the balancer itself only compares against real send times.
+Both 
 
-## Test plan
-
-- [x] `./yb_build.sh fastdebug --cxx-test load_balancer_mocked-test
---gtest_filter
-LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport` (macOS
-arm64). This host has been up for weeks, so the run does not reproduce
-the failure; it only shows the test still passes.
-- [x] Jenkins: the test passes on the Linux build types.
-
-**File**: `src/yb/master/cluster_balance.cc` (modified, +5/-1)
+**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_3.out` (modified, +32/-28)
 ```diff
-@@ -2206,8 +2206,12 @@ Status ClusterLoadBalancer::SendAlterTabletTier(
- }
+@@ -22,34 +22,38 @@ step s1_lock_status:
+         relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
+         is_explicit NULLS FIRST, column_id NULLS FIRST;
  
- void ClusterLoadBalancer::TEST_ExpireTierMigrationsAwaitingReport() {
-+  // Not MonoTime::kMin: that is the steady clock's epoch, which on Linux is boot, so on a host up
-+  // for less than the deadline it is not old enough.
-+  const auto past_deadline =
-+      MonoDelta::FromMilliseconds(FLAGS_unresponsive_ts_rpc_timeout_ms) + MonoDelta::FromSeconds(1);
-   for (auto& [_, awaiting] : tier_migrations_awaiting_report_) {
--    awaiting.sent_at = MonoTime::kMin;
-+    awaiting.sent_at -= past_deadline;
-   }
- }
- 
+-locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
+---------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |         |f                   
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-(25 rows)
++locktype|relation     |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
++--------+-------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
++relation|foo          |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
++row     |foo          |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
++relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
++relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
++relation|foo          |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
++row     |foo          |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |         
 ```
 
----
-
-### Incident Patch 3: `5ee75ed1` (2026-11-30)
-**Commit Message**: [#35171] DocDB: Fix Cross split key search with truncated lower bounds and multi-level SST indexes
-
-Summary:
-Problem:
-`AdminCliTest.TestSplitTabletMultiWay` times out because the `Cross()` split key search cannot find split keys in some SSTs. This is the result of 2 bugs:
-1. The lower bound `FindTargetKey()` starts searching from is not a real key with the same `Cross()` result as the first real key above it. `FindTargetKey()` checks if the `Cross()` values are the same to see if progress has been made and may treat that as no search progress causing early termination.
-2. If the upper and lower bounds point to the same index entry, the search skipped that entry so `GetMiddleKeyWithinBounds()` returned a key near the lower bound instead of a middle key.
-
-`use_cross_split_key_detection_algorithm` defaults to true. When the search stops early, an N-way split fails with `Incomplete` and a 2-way split silently falls back to `GetEncodedMiddleSplitKey()`.
-
-Affected branches: master, 2026.2 and 2.31.0.7521, which have the `Cross()` split key search ([#32470](https://github.com/yugabyte/yugabyte-db/issues/32470)). Older branches don’t have it.
-
-Fix:
-- `FindTargetKey()` no longer rejects a c
-
-**File**: `src/yb/rocksdb/db/version_set.cc` (modified, +19/-8)
+**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_4.out` (removed, +0/-80)
 ```diff
-@@ -2414,10 +2414,21 @@ Result<std::string> Version::FindTargetKey(
-                         << " cross: " << candidate_cross << " window: [" << low_cross << ", "
-                         << high_cross << "] target: " << target_size;
- 
--      // Only a Cross strictly inside the window subdivides it. Anything else means this file is
--      // spent: the window would not move, so the next call returns the same key. Breaking here
--      // carries termination for the inner loop, not just accuracy -- keep it in any refactor.
--      if (candidate_cross <= low_cross || candidate_cross >= high_cross) {
-+      // Ends the inner loop: every pass below moves low_buf up or high_buf down, strictly. A
-+      // candidate at or below low_buf breaks that contract; stop asking this file rather than fail
-+      // the split, keeping the bounds found so far (neither has been touched by this candidate).
-+      if (icmp.Compare(*candidate, low_buf) <= 0) {
-+        LOG_WITH_FUNC(DFATAL)
-+            << "GetMiddleKeyWithinBounds must return a key above its lower bound, candidate: "
-+            << Slice(*candidate).ToDebugHexString() << " cross: " << candidate_cross
-+            << " low: " << Slice(low_buf).ToDebugHexString() << " cross: " << low_cross
-+            << " high: " << Slice(high_buf).ToDebugHexString() << " cross: " << high_cross;
-+        break;
-+      }
-+
-+      // No low-side check: low_buf may be a truncated key that shares low_cross with real keys
-+      // above it. Only high_buf itself measures high_cross, and moving onto it changes nothing.
-+      if (candidate_cross >= high_cross) {
-         break;
-       }
- 
-@@ -2439,10 +2450,10 @@ Result<std::string> Version::FindTargetKey(
-   const uint64_t chosen_dist = prefer_low ? low_dist : high_dist;
- 
-   // Refuse a cut too far off target to be worth making. This is also what rules out the bounds the
--  // search never improved on: an unmoved high_buf is the scan-derived maximum key, an unmoved
--  // low_buf is the caller's own lower bound, and both sit a whole child's share or more from the
--  // target -- so a ratio below 1.0 rejects them on arithmetic alone, with no need to track where
--  // either bound came from.
-+  // search never improved on: an unmoved high_buf is the scan-derived maximum key, a low_buf that
-+  // never changed its Cross is the caller's own lower bound or the first key above it, and both
-+  // sit a whole child's share or more from the target -- so a ratio below 1.0 rejects them on
-+  // arithmetic alone, with no need to track where either bound came from.
-   if (chosen_dist > max_deviation) {
-     return STATUS_FORMAT(
-         Incomplete,
-```
-
-**File**: `src/yb/rocksdb/table/block_based_table_reader.cc` (modified, +27/-18)
-```diff
-@@ -1580,7 +1580,12 @@ yb::Result<BlockBasedTable::CachableEntry<Block>> BlockBasedTable::RetrieveBlock
-   RETURN_NOT_OK(GetBlockRetrievalInfo(index_value, block_type, &block_info));
-   auto block_res = GetBlockFromCache(ro, block_info);
-   if (block_res.ok() && !block_res->value) {
--    return ReadBlockFromFileAndMaybePutToCache(ro, block_info);
-+    block_res = ReadBlockFromFileAndMaybePutToCache(ro, block_info);
-+  }
-+  // A block that did not end up in the cache belongs to the caller, so Release() must free it.
-+  // NewBlockIterator() frees such a block by its missing cache handle and never reads owns.
-+  if (block_res.ok() && !block_res->cache_handle) {
-+    block_res->owns = true;
-   }
-   return block_res;
- }
-@@ -2394,11 +2399,7 @@ yb::Result<std::string> BlockBasedTable::GetFirstDataBlockMiddleKey(
-       MiddlePointPolicy::kMiddleHigh);
-   // TODO: consider porting https://github.com/facebook/rocksdb/pull/5252 and then
-   // https://github.com/facebook/rocksdb/pull/12694
--  if (data_block.cache_handle) {
--    data_block.Release(rep_->table_options.block_cache.get());
--  } else {
--    delete data_block.value;
--  }
-+  data_block.Release(rep_->table_options.block_cache.get());
-   return middle_key_res;
- }
- 
-@@ -2452,9 +2453,24 @@ yb::Result<std::string> BlockBasedTable::GetMiddleKeyWithinBounds(
-     return STATUS(Incomplete, "No data key above the lower bound");
-   }
- 
-+  // index_middle_key (used as seek_target), an index separator, is at or above every key in its
-+  // block, so the seek can land in the next block, at or above upper_bound_key.
-+  // The key before it is then the last key of index_middle_key's block, and we consider it instead
-+  // of the seek result.
-+  // A key equal to upper_bound_key would also be in bounds, but would give FindTargetKey no
-+  // progress.
-+  if (index_middle_key.ok() && icmp.Compare(iter->key(), upper_bound_key) >= 0) {
-+    iter->Prev();
-+    if (VERIFY_RESULT(iter->CheckedValid()) && icmp.Compare(iter->key(), lower_bound_key) > 0 &&
-+        icmp.Compare(iter->key(), upper_bound_key) <= 0) {
-+      return iter->key().ToBuffer();
-+    }
-+    return STATUS(Incomplete, "No data key within the bounds");
-+  }
-+
-   // Nothing can pull a key back under the upper bound, so decline rather than return one outside
-   // the range this promised to search.
--  if (!upper_bound_key.empty() && icmp.Compare(iter->key(), upper_bound_key) > 0) {
-+  if (icmp.Compare(iter->key(), upper_bound_key) > 0) {
-     return STATUS(Incomplete, "No data key within the bounds");
-   }
-   return iter->key().ToBuffer();
-@@ -2465,12 +2481,9 @@ yb::Result<IndexReaderCleanablePtr> BlockBasedTable::TEST_GetIndexReader() {
-   auto cache = rep_->table_options.block_cache;
-   IndexReaderCleanablePtr index_reader_ptr(index_reader.value, [=](IndexReader* value) mutable {
-     CHECK_EQ(index_reader.value, value);
--    if (index_reader.cache_handle) {
--      index_reader.Release(cache.get());
--    } else {
--      delete index_reader.value;
--      index_reader.value = nullptr;
--    }
-+    // Release frees only what this call took: a cache handle, or a reader made just for it. A
-+    // reader kept in rep_ belongs to the table, which frees it.
-+    index_reader.Release(cache.get());
-   });
-   return index_reader_ptr;
- }
-@@ -2479,11 +2492,7 @@ yb::Result<uint32_t> BlockBasedTable::TEST_GetBlockNumRestarts(
-     const ReadOptions& ro, const Slice index_value, BlockType block_type) {
-   auto data_block = VERIFY_RESULT(RetrieveBlock(ro, index_value, block_type));
-   auto num_restarts = data_block.value->NumRestarts();
--  if (data_block.cache_handle) {
--    data_block.Release(rep_->table_options.block_cache.get());
--  } else {
--    delete data_block.value;
--  }
-+  data_block.Release(rep_->table_options.block_cache.get());
-   return num_restarts;
- }
- 
-```
-
-**File**: `src/yb/rocksdb/table/index_reader.cc` (modified, +21/-15)
-```diff
-@@ -20,6 +20,7 @@
- #include "yb/util/flags.h"
- #include "yb/util/slice.h"
- #include "yb/util/status_format.h"
-+#include "yb/util/strongly_typed_bool.h"
- 
- DEFINE_RUNTIME_bool(rocksdb_multi_level_index_range_cache_enabled, true,
-     "Enable per-iterator caching of the bottom-level (leaf) index block's internal key range. "
-@@ -229,14 +230,12 @@ namespace {
- 
- using BlockIteratorWrapper = IteratorWrapperBase<BlockIter, /* kSkipLastEntry = */ false>;
- using BlockBoundaryRestarts = std::pair<uint32_t, uint32_t>;
-+YB_STRONGLY_TYPED_BOOL(IsIndexBlock);
- 
--// Get the bounding restarts of an index or data block, restricted to the inclusive bounds
--// [lower_bound_key, upper_bound_key]. Bounds are resolved at restart granularity: the
--// returned restarts are the ones holding the boundary entries, so with a restart interval greater
--// than 1 the first restart can start below lower_bound_key. Empty range (no key >= lower_bound_key,
--// or no key <= upper_bound_key) is signaled by second < first.
-+// Get the bounding restarts of an index or data block.
- Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
--    BlockIter* block_iter, Slice lower_bound_key, Slice upper_bound_key = Slice{}) {
-+    BlockIter* block_iter, IsIndexBlock is_index_block, Slice lower_bound_key,
-+    Slice upper_bound_key = Slice{}) {
-   if (DCHECK_NOTNULL(block_iter)->GetNumRestarts() == 0) {
-     // Not possible to have less than 1 restart at all, refer to the BlockBuilder's constructor.
-     return STATUS(Corruption, "Restarts number cannot be zero, this might be a data corruption!");
-@@ -274,13 +273,14 @@ Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
-     return restarts;
-   }
- 
--  // Seek lands on the first entry >= upper_bound_key under the block's comparator, so the only
--  // question left is whether it *is* the bound -- and comparator-equality is byte-equality for
--  // internal keys, hence compare() != 0 rather than an icmp call. Past the end of the block, the
--  // whole block qualifies.
-+  // Seek lands on the first entry >= upper_bound_key under the block's comparator. In an index
-+  // block that entry qualifies (see above). In a data block the only question left is whether it
-+  // *is* the bound -- and comparator-equality is byte-equality for internal keys, hence compare()
-+  // != 0 rather than an icmp call. Past the end of the block, the whole block qualifies.
-   block_iter->Seek(upper_bound_key);
-   RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to seek to upper bound entry");
--  if (block_iter->Valid() && block_iter->key().compare(upper_bound_key) != 0) {
-+  if (!is_index_block && block_iter->Valid() &&
-+      block_iter->key().compare(upper_bound_key) != 0) {
-     block_iter->Prev();
-     RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to step back from upper bound entry");
-     if (!block_iter->Valid()) {
-@@ -466,11 +466,14 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
-       //   2. The middle key is obtained from a data block, where the default interval is 16
-       // We should add checks for the index block restart interval and handle data blocks better.
- 
-+      // Levels 0 to num_levels_ - 1 hold index blocks; level num_levels_ holds the data block.
-+      const auto is_index_block = IsIndexBlock(cur_level < num_levels_);
-+
-       // Find the bounding restarts for the main block. The main block should contain the lower
-       // bound (the index routed us here); if it does not qualify under the upper bound either
-       // (second < first), there is no midpoint in this range.
--      const auto main_bounds = VERIFY_RESULT(
--          GetBlockBoundaryRestarts(main_block_iter, lower_bound_key, upper_bound_key));
-+      const auto main_bounds = VERIFY_RESULT(GetBlockBoundaryRestarts(
-+          main_block_iter, is_index_block, lower_bound_key, upper_bound_key));
-       if (main_bounds.second < main_bounds.first) {
-         return STATUS(Incomplete, "No qualifying entries in range for middle key");
-       }
-@@ -483,9 +486,12 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
-       if (aux_block_iter) {
-         // The aux block sits entirely above the main block, so the lower bound is satisfied by
-         // construction but the upper bound is not -- counting the whole block would inflate
--        // num_total_entries and let the midpoint land above upper_bound_key.
-+        // num_total_entries and let the midpoint land above upper_bound_key. The descent below
-+        // takes the aux block from the last qualifying entry of the level above, so it never lies
-+        // wholly above upper_bound_key; only a data block can come up empty.
-         aux_bounds =
--            VERIFY_RESULT(GetBlockBoundaryRestarts(aux_block_iter, Slice{}, upper_bound_key));
-+            VERIFY_RESULT(GetBlockBoundaryRestarts(
-+                aux_block_iter, is_index_block, Slice{}, upper_bound_key));
-         if (aux_bounds.second < aux_bounds.first)
-```
-
-**File**: `src/yb/rocksdb/table/index_reader.h` (modified, +4/-0)
-```diff
-@@ -254,6 +254,10 @@ class MultiLevelIndexReader : public IndexReader {
-     return top_level_index_block_->NumRestarts();
-   }
- 
-+  const Block& TEST_GetTopLevelBlock() const {
-+    return *top_level_index_block_;
-+  }
-+
-  private:
-   size_t size() const override { return top_level_index_block_->size(); }
- 
-```
-
-**File**: `src/yb/rocksdb/table/table_test.cc` (modified, +236/-39)
-```diff
-@@ -81,6 +81,7 @@ using namespace std::literals;
- 
- DECLARE_double(cache_single_touch_ratio);
- DECLARE_bool(rocksdb_multi_level_index_range_cache_enabled);
-+DECLARE_double(find_target_key_max_deviation_ratio);
- 
- namespace rocksdb {
- 
-@@ -3475,17 +3476,26 @@ void GenerateSSTFile(rocksdb::DB* db, int start_index, int num_records) {
-   ASSERT_OK(db->Flush(FlushOptions()));
- }
- 
--} // namespace
+@@ -1,80 +0,0 @@
+-unused step name: s1_select_for_update
+-unused step name: s2_update
+-Parsed test spec with 2 sessions
 -
--TEST_F(TableTest, MiddleOfMiddleKey) {
-+// No compactions, so each flush stays its own SST at the single level Cross() supports.
-+rocksdb::Options SingleLevelDbOptions() {
-   rocksdb::Options options;
-   options.compaction_style = rocksdb::kCompactionStyleNone;
-   options.num_levels = 1;
-   options.create_if_missing = true;
--  const std::string kDBPath = test::TmpDir() + "/mid_key";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  return options;
-+}
+-starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
+-step s1_insert: INSERT INTO foo VALUES (2,2);
+-step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+-step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
+-step s1_1secold: SET yb_locks_min_txn_age TO 1;
+-step s1_wait2s: SELECT pg_sleep(2);
+-pg_sleep
+---------
+-        
+-(1 row)
+-
+-step s1_lock_status: 
+-    SELECT
+-        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
+-        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
+-    FROM yb_lock_status(null,null)
+-    ORDER BY
+-        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
+-        is_explicit NULLS FIRST, column_id NULLS FIRST;
+-
+-locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
+---------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
+-column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
+-column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|        1|f                   
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-(25 rows)
+-
+-step s1_commit: COMMIT;
+-step s2_insert: <... completed>
+-ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
+-step s2_abort: ABORT;
+-
+-starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
+-step s1_insert: INSERT INTO foo VALUES (2,2);
+-step s2
+```
+
+**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_5.out` (removed, +0/-80)
+```diff
+@@ -1,80 +0,0 @@
+-unused step name: s1_select_for_update
+-unused step name: s2_update
+-Parsed test spec with 2 sessions
+-
+-starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
+-step s1_insert: INSERT INTO foo VALUES (2,2);
+-step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+-step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
+-step s1_1secold: SET yb_locks_min_txn_age TO 1;
+-step s1_wait2s: SELECT pg_sleep(2);
+-pg_sleep
+---------
+-        
+-(1 row)
+-
+-step s1_lock_status: 
+-    SELECT
+-        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
+-        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
+-    FROM yb_lock_status(null,null)
+-    ORDER BY
+-        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
+-        is_explicit NULLS FIRST, column_id NULLS FIRST;
+-
+-locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
+---------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
+-relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
+-row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
+-column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
+-column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|       11|f                   
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
+-(25 rows)
+-
+-step s1_commit: COMMIT;
+-step s2_insert: <... completed>
+-ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
+-step s2_abort: ABORT;
+-
+-starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
+-step s1_insert: INSERT INTO foo VALUES (2,2);
+-step s2
+```
+
+---
+
+### Incident Patch 3: `1a8a3642` (2026-12-09)
+**Commit Message**: [#40656] lint: fix eslint-ui regex and how lint.py parses it (#40657)
+
+## Summary
+
+Fix two problems:
+
+- Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui
+  name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the
+  regex with PHP's preg_match, which ends the pattern at the first
+  unescaped delimiter, even inside a character class.  It read `-]+)$/m`
+  as modifiers, so every arc lint run failed before linting anything:
+
+      Error in parsing '.arclint' file, for linter 'eslint-ui'.
+      ... preg_match(): Unknown modifier '-'
+
+  Escape the slash.  The character class matches the same characters.
+
+- Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added
+  build-support/lint.py, which runs the .arclint linters without
+  arcanist, and its _parse_perl_regex, which translates each regex for
+  Python's re.  _parse_perl_regex ended the pattern at the last
+  delimiter rather than the first unescaped one, so it accepted the
+  regex above, and the tests that commit
+  5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the
+  error.  It also ignored every modifier other than i, m, and s, so even
+  with the first delimiter, a regex such as `/a/b/m` would c
+
+**File**: `.arclint` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@
+       "script-and-regex.script":
+       "managed/lint/lint-ui.sh",
+       "script-and-regex.regex":
+-        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m"
++        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_\\/-]+)$/m"
+     },
+     "text": {
+       "type": "text",
+```
+
+**File**: `build-support/lint.py` (modified, +22/-8)
+```diff
+@@ -326,22 +326,36 @@ def run_golint(linter: Linter, files: list[str]) -> list[Message]:
+ # too; no configured regex has one.
+ _PERL_NAMED_GROUP = re.compile(r"(?<!\\)((?:\\\\)*)\(\?<([A-Za-z_]\w*)>")
+ 
++_PERL_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
 +
-+void OpenFreshDb(const rocksdb::Options& options, const std::string& name, rocksdb::DB** db) {
-+  const std::string path = test::TmpDir() + "/" + name;
-+  ASSERT_OK(DestroyDB(path, options));
-+  ASSERT_OK(rocksdb::DB::Open(options, path, db));
-+}
+ 
+ def _parse_perl_regex(raw_regex: str) -> re.Pattern:
+     """Convert a Perl-style ``/pattern/flags`` string (as used in .lint) into a Python pattern."""
+     delim = raw_regex[0]
+-    end = raw_regex.rfind(delim)
++    # As arcanist (PHP's preg_match) does, reject a letter, digit, or backslash as the delimiter,
++    # and end the pattern at the first unescaped delimiter, even inside [...].  Bracket-pair
++    # delimiters such as {...} and leading whitespace are not handled.  .arclint uses neither.
++    if delim.isalnum() or delim == "\\":
++        raise ValueError(f"delimiter {delim!r} must not be alphanumeric or backslash in "
++                         f"{raw_regex!r}")
++    end = 1
++    while end < len(raw_regex) and raw_regex[end] != delim:
++        end += 2 if raw_regex[end] == "\\" else 1
++    if end >= len(raw_regex):
++        raise ValueError(f"no ending delimiter {delim!r} in {raw_regex!r}")
+     # arcanist (PHP/PCRE) accepts both (?P<name>...) and (?<name>...); Python's re only accepts
+     # the first, so rewrite the second.
+     body = _PERL_NAMED_GROUP.sub(r"\1(?P<\2>", raw_regex[1:end])
+-    flags_str = raw_regex[end + 1:]
++    # Skip a space, LF, or CR, as PHP does, and reject any other modifier not in _PERL_FLAGS rather
++    # than ignore it.  PHP rejects some of those with "Unknown modifier", and the rest, such as x,
++    # have no translation here.
+     re_flags = 0
+-    if "i" in flags_str:
+-        re_flags |= re.IGNORECASE
+-    if "s" in flags_str:
+-        re_flags |= re.DOTALL
+-    if "m" in flags_str:
+-        re_flags |= re.MULTILINE
++    for flag in raw_regex[end + 1:]:
++        if flag in " \n\r":
++            continue
++        if flag not in _PERL_FLAGS:
++            raise ValueError(f"unsupported modifier {flag!r} in {raw_regex!r}")
++        re_flags |= _PERL_FLAGS[flag]
+     return re.compile(body, re_flags)
+ 
+ 
+```
+
+**File**: `src/lint/tests/test_lint_perl_regex.py` (modified, +43/-3)
+```diff
+@@ -10,15 +10,18 @@
+ # or implied.  See the License for the specific language governing permissions and limitations
+ # under the License.
+ 
+-"""Tests for build-support/lint.py's _parse_perl_regex: the Perl/PCRE named-group syntax that
+-arcanist accepts, (?<name>...), compiles under Python's re, and other constructs outside character
+-classes are left as they are.
++"""Tests for how build-support/lint.py's _parse_perl_regex reads the script-and-regex regexes in
++.arclint.  It compiles the Perl/PCRE named-group syntax that arcanist accepts, (?<name>...), under
++Python's re, and leaves other constructs outside character classes as they are.  Like arcanist, it
++rejects a letter, digit, or backslash as the delimiter and ends the pattern at the first unescaped
++delimiter.  It also rejects a modifier it does not translate.
+ 
+ Run with `python3 -m pytest src/lint/tests/`.
+ """
+ 
+ import importlib.util
+ import json
++import re
+ import sys
+ from pathlib import Path
+ 
+@@ -62,6 +65,43 @@ def test_an_escaped_backslash_before_a_group_still_rewrites_the_group():
+     assert lint._parse_perl_regex(r"/\\(?<x>y)/").pattern == r"\\(?P<x>y)"
+ 
+ 
++def test_an_escaped_delimiter_stays_in_the_pattern():
++    assert lint._parse_perl_regex(r"/[a\/-]+/m").pattern == r"[a\/-]+"
 +
-+} // namespace
 +
-+TEST_F(TableTest, MiddleOfMiddleKey) {
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(SingleLevelDbOptions(), "mid_key", &db));
- 
-   // Create two files with 200 and 300 records.
-   GenerateSSTFile(db, 0, 200);
-@@ -3509,15 +3519,10 @@ TEST_F(TableTest, MiddleOfMiddleKey) {
- }
- 
- TEST_F(TableTest, Cross) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
--  const std::string kDBPath = test::TmpDir() + "/cross";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "cross", &db));
- 
-   const int kNumKeys = 500;
-   const int kMidpointKey = kNumKeys / 2;
-@@ -3592,20 +3597,15 @@ yb::Result<std::vector<std::string>> GetSplitKeysCrossForTest(
- //   SST_3 size 500  keys: a..z with ~31-unit spacing; n sits at ~250 (half of SST_3)
- // 2-way GetSplitKeysCross cut settles on user key "n".
- TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   // One key per block so index midpoints land on real keys (letters).
-   BlockBasedTableOptions table_options;
-   table_options.block_size = 64;
-   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
- 
--  const std::string kDBPath = test::TmpDir() + "/find_target_uneven_ssts";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_uneven_ssts", &db));
- 
-   // Scale unit so on-disk Cross offsets track the scenario's 50/60/31 spacing.
-   constexpr size_t kScale = 256;
-@@ -3652,19 +3652,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
- // occupies its own data block, so no block has a middle record and the only candidates the search
- // can see are the single-record fallbacks (see BlockBasedTable::GetFirstDataBlockMiddleKey).
- TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   BlockBasedTableOptions table_options;
-   table_options.block_size = 64;
-   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
- 
--  const std::string kDBPath = test::TmpDir() + "/find_target_disjoint_uneven_ssts";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_disjoint_uneven_ssts", &db));
- 
-   constexpr size_t kScale = 256;
-   auto put_keys = [&](std::initializer_list<char> keys, size_t chunk) {
-@@ -3708,19 +3703,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
- // 3-way cuts at total/3 and 2*total/3. Max key "z" has Cross ~= total, so the 2/3 cut
- // must be a strictly smaller key - catches end-biased regressions.
- TEST_F(TableTest, GetSplitKeysCrossThreeWayUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   BlockBasedTableOptions table_options;
-   table_op
++def test_an_unescaped_delimiter_ends_the_pattern_even_inside_a_class():
++    # As in PHP, the pattern is "[a", and "-]+/m" are modifiers.
++    with pytest.raises(ValueError, match="'-'"):
++        lint._parse_perl_regex("/[a/-]+/m")
++
++
++def test_an_unknown_modifier_raises_even_if_the_pattern_compiles():
++    # PHP reports "Unknown modifier 'b'".  The pattern "a" alone would compile.
++    with pytest.raises(ValueError, match="'b'"):
++        lint._parse_perl_regex("/a/b/m")
++
++
++def test_a_pcre_modifier_without_a_translation_raises():
++    with pytest.raises(ValueError, match="'x'"):
++        lint._parse_perl_regex("/a b/x")
++
++
++def test_supported_modifiers_set_their_flags():
++    flags = lint._parse_perl_regex("/a/ims").flags
++    assert flags & re.IGNORECASE and flags & re.MULTILINE and flags & re.DOTALL
++
++
++def test_whitespace_among_the_modifiers_is_skipped():
++    assert lint._parse_perl_regex("/a/ m\r\n").flags & re.MULTILINE
++
++
++@pytest.mark.parametrize("raw", ["aba", "1b1", r"\b\\"])
++def test_an_alphanumeric_or_backslash_delimiter_raises(raw):
++    # PHP reports "Delimiter must not be alphanumeric or backslash".
++    with pytest.raises(ValueError, match="delimiter"):
++        lint._parse_perl_regex(raw)
++
++
+ def test_eslint_ui_regex_reads_eslint_stylish_output():
+     with open(REPO_ROOT / ".arclint", encoding="utf-8") as f:
+         raw = json.load(f)["linters"]["eslint-ui"]["script-and-regex.regex"]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39940** (2026-12-02): [#38807] lint: run lint script tests in pr-lint (@jasonyb)
-- **PR #39891** (2026-12-01): [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (@shahrooz1997)
-- **PR #39885** (2026-12-01): [BACKPORT 2026.1][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
-- **PR #39883** (2026-12-01): [BACKPORT 2026.2][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
-- **PR #39876** (closed): [#34996] DocDB: Fix AdminCliTest.TestSplitTabletMultiWay stalled split key search in bounded GetMiddleKey (@csi-fix)
-- **PR #39858** (2026-12-01): [BACKPORT 2026.2][PLAT-23208] YBA: Support "sigkill only" mode for earlyoom in YBA (@yorq)
+- **PR #40657** (2026-12-09): [#40656] lint: fix eslint-ui regex and how lint.py parses it (@jasonyb)
+- **PR #40651** (closed): [BACKPORT 2026.2][#36577] DocDB: Fix PgAshTest.WritePipeliningWaitAttributedToStatement by attributing APPLYING resends in ASH (#40451) (@basavaraj29)
+- **PR #40647** (2026-12-08): [BACKPORT 2026.2.0][PLAT-24302,PLAT-24417] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
+- **PR #40646** (2026-12-08): [BACKPORT 2026.2][PLAT-24302,PLAT-24416] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
+- **PR #40643** (2026-12-08): [PLAT-24413] YBA: Enable earlyoom installation by default (@yorq)
+- **PR #40632** (2026-12-08): [BACKPORT 2024.2][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@shahrooz1997)
 
 ---
 
@@ -3049,36 +2946,47 @@ Fix:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference
+## X. [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri
 
 **RULE**:
-When implementing operations in `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/executor/ybModifyTable.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfb2241c`: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb5c4db3`: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/executor/ybModifyTable.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-			name: "lsblk fails on the requested disk",
-			disks: []ociDisk{
-				ociBootDisk("sda"),
-				{name: "sdb", tree: "sdb \n", lsblkFails: true},
-			},
+	/*
+	 * For a single-row UPDATE, the planner skips scanning the row in a few
+	 * cases, including statement-level UPDATE triggers without transition
+	 * tables.  With such triggers, the UPDATE must not use the single-shard
+	 * path, which commits the write on its own: the write has to commit or
+	 * roll back with the triggers.  A partitioned table's statement triggers
+	 * are on the root, the first opened result relation.
+	 */
+	if (pstmt->commandType == CMD_UPDATE)
+	{
+		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
+
+		return !(trigdesc && (trigdesc->trig_update_before_statement ||
+							  trigdesc->trig_update_after_statement));
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-			name:      "lsblk fails on the requested disk",
-			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
+	if (pstmt->commandType == CMD_UPDATE)
+		return true;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfb2241c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb5c4db3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
