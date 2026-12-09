@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:09:26.066Z",
-  "total_cycles_completed": 16411,
-  "total_learnings_persisted": 16411,
-  "total_rules_promoted": 14131,
+  "last_updated": "2026-12-09T04:21:41.750Z",
+  "total_cycles_completed": 16414,
+  "total_learnings_persisted": 16414,
+  "total_rules_promoted": 14133,
   "history": [
-    {
-      "timestamp": "2026-12-08T14:57:45.052Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:08:28.027Z",
-      "repository": "speridlabs/idol",
-      "learningId": "learn-huggingface-speridlabs-idol",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:08:30.280Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T15:08:40.460Z",
       "repository": "smallstep/cli",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T04:09:26.066Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:21:31.733Z",
+      "repository": "IFM/PAN2",
+      "learningId": "learn-huggingface-ifm-pan2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:21:34.996Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:21:41.750Z",
+      "repository": "koderover/zadig",
+      "learningId": "learn-github-koderover-zadig",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

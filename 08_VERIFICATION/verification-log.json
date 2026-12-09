@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-ID38",
-    "timestamp": "2026-12-07T09:28:23.492Z",
-    "repository": "Tencent-TDS/KuiklyUI",
-    "learningId": "learn-github-tencent-tds-kuiklyui",
-    "contentHash": "d3239b047c49d635af404e9475c8c9ea06bd23af612973f21bc4a75d1b2c6dd6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-K52E",
-    "timestamp": "2026-12-07T09:29:46.406Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "0a08e2e15a1f0eea9c9b2854c1a9b1d5144c75adc03dc24cc2e32ab8d875e189",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-BDWU",
-    "timestamp": "2026-12-07T09:50:57.582Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "72732998cdddf4a2afa3c06c8d608a6923beb9b26430479754f805092f83dd91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-BJGT",
     "timestamp": "2026-12-07T09:51:04.781Z",
     "repository": "biomejs/biome",
@@ -7490,6 +7445,51 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "a89004ef454144e0991fd767f6c1dc3657b882b78d1b1ae82e799fc4111ba45c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FFT4",
+    "timestamp": "2026-12-09T04:21:31.720Z",
+    "repository": "IFM/PAN2",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "9918c0604460d6a944701354558078b78fa274e5a14e51b671ae49e000bf5dc2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FIBR",
+    "timestamp": "2026-12-09T04:21:34.983Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FNJF",
+    "timestamp": "2026-12-09T04:21:41.739Z",
+    "repository": "koderover/zadig",
+    "learningId": "learn-github-koderover-zadig",
+    "contentHash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

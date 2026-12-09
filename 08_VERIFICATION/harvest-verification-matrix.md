@@ -17364,3 +17364,6 @@
 | `CYCLE-20261209-ZMLV` | `2026-12-09T04:09:14.035Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md` | Yes (`aa1926f8...`) |
 | `CYCLE-20261209-ZT1X` | `2026-12-09T04:09:22.389Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13045` | Yes (`bb32bc8a...`) |
 | `CYCLE-20261209-ZVVQ` | `2026-12-09T04:09:26.054Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13046` | Yes (`a89004ef...`) |
+| `CYCLE-20261209-FFT4` | `2026-12-09T04:21:31.720Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`9918c060...`) |
+| `CYCLE-20261209-FIBR` | `2026-12-09T04:21:34.983Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13047` | Yes (`a0bcde72...`) |
+| `CYCLE-20261209-FNJF` | `2026-12-09T04:21:41.739Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13048` | Yes (`08ac30d5...`) |

@@ -3633,10 +3633,10 @@
     "repository": "koderover/zadig",
     "platform": "github",
     "sourceUrl": "https://github.com/koderover/zadig",
-    "sourceVersion": "9b17adda",
+    "sourceVersion": "402c2940",
     "license": "NOASSERTION",
-    "contentHash": "7394c07325601ce30802d329d23ee993d4530e4f2f71941a7a04e53393c8e966",
-    "lastHarvestedAt": "2026-12-08T04:28:53.952Z",
+    "contentHash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
+    "lastHarvestedAt": "2026-12-09T04:21:41.744Z",
     "learningId": "learn-github-koderover-zadig"
   },
   "trufflesecurity-trufflehog": {
@@ -12695,8 +12695,8 @@
     "sourceUrl": "https://huggingface.co/IFM/PAN2",
     "sourceVersion": "hf-ifm-pan2",
     "license": "Open-Source",
-    "contentHash": "2e4e0c02a6d62eb0d5b1b41582dea77dc97358f1f127c1f9b6f3b99ef23417a1",
-    "lastHarvestedAt": "2026-12-04T14:18:40.013Z",
+    "contentHash": "9918c0604460d6a944701354558078b78fa274e5a14e51b671ae49e000bf5dc2",
+    "lastHarvestedAt": "2026-12-09T04:21:31.726Z",
     "learningId": "learn-huggingface-ifm-pan2"
   },
   "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "d43fac0b",
+    "sourceVersion": "4dadcd5a",
     "license": "Apache-2.0",
-    "contentHash": "61750f994df85dd4facbdac20747ab64fd012561d6e543d9775773631e1041c0",
-    "lastHarvestedAt": "2026-12-07T15:38:13.786Z",
+    "contentHash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
+    "lastHarvestedAt": "2026-12-09T04:21:34.989Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {

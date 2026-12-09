@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source**: github ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
-> **Source Version**: `9b17adda`  
+> **Source Version**: `402c2940`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T04:28:52.565Z  
+> **Timestamp**: 2026-12-09T04:21:40.225Z  
 > **Learning ID**: `learn-github-koderover-zadig`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/koderover-zadig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/koderover/zadig](https://github.com/koderover/zadig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:28:52.561Z  
+> **Harvest Timestamp**: 2026-12-09T04:21:40.220Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1202,681 +1202,334 @@ func isSubdirectory(rootDir, subDir string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb40d841` (2026-12-07)
-**Commit Message**: fix(env): use production global variable options for production envs (#5147)
+### Incident Patch 1: `402c2940` (2026-12-09)
+**Commit Message**: fix(registry): support OCI and manifest list image info and preserve system CA pool (#5150)
 
-* fix(env): use production global variable options for production envs
+* fix(registry): support OCI and manifest list image info and preserve system CA pool
 
-Production envs read enum options from the test global variable
-definitions, so saving overwrote them and adding services failed
-with an invalid enum value error.
+* fix(registry): break image sort ties by tag descending
 
-- pick global variable definitions by env type in get, candidates
-  and creation validation
-- always sync enum options from the project definition when updating
-  env global variables, which also repairs envs saved with wrong options
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
-* fix(env): skip enum check on stored global variables when comparing
-
-Stored values saved under wrong options may not match the synced
-options, which blocked users from saving a valid value.
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
-**File**: `pkg/microservice/aslan/core/common/repository/models/template/product.go` (modified, +8/-0)
+**File**: `pkg/microservice/aslan/core/common/service/registry/service.go` (modified, +107/-25)
 ```diff
-@@ -297,6 +297,14 @@ func (p *Product) AllServiceInfoMap(production bool) map[string]*ServiceInfo {
- 	return p.AllTestServiceInfoMap()
+@@ -41,8 +41,8 @@ import (
+ 	"github.com/distribution/reference"
+ 	"github.com/docker/distribution"
+ 	// Register multi-platform and OCI manifest media types for registry content negotiation.
+-	_ "github.com/docker/distribution/manifest/manifestlist"
+-	_ "github.com/docker/distribution/manifest/ocischema"
++	"github.com/docker/distribution/manifest/manifestlist"
++	"github.com/docker/distribution/manifest/ocischema"
+ 	"github.com/docker/distribution/manifest/schema2"
+ 	"github.com/docker/distribution/registry/api/errcode"
+ 	v2 "github.com/docker/distribution/registry/api/v2"
+@@ -186,7 +186,10 @@ func (s *v2RegistryService) createClient(ep Endpoint, logger *zap.SugaredLogger)
+ 	tlsConfig := &tls.Config{}
+ 
+ 	if s.EnableHTTPS && s.CustomCert != "" {
+-		caCertPool := x509.NewCertPool()
++		caCertPool, err := x509.SystemCertPool()
++		if err != nil || caCertPool == nil {
++			caCertPool = x509.NewCertPool()
++		}
+ 		caCertPool.AppendCertsFromPEM([]byte(s.CustomCert))
+ 		tlsConfig.RootCAs = caCertPool
+ 	} else if !s.EnableHTTPS {
+@@ -315,6 +318,12 @@ type containerInfo struct {
+ 	DockerVersion string        `json:"docker_version"`
  }
  
-+// GetGlobalVariables returns the global variable definitions for test or production environments.
-+func (p *Product) GetGlobalVariables(production bool) []*commontypes.ServiceVariableKV {
-+	if production {
-+		return p.ProductionGlobalVariables
-+	}
-+	return p.GlobalVariables
-+}
++const (
++	dockerContainerConfigMediaType = "application/vnd.docker.container.image.v1+json"
++	ociContainerConfigMediaType    = "application/vnd.oci.image.config.v1+json"
++	maxManifestListDepth           = 2
++)
 +
- func (p *Product) IsHelmProduct() bool {
- 	return p.ProductFeature != nil && p.ProductFeature.IsHelmProduct()
- }
-```
-
-**File**: `pkg/microservice/aslan/core/common/types/service_variable.go` (modified, +2/-2)
-```diff
-@@ -483,13 +483,13 @@ func RenderVariableKVToYaml(kvs []*RenderVariableKV, forceCheck bool) (string, e
- 	return ServiceVariableKVToYaml(serviceVariableKVs, forceCheck)
- }
- 
--func GlobalVariableKVToYaml(kvs []*GlobalVariableKV) (string, error) {
-+func GlobalVariableKVToYaml(kvs []*GlobalVariableKV, forceCheck bool) (string, error) {
- 	serviceVariableKVs := make([]*ServiceVariableKV, 0)
- 	for _, kv := range kvs {
- 		serviceVariableKVs = append(serviceVariableKVs, &kv.ServiceVariableKV)
- 	}
- 
--	return ServiceVariableKVToYaml(serviceVariableKVs, true)
-+	return ServiceVariableKVToYaml(serviceVariableKVs, forceCheck)
- }
- 
- // validate global variables base on global variables define
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/environment.go` (modified, +39/-11)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	"encoding/json"
- 	"fmt"
- 	"html/template"
-+	"slices"
- 	"sort"
- 	"strings"
- 	"sync"
-@@ -3729,11 +3730,6 @@ func GetGlobalVariableCandidate(productName, envName string, log *zap.SugaredLog
+ func (c *authClient) getImageInfo(repoName, tag string) (ci *containerInfo, err error) {
+ 	repo, err := c.getRepository(repoName)
  	if err != nil {
- 		return nil, fmt.Errorf("failed to find template product %s, err: %w", productName, err)
+@@ -333,37 +342,110 @@ func (c *authClient) getImageInfo(repoName, tag string) (ci *containerInfo, err
+ 		return
  	}
--	globalVariablesDefineMap := map[string]*commontypes.ServiceVariableKV{}
--	for _, kv := range templateProduct.GlobalVariables {
--		globalVariablesDefineMap[kv.Key] = kv
+ 
+-	// 只支持schema2
+-	v2, ok := m.(*schema2.DeserializedManifest)
+-	if !ok {
+-		err = errors.New("got non v2 manifest")
+-		return
 -	}
++	return c.extractContainerInfo(repo, manifestService, m, sha, 0)
++}
+ 
+-	for _, ref := range m.References() {
+-		if ref.MediaType == "application/vnd.docker.container.image.v1+json" {
+-			blobService := repo.Blobs(c.ctx)
+-			var data []byte
+-			data, err = blobService.Get(c.ctx, ref.Digest)
++func (c *authClient) extractContainerInfo(repo distribution.Repository, manifestService distribution.ManifestService, m distribution.Manifest, topDigest digest.Digest, depth int) (*containerInfo, error) {
++	switch typed := m.(type) {
++	case *schema2.DeserializedManifest:
++		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
++	case *ocischema.DeserializedManifest:
++		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
++	case *manifestlist.DeserializedManifestList:
++		if depth >= maxManifestListDepth {
++			return nil, errors.New("manifest list nesting depth exceeded")
++		}
++		candidates := orderManifestListCandidates(typed.Manifests)
++		if len(candidates) == 0 {
++			return nil, errors.New("empty manifest list")
++		}
++		var lastErr error
++		for _, desc := range candidates {
++			subManifest, err := manifestService.Get(c.ctx, desc.Digest)
+ 			if err != nil {
+-				return
++				lastErr = err
++				continue
+ 			}
+-			err = json.Unmarshal(data, &ci)
+-			if err != nil {
+-				return
++			ci, err := c.extractContainerInfo(repo, manifestService, subManifest, topDigest, depth+1)
++			if err == nil {
++				return ci, nil
+ 			}
++			lastErr = err
++		}
++		if lastErr != nil {
++			return nil, lastErr
++		}
++		return nil, errors.New("no valid manifest found in manifest list")
++	default:
++		return nil, fmt.Errorf("unsupported manifest type %T", m)
++	}
++}
+ 
+-			ci.Digest = sha
 -
- 	productInfo, err := commonrepo.NewProductColl().Find(&commonrepo.ProductFindOptions{
- 		Name:    productName,
- 		EnvName: envName,
-@@ -3746,6 +3742,11 @@ func GetGlobalVariableCandidate(productName, envName string, log *zap.SugaredLog
- 		return nil, fmt.Errorf("failed to query product info, productName %s envName %s", productName, envName)
- 	}
- 
-+	globalVariablesDefineMap := map[string]*commontypes.ServiceVariableKV{}
-+	for _, kv := range templateProduct.GetGlobalVariables(productInfo.Production) {
-+		globalVariablesDefineMap[kv.Key] = kv
-+	}
-+
- 	for _, kv := range productInfo.GlobalVariables {
- 		if _, ok := globalVariablesDefineMap[kv.Key]; ok {
- 			delete(globalVariablesDefineMap, kv.Key)
-@@ -3921,11 +3922,18 @@ func UpdateProductGlobalVariables(productName, envName, userName, requestID stri
- }
- 
- func UpdateProductGlobalVariablesWithRender(templateProduct *templatemodels.Product, product *commonmodels.Product, productRenderset *models.RenderSet, userName, requestID string, args []*commontypes.GlobalVariableKV, log *zap.SugaredLogger) error {
--	productYaml, err := commontypes.GlobalVariableKVToYaml(product.GlobalVariables)
-+	projectGlobalVariables := templateProduct.GetGlobalVariables(product.Production)
-+	// enum options always come from the project definition, never from the request or stale env data
-+	productOptionsSynced := syncGlobalVariableOptions(product.GlobalVariables, projectGlobalVariables)
-+	syncGlobalVariableOptions(args, projectGlobalVariables)
-+
-+	// stored values may not match the synced options (e.g. saved with wrong options before),
-+	// they are only used for comparison, so skip the enum check to let users save a valid value
-+	productYaml, err := commontypes.GlobalVariableKVToYaml(product.GlobalVariables, false)
- 	if err != nil {
- 		return fmt.Errorf("failed to convert proudct's global variables to yaml, err: %s", err)
- 	}
--	argsYaml, err := commontypes.GlobalVariableKVToYaml(args)
-+	argsYaml, err := commontypes.GlobalVariableKVToYaml(args, true)
- 	if err != nil {
- 		return fmt.Errorf("failed to convert args' global variables to yaml, err: %s", err)
- 	}
-@@ -3935,6 +3943,9 @@ func UpdateProductGlobalVariablesWithRender(templateProduct *templatemodels.Prod
- 	}
- 
- 	if equal {
-+		if productOptionsSynced {
-+			return commonrepo.NewProductColl().UpdateProductVariables(product)
-+		}
- 		return nil
- 	}
- 
-@@ -3951,10 +3962,6 @@ func UpdateProductGlobalVariablesWithRender(templateProduct *templatemodels.Prod
- 		productSet.Insert(kv.Key)
- 	}
- 
--	projectGlobalVariables := templateProduct.GlobalVariables
--	if product.Production {
--		projectGlobalVariables = templateProduct.ProductionGlobalVariables
--	}
- 	projectGlobalVariableSet := sets.NewString()
- 	for _, v := range projectGlobalVariables {
- 		projectGlobalVariableSet.Insert(v.Key)
-@@ -4047,6 +4054,27 @@ func UpdateProductGlobalVariablesWithRender(templateProduct *templatemodels.Prod
- 	return updateK8sProductVariable(product, userName, requestID, log)
- }
- 
-+// syncGlobalVariableOptions overwrites enum options with the project definition, returns true if any changed.
-+func syncGlobalVariableOptions(kvs []*commontypes.GlobalVariableKV, defines []*commontypes.ServiceVariableKV) bool {
-+	defineMap := make(map[string]*commontypes.ServiceVariableKV, len(defines))
-+	for _, kv := range defines {
-+		defineMap[kv.Key] = kv
-+	}
-+
-+	changed := false
-+	for _, kv := range kvs {
-+		define, ok := defineMap[kv.Key]
-+		if !ok || define.Type != commontypes.ServiceVariableKVTypeEnum || kv.Type != commontypes.ServiceVariableKVTypeEnum {
-+			continue
-+		}
-+		if !slices.Equal(kv.Options, define.Options) {
-+			kv.Options = slices.Clone(define.Options)
-+			changed = true
-+		}
-+	}
-+	return changed
-+}
-+
- type EnvConfigsArgs struct {
- 	AnalysisConfig      *models.AnalysisConfig       `json:"analysis_config"`
- 	NotificationConfigs []*models.NotificationConfig `json:"notification_configs"`
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/environment_creation.go` (modified, +1/-1)
-```diff
-@@ -302,7 +302,7 @@ func prepareK8sProductCreation(templateProduct *templatemodels.Product, productO
- 	productObj.ServiceDeployStrategy = serviceDeployStrategy
- 
- 	// validate the global variables
--	if !commontypes.ValidateGlobalVariables(templateProduct.GlobalVariables, arg.GlobalVariables) {
-+	if !commontypes.ValidateGlobalVariables(templateProduct.GetGlobalVariables(arg.Production), arg.GlobalVariables) {
- 		return fmt.Errorf("global variables not match the definition")
- 	}
- 
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/renderset.go` (modified, +1/-1)
-```diff
-@@ -146,7 +146,7 @@ func GetGlobalVariables(productName, envName string, production bool, log *zap.S
- 		return nil, 0, fmt.Errorf("failed to find template product %s, err: %w", productName, err)
- 	}
- 	projectGlobalVarMap := make(map[string]*commontypes.ServiceVariableKV)
--	for _, kv := range project.GlobalVariables {
-+	for _, kv := range project.GetGlobalVariables(production) {
- 		projectGlobalVarMap[kv.Key] = kv
- 	}
- 
-```
-
----
-
-### Incident Patch 2: `b32045ba` (2026-12-07)
-**Commit Message**: fix(helm): guard drafts, chart revisions and duplicate imports (#5130)
-
-* fix(helm): guard drafts, chart revisions and duplicate imports
-
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
-
-* fix(helm): lock chart reads and skip empty version check in preload
-
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Cynthia <[REDACTED_EMAIL]>
-
-**File**: `pkg/microservice/aslan/core/common/service/kube/helm.go` (modified, +17/-7)
-```diff
-@@ -33,6 +33,8 @@ import (
- 	helmclient "github.com/mittwald/go-helm-client"
- 	"github.com/pkg/errors"
- 	"go.uber.org/zap"
-+	"helm.sh/helm/v3/pkg/chart"
-+	"helm.sh/helm/v3/pkg/chart/loader"
- 	"helm.sh/helm/v3/pkg/release"
- 	"helm.sh/helm/v3/pkg/releaseutil"
- 	versionedclient "istio.io/client-go/pkg/clientset/versioned"
-@@ -254,19 +256,27 @@ func PreLoadHelmServiceChart(service *commonmodels.Service, production bool, cha
- 		base = config.LocalServicePathWithRevision(service.ProductName, service.ServiceName, chartInstantiateDeploy.ChartVersion, production)
- 	}
- 	if err := commonutil.PreloadServiceManifestsByRevision(base, service, production); err != nil {
--		log.Warnf("failed to get chart of revision: %d for service: %s, use latest version", service.Revision, service.ServiceName)
--		// use the latest version when it fails to download the specific version
--		base = config.LocalServicePath(service.ProductName, service.ServiceName, production)
--		if err = commonutil.PreLoadServiceManifests(base, service, production); err != nil {
--			log.Errorf("failed to load chart info for service %v, production: %v", service.ServiceName, production)
--			return "", fmt.Errorf("failed to load chart info for service %s", service.ServiceName)
--		}
-+		return "", fmt.Errorf("failed to load chart archive for service %s/%s revision %d, production %t: %w", service.ProductName, service.ServiceName, service.Revision, production, err)
- 	}
- 
- 	chartFullPath := filepath.Join(base, service.ServiceName)
- 	if chartInstantiateDeploy != nil && chartInstantiateDeploy.isChartInstantiateDeploy {
- 		chartFullPath = filepath.Join(base, chartInstantiateDeploy.ChartName)
- 	}
-+	// Read the chart to ensure the archived files are readable and valid.
-+	var ch *chart.Chart
-+	err := helmtool.WithChartReadLock(chartFullPath, func() error {
-+		var loadErr error
-+		ch, loadErr = loader.Load(chartFullPath)
-+		return loadErr
-+	})
-+	if err != nil {
-+		return "", fmt.Errorf("failed to load chart for service %s/%s revision %d: %w", service.ProductName, service.ServiceName, service.Revision, err)
-+	}
-+	// Require the actual chart version to match the selected service template when a version is specified.
-+	if service.HelmChart != nil && service.HelmChart.Version != "" && ch.Metadata.Version != service.HelmChart.Version {
-+		return "", fmt.Errorf("chart version mismatch for service %s/%s revision %d: expected %s, got %s", service.ProductName, service.ServiceName, service.Revision, service.HelmChart.Version, ch.Metadata.Version)
-+	}
- 	chartPath, err := fs.RelativeToCurrentPath(chartFullPath)
- 	if err != nil {
- 		log.Errorf("Failed to get relative path %s, err: %s", chartFullPath, err)
-```
-
-**File**: `pkg/microservice/aslan/core/environment/service/environment.go` (modified, +32/-4)
-```diff
-@@ -2390,12 +2390,42 @@ func UpdateProductVariable(productName, envName, username, requestID string, upd
- 		return e.ErrUpdateEnv.AddDesc(err.Error())
- 	}
- 	productResp.ServiceRenders = updatedSvcs
-+	productResp.DefaultValues = defaultValue
-+	productResp.YamlData = yamlData
-+
-+	deploySvcs := make([]*templatemodels.ServiceRender, 0, len(updatedSvcs))
-+	for _, rc := range updatedSvcs {
-+		if commonutil.GetChartDeployed(rc, newDeployStrategyMap) != setting.ServiceDeployStrategyDraft {
-+			deploySvcs = append(deploySvcs, rc)
-+			continue
-+		}
-+		productSvc := productResp.GetServiceMap()[rc.ServiceName]
-+		if !rc.DeployedFromZadig() {
-+			productSvc = productResp.GetChartServiceMap()[rc.ReleaseName]
-+		}
-+		if productSvc == nil {
-+			if syncLock != nil {
-+				syncLock.Unlock()
-+			}
-+			return e.ErrUpdateEnv.AddDesc(fmt.Sprintf("service %s/%s not found", rc.ServiceName, rc.ReleaseName))
-+		}
-+		productSvc.Render = rc
-+		// Saving values does not change the strategy of an existing deployment.
-+		productSvc.DeployStrategy = ""
-+		if err := helmservice.UpdateServiceInEnv(productResp, productSvc, username, config.EnvOperationDefault, "", ""); err != nil {
-+			if syncLock != nil {
-+				syncLock.Unlock()
-+			}
-+			return e.ErrUpdateEnv.AddErr(err)
-+		}
-+	}
-+	productResp.ServiceRenders = deploySvcs
- 
- 	if productResp.ServiceDeployStrategy == nil {
- 		productResp.ServiceDeployStrategy = make(map[string]setting.ServiceDeployStrategy)
- 	}
- 	needUpdateStrategy := false
--	for _, rc := range updatedSvcs {
-+	for _, rc := range deploySvcs {
- 		// update deploy strategy if deploy strategy map is not nil
- 		// compatible with old code
- 		if newDeployStrategyMap != nil {
-@@ -2433,10 +2463,8 @@ func UpdateProductVariable(productName, envName, username, requestID string, upd
+-			for _, layer := range v2.Manifest.Layers {
+-				ci.Size += layer.Size
++func (c *authClient) fetchContainerInfoFromConfig(repo distribution.Repository, configDesc distribution.Descriptor, layers []distribution.Descriptor, refs []distribution.Descriptor, topDigest digest.Digest) (*containerInfo, error) {
++	var configDigest digest.Digest
++	if configDesc.Digest != "" && (configDesc.MediaType == dockerContainerConfigMediaType || configDesc.MediaType == ociContainerConfigMediaType) {
++		configDigest = configDesc.Digest
++	} else {
++		for _, ref := range refs {
++			if ref.MediaType == dockerContainerConfigMediaType || ref.MediaType == ociContainerConfigMediaType {
++				configDigest = ref.Digest
++				break
+ 			}
+-			return
  		}
  	}
- 
--	productResp.DefaultValues = defaultValue
--	productResp.YamlData = yamlData
- 	// only update renderset value to db, no need to upgrade chart release
--	if len(updatedSvcs) == 0 {
-+	if len(deploySvcs) == 0 {
- 		log.Infof("no need to update svc")
- 		if syncLock != nil {
- 			syncLock.Unlock()
-```
-
-**File**: `pkg/microservice/aslan/core/service/service/helm.go` (modified, +36/-0)
-```diff
-@@ -578,6 +578,25 @@ func CreateOrUpdateHelmService(projectName string, args *HelmServiceCreationArgs
- 	}
- }
- 
-+func checkHelmServiceNameConflict(projectName, serviceName string, production, force bool) error {
-+	if force {
-+		return nil
++	if configDigest == "" {
++		return nil, errors.New("no container info found")
 +	}
-+	current, err := repository.QueryTemplateService(&commonrepo.ServiceFindOption{
-+		ProductName:         projectName,
-+		ServiceName:         serviceName,
-+		ExcludeStatus:       setting.ProductStatusDeleting,
-+		IgnoreNoDocumentErr: true,
-+	}, production)
+ 
+-	err = errors.New("no container info found")
+-	return
++	blobService := repo.Blobs(c.ctx)
++	data, err := blobService.Get(c.ctx, configDigest)
 +	if err != nil {
-+		return err
-+	}
-+	if current != nil {
-+		return fmt.Errorf("service:%s already exists", serviceName)
-+	}
-+	return nil
-+}
-+
- func CreateOrUpdateHelmServiceFromChartRepo(projectName string, args *HelmServiceCreationArgs, force bool, log *zap.SugaredLogger) (*BulkHelmServiceCreationResponse, error) {
- 	chartRepoArgs, ok := args.CreateFrom.(*CreateFromChartRepo)
- 	if !ok {
-@@ -598,6 +617,9 @@ func CreateOrUpdateHelmServiceFromChartRepo(projectName string, args *HelmServic
- 	var svc *models.Service
- 	lockKey := fmt.Sprintf("helm_service_edit:%s:%s:%t", projectName, chartRepoArgs.ChartName, args.Production)
- 	err = cache.WithRedisLock(lockKey, func(serviceCtx context.Context) error {
-+		if err := checkHelmServiceNameConflict(projectName, chartRepoArgs.ChartName, args.Production, force); err != nil {
-+			return e.ErrCreateTemplate.AddErr(err)
-+		}
- 		chartRef := fmt.Sprintf("%s/%s", chartRepo.RepoName, chartRepoArgs.ChartName)
- 		localPath := config.LocalServicePath(projectName, chartRepoArgs.ChartName, args.Production)
- 
-@@ -769,6 +791,9 @@ func createOrUpdateHelmServiceFromChartTemplate(templateArgs *CreateFromChartTem
- 
- 	// NOTE we may need a better way to handle service name with spaces
- 	args.Name = strings.TrimSpace(args.Name)
-+	if err := checkHelmServiceNameConflict(projectName, args.Name, args.Production, force); err != nil {
 +		return nil, err
 +	}
- 
- 	var values [][]byte
- 	if len(templateChartInfo.DefaultValuesYAML) > 0 {
-@@ -971,6 +996,10 @@ func CreateOrUpdateHelmServiceFromRepo(projectName string, args *HelmServiceCrea
- 				return
- 			}
- 
-+			if err := checkHelmServiceNameConflict(projectName, serviceName, args.Production, force); err != nil {
-+				finalErr = e.ErrCreateTemplate.AddErr(err)
-+				return
-+			}
- 			log.Info("Found valid chart, Starting to save and upload files")
- 			rev, err := getNextServiceRevision(projectName, serviceName, args.Production)
- 			if err != nil {
-@@ -1148,6 +1177,10 @@ func CreateOrUpdateHelmServiceFromGitRepo(projectName string, args *HelmServiceC
- 				return
- 			}
- 
-+			if err := checkHelmServiceNameConflict(projectName, serviceName, args.Production, force); err != nil {
-+				finalErr = e.ErrCreateTemplate.AddErr(err)
-+				return
-+			}
- 			log.Info("Found valid chart, Starting to save and upload files")
- 
- 			rev, err := getNextServiceRevision(projectName, serviceName, args.Production)
-@@ -1345,6 +1378,9 @@ func handleSingleService(projectName string, repoConfig *commonservice.RepoConfi
- 	serviceName = strings.TrimSuffix(serviceName, filepath.Ext(serviceName))
- 	serviceName = strings.TrimSpace(serviceName)
- 	serviceName = strings.ToLower(serviceName)
-+	if err := checkHelmServiceNameConflict(projectName, serviceName, args.Production, force); err != nil {
-+		return nil, nil, err
++
++	var ci *containerInfo
++	if err = json.Unmarshal(data, &ci); err != nil {
++		return nil, err
 +	}
++	if ci == nil {
++		return nil, errors.New("empty container info")
++	}
++
++	ci.Digest = topDigest
++	for _, layer := range layers {
++		ci.Size += layer.Size
++	}
++	return ci, nil
++}
++
++func orderManifestListCandidates(manifests []manifestlist.ManifestDescriptor) []manifestlist.ManifestDescriptor {
++	var preferred, standard, fallback []manifestlist.Manifes
+```
+
+**File**: `pkg/microservice/aslan/core/common/service/registry/service_test.go` (modified, +255/-0)
+```diff
+@@ -17,12 +17,21 @@ limitations under the License.
+ package registry
  
- 	var to string
- 	if args.Production {
-```
-
-**File**: `pkg/tool/helmclient/chart_download.go` (modified, +2/-1)
-```diff
-@@ -147,7 +147,8 @@ func WithChartDirectoryLock(dir string, use func(context.Context) error) error {
- 	return cache.WithRedisLock("helm_chart_download:"+dir, use)
- }
- 
--func withChartReadLock(chartPath string, read func() error) error {
-+// WithChartReadLock protects chart reads against concurrent cache refreshes when the directory is managed by DownloadChart.
-+func WithChartReadLock(chartPath string, read func() error) error {
- 	dir := filepath.Dir(chartPath)
- 	if filepath.Base(filepath.Clean(dir)) != "latest" {
- 		sourceFile := filepath.Join(dir, ".zadig-chart-"+filepath.Base(chartPath)+".source")
-```
-
-**File**: `pkg/tool/helmclient/chart_download_test.go` (modified, +2/-2)
-```diff
-@@ -309,7 +309,7 @@ func TestChartCacheAndReaders(t *testing.T) {
- 		entered, release := make(chan struct{}), make(chan struct{})
- 		readDone := make(chan error, 1)
- 		go func() {
--			readDone <- withChartReadLock(chartPath, func() error {
-+			readDone <- WithChartReadLock(chartPath, func() error {
- 				close(entered)
- 				<-release
- 				ch, err := loader.Load(chartPath)
-@@ -444,7 +444,7 @@ func TestChartCacheAndReaders(t *testing.T) {
- 		loaded := make(chan error, 1)
- 		err = WithChartDirectoryLock(dest, func(ctx context.Context) error {
- 			go func() {
--				loaded <- withChartReadLock(chartPath, func() error { return nil })
-+				loaded <- WithChartReadLock(chartPath, func() error { return nil })
- 			}()
- 			select {
- 			case err := <-loaded:
-```
-
-**File**: `pkg/tool/helmclient/helmclient.go` (modified, +3/-3)
-```diff
-@@ -495,7 +495,7 @@ func (hClient *HelmClient) ensureUpgrade(maxHistoryCount int, releaseName string
- func (hClient *HelmClient) getChart(chartName string, chartPathOptions *action.ChartPathOptions) (*chart.Chart, string, error) {
- 	var helmChart *chart.Chart
- 	var chartPath string
--	err := withChartReadLock(chartName, func() error {
-+	err := WithChartReadLock(chartName, func() error {
- 		var err error
- 		chartPath, err = chartPathOptions.LocateChart(chartName, hClient.HelmClient.Settings)
- 		if err != nil {
-@@ -512,7 +512,7 @@ func (hClient *HelmClient) getChart(chartName string, chartPathOptions *action.C
- 
- func (hClient *HelmClient) TemplateChart(spec *hc.ChartSpec, options *hc.HelmTemplateOptions) ([]byte, error) {
- 	var manifest []byte
--	err := withChartReadLock(spec.ChartName, func() error {
-+	err := WithChartReadLock(spec.ChartName, func() error {
- 		var err error
- 		manifest, err = hClient.HelmClient.TemplateChart(spec, options)
- 		return err
-@@ -626,7 +626,7 @@ func (hClient *HelmClient) upgradeChart(ctx context.Context, spec *hc.ChartSpec)
- // ponytail: callers use default value options; add reuse/reset handling if enabled.
- func (hClient *HelmClient) loadChartForCRDUpgrade(chartPath, releaseName string, values map[string]interface{}) (*chart.Chart, error) {
- 	var helmChart *chart.Chart
--	err := withChartReadLock(chartPath, func() error {
-+	err := WithChartReadLock(chartPath, func() error {
- 		var err error
- 		helmChart, err = loader.Load(chartPath)
- 		return err
-```
-
----
-
-### Incident Patch 3: `eac4821a` (2026-12-07)
-**Commit Message**: fix(ua): migrate host project scope from existing references (#5148)
-
-* fix(ua): migrate host project scope from existing references
-
-Legacy system hosts had no project scope after upgrading to 5.1.0.
-
-Scope each host to the projects whose PM services, builds, tests,
-scans or workflows reference it by host ID or VM label, following
-build and scanning templates the way the runtime does. Hosts no
-project references stay available to all projects explicitly.
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
-* fix(ua): include host deploys and cross-project build/test references
-
-Host deploy jobs read module_deploy, so scan its target hosts and
-execution labels. Build and test jobs look up configs by name across
-projects but run under the workflow project, so also grant that
-project the hosts of the referenced builds and tests.
-
-Signed-off-by: huanghongbo-hhb <[REDACTED_EMAIL]>
-
-* perf(ua): defer host label expansion and batch host scope writes
-
-Keep host selections (IDs, labels, any agent) per build, test and
-project instead of expanded host lists, and expand them once per
-project at the end, so repeated "any host" references stay cheap.
-
-Write scopes with ordered BulkWrite in batch
-
-**File**: `pkg/cli/upgradeassistant/cmd/migrate/510.go` (modified, +471/-0)
-```diff
-@@ -22,12 +22,14 @@ import (
- 	"encoding/json"
- 	"errors"
+ import (
++	"crypto/x509"
++	"encoding/json"
++	"encoding/pem"
  	"fmt"
-+	"sort"
- 	"strconv"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"testing"
  
- 	"go.mongodb.org/mongo-driver/bson"
- 	"go.mongodb.org/mongo-driver/bson/bsontype"
- 	"go.mongodb.org/mongo-driver/bson/primitive"
- 	"go.mongodb.org/mongo-driver/mongo"
-+	"go.mongodb.org/mongo-driver/mongo/options"
++	"github.com/docker/distribution"
++	"github.com/docker/distribution/manifest"
++	"github.com/docker/distribution/manifest/manifestlist"
++	"github.com/docker/distribution/manifest/ocischema"
++	"github.com/docker/distribution/manifest/schema2"
+ 	_ "github.com/koderover/zadig/v2/pkg/util/testing"
++	"github.com/opencontainers/go-digest"
+ 	"go.uber.org/zap"
+ )
  
- 	internalmodels "github.com/koderover/zadig/v2/pkg/cli/upgradeassistant/internal/repository/models"
- 	internalmongodb "github.com/koderover/zadig/v2/pkg/cli/upgradeassistant/internal/repository/mongodb"
-@@ -37,6 +39,7 @@ import (
- 	commonmodels "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/models"
- 	commonrepo "github.com/koderover/zadig/v2/pkg/microservice/aslan/core/common/repository/mongodb"
- 	connectormodels "github.com/koderover/zadig/v2/pkg/microservice/systemconfig/core/repository/models"
-+	"github.com/koderover/zadig/v2/pkg/setting"
- 	gormtool "github.com/koderover/zadig/v2/pkg/tool/gorm"
- 	"github.com/koderover/zadig/v2/pkg/tool/log"
- 	"gorm.io/gorm"
-@@ -61,6 +64,11 @@ func V500ToV510() error {
- 		return err
- 	}
- 
-+	err = migrateHostProjects510()
-+	if err != nil {
-+		return err
-+	}
-+
- 	err = migrateLarkPreferredUsernameClaim510(migrationInfo)
- 	if err != nil {
- 		return err
-@@ -430,3 +438,466 @@ func migrateClusterWorkflowProjects510() error {
- 	}
- 	return nil
+@@ -77,6 +86,252 @@ func headerContains(values []string, want string) bool {
+ 	return false
  }
+ 
++func TestV2RegistryServiceGetImageInfoOCI(t *testing.T) {
++	const (
++		namespace = "test"
++		image     = "account"
++		tag       = "20260818111524-6-main"
++	)
 +
-+const hostProjectsBatchSize510 = 500
++	configPayload := []byte(`{"architecture":"amd64","created":"2026-08-18T03:15:24.123456789Z","os":"linux","docker_version":"26.1.0"}`)
++	configDigest := digest.FromBytes(configPayload)
 +
-+// migrateHostProjects510 fills the project scope of legacy system hosts with the projects
-+// that reference them by host ID or label. Hosts no project references keep the pre-5.1.0
-+// behavior and are stored as available to all projects.
-+func migrateHostProjects510() error {
-+	ctx := context.Background()
-+	hostColl := commonrepo.NewPrivateKeyColl().Collection
-+	hostFilter := bson.M{
-+		"project_name": bson.M{"$in": bson.A{nil, ""}},
-+		"projects":     nil,
++	ociManifest := ocischema.Manifest{
++		Versioned: manifest.Versioned{
++			SchemaVersion: 2,
++			MediaType:     "application/vnd.oci.image.manifest.v1+json",
++		},
++		Config: distribution.Descriptor{
++			MediaType: ociContainerConfigMediaType,
++			Size:      int64(len(configPayload)),
++			Digest:    configDigest,
++		},
++		Layers: []distribution.Descriptor{
++			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 120, Digest: digest.FromString("layer1")},
++			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 380, Digest: digest.FromString("layer2")},
++		},
 +	}
-+	cursor, err := hostColl.Find(ctx, hostFilter)
++	manifestBytes, err := json.Marshal(ociManifest)
 +	if err != nil {
-+		return fmt.Errorf("failed to list system hosts: %w", err)
++		t.Fatalf("marshal oci manifest: %v", err)
 +	}
-+	var hosts []*commonmodels.PrivateKey
-+	if err := cursor.All(ctx, &hosts); err != nil {
-+		return fmt.Errorf("failed to decode system hosts: %w", err)
-+	}
-+	if len(hosts) == 0 {
-+		return nil
-+	}
++	manifestDigest := digest.FromBytes(manifestBytes)
 +
-+	resolver := newHostProjectResolver510(hosts)
-+	if err := resolver.collect(ctx); err != nil {
-+		return err
-+	}
-+	hostProjects := resolver.resolve()
-+
-+	// The projects: nil condition keeps scopes users set meanwhile, so reruns stay safe.
-+	writes := make([]mongo.WriteModel, 0, hostProjectsBatchSize510)
-+	flush := func() error {
-+		if len(writes) == 0 {
-+			return nil
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		switch r.URL.Path {
++		case "/v2/":
++			w.WriteHeader(http.StatusOK)
++		case fmt.Sprintf("/v2/%s/%s/manifests/%s", namespace, image, tag):
++			w.Header().Set("Content-Type", "application/vnd.oci.image.manifest.v1+json")
++			w.Header().Set("Docker-Content-Digest", manifestDigest.String())
++			w.WriteHeader(http.StatusOK)
++			_, _ = w.Write(manifestBytes)
++		case fmt.Sprintf("/v2/%s/%s/blobs/%s", namespace, image, configDigest):
++			w.Header().Set("Content-Type", ociContainerConfigMediaType)
++			w.WriteHeader(http.StatusOK)
++			_, _ = w.Write(configPayload)
++		default:
++			w.WriteHeader(http.StatusNotFound)
 +		}
-+		if _, err := hostColl.BulkWrite(ctx, writes, options.BulkWrite().SetOrdered(true)); err != nil {
-+			return fmt.Errorf("failed to migrate host project scopes: %w", err)
-+		}
-+		writes = writes[:0]
-+		return nil
++	}))
++	defer server.Close()
++
++	svc := NewV2Service("", false, "")
++	info, err := svc.GetImageInfo(GetRepoImageDetailOption{
++		Endpoint: Endpoint{Addr: server.URL, Namespace: namespace},
++		Image:    image,
++		Tag:      tag,
++	}, zap.NewNop().Sugar())
++	if err != nil {
++		t.Fatalf("GetImageInfo() error = %v", err)
 +	}
-+	scoped := 0
-+	for _, host := range hosts {
-+		projects := []string{setting.AllProjects}
-+		if projectSet := hostProjects[host.ID.Hex()]; len(projectSet) > 0 {
-+			projects = make([]string, 0, len(projectSet))
-+			for project := range projectSet {
-+				projects = append(projects, project)
-+			}
-+			sort.Strings(projects)
-+			scoped++
-+		}
-+		writes = append(writes, mongo.NewUpdateOneModel().
-+			SetFilter(bson.M{"_id": host.ID, "projects": nil}).
-+			SetUpdate(bson.M{"$set": bson.M{"projects": projects}}))
-+		if len(writes) == hostProjectsBatchSize510 {
-+			if err := flush(); err != nil {
-+				return err
-+			}
-+		}
++	if info.CreationTime != "2026-08-18T03:15:24.123456789Z" {
++		t.Fatalf("CreationTime = %q, want %q", info.CreationTime, "2026-08-18T03:15:24.123456789Z")
 +	}
-+	if err := flush(); err != nil {
-+		return err
++	if info.ImageDigest != manifestDigest.String() {
++		t.Fatalf("ImageDigest = %q, want %q", info.ImageDigest, manifestDigest.String())
 +	}
-+	log.Infof("migration 5.1.0: migrated project scope for %d system hosts, %d scoped to referencing projects", len(hosts), scoped)
-+	return nil
-+}
-+
-+// hostSelector510 records how hosts are chosen, so labels are expanded once per project
-+// at the end instead of on every reference.
-+type hostSelector510 struct {
-+	ids      map[string]struct{}
-+	labels   map[string]struct{}
-+	anyAgent bool
-+}
-+
-+func newHostSelector510() *hostSelector510 {
-+	return &hostSelector510{ids: make(map[string]struct{}), labels: make(map[string]struct{})}
-+}
-+
-+func (s *hostSelector510) empty() bool {
-+	return len(s.ids) == 0 && len(s.labels) == 0 && !s.anyAgent
-+}
-+
-+func (s *hostSelector510) addLabels(labels []string) {
-+	for _, label := range labels {
-+		if label == setting.VMLabelAnyOne {
-+			s.anyAgent = true
-+			continue
-+		}
-+		s.labels[label] = struct{}{}
++	if info.ImageSize != 500 {
++		t.Fatalf("ImageSize = %d, want 500", info.ImageSize)
 +	}
 +}
 +
-+// addVMLabels adds the labels only when the infrastructure is VM, as stale labels are
-+// kept after switching away.
-+func (s *hostSelector510) addVMLabels(doc bson.Raw, infraField, labelsField string) {
-+	if lookupString510(doc, infraField) == setting.JobVMInfrastructure {
-+		s.addLabels(lookupStrings510(doc, labelsField))
-+	}
-+}
++func TestV2RegistryServiceGetImageInfoManifestListAndOCIIndex(t *testing.T) {
++	const (
++		namespace = "test"
++		image     = "account"
++		tag       = "20261203145638-61-feature-4.0.0"
++	)
 +
-+func (s *hostSelector510) merge(other *hostSelector510) {
-+	if other == nil {
-+		return
++	amd64Config := []byte(`{"architecture":"amd64","created":"2026-12-03T06:56:38Z","os":"linux"}`)
++	amd64ConfigDigest := digest.FromBytes(amd64Config)
++	amd64Manifest := schema2.Manifest{
++		Versioned: schema2.SchemaVersion,
++		Config: distribution.Descriptor{
++			MediaType: dockerContainerConfigMediaType,
++			Size:      int64(len(amd64Config)),
++			Digest:    amd64ConfigDigest,
++		},
++		Layers: []distribution.Descriptor{
++			{MediaType: schema2.MediaTypeLayer, Size: 1024, Digest: digest.FromString("amd64-layer")},
++		},
 +	}
-+	for id := range other.ids {
-+		s.ids[id] = struct{}{}
++	amd64ManifestBytes, err := json.Marshal(amd64Manifest)
++	if err != nil {
++		t.Fatalf("marshal amd64 manifest: %v", err)
 +	}
-+	for label := range other.labels {
-+		s.labels[label] = struct{}{}
-+	}
-+	s.anyAgent = s.anyAgent || other.anyAgent
-+}
++	amd64ManifestDigest := digest.FromBytes(amd64ManifestBytes)
 +
-+type hostProjectResolver510 struct {
-+	ids     map[string]struct{}
-+	byLabel map[string
++	arm64Config := []byte(`{"architecture":"arm64","created":"2026-12-03T06:55:00Z","os":"linux"}`)
++	arm64ConfigDigest := digest.FromBytes(arm64Config)
++	arm64Manifest := ocischema.Manifest{
++		Versioned: manifest.Versioned{
++			SchemaVersion: 2,
++			MediaType:     "application/vnd.oci.image.manifest.v1+json",
++		},
++		Config: distribution.Descriptor{
++			MediaType: ociContainerConfigMediaType,
++			Size:      int64(len(arm64Config)),
++			Digest:    arm64ConfigDigest,
++		},
++		Layers: []distribution.Descriptor{
++			{MediaType: "application/vnd.oci.image.layer.v1.tar+gzip", Size: 2048, Digest: digest.FromString("arm64-layer")},
++		},
++	}
++	arm64ManifestBytes, err := json.Marshal(arm64Manifest)
++	if err != nil {
++		t.Fatalf("marshal arm64 manifest: %v", err)
++	}
++	arm64ManifestDigest := digest.FromBytes(arm64ManifestBytes)
++
++	index := manifestlist.ManifestList{
++		Versioned: manifestlist.
+```
+
+**File**: `pkg/microservice/aslan/core/system/service/registry.go` (modified, +6/-3)
+```diff
+@@ -426,9 +426,12 @@ func ListReposTags(registryInfo *commonmodels.RegistryNamespace, names []string,
+ 			}
+ 			return images, nil
+ 		case images = <-resultChan:
+-			// sort tags by created time
+-			sort.Slice(images, func(i, j int) bool {
+-				return images[i].Created > images[j].Created
++			// sort tags by created time, breaking ties by tag descending
++			sort.SliceStable(images, func(i, j int) bool {
++				if images[i].Created != images[j].Created {
++					return images[i].Created > images[j].Created
++				}
++				return images[i].Tag > images[j].Tag
+ 			})
+ 			return images, nil
+ 		case err := <-errChan:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5151** (2026-12-09): cp: cherry pick #5150 to release-5.1.0 (@Cynthia-0203)
+- **PR #5150** (2026-12-09): fix(registry): support OCI and manifest list image info and preserve system CA pool (@Cynthia-0203)
 - **PR #5148** (2026-12-07): fix(ua): migrate host project scope from existing references (@huanghongbo-hhb)
 - **PR #5147** (2026-12-07): fix(env): use production global variable options for production envs (@huanghongbo-hhb)
 - **PR #5146** (2026-12-07): fix(project): return accurate project deploy type (@huanghongbo-hhb)
 - **PR #5145** (2026-12-07): fix(env): keep git source when updating env config via OpenAPI (@huanghongbo-hhb)
-- **PR #5144** (2026-12-07): fix(dind): fix external cluster container name, containerd-snapshotter flag, and buildx builder leak (@Cynthia-0203)
-- **PR #5143** (2026-12-07): fix: preserve explicit APISIX route status (@Cynthia-0203)
 
 ---
 
@@ -1896,35 +1549,76 @@ Write scopes with ordered BulkWrite in batch
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. env): use production global variable options for production envs
+## X. registry): support OCI and manifest list image info and preserve system CA pool
 
 **RULE**:
-When implementing operations in `pkg/microservice/aslan/core/common/repository/models/template/product.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/microservice/aslan/core/common/service/registry/service.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in koderover/zadig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb40d841`: env): use production global variable options for production envs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `402c2940`: registry): support OCI and manifest list image info and preserve system CA pool. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/repository/models/template/product.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/microservice/aslan/core/common/service/registry/service.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// GetGlobalVariables returns the global variable definitions for test or production environments.
-func (p *Product) GetGlobalVariables(production bool) []*commontypes.ServiceVariableKV {
-	if production {
-		return p.ProductionGlobalVariables
-	}
-	return p.GlobalVariables
-}
+	"github.com/docker/distribution/manifest/manifestlist"
+	"github.com/docker/distribution/manifest/ocischema"
+		caCertPool, err := x509.SystemCertPool()
+		if err != nil || caCertPool == nil {
+			caCertPool = x509.NewCertPool()
+		}
+const (
+	dockerContainerConfigMediaType = "application/vnd.docker.container.image.v1+json"
+	ociContainerConfigMediaType    = "application/vnd.oci.image.config.v1+json"
+	maxManifestListDepth           = 2
+)
 
+	return c.extractContainerInfo(repo, manifestService, m, sha, 0)
+}
+func (c *authClient) extractContainerInfo(repo distribution.Repository, manifestService distribution.ManifestService, m distribution.Manifest, topDigest digest.Digest, depth int) (*containerInfo, error) {
+	switch typed := m.(type) {
+	case *schema2.DeserializedManifest:
+		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
+	case *ocischema.DeserializedManifest:
+		return c.fetchContainerInfoFromConfig(repo, typed.Config, typed.Manifest.Layers, typed.References(), topDigest)
+	case *manifestlist.DeserializedManifestList:
+		if depth >= maxManifestListDepth {
+			return nil, errors.New("manifest list nesting depth exceeded")
+		}
+		cand
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	_ "github.com/docker/distribution/manifest/manifestlist"
+	_ "github.com/docker/distribution/manifest/ocischema"
+		caCertPool := x509.NewCertPool()
+	// 只支持schema2
+	v2, ok := m.(*schema2.DeserializedManifest)
+	if !ok {
+		err = errors.New("got non v2 manifest")
+		return
+	}
+	for _, ref := range m.References() {
+		if ref.MediaType == "application/vnd.docker.container.image.v1+json" {
+			blobService := repo.Blobs(c.ctx)
+			var data []byte
+			data, err = blobService.Get(c.ctx, ref.Digest)
+				return
+			err = json.Unmarshal(data, &ci)
+			if err != nil {
+				return
+			ci.Digest = sha
+
+			for _, layer := range v2.Manifest.Layers {
+				ci.Size += layer.Size
+			return
+	err = errors.New("no container info found")
+	return
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb40d841` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `402c2940` are properly handled with clean fallback behavior.

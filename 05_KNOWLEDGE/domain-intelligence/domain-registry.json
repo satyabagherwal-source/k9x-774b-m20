@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T04:09:32.605Z",
+  "last_updated": "2026-12-09T04:21:48.726Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -25456,8 +25456,8 @@
       "title": "Research & Knowledge Intelligence: IFM/PAN2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-research-knowledge-intelligence-ifm-pan2-core-invariants.md",
       "repository": "IFM/PAN2",
-      "content_hash": "1c1c56c739de73b7dc912fc139288779a8e26478a45e754d77c5e6354e04c107",
-      "created_at": "2026-12-04T14:18:40.294Z"
+      "content_hash": "b2f413cf0c610c86c95746285f4301cf6e462bfe16af6f50ff2be280d38a500a",
+      "created_at": "2026-12-09T04:21:32.032Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-core-invariants",
@@ -25516,8 +25516,8 @@
       "title": "Research & Knowledge Intelligence: hf-ifm-pan2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ifm-pan2-learnings-research-knowledge-intelligence-hf-ifm-pan2-learnings-core.md",
       "repository": "hf-ifm-pan2-learnings",
-      "content_hash": "abaae5f058b6b893c2e848009a5d9e737c4d8374557db11236129b1478417bb6",
-      "created_at": "2026-12-04T14:19:00.639Z"
+      "content_hash": "e530c49666b35463b7c0f59a95f0dd87e8c73ddd92961092ab9a6a07cfa2100c",
+      "created_at": "2026-12-09T04:21:47.575Z"
     },
     "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-vectifyai-pageindex-learnings-core-invariants",
@@ -27292,8 +27292,8 @@
       "title": "Technical Construction Intelligence: koderover/zadig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-technical-construction-intelligence-koderover-zadig-core-invaria.md",
       "repository": "koderover/zadig",
-      "content_hash": "614171d5603d3bd912602f78eb98c93ef858aadf4b4083892a6cc324c9d17e18",
-      "created_at": "2026-12-08T04:28:54.551Z"
+      "content_hash": "d5068b9c86f22d86c6cbbbe6559994de779e2e5a9a07f62b5cd821d4e8c8f566",
+      "created_at": "2026-12-09T04:21:42.330Z"
     },
     "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-solidjs-solid-learnings-core-invariants",
@@ -27319,8 +27319,8 @@
       "title": "Technical Construction Intelligence: koderover-zadig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-koderover-zadig-learnings-technical-construction-intelligence-koderover-zadig-le.md",
       "repository": "koderover-zadig-learnings",
-      "content_hash": "f507803cdbb56dcabed79953b0dcb5115a98dad6a9a5341e68c49f18da29f7be",
-      "created_at": "2026-12-08T04:29:03.586Z"
+      "content_hash": "2d820eab7d69955f3aee11947e7ca65384e2e398b47421373fb888f481babcb2",
+      "created_at": "2026-12-09T04:21:48.726Z"
     },
     "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vitejs-vite-core-invariants",
@@ -43875,8 +43875,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "cc6b0b473ab9cd8111628440958dba672996446b44610b767be0c6c4017411ff",
-      "created_at": "2026-12-07T15:38:14.744Z"
+      "content_hash": "eb74c77efcc2d60887bf19815eba47ae0bc4a6d975726eb2cb4ae91366e77e2f",
+      "created_at": "2026-12-09T04:21:35.625Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43884,8 +43884,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "0b63821d4aa3e22835c56ada50bc8d9b7f2510b24bc4dad9b72a65021ab6f498",
-      "created_at": "2026-12-07T15:38:24.687Z"
+      "content_hash": "6f6d00dee281e5146267fddf4eea97dc36807b844badf4198e117ec20edf9e3f",
+      "created_at": "2026-12-09T04:21:46.259Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",

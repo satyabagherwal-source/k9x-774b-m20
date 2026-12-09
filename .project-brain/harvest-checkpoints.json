@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T04:09:26.070Z",
+  "last_updated": "2026-12-09T04:21:41.754Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5571,14 +5571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-koderover-zadig",
-      "content_hash": "7394c07325601ce30802d329d23ee993d4530e4f2f71941a7a04e53393c8e966",
-      "verified_at": "2026-12-08T04:28:53.960Z",
+      "content_hash": "08ac30d58e1154576153df55e8e1ddadc0bd08cf35089ecc55f58aeece2c84a3",
+      "verified_at": "2026-12-09T04:21:41.753Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:28:53.960Z"
+      "last_updated": "2026-12-09T04:21:41.753Z"
     },
     "trufflesecurity/trufflehog": {
       "repository": "trufflesecurity/trufflehog",
@@ -19131,14 +19131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ifm-pan2",
-      "content_hash": "2e4e0c02a6d62eb0d5b1b41582dea77dc97358f1f127c1f9b6f3b99ef23417a1",
-      "verified_at": "2026-12-04T14:18:40.022Z",
+      "content_hash": "9918c0604460d6a944701354558078b78fa274e5a14e51b671ae49e000bf5dc2",
+      "verified_at": "2026-12-09T04:21:31.736Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T14:18:40.022Z"
+      "last_updated": "2026-12-09T04:21:31.736Z"
     },
     "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF": {
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "61750f994df85dd4facbdac20747ab64fd012561d6e543d9775773631e1041c0",
-      "verified_at": "2026-12-07T15:38:13.797Z",
+      "content_hash": "a0bcde728f594a74ad666ec60150358b71df56ffd320a8c8291ad994e68aa6a9",
+      "verified_at": "2026-12-09T04:21:34.999Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:38:13.797Z"
+      "last_updated": "2026-12-09T04:21:34.999Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

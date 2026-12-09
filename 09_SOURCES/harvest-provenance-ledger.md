@@ -17397,3 +17397,6 @@ Every entry in this ledger must capture:
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `7e3b8dbd` | Multi-dimensional audit evidence | 2026-12-09T04:09:14.042Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `d1136561` | Multi-dimensional audit evidence | 2026-12-09T04:09:22.395Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a8acbd80` | Multi-dimensional audit evidence | 2026-12-09T04:09:26.060Z |
+| `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-09T04:21:31.726Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `4dadcd5a` | Multi-dimensional audit evidence | 2026-12-09T04:21:34.989Z |
+| `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `402c2940` | Multi-dimensional audit evidence | 2026-12-09T04:21:41.744Z |
