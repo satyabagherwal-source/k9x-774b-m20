@@ -17641,3 +17641,8 @@ Every entry in this ledger must capture:
 | `learn-dom-d-9bc484b8` | `project://hf-ideogram-ai-ideogram-4.6-dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md` | 2026-12-09T19:36:00.352Z |
 | `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-09T19:47:26.642Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `8aab7609` | Multi-dimensional audit evidence | 2026-12-09T19:47:39.524Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `82717932` | Multi-dimensional audit evidence | 2026-12-09T20:01:14.512Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `083d9216` | Multi-dimensional audit evidence | 2026-12-09T20:01:19.462Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `5a7717a9` | Multi-dimensional audit evidence | 2026-12-09T20:01:23.151Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `544ffdd9` | Multi-dimensional audit evidence | 2026-12-09T20:01:25.282Z |
+| `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-09T20:04:04.914Z |

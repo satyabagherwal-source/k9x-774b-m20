@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:47:39.530Z",
-  "total_cycles_completed": 16627,
-  "total_learnings_persisted": 16627,
-  "total_rules_promoted": 14306,
+  "last_updated": "2026-12-09T20:04:04.922Z",
+  "total_cycles_completed": 16632,
+  "total_learnings_persisted": 16632,
+  "total_rules_promoted": 14313,
   "history": [
-    {
-      "timestamp": "2026-12-09T05:29:37.146Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:29:50.400Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:40:27.990Z",
-      "repository": "internlm/Sage-S2.1-Flash",
-      "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:40:30.640Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:40:35.541Z",
-      "repository": "a2ui-project/a2ui",
-      "learningId": "learn-github-a2ui-project-a2ui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T05:40:42.200Z",
       "repository": "dragonflydb/dragonfly",
@@ -1403,6 +1368,41 @@
       "repository": "gardener/gardener",
       "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:01:14.520Z",
+      "repository": "grpc/grpc-rust",
+      "learningId": "learn-github-grpc-grpc-rust",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:01:19.469Z",
+      "repository": "keybase/client",
+      "learningId": "learn-github-keybase-client",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:01:23.158Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:01:25.289Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:04:04.922Z",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T19:47:39.534Z",
+  "last_updated": "2026-12-09T20:04:04.927Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "4d445087df111bfecbe4e26e593ff573f65db3e2382fb4a6ce2de18cccae3e87",
-      "verified_at": "2026-12-09T16:55:21.387Z",
+      "content_hash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
+      "verified_at": "2026-12-09T20:01:23.162Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:55:21.387Z"
+      "last_updated": "2026-12-09T20:01:23.162Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
-      "verified_at": "2026-12-08T19:29:52.536Z",
+      "content_hash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
+      "verified_at": "2026-12-09T20:01:25.293Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T19:29:52.536Z"
+      "last_updated": "2026-12-09T20:01:25.293Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
-      "verified_at": "2026-12-06T20:25:59.710Z",
+      "content_hash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
+      "verified_at": "2026-12-09T20:01:19.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T20:25:59.710Z"
+      "last_updated": "2026-12-09T20:01:19.473Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
-      "verified_at": "2026-12-08T12:08:14.860Z",
+      "content_hash": "f98e370a5e256e8d63274088ef66f6a6dc94f8ae8f69dd45f3f42e82b8bc4264",
+      "verified_at": "2026-12-09T20:01:14.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:08:14.860Z"
+      "last_updated": "2026-12-09T20:01:14.524Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -20721,14 +20721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "content_hash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
-      "verified_at": "2026-12-05T03:45:54.703Z",
+      "content_hash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
+      "verified_at": "2026-12-09T20:04:04.926Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:45:54.703Z"
+      "last_updated": "2026-12-09T20:04:04.926Z"
     },
     "spree/spree": {
       "repository": "spree/spree",

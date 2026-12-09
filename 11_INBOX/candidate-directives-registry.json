@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:47:47.667Z",
+  "last_updated": "2026-12-09T20:04:14.250Z",
   "directives": [
     {
       "id": "CD-001",
@@ -48761,11 +48761,11 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-CVJW",
+      "id": "CD-0428",
       "directive_title": "Bump crates with security advisories",
       "source_repo": "aleo-labs-protocol/snarkOS",
       "source_commit": "5a7717a9",
-      "staged_file": "11_INBOX/candidate-directives/CD-CVJW-bump-crates-with-security-advisories.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0428-bump-crates-with-security-advisories.md",
       "status": "STAGED_FOR_REVIEW",
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-09",
@@ -128497,6 +128497,92 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-054999-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-ZXEO",
+      "directive_title": "declare all dependencies in [workspace.dependencies]",
+      "source_repo": "grpc/grpc-rust",
+      "source_commit": "82717932",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZXEO-declare-all-dependencies-in-workspace-dependencies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3RQB",
+      "directive_title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
+      "source_repo": "keybase-client-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3RQB-chat-storage-fix-concurrent-map-writes-in-the-reacji-and-giphy-stores.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-05OX",
+      "directive_title": "skip uv sync in HTTP server launcher when .venv exists",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "544ffdd9",
+      "staged_file": "11_INBOX/candidate-directives/CD-05OX-skip-uv-sync-in-http-server-launcher-when-venv-exists.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3OQB",
+      "directive_title": "build: declare all dependencies in [workspace.dependencies]",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3OQB-build-declare-all-dependencies-in-workspace-dependencies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3PV5",
+      "directive_title": "Selective Heterogeneous FP4 Quantization Masking for MoE",
+      "source_repo": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3PV5-selective-heterogeneous-fp4-quantization-masking-for-moe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3PV6",
+      "directive_title": "Multi-Head Latent Attention (MLA) Decoupled RoPE Invariant",
+      "source_repo": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3PV6-multi-head-latent-attention-mla-decoupled-rope-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3PV7",
+      "directive_title": "Dynamic Sigmoid Router Top-K Normalization Boundary",
+      "source_repo": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3PV7-dynamic-sigmoid-router-top-k-normalization-boundary.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-36845B",
+      "directive_title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keybase-client",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-36845B-chat-storage-fix-concurrent-map-writes-i.md",
       "staged_date": "2026-12-09"
     }
   ]

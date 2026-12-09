@@ -17608,3 +17608,8 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T19:36:00.352Z` | `hf-ideogram-ai-ideogram-4.6-dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9BC484B8` [Domain D] | Yes (`6434157a...`) |
 | `CYCLE-20261209-I698` | `2026-12-09T19:47:26.636Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`bf6e34c3...`) |
 | `CYCLE-20261209-IG73` | `2026-12-09T19:47:39.519Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13212` | Yes (`5dc81f79...`) |
+| `CYCLE-20261209-ZX1M` | `2026-12-09T20:01:14.506Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13213` | Yes (`f98e370a...`) |
+| `CYCLE-20261209-00V4` | `2026-12-09T20:01:19.456Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13214` | Yes (`8099bea7...`) |
+| `CYCLE-20261209-03PM` | `2026-12-09T20:01:23.146Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`bbef4cf1...`) |
+| `CYCLE-20261209-05CS` | `2026-12-09T20:01:25.276Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13215` | Yes (`5d7801bd...`) |
+| `CYCLE-20261209-3KJ1` | `2026-12-09T20:04:04.909Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13216, Rule 13217, Rule 13218` | Yes (`6794f594...`) |

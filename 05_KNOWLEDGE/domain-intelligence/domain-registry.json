@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T19:47:47.997Z",
-  "total_records": 3737,
+  "last_updated": "2026-12-09T20:04:14.615Z",
+  "total_records": 3739,
   "domains": {
     "A": {
       "total": 38,
@@ -3445,7 +3445,7 @@
       ]
     },
     "K": {
-      "total": 290,
+      "total": 292,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3736,7 +3736,9 @@
         "domain_intelligence-quality-verification-intelligence-expo-expo-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-core-invariants",
         "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari",
-        "DOM-K-DE6E132B"
+        "DOM-K-DE6E132B",
+        "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari",
+        "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning"
       ]
     },
     "L": {
@@ -9841,10 +9843,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "87dd392ba84dc03d333fb4378f4767cc596b06ba63476ca07fdbe3b2158cb1f4",
-      "created_at": "2026-12-09T16:55:22.155Z"
+      "content_hash": "4d1204f9c3b197b127fdc8c2c4c67982047d7151a9eb7f7e28a20558ddca694d",
+      "created_at": "2026-12-09T20:01:23.969Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11487,8 +11489,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "8367345e5d0aff3fc5853b0624eaa8988f9f44e9d0826b2ba3d65c0fafc112e4",
-      "created_at": "2026-12-05T12:40:57.682Z"
+      "content_hash": "681a071838a126d740e61999fb0b774a303788447ffbc8ac5d9f35f2b2e7405c",
+      "created_at": "2026-12-09T20:01:15.338Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -11523,8 +11525,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "6dd83eeb5783d8db8382484f71c5eae3fd3d9c0bdc7a6fb3ef9824d3686700d3",
-      "created_at": "2026-12-05T12:41:13.046Z"
+      "content_hash": "8773354766535b126019aac7fef7653bbf3f1728ae173605b813f199c04cc512",
+      "created_at": "2026-12-09T20:04:10.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -14687,8 +14689,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "f62c229bb65cb08ef7684372c40a569064428ba8a4af67b60dde2e5156a056ba",
-      "created_at": "2026-12-08T19:29:53.365Z"
+      "content_hash": "1236b53582cd7b58f50bf5d70a9258b1f85a80f5157ba3713f69882faefe8baf",
+      "created_at": "2026-12-09T20:01:26.118Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -15108,8 +15110,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "85b39b36bf8149af98dfcd49199e917cd75656ff2ec916ce48405d8f26f91a78",
-      "created_at": "2026-12-06T20:26:00.233Z"
+      "content_hash": "53ec2ad5f3bbb347fb380c60f9119a98fa183989fb4bf574c45450f08f72ad1a",
+      "created_at": "2026-12-09T20:01:20.288Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -15168,8 +15170,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "f923b94626562ef1a71ff885c7ded951fe126fdb67919a05056a8dafd60f22a9",
-      "created_at": "2026-12-06T20:26:15.600Z"
+      "content_hash": "88af79e23c012c7e6e5c444e2e30a6ae8c848817b822f09726da4e9a3903aa4e",
+      "created_at": "2026-12-09T20:04:14.615Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -65512,6 +65514,24 @@
       "repository": "gardener-gardener-learnings",
       "content_hash": "3dca43c0e3798b97cf3137c5e82033f989eb06b4c4086805289386d293fdb0fc",
       "created_at": "2026-12-09T19:47:46.438Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: XingChen-AGI/Xing4.1-Preview-NVFP4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-1-preview-nvfp4-quality-verification-intelligence-xingchen.md",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "content_hash": "3de0941019768d34519e9eddd0ba497db8ca9f89eb21456788df7362e280dc2a",
+      "created_at": "2026-12-09T20:04:05.818Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-xingchen-agi-xing4.1-preview-nvfp4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-quality-verification-intelligenc.md",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "content_hash": "9f969ea09096ead9fb36e55c0d7ac8776904aebb87a7eb30a2753c3795ffea97",
+      "created_at": "2026-12-09T20:04:12.881Z"
     }
   }
 }

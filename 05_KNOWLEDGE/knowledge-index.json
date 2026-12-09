@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T19:47:48.257Z",
+  "last_updated": "2026-12-09T20:04:14.946Z",
   "total_verified_learnings": 9273,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33215,
+  "total_items": 33232,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -66193,13 +66193,13 @@
       "rule_number": 3992,
       "title": "Bump crates with security advisories",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "5ae00f47",
+      "source_version": "5a7717a9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T20:02:00.194Z"
+      "verified_at": "2026-12-09T20:01:22.745Z"
     },
     "rule-3993": {
       "learning_id": "rule-3993",
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "5a7717a9",
-      "content_hash": "87dd392ba84dc03d333fb4378f4767cc596b06ba63476ca07fdbe3b2158cb1f4",
+      "content_hash": "4d1204f9c3b197b127fdc8c2c4c67982047d7151a9eb7f7e28a20558ddca694d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T16:55:22.155Z"
+      "persisted_at": "2026-12-09T20:01:23.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "5a7717a9",
-      "content_hash": "ead5867dec328dff32c85472010cd3c33ef88e02102b489ecc51b1c6be2b0b92",
+      "content_hash": "0d48c703554b1bcb685e728505c1f2d295f3100325d06fb75462abe71ae5f6e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T16:55:22.487Z"
+      "persisted_at": "2026-12-09T20:01:24.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -212664,8 +212664,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "7935ec08",
-      "content_hash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
+      "source_version": "82717932",
+      "content_hash": "f98e370a5e256e8d63274088ef66f6a6dc94f8ae8f69dd45f3f42e82b8bc4264",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212728,6 +212728,11 @@
           "number": 12920,
           "title": "fix test expectation due to upstream hyper bug fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13213,
+          "title": "declare all dependencies in [workspace.dependencies]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212735,7 +212740,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:08:14.455Z",
+      "verified_at": "2026-12-09T20:01:14.090Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212777,10 +212782,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "d9304863",
-      "content_hash": "8367345e5d0aff3fc5853b0624eaa8988f9f44e9d0826b2ba3d65c0fafc112e4",
+      "source_version": "82717932",
+      "content_hash": "681a071838a126d740e61999fb0b774a303788447ffbc8ac5d9f35f2b2e7405c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:40:57.682Z"
+      "persisted_at": "2026-12-09T20:01:15.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212789,10 +212794,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "7935ec08",
-      "content_hash": "e05fcab06c2031a38eaceba7d39af5a670b3c37252f6cb67b55b1bd67875f450",
+      "source_version": "82717932",
+      "content_hash": "ca49fe5522ee5e247a67e83def365895ff69e4ecf1f9180fde50b928bf83c468",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:08:15.945Z"
+      "persisted_at": "2026-12-09T20:01:15.672Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213318,9 +213323,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dd83eeb5783d8db8382484f71c5eae3fd3d9c0bdc7a6fb3ef9824d3686700d3",
+      "content_hash": "8773354766535b126019aac7fef7653bbf3f1728ae173605b813f199c04cc512",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T12:41:13.046Z"
+      "persisted_at": "2026-12-09T20:04:10.705Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213330,9 +213335,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "1aab8461fab00f3b845868f66a7baae3ca513dbd4f866dc3f2df4d2cbdc3e38e",
+      "content_hash": "f3813b842e21c4ad118ff691cf2c9ad39c07caca919137496778921da6f457ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:08:33.993Z"
+      "persisted_at": "2026-12-09T20:04:11.038Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -217387,8 +217392,8 @@
       "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
       "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "4e608a01",
-      "content_hash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
+      "source_version": "5a7717a9",
+      "content_hash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
       "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
@@ -217608,7 +217613,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:49:08.899Z",
+      "verified_at": "2026-12-09T20:01:22.745Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228326,8 +228331,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "d83b5cd2",
-      "content_hash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
+      "source_version": "544ffdd9",
+      "content_hash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -228460,6 +228465,11 @@
           "number": 12973,
           "title": "route search helpers through MemoryClient",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13215,
+          "title": "skip uv sync in HTTP server launcher when .venv exists",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228467,7 +228477,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:29:52.100Z",
+      "verified_at": "2026-12-09T20:01:24.878Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228509,10 +228519,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d83b5cd2",
-      "content_hash": "f62c229bb65cb08ef7684372c40a569064428ba8a4af67b60dde2e5156a056ba",
+      "source_version": "544ffdd9",
+      "content_hash": "1236b53582cd7b58f50bf5d70a9258b1f85a80f5157ba3713f69882faefe8baf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T19:29:53.365Z"
+      "persisted_at": "2026-12-09T20:01:26.118Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -228521,10 +228531,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d83b5cd2",
-      "content_hash": "fe5ff29449bb8492f7403dfa1867c3319c55306debe17f5fac4cb5f3f4882a4a",
+      "source_version": "544ffdd9",
+      "content_hash": "7673b4400ad2600218f42cec3770c834a14fe74036a6387dd076d5671e155376",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T19:29:53.742Z"
+      "persisted_at": "2026-12-09T20:01:26.447Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -228533,10 +228543,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "d83b5cd2",
-      "content_hash": "c88b11b1f0914318991a0afecbb2d0ca2cdbe0fc2d80bd1d1801c7b8385b91ee",
+      "source_version": "544ffdd9",
+      "content_hash": "031ff2d9ae5fa3c45821c2ca8414a0732931e8ca68faa838cdb863859772a118",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:29:54.061Z"
+      "persisted_at": "2026-12-09T20:01:26.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -229436,8 +229446,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "59b24b9c",
-      "content_hash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
+      "source_version": "083d9216",
+      "content_hash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -229480,6 +229490,11 @@
           "number": 12657,
           "title": "CLAUDE.md: reviews judge proportionality and rounds must shrink the diff",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13214,
+          "title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229487,7 +229502,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T20:25:59.397Z",
+      "verified_at": "2026-12-09T20:01:19.056Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229529,10 +229544,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "59b24b9c",
-      "content_hash": "85b39b36bf8149af98dfcd49199e917cd75656ff2ec916ce48405d8f26f91a78",
+      "source_version": "083d9216",
+      "content_hash": "53ec2ad5f3bbb347fb380c60f9119a98fa183989fb4bf574c45450f08f72ad1a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T20:26:00.233Z"
+      "persisted_at": "2026-12-09T20:01:20.288Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -229541,10 +229556,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "59b24b9c",
-      "content_hash": "f303d71bd56fc7565e8f0e2251e89232df6713640fdb8db7c1f4d6a6fc598be7",
+      "source_version": "083d9216",
+      "content_hash": "fe5debe86f3b8b6153813fa49fa7165806f7ced6c60dd0bb27bd99f8292ca1df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:26:00.469Z"
+      "persisted_at": "2026-12-09T20:01:20.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -229566,9 +229581,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "f923b94626562ef1a71ff885c7ded951fe126fdb67919a05056a8dafd60f22a9",
+      "content_hash": "88af79e23c012c7e6e5c444e2e30a6ae8c848817b822f09726da4e9a3903aa4e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T20:26:15.600Z"
+      "persisted_at": "2026-12-09T20:04:14.615Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -229578,9 +229593,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "c542dd71c3decd95961e186522769b19727ca078d1a1ecfea9345fc8f8ed07be",
+      "content_hash": "8d8809c7d8267e5e53b89c3f3a33b76faa869b50916694fc7f3984d7f35de5fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T20:26:15.861Z"
+      "persisted_at": "2026-12-09T20:04:14.946Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -340473,13 +340488,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CVJW-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0428-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "5a7717a9",
-      "content_hash": "39ef1191a0e759a3b785f38ab95decbbb5c14b71808c7531c5a7628e4e520d33",
+      "content_hash": "a6301f9f3eb98e44887a13f526dcf83400cc15c3ca4bd50ce731bc3c1e1c80be",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T16:55:21.795Z"
+      "persisted_at": "2026-12-09T20:01:23.608Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -392401,16 +392416,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
       "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
-      "content_hash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
+      "content_hash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.1-preview-nvfp4-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13216,
+          "title": "Selective Heterogeneous FP4 Quantization Masking for MoE",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13217,
+          "title": "Multi-Head Latent Attention (MLA) Decoupled RoPE Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13218,
+          "title": "Dynamic Sigmoid Router Top-K Normalization Boundary",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:45:54.296Z",
+      "verified_at": "2026-12-09T20:04:04.509Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -462771,6 +462802,222 @@
       "content_hash": "3dca43c0e3798b97cf3137c5e82033f989eb06b4c4086805289386d293fdb0fc",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T19:47:46.438Z"
+    },
+    "rule-13213": {
+      "learning_id": "rule-13213",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13213,
+      "title": "declare all dependencies in [workspace.dependencies]",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "82717932",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:01:14.090Z"
+    },
+    "candidate_directive-declare-all-dependencies-in-workspace-dependencies": {
+      "item_id": "candidate_directive-declare-all-dependencies-in-workspace-dependencies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZXEO-declare-all-dependencies-in-workspace-dependencies.md",
+      "title": "declare all dependencies in [workspace.dependencies]",
+      "repository": "grpc/grpc-rust",
+      "source_version": "82717932",
+      "content_hash": "48b360c42fcc45ef335a2590b961dae928675570edfa92eb4cf99a37306d298d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T20:01:14.984Z"
+    },
+    "rule-13214": {
+      "learning_id": "rule-13214",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13214,
+      "title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "083d9216",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:01:19.056Z"
+    },
+    "candidate_directive-chat-storage-fix-concurrent-map-writes-in-the-reacji-and-giphy-stores": {
+      "item_id": "candidate_directive-chat-storage-fix-concurrent-map-writes-in-the-reacji-and-giphy-stores",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3RQB-chat-storage-fix-concurrent-map-writes-in-the-reacji-and-giphy-stores.md",
+      "title": "chat/storage: fix concurrent map writes in the reacji and giphy stores",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "918f755b5d19750dc3fc0e6dcfb28bbe67b9768e28415ea2b5b80f86e8ec7f6a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T20:04:14.250Z"
+    },
+    "rule-13215": {
+      "learning_id": "rule-13215",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13215,
+      "title": "skip uv sync in HTTP server launcher when .venv exists",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "544ffdd9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:01:24.878Z"
+    },
+    "candidate_directive-skip-uv-sync-in-http-server-launcher-when-venv-exists": {
+      "item_id": "candidate_directive-skip-uv-sync-in-http-server-launcher-when-venv-exists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-05OX-skip-uv-sync-in-http-server-launcher-when-venv-exists.md",
+      "title": "skip uv sync in HTTP server launcher when .venv exists",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "544ffdd9",
+      "content_hash": "0f58f1df3cee2081e0c300fa05a3399f46292acd0fee42fe8bb6c6d816047f3a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T20:01:25.721Z"
+    },
+    "rule-13216": {
+      "learning_id": "rule-13216",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13216,
+      "title": "Selective Heterogeneous FP4 Quantization Masking for MoE",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:04:04.509Z"
+    },
+    "rule-13217": {
+      "learning_id": "rule-13217",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13217,
+      "title": "Multi-Head Latent Attention (MLA) Decoupled RoPE Invariant",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:04:04.509Z"
+    },
+    "rule-13218": {
+      "learning_id": "rule-13218",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13218,
+      "title": "Dynamic Sigmoid Router Top-K Normalization Boundary",
+      "source_url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:04:04.509Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-1-preview-nvfp4-quality-verification-intelligence-xingchen.md",
+      "title": "Quality & Verification Intelligence: XingChen-AGI/Xing4.1-Preview-NVFP4 Core Invariants",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
+      "content_hash": "3de0941019768d34519e9eddd0ba497db8ca9f89eb21456788df7362e280dc2a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:05.818Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-xingchen-agi-xing4-1-preview-n": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xingchen-agi-xing4-1-preview-n",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xingchen-agi-xing4-1-preview-nvfp4-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
+      "source_version": "hf-xingchen-agi-xing4.1-preview-nvfp4",
+      "content_hash": "3d1ffe656c1dc72d238757696c15f8b3fa40d52abde6f3d3f830b3c40d778be1",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:06.144Z"
+    },
+    "candidate_directive-build-declare-all-dependencies-in-workspace-dependencies": {
+      "item_id": "candidate_directive-build-declare-all-dependencies-in-workspace-dependencies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3OQB-build-declare-all-dependencies-in-workspace-dependencies.md",
+      "title": "build: declare all dependencies in [workspace.dependencies]",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0fa4d493d30c5792ae4e6e2ee4765e5a15f3d7a55a84f559d02da8c502d55f70",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T20:04:10.364Z"
+    },
+    "candidate_directive-selective-heterogeneous-fp4-quantization-masking-for-moe": {
+      "item_id": "candidate_directive-selective-heterogeneous-fp4-quantization-masking-for-moe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3PV5-selective-heterogeneous-fp4-quantization-masking-for-moe.md",
+      "title": "Selective Heterogeneous FP4 Quantization Masking for MoE",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c621a991f7c5ec70e33527649de3559a67972fce37dea2cce1f1a5bd0173c7e3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:11.827Z"
+    },
+    "candidate_directive-multi-head-latent-attention-mla-decoupled-rope-invariant": {
+      "item_id": "candidate_directive-multi-head-latent-attention-mla-decoupled-rope-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3PV6-multi-head-latent-attention-mla-decoupled-rope-invariant.md",
+      "title": "Multi-Head Latent Attention (MLA) Decoupled RoPE Invariant",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f6cbd888492f016e23c0f71cef82437fd276370e8ae4e918b48a90cfe0658d9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:12.172Z"
+    },
+    "candidate_directive-dynamic-sigmoid-router-top-k-normalization-boundary": {
+      "item_id": "candidate_directive-dynamic-sigmoid-router-top-k-normalization-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3PV7-dynamic-sigmoid-router-top-k-normalization-boundary.md",
+      "title": "Dynamic Sigmoid Router Top-K Normalization Boundary",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0040d2b9d1eda136f98743a7722b8adb11e303f7b3375083dfd43961964b901c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T20:04:12.536Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-quality-verification-intelligenc.md",
+      "title": "Quality & Verification Intelligence: hf-xingchen-agi-xing4.1-preview-nvfp4-learnings Core Invariants",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9f969ea09096ead9fb36e55c0d7ac8776904aebb87a7eb30a2753c3795ffea97",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:12.881Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xingchen-agi-xing4-1-previe": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-xingchen-agi-xing4-1-previe",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f20949e4b761f56dfd8f5b9035ee4e8e2fd7dd404e99e80cda522f787ee30396",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T20:04:13.207Z"
     }
   },
   "ai-builder-brain": {

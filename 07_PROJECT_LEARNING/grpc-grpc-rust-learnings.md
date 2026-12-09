@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source**: github ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
-> **Source Version**: `7935ec08`  
+> **Source Version**: `82717932`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:08:12.956Z  
+> **Timestamp**: 2026-12-09T20:01:12.578Z  
 > **Learning ID**: `learn-github-grpc-grpc-rust`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:08:12.947Z  
+> **Harvest Timestamp**: 2026-12-09T20:01:12.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12711 stars
+- **Stars / Engagement**: 12719 stars
 
 ---
 
@@ -2013,11 +2013,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3110** (2026-12-07): **tests: fix test expectation due to upstream hyper bug fix**
-  *Symptoms*: [Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1) now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error end of stream (https://github.com/hyperium/hyper/pull/4296).  Thus our test asserting our hacky workaround can be improved to expect the proper status code (`Internal`) instead of `Unknown`.  Given that the name of the test that checked this situation indicated something else, I've also changed it to actually have that behavior: trailers with no `grpc-status` report an `Unknown` error.  The original test described above is renamed to indicate it's checking the RST_STREAM case instead.  (Edit: this test and the workaround were introduced in #2543)
+- **Issue #3115** (2026-12-09): **tools: add check_dependencies.py to enforce workspace dependency usage**
+  *Symptoms*: Based on top of #3114.  Only one commit is new:  Add a script and a CI job to verify:  - every [workspace.dependencies] entry sets `default-features = false` and   no features,  - every dependency of every workspace crate (in all dependency tables) is   inherited with `workspace = true`, and sets only `features`, `optional` and   `default-features`, except for crates.io dependencies on crates that are also   workspace members, and  - every [workspace.dependencies] entry is used.  ---  I fully expect this to be "write once, run forever, almost never needs any changes".  So no strong need to critique python style/maintainability/etc. 
 
-- **Issue #3107** (2026-12-04): **feat(tonic-xds): support A52 built-in load-balancing policies**
-  *Symptoms*: ## Motivation  `tonic-xds` reads only the legacy CDS `lb_policy` field. If a control plane requests `RingHash` through `Cluster.load_balancing_policy` and leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN` instead.  ## Solution  Read the [[gRFC A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md) policy list in order and select the first supported type: `RoundRobin`, `LeastRequest`, or `RingHash`. Skip unknown types, but reject the cluster if an entry encountered during selection is malformed or no supported policy is found. Use the legacy `lb_policy` only when the list is absent.  The selected policy uses the existing `XdsLb` pickers. The default `TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and `WrrLocality` remain out of scope.  The end-to-end test verifies ring-hash header affinity and connection reuse as CDS switches between all three policies. `cargo test --locked -p tonic-xds --all-features` passed: 684 tests and 14 doctests.  Stacked on grpc/grpc-rust#3104. Contributes to grpc/grpc-rust#2936.
+- **Issue #3114** (2026-12-08): **build: use workspace versions of rand and strum**
+  *Symptoms*: This is built on #3113, containing one new, small commit which upgrades:  - examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`) - interop: strum 0.27 -> 0.28  This will allow us to enforce that all our deps are declared to point to the workspace version in a follow-on change.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2034,201 +2034,441 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7935ec08` (2026-12-07)
-**Commit Message**: tests: fix test expectation due to upstream hyper bug fix (#3110)
+### Incident Patch 1: `d2e0a263` (2026-12-08)
+**Commit Message**: build: declare all dependencies in [workspace.dependencies]
 
-[Hyper 1.13.1](https://github.com/hyperium/hyper/releases/tag/v1.13.1)
-now treats RST_STREAM(NO_ERROR) as a body error instead of a non-error
-end of stream (https://github.com/hyperium/hyper/pull/4296). Thus our
-test asserting our hacky workaround can be improved to expect the proper
-status code (`Internal`) instead of `Unknown`.
+Move every dependency into the root Cargo.toml with `default-features = false`
+and no features.  All workspace crates now inherit them, enabling the features
+they had previously, and setting `default-features = true` if they weren't
+previously disabling defaults.  The features, optional dependencies and
+platform-specific dependencies of every crate are unchanged.
 
-Given that the name of the test that checked this situation indicated
-something else, I've also changed it to actually have that behavior:
-trailers with no `grpc-status` report an `Unknown` error. The original
-test described above is renamed to indicate it's checking the RST_STREAM
-case instead.
+Each dependency in our repo now has a single version requirement: the highest
+minimum version any crate previously declared for it.
 
-This test and the workaround were introduced in #2543 (3ab377b).
+Exceptions, which are still declared directly in the crate:
+- crates.io dependencies on crates that are also workspace members.  E.g.
+  xds-client uses envoy-types, which uses tonic, thereby requiring xds-client
+  to depend on the published tonic crate.
+- dependencies on an older, semver-incompatible version than the one in
+  [workspace.dependencies]: rand 0.9 in examples (others use 0.10) and
+  strum 0.27 in interop (xds-test-util uses 0.28).
 
-**File**: `tests/integration_tests/tests/status.rs` (modified, +81/-28)
+**File**: `Cargo.toml` (modified, +120/-0)
 ```diff
-@@ -22,6 +22,10 @@
-  *
-  */
+@@ -42,6 +42,126 @@ resolver = "2"
+ [workspace.package]
+ rust-version = "1.88"
  
-+use std::error::Error;
-+use std::task::{Context, Poll};
-+use std::time::Duration;
++[workspace.dependencies]
++# All dependencies of workspace crates must be declared here, with
++# `default-features = false` and no features; crates inherit them with
++# `workspace = true` and enable the features they need.
 +
- use bytes::Bytes;
- use http::Uri;
- use hyper_util::rt::TokioIo;
-@@ -31,9 +35,6 @@ use integration_tests::pb::{
-     OutputStream,
- };
- use integration_tests::BoxFuture;
--use std::error::Error;
--use std::task::{Context, Poll};
--use std::time::Duration;
- use tokio::{net::TcpListener, sync::oneshot};
- use tonic::body::Body;
- use tonic::metadata::{MetadataMap, MetadataValue};
-@@ -377,14 +378,12 @@ async fn message_and_then_status_from_server_stream() {
- }
- 
- // ---------------------------------------------------------------------------
--// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
--// Unknown, not silently treated as a clean end-of-stream.
-+// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
-+// trailer must surface as Internal, not be treated as a clean end-of-stream.
- //
--// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
--// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
--// without ever sending a grpc-status trailer.  hyper converts
--// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
--// tonic's only signal is the absence of the trailer on an HTTP 200 response.
-+// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
-+// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
-+// surfaces the reset as a body error, which tonic maps to Internal.
- //
- // We use the `h2` crate directly to drive a raw HTTP/2 server that:
- //   1. Completes the HTTP/2 handshake
-@@ -393,7 +392,7 @@ async fn message_and_then_status_from_server_stream() {
- // ---------------------------------------------------------------------------
- 
- #[tokio::test]
--async fn missing_grpc_status_trailer_is_unknown_error() {
-+async fn rst_stream_no_error_is_internal_error() {
-     integration_tests::trace_init();
- 
-     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-@@ -410,22 +409,10 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
-     //      here there are none — only the already-flushed HEADERS matter).
-     //
-     //   2. The client is inside `Incoming::poll_data` (or about to enter it)
--    //      when RST_STREAM arrives.  That is exactly the branch where hyper
--    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
--    //      end-of-stream) rather than surfacing it as an error:
--    //
--    //        Some(Err(e)) => match e.reason() {
--    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
--    //                => Poll::Ready(None),   // ← taken here
--    //            _   => Poll::Ready(Some(Err(...))),
--    //        }
--    //
--    //      tonic's decoder sees None with an empty buffer, calls
--    //      `infer_grpc_status(trailers=None, status=200)`, and returns
--    //      `Code::Unknown` because it is not able to observe the
--    //      RST_STREAM(NO_ERROR) at this time and only sees a stream end
--    //      successfully but without trailers containing grpc-status.
--    //      TODO: this should expect Code::Internal instead.
-+    //      when RST_STREAM arrives, so the reset is observed while reading
-+    //      the body.  hyper reports it as a body error
-+    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
-+    //      `Code::Internal`.
- 
-     let (headers_acked_tx, headers_acked_rx) = tokio::sync::oneshot::channel::<()>();
- 
-@@ -466,12 +453,78 @@ async fn missing_grpc_status_trailer_is_unknown_error() {
-     headers_acked_tx.send(()).ok();
-     let mut stream = response.into_inner();
- 
-+    // The stream must surface as an Internal error — NOT silently return None.
-+    let err = stream.message().await.unwrap_err();
-+    assert_eq!(
-+        err.code(),
-+        tonic::Code::Internal,
-+        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
-+        err
-+    );
-+}
++# Workspace crates.
++grpc = { path = "grpc", version = "0.10.0", default-features = false }
++grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
++grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
++grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
++grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
++grpc-tokio = { path = "grpc-tokio", default-features = false }
++protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
++tonic = { path = "tonic", version = "0.14.9", default-features = false }
++tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
++tonic-health = { path = "tonic-health", default-features = false }
++tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
++tonic-prost-build = { path = "tonic-prost-build", default-features = false }
++tonic-reflection = { path = "tonic-reflection", default-features = false }
++tonic-types = { path = "tonic-types", default-features = false }
++tonic-web = { path = "tonic-web", default-features = false }
++uuid = { package = "uuid1", path = "tests/extern_path/uuid", default-features = false }
++xds-client = { path = "xds-client", version = "0.1.0-alpha.6", default-features = false }
++xds-client-opentelemetry = { path = "xds-client-opentelemetry", version = "0.1.0-alpha.6", default-features = false }
++xds-test-util = { path = "xds-test-util", default-features = false }
 +
-+// ---------------------------------------------------------------------------
-+// An HTTP 200 response that ends normally (END_STREAM) with trailers that do
-+// not include grpc-status must surface as Unknown.
-+//
-+// Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in the
-+// trailers even when the HTTP status is 200; `infer_grpc_status` maps a missing
-+// status to Unknown.
-+//
-+// We use the `h2` crate directly to drive a raw HTTP/2 server that:
-+//   1. Completes the HTTP/2 handshake
-+//   2. Sends HTTP 200 + `content-type: application/grpc` response headers
-+//   3. Sends trailers (END_STREAM) that contain no grpc-status
-+// ---------------------------------------------------------------------------
-+
-+#[tokio::test]
-+async fn missing_grpc_status_trailer_is_unknown_error() {
-+    integration_tests::trace_init();
-+
-+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-+    let addr = listener.local_addr().un
++# External crates.
++arc-swap = { version = "1", default-features = false }
++async-stream = { version = "0.3.6", default-features = false }
++async-trait = { version = "0.1.13", default-features = false }
++axum = { version = "0.8", default-features = false }
++backoff = { version = "0.4", default-features = false }
++base64 = { version = "0.22", default-features = false }
++bencher = { version = "0.1.5", default-features = false }
++bytes = { version = "1.11.1", default-features = false }
++cmake = { version = "0.1", default-features = false }
++console = { version = "0.16", default-features = false }
++criterion = { version = "0.8", default-features = false }
++dashmap = { version = "6.1", default-features = false }
++envoy-types = { version = "0.7", default-features = false }
++fastrand = { version = "2", default-features = false }
++flate2 = { version = "1.0", default-features = false }
++futures-core = { version = "0.3.31", default-features = false }
++futures-executor = { version = "0.3", default-features = false }
++futures-util = { version = "0.3", default-features = false }
++google-cloud-auth = { version = "1.9", default-features = false }
++h2 = { version = "0.4", default-features = false }
++hdrhistogram = { version = "7.5", default-features = false }
++hickory-resolver = { version = "0.26.4", default-features = false }
++hickory-server = { version = "0.26.4", default-features = false }
++http = { version = "1.1.0", default-features = false }
++http-body = { version = "1.0.1", default-features = false }
++http-body-util = { version = "0.1.0", default-features = false }
++httparse = { version = "1.9", default-features = false }
++hyper = { version = "1.13.1", default-features = false }
++hyper-rustls = { version = "0.27.0", default-features = false }
++hyper-timeout = { version = "0.5", default-features = false }
++hyper-util = { version = "0.1.11", default-features = false }
++indexmap = { version = "2", default-features = false }
++itoa = { version = "1.0", default-features = false }
++listenfd = { version = "1.0", default-features = false }
++nix = { version = "0.31.3", default-features = false }
++opentelemetry = { version = "0.32", default-features = false }
++opentelemetry_sdk = { version = "0.32", default-features = false }
++parking_lot = { version = "0.12.4", default-features = false }
++paste = { version = "1.0.12", default-features = false }
++percent-encoding = { version = "2.3", default-features = false }
++pico-args = { version = "0.5", default-features = false }
++pin-project = { version = "1.0.11", default-features = false }
++pin-project-lite = { version = "0.2.16", default-features = false }
++prettyplease = { version = "0.2.35", default-features = false }
++proc-macro2 = { version = "1.0", default-features = false }
++prost = { version = "0.14.0", default-features = false }
++prost-build = { version = "0.14", default-features = false }
++prost-types = { version = "0.14.0", default-features = false }
++protobuf = { version = "4.36.2-release", default-features = false }
++protobuf-codegen = { version = "4.36.2-release", default-features = false }
++protobuf-well-kn
 ```
 
-**File**: `tonic/src/status.rs` (modified, +5/-24)
+**File**: `codegen/Cargo.toml` (modified, +6/-6)
 ```diff
-@@ -22,18 +22,20 @@
-  *
-  */
+@@ -6,11 +6,11 @@ edition = "2024"
+ rust-version = { workspace = true }
  
--use crate::metadata::GRPC_CONTENT_TYPE;
--use crate::metadata::MetadataMap;
-+use std::{borrow::Cow, error::Error, fmt, sync::Arc};
-+
- use base64::Engine as _;
- use bytes::Bytes;
- use http::{
-     HeaderName,
-     header::{HeaderMap, HeaderValue},
- };
- use percent_encoding::{AsciiSet, CONTROLS, percent_decode, percent_encode};
--use std::{borrow::Cow, error::Error, fmt, sync::Arc};
- use tracing::{debug, trace, warn};
+ [dependencies]
+-protox = "0.9"
+-prettyplease = "0.2"
+-quote = "1"
+-syn = "2"
+-tempfile = "3.8.0"
+-tonic-prost-build = {path = "../tonic-prost-build", default-features = false, features = ["cleanup-markdown"]}
++protox = { workspace = true }
++prettyplease = { workspace = true }
++quote = { workspace = true, default-features = true }
++syn = { workspace = true, default-features = true }
++tempfile = { workspace = true, default-features = true }
++tonic-prost-build = { workspace = true, features = ["cleanup-markdown"] }
  
-+use crate::metadata::GRPC_CONTENT_TYPE;
-+use crate::metadata::MetadataMap;
-+
- const ENCODING_SET: &AsciiSet = &CONTROLS
-     .add(b' ')
-     .add(b'"')
-@@ -828,27 +830,6 @@ pub(crate) fn infer_grpc_status(
-         // Per the gRPC-over-HTTP/2 protocol, grpc-status MUST be present in Trailers
-         // even when the HTTP status is 200 OK. A clean end-of-stream without a
-         // grpc-status trailer is therefore a protocol violation.
--        //
--        // Tonic attempts to follow the RST_STREAM error-code mapping defined in the
--        // gRPC-over-HTTP/2 spec (see `code_from_h2` and the h2 error handling in
--        // `from_hyper_error`):
--        //   https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#errors
--        //
--        // However, hyper intentionally converts RST_STREAM frames with reason NO_ERROR
--        // or CANCEL into a clean end-of-stream (Poll::Ready(None)) instead of surfacing
--        // them as errors — see hyper's `Incoming::poll_frame` for h2 bodies. By the time
--        // tonic observes the body termination, the h2 reset reason has been discarded and
--        // is no longer accessible. Tonic therefore has no way to distinguish a legitimate
--        // graceful close from a proxy/load-balancer reset (e.g. an Envoy timeout that
--        // issues RST_STREAM(NO_ERROR)) via the h2 error path.
--        //
--        // The only signal available at this point is the absence of a grpc-status
--        // trailer on an otherwise-successful (HTTP 200) stream. We map this to Unknown,
--        // which the gRPC spec defines as the appropriate code when a final status is
--        // absent or indeterminate. This matches the behaviour of grpc-go:
--        //   https://github.com/grpc/grpc-go/pull/8702
--        //
--        // https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md#responses
-         http::StatusCode::OK => {
-             return Err(Some(Status::unknown(
-                 "protocol error: missing grpc-status trailer, stream was terminated without a final status (possible truncation by a proxy or load balancer)",
+ [lints]
+```
+
+**File**: `examples/Cargo.toml` (modified, +38/-38)
+```diff
+@@ -301,47 +301,47 @@ h2 = []
+ 
+ [dependencies]
+ # Common dependencies
+-tokio = { version = "1.0", features = ["rt-multi-thread", "macros"] }
+-prost = "0.14"
+-tonic = { path = "../tonic" }
+-tonic-prost = { path = "../tonic-prost" }
++tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
++prost = { workspace = true, default-features = true }
++tonic = { workspace = true, default-features = true }
++tonic-prost = { workspace = true }
+ # Optional dependencies
+-tonic-web = { path = "../tonic-web", optional = true }
+-tonic-health = { path = "../tonic-health", optional = true }
+-tonic-reflection = { path = "../tonic-reflection", optional = true }
+-tonic-types = { path = "../tonic-types", optional = true }
+-async-stream = { version = "0.3", optional = true }
+-tokio-stream = { version = "0.1", optional = true }
+-tokio-util = { version = "0.7.8", optional = true }
+-tower = { version = "0.5", optional = true }
++tonic-web = { workspace = true, optional = true }
++tonic-health = { workspace = true, optional = true }
++tonic-reflection = { workspace = true, default-features = true, optional = true }
++tonic-types = { workspace = true, optional = true }
++async-stream = { workspace = true, optional = true }
++tokio-stream = { workspace = true, default-features = true, optional = true }
++tokio-util = { workspace = true, optional = true }
++tower = { workspace = true, optional = true }
+ rand = { version = "0.9", optional = true }
+-serde = { version = "1.0", features = ["derive"], optional = true }
+-serde_json = { version = "1.0", optional = true }
+-tracing = { version = "0.1.16", optional = true }
+-tracing-subscriber = { version = "0.3", features = ["tracing-log", "fmt"], optional = true }
+-prost-types = { version = "0.14", optional = true }
+-http = { version = "1", optional = true }
+-hyper = { version = "1.13.1", optional = true }
+-hyper-util = { version = "0.1.4", optional = true }
+-listenfd = { version = "1.0", optional = true }
+-bytes = { version = "1", optional = true }
+-h2 = { version = "0.4", optional = true }
+-tokio-rustls = { version = "0.26.1", optional = true, features = ["ring", "tls12"], default-features = false }
+-hyper-rustls = { version = "0.27.0", features = ["http2", "ring", "tls12"], optional = true, default-features = false }
+-tower-http = { version = "0.6", optional = true }
+-grpc-google-cloud-auth = { path = "../grpc-google-cloud-auth", optional = true }
+-grpc-protobuf = { path = "../grpc-protobuf", optional = true }
+-protobuf = { version = "4.36.2-release", optional = true }
+-grpc = { path = "../grpc", optional = true }
+-grpc-rustls = { path = "../grpc-rustls", optional = true }
+-grpc-tokio = { path = "../grpc-tokio", optional = true }
+-rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"], optional = true}
+-protobuf-well-known-types = { version = "0.36.2-release", optional = true }
++serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
++serde_json = { workspace = true, default-features = true, optional = true }
++tracing = { workspace = true, default-features = true, optional = true }
++tracing-subscriber = { workspace = true, default-features = true, features = ["tracing-log", "fmt"], optional = true }
++prost-types = { workspace = true, default-features = true, optional = true }
++http = { workspace = true, default-features = true, optional = true }
++hyper = { workspace = true, optional = true }
++hyper-util = { workspace = true, optional = true }
++listenfd = { workspace = true, optional = true }
++bytes = { workspace = true, default-features = true, optional = true }
++h2 = { workspace = true, optional = true }
++tokio-rustls = { workspace = true, features = ["ring", "tls12"], optional = true }
++hyper-rustls = { workspace = true, features = ["http2", "ring", "tls12"], optional = true }
++tower-http = { workspace = true, optional = true }
++grpc-google-cloud-auth = { workspace = true, optional = true }
++grpc-protobuf = { workspace = true, optional = true }
++protobuf = { workspace = true, optional = true }
++grpc = { workspace = true, optional = true }
++grpc-rustls = { workspace = true, optional = true }
++grpc-tokio = { workspace = true, default-features = true, optional = true }
++rustls = { workspace = true, features = ["aws_lc_rs"], optional = true }
++protobuf-well-known-types = { workspace = true, optional = true }
+ 
+ [build-dependencies]
+-tonic-prost-build = { path = "../tonic-prost-build" }
+-grpc-protobuf-build = { path = "../grpc-protobuf-build", default-features = false }
+-protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust", optional = true }
+-protobuf-well-known-types = { version = "0.36.2-release" }
++tonic-prost-build = { workspace = true, default-features = true }
++grpc-protobuf-build = { workspace = true }
++protoc-gen-grpc-rust = { workspace = true, optional = true }
++protobuf-well-known-types = { workspace = true }
+ 
+ [lints]
+```
+
+**File**: `grpc-benchmark/Cargo.toml` (modified, +21/-21)
+```diff
+@@ -14,31 +14,31 @@ name = "worker"
+ path = "src/main.rs"
+ 
+ [dependencies]
+-async-stream = "0.3"
+-grpc = { path = "../grpc" }
+-grpc-protobuf = { path = "../grpc-protobuf" }
+-grpc-rustls = { path = "../grpc-rustls" }
+-grpc-tokio = { path = "../grpc-tokio" }
+-hdrhistogram = { version = "7.5", default-features = false }
+-pico-args = "0.5"
+-prost = "0.14"
+-prost-types = "0.14"
+-protobuf = { version = "4.36.2-release" }
+-protobuf-well-known-types = { version = "0.36.2-release" }
+-rustls = "0.23"
+-tokio = { version = "1.37.0", features = ["sync", "macros"] }
+-tokio-stream = { version = "0.1.18", features = ["net", "sync"] }
+-tonic = { path = "../tonic", features = ["tls-aws-lc"] }
+-tonic-prost = { path = "../tonic-prost" }
++async-stream = { workspace = true }
++grpc = { workspace = true }
++grpc-protobuf = { workspace = true }
++grpc-rustls = { workspace = true }
++grpc-tokio = { workspace = true, default-features = true }
++hdrhistogram = { workspace = true }
++pico-args = { workspace = true }
++prost = { workspace = true, default-features = true }
++prost-types = { workspace = true, default-features = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++rustls = { workspace = true, default-features = true }
++tokio = { workspace = true, features = ["sync", "macros"] }
++tokio-stream = { workspace = true, default-features = true, features = ["net", "sync"] }
++tonic = { workspace = true, default-features = true, features = ["tls-aws-lc"] }
++tonic-prost = { workspace = true }
+ 
+ 
+ [target.'cfg(unix)'.dependencies]
+-nix = { version = "0.31.3", features = ["resource"] }
++nix = { workspace = true, features = ["resource"] }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { path = "../grpc-protobuf-build" }
+-protobuf-well-known-types = { version = "0.36.2-release" }
+-protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust" }
+-tonic-prost-build = { path = "../tonic-prost-build" }
++grpc-protobuf-build = { workspace = true, default-features = true }
++protobuf-well-known-types = { workspace = true }
++protoc-gen-grpc-rust = { workspace = true }
++tonic-prost-build = { workspace = true, default-features = true }
+ 
+ [lints]
+```
+
+**File**: `grpc-google-cloud-auth/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -13,11 +13,11 @@ allowed_external_types = ["grpc::*"]
+ [features]
+ 
+ [dependencies]
+-google-cloud-auth = { version = "1.9", default-features = false }
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-trait-variant = { version = "0.1", default-features = false }
++google-cloud-auth = { workspace = true }
++grpc = { workspace = true }
++trait-variant = { workspace = true }
+ 
+ [dev-dependencies]
+-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
++tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+ 
+ [lints]
+```
+
+**File**: `grpc-protobuf-build/Cargo.toml` (modified, +5/-5)
+```diff
+@@ -16,11 +16,11 @@ edition = "2024"
+ allowed_external_types = ["protobuf_codegen::Dependency"]
+ 
+ [dependencies]
+-prettyplease = "0.2.35"
+-protobuf-codegen = { version = "4.36.2-release" }
+-syn = "2.0.104"
+-which = "8.0"
+-protoc-gen-grpc-rust = { version = "0.10.0", path = "../protoc-gen-grpc-rust", optional = true }
++prettyplease = { workspace = true }
++protobuf-codegen = { workspace = true }
++syn = { workspace = true, default-features = true }
++which = { workspace = true, default-features = true }
++protoc-gen-grpc-rust = { workspace = true, optional = true }
+ 
+ [features]
+ default = ["build-plugin"]
+```
+
+**File**: `grpc-protobuf/Cargo.toml` (modified, +8/-8)
+```diff
+@@ -21,17 +21,17 @@ allowed_external_types = [
+ [features]
+ 
+ [dependencies]
+-bytes = "1.11.1"
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-protobuf = "4.36.2-release"
+-protobuf-well-known-types = "0.36.2-release"
+-trait-variant = "0.1"
++bytes = { workspace = true, default-features = true }
++grpc = { workspace = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++trait-variant = { workspace = true }
+ 
+ [dev-dependencies]
+-tokio = { version = "1", features = ["rt", "macros"] }
++tokio = { workspace = true, features = ["rt", "macros"] }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build", default-features = false }
+-protobuf-well-known-types = "0.36.2-release"
++grpc-protobuf-build = { workspace = true }
++protobuf-well-known-types = { workspace = true }
+ 
+ [lints]
+```
+
+**File**: `grpc-rls/Cargo.toml` (modified, +9/-9)
+```diff
+@@ -21,16 +21,16 @@ workspace = true
+ allowed_external_types = []
+ 
+ [dependencies]
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-grpc-protobuf = { version = "0.10.0", path = "../grpc-protobuf" }
+-protobuf = "4.36.2-release"
+-protobuf-well-known-types = "0.36.2-release"
+-rand = { version = "0.10", default-features = false, features = ["thread_rng"] }
+-serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
++grpc = { workspace = true }
++grpc-protobuf = { workspace = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++rand = { workspace = true, features = ["thread_rng"] }
++serde = { workspace = true, features = ["derive", "std"] }
+ 
+ [dev-dependencies]
+-serde_json = "1.0"
++serde_json = { workspace = true, default-features = true }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build" }
+-protobuf-well-known-types = "0.36.2-release"
++grpc-protobuf-build = { workspace = true, default-features = true }
++protobuf-well-known-types = { workspace = true }
+```
+
+---
+
+### Incident Patch 2: `cced2769` (2026-12-08)
+**Commit Message**: build: use workspace versions of rand and strum (#3114)
+
+Upgrade rand and strum versions in:
+
+- examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`)
+- interop: strum 0.27 -> 0.28
+
+This will allow us to enforce that all our deps are declared to point to
+the workspace version in a follow-on change.
+
+**File**: `examples/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -314,7 +314,7 @@ async-stream = { workspace = true, optional = true }
+ tokio-stream = { workspace = true, default-features = true, optional = true }
+ tokio-util = { workspace = true, optional = true }
+ tower = { workspace = true, optional = true }
+-rand = { version = "0.9", optional = true }
++rand = { workspace = true, default-features = true, optional = true }
+ serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
+ serde_json = { workspace = true, default-features = true, optional = true }
+ tracing = { workspace = true, default-features = true, optional = true }
+```
+
+**File**: `examples/src/routeguide/client.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@
+ use std::error::Error;
+ use std::time::Duration;
+ 
+-use rand::Rng;
++use rand::RngExt;
+ use rand::rngs::ThreadRng;
+ use tokio::time;
+ use tonic::Request;
+```
+
+**File**: `interop/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ path = "src/bin/server.rs"
+ 
+ [dependencies]
+ async-stream = { workspace = true }
+-strum = {version = "0.27", features = ["derive"]}
++strum = { workspace = true, default-features = true, features = ["derive"] }
+ pico-args = { workspace = true, features = ["eq-separator"] }
+ console = { workspace = true, default-features = true }
+ http = { workspace = true, default-features = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3115** (2026-12-09): tools: add check_dependencies.py to enforce workspace dependency usage (@dfawley)
+- **PR #3114** (2026-12-08): build: use workspace versions of rand and strum (@dfawley)
+- **PR #3113** (2026-12-08): build: Fix the dependency madness (part 1 of ~6) (@dfawley)
 - **PR #3110** (2026-12-07): tests: fix test expectation due to upstream hyper bug fix (@dfawley)
 - **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
 - **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
-- **PR #3104** (2026-12-04): feat(tonic-xds): wire A42 ring-hash load balancing (@YutaoMa)
-- **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
-- **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
 
 ---
 
@@ -2248,75 +2488,45 @@ This test and the workaround were introduced in #2543 (3ab377b).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tests: fix test expectation due to upstream hyper bug fix
+## X. build: declare all dependencies in [workspace.dependencies]
 
 **RULE**:
-When implementing operations in `tests/integration_tests/tests/status.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7935ec08`: tests: fix test expectation due to upstream hyper bug fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2e0a263`: build: declare all dependencies in [workspace.dependencies]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/tests/status.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::error::Error;
-use std::task::{Context, Poll};
-use std::time::Duration;
+[workspace.dependencies]
+# All dependencies of workspace crates must be declared here, with
+# `default-features = false` and no features; crates inherit them with
+# `workspace = true` and enable the features they need.
 
-// An HTTP 200 response terminated by RST_STREAM(NO_ERROR) with no grpc-status
-// trailer must surface as Internal, not be treated as a clean end-of-stream.
-// This simulates a proxy or load-balancer that issues RST_STREAM(NO_ERROR) —
-// e.g. an Envoy timeout — without ever sending a grpc-status trailer.  hyper
-// surfaces the reset as a body error, which tonic maps to Internal.
-async fn rst_stream_no_error_is_internal_error() {
-    //      when RST_STREAM arrives, so the reset is observed while reading
-    //      the body.  hyper reports it as a body error
-    //      (`Reset(_, NO_ERROR, Remote)`), which tonic maps to
-    //      `Code::Internal`.
-    // The stream must surface as an Internal error — NOT silently return None.
-    let err = stream.message().await.unwrap_err();
-    assert_eq!(
-        err.code(),
-        tonic::Code::Internal,
-        "expected Internal for RST_STREAM(NO_ERROR) without grpc-status trailer, got: {:?}",
-        err
-    );
-}
-
-// ---------------------------------------------------------------------------
-// An HTTP 200 response that ends normally (END_STREAM) with trailer
+# Workspace crates.
+grpc = { path = "grpc", version = "0.10.0", default-features = false }
+grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
+grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
+grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
+grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
+grpc-tokio = { path = "grpc-tokio", default-features = false }
+protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
+tonic = { path = "tonic", version = "0.14.9", default-features = false }
+tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
+tonic-health = { path = "tonic-health", default-features = false }
+tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
+tonic-prost-build = { path = "tonic-prost-build", d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::error::Error;
-use std::task::{Context, Poll};
-use std::time::Duration;
-// Bug fix: HTTP 200 response with no grpc-status trailer must surface as
-// Unknown, not silently treated as a clean end-of-stream.
-// We simulate the exact scenario described in `infer_grpc_status`: a proxy or
-// load-balancer that issues RST_STREAM(NO_ERROR) — e.g. an Envoy timeout —
-// without ever sending a grpc-status trailer.  hyper converts
-// RST_STREAM(NO_ERROR) into a clean end-of-stream (Poll::Ready(None)), so
-// tonic's only signal is the absence of the trailer on an HTTP 200 response.
-async fn missing_grpc_status_trailer_is_unknown_error() {
-    //      when RST_STREAM arrives.  That is exactly the branch where hyper
-    //      converts `Reset(NO_ERROR)` to `Poll::Ready(None)` (a clean
-    //      end-of-stream) rather than surfacing it as an error:
-    //
-    //        Some(Err(e)) => match e.reason() {
-    //            Some(h2::Reason::NO_ERROR) | Some(h2::Reason::CANCEL)
-    //                => Poll::Ready(None),   // ← taken here
-    //            _   => Poll::Ready(Some(Err(...))),
-    //        }
-    //
-    //      tonic's decoder sees None with an empty buffer, calls
-    //      
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7935ec08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2e0a263` are properly handled with clean fallback behavior.

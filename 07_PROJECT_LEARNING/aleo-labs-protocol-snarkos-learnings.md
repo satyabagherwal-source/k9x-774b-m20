@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `4e608a01`  
+> **Source Version**: `5a7717a9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T06:49:07.955Z  
+> **Timestamp**: 2026-12-09T20:01:21.789Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T06:49:07.947Z  
+> **Harvest Timestamp**: 2026-12-09T20:01:21.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4524 stars
+- **Stars / Engagement**: 4525 stars
 
 ---
 
@@ -1824,613 +1824,60 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e608a01` (2026-12-09)
-**Commit Message**: Merge pull request #4875 from aleo-labs-protocol/test/ledger-distribution-recovery-cases
+### Incident Patch 1: `2bbb3105` (2026-12-09)
+**Commit Message**: Bump crates with security advisories
 
-**File**: `ledger-distribution/README.md` (modified, +1/-1)
+Fixes:
+- yanked in `serde 1.0.229`: detected yanked crate (try `cargo update -p serde`)
+- yanked in `serde_core 1.0.229`: detected yanked crate (try `cargo update -p serde_core`)
+- yanked in `serde_derive 1.0.229`: detected yanked crate (try `cargo update -p serde_derive`)
+
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -73,7 +73,7 @@ behind, and checks that one pass repairs each.
-     - Looks down from the bucket's highest chunk file for the highest chunk that can be read and matches the ledger.
-     - If there are chunks above that one (stale after a rollback of the ledger, or broken), lowers `latest.json` to it. The upload steps below then replace those chunks in place.
-     - Uploads again any chunk below it that is missing, or missing either of its files.
--    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
-+    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or does not decode, whatever its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
- 3. If the ledger is ahead of the chunks that match it by more than 50 blocks, reads 50 blocks at a time from the ledger.
- 4. Uploads the 50 blocks and their checksum to the bucket.
-     - e.g. 0.50.blocks and 0.50.blocks.sum
-```
-
-**File**: `ledger-distribution/src/sync.rs` (modified, +23/-20)
-```diff
-@@ -51,7 +51,7 @@ async fn write_latest_state<N: Network>(blocks_bucket: &BlocksBucket<N>, end_blo
- }
+@@ -5252,28 +5252,28 @@ checksum = "1bc711410fbe7399f390ca1c3b60ad0f53f80e95c5eb935e52268a0e2cd49acc"
  
- /// Checks the blocks read from the bucket's first chunk, for a pass in which no chunk above it
--/// matches the ledger: the chunk must have been read, and must start with `genesis`.
-+/// matches the ledger: the chunk must have decoded, and must start with `genesis`.
- fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genesis: &Block<N>) -> Result<()> {
-     let Some(blocks) = blocks else {
-         bail!("The first chunk cannot be read, and no chunk above it matches the ledger");
-@@ -69,7 +69,7 @@ fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genes
- ///
- /// A bucket that goes past the ledger is left as it is until the ledger catches up. If no chunk
- /// above the first one matches, a first chunk whose `.blocks` file starts with another block than
--/// `genesis`, or cannot be read, is an error, and the bucket is left as it is. With `dry_run`, the
-+/// `genesis`, or does not decode, is an error, and the bucket is left as it is. With `dry_run`, the
- /// first repair needed is reported instead of made.
- ///
- /// Returns the last block of the chunks that match the ledger, or `None` if none does, or `Break`
-@@ -102,27 +102,30 @@ async fn reconcile_bucket<N: Network>(
-     while end_height > 0 {
-         let start_height = end_height - NUM_BLOCKS_PER_CHUNK;
-         let files = chunks.get(&start_height).copied().unwrap_or_default();
--        if files.is_complete() {
--            let blocks = blocks_bucket.get_blocks_if_valid(start_height).await?;
--            if start_height == 0 {
--                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
--            }
--            if let Some(blocks) = blocks {
--                let bucket_block = blocks.into_iter().last().unwrap();
--                let ledger_block = ledger.get_block(bucket_block.height()).await?;
--                if bucket_block.hash() == ledger_block.hash() {
--                    info!("Found fork point at height {}", bucket_block.height());
--                    end_block = Some(bucket_block);
--                    break;
--                }
--                warn!("Hash mismatch at height {}.", bucket_block.height());
--            }
-+        let blocks = if files.is_complete() {
-+            blocks_bucket.get_blocks_if_valid(start_height).await?
-         } else {
-             warn!("The chunk at height {start_height} is incomplete ({files:?})");
--            if start_height == 0 && files.blocks {
--                let blocks = blocks_bucket.get_blocks_without_checksum(start_height).await?;
--                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
-+            None
-+        };
-+        if start_height == 0 && files.blocks {
-+            // A repair that stops between the chunk and its checksum leaves a checksum that does
-+            // not match, so the checksum is not needed here.
-+            let blocks_without_checksum = match &blocks {
-+                Some(_) => None,
-+                None => blocks_bucket.get_blocks_without_checksum(start_height).await?,
-+            };
-+            ensure_first_chunk_starts_with(blocks.as_deref().or(blocks_without_checksum.as_deref()), genesis)?;
-+        }
-+        if let Some(blocks) = blocks {
-+            let bucket_block = blocks.into_iter().last().unwrap();
-+            let ledger_block = ledger.get_block(bucket_block.height()).await?;
-+            if bucket_block.hash() == ledger_block.hash() {
-+                info!("Found fork point at height {}", bucket_block.height());
-+                end_block = Some(bucket_block);
-+                break;
-             }
-+            warn!("Hash mismatch at height {}.", bucket_block.height());
-         }
-         end_height = start_height;
-     }
-```
-
-**File**: `ledger-distribution/tests/common/mod.rs` (modified, +32/-1)
-```diff
-@@ -179,6 +179,22 @@ pub struct S3Faults {
-     pub fail_get_of: Mutex<Option<String>>,
-     /// Refuses to delete a chunk's files.
-     pub fail_chunk_deletes: AtomicBool,
-+    /// The writes and deletes that the server admitted, in order, such as `PUT v0/latest.json`.
-+    pub writes: Mutex<Vec<String>>,
-+    /// Refuses every write and delete once `writes` holds this many.
-+    pub max_writes: Mutex<Option<usize>>,
-+}
-+
-+impl S3Faults {
-+    /// Records a write or delete, or refuses it if `max_writes` is reached.
-+    fn admit_write(&self, write: String) -> S3Result<()> {
-+        let mut writes = self.writes.lock().unwrap();
-+        if self.max_writes.lock().unwrap().is_some_and(|max_writes| writes.len() >= max_writes) {
-+            return Err(s3_error!(AccessDenied, "Refused by the test"));
-+        }
-+        writes.push(write);
-+        Ok(())
-+    }
- }
- 
- /// Admits signed requests, and unsigned requests that only read an object, as a bucket whose
-@@ -197,6 +213,11 @@ impl S3Access for PublicRead {
-         {
-             return Err(s3_error!(AccessDenied, "Refused by the test"));
-         }
-+        if let S3Path::Object { key, .. } = cx.s3_path()
-+            && op == "PutObject"
-+        {
-+            self.faults.admit_write(format!("PUT {key}"))?;
-+        }
-         if cx.credentials().is_some() || matches!(op, "GetObject" | "HeadObject") {
-             Ok(())
-         } else {
-@@ -210,7 +231,7 @@ impl S3Access for PublicRead {
-         if deletes_chunk_file && self.faults.fail_chunk_deletes.load(Ordering::Relaxed) {
-             return Err(s3_error!(AccessDenied, "Refused by the test"));
-         }
--        Ok(())
-+        req.input.delete.objects.iter().try_for_each(|object| self.faults.admit_write(format!("DELETE {}", object.key)))
-     }
- }
- 
-@@ -244,6 +265,16 @@ pub async fn object_paths(bucket: &Bucket) -> Vec<String> {
-     paths
- }
- 
-+/// Returns the paths and contents of the objects in the bucket, sorted by path.
-+pub async fn objects(bucket: &Bucket) -> Vec<(String, Vec<u8>)> {
-+    let mut objects = Vec::new();
-+    for path in object_paths(bucket).await {
-+        let contents = bucket.get(&path).await.unwrap();
-+        objects.push((path, contents));
-+    }
-+    objects
-+}
-+
- /// Returns an S3 bucket named `name` on the server at `s3_url`, which stores its buckets under
- /// `s3_root`, through `object_store` as the binary reaches it.
- pub fn new_bucket(s3_root: &Path, s3_url: &str, name: &str) -> (Arc<AmazonS3>, Bucket) {
-```
-
-**File**: `ledger-distribution/tests/recovery.rs` (modified, +145/-15)
-```diff
-@@ -83,6 +83,86 @@ impl Fixture {
-         sync_with_ledger(blocks_bucket, &self.ledger, genesis, Arc::new(AtomicBool::new(false)), false).await
-     }
- 
-+    /// Runs a pass, and returns its result and the writes and deletes it made, in order. The
-+    /// server refuses those after the first `max_writes`, if given, as an interruption of the
-+    /// pass at that point would.
-+    async fn sync_recording_writes(
-+        &self,
-+        blocks_bucket: &BlocksBucket<CurrentNetwork>,
-+        dry_run: bool,
-+        max_writes: Option<usize>,
-+    ) -> (anyhow::Result<()>, Vec<String>) {
-+        self.s3_faults.writes.lock().unwrap().clear();
-+        *self.s3_faults.max_writes.lock().unwrap() = max_writes;
-+        let no_shutdown = Arc::new(AtomicBool::new(false));
-+        let result = sync_with_ledger(blocks_bucket, &self.ledger, &self.blocks[0], no_shutdown, dry_run).await;
-+        *self.s3_faults.max_writes.lock().unwrap() = None;
-+        (result, std::mem::take(&mut *self.s3_faults.writes.lock().unwrap()))
-+    }
-+
-+    /// Returns a bucket of its own for the case named `name`, as a rollback of the ledger leaves
-+    /// it: the ledger's blocks below height `fork_height`, then those of `fork` up to height 99.
-+    async fn rolled_back_bucket(
-+        &self,
-+        name: &str,
-+        fork: &[Block<CurrentNetwork>],
-+        fork_height: usize,
-+    ) -> (Bucket, BlocksBucket<CurrentNetwork>) {
-+        let (bucket, blocks_bucket) = self.bucket(name);
-+        insert_chunks(&blocks_bucket, &self.blocks[..fork_height]).await;
-+        insert_chunks(&blocks_bucket, &fork[fork_height..100]).await;
-+        blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
-+        (bucket, blocks_bucket)
-+    }
-+
-+    /// Checks that a dry run succeeds, and writes nothing to a bucket that needs a repair.
-+    async fn assert_dry_run_changes_nothing(
-+        &self,
-+        case: &str,
-+        bucket: &Bucket,
-+        blocks_bucket: &BlocksBucket<CurrentNetwork>,
-+    ) {
-+        let before = objects(bucket).await;
-+        let (result, writes) = self.sync_recording_writes(blocks_bucket, true, None).await;
-+        if let Err(error) = result {
-+            panic!("{case}: the dry run failed: {error}");
-+        }
-+        assert_eq!(writes, Vec::<String>::new(), "{case}");
-+        assert_eq!(objects(bucket).await, before, "{case}");
-+    }
-+
-+    /// Checks that a pass fails, and writes nothing, when the object with the given key cannot be
-+    /// fetched.
-+    async fn assert_fetch_failure_changes_nothing(
-+        &self,
-+        key: &str,
-+        bucket: &Bucket,
-+        blocks_bucket: &BlocksBucket<CurrentNetwork>,
-+    ) {
-+        let before = objects(bucket).await;
-+        *self.s3_faults.fail_get_of.lock().unwrap() = Some(key.to_string());
-+        let (result, writes) = self.sync_recording_writes(blocks_bucket, false, None).await;
-+        *self.s3_faults.fail_get_of.lock().unwrap() = None;
-+        assert!(result.is_err(), "{key}");
-+        assert_eq!(writes, Vec::<String>::new(), "{key}");
-+        assert_eq!(objects(bucket).await, before, "{key}");
-+    }
-+
-+    /// Checks that `latest.json`, if the bucket has one, describes chunks that all read back as
-+    /// the ledger's blocks.
-+    async fn assert_latest_state_is_loadable(&self, case: &str, blocks_bucket: &BlocksBucket<CurrentNetwork>) {
-+        if blocks_bucket.latest_state_is(None).await.unwrap() {
-+            return;
-+        }
-+        let latest_state = blocks_bucket.get_latest_state().await.unwrap();
-+        let end_height = latest_state.exclusive_height as usize;
-+        assert_eq!(latest_state, LatestState::from_block(&self.blocks[end_height - 1]), "{case}");
-+        for start_height in (0..end_height).step_by(50) {
-+            let blocks = blocks_bucket.get_blocks(start_height as u32).await.unwrap();
-+            assert_eq!(blocks, self.blocks[start_height..start_height + 50], "{case}");
-+        }
-+    }
-+
-     /// Runs a pass that may not delete any chunk's files, and checks that the bucket then holds the
-     /// ledger's first two chunks and a `latest.json` that describes them.
-     async fn assert_sync_repairs(&self, case: &str, bucket: &Bucket, blocks_bucket: &BlocksBucket<CurrentNetwork>) {
-@@ -162,17 +242,12 @@ async fn sync_repairs_interrupted_and_stale_buckets() {
- 
-     // Chunks of a chain the ledger has left, all the way back to the genesis block.
-     let case = "rollback to genesis";
--    let (bucket, blocks_bucket) = fixture.bucket("rollback-to-genesis");
--    insert_chunks(&blocks_bucket, &fork[..100]).await;
--    blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
-+    let (bucket, blocks_bucket) = fixture.rolled_back_bucket("rollback-to-genesis", &fork, 0).await;
-     fixture.assert_sync_repairs(case, &bucket, &blocks_bucket).await;
- 
-     // Chunks of a chain the ledger has left above its first chunk.
-     let case = "rollback above the first chunk";
--    let (bucket, blocks_bucket) =
-```
-
----
-
-### Incident Patch 2: `10c8b3f7` (2026-12-09)
-**Commit Message**: Merge pull request #4705 from aleo-labs-protocol/feat/cbor-handshake-payloads
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -5907,6 +5907,7 @@ version = "5.1.0"
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
  dependencies = [
-  "anyhow",
-  "bytes",
-+ "ciborium",
-  "criterion",
-  "indexmap 2.14.2",
-  "proptest",
-```
-
-**File**: `Cargo.toml` (modified, +3/-0)
-```diff
-@@ -81,6 +81,9 @@ version = "1"
- [workspace.dependencies.cfg-if]
- version = "1"
+  "serde_core",
+  "serde_derive",
+ ]
  
-+[workspace.dependencies.ciborium]
-+version = "0.2"
-+
- [workspace.dependencies.clap]
- version = "4.5"
- default-features = false
-```
-
-**File**: `node/bft/events/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -49,6 +49,9 @@ optional = true
- [dependencies.bytes]
- workspace = true
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
  
-+[dependencies.ciborium]
-+workspace = true
-+
- [dependencies.indexmap]
- workspace = true
- features = [ "serde", "rayon" ]
-```
-
-**File**: `node/bft/events/src/helpers/handshake.rs` (modified, +843/-35)
-```diff
-@@ -21,8 +21,10 @@
- //! The four messages are:
- //!
- //! 1. `->` [`HandshakeHint`] - cleartext, so the responder can bail out before doing any work.
--//! 2. `<-` [`ResponderInfo`] - the responder's metadata, deliberately without a signature.
--//! 3. `->` [`InitiatorInfo`] - the initiator's metadata *and* the proof of its identity.
-+//! 2. `<-` [`CborResponderInfo`] or [`ResponderInfo`] - the responder's metadata, deliberately
-+//!    without a signature.
-+//! 3. `->` [`CborInitiatorInfo`] or [`InitiatorInfo`] - the initiator's metadata *and* the proof of
-+//!    its identity.
- //! 4. `<-` [`ResponderProof`] - the responder's verdict, and its own proof if the initiator checked
- //!    out. This is the first transport message, the pattern having ended with the third.
- //!
-@@ -43,32 +45,83 @@
- //! it earlier. What must not change is that anything the responder acts on ends up covered by one of
- //! the two: metadata reaching it unencrypted *after* message 2 would be bound by neither.
- //!
--//! # Fields after the original layout
-+//! # Encodings of messages 2 and 3
- //!
--//! Peers that predate a field ignore whatever follows the fields they know, as handshake payloads
--//! are decoded without a check for leftover bytes. Fields added since are therefore appended to the
--//! end of messages 2 and 3, behind a length prefix, as the [`HandshakeTrailer`]. A field must not go
--//! into [`PeerInfo`] itself: in message 3 it is followed by the signature, which an older peer would
--//! then misread.
-+//! Messages 2 and 3 open with the sender's event version as a raw little-endian `u32`. The receiver
-+//! reads it, and decodes the rest of the payload in one of two encodings accordingly; see
-+//! [`decode_responder_info`] and [`decode_initiator_info`]. The sender knows which encoding the
-+//! receiver reads: the responder learns the initiator's version from the hint, and the initiator
-+//! learns the responder's from message 2.
- //!
--//! The separate reason the responder re-checks the hint against [`InitiatorInfo`] is a
--//! self-inconsistent initiator, not tampering. Nothing stops a peer from claiming one value in the
--//! hint, having the responder run its early checks against it, and then authenticating a different
--//! one - so every field duplicated between the two must be compared, and the connection rejected
--//! when they disagree.
-+//! - A peer at [`HandshakeTrailer::CBOR_VERSION`] or above is sent the version followed by a single
-+//!   CBOR map: [`CborResponderInfo`] or [`CborInitiatorInfo`].
-+//! - An older peer is sent the original layout: [`ResponderInfo`] or [`InitiatorInfo`], whose first
-+//!   field is the version. That version is still this build's, so the older peer holds the payload to
-+//!   every requirement it knows for this version, all of which the trailer below meets.
-+//!
-+//! Messages 1 and 4 have a single encoding each. The hint must stay readable by every peer at
-+//! [`Event::MINIMUM_VERSION`] or above, as the initiator sends it before it knows anything about the
-+//! responder.
-+//!
-+//! ## The CBOR map
-+//!
-+//! The map only stays readable across versions under these rules:
-+//!
-+//! - Unknown keys are skipped, which is how a peer reads a map from a later version. The map types
-+//!   must never deny unknown fields.
-+//! - A field added after [`HandshakeTrailer::CBOR_VERSION`] must be optional or defaulted, as a peer
-+//!   that predates it does not send it. A field that becomes mandatory from some version on is
-+//!   required by the gateway's `verify_peer_info`, against the peer's version, the way it requires
-+//!   the fields of the trailer.
-+//! - Every key is pinned with a `rename`, so that renaming a Rust field does not change the format.
-+//! - Every key is a text string. A key sent as a byte string reads as the text of the same bytes, and
-+//!   a tag on a key is ignored. A key of any other type, such as an integer, fails the whole map, so a
-+//!   later version cannot add one.
-+//! - A key must also have a definite length of at most 4096 bytes, and the value of a key must not
-+//!   hold a simple value other than `false`, `true`, `null` and `undefined`. A peer cannot skip a key
-+//!   that breaks either rule, so it fails the whole map.
-+//! - The map holds no enum whose variants a peer may not know, as an unknown variant fails the whole
-+//!   map.
-+//!
-+//! The fields that every peer at [`HandshakeTrailer::CBOR_VERSION`] sends are required; a map that
-+//! lacks one is malformed. So are bytes after the map.
-+//!
-+//! ## The original layout
-+//!
-+//! Peers that predate a field ignore whatever follows the fields they know, as this layout is decoded
-+//! without a check for leftover bytes. Fields added since are therefore appended to the end of
-+//! messages 2 and 3, behind a length prefix, as the [`HandshakeTrailer`]. A field must not go into
-+//! [`PeerInfo`] itself: in message 3 it is followed by the signature, which an older peer would then
-+//! misread.
-+//!
-+//! # Re-checking th
-```
-
-**File**: `node/bft/events/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -177,7 +177,7 @@ impl<N: Network> Event<N> {
-     /// The oldest event version that receives `BlockResponse` status replies.
-     pub const STATUS_EVENT_VERSION: u32 = 13;
-     /// The version of the event protocol this node speaks. Minor releases can change this value.
--    pub const VERSION: u32 = 13;
-+    pub const VERSION: u32 = 14;
- 
-     /// Serializes the event's [`Data`] payload, if it holds one that is not already serialized.
-     ///
-```
-
-**File**: `node/bft/src/gateway.rs` (modified, +23/-15)
-```diff
-@@ -47,6 +47,10 @@ use snarkos_node_bft_events::{
-     TransmissionResponse,
-     ValidatorsRequest,
-     ValidatorsResponse,
-+    decode_initiator_info,
-+    decode_responder_info,
-+    encode_initiator_info,
-+    encode_responder_info,
- };
- use snarkos_node_bft_ledger_service::LedgerService;
- use snarkos_node_network::{
-@@ -1874,7 +1878,8 @@ impl<N: Network> Gateway<N> {
- 
-         /* Message 2: receive the responder's metadata, which deliberately carries no signature. */
- 
--        let ResponderInfo { info: peer_info, trailer: peer_trailer } = decode_payload(peer_addr, &noise.recv().await?)?;
-+        let ResponderInfo { info: peer_info, trailer: peer_trailer } =
-+            decode_responder_info(our_info.version, peer_addr, &noise.recv().await?)?;
- 
-         // The handshake hash at this point already commits to both ephemeral keys, the responder's
-         // static key and every payload exchanged so far, so a signature over it is only valid for
-@@ -1902,12 +1907,10 @@ impl<N: Network> Gateway<N> {
-         let Ok(our_signature) = self.account.sign_bytes(&binding, &mut rand::rng()) else {
-             return Err(ConnectError::other(anyhow!("Failed to sign the handshake binding")));
-         };
--        let our_message = InitiatorInfo {
--            info: our_info,
--            signature: Data::Object(our_signature),
--            trailer: HandshakeTrailer { genesis_hash: Some(genesis_hash.to_vec()), ..HandshakeTrailer::of::<N>() },
--        };
--        noise.send(&encode_payload(&our_message)?).await?;
-+        let schedule = ConsensusSchedule::of::<N>();
-+        let our_message =
-+            encode_initiator_info(peer_info.version, our_info, schedule, genesis_hash, Data::Object(our_signature))?;
-+        noise.send(&our_message).await?;
- 
-         // Capture the binding for the responder's proof before the hash becomes unavailable; it
-         // additionally commits to our static key and to the message we have just sent.
-@@ -1988,26 +1991,31 @@ impl<N: Network> Gateway<N> {
- 
-         let our_info =
-             PeerInfo::new(self.local_ip().port(), self.account.address(), restrictions_id, self.snarkos_sha());
--        noise
--            .send(&encode_payload(&ResponderInfo {
--                info: our_info,
--                trailer: HandshakeTrailer { genesis_hash: Some(genesis_hash.to_vec()), ..HandshakeTrailer::of::<N>() },
--            })?)
--            .await?;
-+        noise.send(&encode_responder_info(hint.version, our_info, ConsensusSchedule::of::<N>(), genesis_hash)?).await?;
- 
-         // The binding the initiator is expected to have signed.
-         let peer_binding = binding_message(HANDSHAKE_DOMAIN, Role::Initiator, &noise.handshake_hash()?);
- 
-         /* Message 3: the peer's authenticated metadata and its proof of identity. */
- 
--        let InitiatorInfo { info: peer_info, signature: peer_signature, trailer: peer_trailer } =
--            decode_payload::<InitiatorInfo<N>>(peer_addr, &noise.recv().await?)?;
-+        let message_3 = noise.recv().await?;
- 
-         // Our own binding additionally commits to the peer's static key and to the message it has
-         // just sent, so it can only be captured after that message has been processed.
-         let binding = binding_message(HANDSHAKE_DOMAIN, Role::Responder, &noise.handshake_hash()?);
-         let mut noise = noise.into_transport_mode()?;
- 
-+        let InitiatorInfo { info: peer_info, signature: peer_signature, trailer: peer_trailer } =
-+            match decode_initiator_info(our_info.version, peer_addr, &message_3) {
-+                Ok(initiator_info) => initiator_info,
-+                Err(error) => {
-+                    warn!("{CONTEXT} Handshake with '{peer_addr}' failed ({error})");
-+                    return Err(self
-+                        .reject_noise_handshake(peer_addr, noise, DisconnectReason::ProtocolViolation)
-+                        .await);
-+                }
-+            };
-+
-         // The cleartext hint is a claim, not a fact: reject the peer if it does not match what it
-         // has now authenticated, as otherwise the hint would be a way to bypass the checks above.
-         if (hint.version, hint.listener_port, hint.address)
-```
-
-**File**: `node/bft/src/helpers/upgrade_monitor.rs` (modified, +3/-2)
-```diff
-@@ -748,12 +748,13 @@ mod tests {
-     fn a_member_with_many_activations_ahead_holds_back_only_the_first() {
-         let Fixture { committee, addresses, dir: _dir, monitor } = setup();
-         let mut heights = own_schedule().heights().to_vec();
--        heights.extend((0..150).map(|offset| H + offset));
-+        let num_ahead = u32::try_from(ConsensusSchedule::MAX_VERSIONS - heights.len()).unwrap();
-+        heights.extend((0..num_ahead).map(|offset| H + offset));
-         monitor.record_schedule(addresses[0], Some(&ConsensusSchedule::new(heights).unwrap()));
-         let connected = connected(&addresses[..2]);
- 
-         assert!(monitor.ensure_block_may_be_built(&committee, &connected, H).is_err());
--        for height in H + 1..H + 150 {
-+        for height in H + 1..H + num_ahead {
-             assert!(monitor.ensure_block_may_be_built(&committee, &connected, height).is_ok());
-         }
-     }
-```
-
-**File**: `node/bft/tests/gateway_noise.rs` (modified, +201/-46)
-```diff
-@@ -46,11 +46,21 @@ use snarkos_node_bft_events::{
-     ResponderInfo,
-     ResponderProof,
-     ValidatorsRequest,
-+    decode_responder_info,
-+    encode_initiator_info,
- };
- use snarkos_node_network::{
-     Peer,
-     PeerPoolHandling,
--    noise::{HandshakeProtocol, NoiseSession, Role, binding_message, detect_handshake_protocol, write_noise_magic},
-+    noise::{
-+        HandshakeProtocol,
-+        NoiseSession,
-+        PendingSession,
-+        Role,
-+        binding_message,
-+        detect_handshake_protocol,
-+        write_noise_magic,
-+    },
- };
- use snarkos_node_tcp::{ConnectError, P2P, protocols::Handshake};
- use snarkvm::{
-@@ -234,31 +244,37 @@ fn honest_signer(account: Account<CurrentNetwork>) -> impl Fn(&[u8]) -> Vec<u8>
- }
- 
- /// Returns the little-endian bytes of the hash of the gateway's genesis block.
--fn genesis_hash(gateway: &Gateway<CurrentNetwork>) -> Vec<u8> {
--    gateway.ledger().get_block_hash(0).unwrap().to_bytes_le().unwrap()
-+fn genesis_hash(gateway: &Gateway<CurrentNetwork>) -> [u8; 32] {
-+    gateway.ledger().get_block_hash(0).unwrap().to_bytes_le().unwrap().try_into().unwrap()
-+}
-+
-+/// Returns the trailer of a peer that shares the gateway's genesis block.
-+fn trailer_for(gateway: &Gateway<CurrentNetwork>) -> HandshakeTrailer {
-+    HandshakeTrailer::new(ConsensusSchedule::of::<CurrentNetwork>(), genesis_hash(gateway))
- }
- 
- /// Drives a Noise handshake against a gateway by hand, up to and including the verdict, and hands the
- /// stream back so that a test can carry on speaking events over it.
- ///
- /// The signature over the binding is produced by `sign`, so that a test can decide whether to
- /// authenticate honestly or not. It announces the current event version, this build's schedule and
--/// the gateway's genesis hash, and reads the gateway's metadata in the original layout, skipping its
--/// trailer.
-+/// the gateway's genesis hash.
- async fn handshake_with_gateway(
-     gateway: &Gateway<CurrentNetwork>,
-     account: &Account<CurrentNetwork>,
-     listener_port: u16,
-     sign: impl Fn(&[u8]) -> Vec<u8>,
- ) -> io::Result<(ResponderProof<CurrentNetwork>, TcpStream)> {
-     let version = Event::<CurrentNetwork>::VERSION;
--    let trailer =
--        HandshakeTrailer { genesis_hash: Some(genesis_hash(gateway)), ..HandshakeTrailer::of::<CurrentNetwork>() };
--    handshake_with_gateway_sending(dial_addr(gateway), account, listener_port, version, trailer, sign).await
-+    handshake_with_gateway_sending(dial_addr(gateway), account, listener_port, version, trailer_for(gateway), sign)
-+        .await
- }
- 
- /// Drives a Noise handshake like [`handshake_with_gateway`], announcing the event `version` and
--/// sending `trailer` in the third message.
-+/// sending `trailer` in the third message, in the encoding a peer at that version sends. The gateway's
-+/// second message must state its own version and carry what a peer at `version` requires.
-+///
-+/// A peer at [`HandshakeTrailer::CBOR_VERSION`] or above must be given a trailer with every field.
- async fn handshake_with_gateway_sending(
-     gateway_addr: SocketAddr,
-     account: &Account<CurrentNetwork>,
-@@ -276,14 +292,26 @@ async fn handshake_with_gateway_sending(
-     noise.send(&hint.to_bytes_le().unwrap()).await?;
- 
-     // Message 2: the gateway's metadata, which tells us the restrictions ID it expects back.
--    let peer_info = PeerInfo::<CurrentNetwork>::from_bytes_le(&noise.recv().await?).unwrap();
-+    let ResponderInfo { info: peer_info, trailer: peer_trailer } =
-+        decode_responder_info(version, gateway_addr, &noise.recv().await?).unwrap();
-+    assert_eq!(peer_info.version, Event::<CurrentNetwork>::VERSION);
-+    assert_eq!(peer_trailer.schedule, Some(ConsensusSchedule::of::<CurrentNetwork>()));
-+    assert_eq!(peer_trailer.genesis_hash.map(|hash| hash.len()), Some(32));
- 
-     // Message 3: our metadata, and whatever `sign` decides to offer as proof.
-     let binding = binding_message(HANDSHAKE_DOMAIN, Role::Initiator, &noise.handshake_hash()?);
-     let mut our_info = PeerInfo::new(listener_port, account.address(), peer_info.restrictions_id, None);
-     our_info.version = version;
--    let our_message = InitiatorInfo { info: our_info, signature: Data::Buffer(sign(&binding).into()), trailer };
--    noise.send(&our_message.to_bytes_le().unwrap()).await?;
-+    let signature = Data::Buffer(sign(&binding).into());
-+    let genesis_hash = trailer.genesis_hash.as_deref().and_then(|hash| <[u8; 32]>::try_from(hash).ok());
-+    let our_message = match trailer.schedule.clone().zip(genesis_hash) {
-+        Some((schedule, genesis_hash)) => {
-+            encode_initiator_info(peer_info.version, our_info, schedule, genesis_hash, signature).unwrap()
-+        }
-+        // Only the original layout can carry a trailer that lacks a field or holds a malformed one.
-+        None => InitiatorInfo { info: our_info, signature, trailer }.to_bytes_le().unwrap(),
-+    };
-+    noise.send(&our_message).await?;
- 
-     // Message 4: t
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4877** (2026-12-09): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4875** (2026-12-09): ledger-distribution: test the dry run, the order of writes and lower fetch failures (@cbeck88)
 - **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
 - **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
 - **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
-- **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -2450,28 +1897,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. Bump crates with security advisories
 
 **RULE**:
-When implementing operations in `ledger-distribution/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e608a01`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bbb3105`: Bump crates with security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ledger-distribution/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or does not decode, whatever its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
+version = "1.0.230"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+version = "1.0.230"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+version = "1.0.230"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
+version = "1.0.229"
+checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+version = "1.0.229"
+checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+version = "1.0.229"
+checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e608a01` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bbb3105` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "keybase/client",
   "source_url": "https://github.com/keybase/client",
-  "source_version": "59b24b9c",
+  "source_version": "083d9216",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-06T20:25:59.992Z",
+  "timestamp": "2026-12-09T20:01:19.915Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-keybase-client",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `59b24b9c`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-06T20:25:59.992Z`  
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `083d9216`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-09T20:01:19.915Z`  
 > **Learning ID**: `learn-github-keybase-client`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from keybase/client:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T20:25:58.238Z  
+> **Harvest Timestamp**: 2026-12-09T20:01:17.547Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9270 stars
+- **Stars / Engagement**: 9273 stars
 
 ---
 
@@ -1390,6 +1390,9 @@ func SetupGlobalHooks(g *globals.Context) {
 	g.ExternalG().AddLogoutHook(reacjiMemCache, "chat/storage/reacjiMemCache")
 	g.ExternalG().AddDbNukeHook(reacjiMemCache, "chat/storage/reacjiMemCache")
 
+	g.ExternalG().AddLogoutHook(giphyMemCache, "chat/storage/giphyMemCache")
+	g.ExternalG().AddDbNukeHook(giphyMemCache, "chat/storage/giphyMemCache")
+
 	g.ExternalG().AddLogoutHook(blockEngineMemCache, "chat/storage/blockEngineMemCache")
 	g.ExternalG().AddDbNukeHook(blockEngineMemCache, "chat/storage/blockEngineMemCache")
 }
@@ -1922,31 +1925,697 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59b24b9c` (2026-12-04)
-**Commit Message**: CLAUDE.md: reviews judge proportionality and rounds must shrink the diff (#29967)
+### Incident Patch 1: `ffb1f523` (2026-12-09)
+**Commit Message**: chat/storage: fix concurrent map writes in the reacji and giphy stores (#29966)
 
-Reviewers rate each finding's likelihood, impact and fix size; the
-simplification review names the minimal fix and code that only patches an
-earlier change in the same diff; review rounds stop when they add more code
-than they remove.
+* chat/storage: fix concurrent map writes in ReacjiStore
 
-**File**: `CLAUDE.md` (modified, +1/-1)
+Every caller makes a fresh ReacjiStore, but the data lives in the
+package-level reacjiMemCache, and the cache handed out its own maps.
+UserReacjis, PutReacji and PutSkinTone each held only their own store's
+mutex while changing those maps, so concurrent callers (e.g. bootstrap
+status during a user switch) crashed with "concurrent map writes" and
+lost frequency updates.
+
+Take one package-level lock for every store operation, and have the
+memory cache copy on Get and Put so no caller holds the cached maps.
+The memory cache is still updated even when the disk write fails, and
+the pruning and defaults UserReacjis applies still land in it.
+
+* chat/storage: fix concurrent map access in GiphyStore
+
+GiphyStore has the same shape as ReacjiStore: callers make a fresh
+store per call, each with its own mutex, while the results map lives in
+the package-level giphyMemCache, which handed out its own map. A Put
+from the attachment server or the RPC handler racing a GiphyResults
+from a search wrote and ranged the same map under different locks,
+which can crash t
+
+**File**: `go/chat/storage/giphy.go` (modified, +8/-5)
 ```diff
-@@ -44,4 +44,4 @@ Repo root is `client/`. TS source lives in `shared/`. Always use absolute paths
- ## Validation
- After TS changes (from `shared/`): `yarn lint:all` (= `yarn lint` && `yarn lint:bailouts` && `yarn tsc`). Plain `yarn lint` is eslint only and does NOT catch react-compiler bailouts — no compiler rule is wired into `eslint.config.mjs`, so bailouts only surface via `lint:bailouts`. `lint:bailouts` also flags components the compiler cannot name (an `isMobile ? arrow : arrow` ternary is never compiled at all, so nothing in it is memoized — name both branches instead), and memo scopes keyed on the whole props object (a `props.x` read inside a callback, or a destructure below one, makes the compiler key on `props` itself, so the cache never hits — read every prop through one destructure at the top, above every callback). Repo baseline is 0 bailouts and 0 whole-props deps; keep it there. When debugging visually, skip until fix is confirmed. Never delete the ESLint cache.
+@@ -40,6 +40,10 @@ func NewGiphyInternalStorage() GiphyInternalStorage {
  
--Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`, timer, deferred callback or RPC the diff adds or reorders, ask what can change before it resumes (account switch, logout, the route/popup instance closed or reopened, unmount, a newer request superseding it) and whether the code still acts on the right instance. Tell every reviewer that "matches what existing code already does" is not a pass. When a path takes on a cost it didn't have before (a goroutine, a DB or disk call, a lock, an RPC on what was an in-memory path), that is a finding, even when other paths already pay the same cost. A latent trap (a check that the code next to it guards but the new code skips, such as a nil check; an argument left empty that a callee depends on) is a finding too, even if no caller reaches it today. Reviewers report these as findings, never as items they checked and found fine. The simplification reviewer also checks that every comment the diff adds or edits says what the code actually does. Fix what they find, then re-run lint and unit tests; if a finding is wrong, say why instead of applying it. Skip the reviews for trivial diffs (a config/JSON line, a codegen resync, a typo) and say you skipped them.
-+Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`, timer, deferred callback or RPC the diff adds or reorders, ask what can change before it resumes (account switch, logout, the route/popup instance closed or reopened, unmount, a newer request superseding it) and whether the code still acts on the right instance. Tell every reviewer that "matches what existing code already does" is not a pass. When a path takes on a cost it didn't have before (a goroutine, a DB or disk call, a lock, an RPC
+ type giphyMemCacheImpl struct {
+ 	sync.RWMutex
++	// storeLock is held by a GiphyStore across each read-modify-write of the
++	// cached map. Callers make a new GiphyStore per call, so the lock lives
++	// here, beside the data they share.
++	storeLock sync.Mutex
+ 
+ 	uid  gregor1.UID
+ 	data GiphyInternalStorage
+@@ -93,7 +97,6 @@ type giphyDiskEntry struct {
+ 
+ type GiphyStore struct {
+ 	globals.Contextified
+-	sync.Mutex
+ 	utils.DebugLabeler
+ 
+ 	encryptedDB *encrypteddb.EncryptedDB
+@@ -165,8 +168,8 @@ func (s *GiphyStore) populateCacheLocked(ctx context.Context, uid gregor1.UID) (
+ }
+ 
+ func (s *GiphyStore) Put(ctx context.Context, uid gregor1.UID, giphy chat1.GiphySearchResult) error {
+-	s.Lock()
+-	defer s.Unlock()
++	giphyMemCache.storeLock.Lock()
++	defer giphyMemCache.storeLock.Unlock()
+ 	cache := s.populateCacheLocked(ctx, uid)
+ 	resultItem, ok := cache.Results[giphy.TargetUrl]
+ 	if !ok {
+@@ -196,8 +199,8 @@ type giphyFrequencyResultWithScore struct {
+ // GiphyResults returns the user's most frequently used giphy results.
+ // Results are ordered by frequency and then alphabetically but may be empty
+ func (s *GiphyStore) GiphyResults(ctx context.Context, uid gregor1.UID, limit int) []chat1.GiphySearchResult {
+-	s.Lock()
+-	defer s.Unlock()
++	giphyMemCache.storeLock.Lock()
++	defer giphyMemCache.storeLock.Unlock()
+ 
+ 	cache := s.populateCacheLocked(ctx, uid)
+ 
+```
+
+**File**: `go/chat/storage/giphy_test.go` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++package storage
++
++import (
++	"context"
++	"sync"
++	"testing"
++
++	"github.com/keybase/client/go/encrypteddb"
++	"github.com/keybase/client/go/libkb"
++	"github.com/keybase/client/go/protocol/chat1"
++	"github.com/keybase/client/go/protocol/gregor1"
++	"github.com/stretchr/testify/require"
++)
++
++// Callers make a fresh GiphyStore per call while the data lives in the
++// package-level giphyMemCache, so stores used from different goroutines must
++// share one lock.
++func TestGiphyStoreConcurrentStores(t *testing.T) {
++	tc := setupCommonTest(t, "giphyConcurrent")
++	defer tc.Cleanup()
++	giphyMemCache.clearMemCaches()
++	defer giphyMemCache.clearMemCaches()
++
++	var key [32]byte
++	key[0] = 1
++	newStore := func() *GiphyStore {
++		s := NewGiphyStore(tc.Context())
++		s.encryptedDB = encrypteddb.New(tc.G,
++			func(g *libkb.GlobalContext) *libkb.JSONLocalDb { return g.LocalChatDb }, fixedKeyFn(&key))
++		return s
++	}
++	uid := gregor1.UID(libkb.UsernameToUID("testuser").ToBytes())
++	ctx := context.TODO()
++	giphy := chat1.GiphySearchResult{TargetUrl: "url1"}
++
++	const workers = 8
++	const iters = 25
++	var wg sync.WaitGroup
++	for range workers {
++		wg.Go(func() {
++			for range iters {
++				if err := newStore().Put(ctx, uid, giphy); err != nil {
++					t.Error(err)
++					return
++				}
++				newStore().GiphyResults(ctx, uid, 5)
++			}
++		})
++	}
++	wg.Wait()
++
++	data := newStore().populateCacheLocked(ctx, uid)
++	require.Equal(t, workers*iters, data.Results[giphy.TargetUrl].Count)
++}
+```
+
+**File**: `go/chat/storage/reacjis.go` (modified, +17/-13)
+```diff
+@@ -76,6 +76,10 @@ func NewReacjiInternalStorage() ReacjiInternalStorage {
+ 
+ type reacjiMemCacheImpl struct {
+ 	sync.RWMutex
++	// storeLock is held by a ReacjiStore across each read-modify-write of the
++	// cached maps. Callers make a new ReacjiStore per call, so the lock lives
++	// here, beside the data they share.
++	storeLock sync.Mutex
+ 
+ 	uid  gregor1.UID
+ 	data ReacjiInternalStorage
+@@ -144,7 +148,6 @@ type reacjiDiskEntry struct {
+ 
+ type ReacjiStore struct {
+ 	globals.Contextified
+-	sync.Mutex
+ 	utils.DebugLabeler
+ 
+ 	encryptedDB *encrypteddb.EncryptedDB
+@@ -230,8 +233,8 @@ func (s *ReacjiStore) populateCacheLocked(ctx context.Context, uid gregor1.UID)
+ }
+ 
+ func (s *ReacjiStore) PutReacji(ctx context.Context, uid gregor1.UID, shortCode string) error {
+-	s.Lock()
+-	defer s.Unlock()
++	reacjiMemCache.storeLock.Lock()
++	defer reacjiMemCache.storeLock.Unlock()
+ 	if !EmojiHasAlias(shortCode) && !globals.EmojiPattern.MatchString(shortCode) {
+ 		return nil
+ 	}
+@@ -255,8 +258,8 @@ func (s *ReacjiStore) PutReacji(ctx context.Context, uid gregor1.UID, shortCode
+ func (s *ReacjiStore) PutSkinTone(ctx context.Context, uid gregor1.UID,
+ 	skinTone keybase1.ReacjiSkinTone,
+ ) error {
+-	s.Lock()
+-	defer s.Unlock()
++	reacjiMemCache.storeLock.Lock()
++	defer reacjiMemCache.storeLock.Unlock()
+ 
+ 	if skinTone > 5 {
+ 		skinTone = 0
+@@ -277,26 +280,27 @@ func (s *ReacjiStore) PutSkinTone(ctx context.Context, uid gregor1.UID,
+ }
+ 
+ func (s *ReacjiStore) GetInternalStore(ctx context.Context, uid gregor1.UID) ReacjiInternalStorage {
+-	s.Lock()
+-	defer s.Unlock()
++	reacjiMemCache.storeLock.Lock()
++	defer reacjiMemCache.storeLock.Unlock()
+ 	return s.populateCacheLocked(ctx, uid)
+ }
+ 
+ // UserReacjis returns the user's most frequently used reacjis falling back to
+ // `DefaultTopReacjis` if there is not enough history. Results are ordered by
+ // frequency and then alphabetically.
+ func (s *ReacjiStore) UserReacjis(ctx context.Context, uid gregor1.UID) keybase1.UserReacjis {
+-	s.Lock()
+-	defer s.Unlock()
+-
+-	customMap := make(map[string]string)
+-	customMapNoAnim := make(map[string]string)
+-	cache := s.populateCacheLocked(ctx, uid)
+ 	noAnim, err := s.G().EmojiSource.AnimationsDisabled(ctx)
+ 	if err != nil {
+ 		s.Debug(ctx, "UserReacjis: failed to read animation setting: %s", err)
+ 		noAnim = false
+ 	}
++
++	reacjiMemCache.storeLock.Lock()
++	defer reacjiMemCache.storeLock.Unlock()
++
++	customMap := make(map[string]string)
++	customMapNoAnim := make(map[string]string)
++	cache := s.populateCacheLocked(ctx, uid)
+ 	// resolve custom emoji
+ 	for name := range cache.FrequencyMap {
+ 		if s.G().EmojiSource.IsStockEmoji(name) {
+```
+
+**File**: `go/chat/storage/reacjis_test.go` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++package storage
++
++import (
++	"context"
++	"sync"
++	"testing"
++
++	"github.com/keybase/client/go/chat/types"
++	"github.com/keybase/client/go/encrypteddb"
++	"github.com/keybase/client/go/libkb"
++	"github.com/keybase/client/go/protocol/gregor1"
++	"github.com/stretchr/testify/require"
++)
++
++// Callers make a fresh ReacjiStore per call while the data lives in the
++// package-level reacjiMemCache, so stores used from different goroutines must
++// share one lock.
++func TestReacjiStoreConcurrentStores(t *testing.T) {
++	tc := setupCommonTest(t, "reacjiConcurrent")
++	defer tc.Cleanup()
++	tc.ChatG.EmojiSource = types.DummyEmojiSource{}
++	reacjiMemCache.clearMemCaches()
++	defer reacjiMemCache.clearMemCaches()
++
++	var key [32]byte
++	key[0] = 1
++	newStore := func() *ReacjiStore {
++		s := NewReacjiStore(tc.Context())
++		s.encryptedDB = encrypteddb.New(tc.G,
++			func(g *libkb.GlobalContext) *libkb.JSONLocalDb { return g.LocalChatDb }, fixedKeyFn(&key))
++		return s
++	}
++	uid := gregor1.UID(libkb.UsernameToUID("testuser").ToBytes())
++	ctx := context.TODO()
++
++	const workers = 8
++	const iters = 25
++	var wg sync.WaitGroup
++	for range workers {
++		wg.Go(func() {
++			for range iters {
++				if err := newStore().PutReacji(ctx, uid, ":tada:"); err != nil {
++					t.Error(err)
++					return
++				}
++				newStore().UserReacjis(ctx, uid)
++			}
++		})
++	}
++	wg.Wait()
++
++	data := newStore().GetInternalStore(ctx, uid)
++	require.Equal(t, workers*iters, data.FrequencyMap[":tada:"])
++}
+```
+
+---
+
+### Incident Patch 2: `dbe041b9` (2026-12-09)
+**Commit Message**: e2e: fix desktop/iOS gate flakes; refuse iOS runs with the screen protector on (#29958)
+
+* e2e: fix desktop and iOS gate flakes; refuse iOS runs with the screen protector on
+
+Desktop:
+- openE2EChannel leaves the conversation first when it is already open, so a reader an earlier
+  flow left above the end does not hide the new rows.
+- Wallet page waits 30s for its accounts load.
+- A failed log-in attaches the app's session state.
+- Drop the chat-scroll paging known failure, which passes now.
+
+iOS:
+- Every run (release and direct wdio) refuses to start when keybase.ios's saved screen protector
+  is on: WebDriverAgent screenshots of a protected app are all black.
+- onPrepare refusals now stop the run (SevereServiceError from webdriverio's ESM build), report
+  why in results.json, and a run refused at the lock leaves the other run's results alone.
+- fillField re-taps the end of the field before each retry, at its current frame.
+- DM back waits for the inbox route; the location screen's taps retry only until the app's route
+  shows the tap took.
+
+* e2e iOS: fix non-thread gate flakes
+
+- account switcher: detect it open by route and let its sheet settle
+  before any tree query (tree polli
+
+**File**: `shared/tests/e2e/electron/flows/account-login.test.ts` (modified, +2/-1)
+```diff
+@@ -1,7 +1,7 @@
+ import type {Page} from '@playwright/test'
+ import {loadE2EAccounts, loadE2EEnv, requireSecondPassword, type E2EEnv} from '@/tests/e2e/accounts/env'
+ import {CHECK_OR_REPAIR_WORST_MS, checkOrRepairSecondSecret} from '@/tests/e2e/accounts/second-password-lib'
+-import {asSecond, RESTORE_WORST_MS, restoreToSmoke} from '@/tests/e2e/electron/helpers/accounts'
++import {asSecond, attachSessionState, RESTORE_WORST_MS, restoreToSmoke} from '@/tests/e2e/electron/helpers/accounts'
+ import {appRepairDeps, submitSecret} from '@/tests/e2e/electron/helpers/second-sign-in'
+ import {test, expect} from '@/tests/e2e/electron/helpers/fixtures'
+ import {navigateToSettings} from '@/tests/e2e/electron/helpers/navigate'
+@@ -72,6 +72,7 @@ test('log out and back in with the password', async ({page}, testInfo) => {
+       await submitSecret(page, passwordInput(page), password, secondUser)
+       await step(page, testInfo, 'signed in as second', {card: true})
+     } catch (e) {
++      await attachSessionState(page, testInfo)
+       // left signed out (on the login screen or a screen over it), asSecond cannot switch back;
+       // smoke signs in from there first
+       if (!(await page.locator('.username').first().isVisible())) {
+```
+
+**File**: `shared/tests/e2e/electron/flows/chat-scroll.test.ts` (modified, +30/-33)
+```diff
+@@ -15,6 +15,7 @@ import {
+   isOrdinalCentred,
+   messageMenu,
+   navigationWithoutSearch,
++  openChannelFresh,
+   openConversationByName,
+   openThreadSearch,
+   ordinalRect,
+@@ -91,12 +92,6 @@ const rowTop = (g: ThreadGeometry, ordinal: number) => g.rows.find(r => r.ordina
+ // The ordinal of the newest row rendered, once the list has settled.
+ const newestRendered = (g: ThreadGeometry) => g.rows.at(-1)?.ordinal ?? -1
+ 
+-// Opens `channel` fresh: the thread is switched away from first, so the list mounts and loads anew.
+-const openFresh = async (page: Page, channel: E2EChannel) => {
+-  const away = channel === E2E_CHANNELS.scratch ? E2E_CHANNELS.media : E2E_CHANNELS.scratch
+-  await openConversationByName(page, data.team, away)
+-  await openConversationByName(page, data.team, channel)
+-}
+ 
+ // A reading short enough for an assertion message.
+ const summary = (g: ThreadGeometry) =>
+@@ -119,7 +114,7 @@ const expectAtEnd = async (page: Page) => {
+ // Every frame from the thread's list showing until it settles, so a miss says whether it reached
+ // the end and what grew after.
+ const openScratchAtEnd = async (page: Page) => {
+-  await openFresh(page, E2E_CHANNELS.scratch)
++  await openChannelFresh(page, E2E_CHANNELS.scratch)
+   await startScrollerFrames(page)
+   const g = await waitForScrollStable(page)
+   const frames = await stopScrollerFrames(page)
+@@ -225,7 +220,7 @@ test.describe('opening', () => {
+   test('a short thread lands at the bottom once its intro card has grown the header', async ({page}) => {
+     // Every message of e2e-short arrives in the first page, so the header's intro card (the
+     // new-chat card) renders after the rows and grows the header above them.
+-    await openFresh(page, E2E_CHANNELS.short)
++    await openChannelFresh(page, E2E_CHANNELS.short)
+     const newest = await waitForRow(page, shortMarker(SHORT_COUNT))
+     await expect(page.getByTestId(T.CHAT_MESSAGE_LIST).getByText('This conversation is end-to-end encrypted.')).toHaveCount(1, {timeout: 10_000})
+     const g = await expectAtEnd(page)
+@@ -277,7 +272,7 @@ test.describe('opening', () => {
+   test('at the bottom with the header in view, the header growing keeps the thread at the bottom', async ({page}) => {
+     const cdp = await page.context().newCDPSession(page)
+     try {
+-      await openFresh(page, E2E_CHANNELS.short)
++      await openChannelFresh(page, E2E_CHANNELS.short)
+       const newest = await waitForRow(page, shortMarker(SHORT_COUNT))
+       const before = await expectAtEnd(page)
+       const windowHeight = await page.evaluate(() => (globalThis as unknown as {innerHeight: number}).innerHeight)
+@@ -304,7 +299,7 @@ test.describe('opening', () => {
+   })
+ 
+   test('a long thread with more history to load lands at the bottom', async ({page}) => {
+-    await openFresh(page, E2E_CHANNELS.long)
++    await openChannelFresh(page, E2E_CHANNELS.long)
+     const newest = await waitForRow(page, longMarker(LONG_COUNT))
+     const g = await expectAtEnd(page)
+     expect(newestRendered(g)).toBe(newest)
+@@ -350,7 +345,7 @@ test.describe('new messages', () => {
+ 
+ test.describe('search', () => {
+   test('a deep hit loads its page and is centred', async ({page}) => {
+-    await openFresh(page, E2E_CHANNELS.long)
++    await openChannelFresh(page, E2E_CHANNELS.long)
+     await expectAtEnd(page)
+     const {index, token} = LONG_SEARCH_TOKENS.deep
+     // the hit is far older than the first page the thread loaded
+@@ -361,7 +356,7 @@ test.describe('search', () => {
+   })
+ 
+   test('selecting the same hit again after scrolling away centres it again', async ({page}) => {
+-    await openFresh(page, E2E_CHANNELS.long)
++    await openChannelFresh(page, E2E_CHANNELS.long)
+     const {index, token} = LONG_SEARCH_TOKENS.middle
+     const ordinal = await searchAndSelect(page, token, longMarker(index))
+     await expectCentred(page, ordinal)
+@@ -378,7 +373,7 @@ test.describe('search', () => {
+   // The chat tab is hidden (display: none) while another tab is shown, and showing an element again
+   // restarts its CSS animations: a highlight that has played must stay put when the tab comes back.
+   test('a hit highlight that has played does not replay when the chat tab is shown again', async ({page}) => {
+-    await openFresh(page, E2E_CHANNELS.long)
++    await openChannelFresh(page, E2E_CHANNELS.long)
+     await recordHighlights(page)
+     const {index, token} = LONG_SEARCH_TOKENS.middle
+     const ordinal = await searchAndSelect(page, token, longMarker(index))
+@@ -398,7 +393,7 @@ test.describe('search', () => {
+   // Clicking the hit the search selected by itself centres it where it already is: nothing reloads,
+   // so its row is never rebuilt and its highlight fades in once.
+   test('clicking the hit the search already selected flashes it once and reloads nothing', async ({page}) => {
+-    await openFresh(page, E2E_CHANNELS.long)
++    await openChannelFresh(page, E2E_CHANNELS.long)
+     await recordHighlights(page)
+     const {index, token
+```
+
+**File**: `shared/tests/e2e/electron/flows/misc-modals.test.ts` (modified, +3/-1)
+```diff
+@@ -51,7 +51,9 @@ test('wallet section renders', async ({page}, testInfo) => {
+     const walletRow = page.getByTestId(T.SETTINGS_ROW_WALLET).locator('visible=true')
+     await expect(walletRow, 'the Wallet row in the settings nav').toBeVisible({timeout: 5_000})
+     await walletRow.click()
+-    await expect(page.getByTestId(T.SETTINGS_WALLET).getByText('Secret key', {exact: true}).first()).toBeVisible({timeout: 10_000})
++    // the accounts load syncs the legacy account's secrets first (key/fetch_private), which for this
++    // account takes ~9s on its own: the page spins until then
++    await expect(page.getByTestId(T.SETTINGS_WALLET).getByText('Secret key', {exact: true}).first()).toBeVisible({timeout: 30_000})
+     await step(page, testInfo, 'wallet section')
+   })
+ })
+```
+
+**File**: `shared/tests/e2e/electron/helpers/accounts.ts` (modified, +21/-1)
+```diff
+@@ -1,8 +1,9 @@
+ // Runs part of a flow as another account, or signed out, and always puts the app back on the smoke
+ // account. The app's service is the main service, so switching the app switches it too; each
+ // wrapper checks it is back on the smoke account before it returns.
+-import {expect, type Page} from '@playwright/test'
++import {expect, type Page, type TestInfo} from '@playwright/test'
+ import {loadE2EAccounts, requireLegacyUser} from '@/tests/e2e/accounts/env'
++import {withDeadline} from '@/tests/e2e/shared/deadline'
+ import {mainWhoami, requireMainIsSmoke} from '@/tests/e2e/shared/peer-service'
+ import {thenRestoring} from '@/tests/e2e/shared/restore'
+ import * as T from '@/tests/e2e/shared/test-ids'
+@@ -14,6 +15,25 @@ import {nameMatcher, tabBarName} from './second-sign-in'
+ // signs in from a stored secret, so seconds; the bound covers a slow service
+ const SIGN_IN_MS = 30_000
+ 
++// The session state the router picks the logged-in or logged-out screens from, for a failure that
++// left the app on the wrong one. Never throws, and a renderer that does not answer within 3s is noted
++// instead, so the restore after this still runs.
++export const attachSessionState = async (page: Page, testInfo: TestInfo) => {
++  const read = page.evaluate(async () => {
++    const mod = (await import('/stores/config.tsx' as string)) as {
++      useConfigState: {getState: () => Record<string, unknown>}
++    }
++    const {loggedIn, userSwitching, userSwitchingFromLoggedIn, userSwitchingTo} = mod.useConfigState.getState()
++    return {loggedIn, userSwitching, userSwitchingFromLoggedIn, userSwitchingTo}
++  })
++  // its own rejection after the deadline has no one waiting on it
++  read.catch(() => {})
++  const state = await withDeadline(read, 3_000, 'the session state').catch((e: unknown) => ({unreadable: String(e)}))
++  await testInfo
++    .attach('session-state', {body: JSON.stringify(state, null, 2), contentType: 'application/json'})
++    .catch(() => {})
++}
++
+ // Runs `f` with the app (and the main service) switched to `user`, through the app's own account
+ // switcher, then switches back to the smoke account whether `f` passed or threw.
+ const asUser = async <T,>(page: Page, user: string, f: () => Promise<T>): Promise<T> => {
+```
+
+**File**: `shared/tests/e2e/electron/helpers/chat.ts` (modified, +17/-1)
+```diff
+@@ -420,11 +420,27 @@ export const openSmallTeamWithRetries = async (page: Page, team: string) => {
+   }, {intervals: [2_000], timeout: 60_000})
+ }
+ 
++// Opens `channel` fresh: the thread is switched away from first, so the list mounts and loads anew.
++export const openChannelFresh = async (page: Page, channel: E2EChannel) => {
++  const {team} = e2eAccounts()
++  const away = channel === E2E_CHANNELS.scratch ? E2E_CHANNELS.media : E2E_CHANNELS.scratch
++  await openConversationByName(page, team, away)
++  await openConversationByName(page, team, channel)
++}
++
+ // Opens one of the seeded e2e team channels (e2e-scratch unless named). Flows that just need "a
+ // conversation" open this one, never the inbox's top row: the smoke account is in conversations
+ // that are not the tests' to act on.
++// Picking the conversation already open keeps the reader where an earlier flow left them, which
++// can be far above the end, so new rows never render: that one is left for another first, and the
++// open lands at the end as any switch does.
+ export const openE2EChannel = async (page: Page, channel: E2EChannel = E2E_CHANNELS.scratch) => {
+-  await openConversationByName(page, e2eAccounts().team, channel)
++  const {team} = e2eAccounts()
++  const header = threadHeaderTitle(page)
++  // a header that is mid-navigation reads as no conversation open
++  const title = (await header.count()) ? await header.first().innerText({timeout: 1_000}).catch(() => '') : ''
++  if (title === `${team}#${channel}`) await openChannelFresh(page, channel)
++  else await openConversationByName(page, team, channel)
+ }
+ 
+ // Opens the user's conversation with themselves. Its header shows the user's full name when they
+```
+
+**File**: `shared/tests/e2e/electron/known-failures.ts` (modified, +1/-4)
+```diff
+@@ -7,10 +7,7 @@ import type {KnownList} from '../shared/gate/known.ts'
+ //   flows   `<file> › <describe…> › <title>` (file without .test.ts), or the title path alone
+ //   render  tour entry id
+ export const KNOWN_FAILURES: KnownList = {
+-  flows: {
+-    'chat-scroll › paging › scrolling up loads older pages without moving the reader, back to the first message':
+-      'rows re-measure from estimated height (17-20px drift, also without a page load) — real app behaviour on master; app fix tracked separately',
+-  },
++  flows: {},
+   render: {},
+ }
+ 
+```
+
+**File**: `shared/tests/e2e/ios-appium/flows/account-login.test.ts` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@ import {appAccount, restoreToSmoke} from '../gate/accounts'
+ import {fieldLength} from '../gate/secret-input'
+ import {
+   emptyLoginField,
++  justSignOut,
+   loginScreen,
+   restoreSecondSecret,
+   rowShows,
+@@ -75,7 +76,7 @@ describe('account login', function () {
+         await step('On the second account, the sign-out screen asks to test the password first')
+ 
+         // sends login.logout with keepSecrets false: the phone forgets the second account's secret
+-        await byText('Just sign out').click()
++        await justSignOut()
+         await el(T.LOGIN_USER_LIST).waitForExist({timeout: 60_000, timeoutMsg: 'the login screen never showed after signing out'})
+         await waitFor('the app to sign out', async () => ((await appAccount()).loggedIn ? undefined : true), {interval: 500, timeout: 30_000})
+         await waitStoredSecret(secondUser, false)
+```
+
+**File**: `shared/tests/e2e/ios-appium/flows/chat-channel-settings.test.ts` (modified, +11/-4)
+```diff
+@@ -45,7 +45,7 @@ import {
+   typeInSearchFilter,
+   visibleConversation,
+ } from '../helpers/chat'
+-import {check, chooseMenuItem, elementWithLabelPartIn, openMenuFrom} from '../helpers/menus'
++import {check, chooseMenuItem, elementWithLabelPartIn, elementsOrUnseen, openMenuFrom, press} from '../helpers/menus'
+ import {expectHost, throwawayChannels} from '../helpers/chat-host'
+ import {el} from '../helpers/elements'
+ import {waitFor} from '../helpers/lifecycle'
+@@ -189,9 +189,16 @@ describe('chat channel settings', function () {
+     check(!(await channelMembersFromCli(topicName)).includes(data.secondUser), 'the new channel already has the second account')
+     await openConversation(convID)
+     await openInfoPanel()
+-    const addPeople = () => browser.$('-ios predicate string:type == "XCUIElementTypeButton" AND label == "Add people..." AND visible == 1')
+-    await addPeople().waitForExist({timeout: 10_000})
+-    await openMenuFrom('the add people menu', async () => addPeople().click())
++    // the info panel is a sheet, which XCUITest reports invisible now and then (elementsOrUnseen, whose
++    // fallback only runs when the selector finds nothing, so the selector names the label); found
++    // afresh for each tap, as the panel re-renders while its members load
++    const addPeople = async () => {
++      const found = await elementsOrUnseen('-ios predicate string:type == "XCUIElementTypeButton" AND label == "Add people..." AND visible == 1')
++      if (found.length !== 1) throw new Error(`${found.length} Add people buttons on screen, not one`)
++      return found[0]!
++    }
++    await waitFor('the Add people button', addPeople, {interval: 500, timeout: 10_000})
++    await openMenuFrom('the add people menu', async () => press(await addPeople(), 'the Add people button'))
+     await chooseMenuItem('To channel')
+     await typeInSearchFilter(data.secondUser)
+     await hideKeyboard()
+```
+
+---
+
+### Incident Patch 3: `29b8ba2c` (2026-12-07)
+**Commit Message**: io.Multiwriter in tuxbot stdout (#29972)
+
+**File**: `packaging/linux/tuxbot/bot/tuxbot/tuxbot.go` (modified, +10/-62)
+```diff
+@@ -305,45 +305,19 @@ func (c Tuxbot) Dispatch(msg chat1.MsgSummary, args []string) (err error) {
+ 				"DOCKERHUB_USERNAME="+c.dockerUsername,
+ 				"DOCKERHUB_PASSWORD="+c.dockerPassword,
+ 			)
+-			pushCmd.Stdout = nil
+-			rd, err := pushCmd.StdoutPipe()
+-			if err != nil {
+-				c.Info("failed to prepare a stdout pipe: %v", err)
+-			}
+-
+-			allOfStdout := make(chan []byte)
+-			defer close(allOfStdout)
+-			go func() {
+-				defer rd.Close()
+-
+-				pushOutput := []byte{}
+-				pushBuffer := make([]byte, 255)
+-				for {
+-					n, err := rd.Read(pushBuffer)
+-					if err != nil {
+-						if err != io.EOF {
+-							c.Debug("docker push read error: %v", err)
+-						}
+-						break
+-					}
+-					os.Stdout.Write(pushBuffer[:n])
+-					pushOutput = append(pushOutput, pushBuffer[:n]...)
+-				}
+-				allOfStdout <- pushOutput
+-			}()
++			var pushOutput bytes.Buffer
++			pushCmd.Stdout = io.MultiWriter(os.Stdout, &pushOutput)
+ 
+ 			if err := pushCmd.Start(); err != nil {
+ 				c.Info("docker push start error: %v", err)
+ 				return
+ 			}
+ 
+-			err = pushCmd.Wait()
+-			stdout := <-allOfStdout
+-			if err != nil {
+-				c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, string(stdout))
++			if err := pushCmd.Wait(); err != nil {
++				c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, pushOutput.String())
+ 				return
+ 			}
+-			c.Info("@%s %s", msg.Sender.Username, string(stdout))
++			c.Info("@%s %s", msg.Sender.Username, pushOutput.String())
+ 		}()
+ 		return nil
+ 	case "release-docker":
+@@ -369,44 +343,18 @@ func (c Tuxbot) Dispatch(msg chat1.MsgSummary, args []string) (err error) {
+ 			"DOCKERHUB_USERNAME="+c.dockerUsername,
+ 			"DOCKERHUB_PASSWORD="+c.dockerPassword,
+ 		)
+-		pushCmd.Stdout = nil
+-		rd, err := pushCmd.StdoutPipe()
+-		if err != nil {
+-			c.Info("failed to prepare a stdout pipe: %v", err)
+-		}
+-
+-		allOfStdout := make(chan []byte)
+-		defer close(allOfStdout)
+-		go func() {
+-			defer rd.Close()
+-
+-			pushOutput := []byte{}
+-			pushBuffer := make([]byte, 255)
+-			for {
+-				n, err := rd.Read(pushBuffer)
+-				if err != nil {
+-					if err != io.EOF {
+-						c.Debug("docker push read error: %v", err)
+-					}
+-					break
+-				}
+-				os.Stdout.Write(pushBuffer[:n])
+-				pushOutput = append(pushOutput, pushBuffer[:n]...)
+-			}
+-			allOfStdout <- pushOutput
+-		}()
++		var pushOutput bytes.Buffer
++		pushCmd.Stdout = io.MultiWriter(os.Stdout, &pushOutput)
+ 
+ 		if err := pushCmd.Start(); err != nil {
+ 			return err
+ 		}
+ 
+-		err = pushCmd.Wait()
+-		stdout := <-allOfStdout
+-		if err != nil {
+-			c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, string(stdout))
++		if err := pushCmd.Wait(); err != nil {
++			c.Info("docker push wait error: %v\nstderr logged to journal, stdout:\n```\n%s```", err, pushOutput.String())
+ 			return err
+ 		}
+-		c.Info("@%s %s", msg.Sender.Username, string(stdout))
++		c.Info("@%s %s", msg.Sender.Username, pushOutput.String())
+ 		return nil
+ 	case "tuxjournal", "journal":
+ 		filename := fmt.Sprintf("/keybase/team/%s/%s-%s.txt", c.archiveTeam, command, time.Now().Format(time.RFC3339))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29967** (2026-12-04): CLAUDE.md: proportionate reviews; rounds must shrink the diff (@chrisnojima)
-- **PR #29964** (closed): chat: fix reacji store map crash and cross-user/restart state bugs (@chrisnojima)
-- **PR #29959** (2026-12-03): featured bots ping (@zoom-ua)
-- **PR #29956** (2026-12-02): update deps 12-2 (@chrisnojima)
-- **PR #29955** (2026-12-01): Fix flaky android-share test: wait for conditions, not fixed render turns (@chrisnojima)
-- **PR #29954** (2026-12-02): better error messaging (@zoom-ua)
+- **PR #29974** (2026-12-09): Emoji picker: search results scroll (@chrisnojima)
+- **PR #29973** (2026-12-09): Chat composer: keep clear of an iPhone Duo's status column when not split (@chrisnojima)
+- **PR #29972** (2026-12-07): io.Multiwriter in tuxbot stdout (@zoom-ua)
+- **PR #29971** (2026-12-07): update deps 12-7 (@chrisnojima)
+- **PR #29970** (2026-12-07): CLAUDE.md and skills: fold in standing rules and e2e procedure (@chrisnojima)
+- **PR #29968** (2026-12-09): chat: keep reacji, emoji, conv loader and live location state with its own user (@chrisnojima)
 
 ---
 
@@ -1966,31 +2635,42 @@ than they remove.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CLAUDE.md: reviews judge proportionality and rounds must shrink the diff
+## X. chat/storage: fix concurrent map writes in the reacji and giphy stores
 
 **RULE**:
-When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/chat/storage/giphy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59b24b9c`: CLAUDE.md: reviews judge proportionality and rounds must shrink the diff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ffb1f523`: chat/storage: fix concurrent map writes in the reacji and giphy stores. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/storage/giphy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
+	// storeLock is held by a GiphyStore across each read-modify-write of the
+	// cached map. Callers make a new GiphyStore per call, so the lock lives
+	// here, beside the data they share.
+	storeLock sync.Mutex
+	giphyMemCache.storeLock.Lock()
+	defer giphyMemCache.storeLock.Unlock()
+	giphyMemCache.storeLock.Lock()
+	defer giphyMemCache.storeLock.Unlock()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-Before reporting any TS change complete: run `yarn lint:all` and get it clean. Do NOT run `/code-review` while iterating, building, testing, or debugging — only once the change is about to be pushed (commit for a PR, push, or open a PR). At that point, first get both `yarn lint:all` and `yarn test:unit` passing — never review, push, or open a PR with either failing. Then, for any non-trivial PR, run all three reviews against the diff before it is pushed: `/code-review high` (correctness), `/security-review` (security), and a simplification pass (`/simplify`, or read-only review agents for a large stack: duplicated helpers, one-use machinery, dead code, oversized changes). Run each review in a fresh context, never inline in the session that wrote the code: spawn a new `general-purpose` Agent (not a fork) per review and give it only the branch/worktree path, the base ref (`gh pr view --json baseRefName`) and which review to run. Give it no summary of the change, no description of the fixes and no claim of what is safe, because a reviewer that is handed the author's story checks the story instead of the code. The correctness reviewer must also do one adversarial pass: for each `await`
+	sync.Mutex
+	s.Lock()
+	defer s.Unlock()
+	s.Lock()
+	defer s.Unlock()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59b24b9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ffb1f523` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

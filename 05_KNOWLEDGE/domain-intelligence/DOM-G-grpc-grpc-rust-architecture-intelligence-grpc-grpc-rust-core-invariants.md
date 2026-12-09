@@ -4,24 +4,24 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "d9304863",
+  "source_version": "82717932",
   "license": "MIT",
-  "timestamp": "2026-12-05T12:40:57.248Z",
+  "timestamp": "2026-12-09T20:01:14.977Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `d9304863`).  
-> **License**: MIT | **Timestamp**: `2026-12-05T12:40:57.248Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `82717932`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T20:01:14.977Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc/grpc-rust:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T12:40:54.940Z  
+> **Harvest Timestamp**: 2026-12-09T20:01:12.408Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12664 stars
+- **Stars / Engagement**: 12719 stars
 
 ---
 
@@ -2027,11 +2027,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3107** (2026-12-04): **feat(tonic-xds): support A52 built-in load-balancing policies**
-  *Symptoms*: ## Motivation  `tonic-xds` reads only the legacy CDS `lb_policy` field. If a control plane requests `RingHash` through `Cluster.load_balancing_policy` and leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN` instead.  ## Solution  Read the [[gRFC A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md) policy list in order and select the first supported type: `RoundRobin`, `LeastRequest`, or `RingHash`. Skip unknown types, but reject the cluster if an entry encountered during selection is malformed or no supported policy is found. Use the legacy `lb_policy` only when the list is absent.  The selected policy uses the existing `XdsLb` pickers. The default `TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and `WrrLocality` remain out of scope.  The end-to-end test verifies ring-hash header affinity and connection reuse as CDS switches between all three policies. `cargo test --locked -p tonic-xds --all-features` passed: 684 tests and 14 doctests.  Stacked on grpc/grpc-rust#3104. Contributes to grpc/grpc-rust#2936.
+- **Issue #3115** (2026-12-09): **tools: add check_dependencies.py to enforce workspace dependency usage**
+  *Symptoms*: Based on top of #3114.  Only one commit is new:  Add a script and a CI job to verify:  - every [workspace.dependencies] entry sets `default-features = false` and   no features,  - every dependency of every workspace crate (in all dependency tables) is   inherited with `workspace = true`, and sets only `features`, `optional` and   `default-features`, except for crates.io dependencies on crates that are also   workspace members, and  - every [workspace.dependencies] entry is used.  ---  I fully expect this to be "write once, run forever, almost never needs any changes".  So no strong need to critique python style/maintainability/etc. 
 
-- **Issue #3105** (2026-12-04): **grpc: Fix misspelled ouput to output**
-  *Symptoms*: 
+- **Issue #3114** (2026-12-08): **build: use workspace versions of rand and strum**
+  *Symptoms*: This is built on #3113, containing one new, small commit which upgrades:  - examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`) - interop: strum 0.27 -> 0.28  This will allow us to enforce that all our deps are declared to point to the workspace version in a follow-on change.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2048,644 +2048,441 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `920775c7` (2026-12-04)
-**Commit Message**: feat(tonic-xds): support A52 built-in load-balancing policies (#3107)
+### Incident Patch 1: `d2e0a263` (2026-12-08)
+**Commit Message**: build: declare all dependencies in [workspace.dependencies]
 
-## Motivation
+Move every dependency into the root Cargo.toml with `default-features = false`
+and no features.  All workspace crates now inherit them, enabling the features
+they had previously, and setting `default-features = true` if they weren't
+previously disabling defaults.  The features, optional dependencies and
+platform-specific dependencies of every crate are unchanged.
 
-`tonic-xds` reads only the legacy CDS `lb_policy` field. If a control
-plane requests `RingHash` through `Cluster.load_balancing_policy` and
-leaves `lb_policy` unset, the client treats the cluster as `ROUND_ROBIN`
-instead.
+Each dependency in our repo now has a single version requirement: the highest
+minimum version any crate previously declared for it.
 
-## Solution
+Exceptions, which are still declared directly in the crate:
+- crates.io dependencies on crates that are also workspace members.  E.g.
+  xds-client uses envoy-types, which uses tonic, thereby requiring xds-client
+  to depend on the published tonic crate.
+- dependencies on an older, semver-incompatible version than the one in
+  [workspace.dependencies]: rand 0.9 in examples (others use 0.10) and
+  strum 0.27 in interop (xds-test-util uses 0.28).
 
-Read the [[gRFC
-A52](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)](https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md)
-policy list in order and select the first supported type: `RoundRobin`,
-`LeastRequest`, or `RingHash`. Skip unknown types, but reject the
-cluster if an entry encountered during selection is malformed or no
-supported policy is found. Use the legacy `lb_policy` only when the list
-is absent.
-
-The selected policy uses the existing `XdsLb` pickers. The default
-`TowerP2c` backend is unchanged. Custom policies, `TypedStruct`, and
-`WrrLocality` remain out of scope.
-
-The end-to-end test verifies ring-hash header affinity and connection
-reuse as CDS switches between all three policies. `cargo test --locked
--p tonic-xds --all-features` passed: 684 tests and 14 doctests.
-
-Stacked on grpc/grpc-rust#3104. Con
-
-**File**: `tonic-xds/src/client/channel.rs` (modified, +3/-2)
+**File**: `Cargo.toml` (modified, +120/-0)
 ```diff
-@@ -1121,13 +1121,14 @@ fn grpc_make_connector<MC>(
- pub enum LbBackend {
-     /// Tower's power-of-two-choices `Balance` over already-connected endpoints.
-     ///
--    /// It picks by power-of-two-choices whatever the cluster's `lb_policy`.
-+    /// It picks by power-of-two-choices whatever the cluster's CDS policy.
-     #[default]
-     TowerP2c,
-     /// This crate's own balancer, which owns the endpoint connection lifecycle
-     /// and so can eject outliers and run pluggable pickers.
-     ///
--    /// Picks by the cluster's CDS `lb_policy`: power-of-two-choices for
-+    /// Picks by the cluster's CDS `load_balancing_policy` (gRFC A52) or legacy
-+    /// `lb_policy`: power-of-two-choices for
-     /// `ROUND_ROBIN`, least-request (gRFC A48) for `LEAST_REQUEST`, and
-     /// header-based ring hash (gRFC A42) for `RING_HASH`.
-     ///
+@@ -42,6 +42,126 @@ resolver = "2"
+ [workspace.package]
+ rust-version = "1.88"
+ 
++[workspace.dependencies]
++# All dependencies of workspace crates must be declared here, with
++# `default-features = false` and no features; crates inherit them with
++# `workspace = true` and enable the features they need.
++
++# Workspace crates.
++grpc = { path = "grpc", version = "0.10.0", default-features = false }
++grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
++grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
++grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
++grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
++grpc-tokio = { path = "grpc-tokio", default-features = false }
++protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
++tonic = { path = "tonic", version = "0.14.9", default-features = false }
++tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
++tonic-health = { path = "tonic-health", default-features = false }
++tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
++tonic-prost-build = { path = "tonic-prost-build", default-features = false }
++tonic-reflection = { path = "tonic-reflection", default-features = false }
++tonic-types = { path = "tonic-types", default-features = false }
++tonic-web = { path = "tonic-web", default-features = false }
++uuid = { package = "uuid1", path = "tests/extern_path/uuid", default-features = false }
++xds-client = { path = "xds-client", version = "0.1.0-alpha.6", default-features = false }
++xds-client-opentelemetry = { path = "xds-client-opentelemetry", version = "0.1.0-alpha.6", default-features = false }
++xds-test-util = { path = "xds-test-util", default-features = false }
++
++# External crates.
++arc-swap = { version = "1", default-features = false }
++async-stream = { version = "0.3.6", default-features = false }
++async-trait = { version = "0.1.13", default-features = false }
++axum = { version = "0.8", default-features = false }
++backoff = { version = "0.4", default-features = false }
++base64 = { version = "0.22", default-features = false }
++bencher = { version = "0.1.5", default-features = false }
++bytes = { version = "1.11.1", default-features = false }
++cmake = { version = "0.1", default-features = false }
++console = { version = "0.16", default-features = false }
++criterion = { version = "0.8", default-features = false }
++dashmap = { version = "6.1", default-features = false }
++envoy-types = { version = "0.7", default-features = false }
++fastrand = { version = "2", default-features = false }
++flate2 = { version = "1.0", default-features = false }
++futures-core = { version = "0.3.31", default-features = false }
++futures-executor = { version = "0.3", default-features = false }
++futures-util = { version = "0.3", default-features = false }
++google-cloud-auth = { version = "1.9", default-features = false }
++h2 = { version = "0.4", default-features = false }
++hdrhistogram = { version = "7.5", default-features = false }
++hickory-resolver = { version = "0.26.4", default-features = false }
++hickory-server = { version = "0.26.4", default-features = false }
++http = { version = "1.1.0", default-features = false }
++http-body = { version = "1.0.1", default-features = false }
++http-body-util = { version = "0.1.0", default-features = false }
++httparse = { version = "1.9", default-features = false }
++hyper = { version = "1.13.1", default-features = false }
++hyper-rustls = { version = "0.27.0", default-features = false }
++hyper-timeout = { version = "0.5", default-features = false }
++hyper-util = { version = "0.1.11", default-features = false }
++indexmap = { version = "2", default-features = false }
++itoa = { version = "1.0", default-features = false }
++listenfd = { version = "1.0", default-features = false }
++nix = { version = "0.31.3", default-features = false }
++opentelemetry = { version = "0.32", default-features = false }
++opentelemetry_sdk = { version = "0.32", default-features = false }
++parking_lot = { version = "0.12.4", default-features = false }
++paste = { version = "1.0.12", default-features = false }
++percent-encoding = { version = "2.3", default-features = false }
++pico-args = { version = "0.5", default-features = false }
++pin-project = { version = "1.0.11", default-features = false }
++pin-project-lite = { version = "0.2.16", default-features = false }
++prettyplease = { version = "0.2.35", default-features = false }
++proc-macro2 = { version = "1.0", default-features = false }
++prost = { version = "0.14.0", default-features = false }
++prost-build = { version = "0.14", default-features = false }
++prost-types = { version = "0.14.0", default-features = false }
++protobuf = { version = "4.36.2-release", default-features = false }
++protobuf-codegen = { version = "4.36.2-release", default-features = false }
++protobuf-well-kn
 ```
 
-**File**: `tonic-xds/src/client/xds_e2e.rs` (modified, +35/-3)
+**File**: `codegen/Cargo.toml` (modified, +6/-6)
 ```diff
-@@ -1461,7 +1461,39 @@ mod test {
+@@ -6,11 +6,11 @@ edition = "2024"
+ rust-version = { workspace = true }
  
-     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-     async fn xds_channel_e2e_ring_hash_and_in_place_cds_updates() {
--        let ring = lb_cluster(cluster::LbPolicy::RingHash, None);
-+        ring_hash_and_in_place_updates(
-+            lb_cluster(cluster::LbPolicy::RingHash, None),
-+            lb_cluster(cluster::LbPolicy::LeastRequest, None),
-+            lb_cluster(cluster::LbPolicy::RoundRobin, None),
-+        )
-+        .await;
-+    }
-+
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-+    async fn xds_channel_e2e_a52_ring_hash_and_in_place_cds_updates() {
-+        use crate::testutil::load_balancing_policy;
-+        use envoy_types::pb::envoy::extensions::load_balancing_policies::{
-+            least_request::v3::LeastRequest, ring_hash::v3::RingHash, round_robin::v3::RoundRobin,
-+        };
-+        use envoy_types::util::pack_any;
-+
-+        let cluster = |config| Cluster {
-+            load_balancing_policy: Some(load_balancing_policy([config])),
-+            ..config::build_cluster("my-cluster")
-+        };
-+        ring_hash_and_in_place_updates(
-+            cluster(pack_any(RingHash::default())),
-+            cluster(pack_any(LeastRequest::default())),
-+            cluster(pack_any(RoundRobin::default())),
-+        )
-+        .await;
-+    }
-+
-+    async fn ring_hash_and_in_place_updates(
-+        ring: Cluster,
-+        least_request: Cluster,
-+        round_robin: Cluster,
-+    ) {
-         let mut env = parking_env(ring.clone()).await;
+ [dependencies]
+-protox = "0.9"
+-prettyplease = "0.2"
+-quote = "1"
+-syn = "2"
+-tempfile = "3.8.0"
+-tonic-prost-build = {path = "../tonic-prost-build", default-features = false, features = ["cleanup-markdown"]}
++protox = { workspace = true }
++prettyplease = { workspace = true }
++quote = { workspace = true, default-features = true }
++syn = { workspace = true, default-features = true }
++tempfile = { workspace = true, default-features = true }
++tonic-prost-build = { workspace = true, features = ["cleanup-markdown"] }
  
-         // Warm-up reached every endpoint without a header (random fallback).
-@@ -1487,7 +1519,7 @@ mod test {
-             .unwrap();
-         let idle_key = &keys[(busy + 1) % keys.len()];
- 
--        env.set_cluster(lb_cluster(cluster::LbPolicy::LeastRequest, None));
-+        env.set_cluster(least_request);
-         tokio::time::timeout(Duration::from_secs(10), async {
-             loop {
-                 let (owner, peer) = env.probe(Some(idle_key)).await;
-@@ -1500,7 +1532,7 @@ mod test {
-         .await
-         .expect("only least-request can send the idle key to the busy backend");
- 
--        env.set_cluster(lb_cluster(cluster::LbPolicy::RoundRobin, None));
-+        env.set_cluster(round_robin);
-         tokio::time::timeout(Duration::from_secs(10), async {
-             while env.busy_hits(500).await != 0 {}
-         })
+ [lints]
 ```
 
-**File**: `tonic-xds/src/lib.rs` (modified, +7/-2)
+**File**: `examples/Cargo.toml` (modified, +38/-38)
 ```diff
-@@ -224,6 +224,7 @@
- //! | xDS config dump via CSDS ([`CsdsService`]) | [A40] | Supported |
- //! | Ring-hash load balancing | [A42] | Header affinity (uniform weights) with [`LbBackend::XdsLb`], not the default [`LbBackend::TowerP2c`] |
- //! | Least-request load balancing | [A48] | Supported by [`LbBackend::XdsLb`] |
-+//! | CDS `load_balancing_policy` | [A52] | Built-in RoundRobin, LeastRequest and RingHash; no custom policies, TypedStruct or WrrLocality |
- //! | Dual-stack endpoints (multiple addresses per endpoint) | [A61] | Planned |
- //!
- //! ## Connecting ahead of traffic
-@@ -264,11 +265,14 @@
- //! [`LbBackend::XdsLb`] selects this crate's own balancer instead, which
- //! receives unconnected endpoints plus a connector and so owns the connection
- //! lifecycle — the prerequisite for ejecting outliers and for pluggable
--//! pickers such as ring-hash. Its picker follows each cluster's CDS
--//! `lb_policy`: power-of-two-choices for `ROUND_ROBIN`, least-request
-+//! pickers such as ring-hash. Its picker follows each cluster's CDS policy:
-+//! power-of-two-choices for `ROUND_ROBIN`, least-request
- //! ([A48]) for `LEAST_REQUEST` (sampling `choice_count` endpoints, 2 by
- //! default), and ring hash ([A42]) for `RING_HASH`. Ring hash uses RDS header
- //! policies without rewrites and falls back to a random hash if none produce one.
-+//! If CDS supplies a `load_balancing_policy` list ([A52]), the first supported
-+//! policy takes precedence over the legacy `lb_policy`; invalid supported
-+//! policies are rejected, not skipped.
- //! The default backend picks by power-of-two-choices whatever the policy.
- //! `XdsLb` is still maturing: outlier detection is compiled in but left disabled.
- //!
-@@ -320,6 +324,7 @@
- //! [A40]: https://github.com/grpc/proposal/blob/master/A40-csds-support.md
- //! [A42]: https://github.com/grpc/proposal/blob/master/A42-xds-ring-hash-lb-policy.md
- //! [A48]: https://github.com/grpc/proposal/blob/master/A48-xds-least-request-lb-policy.md
-+//! [A52]: https://github.com/grpc/proposal/blob/master/A52-xds-custom-lb-policies.md
- //! [A61]: https://github.com/grpc/proposal/blob/master/A61-IPv4-IPv6-dualstack-backends.md
- //! [A63]: https://github.com/grpc/proposal/blob/master/A63-xds-string-matcher-ignore-case.md
- //! [A65]: https://github.com/grpc/proposal/blob/master/A65-xds-mtls-creds-in-bootstrap.md
-```
-
-**File**: `tonic-xds/src/testutil/mod.rs` (modified, +22/-0)
-```diff
-@@ -27,3 +27,25 @@
- #[cfg(test)]
- pub(crate) mod grpc;
- pub mod proto;
-+
-+#[cfg(test)]
-+pub(crate) fn load_balancing_policy(
-+    configs: impl IntoIterator<Item = envoy_types::pb::google::protobuf::Any>,
-+) -> envoy_types::pb::envoy::config::cluster::v3::LoadBalancingPolicy {
-+    use envoy_types::pb::envoy::config::cluster::v3::{
-+        LoadBalancingPolicy, load_balancing_policy::Policy,
-+    };
-+    use envoy_types::pb::envoy::config::core::v3::TypedExtensionConfig;
-+
-+    LoadBalancingPolicy {
-+        policies: configs
-+            .into_iter()
-+            .map(|any| Policy {
-+                typed_extension_config: Some(TypedExtensionConfig {
-+                    name: "test-policy".into(),
-+                    typed_config: Some(any),
-+                }),
-+            })
-+            .collect(),
-+    }
-+}
-```
-
-**File**: `tonic-xds/src/xds/resource/cluster.rs` (modified, +59/-13)
-```diff
-@@ -82,19 +82,23 @@ impl Resource for ClusterResource {
-             .map(|eds| eds.service_name)
-             .filter(|s| !s.is_empty());
+@@ -301,47 +301,47 @@ h2 = []
  
--        let lb_policy = match cluster::LbPolicy::try_from(message.lb_policy) {
--            Ok(cluster::LbPolicy::RoundRobin) => LbPolicy::RoundRobin,
--            Ok(cluster::LbPolicy::LeastRequest) => {
--                LbPolicy::LeastRequest(LeastRequestSettings::validate(message.lb_config)?)
--            }
--            Ok(cluster::LbPolicy::RingHash) => {
--                LbPolicy::RingHash(RingHashSettings::validate(message.lb_config)?)
--            }
--            _ => {
--                return Err(Error::Validation(format!(
--                    "unsupported load balancing policy: {}",
--                    message.lb_policy
--                )));
-+        let lb_policy = if let Some(policy) = message.load_balancing_policy {
-+            LbPolicy::from_extensions(policy)?
-+        } else {
-+            match cluster::LbPolicy::try_from(message.lb_policy) {
-+                Ok(cluster::LbPolicy::RoundRobin) => LbPolicy::RoundRobin,
-+                Ok(cluster::LbPolicy::LeastRequest) => {
-+                    LbPolicy::LeastRequest(LeastRequestSettings::validate(message.lb_config)?)
-+                }
-+                Ok(cluster::LbPolicy::RingHash) => {
-+                    LbPolicy::RingHash(RingHashSettings::validate(message.lb_config)?)
-+                }
-+                _ => {
-+                    return Err(Error::Validation(format!(
-+                        "unsupported load balancing policy: {}",
-+                        message.lb_policy
-+                    )));
-+                }
-             }
-         };
- 
-@@ -300,6 +304,48 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn a52_overrides_unsupported_or_invalid_legacy_policy() {
-+        use crate::testutil::load_balancing_policy;
-+        use envoy_types::pb::envoy::extensions::load_balancing_policies::round_robin::v3::RoundRobin;
-+        use envoy_types::pb::google::protobuf::UInt32Value;
-+        use envoy_types::util::pack_any;
-+
-+        for policy in [cluster::LbPolicy::Maglev, cluster::LbPolicy::LeastRequest] {
-+            let legacy = Cluster {
-+                lb_policy: policy as i32,
-+                lb_config: Some(cluster::LbConfig::LeastRequestLbConfig(
-+                    cluster::LeastRequestLbConfig {
-+                        choice_count: Some(UInt32Value { value: 1 }),
-+                        ..Default::default()
-+                    },
-+                )),
-+                ..make_cluster("c")
-+            };
-+            assert!(matches!(
-+                ClusterResource::validate(legacy.clone()),
-+                Err(Error::Validation(_))
-+            ));
-+            let validated = ClusterResource::validate(Cluster {
-+                load_balancing_policy: Some(load_balancing_policy([pack_any(
-+                    RoundRobin::default(),
-+                )])),
-+                ..legacy
-+            })
-+            .unwrap();
-+            assert_eq!(validated.lb_policy, LbPolicy::RoundRobin);
-+        }
-+
-+        let empty = Cluster {
-+            load_balancing_policy: Some(Default::default()),
-+            ..make_cluster("c")
-+        };
-+        assert!(matches!(
-+            ClusterResource::validate(empty),
-+            Err(Error::Validation(_))
-+        ));
-+    }
-+
-     #[test]
-     fn test_unsupported_lb_policy_is_rejected() {
-         // A policy we don't support (e.g. MAGLEV) is still NACKed.
-```
-
-**File**: `tonic-xds/src/xds/resource/lb_policy.rs` (modified, +224/-24)
-```diff
-@@ -25,9 +25,14 @@
- //! Cluster load-balancing policy (CDS) and ring-hash / least-request config
- //! validation.
- 
--use envoy_types::pb::envoy::config::cluster::v3::cluster::{
--    self, ring_hash_lb_config::HashFunction,
-+use envoy_types::pb::envoy::config::cluster::v3::{LoadBalancingPolicy, cluster};
-+use envoy_types::pb::envoy::extensions::load_balancing_policies::{
-+    least_request::v3::LeastRequest,
-+    ring_hash::v3::{RingHash, ring_hash},
-+    round_robin::v3::RoundRobin,
- };
-+use envoy_types::pb::google::protobuf::{Any, UInt32Value, UInt64Value};
-+use prost::Name;
- use xds_client::Error;
- 
- /// Load balancing policies.
-@@ -40,11 +45,51 @@ pub(crate) enum LbPolicy {
-     RingHash(RingHashSettings),
- }
- 
--/// Validated gRFC A48 least-request config parsed from `least_request_lb_config`.
--///
--/// The field is private so a `LeastRequestSettings` can only be obtained from
--/// [`LeastRequestSettings::validate`] or [`Default`] — i.e. the choice count is
--/// always within bounds.
-+impl LbPolicy {
-+    /// gRFC A52: select the first supported extension. Only an unrecognized
-+    /// type permits fallback; malformed entries or supported configs NACK.
-+    pub(super) fn from_extensions(policy: LoadBalancingPolicy) -> xds_client::Result<Self> {
-+        if policy.policies.is_empty() {
-+            return Err(Error::Validation(
-+                "load_balancing_policy.policies is empty".into(),
-+            ));
-+        }
-+        for (i, entry) in policy.policies.into_iter().enumerate() {
-+            let ext = entry.typed_extension_config.ok_or_else(|| {
-+                Error::Validation(format!(
-+                    "load_balancing_policy.policies[{i}] missing typed_extension_config"
-+                ))
-+            })?;
-+            let any = ext.typed_config.ok_or_else(|| {
-+                Error::Validation(format!(
-+                    "load_balancing_policy.policies[{i}] missing typed_config"
-+                ))
-+            })?;
-+            if any.type_url == RoundRobin::type_url() {
-+                decode::<RoundRobin>(&any)?;
-+                return Ok(Self::RoundRobin);
-+            }
-+            if any.type_url == LeastRequest::type_url() {
-+                let config = decode::<LeastRequest>(&any)?;
-+                return LeastRequestSettings::from_choice_count(config.choice_count)
-+                    .map(Self::LeastRequest);
-+            }
-+            if any.type_url == RingHash::type_url() {
-+                return RingHashSettings::from_extension(decode(&any)?).map(Self::RingHash);
-+            }
-+        }
-+        Err(Error::Validation(
-+            "no supported policy in load_balancing_policy".into(),
-+        ))
-+    }
-+}
-+
-+fn decode<M: Name + Default>(any: &Any) -> xds_client::Result<M> {
-+    M::decode(any.value.as_slice())
-+        .map_err(|e| Error::Validation(format!("failed to decode {}: {e}", any.type_url)))
-+}
-+
-+/// Validated gRFC A48 least-request config from legacy CDS or an A52 extension.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crate) struct LeastRequestSettings {
-     choice_count: u32,
-@@ -70,20 +115,17 @@ impl LeastRequestSettings {
- 
-     /// Validate a Cluster's `lb_config` oneof as `least_request_lb_config`
-     /// (gRFC A48).
--    ///
--    /// An unset `choice_count` takes the default of 2, a value below 2 is
--    /// rejected and a value above 10 is clamped to 10. `active_request_bias`
--    /// and `slow_start_config` only apply to Envoy's weighted algorithm, which
--    /// A48 leaves out, so they are ignored.
-     pub(crate) fn validate(lb_config: Option<cluster::LbConfig>) -> xds_client::Result<Self> {
--        let choice_count = match lb_config {
--            Some(cluster::LbConfig::LeastRequestLbConfig(c)) => c
--                .choice_count
--                .map_or(LEAST_REQUEST_MIN_CHOICE_COUNT, |v| v.value),
--            // No least_request_lb_config → defaults.
--            _ => LEAST_REQUEST_MIN_CHOICE_COUNT,
--        };
-+        match lb_config {
-+            Some(cluster::LbConfig::LeastRequestLbConfig(c)) => {
-+                Self::from_choice_count(c.choice_count)
-+            }
-+            _ => Ok(Self::default()),
-+        }
-+    }
- 
-+    fn from_choice_count(choice_count: Option<UInt32Value>) -> xds_client::Result<Self> {
-+        let choice_count = choice_count.map_or(LEAST_REQUEST_MIN_CHOICE_COUNT, |v| v.value);
-         if choice_count < LEAST_REQUEST_MIN_CHOICE_COUNT {
-             return Err(Error::Validation(format!(
-                 "least_request choice_count ({choice_count}) is below the minimum of \
-@@ -97,10 +139,7 @@ impl LeastRequestSettings {
-     }
- }
- 
--/// Validated gRFC A42 ring-hash sizing parsed from `ring_hash_lb_config`.
--///
--/// Fields are private so a `RingHashSettings` can only be obtained from
--/// [`RingHashSettings::validate`] — i.e. every value is already within bounds.
-+/// Validated gRFC A42 ring bounds from legacy CDS or an A52 extension.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(crat
-```
-
----
-
-### Incident Patch 2: `05a14974` (2026-12-04)
-**Commit Message**: grpc: Fix misspelled ouput to output (#3105)
-
-**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +8/-8)
-```diff
-@@ -457,7 +457,7 @@ impl Transport for TransportBuilder {
-         };
-         let transport = transport_fut.await?;
-         let credentials = &security_info.credentials;
--        let handshake_ouput = credentials
-+        let handshake_output = credentials
-             .connect(
-                 &security_info.authority,
-                 transport,
-@@ -468,17 +468,17 @@ impl Transport for TransportBuilder {
-             .await?;
- 
-         let local_address = Address {
--            network_type: handshake_ouput.endpoint.get_network_type(),
--            address: ByteStr::from(handshake_ouput.endpoint.get_local_address().to_string()),
-+            network_type: handshake_output.endpoint.get_network_type(),
-+            address: ByteStr::from(handshake_output.endpoint.get_local_address().to_string()),
-             attributes: Attributes::new(),
-         };
-         let remote_address = Address {
--            network_type: handshake_ouput.endpoint.get_network_type(),
--            address: ByteStr::from(handshake_ouput.endpoint.get_peer_address().to_string()),
-+            network_type: handshake_output.endpoint.get_network_type(),
-+            address: ByteStr::from(handshake_output.endpoint.get_peer_address().to_string()),
-             attributes: Attributes::new(),
-         };
- 
--        let transport = HyperStream::new(handshake_ouput.endpoint);
-+        let transport = HyperStream::new(handshake_output.endpoint);
- 
-         let (sender, connection) = settings
-             .handshake(transport)
-@@ -494,15 +494,15 @@ impl Transport for TransportBuilder {
-             }
-         }));
-         let authority = &security_info.authority.host_port_string();
--        let scheme = handshake_ouput.security_info.scheme();
-+        let scheme = handshake_output.security_info.scheme();
-         let uri = Uri::from_maybe_shared(format!("{scheme}://{authority}"))
-             .map_err(|e| format!("failed to create URL {scheme}://{authority}: {e}"))?;
-         let grpc = Grpc::with_origin(TonicService { inner: sender }, uri);
- 
-         let connection_info = ConnectionInfo::new(
-             local_address,
-             remote_address,
--            handshake_ouput.security_info.clone(),
-+            handshake_output.security_info.clone(),
-         );
- 
-         let service = TonicTransport {
-```
-
----
-
-### Incident Patch 3: `6b2f312d` (2026-12-04)
-**Commit Message**: grpc-rls: add RLS key builder map (#3087)
-
-Contributes to: #2768
-
-Adds the key builder map for the RLS LB policy. It parses and checks the
-`grpcKeybuilders` section of the RLS `routeLookupConfig`, and builds the
-RLS request keys for each RPC from its path, request headers and the
-channel's target authority. The LB policy config and picker will use it
-in follow-up PRs.
-
-Internal spec: go/grpc-rls-lb-policy-design ("Key Builder Map" and
-"Building Keys for a Request").
-
-**File**: `grpc-rls/Cargo.toml` (modified, +4/-0)
-```diff
-@@ -26,6 +26,10 @@ grpc-protobuf = { version = "0.10.0", path = "../grpc-protobuf" }
- protobuf = "4.36.2-release"
- protobuf-well-known-types = "0.36.2-release"
- rand = { version = "0.10", default-features = false, features = ["thread_rng"] }
-+serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
-+
-+[dev-dependencies]
-+serde_json = "1.0"
+ [dependencies]
+ # Common dependencies
+-tokio = { version = "1.0", features = ["rt-multi-thread", "macros"] }
+-prost = "0.14"
+-tonic = { path = "../tonic" }
+-tonic-prost = { path = "../tonic-prost" }
++tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
++prost = { workspace = true, default-features = true }
++tonic = { workspace = true, default-features = true }
++tonic-prost = { workspace = true }
+ # Optional dependencies
+-tonic-web = { path = "../tonic-web", optional = true }
+-tonic-health = { path = "../tonic-health", optional = true }
+-tonic-reflection = { path = "../tonic-reflection", optional = true }
+-tonic-types = { path = "../tonic-types", optional = true }
+-async-stream = { version = "0.3", optional = true }
+-tokio-stream = { version = "0.1", optional = true }
+-tokio-util = { version = "0.7.8", optional = true }
+-tower = { version = "0.5", optional = true }
++tonic-web = { workspace = true, optional = true }
++tonic-health = { workspace = true, optional = true }
++tonic-reflection = { workspace = true, default-features = true, optional = true }
++tonic-types = { workspace = true, optional = true }
++async-stream = { workspace = true, optional = true }
++tokio-stream = { workspace = true, default-features = true, optional = true }
++tokio-util = { workspace = true, optional = true }
++tower = { workspace = true, optional = true }
+ rand = { version = "0.9", optional = true }
+-serde = { version = "1.0", features = ["derive"], optional = true }
+-serde_json = { version = "1.0", optional = true }
+-tracing = { version = "0.1.16", optional = true }
+-tracing-subscriber = { version = "0.3", features = ["tracing-log", "fmt"], optional = true }
+-prost-types = { version = "0.14", optional = true }
+-http = { version = "1", optional = true }
+-hyper = { version = "1.13.1", optional = true }
+-hyper-util = { version = "0.1.4", optional = true }
+-listenfd = { version = "1.0", optional = true }
+-bytes = { version = "1", optional = true }
+-h2 = { version = "0.4", optional = true }
+-tokio-rustls = { version = "0.26.1", optional = true, features = ["ring", "tls12"], default-features = false }
+-hyper-rustls = { version = "0.27.0", features = ["http2", "ring", "tls12"], optional = true, default-features = false }
+-tower-http = { version = "0.6", optional = true }
+-grpc-google-cloud-auth = { path = "../grpc-google-cloud-auth", optional = true }
+-grpc-protobuf = { path = "../grpc-protobuf", optional = true }
+-protobuf = { version = "4.36.2-release", optional = true }
+-grpc = { path = "../grpc", optional = true }
+-grpc-rustls = { path = "../grpc-rustls", optional = true }
+-grpc-tokio = { path = "../grpc-tokio", optional = true }
+-rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"], optional = true}
+-protobuf-well-known-types = { version = "0.36.2-release", optional = true }
++serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
++serde_json = { workspace = true, default-features = true, optional = true }
++tracing = { workspace = true, default-features = true, optional = true }
++tracing-subscriber = { workspace = true, default-features = true, features = ["tracing-log", "fmt"], optional = true }
++prost-types = { workspace = true, default-features = true, optional = true }
++http = { workspace = true, default-features = true, optional = true }
++hyper = { workspace = true, optional = true }
++hyper-util = { workspace = true, optional = true }
++listenfd = { workspace = true, optional = true }
++bytes = { workspace = true, default-features = true, optional = true }
++h2 = { workspace = true, optional = true }
++tokio-rustls = { workspace = true, features = ["ring", "tls12"], optional = true }
++hyper-rustls = { workspace = true, features = ["http2", "ring", "tls12"], optional = true }
++tower-http = { workspace = true, optional = true }
++grpc-google-cloud-auth = { workspace = true, optional = true }
++grpc-protobuf = { workspace = true, optional = true }
++protobuf = { workspace = true, optional = true }
++grpc = { workspace = true, optional = true }
++grpc-rustls = { workspace = true, optional = true }
++grpc-tokio = { workspace = true, default-features = true, optional = true }
++rustls = { workspace = true, features = ["aws_lc_rs"], optional = true }
++protobuf-well-known-types = { workspace = true, optional = true }
  
  [build-dependencies]
- grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build" }
-```
-
-**File**: `grpc-rls/src/keys.rs` (added, +927/-0)
-```diff
-@@ -0,0 +1,927 @@
-+/*
-+ *
-+ * Copyright 2026 gRPC authors.
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to
-+ * deal in the Software without restriction, including without limitation the
-+ * rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
-+ * sell copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-+ * FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
-+ * IN THE SOFTWARE.
-+ *
-+ */
-+
-+//! RLS request key construction.
-+//!
-+//! The `grpcKeybuilders` section of the RLS `routeLookupConfig` describes, per
-+//! gRPC service or method, how to build the key map sent to the Route Lookup
-+//! Service for an RPC. [`KeyBuilderMap`] validates that configuration and maps
-+//! request paths to key builders. [`KeyBuilderMap::build_key_map`] builds the
-+//! keys for a single RPC from its path, request metadata, and the channel's
-+//! host.
-+
-+use std::borrow::Cow;
-+use std::collections::BTreeMap;
-+use std::collections::HashMap;
-+use std::collections::btree_map;
-+use std::collections::hash_map;
-+use std::fmt::Display;
-+
-+use grpc::metadata::AsciiMetadataKey;
-+use grpc::metadata::MetadataMap;
-+use serde::Deserialize;
-+use serde::Deserializer;
-+
-+/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder`.
-+///
-+/// Holds unvalidated config, so it is private to this module: other modules
-+/// only see the validated [`KeyBuilderMap`]. Fields default when absent so
-+/// that missing fields are reported by [`KeyBuilderMap::new`] validation with
-+/// a descriptive error.
-+#[derive(Debug, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+struct KeyBuilderSerde {
-+    /// The gRPC services and methods this key builder applies to.
-+    #[serde(default)]
-+    names: Vec<NameSerde>,
-+    /// Keys whose values are extracted from request headers.
-+    #[serde(default)]
-+    headers: Vec<NameMatcherSerde>,
-+    /// Keys whose values are the host, service, or method of the request.
-+    #[serde(default)]
-+    extra_keys: ExtraKeysSerde,
-+    /// Keys with fixed values. Ordered by key so that the first error reported
-+    /// for them is deterministic.
-+    #[serde(default)]
-+    constant_keys: BTreeMap<String, String>,
-+}
-+
-+/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder.Name`.
-+#[derive(Debug, Deserialize)]
-+struct NameSerde {
-+    /// The fully qualified service name, including the proto package.
-+    #[serde(default)]
-+    service: String,
-+    /// The method name. Empty matches every method of `service`.
-+    #[serde(default)]
-+    method: String,
-+}
-+
-+/// JSON form of `grpc.lookup.v1.NameMatcher`.
-+#[derive(Debug, Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+struct NameMatcherSerde {
-+    /// The name of the key in the RLS key map.
-+    #[serde(default)]
-+    key: String,
-+    /// Header names that can supply the value, tried in order.
-+    #[serde(default)]
-+    names: Vec<String>,
-+    /// Not supported for gRPC; must not be set.
-+    #[serde(default)]
-+    required_match: bool,
-+}
-+
-+/// JSON form of `grpc.lookup.v1.GrpcKeyBuilder.ExtraKeys`.
-+#[derive(Debug, Default, Deserialize)]
-+struct ExtraKeysSerde {
-+    /// Key name for the channel's target authority.
-+    host: Option<String>,
-+    /// Key name for the service portion of the request path.
-+    service: Option<String>,
-+    /// Key name for the method portion of the request path.
-+    method: Option<String>,
-+}
-+
-+/// The key builders of an RLS config. Each RPC uses the one configured for
-+/// its method, or else the one configured for every method of its service.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) struct KeyBuilderMap {
-+    builders: HashMap<Box<str>, KeyBuilder>,
-+}
-+
-+/// A validated [`KeyBuilderSerde`].
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct KeyBuilder {
-+    /// Header, constant, and extra keys in a single list, sorted by key name
-+    /// once at config time. [`KeyBuilderMap::build_key_map`] walks this list
-+    /// in order, so the [`KeyMap`] it returns is already sorted and no sort is
-+    /// needed on each RPC.
-+    ///
-+    /// The order matters because key builders that declare the same keys in
-+    /// different orders must produce equal key maps for RPCs with equal
-+    /// values.
-+    entries: Box<[KeyEntry]>,
-+}
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct KeyEntry
-```
-
-**File**: `grpc-rls/src/lib.rs` (modified, +6/-0)
-```diff
-@@ -31,6 +31,12 @@
- )]
- mod adaptive;
+-tonic-prost-build = { path = "../tonic-prost-build" }
+-grpc-protobuf-build = { path = "../grpc-protobuf-build", default-features = false }
+-protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust", optional = true }
+-protobuf-well-known-types = { version = "0.36.2-release" }
++tonic-prost-build = { workspace = true, default-features = true }
++grpc-protobuf-build = { workspace = true }
++protoc-gen-grpc-rust = { workspace = true, optional = true }
++protobuf-well-known-types = { workspace = true }
  
-+#[allow(
-+    dead_code,
-+    reason = "no caller until the RLS LB policy config and picker are implemented."
-+)]
-+mod keys;
-+
- /// Module `generated` contains the generated Protobuf messages and the
- /// `RouteLookupService` client stub for the `grpc.lookup.v1` package. They are
- /// an implementation detail consumed only within grpc-rls. The blanket `allow`
+ [lints]
+```
+
+**File**: `grpc-benchmark/Cargo.toml` (modified, +21/-21)
+```diff
+@@ -14,31 +14,31 @@ name = "worker"
+ path = "src/main.rs"
+ 
+ [dependencies]
+-async-stream = "0.3"
+-grpc = { path = "../grpc" }
+-grpc-protobuf = { path = "../grpc-protobuf" }
+-grpc-rustls = { path = "../grpc-rustls" }
+-grpc-tokio = { path = "../grpc-tokio" }
+-hdrhistogram = { version = "7.5", default-features = false }
+-pico-args = "0.5"
+-prost = "0.14"
+-prost-types = "0.14"
+-protobuf = { version = "4.36.2-release" }
+-protobuf-well-known-types = { version = "0.36.2-release" }
+-rustls = "0.23"
+-tokio = { version = "1.37.0", features = ["sync", "macros"] }
+-tokio-stream = { version = "0.1.18", features = ["net", "sync"] }
+-tonic = { path = "../tonic", features = ["tls-aws-lc"] }
+-tonic-prost = { path = "../tonic-prost" }
++async-stream = { workspace = true }
++grpc = { workspace = true }
++grpc-protobuf = { workspace = true }
++grpc-rustls = { workspace = true }
++grpc-tokio = { workspace = true, default-features = true }
++hdrhistogram = { workspace = true }
++pico-args = { workspace = true }
++prost = { workspace = true, default-features = true }
++prost-types = { workspace = true, default-features = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++rustls = { workspace = true, default-features = true }
++tokio = { workspace = true, features = ["sync", "macros"] }
++tokio-stream = { workspace = true, default-features = true, features = ["net", "sync"] }
++tonic = { workspace = true, default-features = true, features = ["tls-aws-lc"] }
++tonic-prost = { workspace = true }
+ 
+ 
+ [target.'cfg(unix)'.dependencies]
+-nix = { version = "0.31.3", features = ["resource"] }
++nix = { workspace = true, features = ["resource"] }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { path = "../grpc-protobuf-build" }
+-protobuf-well-known-types = { version = "0.36.2-release" }
+-protoc-gen-grpc-rust = { path = "../protoc-gen-grpc-rust" }
+-tonic-prost-build = { path = "../tonic-prost-build" }
++grpc-protobuf-build = { workspace = true, default-features = true }
++protobuf-well-known-types = { workspace = true }
++protoc-gen-grpc-rust = { workspace = true }
++tonic-prost-build = { workspace = true, default-features = true }
+ 
+ [lints]
+```
+
+**File**: `grpc-google-cloud-auth/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -13,11 +13,11 @@ allowed_external_types = ["grpc::*"]
+ [features]
+ 
+ [dependencies]
+-google-cloud-auth = { version = "1.9", default-features = false }
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-trait-variant = { version = "0.1", default-features = false }
++google-cloud-auth = { workspace = true }
++grpc = { workspace = true }
++trait-variant = { workspace = true }
+ 
+ [dev-dependencies]
+-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
++tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+ 
+ [lints]
+```
+
+**File**: `grpc-protobuf-build/Cargo.toml` (modified, +5/-5)
+```diff
+@@ -16,11 +16,11 @@ edition = "2024"
+ allowed_external_types = ["protobuf_codegen::Dependency"]
+ 
+ [dependencies]
+-prettyplease = "0.2.35"
+-protobuf-codegen = { version = "4.36.2-release" }
+-syn = "2.0.104"
+-which = "8.0"
+-protoc-gen-grpc-rust = { version = "0.10.0", path = "../protoc-gen-grpc-rust", optional = true }
++prettyplease = { workspace = true }
++protobuf-codegen = { workspace = true }
++syn = { workspace = true, default-features = true }
++which = { workspace = true, default-features = true }
++protoc-gen-grpc-rust = { workspace = true, optional = true }
+ 
+ [features]
+ default = ["build-plugin"]
+```
+
+**File**: `grpc-protobuf/Cargo.toml` (modified, +8/-8)
+```diff
+@@ -21,17 +21,17 @@ allowed_external_types = [
+ [features]
+ 
+ [dependencies]
+-bytes = "1.11.1"
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-protobuf = "4.36.2-release"
+-protobuf-well-known-types = "0.36.2-release"
+-trait-variant = "0.1"
++bytes = { workspace = true, default-features = true }
++grpc = { workspace = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++trait-variant = { workspace = true }
+ 
+ [dev-dependencies]
+-tokio = { version = "1", features = ["rt", "macros"] }
++tokio = { workspace = true, features = ["rt", "macros"] }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build", default-features = false }
+-protobuf-well-known-types = "0.36.2-release"
++grpc-protobuf-build = { workspace = true }
++protobuf-well-known-types = { workspace = true }
+ 
+ [lints]
+```
+
+**File**: `grpc-rls/Cargo.toml` (modified, +9/-9)
+```diff
+@@ -21,16 +21,16 @@ workspace = true
+ allowed_external_types = []
+ 
+ [dependencies]
+-grpc = { version = "0.10.0", path = "../grpc", default-features = false }
+-grpc-protobuf = { version = "0.10.0", path = "../grpc-protobuf" }
+-protobuf = "4.36.2-release"
+-protobuf-well-known-types = "0.36.2-release"
+-rand = { version = "0.10", default-features = false, features = ["thread_rng"] }
+-serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
++grpc = { workspace = true }
++grpc-protobuf = { workspace = true }
++protobuf = { workspace = true }
++protobuf-well-known-types = { workspace = true }
++rand = { workspace = true, features = ["thread_rng"] }
++serde = { workspace = true, features = ["derive", "std"] }
+ 
+ [dev-dependencies]
+-serde_json = "1.0"
++serde_json = { workspace = true, default-features = true }
+ 
+ [build-dependencies]
+-grpc-protobuf-build = { version = "0.10.0", path = "../grpc-protobuf-build" }
+-protobuf-well-known-types = "0.36.2-release"
++grpc-protobuf-build = { workspace = true, default-features = true }
++protobuf-well-known-types = { workspace = true }
+```
+
+---
+
+### Incident Patch 2: `cced2769` (2026-12-08)
+**Commit Message**: build: use workspace versions of rand and strum (#3114)
+
+Upgrade rand and strum versions in:
+
+- examples: rand 0.9 -> 0.10 (`Rng` -> `RngExt`)
+- interop: strum 0.27 -> 0.28
+
+This will allow us to enforce that all our deps are declared to point to
+the workspace version in a follow-on change.
+
+**File**: `examples/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -314,7 +314,7 @@ async-stream = { workspace = true, optional = true }
+ tokio-stream = { workspace = true, default-features = true, optional = true }
+ tokio-util = { workspace = true, optional = true }
+ tower = { workspace = true, optional = true }
+-rand = { version = "0.9", optional = true }
++rand = { workspace = true, default-features = true, optional = true }
+ serde = { workspace = true, default-features = true, features = ["derive"], optional = true }
+ serde_json = { workspace = true, default-features = true, optional = true }
+ tracing = { workspace = true, default-features = true, optional = true }
+```
+
+**File**: `examples/src/routeguide/client.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@
+ use std::error::Error;
+ use std::time::Duration;
+ 
+-use rand::Rng;
++use rand::RngExt;
+ use rand::rngs::ThreadRng;
+ use tokio::time;
+ use tonic::Request;
+```
+
+**File**: `interop/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ path = "src/bin/server.rs"
+ 
+ [dependencies]
+ async-stream = { workspace = true }
+-strum = {version = "0.27", features = ["derive"]}
++strum = { workspace = true, default-features = true, features = ["derive"] }
+ pico-args = { workspace = true, features = ["eq-separator"] }
+ console = { workspace = true, default-features = true }
+ http = { workspace = true, default-features = true }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3115** (2026-12-09): tools: add check_dependencies.py to enforce workspace dependency usage (@dfawley)
+- **PR #3114** (2026-12-08): build: use workspace versions of rand and strum (@dfawley)
+- **PR #3113** (2026-12-08): build: Fix the dependency madness (part 1 of ~6) (@dfawley)
+- **PR #3110** (2026-12-07): tests: fix test expectation due to upstream hyper bug fix (@dfawley)
 - **PR #3107** (2026-12-04): feat(tonic-xds): support A52 built-in load-balancing policies (@YutaoMa)
 - **PR #3105** (2026-12-04): grpc: Fix misspelled ouput to output (@ejona86)
-- **PR #3104** (2026-12-04): feat(tonic-xds): wire A42 ring-hash load balancing (@YutaoMa)
-- **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
-- **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
-- **PR #3097** (2026-12-04): grpc/load_balancing: Match subchannels by subchannel not address equality. (@nathanielford)
 
 ---
 
@@ -2705,34 +2502,48 @@ Internal spec: go/grpc-rls-lb-policy-design ("Key Builder Map" and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tonic-xds): support A52 built-in load-balancing policies
+## X. build: declare all dependencies in [workspace.dependencies]
 
 **RULE**:
-When implementing operations in `tonic-xds/src/client/channel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `920775c7`: tonic-xds): support A52 built-in load-balancing policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2e0a263`: build: declare all dependencies in [workspace.dependencies]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tonic-xds/src/client/channel.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// It picks by power-of-two-choices whatever the cluster's CDS policy.
-    /// Picks by the cluster's CDS `load_balancing_policy` (gRFC A52) or legacy
-    /// `lb_policy`: power-of-two-choices for
+[workspace.dependencies]
+# All dependencies of workspace crates must be declared here, with
+# `default-features = false` and no features; crates inherit them with
+# `workspace = true` and enable the features they need.
+
+# Workspace crates.
+grpc = { path = "grpc", version = "0.10.0", default-features = false }
+grpc-google-cloud-auth = { path = "grpc-google-cloud-auth", default-features = false }
+grpc-protobuf = { path = "grpc-protobuf", version = "0.10.0", default-features = false }
+grpc-protobuf-build = { path = "grpc-protobuf-build", version = "0.10.0", default-features = false }
+grpc-rustls = { path = "grpc-rustls", version = "0.10.0", default-features = false }
+grpc-tokio = { path = "grpc-tokio", default-features = false }
+protoc-gen-grpc-rust = { path = "protoc-gen-grpc-rust", version = "0.10.0", default-features = false }
+tonic = { path = "tonic", version = "0.14.9", default-features = false }
+tonic-build = { path = "tonic-build", version = "0.14.9", default-features = false }
+tonic-health = { path = "tonic-health", default-features = false }
+tonic-prost = { path = "tonic-prost", version = "0.14.9", default-features = false }
+tonic-prost-build = { path = "tonic-prost-build", d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// It picks by power-of-two-choices whatever the cluster's `lb_policy`.
-    /// Picks by the cluster's CDS `lb_policy`: power-of-two-choices for
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `920775c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2e0a263` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

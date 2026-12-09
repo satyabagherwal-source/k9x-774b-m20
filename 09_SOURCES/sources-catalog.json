@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "4e608a01",
+    "sourceVersion": "5a7717a9",
     "license": "Apache-2.0",
-    "contentHash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
-    "lastHarvestedAt": "2026-12-09T06:49:09.306Z",
+    "contentHash": "bbef4cf16df8145a0fbcab438d315c5416ed8d2ac1ae1730caff6044f8cd3a2c",
+    "lastHarvestedAt": "2026-12-09T20:01:23.151Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "d83b5cd2",
+    "sourceVersion": "544ffdd9",
     "license": "Apache-2.0",
-    "contentHash": "1191238d9a659dceec776774c96411e7d47fa271c894aa7c5c8853371fb6ecfb",
-    "lastHarvestedAt": "2026-12-08T19:29:52.523Z",
+    "contentHash": "5d7801bdcb7a16e1354302d8332a6b17f939d8cd61a4ec035348564782a53c01",
+    "lastHarvestedAt": "2026-12-09T20:01:25.282Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "59b24b9c",
+    "sourceVersion": "083d9216",
     "license": "BSD-3-Clause",
-    "contentHash": "c998a3e2d8ddd1542d3b76f7ba5e1dbb1843359a9153e920cc127abffb216f58",
-    "lastHarvestedAt": "2026-12-06T20:25:59.702Z",
+    "contentHash": "8099bea78050779ac8bce826cc7e81e8be15c6e47ab5ecac313d0248082d9fe2",
+    "lastHarvestedAt": "2026-12-09T20:01:19.462Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "7935ec08",
+    "sourceVersion": "82717932",
     "license": "MIT",
-    "contentHash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
-    "lastHarvestedAt": "2026-12-08T12:08:14.849Z",
+    "contentHash": "f98e370a5e256e8d63274088ef66f6a6dc94f8ae8f69dd45f3f42e82b8bc4264",
+    "lastHarvestedAt": "2026-12-09T20:01:14.512Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -13705,8 +13705,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4",
     "sourceVersion": "hf-xingchen-agi-xing4.1-preview-nvfp4",
     "license": "Open-Source",
-    "contentHash": "89ebea0b2b5f0bff8a519e705505a6f42d35d332798428004af648ebbc192fd5",
-    "lastHarvestedAt": "2026-12-05T03:45:54.691Z",
+    "contentHash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
+    "lastHarvestedAt": "2026-12-09T20:04:04.914Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4"
   },
   "spree-spree": {
