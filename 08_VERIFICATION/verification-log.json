@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-WPQL",
-    "timestamp": "2026-12-07T12:55:30.381Z",
-    "repository": "RustCrypto/hashes",
-    "learningId": "learn-github-rustcrypto-hashes",
-    "contentHash": "510ed7a2f2805fa09e47277f1bb9e4e8d55d21cbb51a94587cea298171c4741c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-WPT9",
-    "timestamp": "2026-12-07T12:55:30.477Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "3c6b30a3df80874410420a7fcda8585d6621169bccb1d56deb442ee606750945",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-WU7F",
-    "timestamp": "2026-12-07T12:55:36.172Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "936864e58cf59b27028da55cb86dc49dba99881e2fedad97274b3e697a6b902b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-SLB9",
     "timestamp": "2026-12-07T13:20:17.637Z",
     "repository": "tw93/Pake",
@@ -7490,6 +7445,51 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "1e8a7d3deffd3d5db2474d545ccb09bd16d4e383da3da0e71d642fe1f59f94e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-G6GS",
+    "timestamp": "2026-12-09T06:14:04.732Z",
+    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+    "contentHash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-GCNN",
+    "timestamp": "2026-12-09T06:14:12.755Z",
+    "repository": "sceneview/sceneview",
+    "learningId": "learn-github-sceneview-sceneview",
+    "contentHash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-GFQ9",
+    "timestamp": "2026-12-09T06:14:16.737Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

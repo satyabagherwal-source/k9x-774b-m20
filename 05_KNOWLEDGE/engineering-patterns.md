@@ -1007929,3 +1007929,146 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `79694317` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13065. rememberSplatCloud returns null instead of crashing on an oversized or f (Harvested from sceneview/sceneview)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "rememberSplatCloud returns null instead of crashing on an oversized or f",
+  "source": "sceneview/sceneview",
+  "source_url": "https://github.com/sceneview/sceneview",
+  "source_version": "b87439ef",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T06:14:12.003Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sceneview-sceneview",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sceneview/sceneview](https://github.com/sceneview/sceneview) (Revision: `b87439ef`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/5519-splat-spz-memory.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sceneview/sceneview. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5a88a586`: splat): rememberSplatCloud returns null instead of crashing on an oversized or forged SPZ. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/5519-splat-spz-memory.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+<!-- category: Fixed -->
+- **`rememberSplatCloud` no longer crashes the app on a large or forged `.spz` file ([#5519](https://github.com/sceneview/sceneview/pull/5519)).** Decoding a splat file that did not fit the Java heap threw `OutOfMemoryError`, which the loader did not catch: the process ended where the API promises `null`. A file of a few kilobytes could trigger it by declaring hundreds of millions of points. The file is now refused before it is decoded, against a memory budget taken from the app's heap limit, and an `OutOfMemoryError` during the load is logged and reported as `null`. `SplatParser.parse` and `SplatParser.fromSpz` gain an overload with a `maxDecodedBytes` budget (1 GiB by default) for the other platforms, and the Zstandard and gzip decoders now bound their output.
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5a88a586` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13066. filesystem resumption skipping unscanned files (Harvested from trufflesecurity/trufflehog)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "filesystem resumption skipping unscanned files",
+  "source": "trufflesecurity/trufflehog",
+  "source_url": "https://github.com/trufflesecurity/trufflehog",
+  "source_version": "539214fd",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-09T06:14:15.981Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-trufflesecurity-trufflehog",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `539214fd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/sources/filesystem/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `539214fd`: filesystem resumption skipping unscanned files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/filesystem/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+7. **Progress Tracking**: For each path you give, a resume point is saved. It only moves forward when a file and every file before it in sorted order are done, so a restart never skips a file that was still being scanned. A followed symlink counts as one item and is saved once everything it points to is scanned
+**Solution**: The resume point is a path, and files that sort before it are skipped after a restart. Files added or renamed between runs that sort before the resume point are skipped. Files that finished just before the restart, but sort after a file that was still running, are scanned again. A path you give that is itself a symlink has no resume progress and is scanned again from the start.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+7. **Progress Tracking**: The path of the last file scanned in each directory is saved, so a scan that stops can resume from that point
+**Solution**: Resume tracking saves the last file scanned inside each directory. If the directory contents changed between runs, the resume point may no longer line up with the same files.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `539214fd` are properly handled with clean fallback behavior.

@@ -17395,3 +17395,6 @@
 | `CYCLE-20261209-2HC7` | `2026-12-09T06:03:25.639Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`301cebb8...`) |
 | `CYCLE-20261209-2PWW` | `2026-12-09T06:03:36.752Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13009` | Yes (`b25a268c...`) |
 | `CYCLE-20261209-2UV7` | `2026-12-09T06:03:43.171Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13064` | Yes (`1e8a7d3d...`) |
+| `CYCLE-20261209-G6GS` | `2026-12-09T06:14:04.732Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`b3e0afb3...`) |
+| `CYCLE-20261209-GCNN` | `2026-12-09T06:14:12.755Z` | `sceneview/sceneview` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13065` | Yes (`69fd4750...`) |
+| `CYCLE-20261209-GFQ9` | `2026-12-09T06:14:16.737Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13066` | Yes (`a2ae92ff...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T06:03:43.186Z",
+  "last_updated": "2026-12-09T06:14:16.752Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "fe489675d5d6965ae89f7a9f12ff8003973629803d26de6c133588860c90dce2",
-      "verified_at": "2026-12-09T00:56:37.795Z",
+      "content_hash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
+      "verified_at": "2026-12-09T06:14:16.752Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:56:37.795Z"
+      "last_updated": "2026-12-09T06:14:16.752Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -18441,14 +18441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sceneview-sceneview",
-      "content_hash": "ade8da2745b5f7207195483e1f204842c263de1d6e71fcc96cf4d91d717e7bfb",
-      "verified_at": "2026-12-06T04:51:12.681Z",
+      "content_hash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
+      "verified_at": "2026-12-09T06:14:12.769Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T04:51:12.681Z"
+      "last_updated": "2026-12-09T06:14:12.769Z"
     },
     "tencent/Qwen3.8-27B-DSpine-b16": {
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -19311,14 +19311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "content_hash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
-      "verified_at": "2026-12-04T16:47:34.588Z",
+      "content_hash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
+      "verified_at": "2026-12-09T06:14:04.746Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:47:34.588Z"
+      "last_updated": "2026-12-09T06:14:04.746Z"
     },
     "harness-hub/Qwen3.8-27B-pi-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T06:03:51.340Z",
+  "last_updated": "2026-12-09T06:14:24.997Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 0
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-08T19:30:01.502Z",
+      "processed_at": "2026-12-09T06:14:22.978Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2373,7 +2373,7 @@
       "staged_for_review": 0
     },
     "sceneview-sceneview-learnings.md": {
-      "processed_at": "2026-12-06T04:51:19.165Z",
+      "processed_at": "2026-12-09T06:14:21.229Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3348,7 +3348,7 @@
       "staged_for_review": 1
     },
     "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md": {
-      "processed_at": "2026-12-04T16:47:47.350Z",
+      "processed_at": "2026-12-09T06:14:20.551Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9150,
+  "total_dossiers_evaluated": 9153,
   "total_canonical_promoted": 829,
-  "total_staged_for_review": 6870
+  "total_staged_for_review": 6873
 }

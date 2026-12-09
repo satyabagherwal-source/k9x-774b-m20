@@ -4,22 +4,22 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "cf9a229e",
+  "source_version": "539214fd",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-09T00:56:38.204Z",
+  "timestamp": "2026-12-09T06:14:17.054Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `cf9a229e`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T00:56:38.204Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `539214fd`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T06:14:17.054Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `cf9a229e`)
+- **Target Repository**: `trufflesecurity/trufflehog` (Commit: `539214fd`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T00:56:35.711Z  
+> **Harvest Timestamp**: 2026-12-09T06:14:15.222Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29945 stars
+- **Stars / Engagement**: 29951 stars
 
 ---
 
@@ -1210,475 +1210,300 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf9a229e` (2026-12-08)
-**Commit Message**: Record crack duration and key metadata in the PrivateKey detector (#5551)
+### Incident Patch 1: `539214fd` (2026-12-09)
+**Commit Message**: Fix filesystem resumption skipping unscanned files (#5641)
 
-* Record crack duration and attempt count in the PrivateKey detector
+The resume point now only moves past files whose scan and all earlier
+scans are done. Symlinked dirs are saved as the link path in the root,
+not as paths in the target. README updated to match.
 
-The PrivateKey detector's crack walk can hold detector workers: a
-full-list pass at ssh-keygen's default 16 rounds runs about 24 seconds
-against a 10-second detection timeout, and nothing recorded what the
-hold cost or why. Two bounded-label metrics fix that.
-
-crack_duration_seconds times each walk, labeled by container format
-(the same key_format vocabulary the findings' ExtraData carries) and a
-KDF round-count bucket; aborted walks are included with their elapsed
-time at abort, because the hold time is what the metric exists to size.
-crack_attempts_total increments inside the walk per passphrase attempt,
-which separates a hopeless full walk from a one-attempt lucky crack -
-the distinction that sizes a follow-on fix. Paired ratios:
-attempts_total / duration_count for mean attempts per crack call,
-duration_sum / attempts_total for per-attempt cost per round class;
-both are meaningful only where both metrics observe.
-
-The labels come from one header read reusing the metadata parser's own
-mirror structs, so a metric series and a finding's Ex
-
-**File**: `pkg/detectors/privatekey/cracker.go` (modified, +37/-0)
+**File**: `pkg/sources/filesystem/README.md` (modified, +2/-2)
 ```diff
-@@ -37,10 +37,46 @@ var (
- // below bounds the total, where the caller sets a deadline at all.
- const maxCrackRounds = 256
+@@ -131,7 +131,7 @@ sources:
+ 4. **File Filtering**: Each file is checked against the include and exclude patterns before it is scanned
+ 5. **Binary Check**: If skipping binaries is turned on, files that look like binary files are skipped
+ 6. **Content Scanning**: The file is opened and its content is sent to the detection engine as chunks
+-7. **Progress Tracking**: The path of the last file scanned in each directory is saved, so a scan that stops can resume from that point
++7. **Progress Tracking**: For each path you give, a resume point is saved. It only moves forward when a file and every file before it in sorted order are done, so a restart never skips a file that was still being scanned. A followed symlink counts as one item and is saved once everything it points to is scanned
  
-+// Outcome values for the crack log line's outcome field.
-+const (
-+	crackOutcomeCracked      = "cracked"
-+	crackOutcomeUncrackable  = "uncrackable"
-+	crackOutcomeFailed       = "failed"
-+	crackOutcomeTooExpensive = "too_expensive"
-+	crackOutcomeAborted      = "aborted"
-+)
-+
-+// crackLogMsg is the static message of the crack log line; its dynamic
-+// fields carry the detail.
-+const crackLogMsg = "private key crack attempt finished"
-+
-+// crackOutcome classifies a crack result for logging: "cracked" when a
-+// passphrase was recovered, "uncrackable" when the wordlist was exhausted
-+// without one, "failed" when a parse error ended the walk after one or
-+// more attempts, "too_expensive" when the KDF cap refused the key before
-+// any attempt, and "aborted" when the walk was stopped by its context
-+// before either end.
-+func crackOutcome(err error) string {
-+	switch {
-+	case err == nil:
-+		return crackOutcomeCracked
-+	case errors.Is(err, ErrUncrackable):
-+		return crackOutcomeUncrackable
-+	case errors.Is(err, ErrKDFTooExpensive):
-+		return crackOutcomeTooExpensive
-+	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
-+		return crackOutcomeAborted
-+	default:
-+		return crackOutcomeFailed
-+	}
-+}
-+
- func Crack(ctx context.Context, in []byte) (any, string, error) {
- 	if rounds, ok := opensshBcryptRounds(in); ok && rounds > maxCrackRounds {
- 		return nil, "", fmt.Errorf("%w: %d rounds exceeds cap of %d", ErrKDFTooExpensive, rounds, maxCrackRounds)
- 	}
-+	format, roundsLabel := crackMetricLabels(in)
-+	attemptCounter := crackAttemptsTotal.WithLabelValues(format, roundsLabel)
- 	for i, passphrase := range passphrases {
- 		// A wrong passphrase costs a full KDF run whose cost is set by the
- 		// key's author, so stop between attempts once the caller's context is
-@@ -49,6 +85,7 @@ func Crack(ctx context.Context, in []byte) (any, string, error) {
- 		if err := ctx.Err(); err != nil {
- 			return nil, "", fmt.Errorf("stopped cracking after %d of %d passphrase attempts: %w", i, len(passphrases), err)
- 		}
-+		attemptCounter.Inc()
- 		parsed, err := ssh.ParseRawPrivateKeyWithPassphrase(in, passphrase)
- 		if err != nil {
- 			if errors.Is(err, x509.IncorrectPasswordError) {
+ ### What Gets Scanned
+ 
+@@ -207,4 +207,4 @@ sources:
+ ---
+ 
+ **Issue**: A restarted scan seems to repeat or skip files
+-**Solution**: Resume tracking saves the last file scanned inside each directory. If the directory contents changed between runs, the resume point may no longer line up with the same files.
++**Solution**: The resume point is a path, and files that sort before it are skipped after a restart. Files added or renamed between runs that sort before the resume point are skipped. Files that finished just before the restart, but sort after a file that was still running, are scanned again. A path you give that is itself a symlink has no resume progress and is scanned again from the start.
 ```
 
-**File**: `pkg/detectors/privatekey/metrics.go` (added, +135/-0)
+**File**: `pkg/sources/filesystem/filesystem.go` (modified, +79/-9)
 ```diff
-@@ -0,0 +1,135 @@
-+package privatekey
-+
-+import (
-+	"encoding/pem"
-+
-+	"github.com/prometheus/client_golang/prometheus"
-+	"github.com/prometheus/client_golang/prometheus/promauto"
-+
-+	"golang.org/x/crypto/ssh"
-+
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+)
-+
-+// crackDuration times how long the encrypted-key passphrase walk takes, by
-+// key format and KDF round-count class. Only the detector can see the
-+// format and round count (the engine's metrics attribute time to the whole
-+// FromData call), and both label values are bounded: format is one of the
-+// pemKeyFormats values or "unknown", kdf_rounds is a bucket rather than
-+// the raw count, because the count is an attacker-controlled header value.
-+// The histogram times the crack call only, so it cannot distinguish slow
-+// cracking from a slow verifier.
-+//
-+// Aborted observations are kept deliberately: an aborted walk still held
-+// its scan worker for the time observed, which is exactly the hold time
-+// this metric exists to size, so the observation stays in the series with
-+// its elapsed time at abort - indistinguishable from a completed walk. The
-+// outcome of the walk is not a label: it rides the V(2) log line and the
-+// finding's verification error.
-+var crackDuration = promauto.NewHistogramVec(
-+	prometheus.HistogramOpts{
-+		Namespace: common.MetricsNamespace,
-+		Subsystem: common.MetricsSubsystem,
-+		Name:      "privatekey_crack_duration_seconds",
-+		Help:      "Duration in seconds of private key crack walks, one observation per encrypted key found. Walks aborted by their context are included with their elapsed time at abort. Keys refused by the KDF round cap are included at near-zero duration; they make no passphrase attempts, so per-label ratios against privatekey_crack_attempts_total are not meaningful for them.",
-+		// ExponentialBuckets(0.05, 4, 9) generates edges at 0.05, 0.2,
-+		// 0.8, 3.2, 12.8, 51.2, 204.8, 819.2, and 3276.8 seconds.
-+		// Legacy-PEM walks land sub-second, default-round OpenSSH walks
-+		// near 24s (in the 12.8-51.2 bucket), and aborted walks near the
-+		// 10s detection deadline (in the 3.2-12.8 bucket). The headroom
-+		// above 51.2s absorbs no-deadline walks at the 256-round cap,
-+		// which run minutes total.
-+		Buckets: prometheus.ExponentialBuckets(0.05, 4, 9),
-+	},
-+	[]string{"format", "kdf_rounds"},
-+)
-+
-+// crackAttemptsTotal counts individual passphrase attempts, not walks:
-+// duration conflates attempts with per-attempt cost (which kdf_rounds
-+// bounds only coarsely), while this counter separates the two. Within the
-+// scanner process the pairing gives mean attempts per crack call
-+// (attempts_total / duration_count) and per-attempt cost per round class
-+// (duration_sum / attempts_total); the ratios are meaningful only where
-+// both metrics observe - refused walks observe duration without
-+// attempting, and Crack callers outside the detector increment attempts
-+// without observing duration.
-+//
-+// The counter is also why the per-walk attempt count appears nowhere else:
-+// on a cracked key that count is the recovered passphrase's position in
-+// the wordlist, so it is deliberately absent from the log line, and at
-+// very low traffic a scrape delta here approaches the same figure - an
-+// accepted, disclosed property of aggregating in one bounded-label series.
-+var crackAttemptsTotal = promauto.NewCounterVec(
-+	prometheus.CounterOpts{
-+		Namespace: common.MetricsNamespace,
-+		Subsystem: common.MetricsSubsystem,
-+		Name:      "privatekey_crack_attempts_total",
-+		Help:      "Cumulative passphrase attempts made while cracking encrypted private keys, by key format and KDF round-count class. Each walk contributes its attempted count; keys refused by the KDF round cap contribute none.",
-+	},
-+	[]string{"format", "kdf_rounds"},
-+)
-+
-+// crackMetricLabels derives the two bounded label values for the crack
-+// metrics from the key's own bytes: the container format, using the same
-+// pemKeyFormats vocabulary the findings' key_format field carries, and the
-+// bcrypt round-count bucket. It re-reads the header that
-+// addKeyMetadata parses for ExtraData, so a metric series and a finding's
-+// metadata always describe the same key. Raw round counts never become
-+// labels: they are attacker-controlled header values, so they collapse
-+// into buckets.
-+func crackMetricLabels(key []byte) (format, roundsLabel string) {
-+	block, _ := pem.Decode(key)
-+	if block == nil {
-+		return "unknown", roundsUnknown
-+	}
-+	if f, ok := pemKeyFormats[block.Type]; ok {
-+		format = f
-+	} else {
-+		return "unknown", roundsUnknown
-+	}
-+	if block.Type != "OPENSSH PRIVATE KEY" {
-+		return format, roundsUnknown
-+	}
-+	// x/crypto's ParseRawPrivateKey reports keys carrying a legacy
-+	// ENCRYPTED header as passphrase-protected without inspecting the
-+	// body, so this reader can see an OpenSSH-typed block whose body
-+	// never carried the magic. Guard the slice like opensshBcryptRounds
-+	// and fail closed to the un
-```
-
-**File**: `pkg/detectors/privatekey/metrics_test.go` (added, +788/-0)
-```diff
-@@ -0,0 +1,788 @@
-+package privatekey
-+
-+import (
-+	"bytes"
-+	"context"
-+	"crypto/ed25519"
-+	"crypto/rand"
-+	"encoding/base64"
-+	"encoding/binary"
-+	"encoding/hex"
-+	"encoding/pem"
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+	"strings"
+@@ -7,6 +7,7 @@ import (
+ 	"path/filepath"
+ 	"slices"
+ 	"strings"
 +	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/go-logr/logr"
-+	"github.com/prometheus/client_golang/prometheus"
-+	dto "github.com/prometheus/client_model/go"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/crypto/ssh"
-+
-+	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+)
-+
-+// loadFixture reads a throwaway key from testdata. See testdata/README.md:
-+// every fixture was generated for these tests and none is a real key.
-+func loadFixture(t *testing.T, name string) []byte {
-+	t.Helper()
-+	b, err := os.ReadFile(filepath.Join("testdata", name))
-+	require.NoError(t, err)
-+	return b
-+}
-+
-+// fixtureToken returns a fixture the way production sees it: normalized
-+// like a regex match inside FromData.
-+func fixtureToken(t *testing.T, name string) []byte {
-+	t.Helper()
-+	return []byte(Normalize(string(loadFixture(t, name))))
-+}
-+
-+// wordlistPosition returns the 1-based attempt count at which crack should
-+// recover passphrase, or 0 when the passphrase is not in the wordlist.
-+func wordlistPosition(passphrase string) int {
-+	for i, p := range passphrases {
-+		if string(p) == passphrase {
-+			return i + 1
-+		}
-+	}
-+	return 0
-+}
-+
-+// u32be encodes a big-endian uint32.
-+func u32be(n uint32) []byte {
-+	out := make([]byte, 4)
-+	binary.BigEndian.PutUint32(out, n)
-+	return out
-+}
-+
-+// wrapOpenSSHPEM armors a key body the way ssh-keygen writes it.
-+func wrapOpenSSHPEM(t *testing.T, body []byte) []byte {
-+	t.Helper()
-+	encoded := base64.StdEncoding.EncodeToString(body)
-+	var out strings.Builder
-+	out.WriteString("-----BEGIN OPENSSH PRIVATE KEY-----\n")
-+	for len(encoded) > 70 {
-+		out.WriteString(encoded[:70] + "\n")
-+		encoded = encoded[70:]
-+	}
-+	out.WriteString(encoded + "\n")
-+	out.WriteString("-----END OPENSSH PRIVATE KEY-----\n")
-+	return []byte(out.String())
-+}
-+
-+// crackLogEntry is one captured log call.
-+type crackLogEntry struct {
-+	level         int
-+	msg           string
-+	err           error
-+	keysAndValues []any
-+}
-+
-+// fieldsMap pairs up the alternating key/value arguments of a log call.
-+func (e crackLogEntry) fieldsMap() map[string]any {
-+	m := make(map[string]any, len(e.keysAndValues)/2)
-+	for i := 0; i+1 < len(e.keysAndValues); i += 2 {
-+		if k, ok := e.keysAndValues[i].(string); ok {
-+			m[k] = e.keysAndValues[i+1]
-+		}
-+	}
-+	return m
-+}
-+
-+// crackLogCore is the shared state of a sink and every sink derived from
-+// it through WithValues/WithName.
-+type crackLogCore struct {
-+	mu      sync.Mutex
-+	entries []crackLogEntry
-+}
-+
-+func (c *crackLogCore) findMsg(msg string) (crackLogEntry, bool) {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	for _, e := range c.entries {
-+		if e.msg == msg {
-+			return e, true
-+		}
-+	}
-+	return crackLogEntry{}, false
-+}
-+
-+func (c *crackLogCore) countMsg(msg string) int {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	n := 0
-+	for _, e := range c.entries {
-+		if e.msg == msg {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+// renderAll flattens every captured entry into one searchable string, the
-+// way a real sink would emit it, so leak assertions cover everything
-+// logged during the test.
-+func (c *crackLogCore) renderAll() string {
-+	c.mu.Lock()
-+	defer c.mu.Unlock()
-+	var b strings.Builder
-+	for _, e := range c.entries {
-+		fmt.Fprintf(&b, "%v %v", e.msg, e.err)
-+		for _, v := range e.keysAndValues {
-+			fmt.Fprintf(&b, " %v", v)
-+		}
-+	}
-+	return b.String()
-+}
-+
-+// crackLogSink captures log entries for assertions. Enabled always returns
-+// true so V(2) lines reach the entries even though the default logger
-+// would filter them.
-+type crackLogSink struct {
-+	core  *crackLogCore
-+	bound []any
-+}
-+
-+func newCrackLogSink() *crackLogSink {
-+	return &crackLogSink{core: &crackLogCore{}}
-+}
-+
-+func (s *crackLogSink) Init(logr.RuntimeInfo) {}
-+
-+func (s *crackLogSink) Enabled(int) bool { return true }
-+
-+func (s *crackLogSink) Info(level int, msg string, kvs ...any) {
-+	s.record(level, msg, nil, kvs)
-+}
-+
-+func (s *crackLogSink) Error(err error, msg string, kvs ...any) {
-+	s.record(-1, msg, err, kvs)
-+}
-+
-+func (s *crackLogSink) record(level int, msg string, err error, kvs []any) {
-+	all := append(append([]any(nil), s.bound...), kvs...)
-+	s.core.mu.Lock()
-+	defer s.core.mu.Unlock()
-+	s.core.entries = append(s.core.entries, crackLogEntry{level: level, msg: msg, err: err, keysAndValues: all})
-+}
-+
-+func (s *crackLogSink) WithValues(kvs ...any) logr.LogSink {
-+	return &crackLogSink{core: s.core, bound: append(append([]any(nil), s.bound...), kvs...)}
-+}
-+
-+func (s *crackLogSink) WithName(string) logr.LogSink { return s }
-+
-+// crackSampleCount reads the _count series of the crack duration histogram
-+// for one label combination: the number of observations recorded so far.
-+func crackSampleCount(t *testing.T, format,
-```
-
-**File**: `pkg/detectors/privatekey/privatekey.go` (modified, +17/-0)
-```diff
-@@ -14,6 +14,7 @@ import (
- 	"golang.org/x/crypto/ssh"
+ 	"time"
  
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+	logContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
+ 	"github.com/go-errors/errors"
+@@ -38,6 +39,16 @@ type Source struct {
+ 	sources.Progress
+ 	sources.CommonSourceUnitUnmarshaller
+ 	maxSymlinkDepth int
++
++	// pendingScans holds, for each root path, the scans started in walk order
++	// that are not yet part of the resume point. See startScan and finishScan.
++	pendingMu    sync.Mutex
++	pendingScans map[string][]pendingScan
++}
++
++type pendingScan struct {
++	path string
++	done bool
+ }
+ 
+ // Ensure the Source satisfies the interfaces at compile time
+@@ -237,21 +248,61 @@ func (s *Source) scanSymlink(
+ 		return nil
+ 	}
+ 
+-	// Use a single resumption key for the entire scan rooted at rootPath.
+-	// Resume checks are handled by the calling scanDir function.
+-	resumptionKey := rootPath
+-
+ 	if !fileInfo.Mode().Type().IsRegular() {
+ 		ctx.Logger().V(4).Info("skipping file", "path", resolvedPath, "reason", "not a regular file")
+ 		return nil
+ 	}
+ 	if err := s.scanFile(ctx, chunksChan, resolvedPath); err != nil {
+ 		ctx.Logger().Error(err, "error scanning file", "path", resolvedPath)
+ 	}
+-	s.SetEncodedResumeInfoFor(resumptionKey, cleanPath)
+ 	return nil
+ }
+ 
++// startScan records that the scan of path has started. It must be called in
++// walk order, which is the sorted order resumption relies on.
++func (s *Source) startScan(rootPath, path string) {
++	s.pendingMu.Lock()
++	defer s.pendingMu.Unlock()
++	if s.pendingScans == nil {
++		s.pendingScans = make(map[string][]pendingScan)
++	}
++	s.pendingScans[rootPath] = append(s.pendingScans[rootPath], pendingScan{path: path})
++}
++
++// finishScan marks path as done and moves the resume point forward, but only
++// past scans that are all done. Files are scanned by worker pools and can
++// finish out of order. Saving the last file that finished could skip an
++// earlier file that was still being scanned when the scanner restarted.
++func (s *Source) finishScan(rootPath, path string) {
++	s.pendingMu.Lock()
++	defer s.pendingMu.Unlock()
++
++	scans := s.pendingScans[rootPath]
++	for i := range scans {
++		if scans[i].path == path {
++			scans[i].done = true
++			break
++		}
++	}
++
++	resumePoint := ""
++	for len(scans) > 0 && scans[0].done {
++		resumePoint = scans[0].path
++		scans = scans[1:]
++	}
++
++	if len(scans) == 0 {
++		delete(s.pendingScans, rootPath)
++	} else {
++		s.pendingScans[rootPath] = scans
++	}
++
++	// Saved while holding the lock, so two finishes can't save out of order.
++	if resumePoint != "" {
++		s.SetEncodedResumeInfoFor(rootPath, resumePoint)
++	}
++}
++
+ // comparePathsForResume orders two cleaned paths the way a depth-first walk over
+ // os.ReadDir-sorted entries does: component by component. A raw string comparison
+ // is wrong here because the separator '/' (0x2F) sorts after characters that are
+@@ -286,10 +337,18 @@ func (s *Source) scanDir(
+ 	}
+ 
+ 	// Use a single resumption key for the entire scan rooted at rootPath.
+-	// The value stored is the full path of the last successfully scanned file.
++	// The value stored is the full path of the last entry such that it and
++	// every entry before it in walk order are done.
+ 	// This avoids accumulating separate entries for each subdirectory visited.
+-	resumptionKey := rootPath
+-	resumeAfter := s.GetEncodedResumeInfoFor(resumptionKey)
++	//
++	// A depth above 0 means we are inside a symlink target, which can be
++	// outside the root. Its paths can't be compared with the resume point, so
++	// resumption is off there. The symlink entry in the root is tracked instead.
++	trackResume := depth == 0
++	resumeAfter := ""
++	if trackResume {
++		resumeAfter = s.GetEncodedResumeInfoFor(rootPath)
++	}
+ 
+ 	// Only consider resumption if the resume point is within this directory's subtree.
+ 	// Since os.ReadDir returns entries sorted by filename:
+@@ -369,9 +428,15 @@ func (s *Source) scanDir(
+ 		}
+ 
+ 		if entry.Type()&os.ModeSymlink != 0 {
++			if trackResume {
++				s.startScan(rootPath, entryPath)
++			}
+ 			if err := s.scanSymlink(ctx, chunksChan, rootPath, depth, entryPath); err != nil {
+ 				ctx.Logger().Error(err, "error scanning symlink", "path", entryPath)
+ 			}
++			if trackResume {
++				s.finishScan(rootPath, entryPath)
++			}
+ 		} else if entry.IsDir() {
+ 			if err := s.scanDir(ctx, chunksChan, rootPath, depth, entryPath); err != nil {
+ 				ctx.Logger().Error(err, "error scanning directory", "path", entryPath)
+@@ -381,11 +446,16 @@ func (s *Source) scanDir(
+ 				ctx.Logger().V(4).Info("skipping file", "path", entryPath, "reason", "not a regular file")
+ 				continue
+ 			}
++			if trackResume {
++				s.startScan(rootPath, entryPath)
++			}
+ 			workerPool.Go(func() error {
+ 				if err := s.scanFile(ctx, chunksChan, entryPath); err != nil {
+ 					ctx.Logger().Error(err, "error scanning file", "path", entryPath)
+ 				}
+-				s.SetEncodedResumeInfoFor(resumptionKey, entryPath)
++				if trackResume {
++					s.finishScan(rootPath, entryPath)
++				}
+ 				return nil
+ 			})
+ 		}
+```
+
+**File**: `pkg/sources/filesystem/filesystem_resume_test.go` (modified, +96/-0)
+```diff
+@@ -4,6 +4,7 @@ import (
+ 	"encoding/json"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -13,6 +14,7 @@ import (
+ 	trContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/sourcestest"
  )
-@@ -79,7 +80,23 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
- 		parsedKey, err := ssh.ParseRawPrivateKey([]byte(token))
- 		if err != nil && strings.Contains(err.Error(), "private key is passphrase protected") {
- 			s1.ExtraData["encrypted"] = "true"
-+			// Instrument the passphrase walk: the key's own header says how
-+			// expensive each attempt is (the KDF round count is chosen by
-+			// the key's author), which is the cost the engine-level metrics
-+			// cannot attribute. crackMetricLabels reads the same header
-+			// addKeyMetadata parses for the finding's ExtraData, so a
-+			// metric series and a finding always describe the same key.
-+			// The per-walk attempt count is deliberately absent from the
-+			// log: on a cracked key it is the passphrase's position in the
-+			// wordlist, so the attempts counter's aggregate carries it.
-+			crackStart := time.Now()
- 			parsedKey, passphrase, err = Crack(ctx, []byte(token))
-+			crackElapsed := time.Since(crackStart)
-+			crackDuration.WithLabelValues(crackMetricLabels([]byte(token))).Observe(crackElapsed.Seconds())
-+			logContext.AddLogger(ctx).Logger().WithName("privatekey").V(2).Info(crackLogMsg,
-+				"outcome", crackOutcome(err),
-+				"duration", crackElapsed.String(),
-+			)
- 			if err != nil {
- 				// The key is encrypted but could not be cracked: the
- 				// passphrase is not in the wordlist, the key's KDF exceeded
-```
-
-**File**: `pkg/detectors/privatekey/testdata/README.md` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+# Test fixtures
+ 
+ // TestResumptionInChunksAfterRestart guards against a regression where a
+@@ -93,3 +95,97 @@ func TestResumptionInChunksAfterRestart(t *testing.T) {
+ 	assert.True(t, scannedFiles[filesByDir["ddd"]],
+ 		"ddd/file.txt should have been scanned (after resume point)")
+ }
 +
-+Every key here was generated with ssh-keygen solely for the package tests;
-+none is or was a real key.
++func TestResumePointWaitsForEarlierScans(t *testing.T) {
++	s := Source{}
++	root := "/root"
++	s.startScan(root, "/root/a.txt")
++	s.startScan(root, "/root/b.txt")
 +
-+- `encrypted_openssh_ed25519_a16`: OpenSSH ed25519 key encrypted with bcrypt
-+  at 16 KDF rounds, passphrase `trufflehog-test-fixture` (not in the
-+  detector's wordlist, so cracking it exercises the uncrackable path).
-+- `encrypted_openssh_ed25519_a2048`: same at 2048 rounds. Parse-only: no test
-+  cracks it, because each bcrypt attempt at 2048 rounds costs seconds.
-+- `encrypted_pem_rsa`: legacy PEM-format RSA key (traditional DEK-Info
-+  encryption), passphrase `trufflehog-test-fixture`.
-+- `unencrypted_openssh_ed25519`: unencrypted OpenSSH ed25519 key.
-+- `crackable_openssh_ed25519_a16`: OpenSSH ed25519 key at 16 rounds whose
-+  passphrase sits at the head of the detector's built-in wordlist, so a test
-+  crack succeeds after a few attempts.
-+- `truncated_openssh_garbage`: the a16 key's binary body cut off inside the
-+  header, so the metadata parser meets a truncated, hostile-shaped input.
-```
-
-**File**: `pkg/detectors/privatekey/testdata/crackable_openssh_ed25519_a16` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+-----BEGIN OPENSSH PRIVATE KEY-----
-+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCzRyehu8
-+NFotp5X5EuHPU+AAAAEAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAICCZ94K1sj2eC7g1
-+xZQsqh8jtDwVhbpc43jnceoyzhPuAAAAsDsgHCi8QclqaLItefXsa/7jtC3KAnoXc7hITQ
-+h7vilnS2ad/0R3uACSQtonuI9fINEGtvkR6gr4KVChNwP/+W6xistcqCp7mMOTmFQZJDwk
-+5m5u286dEwJOJIQ8koB1KLaylMmQ/jZUolbTCf40FAH8PKik+J+bWQss5YOzNT2vLN0oZS
-+1wQYHZYSUvYQb6h/RZ+fcqafHRrF++N4DesaSJBFQgy/GFT9iVNrDS61CH
-+-----END OPENSSH PRIVATE KEY-----
-```
-
-**File**: `pkg/detectors/privatekey/testdata/encrypted_openssh_ed25519_a16` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+-----BEGIN OPENSSH PRIVATE KEY-----
-+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABChcYCjuG
-+K3XBzEZig/uPlCAAAAEAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIBsuQNLFc85yZcOM
-+GmNL8Bn3Nh+lh/+gWA4CQ6ojl7UuAAAAsHuE/kr3gvXT/IK6k/fa9kqvnjzP9WOdMEyy+v
-+KqeXMojloXcqeQSGnTNp+Oi5tQC6MQRjnKCwfqnqG0uWNxyZiGRyuP/4L7pzuO7ivMnzJ7
-+wWq4+5bBXy1ivyS239vAOa/YBR5P3faigaLzNenS+7Fdyst1m/q93dF7DLvfCEb/Y8/dcZ
-+YcCFrbyU/rGE+5WYLSHet7IagkZPKzxiyBoLros4Voq4tIKcxcgGSzL362
-+-----END OPENSSH PRIVATE KEY-----
-```
-
-**File**: `pkg/detectors/privatekey/testdata/encrypted_openssh_ed25519_a2048` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+-----BEGIN OPENSSH PRIVATE KEY-----
-+b3BlbnNzaC1rZXktdjEAAAAACmFlczI1Ni1jdHIAAAAGYmNyeXB0AAAAGAAAABCx6V+1Mm
-+ZxcG6P1Yb08fb5AAAIAAAAAAEAAAAzAAAAC3NzaC1lZDI1NTE5AAAAIENzdIBHX5DoJNb/
-+QmHJViE5FCKyHr3g140mdGsK9n55AAAAsLNU6S0aQ01PxpKaceIwiSdPU6GuvyNL8V0h2E
-+cqatetF2TQ0QNwc0cwIsrqkmrXk+aD/VwbhLw2NEzYvMeHkppgNFh1Ov92wNxmDJL27a4e
-+BfS2xd0Gqm24NAe0O/Af5gpKeiAe350hTvYoR00swjB3huXIWL8ooXJ8YujDAEmmulDDn2
-+Mj8AO9mY/kgyn9VTokr04U6CdlqAPIpp77tzHhbe12/tgvAWg8umHPYTMi
-+-----END OPENSSH PRIVATE KEY-----
++	s.finishScan(root, "/root/b.txt")
++	assert.Empty(t, s.GetEncodedResumeInfoFor(root), "a.txt is still running, so the resume point must not move past it")
++
++	s.finishScan(root, "/root/a.txt")
++	assert.Equal(t, "/root/b.txt", s.GetEncodedResumeInfoFor(root))
++}
++
++// TestResumePointNotAheadOfRunningFile scans a big file next to a small file
++// in a subdirectory. The small file finishes first, but while the big file is
++// still being scanned the resume point must not move past it.
++func TestResumePointNotAheadOfRunningFile(t *testing.T) {
++	ctx := trContext.Background()
++	root := t.TempDir()
++	bigFile := filepath.Join(root, "a.txt")
++	require.NoError(t, os.WriteFile(bigFile, []byte(strings.Repeat("hello world line\n", 1_000_000)), 0644))
++	require.NoError(t, os.Mkdir(filepath.Join(root, "b"), 0755))
++	smallFile := filepath.Join(root, "b", "x.txt")
++	require.NoError(t, os.WriteFile(smallFile, []byte("small"), 0644))
++
++	conn, err := anypb.New(&sourcespb.Filesystem{Paths: []string{root}})
++	require.NoError(t, err)
++	s := Source{}
++	require.NoError(t, s.Init(ctx, "test resume order", 0, 0, false, conn, 2))
++
++	chunksCh := make(chan *sources.Chunk)
++	go func() {
++		defer close(chunksCh)
++		assert.NoError(t, s.Chunks(ctx, chunksCh))
++	}()
++
++	// The big file can only finish after its last chunk is read here, so the
++	// resume point seen with every other chunk of it was set while it was running.
++	var resumeWhileBigFileRuns []string
++	for chunk := range chunksCh {
++		if chunk.SourceMetadata.GetFilesystem().GetFile() == bigFile {
++			resumeWhileBigFileRuns = append(resumeWhileBigFileRuns, s.GetEncodedResumeInfoFor(root))
++		}
++	}
++	require.Greater(t, len(resumeWhileBigFileRuns), 1, "the big file should give more than one chunk")
++	resumeWhileBigFileRuns = resumeWhileBigFileRuns[:len(resumeWhileBigFileRuns)-1]
++	for _, resumePoint := range resumeWhileBigFileRuns {
++		if resumePoint == smallFile {
++			t.Fatalf("resume point moved to %s while %s was still being scanned", smallFile, bigFile)
++		}
++	}
++}
++
++// TestResumptionWithSymlinkedDirectory checks that a symlinked directory is
++// saved as the symlink path in the root, not as a path in its target, which
++// can be outside the root.
++func TestResumptionWithSymlinkedDirectory(t *testing.T) {
++	ctx := trContext.Background()
++	base := t.TempDir()
++	root := filepath.Join(base, "root")
++	target := filepath.Join(base, "zzz")
++	require.NoError(t, os.Mkdir(root, 0755))
++	require.NoError(t, os.Mkdir(target, 0755))
++	require.NoError(t, os.WriteFile(filepath.Join(root, "a.txt"), []byte("a"), 0644))
++	require.NoError(t, os.WriteFile(filepath.Join(target, "f.txt"), []byte("f"), 0644))
++	require.NoError(t, os.Symlink(target, filepath.Join(root, "link")))
++
++	conn, err := anypb.New(&sourcespb.Filesystem{MaxSymlinkDepth: 2})
++	require.NoError(t, err)
++
++	// scanDir is called directly because scanRootPath clears the resume point
++	// once the root is done.
++	first := Source{}
++	require.NoError(t, first.Init(ctx, "test symlink resume", 0, 0, false, conn, 1))
++	require.NoError(t, first.scanDir(ctx, make(chan *sources.Chunk, 10), root, 0, root))
++	resumePoint := first.GetEncodedResumeInfoFor(root)
++	assert.Equal(t, filepath.Join(root, "link"), resumePoint)
++
++	// After a restart, only the file added after the symlink is left to scan.
++	newFile := filepath.Join(root, "m.txt")
++	require.NoError(t, os.WriteFile(newFile, []byte("m"), 0644))
++	second := Source{}
++	require.NoError(t, second.Init(ctx, "test symlink resume", 0, 0, false, conn, 1))
++	second.SetEncodedResumeInfoFor(root, resumePoint)
++
++	reporter := sourcestest.TestReporter{}
++	require.NoError(t, second.ChunkUnit(ctx, sources.CommonSourceUnit{ID: root}, &reporter))
++	var scanned []string
++	for _, chunk := range reporter.Chunks {
++		scanned = append(scanned, chunk.SourceMetadata.GetFilesystem().GetFile())
++	}
++	assert.Equal(t, []string{newFile}, scanned)
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1707,61 +1532,33 @@ mirror structs, so a metric series and a finding's Ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Record crack duration and key metadata in the PrivateKey detector
+## X. filesystem resumption skipping unscanned files
 
 **RULE**:
-When implementing operations in `pkg/detectors/privatekey/cracker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/filesystem/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf9a229e`: Record crack duration and key metadata in the PrivateKey detector. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `539214fd`: filesystem resumption skipping unscanned files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/privatekey/cracker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/filesystem/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Outcome values for the crack log line's outcome field.
-const (
-	crackOutcomeCracked      = "cracked"
-	crackOutcomeUncrackable  = "uncrackable"
-	crackOutcomeFailed       = "failed"
-	crackOutcomeTooExpensive = "too_expensive"
-	crackOutcomeAborted      = "aborted"
-)
-
-// crackLogMsg is the static message of the crack log line; its dynamic
-// fields carry the detail.
-const crackLogMsg = "private key crack attempt finished"
-
-// crackOutcome classifies a crack result for logging: "cracked" when a
-// passphrase was recovered, "uncrackable" when the wordlist was exhausted
-// without one, "failed" when a parse error ended the walk after one or
-// more attempts, "too_expensive" when the KDF cap refused the key before
-// any attempt, and "aborted" when the walk was stopped by its context
-// before either end.
-func crackOutcome(err error) string {
-	switch {
-	case err == nil:
-		return crackOutcomeCracked
-	case errors.Is(err, ErrUncrackable):
-		return crackOutcomeUncrackable
-	case errors.Is(err, ErrKDFTooExpensive):
-		return crackOutcomeTooExpensive
-	case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
-		return crackOutcomeAborted
-	default:
-		return crackOutcomeFail
+7. **Progress Tracking**: For each path you give, a resume point is saved. It only moves forward when a file and every file before it in sorted order are done, so a restart never skips a file that was still being scanned. A followed symlink counts as one item and is saved once everything it points to is scanned
+**Solution**: The resume point is a path, and files that sort before it are skipped after a restart. Files added or renamed between runs that sort before the resume point are skipped. Files that finished just before the restart, but sort after a file that was still running, are scanned again. A path you give that is itself a symlink has no resume progress and is scanned again from the start.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+7. **Progress Tracking**: The path of the last file scanned in each directory is saved, so a scan that stops can resume from that point
+**Solution**: Resume tracking saves the last file scanned inside each directory. If the directory contents changed between runs, the resume point may no longer line up with the same files.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf9a229e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `539214fd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "cf9a229e",
+    "sourceVersion": "539214fd",
     "license": "AGPL-3.0",
-    "contentHash": "fe489675d5d6965ae89f7a9f12ff8003973629803d26de6c133588860c90dce2",
-    "lastHarvestedAt": "2026-12-09T00:56:37.783Z",
+    "contentHash": "a2ae92ff78e5143155d905141fcd4713a9d4c563cb4f04d0ab75e0f7ad8aed58",
+    "lastHarvestedAt": "2026-12-09T06:14:16.743Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -12253,10 +12253,10 @@
     "repository": "sceneview/sceneview",
     "platform": "github",
     "sourceUrl": "https://github.com/sceneview/sceneview",
-    "sourceVersion": "cd4f0811",
+    "sourceVersion": "b87439ef",
     "license": "Apache-2.0",
-    "contentHash": "ade8da2745b5f7207195483e1f204842c263de1d6e71fcc96cf4d91d717e7bfb",
-    "lastHarvestedAt": "2026-12-06T04:51:12.671Z",
+    "contentHash": "69fd4750fc2ce421d956ccdd40996ed536461eccf3b5603d1d304e61bdfdfe06",
+    "lastHarvestedAt": "2026-12-09T06:14:12.760Z",
     "learningId": "learn-github-sceneview-sceneview"
   },
   "hf-tencent-qwen3.8-27b-dspine-b16": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
-    "lastHarvestedAt": "2026-12-04T16:47:34.579Z",
+    "contentHash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
+    "lastHarvestedAt": "2026-12-09T06:14:04.738Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

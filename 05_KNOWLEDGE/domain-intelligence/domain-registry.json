@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T06:03:50.782Z",
+  "last_updated": "2026-12-09T06:14:24.515Z",
   "total_records": 3660,
   "domains": {
     "A": {
@@ -14374,8 +14374,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "2b8139bf4fd221466ebab56a0d74aeb0af49b34be57527bfb1456daaef51c96c",
-      "created_at": "2026-12-09T00:56:38.555Z"
+      "content_hash": "4cfc7318373001fe914aade85e2c63f9ac1da526264adb83365e68f4c4e9a3d9",
+      "created_at": "2026-12-09T06:14:17.320Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -14592,8 +14592,8 @@
       "title": "Quality & Verification Intelligence: sceneview/sceneview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-quality-verification-intelligence-sceneview-sceneview-core-i.md",
       "repository": "sceneview/sceneview",
-      "content_hash": "a9a509db99f5e421fb74c31aaeaa936069f5a666e8506b9ea45b0a294dae569c",
-      "created_at": "2026-12-06T04:51:13.254Z"
+      "content_hash": "f6d8827250de5464d08c468048ff58963a03f2d2f126178f9f4a1d1ab2da9824",
+      "created_at": "2026-12-09T06:14:13.365Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-core-invariants",
@@ -14670,8 +14670,8 @@
       "title": "Quality & Verification Intelligence: sceneview-sceneview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-sceneview-sceneview-learnings-quality-verification-intelligence-sceneview-scenev.md",
       "repository": "sceneview-sceneview-learnings",
-      "content_hash": "481cd69bef26b05aa96f52d0b7afb196da1fc79722f8a35c3b8d3d1589b03cfb",
-      "created_at": "2026-12-06T04:51:21.780Z"
+      "content_hash": "71066990ada90aa2586454576c7c53fc012571d0fa239eb958eb3d1fc0140553",
+      "created_at": "2026-12-09T06:14:22.452Z"
     },
     "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-higress-group-higress-learnings-core-invariants",
@@ -24118,8 +24118,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "b4f02a506d5e15ef23a15203ecdd391a7b26902d099b337db84ec4864e112003",
-      "created_at": "2026-12-08T19:30:03.733Z"
+      "content_hash": "a118525618528aed6026b1da9384bde262fb3badc076d54bdf036453c5d20e41",
+      "created_at": "2026-12-09T06:14:24.515Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -30006,8 +30006,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "259f832eb8774dab8ee1b40cc6d8e4782783ce78cb0d5ba057c94fe3d7376c8a",
-      "created_at": "2026-12-04T16:47:34.862Z"
+      "content_hash": "b74c612b80d12053019f2c4bdc6dafe4499b79a261ca7a427f15c08b2491bf06",
+      "created_at": "2026-12-09T06:14:05.032Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -30033,8 +30033,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "e3377f3c4e1c63a91364108ffcb3a2ec148398bff627b7e9f59ce469c062baad",
-      "created_at": "2026-12-04T16:47:47.653Z"
+      "content_hash": "e86b7d3e9d28a94bd79a4a04859072020c70e8eaa680fa2ef17b5f66697ee29a",
+      "created_at": "2026-12-09T06:14:20.906Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",

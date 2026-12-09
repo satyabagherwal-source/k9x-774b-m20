@@ -17428,3 +17428,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-09T06:03:25.644Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `70251677` | Multi-dimensional audit evidence | 2026-12-09T06:03:36.758Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `79694317` | Multi-dimensional audit evidence | 2026-12-09T06:03:43.176Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-09T06:14:04.738Z |
+| `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `b87439ef` | Multi-dimensional audit evidence | 2026-12-09T06:14:12.760Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `539214fd` | Multi-dimensional audit evidence | 2026-12-09T06:14:16.743Z |
