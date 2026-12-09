@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T15:59:33.092Z",
+  "last_updated": "2026-12-09T16:14:49.338Z",
   "total_records": 3720,
   "domains": {
     "A": {
@@ -13006,8 +13006,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "d852ac99584108c3724b543388cf33adac29c8641f7e0e39ac8d7b4706396245",
-      "created_at": "2026-12-04T05:05:32.851Z"
+      "content_hash": "b929d342f7503a2212b08a44683525c1b2090e85a429445b6f2edfc4724d5073",
+      "created_at": "2026-12-09T16:14:42.013Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -13024,8 +13024,8 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-learnings-architecture-intelligence-infiniflow-infinity-lear.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "5b467458da8f2e2c833cb3f3ce0f093d6496296c51a9f4015e1aa55ac134929c",
-      "created_at": "2026-11-25T00:08:38.322Z"
+      "content_hash": "f683b188ee45ababb00d4b569569babd5814ed7a2555f47b9141b8d3373a506a",
+      "created_at": "2026-12-09T16:14:47.419Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-learnings-cor",
@@ -16511,8 +16511,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "2a6bb2ff574360adca5ee26bb4127303728dbf3f20287a1eb3a6d10f524c3dc0",
-      "created_at": "2026-12-09T15:29:38.181Z"
+      "content_hash": "7412e1c1e11bbf586c37a2d532f2904e431dc019034daba5ee9ee642f23c8ad3",
+      "created_at": "2026-12-09T16:14:49.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -58602,8 +58602,8 @@
       "title": "Research & Knowledge Intelligence: ai-coustics/quail-voice-focus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-research-knowledge-intelligence-ai-coustics-qua.md",
       "repository": "ai-coustics/quail-voice-focus",
-      "content_hash": "b6089e1223f71748c82437e5c5cebd45c977ebb4630e5ec7d0331f4d7f717741",
-      "created_at": "2026-12-05T00:45:55.750Z"
+      "content_hash": "8bd3f5d62de0019c6d4d35eada899fe06bbd6aabab7f64c0e0b5070f65271f0f",
+      "created_at": "2026-12-09T16:14:26.695Z"
     },
     "DOM-E-2813242A": {
       "record_id": "DOM-E-2813242A",
@@ -58659,8 +58659,8 @@
       "title": "Research & Knowledge Intelligence: hf-ai-coustics-quail-voice-focus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-coustics-quail-voice-focus-learnings-research-knowledge-intelligence-hf-ai.md",
       "repository": "hf-ai-coustics-quail-voice-focus-learnings",
-      "content_hash": "2aee91f881e249cc17afac4d9b4f9e58aada7214ffaacade9b2444f53f6b1c95",
-      "created_at": "2026-12-05T00:46:40.770Z"
+      "content_hash": "b96f54955b018da64b98fa9039dcea3c8899981b059ef8666b4b83981576cec5",
+      "created_at": "2026-12-09T16:14:46.016Z"
     },
     "domain_intelligence-design-intelligence-automattic-harper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-automattic-harper-core-invariants",

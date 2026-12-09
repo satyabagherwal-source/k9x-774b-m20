@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T00:08:38.045Z",
+  "timestamp": "2026-12-09T16:14:46.868Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T00:08:38.045Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T16:14:46.868Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow-infinity-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `75bc1f15`  
+> **Source Version**: `84a783a8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T00:08:29.343Z  
+> **Timestamp**: 2026-12-09T16:14:39.292Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:08:29.336Z  
+> **Harvest Timestamp**: 2026-12-09T16:14:39.285Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4773 stars
+- **Stars / Engagement**: 4791 stars
 
 ---
 
@@ -838,7 +838,12 @@ import {
   showTableSegments
 } from '../actions';
 import { PureDatabaseRouteParams, TreeParentId } from './interface';
-import { buildLeafData, getParentIdById, updateTreeData } from './utils';
+import {
+  buildLeafData,
+  splitTableNodeId,
+  tableNodeId,
+  updateTreeData
+} from './utils';
 
 export const useHandleClickTreeName = () => {
   const router = useRouter();
@@ -856,9 +861,10 @@ export const useHandleClickTreeName = () => {
       data: INode[];
     }) => {
       if (level === 3) {
-        const databaseId = getParentIdById(data, parent);
-        if (databaseId) {
-          router.push(`/database/${databaseId}/table/${parent}?tab=${name}`);
+        // `parent` is the table node's `${database}.${table}` id.
+        const { databaseName, tableName } = splitTableNodeId(String(parent));
+        if (databaseName && tableName) {
+          router.push(`/database/${databaseName}/table/${tableName}?tab=${name}`);
         }
       }
     },
@@ -913,18 +919,26 @@ export const useBuildTreeData = () => {
 
   const fetchTables = useCallback(async (databaseName: string) => {
     const ret = await listTable(databaseName);
-    const tables = ret?.tables ?? ret?.table_names ?? [];
+    // The REST route answers both shapes: `tables` is an array of
+    // `{name, table_name}` objects and `table_names` a flat array of strings.
+    // Taking `tables` first and using its elements as names rendered
+    // `[object Object]` as a React child and broke the whole tree.
+    const raw = ret?.tables ?? ret?.table_names ?? [];
+    const tables: string[] = (raw as Array<string | { name?: string; table_name?: string }>)
+      .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
+      .filter((x) => x.length > 0);
     if (tables.length > 0) {
       setData((value) => {
         const tablePropertyList: INode[] = [];
         const tableList = tables.map((x: string) => {
-          const leafs = buildLeafData(x);
+          const id = tableNodeId(databaseName, x);
+          const leafs = buildLeafData(id);
           tablePropertyList.push(...leafs);
 
           return {
             name: x,
             children: leafs.map((x) => x.id),
-            id: x,
+            id,
             parent: databaseName,
             isBranch: true
           };
@@ -957,7 +971,11 @@ export const useBuildTreeData = () => {
       return;
     }
 
-    await fetchTables(element.id as string);
+    // Only a database node loads children; a table node's leaves are built
+    // when its database is expanded.
+    if (element.parent === 0) {
+      await fetchTables(element.id as string);
+    }
 
     return undefined;
   };
@@ -1083,6 +1101,20 @@ export const updateTreeData = (
     return node;
   });
   return data.concat(children);
+};
+
+// A tree id has to be unique across databases: two databases may both hold a
+// table called `t`, and the flat `INode[]` would then contain two nodes with
+// id `t`. Table nodes therefore carry `${database}.${table}` and their leaf
+// children `${Leaf}-${database}.${table}`.
+export const tableNodeId = (databaseName: string, tableName: string) =>
+  `${databaseName}.${tableName}`;
+
+export const splitTableNodeId = (id: string) => {
+  const at = id.indexOf('.');
+  return at < 0
+    ? { databaseName: id, tableName: '' }
+    : { databaseName: id.slice(0, at), tableName: id.slice(at + 1) };
 };
 
 export const buildLeafData = (parent: string) => {
@@ -1356,11 +1388,11 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3552** (2026-11-16): **[Bug] OpenCC sp_seg SIGSEGV during concurrent RAG fulltext indexing on v0.7.4**
-  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  v0.7.4 / e1bd341a2083f092f83face1d28443f8a341cd8e (official x64-v2 image; protocol 37)  ### Other environment information  ```Markdown  ```  ### Actual behavior and How to reproduce it  ## Summary  We observed an Infinity **v0.7.4** native SIGSEGV in OpenCC `sp_seg`, called from a RAG fulltext indexing worker. The inserting client subsequently timed out waiting for its Thrift reply.  We reviewed v0.7.5 source, but have **not run the workload on v0.7.5**. We are asking whether the remaining OpenCC shared-state path is safe or covered by another fix. This report does not claim a reproduced v0.7.5 regression, a confirmed data race, or a deterministic minimal reproducer.  ## Version and environment  - Image tag: `infiniflow/infinity:v0.7.4-x64-v2`. - Local Docker image ID: `sha256:223e5e12bfad4d35a1862cb21fbe58f9b00f5b30e760dfe94cb45d6311bb3d02` (an image ID, not a registry manifest digest). - Startup: `0.7.4`, `v0.7.4-0-e1bd341`, `RelWithDebInfo`, SIMD `sse2`. - Linux x86_64 container, Ubuntu 22.04 runtime, Docker Desktop/WSL2 on Windows. - Container limits: 2 CPU / 2 GiB; fresh independent data volume per run. - Java 21 custom Thrift client, **protocol index 37**, one connection/one sequential writer; fulltext flag 31. This was not a test of the official Python SDK. - Fulltext building workers: default 12 in the OpenCC-crash run; 1 in separate diagnostic contro
+- **Issue #3646** (2026-12-09): **[Bug]: Rust HNSW recovery skips unsealed rows after SIGKILL**
+  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  9d3f9a535dbf722b148f796db5465f387970a049e2157555ae4de04de1325ceb  ### Other environment information  ```Markdown - Linux, with the test data directory on an NTFS SSD mounted using ntfs3. - Go load test scenario L/100: 58 tables, 83,408 planned rows, and 64 Thrift clients. - HNSW indexes created before ingest on the q_1024_vec column, declared as EMBEDDING(FLOAT,1024). ```  ### Actual behavior and How to reproduce it  After the Rust Infinity server is killed during batch ingest and restarted against the same data directory, it accepts queries but reports that valid vector rows remain uncovered by HNSW. One table reported 896 uncovered rows:  mem index recovery: <database>.ragflow_lt_00001.vec_idx (HNSW) column q_1024_vec is not stored as a decodable vector; the 896 uncovered row(s) wait for a rebuild  The issue was observed with a restart harness that runs the existing Go workload and sent its first SIGKILL during P1 ingest. The following manual steps use the regular load-test entry point:  1. Start a dedicated Rust Infinity server with a fresh data directory. Record the server PID, Thrift address, and data directory. 2. In tools/loadtest, configure LT_SERVER, LT_MAPPING, LT_MODEL, and LT_WIKI. Set LT_SCENARIO=L/100 and LT_KEEP_TABLES=1. Leave LT_INDEX_LAST unset so HNSW is created before ingest. 3. Run go test -count=1 -v -timeout 2h -run '^TestLoadTest$'. 4.
 
-- **Issue #3531** (2026-11-16): **[Bug]: `wal_flush = "flush_at_once"` never syncs the WAL; acknowledged databases, tables and rows are lost after a power failure**
-  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  main 5d27942c049d49039557cd357436ae51391d1575 (image `infiniflow/infinity:nightly-x64-v2` of 2026-10-18: "Release: 0.7.4 build on 2026-10-18 ... from branch: main, commit-id: -0-5d27942"), and v0.7.4 (`infiniflow/infinity:v0.7.4-x64-v2`).  ### Other environment information  ```Markdown - Hardware parameters: x86_64, 40 cores, 187 GB RAM - OS type: Linux 5.15 (Ubuntu), ext4, Docker - Others: standalone server, the shipped infinity_conf.toml with one change: [wal] wal_flush = "flush_at_once"   (GET /configs reports "wal_flush": "FlushAtOnce") ```  ### Actual behavior and How to reproduce it   The configuration documents `wal_flush` as:  ``` # flush_at_once: write and flush log each commit # only_write: write log, OS control when to flush the log, default # flush_per_second: logs are written after each commit and flushed to disk per second. ```  (docs/references/configurations.mdx: "Controls how the WAL manager flushes its logs to disk".) With `flush_at_once`, a commit that has been acknowledged should survive a power failure or OS crash. It does not: the WAL is an `std::ofstream`, and after writing a group of commit entries `WalManager::NewFlush()` only calls `ofs_.flush()`, which moves the stream buffer into the kernel page cache; nothing ever calls `fsync`/`fdatasync` on `wal.log`. A trace of the server (`strace -f -y -p <pid> -e trace=openat,write,pwrite64,w
+- **Issue #3586** (2026-11-26): **[Bug]:  Rust port: SIFT/GIST 1M HNSW query performance, recall differences, and peak RSS issues**
+  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  e7db7afb80d782150d413f366f85a953830d1332  ### Other environment information  ```Markdown CPU：AMD Ryzen 7 H 260 w/ Radeon 780M Graphics，8 核 16 线程 内存 / Swap：30 GiB RAM / 8 GiB Swap 系统：Ubuntu 26.04 LTS，Linux 7.0.0-38-generic  两端均为 Release 构建，单次只运行一端引擎，使用独立空数据库；同数据、同 SQL、同参数，索引编码均为 plain。 ```  ### Actual behavior and How to reproduce it  在 SIFT / GIST 1M HNSW 基准中观察到以下三个问题。下表为实测范围。  一、Rust 查询延迟更高、QPS 更低  数据集 | 指标 | C++                 | Rust                | Rust/C++ 比值 --          | --     | --                       | --                      | -- SIFT     | p50 | 0.57–0.59 ms | 1.45–1.52 ms | 2.46–2.64× SIFT     | p95 | 0.79–0.89 ms | 1.68–2.06 ms | 2.13–2.32× SIFT     | QPS | 1646–1660     | 647–701          | 2.35–2.57× GIST    | p50  | 1.82–1.84 ms | 3.85–4.14 ms | 2.09–2.27× GIST    | p95  | 2.36–2.48 ms | 4.46–4.92 ms |  1.80–2.08× GIST    | QPS | 542–547          | 244–261         | 2.08–2.24×  上述指标均超出 1.5× 性能观察线  二、recall@100 绝对差超过 0.01，但 Rust 更高  | 数据集 | C++ | Rust | Rust − C++ | |---|---:|---:|---:| | SIFT | 0.9832–0.9838 | 0.9953–0.9963 | +0.0115～+0.0131 | | GIST | 0.8684–0.8696 | 0.9355–0.9413 | +0.0659～+0.0729 |  按“绝对差 ≤0.01”的验收口径，两组均超线，但并非 Rust 召回退化。 由于 Rust 召回更高，上述查询性能倍数不代表同等召回率下的性能差距。  三、Rust 峰值 RSS 更高  | 数据集 | 指标 | C++ | Rust | Rust/C++ | |---|---|---:|---:|---:| | SIFT | 峰值 RSS | 1.89–1.91 GiB | 3.54 GiB | 1.85–1.87× | | SIFT | 稳态 RSS | 1.26–1.29
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1377,518 +1409,733 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75bc1f15` (2026-11-24)
-**Commit Message**: rust_engine: align COPY/JSONL import, fulltext chunks & query parsing, and optimize WAND (#3587)
+### Incident Patch 1: `84a783a8` (2026-12-09)
+**Commit Message**: fix(storage): recover unsealed vector rows after restart (#3649)
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +5/-14)
+**File**: `rust_engine/crates/catalog/src/layout.rs` (modified, +49/-27)
 ```diff
-@@ -1483,20 +1483,11 @@ impl Engine {
-         }
+@@ -2708,7 +2708,7 @@ pub fn append_index_chunk(
+     chunk: &IndexChunk,
+ ) -> Result<usize> {
+     let idx_str = index.index_id.to_string();
+-    let mut written = 0usize;
++    let mut batch = Vec::with_capacity(5);
+     // `AddSegmentIndexID1`: the pair exists from the moment a chunk does.
+     let seg_key =
+         key::catalog_index_segment_key(&set.db_id, &set.table_id, &idx_str, index.segment_id);
+@@ -2720,8 +2720,10 @@ pub fn append_index_chunk(
+             (Some(a), None) | (None, Some(a)) => a,
+             (None, None) => CPP_MIRROR_TS,
+         };
+-        store.put(seg_key.as_bytes(), paired_ts.to_string().as_bytes())?;
+-        written += 1;
++        batch.push((
++            seg_key.into_bytes(),
++            Some(paired_ts.to_string().into_bytes()),
++        ));
      }
- 
--    /// Maintains declared indexes on insert.
--    pub(crate) fn update_indexes_on_insert(
--        &self,
--        table: &str,
--        seq: usize,
--        values: &[Literal],
--        schema: &[String],
--    ) -> Result<()> {
--        let targets = self.secondary_targets(table, schema);
--        self.insert_secondary_keys(&targets, seq, values)
--    }
--
--    /// [`Self::update_indexes_on_insert`] with the targets already resolved, for
--    /// a bulk load that resolves them once per batch.
-+    /// Feeds one row into every secondary index of `table`, resolving the
-+    /// targets first.
-+    ///
-+    /// Kept for the statement paths that insert one row at a time; a bulk load
-+    /// resolves the targets once and calls [`Self::insert_secondary_keys`].
-     pub(crate) fn insert_secondary_keys(
-         &self,
-         targets: &[SecondaryTarget],
-```
-
-**File**: `rust_engine/crates/executor/src/engine/import.rs` (modified, +113/-75)
-```diff
-@@ -404,14 +404,25 @@ impl Engine {
-                     }
-                     continue;
-                 }
--                // One allocation per cell, not two: `normalize_cell` hands back
--                // the field unchanged for the plain numeric/text cells that
-+                // A text cell keeps the file's bytes (the reference stores the
-+                // raw `string_view`), so only a parsed type is trimmed. One
-+                // allocation per cell, not two: `normalize_cell_cow` hands the
-+                // field back unchanged for the plain numeric/text cells that
-                 // make up most of a `COPY`.
-                 let mut cells: Vec<String> = fields
-                     .into_iter()
--                    .map(|f| match normalize_cell_cow(&f) {
--                        std::borrow::Cow::Borrowed(_) => f,
--                        std::borrow::Cow::Owned(o) => o,
-+                    .enumerate()
-+                    .map(|(i, f)| {
-+                        let trim = types_for_scan
-+                            .get(i)
-+                            .is_none_or(|t| !super::types::is_text_type(t));
-+                        let normalize_vector = types_for_scan.get(i).is_none_or(|t| {
-+                            !super::types::is_text_type(t) && !super::types::is_json_type(t)
-+                        });
-+                        match super::state::normalize_csv_cell_cow(&f, trim, normalize_vector) {
-+                            std::borrow::Cow::Borrowed(_) => f,
-+                            std::borrow::Cow::Owned(o) => o,
-+                        }
-                     })
-                     .collect();
-                 if cells.len() > types_for_scan.len() {
-@@ -525,6 +536,19 @@ impl Engine {
-                         for (seq, texts) in &texts_by_row {
-                             self.note_ivf_insert(table, *seq as u64, texts);
-                         }
-+                        // `PopulateFtIndexInner` checks the row capacity after
-+                        // **every block** it inserts and dumps the moment an
-+                        // index holds `mem_index_capacity` rows
-+                        // (`new_txn_index_impl.cpp:1406`), then starts a fresh
-+                        // memory indexer for the rest. The chunk boundaries an
-+                        // import leaves are therefore fixed by the row count,
-+                        // not by where the statement ends - a 100 k-row file
-+                        // with the default 65,536 comes out as 65,536 + 34,464
-+                        // on both engines. Sealing only once at the end wrote a
-+                        // single chunk instead, which merged the two indexes'
-+                        // dictionaries into one and made the on-disk layout
-+                        // differ from the reference's.
-+                        self.seal_text_over_capacity(table).await;
-                     }
-                     total += take;
-                     staged += take;
-@@ -609,6 +633,13 @@ impl Engine {
-     /// Inserts one row per JSON object (keyed by column name). Sparse columns
-     /// come as `{index: value}` objects (float) or index arrays (bit);
-     /// everything else is a scalar.
-+    ///
-+    /// The rows then take [`Self::import_literal_rows`], the same commit every
-+    /// other `COPY` format uses. This used to commit them here instead, with a
-+    /// hand-written transaction that published the rows but never wrote their
-+    /// block: `COPY … FORMAT JSONL` left chunks on disk and no `seg_0`, so the
-+    /// rows read back fine until the process restarted and then `count(*)` was
-+    /// 0 while `CSV` was unaffected (a silent loss of the whole file).
-     pub(crate) async fn insert_json_objects(
-         &self,
-         table: &str,
-@@ -675,55 +706,8 @@ impl Engine {
-         if rows.is_empty() {
-             return Ok(QueryResult::Inserted { count: 0 });
-         }
--        let opened = self.begin_import(table).await?;
--        let (range, _cursor) = self.reserve_import_rows(table, rows.len(), opened).await?;
--        let base = range.base;
--        self.note_index_insert(table, rows.len());
--        let mut t = self.txn.begin();
--        t.set_op(TxnOp::Import {
--            table: table.to_string(),
--        });
--        // `PrepareCommitImport` seals the segment and writes its rows into the
--        // block as part of the transaction, after it commits.
--        let turn = self.txn.reserve_commit_ts();
--        let ts = turn.ts();
--        let _ts = self.txn.commit_at_deferred(t, ts).await?;
--        let _visible = BottomGuard::new(&self.txn, _ts);
--        self.note_append(table, rows.len(), true, Some(_ts));
--        self.note_import_ts(table, (base >> 32) as u32, _ts);
--        self.publish_rows(table, base, &rows)?;
--        let schema = self.table_schema(table).unwrap_or_default();
--        // `NewTxn::Import`: the indexes are populated once, at the end of the
--        // transaction, not by the appen
-```
-
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +45/-0)
-```diff
-@@ -1947,6 +1947,51 @@ impl Engine {
-         }
-     }
- 
-+    /// Seals every full-text index of `table` that has reached
-+    /// `mem_index_capacity` rows.
-+    ///
-+    /// This is the reference's in-loop dump: `PopulateFtIndexInner` inserts one
-+    /// block at a time and, after each, checks
-+    /// `memory_indexer->GetRowCount() >= mem_index_capacity`, dumps, and starts
-+    /// a new memory indexer (`new_txn_index_impl.cpp:1400-1425`). An import
-+    /// therefore leaves one chunk per full capacity worth of rows, and the
-+    /// chunk boundaries depend only on the row count. Sealing a single time
-+    /// once the statement ended produced one merged chunk instead, so the same
-+    /// file laid out differently from the reference's.
-+    ///
-+    /// Called from the import's staging loop; `capacity == 0` (the option
-+    /// turns the trigger off) leaves the whole tail for the end-of-import seal.
-+    pub(crate) async fn seal_text_over_capacity(&self, table: &str) {
-+        let capacity = self.memindex_capacity();
-+        if capacity == 0 {
-+            return;
+     // `AddChunkIndexID1`: the id key is what `LoadChunkIDs1` enumerates. A ts
+     // is required - a "0" would make the reference's replay skip the dump that
+@@ -2739,10 +2741,12 @@ pub fn append_index_chunk(
+     let value = existing
+         .or_else(|| (chunk.commit_ts != 0).then(|| chunk.commit_ts.to_string().into_bytes()));
+     let Some(value) = value else {
+-        return Ok(written);
++        if !batch.is_empty() {
++            store.atomic_batch(&batch)?;
 +        }
-+        let key = self.table_key(table);
-+        let full: Vec<(u64, SharedTextIndex)> = self
-+            .tables
-+            .lock()
++        return Ok(batch.len());
+     };
+-    store.put(id_key.as_bytes(), &value)?;
+-    written += 1;
++    batch.push((id_key.into_bytes(), Some(value)));
+     // `SetChunkInfo`. `nlohmann::json::dump()` orders an object's keys, so the
+     // byte order of the record is fixed: base_name, base_row_id, index_size,
+     // row_count, term_count.
+@@ -2762,8 +2766,7 @@ pub fn append_index_chunk(
+         chunk.row_count,
+         chunk.term_count
+     );
+-    store.put(key.as_bytes(), value.as_bytes())?;
+-    written += 1;
++    batch.push((key.into_bytes(), Some(value.into_bytes())));
+     // `GetAndSetNextChunkID`: only ever moves forward.
+     let next_key = key::catalog_index_segment_tag_key(
+         &set.db_id,
+@@ -2777,19 +2780,13 @@ pub fn append_index_chunk(
+         .and_then(|v| String::from_utf8_lossy(&v).parse::<u32>().ok())
+         .unwrap_or(0);
+     if chunk.chunk_id >= current {
+-        store.put(
+-            next_key.as_bytes(),
+-            (chunk.chunk_id + 1).to_string().as_bytes(),
+-        )?;
+-        written += 1;
++        batch.push((
++            next_key.into_bytes(),
++            Some((chunk.chunk_id + 1).to_string().into_bytes()),
++        ));
+     }
+-    // [`index_coverage_key`] follows the append: the digest names the chunks and
+-    // their offsets, so a seal that did not extend it would leave a restart
+-    // believing the segment covers less than it does - a gap it would then fill
+-    // with rows that are already indexed. Read-modify-write under the same
+-    // transaction that writes the record, so the two cannot disagree for longer
+-    // than a failed commit; a digest that is absent or unreadable is simply left
+-    // absent, and the reader falls back to the records.
++    // Finish reading the digest before publishing anything. An error on this
++    // read or the final write leaves the whole chunk available for retry.
+     let coverage_key = index_coverage_key(&set.db_id, &set.table_id, &idx_str, index.segment_id);
+     let mut covered: Vec<(u64, ChunkInfo)> = store
+         .get(coverage_key.as_bytes())?
+@@ -2810,12 +2807,12 @@ pub fn append_index_chunk(
+         },
+     ));
+     covered.sort_unstable_by_key(|(id, _)| *id);
+-    store.put(
+-        coverage_key.as_bytes(),
+-        encode_index_coverage(&covered).as_bytes(),
+-    )?;
+-    written += 1;
+-    Ok(written)
++    batch.push((
++        coverage_key.into_bytes(),
++        Some(encode_index_coverage(&covered).into_bytes()),
++    ));
++    store.atomic_batch(&batch)?;
++    Ok(batch.len())
+ }
+ 
+ /// Replaces one segment's chunk list with `chunks`
+@@ -2909,6 +2906,12 @@ pub fn replace_segment_chunks(
+     if next > 0 {
+         batch.push((next_key.into_bytes(), Some(next.to_string().into_bytes())));
+     }
++    // A replacement can retain the same IDs while changing their row ranges.
++    // Invalidate the old digest in the batch that publishes the new records.
++    batch.push((
++        index_coverage_key(&set.db_id, &set.table_id, &idx_str, segment).into_bytes(),
++        None,
++    ));
+     let written = batch.len();
+     store.atomic_batch(&batch)?;
+     Ok(written)
+@@ -3058,13 +3061,32 @@ pub struct ChunkInfo {
+     pub base_row_id: u64,
+     /// Data rows the chunk covers.
+     pub row_count: u64,
+-    /// `(term, row)` postings; only full-text chunks fill it.
++    /// Full-text term postings, or the optional physical slot count for secondary chunks.
+     pub term_count: u64,
+     /// Bytes the index occupies on disk.
+     pub index_size: u64,
+ }
+ 
++/// Secondary file readers size the payload by key count. Catalog and WAL
++/// records use the otherwise unused term count for a wider physical span.
++/// Zero preserves the existing encoding of d
+```
+
+**File**: `rust_engine/crates/catalog/src/lib.rs` (modified, +37/-0)
+```diff
+@@ -3408,6 +3408,43 @@ mod tests {
+         (Catalog::with_store(store), counts)
+     }
+ 
++    #[test]
++    fn index_chunk_and_coverage_publish_in_one_batch() {
++        let dir = tempdir().unwrap();
++        let (c, counts) = counting_catalog(dir.path());
++        let set = layout::SegmentSet {
++            db_id: "1".into(),
++            table_id: "0".into(),
++            segments: Vec::new(),
++        };
++        let segment = layout::IndexSegment {
++            index_id: 1,
++            segment_id: 0,
++            chunks: Vec::new(),
++        };
++        let chunk = layout::IndexChunk {
++            chunk_id: 0,
++            base_name: String::new(),
++            base_row_id: 0,
++            row_count: 3,
++            term_count: 4,
++            index_size: 0,
++            commit_ts: 7,
++        };
++        counts.reset();
++        let written = c.append_index_chunk(&set, &segment, &chunk).unwrap();
++        assert_eq!(counts.get("puts"), 0);
++        assert_eq!(counts.get("batches"), 1);
++        assert_eq!(counts.get("items"), written);
++        let covered = layout::read_index_coverage(c.store().as_ref(), "1", "0", "1")
 +            .unwrap()
-+            .get(&key)
-+            .map(|entry| {
-+                entry
-+                    .text
-+                    .iter()
-+                    .map(|(id, shared)| (*id, shared.clone()))
-+                    .collect()
-+            })
-+            .unwrap_or_default();
-+        for (index_id, shared) in full {
-+            let reached = {
-+                let index = shared.read().await;
-+                index.should_seal(capacity)
-+            };
-+            if !reached {
++            .unwrap();
++        assert_eq!(
++            covered,
++            layout::read_index_chunks(c.store().as_ref(), "1", "0", "1").unwrap()
++        );
++    }
++
+     /// `DROP TABLE` is one commit: the name and the table record go together.
+     #[test]
+     fn drop_table_is_one_batch() {
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/chunk.rs` (modified, +4/-77)
+```diff
+@@ -98,39 +98,6 @@ pub(crate) fn publish_secondary_chunks_from_dir(
+     chunks
+ }
+ 
+-/// The chunks a low-cardinality segment directory already holds.
+-pub(crate) fn publish_lowcard_chunks_from_dir(seg_dir: &Path, segment: u32) -> Vec<IndexChunk> {
+-    use storage::secondary_lowcard::LowCardReader;
+-    let Ok(entries) = std::fs::read_dir(seg_dir) else {
+-        return Vec::new();
+-    };
+-    let mut chunks = Vec::new();
+-    for entry in entries.flatten() {
+-        let name = entry.file_name().to_string_lossy().to_string();
+-        let Some(id) = name
+-            .strip_prefix("chunk_")
+-            .and_then(|rest| rest.strip_suffix(".idx"))
+-            .and_then(|id| id.parse::<u32>().ok())
+-        else {
+-            continue;
+-        };
+-        let Ok(reader) = LowCardReader::open(&entry.path()) else {
+-            continue;
+-        };
+-        chunks.push(IndexChunk {
+-            chunk_id: id,
+-            base_name: String::new(),
+-            base_row_id: u64::from(segment) << 32,
+-            row_count: reader.len() as u64,
+-            term_count: 0,
+-            index_size: 0,
+-            commit_ts: 0,
+-        });
+-    }
+-    chunks.sort_by_key(|c| c.chunk_id);
+-    chunks
+-}
+-
+ /// Publishes the chunks one BMP dump produced, from the memory index it sealed.
+ ///
+ /// `pending` is the images `SparseIndex::seal` just encoded - **one per
+@@ -262,14 +229,10 @@ pub(crate) fn publish_fulltext_chunks(
+     chunks
+ }
+ 
+-/// The `chunk_{id}.idx` files of an index that writes them in place (HNSW, IVF,
+-/// PLAID). An HNSW chunk's header carries its vector count, so a multi-chunk
+-/// index can be described exactly; the other kinds still write one chunk, which
+-/// covers the whole snapshot.
++/// Discover chunk files for index kinds without a dedicated catalog publisher.
+ pub(crate) fn publish_chunk_files(
+     seg_dir: &Path,
+     rows: u64,
+-    hnsw: bool,
+     segment: u32,
+     deprecated: &std::collections::HashSet<u64>,
+ ) -> Vec<IndexChunk> {
+@@ -292,52 +255,16 @@ pub(crate) fn publish_chunk_files(
+             ids.push(id);
+         }
+     }
+-    if !hnsw {
+-        // One chunk per dump, under **its own** id: a literal 0 would append a
+-        // second record next to the one `write_ivf_index` published.
+-        //
+-        // The chunks **tile** the segment: a dump covers the rows its memory
+-        // index buffered since the previous dump (`IVFIndexInMem`'s
+-        // `begin_row_id_`/`input_row_count_`), so chunk *k* starts where chunk
+-        // *k-1* ended. Their row counts come from the chunk header
+-        // (`[row_count][embedding_count][dimension][centroid_count]`); the
+-        // `rows` argument is only the fallback for a directory whose header
+-        // cannot be read.
+-        ids.sort_unstable();
+-        let mut chunks = Vec::new();
+-        let mut base_row_id = 0u64;
+-        for id in ids {
+-            let row_count = storage::chunk_store::chunk_store()
+-                .read(&seg_dir.join(format!("chunk_{id}.idx")))
+-                .ok()
+-                .filter(|bytes| bytes.len() >= 8)
+-                .map(|bytes| u64::from(u32::from_le_bytes(bytes[0..4].try_into().unwrap())))
+-                .unwrap_or(rows);
+-            chunks.push(IndexChunk {
+-                chunk_id: id,
+-                base_name: String::new(),
+-                base_row_id: (u64::from(segment) << 32) | base_row_id,
+-                row_count,
+-                term_count: 0,
+-                index_size: 0,
+-                commit_ts: 0,
+-            });
+-            base_row_id += row_count;
+-        }
+-        return chunks;
+-    }
+     ids.sort_unstable();
+     let mut chunks = Vec::new();
+     let mut base_row_id = 0u64;
+     for id in ids {
+-        // `[M][ef_construction][cur_vec_num]…` — the third u64 is this chunk's
+-        // vector count (`HnswHeader::cur_vec_num`, `knn_format.rs:44`).
+         let row_count = storage::chunk_store::chunk_store()
+             .read(&seg_dir.join(format!("chunk_{id}.idx")))
+             .ok()
+-            .filter(|bytes| bytes.len() >= 24)
+-            .map(|bytes| u64::from_le_bytes(bytes[16..24].try_into().unwrap()))
+-            .unwrap_or(0);
++            .filter(|bytes| bytes.len() >= 8)
++            .map(|bytes| u64::from(u32::from_le_bytes(bytes[0..4].try_into().unwrap())))
++            .unwrap_or(rows);
+         chunks.push(IndexChunk {
+             chunk_id: id,
+             base_name: String::new(),
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +195/-291)
+```diff
+@@ -2447,6 +2447,7 @@ impl Engine {
+         // index is the rows that chunk now covers, so it is cleared once the
+         // records are appended below.
+         let mut spann_ready: Vec<u64> = Vec::new();
++        let mut spann_tails = std::collections::HashMap::new();
+         // `(index id, segment, the chain that now answers for it)`: a delta
+         // installs the chain it built, so neither the next query nor the next
+         // checkpoint has to open the layers again.
+@@ -2520,6 +2521,11 @@ impl Engine {
+             // rows each). Measured, not assumed: a probe with two flushes over
+             // one block gives `row_count` 200/200/200 for full-text, secondary
+             // and BMP and 100+100 for HNSW.
++            // Secondary writers publish their physical spans directly. A staged
++            // file can belong to a failed catalog append and must remain invisible.
++            if crate::is_secondary_kind(&im.index_type) {
 +                continue;
 +            }
-+            self.seal_text_index(table, index_id).await;
-+        }
-+    }
-+
-     /// Runs `publish` with the index directory's write gate held
-     /// ([`crate::engine::text_index::dir_gate`]).
-     ///
+             let declared = self
+                 .table_schema(table)
+                 .ok()
+@@ -2550,29 +2556,7 @@ impl Engine {
+                 // the import transaction (`PopulateIndex`), so its chunks
+                 // carry the import's ts; a later explicit dump stamps its own.
+                 let chunk_ts = only.1;
+-                // A plain `CREATE INDEX` leaves the type empty, which is the
+-                // secondary default everywhere else (`is_secondary_kind`).
+-                let chunks = if crate::is_secondary_kind(&im.index_type) {
+-                    // The dump already wrote each chunk into the segment's own
+-                    // directory under the id the catalog handed out, so the
+-                    // records are read back from there. Deriving them from the
+-                    // `secondary/` spill set instead named chunk 0 for every
+-                    // dump and made the last one overwrite the others.
+-                    let low = declared.trim().to_uppercase().starts_with("BOOL")
+-                        || declared.trim().to_uppercase().starts_with("JSON")
+-                        || im.options.iter().any(|(k, v)| {
+-                            k.eq_ignore_ascii_case("CARDINALITY") && v.eq_ignore_ascii_case("low")
+-                        });
+-                    if low {
+-                        publish_lowcard_chunks_from_dir(&seg_dir, *segment)
+-                    } else {
+-                        publish_secondary_chunks_from_dir(
+-                            &seg_dir,
+-                            crate::secondary_key_kind(&declared),
+-                            *segment,
+-                        )
+-                    }
+-                } else if im.index_type.eq_ignore_ascii_case("BMP") {
++                let chunks = if im.index_type.eq_ignore_ascii_case("BMP") {
+                     // Rebuilt from the rows: the reference's chunk is the block and
+                     // every dump extends it, while the port's spill files are per
+                     // dump, so merging has to happen here. The id a record already
+@@ -2979,7 +2963,7 @@ impl Engine {
+                     {
+                         continue;
+                     }
+-                    let (row_count, index_size) = if rebuild {
++                    let (base_offset, row_count, index_size) = if rebuild {
+                         // `spann_build_progress`: 0 is idle, non-zero is "a
+                         // segment is being streamed". The build is a single
+                         // call into the index crate, so this is the granularity
+@@ -2993,18 +2977,31 @@ impl Engine {
+                         let Some(size) = built else {
+                             continue;
+                         };
+-                        (*seg_rows, size)
++                        (0, *seg_rows, size)
+                     } else {
++                        let mut previous = recorded_chunks
++                            .iter()
++                            .find(|(s, _)| s == segment)
++                            .map(|(_, entries)| entries.clone())
++                            .unwrap_or_default();
++                        let prefix = match crate::engine::index_build::chunk_prefix(
++                            *segment,
++                            &mut previous,
++                            *seg_rows,
++                        ) {
++                            Ok(prefix) if prefix < *seg_rows => prefix,
++                            Ok(_) => continue,
++                            Err(reason) => {
++                                common::log_error!("SPANN dump: {table}.{} segment {segment}: {reason}; skipping delta", im.name);
++                                continue;
++                            }
++                        };
+                         // §5.2-b/§5.3/§5.4: the rows written since the last dump
+                         // are assigned into the tree the chain already holds (one
+                         // descent, one leaf page 
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +619/-75)
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +13/-86)
 ```diff
-@@ -313,7 +313,7 @@ pub(crate) fn innermost_groups(text: &str) -> Vec<Vec<String>> {
-             .collect()
-     } else {
-         let items: Vec<String> = inner
--            .split(',')
-+            .split(|c: char| c == ',' || c.is_ascii_whitespace())
-             .map(|s| s.trim().to_string())
-             .filter(|s| !s.is_empty())
-             .collect();
-@@ -2067,6 +2067,7 @@ impl std::hash::Hasher for FxHasher {
- /// rather than a trait object because doc()/tf()/len() run once per visited
- /// document inside the block-max WAND loop, where the indirect call was a
- /// measurable share of the work.
-+#[allow(clippy::large_enum_variant)]
- pub(crate) enum Source<'a> {
-     /// The unsealed segment's memory tail: (row, tf, positions) plus the
-     /// document-length map.
-@@ -2192,9 +2193,10 @@ impl<'a> Source<'a> {
-                 lens.push(cur.doc_len_at(i));
-             }
-             cur.skip(n);
--            // The block is consumed; only `doc()` can say whether another one
--            // follows (`skip` does not cross blocks, `block()` is now empty).
--            let ended = cur.doc().is_none();
-+            // Do not eagerly decode the next block via `cur.doc()`: if the
-+            // caller hops past it with `skip_block_shallow`, decoding it here
-+            // would be wasted work.
-+            let ended = cur.is_exhausted();
-             return (n, ended);
-         }
-         let mut n = 0;
-@@ -2218,6 +2220,12 @@ impl<'a> Source<'a> {
-         (n, self.doc().is_none())
-     }
- 
-+    pub(crate) fn disable_positions(&mut self) {
-+        if let Source::Segment(cur) = self {
-+            cur.disable_positions();
-+        }
-+    }
-+
-     pub(crate) fn advance(&mut self, target: u64) {
-         match self {
-             Source::Mem { list, at, .. } => {
-@@ -2234,6 +2242,32 @@ impl<'a> Source<'a> {
-         }
-     }
- 
-+    /// `NextShallow` for one source: move the block cursor to the block holding
-+    /// `target` without decoding it. `Some(true)` moved, `Some(false)` could not
-+    /// (needs the in-block walk), `None` exhausted.
-+    pub(crate) fn skip_block_shallow(&mut self, target: u64) -> Option<bool> {
-+        match self {
-+            Source::Segment(cur) => cur.skip_block_shallow(target),
-+            Source::Mem { .. } | Source::Owned { .. } => Some(false),
-+        }
-+    }
-+
-+    /// `BlockLastDocID()` from the skip list, without decoding the block.
-+    pub(crate) fn block_last_shallow(&mut self) -> Option<u64> {
-+        match self {
-+            Source::Segment(cur) => cur.block_last_only(),
-+            Source::Mem { .. } | Source::Owned { .. } => None,
-+        }
-+    }
-+
-+    /// `GetBlockMaxInfo()` from the skip list, without decoding the block.
-+    pub(crate) fn block_max_shallow(&mut self) -> Option<(u32, u16)> {
-+        match self {
-+            Source::Segment(cur) => cur.block_max_only(),
-+            Source::Mem { .. } | Source::Owned { .. } => None,
-+        }
-+    }
-+
-     /// The row range this source covers: sealed segments and the memory tail
-     /// know it, which is what the concat path needs.
-     pub(crate) fn range(&self) -> Option<(u64, u64)> {
-@@ -2266,7 +2300,7 @@ impl<'a> Source<'a> {
-         match self {
-             Source::Segment(cur) => {
-                 cur.doc()?;
--                let last_row = cur.block().and_then(|(rows, _, _)| rows.last().copied())?;
-+                let last_row = cur.block_rows().and_then(|rows| rows.last().copied())?;
-                 let (max_tf, pct) = cur.block_max()?;
-                 Some((last_row, max_tf, pct))
-             }
-@@ -2638,6 +2672,70 @@ impl<'a> MergeCursor<'a> {
-         }
-         self.settle();
-     }
-+
-+    /// `NextShallow`: move to the block holding `target` through the skip list
-+    /// alone. Only the shapes where "positioned but undecoded" is meaningful
-+    /// take it - one sealed segment, or the concatenation of disjoint segments.
-+    ///
-+    /// `Some(true)` moved, `Some(false)` cannot hop (a memory tail, a spilled
-+    /// run, or a target inside the current block), `None` exhausted.
-+    pub(crate) fn skip_block_shallow(&mut self, target: u64) -> Option<bool> {
-+        let moved = if self.single {
-+            self.sources[0].skip_block_shallow(target)
-+        } else if self.concat {
-+            while self.next + 1 < self.sources.len()
-+                && self.sources[self.next]
-+                    .range()
-+                    .is_some_and(|(_, hi)| hi < target)
-+            {
-+                self.next += 1;
-+            }
-+            loop {
-+                match self.sources[self.next].skip_block_shallow(target) {
-+                    Some(true) => break Some(true),
-+                    Some(false) => break Some(false),
-+                    None if self.next + 1 < self.sources.len() => {
-+                        self.next += 1;
-+                    }
-+                    None => break None,
-+                }
-+            }
-+        } else {
-+            return Some(false);
-```
-
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +36/-29)
-```diff
-@@ -5140,6 +5140,16 @@ impl Engine {
-             crate::engine::state::index_row_direct(&mut index, &doc);
-             index.maybe_seal(self.memindex_capacity()).await;
-         }
-+        // The final chunk: `PopulateIndex` calls `DumpSegmentMemIndex` after
-+        // `PopulateFtIndexInner` returns (`new_txn_index_impl.cpp:1162-1175`), so
-+        // the rows past the last full capacity also land in a chunk of their own.
-+        // Without this a 100 k-row build wrote only the first 65,536-row chunk
-+        // and left the remaining 34,464 rows in memory: one chunk where the
-+        // reference has two, and a tail a restart had to rebuild.
-+        //
-+        // `index` is still local (the seal below runs before the publish), so
-+        // this is the in-place seal rather than `seal_text_index_at`.
-+        index.seal().await;
-         // The chunks on disk are consistent and complete now; only the publish
-         // touches shared state, and it must not run with the gate held (it takes
-         // `tables`, which the gate may not nest inside).
-@@ -8363,27 +8373,22 @@ impl Engine {
-                 .unwrap_or(false)
-         });
-         let query = arg_str(m.args.first()).unwrap_or_default();
--        // A query ending in a boolean keyword (`... OR NOT`) is incomplete.
--        let ends_with_op = query
--            .split_whitespace()
--            .last()
--            .map(|w| {
--                w.eq_ignore_ascii_case("or")
--                    || w.eq_ignore_ascii_case("and")
--                    || w.eq_ignore_ascii_case("not")
--            })
--            .unwrap_or(false);
--        // ... unless an explicit `operator=` supplies the default.
-+        // An explicit `operator=` selects the term-list grammar (`kAnd`/`kOr`),
-+        // which is what decides whether the query string is parsed as a boolean
-+        // expression at all.
-         let has_operator_opt = params.split(';').any(|p| {
-             p.split_once('=')
-                 .map(|(k, _)| k.trim().eq_ignore_ascii_case("operator"))
-                 .unwrap_or(false)
-         });
--        if ends_with_op && !has_operator_opt {
--            return Err(Error::Invalid(
--                "parser: incomplete boolean expression in the full-text query".into(),
--            ));
--        }
-+        // A query that ends in a boolean keyword is **not** an error here. The
-+        // reference's grammar reads `query clause` (juxtaposition) as an `Or`, so
-+        // `revolution and` is two clauses and returns hits; only a *dangling*
-+        // uppercase `AND`/`OR`/`NOT` reaches its parser and fails there, with its
-+        // own message. This port used to reject on a case-insensitive match
-+        // before parsing, which turned the very common trailing English word
-+        // "and"/"or" into an error - 35 of 1000 enwiki queries - where the
-+        // reference returned rows.
-         let cols: Vec<usize> = match_columns(&m.column)
-             .iter()
-             .filter_map(|c| schema.iter().position(|s| s == c))
-@@ -8465,7 +8470,6 @@ impl Engine {
-         let terms: Vec<String> = units
-             .iter()
-             .flat_map(|(_, u, _, _)| u.iter().cloned())
--            .filter(|t| t != "or" && t != "and")
-             .collect();
-         if terms.is_empty() {
-             return Ok((Vec::new(), hidden.to_vec()));
-@@ -9367,19 +9371,22 @@ impl Engine {
-             return Ok(None);
-         };
-         let driver = SearchDriver::new(field2analyzer, default_field);
--        let Ok(tree) = driver.parse_single_with_fields(columns, query) else {
--            // A `column:term` naming a column outside `columns` is not "no
--            // syntax": falling back would search `title:foo` as ordinary text and
--            // answer a different question. The reference resolves field names
--            // against every index of the table, so such a leaf finds no postings -
--            // match nothing instead of guessing.
--            let outside = query_field_qualifiers(query)
--                .into_iter()
--                .any(|field| !columns.split(',').any(|spec| column_of(spec) == field));
--            if outside {
--                return Ok(Some(Vec::new()));
-+        let tree = match driver.parse_single_with_fields(columns, query) {
-+            Ok(tree) => tree,
-+            Err(err) => {
-+                // A `column:term` naming a column outside `columns` is not "no
-+                // syntax": falling back would search `title:foo` as ordinary text and
-+                // answer a different question. The reference resolves field names
-+                // against every index of the table, so such a leaf finds no postings -
-+                // match nothing instead of guessing.
-+                let outside = query_field_qualifiers(query)
-+                    .into_iter()
-+                    .any(|field| !columns.split(',').any(|spec| column_of(spec) == field));
-+                if outside {
-+                    return Ok(Some(Vec:
-```
-
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +12/-2)
-```diff
-@@ -877,6 +877,16 @@ mod tests {
-         // Make the cache one row short of the table: that is the cold path a bulk
-         // load which bypassed the DML hooks takes, and it is what puts a rebuild
-         // on the query path while a cache is still in place.
-+        //
-+        // The row is appended **after** the index was built and then dropped from
-+        // the memory tail. Removing a row of the build itself no longer works:
-+        // `CREATE INDEX` now seals its tail (the reference's trailing
-+        // `DumpSegmentMemIndex`), so every posting is sealed and
-+        // `index_delete_row` would only mark the row `overridden` without making
-+        // the cache shorter.
-+        e.execute("INSERT INTO raced VALUES (30, 'title30', 'harmful chemical row30');")
-+            .await
-+            .unwrap();
-         {
-             let tkey = e.table_key("raced");
-             let shared = {
-@@ -892,9 +902,9 @@ mod tests {
-                     .expect("the index is cached")
+@@ -1275,25 +1275,7 @@ impl Engine {
+             let Ok(Some(meta)) = self.storage.catalog.get_table_by_name(&im.table) else {
+                 continue;
              };
-             let mut index = shared.write().await;
--            crate::engine::state::index_delete_row(&mut index, 0);
-+            crate::engine::state::index_delete_row(&mut index, 30);
-             assert!(
--                index.total_docs() < 30,
-+                index.total_docs() < 31,
-                 "the cache has to look short of the table"
-             );
-         }
+-            let Ok(index_id) = self.index_position(&im.table, &im.name) else {
+-                continue;
+-            };
+-            let db_id = self.database_id_of(&im.table);
+-            let recorded: std::collections::HashMap<(u32, u64), u64> =
+-                catalog::layout::read_index_chunks(
+-                    self.storage.catalog.store().as_ref(),
+-                    &db_id.to_string(),
+-                    &meta.id.to_string(),
+-                    &index_id.to_string(),
+-                )
+-                .unwrap_or_default()
+-                .into_iter()
+-                .flat_map(|(segment, chunks)| {
+-                    chunks
+-                        .into_iter()
+-                        .map(move |(id, info)| ((segment, id), info.row_count))
+-                })
+-                .collect();
++            let prefixes = self.recovery_prefixes(&im, &meta, false)?;
+             let segments = self.segment_row_counts(&im.table);
+             // Rows the chains still hold but the table no longer has: a
+             // `DELETE` leaves tombstones and a chunk keeps the member, so the
+@@ -1312,15 +1294,14 @@ impl Engine {
+                 if live.len() > max_open {
+                     over_cap = true;
+                 }
+-                let covered = live
+-                    .iter()
+-                    .map(|(id, _)| *id)
+-                    .max()
+-                    .and_then(|id| recorded.get(&(*segment, id)).copied())
+-                    .unwrap_or(0);
+-                covered_total += covered;
+-                if covered != *rows {
+-                    needs_dump = true;
++                // Legacy delta records describe cumulative membership. They cannot
++                // stand alone; OPTIMIZE replaces the chain with a full snapshot.
++                match prefixes.get(segment).copied().unwrap_or(Some(0)) {
++                    Some(end) => {
++                        covered_total += end;
++                        needs_dump |= end != *rows;
++                    }
++                    None => needs_dump = true,
+                 }
+             }
+             // The dead-row test is table-wide: `segment_row_counts` is a high
+@@ -1334,64 +1315,10 @@ impl Engine {
+             if !needs_dump && !over_cap && !dead_share {
+                 continue;
+             }
+-            if needs_dump || dead_share {
+-                // Forced: the deprecation loop below drops every layer but the
+-                // newest, which is only correct when the newest one is a full
+-                // snapshot. A delta here would leave the chain short of rows.
+-                // Failure is not fatal to the pass: the index keeps answering
+-                // from its previous chunk and the uncovered rows are scored
+-                // exactly (§9.7).
+-                let _ = self
+-                    .publish_index_chunks_forced(&im.table, meta.id, (im.name.as_str(), ts))
+-                    .await;
+-            }
+-            // The counts as they are **after** the publication above: the chunk
+-            // it wrote is in the catalog now, and the snapshot test below has to
+-            // see it - the table read before the publication cannot.
+-            let published_rows: std::collections::HashMap<(u32, u64), u64> =
+-                catalog::layout::read_index_chunks(
+-                    self.storage.catalog.store().as_ref(),
+-                    &db_id.to_string(),
+-                    &meta.id.to_string(),
+-                    &index_id.to_string(),
+-                )
+-                .unwrap_or_default()
+-                .into_iter()
+-                .flat_map(|(segment, chunks)| {
+-                    chunks
+-                        .into_iter()
+-                        .map(move |(id, info)| ((segment, id), info.row_count))
+-                })
+-                .collect();
+-            for (segment, rows) in &segments {
+-                let Some(dir) = self.spann_chunk_dir(&im.table, &im.name, *segment) else {
+-                    continue;
+-                };
+-                let live = self.live_chunk_files(&im.table, &im.name, *segment, &dir);
+-                let Some(newest) = live.iter().map(|(id, _)| *id).max() else {
+-                    continue;
+-                };
+-                // Only a newest layer that is a **full snapshot** can stand
+-                // alone: dropping the older layers of a chain whose newest
+-                // layer is a delta would delete the rows only they hold. The
+-                // record's row count is the test (`published_index_chunks`
+-                // writes a snapshot's count as the segment's row count).
+-                let newest_rows = published_rows
+-                    .get(&(*segment, newest))
+-                    .copied()
+-                    .unwrap_or(0);
+-           
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/text_index.rs` (modified, +12/-5)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +17/-13)
 ```diff
-@@ -1936,15 +1936,22 @@ impl TextIndex {
-             .map(|row| row >> 32)
-     }
- 
--    /// True when the unsealed segment has reached either budget and should be
--    /// sealed (`MemoryIndexer::MemUsed` or `mem_index_capacity` rows), or when a
--    /// previous seal failed and its tail is still waiting to be written.
-+    /// True when the unsealed segment has reached `mem_index_capacity` rows and
-+    /// should be sealed, when a previous seal failed and its tail is still
-+    /// waiting to be written, or when the resident tail exceeds the safety byte
-+    /// ceiling (1 GiB).
-+    ///
-+    /// The primary bound is the reference's row count
-+    /// (`new_txn_index_impl.cpp:1381`, `memory_indexer->GetRowCount() >=
-+    /// mem_index_capacity`), with a 1 GiB safety byte ceiling so huge documents
-+    /// cannot grow unboundedly when `memindex_quota` is 0 (disabled).
-     pub(crate) fn should_seal(&self, capacity: usize) -> bool {
-+        const TEXT_SEGMENT_SAFETY_BYTES: usize = 1024 * 1024 * 1024;
-         if self.inflight.is_some() {
-             return true;
-         }
--        self.mem.mem_used() >= text_segment_bytes()
--            || (capacity > 0 && self.mem.pending_docs() >= capacity)
-+        (capacity > 0 && self.mem.pending_docs() >= capacity)
-+            || self.mem.mem_used() >= TEXT_SEGMENT_SAFETY_BYTES
-     }
- 
-     /// Takes the work of one seal, so the caller can [`SealJob::write`] it with
+@@ -160,6 +160,7 @@ impl Engine {
+         index_id: u64,
+         kind: storage::secondary_segment::KeyKind,
+         by_segment: HashMap<u64, Vec<(storage::secondary_segment::Key, u32)>>,
++        spans: &std::collections::BTreeMap<u64, (u32, u32)>,
+     ) {
+         use storage::secondary_segment::write_secondary_segment_typed;
+         // A rebuild writes straight into the segment's own directory under the
+@@ -213,13 +214,16 @@ impl Engine {
+             // `ChunkIndexMetaInfo::base_row_id_` names the chunk's **first
+             // row**: a segment dumped twice has two chunks, and the second
+             // starts where the first ended rather than at the segment's base.
+-            let first = entries.iter().map(|(_, offset)| *offset).min().unwrap_or(0);
++            let (first, last) = spans[&segment];
+             let record = catalog::layout::IndexChunk {
+                 chunk_id: next,
+                 base_name: String::new(),
+                 base_row_id: (segment << 32) | u64::from(first),
+                 row_count: row_count as u64,
+-                term_count: 0,
++                term_count: catalog::layout::secondary_span_hint(
++                    row_count as u64,
++                    u64::from(last) + 1 - u64::from(first),
++                ),
+                 index_size: 0,
+                 commit_ts: chunk_commit_ts(self),
+             };
+@@ -1488,10 +1492,8 @@ impl Engine {
+             };
+             // `SecondaryIndexInMemT::InsertInner` skips a row whose null bit is
+             // set: a NULL is not a key.
+-            if matches!(value, Literal::Null) {
+-                continue;
+-            }
+             let keys = match &target.func {
++                _ if matches!(value, Literal::Null) => Vec::new(),
+                 // A float literal's text has six decimals (`to_slt_string`), so
+                 // a float column keys the value itself.
+                 None if key_domain(&target.declared) == KeyDomain::Float => {
+@@ -1507,6 +1509,9 @@ impl Engine {
+                     }
+                 }
+             };
++            if keys.is_empty() {
++                target.index.note_unindexed(seq as u64);
++            }
+             for key in keys {
+                 target.index.insert(&key, seq as u64);
+             }
+@@ -1579,6 +1584,9 @@ impl Engine {
+                         }
+                     }
+                 };
++                if keys.is_empty() {
++                    target.index.note_unindexed(seq);
++                }
+                 for key in keys {
+                     target.index.insert(&key, seq);
+                 }
+@@ -1714,6 +1722,9 @@ impl Engine {
+                     None => Vec::new(),
+                 },
+             };
++            if keys.is_empty() {
++                target.index.note_unindexed(seq as u64);
++            }
+             for key in keys {
+                 target.index.insert(&key, seq as u64);
+             }
+@@ -1826,16 +1837,9 @@ impl Engine {
+             let Some((dims, options)) = entry.hnsw_options.get(id).copied() else {
+                 continue;
+             };
+-            // `HnswIndexInMem::begin_row_id_`: the segment's first row.
+-            let begin_row_id = (seq >> 32) << 32;
+             let mem = entry.hnsw_mem.entry((*id, segment)).or_insert_with(|| {
+                 Arc::new(tokio::sync::Mutex::new(
+-                    crate::hnsw_mem::HnswIndexInMem::new_with(
+-                        dims,
+-                        &options,
+-                        segment,
+-                        begin_row_id,
+-                    ),
++                    crate::hnsw_mem::HnswIndexInMem::new_with(dims, &options, segment),
+                 ))
+             });
+             out.push((*id, column.clone(), std::sync::Arc::clone(&*mem)));
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/text_query.rs` (modified, +22/-0)
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +531/-610)
 ```diff
-@@ -42,6 +42,13 @@ use crate::query_builder::{
- /// True when `query` uses anything `query_units` cannot express: a boolean
- /// keyword, a group, or a `column:value` qualifier. Quoted text and `^boost` are
- /// left to the fast path.
-+///
-+/// The keywords are **uppercase only**, like the reference's lexer
-+/// (`search_lexer.l:66-70` matches `AND`/`OR`/`NOT` literally, and flex is
-+/// case-sensitive). The lowercase words are ordinary text there, and they are
-+/// extremely common at the end of a real sentence ("revolution and"), so
-+/// matching them case-insensitively sent 35 of 1000 enwiki queries down the
-+/// boolean grammar, which then rejected them.
- pub(crate) fn has_query_syntax(query: &str) -> bool {
-     let mut token = String::new();
-     let mut in_quote = false;
-@@ -298,4 +305,19 @@ mod tests {
-         // A keyword inside quotes is text, not an operator.
-         assert!(!has_query_syntax("\"alpha AND beta\""));
+@@ -26,92 +26,28 @@ use index::maintain::IndexMaintainer;
+ /// every start to report that nothing happened.
+ const SLOW_INDEX_RECOVERY_MS: u128 = 20;
+ 
+-/// One chunk's offsets as sorted, non-overlapping half-open ranges.
+-///
+-/// The **set** form (`BTreeSet<u32>`) was the cost of a reopen: an 8.4 M row
+-/// secondary index inserted every offset of every chunk into a tree - hundreds
+-/// of megabytes of nodes - to answer "does this row have a chunk", a question a
+-/// range list answers with a comparison. Both readers hand the offsets out in
+-/// order, so one pass compresses them.
+-fn offset_ranges(offsets: impl IntoIterator<Item = u32>) -> Vec<(u32, u32)> {
+-    let mut sorted: Vec<u32> = offsets.into_iter().collect();
+-    sorted.sort_unstable();
+-    sorted.dedup();
+-    let mut out: Vec<(u32, u32)> = Vec::new();
+-    for offset in sorted {
+-        match out.last_mut() {
+-            // `last.1` is exclusive, so the range grows only when the next
+-            // offset is exactly its end.
+-            Some(last) if last.1 == offset => last.1 = offset.saturating_add(1),
+-            _ => out.push((offset, offset.saturating_add(1))),
+-        }
+-    }
+-    out
+-}
+-
+-/// [`offset_ranges`] of several chunks of one segment, merged.
+-fn merge_ranges(mut ranges: Vec<(u32, u32)>) -> Vec<(u32, u32)> {
+-    ranges.sort_unstable();
+-    let mut out: Vec<(u32, u32)> = Vec::with_capacity(ranges.len());
+-    for (begin, end) in ranges {
+-        match out.last_mut() {
+-            Some(last) if begin <= last.1 => last.1 = last.1.max(end),
+-            _ => out.push((begin, end)),
++/// End offset of the continuous chunk prefix. An invalid segment has no
++/// recoverable tail. Offsets are checked before adding the chunk length.
++pub(crate) fn chunk_prefix(
++    segment: u32,
++    entries: &mut [(u64, catalog::layout::ChunkInfo)],
++    extent: u64,
++) -> std::result::Result<u64, String> {
++    entries.sort_unstable_by_key(|(_, info)| info.base_row_id);
++    let mut end = 0;
++    for (id, chunk) in entries {
++        let base = chunk.base_row_id;
++        let offset = u64::from(base as u32);
++        if base >> 32 != u64::from(segment)
++            || offset != end
++            || chunk.row_count == 0
++            || chunk.row_count > extent.min(1u64 << 32).saturating_sub(offset)
++        {
++            return Err(format!("chunk {id} has base {base} and length {}, expected segment {segment} offset {end} within {extent} slots", chunk.row_count));
+         }
++        end += chunk.row_count;
      }
-+
-+    /// The reference's lexer matches `AND`/`OR`/`NOT` literally
-+    /// (`search_lexer.l:66-70`), so the lowercase words are ordinary text. A
-+    /// case-insensitive match here sent 35 of 1000 enwiki queries - ones whose
-+    /// prose happens to end in "and"/"or" - to the boolean grammar, which then
-+    /// rejected them while the reference answered with rows.
-+    #[test]
-+    fn lowercase_boolean_words_are_text() {
-+        assert!(!has_query_syntax("revolution and"));
-+        assert!(!has_query_syntax("political philosophy or"));
-+        assert!(!has_query_syntax("not"));
-+        assert!(!has_query_syntax("harmful and chemical"));
-+        // Uppercase in the same positions is still an operator.
-+        assert!(has_query_syntax("revolution AND"));
-+    }
+-    out
+-}
+-
+-/// Where a secondary index's published chunks reach: per segment, the offsets
+-/// they hold as merged ranges.
+-type CoveredRanges = std::collections::BTreeMap<u32, Vec<(u32, u32)>>;
+-
+-/// Whether `offset` is one of `ranges`.
+-fn ranges_contain(ranges: &[(u32, u32)], offset: u32) -> bool {
+-    // The ranges are sorted and disjoint, so the candidate is the last one that
+-    // starts at or before `offset`.
+-    let at = ranges.partition_point(|(begin, _)| *begin <= offset);
+-    at > 0 && offset < ranges[at - 1].1
+-}
+-
+-/// The ids in `rows` that no range of `ranges` covers.
+-///
+-/// Both are sorted (and the ranges are merged and disjoint, as
+-/// [`merge_covered_ranges`] leaves them), so one pass with a moving range
+-/// pointer answers every id. The `iter().any()` this replaces was
+-/// O(rows × chunks), and a test is what made that cost visible: on an 8.4 M row
+-/// table with hundreds of chunks the restart compared every row against every
+-/// range - hundreds of millions of comparisons, seconds of startup spent
+-/// deciding which rows were missing before one of them was read.
+-///
+-/// `rows` is the id list [`Engine::row_ids_including_deleted`] returns, which is
+-/// sorted and deduped; the pointer only moves forward, so an unsorted list would
+-/// silently mis-classify.
+-fn ids_outside(ranges: &[(u64, u64)], rows: &[usize]) -> Vec<usize> {
+-    let mut at = 0usize;
+-    let mut gap = Vec::new();
+-    for &row in rows {
+-        let seq = row as u64;
+-        // The ranges before `at` end at or below `seq`, so they cannot hold it.
+-        while at < ranges.len() && ranges[at].1 <= seq {
+-            at += 1;
+-        }
+-        // `ranges[at]` is the first range ending above `seq`: the id is covered
+-        // only when it starts at or below it.
+-        if at == ranges.len() || seq < ranges[at].0 {
+-            gap.push(row);
+-        }
+-    }
+-    gap
+-}
+-
+-/// How many offsets below `limit` the ranges cover.
+-fn ranges_covered_below(ranges: &[(u32, u32)], limit: u32) -> u64 {
+-    ranges
+-        .iter()
+-        .filter(|(begin, _)| *begin < limit)
+-        .map(|(begin, end)| u64::from((*end).min(limit).saturating_sub(*begin)))
+-        .sum()
++    Ok(end)
  }
+ 
+ /// One secondary index column's readers, snapshotted under the table lock so
+@@ -195,31 +131,24 @@ impl Engine {
+         let profile = std::env::var_os("INFINITY_PROFILE_OPEN").is_some();
+         for im in self.storage.catalog.list_ind
+```
+
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +3/-0)
+```diff
+@@ -5705,6 +5705,7 @@ impl Default for TableEntry {
+             column_index_analyzers: Default::default(),
+             comments: Default::default(),
+             hnsw_mem: Default::default(),
++            invalid_hnsw_coverage: Default::default(),
+             hnsw_options: Default::default(),
+             index_pending_bytes: Default::default(),
+             hnsw_probed: false,
+@@ -6263,6 +6264,8 @@ pub(crate) struct TableEntry {
+     /// HNSW chunks loaded from the C++ block mirror, per index id (the
+     /// reference's `TableIndexMeta` chain for the index, on-disk form).
+     pub(crate) vector: HashMap<u64, Vec<Arc<crate::blocks::LoadedVectorIndex>>>,
++    /// HNSW indexes whose rejected chunk spans make a sum of labels unreliable.
++    pub(crate) invalid_hnsw_coverage: std::collections::HashSet<u64>,
+     /// IVF chunks loaded from the C++ mirror, per index id.
+     pub(crate) ivf: HashMap<u64, Vec<Arc<index::ivf::IvfSegment>>>,
+     /// IVF memory segment per index id: rows written since the last mirror
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3587** (2026-11-24): rust_engine: align COPY/JSONL import, fulltext chunks & query parsing, and optimize WAND (@yuzhichang)
-- **PR #3585** (2026-11-24): rust_engine: fix five concurrency defects the index-combination soak (@yingfeng)
-- **PR #3584** (2026-11-24): fulltext: align JSON escapes, query terms, block skips and BM25 with the reference (@yuzhichang)
-- **PR #3583** (2026-11-23): fix a series of rust_engine issues (@yingfeng)
-- **PR #3582** (2026-11-23): Rust engine: express row visibility as bitmaps, and reclaim unsealed memory on a tick (@yuzhichang)
-- **PR #3581** (2026-11-23): plaid: build and fold a tensor mirror in chunks (@yingfeng)
+- **PR #3649** (2026-12-09): fix(storage): recover unsealed vector rows after restart (@yuzhichang)
+- **PR #3645** (closed): fix(rust-engine): keep the rows a compaction races with: claim its segment, keep moved appends, conflict on concurrent changes (@nthuat)
+- **PR #3644** (2026-12-08): fix(rust-engine): read a VARCHAR cell back as its text when an index is built over stored rows (@nthuat)
+- **PR #3642** (2026-12-08): fix(rust-engine): order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value (@nthuat)
+- **PR #3638** (2026-12-08): fix(rust-engine): key a FLOAT/DOUBLE secondary index by its value, and step float bounds as floats (@nthuat)
+- **PR #3636** (2026-12-08): fix(rust-engine): DROP INDEX … ON <table> drops only that table's index (@nthuat)
 
 ---
 
@@ -1908,48 +2155,86 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust_engine: align COPY/JSONL import, fulltext chunks & query parsing, and optim
+## X. storage): recover unsealed vector rows after restart
 
 **RULE**:
-When implementing operations in `rust_engine/crates/executor/src/engine/dml.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/catalog/src/layout.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75bc1f15`: rust_engine: align COPY/JSONL import, fulltext chunks & query parsing, and optimize WAND. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84a783a8`: storage): recover unsealed vector rows after restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/engine/dml.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/catalog/src/layout.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    /// Feeds one row into every secondary index of `table`, resolving the
-    /// targets first.
-    ///
-    /// Kept for the statement paths that insert one row at a time; a bulk load
-    /// resolves the targets once and calls [`Self::insert_secondary_keys`].
+    let mut batch = Vec::with_capacity(5);
+        batch.push((
+            seg_key.into_bytes(),
+            Some(paired_ts.to_string().into_bytes()),
+        ));
+        if !batch.is_empty() {
+            store.atomic_batch(&batch)?;
+        }
+        return Ok(batch.len());
+    batch.push((id_key.into_bytes(), Some(value)));
+    batch.push((key.into_bytes(), Some(value.into_bytes())));
+        batch.push((
+            next_key.into_bytes(),
+            Some((chunk.chunk_id + 1).to_string().into_bytes()),
+        ));
+    // Finish reading the digest before publishing anything. An error on this
+    // read or the final write leaves the whole chunk available for retry.
+    batch.push((
+        coverage_key.into_bytes(),
+        Some(encode_index_coverage(&covered).into_bytes()),
+    ));
+    store.atomic_batch(&batch)?;
+    Ok(batch.len())
+    // A replacement can retain the same IDs while changing their row ranges.
+    // Invalidate the old digest in the batch that publishes the new records.
+    batch.push((
+        index_coverage_key(&set.db_id, &set.table_id, &idx_str, segment).into_bytes(),
+        None,
+    ));
+    /// Full-text term postings, or the optional physical slot coun
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    /// Maintains declared indexes on insert.
-    pub(crate) fn update_indexes_on_insert(
-        &self,
-        table: &str,
-        seq: usize,
-        values: &[Literal],
-        schema: &[String],
-    ) -> Result<()> {
-        let targets = self.secondary_targets(table, schema);
-        self.insert_secondary_keys(&targets, seq, values)
-    }
-
-    /// [`Self::update_indexes_on_insert`] with the targets already resolved, for
-    /// a bulk load that resolves them once per batch.
+    let mut written = 0usize;
+        store.put(seg_key.as_bytes(), paired_ts.to_string().as_bytes())?;
+        written += 1;
+        return Ok(written);
+    store.put(id_key.as_bytes(), &value)?;
+    written += 1;
+    store.put(key.as_bytes(), value.as_bytes())?;
+    written += 1;
+        store.put(
+            next_key.as_bytes(),
+            (chunk.chunk_id + 1).to_string().as_bytes(),
+        )?;
+        written += 1;
+    // [`index_coverage_key`] follows the append: the digest names the chunks and
+    // their offsets, so a seal that did not extend it would leave a restart
+    // believing the segment covers less than it does - a gap it would then fill
+    // with rows that are already indexed. Read-modify-write under the same
+    // transaction that writes the record, so the two cannot disagree for longer
+    // than a failed commit; a digest that is absent or unreadable is simply left
+    // absent, and the reader falls back to the records.
+    store.put(
+        coverage_key.as_bytes(),
+        encode_index_coverage(&covered).as_bytes(),
+    )?;
+    written += 1;
+    Ok(written)
+    /// `(term, row)` postings; only full-text chunks fill it.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75bc1f15` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84a783a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

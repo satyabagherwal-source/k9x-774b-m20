@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T15:59:33.092Z",
+  "last_updated": "2026-12-09T16:14:49.708Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33123,
+  "total_items": 33126,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220796,8 +220796,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "1fb7cf22",
-      "content_hash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
+      "source_version": "84a783a8",
+      "content_hash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -220910,6 +220910,11 @@
           "number": 12944,
           "title": "order negative BIGINT/DATETIME/TIMESTAMP secondary keys by value",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13182,
+          "title": "recover unsealed vector rows after restart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220917,7 +220922,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:32:11.477Z",
+      "verified_at": "2026-12-09T16:14:40.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220959,10 +220964,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "a1285e36",
-      "content_hash": "d852ac99584108c3724b543388cf33adac29c8641f7e0e39ac8d7b4706396245",
+      "source_version": "84a783a8",
+      "content_hash": "b929d342f7503a2212b08a44683525c1b2090e85a429445b6f2edfc4724d5073",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T05:05:32.851Z"
+      "persisted_at": "2026-12-09T16:14:42.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -220971,10 +220976,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "1fb7cf22",
-      "content_hash": "60265601f4f02f76b0f9bbad06259b977168f80d1cac47730eaa3f03bfee8932",
+      "source_version": "84a783a8",
+      "content_hash": "abf7b9d9037f0c3e6eb140e0e8354bbb843b409066b4cc364dddfab48d6d1124",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:32:12.989Z"
+      "persisted_at": "2026-12-09T16:14:42.408Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -221142,9 +221147,9 @@
       "title": "Architecture Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b467458da8f2e2c833cb3f3ce0f093d6496296c51a9f4015e1aa55ac134929c",
+      "content_hash": "f683b188ee45ababb00d4b569569babd5814ed7a2555f47b9141b8d3373a506a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T00:08:38.322Z"
+      "persisted_at": "2026-12-09T16:14:47.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity-learnings",
@@ -221154,9 +221159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed3f9b8cce0bfc0dce7916e24c1de07706d412a32d35d55b9bc66c1376ba27d4",
+      "content_hash": "40e98297d710b5961c78145f17626cd94c4abcc77de832b9ea8eb7acdc8b6f6d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:32:18.991Z"
+      "persisted_at": "2026-12-09T16:14:47.789Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -233943,9 +233948,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a6bb2ff574360adca5ee26bb4127303728dbf3f20287a1eb3a6d10f524c3dc0",
+      "content_hash": "7412e1c1e11bbf586c37a2d532f2904e431dc019034daba5ee9ee642f23c8ad3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T15:29:38.181Z"
+      "persisted_at": "2026-12-09T16:14:49.338Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -233955,9 +233960,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "67167324df39a618f175cfc23ffb3b94fbd1ea1b4b35c8350c2dbc72a6cd3f92",
+      "content_hash": "a9e250900b3d747996f6999b121bb969ddac05889f761d856d24b9cefd3dd739",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T15:29:38.448Z"
+      "persisted_at": "2026-12-09T16:14:49.708Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -429033,7 +429038,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-coustics/quail-voice-focus",
       "source_version": "hf-ai-coustics-quail-voice-focus",
-      "content_hash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+      "content_hash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md",
       "promoted_rules": [],
@@ -429042,7 +429047,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T00:45:55.176Z",
+      "verified_at": "2026-12-09T16:14:25.828Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -429059,9 +429064,9 @@
       "title": "Research & Knowledge Intelligence: ai-coustics/quail-voice-focus Core Invariants",
       "repository": "ai-coustics/quail-voice-focus",
       "source_version": "hf-ai-coustics-quail-voice-focus",
-      "content_hash": "b6089e1223f71748c82437e5c5cebd45c977ebb4630e5ec7d0331f4d7f717741",
+      "content_hash": "8bd3f5d62de0019c6d4d35eada899fe06bbd6aabab7f64c0e0b5070f65271f0f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:45:55.750Z"
+      "persisted_at": "2026-12-09T16:14:26.695Z"
     },
     "rule-12331": {
       "learning_id": "rule-12331",
@@ -429097,9 +429102,9 @@
       "title": "Research & Knowledge Intelligence: hf-ai-coustics-quail-voice-focus-learnings Core Invariants",
       "repository": "hf-ai-coustics-quail-voice-focus-learnings",
       "source_version": "HEAD",
-      "content_hash": "2aee91f881e249cc17afac4d9b4f9e58aada7214ffaacade9b2444f53f6b1c95",
+      "content_hash": "b96f54955b018da64b98fa9039dcea3c8899981b059ef8666b4b83981576cec5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T00:46:40.770Z"
+      "persisted_at": "2026-12-09T16:14:46.016Z"
     },
     "candidate_directive-gpu-squash-and-compress-the-one-time-pad-mask": {
       "item_id": "candidate_directive-gpu-squash-and-compress-the-one-time-pad-mask",
@@ -451245,13 +451250,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AMH8-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WQDH-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b4850068955b58e4e244fa5fb54f21b1b22366f19e3006abab5307e1d3416ae",
+      "content_hash": "ce526a3de2cd10d012b899a8b792169310ed533a6eb40442e5e1fe8ee7085e37",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T15:29:37.868Z"
+      "persisted_at": "2026-12-09T16:14:48.965Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -461398,6 +461403,44 @@
       "content_hash": "2ffacb714ac2e70c3789ec0d78d2ee0889dba9babb97c267ba41ae31c099cf1c",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T15:59:30.236Z"
+    },
+    "rule-13182": {
+      "learning_id": "rule-13182",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13182,
+      "title": "recover unsealed vector rows after restart",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "84a783a8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T16:14:40.744Z"
+    },
+    "candidate_directive-recover-unsealed-vector-rows-after-restart": {
+      "item_id": "candidate_directive-recover-unsealed-vector-rows-after-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WKOW-recover-unsealed-vector-rows-after-restart.md",
+      "title": "recover unsealed vector rows after restart",
+      "repository": "infiniflow/infinity",
+      "source_version": "84a783a8",
+      "content_hash": "ad4207388f3e38840eaabe340e384fe29b754146c58c3cc13a31076c130fd211",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T16:14:41.605Z"
+    },
+    "candidate_directive-storage-recover-unsealed-vector-rows-after-restart": {
+      "item_id": "candidate_directive-storage-recover-unsealed-vector-rows-after-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WOWA-storage-recover-unsealed-vector-rows-after-restart.md",
+      "title": "storage): recover unsealed vector rows after restart",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "badb19d1ba31bdbde1f23ec06ca9a751cbc678b5b965ca78216a12cfa0ba3c6f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T16:14:47.055Z"
     }
   },
   "ai-builder-brain": {

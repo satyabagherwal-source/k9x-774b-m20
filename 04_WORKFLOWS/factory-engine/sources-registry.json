@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T15:59:28.809Z",
-    "lastVerified": "2026-12-09T15:59:28.809Z",
+    "lastChecked": "2026-12-09T16:14:45.326Z",
+    "lastVerified": "2026-12-09T16:14:45.326Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T15:16:46.199Z",
+    "lastChecked": "2026-12-09T16:14:37.642Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T15:16:46.200Z"
+    "lastVerified": "2026-12-09T16:14:37.642Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -931,9 +931,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-09T09:32:23.434Z",
+    "lastChecked": "2026-12-09T16:14:32.623Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-09T09:32:23.434Z"
+    "lastVerified": "2026-12-09T16:14:32.623Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2494,9 +2494,9 @@
   "alibaba-formily": {
     "name": "formily",
     "officialUrl": "https://github.com/alibaba/formily",
-    "lastChecked": "2026-12-06T16:22:41.485Z",
+    "lastChecked": "2026-12-09T16:14:28.832Z",
     "revisionIdentifier": "d9a46442",
-    "lastVerified": "2026-12-06T16:22:41.485Z"
+    "lastVerified": "2026-12-09T16:14:28.832Z"
   },
   "nats-io-nats.go": {
     "name": "nats-io/nats.go",
@@ -2520,14 +2520,14 @@
     "officialUrl": "https://github.com/infiniflow/infinity",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-08T15:32:10.058Z",
-    "lastVerified": "2026-12-08T15:32:10.058Z",
+    "lastChecked": "2026-12-09T16:14:39.285Z",
+    "lastVerified": "2026-12-09T16:14:39.285Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
+    "contentHash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3910,9 +3910,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-08T05:33:13.382Z",
+    "lastChecked": "2026-12-09T16:14:22.600Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-08T05:33:13.382Z"
+    "lastVerified": "2026-12-09T16:14:22.600Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -6931,12 +6931,12 @@
     "lastVerified": "2026-12-07T06:51:28.705Z"
   },
   "linkerd-linkerd2": {
-    "name": "linkerd/linkerd2",
+    "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T17:29:26.022Z",
-    "lastVerified": "2026-12-08T17:29:26.022Z",
+    "lastChecked": "2026-12-09T16:14:30.201Z",
+    "lastVerified": "2026-12-09T16:14:30.201Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
@@ -6945,7 +6945,8 @@
     "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "30b095a5"
   },
   "genkit-ai-genkit": {
     "name": "genkit-ai/genkit",
@@ -15795,12 +15796,12 @@
     "officialUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T00:45:54.698Z",
-    "lastVerified": "2026-12-05T00:45:54.698Z",
+    "lastChecked": "2026-12-09T16:14:25.190Z",
+    "lastVerified": "2026-12-09T16:14:25.190Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-    "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
+    "contentHash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

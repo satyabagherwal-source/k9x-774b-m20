@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T15:59:33.445Z",
+  "last_updated": "2026-12-09T16:14:50.029Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T14:00:06.441Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-09T15:29:37.259Z",
+      "processed_at": "2026-12-09T16:14:48.165Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2228,7 +2228,7 @@
       "staged_for_review": 0
     },
     "infiniflow-infinity-learnings.md": {
-      "processed_at": "2026-12-08T15:32:16.949Z",
+      "processed_at": "2026-12-09T16:14:46.493Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4408,8 +4408,8 @@
       "staged_for_review": 1
     },
     "hf-ai-coustics-quail-voice-focus-learnings.md": {
-      "processed_at": "2026-12-05T00:46:40.360Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-09T16:14:45.557Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "igorescodro-alkaa-learnings.md": {
@@ -4658,7 +4658,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9273,
+  "total_dossiers_evaluated": 9276,
   "total_canonical_promoted": 850,
-  "total_staged_for_review": 6949
+  "total_staged_for_review": 6951
 }

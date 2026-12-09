@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "1fb7cf22",
+    "sourceVersion": "84a783a8",
     "license": "Apache-2.0",
-    "contentHash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
-    "lastHarvestedAt": "2026-12-08T15:32:11.876Z",
+    "contentHash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
+    "lastHarvestedAt": "2026-12-09T16:14:41.213Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -14195,8 +14195,8 @@
     "sourceUrl": "https://huggingface.co/ai-coustics/quail-voice-focus",
     "sourceVersion": "hf-ai-coustics-quail-voice-focus",
     "license": "Open-Source",
-    "contentHash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
-    "lastHarvestedAt": "2026-12-05T00:45:55.477Z",
+    "contentHash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
+    "lastHarvestedAt": "2026-12-09T16:14:26.309Z",
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus"
   },
   "neuralnomadsai-codenomad": {

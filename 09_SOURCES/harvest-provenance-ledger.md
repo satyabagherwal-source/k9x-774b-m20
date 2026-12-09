@@ -17584,3 +17584,5 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `bdd69821` | Multi-dimensional audit evidence | 2026-12-09T15:46:05.783Z |
 | `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-09T15:59:17.094Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `e44bc96a` | Multi-dimensional audit evidence | 2026-12-09T15:59:24.742Z |
+| `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2026-12-09T16:14:26.309Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `84a783a8` | Multi-dimensional audit evidence | 2026-12-09T16:14:41.213Z |

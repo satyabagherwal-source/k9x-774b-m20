@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T15:59:24.748Z",
-  "total_cycles_completed": 16575,
-  "total_learnings_persisted": 16575,
-  "total_rules_promoted": 14272,
+  "last_updated": "2026-12-09T16:14:41.220Z",
+  "total_cycles_completed": 16577,
+  "total_learnings_persisted": 16577,
+  "total_rules_promoted": 14273,
   "history": [
-    {
-      "timestamp": "2026-12-09T02:22:37.780Z",
-      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:22:44.348Z",
-      "repository": "wcandillon/react-native-skia",
-      "learningId": "learn-github-wcandillon-react-native-skia",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T02:22:48.125Z",
       "repository": "beclab/Olares",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T15:59:24.748Z",
       "repository": "openreplay/openreplay",
       "learningId": "learn-github-openreplay-openreplay",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:14:26.318Z",
+      "repository": "ai-coustics/quail-voice-focus",
+      "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:14:41.220Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

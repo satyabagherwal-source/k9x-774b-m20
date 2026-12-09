@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T15:59:24.752Z",
+  "last_updated": "2026-12-09T16:14:41.224Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "d6ad169e9d2ddfd33d30bf9aa53be4c4203c214f30b8facc9a54e6213a032a3b",
-      "verified_at": "2026-12-08T15:32:11.887Z",
+      "content_hash": "8af5422583126cbca1b8d256db0dfc594119cfa5d06f8da0dfdbd28448ecc206",
+      "verified_at": "2026-12-09T16:14:41.223Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:32:11.887Z"
+      "last_updated": "2026-12-09T16:14:41.223Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -21471,14 +21471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ai-coustics-quail-voice-focus",
-      "content_hash": "f76822fc0b7b963f178875e48a59c27a4346bab4a72ef74a2dccdb2a8882f6ed",
-      "verified_at": "2026-12-05T00:45:55.485Z",
+      "content_hash": "f99860f7331df499afe849dc72914b66e493dac2717f82d9cd287fccc3629aea",
+      "verified_at": "2026-12-09T16:14:26.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:45:55.485Z"
+      "last_updated": "2026-12-09T16:14:26.321Z"
     },
     "NeuralNomadsAI/CodeNomad": {
       "repository": "NeuralNomadsAI/CodeNomad",
