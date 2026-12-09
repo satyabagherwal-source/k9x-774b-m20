@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T00:43:49.537Z",
+    "lastChecked": "2026-12-09T01:29:36.017Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T00:43:49.537Z"
+    "lastVerified": "2026-12-09T01:29:36.017Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T01:18:40.009Z",
-    "lastVerified": "2026-12-09T01:18:40.009Z",
+    "lastChecked": "2026-12-09T01:29:41.678Z",
+    "lastVerified": "2026-12-09T01:29:41.678Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2359,12 +2359,12 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T20:01:59.483Z",
-    "lastVerified": "2026-12-08T20:01:59.483Z",
+    "lastChecked": "2026-12-09T01:29:33.493Z",
+    "lastVerified": "2026-12-09T01:29:33.493Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
+    "contentHash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -2724,9 +2724,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-12-08T01:41:05.082Z",
+    "lastChecked": "2026-12-09T01:29:28.404Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-12-08T01:41:05.082Z"
+    "lastVerified": "2026-12-09T01:29:28.404Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -5655,22 +5655,21 @@
     "lastVerified": "2026-12-08T13:21:51.490Z"
   },
   "apple-foundationdb": {
-    "name": "foundationdb",
+    "name": "apple/foundationdb",
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-07T23:54:17.896Z",
-    "lastVerified": "2026-12-07T23:54:17.896Z",
+    "lastChecked": "2026-12-09T01:29:36.604Z",
+    "lastVerified": "2026-12-09T01:29:36.604Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
+    "contentHash": "c074508ba2d88f6ea9735479bce487211d39fe9c7f62ff2c4efaa22946853e1c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "83b126ae"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "nvidia-cuda-rust": {
     "name": "NVIDIA/cuda-rust",
@@ -8767,12 +8766,12 @@
     "officialUrl": "https://github.com/apache/arrow",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-07T12:15:16.038Z",
-    "lastVerified": "2026-12-07T12:15:16.038Z",
+    "lastChecked": "2026-12-09T01:29:24.437Z",
+    "lastVerified": "2026-12-09T01:29:24.437Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-arrow",
-    "contentHash": "1c313759dbf801938ea9cfbf3f55ede7b21f8f33859fcba9beaa2c8ab5248c65",
+    "contentHash": "e4851672ab161b7b0a16c2ba25d9eb10d8d9a519a7656d4fbf62467a383bdfb3",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -11965,9 +11964,9 @@
   "mijick-popups": {
     "name": "Popups",
     "officialUrl": "https://github.com/Mijick/Popups",
-    "lastChecked": "2026-12-06T00:24:56.552Z",
+    "lastChecked": "2026-12-09T01:29:25.915Z",
     "revisionIdentifier": "3aa55233",
-    "lastVerified": "2026-12-06T00:24:56.552Z"
+    "lastVerified": "2026-12-09T01:29:25.915Z"
   },
   "vitest-dev-vitest": {
     "name": "vitest-dev/vitest",
@@ -14606,12 +14605,12 @@
     "officialUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T08:49:12.258Z",
-    "lastVerified": "2026-12-04T08:49:12.258Z",
+    "lastChecked": "2026-12-09T01:29:23.385Z",
+    "lastVerified": "2026-12-09T01:29:23.385Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-    "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
+    "contentHash": "f65cf7e23ff73995242ff1d898f098c1e39e1cfa96eae9ec308a02b4c7641afc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

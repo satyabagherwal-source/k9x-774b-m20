@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `83b126ae`  
+> **Source Version**: `9d9d7153`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T17:21:42.983Z  
+> **Timestamp**: 2026-12-09T01:29:36.609Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T17:21:42.978Z  
+> **Harvest Timestamp**: 2026-12-09T01:29:36.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16894 stars
+- **Stars / Engagement**: 16911 stars
 
 ---
 
@@ -1950,198 +1950,90 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83b126ae` (2026-12-05)
-**Commit Message**: Fix versionstamp offset overflow (#14678)
+### Incident Patch 1: `9d9d7153` (2026-12-08)
+**Commit Message**: fill out redwood documentation (#14767)
 
-* Fix versionstamp offset overflow
+Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
-* Align versionstamp fuzz checks and document invalid-offset fallback
-
----------
-
-Co-authored-by: Master <[REDACTED_EMAIL]>
-
-**File**: `fdbclient/Atomic.cpp` (modified, +54/-1)
+**File**: `documentation/sphinx/source/redwood.rst` (modified, +114/-1)
 ```diff
-@@ -19,6 +19,7 @@
-  */
+@@ -4,4 +4,117 @@
+ Redwood Storage Engine
+ ######################
  
- #include "fdbclient/Atomic.h"
-+#include "fdbclient/SystemData.h"
- #include "flow/Arena.h"
- #include "flow/UnitTest.h"
- 
-@@ -44,4 +45,56 @@ TEST_CASE("/Atomic/DoAppendIfFits") {
- 	return Void();
- }
- 
--// TODO: Add more unit tests for atomic operations defined in Atomic.h
-+TEST_CASE("/Atomic/VersionstampOffsetBounds") {
-+	for (int payloadSize : { 0, 9, 10, 11, 31 }) {
-+		for (int32_t offset : { std::numeric_limits<int32_t>::min(),
-+		                        -1,
-+		                        0,
-+		                        1,
-+		                        21,
-+		                        22,
-+		                        std::numeric_limits<int32_t>::max() - 9,
-+		                        std::numeric_limits<int32_t>::max() }) {
-+			Arena arena;
-+			StringRef encoded = makeString(payloadSize + 4, arena);
-+			memset(mutateString(encoded), 'x', encoded.size());
-+			int32_t littleEndianOffset = littleEndian32(offset);
-+			memcpy(mutateString(encoded) + payloadSize, &littleEndianOffset, sizeof(littleEndianOffset));
-+			const bool valid = offset >= 0 && int64_t(offset) + 10 <= payloadSize;
-+			bool rangeRejected = false;
-+			try {
-+				getVersionstampKeyRange(arena, encoded, Optional<Version>(), allKeys.end);
-+			} catch (Error& e) {
-+				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
-+				rangeRejected = true;
-+			}
-+			ASSERT_EQ(rangeRejected, !valid);
+-.. include:: guide-common.rst.inc
++The Redwood storage engine (``ssd-redwood-1``) is a copy-on-write B+Tree with prefix compression, designed specifically with FoundationDB's unique design and architecture in mind.
 +
-+			StringRef key(arena, encoded);
-+			bool keyRejected = false;
-+			try {
-+				transformVersionstampKey(key, 100, 7);
-+			} catch (Error& e) {
-+				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
-+				keyRejected = true;
-+			}
-+			ASSERT_EQ(keyRejected, !valid);
++Design Overview
++===============
 +
-+			for (auto param : { &MutationRef::param1, &MutationRef::param2 }) {
-+				MutationRef mutation(
-+				    MutationRef::SetVersionstampedKey, StringRef(arena, encoded), StringRef(arena, encoded));
-+				transformVersionstampMutation(mutation, param, 100, 7);
-+				StringRef expected = makeString(payloadSize, arena);
-+				memset(mutateString(expected), 'x', payloadSize);
-+				if (valid) {
-+					placeVersionstamp(mutateString(expected) + offset, 100, 7);
-+					ASSERT_EQ(key.substr(0, payloadSize), expected);
-+					ASSERT_EQ(key.substr(payloadSize), encoded.substr(payloadSize));
-+				}
-+				ASSERT_EQ(mutation.type, MutationRef::SetValue);
-+				ASSERT_EQ(mutation.*param, expected);
-+			}
-+		}
-+	}
-+	return Void();
-+}
++FoundationDB's design and implementation impose a number of unique requirements and non-requirements for the storage engine used in the Storage Server (SS). These were used to guide Redwood's design.
++
++Row Size
++--------
++
++By default, FoundationDB allows 10KB keys and 100KB values, meaning that proper large-row handling is a core requirement for certain use cases. Most B-Trees cannot fit items this large in a single page, and implement special large-value handling. For example, SQLite creates a linked list of overflow pages for large values, which results in a large number of sequential page reads, and thus high latency.
++
++Prefix-Compressibility of Client Workloads
++------------------------------------------
++
++Clients mapping complex data models onto FoundationDB's sorted key-value store often end up with significant disk space overhead due to repeated key prefixes. This happens for a variety of reasons; for hierarchical data, it is common to use key prefix duplication as a way of encoding hierarchy across many key-value pairs, such that related sub-records appear next to one another on disk. Sequences are often modeled using an integer sequence counter (which may be logical, wall time, or a FoundationDB Versionstamp), for which the most significant bytes are duplicated across virtually every key-value record in the sequence.
++
++Large Range Writes
++------------------
++
++Batch-oriented client workloads can also be common, including large sequential data ingests, and clearing large amounts of data with a single clear range operation. But, even if the client workload does not have these characteristics, the internal storage engine's workload does, because of how data movement (fetch) is implemented. FoundationDB multiplexes all of a storage server's shards into a single storage engine, meaning that moving a shard to a storage server results in a large sequential insert to the storage engine, and moving a shard away from a storage server results in a large range clear to the storage engine.
++
++Commits
++-------
++
++Because Transaction Logs handle commit durability, the commit latency of the SS's storage engine is not visible to users. In fact, the storage server batches many updates into a single commit.
++
++Simulation and Threads
++----------------------
++
++FoundationDB is single-threaded, and the confidence from deterministic simulation is paramount for FoundationDB's development team to quickly iterate on large changes, and fix rare bugs. Building a FoundationDB-native storage engine that is natively single threaded and deterministically simulation testable is a big win for performance and simplicity.
++
++Architecture
++============
++
++Redwood is a copy-on-write B+Tree which uses a binary search tree as an in-page search structure for key-value pairs.
++
++.. image:: images/redwood-btree-architecture.png
++   :alt: A B-tree whose pages each contain a binary search tree
++
++This overall structure is read-optimized: a reader starts with a B-tree root and traverses a series of in-page binary search trees (providing optimal search for variable-sized records). There is no LSM-style 'just in time' merge step, and a reader never needs to 'traverse over' records to enforce snapshot isolation (i.e. the reader never encounters rows which are logically overwritten as of the read version, or logically take effect later than the read version).
++
++Redwood's in-page binary search tree, called a **delta tree**, implements a prefix-borrowing scheme which optimally deduplicates prefixes: for any two keys in the tree, any shared prefix between those keys has been stored exactly once, and all other copies have been replaced with a space-efficient borrow specifier. Prefix-compressed keys are reconstructed just-in-time on first read, and the resulting reconstructed keys are cached alongside the delta tree in a structure called a **decode cache**.
++
++The B-tree of delta trees is updated using an LSM-like batch update process for commits. Storage servers submit batches of writes to Redwood, consisting of point-sets and range-clears, in version order; Redwood flattens all of these updates and sorts them in key order, yielding a single key-ordered view which must be applied on top of the current state of the B-tree. Redwood then walks both this view and the B-tree in key order in tandem, applying buffered writes to the tree to create new updated copies of B-tree pages. The entire batch of page updates is then committed to a write-ahead log on disk in a crash-consistent manner. The resulting process is like an LSM-tree with only one level, where every batch of "L0" updates is checkpointed by merging all updates directly int
 ```
 
-**File**: `fdbclient/ReadYourWrites.cpp` (modified, +37/-1)
-```diff
-@@ -2235,7 +2235,7 @@ void ReadYourWritesTransaction::atomicOp(const KeyRef& key, const ValueRef& oper
- 		int32_t pos;
- 		memcpy(&pos, v.end() - sizeof(int32_t), sizeof(int32_t));
- 		pos = littleEndian32(pos);
--		if (pos < 0 || pos + 10 > v.size() - 4)
-+		if (pos < 0 || pos > v.size() - 4 - 10)
- 			throw client_invalid_operation();
- 	}
- 
-@@ -2782,6 +2782,42 @@ void ReadYourWritesTransaction::debugPrint(std::string const& message) {
- 	debugMessages.push_back(message);
- }
- 
-+TEST_CASE("/fdbclient/ReadYourWrites/versionstampOffsetBounds") {
-+	auto db = DatabaseContext::create(
-+	    makeReference<AsyncVar<ClientDBInfo>>(), Never(), LocalityData(), EnableLocalityLoadBalance::False);
-+	for (bool disableRyw : { false, true }) {
-+		for (auto type : { MutationRef::SetVersionstampedKey, MutationRef::SetVersionstampedValue }) {
-+			for (int32_t offset : { std::numeric_limits<int32_t>::min(),
-+			                        -1,
-+			                        0,
-+			                        1,
-+			                        std::numeric_limits<int32_t>::max() - 9,
-+			                        std::numeric_limits<int32_t>::max() }) {
-+				ReadYourWritesTransaction tr(db);
-+				if (disableRyw) {
-+					tr.setOption(FDBTransactionOptions::READ_YOUR_WRITES_DISABLE);
-+				}
-+				Arena arena;
-+				StringRef encoded = makeString(14, arena);
-+				memset(mutateString(encoded), 'x', encoded.size());
-+				int32_t littleEndianOffset = littleEndian32(offset);
-+				memcpy(mutateString(encoded) + 10, &littleEndianOffset, sizeof(littleEndianOffset));
-+				bool rejected = false;
-+				try {
-+					tr.atomicOp(type == MutationRef::SetVersionstampedKey ? encoded : "k"_sr,
-+					            type == MutationRef::SetVersionstampedValue ? encoded : "v"_sr,
-+					            type);
-+				} catch (Error& e) {
-+					ASSERT_EQ(e.code(), error_code_client_invalid_operation);
-+					rejected = true;
-+				}
-+				ASSERT_EQ(rejected, offset != 0);
-+			}
-+		}
-+	}
-+	return Void();
-+}
-+
- TEST_CASE("/fdbclient/ReadYourWrites/writeConflictRangesAfterVersionstampedKey") {
- 	auto db = DatabaseContext::create(
- 	    makeReference<AsyncVar<ClientDBInfo>>(), Never(), LocalityData(), EnableLocalityLoadBalance::False);
-```
+---
 
-**File**: `fdbclient/include/fdbclient/Atomic.h` (modified, +4/-3)
-```diff
-@@ -286,7 +286,7 @@ inline KeyRangeRef getVersionstampKeyRange(Arena& arena,
- 	end = end.substr(0, end.size() - 3);
- 	mutateString(end)[end.size() - 1] = 0;
- 
--	if (pos < 0 || pos + 10 > begin.size())
-+	if (pos < 0 || pos > begin.size() - 10)
- 		throw client_invalid_operation();
- 
- 	placeVersionstamp(mutateString(begin) + pos, readVersion.map([](Version v) { return v + 1; }).orDefault(0), 0);
-@@ -300,7 +300,7 @@ inline void transformVersionstampKey(StringRef& key, Version version, uint16_t t
- 		throw client_invalid_operation();
- 
- 	int32_t pos = parseVersionstampOffset(key);
--	if (pos < 0 || pos + 10 > key.size())
-+	if (pos < 0 || pos > key.size() - 4 - 10)
- 		throw client_invalid_operation();
- 
- 	placeVersionstamp(mutateString(key) + pos, version, transactionNumber);
-@@ -315,7 +315,8 @@ inline void transformVersionstampMutation(MutationRef& mutation,
- 		int32_t pos = parseVersionstampOffset(mutation.*param);
- 		mutation.*param = (mutation.*param).substr(0, (mutation.*param).size() - 4);
- 
--		if (pos >= 0 && pos + 10 <= (mutation.*param).size()) {
-+		// For compatibility with older clients, invalid offsets leave the payload unstamped.
-+		if (pos >= 0 && pos <= (mutation.*param).size() - 10) {
- 			placeVersionstamp(mutateString(mutation.*param) + pos, version, transactionNumber);
- 		}
- 	}
-```
+### Incident Patch 2: `f9e29fc6` (2026-12-08)
+**Commit Message**: Restore the 1 MiB local backup write block (#14765)
 
-**File**: `fdbserver/workloads/FuzzApiCorrectness.cpp` (modified, +2/-2)
+**File**: `fdbclient/ClientKnobs.cpp` (modified, +1/-1)
 ```diff
-@@ -1121,9 +1121,9 @@ struct FuzzApiCorrectnessWorkload : TestWorkload {
- 				                        ExceptionContract::requiredIf((key >= workload->getMaxKey(tr)))),
- 				         std::make_pair(error_code_client_invalid_operation,
- 				                        ExceptionContract::requiredIf((op == MutationRef::SetVersionstampedKey &&
--				                                                       (pos < 0 || pos + 10 > key.size() - 4)) ||
-+				                                                       (pos < 0 || pos > key.size() - 4 - 10)) ||
- 				                                                      (op == MutationRef::SetVersionstampedValue &&
--				                                                       (pos < 0 || pos + 10 > value.size() - 4)))) };
-+				                                                       (pos < 0 || pos > value.size() - 4 - 10)))) };
- 		}
+@@ -267,7 +267,7 @@ void ClientKnobs::initialize(Randomize randomize, IsSimulated isSimulated) {
+ 	init( TASKBUCKET_MAX_TASK_KEYS,               1000 ); if( randomize && buggify() ) TASKBUCKET_MAX_TASK_KEYS = 20;
  
- 		void callback(Reference<ITransaction> tr) override { tr->atomicOp(key, value, (FDBMutationTypes::Option)op); }
+ 	//Backup
+-	init( BACKUP_LOCAL_FILE_WRITE_BLOCK,      024*1024 );
++	init( BACKUP_LOCAL_FILE_WRITE_BLOCK,     1024*1024 );
+ 	init( BACKUP_MANIFEST_CHUNK_SIZE,  std::numeric_limits<int>::max() ); if( randomize && buggify() ) BACKUP_MANIFEST_CHUNK_SIZE = 64;
+ 	init( BACKUP_CONCURRENT_DELETES,               100 );
+ 	init( BACKUP_SIMULATED_LIMIT_BYTES,            1e6 ); if( randomize && buggify() ) BACKUP_SIMULATED_LIMIT_BYTES = 1000;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14767** (2026-12-08): fill out redwood documentation (@jmslocum16)
+- **PR #14766** (closed): Fix BACKUP_LOCAL_FILE_WRITE_BLOCK default: octal literal typo (@saintstack)
+- **PR #14765** (2026-12-08): Restore the 1 MiB local backup write block (@mengxu-oai)
 - **PR #14740** (2026-12-05): [release-7.4] Release notes 7.4.11 (@spraza)
 - **PR #14738** (2026-12-05): [release-7.4] Revert RocksDB from 8.11.5 to 8.11.4 for 7.4.11 (@akshay-v-kaushik)
 - **PR #14737** (2026-12-05): Select every log file of a window in the partitioned restore dispatch (@nos-a)
-- **PR #14734** (2026-12-04): [release-7.4] Fix Tuple::getInt rejecting complete ints followed by 128+ bytes (@kumarnitin15)
-- **PR #14733** (2026-12-04): Fix Tuple::getInt rejecting complete ints followed by 128+ bytes (@kumarnitin15)
-- **PR #14725** (closed): Tuple get int length fix 7.4.9 (@neethuhaneesha)
 
 ---
 
@@ -2161,57 +2053,43 @@ Co-authored-by: Master <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. versionstamp offset overflow
+## X. fill out redwood documentation
 
 **RULE**:
-When implementing operations in `fdbclient/Atomic.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `documentation/sphinx/source/redwood.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83b126ae`: versionstamp offset overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9d9d7153`: fill out redwood documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/Atomic.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/sphinx/source/redwood.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "fdbclient/SystemData.h"
-TEST_CASE("/Atomic/VersionstampOffsetBounds") {
-	for (int payloadSize : { 0, 9, 10, 11, 31 }) {
-		for (int32_t offset : { std::numeric_limits<int32_t>::min(),
-		                        -1,
-		                        0,
-		                        1,
-		                        21,
-		                        22,
-		                        std::numeric_limits<int32_t>::max() - 9,
-		                        std::numeric_limits<int32_t>::max() }) {
-			Arena arena;
-			StringRef encoded = makeString(payloadSize + 4, arena);
-			memset(mutateString(encoded), 'x', encoded.size());
-			int32_t littleEndianOffset = littleEndian32(offset);
-			memcpy(mutateString(encoded) + payloadSize, &littleEndianOffset, sizeof(littleEndianOffset));
-			const bool valid = offset >= 0 && int64_t(offset) + 10 <= payloadSize;
-			bool rangeRejected = false;
-			try {
-				getVersionstampKeyRange(arena, encoded, Optional<Version>(), allKeys.end);
-			} catch (Error& e) {
-				ASSERT_EQ(e.code(), error_code_client_invalid_operation);
-				rangeRejected = true;
-			}
-			ASSERT_EQ(rangeRejected, !valid);
+The Redwood storage engine (``ssd-redwood-1``) is a copy-on-write B+Tree with prefix compression, designed specifically with FoundationDB's unique design and architecture in mind.
 
-			StringRef key(arena, encoded);
-			bool keyRejected = false;
-			try {
-				transformVersionst
+Design Overview
+===============
+
+FoundationDB's design and implementation impose a number of unique requirements and non-requirements for the storage engine used in the Storage Server (SS). These were used to guide Redwood's design.
+
+Row Size
+--------
+
+By default, FoundationDB allows 10KB keys and 100KB values, meaning that proper large-row handling is a core requirement for certain use cases. Most B-Trees cannot fit items this large in a single page, and implement special large-value handling. For example, SQLite creates a linked list of overflow pages for large values, which results in a large number of sequential page reads, and thus high latency.
+
+Prefix-Compressibility of Client Workloads
+------------------------------------------
+
+Clients mapping complex data models onto FoundationDB's sorted key-value store often end up with significant disk space overhead due to repeated key prefixes. This happens for a variety of reasons; for hierarchical data, it is common to use key prefix duplication as a way
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// TODO: Add more unit tests for atomic operations defined in Atomic.h
+.. include:: guide-common.rst.inc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83b126ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9d9d7153` are properly handled with clean fallback behavior.

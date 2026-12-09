@@ -17346,3 +17346,7 @@ Every entry in this ledger must capture:
 | `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `913aec00` | Multi-dimensional audit evidence | 2026-12-09T01:18:29.182Z |
 | `learn-github-permify-permify` | `https://github.com/Permify/permify` | `19612685` | Multi-dimensional audit evidence | 2026-12-09T01:18:31.241Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `6b97a981` | Multi-dimensional audit evidence | 2026-12-09T01:18:36.419Z |
+| `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-09T01:29:24.271Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `5cc4952f` | Multi-dimensional audit evidence | 2026-12-09T01:29:25.989Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `702c30b0` | Multi-dimensional audit evidence | 2026-12-09T01:29:34.524Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `9d9d7153` | Multi-dimensional audit evidence | 2026-12-09T01:29:38.100Z |

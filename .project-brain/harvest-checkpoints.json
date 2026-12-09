@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T01:18:36.429Z",
+  "last_updated": "2026-12-09T01:29:38.110Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "06b39decb41f0bd024a72194efab12e312930ead9ee702e5bf4d205aced8270d",
-      "verified_at": "2026-12-08T22:32:48.741Z",
+      "content_hash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
+      "verified_at": "2026-12-09T01:29:34.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:32:48.741Z"
+      "last_updated": "2026-12-09T01:29:34.533Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
-      "verified_at": "2026-12-05T17:21:44.412Z",
+      "content_hash": "c074508ba2d88f6ea9735479bce487211d39fe9c7f62ff2c4efaa22946853e1c",
+      "verified_at": "2026-12-09T01:29:38.109Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T17:21:44.412Z"
+      "last_updated": "2026-12-09T01:29:38.109Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "1c313759dbf801938ea9cfbf3f55ede7b21f8f33859fcba9beaa2c8ab5248c65",
-      "verified_at": "2026-12-07T12:15:17.970Z",
+      "content_hash": "e4851672ab161b7b0a16c2ba25d9eb10d8d9a519a7656d4fbf62467a383bdfb3",
+      "verified_at": "2026-12-09T01:29:25.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:15:17.970Z"
+      "last_updated": "2026-12-09T01:29:25.997Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -18651,14 +18651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
-      "verified_at": "2026-12-04T08:54:15.151Z",
+      "content_hash": "f65cf7e23ff73995242ff1d898f098c1e39e1cfa96eae9ec308a02b4c7641afc",
+      "verified_at": "2026-12-09T01:29:24.281Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T08:54:15.151Z"
+      "last_updated": "2026-12-09T01:29:24.281Z"
     },
     "tonhowtf/omniget": {
       "repository": "tonhowtf/omniget",

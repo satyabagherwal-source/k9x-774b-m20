@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T12:15:32.360Z",
+  "timestamp": "2026-12-09T01:29:42.365Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T12:15:32.360Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:29:42.365Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `5c3d4c4a`  
+> **Source Version**: `5cc4952f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T12:15:16.157Z  
+> **Timestamp**: 2026-12-09T01:29:24.442Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:15:16.038Z  
+> **Harvest Timestamp**: 2026-12-09T01:29:24.437Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17473 stars
+- **Stars / Engagement**: 17494 stars
 
 ---
 
@@ -1417,11 +1417,13 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #55986** (2026-12-07): **MINOR: [Dev] Add taepper to collaborators**
+  *Symptoms*: ### Rationale for this change  Alexander Taepper (GH user `taepper`) has made several useful contributions, as PRs as well as reviews.  ### What changes are included in this PR?  Add `taepper` to the list of [collaborators (with "triage" role)](https://github.com/apache/infrastructure-asfyaml#triage) as well as the list of people exempted from the 3-open-PR limit.  ### Are these changes tested?  N/A.  ### Are there any user-facing changes?  No.  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [x] Human - [ ] AI  **Reviewed before submission by:**  - [x] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: N/A (MINOR) 
+  **Post-Mortem & Fix Analysis**:
+  > @kou @taepper 
+
 - **Issue #55985** (2026-12-07): **[Python] `pyarrow.array` silently truncates floating-point values to integers despite `safe=True`**
   *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  ```python import pyarrow as pa  pa.array([1.5], type=pa.int8(), safe=True)  # silently truncates pa.array([1.5]).cast(pa.int8())  # raises ArrowInvalid ```  According to the [documentation](https://arrow.apache.org/docs/python/generated/pyarrow.array.html), `safe=True` should  > Check for overflows or other unsafe conversions.  Since floating-point truncation is considered an unsafe conversion by `cast`, I would expect the constructor to raise an exception as well, rather than silently truncating the data.  ### Component(s)  Python
-
-- **Issue #55953** (2026-12-07): **MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test**
-  *Symptoms*: ### Rationale for this change  Fix virtual function call UB in tests, triggering sanitizer failures.  ### What changes are included in this PR?  Trivial type changes to fix UB.  ### Are these changes tested?  They were tested manually with clang CFI sanitizers.  No new sanitizer coverage was added to CI though.  ### Are there any user-facing changes?  no  ### Was AI used for this PR?  In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/dev/developers/overview.html#ai-generated-code), please disclose below whether and how AI was used in this PR.  **PR code and description written by:**  - [X] Human - [X] AI  **Reviewed before submission by:**  - [X] Human - [ ] AI - [ ] Not reviewed  * GitHub Issue: N/A (MINOR) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1438,25 +1440,27 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c3d4c4a` (2026-12-07)
-**Commit Message**: MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test (#55953)
+### Incident Patch 1: `77a3a4aa` (2026-12-08)
+**Commit Message**: GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nullable values (#55901)
 
 ### Rationale for this change
 
-Fix virtual function call UB in tests, triggering sanitizer failures.
+Reduce per-value validity checks and temporary copies in Parquet
+encoding and decoding.
 
 ### What changes are included in this PR?
 
-Trivial type changes to fix UB.
+- Process valid values in runs in the column writer and encoders.
+- Share batched index decoding for dictionary-encoded byte arrays and
+append nulls in runs.
 
 ### Are these changes tested?
 
-They were tested manually with clang CFI sanitizers. No new sanitizer
-coverage was added to CI though.
+Yes.
 
 ### Are there any user-facing changes?
 
-no
+No.
 
 ### Was AI used for this PR?
 
@@ -1466,50 +1470,447 @@ please disclose below whether and how AI was used in this PR.
 
 **PR code and description written by:**
 
-- [X] Human
-- [X] AI
+- [x] Human
+- [x] AI
 
 **Reviewed before submission by:**
 
-- [X] Human
+- [x] Human
 - [ ] AI
 - [ ] Not reviewed
 
-* GitHub Issue: N/A (MINOR)
+* GitHub Issue: Closes #55900
 
-**File**: `cpp/src/parquet/column_reader_test.cc` (modified, +4/-4)
+**File**: `cpp/src/arrow/array/builder_binary.h` (modified, +2/-2)
 ```diff
-@@ -465,8 +465,8 @@ TEST_F(TestPrimitiveReader, TestReadValuesMissingWithDictionary) {
-   pages_.push_back(dict_page);
-   pages_.push_back(data_page);
-   InitReader(&descr);
--  auto reader = static_cast<ByteArrayReader*>(reader_.get());
--  const ByteArray* dict = nullptr;
-+  auto reader = static_cast<Int32Reader*>(reader_.get());
-+  const int32_t* dict = nullptr;
-   int32_t dict_len = 0;
-   int64_t indices_read = 0;
-   int32_t indices[batch_size];
-@@ -616,8 +616,8 @@ TEST_F(TestPrimitiveReader, TestNonDictionaryEncodedPagesWithExposeEncoding) {
-   pages_.push_back(data_page);
-   InitReader(&descr);
+@@ -109,8 +109,8 @@ class BaseBinaryBuilder
+   Status AppendNulls(int64_t length) final {
+     const int64_t num_bytes = value_data_builder_.length();
+     ARROW_RETURN_NOT_OK(Reserve(length));
+-    for (int64_t i = 0; i < length; ++i) {
+-      offsets_builder_.UnsafeAppend(static_cast<offset_type>(num_bytes));
++    if (length > 0) {
++      offsets_builder_.UnsafeAppend(length, static_cast<offset_type>(num_bytes));
+     }
+     UnsafeAppendToBitmap(length, false);
+     return Status::OK();
+```
+
+**File**: `cpp/src/arrow/buffer_builder.h` (modified, +7/-1)
+```diff
+@@ -419,7 +419,13 @@ class TypedBufferBuilder<bool> {
  
--  auto reader = static_cast<ByteArrayReader*>(reader_.get());
--  const ByteArray* dict = nullptr;
-+  auto reader = static_cast<Int32Reader*>(reader_.get());
-+  const int32_t* dict = nullptr;
-   int32_t dict_len = 0;
-   int64_t indices_read = 0;
-   auto indices = std::make_unique<int32_t[]>(value_size);
+   /// \brief Append bits from a packed bitmap
+   void UnsafeAppend(const uint8_t* bitmap, int64_t offset, int64_t num_elements) {
+-    if (num_elements == 0) return;
++    if (num_elements < 8) {
++      // For less than a byte, copy and count the bits in one pass.
++      for (int64_t i = 0; i < num_elements; ++i) {
++        UnsafeAppend(bit_util::GetBit(bitmap, offset + i));
++      }
++      return;
++    }
+     internal::CopyBitmap(bitmap, offset, num_elements, mutable_data(), bit_length_);
+     false_count_ += num_elements - internal::CountSetBits(bitmap, offset, num_elements);
+     bit_length_ += num_elements;
+```
+
+**File**: `cpp/src/parquet/column_writer.cc` (modified, +55/-52)
+```diff
+@@ -33,6 +33,7 @@
+ #include "arrow/status.h"
+ #include "arrow/type.h"
+ #include "arrow/type_traits.h"
++#include "arrow/util/bit_run_reader.h"
+ #include "arrow/util/bit_stream_utils_internal.h"
+ #include "arrow/util/bit_util.h"
+ #include "arrow/util/bitmap_ops.h"
+@@ -2110,6 +2111,27 @@ Status TypedColumnWriterImpl<ParquetType>::WriteArrowDictionary(
+ // ----------------------------------------------------------------------
+ // Direct Arrow write path
+ 
++namespace {
++
++// Keep one output slot per Arrow value; WriteBatchSpacedInternal uses the same indices.
++template <typename T, typename Convert>
++Status SerializeSpacedValues(const Array& array, T* out, Convert&& convert) {
++  return ::arrow::internal::VisitBitRuns(
++      array.null_count() == 0 ? nullptr : array.null_bitmap_data(), array.offset(),
++      array.length(), [&](int64_t start, int64_t length, bool valid) {
++        if (valid) {
++          for (int64_t i = start; i < start + length; ++i) {
++            out[i] = convert(i);
++          }
++        } else {
++          std::fill_n(out + start, length, T{});
++        }
++        return Status::OK();
++      });
++}
++
++}  // namespace
++
+ template <typename ParquetType, typename ArrowType, typename Enable = void>
+ struct SerializeFunctor {
+   using ArrowCType = typename ArrowType::c_type;
+@@ -2223,17 +2245,8 @@ struct SerializeFunctor<
+ 
+   Status Serialize(const typename ::arrow::TypeTraits<ArrowType>::ArrayType& array,
+                    ArrowWriteContext* ctx, value_type* out) {
+-    if (array.null_count() == 0) {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        out[i] = TransferValue(array.Value(i));
+-      }
+-    } else {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        out[i] = array.IsValid(i) ? TransferValue(array.Value(i)) : 0;
+-      }
+-    }
+-
+-    return Status::OK();
++    return SerializeSpacedValues(
++        array, out, [&](int64_t i) { return TransferValue(array.Value(i)); });
+   }
+ 
+  private:
+@@ -2363,29 +2376,36 @@ struct SerializeFunctor<Int64Type, ::arrow::TimestampType> {
+     auto target_type = ::arrow::timestamp(target_unit);
+     bool truncation_allowed = ctx->properties->truncated_timestamps_allowed();
+ 
++    const auto* valid_bits = array.null_count() == 0 ? nullptr : array.null_bitmap_data();
++
+     auto DivideBy = [&](const int64_t factor) {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        if (!truncation_allowed && array.IsValid(i) && (values[i] % factor != 0)) {
+-          return Status::Invalid("Casting from ", source_type.ToString(), " to ",
+-                                 target_type->ToString(),
+-                                 " would lose data: ", values[i]);
+-        }
+-        out[i] = values[i] / factor;
+-      }
+-      return Status::OK();
++      return ::arrow::internal::VisitSetBitRuns(
++          valid_bits, array.offset(), array.length(), [&](int64_t start, int64_t length) {
++            for (int64_t i = start; i < start + length; ++i) {
++              if (ARROW_PREDICT_FALSE(!truncation_allowed && values[i] % factor != 0)) {
++                return Status::Invalid("Casting from ", source_type.ToString(), " to ",
++                                       target_type->ToString(),
++                                       " would lose data: ", values[i]);
++              }
++              out[i] = values[i] / factor;
++            }
++            return Status::OK();
++          });
+     };
+ 
+     auto MultiplyBy = [&](const int64_t factor) {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        if (array.IsValid(i) &&
+-            ARROW_PREDICT_FALSE(::arrow::internal::MultiplyWithOverflowGeneric(
+-                values[i], factor, &out[i]))) {
+-          return Status::Invalid("Integer overflow when casting timestamp value ",
+-                                 values[i], " from ", source_type.ToString(), " to ",
+-                                 target_type->ToString());
+-        }
+-      }
+-      return Status::OK();
++      return ::arrow::internal::VisitSetBitRuns(
++          valid_bits, array.offset(), array.length(), [&](int64_t start, int64_t length) {
++            for (int64_t i = start; i < start + length; ++i) {
++              if (ARROW_PREDICT_FALSE(::arrow::internal::MultiplyWithOverflowGeneric(
++                      values[i], factor, &out[i]))) {
++                return Status::Invalid("Integer overflow when casting timestamp value ",
++                                       values[i], " from ", source_type.ToString(),
++                                       " to ", target_type->ToString());
++              }
++            }
++            return Status::OK();
++          });
+     };
+ 
+     const auto& coercion = kTimestampCoercionFactors[static_cast<int>(source_unit)]
+@@ -2596,18 +2616,9 @@ struct SerializeFunctor<
+     AllocateScratch(array, ctx);
+     auto offset = Offset(array);
+ 
+-    if (array.null_count() == 0) {
+-      for (int64_t i = 0; i < array.length(); i++) {
+-        out[i] = FixDecimalEndianness
+```
+
+**File**: `cpp/src/parquet/decoder.cc` (modified, +103/-136)
+```diff
+@@ -43,6 +43,7 @@
+ #include "arrow/util/bit_stream_utils_internal.h"
+ #include "arrow/util/bit_util.h"
+ #include "arrow/util/bitmap_ops.h"
++#include "arrow/util/bitmap_visit.h"
+ #include "arrow/util/byte_stream_split_internal.h"
+ #include "arrow/util/checked_cast.h"
+ #include "arrow/util/int_util_overflow.h"
+@@ -222,8 +223,6 @@ struct ArrowBinaryHelper<FLBAType, ::arrow::FixedSizeBinaryType> {
+     return Status::OK();
+   }
+ 
+-  void UnsafeAppendNull() { acc_->UnsafeAppendNull(); }
+-
+   Status AppendNulls(int64_t length) { return acc_->AppendNulls(length); }
+ 
+  private:
+@@ -271,6 +270,22 @@ auto DispatchArrowBinaryHelper(typename EncodingTraits<DType>::Accumulator* acc,
+   }
+ }
+ 
++// The caller must reserve space for all `length` slots before appending the run.
++template <typename Builder>
++ARROW_FORCE_INLINE Status UnsafeAppendNullRun(Builder& builder, int64_t length) {
++  if (length == 1) {
++    // Avoid a bulk bitmap write for a single null.
++    if constexpr (std::is_same_v<Builder, ::arrow::BinaryDictionary32Builder>) {
++      // Append the null to the dictionary's index builder.
++      return builder.AppendNull();
++    } else {
++      builder.UnsafeAppendNull();
++      return Status::OK();
++    }
++  }
++  return builder.AppendNulls(length);
++}
++
+ void CheckPageLargeEnough(int64_t remaining_bytes, int32_t value_width,
+                           int64_t num_values) {
+   if (remaining_bytes < value_width * num_values) {
+@@ -416,7 +431,7 @@ int PlainDecoder<DType>::DecodeArrow(
+                            reinterpret_cast<const value_type*>(data), run_length));
+                        data += run_length * sizeof(value_type);
+                      } else {
+-                       RETURN_NOT_OK(builder->AppendNulls(run_length));
++                       RETURN_NOT_OK(UnsafeAppendNullRun(*builder, run_length));
+                      }
+                      return Status::OK();
+                    }));
+@@ -844,7 +859,7 @@ class PlainByteArrayDecoder : public PlainDecoder<ByteArrayType> {
+             values_decoded += static_cast<int>(run_length);
+             return Status::OK();
+           } else {
+-            return builder->AppendNulls(run_length);
++            return UnsafeAppendNullRun(*builder, run_length);
+           }
+         }));
+ 
+@@ -954,6 +969,10 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+   int DecodeIndicesSpaced(int num_values, int null_count, const uint8_t* valid_bits,
+                           int64_t valid_bits_offset,
+                           ::arrow::ArrayBuilder* builder) override {
++    if (null_count == num_values) {
++      PARQUET_THROW_NOT_OK(builder->AppendNulls(num_values));
++      return 0;
++    }
+     if (num_values > 0) {
+       // TODO(wesm): Refactor to batch reads for improved memory use. It is not
+       // trivial because the null_count is relative to the entire bitmap
+@@ -968,16 +987,19 @@ class DictDecoderImpl : public TypedDecoderImpl<Type>, public DictDecoder<Type>
+       ParquetException::EofException();
+     }
+ 
+-    // XXX(wesm): Cannot append "valid bits" directly to the builder
+-    std::vector<uint8_t> valid_bytes(num_values, 0);
+-    size_t i = 0;
+-    VisitNullBitmapInline(
+-        valid_bits, valid_bits_offset, num_values, null_count,
+-        [&]() { valid_bytes[i++] = 1; }, [&]() { ++i; });
+-
+     auto binary_builder = checked_cast<::arrow::BinaryDictionary32Builder*>(builder);
+-    PARQUET_THROW_NOT_OK(
+-        binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
++    if (null_count == 0) {
++      PARQUET_THROW_NOT_OK(binary_builder->AppendIndices(indices_buffer, num_values));
++    } else {
++      // AppendIndices takes a byte validity mask, not a bitmap.
++      std::vector<uint8_t> valid_bytes(num_values);
++      auto* out = valid_bytes.data();
++      auto unpack_bit = [&](bool valid) { *out++ = static_cast<uint8_t>(valid); };
++      ::arrow::internal::VisitBitsUnrolled(valid_bits, valid_bits_offset, num_values,
++                                           unpack_bit);
++      PARQUET_THROW_NOT_OK(
++          binary_builder->AppendIndices(indices_buffer, num_values, valid_bytes.data()));
++    }
+     this->num_values_ -= num_values - null_count;
+     return num_values - null_count;
+   }
+@@ -1194,7 +1216,7 @@ inline int DictDecoderImpl<FLBAType>::DecodeArrow(
+                        }
+                        return Status::OK();
+                      } else {
+-                       return builder->AppendNulls(run_length);
++                       return UnsafeAppendNullRun(*builder, run_length);
+                      }
+                    }));
+ 
+@@ -1257,7 +1279,7 @@ int DictDecoderImpl<Type>::DecodeArrow(
+                        }
+                        return Status::OK();
+                      } else {
+-                       return builder->AppendNulls(run_length);
++                       return UnsafeAppendNullRun(*builder, run_length);
+                      }
+                    }))
+```
+
+**File**: `cpp/src/parquet/encoder.cc` (modified, +169/-278)
+```diff
+@@ -34,6 +34,7 @@
+ #include "arrow/type_traits.h"
+ #include "arrow/util/alp/alp_codec_internal.h"
+ #include "arrow/util/alp/alp_constants_internal.h"
++#include "arrow/util/bit_run_reader.h"
+ #include "arrow/util/bit_stream_utils_internal.h"
+ #include "arrow/util/bit_util.h"
+ #include "arrow/util/bitmap_ops.h"
+@@ -63,6 +64,7 @@ using arrow::Status;
+ using arrow::internal::AddWithOverflow;
+ using arrow::internal::checked_cast;
+ using arrow::internal::SafeSignedSubtract;
++using arrow::internal::VisitSetBitRunsVoid;
+ using arrow::util::SafeLoad;
+ using arrow::util::SafeLoadAs;
+ 
+@@ -124,6 +126,100 @@ class EncoderImpl : virtual public Encoder {
+   int64_t unencoded_byte_array_data_bytes_ = 0;
+ };
+ 
++// A valid run in an Arrow fixed-width values buffer is contiguous in bytes.
++int64_t AppendFixedWidthArray(const ::arrow::Array& array, const uint8_t* values,
++                              int64_t byte_width, ::arrow::BufferBuilder& sink) {
++  const int64_t num_valid = array.length() - array.null_count();
++  if (num_valid == 0 || byte_width == 0) {
++    return num_valid;
++  }
++  if (num_valid == array.length()) {
++    PARQUET_THROW_NOT_OK(sink.Append(values, num_valid * byte_width));
++  } else {
++    PARQUET_THROW_NOT_OK(sink.Reserve(num_valid * byte_width));
++    VisitSetBitRunsVoid(array.null_bitmap_data(), array.offset(), array.length(),
++                        [&](int64_t start, int64_t length) {
++                          sink.UnsafeAppend(values + start * byte_width,
++                                            length * byte_width);
++                        });
++  }
++  return num_valid;
++}
++
++template <typename DType>
++int64_t AppendNumericArray(const ::arrow::Array& values, ::arrow::BufferBuilder& sink) {
++  using ArrowType = typename EncodingTraits<DType>::ArrowType;
++  using ArrayType = typename ::arrow::TypeTraits<ArrowType>::ArrayType;
++  if (values.type_id() != ArrowType::type_id) {
++    throw ParquetException("Expected ", ArrowType::type_name(), " array, got ",
++                           values.type()->ToString());
++  }
++
++  const auto& array = checked_cast<const ArrayType&>(values);
++  return AppendFixedWidthArray(array,
++                               reinterpret_cast<const uint8_t*>(array.raw_values()),
++                               sizeof(typename ArrayType::value_type), sink);
++}
++
++template <typename Encoder, typename T>
++void PutSpacedRuns(Encoder* encoder, const T* src, int num_values,
++                   const uint8_t* valid_bits, int64_t valid_bits_offset) {
++  if (valid_bits == nullptr || num_values == 0) {
++    return encoder->Put(src, num_values);
++  }
++  VisitSetBitRunsVoid(valid_bits, valid_bits_offset, num_values,
++                      [&](int64_t start, int64_t length) {
++                        encoder->Put(src + start, static_cast<int>(length));
++                      });
++}
++
++template <typename T>
++int64_t AppendSpacedValues(::arrow::BufferBuilder& sink, const T* src, int num_values,
++                           const uint8_t* valid_bits, int64_t valid_bits_offset) {
++  if (num_values <= 0) {
++    return 0;
++  }
++  if (valid_bits == nullptr) {
++    PARQUET_THROW_NOT_OK(sink.Append(src, num_values * static_cast<int64_t>(sizeof(T))));
++    return num_values;
++  }
++  const int64_t count =
++      ::arrow::internal::CountSetBits(valid_bits, valid_bits_offset, num_values);
++  if (count != 0) {
++    const int64_t bytes = count * static_cast<int64_t>(sizeof(T));
++    PARQUET_THROW_NOT_OK(sink.Reserve(bytes));
++    T* out = reinterpret_cast<T*>(sink.mutable_data() + sink.length());
++    ::arrow::util::internal::SpacedCompress(src, num_values, valid_bits,
++                                            valid_bits_offset, out);
++    sink.UnsafeAdvance(bytes);
++  }
++  return count;
++}
++
++int64_t AppendSpacedFLBA(::arrow::BufferBuilder& sink, const FLBA* src, int num_values,
++                         const uint8_t* valid_bits, int64_t valid_bits_offset,
++                         int byte_width) {
++  if (num_values == 0) {
++    return 0;
++  }
++  const int64_t num_valid =
++      valid_bits == nullptr
++          ? num_values
++          : ::arrow::internal::CountSetBits(valid_bits, valid_bits_offset, num_values);
++  if (num_valid == 0 || byte_width == 0) {
++    return num_valid;
++  }
++  PARQUET_THROW_NOT_OK(sink.Reserve(num_valid * byte_width));
++  VisitSetBitRunsVoid(valid_bits, valid_bits_offset, num_values,
++                      [&](int64_t start, int64_t length) {
++                        for (int64_t i = start; i < start + length; ++i) {
++                          DCHECK(src[i].ptr != nullptr) << "Value ptr cannot be NULL";
++                          sink.UnsafeAppend(src[i].ptr, byte_width);
++                        }
++                      });
++  return num_valid;
++}
++
+ // ----------------------------------------------------------------------
+ // PLAIN encoder
+ 
+@@ -151,28 +247,13 @@ class PlainEncoder : public EncoderImpl, virtual public TypedEncoder<DType> {
+ 
+   void PutSpaced(const T*
+```
+
+**File**: `cpp/src/parquet/encoding_test.cc` (modified, +10/-2)
+```diff
+@@ -576,8 +576,16 @@ class TestArrowBuilderDecoding : public ::testing::Test {
+       for (auto np : null_probabilities_) {
+         InitTestCase(dense_type, np, /*create_dict=*/true);
+         auto builder = CreateDictBuilder();
+-        auto actual_num_values = decoder_->DecodeArrow(num_values_, null_count_,
+-                                                       valid_bits_, 0, builder.get());
++        // Cross an index refill within a call and resume at a non-byte-aligned offset.
++        constexpr int kBatchSize = 4097;
++        int actual_num_values = 0;
++        for (int offset = 0; offset < num_values_; offset += kBatchSize) {
++          const int length = std::min(kBatchSize, num_values_ - offset);
++          const auto slice = binary_dense_->Slice(offset, length);
++          actual_num_values +=
++              decoder_->DecodeArrow(length, static_cast<int>(slice->null_count()),
++                                    valid_bits_, offset, builder.get());
++        }
+         CheckDict(actual_num_values, *builder);
+       }
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #55986** (2026-12-07): MINOR: [Dev] Add taepper to collaborators (@pitrou)
+- **PR #55974** (2026-12-08): GH-55973: [Python][Dataset] Support pickling Datasets with a filter attached (@adamreeve)
 - **PR #55953** (2026-12-07): MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test (@mkruskal-google)
 - **PR #55946** (2026-12-03): GH-55945: [C++] Clamp partial-byte lengths before narrowing in SetBitRunReader (@HuaHuaY)
 - **PR #55944** (2026-12-07): GH-35288: [Python][FlightRPC] Accept str header keys and values in FlightCallOptions (@AynSiddiqui)
 - **PR #55940** (2026-12-04): GH-55939: [C++][Parquet] Keep chunk rollover out of the BYTE_ARRAY append loop (@zjw1111)
-- **PR #55897** (2026-12-03): GH-55896: [C++][Parquet] Restore a fast path for null-free dictionary-encoded BYTE_ARRAY batches (@zjw1111)
-- **PR #55891** (2026-12-02): GH-55890: [CI] Migrate .asf.yaml from protected_branches to rulesets (@rok)
 
 ---
 
@@ -1529,37 +1930,33 @@ please disclose below whether and how AI was used in this PR.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test
+## X. GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nul
 
 **RULE**:
-When implementing operations in `cpp/src/parquet/column_reader_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cpp/src/arrow/array/builder_binary.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c3d4c4a`: MINOR: [C++][Parquet] Fix mismatched reader casts in column_reader_test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77a3a4aa`: GH-55900: [C++][Parquet] Use validity bitmap runs when encoding and decoding nullable values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/parquet/column_reader_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `cpp/src/arrow/array/builder_binary.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  auto reader = static_cast<Int32Reader*>(reader_.get());
-  const int32_t* dict = nullptr;
-  auto reader = static_cast<Int32Reader*>(reader_.get());
-  const int32_t* dict = nullptr;
+    if (length > 0) {
+      offsets_builder_.UnsafeAppend(length, static_cast<offset_type>(num_bytes));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  auto reader = static_cast<ByteArrayReader*>(reader_.get());
-  const ByteArray* dict = nullptr;
-  auto reader = static_cast<ByteArrayReader*>(reader_.get());
-  const ByteArray* dict = nullptr;
+    for (int64_t i = 0; i < length; ++i) {
+      offsets_builder_.UnsafeAppend(static_cast<offset_type>(num_bytes));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c3d4c4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77a3a4aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

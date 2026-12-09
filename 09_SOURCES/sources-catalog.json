@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "5ae00f47",
+    "sourceVersion": "702c30b0",
     "license": "Apache-2.0",
-    "contentHash": "c523ae9426e4ef6228123015e32a99e213750e134e0dbccd04280f216c19f7be",
-    "lastHarvestedAt": "2026-12-08T20:02:00.506Z",
+    "contentHash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
+    "lastHarvestedAt": "2026-12-09T01:29:34.524Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "83b126ae",
+    "sourceVersion": "9d9d7153",
     "license": "Apache-2.0",
-    "contentHash": "b2fa06ee249e2187d073baf748e2422fb89692d21e3f809b5ba9f06d9dcf3710",
-    "lastHarvestedAt": "2026-12-05T17:21:44.404Z",
+    "contentHash": "c074508ba2d88f6ea9735479bce487211d39fe9c7f62ff2c4efaa22946853e1c",
+    "lastHarvestedAt": "2026-12-09T01:29:38.100Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "5c3d4c4a",
+    "sourceVersion": "5cc4952f",
     "license": "Apache-2.0",
-    "contentHash": "1c313759dbf801938ea9cfbf3f55ede7b21f8f33859fcba9beaa2c8ab5248c65",
-    "lastHarvestedAt": "2026-12-07T12:15:17.959Z",
+    "contentHash": "e4851672ab161b7b0a16c2ba25d9eb10d8d9a519a7656d4fbf62467a383bdfb3",
+    "lastHarvestedAt": "2026-12-09T01:29:25.989Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -12395,8 +12395,8 @@
     "sourceUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceVersion": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "license": "Open-Source",
-    "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
-    "lastHarvestedAt": "2026-12-04T08:54:15.139Z",
+    "contentHash": "f65cf7e23ff73995242ff1d898f098c1e39e1cfa96eae9ec308a02b4c7641afc",
+    "lastHarvestedAt": "2026-12-09T01:29:24.271Z",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m"
   },
   "tonhowtf-omniget": {

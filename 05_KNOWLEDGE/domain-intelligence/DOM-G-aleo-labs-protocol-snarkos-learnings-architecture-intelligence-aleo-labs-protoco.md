@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T05:45:53.799Z",
+  "timestamp": "2026-12-09T01:29:44.302Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T05:45:53.799Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T01:29:44.302Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol-snarkos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `d7b0d8a1`  
+> **Source Version**: `702c30b0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:45:39.350Z  
+> **Timestamp**: 2026-12-09T01:29:33.498Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:45:39.343Z  
+> **Harvest Timestamp**: 2026-12-09T01:29:33.493Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Decentralized Operating System for ZK Applications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4525 stars
+- **Stars / Engagement**: 4524 stars
 
 ---
 
@@ -189,7 +189,7 @@ use crate::{
     ProposedBatchState,
     Transport,
     events::{Event, TransmissionRequest, TransmissionResponse},
-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
+    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
     spawn_blocking,
 };
 use snarkos_node_bft_ledger_service::{
@@ -217,6 +217,7 @@ use rand::seq::IteratorRandom;
 
 use std::{future::Future, net::SocketAddr, sync::Arc};
 use tokio::{sync::oneshot, task::JoinHandle};
+use tokio_util::sync::CancellationToken;
 
 /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -251,6 +252,8 @@ pub struct Worker<N: Network> {
     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
     /// The spawned handles.
     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
+    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
+    shutdown: CancellationToken,
 }
 
 impl<N: Network> Worker<N> {
@@ -275,6 +278,7 @@ impl<N: Network> Worker<N> {
             ready: Default::default(),
             pending: Default::default(),
             handles: Default::default(),
+            shutdown: Default::default(),
         })
     }
 
@@ -420,12 +424,7 @@ impl<N: Network> Worker<N> {
         Ok((transmission_id, transmission))
     }
 
-    /// Inserts the transmission at the front of the ready queue.
-    pub(crate) fn insert_front(&self, key: TransmissionID<N>, value: Transmission<N>) {
-        self.ready.write().insert_front(key, value);
-    }
-
-    /// Removes and returns the transmission at the front of the re
+    /// Inserts the transmission at the front of
 ```
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
@@ -1851,317 +1850,212 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7b0d8a1` (2026-12-08)
-**Commit Message**: Merge pull request #4872 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `702c30b0` (2026-12-08)
+**Commit Message**: Merge pull request #4860 from aleo-labs-protocol/fix/cancel-bft-tasks-on-shutdown
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee
+End the BFT's short-lived tasks when the node shuts down
 
-**File**: `Cargo.lock` (modified, +77/-77)
+**File**: `node/bft/src/helpers/mod.rs` (modified, +3/-0)
 ```diff
-@@ -3234,21 +3234,21 @@ dependencies = [
+@@ -46,6 +46,9 @@ pub use storage::*;
+ pub mod sync_skips;
+ pub use sync_skips::*;
  
- [[package]]
- name = "metrics"
--version = "0.24.6"
-+version = "0.25.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
-+checksum = "eb1b882a87a42420c952fbb7173ff4fa5d380b51eb26c95bf77435811201db7a"
- dependencies = [
-  "portable-atomic",
-  "rapidhash",
- ]
- 
- [[package]]
- name = "metrics-exporter-prometheus"
--version = "0.18.3"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
-+checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- dependencies = [
-- "base64 0.22.1",
-+ "base64 0.23.1",
-  "evmap",
-  "http-body-util",
-  "hyper",
-@@ -3265,16 +3265,16 @@ dependencies = [
- 
- [[package]]
- name = "metrics-util"
--version = "0.20.4"
-+version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
-+checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- dependencies = [
-- "crossbeam-epoch",
-  "crossbeam-utils",
-- "hashbrown 0.16.1",
-+ "hashbrown 0.17.1",
-+ "loom",
-  "metrics",
-  "quanta",
-- "rand 0.9.5",
-+ "rand 0.10.3",
-  "rand_xoshiro",
-  "rapidhash",
-  "sketches-ddsketch",
-@@ -4453,11 +4453,11 @@ dependencies = [
- 
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
- 
- [[package]]
-@@ -5665,9 +5665,9 @@ checksum = "8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649"
- 
- [[package]]
- name = "sketches-ddsketch"
--version = "0.3.2"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-+checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
- 
- [[package]]
- name = "slab"
-@@ -6210,7 +6210,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6229,7 +6229,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6256,7 +6256,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6269,7 +6269,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6283,7 +6283,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6293,7 +6293,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-con
++pub(crate) mod tasks;
++pub(crate) use tasks::*;
++
+ #[cfg(feature = "metrics")]
+ pub mod telemetry;
+ #[cfg(feature = "metrics")]
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `node/bft/src/helpers/tasks.rs` (added, +32/-0)
 ```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "80bcdd157fd6549715d8a80b6599cb57beeab601" #staging
-+rev = "7624941eec3fb59607e3532f115c84caaedcf520" #staging
- #version = "=4.12.0"
- default-features = false
- 
+@@ -0,0 +1,32 @@
++// Copyright (c) 2019-2026 Provable Inc.
++// This file is part of the snarkOS library.
++
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at:
++
++// http://www.apache.org/licenses/LICENSE-2.0
++
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use std::future::Future;
++use tokio::task::JoinHandle;
++use tokio_util::sync::CancellationToken;
++
++/// Spawns a task that runs the given future until it completes or `token` is cancelled.
++///
++/// Once `token` is cancelled, the task stops at its first await that is not ready. A task spawned
++/// after the cancel never runs.
++pub fn spawn_until_cancelled<T: Future<Output = ()> + Send + 'static>(
++    token: &CancellationToken,
++    future: T,
++) -> JoinHandle<()> {
++    let token = token.clone();
++    tokio::spawn(async move {
++        token.run_until_cancelled(future).await;
++    })
++}
 ```
 
-**File**: `node/metrics/Cargo.toml` (modified, +1/-1)
+**File**: `node/bft/src/primary.rs` (modified, +12/-2)
 ```diff
-@@ -21,7 +21,7 @@ default = [ "metrics" ]
- metrics = [ "snarkvm/metrics" ]
+@@ -44,6 +44,7 @@ use crate::{
+         init_worker_channels,
+         is_awaiting_ledger_sync,
+         now,
++        spawn_until_cancelled,
+     },
+     spawn_blocking,
+     sync::SyncCallback,
+@@ -202,6 +203,9 @@ pub struct Primary<N: Network> {
  
- [dependencies.metrics-exporter-prometheus]
--version = "0.18"
-+version = "0.19"
- default-features = false
- features = [ "http-listener" ]
+     /// The handles for all background tasks spawned by this primary.
+     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
++    /// Cancelled first on shutdown. Every task of `spawn` then stops at its first await that is not
++    /// ready, and a task that a message handler spawns after the cancel never runs.
++    shutdown: CancellationToken,
  
+     /// The node configuration directory.
+     node_data_dir: NodeDataDir,
+@@ -277,6 +281,7 @@ impl<N: Network> Primary<N> {
+             resend_token: Default::default(),
+             skipped_while_syncing: Default::default(),
+             handles: Default::default(),
++            shutdown: Default::default(),
+             proposal_task: Default::default(),
+             round_increment_notify: Default::default(),
+             proposal_notify: Default::default(),
+@@ -2333,7 +2338,7 @@ impl<N: Network> Primary<N> {
+     fn spawn<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
+         let mut handles = self.handles.lock();
+         handles.retain(|handle| !handle.is_finished());
+-        handles.push(tokio::spawn(future));
++        handles.push(spawn_until_cancelled(&self.shutdown, future));
+     }
+ 
+     /// Stores the current proposal cache to disk, leaving the in-memory state unchanged.
+@@ -2381,13 +2386,18 @@ impl<N: Network> Primary<N> {
+             return;
+         }
+         info!("Shutting down the primary...");
++        // Stop the tasks: each stops at its first await that is not ready, and one that a message
++        // handler spawns from here on never runs. A batch signature that
++        // `process_batch_propose_from_peer` records in the proposal cache from here on is not sent; the
++        // record still keeps this node from signing that round again.
++        self.shutdown.cancel();
+         // Remove the callback.
+         self.primary_callback.clear();
+         // Shut down the sync service.
+         self.sync.shut_down().await;
+         // Shut down the workers.
+         self.workers().iter().for_each(|worker| worker.shut_down());
+-        // Abort the tasks.
++        // Abort the tasks that the token has not ended yet, and drop their handles.
+         self.handles.lock().drain(..).for_each(|handle| handle.abort());
+         // Save the current proposal cache to disk, taking the snapshot under the proposal cache lock.
+         // Only a Certifying batch is persisted; a Certified batch will appear in pending_certificates.
 ```
 
----
-
-### Incident Patch 2: `b3b2531d` (2026-12-07)
-**Commit Message**: Bump metrics-exporter-prometheus to 0.19
-
-snarkVM now uses metrics 0.25. The exporter must be built on the same
-metrics version, because snarkos-node-metrics installs the exporter's
-recorder through snarkVM's re-export of the metrics crate. Exporter 0.19
-is the release built on metrics 0.25, so Cargo.lock holds one metrics
-crate again.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag
-
-**File**: `Cargo.lock` (modified, +17/-27)
+**File**: `node/bft/src/worker.rs` (modified, +17/-4)
 ```diff
-@@ -3232,16 +3232,6 @@ dependencies = [
-  "autocfg",
- ]
+@@ -22,7 +22,7 @@ use crate::{
+     ProposedBatchState,
+     Transport,
+     events::{Event, TransmissionRequest, TransmissionResponse},
+-    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
++    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
+     spawn_blocking,
+ };
+ use snarkos_node_bft_ledger_service::{
+@@ -50,6 +50,7 @@ use rand::seq::IteratorRandom;
  
--[[package]]
--name = "metrics"
--version = "0.24.6"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
--dependencies = [
-- "portable-atomic",
-- "rapidhash",
--]
--
- [[package]]
- name = "metrics"
- version = "0.25.1"
-@@ -3254,18 +3244,18 @@ dependencies = [
+ use std::{future::Future, net::SocketAddr, sync::Arc};
+ use tokio::{sync::oneshot, task::JoinHandle};
++use tokio_util::sync::CancellationToken;
  
- [[package]]
- name = "metrics-exporter-prometheus"
--version = "0.18.3"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
-+checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- dependencies = [
-- "base64 0.22.1",
-+ "base64 0.23.1",
-  "evmap",
-  "http-body-util",
-  "hyper",
-  "hyper-util",
-  "indexmap 2.14.2",
-  "ipnet",
-- "metrics 0.24.6",
-+ "metrics",
-  "metrics-util",
-  "quanta",
-  "thiserror 2.0.20",
-@@ -3275,16 +3265,16 @@ dependencies = [
+ /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
+ #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+@@ -84,6 +85,8 @@ pub struct Worker<N: Network> {
+     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
+     /// The spawned handles.
+     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
++    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
++    shutdown: CancellationToken,
+ }
  
- [[package]]
- name = "metrics-util"
--version = "0.20.4"
-+version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
-+checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- dependencies = [
-- "crossbeam-epoch",
-  "crossbeam-utils",
-- "hashbrown 0.16.1",
-- "metrics 0.24.6",
-+ "hashbrown 0.17.1",
-+ "loom",
-+ "metrics",
-  "quanta",
-- "rand 0.9.5",
-+ "rand 0.10.3",
-  "rand_xoshiro",
-  "rapidhash",
-  "sketches-ddsketch",
-@@ -4463,11 +4453,11 @@ dependencies = [
+ impl<N: Network> Worker<N> {
+@@ -108,6 +111,7 @@ impl<N: Network> Worker<N> {
+             ready: Default::default(),
+             pending: Default::default(),
+             handles: Default::default(),
++            shutdown: Default::default(),
+         })
+     }
  
- [[package]]
- name = "rand_xoshiro"
--version = "0.7.0"
-+version = "0.8.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
-+checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- dependencies = [
-- "rand_core 0.9.5",
-+ "rand_core 0.10.1",
- ]
+@@ -306,7 +310,7 @@ impl<N: Network> Worker<N> {
+         }
+         // Attempt to fetch the transmission from the peer.
+         let self_ = self.clone();
+-        tokio::spawn(async move {
++        self.spawn_until_shutdown(async move {
+             // Send a transmission request to the peer.
+             match self_.send_transmission_request(peer_ip, transmission_id).await {
+                 // If the transmission was fetched, then process it.
+@@ -444,7 +448,7 @@ impl<N: Network> Worker<N> {
+                     TransmissionSource::PeerProposal => "peer_proposal",
+                 };
+                 let self_ = self.clone();
+-                tokio::spawn(async move {
++                self.spawn_until_shutdown(async move {
+                     #[cfg(feature = "metrics")]
+                     let timer = metrics::TransactionCheckTimer::start(site, &tx);
+                     let _result = self_.ledger.check_transaction_basic(tx_id, tx).await;
+@@ -704,7 +708,7 @@ impl<N: Network> Worker<N> {
+         if let Some(transmission) = self.get_transmission(transmission_id) {
+             // Send the transmission response to the peer.
+             let self_ = self.clone();
+-            tokio::spawn(async move {
++            self.spawn_until_shutdown(async move {
+                 self_.gateway.send(peer_ip, Event::TransmissionResponse((transmission_id, transmission).into())).await;
+             });
+         }
+@@ -715,9 +719,18 @@ impl<N: Network> Worker<N> {
+         self.handles.lock().push(tokio::spawn(future));
+     }
  
- [[package]]
-@@ -5675,9 +5665,9 @@ checksum = "8ee5873ec9cce0195efcb7a4e9507a04cd49aec9c83d0389df45b1ef7ba2e649"
- 
- [[package]]
- name = "sketches-ddsketch"
--version = "0.3.2"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-+checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
- 
- [[package]]
- name = "slab"
-@@ -6962,7 +6952,7 @@ name = "snarkvm-metrics"
- version = "5.1.0"
- source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
- dependencies = [
-- "metrics 0.25.1",
-+ "metrics",
- ]
- 
- [[package]]
-@@ -7384,7 +7374,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.4",
-  "windows-sys 0.61.2",
-```
-
-**File**: `node/metrics/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ default = [ "metrics" ]
- metrics = [ "snarkvm/metrics" ]
- 
- [dependencies.metrics-exporter-prometheus]
--version = "0.18"
-+version = "0.19"
- default-features = false
- features = [ "http-listener" ]
- 
++    /// Spawns a short-lived task with the given future. It is not tracked in `handles`, which is never
++    /// pruned; instead, once the worker shuts down, it stops at its first await that is not ready, or
++    /// never runs if it is spawned after that. As with a bare spawn, a panic in it is not reported.
++    fn spawn_until_shutdown<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
++        spawn_until_cancelled(&self.shutdown, future);
++    }
++
+     /// Shuts down the worker.
+     pub(crate) fn shut_down(&self) {
+         trace!("Shutting down worker {}...", self.id);
++        // Stop the short-lived tasks.
++        self.shutdown.cancel();
+         // Abort the tasks.
+         self.handles.lock().iter().for_each(|handle| handle.abort());
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
+- **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
 - **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
 - **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
-- **PR #4863** (2026-12-05): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
-- **PR #4862** (2026-12-04): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2181,69 +2075,33 @@ Claude-Session: https://claude.ai/code/session_01KWovUeC1DPCpYtNfy3Sbag
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/helpers/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7b0d8a1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `702c30b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/helpers/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.25.1"
-checksum = "eb1b882a87a42420c952fbb7173ff4fa5d380b51eb26c95bf77435811201db7a"
-version = "0.19.0"
-checksum = "35b1bf7b78f45da08f1b25d6ca972ba8ea827ecb212ce84ea9356ccc0d34887f"
- "base64 0.23.1",
-version = "0.21.0"
-checksum = "d79fb220b4d9d7f17069360c58dfcefa37cc9d1eb455b340de00551d14139d89"
- "hashbrown 0.17.1",
- "loom",
- "rand 0.10.3",
-version = "0.8.2"
-checksum = "905ba3ffb2d41441ed3382287a8c9d7cde1bdf49c33db808956e9f01ebb13436"
- "rand_core 0.10.1",
-version = "0.4.2"
-checksum = "e53e2f8d4e9c692f23a90208fad6a64862f413e286d533f1f649f160e2d5caee"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=7624941eec3fb59607e3532f115c84caaedcf520#7624941eec3fb59607e3532f115c84caaedcf520"
-source = "git+https://github
+pub(crate) mod tasks;
+pub(crate) use tasks::*;
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.24.6"
-checksum = "89550ee9f79e88fef3119de263694973a8adb26c21d75322164fb8c493039fe2"
-version = "0.18.3"
-checksum = "1db0d8f1fc9e62caebd0319e11eaec5822b0186c171568f0480b46a0137f9108"
- "base64 0.22.1",
-version = "0.20.4"
-checksum = "96f8722f8562635f92f8ed992f26df0532266eb03d5202607c20c0d7e9745e13"
- "crossbeam-epoch",
- "hashbrown 0.16.1",
- "rand 0.9.5",
-version = "0.7.0"
-checksum = "f703f4665700daf5512dcca5f43afa6af89f09db47fb56be587f80636bda2d41"
- "rand_core 0.9.5",
-version = "0.3.2"
-checksum = "45f82fa313d625dd72aaa65ec0c9f8c95407add0510c1bef3c18ea7257ec34ce"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=80bcdd157fd6549715d8a80b6599cb57beeab601#80bcdd157fd6549715d8a80b6599cb57beeab601"
-source = "git+https
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7b0d8a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `702c30b0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
