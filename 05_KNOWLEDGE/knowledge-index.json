@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T01:50:40.891Z",
+  "last_updated": "2026-12-09T02:01:19.272Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "06155fb8ce7c05dcc81dcb6d4f5f41219f6215324948e039d30b379ac9d722a0",
+      "content_hash": "bd2ab229644ebd7f0190de754c9bde23881d44ebcb4b15bc5202e94070bb2431",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:54:12.679Z"
+      "persisted_at": "2026-12-09T02:01:17.087Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "adeeb27fd08f8c8f21d114d92d69173cb39d9827a329bef620141de31f73027f",
+      "content_hash": "cbe6a809fbf773f451ae5b1b58e157f997d07f5f909bcacbe6c4b2defa3d1928",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:54:12.913Z"
+      "persisted_at": "2026-12-09T02:01:17.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -245079,9 +245079,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c5eb5277bf8b7d9ccc05e3f3951c1531aa10779e4e91165dc0cd10fa3830903",
+      "content_hash": "842a1eafbdd5ccff066376df4e59d008d55787e8500141b33b93cf0586cfc90a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T00:15:28.266Z"
+      "persisted_at": "2026-12-09T02:01:19.272Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -293382,7 +293382,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+      "content_hash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "promoted_rules": [],
@@ -293391,7 +293391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T10:01:19.726Z",
+      "verified_at": "2026-12-09T02:01:03.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293408,9 +293408,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "e7e405279007c935496ed01c1d9fa7c8cbc953d707dd5feb7a26c03b8c04a4ca",
+      "content_hash": "0857c56bb7eac0c5e7c15a87c7dc5f9ccfaaee11abcf30f05511394614801b50",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T10:01:20.334Z"
+      "persisted_at": "2026-12-09T02:01:04.079Z"
     },
     "rule-9046": {
       "learning_id": "rule-9046",
@@ -293522,9 +293522,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff3f76b6ec845336be1e8813750261b2bd8e42a2b70a80855619607ebf12999c",
+      "content_hash": "dff5574aec468ed287912d40282ab1a5d2c89b045e57c6d70ae12acdd7041c81",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T10:01:32.072Z"
+      "persisted_at": "2026-12-09T02:01:15.435Z"
     },
     "rule-9049": {
       "learning_id": "rule-9049",
@@ -310458,9 +310458,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "615fbcc7d9670cf78850e8c5bba5061265f273c8587f6db4897cfe9ef379fde8",
+      "content_hash": "f802bf3bd803bb2d340255ad48bb7ed7fae9f1e4c964c5844e73767d2a560128",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:54:12.406Z"
+      "persisted_at": "2026-12-09T02:01:16.806Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -453596,13 +453596,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VNL3-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F2LV-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a23f7e0369051fd38b7c23c5772690a7fc32921a53b8f3d7690629f585715e06",
+      "content_hash": "f336689dc335863ff186beebc0b682dcb814a53011adf96f57896917c64854ac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:54:12.138Z"
+      "persisted_at": "2026-12-09T02:01:16.535Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",

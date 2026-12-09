@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T01:50:04.709Z",
-  "total_cycles_completed": 16373,
-  "total_learnings_persisted": 16373,
+  "last_updated": "2026-12-09T02:01:03.788Z",
+  "total_cycles_completed": 16374,
+  "total_learnings_persisted": 16374,
   "total_rules_promoted": 14108,
   "history": [
-    {
-      "timestamp": "2026-12-08T11:45:15.626Z",
-      "repository": "mikepenz/multiplatform-markdown-renderer",
-      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T11:45:24.693Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1403,6 +1396,13 @@
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T02:01:03.788Z",
+      "repository": "thinkingmachines/Inkling-2-Small",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

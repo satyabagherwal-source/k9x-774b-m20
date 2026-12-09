@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T01:50:40.891Z",
+  "last_updated": "2026-12-09T02:01:19.272Z",
   "total_records": 3654,
   "domains": {
     "A": {
@@ -19304,8 +19304,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3c5eb5277bf8b7d9ccc05e3f3951c1531aa10779e4e91165dc0cd10fa3830903",
-      "created_at": "2026-12-09T00:15:28.266Z"
+      "content_hash": "842a1eafbdd5ccff066376df4e59d008d55787e8500141b33b93cf0586cfc90a",
+      "created_at": "2026-12-09T02:01:19.272Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30277,8 +30277,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-research-knowledge-intelligence-thinkingmach.md",
       "repository": "thinkingmachines/Inkling-2-Small",
-      "content_hash": "e7e405279007c935496ed01c1d9fa7c8cbc953d707dd5feb7a26c03b8c04a4ca",
-      "created_at": "2026-12-04T10:01:20.334Z"
+      "content_hash": "0857c56bb7eac0c5e7c15a87c7dc5f9ccfaaee11abcf30f05511394614801b50",
+      "created_at": "2026-12-09T02:01:04.079Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -30304,8 +30304,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
-      "content_hash": "ff3f76b6ec845336be1e8813750261b2bd8e42a2b70a80855619607ebf12999c",
-      "created_at": "2026-12-04T10:01:32.072Z"
+      "content_hash": "dff5574aec468ed287912d40282ab1a5d2c89b045e57c6d70ae12acdd7041c81",
+      "created_at": "2026-12-09T02:01:15.435Z"
     },
     "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants",
@@ -34784,8 +34784,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "615fbcc7d9670cf78850e8c5bba5061265f273c8587f6db4897cfe9ef379fde8",
-      "created_at": "2026-12-08T23:54:12.406Z"
+      "content_hash": "f802bf3bd803bb2d340255ad48bb7ed7fae9f1e4c964c5844e73767d2a560128",
+      "created_at": "2026-12-09T02:01:16.806Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

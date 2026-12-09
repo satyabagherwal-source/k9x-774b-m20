@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T01:50:09.991Z",
+  "last_updated": "2026-12-09T02:01:17.573Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123950,14 +123950,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-VNL3",
+      "id": "CD-F2LV",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-VNL3-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-F2LV-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-09",
       "domain_letter": "D"
     },
     {
@@ -124898,6 +124898,24 @@
       "source_repo": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1AB731-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-B7EBAB",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B7EBAB-benchmark-accept-pdf-detail-with-hidden-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-407AB6",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-407AB6-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-09"
     }
   ]
