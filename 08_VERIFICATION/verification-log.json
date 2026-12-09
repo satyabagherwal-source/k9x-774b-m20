@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-LPL1",
-    "timestamp": "2026-12-08T06:30:42.373Z",
-    "repository": "Comfy-Org/Fibo-2.0",
-    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "16a126220ba3fb63ef3997595825c66b885142728d0a557294ea6a6cdbe42fe4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-M2WJ",
-    "timestamp": "2026-12-08T06:30:59.635Z",
-    "repository": "oracle-devrel/oracle-ai-developer-hub",
-    "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-    "contentHash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ZA0I",
-    "timestamp": "2026-12-08T06:41:15.378Z",
-    "repository": "KRAFTON/Raon-1-mini-preview",
-    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-    "contentHash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-ZF6I",
     "timestamp": "2026-12-08T06:41:22.074Z",
     "repository": "zoontek/react-native-bootsplash",
@@ -7492,6 +7447,51 @@
     "contentHash": "6794f59463c9e625c0cb34a5a51139e9dae92521b87f7cebc1c7199762469a58",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-H0NL",
+    "timestamp": "2026-12-09T20:14:32.337Z",
+    "repository": "Nanbeige/Nanbeige4.3-3B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+    "contentHash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-H2GZ",
+    "timestamp": "2026-12-09T20:14:34.691Z",
+    "repository": "ccore/Inkling-2-Mini-3D-Coder",
+    "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
+    "contentHash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HDP8",
+    "timestamp": "2026-12-09T20:14:49.244Z",
+    "repository": "SeekStorm/SeekStorm",
+    "learningId": "learn-github-seekstorm-seekstorm",
+    "contentHash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

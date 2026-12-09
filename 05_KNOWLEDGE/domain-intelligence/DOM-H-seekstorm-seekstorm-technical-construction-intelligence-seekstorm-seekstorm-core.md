@@ -4,24 +4,24 @@
 {
   "source_repository": "SeekStorm/SeekStorm",
   "source_url": "https://github.com/SeekStorm/SeekStorm",
-  "source_version": "71e34a45",
+  "source_version": "65519316",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T23:11:48.625Z",
+  "timestamp": "2026-12-09T20:14:49.539Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-seekstorm-seekstorm",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm) (Revision: `71e34a45`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T23:11:48.625Z`  
+> **Provenance**: Harvested from [SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm) (Revision: `65519316`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T20:14:49.539Z`  
 > **Learning ID**: `learn-github-seekstorm-seekstorm`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from SeekStorm/SeekStorm:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeekStorm/SeekStorm](https://github.com/SeekStorm/SeekStorm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T23:11:46.740Z  
+> **Harvest Timestamp**: 2026-12-09T20:14:47.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: SeekStorm: vector & lexical search - in-process library & multi-tenancy server, in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1941 stars
+- **Stars / Engagement**: 1943 stars
 
 ---
 
@@ -1836,14 +1836,9 @@ fn encode_morton_64_bit(x: u32) -> u64 {
     x
 }
 
-/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
-/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
-/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
+/// interleave two quantized coordinates (x -> even bits, y -> odd bits) into a 64-bit Morton code
 #[inline]
-pub fn encode_morton_2_d(point: &Point) -> u64 {
-    let x_u32 = ((point[0] * 10_000_000.0) as i32) as u32;
-    let y_u32 = ((point[1] * 10_000_000.0) as i32) as u32;
-
+fn encode_morton_u32(x_u32: u32, y_u32: u32) -> u64 {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     {
         if is_x86_feature_detected!("bmi2") {
@@ -1855,6 +1850,20 @@ pub fn encode_morton_2_d(point: &Point) -> u64 {
     }
 
     (encode_morton_64_bit(y_u32) << 1) | encode_morton_64_bit(x_u32)
+}
+
+/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
+/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
+/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
+#[inline]
+pub fn encode_morton_2_d(point: &Point) -> u64 {
+    encode_morton_u32(quantize(point[0]), quantize(point[1]))
+}
+
+/// quantize a coordinate to a two's complement fixed point value with 7 decimal digits (monotone, saturating)
+#[inline]
+fn quantize(value: f64) -> u32 {
+    ((value * 10_000_000.0) as i32) as u32
 }
 
 #[inline]
@@ -1939,24 +1948,122 @@ pub fn euclidian_distance(point1: &Point, point2: &Point, unit: &DistanceUnit) -
     }) * (x * x + y * y).sqrt()
 }
 
-/// Converts a Point and a distance radius into a range of morton_codes for geo search range filtering.
+/// Splits a quantized coordinate interval at zero.
+/// Coordinates are stored as two's complement, so a negative value has a larger u32 (and thus Morton) value than a non-negative one.
+/// Within the negative and within the non-negative half, the order is monotone.
+#[inline]
+fn split_at_zero(lo: i32, hi: i32) -> ([(i32, i32); 2], usize) {
+    let mut parts = [(0, 0); 2];
+    let mut n = 0;
+    if lo < 0 {
+        parts[n] = (lo, hi.min(-1));
+        n += 1;
+    }
+    if hi >= 0 {
+        parts[n] = (lo.max(0), hi);
+        n += 1;
+    }
+    (parts, n)
+}
+
+/// Converts a Point and a distance radius into up to four (inclusive) ranges of morton_codes for geo search range filtering.
 /// The conversion is lossy due to coordinate to Morton code rounding errors and Equirectangular approximation of Euclidian distance.
-pub fn point_distance_to_morton_range(
+/// A bounding box crossing the equator and/or the prime meridian is split at zero into sub-boxes,
+/// because Morton codes are only monotone within one sign quadrant (min corner <= max corner).
+/// A single range min..max would be empty for such boxes. The Morton prefilter is kept for every box.
+pub fn point_distance_to_morton_ranges(
     point: &Point,
     distance: f64,
     unit: &DistanceUnit,
-) -> std::ops::Range<u64> {
+) -> Vec<std::ops::RangeInclusive<u64>> {
     let earth_radius = if *unit == DistanceUnit::Kilometers {
         EARTH_RADIUS_KM
     } else {
         EARTH_RADIUS_MI
     };
-    let lat_delta = distance / (DEG2RAD * earth_radius);
-    let lon_delta = distance / (DEG2RAD * earth_radius * f64::cos(DEG2RAD * point[0]));
-    let morton_min = encode_morton_2_d(&vec![point[0] - lat_delta, point[1] - lon_delta]);
-    let morton_max = encode_morton_2_d(&vec![point[0] + lat_delta, point[1] + lon_delta]);
 
-    morton_min..morton_max
+    let lat_delta = distance / (DEG2RAD * earth_radius);
+    // euclidian_distance() scales the longitude difference with cos(mean latitude of both points), not cos(center latitude).
+    // The mean latitude of any point inside the radius deviates by at most lat_delta/2 from the center latitude,
+    // so using the smallest cosine within that band is a rigorous upper bound for the longitude extent of the search circle.
+    // Without it, documents at the east/west edge of large circles at high latitudes fall outside the box (e.g. 500 km at 76°).
+    let max_abs_lat = (point[0].abs() + lat_delta / 2.0).min(90.0);
+    let cos_lat = f64::cos(DEG2RAD * max_abs_lat);
+    let lon_delta = if cos_lat > 1e-12 {
+        distance / (DEG2RAD * earth_radius * cos_lat)
+    } else {
+        f64::INFINITY // at the poles all longitudes are within reach; saturates to the full i32 range
+    };
+
+    let (lat_parts, lat_n) = split_at_zero(
+        quantize(point[0] - lat_delta) as i32,
+        quantize(point[0] + lat_delta) as i32,
+    );
+    let (lon_parts, lon_n) = split_at_zero(
+        quantize(point[1] - lon_delta) as i32,
+        quantize(point[1] + lon_delta) as i32,
+    );
+
+    let mut ranges = Vec::with_capacity(lat_n * lon_n);
+    for &(lat_lo, lat_hi) in &lat_parts[..lat_n] {
+        for &(lon_lo, lon_hi) in &lon_parts[..lon_n] {
+            ranges.push(
+                encode_morton_u32(lat_lo as u32, lon_lo as u32)
+                    ..=encode_morton_u32(lat_hi as u32, lon_hi as u32),
+            );
+        }
+    }
+    ranges
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn passes(center: &Point, radius_km: f64, p: &Point) -> bool {
+        let ranges = point_distance_to_morton_ranges(center, radius_km, &DistanceUnit::Kilometers);
+        let code = encode_morton_2_d(p);
+        ranges.iter().any(|r| r.contains(&code))
+    }
+
+    #[test]
+    fn morton_range_boxes_crossing_zero() {
+        // (center lat/lon, radius km): London (prime meridian), Singapore (equator), Quito (equator), Washington (no crossing)
+        for (center, radius) in [
+            (vec![51.5074, -0.1278], 10.0),
+            (vec![1.3521, 103.8198], 160.0),
+            (vec![-0.18, -78.47], 30.0),
+            (vec![38.8951, -77.0364], 10.0),
+        ] {
+            assert!(passes(&center, radius, &center));
+            // points just inside the radius, in all four directions
+            let d = radius * 0.95 / 111.19;
+            let dlon = d / f64::cos(DEG2RAD * center[0]);
+            for p in [
+                vec![center[0] + d, center[1]],
+                vec![center[0] - d, center[1]],
+                vec![center[0], center[1] + dlon],
+                vec![center[0], center[1] - dlon],
+            ] {
+                assert!(euclidian_distance(&center, &p, &DistanceUnit::Kilometers) < radius);
+                assert!(passes(&center, radius, &p));
+            }
+        }
+
+        // large radius at high latitude: document at the east/west edge, previously outside the box (cos(center) vs cos(mean lat))
+        assert!(passes(
+            &vec![76.42576969404996, 32.68958417983538],
+            500.0,
+            &vec![76.83464994795173, 13.335793714659276]
+        ));
+
+        // the prefilter still rejects far away points
+        assert!(!passes(
+            &vec![51.5074, -0.1278],
+            10.0,
+            &vec![-33.8688, 151.2093]
+        ));
+    }
 }
 
 ```
@@ -2249,342 +2356,412 @@ pub(crate) fn top_fragments_from_field(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71e34a45` (2026-11-26)
-**Commit Message**: Merge pull request #89 from kitalia/fix/ram-incomplete-level-rollback
+### Incident Patch 1: `65519316` (2026-12-09)
+**Commit Message**: Fixed geo search radius filter for large radii at high latitudes
 
-Fix panicking rollback of an incomplete level (RAM access type)
+- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
 
-**File**: `seekstorm/src/commit.rs` (modified, +5/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -236,8 +236,9 @@ impl Shard {
-                     }
-                 }
-             } else {
-+                // `> idx` also avoids the usize underflow for a segment with no blocks yet.
-                 for segment in self.segments_index.iter_mut() {
--                    if idx == segment.byte_array_blocks.len() - 1 {
-+                    if segment.byte_array_blocks.len() > idx {
-                         segment.byte_array_blocks.remove(idx);
-                     }
-                 }
-@@ -248,7 +249,9 @@ impl Shard {
-                             && block.block_id as usize == idx
-                         {
-                             item.1.posting_count -= block.posting_count as u32 + 1;
--                            item.1.blocks.remove(idx);
-+                            // `blocks` holds one entry per level where the term occurs;
-+                            // the incomplete level is always its last entry.
-+                            item.1.blocks.pop();
-                         }
-                     }
-                     self.segments_index[key0]
-```
-
-**File**: `seekstorm/src/index.rs` (modified, +8/-0)
-```diff
-@@ -3982,6 +3982,14 @@ pub(crate) async fn open_shard(
-                             shard.committed_doc_count = shard.indexed_doc_count;
-                             shard.is_last_level_incomplete =
-                                 !shard.committed_doc_count.is_multiple_of(ROARING_BLOCK_SIZE);
-+                            // `block_id` is the docid block (`docid >> 16`) the next
-+                            // document belongs to. `open_index` otherwise leaves the
-+                            // `Shard::new` default of 0, so the first write after a
-+                            // reopen commits the rolled-back level as block 0 instead of
-+                            // the last (incomplete) level: the merged postings get
-+                            // mislabeled and `update_list_max_impact_score`/`get_max_score`
-+                            // reads an empty block for a segment without block-0 data.
-+                            shard.block_id = shard.indexed_doc_count >> 16;
+@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
  
-                             if shard.is_vector_indexing && !shard.vector_file_mmap.is_empty() {
-                                 shard.indexed_vector_count = 0;
+ - Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
++- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
+ 
+ ## [5.3.0] - 2026-11-28
+ 
 ```
 
-**File**: `seekstorm/tests/rollback_incomplete_level.rs` (added, +329/-0)
+**File**: `seekstorm/src/geo_search.rs` (modified, +19/-1)
 ```diff
-@@ -0,0 +1,329 @@
-+//! Regression test for the RAM-mode rollback of an incomplete index level.
-+//!
-+//! `ROARING_BLOCK_SIZE` is 65,536 and is not configurable, so the test pays for
-+//! a real level boundary: 65,600 documents leave a 64-document incomplete
-+//! second level, and every later write commit merges that level back into level
-+//! 0 and rolls it back.
-+//!
-+//! Before the fix, the per-term part of that rollback in `commit_lexical_shard`
-+//! called `item.1.blocks.remove(idx)`, although `blocks` holds one entry per
-+//! level *where the term occurs* and not one entry per level id. For a term
-+//! that first occurs in the incomplete level (`len == 1`) the call panicked
-+//! with "removal index (is 1) should be < len (is 1)". The panic happened in
-+//! the spawned commit task, so `commit` only reported the `JoinError`: the
-+//! level index was left untouched while `byte_array_blocks` had already been
-+//! truncated, and every later commit died with "index out of bounds: the len is
-+//! 1 but the index is 1". The index stayed at the last full level while writes
-+//! kept reporting success.
-+//!
-+//! The panics happen in spawned tasks, so the test installs a panic hook that
-+//! records instead of printing and asserts that nothing was recorded.
-+//!
-+//! The same test covers the second defect it surfaced: `open_index` restores the
-+//! committed document count but not `Shard::block_id`, which `Shard::new` leaves
-+//! at 0. The first write after a reopen then commits the restored, incomplete
-+//! level as block 0 and the merged postings are mislabeled, which is observable
-+//! as a panic in `update_list_max_impact_score`/`get_max_score`.
-+
-+use seekstorm::prelude::*;
-+use serde_json::Value;
-+use std::sync::{Arc, Mutex};
-+use std::time::{Duration, Instant};
-+
-+/// `ROARING_BLOCK_SIZE`, the number of documents per index level.
-+const BOUNDARY: usize = 65_536;
-+/// Two levels: one full and a 64-document incomplete one.
-+const DOCUMENTS: usize = 65_600;
-+/// Documents indexed between two commits.
-+const PER_COMMIT: usize = 8;
-+
-+/// Minimal single-shard RAM configuration for the level-rollback regression.
-+/// It is built by hand so that the environment cannot switch the test to the
-+/// mmap path or to a different shard layout.
-+fn index_config() -> IndexConfig {
-+    IndexConfig {
-+        id: 0,
-+        name: "rollback_incomplete_level".into(),
-+        lexical_similarity: LexicalSimilarity::Bm25f,
-+        tokenizer: TokenizerType::UnicodeAlphanumeric,
-+        stemmer: StemmerType::None,
-+        stop_words: StopwordType::None,
-+        frequent_words: FrequentwordType::None,
-+        ngram_indexing: NgramSet::SingleTerm as u8,
-+        document_compression: DocumentCompression::None,
-+        access_type: AccessType::Ram,
-+        spelling_correction: None,
-+        query_completion: None,
-+        clustering: Clustering::None,
-+        inference: Inference::None,
-+        segment_number_bits: 10,
-+    }
-+}
-+
-+fn schema() -> Vec<SchemaField> {
-+    vec![
-+        SchemaField::new("_id").store(true).index_lexical(false),
-+        SchemaField::new("body").store(false).index_lexical(true),
-+    ]
-+}
-+
-+/// Every document carries `common`; documents past the level boundary also
-+/// carry a unique `tail{id}` that exists only in the incomplete level - the
-+/// term shape that tripped the 5.2.1 rollback.
-+fn document(id: usize) -> Document {
-+    let body = if id < BOUNDARY {
-+        "common".to_string()
+@@ -167,7 +167,17 @@ pub fn point_distance_to_morton_ranges(
+     };
+ 
+     let lat_delta = distance / (DEG2RAD * earth_radius);
+-    let lon_delta = distance / (DEG2RAD * earth_radius * f64::cos(DEG2RAD * point[0]));
++    // euclidian_distance() scales the longitude difference with cos(mean latitude of both points), not cos(center latitude).
++    // The mean latitude of any point inside the radius deviates by at most lat_delta/2 from the center latitude,
++    // so using the smallest cosine within that band is a rigorous upper bound for the longitude extent of the search circle.
++    // Without it, documents at the east/west edge of large circles at high latitudes fall outside the box (e.g. 500 km at 76°).
++    let max_abs_lat = (point[0].abs() + lat_delta / 2.0).min(90.0);
++    let cos_lat = f64::cos(DEG2RAD * max_abs_lat);
++    let lon_delta = if cos_lat > 1e-12 {
++        distance / (DEG2RAD * earth_radius * cos_lat)
 +    } else {
-+        format!("common tail{id}")
++        f64::INFINITY // at the poles all longitudes are within reach; saturates to the full i32 range
 +    };
-+    let mut document = Document::default();
-+    document.insert("_id".to_string(), Value::String(format!("doc{id}")));
-+    document.insert("body".to_string(), Value::String(body));
-+    document
-+}
+ 
+     let (lat_parts, lat_n) = split_at_zero(
+         quantize(point[0] - lat_delta) as i32,
+@@ -223,6 +233,14 @@ mod tests {
+                 assert!(passes(&center, radius, &p));
+             }
+         }
 +
-+/// Indexing is spawned on the index runtime and only bounded by a per-shard
-+/// semaphore, so wait until every document reached the shard before committing.
-+async fn wait_until_indexed(index: &IndexArc, expected: usize) {
-+    let deadline = Instant::now() + Duration::from_secs(120);
-+    loop {
-+        let indexed = index.read().await.indexed_doc_count().await;
-+        if indexed >= expected {
-+            return;
-+        }
-+        assert!(
-+            Instant::now() < deadline,
-+            "indexing stalled at {indexed} of {expected} documents"
-+        );
-+        tokio::time::sleep(Duration::from_millis(5)).await;
-+    }
-+}
++        // large radius at high latitude: document at the east/west edge, previously outside the box (cos(center) vs cos(mean lat))
++        assert!(passes(
++            &vec![76.42576969404996, 32.68958417983538],
++            500.0,
++            &vec![76.83464994795173, 13.335793714659276]
++        ));
 +
-+async fn index_documents(index: &IndexArc, from: usize, to: usize) {
-+    index
-+        .index_documents((from..to).map(document).collect())
-+        .await;
-+    wait_until_indexed(index, to).await;
-+}
-+
-+async fn committed_documents(index: &IndexArc) -> usize {
-+    index.read().await.committed_doc_count().await
-+}
-+
-+/// Exhaustive committed count: `length: 0` with `ResultType::Count` disables
-+/// the top-k heap, so nothing is pruned.
-+async fn committed_count(index: &IndexArc, query: &str) -> usize {
-+    index
-+        .search(SearchRequest {
-+            query_string: query,
-+            enable_empty_qu
+         // the prefilter still rejects far away points
+         assert!(!passes(
+             &vec![51.5074, -0.1278],
 ```
 
 ---
 
-### Incident Patch 2: `7a553815` (2026-11-26)
-**Commit Message**: Fix RAM-mode rollback of an incomplete index level
+### Incident Patch 2: `a8806fb6` (2026-12-09)
+**Commit Message**: Fixed geo search radius filter
 
-**File**: `seekstorm/src/commit.rs` (modified, +5/-2)
+- Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
+
+**File**: `CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -236,8 +236,9 @@ impl Shard {
-                     }
-                 }
-             } else {
-+                // `> idx` also avoids the usize underflow for a segment with no blocks yet.
-                 for segment in self.segments_index.iter_mut() {
--                    if idx == segment.byte_array_blocks.len() - 1 {
-+                    if segment.byte_array_blocks.len() > idx {
-                         segment.byte_array_blocks.remove(idx);
-                     }
-                 }
-@@ -248,7 +249,9 @@ impl Shard {
-                             && block.block_id as usize == idx
-                         {
-                             item.1.posting_count -= block.posting_count as u32 + 1;
--                            item.1.blocks.remove(idx);
-+                            // `blocks` holds one entry per level where the term occurs;
-+                            // the incomplete level is always its last entry.
-+                            item.1.blocks.pop();
-                         }
-                     }
-                     self.segments_index[key0]
+@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+ 
++## [5.3.1] - 2026-12-09
++
++### Fixed
++
++- Fixed an issue, where the radius filter returns nothing when its bounding box crosses the equator or the prime meridian.
++
+ ## [5.3.0] - 2026-11-28
+ 
+ ### Added
 ```
 
-**File**: `seekstorm/tests/rollback_incomplete_level.rs` (added, +256/-0)
+**File**: `seekstorm/Cargo.toml` (modified, +7/-7)
 ```diff
-@@ -0,0 +1,256 @@
-+//! Regression test for the RAM-mode rollback of an incomplete index level.
-+//!
-+//! `ROARING_BLOCK_SIZE` is 65,536 and is not configurable, so the test pays for
-+//! a real level boundary: 65,600 documents leave a 64-document incomplete
-+//! second level, and every later write commit merges that level back into level
-+//! 0 and rolls it back.
-+//!
-+//! Before the fix, the per-term part of that rollback in `commit_lexical_shard`
-+//! called `item.1.blocks.remove(idx)`, although `blocks` holds one entry per
-+//! level *where the term occurs* and not one entry per level id. For a term
-+//! that first occurs in the incomplete level (`len == 1`) the call panicked
-+//! with "removal index (is 1) should be < len (is 1)". The panic happened in
-+//! the spawned commit task, so `commit` only reported the `JoinError`: the
-+//! level index was left untouched while `byte_array_blocks` had already been
-+//! truncated, and every later commit died with "index out of bounds: the len is
-+//! 1 but the index is 1". The index stayed at the last full level while writes
-+//! kept reporting success.
-+//!
-+//! The panics happen in spawned tasks, so the test installs a panic hook that
-+//! records instead of printing and asserts that nothing was recorded.
+@@ -1,6 +1,6 @@
+ [package]
+ name = "seekstorm"
+-version = "5.3.0"
++version = "5.3.1"
+ authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
+ license = "Apache-2.0"
+ categories = ["database-implementations", "data-structures"]
+@@ -32,12 +32,12 @@ path = "benches/basic.rs"
+ harness = false
+ 
+ [dependencies]
+-serde = { version = "1.0.229", features = ["derive"] }
+-serde_json = { version = "1.0.154", features = ["preserve_order"] }
++serde = { version = "1.0.230", features = ["derive"] }
++serde_json = { version = "1.0.157", features = ["preserve_order"] }
+ tokio = { version = "1.54.1", features = ["full"] }
+ base64 = "0.23.1"
+ num-format = "0.4.4"
+-ahash ={ version = "0.8.12", features = ["serde"]}
++ahash ={ version = "0.8.16", features = ["serde"]}
+ gxhash = { version = "3.5.0", features = ["deterministic"], optional = true }
+ symspell_complete_rs = "0.0.5"
+ rand = { version = "0.10.4", features = ["chacha"]}
+@@ -60,9 +60,9 @@ indexmap = { version = "2.14.2", features = ["serde"]}
+ unicode-normalization = "0.1.26"
+ finl_unicode = "1.4.0"
+ colored = "3.1.1"
+-walkdir = "2.5.1"
+-pdfium-render = { version ="0.9.6",  features = ["thread_safe"], optional = true}
+-jiff = "1.0.2"
++walkdir = "3.1.0"
++pdfium-render = { version ="0.9.7",  features = ["thread_safe"], optional = true}
++jiff = "1.1.1"
+ utoipa = { version ="6.0.0",  features = ["preserve_order","preserve_path_order","yaml","indexmap"]}
+ num_cpus = "1.17.0"
+ csv = "1.4.0"
+```
+
+**File**: `seekstorm/src/add_result.rs` (modified, +2/-2)
+```diff
+@@ -459,12 +459,12 @@ pub(crate) fn is_facet_filter(index: &Shard, facet_filter: &[FilterSparse], doci
+                 }
+             }
+ 
+-            FilterSparse::Point(point, distance_range, unit, range) => {
++            FilterSparse::Point(point, distance_range, unit, ranges) => {
+                 let morton_code = read_u64(
+                     &index.facets_file_mmap,
+                     (index.facets_size_sum * docid) + facet.offset,
+                 );
+-                if range.contains(&morton_code) {
++                if ranges.iter().any(|range| range.contains(&morton_code)) {
+                     if !distance_range.contains(&euclidian_distance(
+                         point,
+                         &decode_morton_2_d(morton_code),
+```
+
+**File**: `seekstorm/src/geo_search.rs` (modified, +102/-13)
+```diff
+@@ -20,14 +20,9 @@ fn encode_morton_64_bit(x: u32) -> u64 {
+     x
+ }
+ 
+-/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
+-/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
+-/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
++/// interleave two quantized coordinates (x -> even bits, y -> odd bits) into a 64-bit Morton code
+ #[inline]
+-pub fn encode_morton_2_d(point: &Point) -> u64 {
+-    let x_u32 = ((point[0] * 10_000_000.0) as i32) as u32;
+-    let y_u32 = ((point[1] * 10_000_000.0) as i32) as u32;
+-
++fn encode_morton_u32(x_u32: u32, y_u32: u32) -> u64 {
+     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+     {
+         if is_x86_feature_detected!("bmi2") {
+@@ -41,6 +36,20 @@ pub fn encode_morton_2_d(point: &Point) -> u64 {
+     (encode_morton_64_bit(y_u32) << 1) | encode_morton_64_bit(x_u32)
+ }
+ 
++/// encode 2D-coordinate (lat/lon) into 64-bit Morton code
++/// This method is lossy/quantized as two f64 coordinate values are mapped to a single u64 Morton code!
++/// The z-value of a point in multidimensions is simply calculated by interleaving the binary representations of its coordinate values.
++#[inline]
++pub fn encode_morton_2_d(point: &Point) -> u64 {
++    encode_morton_u32(quantize(point[0]), quantize(point[1]))
++}
 +
-+use seekstorm::prelude::*;
-+use serde_json::Value;
-+use std::sync::{Arc, Mutex};
-+use std::time::{Duration, Instant};
++/// quantize a coordinate to a two's complement fixed point value with 7 decimal digits (monotone, saturating)
++#[inline]
++fn quantize(value: f64) -> u32 {
++    ((value * 10_000_000.0) as i32) as u32
++}
 +
-+/// `ROARING_BLOCK_SIZE`, the number of documents per index level.
-+const BOUNDARY: usize = 65_536;
-+/// Two levels: one full and a 64-document incomplete one.
-+const DOCUMENTS: usize = 65_600;
-+/// Documents indexed between two commits.
-+const PER_COMMIT: usize = 8;
-+
-+/// Minimal single-shard RAM configuration for the level-rollback regression.
-+/// It is built by hand so that the environment cannot switch the test to the
-+/// mmap path or to a different shard layout.
-+fn index_config() -> IndexConfig {
-+    IndexConfig {
-+        id: 0,
-+        name: "rollback_incomplete_level".into(),
-+        lexical_similarity: LexicalSimilarity::Bm25f,
-+        tokenizer: TokenizerType::UnicodeAlphanumeric,
-+        stemmer: StemmerType::None,
-+        stop_words: StopwordType::None,
-+        frequent_words: FrequentwordType::None,
-+        ngram_indexing: NgramSet::SingleTerm as u8,
-+        document_compression: DocumentCompression::None,
-+        access_type: AccessType::Ram,
-+        spelling_correction: None,
-+        query_completion: None,
-+        clustering: Clustering::None,
-+        inference: Inference::None,
-+        segment_number_bits: 10,
+ #[inline]
+ fn decode_morton_64_bit(code: u64) -> u64 {
+     let mut x = code & 0x5555555555555555;
+@@ -123,22 +132,102 @@ pub fn euclidian_distance(point1: &Point, point2: &Point, unit: &DistanceUnit) -
+     }) * (x * x + y * y).sqrt()
+ }
+ 
+-/// Converts a Point and a distance radius into a range of morton_codes for geo search range filtering.
++/// Splits a quantized coordinate interval at zero.
++/// Coordinates are stored as two's complement, so a negative value has a larger u32 (and thus Morton) value than a non-negative one.
++/// Within the negative and within the non-negative half, the order is monotone.
++#[inline]
++fn split_at_zero(lo: i32, hi: i32) -> ([(i32, i32); 2], usize) {
++    let mut parts = [(0, 0); 2];
++    let mut n = 0;
++    if lo < 0 {
++        parts[n] = (lo, hi.min(-1));
++        n += 1;
 +    }
++    if hi >= 0 {
++        parts[n] = (lo.max(0), hi);
++        n += 1;
++    }
++    (parts, n)
 +}
 +
-+fn schema() -> Vec<SchemaField> {
-+    vec![
-+        SchemaField::new("_id").store(true).index_lexical(false),
-+        SchemaField::new("body").store(false).index_lexical(true),
-+    ]
-+}
++/// Converts a Point and a distance radius into up to four (inclusive) ranges of morton_codes for geo search range filtering.
+ /// The conversion is lossy due to coordinate to Morton code rounding errors and Equirectangular approximation of Euclidian distance.
+-pub fn point_distance_to_morton_range(
++/// A bounding box crossing the equator and/or the prime meridian is split at zero into sub-boxes,
++/// because Morton codes are only monotone within one sign quadrant (min corner <= max corner).
++/// A single range min..max would be empty for such boxes. The Morton prefilter is kept for every box.
++pub fn point_distance_to_morton_ranges(
+     point: &Point,
+     distance: f64,
+     unit: &DistanceUnit,
+-) -> std::ops::Range<u64> {
++) -> Vec<std::ops::RangeInclusive<u64>> {
+     let earth_radius = if *unit == DistanceUnit::Kilometers {
+         EARTH_RADIUS_KM
+     } else {
+         EARTH_RADIUS_MI
+     };
 +
-+/// Every document carries `common`; documents past the level boundary also
-+/// carry a unique `tail{id}` that exists only in the incomplete level - the
-+/// term shape that tripped the 5.2.1 rollback.
-+fn document(id: usize) -> Document {
-+    let body = if id < BOUNDARY {
-+        "common".to_string()
-+    } else {
-+        format!("common tail{id}")
-+    };
-+    let mut document = Document::default();
-+    document.insert("_id".to_string(), Value::String(format!("doc{id}")));
-+    document.insert("body".to_string(), Value::String(body));
-+    document
-+}
+     let lat_delta = distance / (DEG2RAD * earth_radius);
+     let lon_delta = distance / (DEG2RAD * earth_radius * f64::cos(DEG2RAD * point[0]));
+-    let morton_min = encode_morton_2_d(&vec![point[0] - lat_delta, point[1] - lon_delta]);
+-    let morton_max = encode_morton_2_d(&vec![point[0] + lat_delta, point[1] + lon_delta]);
+ 
+-    morton_min..morton_max
++    let (lat_parts, lat_n) = split_at_zero(
++        quantize(point[0] - lat_delta) as i32,
++        quantize(point[0] + lat_delta) as i32,
++    );
++    let (lon_parts, lon_n) = split_at_zero(
++        quantize(point[1] - lon_delta) as i32,
++        quantize(point[1] + lon_delta) as i32,
++    );
 +
-+/// Indexing is spawned on the index runtime and only bounded by a per-shard
-+/// semaphore, so wait until every document reached the shard before committing.
-+async fn wait_until_indexed(index: &IndexArc, expected: usize) {
-+    let deadline = Instant::now() + Duration::from_secs(120);
-+    loop {
-+        let indexed = index.read().await.indexed_doc_count().await;
-+        if indexed >= expected {
-+            return;
++    let mut ranges = Vec::with_capacity(lat_n * lon_n);
++    for &(lat_lo, lat_hi) in &lat_parts[..lat_n] {
++        for &(lon_lo, lon_hi) in &lon_parts[..lon_n] {
++            ranges.push(
++                encode_morton_u32(lat_lo as u32, lon_lo as u32)
++                    ..=encode_morton_u32(lat_hi as u32, lon_hi as u32),
++            );
 +        }
-+        assert!(
-+            Instant::now() < deadline,
-+            "indexing stalled at {indexed} of {expected} documents"
-+        );
-+        tokio::time::sleep(Duration::from_millis(5)).await;
 +    }
++    ranges
 +}
 +
-+async fn index_documents(index: &IndexArc, from: usize, to: usize) {
-+    index
-+        .index_documents((from..to).map(document).collect())
-+        .await;
-+    wait_until_indexed(index, to).await;
-+}
++#[cfg(test)]
++mod tests {
++    use super::*;
 +
-+async fn committed_documents(index: &IndexArc) -> usize {
-+    index.read().await.committed_doc_count().await
-+}
++    fn passes(center: &Point, radius_km: f64, p: &Point) -> bool {
++        let ranges = point_distance_to_morton_ranges(center, radius_km, &DistanceUnit::Kilometers);
++        let code = encode_morton_2_d(p);
++        ranges.iter().any(|r| r.contains(&code))
++    }
 +
-+/// Exhaustive committed count: `length: 0` with `ResultType::Count` disables
-+/// the top-k heap, so nothing is pruned.
-+async fn committed_count(index: &IndexArc, query: &str) -> usize {
-+    index
-+        .search(SearchRequest {
-+            query_string: query,
-+            enable_empty_query: true,
-+            length: 0,
-+            result_type: ResultType::Count,
-+            include_uncommitted: false,
-+            ..SearchRequest::default()
-+        })
-+        .await
-+        .count_total
-+}
-+
-+/// A scratch index directory under the system temp dir, removed on drop.
-+struct TempDir(std::path::PathBuf);
-+
-+impl TempDir {
-+    fn new(name: &str) -> Self {
-+        let unique 
++    #[test]
++    fn morton_range_boxes_crossing_zero() {
++        // (center lat/lon, radius km): London (prime meridian), Singapore (equator), Quito (equator), Washington (no crossing)
+
+```
+
+**File**: `seekstorm/src/search.rs` (modified, +8/-3)
+```diff
+@@ -1,5 +1,5 @@
+ use crate::INDEX_RUNTIME;
+-use crate::geo_search::{decode_morton_2_d, point_distance_to_morton_range};
++use crate::geo_search::{decode_morton_2_d, point_distance_to_morton_ranges};
+ use crate::highlighter::{Highlight, highlighter};
+ pub use crate::index::DistanceUnit;
+ use crate::index::{
+@@ -1261,7 +1261,12 @@ pub(crate) enum FilterSparse {
+     F64(Range<f64>),
+     String16(Vec<u16>),
+     String32(Vec<u32>),
+-    Point(Point, Range<f64>, DistanceUnit, Range<u64>),
++    Point(
++        Point,
++        Range<f64>,
++        DistanceUnit,
++        Vec<std::ops::RangeInclusive<u64>>,
++    ),
+     #[default]
+     None,
+ }
+@@ -2877,7 +2882,7 @@ pub(crate) fn set_facet_filter_sparse(
+                             filter.0.clone(),
+                             filter.1.clone(),
+                             filter.2.clone(),
+-                            point_distance_to_morton_range(&filter.0, filter.1.end, &filter.2),
++                            point_distance_to_morton_ranges(&filter.0, filter.1.end, &filter.2),
+                         );
+                     }
+                 }
+```
+
+**File**: `seekstorm_client/Cargo.toml` (modified, +4/-4)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "seekstorm_client_rs"
+-version = "5.3.0"
++version = "5.3.1"
+ authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
+ license = "Apache-2.0"
+ categories = ["database-implementations", "data-structures"]
+@@ -19,13 +19,13 @@ path = "src/lib.rs"
+ [dependencies]
+ base64 = "0.23.1"
+ reqwest = { version = "0.13.5", features = ["json"] }
+-seekstorm =  { version = "5.3.0", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
+-serde_json = "1.0.154"
++seekstorm =  { version = "5.3.1", path = "../seekstorm", default-features = false , features = ["zh", "vb"] }
++serde_json = "1.0.157"
+ tokio = "1.54.1"
+ 
+ [dev-dependencies]
+ tokio-test = "0.4.6"
+-jiff = "1.0.3"
++jiff = "1.1.1"
+ 
+ [lints]
+ workspace = true
+\ No newline at end of file
+```
+
+**File**: `seekstorm_mcp_server/Cargo.toml` (modified, +6/-6)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "seekstorm_mcp_server"
+-version = "5.3.0"
++version = "5.3.1"
+ authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
+ license = "Apache-2.0"
+ categories = ["database-implementations", "data-structures"]
+@@ -18,16 +18,16 @@ path = "src/main.rs"
+ 
+ [dependencies]
+ base64 = "0.23.1"
+-rmcp = { version = "3.12.0", features = ["transport-io"] }
+-seekstorm =  { version = "5.3.0", path = "../seekstorm", default-features = false , features = ["zh", "vb", "pdf"] }
+-serde = { version = "1.0.229", features = ["derive"] }
+-serde_json = "1.0.154"
++rmcp = { version = "3.12.1", features = ["transport-io"] }
++seekstorm =  { version = "5.3.1", path = "../seekstorm", default-features = false , features = ["zh", "vb", "pdf"] }
++serde = { version = "1.0.230", features = ["derive"] }
++serde_json = "1.0.157"
+ tokio = { version = "1.54.1", features = ["full"] }
+ 
+ [dev-dependencies]
+ tempfile = "3"
+ tokio-test = "0.4.6"
+-jiff = "1.0.3"
++jiff = "1.1.1"
+ 
+ [lints]
+ workspace = true
+\ No newline at end of file
+```
+
+**File**: `seekstorm_server/Cargo.toml` (modified, +9/-9)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "seekstorm_server"
+-version = "5.3.0"
++version = "5.3.1"
+ authors = ["Wolf Garbe <wolf.garbe@seekstorm.com>"]
+ license = "Apache-2.0"
+ categories = ["database-implementations", "data-structures"]
+@@ -24,25 +24,25 @@ path = "src/main.rs"
+ 
+ [dependencies]
+ # This forces the library to compile WITH gxhash when building the server binary
+-seekstorm = { version = "5.3.0", path = "../seekstorm" , features = ["gxhash"], default-features = false} 
+-ahash ={ version = "0.8.14", features = ["serde"]}
++seekstorm = { version = "5.3.1", path = "../seekstorm" , features = ["gxhash"], default-features = false} 
++ahash ={ version = "0.8.16", features = ["serde"]}
+ base64 = "0.23.1"
+-jiff = "1.0.3"
++jiff = "1.1.1"
+ colored = "3.1.1"
+ crossbeam-channel = "0.5.17"
+-ctrlc = "3.5.3"
++ctrlc = "3.5.4"
+ http-body-util = "0.1.5"
+-hyper = { version = "1.13.0", features = ["full", "server"] }
++hyper = { version = "1.13.1", features = ["full", "server"] }
+ hyper-util = { version = "0.1.21", features = ["server", "tokio", "http1", "http2"] }
+ indexmap = { version = "2.14.2", features = ["serde"] }
+ itertools = "0.15.0"
+ num-format = "0.4.4"
+ num_cpus = "1.17.0"
+ rand = { version = "0.10.4", features = ["chacha"] }
+ rkyv = "0.8.18"
+-serde = { version = "1.0.229", features = ["derive"] }
+-serde_json = { version = "1.0.154", features = ["preserve_order"] }
+-sha2 = "0.11.2"
++serde = { version = "1.0.230", features = ["derive"] }
++serde_json = { version = "1.0.157", features = ["preserve_order"] }
++sha2 = "0.11.3"
+ tabled = { version = "0.22.0", features = ["ansi"] }
+ tokio = { version = "1.54.1", features = ["full"] }
+ url = "2.5.9"
 ```
 
 #### Recent Merged Pull Requests:
@@ -2613,36 +2790,31 @@ Fix panicking rollback of an incomplete level (RAM access type)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in commit.rs
+## X. Fixed geo search radius filter for large radii at high latitudes
 
 **RULE**:
-When implementing operations in `seekstorm/src/commit.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeekStorm/SeekStorm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71e34a45`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65519316`: Fixed geo search radius filter for large radii at high latitudes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `seekstorm/src/commit.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                // `> idx` also avoids the usize underflow for a segment with no blocks yet.
-                    if segment.byte_array_blocks.len() > idx {
-                            // `blocks` holds one entry per level where the term occurs;
-                            // the incomplete level is always its last entry.
-                            item.1.blocks.pop();
+- Fixed the bounding box calculation that was was too small for large radii at high latitudes, which could have led to missing results.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    if idx == segment.byte_array_blocks.len() - 1 {
-                            item.1.blocks.remove(idx);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71e34a45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65519316` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

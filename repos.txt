@@ -5844,3 +5844,7 @@ https://huggingface.co/weightspacelabs/theta-3B
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T19:35:00.370Z] ---
 # [HUGGINGFACE-AI-MODELS] ideogram-ai/Ideogram-4.6-dev (1406 score) - Verified Hugging Face Model: ideogram-ai/Ideogram-4.6-dev (130 likes, 106 downlo
 https://huggingface.co/ideogram-ai/Ideogram-4.6-dev
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T20:14:25.827Z] ---
+# [HUGGINGFACE-AI-MODELS] Nanbeige/Nanbeige4.3-3B (3598 score) - Verified Hugging Face Model: Nanbeige/Nanbeige4.3-3B (359 likes, 8 downloads)
+https://huggingface.co/Nanbeige/Nanbeige4.3-3B

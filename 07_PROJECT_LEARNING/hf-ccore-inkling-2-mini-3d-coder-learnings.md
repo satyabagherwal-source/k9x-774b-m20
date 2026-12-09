@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ccore-ink`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T03:55:53.500Z  
+> **Timestamp**: 2026-12-09T20:14:34.048Z  
 > **Learning ID**: `learn-huggingface-ccore-inkling-2-mini-3d-coder`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder](https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:55:53.382Z  
+> **Harvest Timestamp**: 2026-12-09T20:14:34.045Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 97536 downloads | 238 likes
+- **Stars / Engagement**: 244854 downloads | 274 likes
 
 ---
 

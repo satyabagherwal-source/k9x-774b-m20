@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T20:04:04.927Z",
+  "last_updated": "2026-12-09T20:14:49.256Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5151,14 +5151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seekstorm-seekstorm",
-      "content_hash": "74a16c8d8c334986fca61545ff07cbd93fc0ad4c53aaf0363395e4dbe2f0dcc8",
-      "verified_at": "2026-11-28T16:35:24.141Z",
+      "content_hash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
+      "verified_at": "2026-12-09T20:14:49.255Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T16:35:24.141Z"
+      "last_updated": "2026-12-09T20:14:49.255Z"
     },
     "serafimcloud/21st": {
       "repository": "serafimcloud/21st",
@@ -20751,14 +20751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
-      "verified_at": "2026-12-05T03:55:54.203Z",
+      "content_hash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
+      "verified_at": "2026-12-09T20:14:34.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:55:54.203Z"
+      "last_updated": "2026-12-09T20:14:34.703Z"
     },
     "sliderforthewin/Looped-Qwen3.8-27B": {
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -22064,6 +22064,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T19:35:06.829Z"
+    },
+    "Nanbeige/Nanbeige4.3-3B": {
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+      "content_hash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
+      "verified_at": "2026-12-09T20:14:32.349Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T20:14:32.349Z"
     }
   },
   "repos": {

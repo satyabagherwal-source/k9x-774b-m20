@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T20:04:14.615Z",
-  "total_records": 3739,
+  "last_updated": "2026-12-09T20:15:25.210Z",
+  "total_records": 3742,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1298,
+      "total": 1301,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1410,7 +1410,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar",
         "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants",
         "DOM-D-9BC484B8",
-        "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i"
+        "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i",
+        "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants",
+        "DOM-D-6CE4CE3C",
+        "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari"
       ]
     },
     "E": {
@@ -26909,8 +26912,8 @@
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "repository": "SeekStorm/SeekStorm",
-      "content_hash": "73dc0b1acb565f5e8358942e52600baf5a826c75e46c532ad5e71e852c8eeb7e",
-      "created_at": "2026-11-26T23:11:48.907Z"
+      "content_hash": "8d1b2f80ccbd6ccbecfec6633b70b974091973df5ea5c4a77f681c94a299344c",
+      "created_at": "2026-12-09T20:14:49.777Z"
     },
     "DOM-D-BFBE4A28": {
       "record_id": "DOM-D-BFBE4A28",
@@ -43272,8 +43275,8 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-learnings-technical-construction-intelligence-seekstorm-seek.md",
       "repository": "seekstorm-seekstorm-learnings",
-      "content_hash": "d6e72dc2b0f525fdd04f1c8f1a5dee1f13ca2c7c266756fca1bf515e399be27c",
-      "created_at": "2026-11-24T07:47:25.747Z"
+      "content_hash": "994b442e1f57c697b36021f4d1a27af4019a6ba0b50fbf62d9371d64849e1bd0",
+      "created_at": "2026-12-09T20:15:25.210Z"
     },
     "DOM-D-F29632A9": {
       "record_id": "DOM-D-F29632A9",
@@ -52299,8 +52302,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "content_hash": "c285d4a270ac70db6e0e4979b5dc4f2e32641fab5a7db37b9cc5ea9067aeb5f3",
-      "created_at": "2026-12-05T03:55:54.474Z"
+      "content_hash": "6940ebedd93e7bcb5dfeb21f7e05e998fc0c5ab8a0d6b00dd8631198d12a497f",
+      "created_at": "2026-12-09T20:14:34.985Z"
     },
     "DOM-D-B65D5B75": {
       "record_id": "DOM-D-B65D5B75",
@@ -52350,8 +52353,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
-      "content_hash": "59657d8c1c609f353748b49c7c7d13816dbe66ec2d58ad174ded0e1fcb3b5e08",
-      "created_at": "2026-12-05T03:56:14.259Z"
+      "content_hash": "b135e9bfad420fb447356965698a9daf63a76a8e0b4cb1b76020da2a400057de",
+      "created_at": "2026-12-09T20:15:23.662Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -65532,6 +65535,66 @@
       "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
       "content_hash": "9f969ea09096ead9fb36e55c0d7ac8776904aebb87a7eb30a2753c3795ffea97",
       "created_at": "2026-12-09T20:04:12.881Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-research-knowledge-intelligence-nanbeige-nanbeige4-3-.md",
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "content_hash": "2b555fa42cb3b98bc1ad4252535946fd1459158b1d2fb050c53f0d194f7ef48a",
+      "created_at": "2026-12-09T20:14:32.633Z"
+    },
+    "DOM-D-6CE4CE3C": {
+      "record_id": "DOM-D-6CE4CE3C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Nanbeige/Nanbeige4.3-3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Nanbeige/Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B))  \n> **Source Version**: `hf-nanbeige-`  \n> **License**: Open-Source  \n> **Sy",
+      "content_hash": "fb1a77e47018ece2ad5f0866412d07f1df0c477cc7053de109b214ae8db68ebd",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md`  \n> **Source**: huggingface ([https://huggi -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md`  \n> **Source**: huggingface ([https://huggi",
+      "provenance": {
+        "source_uri": "project://hf-nanbeige-nanbeige4.3-3b/hf-nanbeige-nanbeige4.3-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T20:14:53.007Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nanbeige-nanbeige4.3-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nanbeige-nanbeige4.3-3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T20:15:22.372Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-learnings-research-knowledge-intelligence-hf-nanbeige.md",
+      "repository": "hf-nanbeige-nanbeige4.3-3b-learnings",
+      "content_hash": "7f8041070e33bf1e4d1429887981d0053f34e53c9a5c2ad991e2eb3dccdce399",
+      "created_at": "2026-12-09T20:15:22.926Z"
     }
   }
 }

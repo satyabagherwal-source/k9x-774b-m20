@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:04:15.238Z",
+  "last_updated": "2026-12-09T20:15:25.719Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T19:21:41.906Z",
@@ -1468,7 +1468,7 @@
       "staged_for_review": 0
     },
     "seekstorm-seekstorm-learnings.md": {
-      "processed_at": "2026-11-28T16:35:30.743Z",
+      "processed_at": "2026-12-09T20:15:24.009Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4133,7 +4133,7 @@
       "staged_for_review": 1
     },
     "hf-ccore-inkling-2-mini-3d-coder-learnings.md": {
-      "processed_at": "2026-12-05T03:56:13.956Z",
+      "processed_at": "2026-12-09T20:15:23.274Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4671,9 +4671,14 @@
       "processed_at": "2026-12-09T19:36:00.352Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-nanbeige-nanbeige4.3-3b-learnings.md": {
+      "processed_at": "2026-12-09T20:15:22.410Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9330,
-  "total_canonical_promoted": 855,
-  "total_staged_for_review": 6983
+  "total_dossiers_evaluated": 9333,
+  "total_canonical_promoted": 856,
+  "total_staged_for_review": 6984
 }

@@ -17646,3 +17646,7 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `5a7717a9` | Multi-dimensional audit evidence | 2026-12-09T20:01:23.151Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `544ffdd9` | Multi-dimensional audit evidence | 2026-12-09T20:01:25.282Z |
 | `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-09T20:04:04.914Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-3b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-3B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-09T20:14:32.341Z |
+| `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-12-09T20:14:34.695Z |
+| `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `65519316` | Multi-dimensional audit evidence | 2026-12-09T20:14:49.248Z |
+| `learn-dom-d-6ce4ce3c` | `project://hf-nanbeige-nanbeige4.3-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | 2026-12-09T20:15:22.410Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T20:04:14.946Z",
-  "total_verified_learnings": 9273,
+  "last_updated": "2026-12-09T20:15:25.478Z",
+  "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33232,
+  "total_items": 33237,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -260778,8 +260778,8 @@
       "slug": "seekstorm-seekstorm",
       "platform": "github",
       "source_url": "https://github.com/SeekStorm/SeekStorm",
-      "source_version": "4bb74f4c",
-      "content_hash": "74a16c8d8c334986fca61545ff07cbd93fc0ad4c53aaf0363395e4dbe2f0dcc8",
+      "source_version": "65519316",
+      "content_hash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
       "dossier_path": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seekstorm-seekstorm-learnings.md",
       "promoted_rules": [
@@ -260792,6 +260792,11 @@
           "number": 10791,
           "title": "Empirical Invariant Guard in commit.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13219,
+          "title": "Fixed geo search radius filter for large radii at high latitudes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260799,7 +260804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T16:35:23.730Z",
+      "verified_at": "2026-12-09T20:14:48.926Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260839,10 +260844,10 @@
       "relative_path": "08_VERIFICATION/seekstorm-seekstorm-verification-protocol-empirical-defect-shield-for-seekstorm-.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeekStorm/SeekStorm",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "4bb74f4c",
-      "content_hash": "280f81089c3455ef58cf46a843930a72f57e4f66068aabd51c3ac91d76c9d733",
+      "source_version": "65519316",
+      "content_hash": "4832919c391e3e395d7d49dd35b0ec91b7c43567628f18e9d4cc7b1ca8fc0d30",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T16:35:25.051Z"
+      "persisted_at": "2026-12-09T20:14:50.009Z"
     },
     "candidate_directive-ios-make-constantstoexport-return-type-non-optional": {
       "item_id": "candidate_directive-ios-make-constantstoexport-return-type-non-optional",
@@ -260912,9 +260917,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seekstorm-seekstorm-learnings",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "d66eeaa020c1731a758f7f430dc479d7ffbed8d369d64fdffe98cbe0fdee6b00",
+      "content_hash": "f3646823c3e57df9a2f5c708d4a35841d0301b70a3300a89ad4da2fc4f0109c1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T16:35:32.130Z"
+      "persisted_at": "2026-12-09T20:15:25.478Z"
     },
     "rule-8638": {
       "learning_id": "rule-8638",
@@ -278665,10 +278670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seekstorm-seekstorm-technical-construction-intelligence-seekstorm-seekstorm-core.md",
       "title": "Technical Construction Intelligence: SeekStorm/SeekStorm Core Invariants",
       "repository": "SeekStorm/SeekStorm",
-      "source_version": "71e34a45",
-      "content_hash": "73dc0b1acb565f5e8358942e52600baf5a826c75e46c532ad5e71e852c8eeb7e",
+      "source_version": "65519316",
+      "content_hash": "8d1b2f80ccbd6ccbecfec6633b70b974091973df5ea5c4a77f681c94a299344c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T23:11:48.907Z"
+      "persisted_at": "2026-12-09T20:14:49.777Z"
     },
     "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-keyboardkit-keyboardkit-learnings-core-invariants",
@@ -348709,9 +348714,9 @@
       "title": "Technical Construction Intelligence: seekstorm-seekstorm-learnings Core Invariants",
       "repository": "seekstorm-seekstorm-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6e72dc2b0f525fdd04f1c8f1a5dee1f13ca2c7c266756fca1bf515e399be27c",
+      "content_hash": "994b442e1f57c697b36021f4d1a27af4019a6ba0b50fbf62d9371d64849e1bd0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T07:47:25.747Z"
+      "persisted_at": "2026-12-09T20:15:25.210Z"
     },
     "rule-10230": {
       "learning_id": "rule-10230",
@@ -395117,7 +395122,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
       "source_version": "hf-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
+      "content_hash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -395126,7 +395131,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:55:53.869Z",
+      "verified_at": "2026-12-09T20:14:34.416Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -395143,9 +395148,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
       "source_version": "hf-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "c285d4a270ac70db6e0e4979b5dc4f2e32641fab5a7db37b9cc5ea9067aeb5f3",
+      "content_hash": "6940ebedd93e7bcb5dfeb21f7e05e998fc0c5ab8a0d6b00dd8631198d12a497f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:55:54.474Z"
+      "persisted_at": "2026-12-09T20:14:34.985Z"
     },
     "rule-11423": {
       "learning_id": "rule-11423",
@@ -395245,9 +395250,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "59657d8c1c609f353748b49c7c7d13816dbe66ec2d58ad174ded0e1fcb3b5e08",
+      "content_hash": "b135e9bfad420fb447356965698a9daf63a76a8e0b4cb1b76020da2a400057de",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:56:14.259Z"
+      "persisted_at": "2026-12-09T20:15:23.662Z"
     },
     "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them": {
       "item_id": "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them",
@@ -463018,6 +463023,83 @@
       "content_hash": "f20949e4b761f56dfd8f5b9035ee4e8e2fd7dd404e99e80cda522f787ee30396",
       "domain_letter": "K",
       "persisted_at": "2026-12-09T20:04:13.207Z"
+    },
+    "learn-huggingface-nanbeige-nanbeige4-3-3b": {
+      "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Nanbeige/Nanbeige4.3-3B",
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "slug": "hf-nanbeige-nanbeige4.3-3b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+      "source_version": "hf-nanbeige-nanbeige4.3-3b",
+      "content_hash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
+      "dossier_path": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-09T20:14:32.000Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-3b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-research-knowledge-intelligence-nanbeige-nanbeige4-3-.md",
+      "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-3B Core Invariants",
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "source_version": "hf-nanbeige-nanbeige4.3-3b",
+      "content_hash": "2b555fa42cb3b98bc1ad4252535946fd1459158b1d2fb050c53f0d194f7ef48a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T20:14:32.633Z"
+    },
+    "rule-13219": {
+      "learning_id": "rule-13219",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13219,
+      "title": "Fixed geo search radius filter for large radii at high latitudes",
+      "source_url": "https://github.com/SeekStorm/SeekStorm",
+      "source_version": "65519316",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T20:14:48.926Z"
+    },
+    "candidate_directive-fixed-geo-search-radius-filter-for-large-radii-at-high-latitudes": {
+      "item_id": "candidate_directive-fixed-geo-search-radius-filter-for-large-radii-at-high-latitudes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I571-fixed-geo-search-radius-filter-for-large-radii-at-high-latitudes.md",
+      "title": "Fixed geo search radius filter for large radii at high latitudes",
+      "repository": "seekstorm-seekstorm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8db6764837aadefc415d1c8b1b70dc8d50cdd6b4181d787311001a198d519d20",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-09T20:15:24.893Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-learnings-research-knowledge-intelligence-hf-nanbeige.md",
+      "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-3b-learnings Core Invariants",
+      "repository": "hf-nanbeige-nanbeige4.3-3b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f8041070e33bf1e4d1429887981d0053f34e53c9a5c2ad991e2eb3dccdce399",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T20:15:22.926Z"
     }
   },
   "ai-builder-brain": {

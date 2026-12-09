@@ -17613,3 +17613,7 @@
 | `CYCLE-20261209-03PM` | `2026-12-09T20:01:23.146Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`bbef4cf1...`) |
 | `CYCLE-20261209-05CS` | `2026-12-09T20:01:25.276Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13215` | Yes (`5d7801bd...`) |
 | `CYCLE-20261209-3KJ1` | `2026-12-09T20:04:04.909Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13216, Rule 13217, Rule 13218` | Yes (`6794f594...`) |
+| `CYCLE-20261209-H0NL` | `2026-12-09T20:14:32.337Z` | `Nanbeige/Nanbeige4.3-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | Yes (`6ca553b8...`) |
+| `CYCLE-20261209-H2GZ` | `2026-12-09T20:14:34.691Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`c0211f72...`) |
+| `CYCLE-20261209-HDP8` | `2026-12-09T20:14:49.244Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13219` | Yes (`704431a5...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T20:15:22.410Z` | `hf-nanbeige-nanbeige4.3-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6CE4CE3C` [Domain D] | Yes (`fb1a77e4...`) |

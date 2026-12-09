@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:04:14.250Z",
+  "last_updated": "2026-12-09T20:15:24.893Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128583,6 +128583,26 @@
       "source_repo": "keybase-client",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-36845B-chat-storage-fix-concurrent-map-writes-i.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-I571",
+      "directive_title": "Fixed geo search radius filter for large radii at high latitudes",
+      "source_repo": "seekstorm-seekstorm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I571-fixed-geo-search-radius-filter-for-large-radii-at-high-latitudes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-REV-92E289",
+      "directive_title": "Fixed geo search radius filter for large radii at high latitudes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seekstorm-seekstorm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-92E289-fixed-geo-search-radius-filter-for-large.md",
       "staged_date": "2026-12-09"
     }
   ]

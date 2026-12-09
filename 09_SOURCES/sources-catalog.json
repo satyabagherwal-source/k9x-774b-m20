@@ -3353,10 +3353,10 @@
     "repository": "SeekStorm/SeekStorm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeekStorm/SeekStorm",
-    "sourceVersion": "4bb74f4c",
+    "sourceVersion": "65519316",
     "license": "Apache-2.0",
-    "contentHash": "74a16c8d8c334986fca61545ff07cbd93fc0ad4c53aaf0363395e4dbe2f0dcc8",
-    "lastHarvestedAt": "2026-11-28T16:35:24.077Z",
+    "contentHash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
+    "lastHarvestedAt": "2026-12-09T20:14:49.248Z",
     "learningId": "learn-github-seekstorm-seekstorm"
   },
   "serafimcloud-21st": {
@@ -13725,8 +13725,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
     "sourceVersion": "hf-ccore-inkling-2-mini-3d-coder",
     "license": "Open-Source",
-    "contentHash": "afefaffd6174da55a5089ede432820af6c2ffb09dc82d64a146eb2f0eac81db5",
-    "lastHarvestedAt": "2026-12-05T03:55:54.194Z",
+    "contentHash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
+    "lastHarvestedAt": "2026-12-09T20:14:34.695Z",
     "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder"
   },
   "hf-sliderforthewin-looped-qwen3.8-27b": {
@@ -14568,5 +14568,15 @@
     "contentHash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
     "lastHarvestedAt": "2026-12-09T19:35:06.819Z",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev"
+  },
+  "hf-nanbeige-nanbeige4.3-3b": {
+    "repository": "Nanbeige/Nanbeige4.3-3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    "sourceVersion": "hf-nanbeige-nanbeige4.3-3b",
+    "license": "Open-Source",
+    "contentHash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
+    "lastHarvestedAt": "2026-12-09T20:14:32.341Z",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b"
   }
 }
