@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T11:48:43.724Z",
+  "last_updated": "2026-12-09T12:03:14.608Z",
   "total_verified_learnings": 9268,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33005,
+  "total_items": 33011,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "67c6f7ac",
-      "content_hash": "91a62e68b999ca08223904407a5ad8042c3b8edbc7ef3fba05123b7b171019bb",
+      "source_version": "944a4a4a",
+      "content_hash": "223cd8d7f0b4234f105fef66d31bbff28145366050f9fb1cbcd60d12beeb4b52",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T10:21:08.552Z"
+      "persisted_at": "2026-12-09T12:03:06.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "67c6f7ac",
-      "content_hash": "4c4013d602ddbf49f0b4ae4bb20572efcd803fd6b63b52fa86eff612cb6e2c4a",
+      "source_version": "944a4a4a",
+      "content_hash": "fb966766b8650cfe51a85dd3e3019927dee6e034795233ead387ab3c24a06ad9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T10:21:08.805Z"
+      "persisted_at": "2026-12-09T12:03:06.440Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -212797,8 +212797,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "76bbbec2",
-      "content_hash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
+      "source_version": "adc5eeda",
+      "content_hash": "7edc58b67ef8f7add51dcaa54320bab213c876141e497d36e57720e202721d2d",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212861,6 +212861,11 @@
           "number": 12596,
           "title": "Single-Goroutine State Machine with Bounded Non-Blocking Signaling",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13143,
+          "title": "code theme reverting to GitHub after reload in Firefox",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212868,7 +212873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T09:56:32.319Z",
+      "verified_at": "2026-12-09T12:02:58.538Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212934,10 +212939,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "76bbbec2",
-      "content_hash": "a3de7bf1cee73195eba2f3f89bef1a69b6d1dfd5a33efce12b7032d6ddd70bb6",
+      "source_version": "adc5eeda",
+      "content_hash": "33a6ea32982bec2a321fc59199c35258e67df95692f9d3a6a200630aed56108d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T09:56:33.934Z"
+      "persisted_at": "2026-12-09T12:03:00.199Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213358,9 +213363,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab47513bfa3d85fc24ee09c325198033f27d208307ef015288feba5463f53362",
+      "content_hash": "b00179c339e03348deacf6cc177fbaac19892ecf5d04d401750a7ae89e54bb50",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T10:02:12.918Z"
+      "persisted_at": "2026-12-09T12:03:14.608Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -270885,8 +270890,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "67c6f7ac",
-      "content_hash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
+      "source_version": "944a4a4a",
+      "content_hash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -270964,6 +270969,11 @@
           "number": 12918,
           "title": "Empirical Invariant Guard in shard_init_vector_mapping_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13144,
+          "title": "nudge reconcile when the leader sees a cleanup task only as FINISH",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270971,7 +270981,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T10:21:07.675Z",
+      "verified_at": "2026-12-09T12:03:04.887Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277221,8 +277231,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "236efccd",
-      "content_hash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
+      "source_version": "9998415a",
+      "content_hash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -277275,6 +277285,11 @@
           "number": 12863,
           "title": "build(deps): bump jiff from 1.0.3 to 1.1.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13142,
+          "title": "test(tabs): add benchmarks for tabs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277282,7 +277297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T02:01:51.408Z",
+      "verified_at": "2026-12-09T12:02:52.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277324,10 +277339,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "236efccd",
-      "content_hash": "70ee30c4b571a7afe9fa4e9977fe684ab770155cefc755bc2735d5cc9025ef9c",
+      "source_version": "9998415a",
+      "content_hash": "fde70727488cb773554aa19c4dce7edc1f56d8caa828a511e9effeaff58415ce",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T02:01:52.252Z"
+      "persisted_at": "2026-12-09T12:02:53.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -277336,10 +277351,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "236efccd",
-      "content_hash": "08b0e0ba41342bc6d868609931bb76d21ae35f8cea78e28888f29e5119de51ed",
+      "source_version": "9998415a",
+      "content_hash": "2db4dc293e3d99dd66533b5cd05229da9e98b30c906ff7135812c0526b692f9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:01:52.489Z"
+      "persisted_at": "2026-12-09T12:02:53.692Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -277413,9 +277428,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "17dd2687c303ac853b09d49386c4fbec4ce22c83dde9709829052aa48c43c753",
+      "content_hash": "f04a5a9a395f5d481d66d0055273e1ea3545edbc81275e5192dc362ab45a14b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T02:02:06.134Z"
+      "persisted_at": "2026-12-09T12:03:11.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -277425,9 +277440,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "0661d7c2053ccb878b3bbbc88e5ca0e59229a51b4d3abee654c8919126db7c3a",
+      "content_hash": "096858492ecf90983963c0aa2b304cc8de24713e6be535cf277698b5cf7b7a6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T02:02:06.354Z"
+      "persisted_at": "2026-12-09T12:03:11.677Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -286159,10 +286174,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-technical-construction-intelligence-mattermost-mattermost-.md",
       "title": "Technical Construction Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "76bbbec2",
-      "content_hash": "5a9cf672da5136f5d1eac771a3ed5b945095c175ff0d2b0a4ad31fecdf6b06a8",
+      "source_version": "adc5eeda",
+      "content_hash": "d1cd6cf69835d249bf768314f260bb530febb1949f5fcfc696f05097d9e4f047",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T09:56:33.691Z"
+      "persisted_at": "2026-12-09T12:02:59.853Z"
     },
     "learn-github-apache-zookeeper": {
       "learning_id": "learn-github-apache-zookeeper",
@@ -286287,9 +286302,9 @@
       "title": "Technical Construction Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2e88dc291a23bad251abd0364fb2e79b90fff4b8f58001b201599f93d6f1036",
+      "content_hash": "b24bf957ccd211e8af1fe689b8a88f9f03c8ba15789f53cc301cc54295d2dddc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T10:02:12.610Z"
+      "persisted_at": "2026-12-09T12:03:14.242Z"
     },
     "rule-8942": {
       "learning_id": "rule-8942",
@@ -321232,7 +321247,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
+      "content_hash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
       "dossier_path": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "promoted_rules": [],
@@ -321241,7 +321256,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:22:21.171Z",
+      "verified_at": "2026-12-09T12:02:50.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321258,9 +321273,9 @@
       "title": "Research & Knowledge Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
       "repository": "AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "2b29da6632d51de0552f503082a882e35ed2b7c1f51416f6226e581af499b8cf",
+      "content_hash": "2d84cd8bf0448068304732e03630ca1ba19a4c2709bf06d9b42817dd4b9727dc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:22:21.767Z"
+      "persisted_at": "2026-12-09T12:02:51.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar",
@@ -321270,9 +321285,9 @@
       "title": "Research & Knowledge Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae01f0c74ea6bc24d7bcd3895958a3bf452e8c7e881291d0e6922c4fc245ca46",
+      "content_hash": "5393c43db3a6ce868937e24a9318deff4da59b0da6391284ab2aa0ed9f1b39a2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:22:35.119Z"
+      "persisted_at": "2026-12-09T12:03:12.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants",
@@ -459666,6 +459681,84 @@
       "content_hash": "24ad35fbc28f49ce012087185c29fe2d4bf0553e43291e1749b8aa35d24c6ee8",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T11:33:54.534Z"
+    },
+    "rule-13142": {
+      "learning_id": "rule-13142",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13142,
+      "title": "test(tabs): add benchmarks for tabs",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "9998415a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T12:02:52.081Z"
+    },
+    "candidate_directive-test-tabs-add-benchmarks-for-tabs": {
+      "item_id": "candidate_directive-test-tabs-add-benchmarks-for-tabs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X4O7-test-tabs-add-benchmarks-for-tabs.md",
+      "title": "test(tabs): add benchmarks for tabs",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a2236bf4e26522dc4cdee064dc5420d8019071abfa8a987df6b81a32adf87da",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T12:03:10.953Z"
+    },
+    "rule-13143": {
+      "learning_id": "rule-13143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13143,
+      "title": "code theme reverting to GitHub after reload in Firefox",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "adc5eeda",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T12:02:58.538Z"
+    },
+    "candidate_directive-code-theme-reverting-to-github-after-reload-in-firefox": {
+      "item_id": "candidate_directive-code-theme-reverting-to-github-after-reload-in-firefox",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X6XJ-code-theme-reverting-to-github-after-reload-in-firefox.md",
+      "title": "code theme reverting to GitHub after reload in Firefox",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb30fc6eed15239fc69579d2d2ac66b9150746dd485d5e397e87bb1ade0b59ec",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T12:03:13.886Z"
+    },
+    "rule-13144": {
+      "learning_id": "rule-13144",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13144,
+      "title": "nudge reconcile when the leader sees a cleanup task only as FINISH",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "944a4a4a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T12:03:04.887Z"
+    },
+    "candidate_directive-nudge-reconcile-when-the-leader-sees-a-cleanup-task-only-as-finish": {
+      "item_id": "candidate_directive-nudge-reconcile-when-the-leader-sees-a-cleanup-task-only-as-finish",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X0N3-nudge-reconcile-when-the-leader-sees-a-cleanup-task-only-as-finish.md",
+      "title": "nudge reconcile when the leader sees a cleanup task only as FINISH",
+      "repository": "weaviate/weaviate",
+      "source_version": "944a4a4a",
+      "content_hash": "b67dc5e7d4c61e41adcfaab1ecfb67e03338421d57ab50e2710a6d484342aa6a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T12:03:05.735Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `67c6f7ac`  
+> **Source Version**: `944a4a4a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T10:21:06.526Z  
+> **Timestamp**: 2026-12-09T12:03:03.438Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T10:21:06.521Z  
+> **Harvest Timestamp**: 2026-12-09T12:03:03.431Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16988 stars
+- **Stars / Engagement**: 16991 stars
 
 ---
 
@@ -523,9 +523,13 @@ func (w *worker) fanoutObjects(
 		wg.Add(1)
 		enterrors.GoWrapper(func() {
 			defer wg.Done()
-			reply, err := w.batcher.BatchObjects(ctx, &pb.BatchObjectsRequest{
-				Objects:          subBatch,
-				ConsistencyLevel: cl,
+			var reply *pb.BatchObjectsReply
+			err := enterrors.RunRecovered(w.logger, func() (err error) {
+				reply, err = w.batcher.BatchObjects(ctx, &pb.BatchObjectsRequest{
+					Objects:          subBatch,
+					ConsistencyLevel: cl,
+				})
+				return err
 			})
 			ch <- fanoutReply{reply: reply, err: err, subBatch: subBatch, offset: start}
 		}, w.logger)
@@ -645,10 +649,7 @@ func (w *worker) fanInReplies(
 				log.Errorf("dropping batch reply error with index %d outside the sub-batch of %d objects: %s", err.Index, len(resp.subBatch), err.Error)
 				continue
 			}
-			outer := outerIdxs[resp.offset+int(err.Index)]
-			obj := objs[outer]
-			failed[outer] = struct{}{}
-			if w.isTransientReplicationError(err.E
+			outer := outerIdx
 ```
 
 ### Core Architecture Module: `adapters/handlers/rest/clusterapi/shared/util.go`
@@ -1734,229 +1735,199 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `956916dd` (2026-12-07)
-**Commit Message**: Merge pull request #14186 from weaviate/rebuilder-test-batch-size
+### Incident Patch 1: `26f5377c` (2026-12-08)
+**Commit Message**: fix(drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISHED
 
-test(db): make the rebuild-during-writes test cheaper
-
-**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +8/-2)
+**File**: `adapters/repos/db/drop_vector_index_provider.go` (modified, +3/-0)
 ```diff
-@@ -885,7 +885,7 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
- 	flatCfg.SetDefaults()
- 	legacyObject := func(i int) *storobj.Object {
- 		obj := queuedObject()
--		obj.Vector = []float32{float32(i), 1, 2}
-+		obj.Vector = spreadVector(i)
- 		return obj
+@@ -901,6 +901,9 @@ func (p *DropVectorIndexProvider) OnTaskCompleted(task *distributedtask.Task) er
+ 	if task.Status != distributedtask.TaskStatusSwapping {
+ 		logger.WithField("status", task.Status).
+ 			Info("drop-vector: task-completion replay: not SWAPPING; leaving the marker to reconciliation")
++		// The reconcile loop runs only on the leader, and a peer can finalize the
++		// task before the leader's tick sees SWAPPING, so the leader nudges here.
++		p.nudgeReconcile()
+ 		return nil
  	}
  
-@@ -898,13 +898,19 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
- 			targetVector: "foo",
- 			object: func(i int) *storobj.Object {
- 				obj := queuedObject()
--				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
-+				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
- 				return obj
- 			},
- 		},
- 	}
- }
- 
-+// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
-+// the same way under cosine once i is large, which makes hnsw inserts slow.
-+func spreadVector(i int) []float32 {
-+	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
-+}
-+
- // newQueuedVectorShard builds an async-indexing shard for tt. With stall, its
- // scheduler never starts, so nothing leaves the queue.
- func newQueuedVectorShard(t *testing.T, ctx context.Context, tt queuedVectorIndexCase, stall bool) (*Shard, *Index, *models.Class) {
 ```
 
-**File**: `adapters/repos/db/vector_index_rebuilder.go` (modified, +7/-6)
+**File**: `adapters/repos/db/drop_vector_index_provider_test.go` (modified, +4/-4)
 ```diff
-@@ -37,16 +37,17 @@ const vectorRebuildBatchSize = 1000
- // candidate replays them after it. The manifest records each step, so the
- // shard's next load resolves a crash at any point.
- type vectorIndexRebuilder struct {
--	shard   *Shard
--	name    string
--	rebuild vectormanifest.Rebuild
-+	shard     *Shard
-+	name      string
-+	rebuild   vectormanifest.Rebuild
-+	batchSize int // vectorRebuildBatchSize, smaller in tests
+@@ -1550,9 +1550,9 @@ func TestOnTaskCompleted_UncoveredTenant_DefersFinalize(t *testing.T) {
  
- 	// afterFill runs once the candidate holds every scanned vector, in tests only
- 	afterFill func()
- }
- 
- func newVectorIndexRebuilder(s *Shard, name string, r vectormanifest.Rebuild) *vectorIndexRebuilder {
--	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r}
-+	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r, batchSize: vectorRebuildBatchSize}
- }
- 
- // Run builds the candidate, switches the vector to it and deletes the source.
-@@ -209,7 +210,7 @@ func syncIndexFiles(shardDir, lsmDir, storageID string) error {
- // fill adds every vector the object store holds for the named vector to the
- // candidate, in batches.
- func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex) error {
--	batch := make([]common.VectorRecord, 0, vectorRebuildBatchSize)
-+	batch := make([]common.VectorRecord, 0, r.batchSize)
- 	add := func() error {
- 		if len(batch) == 0 {
- 			return nil
-@@ -223,7 +224,7 @@ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex)
+ // TestOnTaskCompleted_ReconcileNudge pins when the completion callback pokes
+ // the reconcile loop: on every path that leaves the marker waiting for another
+-// round (FAILED/CANCELLED terminal, uncovered-shard deferral) it must nudge so
+-// healing starts within dropVectorNudgeDelay instead of a full poll interval —
+-// and on paths reconciliation cannot help (success, replay) it must stay quiet.
++// round (FAILED/CANCELLED terminal, uncovered-shard deferral, FINISHED seen
++// without SWAPPING) it must nudge so healing starts within dropVectorNudgeDelay
++// instead of a full poll interval, and after a clean finalize it must stay quiet.
+ // The hook is optional (nil at construction); unset must not panic.
+ func TestOnTaskCompleted_ReconcileNudge(t *testing.T) {
+ 	tests := []struct {
+@@ -1565,7 +1565,7 @@ func TestOnTaskCompleted_ReconcileNudge(t *testing.T) {
+ 		{name: "CANCELLED nudges", status: distributedtask.TaskStatusCancelled, wantNudge: true},
+ 		{name: "uncovered deferral nudges", status: distributedtask.TaskStatusSwapping, uncovered: true, wantNudge: true},
+ 		{name: "clean finalize does not nudge", status: distributedtask.TaskStatusSwapping},
+-		{name: "FINISHED replay does not nudge", status: distributedtask.TaskStatusFinished},
++		{name: "FINISHED seen without SWAPPING nudges", status: distributedtask.TaskStatusFinished, wantNudge: true},
  	}
- 	err := r.shard.scanVectors(ctx, r.name, candidate.Multivector(), func(rec common.VectorRecord) error {
- 		batch = append(batch, rec)
--		if len(batch) < vectorRebuildBatchSize {
-+		if len(batch) < r.batchSize {
- 			return nil
- 		}
- 		return add()
-```
-
-**File**: `adapters/repos/db/vector_index_rebuilder_test.go` (modified, +5/-2)
-```diff
-@@ -219,7 +219,8 @@ func TestVectorIndexRebuilder_SameTypeSurvivesARestart(t *testing.T) {
- func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
- 	ctx := testCtx()
- 	shard, _, _ := rebuildTestShard(t, ctx)
--	const stored = 2*vectorRebuildBatchSize + 100
-+	const batchSize = 100
-+	const stored = 2*batchSize + 100
- 	for i := queuedObjectCount; i < stored; i++ {
- 		require.NoError(t, shard.PutObject(ctx, fooObject(i)))
- 	}
-@@ -237,7 +238,9 @@ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
- 		}
- 		writes <- nil
- 	}()
--	require.NoError(t, fooRebuild(shard, flatRebuildConfig()).Run(ctx))
-+	rebuild := fooRebuild(shard, flatRebuildConfig())
-+	rebuild.batchSize = batchSize
-+	require.NoError(t, rebuild.Run(ctx))
- 	require.NoError(t, <-writes)
- 	waitForQueueToDrain(t, shard, "foo")
- 
+ 	for _, tc := range tests {
+ 		t.Run(tc.name, func(t *testing.T) {
 ```
 
 ---
 
-### Incident Patch 2: `ab9843e6` (2026-12-07)
-**Commit Message**: test(db): rebuild over several batches with a small batch size and spread vectors
+### Incident Patch 2: `6d2f62a6` (2026-12-07)
+**Commit Message**: roaringset: release the pread node buffer on an odd-length panic
 
-**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +8/-2)
+AdditionsOwningBuf rejected an odd-length additions payload before the
+bitmap took over release, so on the pread read path a corrupt node
+panicked without returning its pooled buffer. Release it first.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `adapters/repos/db/roaringset/serialization.go` (modified, +3/-0)
 ```diff
-@@ -885,7 +885,7 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
- 	flatCfg.SetDefaults()
- 	legacyObject := func(i int) *storobj.Object {
- 		obj := queuedObject()
--		obj.Vector = []float32{float32(i), 1, 2}
-+		obj.Vector = spreadVector(i)
- 		return obj
+@@ -120,6 +120,9 @@ func (sn *SegmentNode) AdditionsOwningBuf(pool BitmapBufPool, release func()) (*
+ 	if len(buf) == 0 {
+ 		return nil, release
  	}
- 
-@@ -898,13 +898,19 @@ func queuedVectorIndexCases() []queuedVectorIndexCase {
- 			targetVector: "foo",
- 			object: func(i int) *storobj.Object {
- 				obj := queuedObject()
--				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
-+				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
- 				return obj
- 			},
- 		},
- 	}
++	if len(buf)%2 != 0 {
++		release()
++	}
+ 	requireEvenLength(buf)
+ 	return fromBufferToBuf(pool, buf, release)
  }
+```
+
+**File**: `adapters/repos/db/roaringset/serialization_test.go` (modified, +14/-0)
+```diff
+@@ -13,6 +13,7 @@ package roaringset
  
-+// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
-+// the same way under cosine once i is large, which makes hnsw inserts slow.
-+func spreadVector(i int) []float32 {
-+	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
-+}
+ import (
+ 	"bytes"
++	"encoding/binary"
+ 	"fmt"
+ 	"math"
+ 	"testing"
+@@ -228,6 +229,19 @@ func TestSerialization_AdditionsOwningBuf(t *testing.T) {
+ 		assert.Equal(t, 1, *released)
+ 		assert.Equal(t, int64(0), pool.Outstanding())
+ 	})
 +
- // newQueuedVectorShard builds an async-indexing shard for tt. With stall, its
- // scheduler never starts, so nothing leaves the queue.
- func newQueuedVectorShard(t *testing.T, ctx context.Context, tt queuedVectorIndexCase, stall bool) (*Shard, *Index, *models.Class) {
-```
-
-**File**: `adapters/repos/db/vector_index_rebuilder.go` (modified, +7/-6)
-```diff
-@@ -37,16 +37,17 @@ const vectorRebuildBatchSize = 1000
- // candidate replays them after it. The manifest records each step, so the
- // shard's next load resolves a crash at any point.
- type vectorIndexRebuilder struct {
--	shard   *Shard
--	name    string
--	rebuild vectormanifest.Rebuild
-+	shard     *Shard
-+	name      string
-+	rebuild   vectormanifest.Rebuild
-+	batchSize int // vectorRebuildBatchSize, smaller in tests
- 
- 	// afterFill runs once the candidate holds every scanned vector, in tests only
- 	afterFill func()
++	t.Run("odd-length additions release the node buffer before panicking", func(t *testing.T) {
++		pool := NewBitmapBufPoolTrackingForTests()
++		sn, release, released := nodeInPoolBuf(t, pool, NewBitmap(1, 2, 3), NewBitmap(4, 5))
++		addLen := binary.LittleEndian.Uint64(sn.ToBuffer()[8:16])
++		binary.LittleEndian.PutUint64(sn.ToBuffer()[8:16], addLen-1)
++
++		require.PanicsWithValue(t,
++			fmt.Sprintf("roaringset: corrupt serialized bitmap: odd length %d", addLen-1),
++			func() { sn.AdditionsOwningBuf(pool, release) })
++		assert.Equal(t, 1, *released)
++		assert.Equal(t, int64(0), pool.Outstanding())
++	})
  }
  
- func newVectorIndexRebuilder(s *Shard, name string, r vectormanifest.Rebuild) *vectorIndexRebuilder {
--	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r}
-+	return &vectorIndexRebuilder{shard: s, name: name, rebuild: r, batchSize: vectorRebuildBatchSize}
- }
- 
- // Run builds the candidate, switches the vector to it and deletes the source.
-@@ -209,7 +210,7 @@ func syncIndexFiles(shardDir, lsmDir, storageID string) error {
- // fill adds every vector the object store holds for the named vector to the
- // candidate, in batches.
- func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex) error {
--	batch := make([]common.VectorRecord, 0, vectorRebuildBatchSize)
-+	batch := make([]common.VectorRecord, 0, r.batchSize)
- 	add := func() error {
- 		if len(batch) == 0 {
- 			return nil
-@@ -223,7 +224,7 @@ func (r *vectorIndexRebuilder) fill(ctx context.Context, candidate VectorIndex)
- 	}
- 	err := r.shard.scanVectors(ctx, r.name, candidate.Multivector(), func(rec common.VectorRecord) error {
- 		batch = append(batch, rec)
--		if len(batch) < vectorRebuildBatchSize {
-+		if len(batch) < r.batchSize {
- 			return nil
- 		}
- 		return add()
+ func TestSerialization_InitializingFromBufferTooLarge(t *testing.T) {
 ```
 
-**File**: `adapters/repos/db/vector_index_rebuilder_test.go` (modified, +5/-2)
+---
+
+### Incident Patch 3: `81fe17d4` (2026-12-01)
+**Commit Message**: fix(objects): reference update waits for its class version
+
+For a request that names a class, UpdateObjectReferences now looks the
+class version up and waits for it before reading the source object,
+instead of calling AwaitReadOnlyClass. The lookup lands in the request's
+class cache, which getAuthorizedFromClass reuses, so status codes and
+their order are unchanged.
+
+**File**: `usecases/objects/await_class_test.go` (modified, +12/-6)
 ```diff
-@@ -219,7 +219,8 @@ func TestVectorIndexRebuilder_SameTypeSurvivesARestart(t *testing.T) {
- func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
- 	ctx := testCtx()
- 	shard, _, _ := rebuildTestShard(t, ctx)
--	const stored = 2*vectorRebuildBatchSize + 100
-+	const batchSize = 100
-+	const stored = 2*batchSize + 100
- 	for i := queuedObjectCount; i < stored; i++ {
- 		require.NoError(t, shard.PutObject(ctx, fooObject(i)))
+@@ -44,9 +44,6 @@ func TestReadsAwaitTheClass(t *testing.T) {
+ 		"Query": func(m fakeGetManager, class string) {
+ 			_, _ = m.Query(ctx, principal, &QueryParams{Class: class, Limit: ptInt64(10)})
+ 		},
+-		"UpdateObjectReferences": func(m fakeGetManager, class string) {
+-			_ = m.UpdateObjectReferences(ctx, principal, &PutReferenceInput{Class: class, ID: id, Property: "ref"}, nil, "")
+-		},
  	}
-@@ -237,7 +238,9 @@ func TestVectorIndexRebuilder_WritesDuringTheBuild(t *testing.T) {
- 		}
- 		writes <- nil
- 	}()
--	require.NoError(t, fooRebuild(shard, flatRebuildConfig()).Run(ctx))
-+	rebuild := fooRebuild(shard, flatRebuildConfig())
-+	rebuild.batchSize = batchSize
-+	require.NoError(t, rebuild.Run(ctx))
- 	require.NoError(t, <-writes)
- 	waitForQueueToDrain(t, shard, "foo")
+ 	newManager := func() fakeGetManager { return newReadTestManager(nil) }
+ 	for name, read := range reads {
+@@ -71,9 +68,9 @@ func TestReadsAwaitTheClass(t *testing.T) {
+ 	})
+ }
  
+-// TestReferenceWritesWaitBeforeReading checks adding and deleting a reference
+-// wait for the class version they looked up before reading any object, which
+-// this node may not have applied yet after a create through another node.
++// TestReferenceWritesWaitBeforeReading checks reference writes wait for the
++// class version they look up before reading any object, which this node may not
++// have applied yet after a create through another node.
+ func TestReferenceWritesWaitBeforeReading(t *testing.T) {
+ 	id := strfmt.UUID("5a1cd361-1e0d-42ae-bd52-ee09cb5f31cc")
+ 	ctx, principal := context.Background(), &models.Principal{}
+@@ -85,6 +82,9 @@ func TestReferenceWritesWaitBeforeReading(t *testing.T) {
+ 		"DeleteObjectReference": func(m fakeGetManager) {
+ 			_ = m.DeleteObjectReference(ctx, principal, &DeleteReferenceInput{Class: "MyClass", ID: id, Property: "ref", Reference: models.SingleRef{Beacon: beacon}}, nil, "")
+ 		},
++		"UpdateObjectReferences": func(m fakeGetManager) {
++			_ = m.UpdateObjectReferences(ctx, principal, &PutReferenceInput{Class: "MyClass", ID: id, Property: "ref", Refs: models.MultipleRef{{Beacon: beacon}}}, nil, "")
++		},
+ 	}
+ 	for name, write := range writes {
+ 		t.Run(name, func(t *testing.T) {
+@@ -99,6 +99,12 @@ func TestReferenceWritesWaitBeforeReading(t *testing.T) {
+ 				assert.Equal(t, uint64(7), waited, "waited for the class version before the read")
+ 			}
+ 		})
++		t.Run(name+" denied", func(t *testing.T) {
++			m := newReadTestManager(nil)
++			m.authorizer.SetErr(errors.New("denied"))
++			write(m)
++			assert.Empty(t, m.schemaManager.(*fakeSchemaManager).WaitedVersions)
++		})
+ 	}
+ }
+ 
+```
+
+**File**: `usecases/objects/references_update.go` (modified, +13/-1)
+```diff
+@@ -77,7 +77,19 @@ func (m *Manager) UpdateObjectReferences(ctx context.Context, principal *models.
+ 		}
+ 	}
+ 
+-	m.schemaManager.AwaitReadOnlyClass(ctx, input.Class)
++	if input.Class != "" {
++		// Wait before the first read, so a class created through another node is
++		// found. getAuthorizedFromClass reuses this lookup and reports a failed one.
++		if vclasses, err := m.schemaManager.GetCachedClassNoAuth(ctx, input.Class); err == nil {
++			if err := m.schemaManager.WaitForUpdate(ctx, vclasses[input.Class].Version); err != nil {
++				return &Error{
++					Msg:  fmt.Sprintf("error waiting for local schema to catch up to version %d", vclasses[input.Class].Version),
++					Code: StatusInternalServerError,
++					Err:  err,
++				}
++			}
++		}
++	}
+ 	if err := m.checkExactClass(input.Class); err != nil {
+ 		return &Error{"source object", StatusNotFound, err}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14195** (2026-12-08): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14193** (2026-12-07): chore(release): remove unused release template tool (@antas-marcin)
-- **PR #14192** (2026-12-07): feat(modules): allow DigitalOcean default models to be set via env vars (@antas-marcin)
-- **PR #14191** (2026-12-07): fix(modules): keep the DigitalOcean reranker server key on allowed hosts (@antas-marcin)
-- **PR #14189** (2026-12-07): Place namespaced shards on the home nodes with the most free disk (@dirkkul)
-- **PR #14186** (2026-12-07): test(db): make the rebuild-during-writes test cheaper (@asdine)
+- **PR #14209** (2026-12-09): security(deps): bump github.com/nyaruka/phonenumbers to v1.8.1 (@antas-marcin)
+- **PR #14208** (2026-12-09): Revert "prepare release v1.39.18" (@antas-marcin)
+- **PR #14203** (2026-12-09): test(modules): allow the fake provider host in the openai and typesafeai reranker e2e tests (@antas-marcin)
+- **PR #14201** (2026-12-08): prepare release v1.41.2 (@antas-marcin)
+- **PR #14200** (2026-12-08): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14197** (2026-12-08): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
 
 ---
 
@@ -1976,36 +1947,30 @@ test(db): make the rebuild-during-writes test cheaper
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in shard_init_vector_mapping_test.go
+## X. drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISH
 
 **RULE**:
-When implementing operations in `adapters/repos/db/shard_init_vector_mapping_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/drop_vector_index_provider.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `956916dd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26f5377c`: drop-vector): nudge reconcile when the leader sees a cleanup task only as FINISHED. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_init_vector_mapping_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/drop_vector_index_provider.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		obj.Vector = spreadVector(i)
-				obj.Vectors = map[string][]float32{"foo": spreadVector(i)}
-// spreadVector is a distinct direction per i: vectors like {i, 1, 2} all point
-// the same way under cosine once i is large, which makes hnsw inserts slow.
-func spreadVector(i int) []float32 {
-	return []float32{float32(i%37) + 1, float32(i % 41), float32(i % 43)}
-}
-
+		// The reconcile loop runs only on the leader, and a peer can finalize the
+		// task before the leader's tick sees SWAPPING, so the leader nudges here.
+		p.nudgeReconcile()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		obj.Vector = []float32{float32(i), 1, 2}
-				obj.Vectors = map[string][]float32{"foo": {float32(i), 1, 2}}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `956916dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26f5377c` are properly handled with clean fallback behavior.

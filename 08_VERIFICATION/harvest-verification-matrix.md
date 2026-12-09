@@ -17482,3 +17482,7 @@
 | `CYCLE-20261209-VE4P` | `2026-12-09T11:33:50.281Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13141` | Yes (`874182e8...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T11:34:26.561Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D46FE13E` [Domain H] | Yes (`15e5aa20...`) |
 | `CYCLE-20261209-E6EK` | `2026-12-09T11:48:26.732Z` | `Sentinel7/h3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md` | Yes (`0b697fae...`) |
+| `CYCLE-20261209-WOXR` | `2026-12-09T12:02:50.559Z` | `AngelSlim/Hy4-flash-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md` | Yes (`02f4c031...`) |
+| `CYCLE-20261209-WQGA` | `2026-12-09T12:02:52.522Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13142` | Yes (`274bd4ed...`) |
+| `CYCLE-20261209-WVER` | `2026-12-09T12:02:58.947Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13143` | Yes (`7edc58b6...`) |
+| `CYCLE-20261209-X0B2` | `2026-12-09T12:03:05.294Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13144` | Yes (`3e56e2e3...`) |

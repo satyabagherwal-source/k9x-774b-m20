@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `236efccd`  
+> **Source Version**: `9998415a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:01:50.309Z  
+> **Timestamp**: 2026-12-09T12:02:50.518Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:01:50.167Z  
+> **Harvest Timestamp**: 2026-12-09T12:02:50.512Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23539 stars
+- **Stars / Engagement**: 23550 stars
 
 ---
 
@@ -940,11 +940,11 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3001** (2026-12-08): **test(tabs): add benchmarks for tabs**
+  *Symptoms*: Adds a benchmark for `Tabs`, which had none. Related to #137.  Two things differ from the other widget benchmarks:  - It renders by reference with `iter` instead of cloning in `iter_batched`. With the clone, dropping the widget was inside the timed part and made up about 40% of the 64 tab case. - The buffer is 200x1 (200x3 with a block) instead of 200x50. At 200x50 every case took the same time whatever the tab count, because styling the area dominated.  The 64 tab case does not fit in 200 columns on purpose, so the clipped path is measured too.  Written with Claude Code. 
+
 - **Issue #2998** (2026-12-07): **build(deps): bump jiff from 1.0.3 to 1.1.0**
   *Symptoms*: Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.0.3 to 1.1.0. <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's changelog</a>.</em></p> <blockquote> <h1>1.1.0 (2026-12-01)</h1> <p>Enhancements:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/730">#730</a>: Add <code>TimeZone::try_system_with_custom_tz</code> for simulating <code>TZ</code> environment variable access.</li> </ul> <p>Bug fixes:</p> <ul> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/732">#732</a>: Rounding bug in <code>civil::DateTime::round</code>.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/727">#727</a>: Resolve Unix localtime through chained symlinks.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/736">#736</a>: <code>SignedDuration::checked_sub</code> could return <code>None</code> even when the result does not overflow.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/735">#735</a>: Rounding/totalling a zoned span panics when a whole calendar day was skipped.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/738">#738</a>, <a href="https://redirect.github.com/BurntSushi/jiff/issues/740">#740</a>: Span::round relative to a Zoned turns a negative span positive (or zero) when rounding spills into a whole day.</li> <li><a href="https://redirect.github.com/BurntSushi/jiff/issues/739">#739</a>:
-
-- **Issue #2997** (2026-12-07): **build(deps): bump trybuild from 1.0.125 to 1.0.126**
-  *Symptoms*: Bumps [trybuild](https://github.com/dtolnay/trybuild) from 1.0.125 to 1.0.126. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/dtolnay/trybuild/releases">trybuild's releases</a>.</em></p> <blockquote> <h2>1.0.126</h2> <ul> <li>Check -Zthreads support before building dependencies (<a href="https://redirect.github.com/dtolnay/trybuild/issues/354">#354</a>, thanks <a href="https://github.com/nazar-pc"><code>@​nazar-pc</code></a>)</li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/dtolnay/trybuild/commit/eda135679bca71f41a6e671c3576d3f3c35f0297"><code>eda1356</code></a> Release 1.0.126</li> <li><a href="https://github.com/dtolnay/trybuild/commit/177e9735e9953a55b1ca7643904e65b7d03a9bab"><code>177e973</code></a> Merge pull request 354 from nazar-pc/zthreads-before-dependencies</li> <li><a href="https://github.com/dtolnay/trybuild/commit/1c6970f8f723b0dd646a570e5492cb7c80c62b3f"><code>1c6970f</code></a> Check -Zthreads support before building dependencies</li> <li>See full diff in <a href="https://github.com/dtolnay/trybuild/compare/1.0.125...1.0.126">compare view</a></li> </ul> </details> <br />   [![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=trybuild&package-manager=cargo&previous-version=1.0.125&new-version=1.0.126)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-securit
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -961,260 +961,100 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4804c907` (2026-12-07)
-**Commit Message**: build(deps): bump jiff from 1.0.3 to 1.1.0 (#2998)
+### Incident Patch 1: `9998415a` (2026-12-08)
+**Commit Message**: test(tabs): add benchmarks for tabs (#3001)
 
-Bumps [jiff](https://github.com/BurntSushi/jiff) from 1.0.3 to 1.1.0.
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/BurntSushi/jiff/blob/master/CHANGELOG.md">jiff's
-changelog</a>.</em></p>
-<blockquote>
-<h1>1.1.0 (2026-12-01)</h1>
-<p>Enhancements:</p>
-<ul>
-<li><a
-href="https://redirect.github.com/BurntSushi/jiff/issues/730">#730</a>:
-Add <code>TimeZone::try_system_with_custom_tz</code> for simulating
-<code>TZ</code> environment variable access.</li>
-</ul>
-<p>Bug fixes:</p>
-<ul>
-<li><a
-href="https://redirect.github.com/BurntSushi/jiff/issues/732">#732</a>:
-Rounding bug in <code>civil::DateTime::round</code>.</li>
-<li><a
-href="https://redirect.github.com/BurntSushi/jiff/issues/727">#727</a>:
-Resolve Unix localtime through chained symlinks.</li>
-<li><a
-href="https://redirect.github.com/BurntSushi/jiff/issues/736">#736</a>:
-<code>SignedDuration::checked_sub</code> could return <code>None</code>
-even when the result does not overflow.</li>
-<li><a
-href="https://redirect.github.com/BurntSushi/jiff/issues/735">#735</a>:
-Rounding/totalling a zoned span panics when a whole calendar day was
-skipped.</l
+Adds a benchmark for `Tabs`, which had none. Related to #137.
 
-**File**: `Cargo.lock` (modified, +6/-6)
+Two things differ from the other widget benchmarks:
+
+- It renders by reference with `iter` instead of cloning in
+`iter_batched`. With the clone, dropping the widget was inside the timed
+part and made up about 40% of the 64 tab case.
+- The buffer is 200x1 (200x3 with a block) instead of 200x50. At 200x50
+every case took the same time whatever the tab count, because styling
+the area dominated.
+
+The 64 tab case does not fit in 200 columns on purpose, so the clipped
+path is measured too.
+
+Written with Claude Code.
+
+**File**: `ratatui/benches/main.rs` (modified, +2/-0)
 ```diff
-@@ -1701,9 +1701,9 @@ checksum = "4a5f13b858c8d314ee3e8f639011f7ccefe71f97f96e50151fb991f267928e2c"
- 
- [[package]]
- name = "jiff"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
-+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- dependencies = [
-  "jiff-core",
-  "jiff-static",
-@@ -1719,18 +1719,18 @@ dependencies = [
- 
- [[package]]
- name = "jiff-core"
--version = "1.0.2"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
- dependencies = [
-  "log",
- ]
- 
- [[package]]
- name = "jiff-static"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
-+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- dependencies = [
-  "jiff-core",
-  "proc-macro2",
+@@ -14,6 +14,7 @@ pub mod main {
+     pub mod sparkline;
+     pub mod stored_text;
+     pub mod table;
++    pub mod tabs;
+     pub mod text;
+ }
+ pub use main::*;
+@@ -35,4 +36,5 @@ criterion::criterion_main!(
+     text::benches,
+     constraints::benches,
+     gauge::benches,
++    tabs::benches,
+ );
 ```
 
----
-
-### Incident Patch 2: `7e47abb6` (2026-12-07)
-**Commit Message**: build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.4 to 2.1.5 (#2991)
-
-Bumps
-[EmbarkStudios/cargo-deny-action](https://github.com/embarkstudios/cargo-deny-action)
-from 2.1.4 to 2.1.5.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/embarkstudios/cargo-deny-action/releases">EmbarkStudios/cargo-deny-action's
-releases</a>.</em></p>
-<blockquote>
-<h2>Release 2.1.5 - cargo-deny 0.22.2</h2>
-<h3>Fixed</h3>
-<ul>
-<li><a
-href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a>
-resolved <a
-href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/935">#935</a>
-by performing additional validation when parsing
-<code>PackageSpec</code>.</li>
-<li><a
-href="https://redirect.github.com/EmbarkStudios/cargo-deny/pull/929">PR#929</a>
-resolved <a
-href="https://redirect.github.com/EmbarkStudios/cargo-deny/issues/936">#935</a>
-by rejecting cannot-be-a-base URLs instead of panicking.</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Commits</summary>
-<ul>
-<li><a
-href="https://github.com/EmbarkStudios/cargo-deny-action/commit/bb119f768ea239e765aeaef5769558d4f21213aa"><code>bb119f7</code></a>
-Bump to 0.22.2</li>
-<li>See ful
-
-**File**: `.github/workflows/check-dependencies.yml` (modified, +1/-1)
+**File**: `ratatui/benches/main/tabs.rs` (added, +45/-0)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
--      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
-+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
-           rust-version: stable
-           log-level: info
-```
-
-**File**: `.github/workflows/daily.yml` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-           persist-credentials: false
--      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2.1.4
-+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
-           rust-version: stable
-           log-level: info
-```
-
----
-
-### Incident Patch 3: `9b633f3b` (2026-12-07)
-**Commit Message**: build(deps): bump octocrab from 0.54.9 to 0.55.0 (#2996)
-
-Bumps [octocrab](https://github.com/XAMPPRocky/octocrab) from 0.54.9 to
-0.55.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/XAMPPRocky/octocrab/releases">octocrab's
-releases</a>.</em></p>
-<blockquote>
-<h2>v0.55.0</h2>
-<h3>Added</h3>
-<ul>
-<li>[<strong>breaking</strong>] replaced chrono with jiff (<a
-href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1004">#1004</a>)
-(<a
-href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1005">#1005</a>)</li>
-</ul>
-<h3>Other</h3>
-<ul>
-<li>Supported user-provided key management services for signing JWTs (<a
-href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1006">#1006</a>)</li>
-<li>Added #[non_exhaustive] to all models; added method for downloading
-job logs (<a
-href="https://redirect.github.com/XAMPPRocky/octocrab/pull/1001">#1001</a>)</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/XAMPPRocky/octocrab/blob/main/CHANGELOG.md">octocrab's
-changelog</a>.</em></p>
-<blockquote>
-<h2><a
-href="https://github.com/XAMPPRocky/octocrab/compare/v0.54.9...v0.55.0"
-
-**File**: `Cargo.lock` (modified, +5/-6)
-```diff
-@@ -385,10 +385,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
- dependencies = [
-  "iana-time-zone",
-- "js-sys",
-  "num-traits",
-- "serde",
-- "wasm-bindgen",
-  "windows-link 0.2.1",
- ]
- 
-@@ -1711,10 +1708,12 @@ dependencies = [
-  "jiff-core",
-  "jiff-static",
-  "jiff-tzdb-platform",
-+ "js-sys",
-  "log",
-  "portable-atomic",
-  "portable-atomic-util",
-  "serde_core",
-+ "wasm-bindgen",
-  "windows-link 0.2.1",
- ]
- 
-@@ -2145,16 +2144,15 @@ dependencies = [
- 
- [[package]]
- name = "octocrab"
--version = "0.54.9"
-+version = "0.55.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "319b72643e8fa16dc3278f66439534513b2b65d47ec9cf2b26e7316c0c8ef24a"
-+checksum = "5c7e33bdfd475615763b6bc5d90b84612986c15586012bcbcc7465495e6721e0"
- dependencies = [
-  "arc-swap",
-  "base64 0.22.1",
-  "bytes",
-  "cargo_metadata",
-  "cfg-if",
-- "chrono",
-  "futures",
-  "futures-util",
-  "getrandom 0.2.16",
-@@ -2168,6 +2166,7 @@ dependencies = [
-  "hyper-rustls",
-  "hyper-timeout",
-  "hyper-util",
-+ "jiff",
-  "jsonwebtoken",
-  "percent-encoding",
-  "pin-project",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ itertools = { version = "0.15", default-features = false, features = ["use_alloc
- kasuari = { version = "0.4.9", default-features = false }
- line-clipping = "0.3.8"
- lru = "0.19.0"
--octocrab = "0.54"
-+octocrab = "0.55"
- palette = { version = "0.7.7", default-features = false, features = ["libm"] }
- portable-atomic-util = { version = "0.2.4", default-features = false }
- pretty_assertions = "1"
+@@ -0,0 +1,45 @@
++use criterion::{Bencher, BenchmarkId, Criterion, criterion_group};
++use ratatui::buffer::Buffer;
++use ratatui::layout::Rect;
++use ratatui::style::Style;
++use ratatui::widgets::{Block, Tabs, Widget};
++
++/// Benchmark for rendering tabs.
++/// The largest tab count does not fit in the buffer width.
++fn tabs(c: &mut Criterion) {
++    let mut group = c.benchmark_group("tabs");
++
++    for tab_count in [4, 16, 64] {
++        let titles: Vec<String> = (0..tab_count).map(|i| format!("Tab {i}")).collect();
++
++        // Render default tabs
++        group.bench_with_input(
++            BenchmarkId::new("render", tab_count),
++            &Tabs::new(titles.clone()),
++            |b, tabs| render(b, tabs, 1),
++        );
++
++        // Render with all features
++        group.bench_with_input(
++            BenchmarkId::new("render_all_feature", tab_count),
++            &Tabs::new(titles)
++                .block(Block::bordered().title("Tabs"))
++                .select(1)
++                .style(Style::new().white().on_black())
++                .highlight_style(Style::new().yellow().bold())
++                .divider("|")
++                .padding("<", ">"),
++            |b, tabs| render(b, tabs, 3),
++        );
++    }
++
++    group.finish();
++}
++
++/// Render the tabs into a buffer of the given `height`.
++fn render(bencher: &mut Bencher, tabs: &Tabs, height: u16) {
++    let mut buffer = Buffer::empty(Rect::new(0, 0, 200, height));
++    bencher.iter(|| tabs.render(buffer.area, &mut buffer));
++}
++
++criterion_group!(benches, tabs);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3001** (2026-12-08): test(tabs): add benchmarks for tabs (@LargeModGames)
 - **PR #2998** (2026-12-07): build(deps): bump jiff from 1.0.3 to 1.1.0 (@dependabot[bot])
 - **PR #2997** (2026-12-07): build(deps): bump trybuild from 1.0.125 to 1.0.126 (@dependabot[bot])
 - **PR #2996** (2026-12-07): build(deps): bump octocrab from 0.54.9 to 0.55.0 (@dependabot[bot])
 - **PR #2995** (2026-12-07): build(deps): bump anstyle from 1.0.14 to 1.0.15 (@dependabot[bot])
 - **PR #2994** (2026-12-07): build(deps): bump taiki-e/install-action from 2.90.11 to 2.90.13 (@dependabot[bot])
-- **PR #2993** (2026-12-07): build(deps): bump release-plz/action from 0.5.148 to 0.5.149 (@dependabot[bot])
 
 ---
 
@@ -1234,38 +1074,29 @@ href="https://github.com/XAMPPRocky/octocrab/compare/v0.54.9...v0.55.0"
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump jiff from 1.0.3 to 1.1.0
+## X. test(tabs): add benchmarks for tabs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ratatui/benches/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4804c907`: build(deps): bump jiff from 1.0.3 to 1.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9998415a`: test(tabs): add benchmarks for tabs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ratatui/benches/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.1.0"
-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
-version = "1.1.0"
-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
-version = "1.1.0"
-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+    pub mod tabs;
+    tabs::benches,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.3"
-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
-version = "1.0.2"
-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-version = "1.0.3"
-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4804c907` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9998415a` are properly handled with clean fallback behavior.

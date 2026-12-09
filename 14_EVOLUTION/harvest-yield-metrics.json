@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T11:48:26.745Z",
-  "total_cycles_completed": 16512,
-  "total_learnings_persisted": 16512,
-  "total_rules_promoted": 14230,
+  "last_updated": "2026-12-09T12:03:05.308Z",
+  "total_cycles_completed": 16516,
+  "total_learnings_persisted": 16516,
+  "total_rules_promoted": 14233,
   "history": [
-    {
-      "timestamp": "2026-12-08T22:10:37.574Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:10:43.082Z",
-      "repository": "sozercan/kaset",
-      "learningId": "learn-github-sozercan-kaset",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:22:04.353Z",
-      "repository": "PrunaAI/P-Image-OSS",
-      "learningId": "learn-huggingface-prunaai-p-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:22:19.112Z",
-      "repository": "typedb/typedb",
-      "learningId": "learn-github-typedb-typedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T22:32:36.475Z",
       "repository": "Viggle/Viggle-Remake",
@@ -1403,6 +1375,34 @@
       "repository": "Sentinel7/h3",
       "learningId": "learn-huggingface-sentinel7-h3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:02:50.574Z",
+      "repository": "AngelSlim/Hy4-flash-GGUF",
+      "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:02:52.541Z",
+      "repository": "ratatui/ratatui",
+      "learningId": "learn-github-ratatui-ratatui",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:02:58.960Z",
+      "repository": "mattermost/mattermost",
+      "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:03:05.308Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

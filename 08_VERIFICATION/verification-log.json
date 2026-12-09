@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-N3TM",
-    "timestamp": "2026-12-07T18:23:57.466Z",
-    "repository": "goharbor/harbor",
-    "learningId": "learn-github-goharbor-harbor",
-    "contentHash": "3429b70bcdf11c50a0ac0602fdecad6753b70c007dd26733445342cf7ce4df29",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-23IW",
-    "timestamp": "2026-12-07T18:35:36.920Z",
-    "repository": "cachix/devenv",
-    "learningId": "learn-github-cachix-devenv",
-    "contentHash": "bfffc86c34773c404b00aa85f1342a3205b7bd4866a5d1c18af4f8d04001966d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-OHYI",
-    "timestamp": "2026-12-07T18:53:02.058Z",
-    "repository": "jacklandrin/OnlySwitch",
-    "learningId": "learn-github-jacklandrin-onlyswitch",
-    "contentHash": "c3ca063981e5fbfb2f9b56843af69754b2646ce37f56e9b9f787a9ae68a4da80",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-ON9J",
-    "timestamp": "2026-12-07T18:53:08.935Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "3e242099b716a7ab0fe36826a535ea165851c193bed00328f7503840d0364075",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-1UEB",
     "timestamp": "2026-12-07T19:03:24.707Z",
     "repository": "Blackfrost-AI/Cyber-Frost-35B",
@@ -7492,6 +7432,66 @@
     "contentHash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WOXR",
+    "timestamp": "2026-12-09T12:02:50.559Z",
+    "repository": "AngelSlim/Hy4-flash-GGUF",
+    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+    "contentHash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WQGA",
+    "timestamp": "2026-12-09T12:02:52.522Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WVER",
+    "timestamp": "2026-12-09T12:02:58.947Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "7edc58b67ef8f7add51dcaa54320bab213c876141e497d36e57720e202721d2d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-X0B2",
+    "timestamp": "2026-12-09T12:03:05.294Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

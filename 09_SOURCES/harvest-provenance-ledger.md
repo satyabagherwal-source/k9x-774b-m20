@@ -17515,3 +17515,7 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b308b292` | Multi-dimensional audit evidence | 2026-12-09T11:33:50.286Z |
 | `learn-dom-h-d46fe13e` | `project://react-hook-form-react-hook-form` | `76ab8d78` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-09T11:34:26.561Z |
 | `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-09T11:48:26.738Z |
+| `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-09T12:02:50.565Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `9998415a` | Multi-dimensional audit evidence | 2026-12-09T12:02:52.530Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `adc5eeda` | Multi-dimensional audit evidence | 2026-12-09T12:02:58.952Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `944a4a4a` | Multi-dimensional audit evidence | 2026-12-09T12:03:05.300Z |

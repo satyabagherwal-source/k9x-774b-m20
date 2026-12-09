@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T11:48:26.750Z",
+  "last_updated": "2026-12-09T12:03:05.313Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "2c2724520cc05d6c981b0fe804c178ab85f13d06f442ff735aa1480860d40afc",
-      "verified_at": "2026-12-06T09:56:32.640Z",
+      "content_hash": "7edc58b67ef8f7add51dcaa54320bab213c876141e497d36e57720e202721d2d",
+      "verified_at": "2026-12-09T12:02:58.964Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:56:32.640Z"
+      "last_updated": "2026-12-09T12:02:58.964Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "e5e8e6e097cb5996e18cef9c76302864cbe1cf64840a5516d980109bcc601d6d",
-      "verified_at": "2026-12-08T02:01:51.724Z",
+      "content_hash": "274bd4ede88253b1be2001293ed10ee902e76564d807cd8ca898c13ace16ba5c",
+      "verified_at": "2026-12-09T12:02:52.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:01:51.724Z"
+      "last_updated": "2026-12-09T12:02:52.545Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
-      "verified_at": "2026-12-08T10:21:07.998Z",
+      "content_hash": "3e56e2e37a44a1aadbfa46f4e78da33591f193f4c406a7164063b80f913bfacc",
+      "verified_at": "2026-12-09T12:03:05.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T10:21:07.998Z"
+      "last_updated": "2026-12-09T12:03:05.312Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -19701,14 +19701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "content_hash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
-      "verified_at": "2026-12-04T21:22:21.510Z",
+      "content_hash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
+      "verified_at": "2026-12-09T12:02:50.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:22:21.510Z"
+      "last_updated": "2026-12-09T12:02:50.579Z"
     },
     "apple/DepthPro2": {
       "repository": "apple/DepthPro2",
