@@ -17371,3 +17371,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-09T02:44:34.898Z |
 | `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `037604d0` | Multi-dimensional audit evidence | 2026-12-09T02:44:43.437Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `b463ce1e` | Multi-dimensional audit evidence | 2026-12-09T02:44:52.149Z |
+| `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-09T02:55:39.319Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `4d6afebc` | Multi-dimensional audit evidence | 2026-12-09T02:55:46.508Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c757d00c` | Multi-dimensional audit evidence | 2026-12-09T02:55:55.318Z |

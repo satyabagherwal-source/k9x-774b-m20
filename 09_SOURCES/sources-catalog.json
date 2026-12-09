@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "e0c4f53c",
+    "sourceVersion": "c757d00c",
     "license": "Apache-2.0",
-    "contentHash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
-    "lastHarvestedAt": "2026-12-08T01:29:21.989Z",
+    "contentHash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
+    "lastHarvestedAt": "2026-12-09T02:55:55.318Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "95e395b0",
+    "sourceVersion": "4d6afebc",
     "license": "Apache-2.0",
-    "contentHash": "14490bb36665e7a626281db0769bc08143aec44de8f2ea0144a1dcb3950b72fb",
-    "lastHarvestedAt": "2026-12-06T01:50:48.388Z",
+    "contentHash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
+    "lastHarvestedAt": "2026-12-09T02:55:46.508Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {
@@ -12535,8 +12535,8 @@
     "sourceUrl": "https://huggingface.co/laion/clap-htsat-fused",
     "sourceVersion": "hf-laion-clap-htsat-fused",
     "license": "Open-Source",
-    "contentHash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
-    "lastHarvestedAt": "2026-12-04T12:12:51.195Z",
+    "contentHash": "402f07f98e53292039c6435db6ebf03286d58b73704cf302966c102f80358933",
+    "lastHarvestedAt": "2026-12-09T02:55:39.319Z",
     "learningId": "learn-huggingface-laion-clap-htsat-fused"
   },
   "onehumanbeing-esp32-iphone-agent": {

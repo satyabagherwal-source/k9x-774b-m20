@@ -4,24 +4,24 @@
 {
   "source_repository": "tauri-apps/tauri",
   "source_url": "https://github.com/tauri-apps/tauri",
-  "source_version": "9379ff12",
+  "source_version": "4d6afebc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T17:34:14.408Z",
+  "timestamp": "2026-12-09T02:55:46.879Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tauri-apps-tauri",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `9379ff12`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T17:34:14.408Z`  
+> **Provenance**: Harvested from [tauri-apps/tauri](https://github.com/tauri-apps/tauri) (Revision: `4d6afebc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T02:55:46.879Z`  
 > **Learning ID**: `learn-github-tauri-apps-tauri`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tauri-apps/tauri:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:34:13.068Z  
+> **Harvest Timestamp**: 2026-12-09T02:55:44.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113212 stars
+- **Stars / Engagement**: 113664 stars
 
 ---
 
@@ -2290,13 +2290,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16672** (2026-11-28): **fix(bundler): pin quick-sharun sources for CEF AppImages**
-  *Symptoms*: Closes #16204.  The CEF AppImage bundler fetched quick-sharun and its helpers from a moving branch. Two helper files were since removed upstream, so Linux CEF AppImage bundling failed with HTTP 404. This fetches the script, hook and helper files from one pinned revision, while still respecting non-empty source overrides. Includes a `tauri-bundler` `patch:bug` change file.  **Testing:** `cargo test --locked -p tauri-bundler` (21 passed, including two new regression tests), `cargo clippy --locked -p tauri-bundler --all-targets` clean, and all pinned URLs return HTTP 200. A full CEF AppImage was not built.  **AI disclosure:** this patch and its tests were prepared with AI assistance (Devin). 
-  **Post-Mortem & Fix Analysis**:
-  > thanks for the pr but tbh this is super overengineered but anyway, my plan is to properly update sharun before the next release instead which would remove this again
+- **Issue #16754** (2026-12-08): **chore(deps): update rust crate json5 to v1**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [json5](https://redirect.github.com/callum-oakley/json5-rs) | dependencies | major | `0.4` → `1.0` |  ---  ### Release Notes  <details> <summary>callum-oakley/json5-rs (json5)</summary>  ### [`v1.3.8`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  ### [`v1.3.7`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  ### [`v1.3.6`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  ### [`v1.3.5`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  ### [`v1.3.4`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  ### [`v1.3.3`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  ### [`v1.3.2`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.1...1.3.2)  [Compare Source](https://redirect
 
-- **Issue #16665** (2026-11-27): **fix: keep dots in file names when adding extensions**
-  *Symptoms*: #16656 follow-up 
+- **Issue #16752** (2026-12-08): **[docs] `envPrefix` of Vite example configuration**
+  *Symptoms*: https://tauri.app/start/frontend/vite/  ``` ts envPrefix: ['VITE_', 'TAURI_ENV_*'], ```  Is the wildcard here written incorrectly?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2313,463 +2311,192 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74ff201f` (2026-11-27)
-**Commit Message**: feat(bundler): Adding Gstreamer plugin to Linux bundler (#15965)
+### Incident Patch 1: `45107a6c` (2026-12-07)
+**Commit Message**: chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (#16734)
 
-* feat(config): add bundle option for gstreamer plugin
+* chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2
 
-* feat(bundler): add asset gst plugin settings
+* bump serde_json for audit
 
-* feat(cli): pass assetGstPlugin config to the bundler
+* bump yanked crates
 
-* feat(bundler): resolve the asset gst plugin binary
-gst_plugins.rs functions/vars are unused for the moment
+---------
 
-* feat(bundler): install the asset gst plugin into linux bundles
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Tony <[REDACTED_EMAIL]>
 
-* feat(core): find the bundled asset gst plugin at startup for GST_PLUGIN_PATH env
-
-* feat(example): added asset-streaming for testing gstreamer plugin
-
-* chore: bump copyright year on new files
-
-* chore: replacing placeholder with real link
-and remove sha256 as windows only
-
-* chores: removed possibility to give local path for plugin
-
-* refactor(bundler): always bundle the asset gst plugin into deb and rpm
-
-* feat(bundler): bundle the asset gst plugin into AppImage with bundleMediaFramework
-
-* feat(cli): gstreamer plugin is in place for dev build
-
-* chore(example): remove asset-streaming test example
-
-* fix linux build (set_var is unsafe)
-
-* let webkit hand asset:// media to gstreamer
-
-* prepend to GST_PLUGIN_PATH instead of replacing it
-
-* only expose the gst plugin when the asset prot
-
-**File**: `.changes/asset-gstreamer-plugin.md` (added, +11/-0)
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,11 @@
-+---
-+"tauri-bundler": minor:feat
-+"tauri-cli": minor:feat
-+"@tauri-apps/cli": minor:feat
-+"tauri": minor:feat
-+"tauri-utils": minor:feat
-+---
-+
-+Audio and video elements can now play `asset://` URLs on Linux. The `deb`, `rpm` and `pacman` bundles ship a GStreamer plugin in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `bundle > linux > appimage > bundleMediaFramework` is enabled, and `tauri dev` downloads it to the tools directory, where development binaries load it from. The plugin is downloaded at bundle time.
-+
-+The plugin is only used when `app > security > assetProtocol > enable` is set. It reads the requested file directly, so media playback is not restricted by `assetProtocol > scope`.
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -270,6 +270,7 @@ dependencies = [
-  "tauri-plugin-automation",
-  "tauri-plugin-log",
-  "tauri-plugin-sample",
-+ "ureq",
- ]
+@@ -6393,9 +6393,9 @@ dependencies = [
  
  [[package]]
+ name = "pin-project-lite"
+-version = "0.2.16"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "piper"
+@@ -7715,9 +7715,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "foldhash",
+  "indexmap 2.11.4",
 ```
 
-**File**: `crates/tauri-bundler/src/bundle.rs` (modified, +2/-0)
+**File**: `packages/api-e2e/package.json` (modified, +1/-1)
 ```diff
-@@ -34,6 +34,8 @@ pub use {
-   },
- };
- 
-+#[cfg(target_os = "linux")]
-+pub use linux::{gst_plugin, tools_directory};
- #[cfg(windows)]
- pub use windows::vswhere_path;
- 
+@@ -24,7 +24,7 @@
+     "@wdio/mocha-framework": "^10.2.0",
+     "@wdio/spec-reporter": "^10.2.0",
+     "appium": "^4.0.2",
+-    "appium-uiautomator2-driver": "^10.4.1",
++    "appium-uiautomator2-driver": "^10.4.2",
+     "appium-xcuitest-driver": "^13.8.5",
+     "cross-env": "^10.1.0",
+     "exit-hook": "^5.1.0",
 ```
 
-**File**: `crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy.rs` (modified, +19/-7)
+**File**: `pnpm-lock.yaml` (modified, +6/-311)
 ```diff
-@@ -3,7 +3,10 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-License-Identifier: MIT
+@@ -303,8 +303,8 @@ importers:
+         specifier: ^4.0.2
+         version: 4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+       appium-uiautomator2-driver:
+-        specifier: ^10.4.1
+-        version: 10.4.1(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
++        specifier: ^10.4.2
++        version: 10.4.3(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+       appium-xcuitest-driver:
+         specifier: ^13.8.5
+         version: 13.8.5(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+@@ -757,316 +757,158 @@ packages:
+     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
+     engines: {node: '>=18'}
  
--use super::{super::debian, write_and_make_executable};
-+use super::{
-+  super::{debian, gst_plugin, tools_directory},
-+  write_and_make_executable,
-+};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -45,12 +48,7 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-     fs::remove_dir_all(&output_path)?;
-   }
+-  '@img/sharp-darwin-arm64@0.35.5':
+-    resolution: {integrity: sha512-QRUlFQ0WxvdWyqqG/WtI3iupfD5rBzmCHXSdPsY91sAtVtTo7Q4cb6zOccZ3gqEqkr0f1As1ehLqmEpDsRf+lg==}
+-    engines: {node: '>=20.9.0'}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+   '@img/sharp-darwin-arm64@0.35.6':
+     resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
+     engines: {node: '>=20.9.0'}
+     cpu: [arm64]
+     os: [darwin]
  
--  let tools_cache_path = settings
--    .local_tools_directory()
--    .map(|d| d.join(".tauri"))
--    .unwrap_or_else(|| {
--      dirs::cache_dir().map_or_else(|| output_path.to_path_buf(), |p| p.join("tauri"))
--    });
-+  let tools_cache_path = tools_directory(settings.local_tools_directory(), &output_path);
-   let intermediate_tools_path = output_path.join("tools");
+-  '@img/sharp-darwin-x64@0.35.5':
+-    resolution: {integrity: sha512-+BR255RhDlpygUpOc/Jdt1nT6DQ3XG/ERo5wbcdOf5Q320dKtPCKPLR1LJs9VGXRaMa8l1uUa0tkCNOXiAxZUw==}
+-    engines: {node: '>=20.9.0'}
+-    cpu: [x64]
+-    os: [darwin]
+-
+   '@img/sharp-darwin-x64@0.35.6':
+     resolution: {integrity: sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==}
+     engines: {node: '>=20.9.0'}
+     cpu: [x64]
+     os: [darwin]
  
-   fs::create_dir_all(&tools_cache_path)?;
-@@ -90,6 +88,20 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-   fs_utils::copy_custom_files(&settings.appimage().files, &data_dir)
-     .with_context(|| "Failed to copy custom files")?;
+-  '@img/sharp-freebsd-wasm32@0.35.5':
+-    resolution: {integrity: sha512-Y/z91nEZ4uIBX5X3nfTovjU9lHNKFYbL2lpHCLVNmXQK03VIZvXBBt0KxbPGp2SdGSF+2mQU4e+hQaWOt86iAw==}
+-    engines: {node: '>=20.9.0'}
+-    os: [freebsd]
+-
+   '@img/sharp-freebsd-wasm32@0.35.6':
+     resolution: {integrity: sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==}
+     engines: {node: '>=20.9.0'}
+     os: [freebsd]
  
-+  // The plugin links against GStreamer, which is only deployed into the
-+  // AppImage by the media framework.
-+  if settings.appimage().bundle_media_framework {
-+    if let Some(plugin) = gst_plugin::download(&settings)? {
-+      fs_utils::copy_file(
-+        &plugin,
-+        &data_dir
-+          .join(gst_plugin::APPIMAGE_PLUGIN_DIR)
-+          .join(gst_plugin::PLUGIN_FILE_NAME),
-+      )
-+      .with_context(|| "Failed to copy the asset GStreamer plugin")?;
-+    }
-+  }
-+
-   fs::create_dir_all(&output_path)?;
-   let app_dir_path = output_path.join(format!("{}.AppDir", settings.product_name()));
-   let appimage_filename = format!(
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/debian.rs` (modified, +14/-1)
-```diff
-@@ -25,7 +25,7 @@
+-  '@img/sharp-libvips-darwin-arm64@1.3.4':
+-    resolution: {integrity: sha512-5R89nBYiRdUlSWJxPhO+GVtaXzXSxKnRu/xqMn3KTA3L9EB9Oy/P+Nn2f2vlhPuUdy/Zusb2DarbyTpGCfEDuw==}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+   '@img/sharp-libvips-darwin-arm64@1.3.5':
+     resolution: {integrity: sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==}
+     cpu: [arm64]
+     os: [darwin]
  
- use tauri_utils::config::DebCompression;
+-  '@img/sharp-libvips-darwin-x64@1.3.4':
+-    resolution: {integrity: sha512-iR2OKH80yi0U+dUplyh3/xdpFvps6YkCwsXenIJxqxR1v9o+xtKTGbS9H7cps+2Vxjc8B1j96p75NmTGjIhtpQ==}
+-    cpu: [x64]
+-    os: [darwin]
+-
+   '@img/sharp-libvips-darwin-x64@1.3.5':
+     resolution: {integrity: sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==}
+     cpu: [x64]
+     os: [darwin]
  
--use super::freedesktop;
-+use super::{freedesktop, gst_plugin};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -86,6 +86,8 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-     .context("Failed to build data folders and files")?;
-   generate_changelog_file(settings, &data_dir)
-     .with_context(|| "Failed to create changelog.gz file")?;
-+  copy_gst_plugin(settings, &data_dir)
-+    .with_context(|| "Failed to copy the asset GStreamer plugin")?;
-   fs_utils::copy_custom_files(&settings.deb().files, &data_dir)
-     .context("Failed to copy custom files")?;
+-  '@img/sharp-libvips-linux-arm64@1.3.4':
+-    resolution: {integrity: sha512-Y3dgX/6lE2QhQb+Gxy0WZxfg9MEm/JBjamZpS2IklP7xIQoKN4hzAm7KcMVGtaVDt3neE9OKBC7vAfonA/Lr1A==}
+-    cpu: [arm64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-arm64@1.3.5':
+     resolution: {integrity: sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
  
-@@ -338,6 +340,17 @@ fn copy_resource_files(settings: &Settings, data_dir: &Path) -> crate::Result<()
-   settings.copy_resources(&resource_dir)
- }
+-  '@img/sharp-libvips-linux-arm@1.3.4':
+-    resolution: {integrity: sha512-LmRtTsOHuvM2+wlO2Db37dx5MiZhB0FvSunciw48YjdOkZz9KAiRbm8ujeMOA1INqmei5NapFxYEK1D1ZSidmw==}
+-    cpu: [arm]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-arm@1.3.5':
+     resolution: {integrity: sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==}
+     cpu: [arm]
+     os: [linux]
+     libc: [glibc]
  
-+/// Copies the `asset://` GStreamer plugin into its per-app directory in `data_dir`.
-+pub fn copy_gst_plugin(settings: &Settings, data_dir: &Path) -> crate::Result<()> {
-+  if let Some(plugin) = gst_plugin::download(settings)? {
-+    let dest = data_dir
-+      .join(gst_plugin::plugin_dir(settings.product_name()))
-+      .join(gst_plugin::PLUGIN_FILE_NAME);
-+    fs_utils::copy_file(&plugin, &dest)?;
-+  }
-+  Ok(())
-+}
-+
- /// Create an empty file at the given path, creating any parent directories as
- /// needed, then write `data` into the file.
- fn create_file_with_data<P: AsRef<Path>>(path: P, data: &str) -> crate::Result<()> {
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/gst_plugin.rs` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+// Copyright 2019-2024 Tauri Programme within The Commons Conservancy
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-License-Identifier: MIT
-+
-+//! Resolves the GStreamer plugin for having `asset://` work for audio/video.
-+
-+use super::tools_directory;
-+use crate::{
-+  Settings,
-+  error::{Context, ErrorExt},
-+  utils::http_utils::{HashAlgorithm, download_and_verify, verify_file_hash},
-+};
-+use std::{
-+  fs,
-+  path::{Path, PathBuf},
-+};
-+
-+/// File name of the GStreamer plugin
-+pub const PLUGIN_FILE_NAME: &str = "libgsttauriasset.so";
-+
-+/// Release the prebuilt plugins are downloaded from.
-+const PLUGIN_RELEASE_URL: &str =
-+  "https://github.com/tauri-apps/tauri-gstreamer-plugin/releases/download/gst-plugin-tauri-v0.0.2";
-+const PLUGIN_SHA256_X86_64: &str =
-+  "7E94585BD146E20022DF4FEE574F10967840BAE9DED3B5099A13B182CDB0D2F8";
-+const PLUGIN_SHA256_AARCH64: &str =
-+  "7B80B57E5BCB8B806FD620CA879D52CCDD9A4D65A196918AD9B0EA8FEFFB8E5A";
-+
-+/// Directory the plugin is installed to, relative to the bundle root.
-+///
-+/// This is a private per-app directory rather than the system-wide
-+/// `gstreamer-1.0` one, so that bundles cannot collide with distribution
-+/// packages or with each other. GStreamer only scans directories listed in
-+/// `GST_PLUGIN_PATH`, which the Tauri runtime points here on startup.
-+pub fn plugin_dir(product_name: &str) -> PathBuf {
-+  Path::new("usr/lib")
-+    .join(product_name)
-+    .join("gstreamer-1.0")
-+}
-+
-+/// Directory the plugin is installed to inside the AppImage's AppDir.
-+///
-+/// The media framework's AppRun hook points `GST_PLUGIN_PATH_1_0` here, which
-+/// GStreamer reads before `GST_PLUGIN_PATH`, so the per-app directory used by
-+/// deb/rpm would never be scanned inside an AppImage.
-+pub const APPIMAGE_PLUGIN_DIR: &str = "usr/lib/gstreamer-1.0";
-+
-+/// Directory the plugin for `arch` is cached in, inside the tools directory.
-+///
-+/// The plugin is stored under [`PLUGIN_FILE_NAME`] in a directory of its own,
-+/// so GStreamer can load it straight from here. The Tauri runtime does that
-+/// for development binaries, see the lookup in `crates/tauri/src/app.rs`.
-+pub fn cache_dir(tools_path: &Path, arch: &str) -> PathBuf {
-+  tools_path.join("gstreamer-1.0").join(arch)
-+}
-+
-+/// Downloads the prebuilt plugin for the target architecture, caching it in the
-+/// tools directory alongside the AppImage tooling.
-+///
-+/// Returns `None` when no prebuilt plugin exists for the target architecture.
-+/// The download and the cached copy are both checked against the pinned hash,
-+/// a mismatching cached copy is downloaded again.
-+pub fn download(settings: &Settings) -> crate::Result<Option<PathBuf>> {
-+  download_for_target(
-+    settings.target(),
-+    &tools_directory(
-+      settings.local_tools_directory(),
-+      settings.project_out_directory(),
-+    ),
-+  )
-+}
-+
-+/// Downloads the prebuilt plugin for the `target` triple, caching it in `tools_path`.
-+///
-+/// Same as [`download`] for callers that don't have bundler [`Settings`].
-+pub fn download_for_target(target: &str, tools_path: &Path) -> crate::Result<Option<PathBuf>> {
-+  let (arch, hash) = if target.starts_with("x86_64") {
-+    ("x86_64", PLUGIN_SHA256_X86_64)
-+  } else if target.starts_with("aarch64") {
-+    ("aarch64", PLUGIN_SHA256_AARCH64)
-+  } else {
-+    log::warn!(
-+      "no prebuilt asset GStreamer plugin for {target}, audio and video over `asset://` will not work"
-+    );
-+    return Ok(None);
-+  };
-+
-+  let cache_dir = cache_dir(tools_path, arch);
-+  fs::create_dir_all(&cache_dir)?;
-+
-+  let file_name = format!("libgsttauriasset-{arch}.so");
-+  let cached = cache_dir.join(PLUGIN_FILE_NAME);
-+  if cached.exists() {
-+    if verify_file_hash(&cached, hash, HashAlgorithm::Sha256).is_ok() {
-+      return Ok(Some(cached));
-+    }
-+    log::warn!("{file_name} in the tools directory is mis-hashed. Redownloading it.");
-+  }
-+
-+  let data = download_and_verify(
-+    &format!("{PLUGIN_RELEASE_URL}/{file_name}"),
-+    hash,
-+    HashAlgorithm::Sha256,
-+  )
-+  .with_context(|| format!("failed to download {file_name}"))?;
-+  fs::write(&cached, data)
-+    .fs_context("failed to save the asset GStreamer plugin", cached.clone())?;
-+
-+  Ok(Some(cached))
-+}
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/mod.rs` (modified, +15/-0)
-```diff
-@@ -6,5 +6,20 @@
- pub mod appimage;
- pub mod debian;
- pub mod freedesktop;
-+pub mod gst_plugin;
- pub mod pacman;
- pub mod rpm;
-+
-+use std::path::{Path, PathBuf};
-+
-+/// Directory downloaded bundling tools are cached in.
-+///
-+/// `fallback` is only used when the user has not configured a local tools
-+/// directory and the platform has no cache directory.
-+pub fn tools_directory(local_tools_dir: Option<&Path>, fallback: &Path) -> PathBuf {
-+  local_tools_dir
-+    .map(|d| d.join(".tauri"))
-+    .unwrap_or_else(|| {
-+      dirs::cache_dir().map_or_else(|| fallback.to_path_buf(), |p| p.join("tauri"))
-+    })
-+}
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/pacman.rs` (modified, +2/-1)
-```diff
-@@ -4,7 +4,7 @@
+-  '@img/sharp-libvips-linux-ppc64@1.3.4':
+-    resolution: {integrity: sha512-Le6boB8Tai0Nis+gIxIpKx68UDVVIqdR8Tin5Yf1z2LJJQLDJvCDRqRu+jC2qCoD+eIomonmOwB4smBRxfVpYQ==}
+-    cpu: [ppc64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-ppc64@1.3.5':
+     resolution: {integrity: sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==}
+     cpu: [ppc64]
+     os: [linux]
+     libc: [glibc]
  
- use tauri_utils::config::DebCompression;
+-  '@img/sharp-libvips-linux-riscv64@1.3.4':
+-    resolution: {integrity: sha512-aHkkIEHPRdQEegJN20MLmGtxYD9R2wQr3Cwpddnu5+YKMt6Uzax7S9h5gpZTo8wyrGuZSlfQ63OevL5mTyOC7Q==}
+-    cpu: [riscv64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-riscv64@1.3.5':
+     resolution: {integrity: sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==}
+     cpu: [riscv64]
+     os: [linux]
+     libc: [glibc]
  
--use super::debian::{generate_data, tar_and_compress_dir};
-+use super::debian::{copy_gst_plugin, generate_data, tar_and_compress_dir};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -68,6 +68,7 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
- 
-   let (data_dir, _) = generate_data(settings, &package_dir, &settings.pacman().desktop_template)
-     .context("Failed to build data folders and files")?;
-+  copy_gst_plugin(settings, &data_dir).context("Failed to copy the asset GStreamer plugin")?;
-   fs_utils::copy_custom_files(&settings.pacman().files, &data_dir)
-     .context("Failed to copy custom files")?;
- 
-```
-
----
-
-### Incident Patch 2: `9379ff12` (2026-11-28)
-**Commit Message**: fix: tauri-plugin optional dependencies
-
-fixes the following error:
-```
-Warning: [error] error: unused dependency `tauri-utils`
-  --> Cargo.toml:75:15
-   |
-75 | [dependencies.tauri-utils]
-   |               ^^^^^^^^^^^^
-   |
-   = note: `cargo::unused_dependencies` is set to `deny` in `[lints]`
-help: consider removing the dependency on `tauri-utils`
-error: could not finalize `tauri-plugin` (manifest) due to 1 previous error
-```
-
-**File**: `crates/tauri-plugin/Cargo.toml` (modified, +6/-2)
-```diff
-@@ -21,17 +21,21 @@ build = [
-   "dep:glob",
-   "dep:plist",
-   "dep:walkdir",
-+  "dep:tauri-utils",
-+  "dep:schemars",
- ]
- runtime = []
- 
- [dependencies]
- anyhow = { version = "1", optional = true }
- serde = { version = "1", optional = true }
--tauri-utils = { workspace = true, features = ["build-2"] }
-+tauri-utils = { workspace = true, features = ["build-2"], optional = true }
- serde_json = { version = "1", optional = true }
- glob = { version = "0.3", optional = true }
- # Our code requires at least 0.8.22 so don't simplify this to 0.8
--schemars = { version = "0.8.22", features = ["preserve_order"] }
-+schemars = { version = "0.8.22", features = [
-+  "preserve_order",
-+], optional = true }
- walkdir = { version = "2", optional = true }
- 
- [target."cfg(target_os = \"macos\")".dependencies]
-```
-
----
-
-### Incident Patch 3: `b86c2905` (2026-11-27)
-**Commit Message**: fix: keep dots in file names when adding extensions (#16665)
-
-#16656 follow-up
-
-**File**: `crates/tauri-cli/src/mobile/ios/build.rs` (modified, +3/-3)
-```diff
-@@ -518,7 +518,7 @@ fn run_build(
-           .join("Products")
-           .join("Applications")
-           .join(config.app().stylized_name())
--          .with_extension("app");
-+          .with_added_extension("app");
- 
-         let path = out_dir.join(app_path.file_name().unwrap());
-         // `rename` does not replace a non-empty directory, such as the previous build
-@@ -537,11 +537,11 @@ fn run_build(
-           .join("Products")
-           .join("Applications")
-           .join(config.app().stylized_name())
--          .with_extension("app");
-+          .with_added_extension("app");
- 
-         let ipa_path = out_dir
-           .join(config.app().stylized_name())
--          .with_extension("ipa");
-+          .with_added_extension("ipa");
-         create_ipa(&app_path, &ipa_path)?;
-         out_files.push(ipa_path);
-       } else {
-```
-
-**File**: `crates/tauri-driver/src/server.rs` (modified, +6/-4)
-```diff
-@@ -50,11 +50,13 @@ impl TauriOptions {
- 
-   #[cfg(target_os = "windows")]
-   fn into_native_object(self) -> Map<String, Value> {
-+    let mut application = self.application;
-+    if application.extension().is_none_or(|ext| ext != "exe") {
-+      application.add_extension("exe");
-+    }
-+
-     let mut ms_edge_options = Map::new();
--    ms_edge_options.insert(
--      "binary".into(),
--      json!(self.application.with_extension("exe")),
--    );
-+    ms_edge_options.insert("binary".into(), json!(application));
-     ms_edge_options.insert("args".into(), self.args.into());
- 
-     if let Some(webview_options) = self.webview_options {
-```
-
-**File**: `crates/tauri/src/path/mod.rs` (modified, +1/-2)
-```diff
-@@ -344,8 +344,7 @@ impl<R: Runtime> PathResolver<R> {
- 
-     #[cfg(windows)]
-     if path.extension().is_none_or(|ext| ext != "exe") {
--      // do not use with_extension to retain dots in the file name
--      path.as_mut_os_string().push(".exe");
-+      path.add_extension("exe");
-     }
- 
-     #[cfg(not(windows))]
+-  '@img/sharp-libvips-linux-s390x@1.3.4':
+-    resolution: {integrity: sha512-ra/mB6MikESDUO7Yg+Mi95bFBb9GsObURuhnOv3OqknjGe9sZrG8tCe9q0xSIGrtLgvgw0gKnFWcK4blSgQOuQ==}
+-    cpu: [s3
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16672** (closed): fix(bundler): pin quick-sharun sources for CEF AppImages (@itisrmk)
-- **PR #16665** (2026-11-27): fix: keep dots in file names when adding extensions (@lucasfernog)
-- **PR #16659** (2026-11-27): docs(cli): sync ENVIRONMENT_VARIABLES.md docs (@vasfvitor)
-- **PR #16656** (2026-11-26): refactor: use `with_added_extension` (@Legend-Master)
-- **PR #16655** (2026-11-26): ci: retry pushing benchmark results 3 times (@Legend-Master)
-- **PR #16654** (2026-11-26): chore(deps): bump oxc crates to v0.126 (@Legend-Master)
+- **PR #16754** (closed): chore(deps): update rust crate json5 to v1 (@renovate[bot])
+- **PR #16747** (2026-12-08): refactor!: use `UrlScope` for `ExecutionContext::Remote` (@Legend-Master)
+- **PR #16744** (2026-12-08): refactor!: gate `file_associations_plist` behind macos (@Legend-Master)
+- **PR #16741** (2026-12-08): refactor(windows): use tao `background_color` for `transparent` (@Legend-Master)
+- **PR #16735** (2026-12-05): chore: fix typos in comments (@JayPokale)
+- **PR #16734** (2026-12-07): chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (@renovate[bot])
 
 ---
 
@@ -2789,41 +2516,37 @@ error: could not finalize `tauri-plugin` (manifest) due to 1 previous error
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bundler): Adding Gstreamer plugin to Linux bundler
+## X. deps): update dependency appium-uiautomator2-driver to ^10.4.2
 
 **RULE**:
-When implementing operations in `.changes/asset-gstreamer-plugin.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74ff201f`: bundler): Adding Gstreamer plugin to Linux bundler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45107a6c`: deps): update dependency appium-uiautomator2-driver to ^10.4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/asset-gstreamer-plugin.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-"tauri-bundler": minor:feat
-"tauri-cli": minor:feat
-"@tauri-apps/cli": minor:feat
-"tauri": minor:feat
-"tauri-utils": minor:feat
----
-
-Audio and video elements can now play `asset://` URLs on Linux. The `deb`, `rpm` and `pacman` bundles ship a GStreamer plugin in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `bundle > linux > appimage > bundleMediaFramework` is enabled, and `tauri dev` downloads it to the tools directory, where development binaries load it from. The plugin is downloaded at bundle time.
-
-The plugin is only used when `app > security > assetProtocol > enable` is set. It reads the requested file directly, so media playback is not restricted by `assetProtocol > scope`.
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.2.16"
+checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74ff201f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45107a6c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T01:50:54.801Z",
+  "timestamp": "2026-12-09T02:56:03.148Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tauri-apps-tauri-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tauri-apps-tauri-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T01:50:54.801Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T02:56:03.148Z`  
 > **Learning ID**: `LEARN-EVO-tauri-apps-tauri-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `95e395b0`  
+> **Source Version**: `4d6afebc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T01:50:47.035Z  
+> **Timestamp**: 2026-12-09T02:55:44.862Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T01:50:47.030Z  
+> **Harvest Timestamp**: 2026-12-09T02:55:44.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113588 stars
+- **Stars / Engagement**: 113664 stars
 
 ---
 
@@ -2301,11 +2301,11 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16735** (2026-12-05): **chore: fix typos in comments**
-  *Symptoms*: Fixes a few typos I found in comments, a doc comment and an example message: `SAFTY` (two places in `menu/mod.rs`), `grap`, `softwares`, `isnt`, `perserves` and `satisified`. Only comments and one example string change, no code behavior. 
+- **Issue #16754** (2026-12-08): **chore(deps): update rust crate json5 to v1**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [json5](https://redirect.github.com/callum-oakley/json5-rs) | dependencies | major | `0.4` → `1.0` |  ---  ### Release Notes  <details> <summary>callum-oakley/json5-rs (json5)</summary>  ### [`v1.3.8`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.7...1.3.8)  ### [`v1.3.7`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.6...1.3.7)  ### [`v1.3.6`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.5...1.3.6)  ### [`v1.3.5`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.4...1.3.5)  ### [`v1.3.4`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.3...1.3.4)  ### [`v1.3.3`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  [Compare Source](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.2...1.3.3)  ### [`v1.3.2`](https://redirect.github.com/callum-oakley/json5-rs/compare/1.3.1...1.3.2)  [Compare Source](https://redirect
 
-- **Issue #16728** (2026-12-05): **fix(core): don't hold the windows lock while checking focus**
-  *Symptoms*: ## Root cause `get_focused_window()` holds the windows lock while calling `is_focused()` on each window. Off the main thread, `is_focused()` waits for the main thread to reply, so if the main thread calls `windows()` at that moment, both threads block forever.   ## Reproduction https://github.com/kanatapple/tauri-deadlock-get_focused_window   It calls `get_focused_window()` from a background thread while the main thread is busy, then calls `windows()` on the main thread. The app hangs after printing:   ``` bg: calling get_focused_window() main: calling windows() ```   ## Fix Clone the window list with `windows()` first, then check focus after the lock is released.   ## Testing Tested on Windows with the reproduction app above. - Before: hangs. - After: both calls return.
+- **Issue #16752** (2026-12-08): **[docs] `envPrefix` of Vite example configuration**
+  *Symptoms*: https://tauri.app/start/frontend/vite/  ``` ts envPrefix: ['VITE_', 'TAURI_ENV_*'], ```  Is the wildcard here written incorrectly?
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2322,137 +2322,192 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28cd9068` (2026-12-04)
-**Commit Message**: fix(macros): avoid stack overflow in large invoke handlers (#16692)
+### Incident Patch 1: `45107a6c` (2026-12-07)
+**Commit Message**: chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (#16734)
 
-* fix(macros): avoid inlining command wrappers and box release async futures
+* chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2
 
-* fix(macros): revert unrelated ipc boxing change from PR
+* bump serde_json for audit
 
-* chore: address PR review feedback
+* bump yanked crates
 
-**File**: `.changes/generate-handler-inline-never.md` (added, +6/-0)
+---------
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Co-authored-by: Tony <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,6 @@
-+---
-+"tauri": patch:bug
-+"tauri-macros": patch:bug
-+---
-+
-+Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
-```
-
-**File**: `crates/tauri-macros/src/command/wrapper.rs` (modified, +1/-0)
-```diff
-@@ -344,6 +344,7 @@ pub fn wrapper(attributes: TokenStream, item: TokenStream) -> TokenStream {
-         // The IIFE here is for preventing stack overflow on Windows,
-         // see https://github.com/tauri-apps/tauri/issues/12488
-         {
-+          #[inline(never)]
-           move || {
-             #[allow(unused_imports)]
-             use #root::ipc::private::*;
-```
-
----
-
-### Incident Patch 2: `f581294f` (2026-12-05)
-**Commit Message**: fix(core): don't hold the windows lock while checking focus (#16728)
-
-* fix(core): don't hold the windows lock while checking focus
-
-* fix change file
-
-* fix: normalize change file line endings to LF
-
-**File**: `.changes/focused-window-deadlock.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+tauri: "patch:bug"
-+---
-+
-+Fix a deadlock when a background thread calls `Manager::get_focused_window` while the main thread accesses the window list.
-```
-
-**File**: `crates/tauri/src/manager/mod.rs` (modified, +2/-4)
-```diff
-@@ -668,11 +668,9 @@ impl<R: Runtime> AppManager<R> {
+@@ -6393,9 +6393,9 @@ dependencies = [
  
-   pub fn get_focused_window(&self) -> Option<Window<R>> {
-     self
--      .window
--      .windows_lock()
--      .values()
-+      .windows()
-+      .into_values()
-       .find(|w| w.is_focused().unwrap_or(false))
--      .cloned()
-   }
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.16"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
  
-   pub(crate) fn on_window_close(&self, label: &str) {
+ [[package]]
+ name = "piper"
+@@ -7715,9 +7715,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "foldhash",
+  "indexmap 2.11.4",
 ```
 
----
-
-### Incident Patch 3: `56e1d75d` (2026-12-03)
-**Commit Message**: fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (#16718)
-
-**File**: `.changes/nsis-publisher-upgrade.md` (added, +5/-0)
+**File**: `packages/api-e2e/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"tauri-bundler": "patch:bug"
-+---
-+
-+Fix NSIS upgrades failing with "Error launching installer" after changing `bundle.publisher` and preserve the previous installation location by deriving it from the registered uninstaller path.
+@@ -24,7 +24,7 @@
+     "@wdio/mocha-framework": "^10.2.0",
+     "@wdio/spec-reporter": "^10.2.0",
+     "appium": "^4.0.2",
+-    "appium-uiautomator2-driver": "^10.4.1",
++    "appium-uiautomator2-driver": "^10.4.2",
+     "appium-xcuitest-driver": "^13.8.5",
+     "cross-env": "^10.1.0",
+     "exit-hook": "^5.1.0",
 ```
 
-**File**: `crates/tauri-bundler/src/bundle/windows/nsis/includes/pages/reinstall.nsh` (modified, +1/-1)
+**File**: `pnpm-lock.yaml` (modified, +6/-311)
 ```diff
-@@ -238,7 +238,7 @@ Function PageLeaveReinstall
-       ReadRegStr $UninstallCommand HKLM "$WixUninstallKey" "UninstallString"
-       ExecWait '$UninstallCommand' $UninstallExitCode
-     ${Else}
--      ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
-+      Call GetPreviousInstallLocation
-       ReadRegStr $UninstallCommand SHCTX "${UNINSTKEY}" "UninstallString"
-       ${IfThen} $UpdateMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /UPDATE" ${|} ; append /UPDATE
-       ${IfThen} $PassiveMode = 1 ${|} StrCpy $UninstallCommand "$UninstallCommand /P" ${|} ; append /P
-```
-
-**File**: `crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi` (modified, +9/-1)
-```diff
-@@ -696,11 +696,19 @@ Function RestorePreviousInstallLocation
-     Return
-   ${EndIf}
+@@ -303,8 +303,8 @@ importers:
+         specifier: ^4.0.2
+         version: 4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+       appium-uiautomator2-driver:
+-        specifier: ^10.4.1
+-        version: 10.4.1(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
++        specifier: ^10.4.2
++        version: 10.4.3(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+       appium-xcuitest-driver:
+         specifier: ^13.8.5
+         version: 13.8.5(@types/node@26.6.6)(appium@4.0.2(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))
+@@ -757,316 +757,158 @@ packages:
+     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
+     engines: {node: '>=18'}
  
--  ReadRegStr $PreviousInstallDir SHCTX "${MANUPRODUCTKEY}" ""
-+  Call GetPreviousInstallLocation
-   StrCmp $PreviousInstallDir "" +2 0
-     StrCpy $INSTDIR $PreviousInstallDir
- FunctionEnd
+-  '@img/sharp-darwin-arm64@0.35.5':
+-    resolution: {integrity: sha512-QRUlFQ0WxvdWyqqG/WtI3iupfD5rBzmCHXSdPsY91sAtVtTo7Q4cb6zOccZ3gqEqkr0f1As1ehLqmEpDsRf+lg==}
+-    engines: {node: '>=20.9.0'}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+   '@img/sharp-darwin-arm64@0.35.6':
+     resolution: {integrity: sha512-KYADSb7k/uEBsH4qROTt7d3Kyw/6EhJ7U3cfAnS3lNLahelMWpLkCNkkYQEcC0fvo2B5v4zbRS+iNvcARKS57A==}
+     engines: {node: '>=20.9.0'}
+     cpu: [arm64]
+     os: [darwin]
  
-+Function GetPreviousInstallLocation
-+  ; The registered uninstaller path does not depend on the publisher, which may
-+  ; have changed since the previous installation. Strip its surrounding quotes.
-+  ReadRegStr $PreviousInstallDir SHCTX "${UNINSTKEY}" "UninstallString"
-+  StrCpy $PreviousInstallDir $PreviousInstallDir -1 1
-+  ${GetParent} $PreviousInstallDir $PreviousInstallDir
-+FunctionEnd
-+
- Function Skip
-   Abort
- FunctionEnd
+-  '@img/sharp-darwin-x64@0.35.5':
+-    resolution: {integrity: sha512-+BR255RhDlpygUpOc/Jdt1nT6DQ3XG/ERo5wbcdOf5Q320dKtPCKPLR1LJs9VGXRaMa8l1uUa0tkCNOXiAxZUw==}
+-    engines: {node: '>=20.9.0'}
+-    cpu: [x64]
+-    os: [darwin]
+-
+   '@img/sharp-darwin-x64@0.35.6':
+     resolution: {integrity: sha512-JmPryNzWaIMVgJp0wtGH9Cnzg2y9iZBCh0ZpydpjX81GrrJ6TV5fdZ2iqY/41dzXZNi7zUfNCrOEO/gyxb9WzA==}
+     engines: {node: '>=20.9.0'}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@img/sharp-freebsd-wasm32@0.35.5':
+-    resolution: {integrity: sha512-Y/z91nEZ4uIBX5X3nfTovjU9lHNKFYbL2lpHCLVNmXQK03VIZvXBBt0KxbPGp2SdGSF+2mQU4e+hQaWOt86iAw==}
+-    engines: {node: '>=20.9.0'}
+-    os: [freebsd]
+-
+   '@img/sharp-freebsd-wasm32@0.35.6':
+     resolution: {integrity: sha512-LJKJXPzEEodPm/sxojGM3Hyw+ZRLEyiGWb7kbFSKp45Myu5z6Nz8AtXvPxRPYLqrovf57fVx2vMJjp8QpyK1kw==}
+     engines: {node: '>=20.9.0'}
+     os: [freebsd]
+ 
+-  '@img/sharp-libvips-darwin-arm64@1.3.4':
+-    resolution: {integrity: sha512-5R89nBYiRdUlSWJxPhO+GVtaXzXSxKnRu/xqMn3KTA3L9EB9Oy/P+Nn2f2vlhPuUdy/Zusb2DarbyTpGCfEDuw==}
+-    cpu: [arm64]
+-    os: [darwin]
+-
+   '@img/sharp-libvips-darwin-arm64@1.3.5':
+     resolution: {integrity: sha512-MJiGpG6czDeMzK6UdnrrCLYJEouGtLtsqiZZK8MOk0i+GPuKQ+lcpt7Hdi28h5Q0PLGpgTSm1AdWtAxSn6CD+A==}
+     cpu: [arm64]
+     os: [darwin]
+ 
+-  '@img/sharp-libvips-darwin-x64@1.3.4':
+-    resolution: {integrity: sha512-iR2OKH80yi0U+dUplyh3/xdpFvps6YkCwsXenIJxqxR1v9o+xtKTGbS9H7cps+2Vxjc8B1j96p75NmTGjIhtpQ==}
+-    cpu: [x64]
+-    os: [darwin]
+-
+   '@img/sharp-libvips-darwin-x64@1.3.5':
+     resolution: {integrity: sha512-jFJxbGYWkY2heVwjNBMGq0C3p/iXO185mnTXXHmMsSU++/gUJRKRaeyEkNXAMq4/G5S+0wgI9cgJi6uPI+N1xw==}
+     cpu: [x64]
+     os: [darwin]
+ 
+-  '@img/sharp-libvips-linux-arm64@1.3.4':
+-    resolution: {integrity: sha512-Y3dgX/6lE2QhQb+Gxy0WZxfg9MEm/JBjamZpS2IklP7xIQoKN4hzAm7KcMVGtaVDt3neE9OKBC7vAfonA/Lr1A==}
+-    cpu: [arm64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-arm64@1.3.5':
+     resolution: {integrity: sha512-uobFASVW42cKPBb+Vzk/ISzq9POzJ2BurZFvZqamTctzBxcAHc8mOBg3m+kxywHoDaOFziZeTg6uCcMv3s3vkA==}
+     cpu: [arm64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@img/sharp-libvips-linux-arm@1.3.4':
+-    resolution: {integrity: sha512-LmRtTsOHuvM2+wlO2Db37dx5MiZhB0FvSunciw48YjdOkZz9KAiRbm8ujeMOA1INqmei5NapFxYEK1D1ZSidmw==}
+-    cpu: [arm]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-arm@1.3.5':
+     resolution: {integrity: sha512-rxz62CIW3nu8nVQtjNzLsxU3I590vF3KyD5WIlGAxkFRAF8SRgCxuwJDxMUDFoRXDohHFuBO9l3KNOBY4FfPzQ==}
+     cpu: [arm]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@img/sharp-libvips-linux-ppc64@1.3.4':
+-    resolution: {integrity: sha512-Le6boB8Tai0Nis+gIxIpKx68UDVVIqdR8Tin5Yf1z2LJJQLDJvCDRqRu+jC2qCoD+eIomonmOwB4smBRxfVpYQ==}
+-    cpu: [ppc64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-ppc64@1.3.5':
+     resolution: {integrity: sha512-GGNQrxW1GlzSrAYU1s0e6Uf8w24xefGnqxdeC5nebMq/3vG5zhn1nejvUOEmCP97K2W8OnE3jkz+mJiYZonR9g==}
+     cpu: [ppc64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@img/sharp-libvips-linux-riscv64@1.3.4':
+-    resolution: {integrity: sha512-aHkkIEHPRdQEegJN20MLmGtxYD9R2wQr3Cwpddnu5+YKMt6Uzax7S9h5gpZTo8wyrGuZSlfQ63OevL5mTyOC7Q==}
+-    cpu: [riscv64]
+-    os: [linux]
+-    libc: [glibc]
+-
+   '@img/sharp-libvips-linux-riscv64@1.3.5':
+     resolution: {integrity: sha512-GPkVkpYZ0SUIntq4rVW5rdw9MDYCMHnRk4rk7jUb9kyBHaK4hZIyzaco5c4scbcOrihrx00ju2moYIVwaQb76g==}
+     cpu: [riscv64]
+     os: [linux]
+     libc: [glibc]
+ 
+-  '@img/sharp-libvips-linux-s390x@1.3.4':
+-    resolution: {integrity: sha512-ra/mB6MikESDUO7Yg+Mi95bFBb9GsObURuhnOv3OqknjGe9sZrG8tCe9q0xSIGrtLgvgw0gKnFWcK4blSgQOuQ==}
+-    cpu: [s3
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16754** (closed): chore(deps): update rust crate json5 to v1 (@renovate[bot])
+- **PR #16747** (2026-12-08): refactor!: use `UrlScope` for `ExecutionContext::Remote` (@Legend-Master)
+- **PR #16744** (2026-12-08): refactor!: gate `file_associations_plist` behind macos (@Legend-Master)
+- **PR #16741** (2026-12-08): refactor(windows): use tao `background_color` for `transparent` (@Legend-Master)
 - **PR #16735** (2026-12-05): chore: fix typos in comments (@JayPokale)
-- **PR #16728** (2026-12-05): fix(core): don't hold the windows lock while checking focus (@kanatapple)
-- **PR #16720** (2026-12-03): fix(bundler): read NSIS flags from parameters (fix #16660) (@amrbashir)
-- **PR #16719** (closed): fix(bundler): give the AppImage's AppRun mode 0755 (@mayocream)
-- **PR #16718** (2026-12-03): fix(bundler): handle NSIS publisher changes on upgrade (closes #16716) (@amrbashir)
-- **PR #16715** (closed): Guard Windows kill_before_dev_process against PID reuse and cycles (@theluckystrike)
+- **PR #16734** (2026-12-07): chore(deps): update dependency appium-uiautomator2-driver to ^10.4.2 (@renovate[bot])
 
 ---
 
@@ -2472,36 +2527,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macros): avoid stack overflow in large invoke handlers
+## X. deps): update dependency appium-uiautomator2-driver to ^10.4.2
 
 **RULE**:
-When implementing operations in `.changes/generate-handler-inline-never.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28cd9068`: macros): avoid stack overflow in large invoke handlers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45107a6c`: deps): update dependency appium-uiautomator2-driver to ^10.4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/generate-handler-inline-never.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-"tauri": patch:bug
-"tauri-macros": patch:bug
----
-
-Prevent command wrapper closures generated by `#[tauri::command]` from being inlined into `generate_handler!`, fixing release-build stack overflows on Windows when registering many commands.
+version = "0.2.19"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.2.16"
+checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28cd9068` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45107a6c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

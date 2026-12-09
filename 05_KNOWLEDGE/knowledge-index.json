@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T02:45:00.587Z",
+  "last_updated": "2026-12-09T02:56:05.383Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32700,
+  "total_items": 32706,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233643,7 +233643,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
+      "content_hash": "402f07f98e53292039c6435db6ebf03286d58b73704cf302966c102f80358933",
       "dossier_path": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-laion-clap-htsat-fused-learnings.md",
       "promoted_rules": [],
@@ -233652,7 +233652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T12:12:50.790Z",
+      "verified_at": "2026-12-09T02:55:38.856Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233669,9 +233669,9 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "repository": "laion/clap-htsat-fused",
       "source_version": "hf-laion-clap-htsat-fused",
-      "content_hash": "ec4bba44d14489e3de8268454a4e243cf9b5d9a9213a0d48623375c18abfb0de",
+      "content_hash": "cd36c088dcd8691e09c611c38941207de9dbe0aab1e3bbe2714a09e683b04861",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T12:12:51.517Z"
+      "persisted_at": "2026-12-09T02:55:39.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-laion-clap-htsat-fused-learnings-core-invaria",
@@ -233681,9 +233681,9 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "repository": "hf-laion-clap-htsat-fused-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb6af63b66372b46ce02b3b281dbc529cdb51ad859f46f9299d9d6f97433c5de",
+      "content_hash": "e873d00b5c2f3a340ee44b263786ad34a942364fdcf7eab2962d614ade58c850",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T12:13:07.125Z"
+      "persisted_at": "2026-12-09T02:55:59.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -242447,8 +242447,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "e0c4f53c",
-      "content_hash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
+      "source_version": "c757d00c",
+      "content_hash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -242551,6 +242551,11 @@
           "number": 12857,
           "title": "defer GC deletion when the manifest snapshot changes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13034,
+          "title": "close and drain logical table batcher worker before exit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242558,7 +242563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T01:29:21.672Z",
+      "verified_at": "2026-12-09T02:55:54.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242600,10 +242605,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "e0c4f53c",
-      "content_hash": "021b9580d79d101b96b2012544a61d910a8d0174828779dfa0e3fb9b84c4fdcb",
+      "source_version": "c757d00c",
+      "content_hash": "3adbea25e271e8aa39bd0dd52fa6e04634cbff5cb270cb63e3b1090f3fdbcff5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:29:22.587Z"
+      "persisted_at": "2026-12-09T02:55:56.054Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -242612,10 +242617,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "e0c4f53c",
-      "content_hash": "3f8f875da6144c98d86567eb74115fe268cb08c3a0240ac2e1b2bdbf08336721",
+      "source_version": "c757d00c",
+      "content_hash": "00a78bd2863fac66e79c1bdaf2475c635acc2bb7a53ceb25f731faa6104d26ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:29:22.836Z"
+      "persisted_at": "2026-12-09T02:55:56.332Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -242673,9 +242678,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8fdf27a34b4b64e0c22c32450060d5ded903b71b18062a5a45a0b9a37b78ac7",
+      "content_hash": "836bf9a36fd7edbfac61695bc7263a156cf357e196fe4ab8a007785b82cd1cd7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:29:27.977Z"
+      "persisted_at": "2026-12-09T02:56:05.102Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -242685,9 +242690,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6183a0518e1cf760a969a345c8b7c524c8525c96a410885abf6ca86f358c7af1",
+      "content_hash": "950e9204c9baaee502c389ada2168ad180a2e623acfd8dd7ab29542570b37e58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T01:29:28.223Z"
+      "persisted_at": "2026-12-09T02:56:05.383Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -280190,8 +280195,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "95e395b0",
-      "content_hash": "14490bb36665e7a626281db0769bc08143aec44de8f2ea0144a1dcb3950b72fb",
+      "source_version": "4d6afebc",
+      "content_hash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -280229,6 +280234,11 @@
           "number": 12509,
           "title": "avoid stack overflow in large invoke handlers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13033,
+          "title": "update dependency appium-uiautomator2-driver to ^10.4.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280236,7 +280246,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T01:50:48.110Z",
+      "verified_at": "2026-12-09T02:55:46.105Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -280290,10 +280300,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "95e395b0",
-      "content_hash": "1840794db68b705fcc5541b59357e753321b4a79096b68716b1cf3d09d0b8a75",
+      "source_version": "4d6afebc",
+      "content_hash": "4d6ae97c7b91258390e7b0acfa00e7b613dd7829a84f5c74afc62005905358c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:50:49.100Z"
+      "persisted_at": "2026-12-09T02:55:47.590Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -280401,9 +280411,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "70d6a845f3e5e3c7d66f75318531203c299b7e51b6b08e030df8a740c36a8f3a",
+      "content_hash": "58511f6379706cf8b9487a8b1b3da5d05a75f836f0385b7d47ea994effdcccf1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T01:50:55.407Z"
+      "persisted_at": "2026-12-09T02:56:03.951Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -383467,10 +383477,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "9379ff12",
-      "content_hash": "044c1a1fd9e7b6906082518fcb0a7d1beabc0c820fe67e305b1db101e1119232",
+      "source_version": "4d6afebc",
+      "content_hash": "7ef1939ebf619d5c6b211c303fb01d2fba18ae2270eaf7a4c0b429184f860698",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T17:34:14.659Z"
+      "persisted_at": "2026-12-09T02:55:47.261Z"
     },
     "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler": {
       "item_id": "candidate_directive-bundler-adding-gstreamer-plugin-to-linux-bundler",
@@ -383492,9 +383502,9 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ec675efe0aa3b24ec676a87080d6fbf34230afd1d31aa613a52a75f8fc02bf9",
+      "content_hash": "0b93f696269dbfdfe9a109c158f410b4dfad8b35643388e428740e86b3dd74bd",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T17:34:21.540Z"
+      "persisted_at": "2026-12-09T02:56:03.646Z"
     },
     "candidate_directive-nuc-162-population-instance-removal": {
       "item_id": "candidate_directive-nuc-162-population-instance-removal",
@@ -455189,6 +455199,82 @@
       "content_hash": "ae78e997ac851dc77adc390211762dc893fc7f3b48dc1ccb3aeb6daabe55cb7a",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T02:44:58.045Z"
+    },
+    "rule-13033": {
+      "learning_id": "rule-13033",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13033,
+      "title": "update dependency appium-uiautomator2-driver to ^10.4.2",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "4d6afebc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T02:55:46.105Z"
+    },
+    "candidate_directive-update-dependency-appium-uiautomator2-driver-to-10-4-2": {
+      "item_id": "candidate_directive-update-dependency-appium-uiautomator2-driver-to-10-4-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D60V-update-dependency-appium-uiautomator2-driver-to-10-4-2.md",
+      "title": "update dependency appium-uiautomator2-driver to ^10.4.2",
+      "repository": "tauri-apps/tauri",
+      "source_version": "4d6afebc",
+      "content_hash": "66d308d64d04db2bf6d33fb9376b2021bed18ab41c7e73d92116d4c9a44dc9cb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T02:55:46.885Z"
+    },
+    "rule-13034": {
+      "learning_id": "rule-13034",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13034,
+      "title": "close and drain logical table batcher worker before exit",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "c757d00c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T02:55:54.862Z"
+    },
+    "candidate_directive-close-and-drain-logical-table-batcher-worker-before-exit": {
+      "item_id": "candidate_directive-close-and-drain-logical-table-batcher-worker-before-exit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DCT1-close-and-drain-logical-table-batcher-worker-before-exit.md",
+      "title": "close and drain logical table batcher worker before exit",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "c757d00c",
+      "content_hash": "d57f2161417e519a44f4e1efad526f7d174b3013f43fde1569c54cbc24988fbe",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T02:55:55.676Z"
+    },
+    "candidate_directive-deps-update-dependency-appium-uiautomator2-driver-to-10-4-2": {
+      "item_id": "candidate_directive-deps-update-dependency-appium-uiautomator2-driver-to-10-4-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DIPA-deps-update-dependency-appium-uiautomator2-driver-to-10-4-2.md",
+      "title": "deps): update dependency appium-uiautomator2-driver to ^10.4.2",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b54a7d157cbe0ee89971028e08918b3fa17b7e45b9a3cfd99d91eab759972249",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T02:56:03.318Z"
+    },
+    "candidate_directive-servers-close-and-drain-logical-table-batcher-worker-before-exit": {
+      "item_id": "candidate_directive-servers-close-and-drain-logical-table-batcher-worker-before-exit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DJTV-servers-close-and-drain-logical-table-batcher-worker-before-exit.md",
+      "title": "servers): close and drain logical table batcher worker before exit",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "92818f367dae2c06d09fe56fdd0cf79bb44d0183dc30a968ae05e2e2e5763e5d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T02:56:04.777Z"
     }
   },
   "ai-builder-brain": {

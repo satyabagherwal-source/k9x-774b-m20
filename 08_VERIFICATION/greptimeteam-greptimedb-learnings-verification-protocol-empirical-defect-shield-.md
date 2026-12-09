@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T01:29:27.531Z",
+  "timestamp": "2026-12-09T02:56:04.616Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T01:29:27.531Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T02:56:04.616Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `e0c4f53c`  
+> **Source Version**: `c757d00c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:29:20.510Z  
+> **Timestamp**: 2026-12-09T02:55:53.639Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:29:20.341Z  
+> **Harvest Timestamp**: 2026-12-09T02:55:53.634Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6875 stars
+- **Stars / Engagement**: 6880 stars
 
 ---
 
@@ -1767,15 +1767,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10972** (2026-12-07): **perf: collect heartbeat SST statistics in one pass on the blocking pool**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Datanode heartbeats used to scan each region’s SST file map five times on a heartbeat worker. Mito now computes the time range across all visible SSTs and accumulates row counts, file counts, data bytes and index bytes for owned SSTs in one pass. It still scans the separate series-index map once for owned index bytes.  The datanode runs one region-stat collection per periodic heartbeat on the heartbeat runtime’s blocking pool. The sender awaits the result, so each request carries fresh statistics and other heartbeat tasks can run during collection. Mailbox messages handled by the same sender still wait for collection to finish.  In a standalone microbenchmark compiled with stable rustc 1.98.1 and `-O`, 8 million synthetic SST entries across 128 regions (25% externally owned) produced identical per-region results in four paired runs. Median aggregation time fell from 335 ms to 136 ms. With one of the two heartbeat workers deliberately occupied, a scheduling probe waited about 120 ms during the inline scan and under 0.07 ms with offloading. End-to-end heartbeat latency on a live datanode has not been measured.  Formatting and diff checks passed. The datanode and mito2 library suites passed with a 32 MiB test-thread stack (3,232 passed, one skipped).  ## PR Checklist  Pleas
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @WenyXu has **7** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10263: docs\(rfc\)\: introduce explicit index build plans](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263) - [PR 10265: docs\(rfc\)\: propose a sketch reader framework](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265) - [PR 10296: feat\(mito2\)\: expose Region\-bound sketch readers](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10296) - [PR 10882: feat\(store\-api\)\: expose region index snapshots](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10882) - [PR 10955: fix\(meta\)\: prevent skip\-WAL alters from deadlocking with repartition](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10955) - [PR 10970: fix\(metric\-engine\)\: reject rows whose value count differs from the schema](https
+- **Issue #11048** (2026-12-09): **fix(promql): refuse a non-equality `__name__` matcher on the native route**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  **The native route now refuses a `__name__` matcher whose operator is not `=`, with the same error the existing planner gives**, instead of answering an empty table.  `TQL EVAL (0, 10, '5s') {__name__=~"test"}` answered a header-only table (columns `time`, value, `__name__`, zero rows) while `{__name__="test"}` answered four rows over the same data. Prometheus answers those four for the regex too. The reason it answered nothing: a non-`=` name matcher takes the discovery branch, which strips the matcher and enumerates only the metric engine's logical tables (`DfTableSourceProvider::logical_metric_tables`), so a plain table named `test` is invisible and the plan is an empty input. Meanwhile the existing planner refuses the matcher outright (`Matcher operator =~ is not supported for __name__`).  Answering natively needs discovery to cover everything `__name__` can name, which it does not today; until then this route refuses like the existing planner does, because a silent "no data" for data that exists is the worst of the three answers.  ## Refer to a related PR or issue link (optional)  Found while recording the native corpus (#10119); tracked in #10772 together with the other native edge cases.  ## Validation  - New test `native_non_equal_name_matcher_is_refused_like_the_existing_planner` (`src/query/src/promql/planner/t
 
-- **Issue #10961** (2026-12-07): **perf(promql): batch ready float range windows and output**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Gather ready windows for a single float field before calling its range kernel, then append the output column in one pass. Skip the division for counter zero extrapolation when the zero point cannot shorten the starting gap. The implementation preserves floating-point operation order for the values that use zero extrapolation.  ## Validation  The combined candidate passed the PromQL unit suite and returned exact GreptimeDB result digests for all 12 retained-data queries. The instrumented replay measured lower range operator self time on the representative rate queries. The paired benchmark evaluated a bundle of optimizations.  Workspace formatting and draft-branch integration checks passed. Full workspace lint and test runs are pending.  ## PR Checklist  - [x] I have written the necessary rustdoc comments. - [x] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels.  ## Merge timing  - [ ] Skip nightly merge 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @evenyag has **6** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10953: perf\(mito2\)\: read dense Narthex blocks with row sequences](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10953) - [PR 10954: perf\(mito2\)\: filter sparse series keys before decoding labels](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10954) - [PR 10957: perf\(promql\)\: count evaluated samples from validity metadata](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10957) - [PR 10958: perf\(promql\)\: fold dense aggregate input in grid runs](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10958) - [PR 10960: perf\(promql\)\: gather dense instant output by grid run](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10960)  [View your open pull requests](https://github.com/GreptimeTeam/gre
+- **Issue #11040** (2026-12-08): **fix(mito2): keep null-count pruning exact after lossy column type changes**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link  Follow-up to #10862. Refs #10861.  ## What's changed and what's your intention?  After `ALTER COLUMN` changes a column's type, old SSTs are read through a safe cast. A value that fails the cast (for example a flushed `STRING 'abc'` read as `BIGINT`) becomes `NULL`, but the file's Parquet null count still reports zero. `IS NULL` can then prune the row group that contains the row, so the converted NULL is not returned.  `RowGroupPruningStats::null_counts` returned the raw file counts without checking whether the expected-schema cast can introduce NULL. This change only uses those counts when the cast is guaranteed to preserve non-NULL values:  - Same type, numeric-to-float, numeric-to-string, float-to-float, integer   widening, and timestamp narrowing keep the file counts. - String parsing, integer narrowing, float-to-integer, decimal, and timestamp   widening return unknown (`None`), disabling null-count pruning for that   column. DataFusion keeps the row group when the count is unknown. - Min/max pruning is unchanged.  A second code path also needed a guard. `SimpleFilterContext::new_opt` used to apply `filter.cast_timestamp_unit` to every type-changed column. For an altered nullable timestamp **field**, that filter ran against raw SST values before `FlatCompatBatch::compat` converted overflowing values to NULL, so `IS NULL` d
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1792,1179 +1788,795 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0c1bc8db` (2026-12-07)
-**Commit Message**: fix(mito2): defer GC deletion when the manifest snapshot changes (#10950)
+### Incident Patch 1: `3ec30fc1` (2026-12-08)
+**Commit Message**: fix(servers): close and drain logical table batcher worker before exit (#10808)
 
-Full-listing GC snapshots the region manifest before listing objects. An ordinary /v1/sst/ingest admission can commit an SST while the listing runs, so the newly admitted file is still absent from the snapshot and may be selected as an orphan.
+* fix(servers): close and drain logical table batcher worker before exit
 
-Before deleting a non-empty candidate set, recheck the manifest version, whether the manifest manager stopped, and whether the region is still a leader. Defer the batch and retry the region next pass when any of them changed. This restores the generic pre-delete guard removed with shared SST compaction, without the shared-compaction-specific protection lookup.
+Close the worker command receiver and drain already-queued or reserved
+submissions until rx.recv() returns None before exiting on idle timeout
+or shutdown. During shutdown, keep flushing inline without waiting on
+the flush concurrency limiter.
 
-Add a GC test that blocks the object listing, admits an SST into the manifest while blocked, and asserts the pass defers deletion and keeps the object.
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+* fix(servers): harden logical table batcher shutdown and idle flush limits
 
-**File**: `src/mito2/src/gc.rs` (modified, +39/-10)
+Subscribe to shutdown synchronously before spawning the worker, race
+flush-limiter acquisition against shutdown while closing the channel
+before inline flushing, enforce flush concurrency limits for idle-closed
+final batches, and synchronize worker lifecycle tests on channel closure
+and task completion.
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+* refactor(servers): simplify logical table batcher dispatch and shutdown test
+
+Share one drain-and-dispatch path after select! in start_worker, build
+the flush future once inside dispatch_flush, combine the two shutdown
+drain cases into a single worker fixture, and trim redundant comments.
+
+Signed-off-by: jeremyhi <[REDACTED_E
+
+**File**: `src/servers/src/batcher/logical_table/batch.rs` (modified, +1/-39)
 ```diff
-@@ -344,6 +344,7 @@ impl LocalGcWorker {
-             let RegionGcOutcome {
-                 removed_files,
-                 extension_cleanup_failed,
-+                snapshot_changed,
-             } = outcome;
-             let index_files = removed_files
-                 .iter()
-@@ -357,8 +358,9 @@ impl LocalGcWorker {
-                 })
-                 .collect();
-             // Don't acknowledge the region as processed until extension cleanup
--            // succeeds; retry it next pass instead.
--            if extension_cleanup_failed {
-+            // succeeds and the snapshot recheck allows deletion; retry it next
-+            // pass instead.
-+            if extension_cleanup_failed || snapshot_changed {
-                 need_retry_regions.insert(*region_id);
-             } else {
-                 deleted_files.insert(*region_id, data_files);
-@@ -396,6 +398,9 @@ pub(crate) struct RegionGcOutcome {
-     /// `true` if a registered extension's `on_region_gc` returned `Err`; the
-     /// caller retries the region next pass.
-     pub extension_cleanup_failed: bool,
-+    /// `true` if the manifest snapshot or leadership changed before deletion;
-+    /// the caller retries the region next pass.
-+    pub snapshot_changed: bool,
- }
+@@ -16,10 +16,9 @@ use std::collections::HashSet;
+ use std::time::Instant;
  
- impl LocalGcWorker {
-@@ -472,6 +477,7 @@ impl LocalGcWorker {
-                 return Ok(RegionGcOutcome {
-                     removed_files: vec![],
-                     extension_cleanup_failed: false,
-+                    snapshot_changed: false,
-                 });
-             }
-             // SSTs written for pending tails but not committed yet, and SSTs of a newer
-@@ -490,6 +496,7 @@ impl LocalGcWorker {
-                 return Ok(RegionGcOutcome {
-                     removed_files: vec![],
-                     extension_cleanup_failed: false,
-+                    snapshot_changed: false,
-                 });
-             }
-             Some(manifest)
-@@ -547,7 +554,7 @@ impl LocalGcWorker {
-             .map(|file_ref| (file_ref.file_id, file_ref.index_version))
-             .collect::<HashSet<_>>();
- 
--        let deletable_files = self
-+        let mut deletable_files = self
-             .list_to_be_deleted_files(
-                 region_id,
-                 is_region_dropped,
-@@ -584,13 +591,34 @@ impl LocalGcWorker {
-         let _delete_timer = GC_DURATION_SECONDS
-             .with_label_values(&["delete_files"])
-             .start_timer();
--        self.delete_files(region_id, &deletable_files).await?;
--
--        debug!(
--            "Successfully deleted {} unused files for region {}",
--            deletable_files.len(),
--            region_id
--        );
-+        // The manifest snapshot is taken before the object listing, so an
-+        // ingestion (for example `/v1/sst/ingest`) can commit an SST while we
-+        // list. Recheck the snapshot once more without holding the manifest
-+        // lock across remote deletion. An empty candidate set takes neither the
-+        // lock nor the recheck.
-+        let snapshot_changed = !deletable_files.is_empty()
-+            && if let (Some(region), Some(snapshot)) = (&region, &manifest) {
-+                let manifest_guard = region.manifest_ctx.manifest_manager.read().await;
-+                manifest_guard.is_stopped()
-+                    || manifest_guard.manifest().manifest_version != snapshot.manifest_version
-+                    || !matches!(region.state(), RegionRoleState::Leader(_))
-+            } else {
-+                false
-+            };
-+        if snapshot_changed {
-+            debug!(
-+                "gc: region {} changed after the manifest snapshot, deferring deletion",
-+                region_id
-+            );
-+            deletable_files.clear();
-+        } else {
-+            self.delete_files(region_id, &deletable_files).await?;
-+            debug!(
-+                "Successfully deleted {} unused files for region {}",
-+                deletable_files.len(),
-+                region_id
-+            );
-+        }
- 
-         // Notify extensions so they can clean up sidecar files. Fire when there
-         // are removed files, or on a full-listing pass (lets extensions reconcile
-@@ -640,6 +668,7 @@ impl LocalGcWorker {
-         Ok(RegionGcOutcome {
-             removed_files: deletable_files,
-             extension_cleanup_failed,
-+            snapshot_changed,
-         })
-     }
- 
-```
-
-**File**: `src/mito2/src/gc/worker_test.rs` (modified, +155/-0)
-```diff
-@@ -1460,6 +1460,26 @@ impl oio::List for FailingLister {
-     }
- }
- 
-+/// Blocks the first `next()` call so a test can commit a manifest edit while
-+/// GC is listing objects.
-+struct BlockingLister {
-+    inner: oio::Lister,
-+    entered: Arc<tokio::sync::Notify>,
-+    release: Arc<tokio::sync::Notify>,
-+    blocked: bool,
-+}
-+
-+impl oio::List for BlockingLister {
-+    async fn next(&mut self) -> MockResult<Option<oio::Entry>> {
-+        if !self.blocked {
-+            self.blocked = true;
-+            self.entered.notify_one();
-+            self.release.notified().await;
-+        }
-+        self.inner.next().await
-+    }
-+}
-+
- #[rstest::rstest]
- #[case::pending_tails("pending_tails")]
- #[case::newer_manifest("newer_manifest")]
-@@ -1532,6 +1552,141 @@ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
-     assert_eq!(1, hook.gc_calls.load(Ordering::Relaxed));
- }
- 
-+/// A manifest edit committed while GC is listing objects (for example an
-+/// ordinary `/v1/sst/ingest` admission) must make GC skip the deletion batch
-+/// and retry later, instead of deleting the just-admitted file as an orphan.
-+#[tokio::test]
-+async fn test_gc_defers_deletion_when_manifest_changes_during_listing() {
-+    let entered = Arc::new(tokio::sync::Notify::new());
-+    let release = Arc::new(tokio::sync::Notify::new());
-+    let first_block = Arc::new(AtomicBool::new(true));
-+    let entered_factory = entered.clone();
-+    let release_factory = release.clone();
-+    let first_block_factory = first_block.clone();
-+    let region_id = RegionId::new(1, 1);
-+    let region_dir_marker = format!(
-+        "{}_{:010}",
-+        region_id.table_id(),
-+        region_id.region_sequence()
-+    );
-+    let mock_layer = MockLayerBuilder::default()
-+        .lister_factory(Arc::new(move |path, _, inner| {
-+            let blocks = path.contains(&region_dir_marker)
-+                && !path.contains("/manifest")
-+                && first_block_factory.swap(false, Ordering::Relaxed);
-+            if blocks {
-+                Box::new(BlockingLister {
-+                    inner,
-+                    entered: entered_factory.clone(),
-+                    release: release_factory.clone(),
-+                    blocked: false,
-+                })
-+            } else {
-+                inner
-+            }
-+        }))
-+        .build()
-+        .unwrap();
-+    let mut env = TestEnv::new().await.with_mock_layer(mock_layer);
-+    let engine = env
-+        .create_engine(MitoConfig {
-+            schedule_compaction_after_edit: false,
-+            gc: GcConfig {
-+                enable: true,
-+                lingering_time: None,
-+                ..Default::default()
-+            },
-+            ..Default::default()
-+        })
-+        .await;
-+    engine
-+        .handle_request(
-+            region_id,
-+            RegionRequest::Create(CreateRequestBuilder::new().build()),
-+        )
-+        .await
-+        .unwrap();
-+    let region = engine.get_region(region_id).unwrap();
-+    let file = FileMeta {
-+        region_id,
-+        file_id: FileId::random(),
-+        ..Default::default()
-+    };
-+    let path = location::sst_file_path(
-+        region.access_layer.table_dir(),
-+        file.file_id(),
-+        region.access_layer.path_type(),
-+    );
-+    region
-+        .access_layer
-+        .object_store()
-+        .write(&path, Bytes::from_static(b"admitted SST"))
-+        .await
-+        .unwrap();
-+    // Make the file a recently removed candidate so the pass would delete it.
-+    engine
-+        .edit_region(
-+            region_id,
-+            RegionEdit {
-+                files_to_add: vec![file.clone()],
-+                ..Default::default()
-+            },
-+        )
-+        .await
-+        .unwrap();
-+    engine
-+        .edit_region(
-+            region_id,
-+            RegionEdit {
-+                files_to_remove: vec![file.clone()],
-+                ..Default::default()
-+            },
-+        )
-+        .await
-+        .unwrap();
-+
-+    let version = region.manifest_ctx.manifest_version().await;
-+    let file_ref_manifest = FileRefsManifest {
-+        manifest_version: [(region_id, version)].into(),
-+        file_refs: Default::default(),
-+        cross_region_refs: HashMap::new(),
-+    };
-+    let regions = BTreeMap::from([(region_id, Some(region.clone()))]);
-+    let worker = create_gc_worker(&engine, regions, &file_ref_manifest, true).await;
-+
-+    let tmp_ref_files = HashSet::new();
-+    let (outcome, ()) = tokio::join!(
-+        worker.do_region_gc(region_id, Some(region.clone()), &tmp_ref_files),
-+        async {
-+            entered.notified().await;
-+            // Admit the same SST into the manifest while GC is still listing.
-+            engine
-+                .edit_region(
-+                    region_id,
-+                    RegionEdit {
-+                        files_to_add: vec![file],
-+                        ..Default::default()
-+                    },
-+                )
-+                .await
-+    
-```
-
----
-
-### Incident Patch 2: `7947a68c` (2026-12-07)
-**Commit Message**: fix(meta): prevent skip-WAL alters from deadlocking with repartition (#10955)
-
-fix(meta): acquire table locks before region locks for skip-WAL alters
-
-Signed-off-by: WenyXu <[REDACTED_EMAIL]>
-
-**File**: `src/common/meta/src/ddl/tests/alter_table.rs` (modified, +16/-10)
-```diff
-@@ -28,7 +28,7 @@ use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, FILE_ENG
- use common_error::ext::ErrorExt;
- use common_error::status_code::StatusCode;
- use common_procedure::store::poison_store::PoisonStore;
--use common_procedure::{Procedure, ProcedureId, Status};
-+use common_procedure::{Procedure, ProcedureId, Status, StringKey};
- use common_procedure_test::{MockContextProvider, execute_procedure_until_done};
- use common_wal::options::{KafkaWalOptions, ObjectStoreWalOptions, WalOptions};
- use datatypes::prelude::ConcreteDataType;
-@@ -56,7 +56,7 @@ use crate::error::{Error, Result};
- use crate::key::datanode_table::DatanodeTableKey;
- use crate::key::table_name::TableNameKey;
- use crate::key::table_route::TableRouteValue;
--use crate::lock_key::RegionLock;
-+use crate::lock_key::{RegionLock, TableLock};
- use crate::node_manager::NodeManagerRef;
- use crate::peer::Peer;
- use crate::poison_key::table_poison_key;
-@@ -750,7 +750,7 @@ async fn test_skip_wal_rejects_file_engine_table() {
- }
- 
- #[test]
--fn test_skip_wal_holds_region_locks() {
-+fn test_skip_wal_locks_table_before_regions() {
-     let table_id = 1024;
-     let region_ids = vec![RegionId::new(table_id, 2), RegionId::new(table_id, 1)];
-     let context = new_ddl_context(Arc::new(MockDatanodeManager::new(())));
-@@ -777,13 +777,19 @@ fn test_skip_wal_holds_region_locks() {
-         .unwrap();
- 
-         let lock_key = procedure.lock_key();
--        for region_id in &region_ids {
--            assert!(
--                lock_key
--                    .keys_to_lock()
--                    .any(|key| key == &RegionLock::Write(*region_id).into())
--            );
--        }
-+        let write_locks = lock_key
-+            .keys_to_lock()
-+            .filter(|key| matches!(key, StringKey::Exclusive(_)))
-+            .cloned()
-+            .collect::<Vec<_>>();
-+        assert_eq!(
-+            write_locks,
-+            vec![
-+                TableLock::Write(table_id).into(),
-+                RegionLock::Write(region_ids[1]).into(),
-+                RegionLock::Write(region_ids[0]).into(),
-+            ]
-+        );
- 
-         let recovered =
-             AlterTableProcedure::from_json(&procedure.dump().unwrap(), context.clone()).unwrap();
-```
-
-**File**: `src/common/meta/src/lock_key.rs` (modified, +4/-1)
-```diff
-@@ -25,7 +25,10 @@ const SCHEMA_LOCK_PREFIX: &str = "__schema_lock";
- const TABLE_LOCK_PREFIX: &str = "__table_lock";
- const TABLE_NAME_LOCK_PREFIX: &str = "__table_name_lock";
- const FLOW_NAME_LOCK_PREFIX: &str = "__flow_name_lock";
--const REGION_LOCK_PREFIX: &str = "__region_lock";
-+// Sort region write locks after table write locks. Otherwise a skip-WAL alter
-+// can hold region locks while waiting for a repartition parent that needs its
-+// children to acquire those region locks.
-+const REGION_LOCK_PREFIX: &str = "__table_region_lock";
- const FLOW_LOCK_PREFIX: &str = "__flow_lock";
- const REMOTE_WAL_LOCK_PREFIX: &str = "__remote_wal_lock";
- 
-```
-
----
-
-### Incident Patch 3: `738455f5` (2026-12-07)
-**Commit Message**: feat(flow): per-flow query memory budget (#10266)
-
-* feat(query): run a flow's query against a per-flow memory scope
-
-Adds a process-local memory scope to QueryContext and a node-nested,
-per-flow DataFusion memory pool that a flow's query executes against:
-
-- QueryMemoryScope carries a bounded MemoryPool inside the query context;
-  it is never serialized or transported.
-- QueryEngineState keeps the RuntimeEnv it built and can derive an
-  environment that shares disk manager, cache manager and object store
-  registry while swapping only the memory pool.
-- new_flow_memory_pool builds the plain (non-metric) scoped pool so
-  several scoped pools cannot overwrite the node-wide usage gauge.
-- NestedMemoryPool charges every reservation to both the flow budget and
-  the node-wide query.memory_pool_size pool, rolling back the node charge
-  when the flow refuses, so flow budgets repartition the node pool instead
-  of bypassing it.
-- engine_context installs a flow pool from the flow.max_memory_bytes query
-  extension (clamped to the node pool), keeping the explicit scope first.
-
-A query without a declared budget keeps the engine pool exactly as before.
-
-Signed-off-by: discord9 <[REDACTED_EMAI
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -13901,6 +13901,7 @@ dependencies = [
-  "common-telemetry",
-  "common-time",
-  "datafusion-common",
-+ "datafusion-execution",
-  "derive_builder 0.20.2",
-  "derive_more",
-  "prost 0.14.1",
-```
-
-**File**: `src/cmd/Cargo.toml` (modified, +6/-1)
-```diff
-@@ -29,7 +29,12 @@ default = [
-     "meta-srv/mysql_kvbackend",
- ]
- ai_functions = ["query/ai_functions"]
--enterprise = ["common-meta/enterprise", "frontend/enterprise", "meta-srv/enterprise"]
-+enterprise = [
-+    "common-meta/enterprise",
-+    "flow/enterprise",
-+    "frontend/enterprise",
-+    "meta-srv/enterprise",
-+]
- # Developer-only helper binaries and diagnostic datanode commands.
- # Kept out of `default` so normal/release builds don't compile them.
- dev-tools = []
-```
-
-**File**: `src/common/meta/src/ddl/create_flow.rs` (modified, +143/-2)
-```diff
-@@ -16,12 +16,14 @@ mod metadata;
- 
- use std::collections::{BTreeMap, HashMap};
- use std::fmt;
-+use std::str::FromStr;
- 
- use api::v1::ExpireAfter;
- use api::v1::flow::flow_request::Body as PbFlowRequest;
- use api::v1::flow::{CreateRequest, FlowRequest, FlowRequestHeader};
- use async_trait::async_trait;
- use chrono::{DateTime, Utc};
-+use common_base::readable_size::ReadableSize;
- use common_catalog::format_full_flow_name;
- use common_procedure::error::{FromJsonSnafu, ToJsonSnafu};
- use common_procedure::{
-@@ -466,6 +468,95 @@ pub fn get_flow_type_from_options(flow_task: &CreateFlowTask) -> Result<FlowType
- /// The flow option key for creating pending flow metadata when source tables do not exist.
- pub const DEFER_ON_MISSING_SOURCE_KEY: &str = "defer_on_missing_source";
- 
-+/// The flow option key for the maximum memory one Flow's query execution may use.
-+///
-+/// The value is a `ReadableSize` string such as `"512MB"` (binary units, so
-+/// `512MB` == 536870912 bytes), interpreted as the memory budget of this Flow's
-+/// query execution. The parsed byte budget is persisted with the flow options
-+/// and carried with every query the flow executes.
-+pub const FLOW_MAX_MEMORY_OPTION_KEY: &str = "max_memory";
-+
-+/// The error message reported when [`FLOW_MAX_MEMORY_OPTION_KEY`] is used in a
-+/// build that does not support it.
-+///
-+/// `max_memory` is an enterprise flow option, so a build compiled without the
-+/// `enterprise` feature must reject it rather than silently run the flow without
-+/// its budget. Shared with the query engine and the flownode so the wording
-+/// cannot drift between the layers that have to refuse it.
-+pub const FLOW_MAX_MEMORY_UNSUPPORTED_MSG: &str =
-+    "flow option `max_memory` requires the enterprise edition";
-+
-+/// Parses and validates a [`FLOW_MAX_MEMORY_OPTION_KEY`] value into its positive
-+/// byte budget.
-+///
-+/// This is the rule, not the acceptance gate: it is edition-independent so every
-+/// layer that has to resolve the budget - meta at flow creation, the flownode
-+/// when it recreates a flow from persisted options, the query engine on the
-+/// request it executes - applies exactly the same values and wording. Whether
-+/// `max_memory` is accepted at all stays where it was (the operator and meta
-+/// allowlists, the flownode and query-engine refusals).
-+///
-+/// Accepts what [`ReadableSize`] accepts, including a plain decimal byte count
-+/// such as `"1073741824"`. The error is a `String` rather than a `common-meta`
-+/// error: the callers each report it through their own error type, and this must
-+/// stay callable from crates that do not depend on those.
-+pub fn validate_max_memory_budget(value: &str) -> std::result::Result<u64, String> {
-+    let bytes = ReadableSize::from_str(value).map_err(|_| {
-+        format!(
-+            "Invalid flow option '{FLOW_MAX_MEMORY_OPTION_KEY}': {value}, expect a size like '512MB'"
-+        )
-+    })?;
-+    match bytes.as_bytes() {
-+        0 => Err(format!(
-+            "Invalid flow option '{FLOW_MAX_MEMORY_OPTION_KEY}': {value}, the memory budget must be positive"
-+        )),
-+        bytes => Ok(bytes),
-+    }
-+}
-+
-+#[cfg(test)]
-+mod max_memory_budget_tests {
-+    use super::validate_max_memory_budget;
-+
-+    #[test]
-+    fn accepts_a_positive_size_or_byte_count() {
-+        for (value, expected) in [
-+            ("512MB", 536_870_912_u64),
-+            ("512MiB", 536_870_912),
-+            ("1073741824", 1_073_741_824),
-+            ("1GB", 1_073_741_824),
-+            ("1", 1),
-+        ] {
-+            assert_eq!(
-+                validate_max_memory_budget(value).unwrap(),
-+                expected,
-+                "unexpected byte budget for {value}"
-+            );
-+        }
-+    }
-+
-+    #[test]
-+    fn rejects_a_malformed_or_empty_budget() {
-+        for value in ["not-a-size", "0", "0B", "-1MB", "", "512 MBs"] {
-+            let err = validate_max_memory_budget(value).unwrap_err();
-+            assert!(
-+                err.contains("max_memory"),
-+                "the refusal must name the option: {err}"
-+            );
-+        }
-+    }
-+}
-+
-+/// Flow options that only the `enterprise` feature supports, listed after the
-+/// always supported ones in the unknown-option error.
-+#[cfg(feature = "enterprise")]
-+const ENTERPRISE_FLOW_OPTIONS: [&str; 1] = [FLOW_MAX_MEMORY_OPTION_KEY];
-+
-+/// The default build supports no enterprise-only flow option, so `max_memory` is
-+/// never advertised as supported here.
-+#[cfg(not(feature = "enterprise"))]
-+const ENTERPRISE_FLOW_OPTIONS: [&str; 0] = [];
-+
- /// Internal transient key used to pass the typed `EVAL OFFSET` (whole seconds)
- /// from the operator to meta through `CreateFlowExpr.flow_options`. Inserted by
- /// the operator only after user option validation; parsed and stripped by
-@@ -518,6 +609,22 @@ pub fn defer_on_missing_source(flow_task: &CreateFlowTask) -> Result<bool> {
-         .map(|value| value.unwrap_or(false))
- }
- 
-+/// The flow options this build supports, i
-```
-
-**File**: `src/common/meta/src/ddl/tests/create_flow.rs` (modified, +123/-1)
-```diff
-@@ -25,6 +25,8 @@ use common_procedure_test::execute_procedure_until_done;
- use table::table_name::TableName;
- 
- use crate::ddl::DdlContext;
-+#[cfg(feature = "enterprise")]
-+use crate::ddl::create_flow::FLOW_MAX_MEMORY_OPTION_KEY;
- use crate::ddl::create_flow::{
-     CreateFlowData, CreateFlowProcedure, CreateFlowState, DEFER_ON_MISSING_SOURCE_KEY,
-     FLOW_EXPERIMENTAL_ENABLE_INCREMENTAL_READ_KEY, FlowType, ceil_to_whole_sec,
-@@ -343,13 +345,133 @@ fn test_validate_flow_options_unknown_option_matches_invalid_sql_error() {
- 
-     let err = validate_flow_options(&task).unwrap_err();
-     assert_eq!(StatusCode::InvalidArguments, err.status_code());
-+    // `max_memory` is an enterprise-only flow option, so the supported list (and
-+    // therefore the whole message) depends on the build.
-+    let supported = if cfg!(feature = "enterprise") {
-+        "defer_on_missing_source, experimental_enable_incremental_read, max_memory"
-+    } else {
-+        "defer_on_missing_source, experimental_enable_incremental_read"
-+    };
-     assert_eq!(
--        "Invalid SQL, error: unknown flow option 'foo', supported options: defer_on_missing_source, experimental_enable_incremental_read",
-+        format!("Invalid SQL, error: unknown flow option 'foo', supported options: {supported}"),
-         err.output_msg()
-     );
-     assert!(!err.output_msg().contains("sensitive-value"));
- }
- 
-+/// A default build does not support the `max_memory` flow option: it must be
-+/// rejected as an unknown option, and the error must not advertise it.
-+#[cfg(not(feature = "enterprise"))]
-+#[test]
-+fn test_validate_flow_options_rejects_max_memory_on_default_build() {
-+    // The key is spelled out on purpose: the constant is only exported as a
-+    // supported option by the enterprise build.
-+    let mut task = test_create_flow_task(
-+        "my_flow",
-+        vec![],
-+        TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "my_sink_table"),
-+        false,
-+    );
-+    task.flow_options
-+        .insert("max_memory".to_string(), "512MB".to_string());
-+
-+    let err = validate_flow_options(&task).unwrap_err();
-+    assert_eq!(StatusCode::InvalidArguments, err.status_code());
-+    assert_eq!(
-+        "Invalid SQL, error: unknown flow option 'max_memory', supported options: defer_on_missing_source, experimental_enable_incremental_read",
-+        err.output_msg()
-+    );
-+    assert!(!err.output_msg().contains("max_memory, "));
-+}
-+
-+#[cfg(feature = "enterprise")]
-+#[test]
-+fn test_validate_flow_options_accepts_max_memory() {
-+    for value in ["512MB", "1073741824", "1GiB"] {
-+        let mut task = test_create_flow_task(
-+            "my_flow",
-+            vec![],
-+            TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "my_sink_table"),
-+            false,
-+        );
-+        task.flow_options
-+            .insert(FLOW_MAX_MEMORY_OPTION_KEY.to_string(), value.to_string());
-+
-+        validate_flow_options(&task).unwrap();
-+    }
-+}
-+
-+#[cfg(feature = "enterprise")]
-+#[test]
-+fn test_validate_flow_options_rejects_invalid_max_memory() {
-+    for value in ["not-a-size", "0", "0B"] {
-+        let mut task = test_create_flow_task(
-+            "my_flow",
-+            vec![],
-+            TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "my_sink_table"),
-+            false,
-+        );
-+        task.flow_options
-+            .insert(FLOW_MAX_MEMORY_OPTION_KEY.to_string(), value.to_string());
-+
-+        let err = validate_flow_options(&task).unwrap_err();
-+        assert_eq!(StatusCode::InvalidArguments, err.status_code());
-+        assert!(
-+            err.output_msg()
-+                .contains(&format!("Invalid flow option 'max_memory': {value}")),
-+            "unexpected error for {value}: {err}"
-+        );
-+    }
-+}
-+
-+#[cfg(feature = "enterprise")]
-+#[test]
-+fn test_validate_flow_options_rejects_max_memory_for_streaming_flows() {
-+    let mut streaming = test_create_flow_task(
-+        "my_flow",
-+        vec![],
-+        TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "my_sink_table"),
-+        false,
-+    );
-+    streaming.flow_options.insert(
-+        FlowType::FLOW_TYPE_KEY.to_string(),
-+        FlowType::STREAMING.to_string(),
-+    );
-+    streaming
-+        .flow_options
-+        .insert(FLOW_MAX_MEMORY_OPTION_KEY.to_string(), "512MB".to_string());
-+
-+    let err = validate_flow_options(&streaming).unwrap_err();
-+    assert_eq!(StatusCode::InvalidArguments, err.status_code());
-+    assert!(
-+        err.output_msg()
-+            .contains("flow option 'max_memory' is only supported for batching flows"),
-+        "unexpected error: {err}"
-+    );
-+
-+    // The same option on a batching flow (explicit or default) stays accepted,
-+    // with or without the `max_memory` option itself.
-+    for flow_type in [Some(FlowType::BATCHING), None] {
-+        let mut batching = test_create_flow_task(
-+            "my_flow",
-+            vec![],
-+            TableName::new(DEFAULT_CATALOG_NAME, DEFAULT
-```
-
-**File**: `src/flow/src/batching_mode/engine.rs` (modified, +140/-1)
-```diff
-@@ -23,7 +23,7 @@ use catalog::CatalogManagerRef;
+ use catalog::CatalogManagerRef;
+-use common_batcher::flush_limiter::FlushLimiter;
  use common_error::ext::BoxedError;
- use common_meta::ddl::create_flow::{
-     FLOW_EXPERIMENTAL_ENABLE_INCREMENTAL_READ_KEY,
--    FLOW_EXPERIMENTAL_ENABLE_INCREMENTAL_READ_SEQUENCE_RANGE, FlowType,
-+    FLOW_EXPERIMENTAL_ENABLE_INCREMENTAL_READ_SEQUENCE_RANGE, FLOW_MAX_MEMORY_OPTION_KEY, FlowType,
- };
- use common_meta::key::TableMetadataManagerRef;
- use common_meta::key::flow::FlowMetadataManagerRef;
-@@ -513,6 +513,48 @@ impl BatchingEngine {
-         Ok(Arc::new(batch_opts))
-     }
+ use common_query::{WriteProgress, prelude};
+-use common_telemetry::{debug, warn};
++use common_telemetry::debug;
+ use operator::write_dispatcher::TrackedWrite;
+ use operator::write_dispatcher::WriteDispatcherRef;
+ use partition::manager::PartitionRuleManagerRef;
+@@ -49,43 +48,6 @@ pub(crate) struct Batch {
+     pub(crate) waiters: Vec<FlushWaiter>,
+ }
  
-+    /// Parse the per-flow `max_memory` option into the resolved byte budget
-+    /// carried with every query this flow issues.
-+    ///
-+    /// Meta already validates the option with the same rule
-+    /// ([`common_meta::ddl::create_flow::validate_max_memory_budget`]); this is
-+    /// defense in depth: an unparsable or non-positive value fails flow creation
-+    /// instead of being silently dropped.
-+    ///
-+    /// # Enterprise gating
-+    ///
-+    /// `max_memory` is an enterprise flow option. A build without the
-+    /// `enterprise` feature must not start the flow unbudgeted either: a flownode
-+    /// can be handed persisted flow options directly when it recreates flows
-+    /// after a restart, which bypasses the meta validator, so the option is
-+    /// refused with [`Error::Unsupported`] here. The refusal surfaces as that
-+    /// flow's recovery error instead of as a running flow whose declared limit is
-+    /// silently ignored.
-+    pub(crate) fn max_memory_bytes_for_flow_options(
-+        flow_options: &HashMap<String, String>,
-+    ) -> Result<Option<u64>, Error> {
-+        #[cfg(not(feature = "enterprise"))]
-+        {
-+            if flow_options.contains_key(FLOW_MAX_MEMORY_OPTION_KEY) {
-+                return UnsupportedSnafu {
-+                    reason: common_meta::ddl::create_flow::FLOW_MAX_MEMORY_UNSUPPORTED_MSG
-+                        .to_string(),
-+                }
-+                .fail();
-+            }
-+            Ok(None)
-+        }
-+        #[cfg(feature = "enterprise")]
-+        {
-+            let Some(value) = flow_options.get(FLOW_MAX_MEMORY_OPTION_KEY) else {
-+                return Ok(None);
-+            };
-+            common_meta::ddl::create_flow::validate_max_memory_budget(value)
-+                .map(Some)
-+                .map_err(|reason| InvalidQuerySnafu { reason }.build())
-+        }
-+    }
-+
-     fn table_options_enable_append_mode(extra_options: &HashMap<String, String>) -> bool {
-         extra_options
-             .get(APPEND_MODE_KEY)
-@@ -630,6 +672,9 @@ impl BatchingEngine {
-             .is_some_and(|value| value == FLOW_EXPERIMENTAL_ENABLE_INCREMENTAL_READ_SEQUENCE_RANGE);
-         let batch_opts =
-             self.batch_opts_for_flow_options(&flow_options, exact_sequence_range_required)?;
-+        // Resolved from this create request's flow options only, so an OR
-+        // REPLACE picks up the new value and never inherits the old task's.
-+        let max_memory_bytes = Self::max_memory_bytes_for_flow_options(&flow_options)?;
- 
-         let mut source_table_names = Vec::with_capacity(2);
-         for src_id in source_table_ids {
-@@ -730,6 +775,7 @@ impl BatchingEngine {
-             batch_opts,
-             flow_eval_interval: eval_interval.map(|secs| Duration::from_secs(secs as u64)),
-             eval_schedule,
-+            max_memory_bytes,
-         };
- 
-         let allow_sink_create = flow_options
-@@ -1132,6 +1178,98 @@ mod tests {
-         }
-     }
- 
-+    /// `max_memory` is resolved from the flow options at creation time; an
-+    /// absent option yields no budget, an unparsable or non-positive value
-+    /// fails creation instead of silently dropping the limit.
-+    #[cfg(feature = "enterprise")]
-+    #[test]
-+    fn test_max_memory_bytes_for_flow_options() {
-+        assert_eq!(
-+            BatchingEngine::max_memory_bytes_for_flow_options(&HashMap::new()).unwrap(),
-+            None
-+        );
-+
-+        for (value, expected) in [
-+            ("512MB", 536_870_912_u64),
-+            ("512MiB", 536_870_912),
-+            ("1073741824", 1_073_741_824),
-+            ("1GB", 1_073_741_824),
-+        ] {
-+            assert_eq!(
-+                BatchingEngine::max_memory_bytes_for_flow_options(&HashMap::from([(
-+                    FLOW_MAX_MEMORY_OPTION_KEY.to_string(),
-+                    value.to_string(),
-+                )]))
-+                .unwrap(),
-+                Some(expected),
-+                "unexpected byte budget for {value}"
-+            );
-+        }
-+
-+        for value in ["not-a-size", "0", "0B", "-1MB"] {
-+            let err = BatchingEngine::max_memory_bytes_for_flow_options(&HashMap::from([(
-+                FLOW_MAX_MEMORY_OPTION_KEY.to_string(),
-+                value.to_string(),
-+            )]))
-+            .unwrap_err();
-+            assert!(
-+                matches!(err, Error::InvalidQuery { .. }),
-+                "unexpected error for {value}: {err:?}"
-+       
+-/// Spawns a physical flush with the configured concurrency limit.
+-pub(crate) async fn spawn_flush(
+-    flush: Batch,
+-    partition_manager: PartitionRuleManagerRef,
+-    write_dispatcher: WriteDispatcherRef,
+-    catalog_manager: CatalogManagerRef,
+-    flow_notification_tx: FlowNotifier,
+-    flush_limiter: FlushLimiter,
+-) {
+-    match flush_limiter.acquire().await {
+-        Ok(permit) => {
+-            tokio::spawn(async move {
+-                let _permit = permit;
+-                flush_batch_with_managers(
+-                    flush,
+-                    partition_manager,
+-                    write_dispatcher,
+-                    catalog_manager,
+-                    flow_notification_tx,
+-                )
+-                .await;
+-            });
+-        }
+-        Err(err) => {
+-            warn!(err; "Flush semaphore closed, flushing inline");
+-            flush_batch_with_managers(
+-                flush,
+-                partition_manager,
+-                write_dispatcher,
+-                catalog_manager,
+-                flow_notification_tx,
+-            )
+-            .await;
+-        }
+-    }
+-}
+-
+ /// Connects shared routing and dispatch dependencies to a physical flush.
+ pub(crate) async fn flush_batch_with_managers(
+     flush: Batch,
 ```
 
-**File**: `src/flow/src/batching_mode/frontend_client.rs` (modified, +129/-2)
+**File**: `src/servers/src/batcher/logical_table/pending_worker.rs` (modified, +433/-144)
 ```diff
-@@ -364,12 +364,28 @@ impl FrontendClient {
-         })
+@@ -23,12 +23,13 @@ use common_batcher::flush_policy::timing::TimingFlushPolicy;
+ use common_batcher::pending_worker::PendingWorker as PendingCore;
+ use common_batcher::worker_registry::WorkerRegistry;
+ use common_query::WriteProgress;
+-use common_telemetry::debug;
++use common_telemetry::{debug, warn};
+ use operator::write_dispatcher::WriteDispatcherRef;
+ use partition::manager::PartitionRuleManagerRef;
+ use session::context::QueryContextRef;
+ use table::metadata::TableId;
+ use tokio::sync::{OwnedSemaphorePermit, broadcast, mpsc, oneshot};
++use tokio::task::JoinHandle;
+ 
+ use crate::batcher::flow_notifier::FlowNotifier;
+ use crate::batcher::logical_table::BatchKey;
+@@ -112,18 +113,22 @@ pub(crate) fn start_worker(
+     worker_idle_timeout: Duration,
+     flush_policy: TimingFlushPolicy,
+     flush_limiter: FlushLimiter,
+-) {
++) -> JoinHandle<()> {
++    // Subscribe synchronously before spawning so a shutdown broadcast sent
++    // before the worker's first poll is never missed.
++    let mut shutdown_rx = shutdown.subscribe();
++
+     tokio::spawn(async move {
+         // The business batch and pending flush are populated and drained together.
+         let mut batch = None;
+         let mut pending_flush = PendingCore::new(flush_policy);
+-        let mut shutdown_rx = shutdown.subscribe();
++        let mut shutting_down = false;
+         let idle_deadline = tokio::time::Instant::now() + worker_idle_timeout;
+         let idle_timer = tokio::time::sleep_until(idle_deadline);
+         tokio::pin!(idle_timer);
+ 
+         loop {
+-            tokio::select! {
++            let trigger = tokio::select! {
+                 cmd = rx.recv() => {
+                     match cmd {
+                         Some(WorkerCommand::Submit { table_batches, total_rows, ctx, response_tx, _permit, _completion }) => {
+@@ -135,7 +140,7 @@ pub(crate) fn start_worker(
+                                 total_rows,
+                             );
+                             let progress = ctx.write_progress().cloned();
+-                            let pending_batch = batch.get_or_insert_with(||{
++                            let pending_batch = batch.get_or_insert_with(|| {
+                                 PENDING_BATCHES.inc();
+                                 PendingBatch::new(ctx)
+                             });
+@@ -149,83 +154,118 @@ pub(crate) fn start_worker(
+                             pending_batch.inputs += 1;
+                             PENDING_ROWS.add(total_rows as i64);
+ 
+-                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, Some(FlushTrigger::Submission)) {
+-                                batch::spawn_flush(
+-                                    flush,
+-                                    partition_manager.clone(),
+-                                    write_dispatcher.clone(),
+-                                    catalog_manager.clone(),
+-                                    flow_notification_tx.clone(),
+-                                    flush_limiter.clone(),
+-                                ).await;
+-                            }
+-                        }
+-                        None => {
+-                            if let Some(flush) = drain_batch(&mut batch, &mut pending_flush, None) {
+-                                batch::flush_batch_with_managers(
+-                                    flush,
+-                                    partition_manager.clone(),
+-                                    write_dispatcher.clone(),
+-                                    catalog_manager.clone(),
+-                                    flow_notification_tx.clone(),
+-                                ).await;
+-                            }
+-                            break;
++                            Some(FlushTrigger::Submission)
+                         }
++                        None => None,
+                         #[cfg(test)]
+                         Some(WorkerCommand::Ack { ack_tx }) => {
+                             let _ = ack_tx.send(());
++                            continue;
+                         }
+                     }
+                 }
+-                _ = &mut idle_timer => {
++                _ = &mut idle_timer, if !worker_tx.is_closed() => {
+                     if !should_close_worker_on_idle_timeout(
+                         pending_flush.total_rows(),
+                         rx.len(),
+                     ) {
+                         idle_timer
+                             .as_mut()
+                             .reset(tokio::time::Instant::now() + worker_idle_timeout);
+-                        continue;
+-                    }
+-
+-                    debug!(
+-                        "Closing idle pending rows worker due to timeout: catalog={}, schema={}, physical_table={}",
+-                        key.catalog,
+-                        key.schema,
+-                        key.physical_table
+-                    );
+-                    break;
+-                }
+-         
+```
+
+---
+
+### Incident Patch 2: `83852138` (2026-12-08)
+**Commit Message**: fix(mito2): keep null-count pruning exact after lossy column type changes (#11040)
+
+When ALTER COLUMN changes a column's type, old SSTs are read through a safe
+cast. A value that fails the cast (for example a string that cannot parse as
+an integer) reads back as NULL, but the file's Parquet null count still says
+zero. `IS NULL` can then prune the row group containing that row.
+
+Gate null-count pruning on a cast that cannot introduce NULL. Numeric
+floats/strings and timestamp narrowing keep the file counts; string parsing,
+integer narrowing, float-to-integer, and timestamp widening report unknown and
+disable null-count pruning for that column. Min/max pruning is unchanged.
+
+Also stop pushing timestamp-unit predicates down for altered field columns.
+Only the time index is Exact and restricted to widening; field predicates are
+Inexact and are re-applied after FlatCompatBatch::compat, so evaluating them
+against raw SST values would drop rows that overflowed to NULL.
+
+Add sqlness cases for string-to-integer, timestamp widening and timestamp-to-
+integer, including a real NULL next to an overflowing value. Add unit tests for
+the cast whitelist and the pruning gate.
+
+Refs #10862.
+
+Signed-o
+
+**File**: `src/mito2/src/sst/parquet/reader.rs` (modified, +13/-6)
+```diff
+@@ -2016,12 +2016,19 @@ impl SimpleFilterContext {
+                             // widened time index unit) can make columns with
+                             // the same id have different types across SSTs;
+                             // evaluating the original filter may raise an
+-                            // invalid cross-type comparison. Timestamp
+-                            // predicates are not re-applied above this scan,
+-                            // so cast them into the file's unit instead of
+-                            // dropping them; other mismatches keep the
+-                            // conservative skip (the query layer re-applies
+-                            // those predicates).
++                            // invalid cross-type comparison.
++                            //
++                            // Only the time index (SemanticType::Timestamp) is
++                            // safe to evaluate against the file's raw unit: it
++                            // is pushed down as Exact and is restricted to
++                            // widening. Field predicates are Inexact and are
++                            // re-applied after FlatCompatBatch::compat, which
++                            // converts invalid/overflowing values to NULL;
++                            // evaluating them against raw SST values here
++                            // would drop rows the upper filter cannot recover.
++                            if column.semantic_type != SemanticType::Timestamp {
++                                return None;
++                            }
+                             match filter.cast_timestamp_unit(&sst_column.column_schema.data_type) {
+                                 Some(TimestampUnitCast::Filter(filter)) => {
+                                     MaybeFilter::Filter(filter)
+```
+
+**File**: `src/mito2/src/sst/parquet/stats.rs` (modified, +184/-3)
+```diff
+@@ -22,7 +22,7 @@ use api::v1::SemanticType;
+ use datafusion_common::pruning::PruningStatistics;
+ use datafusion_common::{Column, ScalarValue};
+ use datatypes::arrow::array::{ArrayRef, BooleanArray, UInt64Array};
+-use datatypes::data_type::DataType;
++use datatypes::data_type::{ConcreteDataType, DataType};
+ use parquet::file::metadata::RowGroupMetaData;
+ use store_api::metadata::RegionMetadataRef;
+ use store_api::storage::ColumnId;
+@@ -110,6 +110,28 @@ impl<'a, T> RowGroupPruningStats<'a, T> {
+         datatypes::arrow::compute::cast(&values, &expected_arrow_type).ok()
      }
  
--    /// Executes SQL with an optional timezone override.
-+    /// Executes SQL with optional Flow budget extensions and an optional
-+    /// timezone override.
++    /// Returns whether the file's null counts still describe the values after
++    /// the expected-schema cast.
 +    ///
-+    /// `timezone`, when set, overrides the session timezone for this statement.
-+    ///
-+    /// `extensions` are forwarded to the executing frontend exactly like
-+    /// `query_with_terminal_metrics` does: as query context extensions in
-+    /// standalone mode and as Flow extensions on the Flight request in
-+    /// distributed mode.
-+    ///
-+    /// A flow-owned SQL statement must pass the budget extensions of the flow
-+    /// that issues it (`flow.max_memory_bytes` together with `flow.flow_id`, as
-+    /// returned by `BatchingTask::memory_budget_extensions`); a statement that
-+    /// omits them while the flow declares a `max_memory` budget escapes that
-+    /// budget and can run unbounded. Callers that issue a statement not owned by
-+    /// a flow pass an empty slice.
-     pub async fn sql(
-         &self,
-         catalog: &str,
-         schema: &str,
-         sql: &str,
-+        extensions: &[(&str, &str)],
-         timezone: Option<Timezone>,
-     ) -> Result<Output, Error> {
-         match self {
-@@ -379,6 +395,8 @@ impl FrontendClient {
-                     db.database.set_timezone(timezone.to_string());
-                 }
-                 db.database
-+                    .flight_request()
-+                    .with_flow_extensions(extensions)
-                     .sql(sql)
-                     .await
-                     .map_err(BoxedError::new)
-@@ -390,7 +408,12 @@ impl FrontendClient {
-                 // Each request gets fresh query state, including read snapshots.
-                 let mut ctx = QueryContextBuilder::default()
-                     .current_catalog(catalog.to_string())
--                    .current_schema(schema.to_string());
-+                    .current_schema(schema.to_string())
-+                    .extensions(HashMap::from_iter(
-+                        extensions
-+                            .iter()
-+                            .map(|(key, value)| ((*key).to_string(), (*value).to_string())),
-+                    ));
-                 if let Some(timezone) = timezone {
-                     ctx = ctx.timezone(timezone);
-                 }
-@@ -738,6 +761,7 @@ impl std::fmt::Display for PeerDesc {
++    /// Safe casts preserve NULL, but casts such as string to integer turn
++    /// non-NULL values into NULL when parsing fails. Those casts make the old
++    /// null count unreliable, so pruning must treat the count as unknown.
++    fn null_counts_are_exact(&self, column_id: ColumnId) -> bool {
++        let Some(expected_metadata) = self.expected_metadata.as_ref() else {
++            return true;
++        };
++        let Some(expected_column) = expected_metadata.column_by_id(column_id) else {
++            return false;
++        };
++        let Some(file_column) = self.read_format.metadata().column_by_id(column_id) else {
++            return false;
++        };
++        cast_never_introduces_null(
++            &file_column.column_schema.data_type,
++            &expected_column.column_schema.data_type,
++        )
++    }
++
+     /// Returns the default value of all row groups for `column` according to the metadata.
+     fn compat_default_value(&self, column: &str) -> Option<ArrayRef> {
+         let metadata = self.expected_metadata.as_ref()?;
+@@ -168,7 +190,10 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
+     fn null_counts(&self, column: &Column) -> Option<ArrayRef> {
+         let column_id = self.column_id_to_prune(&column.name)?;
+         match self.read_format.null_counts(self.row_groups, column_id) {
+-            StatValues::Values(values) => Some(values),
++            // File null counts describe the file's values, not the values after
++            // a lossy read-time cast. Keep them only when the cast cannot turn
++            // a non-NULL value into NULL.
++            StatValues::Values(values) => self.null_counts_are_exact(column_id).then_some(values),
+             StatValues::NoColumn => self.compat_null_count(&column.name),
+             StatValues::NoStats => None,
+         }
+@@ -185,12 +210,58 @@ impl<T: Borrow<RowGroupMetaData>> PruningStatistics for RowGroupPruningStats<'_,
+     }
+ }
+ 
++/// Returns whether casting a non-NULL value from `from` to `to` is guaranteed
++/// to stay non-NULL.
++///
++/// String parsing, integer narrowing, float-to-integer, and timestamp widening
++/// can all produce NULL, so their old null counts must not be used for pruning.
++/// Float narrowing, numeric-to-string, and timestamp narrowing preserve the
++/// input null bitmap (overflow floats become `±inf`, not NULL).
++fn cast_never_introduces_null(from: &ConcreteDataType, to: &ConcreteDataType) -> bool {
++    if from == to || from.is_null() {
++        return true;
++    }
++
++    // All numeric values fit in a float (possibly with rounding/inf), and
++    // numeric formatting preserves the null bitmap.
++    if from.is_numeric() && (to.is_float() || to.is_string()) {
++        return true;
++    }
++
++    // Timestamp narrowing divides the value; widening can overflow i64.
++    if from.is_timestamp() && to.is_timestamp() && !from.is_timestamp_unit_widening_to(to) {
++        return true;
++    }
++
++    let Some((from_signed, from_bits)) = integer_width(from) else {
++        return false;
++    };
++    let Some((to_signed, to_bits)) = integer_width(to) else {
++        return false;
++    };
++    to_bits > from_bits && (to_signed || !from_signed)
++}
++
++fn integer_width(data_type: &ConcreteDataType) -> Option<(bool, u32)> {
++    Some(match data_type {
++        ConcreteDataType::Int8(_) => (true, 8),
++        ConcreteDataType::Int16(_) => (true, 16),
++        ConcreteDataType::Int32(_) => (true, 32),
++        ConcreteDataType::Int64(_) => (true, 64),
++        ConcreteDataType::UInt8(_) => (false, 8),
++        ConcreteDataType::UInt16(_) => (false, 16),
++        ConcreteDataType::UInt32(_) => (false, 32),
++        ConcreteDataType::UInt64(_) => (false, 64),
++        _ => return None,
++    })
++}
++
  #[cfg(test)]
  mod tests {
-     use std::pin::Pin;
-+    use std::sync::atomic::{AtomicUsize, Ordering};
-     use std::task::{Context, Poll};
-     use std::time::Duration;
+     use std::sync::Arc;
  
-@@ -814,6 +838,12 @@ mod tests {
-     #[derive(Debug)]
-     struct ExtensionAwareHandler;
- 
-+    /// Records the extensions of every standalone query context it receives.
-+    struct CapturingExtensionHandler {
-+        extensions: Arc<Mutex<HashMap<String, String>>>,
-+        calls: Arc<AtomicUsize>,
-+    }
-+
-     #[derive(Debug)]
-     struct SnapshotBindingHandler;
- 
-@@ -891,6 +921,30 @@ mod tests {
-         }
+     use datafusion_common::Column;
+-    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray};
++    use datatypes::arrow::array::{Array, Int64Array, TimestampMicrosecondArray, UInt64Array};
+     use datatypes::arrow::datatypes::TimeUnit;
+     use datatypes::prelude::ConcreteDataType;
+     use parquet::basic::Type as PhysicalType;
+@@ -254,6 +325,55 @@ mod tests {
+             .unwrap()
      }
  
-+    #[async_trait::async_trait]
-+    impl GrpcQueryHandlerWithBoxedError for CapturingExtensionHandler {
-+        async fn do_query(
-+            &self,
-+            _query: Request,
-+            ctx: QueryContextRef,
-+        ) -> std::result::Result<Output, BoxedError> {
-+            self.calls.fetch_add(1, Ordering::SeqCst);
-+            *self.extensions.lock().unwrap() = ctx.extensions();
-+            Ok(Output::new_with_affected_rows(0))
-+        }
-+    }
++    /// Builds one row group whose `fi
+```
+
+**File**: `tests/cases/standalone/common/alter/change_col_type_null.result` (added, +166/-0)
+```diff
+@@ -0,0 +1,166 @@
++-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
++-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
++-- contains it.
++CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
 +
-+    /// The sorted `flow.*` extension keys of a query context.
-+    fn flow_extension_keys(extensions: &HashMap<String, String>) -> Vec<&str> {
-+        let mut keys = extensions
-+            .keys()
-+            .filter(|key| key.starts_with("flow."))
-+            .map(String::as_str)
-+            .collect::<Vec<_>>();
-+        keys.sort_unstable();
-+        keys
-+    }
++Affected Rows: 0
 +
-     #[async_trait::async_trait]
-     impl GrpcQueryHandlerWithBoxedError for SnapshotBindingHandler {
-         async fn do_query(
-@@ -1039,6 +1093,7 @@ mod tests {
-                         "test_catalog",
-                         "test_schema",
-                         "SELECT to_unixtime('2026-01-01 00:00:00')",
-+                        &[],
-                         timezone.clone(),
-                     )
-                     .await
-@@ -1095,6 +1150,78 @@ mod tests {
++INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
++
++Affected Rows: 2
++
++ADMIN FLUSH_TABLE('change_col_type_null');
++
+++-------------------------------------------+
++| ADMIN FLUSH_TABLE('change_col_type_null') |
+++-------------------------------------------+
++| 0                                         |
+++-------------------------------------------+
++
++ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
++
++Affected Rows: 0
++
++SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
++
+++-------------------------+---+
++| ts                      | s |
+++-------------------------+---+
++| 1970-01-01T00:00:00.001 |   |
+++-------------------------+---+
++
++SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
++
+++-------------------------+-----+
++| ts                      | s   |
+++-------------------------+-----+
++| 1970-01-01T00:00:00.002 | 123 |
+++-------------------------+-----+
++
++SELECT ts, s FROM change_col_type_null ORDER BY ts;
++
+++-------------------------+-----+
++| ts                      | s   |
+++-------------------------+-----+
++| 1970-01-01T00:00:00.001 |     |
++| 1970-01-01T00:00:00.002 | 123 |
+++-------------------------+-----+
++
++DROP TABLE change_col_type_null;
++
++Affected Rows: 0
++
++-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
++-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
++CREATE TABLE change_col_type_ts_widen (
++    ts TIMESTAMP TIME INDEX,
++    t TIMESTAMP(3) NULL
++);
++
++Affected Rows: 0
++
++INSERT INTO change_col_type_ts_widen
++    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
++
++Affected Rows: 3
++
++ADMIN FLUSH_TABLE('change_col_type_ts_widen');
++
+++-----------------------------------------------+
++| ADMIN FLUSH_TABLE('change_col_type_ts_widen') |
+++-----------------------------------------------+
++| 0                                             |
+++-----------------------------------------------+
++
++ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
++
++Affected Rows: 0
++
++SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
++
+++-------------------------+---+
++| ts                      | t |
+++-------------------------+---+
++| 1970-01-01T00:00:00.002 |   |
++| 1970-01-01T00:00:00.003 |   |
+++-------------------------+---+
++
++SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
++
+++-------------------------+---------------------+
++| ts                      | t                   |
+++-------------------------+---------------------+
++| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
+++-------------------------+---------------------+
++
++SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
++
+++-------------------------+---------------------+
++| ts                      | t                   |
+++-------------------------+---------------------+
++| 1970-01-01T00:00:00.001 | 2000-01-01T00:00:00 |
++| 1970-01-01T00:00:00.002 |                     |
++| 1970-01-01T00:00:00.003 |                     |
+++-------------------------+---------------------+
++
++DROP TABLE change_col_type_ts_widen;
++
++Affected Rows: 0
++
++-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
++-- i32 and becomes NULL, while the 1970 value remains a valid integer.
++CREATE TABLE change_col_type_ts_int (
++    ts TIMESTAMP TIME INDEX,
++    t TIMESTAMP(3) NULL
++);
++
++Affected Rows: 0
++
++INSERT INTO change_col_type_ts_int
++    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
++
++Affected Rows: 3
++
++ADMIN FLUSH_TABLE('change_col_type_ts_int');
++
+++---------------------------------------------+
++| ADMIN FLUSH_TABLE('change_col_type_ts_int') |
+++---------------------------------------------+
++| 0                                           |
+++---------------------------------------------+
++
++ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
++
++Affected Rows: 0
++
++SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
++
+++-------------------------+---+
++| ts                      | t |
+++-------------------------+---+
++| 1970-01-01T00:00:00.002 |   |
++| 1970-01-01T00:00:00.003 |   |
+++-------------------------+---+
++
++SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
++
+++-------------------------+------+
++| ts                      | t    |
+++-------------------------+------+
++| 1970-01-01T00:00:00.001 | 1000 |
+++-------------------------+------+
++
++SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
++
+++-------------------------+------+
++| ts                      | t    |
+++-------------------------+------+
++| 1970-01-01T00:00:00.001 | 1000 |
++| 1970-01-01T00:00:00.002 |  
+```
+
+**File**: `tests/cases/standalone/common/alter/change_col_type_null.sql` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++-- A flushed STRING value that cannot cast to BIGINT reads back as NULL after
++-- MODIFY COLUMN. The old Parquet null count must not prune the row group that
++-- contains it.
++CREATE TABLE change_col_type_null (ts TIMESTAMP TIME INDEX, s STRING NULL);
++
++INSERT INTO change_col_type_null VALUES (1, 'abc'), (2, '123');
++
++ADMIN FLUSH_TABLE('change_col_type_null');
++
++ALTER TABLE change_col_type_null MODIFY COLUMN s BIGINT;
++
++SELECT ts, s FROM change_col_type_null WHERE s IS NULL ORDER BY ts;
++
++SELECT ts, s FROM change_col_type_null WHERE s IS NOT NULL ORDER BY ts;
++
++SELECT ts, s FROM change_col_type_null ORDER BY ts;
++
++DROP TABLE change_col_type_null;
++
++-- A nullable TIMESTAMP(3) field widened to TIMESTAMP(9): the year-3000 value
++-- overflows i64 nanoseconds and is converted to NULL by the compat cast.
++CREATE TABLE change_col_type_ts_widen (
++    ts TIMESTAMP TIME INDEX,
++    t TIMESTAMP(3) NULL
++);
++
++INSERT INTO change_col_type_ts_widen
++    VALUES (1, '2000-01-01 00:00:00'), (2, NULL), (3, '3000-01-01 00:00:00');
++
++ADMIN FLUSH_TABLE('change_col_type_ts_widen');
++
++ALTER TABLE change_col_type_ts_widen MODIFY COLUMN t TIMESTAMP(9);
++
++SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NULL ORDER BY ts;
++
++SELECT ts, t FROM change_col_type_ts_widen WHERE t IS NOT NULL ORDER BY ts;
++
++SELECT ts, t FROM change_col_type_ts_widen ORDER BY ts;
++
++DROP TABLE change_col_type_ts_widen;
++
++-- A nullable TIMESTAMP(3) field cast to INT: the year-3000 value overflows
++-- i32 and becomes NULL, while the 1970 value remains a valid integer.
++CREATE TABLE change_col_type_ts_int (
++    ts TIMESTAMP TIME INDEX,
++    t TIMESTAMP(3) NULL
++);
++
++INSERT INTO change_col_type_ts_int
++    VALUES (1, '1970-01-01 00:00:01'), (2, NULL), (3, '3000-01-01 00:00:00');
++
++ADMIN FLUSH_TABLE('change_col_type_ts_int');
++
++ALTER TABLE change_col_type_ts_int MODIFY COLUMN t INT;
++
++SELECT ts, t FROM change_col_type_ts_int WHERE t IS NULL ORDER BY ts;
++
++SELECT ts, t FROM change_col_type_ts_int WHERE t IS NOT NULL ORDER BY ts;
++
++SELECT ts, t FROM change_col_type_ts_int ORDER BY ts;
++
++DROP TABLE change_col_type_ts_int;
+```
+
+---
+
+### Incident Patch 3: `c757d00c` (2026-12-08)
+**Commit Message**: fix(meta): join table lock key components with a slash (#11017)
+
+* fix(meta): join table lock key components with a slash
+
+The table procedure lock joined catalog, schema and table with a dot. A dot is
+legal inside a name component, so two different tables could share one lock:
+(a, b.c, d) and (a.b, c, d) both produced a.b.c.d. The lock is exclusive and
+held for a whole procedure, so unrelated CREATE, DROP, RENAME and CREATE VIEW
+operations falsely serialised and could time out.
+
+Join with a slash instead: DDL rejects a slash inside a name component, so the
+joined key is unambiguous. The lock is process-local and rebuilt from the table
+reference on recovery, so nothing is persisted in the old format and a rolling
+upgrade cannot strand a lock.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* test(meta): assert lock keys differ instead of pinning spellings
+
+The collision test only needs the two keys to differ; pinning four exact strings
+would also fail for a harmless format change. Drop the case that accepted a
+slash inside a component, since the fix relies on DDL rejecting that input.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* fix(meta): join schema lock key components with a slas
+
+**File**: `src/common/meta/src/ddl/tests/drop_table.rs` (modified, +2/-2)
+```diff
+@@ -186,7 +186,7 @@ fn test_drop_table_lock_key_includes_table_name() {
+     assert!(
+         keys.iter().any(|key| matches!(
+             key,
+-            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
++            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
+         )),
+         "drop lock keys should include the table name: {keys:?}"
+     );
+@@ -1791,7 +1791,7 @@ async fn test_undrop_table_lock_key_includes_original_table_name_before_prepare(
+     assert!(
+         keys.iter().any(|key| matches!(
+             key,
+-            StringKey::Exclusive(key) if key == "__table_name_lock/greptime.public.foo"
++            StringKey::Exclusive(key) if key == "__table_name_lock/greptime/public/foo"
+         )),
+         "undrop lock keys should include the original table name: {keys:?}"
+     );
+```
+
+**File**: `src/common/meta/src/lock_key.rs` (modified, +49/-7)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ use std::fmt::Display;
+ 
+-use common_catalog::{format_full_table_name, format_schema_name};
+ use common_procedure::StringKey;
+ use store_api::storage::{RegionId, TableId};
+ 
+@@ -57,6 +56,13 @@ impl From<CatalogLock<'_>> for StringKey {
+     }
+ }
+ 
++/// Joins catalog and schema with `/`, which DDL rejects inside a name component
++/// (`NAME_PATTERN_REG`). A `.` is legal inside a component, so joining with `.` lets two
++/// different databases share one lock key.
++fn schema_lock_key(catalog: &str, schema: &str) -> String {
++    format!("{catalog}/{schema}")
++}
++
+ /// [SchemaLock] acquires the lock on the database level.
+ pub enum SchemaLock {
+     Read(String),
+@@ -65,11 +71,11 @@ pub enum SchemaLock {
+ 
+ impl SchemaLock {
+     pub fn read(catalog: &str, schema: &str) -> Self {
+-        Self::Read(format_schema_name(catalog, schema))
++        Self::Read(schema_lock_key(catalog, schema))
+     }
+ 
+     pub fn write(catalog: &str, schema: &str) -> Self {
+-        Self::Write(format_schema_name(catalog, schema))
++        Self::Write(schema_lock_key(catalog, schema))
+     }
+ }
+ 
+@@ -99,7 +105,10 @@ pub enum TableNameLock {
+ 
+ impl TableNameLock {
+     pub fn new(catalog: &str, schema: &str, table: &str) -> Self {
+-        Self::Write(format_full_table_name(catalog, schema, table))
++        // Join with `/`, which DDL rejects inside a name component
++        // (`NAME_PATTERN_REG`), so the joined key is unambiguous. A `.` is legal in a
++        // component, so `.`-joined names of different tables can collide.
++        Self::Write(format!("{catalog}/{schema}/{table}"))
+     }
+ }
+ 
+@@ -125,6 +134,9 @@ pub enum FlowNameLock {
+ 
+ impl FlowNameLock {
+     pub fn new(catalog: &str, flow_name: &str) -> Self {
++        // Still joined with `.` on purpose: flow names are only unquoted, not validated
++        // against `NAME_PATTERN_REG`, so a quoted flow name may contain `/` and switching
++        // to `/` here would introduce a new collision. Fix the flow-name validation first.
+         Self::Write(format!("{catalog}.{flow_name}"))
+     }
+ }
+@@ -283,12 +295,12 @@ mod tests {
+         let string_key: StringKey = SchemaLock::read("foo", "bar").into();
+         assert_eq!(
+             string_key,
+-            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
++            StringKey::Share(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
+         );
+         let string_key: StringKey = SchemaLock::write("foo", "bar").into();
+         assert_eq!(
+             string_key,
+-            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo.bar"))
++            StringKey::Exclusive(format!("{}/{}", SCHEMA_LOCK_PREFIX, "foo/bar"))
+         );
+         // The table lock
+         let string_key: StringKey = TableLock::Read(1024).into();
+@@ -305,7 +317,7 @@ mod tests {
+         let string_key: StringKey = TableNameLock::new("foo", "bar", "baz").into();
+         assert_eq!(
+             string_key,
+-            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo.bar.baz"))
++            StringKey::Exclusive(format!("{}/{}", TABLE_NAME_LOCK_PREFIX, "foo/bar/baz"))
+         );
+         // The flow name lock
+         let string_key: StringKey = FlowNameLock::new("foo", "baz").into();
+@@ -349,4 +361,34 @@ mod tests {
+             StringKey::Exclusive(format!("{}/{}", REMOTE_WAL_LOCK_PREFIX, "foo"))
          );
      }
- 
-+    #[tokio::test]
-+    async fn test_sql_forwards_given_extensions_in_standalone_mode() {
-+        let extensions = Arc::new(Mutex::new(HashMap::new()));
-+        let calls = Arc::new(AtomicUsize::new(0));
-+        let handler: Arc<dyn GrpcQueryHandlerWithBoxedError> =
-+            Arc::new(CapturingExtensionHandler {
-+                extensions: extensions.clone(),
-+                calls: calls.clone(),
-+            });
-+        let client =
-+            FrontendClient::from_grpc_handler(Arc::downgrade(&handler), QueryOptions::default());
 +
-+        client
-+            .sql(
-+                "greptime",
-+                "public",
-+        
-```
-
-**File**: `src/flow/src/batching_mode/task.rs` (modified, +66/-2)
-```diff
-@@ -163,6 +163,16 @@ pub struct TaskConfig {
-     pub flow_eval_interval: Option<Duration>,
-     /// Typed schedule configuration, pre-parsed at task creation time.
-     pub eval_schedule: Option<EvalSchedule>,
-+    /// Resolved per-flow memory budget in bytes, parsed from the flow's
-+    /// `max_memory` option at creation time. Carried to the frontend as the
-+    /// `flow.max_memory_bytes` extension with every query this task issues.
-+    ///
-+    /// Never set on a build without the `enterprise` feature:
-+    /// `BatchingEngine::max_memory_bytes_for_flow_options` refuses the option
-+    /// there, so the field - and therefore the extension below - stays `None` /
-+    /// empty. It is kept ungated because it is the mechanism the enterprise build
-+    /// activates, and gating it would fork the task's runtime behaviour.
-+    pub max_memory_bytes: Option<u64>,
-     /// Whether the flow creator was authorized to auto-create the sink table when missing.
-     pub allow_sink_create: bool,
- }
-@@ -318,6 +328,9 @@ pub struct TaskArgs<'a> {
-     pub flow_eval_interval: Option<Duration>,
-     /// Typed schedule configuration pre-parsed from `CreateFlowArgs`.
-     pub eval_schedule: Option<EvalSchedule>,
-+    /// Resolved per-flow memory budget in bytes, parsed from the `max_memory`
-+    /// flow option by the engine.
-+    pub max_memory_bytes: Option<u64>,
- }
- 
- pub struct PlanInfo {
-@@ -418,6 +431,7 @@ impl BatchingTask {
-             batch_opts,
-             flow_eval_interval,
-             eval_schedule,
-+            max_memory_bytes,
-         }: TaskArgs<'_>,
-         exact_sequence_range_required: bool,
-     ) -> Result<Self, Error> {
-@@ -448,6 +462,7 @@ impl BatchingTask {
-                 batch_opts,
-                 flow_eval_interval,
-                 eval_schedule,
-+                max_memory_bytes,
-                 allow_sink_create: true,
-             }),
-             state: Arc::new(RwLock::new(state)),
-@@ -484,7 +499,8 @@ impl BatchingTask {
-     }
- 
-     /// Collect flow-related extensions from the task's query context that should be
--    /// forwarded to the frontend (e.g. scheduled time).
-+    /// forwarded to the frontend (e.g. scheduled time), plus the fixed per-flow
-+    /// memory budget resolved at creation time.
-     fn frontend_extensions(&self) -> HashMap<String, String> {
-         let ctx = self.state.read().unwrap();
-         let all = ctx.query_ctx.extensions();
-@@ -497,9 +513,47 @@ impl BatchingTask {
-                 v.clone(),
-             );
-         }
-+        flow_exts.extend(self.memory_budget_extensions());
-         flow_exts
-     }
- 
-+    /// The per-flow memory budget extensions that every Flow-owned query
-+    /// executed on a frontend must carry: `flow.max_memory_bytes` and the
-+    /// `flow.flow_id` identity the budget is keyed on.
-+    ///
-+    /// The budget is part of the task config, not the mutable query context, so
-+    /// the extensions are only returned when the flow was created with an
-+    /// explicit `max_memory` option. The flow identity is returned together with
-+    /// it so the execution side can key the budget on the flow, and is
-+    /// deliberately absent otherwise: flows without the option keep sending
-+    /// exactly the extensions they sent before.
-+    ///
-+    /// Every Flow-owned query path must merge these in (see
-+    /// `frontend_extensions` and [`Self::capture_recovery_windows_since`], plus
-+    /// flow-owned statements issued through `FrontendClient::sql`); a path that
-+    /// drops them while a budget is configured escapes the budget and can run
-+    /// unbounded.
-+    ///
-+    /// Unreachable on a build without the `enterprise` feature: a flow whose
-+    /// options contain `max_memory` fails to be created or restored there, so
-+    /// [`TaskConfig::max_memory_bytes`] is always `None`. Kept ungated because it
-+    /// is the mechanism the enterprise build drives.
-+    pub fn memory_budget_extensions(&self) -> Vec<(String, String)> {
-+        let Some(max_memory_bytes) = self.config.max_memory_bytes else {
-+            return Vec::new();
-+        };
-+        vec![
-+            (
-+                query::options::FLOW_MAX_MEMORY_BYTES.to_string(),
-+                max_memory_bytes.to_string(),
-+            ),
-+            (
-+                query::options::FLOW_ID.to_string(),
-+                self.config.flow_id.to_string(),
-+            ),
-+        ]
++    fn table_name_lock_key(catalog: &str, schema: &str, table: &str) -> String {
++        let key: StringKey = TableNameLock::new(catalog, schema, table).into();
++        key.as_string().clone()
 +    }
 +
-     /// mark time window range (now - expire_after, now) as dirty (or (0, now) if expire_after not set)
-     ///
-     /// useful for flush_flow to flush dirty time windows range
-@@ -865,11 +919,21 @@ impl BatchingTask {
-             }
-             .build()
-         })?;
--        let extensions = [
-+        let fixed_extensions = [
-             (FLOW_RETURN_REGION_SEQ, "true"),
-             (FLOW_INCREMENTAL_MODE, FLOW_INCREMENTAL_MODE_SEQUENCE_RANGE),
-             (FLOW_INCREMENTAL_AFTER_SEQS, lower_json.as_str()),
-         ];
-+        // This is a Flow-owned query too: it mus
-```
-
-**File**: `src/flow/src/batching_mode/task/test.rs` (modified, +175/-2)
-```diff
-@@ -26,6 +26,8 @@ use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
- use common_error::ext::BoxedError;
- use common_error::mock::MockError;
- use common_error::status_code::StatusCode;
-+#[cfg(feature = "enterprise")]
-+use common_meta::ddl::create_flow::FLOW_MAX_MEMORY_OPTION_KEY;
- use common_query::Output;
- use common_recordbatch::RecordBatch;
- use common_recordbatch::adapter::{RecordBatchMetrics, RegionWatermarkEntry};
-@@ -38,8 +40,9 @@ use datatypes::vectors::{
- use pretty_assertions::assert_eq;
- use prost::Message;
- use query::options::{
--    FLOW_INCREMENTAL_AFTER_SEQS, FLOW_INCREMENTAL_MODE, FLOW_INCREMENTAL_MODE_MEMTABLE_ONLY,
--    FLOW_SCHEDULED_TIME_MILLIS, FLOW_SINK_TABLE_ID, QueryOptions,
-+    FLOW_ID, FLOW_INCREMENTAL_AFTER_SEQS, FLOW_INCREMENTAL_MODE,
-+    FLOW_INCREMENTAL_MODE_MEMTABLE_ONLY, FLOW_MAX_MEMORY_BYTES, FLOW_SCHEDULED_TIME_MILLIS,
-+    FLOW_SINK_TABLE_ID, QueryOptions,
- };
- use session::context::QueryContext;
- use snafu::ResultExt;
-@@ -53,6 +56,8 @@ use crate::batching_mode::checkpoint::{
-     CHECKPOINT_DECISION_ADVANCE, CHECKPOINT_DECISION_FALLBACK, CHECKPOINT_REASON_NONE,
-     FlowCheckpointDecision, FlowQueryFallbackReason,
- };
-+#[cfg(feature = "enterprise")]
-+use crate::batching_mode::engine::BatchingEngine;
- use crate::batching_mode::eval_schedule::{FlowMissedTickPolicy, FlowScheduleConfig};
- use crate::batching_mode::state::CheckpointMode;
- use crate::batching_mode::time_window::find_time_window_expr;
-@@ -559,6 +564,7 @@ async fn new_test_task_engine_and_plan_with_query_and_opts_and_required(
-             batch_opts,
-             flow_eval_interval: None,
-             eval_schedule: None,
-+            max_memory_bytes: None,
-         },
-         exact_sequence_range_required,
-     )
-@@ -633,6 +639,7 @@ async fn test_non_aggregate_scheduled_sql_honors_eval_offset_phase() {
-         batch_opts: Arc::new(BatchingModeOptions::default()),
-         flow_eval_interval: Some(Duration::from_secs(3600)),
-         eval_schedule: Some(schedule),
-+        max_memory_bytes: None,
-     })
-     .unwrap();
- 
-@@ -758,6 +765,7 @@ async fn new_time_window_test_task_with_query(query: &str) -> TestTaskParts {
-         batch_opts: incremental_batch_opts(),
-         flow_eval_interval: None,
-         eval_schedule: None,
-+        max_memory_bytes: None,
-     })
-     .unwrap();
- 
-@@ -1430,6 +1438,67 @@ impl crate::batching_mode::frontend_client::GrpcQueryHandlerWithBoxedError
-     }
- }
- 
-+/// Asserts that recovery window capture carries the fixed sequence-range
-+/// extensions plus exactly the per-flow memory budget extensions it expects:
-+/// `flow.max_memory_bytes` and `flow.flow_id` when the flow declares
-+/// `max_memory`, and neither of them otherwise.
-+struct RecoveryBudgetCaptureHandler {
-+    lower: String,
-+    max_memory_bytes: Option<u64>,
-+    flow_id: crate::FlowId,
-+}
++    #[test]
++    fn test_schema_lock_distinguishes_dotted_components() {
++        let left: StringKey = SchemaLock::write("a", "b.c").into();
++        let right: StringKey = SchemaLock::write("a.b", "c").into();
++        assert_ne!(left, right);
 +
-+#[async_trait::async_trait]
-+impl crate::batching_mode::frontend_client::GrpcQueryHandlerWithBoxedError
-+    for RecoveryBudgetCaptureHandler
-+{
-+    async fn do_query(
-+        &self,
-+        query: api::v1::greptime_request::Request,
-+        ctx: QueryContextRef,
-+    ) -> std::result::Result<Output, BoxedError> {
-+        // The three fixed extensions are unchanged.
-+        assert_eq!(ctx.extension(FLOW_INCREMENTAL_MODE), Some("sequence_range"));
-+        assert_eq!(
-+            ctx.extension(FLOW_INCREMENTAL_AFTER_SEQS),
-+            Some(self.lower.as_str())
-+        );
-+        assert_eq!(
-+            ctx.extension(query::options::FLOW_RETURN_REGION_SEQ),
-+            Some("true")
-+        );
-+
-+        match self.max_memory_bytes {
-+            Some(max_memory_bytes) => {
-+                let expected_max_memory = max_memory_bytes.to_string();
-+                let expected_flow_id = self.flow_id.to_string();
-+                assert_eq!(
-+                    ctx.extension(FLOW_MAX_MEMORY_BYTES),
-+                    Some(expected_max_memory.as_str())
-+                );
-+                assert_eq!(ctx.extension(FLOW_ID), Some(expected_flow_id.as_str()));
-+            }
-+            None => {
-+                assert_eq!(ctx.extension(FLOW_MAX_MEMORY_BYTES), None);
-+                assert_eq!(ctx.extension(FLOW_ID), None);
-+            }
-+        }
-+
-+        let api::v1::greptime_request::Request::Query(request) = query else {
-+            panic!("recovery capture must issue a query request");
-+        };
-+        let Some(api::v1::query_request::Query::LogicalPlan(_plan)) = request.query else {
-+            panic!("recovery capture must issue a logical plan read");
-+        };
-+        // Terminal proof that the requested bounds are already complete.
-+        Ok(recovery_stream_output(
-+            vec![],
-+            Some(vec![(1, Some(10))]),
-+            false,
-+        ))
++        // Database-level DDL takes a schema write lock while table-level DDL takes a read
++        // lock on its own database, so these two must not contend either.
++        let left: StringKey = SchemaLock::write("greptime", "b.c").into();
++        let right: StringKey = SchemaLock::read("greptime.b", "c").into();
++        assert_ne!(left, right);
 +    }
-+}
 +
- fn recovery_timestamp_schema() -> Arc<Schema> {
-     Arc::new(Schema::new(vec![
-         ColumnSchema::new("ts", CDT::timestamp_millisecond_datatype(), true).with_time_index(true),
-@@ -1665,6 +1734,7 @@
++    #[test]
++    fn test_table_name_lock_distinguishes_dotted_components() {
++        assert_ne!(
++            table_name_lock_key("a", "b.c", "d"),
++            table_name_lock_key("a.b", "c", "d")
++        );
++        assert_ne!(
++            table_name_lock_key("greptime", "b.c", "d"),
++            table_name_lock_key("greptime", "b", "c.d")
++        );
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10972** (2026-12-07): perf: collect heartbeat SST statistics in one pass on the blocking pool (@WenyXu)
-- **PR #10961** (2026-12-07): perf(promql): batch ready float range windows and output (@evenyag)
-- **PR #10960** (2026-12-07): perf(promql): gather dense instant output by grid run (@evenyag)
-- **PR #10958** (2026-12-07): perf(promql): fold dense aggregate input in grid runs (@evenyag)
-- **PR #10957** (2026-12-07): perf(promql): count evaluated samples from validity metadata (@evenyag)
-- **PR #10955** (2026-12-07): fix(meta): prevent skip-WAL alters from deadlocking with repartition (@WenyXu)
+- **PR #11048** (closed): fix(promql): refuse a non-equality `__name__` matcher on the native route (@discord9)
+- **PR #11040** (2026-12-08): fix(mito2): keep null-count pruning exact after lossy column type changes (@xingzihai)
+- **PR #11034** (closed): feat: answer ungrouped time-index MIN and MAX from SST metadata (@Aumnertic)
+- **PR #11030** (2026-12-08): perf: consolidate approved Narthex and native PromQL optimizations (@evenyag)
+- **PR #11029** (2026-12-08): feat(metric-engine): include native histogram field in auto-created physical tables (@shuiyisong)
+- **PR #11027** (2026-12-08): docs: require structured PR descriptions for agent-drafted changes (@v0y4g3r)
 
 ---
 
@@ -2984,59 +2596,69 @@ Signed-off-by: discord9 <[REDACTED_EMAI
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mito2): defer GC deletion when the manifest snapshot changes
+## X. servers): close and drain logical table batcher worker before exit
 
 **RULE**:
-When implementing operations in `src/mito2/src/gc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/servers/src/batcher/logical_table/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0c1bc8db`: mito2): defer GC deletion when the manifest snapshot changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ec30fc1`: servers): close and drain logical table batcher worker before exit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mito2/src/gc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/servers/src/batcher/logical_table/batch.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                snapshot_changed,
-            // succeeds and the snapshot recheck allows deletion; retry it next
-            // pass instead.
-            if extension_cleanup_failed || snapshot_changed {
-    /// `true` if the manifest snapshot or leadership changed before deletion;
-    /// the caller retries the region next pass.
-    pub snapshot_changed: bool,
-                    snapshot_changed: false,
-                    snapshot_changed: false,
-        let mut deletable_files = self
-        // The manifest snapshot is taken before the object listing, so an
-        // ingestion (for example `/v1/sst/ingest`) can commit an SST while we
-        // list. Recheck the snapshot once more without holding the manifest
-        // lock across remote deletion. An empty candidate set takes neither the
-        // lock nor the recheck.
-        let snapshot_changed = !deletable_files.is_empty()
-            && if let (Some(region), Some(snapshot)) = (&region, &manifest) {
-                let manifest_guard = region.manifest_ctx.manifest_manager.read().await;
-                manifest_guard.is_stopped()
-                    || manifest_guard.manifest().manifest_version != snapshot.manifest_versi
+use common_telemetry::debug;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            // succeeds; retry it next pass instead.
-            if extension_cleanup_failed {
-        let deletable_files = self
-        self.delete_files(region_id, &deletable_files).await?;
+use common_batcher::flush_limiter::FlushLimiter;
+use common_telemetry::{debug, warn};
+/// Spawns a physical flush with the configured concurrency limit.
+pub(crate) async fn spawn_flush(
+    flush: Batch,
+    partition_manager: PartitionRuleManagerRef,
+    write_dispatcher: WriteDispatcherRef,
+    catalog_manager: CatalogManagerRef,
+    flow_notification_tx: FlowNotifier,
+    flush_limiter: FlushLimiter,
+) {
+    match flush_limiter.acquire().await {
+        Ok(permit) => {
+            tokio::spawn(async move {
+                let _permit = permit;
+                flush_batch_with_managers(
+                    flush,
+                    partition_manager,
+                    write_dispatcher,
+                    catalog_manager,
+                    flow_notification_tx,
+                )
+                .await;
+            });
+        }
+        Err(err) => {
+            warn!(err; "Flush semaphore closed, flushing inline");
+            flush_batch_with_managers(
+                flush,
+                partition_manager,
+                write_dispatcher,
+                catalog_manager,
+                flow_notification_tx,
+            )
+            .await;
+        }
+    }
+}
 
-        debug!(
-            "Successfully deleted {} unused files for region {}",
-            deletable_files.len(),
-            region_id
-        );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0c1bc8db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ec30fc1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T02:45:00.311Z",
+  "last_updated": "2026-12-09T02:56:05.102Z",
   "total_records": 3656,
   "domains": {
     "A": {
@@ -16318,8 +16318,8 @@
       "title": "Research & Knowledge Intelligence: laion/clap-htsat-fused Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-research-knowledge-intelligence-laion-clap-htsat-fused.md",
       "repository": "laion/clap-htsat-fused",
-      "content_hash": "ec4bba44d14489e3de8268454a4e243cf9b5d9a9213a0d48623375c18abfb0de",
-      "created_at": "2026-12-04T12:12:51.517Z"
+      "content_hash": "cd36c088dcd8691e09c611c38941207de9dbe0aab1e3bbe2714a09e683b04861",
+      "created_at": "2026-12-09T02:55:39.670Z"
     },
     "DOM-D-7AAC58BB": {
       "record_id": "DOM-D-7AAC58BB",
@@ -16369,8 +16369,8 @@
       "title": "Research & Knowledge Intelligence: hf-laion-clap-htsat-fused-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-laion-clap-htsat-fused-learnings-research-knowledge-intelligence-hf-laion-cla.md",
       "repository": "hf-laion-clap-htsat-fused-learnings",
-      "content_hash": "eb6af63b66372b46ce02b3b281dbc529cdb51ad859f46f9299d9d6f97433c5de",
-      "created_at": "2026-12-04T12:13:07.125Z"
+      "content_hash": "e873d00b5c2f3a340ee44b263786ad34a942364fdcf7eab2962d614ade58c850",
+      "created_at": "2026-12-09T02:55:59.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanes",
@@ -18643,8 +18643,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "021b9580d79d101b96b2012544a61d910a8d0174828779dfa0e3fb9b84c4fdcb",
-      "created_at": "2026-12-08T01:29:22.587Z"
+      "content_hash": "3adbea25e271e8aa39bd0dd52fa6e04634cbff5cb270cb63e3b1090f3fdbcff5",
+      "created_at": "2026-12-09T02:55:56.054Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -18712,8 +18712,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "f8fdf27a34b4b64e0c22c32450060d5ded903b71b18062a5a45a0b9a37b78ac7",
-      "created_at": "2026-12-08T01:29:27.977Z"
+      "content_hash": "836bf9a36fd7edbfac61695bc7263a156cf357e196fe4ab8a007785b82cd1cd7",
+      "created_at": "2026-12-09T02:56:05.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -50375,8 +50375,8 @@
       "title": "Content & Information Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-content-information-intelligence-tauri-apps-tauri-core-invarian.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "044c1a1fd9e7b6906082518fcb0a7d1beabc0c820fe67e305b1db101e1119232",
-      "created_at": "2026-11-28T17:34:14.659Z"
+      "content_hash": "7ef1939ebf619d5c6b211c303fb01d2fba18ae2270eaf7a4c0b429184f860698",
+      "created_at": "2026-12-09T02:55:47.261Z"
     },
     "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
@@ -50384,8 +50384,8 @@
       "title": "Content & Information Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tauri-apps-tauri-learnings-content-information-intelligence-tauri-apps-tauri-lea.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "2ec675efe0aa3b24ec676a87080d6fbf34230afd1d31aa613a52a75f8fc02bf9",
-      "created_at": "2026-11-28T17:34:21.540Z"
+      "content_hash": "0b93f696269dbfdfe9a109c158f410b4dfad8b35643388e428740e86b3dd74bd",
+      "created_at": "2026-12-09T02:56:03.646Z"
     },
     "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-makecindy-cindy-core-invariants",

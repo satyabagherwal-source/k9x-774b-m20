@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T02:44:52.160Z",
+  "last_updated": "2026-12-09T02:55:55.329Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "f864572d591327426d35ff2492b5368f892faa5e399b6b25b13e3bf5c315e6f4",
-      "verified_at": "2026-12-08T01:29:21.998Z",
+      "content_hash": "8023712fba5b412f0e3a374cf09404287ed89f7730221ed3883ed881f1674f6b",
+      "verified_at": "2026-12-09T02:55:55.328Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:29:21.998Z"
+      "last_updated": "2026-12-09T02:55:55.328Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "14490bb36665e7a626281db0769bc08143aec44de8f2ea0144a1dcb3950b72fb",
-      "verified_at": "2026-12-06T01:50:48.396Z",
+      "content_hash": "dca646a675dbe18c0286a4002183a782fb819c86cdc306f0ed855ed8d450b0ef",
+      "verified_at": "2026-12-09T02:55:46.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T01:50:48.396Z"
+      "last_updated": "2026-12-09T02:55:46.517Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",
@@ -18861,14 +18861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
-      "content_hash": "56e28ca338cec92bb918336d7608ba215395096fb21cd838351223f1964a31f2",
-      "verified_at": "2026-12-04T12:12:51.205Z",
+      "content_hash": "402f07f98e53292039c6435db6ebf03286d58b73704cf302966c102f80358933",
+      "verified_at": "2026-12-09T02:55:39.329Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T12:12:51.205Z"
+      "last_updated": "2026-12-09T02:55:39.329Z"
     },
     "onehumanbeing/esp32-iphone-agent": {
       "repository": "onehumanbeing/esp32-iphone-agent",
