@@ -4,24 +4,24 @@
 {
   "source_repository": "watchexec/watchexec",
   "source_url": "https://github.com/watchexec/watchexec",
-  "source_version": "29a833d4",
+  "source_version": "cbf9b247",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T16:35:21.405Z",
+  "timestamp": "2026-12-09T07:45:57.872Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-watchexec-watchexec",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `29a833d4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T16:35:21.405Z`  
+> **Provenance**: Harvested from [watchexec/watchexec](https://github.com/watchexec/watchexec) (Revision: `cbf9b247`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T07:45:57.872Z`  
 > **Learning ID**: `learn-github-watchexec-watchexec`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from watchexec/watchexec:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T16:35:19.677Z  
+> **Harvest Timestamp**: 2026-12-09T07:45:56.129Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7394 stars
+- **Stars / Engagement**: 7466 stars
 
 ---
 
@@ -1175,132 +1175,243 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7371c48b` (2026-12-02)
-**Commit Message**: test(cli): use a controlling terminal for the initial events fixture
+### Incident Patch 1: `2ac0e7d5` (2026-12-09)
+**Commit Message**: fix(cli): take the byte count argument in the file_read filter
 
-A wrapped command can cause EOF on macOS if the test's PTY has no
-controlling process. Give watchexec a controlling terminal, read shutdown
-output, and close interactive input after cooked mode is restored.
+file_read is documented and implemented as file_read(bytes), popping
+the byte count from its arguments, but was declared with no arguments.
+Programs calling file_read(n) failed to compile, and calling file_read
+with no arguments panicked the filter program thread when it went to
+read the missing argument. Declare its argument.
 
-AI assistance: OpenAI Codex.
-
-**File**: `crates/cli/integration/initial-events-clear-unix.sh` (modified, +48/-14)
+**File**: `crates/cli/src/filterer/parse/tests.rs` (modified, +19/-0)
 ```diff
-@@ -5,6 +5,7 @@ set -euo pipefail
- export WATCHEXEC_BIN=${WATCHEXEC_BIN:-watchexec}
- python3 - <<'PY'
- import errno
-+import fcntl
- import os
- import pty
- import re
-@@ -19,6 +20,10 @@ from pathlib import Path
- clear_sequence = re.compile(rb"\x1b\[(?:2|3)J|\x1bc")
+@@ -100,6 +100,25 @@ fn file_size() {
+ 	fails("1 | file_size");
+ }
  
- 
-+def set_controlling_terminal():
-+    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
++#[test]
++fn file_read() {
++	let dir = tempfile::tempdir().unwrap();
++	let file = dir.path().join("hello");
++	std::fs::write(&file, "hello world").unwrap();
++	let file = quote(&file);
 +
++	passes(&format!(r#"{file} | file_read(5) == "hello""#));
++	passes(&format!(r#"{file} | file_read(100) == "hello world""#));
++	passes(&format!(r#"{file} | file_read(0) == """#));
++	passes(&format!(
++		"{} | file_read(5) == null",
++		quote(&dir.path().join("missing"))
++	));
++	fails(&format!("{file} | file_read(-1)"));
++	fails(&format!(r#"{file} | file_read("5")"#));
++	fails("1 | file_read(5)");
++}
 +
- def check(clear_mode, startup_signal=False, interactive_start=False):
-     with tempfile.TemporaryDirectory() as fixture:
-         watched = Path(fixture)
-@@ -50,6 +55,8 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
-                  "--color=never", *extra, "-n", "--", "sh", "-c", "sleep 2"],
-                 stdin=slave, stdout=slave, stderr=slave,
-                 env=environment,
-+                # macOS can report EOF after the wrapped command exits if the PTY has no controlling process.
-+                start_new_session=True, preexec_fn=set_controlling_terminal,
-             )
-         except BaseException:
-             os.close(master)
-@@ -60,6 +67,16 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
-         selector = selectors.DefaultSelector()
-         selector.register(master, selectors.EVENT_READ)
+ #[test]
+ fn file_meta() {
+ 	let dir = tempfile::tempdir().unwrap();
+```
+
+**File**: `crates/cli/src/filterer/proglib/file.rs` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
+ 	[
+ 		(
+ 			"file_read",
+-			v(0),
++			v(1),
+ 			Native::new({
+ 				move |_, (mut ctx, val)| {
+ 					let path = match &val {
+```
+
+---
+
+### Incident Patch 2: `b9bf2f5b` (2026-12-09)
+**Commit Message**: fix(deps): correct stale rust-version declarations to match locked dependencies
+
+**File**: `crates/bosion/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/bosion"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
  
-+        def read_output():
-+            try:
-+                chunk = os.read(master, 65536)
-+            except OSError as error:
-+                if error.errno != errno.EIO:
-+                    raise
-+                return False
-+            output.extend(chunk)
-+            return bool(chunk)
+-rust-version = "1.64.0"
++rust-version = "1.88.0"
+ edition = "2021"
+ 
+ [dependencies]
+```
+
+**File**: `crates/events/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-events"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.61.0"
++rust-version = "1.91.0"
+ edition = "2021"
+ 
+ [dependencies.notify-types]
+```
+
+**File**: `crates/filterer/globset/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.61.0"
++rust-version = "1.91.0"
+ edition = "2021"
+ 
+ [dependencies]
+```
+
+**File**: `crates/filterer/ignore/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.61.0"
++rust-version = "1.91.0"
+ edition = "2021"
+ 
+ [dependencies]
+```
+
+**File**: `crates/lib/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@ homepage = "https://watchexec.github.io"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.61.0"
++rust-version = "1.91.0"
+ edition = "2021"
+ 
+ [dependencies]
+```
+
+**File**: `crates/project-origins/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/project-origins"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.58.0"
++rust-version = "1.85.0"
+ edition = "2021"
+ 
+ [dependencies]
+```
+
+**File**: `crates/signals/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-signals"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.61.0"
++rust-version = "1.77.0"
+ edition = "2021"
+ 
+ [package.metadata.docs.rs]
+```
+
+**File**: `crates/supervisor/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ documentation = "https://docs.rs/watchexec-supervisor"
+ repository = "https://github.com/watchexec/watchexec"
+ readme = "README.md"
+ 
+-rust-version = "1.87.0"
++rust-version = "1.91.0"
+ edition = "2021"
+ 
+ [package.metadata.docs.rs]
+```
+
+---
+
+### Incident Patch 3: `e4f56285` (2026-12-09)
+**Commit Message**: fix(cli): apply updates through the printout, printerr, and log filters
+
+These filters print or log their input and pass it through. Used on the
+left of an update (`printout |= f`), they printed the value but then
+returned it unchanged instead of applying the update to it, unlike
+jaq's own debug and stderr. Apply the update to the value.
+
+**File**: `crates/cli/src/filterer/parse/tests.rs` (modified, +8/-0)
+```diff
+@@ -210,3 +210,11 @@ fn log_passes_the_value_through() {
+ 	fails(r#"log("loud")"#);
+ 	fails("log(1)");
+ }
 +
-         def read_until(condition, stage, probe_marker=False):
-             deadline = time.monotonic() + 10
-             while not condition():
-@@ -69,14 +86,8 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
-                     ready_marker.write_text("ready")
-                 if not selector.select(min(remaining, .05) if probe_marker else remaining):
-                     continue
--                try:
--                    chunk = os.read(master, 65536)
--                except OSError as error:
--                    if error.errno != errno.EIO:
--                        raise
--                    chunk = b""
--                assert chunk, f"PTY closed at {stage}: {output!r}"
--                output.extend(chunk)
-+                readable = read_output()
-+                assert readable, f"PTY closed at {stage}: {output!r}"
- 
-         def wait_for_run(count):
-             read_until(lambda: output.count(b"[Command was successful]") >= count,
-@@ -119,14 +130,37 @@ def check(clear_mode, startup_signal=False, interactive_start=False):
-             assert str(existing).encode() not in second, "Initial path was replayed"
-         finally:
-             process.terminate()
-+            deadline = time.monotonic() + 5
-+            send_terminal_eof = interactive_start
-             try:
--                process.wait(timeout=5)
-+                # Keep draining shutdown logs while watchexec exits.
-+                while process.poll() is None:
-+                    remaining = deadline - time.monotonic()
-+                    if remaining <= 0:
-+                        break
-+                    if selector.select(min(remaining, .05)) and not read_output():
-+                        break
-+                    if send_terminal_eof:
-+                        # Once cooked mode is restored, release any pending stdin read.
-+                        try:
-+                            settings = termios.tcgetattr(master)
-+                            if settings[3] & termios.ICANON:
-+                                os.write(master, settings[6][termios.VEOF])
-+                                send_terminal_eof = False
-+                        except (OSError, termios.error) as error:
-+                            if error.args[0] != errno.EIO:
-+                                raise
-+                            break
-+                process.wait(timeout=max(0, deadline - time.monotonic()))
-             except subprocess.TimeoutExpired:
--                process.kill()
--                process.wait(timeout=5)
--            selector.close()
--            os.close(master)
--        assert process.returncode == 0, process.returncode
-+                pass
-+            finally:
-+                if process.poll() is None:
-+                    process.kill()
-+                    process.wait(timeout=5)
-+                selector.close()
-+                os.close(master)
-+        assert process.returncode == 0, f"watchexec exited with {process.returncode}: {output!r}"
-         case = f"{clear_mode} with delayed startup and signal" if startup_signal else clear_mode
-         if interactive_start:
-             case = f"{clear_mode} with postponed interactive first start"
++#[test]
++fn updates_go_through_printing_and_logging() {
++	passes(r#"(1 | log("debug") |= . + 1) == 2"#);
++	passes("(1 | printout |= . + 1) == 2");
++	passes("(1 | printerr |= . + 1) == 2");
++	passes(r#"({"a": 1} | .a |= (log("info") | . + 1)) == {"a": 2}"#);
++}
+```
+
+**File**: `crates/cli/src/filterer/proglib/output.rs` (modified, +6/-8)
+```diff
+@@ -35,12 +35,10 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
+ 				// passthrough
+ 				Box::new(once(Ok(val)))
+ 			})
+-			.with_update(|_, (mut ctx, val), _| {
++			.with_update(|_, (mut ctx, val), update| {
+ 				let level = ctx.pop_var();
+ 				log_action!(level, val);
+-
+-				// passthrough
+-				Box::new(once(Ok(val)))
++				update(val)
+ 			}),
+ 		),
+ 		(
+@@ -50,9 +48,9 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
+ 				println!("{val}");
+ 				Box::new(once(Ok(val)))
+ 			})
+-			.with_update(|_, (_, val), _| {
++			.with_update(|_, (_, val), update| {
+ 				println!("{val}");
+-				Box::new(once(Ok(val)))
++				update(val)
+ 			}),
+ 		),
+ 		(
+@@ -62,9 +60,9 @@ pub fn funs() -> [Filter<Native<jaq_json::Val>>; 3] {
+ 				eprintln!("{val}");
+ 				Box::new(once(Ok(val)))
+ 			})
+-			.with_update(|_, (_, val), _| {
++			.with_update(|_, (_, val), update| {
+ 				eprintln!("{val}");
+-				Box::new(once(Ok(val)))
++				update(val)
+ 			}),
+ 		),
+ 	]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1187** (2026-12-01): docs(lib): describe event delivery during watch changes (@Boulea7)
-- **PR #1184** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.90.5 (@dependabot[bot])
-- **PR #1183** (2026-11-21): Fix allowlist gitignores at any level (@noc7c9)
-- **PR #1182** (2026-11-21): fix: make events on watched directory roots still match filters (@akesson)
-- **PR #1180** (2026-11-21): fix(cli): trim the extensions given to --exts (@HarpeLm)
-- **PR #1178** (closed): chore(deps): bump taiki-e/install-action from 2.87.22 to 2.90.3 (@dependabot[bot])
+- **PR #1206** (2026-12-09): chore(deps): update process-wrap to 11.1.0 and clearscreen to 5.0.1 (@passcod)
+- **PR #1204** (2026-12-09): chore(deps): update process-wrap to 11.0.0 (@passcod)
+- **PR #1203** (2026-12-09): chore(deps): update jaq to jaq-core 3, jaq-std 3, jaq-json 2 (@passcod)
+- **PR #1202** (2026-12-09): chore(deps): update notify to 9.0.0 (@passcod)
+- **PR #1201** (2026-12-09): chore(deps): allow windows-sys up to 0.101 (@passcod)
+- **PR #1200** (2026-12-09): chore(deps): update nix to 0.32.0 (@passcod)
 
 ---
 
@@ -1320,73 +1431,49 @@ AI assistance: OpenAI Codex.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(cli): use a controlling terminal for the initial events fixture
+## X. cli): take the byte count argument in the file_read filter
 
 **RULE**:
-When implementing operations in `crates/cli/integration/initial-events-clear-unix.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/filterer/parse/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7371c48b`: test(cli): use a controlling terminal for the initial events fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ac0e7d5`: cli): take the byte count argument in the file_read filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/integration/initial-events-clear-unix.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/filterer/parse/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-import fcntl
-def set_controlling_terminal():
-    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+#[test]
+fn file_read() {
+	let dir = tempfile::tempdir().unwrap();
+	let file = dir.path().join("hello");
+	std::fs::write(&file, "hello world").unwrap();
+	let file = quote(&file);
 
+	passes(&format!(r#"{file} | file_read(5) == "hello""#));
+	passes(&format!(r#"{file} | file_read(100) == "hello world""#));
+	passes(&format!(r#"{file} | file_read(0) == """#));
+	passes(&format!(
+		"{} | file_read(5) == null",
+		quote(&dir.path().join("missing"))
+	));
+	fails(&format!("{file} | file_read(-1)"));
+	fails(&format!(r#"{file} | file_read("5")"#));
+	fails("1 | file_read(5)");
+}
 
-                # macOS can report EOF after the wrapped command exits if the PTY has no controlling process.
-                start_new_session=True, preexec_fn=set_controlling_terminal,
-        def read_output():
-            try:
-                chunk = os.read(master, 65536)
-            except OSError as error:
-                if error.errno != errno.EIO:
-                    raise
-                return False
-            output.extend(chunk)
-            return bool(chunk)
-
-                readable = read_output()
-                assert readable, f"PTY closed at {stage}: {output!r}"
-            deadline = time.monotonic() + 5
-            send_terminal_eof = interactive_start
-                # Keep draining shutdown logs while watchexec exits.
-                while process.poll() is None:
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        break
-                    if selector.select(min(remaining, .05)) and not read_output():
-                        break
-                    if send_terminal_eof:
-                        # On
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                try:
-                    chunk = os.read(master, 65536)
-                except OSError as error:
-                    if error.errno != errno.EIO:
-                        raise
-                    chunk = b""
-                assert chunk, f"PTY closed at {stage}: {output!r}"
-                output.extend(chunk)
-                process.wait(timeout=5)
-                process.kill()
-                process.wait(timeout=5)
-            selector.close()
-            os.close(master)
-        assert process.returncode == 0, process.returncode
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7371c48b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ac0e7d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

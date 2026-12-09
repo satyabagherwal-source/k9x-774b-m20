@@ -17423,3 +17423,6 @@
 | `CYCLE-20261209-CGEJ` | `2026-12-09T07:35:09.835Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13078` | Yes (`d5800058...`) |
 | `CYCLE-20261209-CJ89` | `2026-12-09T07:35:13.497Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13079` | Yes (`24f3552b...`) |
 | `CYCLE-20261209-CPPB` | `2026-12-09T07:35:21.887Z` | `datalevin/datalevin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13080` | Yes (`6105b3c5...`) |
+| `CYCLE-20261209-QAE4` | `2026-12-09T07:45:55.228Z` | `inworld/voice-isolator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md` | Yes (`1619ef6f...`) |
+| `CYCLE-20261209-QC76` | `2026-12-09T07:45:57.570Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13081` | Yes (`9fd4985b...`) |
+| `CYCLE-20261209-QITW` | `2026-12-09T07:46:06.164Z` | `openyurtio/openyurt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13082` | Yes (`d5e14d11...`) |

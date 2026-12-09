@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:35:21.903Z",
+  "last_updated": "2026-12-09T07:46:06.180Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4371,14 +4371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
-      "verified_at": "2026-12-02T16:35:21.149Z",
+      "content_hash": "9fd4985b022b5f3fb0e72dadf448523aac6f438b89bb1fd401e072d024d96e10",
+      "verified_at": "2026-12-09T07:45:57.583Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T16:35:21.149Z"
+      "last_updated": "2026-12-09T07:45:57.583Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -6966,14 +6966,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openyurtio-openyurt",
-      "content_hash": "f7abfd6651372e3b85500acb2725acc01a487f9046ce1c046f593a9796962b51",
-      "verified_at": "2026-11-25T00:16:52.297Z",
+      "content_hash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
+      "verified_at": "2026-12-09T07:46:06.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T00:16:52.297Z"
+      "last_updated": "2026-12-09T07:46:06.179Z"
     },
     "slatedb/slatedb": {
       "repository": "slatedb/slatedb",
@@ -19491,14 +19491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inworld-voice-isolator",
-      "content_hash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
-      "verified_at": "2026-12-04T18:40:03.049Z",
+      "content_hash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
+      "verified_at": "2026-12-09T07:45:55.243Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T18:40:03.049Z"
+      "last_updated": "2026-12-09T07:45:55.243Z"
     },
     "Reson8/Rumble-2-Flash": {
       "repository": "Reson8/Rumble-2-Flash",

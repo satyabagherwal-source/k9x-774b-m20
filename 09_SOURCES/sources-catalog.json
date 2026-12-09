@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "29a833d4",
+    "sourceVersion": "cbf9b247",
     "license": "Apache-2.0",
-    "contentHash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
-    "lastHarvestedAt": "2026-12-02T16:35:21.141Z",
+    "contentHash": "9fd4985b022b5f3fb0e72dadf448523aac6f438b89bb1fd401e072d024d96e10",
+    "lastHarvestedAt": "2026-12-09T07:45:57.575Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -4563,10 +4563,10 @@
     "repository": "openyurtio/openyurt",
     "platform": "github",
     "sourceUrl": "https://github.com/openyurtio/openyurt",
-    "sourceVersion": "4840e2d1",
+    "sourceVersion": "5ff5a27b",
     "license": "Apache-2.0",
-    "contentHash": "f7abfd6651372e3b85500acb2725acc01a487f9046ce1c046f593a9796962b51",
-    "lastHarvestedAt": "2026-11-25T00:16:52.280Z",
+    "contentHash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
+    "lastHarvestedAt": "2026-12-09T07:46:06.170Z",
     "learningId": "learn-github-openyurtio-openyurt"
   },
   "slatedb-slatedb": {
@@ -12935,8 +12935,8 @@
     "sourceUrl": "https://huggingface.co/inworld/voice-isolator",
     "sourceVersion": "hf-inworld-voice-isolator",
     "license": "Open-Source",
-    "contentHash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
-    "lastHarvestedAt": "2026-12-04T18:40:03.039Z",
+    "contentHash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
+    "lastHarvestedAt": "2026-12-09T07:45:55.234Z",
     "learningId": "learn-huggingface-inworld-voice-isolator"
   },
   "hf-reson8-rumble-2-flash": {

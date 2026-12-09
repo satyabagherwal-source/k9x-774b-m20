@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:35:21.900Z",
-  "total_cycles_completed": 16467,
-  "total_learnings_persisted": 16467,
-  "total_rules_promoted": 14168,
+  "last_updated": "2026-12-09T07:46:06.176Z",
+  "total_cycles_completed": 16470,
+  "total_learnings_persisted": 16470,
+  "total_rules_promoted": 14170,
   "history": [
-    {
-      "timestamp": "2026-12-08T19:03:30.269Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:03:31.857Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:13:58.193Z",
-      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T19:14:08.656Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T07:35:21.900Z",
       "repository": "datalevin/datalevin",
       "learningId": "learn-github-datalevin-datalevin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:45:55.241Z",
+      "repository": "inworld/voice-isolator",
+      "learningId": "learn-huggingface-inworld-voice-isolator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:45:57.580Z",
+      "repository": "watchexec/watchexec",
+      "learningId": "learn-github-watchexec-watchexec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:46:06.176Z",
+      "repository": "openyurtio/openyurt",
+      "learningId": "learn-github-openyurtio-openyurt",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

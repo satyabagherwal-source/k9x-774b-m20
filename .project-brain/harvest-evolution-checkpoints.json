@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:35:29.567Z",
+  "last_updated": "2026-12-09T07:46:13.937Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -973,7 +973,7 @@
       "staged_for_review": 1
     },
     "openyurtio-openyurt-learnings.md": {
-      "processed_at": "2026-11-25T00:17:27.783Z",
+      "processed_at": "2026-12-09T07:46:12.426Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3488,7 +3488,7 @@
       "staged_for_review": 0
     },
     "hf-inworld-voice-isolator-learnings.md": {
-      "processed_at": "2026-12-04T18:40:16.698Z",
+      "processed_at": "2026-12-09T07:46:11.817Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3663,7 +3663,7 @@
       "staged_for_review": 0
     },
     "watchexec-watchexec-learnings.md": {
-      "processed_at": "2026-12-02T16:35:37.759Z",
+      "processed_at": "2026-12-09T07:46:09.950Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4638,7 +4638,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9174,
+  "total_dossiers_evaluated": 9177,
   "total_canonical_promoted": 830,
-  "total_staged_for_review": 6886
+  "total_staged_for_review": 6888
 }

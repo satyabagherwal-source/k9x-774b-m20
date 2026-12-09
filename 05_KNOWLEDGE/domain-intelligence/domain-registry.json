@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:35:29.078Z",
-  "total_records": 3667,
+  "last_updated": "2026-12-09T07:46:13.484Z",
+  "total_records": 3669,
   "domains": {
     "A": {
       "total": 36,
@@ -2154,7 +2154,7 @@
       ]
     },
     "H": {
-      "total": 928,
+      "total": 930,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3083,7 +3083,9 @@
         "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-core-in",
         "domain_intelligence-technical-construction-intelligence-googleanalytics-google-analytics-mcp-learnin",
         "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant"
       ]
     },
     "I": {
@@ -34230,8 +34232,8 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-research-knowledge-intelligence-inworld-voice-isolator.md",
       "repository": "inworld/voice-isolator",
-      "content_hash": "f6598787e10545e5d313ed0fd829446f813f5fd8b6208dba3b8931dedbfcdd5f",
-      "created_at": "2026-12-04T18:40:03.361Z"
+      "content_hash": "6f503c3806997bfb459976a9e66622d8c6d3ec9d2df64a43f3a600b9b38071cb",
+      "created_at": "2026-12-09T07:45:55.516Z"
     },
     "DOM-E-DB6AB3E1": {
       "record_id": "DOM-E-DB6AB3E1",
@@ -34287,8 +34289,8 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-learnings-research-knowledge-intelligence-hf-inworld-v.md",
       "repository": "hf-inworld-voice-isolator-learnings",
-      "content_hash": "1316f5790c3f24e70dddf9a52e7a94b15007c1809f7c0c57d390935624c2ee13",
-      "created_at": "2026-12-04T18:40:17.065Z"
+      "content_hash": "9c7787b27e5ff72e4d358c69b8c4b20c065f9eb8ea606a8ba0c7c75fd579d663",
+      "created_at": "2026-12-09T07:46:12.156Z"
     },
     "DOM-D-7AF79394": {
       "record_id": "DOM-D-7AF79394",
@@ -39190,8 +39192,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "d556f57e7d90d45c370937e1d337324d65982e6084917163c7a4de774b87577c",
-      "created_at": "2026-12-02T16:35:21.630Z"
+      "content_hash": "4344263531d2be436e7da161fa34ab119783b8549054e2430880c1ea3d0824db",
+      "created_at": "2026-12-09T07:45:58.122Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -39199,8 +39201,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "a63a8aced5f048af810753dba96a00c778219ef0b8761d25f856a5291194baf2",
-      "created_at": "2026-12-02T16:35:38.376Z"
+      "content_hash": "cd99616eed9491e97014b1f1b4a68b519525d9683ce89254d2641001698c8300",
+      "created_at": "2026-12-09T07:46:11.346Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -64069,6 +64071,24 @@
       "repository": "yazinsai-openoats-learnings",
       "content_hash": "ae87e1e95f08c931f08062577424749e168936cbfd08d8be14f17cf137076e6f",
       "created_at": "2026-12-09T07:11:30.955Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openyurtio/openyurt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-technical-construction-intelligence-openyurtio-openyurt-core.md",
+      "repository": "openyurtio/openyurt",
+      "content_hash": "1c7939a054e1008c87a98024fb4cdb020dd67226ca363b491e3207e21d75d4d2",
+      "created_at": "2026-12-09T07:46:06.747Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openyurtio-openyurt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-learnings-technical-construction-intelligence-openyurtio-ope.md",
+      "repository": "openyurtio-openyurt-learnings",
+      "content_hash": "ff50d32184958af0d2b6ba9bd687bf35510474c4f36d262fcffb2457f923bfc4",
+      "created_at": "2026-12-09T07:46:13.484Z"
     }
   }
 }

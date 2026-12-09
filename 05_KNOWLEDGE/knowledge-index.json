@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:35:29.343Z",
+  "last_updated": "2026-12-09T07:46:13.735Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32830,
+  "total_items": 32837,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -308888,7 +308888,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "7f8fbc38fcc5e99a5bb0ddbb3ec580564bfb2892927910f49d7218d770e41bcb",
+      "content_hash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
       "dossier_path": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "promoted_rules": [],
@@ -308897,7 +308897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T18:40:02.702Z",
+      "verified_at": "2026-12-09T07:45:54.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308914,9 +308914,9 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "repository": "inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "f6598787e10545e5d313ed0fd829446f813f5fd8b6208dba3b8931dedbfcdd5f",
+      "content_hash": "6f503c3806997bfb459976a9e66622d8c6d3ec9d2df64a43f3a600b9b38071cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:40:03.361Z"
+      "persisted_at": "2026-12-09T07:45:55.516Z"
     },
     "rule-9327": {
       "learning_id": "rule-9327",
@@ -308978,9 +308978,9 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "repository": "hf-inworld-voice-isolator-learnings",
       "source_version": "HEAD",
-      "content_hash": "1316f5790c3f24e70dddf9a52e7a94b15007c1809f7c0c57d390935624c2ee13",
+      "content_hash": "9c7787b27e5ff72e4d358c69b8c4b20c065f9eb8ea606a8ba0c7c75fd579d663",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T18:40:17.065Z"
+      "persisted_at": "2026-12-09T07:46:12.156Z"
     },
     "candidate_directive-fix-typos": {
       "item_id": "candidate_directive-fix-typos",
@@ -329243,8 +329243,8 @@
       "slug": "watchexec-watchexec",
       "platform": "github",
       "source_url": "https://github.com/watchexec/watchexec",
-      "source_version": "29a833d4",
-      "content_hash": "362875d29aaad847e0cead98583ab5791100bcba40ec617b8fb40454f859c6b6",
+      "source_version": "cbf9b247",
+      "content_hash": "9fd4985b022b5f3fb0e72dadf448523aac6f438b89bb1fd401e072d024d96e10",
       "dossier_path": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/watchexec-watchexec-learnings.md",
       "promoted_rules": [
@@ -329257,6 +329257,11 @@
           "number": 11807,
           "title": "test(cli): use a controlling terminal for the initial events fixture",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13081,
+          "title": "take the byte count argument in the file_read filter",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -329264,7 +329269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T16:35:20.872Z",
+      "verified_at": "2026-12-09T07:45:57.275Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329306,10 +329311,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "repository": "watchexec/watchexec",
-      "source_version": "29a833d4",
-      "content_hash": "d556f57e7d90d45c370937e1d337324d65982e6084917163c7a4de774b87577c",
+      "source_version": "cbf9b247",
+      "content_hash": "4344263531d2be436e7da161fa34ab119783b8549054e2430880c1ea3d0824db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T16:35:21.630Z"
+      "persisted_at": "2026-12-09T07:45:58.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec",
@@ -329318,10 +329323,10 @@
       "relative_path": "08_VERIFICATION/watchexec-watchexec-verification-protocol-empirical-defect-shield-for-watchexec-.md",
       "title": "Verification Protocol: Empirical Defect Shield for watchexec/watchexec",
       "repository": "watchexec/watchexec",
-      "source_version": "29a833d4",
-      "content_hash": "422d5ffe921e00025373f0fd1a37d2dc316f92b3a0169ad77578de0da374f50b",
+      "source_version": "cbf9b247",
+      "content_hash": "4b83c484e76bd7b7079b56762c335e6aa15b8acb85f21bb0f223da25b5594937",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:35:21.844Z"
+      "persisted_at": "2026-12-09T07:45:58.362Z"
     },
     "rule-9789": {
       "learning_id": "rule-9789",
@@ -329421,9 +329426,9 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "a63a8aced5f048af810753dba96a00c778219ef0b8761d25f856a5291194baf2",
+      "content_hash": "cd99616eed9491e97014b1f1b4a68b519525d9683ce89254d2641001698c8300",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T16:35:38.376Z"
+      "persisted_at": "2026-12-09T07:46:11.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-watchexec-watchexec-learnings",
@@ -329433,9 +329438,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for watchexec-watchexec-learnings",
       "repository": "watchexec-watchexec-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7afaa8a68c093c29822e0f28f21d0bb0191234551e3ee6aee1f0cb3fca0ed7e",
+      "content_hash": "997277aac6b0d7dd3d5f75605749abab6852f459a36c332bd6407d056a2df20c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T16:35:38.602Z"
+      "persisted_at": "2026-12-09T07:46:11.585Z"
     },
     "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app": {
       "item_id": "candidate_directive-mobile-stop-saving-a-sheet-from-crashing-the-app",
@@ -355027,14 +355032,19 @@
       "slug": "openyurtio-openyurt",
       "platform": "github",
       "source_url": "https://github.com/openyurtio/openyurt",
-      "source_version": "4840e2d1",
-      "content_hash": "f7abfd6651372e3b85500acb2725acc01a487f9046ce1c046f593a9796962b51",
+      "source_version": "5ff5a27b",
+      "content_hash": "d5e14d115f4ef50eab091293dd919293f40997261f9049eeb47b3e780b3a6352",
       "dossier_path": "07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md",
       "promoted_rules": [
         {
           "number": 10397,
           "title": "only report tunnel endpoints as v1alpha1 activeEndpoint",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13082,
+          "title": "build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -355043,7 +355053,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T00:16:52.049Z",
+      "verified_at": "2026-12-09T07:46:05.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -355097,10 +355107,10 @@
       "relative_path": "08_VERIFICATION/openyurtio-openyurt-verification-protocol-empirical-defect-shield-for-openyurtio.md",
       "title": "Verification Protocol: Empirical Defect Shield for openyurtio/openyurt",
       "repository": "openyurtio/openyurt",
-      "source_version": "4840e2d1",
-      "content_hash": "789afeabebacb65c05894c778607356d7badef78c4947c4ba323fd99184a14b8",
+      "source_version": "5ff5a27b",
+      "content_hash": "f33780d81d2bfd3fb5e34b965d0d6516a6825d01f5bd87ee9618701e436176a4",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T00:16:52.895Z"
+      "persisted_at": "2026-12-09T07:46:06.990Z"
     },
     "candidate_directive-ohos-clean-up-text-selection-resources-in-ondestroy": {
       "item_id": "candidate_directive-ohos-clean-up-text-selection-resources-in-ondestroy",
@@ -355146,9 +355156,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openyurtio-openyurt-learnings",
       "repository": "openyurtio-openyurt-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2943767dbf821535b7ecf00ff6dd170d87ed86e69116494008b7a5e98f72715",
+      "content_hash": "5382b04c0dba0bdf2a7b83f6b8bd56d59cc521f2eb69510ff081e0cfc1b360ff",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T00:17:28.655Z"
+      "persisted_at": "2026-12-09T07:46:13.735Z"
     },
     "rule-10398": {
       "learning_id": "rule-10398",
@@ -457105,6 +457115,94 @@
       "content_hash": "a44dfb104bb4396a35e88b84868e2f6ebded230afb6fd615f96b5f3e8ed55020",
       "domain_letter": "D",
       "persisted_at": "2026-12-09T07:35:22.196Z"
+    },
+    "rule-13081": {
+      "learning_id": "rule-13081",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13081,
+      "title": "take the byte count argument in the file_read filter",
+      "source_url": "https://github.com/watchexec/watchexec",
+      "source_version": "cbf9b247",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:45:57.275Z"
+    },
+    "candidate_directive-take-the-byte-count-argument-in-the-file_read-filter": {
+      "item_id": "candidate_directive-take-the-byte-count-argument-in-the-file_read-filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QCFK-take-the-byte-count-argument-in-the-file_read-filter.md",
+      "title": "take the byte count argument in the file_read filter",
+      "repository": "watchexec/watchexec",
+      "source_version": "cbf9b247",
+      "content_hash": "ceecfab84b92805cf24cf7eda0cd2bdf80158700379babcf5e7f576f276c8218",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:45:57.873Z"
+    },
+    "rule-13082": {
+      "learning_id": "rule-13082",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13082,
+      "title": "build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0",
+      "source_url": "https://github.com/openyurtio/openyurt",
+      "source_version": "5ff5a27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:46:05.872Z"
+    },
+    "candidate_directive-build-deps-bump-crate-ci-typos-from-1-52-0-to-1-53-0": {
+      "item_id": "candidate_directive-build-deps-bump-crate-ci-typos-from-1-52-0-to-1-53-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QOAA-build-deps-bump-crate-ci-typos-from-1-52-0-to-1-53-0.md",
+      "title": "build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0",
+      "repository": "openyurtio-openyurt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae8b05b22b35287a47c9b2c2cbac8c87ee464788c2ba228d74a6b8b80d6de06d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T07:46:13.238Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-technical-construction-intelligence-openyurtio-openyurt-core.md",
+      "title": "Technical Construction Intelligence: openyurtio/openyurt Core Invariants",
+      "repository": "openyurtio/openyurt",
+      "source_version": "5ff5a27b",
+      "content_hash": "1c7939a054e1008c87a98024fb4cdb020dd67226ca363b491e3207e21d75d4d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T07:46:06.747Z"
+    },
+    "candidate_directive-cli-take-the-byte-count-argument-in-the-file_read-filter": {
+      "item_id": "candidate_directive-cli-take-the-byte-count-argument-in-the-file_read-filter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QMMP-cli-take-the-byte-count-argument-in-the-file_read-filter.md",
+      "title": "cli): take the byte count argument in the file_read filter",
+      "repository": "watchexec-watchexec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e2bc8fc580350ca3c9d45c1e764233516c63734fa230a561160dfa211483e638",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:46:11.090Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openyurtio-openyurt-learnings-technical-construction-intelligence-openyurtio-ope.md",
+      "title": "Technical Construction Intelligence: openyurtio-openyurt-learnings Core Invariants",
+      "repository": "openyurtio-openyurt-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff50d32184958af0d2b6ba9bd687bf35510474c4f36d262fcffb2457f923bfc4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T07:46:13.484Z"
     }
   },
   "ai-builder-brain": {

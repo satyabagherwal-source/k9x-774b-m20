@@ -17456,3 +17456,6 @@ Every entry in this ledger must capture:
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `f8f65b8f` | Multi-dimensional audit evidence | 2026-12-09T07:35:09.840Z |
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `fc3eb71a` | Multi-dimensional audit evidence | 2026-12-09T07:35:13.502Z |
 | `learn-github-datalevin-datalevin` | `https://github.com/datalevin/datalevin` | `b0762925` | Multi-dimensional audit evidence | 2026-12-09T07:35:21.893Z |
+| `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-09T07:45:55.234Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `cbf9b247` | Multi-dimensional audit evidence | 2026-12-09T07:45:57.575Z |
+| `learn-github-openyurtio-openyurt` | `https://github.com/openyurtio/openyurt` | `5ff5a27b` | Multi-dimensional audit evidence | 2026-12-09T07:46:06.170Z |

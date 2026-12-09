@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md`  
 > **Source**: github ([https://github.com/openyurtio/openyurt](https://github.com/openyurtio/openyurt))  
-> **Source Version**: `4840e2d1`  
+> **Source Version**: `5ff5a27b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T00:16:51.114Z  
+> **Timestamp**: 2026-12-09T07:46:04.727Z  
 > **Learning ID**: `learn-github-openyurtio-openyurt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openyurtio-openyurt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openyurtio/openyurt](https://github.com/openyurtio/openyurt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:16:51.109Z  
+> **Harvest Timestamp**: 2026-12-09T07:46:04.723Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenYurt - Extending your native Kubernetes to edge(project under CNCF)
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2008 stars
+- **Stars / Engagement**: 2011 stars
 
 ---
 
@@ -1282,11 +1282,11 @@ func GetMatchingTolerations(taints []v1.Taint, tolerations []v1.Toleration) (boo
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2888** (2026-11-24): **fix(raven): only report tunnel endpoints as v1alpha1 activeEndpoint**
-  *Symptoms*: #### What type of PR is this? /kind bug /sig network  #### What this PR does / why we need it:  When a Gateway is read through `raven.openyurt.io/v1alpha1`, `status.activeEndpoint` can be an L7 proxy endpoint.  `ConvertFrom` in `pkg/apis/raven/v1alpha1/gateway_conversion.go` copied `status.activeEndpoints[0]` without checking its type. The gateway pickup controller keeps proxy and tunnel endpoints in one list sorted by node name, so the first entry may be a proxy. v1alpha1 only models the tunnel gateway.  Changes: - Use the first non-nil active endpoint with `type: tunnel`. Leave `activeEndpoint` nil if there is none. - Remove the early return for a nil `activeEndpoints` list. Previously, a reused destination object kept a stale `activeEndpoint`. This behaviour predates this PR. - Add unit tests for `ConvertTo` and `ConvertFrom`. `pkg/apis/raven/v1alpha1` had no tests before.  v1beta1 (the storage version) and raven-agent, which reads v1beta1, are not affected.  #### Which issue(s) this PR fixes: [Fixes #2887](https://github.com/openyurtio/openyurt/issues/2887)  #### Special notes for your reviewer:  Verified on a live cluster with yurt-manager built from master and from this branch:  | Scenario | v1alpha1 `activeEndpoint` on master | on this PR | |---|---|---| | proxy on node-a, tunnel on node-b | node-a (proxy) | node-b (tunnel) | | node-a is both proxy and tunnel | node-a (proxy) | node-a (tunnel) | | proxy only | node-b (proxy) | empty | | created through v1alpha1 | node-
+- **Issue #2913** (2026-12-08): **build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0**
+  *Symptoms*: Bumps [crate-ci/typos](https://github.com/crate-ci/typos) from 1.52.0 to 1.53.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/crate-ci/typos/releases">crate-ci/typos's releases</a>.</em></p> <blockquote> <h2>v1.53.0</h2> <h2>[1.53.0] - 2026-12-01</h2> <h3>Features</h3> <ul> <li>Updated the dictionary with the <a href="https://redirect.github.com/crate-ci/typos/issues/1639">November 2026</a> changes</li> </ul> <h2>v1.52.2</h2> <h2>[1.52.2] - 2026-11-11</h2> <h3>Compatibility</h3> <ul> <li><em>(pypi)</em> Don't publish wheels for x86</li> </ul> <h2>v1.52.1</h2> <h2>[1.52.1] - 2026-11-09</h2> <h3>Fixes</h3> <ul> <li>Don't correct <code>extraversion</code></li> <li>Don't correct <code>causalities</code></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/crate-ci/typos/blob/main/CHANGELOG.md">crate-ci/typos's changelog</a>.</em></p> <blockquote> <h2>[1.53.0] - 2026-12-01</h2> <h3>Features</h3> <ul> <li>Updated the dictionary with the <a href="https://redirect.github.com/crate-ci/typos/issues/1639">November 2026</a> changes</li> </ul> <h2>[1.52.2] - 2026-11-11</h2> <h3>Compatibility</h3> <ul> <li><em>(pypi)</em> Don't publish wheels for x86</li> </ul> <h2>[1.52.1] - 2026-11-09</h2> <h3>Fixes</h3> <ul> <li>Don't correct <code>extraversion</code></li> <li>Don't correct <code>causalities</code></li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <u
 
-- **Issue #2873** (2026-11-11): **test(yurthub): fix pool scope metadata key format in multiplexer tests**
-  *Symptoms*: poolScopeMetadata is keyed by schema.GroupVersionResource.String() (e.g. "apps/v1, Resource=deployments"), but the tests used the raw ConfigMap value "apps/v1/deployments", so TombstoneAndNilHandling failed its assertion. The concurrent update test also seeded the wrong key format, which triggered GVR cleanup and a nil pointer panic because filterStoreManager was not initialized.  Use gvr.String() keys consistently in the tests, initialize filterStoreManager in the concurrent test, and fix gofmt alignment.  <!--  Thanks for sending a pull request!  Here are some tips for you: https://github.com/openyurtio/openyurt/blob/master/CONTRIBUTING.md  -->  #### What type of PR is this? > Uncomment only one `/kind <>` line, hit enter to put that in a new line, and remove leading whitespace from that line: > /kind bug > /kind documentation > /kind enhancement > /kind good-first-issue > /kind feature > /kind question > /kind design > /sig ai > /sig iot > /sig network > /sig storage  #### What this PR does / why we need it:  #### Which issue(s) this PR fixes: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. --> Fixes #  #### Special notes for your reviewer: <!-- use this label to assign your reviewer /assign @your_reviewer -->  #### Does this PR introduce a user-facing change? <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required: Enter your extended release note in the 
+- **Issue #2912** (2026-12-08): **fix(yurtmanager): require node identity for serving cert CSR approval**
+  *Symptoms*: #### What type of PR is this? /kind bug  #### What this PR does / why we need it: `isYurtTLSServerCert` in `pkg/yurtmanager/controller/csrapprover` auto-approves `kubernetes.io/kubelet-serving` CSRs with `O=system:nodes` and `CN=system:node:<name>`, and only compares the requester with the CN when the requester is itself a node. Any other identity that can create CSRs gets a serving certificate for any node name with whatever SANs it puts in the request. In a kubeadm based cluster that includes every holder of a bootstrap token (`system:node-bootstrapper` is bound to `system:bootstrappers`), and the join token is kept on each edge node in `bootstrap-hub.conf` and the kubeadm join config.  kube-controller-manager signs an approved kubelet-serving CSR without looking at the requester, so the result is a cluster CA signed certificate for DNS names and IPs chosen by the requester, such as `kubernetes.default.svc` or the kube-apiserver address. Upstream Kubernetes leaves kubelet-serving approval manual for exactly this reason.  yurthub requests its serving certificate through its own node client certificate (`pkg/yurthub/certificate/server/server.go`), so for the real caller the requester is always `system:node:<name>` and equals the CN. The generic recognizer now requires that, in `isYurtHubServerCert`. The raven path keeps `isYurtTLSServerCert` as a template check; it already pins the requester to the raven-agent service account before calling it.  #### Which issue(s) this PR fi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1303,215 +1303,309 @@ func GetMatchingTolerations(taints []v1.Taint, tolerations []v1.Toleration) (boo
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4840e2d1` (2026-11-24)
-**Commit Message**: fix(raven): only report tunnel endpoints as v1alpha1 activeEndpoint (#2888)
+### Incident Patch 1: `0c2ff093` (2026-12-08)
+**Commit Message**: build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0 (#2913)
 
-ConvertFrom copied status.activeEndpoints[0] into the v1alpha1
-status.activeEndpoint without checking its type. The gateway pickup
-controller stores proxy and tunnel endpoints in one list sorted by node
-name, so the first entry may be a proxy endpoint. v1alpha1 only models
-the tunnel gateway, so clients reading through v1alpha1 could see a
-proxy node as the active gateway, or an endpoint when only proxies were
-active.
+Bumps [crate-ci/typos](https://github.com/crate-ci/typos) from 1.52.0 to 1.53.0.
+- [Release notes](https://github.com/crate-ci/typos/releases)
+- [Changelog](https://github.com/crate-ci/typos/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/crate-ci/typos/compare/v1.52.0...v1.53.0)
 
-Pick the first non-nil active endpoint whose type is tunnel, and leave
-activeEndpoint nil otherwise. Also drop the early return for a nil
-list, so a reused destination object no longer keeps a stale
-activeEndpoint.
+---
+updated-dependencies:
+- dependency-name: crate-ci/typos
+  dependency-version: 1.53.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Add unit tests for ConvertTo and ConvertFrom.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Co-authored-by: zhenggongcan <[REDACTED_EMAIL]>
-
-**File**: `pkg/apis/raven/v1alpha1/gateway_conversion.go` (modified, +13/-11)
+**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
 ```diff
-@@ -104,19 +104,21 @@ func (src *Gateway) ConvertFrom(srcRaw conversion.Hub) error {
- 			Subnets:   node.Subnets,
- 		})
- 	}
--	if srcRawV1beta1.Status.ActiveEndpoints == nil {
--		klog.Infof("convert from v1beta1 to v1alpha1 for %s", src.Name)
--		return nil
--	}
--	if len(srcRawV1beta1.Status.ActiveEndpoints) < 1 {
--		src.Status.ActiveEndpoint = nil
--	} else {
-+	// v1alpha1 only knows the tunnel gateway, so pick the first active tunnel
-+	// endpoint. ActiveEndpoints is sorted by node name and may also contain
-+	// proxy endpoints, which must not be reported as the v1alpha1 gateway.
-+	src.Status.ActiveEndpoint = nil
-+	for _, ep := range srcRawV1beta1.Status.ActiveEndpoints {
-+		if ep == nil || ep.Type != v1beta1.Tunnel {
-+			continue
-+		}
- 		src.Status.ActiveEndpoint = &Endpoint{
--			NodeName: srcRawV1beta1.Status.ActiveEndpoints[0].NodeName,
--			PublicIP: srcRawV1beta1.Status.ActiveEndpoints[0].PublicIP,
--			UnderNAT: srcRawV1beta1.Status.ActiveEndpoints[0].UnderNAT,
--			Config:   srcRawV1beta1.Status.ActiveEndpoints[0].Config,
-+			NodeName: ep.NodeName,
-+			PublicIP: ep.PublicIP,
-+			UnderNAT: ep.UnderNAT,
-+			Config:   ep.Config,
- 		}
-+		break
- 	}
- 	klog.Infof("convert from v1beta1 to v1alpha1 for %s", src.Name)
- 	return nil
+@@ -28,7 +28,7 @@ jobs:
+       - name: Checkout Actions Repository
+         uses: actions/checkout@v7
+       - name: Check spelling with custom config file
+-        uses: crate-ci/typos@v1.52.0
++        uses: crate-ci/typos@v1.53.0
+         with:
+           config: ./typos.toml
+ 
 ```
 
-**File**: `pkg/apis/raven/v1alpha1/gateway_conversion_test.go` (added, +248/-0)
+---
+
+### Incident Patch 2: `5ff5a27b` (2026-12-08)
+**Commit Message**: Fix kubelet EnvironmentFile parsing in GetNodeName (#2868)
+
+* Initial plan
+
+* Fix kubelet EnvironmentFile parsing
+
+Co-authored-by: zyjhtangtang <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+Co-authored-by: zyjhtangtang <[REDACTED_EMAIL]>
+
+**File**: `pkg/yurtadm/util/edgenode/edgenode.go` (modified, +9/-11)
 ```diff
-@@ -0,0 +1,248 @@
-+/*
-+Copyright 2026 The OpenYurt Authors.
-+
-+Licensed under the Apache License, Version 2.0 (the "License");
-+you may not use this file except in compliance with the License.
-+You may obtain a copy of the License at
-+
-+    http://www.apache.org/licenses/LICENSE-2.0
-+
-+Unless required by applicable law or agreed to in writing, software
-+distributed under the License is distributed on an "AS IS" BASIS,
-+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+See the License for the specific language governing permissions and
-+limitations under the License.
-+*/
-+
-+package v1alpha1
-+
-+import (
-+	"reflect"
-+	"testing"
-+
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+
-+	"github.com/openyurtio/openyurt/pkg/apis/raven/v1beta1"
-+)
-+
-+func TestGatewayConvertTo(t *testing.T) {
-+	selector := &metav1.LabelSelector{MatchLabels: map[string]string{"raven.openyurt.io/gateway": "gw-a"}}
-+	cases := map[string]struct {
-+		src  *Gateway
-+		want *v1beta1.Gateway
-+	}{
-+		"endpoints and active endpoint become tunnel endpoints": {
-+			src: &Gateway{
-+				ObjectMeta: metav1.ObjectMeta{Name: "gw-a"},
-+				Spec: GatewaySpec{
-+					NodeSelector: selector,
-+					ExposeType:   ExposeTypeLoadBalancer,
-+					Endpoints: []Endpoint{
-+						{NodeName: "node-a", UnderNAT: true, Config: map[string]string{"k": "v"}},
-+						{NodeName: "node-b", PublicIP: "1.2.3.4"},
-+					},
-+				},
-+				Status: GatewayStatus{
-+					Nodes: []NodeInfo{
-+						{NodeName: "node-a", PrivateIP: "10.0.0.1", Subnets: []string{"10.244.0.0/24"}},
-+					},
-+					ActiveEndpoint: &Endpoint{NodeName: "node-b", PublicIP: "1.2.3.4"},
-+				},
-+			},
-+			want: &v1beta1.Gateway{
-+				ObjectMeta: metav1.ObjectMeta{Name: "gw-a"},
-+				Spec: v1beta1.GatewaySpec{
-+					NodeSelector: selector,
-+					ExposeType:   v1beta1.ExposeTypeLoadBalancer,
-+					ProxyConfig:  v1beta1.ProxyConfiguration{Replicas: 1},
-+					TunnelConfig: v1beta1.TunnelConfiguration{Replicas: 1},
-+					Endpoints: []v1beta1.Endpoint{
-+						{NodeName: "node-a", UnderNAT: true, Config: map[string]string{"k": "v"},
-+							Type: v1beta1.Tunnel, Port: v1beta1.DefaultTunnelServerExposedPort},
-+						{NodeName: "node-b", PublicIP: "1.2.3.4",
-+							Type: v1beta1.Tunnel, Port: v1beta1.DefaultTunnelServerExposedPort},
-+					},
-+				},
-+				Status: v1beta1.GatewayStatus{
-+					Nodes: []v1beta1.NodeInfo{
-+						{NodeName: "node-a", PrivateIP: "10.0.0.1", Subnets: []string{"10.244.0.0/24"}},
-+					},
-+					ActiveEndpoints: []*v1beta1.Endpoint{
-+						{NodeName: "node-b", PublicIP: "1.2.3.4",
-+							Type: v1beta1.Tunnel, Port: v1beta1.DefaultTunnelServerExposedPort},
-+					},
-+				},
-+			},
+@@ -108,7 +108,7 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
+ 	//2. find --hostname-override in 10-kubeadm.conf
+ 	nodeName, err := GetSingleContentFromFile(kubeadmConfPath, constants.KubeletHostname)
+ 	if nodeName != "" {
+-		nodeName = strings.Split(nodeName, NodeNameSplit)[1]
++		nodeName = strings.SplitN(nodeName, NodeNameSplit, 2)[1]
+ 		return nodeName, nil
+ 	} else {
+ 		klog.V(4).Info("get nodename err: ", err)
+@@ -121,9 +121,12 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
+ 	}
+ 	for _, ef := range environmentFiles {
+ 		ef = parseEnvironmentFilePath(ef)
++		if ef == "" {
++			continue
++		}
+ 		nodeName, err = GetSingleContentFromFile(ef, constants.KubeletHostname)
+ 		if nodeName != "" {
+-			nodeName = strings.Split(nodeName, NodeNameSplit)[1]
++			nodeName = strings.SplitN(nodeName, NodeNameSplit, 2)[1]
+ 			return nodeName, nil
+ 		} else {
+ 			klog.V(4).Info("get nodename err: ", err)
+@@ -139,20 +142,15 @@ func GetNodeName(kubeadmConfPath string) (string, error) {
+ 	return nodeName, nil
+ }
+ 
+-// parseEnvironmentFilePath extracts the file path from a systemd `EnvironmentFile=`
+-// directive, e.g. `EnvironmentFile=-/var/lib/kubelet/kubeadm-flags.env`. It strips the
+-// `EnvironmentFile=` key and the optional leading `-` (which only tells systemd to ignore
+-// the file when it is missing).
+-//
+-// Using strings.Split(directive, "-")[1] here was unsafe: it panics when the directive
+-// contains no "-" (e.g. `EnvironmentFile=/opt/kubelet/config.env`), and it truncates paths
+-// that contain a hyphen such as the kubeadm default `kubeadm-flags.env`.
++// parseEnvironmentFilePath extracts a path from a systemd EnvironmentFile directive,
++// removing the directive key and optional leading "-" while preserving hyphens in the path.
+ func parseEnvironmentFilePath(directive string) string {
+ 	path := directive
+ 	if i := strings.IndexByte(path, '='); i >= 0 {
+ 		path = path[i+1:]
+ 	}
+-	return strings.TrimPrefix(strings.TrimSpace(path), "-")
++	path = strings.TrimPrefix(strings.TrimSpace(path), "-")
++	return strings.TrimSpace(path)
+ }
+ 
+ // GetHostname returns OS's hostname if 'hostnameOverride' is empty; otherwise, return 'hostnameOverride'.
+```
+
+**File**: `pkg/yurtadm/util/edgenode/edgenode_test.go` (modified, +54/-0)
+```diff
+@@ -17,6 +17,8 @@ limitations under the License.
+ package edgenode
+ 
+ import (
++	"os"
++	"path/filepath"
+ 	"testing"
+ )
+ 
+@@ -122,6 +124,11 @@ func TestParseEnvironmentFilePath(t *testing.T) {
+ 			directive: "EnvironmentFile= -/var/lib/kubelet/kubeadm-flags.env ",
+ 			expected:  "/var/lib/kubelet/kubeadm-flags.env",
+ 		},
++		{
++			name:      "directive without a path",
++			directive: "EnvironmentFile=",
++			expected:  "",
 +		},
-+		"no active endpoint": {
-+			src: &Gateway{ObjectMeta: metav1.ObjectMeta{Name: "gw-empty"}},
-+			want: &v1beta1.Gateway{
-+				ObjectMeta: metav1.ObjectMeta{Name: "gw-empty"},
-+				Spec: v1beta1.GatewaySpec{
-+					ProxyConfig:  v1beta1.ProxyConfiguration{Replicas: 1},
-+					TunnelConfig: v1beta1.TunnelConfiguration{Replicas: 1},
-+				},
-+			},
+ 	}
+ 
+ 	for _, tt := range tests {
+@@ -133,6 +140,53 @@ func TestParseEnvironmentFilePath(t *testing.T) {
+ 	}
+ }
+ 
++func TestGetNodeNameFromEnvironmentFile(t *testing.T) {
++	tests := []struct {
++		name        string
++		envFileName string
++		dashPrefix  bool
++	}{
++		{
++			name:        "path with a hyphen and ignore prefix",
++			envFileName: "kubeadm-flags.env",
++			dashPrefix:  true,
++		},
++		{
++			name:        "path without a hyphen",
++			envFileName: "config.env",
 +		},
 +	}
 +
-+	for name, tc := range cases {
-+		t.Run(name, func(t *testing.T) {
-+			dst := &v1beta1.Gateway{}
-+			if err := tc.src.ConvertTo(dst); err != nil {
-+				t.Fatalf("ConvertTo() error = %v", err)
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Setenv(NodeName, "")
++
++			dir := t.TempDir()
++			envFile := filepath.Join(dir, tt.envFileName)
++			if err := os.WriteFile(envFile, []byte(`KUBELET_KUBEADM_ARGS="--hostname-override=edge-node-1"`+"\n"), 0644); err != nil {
++				t.Fatalf("could not write environment file: %v", err)
 +			}
-+			if !reflect.DeepEqual(dst, tc.want) {
-+				t.Errorf("ConvertTo() got\n%+v\nwant\n%+v", dst, tc.want)
++
++			directive := "EnvironmentFile="
++			if tt.dashPrefix {
++				directive += "-"
++			}
++			kubeadmConf := filepath.Join(dir, "10-kubeadm.conf")
++			if err := os.WriteFile(kubeadmConf, []byte("[Service]\n"+directive+envFile+"\n"), 0644); err != nil {
++				t.Fatalf("could not write kubelet configuration: %v", err)
++			}
++
++			nodeName, err := GetNodeName(kubeadmConf)
++			if err != nil {
++				t.Fatalf("unexpected error: %v", err)
++			}
++			if nodeName != "edge-node-1" {
++				t.Errorf("GetNodeName() = %q, want %q", nodeName, "edge-node-1")
 +			}
 +		})
 +	}
 +}
 +
-+func TestGatewayConvertFrom(t *testing.T) {
-+	cases := map[string]struct {
-+		src                *v1beta1.Gateway
-+		wantActiveEndpoint *Endpoint
-+		wantEndpoints      []Endpoint
-+	}{
-+		"proxy endpoint sorted before tunnel endpoint": {
-+			// ActiveEndpoints is sorted by node name by the gateway pickup
-+			// controller, so a proxy endpoint can come first.
-+			src: &v1beta1.Gateway{
-+				ObjectMeta: metav1.ObjectMeta{Name: "gw-a"},
-+				Spec: v1beta1.GatewaySpec{
-+					Endpoints: []v1beta1.Endpoint{
-+						{NodeName: "node-a", Type: v1beta1.Proxy, Port: v1beta1.DefaultProxyServerExposedPort},
-+						{NodeName: "node-b", Type: v1beta1.Tunnel, Port: v1beta1.DefaultTunnelServerExposedPort, UnderNAT: true},
-+					},
-+				},
-+				Status: v1beta1.GatewayStatus{
-+					ActiveEndpoints: []*v1beta1.Endpoint{
-+						{NodeName: "node-a", Type: v1beta1.Proxy, PublicIP: "1.1.1.1"},
-+						{NodeName: "node-b", Type: v1beta1.Tunnel, PublicIP: "2.2.2.2", UnderNAT: true,
-+							Config: map[string]string{"enable-l3-tunnel": "true"}},
-+					},
-+				},
-+			},
-+			wantActiveEndpoint: &Endpoint{NodeName: "node-b", PublicIP: "2.2.2.2", UnderNAT: true,
-+				Config: map[string]string{"enable-l3-tunnel": "true"}},
-+			wantEndpoints: []Endpoint{
-+				{NodeName: "node-a"},
-+				{NodeName: "node-b", UnderNAT: true},
-+			},
+ func TestDeployStaticYaml(t *testing.T) {
+ 	tests := []struct {
+ 		name            string
+```
+
+---
+
+### Incident Patch 3: `12c97b0d` (2026-12-08)
+**Commit Message**: fix(yurtmanager): require node identity for serving cert CSR approval (#2912)
+
+isYurtTLSServerCert approves kubelet-serving CSRs for CN=system:node:<name>
+and only compares the requester with the CN when the requester is itself a
+node. Any other identity that can create CSRs, including every holder of a
+bootstrap token, could obtain a cluster CA signed serving certificate for
+any node name and any SANs, and kube-controller-manager signs such a CSR
+without checking the requester.
+
+yurthub requests its serving certificate with its node client certificate,
+so the requester always equals the CN. Require that in the generic
+recognizer; the raven path keeps the template check and already pins the
+requester to the raven-agent service account.
+
+Signed-off-by: Sharadhi V <[REDACTED_EMAIL]>
+
+**File**: `pkg/yurtmanager/controller/csrapprover/csr_approver_controller.go` (modified, +16/-3)
+```diff
+@@ -86,7 +86,7 @@ var (
+ 			successMsg: "Auto approving yurthub node client certificate",
+ 		},
+ 		{
+-			recognize:  isYurtTLSServerCert,
++			recognize:  isYurtHubServerCert,
+ 			successMsg: "Auto approving openyurt tls server certificate",
+ 		},
+ 		{
+@@ -388,11 +388,24 @@ func isYurtTLSServerCert(csr *certificatesv1.CertificateSigningRequest, x509cr *
+ 		return false
+ 	}
+ 
+-	if strings.HasPrefix(csr.Spec.Username, "system:node:") && csr.Spec.Username != x509cr.Subject.CommonName {
++	if !serverRequiredUsages.Equal(usagesToSet(csr.Spec.Usages)) {
+ 		return false
+ 	}
+ 
+-	if !serverRequiredUsages.Equal(usagesToSet(csr.Spec.Usages)) {
++	return true
++}
++
++// isYurtHubServerCert is used to recognize csr from yurthub https server. yurthub requests the
++// certificate with its node client certificate, and the certificate carries the kube-apiserver
++// service names as SANs, so only the node named in the CommonName may request it.
++func isYurtHubServerCert(csr *certificatesv1.CertificateSigningRequest, x509cr *x509.CertificateRequest) bool {
++	if !isYurtTLSServerCert(csr, x509cr) {
++		return false
++	}
++
++	if csr.Spec.Username != x509cr.Subject.CommonName {
++		klog.Warningf("CSR %s: requester username %q does not match requested CommonName %q",
++			csr.Name, csr.Spec.Username, x509cr.Subject.CommonName)
+ 		return false
+ 	}
+ 
+```
+
+**File**: `pkg/yurtmanager/controller/csrapprover/csr_approver_controller_test.go` (modified, +19/-0)
+```diff
+@@ -65,6 +65,7 @@ func TestReconcile(t *testing.T) {
+ 					Namespace: "default",
+ 				},
+ 				Spec: certificatesv1.CertificateSigningRequestSpec{
++					Username:   "system:node:xxx",
+ 					SignerName: certificatesv1.KubeletServingSignerName,
+ 					Usages: []certificatesv1.KeyUsage{
+ 						certificatesv1.UsageDigitalSignature,
+@@ -83,6 +84,7 @@ func TestReconcile(t *testing.T) {
+ 					Namespace: "default",
+ 				},
+ 				Spec: certificatesv1.CertificateSigningRequestSpec{
++					Username:   "system:node:xxx",
+ 					SignerName: certificatesv1.KubeletServingSignerName,
+ 					Usages: []certificatesv1.KeyUsage{
+ 						certificatesv1.UsageDigitalSignature,
+@@ -173,6 +175,7 @@ func TestReconcile(t *testing.T) {
+ 					Namespace: "default",
+ 				},
+ 				Spec: certificatesv1.CertificateSigningRequestSpec{
++					Username:   "system:node:xxx",
+ 					SignerName: certificatesv1.KubeletServingSignerName,
+ 					Usages: []certificatesv1.KeyUsage{
+ 						certificatesv1.UsageDigitalSignature,
+@@ -191,6 +194,7 @@ func TestReconcile(t *testing.T) {
+ 					Namespace: "default",
+ 				},
+ 				Spec: certificatesv1.CertificateSigningRequestSpec{
++					Username:   "system:node:xxx",
+ 					SignerName: certificatesv1.KubeletServingSignerName,
+ 					Usages: []certificatesv1.KeyUsage{
+ 						certificatesv1.UsageDigitalSignature,
+@@ -864,6 +868,21 @@ func TestReconcileNonRavenCSR(t *testing.T) {
+ 			signerName: certificatesv1.KubeletServingSignerName, username: "system:node:worker",
+ 			authUsage: certificatesv1.UsageServerAuth, wantApproved: true,
+ 		},
++		{
++			name: "TLS server from bootstrap token", commonName: "system:node:worker", organization: []string{user.NodesGroup},
++			signerName: certificatesv1.KubeletServingSignerName, username: "system:bootstrap:abcdef",
++			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
 +		},
-+		"same node serves proxy and tunnel": {
-+			// The relative order of entries with equal node names is not
-+			// guaranteed by electActiveEndpoint (sort.Slice is not stable),
-+			// so this case constructs the proxy-first order explicitly.
-+			src: &v1beta1.Gateway{
-+				ObjectMeta: metav1.ObjectMeta{Name: "gw-same"},
-+				St
++		{
++			name: "TLS server from another node", commonName: "system:node:worker", organization: []string{user.NodesGroup},
++			signerName: certificatesv1.KubeletServingSignerName, username: "system:node:other",
++			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
++		},
++		{
++			name: "TLS server from service account", commonName: "system:node:worker", organization: []string{user.NodesGroup},
++			signerName: certificatesv1.KubeletServingSignerName, username: "system:serviceaccount:default:attacker",
++			authUsage: certificatesv1.UsageServerAuth, wantApproved: false,
++		},
+ 	}
+ 	for _, tc := range testcases {
+ 		t.Run(tc.name, func(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2913** (2026-12-08): build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0 (@dependabot[bot])
+- **PR #2912** (2026-12-08): fix(yurtmanager): require node identity for serving cert CSR approval (@Sharadhi-v98)
 - **PR #2888** (2026-11-24): fix(raven): only report tunnel endpoints as v1alpha1 activeEndpoint (@Jonny-ee)
+- **PR #2882** (closed): build(deps): bump crate-ci/typos from 1.52.0 to 1.52.2 (@dependabot[bot])
 - **PR #2873** (2026-11-11): test(yurthub): fix pool scope metadata key format in multiplexer tests (@zyjhtangtang)
 - **PR #2871** (closed): [WIP] Fix failing GitHub Actions job golangci-lint (@Copilot)
-- **PR #2870** (closed): Normalize kubelet EnvironmentFile paths (@Copilot)
-- **PR #2869** (closed): Normalize kubelet environment-file paths (@Copilot)
-- **PR #2867** (closed): Remove duplicate environment-file parser declaration (@Copilot)
 
 ---
 
@@ -1531,50 +1625,28 @@ Co-authored-by: zhenggongcan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. raven): only report tunnel endpoints as v1alpha1 activeEndpoint
+## X. build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0
 
 **RULE**:
-When implementing operations in `pkg/apis/raven/v1alpha1/gateway_conversion.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openyurtio/openyurt. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openyurtio/openyurt. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4840e2d1`: raven): only report tunnel endpoints as v1alpha1 activeEndpoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0c2ff093`: build(deps): bump crate-ci/typos from 1.52.0 to 1.53.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/apis/raven/v1alpha1/gateway_conversion.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// v1alpha1 only knows the tunnel gateway, so pick the first active tunnel
-	// endpoint. ActiveEndpoints is sorted by node name and may also contain
-	// proxy endpoints, which must not be reported as the v1alpha1 gateway.
-	src.Status.ActiveEndpoint = nil
-	for _, ep := range srcRawV1beta1.Status.ActiveEndpoints {
-		if ep == nil || ep.Type != v1beta1.Tunnel {
-			continue
-		}
-			NodeName: ep.NodeName,
-			PublicIP: ep.PublicIP,
-			UnderNAT: ep.UnderNAT,
-			Config:   ep.Config,
-		break
+        uses: crate-ci/typos@v1.53.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if srcRawV1beta1.Status.ActiveEndpoints == nil {
-		klog.Infof("convert from v1beta1 to v1alpha1 for %s", src.Name)
-		return nil
-	}
-	if len(srcRawV1beta1.Status.ActiveEndpoints) < 1 {
-		src.Status.ActiveEndpoint = nil
-	} else {
-			NodeName: srcRawV1beta1.Status.ActiveEndpoints[0].NodeName,
-			PublicIP: srcRawV1beta1.Status.ActiveEndpoints[0].PublicIP,
-			UnderNAT: srcRawV1beta1.Status.ActiveEndpoints[0].UnderNAT,
-			Config:   srcRawV1beta1.Status.ActiveEndpoints[0].Config,
+        uses: crate-ci/typos@v1.52.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4840e2d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0c2ff093` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/inworld/voice-isolator",
   "source_version": "hf-inworld-voice-isolator",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T18:40:03.360Z",
+  "timestamp": "2026-12-09T07:45:55.515Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-inworld-voice-isolator",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [inworld/voice-isolator](https://huggingface.co/inworld/voice-isolator) (Revision: `hf-inworld`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T18:40:03.360Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T07:45:55.515Z`  
 > **Learning ID**: `learn-huggingface-inworld-voice-isolator`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inworld/voice-isolator](https://huggingface.co/inworld/voice-isolator))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T18:40:02.133Z  
+> **Harvest Timestamp**: 2026-12-09T07:45:54.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: audio-to-audio
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 40756 downloads | 909 likes
+- **Stars / Engagement**: 57948 downloads | 918 likes
 
 ---
 
