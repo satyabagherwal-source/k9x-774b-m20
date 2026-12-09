@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T11:01:00.117Z",
+  "last_updated": "2026-12-09T11:19:27.845Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3291,14 +3291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
-      "content_hash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
-      "verified_at": "2026-12-06T08:43:44.324Z",
+      "content_hash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
+      "verified_at": "2026-12-09T11:19:27.844Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T08:43:44.324Z"
+      "last_updated": "2026-12-09T11:19:27.844Z"
     },
     "moby/buildkit": {
       "repository": "moby/buildkit",
@@ -5181,14 +5181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
-      "verified_at": "2026-12-06T09:30:57.247Z",
+      "content_hash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
+      "verified_at": "2026-12-09T11:19:22.824Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T09:30:57.247Z"
+      "last_updated": "2026-12-09T11:19:22.824Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -21426,14 +21426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-      "content_hash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
-      "verified_at": "2026-12-04T20:38:57.795Z",
+      "content_hash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
+      "verified_at": "2026-12-09T11:19:20.352Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:38:57.795Z"
+      "last_updated": "2026-12-09T11:19:20.352Z"
     },
     "outsourc-e/hermes-workspace": {
       "repository": "outsourc-e/hermes-workspace",

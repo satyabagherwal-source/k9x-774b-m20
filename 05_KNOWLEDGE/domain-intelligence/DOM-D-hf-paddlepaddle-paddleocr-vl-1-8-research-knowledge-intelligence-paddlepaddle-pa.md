@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
   "source_version": "hf-paddlepaddle-paddleocr-vl-1.8",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T20:38:58.058Z",
+  "timestamp": "2026-12-09T11:19:20.750Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [PaddlePaddle/PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8) (Revision: `hf-paddlep`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T20:38:58.058Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T11:19:20.750Z`  
 > **Learning ID**: `learn-huggingface-paddlepaddle-paddleocr-vl-1-8`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:38:57.075Z  
+> **Harvest Timestamp**: 2026-12-09T11:19:19.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 51 downloads | 415 likes
+- **Stars / Engagement**: 41537 downloads | 637 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T11:02:21.429Z",
+  "last_updated": "2026-12-09T11:19:36.631Z",
   "total_records": 3701,
   "domains": {
     "A": {
@@ -11226,8 +11226,8 @@
       "title": "Architecture Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-architecture-intelligence-dkhamsing-open-source-i.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "647371a4443ff9fd4d474303a5ea9bcb59812fce34479998b6e989350f5e6f78",
-      "created_at": "2026-12-03T18:26:47.804Z"
+      "content_hash": "8d083363fb9d4eecbf1d0832c13ca36636ca9fd4cd20c189ed339ff3232c1d36",
+      "created_at": "2026-12-09T11:19:28.590Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-core-invariants",
@@ -36243,8 +36243,8 @@
       "title": "Technical Construction Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-technical-construction-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "e59595497eea07040527821f90fa1c722dac130ab570f9e187fc5418cb3208ea",
-      "created_at": "2026-12-06T09:30:58.148Z"
+      "content_hash": "27fc9cf285459b31748f3c584f4081053d868cc822467c87cf16c6a02e8628ee",
+      "created_at": "2026-12-09T11:19:23.609Z"
     },
     "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -36252,8 +36252,8 @@
       "title": "Technical Construction Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kuddev-pebrel-learnings-technical-construction-intelligence-kuddev-pebrel-learni.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "e8ee0655b82aea6615d848275899fedf9780069df690f4f0fd08d4682d1f41ad",
-      "created_at": "2026-12-06T09:31:02.473Z"
+      "content_hash": "101107a1d1626c69e742d42858379d393f9b4478e58a340094400377e08c9f74",
+      "created_at": "2026-12-09T11:19:33.929Z"
     },
     "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-jellyfin-swiftfin-core-invariants",
@@ -51802,8 +51802,8 @@
       "title": "Architecture Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dkhamsing-open-source-ios-apps-learnings-architecture-intelligence-dkhamsing-ope.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "6f32735a5b4c862e8686600bd558198923224454453639427828ada345724d46",
-      "created_at": "2026-12-03T18:27:04.782Z"
+      "content_hash": "ca4fa4b86b69efe83d1bb849531cf9a919500d18fe55c484e1f4583aa3436cf8",
+      "created_at": "2026-12-09T11:19:36.631Z"
     },
     "DOM-H-984C151F": {
       "record_id": "DOM-H-984C151F",
@@ -58180,8 +58180,8 @@
       "title": "Research & Knowledge Intelligence: PaddlePaddle/PaddleOCR-VL-1.8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-research-knowledge-intelligence-paddlepaddle-pa.md",
       "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
-      "content_hash": "f8a06f5f97317d7de361a7b326e427f4d905c32eccaa7207c64ded6489a667a4",
-      "created_at": "2026-12-04T20:38:58.059Z"
+      "content_hash": "e310a609bf1f050f3bfb6419da2ab4e6ed1b87e648ecdf081b4db14984eef7b1",
+      "created_at": "2026-12-09T11:19:20.751Z"
     },
     "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
@@ -58291,8 +58291,8 @@
       "title": "Research & Knowledge Intelligence: hf-paddlepaddle-paddleocr-vl-1.8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-paddlepaddle-paddleocr-vl-1-8-learnings-research-knowledge-intelligence-hf-pa.md",
       "repository": "hf-paddlepaddle-paddleocr-vl-1.8-learnings",
-      "content_hash": "6b90446fddd4fde392c8f7e828efac66389b8b70e69c0c5f6dd1322d910d247c",
-      "created_at": "2026-12-04T20:40:22.553Z"
+      "content_hash": "f3e31e670c8e60ee0dec6610decaba21f365a0038af6be75b53aeb550c9ff084",
+      "created_at": "2026-12-09T11:19:35.059Z"
     },
     "DOM-D-6C9D3464": {
       "record_id": "DOM-D-6C9D3464",

@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "be1160bd",
+    "sourceVersion": "a1950979",
     "license": "CC0-1.0",
-    "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
-    "lastHarvestedAt": "2026-12-06T08:43:44.234Z",
+    "contentHash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
+    "lastHarvestedAt": "2026-12-09T11:19:27.833Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "b7524360",
+    "sourceVersion": "51a829d1",
     "license": "GPL-3.0",
-    "contentHash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
-    "lastHarvestedAt": "2026-12-06T09:30:57.240Z",
+    "contentHash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
+    "lastHarvestedAt": "2026-12-09T11:19:22.814Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -14175,8 +14175,8 @@
     "sourceUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
     "sourceVersion": "hf-paddlepaddle-paddleocr-vl-1.8",
     "license": "Open-Source",
-    "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
-    "lastHarvestedAt": "2026-12-04T20:38:57.786Z",
+    "contentHash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
+    "lastHarvestedAt": "2026-12-09T11:19:20.340Z",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8"
   },
   "outsourc-e-hermes-workspace": {

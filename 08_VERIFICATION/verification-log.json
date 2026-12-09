@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-3BO7",
-    "timestamp": "2026-12-07T17:40:34.903Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "91ef41205aa093fa068da7b52adecd4aee361c2afe990336ae85853d5a368b63",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-GFTW",
-    "timestamp": "2026-12-07T17:50:46.820Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "a5f73b2372b899d52eb8cf674b7edd8ce61dcb98e0d5cfb152f3121a279c7bda",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-GH86",
-    "timestamp": "2026-12-07T17:50:48.630Z",
-    "repository": "DevExpress/testcafe",
-    "learningId": "learn-github-devexpress-testcafe",
-    "contentHash": "a7f580e3e2a45a7baa949a8b974008b07c5228943fb856e004b550fb18f4bd8a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-URB2",
     "timestamp": "2026-12-07T18:01:54.878Z",
     "repository": "codewhale-hq/Codewhale",
@@ -7490,6 +7445,51 @@
     "repository": "expo/expo",
     "learningId": "learn-github-expo-expo",
     "contentHash": "667bfa2da1122687db8500707c1915548adb51791f7a4a807328c47e90abccac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CQVJ",
+    "timestamp": "2026-12-09T11:19:20.335Z",
+    "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+    "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+    "contentHash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CSS8",
+    "timestamp": "2026-12-09T11:19:22.808Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-CWNO",
+    "timestamp": "2026-12-09T11:19:27.828Z",
+    "repository": "dkhamsing/open-source-ios-apps",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

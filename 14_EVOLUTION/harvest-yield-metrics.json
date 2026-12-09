@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T11:01:00.113Z",
-  "total_cycles_completed": 16504,
-  "total_learnings_persisted": 16504,
-  "total_rules_promoted": 14225,
+  "last_updated": "2026-12-09T11:19:27.841Z",
+  "total_cycles_completed": 16507,
+  "total_learnings_persisted": 16507,
+  "total_rules_promoted": 14227,
   "history": [
-    {
-      "timestamp": "2026-12-08T21:36:26.845Z",
-      "repository": "MaterializeInc/materialize",
-      "learningId": "learn-github-materializeinc-materialize",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T21:46:23.875Z",
-      "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T21:46:33.030Z",
-      "repository": "emberstack/kubernetes-reflector",
-      "learningId": "learn-github-emberstack-kubernetes-reflector",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T21:46:38.936Z",
       "repository": "HelixDB/helix-db",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T11:01:00.113Z",
       "repository": "expo/expo",
       "learningId": "learn-github-expo-expo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:19:20.349Z",
+      "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+      "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:19:22.821Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T11:19:27.841Z",
+      "repository": "dkhamsing/open-source-ios-apps",
+      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

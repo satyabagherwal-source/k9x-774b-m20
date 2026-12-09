@@ -17506,3 +17506,6 @@ Every entry in this ledger must capture:
 | `learn-github-expo-expo` | `https://github.com/expo/expo` | `cbbb5e42` | Multi-dimensional audit evidence | 2026-12-09T11:01:00.107Z |
 | `learn-dom-d-67ec7509` | `project://hf-sergiogmn-qwen4-35b-a3b-cyber-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings.md` | 2026-12-09T11:01:37.308Z |
 | `learn-dom-k-060ccd83` | `project://expo-expo` | `cbbb5e42` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md` | 2026-12-09T11:02:19.015Z |
+| `learn-huggingface-paddlepaddle-paddleocr-vl-1-8` | `https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8` | `hf-paddlep` | Multi-dimensional audit evidence | 2026-12-09T11:19:20.340Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `51a829d1` | Multi-dimensional audit evidence | 2026-12-09T11:19:22.814Z |
+| `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `a1950979` | Multi-dimensional audit evidence | 2026-12-09T11:19:27.833Z |

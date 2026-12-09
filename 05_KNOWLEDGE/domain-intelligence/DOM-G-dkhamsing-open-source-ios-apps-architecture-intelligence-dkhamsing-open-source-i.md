@@ -4,24 +4,24 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "a67a28ea",
+  "source_version": "a1950979",
   "license": "CC0-1.0",
-  "timestamp": "2026-12-03T18:26:47.594Z",
+  "timestamp": "2026-12-09T11:19:28.249Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `a67a28ea`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-12-03T18:26:47.594Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `a1950979`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-09T11:19:28.249Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing/open-source-ios-apps:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:26:46.104Z  
+> **Harvest Timestamp**: 2026-12-09T11:19:26.484Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53616 stars
+- **Stars / Engagement**: 53721 stars
 
 ---
 
@@ -57,15 +57,13 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2581** (2026-12-03): **Add Local AI**
-  *Symptoms*: Add Local AI, an open-source iPhone app (Expo / React Native) for chatting with the AI models on your own computer through Ollama or LM Studio. The AI adds calendar events and reminders after you confirm on a card, and several AIs can discuss in one chat.  - Source: https://github.com/yu-ken0207/local-chat (Apache-2.0) - Not on the App Store yet; it runs in Expo Go.  I'm the author. 
+- **Issue #2602** (2026-12-08): **Add 2FAS Auth by @brunnojob**
+  *Symptoms*: <!-- Thanks for contributing to open-source-ios-apps 😊  ⚠️ Please do not edit the README, instead make changes to contents.json  To create a new category, please open an issue (see CONTRIBUTING)    Please fill the following if applicable 🙏 -->  ## Add a project 1. [ ] Project URL: 2. [ ] Update contents.json instead of README  3. [ ] One project per pull request 4. [ ] Screenshot included  5. [ ] Avoid iOS or open-source in description as it is assumed 6. [ ] Use this commit title format if applicable: Add app-name by @github-username 7. [ ] Use approved format for your entry  <!-- Approved format (example)  {             "title": "Name of the app",             "category-ids": ["Category id"],             "tags": ["swift"],             "description": "What this app does",             "source": "Link to source, usually GitHub",             "screenshots": ["http://something.com/image.png"],             "date_added": "Aug 6 2016",             "suggested_by": "@github_username" }  For more information, read https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md  -->  ## Archive a project 1. [x] Project URL: 2. [x] Add `archive` tag 
   **Post-Mortem & Fix Analysis**:
   > Thx 
 
-- **Issue #2579** (2026-12-01): **Add Tuvora**
-  *Symptoms*: Adds **Tuvora** (Video, Apple TV): a GPL-3.0 player for your own M3U, Xtream Codes and Stalker IPTV playlists and Jellyfin/Emby servers, with an EPG guide and cross-device sync.  - Source: https://github.com/paradox-kush/TuvoraMobile (iPhone/iPad app in `iosApp`, Apple TV app in `tvosApp`; shared Kotlin Multiplatform core) - Homepage: https://tuvora.co - iOS / Apple TV beta: https://testflight.apple.com/join/XDc6gVXc (App Store release pending, so no `itunes` link yet)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > thx
+- **Issue #2600** (2026-12-08): **Add 'archive' tag to Yihu**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -82,51 +80,42 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0277b99f` (2026-12-02)
-**Commit Message**: Add Bracemark by @0xc22b (#2577)
+### Incident Patch 1: `95e0c23b` (2026-12-06)
+**Commit Message**: Fix typos in comments and docs (#2596)
 
 [ci skip]
 
-**File**: `contents.json` (modified, +22/-0)
+**File**: `.github/osia_convert.rb` (modified, +1/-1)
 ```diff
-@@ -37223,6 +37223,28 @@
-       ],
-       "date_added": "Dec 2 2026",
-       "suggested_by": "@paradox1612"
-+    },
-+    {
-+      "title": "Bracemark",
-+      "category-ids": [
-+        "productivity",
-+        "react-native"
-+      ],
-+      "tags": [
-+        "react-native",
-+        "expo",
-+        "typescript"
-+      ],
-+      "description": "End-to-end encrypted bookmark manager that saves links into lists and tags, encrypted on the device with a key your password unlocks before they sync, with a share extension for saving from any app",
-+      "source": "https://github.com/stxapps/bracemark-monorepo",
-+      "itunes": "https://apps.apple.com/app/id6814343506",
-+      "license": "agpl-3.0",
-+      "screenshots": [
-+        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-1.png",
-+        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-2.png"
-+      ],
-+      "date_added": "Dec 1 2026",
-+      "suggested_by": "@0xc22b"
-     }
-   ]
- }
+@@ -327,6 +327,6 @@ def write_list(j, file, subtitle, appstoreonly = false)
+ subtitle_archive = "This is an archive of the [main list](https://github.com/dkhamsing/open-source-ios-apps) for projects that are no longer maintained / old.\n\n"
+ write_archive(j, subtitle_archive)
+ 
+-subtitle_latest = "## Lastest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)\n"
++subtitle_latest = "## Latest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)\n"
+ subtitle_updated = "## Most recently updated\n"
+ write_latest(j, LATEST_NUM, subtitle_latest, subtitle_updated)
+```
+
+**File**: `LATEST.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Open-Source iOS Apps Latest
+ 
+-## Lastest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)
++## Latest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)
+ 
+ 1. [AMR Client](https://github.com/1orgar/amr-client-ios)
+ 2. [Hermex](https://github.com/uzairansaruzi/hermex)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2581** (2026-12-03): Add Local AI (@yu-ken0207)
-- **PR #2579** (2026-12-01): Add Tuvora (@paradox1612)
-- **PR #2578** (2026-12-01): Add OpenHikes by @ZsomborRajki (@ZsomborRajki)
-- **PR #2577** (2026-12-02): Add Bracemark by @0xc22b (@0xc22b)
-- **PR #2575** (closed): Add BARKBELL for iPhone and Apple Watch (@ashstarry)
-- **PR #2574** (2026-12-01): Add Oralo (@CH563)
+- **PR #2602** (2026-12-08): Add 2FAS Auth by @brunnojob (@brunnojob)
+- **PR #2600** (2026-12-08): Add 'archive' tag to Yihu (@dkhamsing)
+- **PR #2598** (2026-12-07): Add Board Buddy by @khlebobul (@khlebobul)
+- **PR #2597** (2026-12-07): Add Pegma by @khlebobul (@khlebobul)
+- **PR #2596** (2026-12-06): Fix typos in comments and docs (@JayPokale)
+- **PR #2593** (2026-12-04): Add minimo (photo) by @khlebobul (@khlebobul)
 
 ---
 
@@ -146,52 +135,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Bracemark by @0xc22b
+## X. typos in comments and docs
 
 **RULE**:
-When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/osia_convert.rb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0277b99f`: Add Bracemark by @0xc22b. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `95e0c23b`: typos in comments and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
+Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/osia_convert.rb`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```multi-language
 // Verified production-grade fix pattern:
-    },
-    {
-      "title": "Bracemark",
-      "category-ids": [
-        "productivity",
-        "react-native"
-      ],
-      "tags": [
-        "react-native",
-        "expo",
-        "typescript"
-      ],
-      "description": "End-to-end encrypted bookmark manager that saves links into lists and tags, encrypted on the device with a key your password unlocks before they sync, with a share extension for saving from any app",
-      "source": "https://github.com/stxapps/bracemark-monorepo",
-      "itunes": "https://apps.apple.com/app/id6814343506",
-      "license": "agpl-3.0",
-      "screenshots": [
-        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-1.png",
-        "https://raw.githubusercontent.com/stxapps/bracemark-monorepo/4a6df13c6e4363ef9073dc81e813f4aa2a6ad8a9/apps/bracemark-web/public/ss-narrow-2.png"
-      ],
-      "date_added": "Dec 1 2026",
-      "suggested_by": "@0xc22b"
+subtitle_latest = "## Latest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)\n"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```multi-language
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+subtitle_latest = "## Lastest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)\n"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0277b99f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `95e0c23b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

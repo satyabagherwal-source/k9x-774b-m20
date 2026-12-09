@@ -17473,3 +17473,6 @@
 | `CYCLE-20261209-P5XJ` | `2026-12-09T11:01:00.103Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13137` | Yes (`667bfa2d...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T11:01:37.308Z` | `hf-sergiogmn-qwen4-35b-a3b-cyber-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-67EC7509` [Domain D] | Yes (`7adda477...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T11:02:19.015Z` | `expo-expo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-060CCD83` [Domain K] | Yes (`303ffdea...`) |
+| `CYCLE-20261209-CQVJ` | `2026-12-09T11:19:20.335Z` | `PaddlePaddle/PaddleOCR-VL-1.8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-paddlepaddle-paddleocr-vl-1.8-learnings.md` | Yes (`344497cf...`) |
+| `CYCLE-20261209-CSS8` | `2026-12-09T11:19:22.808Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13138` | Yes (`b8de476b...`) |
+| `CYCLE-20261209-CWNO` | `2026-12-09T11:19:27.828Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12727` | Yes (`90d8e065...`) |

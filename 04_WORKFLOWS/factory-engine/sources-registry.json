@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T10:12:37.571Z",
+    "lastChecked": "2026-12-09T11:19:31.718Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T10:12:37.571Z"
+    "lastVerified": "2026-12-09T11:19:31.718Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T11:01:03.809Z",
-    "lastVerified": "2026-12-09T11:01:03.809Z",
+    "lastChecked": "2026-12-09T11:19:31.835Z",
+    "lastVerified": "2026-12-09T11:19:31.835Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -677,12 +677,12 @@
     "lastVerified": "2026-12-09T08:13:05.242Z"
   },
   "qdrant-qdrant": {
-    "name": "qdrant/qdrant",
+    "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T08:33:09.123Z",
-    "lastVerified": "2026-12-08T08:33:09.123Z",
+    "lastChecked": "2026-12-09T11:19:29.403Z",
+    "lastVerified": "2026-12-09T11:19:29.403Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-qdrant-qdrant",
@@ -691,7 +691,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9195906a"
   },
   "iii-hq-iii": {
     "name": "iii-hq/iii",
@@ -732,14 +733,14 @@
     "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
     "sourceType": "github",
     "technology": "Multi-language",
-    "lastChecked": "2026-12-06T08:42:10.526Z",
-    "lastVerified": "2026-12-06T08:42:10.526Z",
+    "lastChecked": "2026-12-09T11:19:26.484Z",
+    "lastVerified": "2026-12-09T11:19:26.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-    "contentHash": "ec94fcb767d93c8b69b2ea51d40754ad43edff90bbbb45ca227300cd21fe5934",
-    "promotedRulesCount": 2,
-    "recentFixesCount": 0,
+    "contentHash": "90d8e0655edcb77f1c6abfc7b036b1e7926be4db6bcfd4463a1ff44ca87f94c6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2535,22 +2536,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuddev-pebrel": {
-    "name": "pebrel",
+    "name": "Kuddev/pebrel",
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T01:28:59.414Z",
-    "lastVerified": "2026-12-08T01:28:59.414Z",
+    "lastChecked": "2026-12-09T11:19:20.883Z",
+    "lastVerified": "2026-12-09T11:19:20.883Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "3ec5e7d061b5b2cc1b42c2230fd8156b785e39fb8b681cd044f49770453ef844",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 1,
+    "contentHash": "b8de476b30290dc108d0110d67b7fc775634a4a6ec5f284a181eb29c0d46597d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b7524360"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b": {
     "name": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -5544,9 +5544,9 @@
   "orange-cyberdefense-goad": {
     "name": "GOAD",
     "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
-    "lastChecked": "2026-12-08T12:44:44.042Z",
+    "lastChecked": "2026-12-09T11:19:24.580Z",
     "revisionIdentifier": "74af01eb",
-    "lastVerified": "2026-12-08T12:44:44.042Z"
+    "lastVerified": "2026-12-09T11:19:24.580Z"
   },
   "cockroachdb-cockroach": {
     "name": "cockroach",
@@ -15185,8 +15185,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T04:32:10.021Z",
-    "lastVerified": "2026-12-09T04:32:10.021Z",
+    "lastChecked": "2026-12-09T11:19:26.690Z",
+    "lastVerified": "2026-12-09T11:19:26.690Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",
@@ -15407,12 +15407,12 @@
     "officialUrl": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T20:38:57.075Z",
-    "lastVerified": "2026-12-04T20:38:57.075Z",
+    "lastChecked": "2026-12-09T11:19:19.180Z",
+    "lastVerified": "2026-12-09T11:19:19.180Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8",
-    "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
+    "contentHash": "344497cf711146070fe5956bfe63227e6a140834e2072d97f2d699ac0974f071",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

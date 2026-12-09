@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T11:02:21.984Z",
+  "last_updated": "2026-12-09T11:19:37.281Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -488,9 +488,9 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-06T09:31:01.446Z",
+      "processed_at": "2026-12-09T11:19:32.079Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "moby-buildkit-learnings.md": {
       "processed_at": "2026-12-08T23:29:36.502Z",
@@ -3263,9 +3263,9 @@
       "staged_for_review": 1
     },
     "dkhamsing-open-source-ios-apps-learnings.md": {
-      "processed_at": "2026-12-06T08:46:03.255Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2026-12-09T11:19:35.445Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "react-hook-form-react-hook-form-learnings.md": {
       "processed_at": "2026-12-06T09:06:35.466Z",
@@ -4398,8 +4398,8 @@
       "staged_for_review": 0
     },
     "hf-paddlepaddle-paddleocr-vl-1.8-learnings.md": {
-      "processed_at": "2026-12-04T20:40:22.103Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-09T11:19:34.589Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "outsourc-e-hermes-workspace-learnings.md": {
@@ -4648,7 +4648,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9207,
+  "total_dossiers_evaluated": 9210,
   "total_canonical_promoted": 843,
-  "total_staged_for_review": 6911
+  "total_staged_for_review": 6913
 }
