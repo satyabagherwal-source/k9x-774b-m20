@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
   "source_version": "hf-krafton-raon-1-mini",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:51:35.258Z",
+  "timestamp": "2026-12-09T17:40:49.448Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-krafton-raon-1-mini",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [KRAFTON/Raon-1-mini](https://huggingface.co/KRAFTON/Raon-1-mini) (Revision: `hf-krafton`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:51:35.258Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T17:40:49.448Z`  
 > **Learning ID**: `learn-huggingface-krafton-raon-1-mini`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/KRAFTON/Raon-1-mini](https://huggingface.co/KRAFTON/Raon-1-mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:51:33.996Z  
+> **Harvest Timestamp**: 2026-12-09T17:40:48.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4396 downloads | 206 likes
+- **Stars / Engagement**: 5319 downloads | 213 likes
 
 ---
 

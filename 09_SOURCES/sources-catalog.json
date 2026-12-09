@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "d6673bcf",
+    "sourceVersion": "3b57c014",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
-    "lastHarvestedAt": "2026-12-08T17:42:09.667Z",
+    "contentHash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
+    "lastHarvestedAt": "2026-12-09T17:41:01.953Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -3803,10 +3803,10 @@
     "repository": "software-mansion/react-native-reanimated",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-reanimated",
-    "sourceVersion": "1cd0ba2b",
+    "sourceVersion": "b667e7bc",
     "license": "MIT",
-    "contentHash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
-    "lastHarvestedAt": "2026-12-06T18:08:46.977Z",
+    "contentHash": "65a19cf97b3738dee6019efebe63ab54f7f152b352628b49bd8487fba21d1ca5",
+    "lastHarvestedAt": "2026-12-09T17:40:57.993Z",
     "learningId": "learn-github-software-mansion-react-native-reanimated"
   },
   "liftbridge-io-liftbridge": {
@@ -13485,8 +13485,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini",
     "sourceVersion": "hf-krafton-raon-1-mini",
     "license": "Open-Source",
-    "contentHash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
-    "lastHarvestedAt": "2026-12-05T01:51:34.931Z",
+    "contentHash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
+    "lastHarvestedAt": "2026-12-09T17:40:49.157Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini"
   },
   "oshai-kotlin-logging": {

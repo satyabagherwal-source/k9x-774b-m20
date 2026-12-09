@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T17:30:21.020Z",
-  "total_records": 3725,
+  "last_updated": "2026-12-09T17:41:17.740Z",
+  "total_records": 3727,
   "domains": {
     "A": {
       "total": 38,
@@ -1420,7 +1420,7 @@
       ]
     },
     "F": {
-      "total": 162,
+      "total": 164,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1583,7 +1583,9 @@
         "DOM-F-706800C5",
         "domain_intelligence-design-intelligence-thejagstudio-tessera-small-core-invariants",
         "domain_intelligence-design-intelligence-hf-thejagstudio-tessera-small-learnings-core-invariants",
-        "DOM-F-A5336A68"
+        "DOM-F-A5336A68",
+        "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
+        "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva"
       ]
     },
     "G": {
@@ -33289,8 +33291,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "541195d8a33a2110f7b1533325c8bc10caae9f922c2d243ae73f78dd89bc5d22",
-      "created_at": "2026-12-08T17:42:10.164Z"
+      "content_hash": "de5cbfd6ae9bf1d6bd729a70ba98c9d549c4b1d4fb290045af266c733b9d1d62",
+      "created_at": "2026-12-09T17:41:02.258Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",
@@ -33298,8 +33300,8 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-learnings-architecture-intelligence-rustcrypto-hashes-learning.md",
       "repository": "rustcrypto-hashes-learnings",
-      "content_hash": "ef92d68d52d5f08888e2405b5f2844f31ac23bfb3bc692a6664e02896cf2fabf",
-      "created_at": "2026-12-08T17:42:16.114Z"
+      "content_hash": "0febf7f6fa7ee78f665a5375b9df96518d5aea42f1637c67612fadc3aa56955c",
+      "created_at": "2026-12-09T17:41:17.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacetb-smolvlm2-256m-video-instruct-core-",
@@ -46274,8 +46276,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-research-knowledge-intelligence-krafton-raon-1-mini-core-.md",
       "repository": "KRAFTON/Raon-1-mini",
-      "content_hash": "83239df65943ae894726dc722593aab97ad07052eef657503c47f45a6ae9b1b3",
-      "created_at": "2026-12-05T01:51:35.259Z"
+      "content_hash": "cb75310b26b7c41daebe2a7e5593c53fcf5feed0aac12c7bdd57f2f93742fd83",
+      "created_at": "2026-12-09T17:40:49.449Z"
     },
     "DOM-D-67959B26": {
       "record_id": "DOM-D-67959B26",
@@ -46376,8 +46378,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-learnings-research-knowledge-intelligence-hf-krafton-raon.md",
       "repository": "hf-krafton-raon-1-mini-learnings",
-      "content_hash": "d29c7ea8e7174d695bba2144484a6265044a9e6a1dbedc5f535d9616a1f14055",
-      "created_at": "2026-12-05T01:51:46.996Z"
+      "content_hash": "35e5a8a08d2baeee1d658d5a1ad8662d1631b5a2490104450eea326f1e886a16",
+      "created_at": "2026-12-09T17:41:05.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -65262,6 +65264,24 @@
       "repository": "timvisee-ffsend-learnings",
       "content_hash": "50fe297f572a355030c726c126ee1833e79d87b15fb35553ee17f30fe16a01ef",
       "created_at": "2026-12-09T17:30:19.020Z"
+    },
+    "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: software-mansion/react-native-reanimated Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-software-mansion-react-native-reanimated-design-intelligence-software-mansion-re.md",
+      "repository": "software-mansion/react-native-reanimated",
+      "content_hash": "f69bfcbb515b7466f3f0878713ee7dcda67240150d4755abee4c464662bc7459",
+      "created_at": "2026-12-09T17:40:58.561Z"
+    },
+    "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva": {
+      "record_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva",
+      "domain_letter": "F",
+      "title": "Design Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-software-mansion-react-native-reanimated-learnings-design-intelligence-software-.md",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "content_hash": "f76761de96276c2d52e607a3d2283ffa2056d4692428d51759abc3e173046a10",
+      "created_at": "2026-12-09T17:41:06.519Z"
     }
   }
 }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
-> **Source Version**: `1cd0ba2b`  
+> **Source Version**: `b667e7bc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T18:08:45.515Z  
+> **Timestamp**: 2026-12-09T17:40:56.557Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-reanimated`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-reanimated](https://github.com/software-mansion/react-native-reanimated))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T18:08:45.395Z  
+> **Harvest Timestamp**: 2026-12-09T17:40:56.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: React Native's Animated library reimplemented
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11125 stars
+- **Stars / Engagement**: 11134 stars
 
 ---
 
@@ -898,689 +898,316 @@ export const getCodeWithOverrides = <C extends object, O extends object>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee3d2ca0` (2026-12-04)
-**Commit Message**: fix(Worklets): keep iOS display link active between frames (#11708)
+### Incident Patch 1: `8bb2121d` (2026-12-07)
+**Commit Message**: fix(LayoutAnimations): don't crash when a view is removed before its layout animation starts (#11582)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @tjzel.
+> This pull request was authored by AI on behalf of @SiarheiBarysenka.
+> Authoring model: GPT-6 Astra (Extra High).
 
-## Human track
+## Summary
 
-### Why
+We identified this iOS crash in our production app using **Reanimated
+4.8.0, React Native 0.88.0, and Expo 58.0.16**.
 
-On ProMotion iPhones, pausing the iOS display link after every callback
-can make scroll-driven worklets repeatedly stop and restart it during
-deceleration. The reported reproduction drops to a lower update cadence.
-Fixes
-[#11596](https://github.com/software-mansion/react-native-reanimated/issues/11596).
+It occurred when users dismissed certain modals, particularly shortly
+after opening them while their contents were still mounting and
+animating. These modals contain dynamically populated text and controls,
+animated illustrations, and nested views using Reanimated
+entering/exiting animations and layout transitions such as `FadeIn`,
+`FadeOut`, and `LinearTransition`.
 
-### What
+A mounting transaction can queue a layout animation for a view, then
+remove its parent subtree before the animation starts.
+`startLayoutAnimation` subsequently accesses the expired parent,
+triggering an assertion in Debug or a null-pointer crash in Release.
 
-The iOS display link now remains active until it observes four
-consecutive frames without a callback. Empty cooldown frames do not
-affect dynamic refresh-rate workload estimates. An iOS runtime
-regression test verifies the exact cooldown, pause, and resume behavior.
+This change checks `isLightNodeMapped(node)` before starting queued
+layout animations, skipping removed views while preserving animations
+for surviving views.
 
-This PR depends on the example-only display-link probe in preceding pull
-request
-[#11720](https://github.com/software-mansion/react-native-reanimated/pull/11720).
+**After applying the same patch in our production 
 
-### How
-
-Each new frame request resets an idle-frame counter. Empty ticks
-increment it and pause the display link only when it reaches four. Queue
-updates and display-link state changes use the same lock, so a
-concurrent request cannot be lost between the empty-queue check and the
-pause
-
-**File**: `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx` (modified, +178/-2)
+**File**: `apps/common-app/runtime-tests/reanimated/suites.ts` (modified, +6/-0)
 ```diff
-@@ -1,6 +1,17 @@
--import { runOnUISync, scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
-+import { Platform } from 'react-native';
-+import {
-+  createSynchronizable,
-+  runOnUISync,
-+  scheduleOnRN,
-+  scheduleOnUI,
-+} from 'react-native-worklets';
- 
--import { describe, expect, test } from '../../../ReJest/RuntimeTestsApi';
+@@ -282,6 +282,12 @@ const SUITES: RuntimeTestSuite[] = [
+       require('./tests/layoutAnimations/reactNativeLayoutAnimationRemoveOrder.test');
+     },
+   },
++  {
++    testSuiteName: 'layout animations with a LayoutAnimation update on unmount',
++    importTest: () => {
++      require('./tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test');
++    },
++  },
+   {
+     testSuiteName: 'keyframe animations',
+     importTest: () => {
+```
+
+**File**: `apps/common-app/runtime-tests/reanimated/tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test.tsx` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++import { LayoutAnimation, Platform, StyleSheet, View } from 'react-native';
++import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
++
 +import {
 +  describe,
 +  expect,
-+  expectEventually,
++  getTestComponent,
++  isViewMountedNatively,
++  render,
 +  test,
++  useTestRef,
++  wait,
++  waitForFrames,
 +} from '../../../ReJest/RuntimeTestsApi';
- import {
-   countNativeFrameRequests,
-   sleepOnRN,
-@@ -11,6 +22,19 @@ const WINDOW_MS = 300;
- const FINALIZER_ERROR = 'error thrown by a frame finalizer';
- const GC_ROUNDS = 4;
- const GC_ROUND_MS = 100;
-+const IDLE_FRAMES_BEFORE_PAUSE = 4;
++import { ComparisonMode } from '../../../ReJest/types';
++import { runOnUIBlocking } from '../../../ReJest/utils/runOnUIBlocking';
 +
-+type AnimationFrameQueueTestGlobal = typeof globalThis & {
-+  __startAnimationFrameQueueTestProbe: (
-+    displayLinkCounter: object,
-+    referenceCounter: object,
-+    publicationCounter: object,
-+    publicationGate: object,
-+    publicationOutcome: object
-+  ) => void;
-+  __stopAnimationFrameQueueTestProbe: () => void;
-+  __testOriginalNativeRequestAnimationFrame?: typeof globalThis.__nativeRequestAnimationFrame;
-+};
- 
- type RetentionGlobal = typeof globalThis & {
-   __completedCallbackCapture?: WeakRef<object>;
-@@ -29,6 +53,7 @@ function isCompletedCallbackCaptureAlive() {
- 
- describe('native frame requests of the UI Runtime', () => {
-   const debugTest = __DEV__ ? test : test.skip;
-+  const iosTest = Platform.OS === 'ios' ? test : test.skip;
- 
-   test('requests no frames while idle', async () => {
-     await sleepOnRN(SETTLE_MS);
-@@ -51,6 +76,157 @@ describe('native frame requests of the UI Runtime', () => {
-     expect(count).toBe(1);
-   });
- 
-+  iosTest('pauses after four idle frames and resumes', async () => {
-+    await sleepOnRN(SETTLE_MS);
++const NARROW = 100;
++const WIDE = 200;
++const LAYOUT_MS = 1000;
++const EXITING_MS = 3000;
++const UNMOUNT_DELAY_MS = 300;
++const CHILD = 'child';
 +
-+    const displayLinkTicks = createSynchronizable(0, { fixedType: true });
-+    const referenceTicks = createSynchronizable(0, { fixedType: true });
-+    const publicationAttempts = createSynchronizable(0, { fixedType: true });
-+    const publicationGate = createSynchronizable(0, { fixedType: true });
-+    const publicationOutcome = createSynchronizable(0, { fixedType: true });
-+    const lastFlushTick = createSynchronizable(0, { fixedType: true });
-+    const flushCount = createSynchronizable(0, { fixedType: true });
-+    const testGlobal = globalThis as AnimationFrameQueueTestGlobal;
-+    testGlobal.__startAnimationFrameQueueTestProbe(
-+      displayLinkTicks,
-+      referenceTicks,
-+      publicationAttempts,
-+      publicationGate,
-+      publicationOutcome
-+    );
-+    let probeRunning = true;
++type ExitingView = 'none' | 'parent' | 'child';
 +
-+    try {
-+      runOnUISync(() => {
-+        'worklet';
-+        const uiGlobal = globalThis as AnimationFrameQueueTestGlobal;
-+        const original = uiGlobal.__nativeRequestAnimationFrame;
-+        uiGlobal.__testOriginalNativeRequestAnimationFrame = original;
-+        uiGlobal.__nativeRequestAnimationFrame = (flush) => {
-+          original((timestamp) => {
-+            lastFlushTick.setDirty(displayLinkTicks.getDirty());
-+            flushCount.setDirty(flushCount.getDirty() + 1);
-+            flush(timestamp);
-+          });
-+        };
-+      });
++const styles = StyleSheet.create({
++  parent: { alignSelf: 'flex-start', padding: 8 },
++  child: { height: 50, backgroundColor: 'tomato' },
++});
 +
-+      let completedCount = 0;
-+      const onCompleted = () => {
-+        completedCount++;
-+      };
++function Child({ wide, exiting }: { wide: boolean; exiting: boolean }) {
++  const ref = useTestRef(CHILD);
++  return (
++    <Animated.View
++      ref={ref}
++      layout={LinearTransition.duration(LAYOUT_MS)}
++      exiting={exiting ? FadeOut.duration(EXITING_MS) : undefined}
++      style={[styles.child, { width: wide ? WIDE : NARROW }]}
++    />
++  );
++}
 +
-+      scheduleOnUI(() => {
-+        'worklet';
-+        requestAnimationFrame(() => scheduleOnRN(onCompleted));
-+      });
-+      await expectEventually(() => completedCount).toBe(1);
++function Parent({ wide, exiting }: { wide: boolean; exiting: ExitingView }) {
++  const child = <Child wide={wide} exiting={exiting === 'child'} />;
++  return exiting === 'parent' ? (
++    <Animated.View exiting={FadeOut.duration(EXITING_MS)} style={styles.parent}>
++      {child}
++    </Animated.View>
++  ) : (
++    <View collapsable={false} style={styles.parent}>
++      {child}
++    </View>
++  );
++}
 +
-+      await expectEventually(
-+        () =>
-+          displayLinkTicks.getBlocking() >=
-+          lastFlushTick.getBlocking() + IDLE_FRAMES_BEFORE_PAUSE
-+      ).toBe(true);
-+      const pausedAt = displayLinkTicks.getBlocking();
-+      expect(pausedAt - lastFlushTick.getBlocking()).toBe(
-+        IDLE_FRAMES_BEFORE_PAUSE
-+      );
-+      const referenceAtPause = referenceTicks.getBlocking();
-+      await expectEventually(
-+        () => referenceTicks.getBlocking() >= referenceAtPause + 2
-+      ).toBe(true);
-+      expect(displayLinkTicks.getBlocking()).toBe(pausedAt);
-+      expect(flushCount.getBlocking()).toBe(1);
++async function unmountDuringLayoutAnimation(exiting: ExitingView) {
++  await render(<Parent wide={false} exiting={exiting} />);
++  await waitForFrames();
++  const childTag = getTestComponent(CHILD).getTag();
 +
-+      scheduleOnUI(() => {
-+        'worklet';
-+        requestAnimationFrame(() => scheduleOnRN(onCompleted));
-+      });
-+      await expectEventually(() => completedCount).toBe(2);
++  LayoutAnimation.configureNext({
++    duration: LAYOUT_MS,
++    update: { type: LayoutAnimation.Types.linear },
++  });
++  await render(<Parent wide exiting={exiting} />);
++  await wait(UNMOUNT_DELAY_MS);
++  await render(null);
++  return childTag;
++}
 +
-+      expect(lastFlushTick.getBlocking()).toBe(pausedAt + 1);
-+      expect(flushCount.getBlocking()).toBe(2);
++function mountedWidth(tag: number) {
++  return runOnUIBlocking(() => {
++    'worklet';
++    return global._obtainMountedViewProps(tag, false)?.width ?? null;
++  });
++}
 +
-+      referenceTicks.lock();
-+      try {
-+        const lockedUntil = performance.now() + SETTLE_MS;
-+        let currentTime = performance.now();
-+        while (currentTime < lockedUntil) {
-+          currentTime = performance.now();
-+        }
-+        testGlobal.__stopAnimationFrameQueueTestProbe();
-+        probeRunning = false;
-+      } finally {
-+        referenceTicks.unlock();
++// React Native's LayoutAnimation runs on Android only behind the `enableLayoutAnimationsOnAndroid`
++// feature flag.
++(Platform.OS === 'ios' ? describe : describe.skip)(
++  'Layout transition of a view whose parent unmounts during React Native LayoutAnimation',
++  () => {
++    test('removes the view', async () => {
++      const childTag = await unmountDuringLayoutAnimation('none');
++      await wait(LAYOUT_MS);
++
++      expect(await isViewMountedNatively(childTag)).toBe(false);
++    });
++
++    test.each([['parent'], ['child']] as const)(
++      'finishes the layout transition while the ${0} exits',
++      async ([exiting]) => {
++        const childTag = await unmountDuringLayoutAnimation(exiting);
++        await wait(LAYOUT_MS + UNMOUNT_DELAY_MS);
++
++        expect(await mountedWidth(childTag)).toBe(WIDE, ComparisonMode.PIXEL);
 +      }
-+
-+      testGlobal.__startAnimationFrameQueueTestProbe(
-+        displayLinkTicks,
-+        referenceTicks,
-+        publicationAttempts,
-+        publicationGate,
-+        publicationOutcome
-+      );
-+      probeRunning = true;
-+      
++    );
++  }
++);
 ```
 
-**File**: `packages/react-native-worklets/apple/worklets/apple/AnimationFrameQueue.mm` (modified, +37/-31)
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/LayoutAnimations/LayoutAnimationsProxy.cpp` (modified, +3/-1)
 ```diff
-@@ -3,6 +3,7 @@
- #import <worklets/apple/Diagnostics.h>
- #endif
- #import <worklets/apple/AnimationFrameQueue.h>
-+#import <worklets/apple/AnimationFrameQueueState.h>
- #import <worklets/apple/AssertJavaScriptQueue.h>
- #import <worklets/apple/AssertTurboModuleManagerQueue.h>
- #import <worklets/apple/SlowAnimations.h>
-@@ -34,6 +35,7 @@ @implementation AnimationFrameQueue {
-   WorkletsDisplayLink *displayLink_;
-   std::vector<std::function<void(double)>> frameCallbacks_;
-   std::mutex callbacksMutex_;
-+  WorkletsAnimationFrameQueueState state_;
-   std::chrono::duration<double, std::milli> timeDeltas_[TIME_SAMPLES_AMOUNT];
-   int timeDeltaIndex_;
-   CAFrameRateRange currentFrameRate_;
-@@ -73,11 +75,10 @@ - (instancetype)init
- 
- - (void)requestAnimationFrame:(std::function<void(double)>)callback
- {
--  {
--    std::lock_guard<std::mutex> lock(callbacksMutex_);
--    frameCallbacks_.push_back(callback);
--  }
--  [self scheduleQueueExecution];
-+  std::lock_guard<std::mutex> lock(callbacksMutex_);
-+  frameCallbacks_.push_back(callback);
-+  state_.onRequest();
-+  [displayLink_ setPaused:FALSE];
- }
- 
- - (void)invalidate
-@@ -88,37 +89,18 @@ - (void)invalidate
- 
- #pragma mark-- private
- 
--- (void)scheduleQueueExecution
--{
--  [displayLink_ setPaused:FALSE];
--}
--
- - (void)executeQueue:(WorkletsDisplayLink *)displayLink
- {
--  RCTAssertMainQueue();
--#ifdef IS_REANIMATED_EXAMPLE_APP
--  worklets::recordAnimationFrameQueueTick();
--#endif
--
--  auto frameCallbacks = [self pullCallbacks];
--  [displayLink_ setPaused:TRUE];
--
--#if TARGET_OS_OSX
--  auto targetTimestamp = displayLink.timestamp + displayLink.duration;
--#else // TARGET_OS_OSX
--  auto targetTimestamp = displayLink.targetTimestamp;
--#endif // TARGET_OS_OSX
--  targetTimestamp = worklets::calculateTimestampWithSlowAnimations(targetTimestamp);
--  for (const auto &callback : frameCallbacks) {
--    callback(targetTimestamp);
--  }
-+  [self executeQueueCallbacks:displayLink];
- }
- 
- - (void)executeQueueForProMotion:(WorkletsDisplayLink *)displayLink
- {
-   auto start = std::chrono::high_resolution_clock::now();
- 
--  [self executeQueue:displayLink];
-+  if (![self executeQueueCallbacks:displayLink]) {
-+    return;
-+  }
- 
-   timeDeltaIndex_ = (timeDeltaIndex_ + 1) % TIME_SAMPLES_AMOUNT;
-   timeDeltas_[timeDeltaIndex_] = std::chrono::high_resolution_clock::now() - start;
-@@ -149,11 +131,35 @@ - (void)executeQueueForProMotion:(WorkletsDisplayLink *)displayLink
+@@ -337,7 +337,9 @@ std::optional<MountingTransaction> LayoutAnimationsProxy::pullTransaction(
+     startEnteringAnimation(node, config);
    }
- }
- 
--- (std::vector<std::function<void(double)>>)pullCallbacks
-+- (bool)executeQueueCallbacks:(WorkletsDisplayLink *)displayLink
- {
-   RCTAssertMainQueue();
--  std::lock_guard<std::mutex> lock(callbacksMutex_);
--  return std::move(frameCallbacks_);
-+#ifdef IS_REANIMATED_EXAMPLE_APP
-+  worklets::recordAnimationFrameQueueTick();
-+#endif
-+
-+  std::vector<std::function<void(double)>> frameCallbacks;
-+  {
-+    std::lock_guard<std::mutex> lock(callbacksMutex_);
-+    frameCallbacks.swap(frameCallbacks_);
-+    if (state_.shouldPauseOnTick(!frameCallbacks.empty())) {
-+      [displayLink_ setPaused:TRUE];
+   for (const auto &[node, config, before] : transaction.layout) {
+-    startLayoutAnimation(node, config, before);
++    if (isLightNodeMapped(node)) {
++      startLayoutAnimation(node, config, before);
 +    }
-+    if (frameCallbacks.empty()) {
-+      return false;
-+    }
-+  }
-+
-+#if TARGET_OS_OSX
-+  auto targetTimestamp = displayLink.timestamp + displayLink.duration;
-+#else // TARGET_OS_OSX
-+  auto targetTimestamp = displayLink.targetTimestamp;
-+#endif // TARGET_OS_OSX
-+  targetTimestamp = worklets::calculateTimestampWithSlowAnimations(targetTimestamp);
-+  for (const auto &callback : frameCallbacks) {
-+    callback(targetTimestamp);
-+  }
-+  return true;
- }
- 
- @end
+   }
+   for (const auto &[node, config] : transaction.exiting) {
+     startExitingAnimation(node, config);
 ```
 
-**File**: `packages/react-native-worklets/apple/worklets/apple/AnimationFrameQueueState.h` (added, +19/-0)
-```diff
-@@ -0,0 +1,19 @@
-+#pragma once
-+
-+class WorkletsAnimationFrameQueueState {
-+ public:
-+  constexpr void onRequest() {
-+    idleFrames_ = 0;
-+  }
-+
-+  constexpr bool shouldPauseOnTick(bool hasCallbacks) {
-+    if (hasCallbacks) {
-+      return false;
-+    }
-+    return ++idleFrames_ >= IDLE_FRAMES_BEFORE_PAUSE;
-+  }
-+
-+ private:
-+  static constexpr auto IDLE_FRAMES_BEFORE_PAUSE = 4;
-+  int idleFrames_ = 0;
-+};
-```
-
-**File**: `packages/react-native-worklets/changelog/ios-display-link-cooldown.fix.md` (added, +1/-0)
+**File**: `packages/react-native-reanimated/changelog/skip-removed-layout-animation-starts.fix.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Keep the iOS display link active for four idle frames before pausing it.
++Fix a crash when a view is removed before its layout animation starts.
 ```
 
 ---
 
-### Incident Patch 2: `f55869df` (2026-12-04)
-**Commit Message**: fix(Worklets): keep source maps of files with worklets under the Oxc plugin (#11688)
+### Incident Patch 2: `d18ea96b` (2026-12-08)
+**Commit Message**: perf(Reanimated): add a props-to-revert entry only when a prop is removed (#11795)
 
 > [!NOTE]
-> This pull request was authored by AI on behalf of @tshmieldev.
+> This pull request was authored by AI on behalf of @pawicao.
 
 ## Summary
 
-The Oxc Babel shim replaces the program with a reparse of Oxc's output,
-so node locations pointed into that output. Metro builds source maps
-from node locations and ignores `inputMap`, so stack frames in files
-with worklets symbolicated to wrong lines. The shim now restores node
-and comment locations from Oxc's source map after the reparse (sharing
-the lookup with the `.worklets` restore) and drops `adoptSourceMap` and
-`@jridgewell/remapping`.
+With `USE_ANIMATION_BACKEND` on Android, `setInUpdatesRegistry` calls
+`updatePropsToRevert` for each animated view on each frame. The function
+added a map entry with an empty set and then erased the entry again when
+the new props kept all old keys. I changed it to add an entry only when
+an update removes a prop. The result is the same.
 
 ## Test plan
 
-Dev bundle of `apps/fabric-example` `index.runtimeTests.worklets.js`
-with `WORKLETS_PLUGIN=oxc`: `new Error().stack` frames at lines
-188/301/389 of `react-native-worklets/src/threads.native.ts`
-symbolicated to 38/94/151 before, 188/301/389 after (same as the Babel
-plugin). `yarn workspace worklets-oxc-plugin test` and `yarn workspace
-babel-plugin-worklets test` pass.
+- I ran `yarn workspace fabric-example runtime-tests --library
+reanimated --platform android` with the CI flags on a Realme RMX5303
+(Debug), and `yarn workspace fabric-example runtime-tests --library
+reanimated --platform ios` with the CI flags on an iPhone 17 Pro
+simulator (Debug). The tests passed.
+- I measured Release arm64 builds of `fabric-example` on a Realme
+RMX5303 (Unisoc `UMS9230E`, 4 GB, 60 Hz). I tested 300 views, each with
+one CSS animation of `transform: [{ translateX }, { translateY }]` and a
+keyframe at each wall hit (120 s, linear, infinite). To repeat it,
+render `BouncingBalls` from the block below as the root component in
+`apps/fabric-example/index.js
 
-## Changelog
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.cpp` (modified, +6/-22)
+```diff
+@@ -305,30 +305,14 @@ void UpdatesRegistry::updatePropsToRevert(const Tag tag, const folly::dynamic *n
+     return;
+   }
+ 
+-  const auto &shadowNodeFamily = it->second.first;
+-  const auto &registryProps = it->second.second;
+-  if (propsToRevertMap_.find(tag) == propsToRevertMap_.end()) {
+-    propsToRevertMap_[tag] = {shadowNodeFamily, std::unordered_set<std::string>()};
+-  }
+-
+-  if (newProps == nullptr) {
+-    // If newProps is not provided, revert all props from registry
+-    for (const auto &propName : registryProps.keys()) {
+-      propsToRevertMap_[tag].props.emplace(propName.asString());
+-    }
+-  } else {
+-    // If newProps is provided, revert only props that are in registry but not
+-    // in newProps
+-    for (const auto &propName : registryProps.keys()) {
+-      if (newProps->find(propName) == newProps->items().end()) {
+-        propsToRevertMap_[tag].props.emplace(propName.asString());
+-      }
++  const auto &[shadowNodeFamily, registryProps] = it->second;
++  for (const auto &propName : registryProps.keys()) {
++    const bool isKept = newProps != nullptr && newProps->count(propName);
++    if (!isKept) {
++      auto &propsToRevert = propsToRevertMap_.try_emplace(tag, shadowNodeFamily).first->second;
++      propsToRevert.props.emplace(propName.asString());
+     }
+   }
+-
+-  if (propsToRevertMap_[tag].props.empty()) {
+-    propsToRevertMap_.erase(tag);
+-  }
+ }
+ 
+ #endif
+```
 
-- [x] I added a changelog fragment with `yarn changelog:add` for each
-changed package, or this PR does not change `react-native-reanimated` or
-`react-native-worklets`.
-
-**File**: `packages/react-native-worklets/changelog/oxc-reparse-source-maps.fix.md` (added, +1/-0)
+**File**: `packages/react-native-reanimated/changelog/css-revert-entry-on-removal.other.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Fix the source maps of files that contain worklets when they are compiled by the Oxc plugin.
++Lower the CPU cost of CSS animations with the animation backend on Android by adding a props-to-revert entry only when a prop is removed.
 ```
 
-**File**: `packages/react-native-worklets/package.json` (modified, +0/-1)
-```diff
-@@ -80,7 +80,6 @@
-     "@babel/preset-typescript": "^7.28.5",
-     "@babel/traverse": "^7.27.1",
-     "@babel/types": "^7.27.1",
--    "@jridgewell/remapping": "^2.3.5",
-     "@jridgewell/sourcemap-codec": "^1.5.5",
-     "@jridgewell/trace-mapping": "^0.3.31",
-     "convert-source-map": "^2.0.0",
-```
+---
 
-**File**: `packages/react-native-worklets/plugin-oxc/babel.js` (modified, +62/-58)
+### Incident Patch 3: `4104f983` (2026-12-08)
+**Commit Message**: perf(Reanimated): assign CSS registry props in place (#11794)
+
+> [!NOTE]
+> This pull request was authored by AI on behalf of @pawicao.
+
+## Summary
+
+With `USE_ANIMATION_BACKEND`, the CSS registries call
+`setInUpdatesRegistry` for each animated view on each frame. The
+function built a new pair with a full copy of the props and then
+replaced the old value, so it freed the old maps and arrays and
+allocated new ones. I changed it to assign the family and the props into
+the existing entry. In the Android build, `folly::dynamic` objects use a
+libc++ `std::unordered_map`, and its copy assignment
+(`__hash_table::__assign_multi`) puts the new values into the nodes of
+the old map.
+
+## Test plan
+
+- I ran `yarn workspace fabric-example runtime-tests --library
+reanimated --platform android --only "css animations,props"` with the CI
+flags on a Realme RMX5303 (Debug). The tests passed.
+- I measured Release arm64 builds of `fabric-example` on a Realme
+RMX5303 (Unisoc `UMS9230E`, 4 GB, 60 Hz). I tested 300 views, each with
+one CSS animation of `transform: [{ translateX }, { translateY }]` and a
+keyframe at each wall hit (120 s, linear, infinite). To repeat it,
+render `BouncingBalls` from the block b
+
+**File**: `packages/react-native-reanimated/Common/cpp/reanimated/Fabric/updates/UpdatesRegistry.cpp` (modified, +3/-1)
 ```diff
-@@ -4,10 +4,6 @@ const path = require('path');
- 
- const oxc = require('./index.js');
- 
--// Previous steps can pass their output sourcemap
--// it needs to be merged with this plugin's one
--// to preserve correct mappings
--const remapping = require('@jridgewell/remapping');
- const {
-   GREATEST_LOWER_BOUND,
-   LEAST_UPPER_BOUND,
-@@ -65,10 +61,11 @@ function workletsPluginOxcBabelShim(babelApi) {
-             return;
-           }
- 
--          adoptSourceMap(result, state);
--          programPath.replaceWith(
--            reparse(babelApi, result.code, filename, state)
--          );
-+          const ast = reparse(babelApi, result.code, filename, state);
-+          if (result.map) {
-+            restoreSourceLocations(babelApi, ast, new TraceMap(result.map));
-+          }
-+          programPath.replaceWith(ast.program);
-         },
-       },
-     },
-@@ -102,36 +99,14 @@ function restoreWorkletFileLocations(file) {
-       ? 1
-       : 0;
- 
--  const toOriginal = (position) => {
--    const needle = {
--      line: position.line - lineOffset,
--      column: position.column,
--    };
--    const lower = originalPositionFor(map, {
--      ...needle,
--      bias: GREATEST_LOWER_BOUND,
--    });
--    const original =
--      lower.line !== null
--        ? lower
--        : originalPositionFor(map, { ...needle, bias: LEAST_UPPER_BOUND });
--    if (original.line === null) {
--      return null;
--    }
--    return {
--      position: { line: original.line, column: original.column, index: 0 },
--      source: original.source,
--    };
--  };
--
-   let lastStart = null;
-   file.path.traverse({
-     enter(path) {
-       const { loc } = path.node;
-       if (!loc) {
-         return;
-       }
--      const start = toOriginal(loc.start) ?? lastStart;
-+      const start = toOriginal(map, loc.start, lineOffset) ?? lastStart;
-       if (!start) {
-         return;
-       }
-@@ -140,12 +115,65 @@ function restoreWorkletFileLocations(file) {
-         ...loc,
-         filename: start.source ?? loc.filename,
-         start: start.position,
--        end: toOriginal(loc.end)?.position ?? start.position,
-+        end: toOriginal(map, loc.end, lineOffset)?.position ?? start.position,
-       };
-     },
-   });
+@@ -230,7 +230,9 @@ void UpdatesRegistry::setInUpdatesRegistry(
+ #ifdef ANDROID
+   updatePropsToRevert(tag, &props);
+ #endif
+-  updatesRegistry_[tag] = std::make_pair(shadowNodeFamily, props);
++  auto &[registryFamily, registryProps] = updatesRegistry_[tag];
++  registryFamily = shadowNodeFamily;
++  registryProps = props;
  }
  
-+/**
-+ * @param {typeof import('@babel/core')} babelApi
-+ * @param {import('@babel/types').File} ast
-+ * @param {TraceMap} map
-+ * @returns {void}
-+ */
-+function restoreSourceLocations(babelApi, ast, map) {
-+  const restore = (node) => {
-+    if (!node.loc) {
-+      return;
-+    }
-+    const start = toOriginal(map, node.loc.start, 0);
-+    node.loc = start && {
-+      ...node.loc,
-+      start: start.position,
-+      end: toOriginal(map, node.loc.end, 0)?.position ?? start.position,
-+    };
-+  };
-+  babelApi.traverse.cheap(ast.program, restore);
-+  ast.comments?.forEach(restore);
-+}
-+
-+/**
-+ * @param {TraceMap} map
-+ * @param {{ line: number; column: number }} position
-+ * @param {number} lineOffset
-+ * @returns {{
-+ *   position: import('@babel/types').SourceLocation['start'];
-+ *   source: string | null;
-+ * } | null}
-+ */
-+function toOriginal(map, position, lineOffset) {
-+  const needle = {
-+    line: position.line - lineOffset,
-+    column: position.column,
-+  };
-+  const lower = originalPositionFor(map, {
-+    ...needle,
-+    bias: GREATEST_LOWER_BOUND,
-+  });
-+  const original =
-+    lower.line !== null
-+      ? lower
-+      : originalPositionFor(map, { ...needle, bias: LEAST_UPPER_BOUND });
-+  if (original.line === null) {
-+    return null;
-+  }
-+  return {
-+    position: { line: original.line, column: original.column, index: 0 },
-+    source: original.source,
-+  };
-+}
-+
- /**
-  * @param {string} sourceText
-  * @param {string} filename
-@@ -301,36 +329,12 @@ function resolveWorkletsPkgDir() {
-   return cachedWorkletsPkgDir;
- }
- 
--/**
-- * @param {import('./index').TransformResult} result
-- * @param {import('@babel/core').PluginPass} state
-- * @returns {void}
-- */
--function adoptSourceMap(result, state) {
--  if (!result.map) {
--    return;
--  }
--  const map = JSON.parse(result.map);
--  const sourceFileName = state.file.opts.generatorOpts?.sourceFileName;
--  if (sourceFileName) {
--    map.sources = [sourceFileName];
--  }
--  const previous = state.file.inputMap;
--  if (previous) {
--    const previousMap = previous.toObject();
--    const composed = remapping([map, previousMap], () => null, true);
--    state.file.inputMap = { toObject: () => composed };
--    return;
--  }
--  state.file.inputMap = { toObject: () => map };
--}
--
- /**
-  * @param {typeof import('@babel/core')} babelApi
-  * @param {string} code
-  * @param {string} filename
-  * @param {import('@babel/core').PluginPass} state
-- * @returns {import('@babel/types').Program}
-+ * @returns {import('@babel/types').File}
-  */
- function reparse(babelApi, code, filename, state) {
-   const parse = (babelApi && babelApi.parse) || require('@babel/core').parse;
-@@ -343,7 +347,7 @@ function reparse(babelApi, code, filename, state) {
-     configFile: false,
-     plugins: reparseSyntaxPlugins(filename),
-  
+ folly::dynamic UpdatesRegistry::getUpdatesFromRegistry(const Tag tag) const {
 ```
 
-**File**: `packages/react-native-worklets/plugin-oxc/package.json` (modified, +0/-1)
+**File**: `packages/react-native-reanimated/changelog/css-registry-assign-in-place.other.md` (added, +1/-0)
 ```diff
-@@ -5,7 +5,6 @@
-   "main": "index.js",
-   "types": "index.d.ts",
-   "dependencies": {
--    "@jridgewell/remapping": "2.3.5",
-     "@jridgewell/trace-mapping": "0.3.31"
-   },
-   "files": [
-```
-
-**File**: `packages/react-native-worklets/plugin-oxc/src/worklet_factory.rs` (modified, +8/-2)
-```diff
-@@ -141,7 +141,12 @@ pub fn make_worklet_factory<'a>(
-         .unwrap_or_else(|| scoping.root_scope_id());
-     let bound_closure = bind_closure_references(scoping, call_scope, &closure.closure_variables);
- 
--    let factory_call = make_worklet_factory_call(builder, &file_path, &bound_closure);
-+    let factory_call = make_worklet_factory_call(
-+        builder,
-+        &file_path,
-+        &bound_closure,
-+        Span::new(input.params.span.start, input.params.span.start + 1),
-+    );
-     state.emitted_files.push((file_path, file_content));
- 
-     FactoryOutput {
-@@ -181,11 +186,12 @@ fn make_worklet_factory_call<'a>(
-     builder: AstBuilder<'a>,
-     file_path: &str,
-     closure: &[(String, Option<ReferenceId>)],
-+    worklet_span: Span,
- ) -> Expression<'a> {
-     let path_str = builder.str(file_path);
-     let require_call = builder.expression_call(
-         SPAN,
--        builder.expression_identifier(SPAN, "require"),
-+        builder.expression_identifier(worklet_span, "require"),
-         NONE,
-         {
-             let mut args = builder.vec_with_capacity(1);
-```
-
-**File**: `packages/react-native-worklets/plugin-oxc/test/babel-shim.test.mts` (modified, +13/-1)
-```diff
-@@ -2,6 +2,7 @@ import test from 'node:test';
- import assert from 'node:assert/strict';
- import { createRequire } from 'node:module';
- const require_ = createRequire(import.meta.url);
-+const { TraceMap, originalPositionFor } = require_('@jridgewell/trace-mapping');
- 
- let babelCore!: typeof import('@babel/core');
- try {
-@@ -23,11 +24,12 @@ test(
-       delete require_.cache[require_.resolve('../babel.js')];
-       const shim = require_('../babel.js');
-       const result = babelCore.transformSync(
--        `function foo(x) { 'worklet'; return x + 1; }`,
-+        `const foo =\n  (x) => { 'worklet'; return x + 1; };\nfoo(1);`,
-         {
-           filename: 'test.js',
-           babelrc: false,
-           configFile: false,
-+          sourceMaps: true,
-           plugins: [[shim, { bundleMode: true }]],
-         }
-       );
-@@ -37,6 +39,16 @@ test(
-         /require\(["']react-native-worklets\/\.worklets\/\d+\.js["']\)\.default/,
-         `got:\n${result?.code}`
-       );
-+
-+      const map = new TraceMap(result.map);
-+      const lines = result.code.split('\n');
-+      const originalLineOf = (text: string) => {
-+        const index = lines.findIndex((line) => line.includes(text));
-+        const column = lines[index].indexOf(text);
-+        return originalPositionFor(map, { line: index + 1, column }).line;
-+      };
-+      assert.equal(originalLineOf('require('), 2);
-+      assert.equal(originalLineOf('foo(1)'), 3);
-     } finally {
-       fs.writeFileSync = originalWrite;
-       fs.mkdirSync = originalMkdir;
-```
-
-**File**: `yarn.lock` (modified, +1/-3)
-```diff
-@@ -6010,7 +6010,7 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@jridgewell/remapping@npm:2.3.5, @jridgewell/remapping@npm:^2.3.5":
-+"@jridgewell/remapping@npm:^2.3.5":
-   version: 2.3.5
-   resolution: "@jridgewell/remapping@npm:2.3.5"
-   dependencies:
-@@ -27503,7 +27503,6 @@ __metadata:
-     "@babel/preset-typescript": "npm:^7.28.5"
-     "@babel/traverse": "npm:^7.27.1"
-     "@babel/types": "npm:^7.27.1"
--    "@jridgewell/remapping": "npm:^2.3.5"
-     "@jridgewell/sourcemap-codec": "npm:^1.5.5"
-     "@jridgewell/trace-mapping": "npm:^0.3.31"
-     "@react-native-community/cli": "npm:20.2.0"
-@@ -32168,7 +32167,6 @@ __metadata:
-   version: 0.0.0-use.local
-   resolution: "worklets-oxc-plugin@workspace:packages/react-native-worklets/plugin-oxc"
-   dependencies:
--    "@jridgewell/remapping": "npm:2.3.5"
-     "@jridgewell/trace-mapping": "npm:0.3.31"
-   languageName: unknown
-   linkType: soft
+@@ -0,0 +1 @@
++Reduce the CPU cost of CSS animations by copying props directly into the existing registry entry.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11779** (closed): fix(Reanimated): accept plain objects with a value property in animated styles (@Neelesh-FS-Dev)
-- **PR #11762** (2026-12-04): refactor(Reanimated): remove the legacy layout animations proxy (@bartlomiejbloniarz)
-- **PR #11757** (2026-12-04): ci: measure nightly bundle cost in Hermes bytecode (@tshmieldev)
-- **PR #11756** (2026-12-04): docs(Reanimated): no Experimental release level for the animation backend on React Native 0.89 (@pawicao)
-- **PR #11755** (2026-12-04): release(Reanimated): 4.8.1 (@pawicao)
-- **PR #11751** (2026-12-03): cherry-pick(4.8-stable): do the layout work of an event before the next draw, not inside the event (#11314) (@pawicao)
+- **PR #11799** (2026-12-09): fix(Reanimated): show empty text for null animated children (@tshmieldev)
+- **PR #11798** (2026-12-08): fix(Reanimated): require a separator between color numbers (@tshmieldev)
+- **PR #11795** (2026-12-08): perf(Reanimated): add a props-to-revert entry only when a prop is removed (@pawicao)
+- **PR #11794** (2026-12-08): perf(Reanimated): assign CSS registry props in place (@pawicao)
+- **PR #11793** (2026-12-08): perf(Reanimated): move CSS animation styles instead of copying them each frame (@pawicao)
+- **PR #11785** (2026-12-08): docs(Reanimated): limit the Animated.Text backend caveat to React Native older than 0.89 (@tshmieldev)
 
 ---
 
@@ -1600,63 +1227,33 @@ changed package, or this PR does not change `react-native-reanimated` or
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Worklets): keep iOS display link active between frames
+## X. LayoutAnimations): don't crash when a view is removed before its layout animatio
 
 **RULE**:
-When implementing operations in `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/common-app/runtime-tests/reanimated/suites.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee3d2ca0`: Worklets): keep iOS display link active between frames. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8bb2121d`: LayoutAnimations): don't crash when a view is removed before its layout animation starts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/worklets/tests/runLoop/idleFrames.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/common-app/runtime-tests/reanimated/suites.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { Platform } from 'react-native';
-import {
-  createSynchronizable,
-  runOnUISync,
-  scheduleOnRN,
-  scheduleOnUI,
-} from 'react-native-worklets';
-import {
-  describe,
-  expect,
-  expectEventually,
-  test,
-} from '../../../ReJest/RuntimeTestsApi';
-const IDLE_FRAMES_BEFORE_PAUSE = 4;
-
-type AnimationFrameQueueTestGlobal = typeof globalThis & {
-  __startAnimationFrameQueueTestProbe: (
-    displayLinkCounter: object,
-    referenceCounter: object,
-    publicationCounter: object,
-    publicationGate: object,
-    publicationOutcome: object
-  ) => void;
-  __stopAnimationFrameQueueTestProbe: () => void;
-  __testOriginalNativeRequestAnimationFrame?: typeof globalThis.__nativeRequestAnimationFrame;
-};
-  const iosTest = Platform.OS === 'ios' ? test : test.skip;
-  iosTest('pauses after four idle frames and resumes', async () => {
-    await sleepOnRN(SETTLE_MS);
-
-    const displayLinkTicks = createSynchronizable(0, { fixedType: true });
-    const referenceTicks = createSynchronizable(0, { fixedType: true });
-    const publicationAttempts = createSynchronizable(0, { fixedType: true });
-    const publicationGate = createSynchronizable(0, { fixedType: true });
-    const publicationOutcome = c
+  {
+    testSuiteName: 'layout animations with a LayoutAnimation update on unmount',
+    importTest: () => {
+      require('./tests/layoutAnimations/reactNativeLayoutAnimationUnmount.test');
+    },
+  },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { runOnUISync, scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
-import { describe, expect, test } from '../../../ReJest/RuntimeTestsApi';
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee3d2ca0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8bb2121d` are properly handled with clean fallback behavior.

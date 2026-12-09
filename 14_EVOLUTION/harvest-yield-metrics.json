@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:30:08.890Z",
-  "total_cycles_completed": 16596,
-  "total_learnings_persisted": 16596,
-  "total_rules_promoted": 14285,
+  "last_updated": "2026-12-09T17:41:01.959Z",
+  "total_cycles_completed": 16599,
+  "total_learnings_persisted": 16599,
+  "total_rules_promoted": 14286,
   "history": [
-    {
-      "timestamp": "2026-12-09T03:29:55.843Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:30:03.298Z",
-      "repository": "skyhook-io/radar",
-      "learningId": "learn-github-skyhook-io-radar",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:30:08.796Z",
-      "repository": "olric-data/olric",
-      "learningId": "learn-github-olric-data-olric",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T03:46:01.428Z",
       "repository": "ConceptCountry/qwen-concept-27b",
@@ -1403,6 +1382,27 @@
       "repository": "timvisee/ffsend",
       "learningId": "learn-github-timvisee-ffsend",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:40:49.163Z",
+      "repository": "KRAFTON/Raon-1-mini",
+      "learningId": "learn-huggingface-krafton-raon-1-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:40:57.998Z",
+      "repository": "software-mansion/react-native-reanimated",
+      "learningId": "learn-github-software-mansion-react-native-reanimated",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:41:01.959Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

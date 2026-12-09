@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T17:30:08.894Z",
+  "last_updated": "2026-12-09T17:41:01.963Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
-      "verified_at": "2026-12-08T17:42:09.674Z",
+      "content_hash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
+      "verified_at": "2026-12-09T17:41:01.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:42:09.674Z"
+      "last_updated": "2026-12-09T17:41:01.962Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -5826,14 +5826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-reanimated",
-      "content_hash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
-      "verified_at": "2026-12-06T18:08:46.986Z",
+      "content_hash": "65a19cf97b3738dee6019efebe63ab54f7f152b352628b49bd8487fba21d1ca5",
+      "verified_at": "2026-12-09T17:40:58.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T18:08:46.986Z"
+      "last_updated": "2026-12-09T17:40:58.001Z"
     },
     "liftbridge-io/liftbridge": {
       "repository": "liftbridge-io/liftbridge",
@@ -20346,14 +20346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
-      "content_hash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
-      "verified_at": "2026-12-05T01:51:34.941Z",
+      "content_hash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
+      "verified_at": "2026-12-09T17:40:49.166Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:51:34.941Z"
+      "last_updated": "2026-12-09T17:40:49.166Z"
     },
     "oshai/kotlin-logging": {
       "repository": "oshai/kotlin-logging",

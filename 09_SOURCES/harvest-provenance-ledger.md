@@ -17606,3 +17606,6 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `a215d6e2` | Multi-dimensional audit evidence | 2026-12-09T17:19:28.350Z |
 | `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-09T17:30:05.753Z |
 | `learn-github-timvisee-ffsend` | `https://github.com/timvisee/ffsend` | `2c63a28d` | Multi-dimensional audit evidence | 2026-12-09T17:30:08.884Z |
+| `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-09T17:40:49.157Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `b667e7bc` | Multi-dimensional audit evidence | 2026-12-09T17:40:57.993Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `3b57c014` | Multi-dimensional audit evidence | 2026-12-09T17:41:01.953Z |

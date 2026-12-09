@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T17:30:21.310Z",
+  "last_updated": "2026-12-09T17:41:17.740Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33159,
+  "total_items": 33164,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224687,8 +224687,8 @@
       "slug": "software-mansion-react-native-reanimated",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-reanimated",
-      "source_version": "1cd0ba2b",
-      "content_hash": "ea9627dee09ae350a254303661bdfa60f84ad63b345b2323cb6f58248307a130",
+      "source_version": "b667e7bc",
+      "content_hash": "65a19cf97b3738dee6019efebe63ab54f7f152b352628b49bd8487fba21d1ca5",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
       "promoted_rules": [
@@ -224741,6 +224741,11 @@
           "number": 12645,
           "title": "keep iOS display link active between frames",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13194,
+          "title": "don't crash when a view is removed before its layout animatio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224748,7 +224753,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T18:08:46.664Z",
+      "verified_at": "2026-12-09T17:40:57.689Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224799,13 +224804,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
-      "repository": "software-mansion-react-native-screens-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
+      "repository": "software-mansion-react-native-reanimated-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2039e979bfed4e39ef87cfadadaf613f872583dee33c4bb75ffdaef51e75f55",
+      "content_hash": "e6aaf79b5c25b610f149b29e71bc99bf14ec8f4320a314df19ee787bb6f3c1ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:44:58.697Z"
+      "persisted_at": "2026-12-09T17:41:06.775Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -305821,8 +305826,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "d6673bcf",
-      "content_hash": "8cc2ce6d33eb52744b62e821380b86792c49b818cf76a582ba56dea32e5b56c7",
+      "source_version": "3b57c014",
+      "content_hash": "8cd65a6e1347aa48ed52b20f394df950c10354313f657176522236e89c53acc2",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -305877,7 +305882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:42:09.337Z",
+      "verified_at": "2026-12-09T17:41:01.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305919,10 +305924,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "d6673bcf",
-      "content_hash": "541195d8a33a2110f7b1533325c8bc10caae9f922c2d243ae73f78dd89bc5d22",
+      "source_version": "3b57c014",
+      "content_hash": "de5cbfd6ae9bf1d6bd729a70ba98c9d549c4b1d4fb290045af266c733b9d1d62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T17:42:10.164Z"
+      "persisted_at": "2026-12-09T17:41:02.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -305968,9 +305973,9 @@
       "title": "Architecture Intelligence: rustcrypto-hashes-learnings Core Invariants",
       "repository": "rustcrypto-hashes-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef92d68d52d5f08888e2405b5f2844f31ac23bfb3bc692a6664e02896cf2fabf",
+      "content_hash": "0febf7f6fa7ee78f665a5375b9df96518d5aea42f1637c67612fadc3aa56955c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T17:42:16.114Z"
+      "persisted_at": "2026-12-09T17:41:17.740Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes-learnings",
@@ -361874,7 +361879,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "c6214935595b78dc27aa23ea235e33506bf1017ce4a93fb8d8ac7611f95ad204",
+      "content_hash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "promoted_rules": [],
@@ -361883,7 +361888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T01:51:34.536Z",
+      "verified_at": "2026-12-09T17:40:48.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -361900,9 +361905,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "repository": "KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "83239df65943ae894726dc722593aab97ad07052eef657503c47f45a6ae9b1b3",
+      "content_hash": "cb75310b26b7c41daebe2a7e5593c53fcf5feed0aac12c7bdd57f2f93742fd83",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:51:35.259Z"
+      "persisted_at": "2026-12-09T17:40:49.449Z"
     },
     "rule-10553": {
       "learning_id": "rule-10553",
@@ -362002,9 +362007,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "d29c7ea8e7174d695bba2144484a6265044a9e6a1dbedc5f535d9616a1f14055",
+      "content_hash": "35e5a8a08d2baeee1d658d5a1ad8662d1631b5a2490104450eea326f1e886a16",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T01:51:46.996Z"
+      "persisted_at": "2026-12-09T17:41:05.543Z"
     },
     "rule-10556": {
       "learning_id": "rule-10556",
@@ -461945,6 +461950,68 @@
       "content_hash": "302ac815181f7425b6db309e2d3ba47328b128a231a68f1819f1834af75c8bd5",
       "domain_letter": "K",
       "persisted_at": "2026-12-09T17:30:19.314Z"
+    },
+    "rule-13194": {
+      "learning_id": "rule-13194",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13194,
+      "title": "don't crash when a view is removed before its layout animatio",
+      "source_url": "https://github.com/software-mansion/react-native-reanimated",
+      "source_version": "b667e7bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T17:40:57.689Z"
+    },
+    "candidate_directive-don-t-crash-when-a-view-is-removed-before-its-layout-animatio": {
+      "item_id": "candidate_directive-don-t-crash-when-a-view-is-removed-before-its-layout-animatio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZJ1U-don-t-crash-when-a-view-is-removed-before-its-layout-animatio.md",
+      "title": "don't crash when a view is removed before its layout animatio",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "b667e7bc",
+      "content_hash": "89d97267c441f901a47800f667b76a11fd96b8af30ba7b5b1eba406ffc2fd669",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T17:40:58.291Z"
+    },
+    "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-software-mansion-react-native-reanimated-design-intelligence-software-mansion-re.md",
+      "title": "Design Intelligence: software-mansion/react-native-reanimated Core Invariants",
+      "repository": "software-mansion/react-native-reanimated",
+      "source_version": "b667e7bc",
+      "content_hash": "f69bfcbb515b7466f3f0878713ee7dcda67240150d4755abee4c464662bc7459",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T17:40:58.561Z"
+    },
+    "candidate_directive-layoutanimations-don-t-crash-when-a-view-is-removed-before-its-layout-animatio": {
+      "item_id": "candidate_directive-layoutanimations-don-t-crash-when-a-view-is-removed-before-its-layout-animatio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZP7C-layoutanimations-don-t-crash-when-a-view-is-removed-before-its-layout-animatio.md",
+      "title": "LayoutAnimations): don't crash when a view is removed before its layout animatio",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13e0606c5745e4c87e47bcfea01c87e906265e557a59f75208a07f1c95eeeea1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T17:41:06.265Z"
+    },
+    "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva": {
+      "item_id": "domain_intelligence-design-intelligence-software-mansion-react-native-reanimated-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-software-mansion-react-native-reanimated-learnings-design-intelligence-software-.md",
+      "title": "Design Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
+      "repository": "software-mansion-react-native-reanimated-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f76761de96276c2d52e607a3d2283ffa2056d4692428d51759abc3e173046a10",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T17:41:06.519Z"
     }
   },
   "ai-builder-brain": {
