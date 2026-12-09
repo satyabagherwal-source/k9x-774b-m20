@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:59:21.747Z",
-  "total_cycles_completed": 16614,
-  "total_learnings_persisted": 16614,
-  "total_rules_promoted": 14298,
+  "last_updated": "2026-12-09T19:10:48.469Z",
+  "total_cycles_completed": 16618,
+  "total_learnings_persisted": 16618,
+  "total_rules_promoted": 14301,
   "history": [
-    {
-      "timestamp": "2026-12-09T04:32:03.821Z",
-      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:32:13.341Z",
-      "repository": "makecindy/cindy",
-      "learningId": "learn-github-makecindy-cindy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:32:15.657Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:44:34.802Z",
-      "repository": "n4ze3m/tiny-voca",
-      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T04:44:36.196Z",
       "repository": "sxyazi/yazi",
@@ -1403,6 +1375,34 @@
       "repository": "ai-sage/GigaChat4-708B-A41B",
       "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:10:36.535Z",
+      "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:10:39.026Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:10:46.446Z",
+      "repository": "open-policy-agent/gatekeeper",
+      "learningId": "learn-github-open-policy-agent-gatekeeper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:10:48.469Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

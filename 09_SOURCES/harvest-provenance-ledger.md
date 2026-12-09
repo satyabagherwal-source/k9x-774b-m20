@@ -17627,3 +17627,7 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3d402d9e` | Multi-dimensional audit evidence | 2026-12-09T18:57:38.921Z |
 | `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-09T18:59:21.742Z |
 | `learn-dom-k-de6e132b` | `project://hf-ai-sage-gigachat4-708b-a41b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md` | 2026-12-09T18:59:55.024Z |
+| `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-09T19:10:36.528Z |
+| `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `7a161f56` | Multi-dimensional audit evidence | 2026-12-09T19:10:39.019Z |
+| `learn-github-open-policy-agent-gatekeeper` | `https://github.com/open-policy-agent/gatekeeper` | `134f98ca` | Multi-dimensional audit evidence | 2026-12-09T19:10:46.440Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `05a81614` | Multi-dimensional audit evidence | 2026-12-09T19:10:48.463Z |

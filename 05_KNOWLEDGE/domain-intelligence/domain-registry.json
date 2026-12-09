@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T18:59:59.253Z",
+  "last_updated": "2026-12-09T19:10:55.988Z",
   "total_records": 3732,
   "domains": {
     "A": {
@@ -11248,8 +11248,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "3789c3f9433db14a650dcdb722be83d9ad07ca0e399a3aaa142d3271712bfcd4",
-      "created_at": "2026-12-08T09:50:59.534Z"
+      "content_hash": "b56ffd1d698c28be23908f5ca5f7b9a0a05db54e903702f9fbbebdb262dd6f2c",
+      "created_at": "2026-12-09T19:10:39.619Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -11317,8 +11317,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "207a3d58290b8cd19ee2c5d5c018b4839713d8f4d7aa1c09d5be1e3e9778b415",
-      "created_at": "2026-12-08T09:51:11.705Z"
+      "content_hash": "890591386059ad0d46ba52ac34a7ad22a5b17dcf91d8a2effa3efe750ef63012",
+      "created_at": "2026-12-09T19:10:53.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -17081,8 +17081,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "09f0c9980c684706f56e11e4f35b068874b2dabb1709fecc3a9564fa1f2bbdc1",
-      "created_at": "2026-12-09T13:05:28.994Z"
+      "content_hash": "5fb384b6684a8500b52e07a7ef66f66a4a50f34f0ea975fcbace1f5ae4c6b098",
+      "created_at": "2026-12-09T19:10:49.069Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -22305,8 +22305,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "repository": "open-policy-agent/gatekeeper",
-      "content_hash": "42afce826d325ee4ff92ffeaf8741c5757fc623424dd5a22e79f9f03fc26e8d5",
-      "created_at": "2026-12-08T20:26:57.299Z"
+      "content_hash": "261862d79fcf78e2d6e817d2cccbd8569a06f05ff152143b22901da9b9f6d8de",
+      "created_at": "2026-12-09T19:10:47.056Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-d1-2b-core-invariants",
@@ -22383,8 +22383,8 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-learnings-quality-verification-intelligence-open-po.md",
       "repository": "open-policy-agent-gatekeeper-learnings",
-      "content_hash": "c3a8b0500caa39a4fe4743e64429d1d93dbeb7eea071a9bda8807c91351af3ea",
-      "created_at": "2026-12-08T20:27:02.229Z"
+      "content_hash": "07e1d5208ebbe23732641564a16475733d7e986565b9c8af3740d44f6bad0bb5",
+      "created_at": "2026-12-09T19:10:55.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-qwen3-8-27b-dspine-b16-core-invariants",
@@ -49103,8 +49103,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-research-knowledge-intelligence-open.md",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-      "content_hash": "fcd23a8f311a13ef706c5ef5a8e73df50562820bc1e3187b06ea854094991eca",
-      "created_at": "2026-12-05T03:05:17.998Z"
+      "content_hash": "47951ef4c074909c7f1ad64784defc831d63c99b66983baf3c7524703f683635",
+      "created_at": "2026-12-09T19:10:36.849Z"
     },
     "DOM-D-3686F390": {
       "record_id": "DOM-D-3686F390",
@@ -49154,8 +49154,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-learnings-research-knowledge-intelli.md",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
-      "content_hash": "baf2ba87f5f8cc0c24897d21ea5a643e34f9b7b25aea99c74019af5c4d2e5663",
-      "created_at": "2026-12-05T03:05:29.542Z"
+      "content_hash": "958b6b1f49fa040c4d9e921b49715bdd9c20d8ac69d807538a30b0dc0977ed7b",
+      "created_at": "2026-12-09T19:10:54.631Z"
     },
     "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants",

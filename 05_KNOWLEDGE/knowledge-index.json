@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T18:59:59.522Z",
+  "last_updated": "2026-12-09T19:10:56.256Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33193,
+  "total_items": 33200,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114950,10 +114950,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "c204e85c",
-      "content_hash": "3789c3f9433db14a650dcdb722be83d9ad07ca0e399a3aaa142d3271712bfcd4",
+      "source_version": "7a161f56",
+      "content_hash": "b56ffd1d698c28be23908f5ca5f7b9a0a05db54e903702f9fbbebdb262dd6f2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T09:50:59.534Z"
+      "persisted_at": "2026-12-09T19:10:39.619Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114962,10 +114962,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "c204e85c",
-      "content_hash": "f065ad111ac797806497fd562b0a82350d530aa0e9fb0ac00cb55b5e2ea69102",
+      "source_version": "7a161f56",
+      "content_hash": "7f4f73b95cf6630fc70d9baeb23623d11ec8e534c9c67bba7d339bef3c7ebde2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T09:50:59.805Z"
+      "persisted_at": "2026-12-09T19:10:39.898Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115047,9 +115047,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "207a3d58290b8cd19ee2c5d5c018b4839713d8f4d7aa1c09d5be1e3e9778b415",
+      "content_hash": "890591386059ad0d46ba52ac34a7ad22a5b17dcf91d8a2effa3efe750ef63012",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T09:51:11.705Z"
+      "persisted_at": "2026-12-09T19:10:53.737Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115059,9 +115059,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd7a924ca7ce0fd14ed7e13aa525dda8f93542df10f6c42492e35cc410049db6",
+      "content_hash": "c42653e8be6f9e2d5265ee716a29aeb26debc0fe8e6b7f42b0d3882aeded9d3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T09:51:11.983Z"
+      "persisted_at": "2026-12-09T19:10:54.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -236843,8 +236843,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "aba4f498",
-      "content_hash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
+      "source_version": "05a81614",
+      "content_hash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -237022,6 +237022,11 @@
           "number": 13156,
           "title": "Empirical Invariant Guard in healthcheck.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13208,
+          "title": "make frequency and stats tracking correct under concurrency and key stats",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237029,7 +237034,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:05:28.043Z",
+      "verified_at": "2026-12-09T19:10:48.120Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237071,10 +237076,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "aba4f498",
-      "content_hash": "09f0c9980c684706f56e11e4f35b068874b2dabb1709fecc3a9564fa1f2bbdc1",
+      "source_version": "05a81614",
+      "content_hash": "5fb384b6684a8500b52e07a7ef66f66a4a50f34f0ea975fcbace1f5ae4c6b098",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:05:28.994Z"
+      "persisted_at": "2026-12-09T19:10:49.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -237083,10 +237088,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "aba4f498",
-      "content_hash": "dc3031e1e7b350fe60c0b4714bd4768e01bfe837aa11f7a34f936ab7c8533081",
+      "source_version": "05a81614",
+      "content_hash": "65167a546a32ae4497f6070a89586c54a3b83a003dc369cc772f4da2ff5b273d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:05:29.257Z"
+      "persisted_at": "2026-12-09T19:10:49.334Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -257141,8 +257146,8 @@
       "slug": "open-policy-agent-gatekeeper",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/gatekeeper",
-      "source_version": "42483a96",
-      "content_hash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
+      "source_version": "134f98ca",
+      "content_hash": "803336a107c872d7a3f1289c3d798feb02893bc5517eaa2656dc70cd66ee696d",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
       "promoted_rules": [
@@ -257200,6 +257205,11 @@
           "number": 12977,
           "title": "update curl version to latest (8.23.0) - revert",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13207,
+          "title": "bump the all group with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257207,7 +257217,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:26:56.182Z",
+      "verified_at": "2026-12-09T19:10:46.095Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257249,10 +257259,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-open-policy-agent-gatekeeper-quality-verification-intelligence-open-policy-agent.md",
       "title": "Quality & Verification Intelligence: open-policy-agent/gatekeeper Core Invariants",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "42483a96",
-      "content_hash": "42afce826d325ee4ff92ffeaf8741c5757fc623424dd5a22e79f9f03fc26e8d5",
+      "source_version": "134f98ca",
+      "content_hash": "261862d79fcf78e2d6e817d2cccbd8569a06f05ff152143b22901da9b9f6d8de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:26:57.299Z"
+      "persisted_at": "2026-12-09T19:10:47.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper",
@@ -257261,10 +257271,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-gatekeeper-verification-protocol-empirical-defect-shield-for-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/gatekeeper",
       "repository": "open-policy-agent/gatekeeper",
-      "source_version": "42483a96",
-      "content_hash": "a362c507d50e2c3ae85f732158cefe0a99df3b48b4e7cd7773f56927f4767756",
+      "source_version": "134f98ca",
+      "content_hash": "1a537f839e46fbcb6e8a5be7ef03454e22eecfdf8a32d8a1c10dc99716078c73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:26:57.633Z"
+      "persisted_at": "2026-12-09T19:10:47.339Z"
     },
     "learn-huggingface-liquidai-d1-2b": {
       "learning_id": "learn-huggingface-liquidai-d1-2b",
@@ -257361,9 +257371,9 @@
       "title": "Quality & Verification Intelligence: open-policy-agent-gatekeeper-learnings Core Invariants",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "c3a8b0500caa39a4fe4743e64429d1d93dbeb7eea071a9bda8807c91351af3ea",
+      "content_hash": "07e1d5208ebbe23732641564a16475733d7e986565b9c8af3740d44f6bad0bb5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:27:02.229Z"
+      "persisted_at": "2026-12-09T19:10:55.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-gatekeeper-l",
@@ -257373,9 +257383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-gatekeeper-learnings",
       "repository": "open-policy-agent-gatekeeper-learnings",
       "source_version": "HEAD",
-      "content_hash": "124f147393b31649d715834454f9800b2d67c37d2c9ba1f3d49cc996d11f97f7",
+      "content_hash": "2303c48c90e109bd0cf4184e35df6426dce1196362c6ce43883edb66a5e37794",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T20:27:02.521Z"
+      "persisted_at": "2026-12-09T19:10:56.256Z"
     },
     "learn-huggingface-tencent-qwen3-8-27b-dspine-b16": {
       "learning_id": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
@@ -259974,8 +259984,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "c204e85c",
-      "content_hash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
+      "source_version": "7a161f56",
+      "content_hash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -260038,6 +260048,11 @@
           "number": 12914,
           "title": "match structured suffixes in Acceptable guard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13206,
+          "title": "include error source chain in response body",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260045,7 +260060,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T09:50:58.581Z",
+      "verified_at": "2026-12-09T19:10:38.674Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377971,7 +377986,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "df3814a57f7047833624d887ed88a7a6a27ee709ac570169738b286793fc1d1d",
+      "content_hash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "promoted_rules": [],
@@ -377980,7 +377995,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:05:17.376Z",
+      "verified_at": "2026-12-09T19:10:36.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377997,9 +378012,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "fcd23a8f311a13ef706c5ef5a8e73df50562820bc1e3187b06ea854094991eca",
+      "content_hash": "47951ef4c074909c7f1ad64784defc831d63c99b66983baf3c7524703f683635",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:05:17.998Z"
+      "persisted_at": "2026-12-09T19:10:36.849Z"
     },
     "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead": {
       "item_id": "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead",
@@ -378047,9 +378062,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "baf2ba87f5f8cc0c24897d21ea5a643e34f9b7b25aea99c74019af5c4d2e5663",
+      "content_hash": "958b6b1f49fa040c4d9e921b49715bdd9c20d8ac69d807538a30b0dc0977ed7b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:05:29.542Z"
+      "persisted_at": "2026-12-09T19:10:54.631Z"
     },
     "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork": {
       "item_id": "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork",
@@ -462438,6 +462453,96 @@
       "content_hash": "959823ec67655d6a7b0f6d6b93918f90fa935f12f54ce2b867adff0846206bb3",
       "domain_letter": "I",
       "persisted_at": "2026-12-09T18:59:58.910Z"
+    },
+    "rule-13206": {
+      "learning_id": "rule-13206",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13206,
+      "title": "include error source chain in response body",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "7a161f56",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T19:10:38.674Z"
+    },
+    "candidate_directive-include-error-source-chain-in-response-body": {
+      "item_id": "candidate_directive-include-error-source-chain-in-response-body",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6V37-include-error-source-chain-in-response-body.md",
+      "title": "include error source chain in response body",
+      "repository": "actix/actix-web",
+      "source_version": "7a161f56",
+      "content_hash": "cb3f29e2f39944f76be87da7df44c7fcabdb26d2cd34f01c48f812a661cd0629",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T19:10:39.332Z"
+    },
+    "rule-13207": {
+      "learning_id": "rule-13207",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13207,
+      "title": "bump the all group with 3 updates",
+      "source_url": "https://github.com/open-policy-agent/gatekeeper",
+      "source_version": "134f98ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T19:10:46.095Z"
+    },
+    "candidate_directive-bump-the-all-group-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-all-group-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77PH-bump-the-all-group-with-3-updates.md",
+      "title": "bump the all group with 3 updates",
+      "repository": "open-policy-agent-gatekeeper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "69bb013b5e355e21b5a8f11c111a6fc47ac7c5d567f491c13a055785a57d5b2a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T19:10:55.689Z"
+    },
+    "rule-13208": {
+      "learning_id": "rule-13208",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13208,
+      "title": "make frequency and stats tracking correct under concurrency and key stats",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "05a81614",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T19:10:48.120Z"
+    },
+    "candidate_directive-make-frequency-and-stats-tracking-correct-under-concurrency-and-key-stats": {
+      "item_id": "candidate_directive-make-frequency-and-stats-tracking-correct-under-concurrency-and-key-stats",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-72DV-make-frequency-and-stats-tracking-correct-under-concurrency-and-key-stats.md",
+      "title": "make frequency and stats tracking correct under concurrency and key stats",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "05a81614",
+      "content_hash": "3c39fe6a69990a54faf805c4d4f3339904975b1ad865c5b104730208b49ba419",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T19:10:48.791Z"
+    },
+    "candidate_directive-multipart-include-error-source-chain-in-response-body": {
+      "item_id": "candidate_directive-multipart-include-error-source-chain-in-response-body",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75ZH-multipart-include-error-source-chain-in-response-body.md",
+      "title": "multipart): include error source chain in response body",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df4fa598b3fd6ad201c9bea8df3e11c82ef57411b359a8796dddc401f9708eee",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T19:10:53.454Z"
     }
   },
   "ai-builder-brain": {

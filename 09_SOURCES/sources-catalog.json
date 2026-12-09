@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "aba4f498",
+    "sourceVersion": "05a81614",
     "license": "MIT",
-    "contentHash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
-    "lastHarvestedAt": "2026-12-09T13:05:28.382Z",
+    "contentHash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
+    "lastHarvestedAt": "2026-12-09T19:10:48.463Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -5193,10 +5193,10 @@
     "repository": "actix/actix-web",
     "platform": "github",
     "sourceUrl": "https://github.com/actix/actix-web",
-    "sourceVersion": "c204e85c",
+    "sourceVersion": "7a161f56",
     "license": "Apache-2.0",
-    "contentHash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
-    "lastHarvestedAt": "2026-12-08T09:50:58.912Z",
+    "contentHash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
+    "lastHarvestedAt": "2026-12-09T19:10:39.019Z",
     "learningId": "learn-github-actix-actix-web"
   },
   "wix-react-native-ui-lib": {
@@ -6753,10 +6753,10 @@
     "repository": "open-policy-agent/gatekeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/gatekeeper",
-    "sourceVersion": "42483a96",
+    "sourceVersion": "134f98ca",
     "license": "Apache-2.0",
-    "contentHash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
-    "lastHarvestedAt": "2026-12-08T20:26:56.593Z",
+    "contentHash": "803336a107c872d7a3f1289c3d798feb02893bc5517eaa2656dc70cd66ee696d",
+    "lastHarvestedAt": "2026-12-09T19:10:46.440Z",
     "learningId": "learn-github-open-policy-agent-gatekeeper"
   },
   "chakra-ui-chakra-ui": {
@@ -13645,8 +13645,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
     "sourceVersion": "hf-openuncensored-inkling-2-mini-uncensored",
     "license": "Open-Source",
-    "contentHash": "df3814a57f7047833624d887ed88a7a6a27ee709ac570169738b286793fc1d1d",
-    "lastHarvestedAt": "2026-12-05T03:05:17.709Z",
+    "contentHash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
+    "lastHarvestedAt": "2026-12-09T19:10:36.528Z",
     "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored"
   },
   "hf-ai-sage-gigachat4-37b-a4b": {

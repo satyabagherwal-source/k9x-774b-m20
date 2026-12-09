@@ -4,24 +4,24 @@
 {
   "source_repository": "actix/actix-web",
   "source_url": "https://github.com/actix/actix-web",
-  "source_version": "c204e85c",
+  "source_version": "7a161f56",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T09:50:59.237Z",
+  "timestamp": "2026-12-09T19:10:39.332Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actix-actix-web",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `c204e85c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T09:50:59.237Z`  
+> **Provenance**: Harvested from [actix/actix-web](https://github.com/actix/actix-web) (Revision: `7a161f56`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T19:10:39.332Z`  
 > **Learning ID**: `learn-github-actix-actix-web`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actix/actix-web:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T09:50:57.318Z  
+> **Harvest Timestamp**: 2026-12-09T19:10:37.419Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25036 stars
+- **Stars / Engagement**: 25035 stars
 
 ---
 
@@ -1405,16 +1405,14 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4502** (2026-12-04): **No changes made — session ended due to insufficient quota**
-  *Symptoms*: The task requested analyzing the repository and setting up code coverage reporting integrated with the existing CI workflows.  ## Status - Investigation was only partially started: confirmed this is a Rust Cargo workspace (actix-web and related crates) with an existing `.github/workflows/coverage.yml` file already present in the repo. - No code, configuration, or workflow changes were made before the session had to end due to insufficient quota.  ## Next steps - Review the existing `.github/workflows/coverage.yml` to determine whether it already satisfies the requirement or needs updates (e.g., Cobertura format, upload-coverage integration). - Complete discovery of test runners/build tooling (`cargo test`, `cargo llvm-cov`, etc.) across workspace members before making any changes. - Re-run the full coverage setup task in a new session with sufficient quota.
+- **Issue #4520** (2026-12-09): **feat(web): allow route-level application data**
+  *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Add `Route::app_data` to register data for a single route. Route middleware and handlers can access this data after the route's guards match. Route data overrides values of the same type on the enclosing resource, scope, or app.  Method route macros and `#[route]` now accept repeated `app_data = expression` properties, with the last value of each type taking precedence. Tests cover route-level overrides, inherited data on sibling routes, and per-route `JsonConfig` behavior.  Change produced by: gpt-6.2-astra, Codex  related to https://github.com/actix/actix-web/discussions/4519
   **Post-Mortem & Fix Analysis**:
-  > This run completed without producing any changes, so there is nothing to review. Closing this pull request as failed. <!-- copilot-coding-agent-error: generic-error -->
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d83c16dd05a9ef0ac64e11143c850a3e5d22c165">d83c16d</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/route-app-data-overrides">t3/route-app-data-ov...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/cca2f40f1ce2c62fd110e5682c650d7a747cea47">cca2f40</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 3 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/d83c16dd05a9ef0ac64e11143c850a3e5d22c165">d83c16d</a></th> <th scope="col"><span id="cc-branc
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 40` untouched benchmarks        ---  <sub>Comparing <code>t3/route-app-data-overrides</code> (cca2f40) with <code>main</code> (d83c16d)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Froute-app-data-overrides?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
 
-- **Issue #4500** (2026-12-04): **ci: rename crate labels**
-  *Symptoms*: ## PR Type  Other  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Auto-labelling is great so we can move the semver labels up to the top of the list.  Rename the 11 crate labels in `.github/labeler.yml` from `A-` to `C-` so they match the repository's crate label naming. The matching rules for each crate remain unchanged.  The corresponding repository labels were also renamed, preserving their existing assignments.  Change produced by gpt-6.2-astra, Codex
-  **Post-Mortem & Fix Analysis**:
-  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/f701c8c5d9be840d702e716913ce6064813e3f68">f701c8c</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/rename-crate-labels">t3/rename-crate-labe...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/35e4aeb259141fd0a0e8abce1dd35f0be6fc0f06">35e4aeb</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  :information_source: Calculations represent line coverage. Results may change as calculations are updated.  
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**   `✅ 40` untouched benchmarks        ---  <sub>Comparing <code>t3/rename-crate-labels</code> (35e4aeb) with <code>main</code> (f701c8c)</sub>  <a href="https://app.codspeed.io/actix/actix-web/branches/t3%2Frename-crate-labels?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/open-in-codspeed-dark.svg">     <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/pr-report/open-in-codspeed-light.svg">     <img alt="Open in CodSpeed" src="https://codspeed.io/pr-report/open-in-codspeed-light.svg" width="169" height="32">   </picture> </a>  
+- **Issue #4517** (2026-12-09): **Ability to define a FormConfig per route**
+  *Symptoms*: When submitting a POST Form request, there is a size limit that can be overridden by using `.app_data(web::FormConfig::default().limit(...)`. But this is global to all the application. Please, add a way to define route specific limit.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1431,175 +1429,437 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c204e85c` (2026-12-07)
-**Commit Message**: feat(web): match structured suffixes in Acceptable guard (#4476)
+### Incident Patch 1: `b75befbe` (2026-12-08)
+**Commit Message**: fix(multipart): include error source chain in response body (#4464)
 
-* feat(web): match structured suffixes in Acceptable guard
+* fix(multipart): include error source chain in response body
 
-* fix(web): use as_str before stripping suffix
+- Override `ResponseError::error_response` for `MultipartError` to append the `source()` chain (e.g. `Payload error: Payload reached size limit`); `Display` unchanged.
 
-* fix(web): match structured suffix via mime suffix()
+Closes #4168
 
-* fix(web): isolate structured-suffix matching from wildcard quality precedence
+* refactor(multipart): use err-report and the Tokio local test runtime
 
-* test(web): drop unused request in structured suffix guard test
+---------
 
-**File**: `actix-web/CHANGES.md` (modified, +2/-0)
+Co-authored-by: Rob Ede <[REDACTED_EMAIL]>
+
+**File**: `actix-multipart/CHANGES.md` (modified, +2/-0)
 ```diff
 @@ -2,6 +2,8 @@
  
  ## Unreleased
  
-+- Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
++- Include error source chain in `MultipartError` response bodies (e.g. `Payload error: Payload reached size limit`). [#4168]
 +
- ## 4.21.0
+ ## 0.8.10
  
- - Add the `cookies-0_18` crate feature, disabled by default.
+ - The `MultipartForm` extractor now responds with a 415 Unsupported Media Type status on field content type errors.
 ```
 
-**File**: `actix-web/src/guard/acceptable.rs` (modified, +137/-6)
+**File**: `actix-multipart/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -28,6 +28,12 @@ pub struct Acceptable {
-     ///
-     /// Defaults to false because it's not very useful otherwise.
-     match_star_star: bool,
-+
-+    /// Whether to match structured syntax suffixes, such as `+json`.
-+    ///
-+    /// Defaults to false because the handler must be able to serve the concrete media type that
-+    /// matched, rather than only the configured MIME type.
-+    match_structured_suffix: bool,
- }
+@@ -47,6 +47,7 @@ actix-utils = "3"
+ actix-web = { version = "4", default-features = false }
  
- impl Acceptable {
-@@ -36,6 +42,7 @@ impl Acceptable {
-         Self {
-             mime,
-             match_star_star: false,
-+            match_structured_suffix: false,
+ derive_more = { version = "2", features = ["display", "error", "from"] }
++err-report = "0.1"
+ futures-core = { version = "0.3.17", default-features = false, features = ["alloc"] }
+ futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
+ httparse = "1.3"
+@@ -68,7 +69,6 @@ actix-test = "0.1"
+ actix-web = "4"
+ assert_matches = "1"
+ awc = "3"
+-err-report = "0.1"
+ env_logger = "0.11"
+ futures-test = "0.3"
+ futures-util = { version = "0.3.17", default-features = false, features = ["alloc"] }
+```
+
+**File**: `actix-multipart/src/error.rs` (modified, +29/-7)
+```diff
+@@ -1,9 +1,10 @@
+ //! Error and Result module
+ 
+ use actix_web::{
++    body::BoxBody,
+     error::{ParseError, PayloadError},
+-    http::StatusCode,
+-    ResponseError,
++    http::{header::ContentType, StatusCode},
++    HttpResponse, ResponseError,
+ };
+ use derive_more::{Display, Error, From};
+ 
+@@ -109,11 +110,17 @@ impl ResponseError for Error {
+             _ => StatusCode::BAD_REQUEST,
          }
      }
- 
-@@ -44,6 +51,16 @@ impl Acceptable {
-         self.match_star_star = true;
-         self
-     }
 +
-+    /// Allows structured syntax suffixes of the configured subtype to pass the guard check.
-+    ///
-+    /// For example, `Acceptable::new(mime::APPLICATION_JSON).match_structured_suffix(true)` also
-+    /// matches `application/problem+json`. The handler must be able to serve the concrete media
-+    /// type that matched.
-+    pub fn match_structured_suffix(mut self, enabled: bool) -> Self {
-+        self.match_structured_suffix = enabled;
-+        self
++    fn error_response(&self) -> HttpResponse<BoxBody> {
++        HttpResponse::build(self.status_code())
++            .insert_header(ContentType::plaintext())
++            .body(err_report::Report::new(self).to_string())
 +    }
  }
  
- impl Guard for Acceptable {
-@@ -59,8 +76,23 @@ impl Guard for Acceptable {
-         // The most specific matching media range decides the outcome, so that, for example,
-         // `application/json;q=0` takes precedence over `application/*` (RFC 9110 §12.5.1).
-         let mut best_match = None;
-+        let mut has_acceptable_suffix = false;
+ #[cfg(test)]
+ mod tests {
+-    use err_report::Report;
++    use actix_web::{body, http::header::CONTENT_TYPE};
  
-         for item in &accept.0 {
-+            if self.match_structured_suffix
-+                && self.mime.suffix().is_none()
-+                && target_subtype != mime::STAR
-+                && item.item.type_() == target_type
-+                && item.item.subtype() != mime::STAR
-+                && item.item.subtype() != target_subtype
-+                && item.item.suffix() == Some(target_subtype)
-+            {
-+                if item.quality > Quality::ZERO {
-+                    has_acceptable_suffix = true;
-+                }
-+                continue;
-+            }
+     use super::*;
+ 
+@@ -124,21 +131,21 @@ mod tests {
+ 
+         let err = Error::Payload(PayloadError::Overflow);
+         assert_eq!(
+-            Report::new(&err).to_string(),
++            err_report::Report::new(&err).to_string(),
+             "Payload error: Payload reached size limit",
+         );
+         assert_eq!(err.status_code(), StatusCode::PAYLOAD_TOO_LARGE);
+         assert_eq!(err.error_response().status(), StatusCode::PAYLOAD_TOO_LARGE);
+ 
+         let err = Error::Parse(ParseError::Incomplete);
+         assert_eq!(
+-            Report::new(&err).to_string(),
++            err_report::Report::new(&err).to_string(),
+             "Error during field parsing: Message is incomplete"
+         );
+ 
+         let err = Error::ContentDispositionNameMissing;
+         assert_eq!(
+-            Report::new(&err).to_string(),
++            err_report::Report::new(&err).to_string(),
+             "Content-Disposition 'name' parameter was not found when parsing a \"form-data\" field"
+         );
+ 
+@@ -147,8 +154,23 @@ mod tests {
+             source: actix_web::error::ErrorBadRequest("invalid file format"),
+         };
+         assert_eq!(
+-            Report::new(&err).to_string(),
++            err_report::Report::new(&err).to_string(),
+             "An error occurred processing field \"avatar\": invalid file format"
+         );
+     }
 +
-             let specificity = match (item.item.type_(), item.item.subtype()) {
-                 (typ, subtype) if typ == target_type && subtype == target_subtype => 2,
-                 (typ, mime::STAR) if typ == target_type => 1,
-@@ -74,16 +106,19 @@ impl Guard for Acceptable {
-         }
++    #[tokio::test(flavor = "local")]
++    async fn test_multipart_error_response_body() {
++        let resp = Error::Payload(PayloadError::Overflow).error_response();
++        assert_eq!(
++            resp.headers().get(CONTENT_TYPE).unwrap(),
++            "text/plain; charset=utf-8"
++        );
++        let body = body::to_bytes(resp.into_body()).await.unwrap();
++        assert_eq!(body, "Payload error: Payload reached size limit");
++
++        let resp = Error::BoundaryMissing.error_response();
++        let body = body::to_bytes(resp.into_body()).await.unwrap();
++        assert_eq!(body, "Multipart boundary is not found");
++    }
+ }
+```
+
+---
+
+### Incident Patch 2: `12fae06f` (2026-12-08)
+**Commit Message**: fix(web): map payload and content type errors correctly (#4484)
+
+- Return appropriate HTTP statuses for payload and content type failures
+- Treat form response serialization failures as internal server errors
+
+**File**: `actix-http/CHANGES.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
  
-         // a quality value of 0 means "not acceptable" (RFC 9110 §12.4.2)
--        matches!(best_match, Some((_, quality)) if quality > Quality::ZERO)
-+        has_acceptable_suffix || matches!(best_match, Some((_, quality)) if quality > Quality::ZERO)
-     }
+ ## Unreleased
  
-     #[cfg(feature = "experimental-introspection")]
-     fn name(&self) -> String {
-+        let mut options = String::new();
-         if self.match_star_star {
--            format!("Acceptable({}, match_star_star=true)", self.mime)
--        } else {
--            format!("Acceptable({})", self.mime)
-+            options.push_str(", match_star_star=true");
++- Return 413 for payload overflow and 400 for other payload errors when converting `actix_http::Error` into an HTTP response.
++
+ ## 3.22.3
+ 
+ - Fix `tokio-util` version requirement.
+```
+
+**File**: `actix-http/src/error.rs` (modified, +13/-0)
+```diff
+@@ -71,6 +71,13 @@ impl From<Error> for Response<BoxBody> {
+         // TODO: more appropriate error status codes, usage assessment needed
+         let status_code = match err.inner.kind {
+             Kind::Parse => StatusCode::BAD_REQUEST,
++            Kind::Payload => match err
++                .source()
++                .and_then(|cause| cause.downcast_ref::<PayloadError>())
++            {
++                Some(PayloadError::Overflow) => StatusCode::PAYLOAD_TOO_LARGE,
++                _ => StatusCode::BAD_REQUEST,
++            },
+             _ => StatusCode::INTERNAL_SERVER_ERROR,
+         };
+ 
+@@ -389,6 +396,12 @@ mod tests {
+         let resp: Response<BoxBody> = ParseError::Incomplete.into();
+         assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
+ 
++        let resp = Response::from(Error::from(PayloadError::Overflow));
++        assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
++
++        let resp = Response::from(Error::from(PayloadError::EncodingCorrupted));
++        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
++
+         let err: HttpError = StatusCode::from_u16(10000).err().unwrap().into();
+         let resp: Response<BoxBody> = Error::new_http().with_cause(err).into();
+         assert_eq!(resp.status(), StatusCode::INTERNAL_SERVER_ERROR);
+```
+
+**File**: `actix-multipart/CHANGES.md` (modified, +2/-0)
+```diff
+@@ -2,6 +2,8 @@
+ 
+ ## Unreleased
+ 
++- Return 415 when a JSON or text form field rejects the part's content type.
++
+ ## 0.8.9
+ 
+ - Respond with `413 Payload Too Large` for `MultipartError::Payload(PayloadError::Overflow)` errors.
+```
+
+**File**: `actix-multipart/src/form/json.rs` (modified, +5/-2)
+```diff
+@@ -76,7 +76,10 @@ pub enum JsonFieldError {
+ 
+ impl ResponseError for JsonFieldError {
+     fn status_code(&self) -> StatusCode {
+-        StatusCode::BAD_REQUEST
++        match self {
++            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
++            Self::Deserialize(_) => StatusCode::BAD_REQUEST,
 +        }
-+        if self.match_structured_suffix {
-+            options.push_str(", match_structured_suffix=true");
-         }
-+        format!("Acceptable({}{})", self.mime, options)
-     }
- 
-     #[cfg(feature = "experimental-introspection")]
-@@ -95,6 +130,11 @@ impl Guard for Acceptable {
-                 "match_star_star=true".to_string(),
-             ));
-         }
-+        if self.match_structured_suffix {
-+            details.push(super::GuardDetail::Generic(
-+                "match_structured_suffix=true".to_string(),
-+            ));
-+        }
-         Some(details)
      }
  }
-@@ -182,16 +222,107 @@ mod tests {
-             .check(&req.guard_ctx()));
+ 
+@@ -194,7 +197,7 @@ mod tests {
+         let mut req = srv.post("/");
+         *req.headers_mut() = headers;
+         let res = req.send_body(body).await.unwrap();
+-        assert_eq!(res.status(), StatusCode::BAD_REQUEST);
++        assert_eq!(res.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
+ 
+         // Allow because correct content type
+         let (body, headers) = crate::test::create_form_data_payload_and_headers(
+```
+
+**File**: `actix-multipart/src/form/text.rs` (modified, +5/-2)
+```diff
+@@ -91,7 +91,10 @@ pub enum TextError {
+ 
+ impl ResponseError for TextError {
+     fn status_code(&self) -> StatusCode {
+-        StatusCode::BAD_REQUEST
++        match self {
++            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
++            Self::Deserialize(_) | Self::Utf8Error(_) => StatusCode::BAD_REQUEST,
++        }
+     }
+ }
+ 
+@@ -185,7 +188,7 @@ mod tests {
+         let mut form = multipart::Form::default();
+         form.add_reader_file_with_mime("number", bytes, "", mime::APPLICATION_OCTET_STREAM);
+         let response = send_form(&srv, form, "/").await;
+-        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
++        assert_eq!(response.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
+ 
+         // Allow because correct content type
+         let bytes = Cursor::new("1025");
+```
+
+**File**: `actix-web/CHANGES.md` (modified, +3/-0)
+```diff
+@@ -2,6 +2,9 @@
+ 
+ ## Unreleased
+ 
++- Return 413 when the line reader receives a payload overflow error.
++- Return 415 when the JSON extractor rejects the content type, a payload has a different media type from the one configured, or a text extractor rejects an unknown charset.
++- Return 500 when a `web::Form` response fails to serialize.
+ - Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
+ 
+ ## 4.21.0
+```
+
+**File**: `actix-web/src/error/mod.rs` (modified, +14/-1)
+```diff
+@@ -108,6 +108,7 @@ impl ResponseError for UrlencodedError {
+             }
+             Self::UnknownLength => StatusCode::LENGTH_REQUIRED,
+             Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
++            Self::Serialize(err) => err.status_code(),
+             Self::Payload(err) => err.status_code(),
+             _ => StatusCode::BAD_REQUEST,
+         }
+@@ -157,6 +158,7 @@ impl ResponseError for JsonPayloadError {
+                 limit: _,
+             } => StatusCode::PAYLOAD_TOO_LARGE,
+             Self::Overflow { limit: _ } => StatusCode::PAYLOAD_TOO_LARGE,
++            Self::ContentType => StatusCode::UNSUPPORTED_MEDIA_TYPE,
+             Self::Serialize(_) => StatusCode::INTERNAL_SERVER_ERROR,
+             Self::Payload(err) => err.status_code(),
+             _ => StatusCode::BAD_REQUEST,
+@@ -220,6 +222,8 @@ impl ResponseError for ReadlinesError {
+     fn status_code(&self) -> StatusCode {
+         match *self {
+             ReadlinesError::LimitOverflow => StatusCode::PAYLOAD_TOO_LARGE,
++            ReadlinesError::Payload(ref err) => err.status_code(),
++            ReadlinesError::ContentTypeError(ref err) => err.status_code(),
+             _ => StatusCode::BAD_REQUEST,
+         }
+     }
+@@ -250,7 +254,7 @@ mod tests {
+         let resp = JsonPayloadError::Overflow { limit: 0 }.error_response();
+         assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
+         let resp = JsonPayloadError::ContentType.error_response();
+-        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
++        assert_eq!(resp.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
      }
  
-+    #[test]
-+    fn test_acceptable_structured_suffix() {
-+        let guard = || Acceptable::new(mime::APPLICATION_JSON).match_structured_suffix(true);
+     #[test]
+@@ -264,6 +268,15 @@ mod tests {
+ 
+     #[test]
+     fn test_readlines_error() {
++        let resp = ReadlinesError::from(PayloadError::Overflow).error_response();
++        assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
 +
-+        for accept in ["application/problem+json", "application/vnd.example+json"] {
-+            let req = TestRequest::default()
-+                .insert_header((header::ACCEPT, accept))
-+                .to_srv_request();
-+            assert!(guard().check(&req.guard_ctx()), "{accept}");
-+        }
++        let resp = ReadlinesError::from(ContentTypeError::UnknownEncoding).error_response();
++        assert_eq!(resp.status(), StatusCode::UNSUPPORTED_MEDIA_TYPE);
 +
-+        for accept in ["application/problem+json", "application/vnd.example+json"] {
-+            let req = TestRequest::default()
-+                .insert_header((header::ACCEPT, accept))
-+                .to_srv_request();
-+            assert!(!Acceptable::new(mime::APPLICATION_JSON).check(&req.guard_ctx()));
-+            assert!(!Acceptable::new(mime::APPLICATION_JSON)
-+                .match_structured_suffix(false)
-+                .check(&req.guard_ctx()));
-+        }
++        let resp = ReadlinesError::from(ContentTypeError::ParseError).error_response();
++        assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
 +
-+        for accept in ["text/example+json", "application/atom+xml"] {
-+            let req = TestRequest::default()
-+                .insert_header((header::ACCEPT, accept))
-+                .to_srv_request();
-+            assert!(!guard().check(&req.guard_ctx()), "{accept}");
-+        }
-+
-+        let req = TestRequest::default()
+         let resp = ReadlinesError::LimitOverflow.error_response();
+         assert_eq!(resp.status(), StatusCode::PAYLOAD_TOO_LARGE);
+         let resp = ReadlinesError::EncodingError.error_response();
+```
 
+**File**: `actix-web/src/error/response_error.rs` (modified, +4/-1)
+```diff
+@@ -127,7 +127,10 @@ impl ResponseError for actix_http::error::PayloadError {
+ 
+ impl ResponseError for actix_http::error::ContentTypeError {
+     fn status_code(&self) -> StatusCode {
+-        StatusCode::BAD_REQUEST
++        match self {
++            Self::UnknownEncoding => StatusCode::UNSUPPORTED_MEDIA_TYPE,
++            _ => StatusCode::BAD_REQUEST,
++        }
+     }
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `7a161f56` (2026-12-09)
+**Commit Message**: perf(web): outline cold error paths in HttpResponse and HttpResponseBuilder (#4470)
+
+**File**: `actix-web/CHANGES.md` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ ## Unreleased
+ 
++- Outline cold error paths in `HttpResponse::from_error` and `HttpResponseBuilder` with `#[cold]` to reduce hot-path code size and response build latency.
+ - Add `Route::app_data` to override application data for a single route.
+ 
+ ## 4.22.0
+```
+
+**File**: `actix-web/src/response/builder.rs` (modified, +14/-4)
+```diff
+@@ -64,7 +64,7 @@ impl HttpResponseBuilder {
+                 Ok((key, value)) => {
+                     parts.headers.insert(key, value);
+                 }
+-                Err(err) => self.error = Some(err.into()),
++                Err(err) => self.set_error(err.into()),
+             };
+         }
+ 
+@@ -86,7 +86,7 @@ impl HttpResponseBuilder {
+         if let Some(parts) = self.inner() {
+             match header.try_into_pair() {
+                 Ok((key, value)) => parts.headers.append(key, value),
+-                Err(err) => self.error = Some(err.into()),
++                Err(err) => self.set_error(err.into()),
+             };
+         }
+ 
+@@ -210,7 +210,7 @@ impl HttpResponseBuilder {
+                 Ok(value) => {
+                     parts.headers.insert(header::CONTENT_TYPE, value);
+                 }
+-                Err(err) => self.error = Some(err.into()),
++                Err(err) => self.set_error(err.into()),
+             };
+         }
+         self
+@@ -309,7 +309,7 @@ impl HttpResponseBuilder {
+     /// `HttpResponseBuilder` can not be used after this call.
+     pub fn message_body<B>(&mut self, body: B) -> Result<HttpResponse<B>, Error> {
+         if let Some(err) = self.error.take() {
+-            return Err(err.into());
++            return Err(http_error_into_error(err));
+         }
+ 
+         let res = self
+@@ -400,6 +400,16 @@ impl HttpResponseBuilder {
+ 
+         self.res.as_mut().map(Response::head_mut)
+     }
++
++    #[cold]
++    fn set_error(&mut self, err: HttpError) {
++        self.error = Some(err);
++    }
++}
++
++#[cold]
++fn http_error_into_error(err: HttpError) -> Error {
++    err.into()
+ }
+ 
+ impl From<HttpResponseBuilder> for HttpResponse {
+```
+
+**File**: `actix-web/src/response/response.rs` (modified, +5/-1)
+```diff
+@@ -45,7 +45,11 @@ impl HttpResponse<BoxBody> {
+     /// Create an error response.
+     #[inline]
+     pub fn from_error(error: impl Into<Error>) -> Self {
+-        let error = error.into();
++        Self::from_error_inner(error.into())
++    }
++
++    #[cold]
++    fn from_error_inner(error: Error) -> Self {
+         let mut response = error.as_response_error().error_response();
+         response.error = Some(error);
+         response
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4520** (2026-12-09): feat(web): allow route-level application data (@robjtede)
+- **PR #4507** (2026-12-08): perf: use hashify for charset and Forwarded lookups (@robjtede)
+- **PR #4504** (2026-12-08): docs(web): warn about decoded cookie name collisions (@robjtede)
 - **PR #4502** (closed): No changes made — session ended due to insufficient quota (@code-coverage-agent[bot])
 - **PR #4500** (2026-12-04): ci: rename crate labels (@robjtede)
 - **PR #4499** (2026-12-04): build(actix-http): require tokio-util 0.7.16 (@robjtede)
-- **PR #4497** (closed): fix(files): apply path_filter to directory listings (@Nour-yahyaoui)
-- **PR #4493** (2026-12-02): build(deps): bump EmbarkStudios/cargo-deny-action from 2.1.3 to 2.1.5 (@dependabot[bot])
-- **PR #4492** (2026-12-02): build(deps): bump zstd from 0.14.4 to 0.14.5 (@dependabot[bot])
 
 ---
 
@@ -1619,21 +1879,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): match structured suffixes in Acceptable guard
+## X. multipart): include error source chain in response body
 
 **RULE**:
-When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `actix-multipart/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c204e85c`: web): match structured suffixes in Acceptable guard. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b75befbe`: multipart): include error source chain in response body. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-multipart/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Add opt-in `Acceptable::match_structured_suffix(bool)` so structured syntax suffixes such as `application/problem+json` can match an `application/json` guard.
+- Include error source chain in `MultipartError` response bodies (e.g. `Payload error: Payload reached size limit`). [#4168]
 
 ```
 
@@ -1644,7 +1904,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c204e85c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b75befbe` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -17594,3 +17594,7 @@
 | `CYCLE-20261209-Q4X1` | `2026-12-09T18:57:38.917Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13202` | Yes (`e4e5d350...`) |
 | `CYCLE-20261209-SC96` | `2026-12-09T18:59:21.738Z` | `ai-sage/GigaChat4-708B-A41B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13203, Rule 13204, Rule 13205` | Yes (`83f69919...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:59:55.024Z` | `hf-ai-sage-gigachat4-708b-a41b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DE6E132B` [Domain K] | Yes (`89aa4da7...`) |
+| `CYCLE-20261209-6SX5` | `2026-12-09T19:10:36.521Z` | `OpenUncensored/Inkling-2-Mini-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md` | Yes (`4ba1c494...`) |
+| `CYCLE-20261209-6UUD` | `2026-12-09T19:10:39.013Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13206` | Yes (`dbc53980...`) |
+| `CYCLE-20261209-70KJ` | `2026-12-09T19:10:46.435Z` | `open-policy-agent/gatekeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13207` | Yes (`803336a1...`) |
+| `CYCLE-20261209-724P` | `2026-12-09T19:10:48.457Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13208` | Yes (`347ebbd0...`) |

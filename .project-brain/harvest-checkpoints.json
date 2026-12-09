@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T18:59:21.750Z",
+  "last_updated": "2026-12-09T19:10:48.473Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
-      "verified_at": "2026-12-09T13:05:28.391Z",
+      "content_hash": "347ebbd0a14986a546a1043f9475f06d1e9d3c99725421c5dd67d65468ff1af9",
+      "verified_at": "2026-12-09T19:10:48.472Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:05:28.391Z"
+      "last_updated": "2026-12-09T19:10:48.472Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7911,14 +7911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-actix-actix-web",
-      "content_hash": "4a44164239cedc4b8b8e73cfff8764edd85a8f0f4bcebb985a9a07a13178668e",
-      "verified_at": "2026-12-08T09:50:58.921Z",
+      "content_hash": "dbc53980c680ad9a13c06bc53307a6e8c2e207c75dd6a51df8aedfd2662e5782",
+      "verified_at": "2026-12-09T19:10:39.029Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T09:50:58.921Z"
+      "last_updated": "2026-12-09T19:10:39.029Z"
     },
     "wix/react-native-ui-lib": {
       "repository": "wix/react-native-ui-lib",
@@ -10191,14 +10191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-gatekeeper",
-      "content_hash": "2e20430595cdc43577bd64d652c560013d7dd9a6d7934b2d5d5365d0febb35bc",
-      "verified_at": "2026-12-08T20:26:56.602Z",
+      "content_hash": "803336a107c872d7a3f1289c3d798feb02893bc5517eaa2656dc70cd66ee696d",
+      "verified_at": "2026-12-09T19:10:46.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:26:56.602Z"
+      "last_updated": "2026-12-09T19:10:46.449Z"
     },
     "chakra-ui/chakra-ui": {
       "repository": "chakra-ui/chakra-ui",
@@ -20601,14 +20601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "df3814a57f7047833624d887ed88a7a6a27ee709ac570169738b286793fc1d1d",
-      "verified_at": "2026-12-05T03:05:17.718Z",
+      "content_hash": "4ba1c494cd5b62bb3e5d6d57006e2df9d10a64d23e4b5c9f7e84ff1ff408dc6c",
+      "verified_at": "2026-12-09T19:10:36.538Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T03:05:17.718Z"
+      "last_updated": "2026-12-09T19:10:36.538Z"
     },
     "ai-sage/GigaChat4-37B-A4B": {
       "repository": "ai-sage/GigaChat4-37B-A4B",

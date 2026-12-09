@@ -4,24 +4,24 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "aba4f498",
+  "source_version": "05a81614",
   "license": "MIT",
-  "timestamp": "2026-12-09T13:05:28.689Z",
+  "timestamp": "2026-12-09T19:10:48.787Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `aba4f498`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T13:05:28.689Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `05a81614`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T19:10:48.787Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery/nuclei:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T13:05:26.856Z  
+> **Harvest Timestamp**: 2026-12-09T19:10:46.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33653 stars
+- **Stars / Engagement**: 33659 stars
 
 ---
 
@@ -1964,212 +1964,912 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aba4f498` (2026-12-09)
-**Commit Message**: Merge pull request #7574 from projectdiscovery/4778-pdcp-healthcheck
+### Incident Patch 1: `d3250586` (2026-12-09)
+**Commit Message**: fix(fuzz): make frequency and stats tracking correct under concurrency and key stats by parameter name (#8533)
 
-Add PDCP connectivity check to -hc
+* fix(fuzz): count every concurrent mark in the parameter frequency tracker
 
-**File**: `internal/runner/healthcheck.go` (modified, +46/-0)
+MarkParameter read the cache item and then wrote a new one when it was
+missing. Concurrent first marks for the same parameter each created
+their own item and the last write won, so counts were lost and a
+parameter reached the skip threshold later than configured (or never,
+under load). UnmarkParameter could also race with a mark that had
+already read the item and write it back after the removal. Both now
+run under one mutex.
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(fuzz): record the parameter name in fuzz stats and count uniques atomically
+
+Execute passed the value of each fuzz point as ComponentName, so the
+component stats were keyed by whatever the target request contained: the
+same query parameter with three different values counted as three
+components. It now records the parameter name.
+
+The unique component, endpoint and template counters did a Load followed
+by a Store, so concurrent first inserts of the same key were all counted.
+They now use LoadOrStore.
+
+Co-authored-by: G
+
+**File**: `pkg/fuzz/execute.go` (modified, +2/-2)
 ```diff
-@@ -1,13 +1,16 @@
- package runner
+@@ -130,11 +130,11 @@ func (rule *Rule) Execute(input *ExecuteRuleInput) (err error) {
+ 		}
  
- import (
-+	"errors"
- 	"fmt"
- 	"net"
-+	"net/url"
- 	"runtime"
- 	"strings"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
- 	fileutil "github.com/projectdiscovery/utils/file"
- )
- 
-@@ -99,5 +102,48 @@ func DoHealthCheck(options *types.Options) string {
- 
- 	fmt.Fprintf(&test, "IPv4 UDP connectivity to scanme.sh:53 => %s\n", testResult)
- 
-+	pdcpHandler := &pdcpauth.PDCPCredHandler{}
-+	appendPDCPHealthCheck(&test, pdcpHandler.GetCreds, pdcpHandler.ValidateAPIKey)
-+
- 	return test.String()
- }
-+
-+// appendPDCPHealthCheck validates PDCP API connectivity when credentials are configured.
-+func appendPDCPHealthCheck(
-+	test *strings.Builder,
-+	getCreds func() (*pdcpauth.PDCPCredentials, error),
-+	validate func(key, server, tool string) (*pdcpauth.PDCPCredentials, error),
-+) {
-+	creds, err := getCreds()
-+	if err != nil {
-+		// Only check when an API key is configured.
-+		if !errors.Is(err, pdcpauth.ErrNoCreds) {
-+			fmt.Fprintln(test, "PDCP API => Ko (could not load credentials)")
-+		}
-+		return
-+	}
-+	if creds == nil || creds.APIKey == "" {
-+		return
-+	}
-+
-+	server := creds.Server
-+	if server == "" {
-+		server = pdcpauth.DefaultApiServer
-+	}
-+
-+	// the account is left out: -hc output gets pasted into public issues
-+	if _, err := validate(creds.APIKey, server, config.BinaryName); err != nil {
-+		fmt.Fprintf(test, "PDCP API (%s) => Ko (%s)\n", server, pdcpFailureReason(err))
-+		return
-+	}
-+	fmt.Fprintf(test, "PDCP API (%s) => Ok\n", server)
-+}
-+
-+func pdcpFailureReason(err error) string {
-+	message := err.Error()
-+	var urlErr *url.Error
-+	if strings.HasPrefix(message, "invalid status code:") || errors.As(err, &urlErr) {
-+		return message
-+	}
-+	return "invalid response from server"
-+}
+ 		if rule.options.FuzzStatsDB != nil {
+-			_ = component.Iterate(func(key string, value interface{}) error {
++			_ = component.Iterate(func(key string, _ interface{}) error {
+ 				rule.options.FuzzStatsDB.RecordComponentEvent(fuzzStats.ComponentEvent{
+ 					URL:           input.Input.MetaInput.Target(),
+ 					ComponentType: componentName,
+-					ComponentName: fmt.Sprintf("%v", value),
++					ComponentName: key,
+ 				})
+ 				return nil
+ 			})
 ```
 
-**File**: `internal/runner/healthcheck_test.go` (added, +85/-0)
+**File**: `pkg/fuzz/execute_stats_test.go` (added, +53/-0)
 ```diff
-@@ -0,0 +1,85 @@
-+package runner
+@@ -0,0 +1,53 @@
++package fuzz
 +
 +import (
-+	"errors"
-+	"fmt"
-+	"net/url"
-+	"strings"
++	"context"
++	"net/http"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
-+	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
++	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz/component"
++	fuzzStats "github.com/projectdiscovery/nuclei/v3/pkg/fuzz/stats"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/projectdiscovery/retryablehttp-go"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func TestAppendPDCPHealthCheckSkippedWithoutCreds(t *testing.T) {
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return nil, pdcpauth.ErrNoCreds
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		t.Fatal("validate should not be called")
-+		return nil, nil
-+	})
-+	require.Empty(t, b.String())
++// TestExecuteRecordsComponentNameNotValue checks that the fuzz stats count a
++// query parameter once, whatever value the target request carries.
++func TestExecuteRecordsComponentNameNotValue(t *testing.T) {
++	tracker, err := fuzzStats.NewTracker()
++	require.NoError(t, err)
++	defer tracker.Close()
++
++	rule := &Rule{
++		Part: component.RequestQueryComponent,
++		Type: "replace",
++		Mode: "single",
++		Fuzz: SliceOrMapSlice{Value: []string{"payload"}},
++	}
++	require.NoError(t, rule.Compile(nil, &protocols.ExecutorOptions{
++		Variables:   newFuzzTestVariables(),
++		Options:     &types.Options{},
++		FuzzStatsDB: tracker,
++	}))
++
++	for _, target := range []string{
++		"http://127.0.0.1/echo?p=first",
++		"http://127.0.0.1/echo?p=second",
++		"http://127.0.0.1/echo?p=third",
++	} {
++		req, err := retryablehttp.NewRequest(http.MethodGet, target, nil)
++		require.NoError(t, err)
++
++		err = rule.Execute(&ExecuteRuleInput{
++			Input:       contextargs.NewWithInput(context.Background(), target),
++			BaseRequest: req,
++			Callback:    func(GeneratedRequest) bool { return true },
++		})
++		require.NoError(t, err)
++	}
++
++	require.Equal(t, int64(1), tracker.GetStats().TotalComponentsTested)
++}
+```
+
+**File**: `pkg/fuzz/frequency/tracker.go` (modified, +12/-0)
+```diff
+@@ -23,6 +23,12 @@ type Tracker struct {
+ 	frequencies              gcache.Cache[string, *cacheItem]
+ 	paramOccurrenceThreshold int
+ 
++	// markMu serializes MarkParameter and UnmarkParameter. Without it,
++	// concurrent first marks each create an item and lose counts, and an
++	// UnmarkParameter that runs between MarkParameter's read and write is
++	// undone when MarkParameter stores the old item back.
++	markMu sync.Mutex
++
+ 	isDebug bool
+ }
+ 
+@@ -68,6 +74,9 @@ func (t *Tracker) MarkParameter(parameter, target, template string) {
+ 		gologger.Verbose().Msgf("[%s] Marking %s as found uninteresting", template, key)
+ 	}
+ 
++	t.markMu.Lock()
++	defer t.markMu.Unlock()
++
+ 	existingCacheItem, err := t.frequencies.GetIFPresent(key)
+ 	if err != nil || existingCacheItem == nil {
+ 		newItem := &cacheItem{errors: atomic.Int32{}}
+@@ -115,6 +124,9 @@ func (t *Tracker) UnmarkParameter(parameter, target, template string) {
+ 		gologger.Verbose().Msgf("[%s] Unmarking %s as frequently found uninteresting", template, key)
+ 	}
+ 
++	t.markMu.Lock()
++	defer t.markMu.Unlock()
++
+ 	_ = t.frequencies.Remove(key)
+ }
+ 
+```
+
+**File**: `pkg/fuzz/frequency/tracker_test.go` (modified, +36/-0)
+```diff
+@@ -1,6 +1,7 @@
+ package frequency
+ 
+ import (
++	"sync"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+@@ -12,3 +13,38 @@ func TestNormalizeTargetIPv6WithoutPort(t *testing.T) {
+ 	require.Equal(t, "[::1]:8080", normalizeTarget("http://[::1]:8080"))
+ 	require.Equal(t, "example.com:80", normalizeTarget("http://example.com"))
+ }
++
++func TestMarkParameterConcurrentCountsEveryMark(t *testing.T) {
++	const marks = 100
++
++	for round := range 300 {
++		tracker := New(DefaultMaxTrackCount, marks)
++
++		var wg sync.WaitGroup
++		for range marks {
++			wg.Go(func() {
++				tracker.MarkParameter("id", "https://example.com/", "tpl")
++			})
++		}
++		wg.Wait()
++
++		require.True(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"), "round %d lost marks", round)
++		require.False(t, tracker.IsParameterFrequent("other", "https://example.com/", "tpl"))
++		tracker.Close()
++	}
 +}
 +
-+func TestAppendPDCPHealthCheckOk(t *testing.T) {
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return &pdcpauth.PDCPCredentials{APIKey: "key", Server: "https://api.example"}, nil
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		require.Equal(t, "key", key)
-+		require.Equal(t, "https://api.example", server)
-+		require.Equal(t, config.BinaryName, tool)
-+		return &pdcpauth.PDCPCredentials{Username: "alice", Email: "a@b.c", APIKey: key, Server: server}, nil
-+	})
-+	require.Equal(t, "PDCP API (https://api.example) => Ok\n", b.String())
-+}
++func TestUnmarkParameterResetsCounter(t *testing.T) {
++	tracker := New(DefaultMaxTrackCount, 2)
++	defer tracker.Close()
 +
-+func TestAppendPDCPHealthCheckKo(t *testing.T) {
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return &pdcpauth.PDCPCredentials{APIKey: "bad", Server: "https://api.example"}, nil
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		return nil, errors.New("invalid status code: 401")
-+	})
-+	require.Equal(t, "PDCP API (https://api.example) => Ko (invalid status code: 401)\n", b.String())
-+}
++	tracker.MarkParameter("id", "https://example.com/", "tpl")
++	tracker.MarkParameter("id", "https://example.com/", "tpl")
++	require.True(t, tracker.IsParameterFrequent("id", "https://example.com/a", "tpl"), "path must not matter")
 +
-+func TestAppendPDCPHealthCheckCredsError(t *testing.T) {
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return nil, errors.New("yaml: unknown anchor 'sensitive-token' referenced")
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		t.Fatal("validate should not be called")
-+		return nil, nil
-+	})
-+	require.Equal(t, "PDCP API => Ko (could not load credentials)\n", b.String())
-+	require.NotContains(t, b.String(), "sensitive-token")
-+}
++	tracker.UnmarkParameter("id", "https://example.com/", "tpl")
++	require.False(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"))
 +
-+func TestAppendPDCPHealthCheckInvalidResponse(t *testing.T) {
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return &pdcpauth.PDCPCredentials{APIKey: "key", Server: "https://api.example"}, nil
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		return nil, errors.New(`invalid response from server got {"username":"alice"}`)
-+	})
-+	require.Equal(t, "PDCP API (https://api.example) => Ko (invalid response from server)\n", b.String())
-+	require.NotContains(t, b.String(), "alice")
++	tracker.MarkParameter("id", "https://example.com/", "tpl")
++	require.False(t, tracker.IsParameterFrequent("id", "https://example.com/", "tpl"), "counter restarts at 1")
 +}
+```
+
+**File**: `pkg/fuzz/stats/db_test.go` (modified, +31/-0)
+```diff
+@@ -1,8 +1,10 @@
+ package stats
+ 
+ import (
++	"sync"
+ 	"testing"
+ 
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -22,3 +24,32 @@ func Test_NewStatsDatabase(t *testing.T) {
+ 
+ 	//os.Remove("test.stats.db")
+ }
 +
-+func TestAppendPDCPHealthCheckNetworkError(t *testing.T) {
-+	err := fmt.Errorf("request failed: %w", &url.Error{
-+		Op:  "Get",
-+		URL: "https://api.example",
-+		Err: errors.New("connection refused"),
-+	})
-+	var b strings.Builder
-+	appendPDCPHealthCheck(&b, func() (*pdcpauth.PDCPCredentials, error) {
-+		return &pdcpauth.PDCPCredentials{APIKey: "key", Server: "https://api.example"}, nil
-+	}, func(key, server, tool string) (*pdcpauth.PDCPCredentials, error) {
-+		return nil, err
-+	})
-+	require.Equal(t, "PDCP API (https://api.example) => Ko ("+err.Error()+")\n", b.String())
++func TestSimpleStatsUniqueCountsUnderConcurrency(t *testing.T) {
++	db, err := NewSimpleStats()
++	require.NoError(t, err)
++
++	// all goroutines start together so their reads overlap as much as the
++	// scheduler allows. This is a smoke test for the counting: it does not
++	// fail on the load-then-store version, whose read and store are too close
++	// together to interleave on their own
++	var wg sync.WaitGroup
++	start := make(chan struct{})
++	for range 50 {
++		wg.Go(func() {
++			<-start
++			assert.NoError(t, db.InsertComponent(ComponentEvent{
++				URL: "http://localhost:8080/login", ComponentType: "query", ComponentName: "id", siteName: "localhost:8080",
++			}))
++			assert.NoError(t, db.InsertMatchedRecord(FuzzingEvent{TemplateID: "tpl", StatusCode: 200}))
++		})
++	}
++	close(start)
++	wg.Wait()
++
++	got := db.GetStatistics()
++	require.Equal(t, int64(1), got.TotalComponentsTested)
++	require.Equal(t, int64(1), got.TotalEndpointsTested)
++	require.Equal(t, int64(1), got.TotalTemplatesTested)
++	require.Equal(t, int64(50), got.TotalFuzzedRequests)
 +}
+```
+
+**File**: `pkg/fuzz/stats/simple.go` (modified, +3/-6)
+```diff
+@@ -47,8 +47,7 @@ func (s *simpleStats) Close() {}
+ 
+ func (s *simpleStats) InsertComponent(event ComponentEvent) error {
+ 	componentKey := fmt.Sprintf("%s_%s", event.ComponentName, event.ComponentType)
+-	if _, ok := s.componentsUniqueMap.Load(componentKey); !ok {
+-		s.componentsUniqueMap.Store(componentKey, true)
++	if _, loaded := s.componentsUniqueMap.LoadOrStore(componentKey, true); !loaded {
+ 		s.totalComponentsTested.Add(1)
+ 	}
+ 
+@@ -58,8 +57,7 @@ func (s *simpleStats) InsertComponent(event ComponentEvent) error {
+ 	}
+ 
+ 	endpointsKey := fmt.Sprintf("%s_%s", event.siteName, parsedURL.Path)
+-	if _, ok := s.endpointsUniqueMap.Load(endpointsKey); !ok {
+-		s.endpointsUniqueMap.Store(endpointsKey, true)
++	if _, loaded := s.endpointsUniqueMap.LoadOrStore(endpointsKey, true); !loaded {
+ 		s.totalEndpointsTested.Add(1)
+ 	}
+ 
+@@ -76,8 +74,7 @@ func (s *simpleStats) InsertMatchedRecord(event FuzzingEvent) error {
+ 		s.incrementSeverityCount(event.Severity)
+ 	}
+ 
+-	if _, ok := s.templatesUniqueMap.Load(event.TemplateID); !ok {
+-		s.templatesUniqueMap.Store(event.TemplateID, true)
++	if _, loaded := s.templatesUniqueMap.LoadOrStore(event.TemplateID, true); !loaded {
+ 		s.totalTemplatesTested.Add(1)
+ 	}
+ 	return nil
 ```
 
 ---
 
-### Incident Patch 2: `c8f18f62` (2026-12-09)
-**Commit Message**: docs: update syntax & JSON schema 🤖
+### Incident Patch 2: `05a81614` (2026-12-09)
+**Commit Message**: fix(catalog/index): refresh metadata for rewritten templates (#8656)
 
-**File**: `nuclei-jsonschema.json` (modified, +6/-5)
+* fix(catalog/index): refresh metadata for rewritten templates
+
+Get served cached metadata for a template rewritten with its modification time
+preserved, which archive extraction, restored backups and timestamp-preserving
+copies all produce. Metadata now records the file size and IsValid compares it
+with the modification time. IndexVersion is bumped so cache files written
+before the field existed are discarded instead of trusted.
+
+Set returned the entry it replaced, together with false, whenever the path was
+already cached, because otter returns the replaced value. Callers filter with
+the returned metadata, so a re-parsed template could be filtered on its old id
+and severity. Set now returns the metadata it stored and whether the entry is
+present in the cache afterwards.
+
+Existing tests that build Metadata by hand now set Size.
+
+* refactor(catalog/index): one stat for size and mtime, quieter Set
+
+Follow-ups from the review on #8656.
+
+The loader already stats the file for ModTime, so it fills Size from the same
+info instead of leaving it to Set, which would stat again under the write lock
+and take size and mtime f
+
+**File**: `pkg/catalog/index/index.go` (modified, +23/-6)
 ```diff
-@@ -1298,11 +1298,6 @@
-           "title": "maximum number of redirects to follow",
-           "type": "integer"
-         },
--        "payload-threads": {
--          "type": "integer",
--          "title": "dependent payload concurrency",
--          "description": "Opt-in concurrency across independent payload groups while preserving request order inside each group"
--        },
-         "max-size": {
-           "description": "MaxSize is the maximum size of the response body to be read\nExample: \n```yaml\n- max-size: 1024\n```",
-           "examples": [
-@@ -1361,6 +1356,12 @@
-           "title": "path(s) for the http request",
-           "type": "array"
-         },
-+        "payload-threads": {
-+          "description": "Opt-in concurrency across independent payload groups while preserving request order inside each group",
-+          "markdownDescription": "Opt-in concurrency across independent payload groups while preserving request order inside each group",
-+          "title": "dependent payload concurrency",
-+          "type": "integer"
-+        },
-         "payloads": {
-           "$ref": "#/$defs/map[string]interface {}",
-           "description": "Payloads contains key-value pairs of payloads to be used\nThese payloads when referenced in http request will be iterated appropriately and replaced\nOptionally payload also support loading values from file instead of defining them inline\nExample: \n```yaml\n- payloads:\n\tusername:\n\t\t- admin\n\t\t- root\n\tpassword:\n\t\t- password\n\t\t- admin\n```",
+@@ -21,7 +21,7 @@ const (
+ 
+ 	// IndexVersion is the schema version for cache invalidation on breaking
+ 	// changes.
+-	IndexVersion = 3
++	IndexVersion = 4
+ 
+ 	// DefaultMaxSize is the default maximum number of templates to cache.
+ 	DefaultMaxSize = 50000
+@@ -69,6 +69,7 @@ func NewIndex(cacheDir string) (*Index, error) {
+ 			weight += len(value.ID)
+ 			weight += len(value.FilePath)
+ 			weight += 24 // ModTime is time.Time (24B)
++			weight += 8  // Size is int64
+ 			weight += len(value.Name)
+ 			weight += len(value.Severity)
+ 			weight += len(value.ProtocolType)
+@@ -108,7 +109,8 @@ func NewDefaultIndex() (*Index, error) {
+ 	return NewIndex("")
+ }
+ 
+-// Get retrieves metadata for a template path, validating freshness via mtime.
++// Get retrieves metadata for a template path, validating freshness against the
++// file's size and modification time.
+ func (i *Index) Get(path string) (*Metadata, bool) {
+ 	i.mu.RLock()
+ 	metadata, found := i.cache.GetIfPresent(path)
+@@ -139,22 +141,36 @@ func (i *Index) Get(path string) (*Metadata, bool) {
+ // the correct checksum before calling this method.
+ // Use [SetFromTemplate] for automatic extraction and checksum computation.
+ //
+-// Returns the metadata and whether it was successfully cached (false if evicted).
++// Returns the metadata that is cached and whether it is present in the cache
++// after the call. A replaced entry reports the new metadata: callers filter
++// with this value, so it is never the entry that was replaced.
+ func (i *Index) Set(path string, metadata *Metadata) (*Metadata, bool) {
+ 	i.mu.Lock()
+ 	defer i.mu.Unlock()
+ 
+-	cached, ok := i.cache.Set(path, metadata.clone())
++	stored := metadata.clone()
++	if stored.Size == 0 {
++		if info, err := os.Stat(path); err == nil {
++			stored.Size = info.Size()
++		}
++	}
++
++	// otter's Set returns the value it replaced, and false, when the key is
++	// already present, so the entry is read back instead of trusting it.
++	i.cache.Set(path, stored)
+ 	i.dirty = true
+ 
+-	return cached.clone(), ok
++	_, found := i.cache.GetEntryQuietly(path)
++
++	return stored.clone(), found
+ }
+ 
+ // SetFromTemplate extracts metadata from a parsed template and stores it.
+ //
+ // Returns the metadata and whether it was successfully cached. The metadata is
+ // always returned (even on checksum failure) for immediate filtering use.
+-// Returns false if the metadata was not cached (e.g., set, evicted).
++// Returns false when the file cannot be read or the entry did not stay in the
++// cache.
+ func (i *Index) SetFromTemplate(path string, tpl *templates.Template) (*Metadata, bool) {
+ 	metadata := NewMetadataFromTemplate(path, tpl)
+ 
+@@ -163,6 +179,7 @@ func (i *Index) SetFromTemplate(path string, tpl *templates.Template) (*Metadata
+ 		return metadata, false
+ 	}
+ 	metadata.ModTime = info.ModTime()
++	metadata.Size = info.Size()
+ 
+ 	if i.cache == nil {
+ 		return metadata, false
+```
+
+**File**: `pkg/catalog/index/index_refresh_test.go` (added, +86/-0)
+```diff
+@@ -0,0 +1,86 @@
++package index
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++// Get must not serve metadata for a file that was rewritten with the same
++// modification time. Unpacking an archive, restoring a backup and copying with
++// preserved timestamps all produce that shape, and the old tags and severity
++// would then be filtered and served. Size is the cheap second signal: the
++// rewritten body below is longer than the original.
++func TestGetRejectsRewrittenFileWithSameModTime(t *testing.T) {
++	dir := t.TempDir()
++	path := filepath.Join(dir, "t.yaml")
++	if err := os.WriteFile(path, []byte("id: first\ninfo:\n  severity: info\n"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	info, err := os.Stat(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++	mtime := info.ModTime()
++
++	idx, err := NewIndex(dir)
++	if err != nil {
++		t.Fatal(err)
++	}
++	idx.Set(path, &Metadata{ID: "first", FilePath: path, Severity: "info", ModTime: mtime})
++
++	if _, found := idx.Get(path); !found {
++		t.Fatal("freshly cached metadata was rejected")
++	}
++
++	rewritten := "id: second\ninfo:\n  severity: critical\n  description: a longer body\n"
++	if err := os.WriteFile(path, []byte(rewritten), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.Chtimes(path, mtime, mtime); err != nil {
++		t.Fatal(err)
++	}
++
++	if stale, found := idx.Get(path); found {
++		t.Fatalf("stale metadata served for a rewritten template: %+v", stale)
++	}
++}
++
++// Set must report the metadata it stored, not the entry it replaced: callers
++// filter with the returned value right after caching it, so returning the
++// previous entry filters a re-parsed template on its old id and severity.
++func TestSetReturnsTheStoredMetadata(t *testing.T) {
++	dir := t.TempDir()
++	path := filepath.Join(dir, "t.yaml")
++	if err := os.WriteFile(path, []byte("id: old\n"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	info, err := os.Stat(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	idx, err := NewIndex(dir)
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	if _, ok := idx.Set(path, &Metadata{ID: "old", FilePath: path, Severity: "info", ModTime: info.ModTime()}); !ok {
++		t.Fatal("first Set did not cache the entry")
++	}
++
++	stored, ok := idx.Set(path, &Metadata{ID: "new", FilePath: path, Severity: "critical", ModTime: info.ModTime()})
++	if !ok {
++		t.Fatal("replacing an entry reported it as not cached")
++	}
++	if stored.ID != "new" || stored.Severity != "critical" {
++		t.Fatalf("Set returned the replaced entry: %+v", stored)
++	}
++
++	cached, found := idx.Get(path)
++	if !found || cached.ID != "new" {
++		t.Fatalf("cache holds %+v, want the new entry", cached)
++	}
++}
+```
+
+**File**: `pkg/catalog/index/index_test.go` (modified, +1/-0)
+```diff
+@@ -412,6 +412,7 @@ func TestMetadataValidation(t *testing.T) {
+ 			ID:       "test",
+ 			FilePath: tmpFile,
+ 			ModTime:  info.ModTime(),
++			Size:     info.Size(),
+ 		}
+ 
+ 		// Should be valid
+```
+
+**File**: `pkg/catalog/index/metadata.go` (modified, +8/-3)
+```diff
+@@ -34,6 +34,11 @@ type Metadata struct {
+ 	// ModTime is the modification time of the template file.
+ 	ModTime time.Time `gob:"mod_time"`
+ 
++	// Size is the size of the template file in bytes. [Metadata.IsValid]
++	// compares it with ModTime to catch most rewrites that keep the
++	// modification time; a rewrite that also keeps the size still matches.
++	Size int64 `gob:"size,omitempty"`
++
+ 	// Name is the name of the template.
+ 	Name string `gob:"name"`
+ 
+@@ -132,15 +137,15 @@ func templateProduct(tpl *templates.Template) string {
+ 	return strings.ToLower(strings.TrimSpace(product))
+ }
+ 
+-// IsValid checks if the cached metadata is still valid by comparing the file
+-// modification time.
++// IsValid reports whether the file still has the cached size and modification
++// time.
+ func (m *Metadata) IsValid() bool {
+ 	info, err := os.Stat(m.FilePath)
+ 	if err != nil {
+ 		return false
+ 	}
+ 
+-	return m.ModTime.Equal(info.ModTime())
++	return m.Size == info.Size() && m.ModTime.Equal(info.ModTime())
+ }
+ 
+ // MatchesSeverity checks if the metadata matches the given severity.
+```
+
+**File**: `pkg/catalog/loader/loader.go` (modified, +1/-0)
+```diff
+@@ -449,6 +449,7 @@ func (store *Store) cacheValidatedMetadata(templatePath string, template *templa
+ 		return metadata
+ 	}
+ 	metadata.ModTime = info.ModTime()
++	metadata.Size = info.Size()
+ 
+ 	store.metadataIndex.Set(templatePath, metadata)
+ 	return metadata
+```
+
+---
+
+### Incident Patch 3: `d6a31b24` (2026-12-09)
+**Commit Message**: fix(output,reporting): do not lose results on writer or tracker errors (#8521)
+
+* fix(reporting): close every tracker even when one fails
+
+CloseIssue stopped at the first failing tracker, leaving the issue open
+on the trackers after it. Every tracker is now tried and the errors are
+combined. (Exporter Close failures are logged in the sibling change.)
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(output): keep writing to later writers after one writer fails
+
+MultiWriter.Write and WriteFailure returned at the first error, so when
+one writer failed (disk full, closed file) the result never reached the
+PDCP upload, the tracker writer or SDK callbacks. Every writer now runs
+and the errors are combined. Honeypot-suppressed results still stop the
+chain.
+
+Co-authored-by: GeneralTony007 <[REDACTED_EMAIL]>
+
+* fix(output): keep earlier writer errors when a later writer suppresses a result
+
+MultiWriter returned only ErrHoneypotSuppressed when a writer after a failing
+one suppressed the result, so the earlier write error was lost. Return both,
+errors.Is still finds the suppression and no writer after it sees the result.
+Add tests for that case and for an empty writer list.
+
+Co-autho
+
+**File**: `pkg/output/multi_writer.go` (modified, +23/-12)
+```diff
+@@ -1,7 +1,10 @@
+ package output
+ 
+ import (
++	"errors"
++
+ 	"github.com/logrusorgru/aurora/v4"
++	"go.uber.org/multierr"
+ )
+ 
+ type MultiWriter struct {
+@@ -31,21 +34,11 @@ func (mw *MultiWriter) Colorizer() *aurora.Aurora {
+ }
+ 
+ func (mw *MultiWriter) Write(event *ResultEvent) error {
+-	for _, writer := range mw.writers {
+-		if err := writer.Write(event); err != nil {
+-			return err
+-		}
+-	}
+-	return nil
++	return mw.each(func(writer Writer) error { return writer.Write(event) })
+ }
+ 
+ func (mw *MultiWriter) WriteFailure(event *InternalWrappedEvent) error {
+-	for _, writer := range mw.writers {
+-		if err := writer.WriteFailure(event); err != nil {
+-			return err
+-		}
+-	}
+-	return nil
++	return mw.each(func(writer Writer) error { return writer.WriteFailure(event) })
+ }
+ 
+ func (mw *MultiWriter) Request(templateID, url, requestType string, err error) {
+@@ -75,3 +68,21 @@ func (mw *MultiWriter) ResultCount() int {
+ 	}
+ 	return count
+ }
++
++// each runs fn on every writer. A writer that fails does not stop the writers
++// after it: a result that could not be written to the output file must still
++// reach the upload, tracker and callback writers. A suppressed result is the
++// exception: it was dropped on purpose and no writer after it may see it. Errors
++// from the writers before it are kept, and errors.Is still finds the suppression.
++func (mw *MultiWriter) each(fn func(Writer) error) error {
++	var errs []error
++	for _, writer := range mw.writers {
++		if err := fn(writer); err != nil {
++			errs = append(errs, err)
++			if errors.Is(err, ErrHoneypotSuppressed) {
++				break
++			}
++		}
++	}
++	return multierr.Combine(errs...)
++}
+```
+
+**File**: `pkg/output/multi_writer_test.go` (added, +85/-0)
+```diff
+@@ -0,0 +1,85 @@
++package output
++
++import (
++	"errors"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++type recordingWriter struct {
++	Writer
++	err    error
++	events int
++}
++
++func (w *recordingWriter) Write(*ResultEvent) error {
++	w.events++
++	return w.err
++}
++
++func (w *recordingWriter) WriteFailure(*InternalWrappedEvent) error {
++	w.events++
++	return w.err
++}
++
++func TestMultiWriterReachesEveryWriterAfterAnError(t *testing.T) {
++	failing := &recordingWriter{err: errors.New("disk full")}
++	next := &recordingWriter{}
++	mw := NewMultiWriter(failing, next)
++
++	err := mw.Write(&ResultEvent{})
++	require.ErrorContains(t, err, "disk full")
++	require.Equal(t, 1, next.events, "writer after a failing one must still get the result")
++
++	err = mw.WriteFailure(&InternalWrappedEvent{})
++	require.ErrorContains(t, err, "disk full")
++	require.Equal(t, 2, next.events)
++}
++
++func TestMultiWriterStopsOnSuppressedResult(t *testing.T) {
++	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
++	next := &recordingWriter{}
++	mw := NewMultiWriter(suppressing, next)
++
++	err := mw.Write(&ResultEvent{})
++	require.ErrorIs(t, err, ErrHoneypotSuppressed)
++	require.Zero(t, next.events, "a suppressed result must not reach later writers")
++}
++
++func TestMultiWriterKeepsEarlierErrorWhenLaterWriterSuppresses(t *testing.T) {
++	failing := &recordingWriter{err: errors.New("disk full")}
++	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
++	next := &recordingWriter{}
++	mw := NewMultiWriter(failing, suppressing, next)
++
++	err := mw.Write(&ResultEvent{})
++	require.ErrorIs(t, err, ErrHoneypotSuppressed)
++	require.ErrorContains(t, err, "disk full")
++	require.Zero(t, next.events)
++}
++
++func TestMultiWriterKeepsEarlierErrorWhenLaterWriterSuppressesFailure(t *testing.T) {
++	failing := &recordingWriter{err: errors.New("disk full")}
++	suppressing := &recordingWriter{err: ErrHoneypotSuppressed}
++	next := &recordingWriter{}
++	mw := NewMultiWriter(failing, suppressing, next)
++
++	err := mw.WriteFailure(&InternalWrappedEvent{})
++	require.ErrorIs(t, err, ErrHoneypotSuppressed)
++	require.ErrorContains(t, err, "disk full")
++	require.Equal(t, 1, failing.events, "the writer before the suppression still ran")
++	require.Equal(t, 1, suppressing.events)
++	require.Zero(t, next.events, "a suppressed failure event must not reach later writers")
++
++	// suppression alone, first in the chain, keeps later writers blocked too
++	err = NewMultiWriter(&recordingWriter{err: ErrHoneypotSuppressed}, next).WriteFailure(&InternalWrappedEvent{})
++	require.ErrorIs(t, err, ErrHoneypotSuppressed)
++	require.NotContains(t, err.Error(), "disk full")
++	require.Zero(t, next.events)
++}
++
++func TestMultiWriterWithoutWritersOrErrors(t *testing.T) {
++	require.NoError(t, NewMultiWriter().Write(&ResultEvent{}))
++	require.NoError(t, NewMultiWriter(&recordingWriter{}).WriteFailure(&InternalWrappedEvent{}))
++}
+```
+
+**File**: `pkg/protocols/common/helpers/writer/writer.go` (modified, +13/-4)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/reporting"
++	"go.uber.org/multierr"
+ )
+ 
+ // WriteResult is a helper for writing results to the output
+@@ -21,10 +22,18 @@ func WriteResult(data *output.InternalWrappedEvent, out output.Writer, progress
+ 	for _, result := range data.Results {
+ 		var suppressed bool
+ 		if err := out.Write(result); err != nil {
+-			if stderrors.Is(err, output.ErrHoneypotSuppressed) {
+-				suppressed = true
+-			} else {
+-				gologger.Warning().Msgf("Could not write output event: %s\n", err)
++			// A suppression alone is expected. Other errors, even when they
++			// come with a suppression from a multi writer, are real failures.
++			var writeErrs []error
++			for _, e := range multierr.Errors(err) {
++				if stderrors.Is(e, output.ErrHoneypotSuppressed) {
++					suppressed = true
++				} else {
++					writeErrs = append(writeErrs, e)
++				}
++			}
++			if len(writeErrs) > 0 {
++				gologger.Warning().Msgf("Could not write output event: %s\n", multierr.Combine(writeErrs...))
+ 			}
+ 		}
+ 
+```
+
+**File**: `pkg/protocols/common/helpers/writer/writer_test.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++package writer_test
++
++import (
++	"errors"
++	"strings"
++	"sync"
++	"testing"
++
++	"github.com/projectdiscovery/gologger"
++	"github.com/projectdiscovery/gologger/formatter"
++	"github.com/projectdiscovery/gologger/levels"
++	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
++	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/helpers/writer"
++	"github.com/stretchr/testify/require"
++	"go.uber.org/multierr"
++)
++
++type failingWriter struct {
++	output.Writer
++	err error
++}
++
++func (w *failingWriter) Write(*output.ResultEvent) error { return w.err }
++
++type logCapture struct {
++	mu    sync.Mutex
++	lines []string
++}
++
++func (l *logCapture) Write(data []byte, _ levels.Level) {
++	l.mu.Lock()
++	defer l.mu.Unlock()
++	l.lines = append(l.lines, string(data))
++}
++
++func (l *logCapture) text() string {
++	l.mu.Lock()
++	defer l.mu.Unlock()
++	return strings.Join(l.lines, "\n")
++}
++
++func writeWith(t *testing.T, err error) (matched bool, logged string) {
++	t.Helper()
++	capture := &logCapture{}
++	previous := gologger.DefaultLogger
++	gologger.DefaultLogger = &gologger.Logger{}
++	gologger.DefaultLogger.SetFormatter(formatter.NewCLI(true))
++	gologger.DefaultLogger.SetWriter(capture)
++	gologger.DefaultLogger.SetMaxLevel(levels.LevelWarning)
++	t.Cleanup(func() { gologger.DefaultLogger = previous })
++
++	event := &output.InternalWrappedEvent{
++		OperatorsResult: &operators.Result{Matched: true},
++		Results:         []*output.ResultEvent{{TemplateID: "t"}},
++	}
++	matched = writer.WriteResult(event, &failingWriter{err: err}, &testutils.MockProgressClient{}, nil)
++	return matched, capture.text()
++}
++
++func TestWriteResultSuppressionAloneIsNotLogged(t *testing.T) {
++	matched, logged := writeWith(t, output.ErrHoneypotSuppressed)
++	require.True(t, matched)
++	require.Empty(t, logged)
++}
++
++func TestWriteResultLogsOrdinaryErrorAlongsideSuppression(t *testing.T) {
++	combined := multierr.Combine(errors.New("disk full"), output.ErrHoneypotSuppressed)
++	_, logged := writeWith(t, combined)
++	require.Contains(t, logged, "disk full")
++	require.NotContains(t, logged, "honeypot")
++}
++
++func TestWriteResultLogsOrdinaryError(t *testing.T) {
++	_, logged := writeWith(t, errors.New("disk full"))
++	require.Contains(t, logged, "disk full")
++}
+```
+
+**File**: `pkg/reporting/close_errors_test.go` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++package reporting
++
++import (
++	"errors"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/reporting/trackers/filters"
++	"github.com/stretchr/testify/require"
++)
++
++type closeRecordingTracker struct {
++	err    error
++	closed int
++}
++
++func (t *closeRecordingTracker) Name() string { return "stub" }
++func (t *closeRecordingTracker) CreateIssue(*output.ResultEvent) (*filters.CreateIssueResponse, error) {
++	return nil, nil
++}
++func (t *closeRecordingTracker) CloseIssue(*output.ResultEvent) error {
++	t.closed++
++	return t.err
++}
++func (t *closeRecordingTracker) ShouldFilter(*output.ResultEvent) bool { return true }
++
++func TestReportingCloseIssueReachesEveryTracker(t *testing.T) {
++	first := &closeRecordingTracker{err: errors.New("first tracker down")}
++	second := &closeRecordingTracker{}
++	client := &ReportingClient{trackers: []Tracker{first, second}}
++
++	err := client.CloseIssue(&output.ResultEvent{})
++	require.ErrorContains(t, err, "first tracker down")
++	require.Equal(t, 1, second.closed, "a failing tracker must not stop the ones after it")
++}
+```
+
+**File**: `pkg/reporting/reporting.go` (modified, +5/-3)
+```diff
+@@ -381,15 +381,17 @@ func (c *ReportingClient) CreateIssue(event *output.ResultEvent) error {
+ 
+ // CloseIssue closes an issue in the tracker
+ func (c *ReportingClient) CloseIssue(event *output.ResultEvent) error {
++	var err error
++	// a failing tracker must not leave the issue open on the trackers after it
+ 	for _, tracker := range c.trackers {
+ 		if !tracker.ShouldFilter(event) {
+ 			continue
+ 		}
+-		if err := tracker.CloseIssue(event); err != nil {
+-			return err
++		if closeErr := tracker.CloseIssue(event); closeErr != nil {
++			err = multierr.Append(err, closeErr)
+ 		}
+ 	}
+-	return nil
++	return err
+ }
+ 
+ func (c *ReportingClient) GetReportingOptions() *Options {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8663** (2026-12-09): fix(filepath): resolve symlinks before checking hard-linked regular files (@baijl9924)
+- **PR #8656** (2026-12-09): fix(catalog/index): refresh metadata for rewritten templates (@hakarrr)
+- **PR #8650** (2026-12-09): fix(catalog,installer): name and reject unreadable remote template lists (@hakarrr)
+- **PR #8648** (2026-12-09): fix(templates): keep incompatible HTTP templates out of shared clusters (@baijl9924)
+- **PR #8643** (2026-12-09): Normalize target URL schemes and preserve fragments (@hakarrr)
 - **PR #8642** (2026-12-08): fix(js): do not panic or over-allocate in net Recv for negative or huge counts (@hakarrr)
-- **PR #8613** (2026-12-08): fix(extractors): treat XML with a BOM or leading whitespace as XML for xpath (@hakarrr)
-- **PR #8611** (2026-12-08): fix(reporting): keep issue tracker report text valid and stable (@hakarrr)
-- **PR #8609** (2026-12-08): fix(tmplexec): honor stop-at-first-match per target in all template engines (@hakarrr)
-- **PR #8608** (2026-12-08): fix(openapi): build request bodies for schemas the example generator dropped (@hakarrr)
-- **PR #8604** (2026-12-08): fix(headless): honor credentials, default ports and TLS of upstream proxies (@hakarrr)
 
 ---
 
@@ -2189,70 +2889,33 @@ Add PDCP connectivity check to -hc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in healthcheck.go
+## X. fuzz): make frequency and stats tracking correct under concurrency and key stats
 
 **RULE**:
-When implementing operations in `internal/runner/healthcheck.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fuzz/execute.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aba4f498`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3250586`: fuzz): make frequency and stats tracking correct under concurrency and key stats by parameter name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/healthcheck.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fuzz/execute.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"errors"
-	"net/url"
-	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
-	pdcpHandler := &pdcpauth.PDCPCredHandler{}
-	appendPDCPHealthCheck(&test, pdcpHandler.GetCreds, pdcpHandler.ValidateAPIKey)
-
-
-// appendPDCPHealthCheck validates PDCP API connectivity when credentials are configured.
-func appendPDCPHealthCheck(
-	test *strings.Builder,
-	getCreds func() (*pdcpauth.PDCPCredentials, error),
-	validate func(key, server, tool string) (*pdcpauth.PDCPCredentials, error),
-) {
-	creds, err := getCreds()
-	if err != nil {
-		// Only check when an API key is configured.
-		if !errors.Is(err, pdcpauth.ErrNoCreds) {
-			fmt.Fprintln(test, "PDCP API => Ko (could not load credentials)")
-		}
-		return
-	}
-	if creds == nil || creds.APIKey == "" {
-		return
-	}
-
-	server := creds.Server
-	if server == "" {
-		server = pdcpauth.DefaultApiServer
-	}
-
-	// the account is left out: -hc output gets pasted into public issues
-	if _, err := validate(creds.APIKey, server, config.BinaryName); err != nil {
-		fmt.Fprintf(test, "PDCP API (%s) => Ko (%s)\n", server, pdcpFailureReason(err))
-		return
-	}
-	fmt.Fprintf(test, "PDCP API (%s) => Ok\n", server)
-}
-
-func pdcpFailureReason(err error) string {
-	message := err.Error()
+			_ = component.Iterate(func(key string, _ interface{}) error {
+					ComponentName: key,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			_ = component.Iterate(func(key string, value interface{}) error {
+					ComponentName: fmt.Sprintf("%v", value),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aba4f498` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3250586` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
