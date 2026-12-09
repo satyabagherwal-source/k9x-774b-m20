@@ -17490,3 +17490,7 @@
 | `CYCLE-20261209-CNQG` | `2026-12-09T12:15:15.496Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13145` | Yes (`5b2c231d...`) |
 | `CYCLE-20261209-CRHH` | `2026-12-09T12:15:20.357Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13146` | Yes (`21f8b2ab...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T12:16:08.534Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C7DE6189` [Domain H] | Yes (`06b04814...`) |
+| `CYCLE-20261209-RL8N` | `2026-12-09T12:26:52.103Z` | `OVHaiLLM/Olala-v1.0-mini-7A1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md` | Yes (`c25fd9e1...`) |
+| `CYCLE-20261209-RUAP` | `2026-12-09T12:27:03.841Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13147` | Yes (`401b321d...`) |
+| `CYCLE-20261209-RXX0` | `2026-12-09T12:27:08.532Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13148` | Yes (`7dc639f8...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T12:27:42.715Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CBCA5CF7` [Domain H] | Yes (`44a981c5...`) |

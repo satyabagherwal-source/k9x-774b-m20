@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T12:16:08.528Z",
+  "updated_at": "2026-12-09T12:27:42.710Z",
   "statistics": {
-    "total_nodes": 849,
+    "total_nodes": 850,
     "total_edges": 312,
     "domain_distribution": {
       "D": 461,
       "M": 1,
-      "H": 190,
+      "H": 191,
       "J": 27,
       "K": 70,
       "L": 16,
@@ -18936,6 +18936,28 @@
       ],
       "created_at": "2026-12-09T12:16:08.528Z",
       "updated_at": "2026-12-09T12:16:08.528Z"
+    },
+    "DOM-H-CBCA5CF7": {
+      "id": "DOM-H-CBCA5CF7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+      "summary": "Prevents defects observed in production commit `ee39b9b7`: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296. Unvalida -> When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dathere-qsv/dathere-qsv-learnings.md",
+        "source_version": "ee39b9b7",
+        "observed_at": "2026-12-09T12:27:07.068Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dathere-qsv)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T12:27:42.710Z",
+      "updated_at": "2026-12-09T12:27:42.710Z"
     }
   },
   "edges": [

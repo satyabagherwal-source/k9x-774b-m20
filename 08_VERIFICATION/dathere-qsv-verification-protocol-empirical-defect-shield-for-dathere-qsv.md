@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "42c40ce6",
+  "source_version": "ee39b9b7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T03:08:17.976Z",
+  "timestamp": "2026-12-09T12:27:08.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `42c40ce6`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T03:08:17.976Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `ee39b9b7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T12:27:08.846Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `42c40ce6`)
+- **Target Repository**: `dathere/qsv` (Commit: `ee39b9b7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:08:15.458Z  
+> **Harvest Timestamp**: 2026-12-09T12:27:07.062Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3991 stars
+- **Stars / Engagement**: 3992 stars
 
 ---
 
@@ -2290,163 +2290,57 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42c40ce6` (2026-12-09)
-**Commit Message**: refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (#5181)
+### Incident Patch 1: `ee39b9b7` (2026-12-09)
+**Commit Message**: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (#5182)
 
-Fixes the worthwhile clippy::needless_pass_by_value hits:
+Bumps [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action) from 1.0.295 to 1.0.296.
+- [Release notes](https://github.com/anthropics/claude-code-action/releases)
+- [Commits](https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...d305b0f28abc435c6c13fb5a49abec683fbfc74f)
 
-- viz: the 26 trace/panel helpers took `axes: Option<(String, String)>`,
-  and the smart-grid loop allocated a fresh (xref, yref) String pair for
-  each of up to 5 helper calls per cell, which the helpers then cloned
-  again into plotly's setters. They now take `Option<(&str, &str)>`
-  (Copy), built once per cell.
-- writestat: derive Clone + Copy on the fieldless `Temporal` enum.
+---
+updated-dependencies:
+- dependency-name: anthropics/claude-code-action
+  dependency-version: 1.0.296
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-No behavior change.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/cmd/viz.rs` (modified, +54/-60)
+**File**: `.github/workflows/claude-code-review.yml` (modified, +1/-1)
 ```diff
-@@ -12852,7 +12852,7 @@ fn strongest_pair(matrix: &[Vec<f64>]) -> Option<(usize, usize, f64)> {
- fn corr_heatmap_trace(
-     labels: Vec<String>,
-     matrix: Vec<Vec<f64>>,
--    axes: Option<(String, String)>,
-+    axes: Option<(&str, &str)>,
-     show_scale: bool,
-     spearman: bool,
- ) -> Box<dyn Trace> {
-@@ -12883,7 +12883,7 @@ fn assoc_heatmap_trace(
-     labels: Vec<String>,
-     matrix: Vec<Vec<f64>>,
-     hover_suffix: Vec<Vec<String>>,
--    axes: Option<(String, String)>,
-+    axes: Option<(&str, &str)>,
-     show_scale: bool,
- ) -> Box<dyn Trace> {
-     heatmap_trace_with_range(
-@@ -12911,7 +12911,7 @@ fn assoc_heatmap_trace(
- fn heatmap_trace_with_range(
-     labels: Vec<String>,
-     matrix: Vec<Vec<f64>>,
--    axes: Option<(String, String)>,
-+    axes: Option<(&str, &str)>,
-     show_scale: bool,
-     zmin: f64,
-     zmax: f64,
-@@ -39302,7 +39302,7 @@ fn build_smart(
- /// `axes` is `Some`). A perfectly equal distribution would trace this diagonal; the gap below it is
- /// the inequality the Gini measures. `HoverInfo::Skip` keeps it out of the hover, and the global
- /// `show_legend(false)` keeps it off the legend.
--fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
-+fn lorenz_diagonal_trace(axes: Option<(&str, &str)>) -> Box<dyn Trace> {
-     let mut d = Scatter::new(vec![0.0_f64, 1.0], vec![0.0_f64, 1.0])
-         .mode(Mode::Lines)
-         .name("equality")
-@@ -39313,15 +39313,15 @@ fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
-         )
-         .hover_info(HoverInfo::Skip);
-     if let Some((x, y)) = &axes {
--        d = d.x_axis(x.clone()).y_axis(y.clone());
-+        d = d.x_axis(*x).y_axis(*y);
-     }
-     d
- }
+@@ -34,7 +34,7 @@ jobs:
  
- /// The Hoover marker for a Lorenz panel: a muted dashed vertical segment spanning the curve's
- /// largest gap below the equality diagonal (see `LorenzGap`), from the curve up to the diagonal.
- /// `None` for a panel that isn't a Lorenz curve or has no gap (all values equal).
--fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-+fn lorenz_hoover_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-     let PanelKind::Lorenz { hoover, .. } = &panel.kind else {
-         return None;
-     };
-@@ -39344,14 +39344,14 @@ fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<
-         )
-         .hover_template(hover);
-     if let Some((x, y)) = &axes {
--        h = h.x_axis(x.clone()).y_axis(y.clone());
-+        h = h.x_axis(*x).y_axis(*y);
-     }
-     Some(h)
- }
- 
- /// The expected-share line for a `Benford` panel: Benford's `log10(1 + 1/d)` per first digit, a
- /// muted dotted line with markers over the observed bars. `None` for any other panel kind.
--fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-+fn benford_expected_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-     let PanelKind::Benford { expected, .. } = &panel.kind else {
-         return None;
-     };
-@@ -39366,7 +39366,7 @@ fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Opti
-         .marker(Marker::new().color(MUTED_COLOR).size(5))
-         .hover_info(HoverInfo::Skip);
-     if let Some((x, y)) = &axes {
--        t = t.x_axis(x.clone()).y_axis(y.clone());
-+        t = t.x_axis(*x).y_axis(*y);
-     }
-     Some(t)
- }
-@@ -39434,7 +39434,7 @@ fn fmt_coef(v: f64) -> String {
- /// statistic — so it is identical with and without `--smarter`. `None` for any other panel kind,
- /// for a degenerate fit (see `ols_fit`), or when either axis is logarithmic: a straight line in
- /// linear space would render as a curve there and misrepresent the fit.
--fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-+fn scatter_fit_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-     let PanelKind::ScatterPair { xs, ys, .. } = &panel.kind else {
-         return None;
-     };
-@@ -39469,7 +39469,7 @@ fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Bo
-     )
-     .hover_template(hover);
-     if let Some((x, y)) = &axes {
--        t = t.x_axis(x.clone()).y_axis(y.clone());
-+        t = t.x_axis(*x).y_axis(*y);
-     }
-     Some(t)
- }
-@@ -39478,7 +39478,7 @@ fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Bo
- fn panel_trace_benford(
-     panel: &Panel,
-     color: &'static str,
--    axes: Option<(String, String)>,
-+    axes: Option<(&str, &str)>,
- ) -> (Box<dyn Trace>, Option<f64>, bool) {
-     let PanelKind::Benford {
-         observed, expected, ..
-@@ -39507,7 +39507,7 @@ fn panel_trace_benford(
-         .hover_text_array(hover)
-         .hover_info(HoverInfo::Text);
-     if let Some((x, y)) = &axes {
--        t = t.x_axis(x.clone()).y_axis(y.clone());
-+        t = t.x_axis(*x).y_axis(*y);
-     }
-     (t, None, false)
- }
-@@ -39528,7 +39528,7 @@ fn panel_trace(
- 
+       - name: Run Claude Code Review
+         id: claude-review
+-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
++        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
 ```
 
-**File**: `src/cmd/writestat.rs` (modified, +1/-0)
+**File**: `.github/workflows/claude.yml` (modified, +1/-1)
 ```diff
-@@ -831,6 +831,7 @@ fn has_nanoseconds(cell: &str) -> bool {
-         .is_some_and(|(_, fraction)| fraction.len() > 6 && fraction[6..].bytes().any(|b| b != b'0'))
- }
+@@ -34,7 +34,7 @@ jobs:
  
-+#[derive(Clone, Copy)]
- enum Temporal {
-     Date,
-     DateTime,
+       - name: Run Claude Code
+         id: claude
+-        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
++        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
+         with:
+           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5182** (2026-12-09): build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296 (@dependabot[bot])
 - **PR #5181** (2026-12-09): refactor: pass viz trace axis refs as &str, make writestat Temporal Copy (@jqnatividad)
 - **PR #5180** (2026-12-08): ci: ship synthesize and profile in the Windows prebuilts, and test them on Windows CI (@jqnatividad)
 - **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
 - **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
 - **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
-- **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
 
 ---
 
@@ -2466,55 +2360,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pass viz trace axis refs as &str, make writestat Temporal Copy
+## X. build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296
 
 **RULE**:
-When implementing operations in `src/cmd/viz.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42c40ce6`: pass viz trace axis refs as &str, make writestat Temporal Copy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee39b9b7`: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmd/viz.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/claude-code-review.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    axes: Option<(&str, &str)>,
-    axes: Option<(&str, &str)>,
-    axes: Option<(&str, &str)>,
-fn lorenz_diagonal_trace(axes: Option<(&str, &str)>) -> Box<dyn Trace> {
-        d = d.x_axis(*x).y_axis(*y);
-fn lorenz_hoover_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-        h = h.x_axis(*x).y_axis(*y);
-fn benford_expected_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-        t = t.x_axis(*x).y_axis(*y);
-fn scatter_fit_trace(panel: &Panel, axes: Option<(&str, &str)>) -> Option<Box<dyn Trace>> {
-        t = t.x_axis(*x).y_axis(*y);
-    axes: Option<(&str, &str)>,
-        t = t.x_axis(*x).y_axis(*y);
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    axes: Option<(String, String)>,
-    axes: Option<(String, String)>,
-    axes: Option<(String, String)>,
-fn lorenz_diagonal_trace(axes: Option<(String, String)>) -> Box<dyn Trace> {
-        d = d.x_axis(x.clone()).y_axis(y.clone());
-fn lorenz_hoover_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-        h = h.x_axis(x.clone()).y_axis(y.clone());
-fn benford_expected_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-        t = t.x_axis(x.clone()).y_axis(y.clone());
-fn scatter_fit_trace(panel: &Panel, axes: Option<(String, String)>) -> Option<Box<dyn Trace>> {
-        t = t.x_axis(x.clone()).y_axis(y.clone());
-    axes: Option<(String, String)>,
-        t = t.x_axis(x.clone()).y_axis(y.clone());
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42c40ce6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee39b9b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

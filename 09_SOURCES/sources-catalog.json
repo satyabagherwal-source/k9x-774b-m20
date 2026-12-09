@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "42c40ce6",
+    "sourceVersion": "ee39b9b7",
     "license": "NOASSERTION",
-    "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
-    "lastHarvestedAt": "2026-12-09T03:08:17.493Z",
+    "contentHash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
+    "lastHarvestedAt": "2026-12-09T12:27:08.537Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "a22a06cd",
+    "sourceVersion": "1f1e11f5",
     "license": "NOASSERTION",
-    "contentHash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
-    "lastHarvestedAt": "2026-12-09T00:05:01.088Z",
+    "contentHash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
+    "lastHarvestedAt": "2026-12-09T12:27:03.846Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -13095,8 +13095,8 @@
     "sourceUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
     "sourceVersion": "hf-ovhaillm-olala-v1.0-mini-7a1b",
     "license": "Open-Source",
-    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
-    "lastHarvestedAt": "2026-12-04T21:49:51.043Z",
+    "contentHash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
+    "lastHarvestedAt": "2026-12-09T12:26:52.108Z",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b"
   },
   "hf-thinkingmachines-inkling-2-mini": {

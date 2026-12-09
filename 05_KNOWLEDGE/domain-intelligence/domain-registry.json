@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T12:16:10.195Z",
-  "total_records": 3703,
+  "last_updated": "2026-12-09T12:27:45.503Z",
+  "total_records": 3704,
   "domains": {
     "A": {
       "total": 38,
@@ -2165,7 +2165,7 @@
       ]
     },
     "H": {
-      "total": 943,
+      "total": 944,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3109,7 +3109,8 @@
         "domain_intelligence-technical-construction-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-co",
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
         "DOM-H-D46FE13E",
-        "DOM-H-C7DE6189"
+        "DOM-H-C7DE6189",
+        "DOM-H-CBCA5CF7"
       ]
     },
     "I": {
@@ -11552,8 +11553,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "a03050771c1e345aa1f5ddc0b9470c907e3025f96d69a26e96ddb3bbe75d0867",
-      "created_at": "2026-12-09T00:05:01.834Z"
+      "content_hash": "aedc0aca5f3a9560adf76fdb90c572cbff1f1fbd4455a28357528c602917f108",
+      "created_at": "2026-12-09T12:27:04.427Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -13760,8 +13761,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "c0c5d976880e6733980b372003c9448a054fce4ff7332b0927c3aa300a6f7e24",
-      "created_at": "2026-12-09T03:08:18.341Z"
+      "content_hash": "f72e14686c80bf63284857b45801d8480dfcbe13839ebb9ecd2f48b55af5094c",
+      "created_at": "2026-12-09T12:27:09.102Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13829,8 +13830,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "4475cb3945f731312260e361b46ef915cd4b6e835c4b2c8cf24df55435683e62",
-      "created_at": "2026-12-07T23:54:34.105Z"
+      "content_hash": "d684de650dd72987af0f9c7772e49e508a56e7ae6e9f518a117995fa60b7b84e",
+      "created_at": "2026-12-09T12:27:45.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -28699,8 +28700,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "2dacdb0fa6c5817ac3da64641e2750f2e3d16a60050ca853ce270c12ed0e8d4d",
-      "created_at": "2026-12-09T00:05:09.178Z"
+      "content_hash": "4e328730a72b4afaf81b9a148bf18f4f075b898a6b51eeba79df2b44e30f6c90",
+      "created_at": "2026-12-09T12:27:13.618Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -37763,8 +37764,8 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-research-knowledge-intelligence-ovhaillm-olala-.md",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "content_hash": "60d66ef02aadad213c706a2a39e70f79183206adea9a44da02e1490bd48c77dd",
-      "created_at": "2026-12-04T21:49:51.313Z"
+      "content_hash": "cb24b51f42a0d0a7dc392c7d5eada6b8ba46db319e848fd4fbac854a2372c5a4",
+      "created_at": "2026-12-09T12:26:52.402Z"
     },
     "DOM-D-F2660B55": {
       "record_id": "DOM-D-F2660B55",
@@ -37865,8 +37866,8 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-research-knowledge-intelligence-hf-ov.md",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
-      "content_hash": "8a1d7bf5670c527c376f2b9b499cf2755b547e29ca3df7bd25a9a4f0a620c377",
-      "created_at": "2026-12-04T21:50:04.230Z"
+      "content_hash": "0dfb726b57b6c0bea2dd1ad69535ae9b358b0c6b32b07c6f7c93931bae39b5aa",
+      "created_at": "2026-12-09T12:27:12.627Z"
     },
     "DOM-I-74EC8661": {
       "record_id": "DOM-I-74EC8661",
@@ -64844,6 +64845,48 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T12:16:08.476Z"
+    },
+    "DOM-H-CBCA5CF7": {
+      "record_id": "DOM-H-CBCA5CF7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+      "content": "When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "44a981c5c5c688a1e01b10a22a948b36764f84e4358e39498440feb03e11f336",
+      "summary": "Prevents defects observed in production commit `ee39b9b7`: build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296. Unvalida -> When implementing operations in `.github/workflows/claude-code-review.yml`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://dathere-qsv/dathere-qsv-learnings.md",
+        "source_version": "ee39b9b7",
+        "observed_at": "2026-12-09T12:27:07.068Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dathere-qsv)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dathere-qsv"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T12:27:42.671Z"
     }
   }
 }

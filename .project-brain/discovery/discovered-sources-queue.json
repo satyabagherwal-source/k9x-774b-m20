@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T12:16:09.255Z",
+  "updated_at": "2026-12-09T12:27:44.718Z",
   "stats": {
-    "total_discovered": 16248,
-    "approved_pending_harvest": 15442,
+    "total_discovered": 16249,
+    "approved_pending_harvest": 15443,
     "harvested_count": 0,
     "rejected_count": 806,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15449,
+      "COMMUNITY_AND_EXPERT": 15450,
       "OFFICIAL_DOCUMENTATION": 456,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -351844,6 +351844,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
         "fileName": "nervjs-taro-learnings.md"
+      }
+    },
+    "SRC-2AD3B1A149AE": {
+      "id": "SRC-2AD3B1A149AE",
+      "url": "https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...d305b0f28abc435c6c13fb5a49abec683fbfc74f",
+      "title": "https://github.com/anthropics/claude-code-action/compare/55f40d5a5f8e26ab89392273c9ba4aa91db07a19...d305b0f28abc435c6c13fb5a49abec683fbfc74f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T12:27:44.717Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
+        "fileName": "dathere-qsv-learnings.md"
       }
     }
   }

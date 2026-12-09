@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T21:50:04.122Z",
+  "timestamp": "2026-12-09T12:27:12.477Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-ovhaillm-olala-v1.0-mini-7a1b-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T21:50:04.122Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T12:27:12.477Z`  
 > **Learning ID**: `LEARN-EVO-hf-ovhaillm-olala-v1.0-mini-7a1b-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-ovhaillm-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:49:50.383Z  
+> **Timestamp**: 2026-12-09T12:26:51.414Z  
 > **Learning ID**: `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B](https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:49:50.166Z  
+> **Harvest Timestamp**: 2026-12-09T12:26:51.293Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 67203 downloads | 153 likes
+- **Stars / Engagement**: 68758 downloads | 159 likes
 
 ---
 

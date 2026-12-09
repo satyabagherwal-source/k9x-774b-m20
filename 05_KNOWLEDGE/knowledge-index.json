@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T12:16:10.568Z",
+  "last_updated": "2026-12-09T12:27:45.790Z",
   "total_verified_learnings": 9268,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33016,
+  "total_items": 33021,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "42c40ce6",
-      "content_hash": "af7085f9b8ff3d13bdf24df448ebf3649e04c5df9508b6447a7aae445bc01b02",
+      "source_version": "ee39b9b7",
+      "content_hash": "f2b367cb298212f9024f5fe1f80f65530d721a026f0b2e3b373e6e9252e0cea4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:08:18.691Z"
+      "persisted_at": "2026-12-09T12:27:09.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "92dc201eb98fc02b8c7e95b1a1dc22746354b0965dbe7aa72c39f57ef1745387",
+      "content_hash": "921e1805d1a9291bdd17bccd3fbb6293640b66623f7139e48aed976732851f82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:35:10.011Z"
+      "persisted_at": "2026-12-09T12:27:45.790Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -213901,8 +213901,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "a22a06cd",
-      "content_hash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
+      "source_version": "1f1e11f5",
+      "content_hash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214095,6 +214095,11 @@
           "number": 13003,
           "title": "proven compact list checks before the GPU expansion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13147,
+          "title": "reject infinity basis on msm",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214102,7 +214107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:05:00.737Z",
+      "verified_at": "2026-12-09T12:27:03.515Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214144,10 +214149,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "a22a06cd",
-      "content_hash": "a03050771c1e345aa1f5ddc0b9470c907e3025f96d69a26e96ddb3bbe75d0867",
+      "source_version": "1f1e11f5",
+      "content_hash": "aedc0aca5f3a9560adf76fdb90c572cbff1f1fbd4455a28357528c602917f108",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T00:05:01.834Z"
+      "persisted_at": "2026-12-09T12:27:04.427Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214156,10 +214161,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "a22a06cd",
-      "content_hash": "4ffb8efa83bd86d115cb8044135a9a976c49525049ba2c0dc21eee9c3b4079da",
+      "source_version": "1f1e11f5",
+      "content_hash": "e4e1588183fd9d1a19033188ae44a925e714850cf42686dec51c3e9e29dc068a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:05:02.116Z"
+      "persisted_at": "2026-12-09T12:27:04.673Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -222475,8 +222480,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "42c40ce6",
-      "content_hash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
+      "source_version": "ee39b9b7",
+      "content_hash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222909,6 +222914,11 @@
           "number": 13038,
           "title": "pass viz trace axis refs as &str, make writestat Temporal Copy",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13148,
+          "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222916,7 +222926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:08:17.051Z",
+      "verified_at": "2026-12-09T12:27:08.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224403,10 +224413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "42c40ce6",
-      "content_hash": "c0c5d976880e6733980b372003c9448a054fce4ff7332b0927c3aa300a6f7e24",
+      "source_version": "ee39b9b7",
+      "content_hash": "f72e14686c80bf63284857b45801d8480dfcbe13839ebb9ecd2f48b55af5094c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:08:18.341Z"
+      "persisted_at": "2026-12-09T12:27:09.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -224476,9 +224486,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "4475cb3945f731312260e361b46ef915cd4b6e835c4b2c8cf24df55435683e62",
+      "content_hash": "d684de650dd72987af0f9c7772e49e508a56e7ae6e9f518a117995fa60b7b84e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:54:34.105Z"
+      "persisted_at": "2026-12-09T12:27:45.503Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -287084,9 +287094,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dacdb0fa6c5817ac3da64641e2750f2e3d16a60050ca853ce270c12ed0e8d4d",
+      "content_hash": "4e328730a72b4afaf81b9a148bf18f4f075b898a6b51eeba79df2b44e30f6c90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T00:05:09.178Z"
+      "persisted_at": "2026-12-09T12:27:13.618Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -287096,9 +287106,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "755b6121ece9409c324376b5af2d3676e977aaefe27ef2fd1ea835e29ef4280e",
+      "content_hash": "a656e7b3533e74b17ba0b583b864ea3d8d6c8d65ef6a4ac7bca391dbb50025f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T00:05:09.480Z"
+      "persisted_at": "2026-12-09T12:27:13.854Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -321473,7 +321483,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+      "content_hash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
       "dossier_path": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "promoted_rules": [],
@@ -321482,7 +321492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:49:50.699Z",
+      "verified_at": "2026-12-09T12:26:51.782Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321499,9 +321509,9 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "60d66ef02aadad213c706a2a39e70f79183206adea9a44da02e1490bd48c77dd",
+      "content_hash": "cb24b51f42a0d0a7dc392c7d5eada6b8ba46db319e848fd4fbac854a2372c5a4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:49:51.313Z"
+      "persisted_at": "2026-12-09T12:26:52.402Z"
     },
     "rule-9601": {
       "learning_id": "rule-9601",
@@ -321575,9 +321585,9 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a1d7bf5670c527c376f2b9b499cf2755b547e29ca3df7bd25a9a4f0a620c377",
+      "content_hash": "0dfb726b57b6c0bea2dd1ad69535ae9b358b0c6b32b07c6f7c93931bae39b5aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:50:04.230Z"
+      "persisted_at": "2026-12-09T12:27:12.627Z"
     },
     "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once": {
       "item_id": "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once",
@@ -459833,6 +459843,70 @@
       "content_hash": "784df8f5e3c440c8d0ca8fa7b1eeaa3dac24f39876b204d8a06162f13058d9b4",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T12:16:09.802Z"
+    },
+    "rule-13147": {
+      "learning_id": "rule-13147",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13147,
+      "title": "reject infinity basis on msm",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "1f1e11f5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T12:27:03.515Z"
+    },
+    "candidate_directive-reject-infinity-basis-on-msm": {
+      "item_id": "candidate_directive-reject-infinity-basis-on-msm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RUJS-reject-infinity-basis-on-msm.md",
+      "title": "reject infinity basis on msm",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "1f1e11f5",
+      "content_hash": "c0d14b6e7770bd5481a36a0837e242aa4d5b81e3235b5368e80e13996912ccb1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T12:27:04.172Z"
+    },
+    "rule-13148": {
+      "learning_id": "rule-13148",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13148,
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "ee39b9b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T12:27:08.224Z"
+    },
+    "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-295-to-1-0-296": {
+      "item_id": "candidate_directive-build-deps-bump-anthropics-claude-code-action-from-1-0-295-to-1-0-296",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQ7M-build-deps-bump-anthropics-claude-code-action-from-1-0-295-to-1-0-296.md",
+      "title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe3c49135240d096d39d7dfb3e64ec13e5446df58aae448239b439048fd2b5df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T12:27:45.213Z"
+    },
+    "candidate_directive-zk-reject-infinity-basis-on-msm": {
+      "item_id": "candidate_directive-zk-reject-infinity-basis-on-msm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S1MJ-zk-reject-infinity-basis-on-msm.md",
+      "title": "zk): reject infinity basis on msm",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7614d69a72c217f12418e39fa62864bd3a20ffb076e15dc71fe3ecb0693e2bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T12:27:13.342Z"
     }
   },
   "ai-builder-brain": {

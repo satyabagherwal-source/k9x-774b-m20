@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T12:15:24.424Z",
-    "lastVerified": "2026-12-09T12:15:24.424Z",
+    "lastChecked": "2026-12-09T12:27:12.100Z",
+    "lastVerified": "2026-12-09T12:27:12.100Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -140,22 +140,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T11:33:51.919Z",
-    "lastVerified": "2026-12-09T11:33:51.919Z",
+    "lastChecked": "2026-12-09T12:27:07.062Z",
+    "lastVerified": "2026-12-09T12:27:07.062Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
+    "contentHash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "42c40ce6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -1095,9 +1094,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-08T11:13:28.336Z",
+    "lastChecked": "2026-12-09T12:27:01.333Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-08T11:13:28.336Z"
+    "lastVerified": "2026-12-09T12:27:01.333Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -1136,9 +1135,9 @@
   "jaredpalmer-formik": {
     "name": "formik",
     "officialUrl": "https://github.com/jaredpalmer/formik",
-    "lastChecked": "2026-12-06T10:41:48.958Z",
+    "lastChecked": "2026-12-09T12:26:53.910Z",
     "revisionIdentifier": "91475adb",
-    "lastVerified": "2026-12-06T10:41:48.958Z"
+    "lastVerified": "2026-12-09T12:26:53.910Z"
   },
   "emberstack-kubernetes-reflector": {
     "name": "emberstack/kubernetes-reflector",
@@ -1771,22 +1770,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T05:29:41.546Z",
-    "lastVerified": "2026-12-09T05:29:41.546Z",
+    "lastChecked": "2026-12-09T12:27:02.353Z",
+    "lastVerified": "2026-12-09T12:27:02.353Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
+    "contentHash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a22a06cd"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2894,9 +2892,9 @@
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
     "officialUrl": "https://github.com/Rigellute/spotify-tui",
-    "lastChecked": "2026-12-08T02:22:41.288Z",
+    "lastChecked": "2026-12-09T12:26:48.978Z",
     "revisionIdentifier": "c4dcf6b9",
-    "lastVerified": "2026-12-08T02:22:41.288Z"
+    "lastVerified": "2026-12-09T12:26:48.978Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -5883,9 +5881,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-08T13:56:26.969Z",
+    "lastChecked": "2026-12-09T12:26:56.271Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-08T13:56:26.969Z"
+    "lastVerified": "2026-12-09T12:26:56.271Z"
   },
   "apache-zookeeper": {
     "name": "zookeeper",
@@ -15492,12 +15490,12 @@
     "officialUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T21:49:50.166Z",
-    "lastVerified": "2026-12-04T21:49:50.166Z",
+    "lastChecked": "2026-12-09T12:26:51.293Z",
+    "lastVerified": "2026-12-09T12:26:51.293Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+    "contentHash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

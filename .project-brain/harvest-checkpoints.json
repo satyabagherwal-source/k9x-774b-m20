@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T12:15:20.375Z",
+  "last_updated": "2026-12-09T12:27:08.546Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
-      "verified_at": "2026-12-09T03:08:17.506Z",
+      "content_hash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
+      "verified_at": "2026-12-09T12:27:08.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:08:17.506Z"
+      "last_updated": "2026-12-09T12:27:08.545Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "2e68cdccd5aaa1e271b5912908f888a19d9301647567d68f414d2342e6e0bad2",
-      "verified_at": "2026-12-09T00:05:01.098Z",
+      "content_hash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
+      "verified_at": "2026-12-09T12:27:03.855Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:05:01.098Z"
+      "last_updated": "2026-12-09T12:27:03.855Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -19731,14 +19731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "content_hash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
-      "verified_at": "2026-12-04T21:49:51.051Z",
+      "content_hash": "c25fd9e1dbd1daf623e8406b5d4e39fe5075b8d2b03cc973db05277bd329284b",
+      "verified_at": "2026-12-09T12:26:52.117Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T21:49:51.051Z"
+      "last_updated": "2026-12-09T12:26:52.117Z"
     },
     "thinkingmachines/Inkling-2-Mini": {
       "repository": "thinkingmachines/Inkling-2-Mini",

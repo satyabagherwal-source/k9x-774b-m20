@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:16:09.802Z",
+  "last_updated": "2026-12-09T12:27:45.213Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127147,6 +127147,39 @@
       "source_repo": "nervjs-taro-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-DTMX-runtime-avoid-duplicate-class-in-classlist-replace.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-RUJS",
+      "directive_title": "reject infinity basis on msm",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "1f1e11f5",
+      "staged_file": "11_INBOX/candidate-directives/CD-RUJS-reject-infinity-basis-on-msm.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SQ7M",
+      "directive_title": "build(deps): bump anthropics/claude-code-action from 1.0.295 to 1.0.296",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SQ7M-build-deps-bump-anthropics-claude-code-action-from-1-0-295-to-1-0-296.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-S1MJ",
+      "directive_title": "zk): reject infinity basis on msm",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S1MJ-zk-reject-infinity-basis-on-msm.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",

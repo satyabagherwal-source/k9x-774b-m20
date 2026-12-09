@@ -17523,3 +17523,7 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `0f1c1cf5` | Multi-dimensional audit evidence | 2026-12-09T12:15:15.501Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `b138cc2d` | Multi-dimensional audit evidence | 2026-12-09T12:15:20.363Z |
 | `learn-dom-h-c7de6189` | `project://nervjs-taro` | `b138cc2d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-09T12:16:08.534Z |
+| `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b` | `https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B` | `hf-ovhaill` | Multi-dimensional audit evidence | 2026-12-09T12:26:52.108Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1f1e11f5` | Multi-dimensional audit evidence | 2026-12-09T12:27:03.846Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ee39b9b7` | Multi-dimensional audit evidence | 2026-12-09T12:27:08.537Z |
+| `learn-dom-h-cbca5cf7` | `project://dathere-qsv` | `ee39b9b7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-09T12:27:42.715Z |
