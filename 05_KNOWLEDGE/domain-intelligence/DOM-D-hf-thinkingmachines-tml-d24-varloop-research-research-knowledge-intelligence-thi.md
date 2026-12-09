@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
   "source_version": "hf-thinkingmachines-tml-d24-varloop-research",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T01:29:58.194Z",
+  "timestamp": "2026-12-09T17:19:16.770Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [thinkingmachines/TML-d24-varloop-research](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) (Revision: `hf-thinkin`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T01:29:58.194Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T17:19:16.770Z`  
 > **Learning ID**: `learn-huggingface-thinkingmachines-tml-d24-varloop-research`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thinkingmachines/TML-d24-varloop-research](https://huggingface.co/thinkingmachines/TML-d24-varloop-research))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T01:29:56.770Z  
+> **Harvest Timestamp**: 2026-12-09T17:19:15.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10523 downloads | 118 likes
+- **Stars / Engagement**: 13620 downloads | 123 likes
 
 ---
 

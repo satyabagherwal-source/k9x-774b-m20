@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T17:08:06.189Z",
+  "last_updated": "2026-12-09T17:19:28.361Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "32bc3e45b19c6cd33072d1d1dfa601cf19a86b3a51434b9a102594807cb27262",
-      "verified_at": "2026-12-07T14:50:45.036Z",
+      "content_hash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
+      "verified_at": "2026-12-09T17:19:28.360Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T14:50:45.036Z"
+      "last_updated": "2026-12-09T17:19:28.360Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -20301,14 +20301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "content_hash": "d11c130884d16cd091e8890c82d5311e3be7e2a71d04cbb58ea33fd14d608d9a",
-      "verified_at": "2026-12-05T01:29:57.821Z",
+      "content_hash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
+      "verified_at": "2026-12-09T17:19:16.427Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T01:29:57.821Z"
+      "last_updated": "2026-12-09T17:19:16.427Z"
     },
     "withcoral/coral": {
       "repository": "withcoral/coral",

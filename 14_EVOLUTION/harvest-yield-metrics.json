@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T17:08:06.184Z",
-  "total_cycles_completed": 16592,
-  "total_learnings_persisted": 16592,
-  "total_rules_promoted": 14283,
+  "last_updated": "2026-12-09T17:19:28.357Z",
+  "total_cycles_completed": 16594,
+  "total_learnings_persisted": 16594,
+  "total_rules_promoted": 14284,
   "history": [
-    {
-      "timestamp": "2026-12-09T03:08:17.502Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T03:19:27.695Z",
-      "repository": "deepseek-ai/DeepSeek-V3.2",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T03:19:36.095Z",
       "repository": "kumahq/kuma",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T17:08:06.184Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:19:16.423Z",
+      "repository": "thinkingmachines/TML-d24-varloop-research",
+      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T17:19:28.357Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

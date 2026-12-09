@@ -17602,3 +17602,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T17:07:51.836Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `c65cc4f0` | Multi-dimensional audit evidence | 2026-12-09T17:08:04.402Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f15a7e62` | Multi-dimensional audit evidence | 2026-12-09T17:08:06.176Z |
+| `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-09T17:19:16.417Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `a215d6e2` | Multi-dimensional audit evidence | 2026-12-09T17:19:28.350Z |

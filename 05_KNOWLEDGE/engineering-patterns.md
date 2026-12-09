@@ -1020510,3 +1020510,111 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f15a7e62` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13192. tsdb/encoding: reject negative offsets and overflowing values in Decbuf (Harvested from prometheus/prometheus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tsdb/encoding: reject negative offsets and overflowing values in Decbuf",
+  "source": "prometheus/prometheus",
+  "source_url": "https://github.com/prometheus/prometheus",
+  "source_version": "a215d6e2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T17:19:27.546Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-prometheus-prometheus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `a215d6e2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tsdb/encoding/encoding.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `24bcfb23`: tsdb/encoding: reject negative offsets and overflowing values in Decbuf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsdb/encoding/encoding.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	bsLen := bs.Len()
+	// Need at least a 4-byte length prefix and a 4-byte trailing checksum.
+	if off < 0 || bsLen < 8 || off > bsLen-8 {
+	l := binary.BigEndian.Uint32(b)
+	maxLen := bsLen - off - 8
+	if uint64(l) > uint64(maxLen) {
+	b = bs.Range(off+4, off+4+int(l)+4)
+	bsLen := bs.Len()
+	if off < 0 || bsLen < binary.MaxVarintLen32 || off > bsLen-binary.MaxVarintLen32 {
+	maxLen := bsLen - off - n - 4
+	if maxLen < 0 || l > uint64(maxLen) {
+	if length < 0 || bs.Len() < length {
+func (d *Decbuf) Uvarint() int     { return int(d.Uvarint64()) }
+func (d *Decbuf) Be32int() int     { return int(d.Be32()) }
+func (d *Decbuf) Be64int64() int64 { return int64(d.Be64()) }
+
+func (d *Decbuf) Uvarint32() uint32 {
+	v := d.Uvarint64()
+	if v > math.MaxUint32 {
+		d.E = ErrInvalidSize
+		return 0
+	}
+	return uint32(v)
+}
+	if d.E != nil {
+		return
+	}
+	if l < 0 || len(d.B) < l {
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	if bs.Len() < off+4 {
+	l := int(binary.BigEndian.Uint32(b))
+	if bs.Len() < off+4+l+4 {
+	b = bs.Range(off+4, off+4+l+4)
+	if bs.Len() < off+binary.MaxVarintLen32 {
+	if bs.Len() < off+n+int(l)+4 {
+	if bs.Len() < length {
+func (d *Decbuf) Uvarint() int      { return int(d.Uvarint64()) }
+func (d *Decbuf) Uvarint32() uint32 { return uint32(d.Uvarint64()) }
+func (d *Decbuf) Be32int() int      { return int(d.Be32()) }
+func (d *Decbuf) Be64int64() int64  { return int64(d.Be64()) }
+	if len(d.B) < l {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `24bcfb23` are properly handled with clean fallback behavior.

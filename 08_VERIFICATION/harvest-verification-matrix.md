@@ -17569,3 +17569,5 @@
 | `CYCLE-20261209-SYAE` | `2026-12-09T17:07:51.830Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | Yes (`d0f0083e...`) |
 | `CYCLE-20261209-T7ZF` | `2026-12-09T17:08:04.395Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13190` | Yes (`caf530bb...`) |
 | `CYCLE-20261209-T9CO` | `2026-12-09T17:08:06.168Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13191` | Yes (`b9f7df26...`) |
+| `CYCLE-20261209-7MIJ` | `2026-12-09T17:19:16.411Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`5ed3b21b...`) |
+| `CYCLE-20261209-7VQ1` | `2026-12-09T17:19:28.345Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13192` | Yes (`381c3502...`) |

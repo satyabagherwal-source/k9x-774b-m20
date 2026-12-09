@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-I4S6",
-    "timestamp": "2026-12-08T04:07:57.366Z",
-    "repository": "dragonflydb/dragonfly",
-    "learningId": "learn-github-dragonflydb-dragonfly",
-    "contentHash": "bf8e982f440ea52a6af5500cdc833d7185a3e3718a49e2cb15622cc91e11e6cb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-V922",
-    "timestamp": "2026-12-08T04:18:09.434Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-    "contentHash": "47e2872fcd1200ac0e716711ae8be36ac4be3c8845e928e253919e019f565ee0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-VF5S",
     "timestamp": "2026-12-08T04:18:17.344Z",
     "repository": "exyte/PopupView",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "b9f7df26a8c5726a425cd287a6d50b92a9ebcb540aa411e30bd3339670995d83",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-7MIJ",
+    "timestamp": "2026-12-09T17:19:16.411Z",
+    "repository": "thinkingmachines/TML-d24-varloop-research",
+    "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+    "contentHash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-7VQ1",
+    "timestamp": "2026-12-09T17:19:28.345Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

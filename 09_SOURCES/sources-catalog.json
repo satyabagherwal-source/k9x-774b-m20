@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "24980420",
+    "sourceVersion": "a215d6e2",
     "license": "Apache-2.0",
-    "contentHash": "32bc3e45b19c6cd33072d1d1dfa601cf19a86b3a51434b9a102594807cb27262",
-    "lastHarvestedAt": "2026-12-07T14:50:45.026Z",
+    "contentHash": "381c3502a74cbd00d42f2971fc4d339a0dccd534dd47aec778e4a38166f933a5",
+    "lastHarvestedAt": "2026-12-09T17:19:28.350Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -13455,8 +13455,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceVersion": "hf-thinkingmachines-tml-d24-varloop-research",
     "license": "Open-Source",
-    "contentHash": "d11c130884d16cd091e8890c82d5311e3be7e2a71d04cbb58ea33fd14d608d9a",
-    "lastHarvestedAt": "2026-12-05T01:29:57.809Z",
+    "contentHash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
+    "lastHarvestedAt": "2026-12-09T17:19:16.417Z",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research"
   },
   "withcoral-coral": {

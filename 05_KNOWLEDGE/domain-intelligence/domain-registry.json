@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T17:08:16.382Z",
+  "last_updated": "2026-12-09T17:19:35.866Z",
   "total_records": 3723,
   "domains": {
     "A": {
@@ -12469,8 +12469,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "d5ad2e00cdc8c78e472d755a63c7007a7921f718d3c4c364bfe98123010a6249",
-      "created_at": "2026-12-07T14:50:45.793Z"
+      "content_hash": "b26a0ce20d816c9878aba29f81ea89333d42408bcdb528a65b0bb6fda7dcd27c",
+      "created_at": "2026-12-09T17:19:29.134Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -13114,8 +13114,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "719d82f7b8883953215bc5534b1b29f54a1979640712d1722d38b9f92a0dd46c",
-      "created_at": "2026-12-09T07:24:46.619Z"
+      "content_hash": "b7a9fb663aa69e4a4f8f2c827b06d8214a1320ce3a779d386b88094a684a87b4",
+      "created_at": "2026-12-09T17:19:35.866Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -25786,8 +25786,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "5b33e0de19d22e23790ac66f567ee17de00ee704940ea42508b6766e7e165dd7",
-      "created_at": "2026-12-07T14:51:31.730Z"
+      "content_hash": "c5f2472041296ea335f7a99c6c21084089f41bd271a26c0501a170d0b8aa459c",
+      "created_at": "2026-12-09T17:19:34.411Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -45897,8 +45897,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-research-knowledge-intelligence-thi.md",
       "repository": "thinkingmachines/TML-d24-varloop-research",
-      "content_hash": "56db939c976de229f04a34d2b924fb44d31c10c1e0f97225f0cfa301748acb24",
-      "created_at": "2026-12-05T01:29:58.195Z"
+      "content_hash": "992cb41c050d3e7ba7e823c52da6edf9e2c4afc0028737a84a9e73cb15d0ecba",
+      "created_at": "2026-12-09T17:19:16.771Z"
     },
     "DOM-D-18CF46EE": {
       "record_id": "DOM-D-18CF46EE",
@@ -45948,8 +45948,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-learnings-research-knowledge-intell.md",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
-      "content_hash": "c7ab16aa0d14f5ffe066b3bfa670b48a7b65b63dc3882b556888976e2e84d954",
-      "created_at": "2026-12-05T01:30:57.472Z"
+      "content_hash": "4f9b4366d5fbcc2d65f8037f3e3e6a008e56320c91eb56f85a96521ae41a4e93",
+      "created_at": "2026-12-09T17:19:32.911Z"
     },
     "DOM-H-64682323": {
       "record_id": "DOM-H-64682323",
