@@ -17420,3 +17420,8 @@ Every entry in this ledger must capture:
 | `learn-github-a2ui-project-a2ui` | `https://github.com/a2ui-project/a2ui` | `5086aa38` | Multi-dimensional audit evidence | 2026-12-09T05:40:35.535Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `0cf24d3c` | Multi-dimensional audit evidence | 2026-12-09T05:40:42.194Z |
 | `learn-dom-b-bac3644f` | `project://a2ui-project-a2ui` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/a2ui-project-a2ui-learnings.md` | 2026-12-09T05:41:21.939Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-09T05:51:53.483Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `d0ca8d12` | Multi-dimensional audit evidence | 2026-12-09T05:51:55.167Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `f6f749f4` | Multi-dimensional audit evidence | 2026-12-09T05:52:06.197Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `f8ed17cc` | Multi-dimensional audit evidence | 2026-12-09T05:52:08.469Z |
+| `learn-dom-k-7acbf149` | `project://max-sixty-worktrunk` | `d0ca8d12` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md` | 2026-12-09T05:52:43.379Z |

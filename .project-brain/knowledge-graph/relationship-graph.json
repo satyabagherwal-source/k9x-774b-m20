@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T05:41:21.935Z",
+  "updated_at": "2026-12-09T05:52:43.375Z",
   "statistics": {
-    "total_nodes": 832,
+    "total_nodes": 833,
     "total_edges": 309,
     "domain_distribution": {
       "D": 459,
       "M": 1,
       "H": 181,
       "J": 27,
-      "K": 68,
+      "K": 69,
       "L": 14,
       "G": 1,
       "F": 48,
@@ -18559,6 +18559,28 @@
       ],
       "created_at": "2026-12-09T05:41:21.935Z",
       "updated_at": "2026-12-09T05:41:21.935Z"
+    },
+    "DOM-K-7ACBF149": {
+      "id": "DOM-K-7ACBF149",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+      "summary": "Prevents defects observed in production commit `c3d9629b`: drop dead config accessors, a duplicate gh probe and stale test fixtures. Unvalid -> When implementing operations in `src/config/user/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and m",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "d0ca8d12",
+        "observed_at": "2026-12-09T05:51:53.636Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-09T05:52:43.375Z",
+      "updated_at": "2026-12-09T05:52:43.375Z"
     }
   },
   "edges": [

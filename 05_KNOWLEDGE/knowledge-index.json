@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T05:41:26.217Z",
+  "last_updated": "2026-12-09T05:52:47.001Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32774,
+  "total_items": 32781,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "282a1186",
-      "content_hash": "36c423ad482511b8f690be79a92e19b806456618ee432b32920698fc58018fd2",
+      "source_version": "f6f749f4",
+      "content_hash": "38c458c82988a5593770a3b645de7a9b91121a58549a0320fea63b4350ae828e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T19:03:28.315Z"
+      "persisted_at": "2026-12-09T05:52:06.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "282a1186",
-      "content_hash": "f79654ec314b3d2b67ddeceb11d1a85a97533e3092d6011b381f187f2b9e4b83",
+      "source_version": "f6f749f4",
+      "content_hash": "f49868c8db41350ff2efb1b300083a958a196bab6dd714d823e84b994e861061",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:28.669Z"
+      "persisted_at": "2026-12-09T05:52:07.058Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "25f33fefadbe7d8dd081b20e69c4b2e260e5a10c4bc46204f71e01e42800488e",
+      "content_hash": "3ad5e342230fd82684b806e7d44d195971c884d487893e5af384a11064168ad7",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T19:03:37.585Z"
+      "persisted_at": "2026-12-09T05:52:46.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d387e1d1d6591fb04f62b7a3af5f197819e42c9333fb61afe5e99a8dc6c4f32",
+      "content_hash": "d23f8127b3734908c29203c43adfecbcfcfcd0e96aa4a477c8f8f5ca352ed662",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:37.887Z"
+      "persisted_at": "2026-12-09T05:52:47.001Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "47c9bd25",
-      "content_hash": "e3940cb450b8fa456e91bdc138e5139a697068ea280f571e4ea938ea98422c0a",
+      "source_version": "f8ed17cc",
+      "content_hash": "73f065cf260c40508ed225e57df1b6b1f75822b99958eb4176ca5a6b39c7d3b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T04:18:26.397Z"
+      "persisted_at": "2026-12-09T05:52:09.041Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112466,10 +112466,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "47c9bd25",
-      "content_hash": "ac645ceb90df614b607ac9206fe40ee42462c931cd68df3108e96b02313e541a",
+      "source_version": "f8ed17cc",
+      "content_hash": "fa37ba507355f7b0a26d17c3489e2ef3df8750c0de569aa222f53fdd598af9a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T04:18:26.638Z"
+      "persisted_at": "2026-12-09T05:52:09.287Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -214958,8 +214958,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "282a1186",
-      "content_hash": "04244d8b1279f0ea1f74d686f9aca52d4889361d820b02932103769ea791173e",
+      "source_version": "f6f749f4",
+      "content_hash": "64bfda2c40e08907152819858cfc1b8377cde3702aa632f549e9b8235d5338dd",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215242,6 +215242,11 @@
           "number": 12966,
           "title": "require matching nonces for ADS ACKs and NACKs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13062,
+          "title": "nodeport: reuse AUX storage for IPv4 FIB parameters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215249,7 +215254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:03:27.216Z",
+      "verified_at": "2026-12-09T05:52:05.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246813,8 +246818,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "eb668c5d",
-      "content_hash": "3ba3ba9fac1de73f8acc3cf6faf099bcaa8ea40c23d514328a4c49d709a92e3c",
+      "source_version": "d0ca8d12",
+      "content_hash": "bfb9f9451d45b16d2fc402615ef25d6eceaa19b16f5e5815641388690f8c0650",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -246917,6 +246922,11 @@
           "number": 12805,
           "title": "bump ansi-to-tui from 8.0.1 to 9.0.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13061,
+          "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246924,7 +246934,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T17:07:39.356Z",
+      "verified_at": "2026-12-09T05:51:54.831Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246966,10 +246976,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "eb668c5d",
-      "content_hash": "d1900f48b0de9845d8e6535c631afa01c886222dcca6dd758d255cd418fd14ce",
+      "source_version": "d0ca8d12",
+      "content_hash": "09af1e3526dd04bf6ad181fa2e0d7ed17c825b6fa564ae189bf1c3da4319e68d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T17:07:40.282Z"
+      "persisted_at": "2026-12-09T05:51:55.754Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -246978,10 +246988,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "eb668c5d",
-      "content_hash": "2715723f2d88708ccad624618b666eebcd0cfa6d97446e1661c71e84369e7d0e",
+      "source_version": "d0ca8d12",
+      "content_hash": "09d21607447a1d688041c67cd9dffdd76e431bdbee2e01e738356f39092cc24e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:07:40.543Z"
+      "persisted_at": "2026-12-09T05:51:56.000Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -247003,9 +247013,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6875666ccd8b25fe5f0695fa79dc37d26a74d43753b645f6a0cf17b0bcd3ba6",
+      "content_hash": "40d2d3f80aa22c14cfd5371a4887be93e00fca25fa8551ebcb3739b2d7ee45fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T17:07:56.492Z"
+      "persisted_at": "2026-12-09T05:52:44.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -247015,9 +247025,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c1d55124adec3867f84628f5c4c607f0ff2f0e889bf6675512d8c5f784951a7",
+      "content_hash": "bc1cc76246a955d12d343d73388da378573686d524f0c6b412382ede1a8497f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T17:07:56.748Z"
+      "persisted_at": "2026-12-09T05:52:44.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -247620,8 +247630,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "47c9bd25",
-      "content_hash": "906e2eaa4e8035b99b389bbe1386b13564f73587d259901d92d9d9b968d67e85",
+      "source_version": "f8ed17cc",
+      "content_hash": "4ba7e1b8b04403e58947ce62c2ff5dd0fed747dcfd6b3d4d9a1915bdaae5c543",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -247724,6 +247734,11 @@
           "number": 12882,
           "title": "epoch_ms regression: only build cast error message on failure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13063,
+          "title": "Preserve prefix aliases on NEAREST join targets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247731,7 +247746,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:18:25.535Z",
+      "verified_at": "2026-12-09T05:52:08.150Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288093,7 +288108,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
-      "content_hash": "e3464a8debe839f52244fcd13b6240df984eb1edfdb18e4acca32730764c6adf",
+      "content_hash": "5f700939af5f0adb2a43c81e5843b85f2c0a36d9d53dab0d90041d9f1965ca37",
       "dossier_path": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md",
       "promoted_rules": [],
@@ -288102,7 +288117,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T16:28:29.455Z",
+      "verified_at": "2026-12-09T05:51:53.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288119,9 +288134,9 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
-      "content_hash": "40554545e6b5c4cbf8cbfc17ed6824c5cb45ad872a5ecf043d430c94317fa450",
+      "content_hash": "99018a68dbe6e73969aad2f77e9f925dd7b628b8f442b383a505dae7d9f930da",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:28:30.021Z"
+      "persisted_at": "2026-12-09T05:51:53.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor",
@@ -288131,9 +288146,9 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
       "source_version": "HEAD",
-      "content_hash": "19bf39356b3b0145845a043fd9962a56639a52db71cdf1072fc15719c328e664",
+      "content_hash": "5375a0462959c049f0acf6dfd0d4de6ccec1b356de9d23b1215b54a9317222b9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T16:28:45.747Z"
+      "persisted_at": "2026-12-09T05:52:45.593Z"
     },
     "learn-github-meta-docusaurus": {
       "learning_id": "learn-github-meta-docusaurus",
@@ -456271,6 +456286,96 @@
       "content_hash": "0428c649efff353e131ce6a961fd60e971408f620df2010886d547ed287a1f17",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T05:41:25.892Z"
+    },
+    "rule-13061": {
+      "learning_id": "rule-13061",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13061,
+      "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "d0ca8d12",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:51:54.831Z"
+    },
+    "candidate_directive-drop-dead-config-accessors-a-duplicate-gh-probe-and-stale-test-fixtures": {
+      "item_id": "candidate_directive-drop-dead-config-accessors-a-duplicate-gh-probe-and-stale-test-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OQGF-drop-dead-config-accessors-a-duplicate-gh-probe-and-stale-test-fixtures.md",
+      "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00e7e68dfbe0c00811936862d3fcb2fbf1e9f350c1d9b67b057e7021d427458e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T05:52:44.285Z"
+    },
+    "rule-13062": {
+      "learning_id": "rule-13062",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13062,
+      "title": "nodeport: reuse AUX storage for IPv4 FIB parameters",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "f6f749f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:52:05.872Z"
+    },
+    "candidate_directive-nodeport-reuse-aux-storage-for-ipv4-fib-parameters": {
+      "item_id": "candidate_directive-nodeport-reuse-aux-storage-for-ipv4-fib-parameters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NXBG-nodeport-reuse-aux-storage-for-ipv4-fib-parameters.md",
+      "title": "nodeport: reuse AUX storage for IPv4 FIB parameters",
+      "repository": "cilium/cilium",
+      "source_version": "f6f749f4",
+      "content_hash": "e3196f279f8cc037de85e02962883c8613f4456a49a72cae724e1665ffed677c",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T05:52:06.509Z"
+    },
+    "rule-13063": {
+      "learning_id": "rule-13063",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13063,
+      "title": "Preserve prefix aliases on NEAREST join targets",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "f8ed17cc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T05:52:08.150Z"
+    },
+    "candidate_directive-preserve-prefix-aliases-on-nearest-join-targets": {
+      "item_id": "candidate_directive-preserve-prefix-aliases-on-nearest-join-targets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NZ2H-preserve-prefix-aliases-on-nearest-join-targets.md",
+      "title": "Preserve prefix aliases on NEAREST join targets",
+      "repository": "duckdb/duckdb",
+      "source_version": "f8ed17cc",
+      "content_hash": "dcee32db9b3ae8f12ec1256bd19609dcf8ce5175c6524d59d99405cd47dabcaf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T05:52:08.781Z"
+    },
+    "candidate_directive-bpf-nodeport-reuse-aux-storage-for-ipv4-fib-parameters": {
+      "item_id": "candidate_directive-bpf-nodeport-reuse-aux-storage-for-ipv4-fib-parameters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OS3O-bpf-nodeport-reuse-aux-storage-for-ipv4-fib-parameters.md",
+      "title": "bpf: nodeport: reuse AUX storage for IPv4 FIB parameters",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aeb6d70b89d965abf5fb14321ceae2b86cc85fad6a5350a5ddea29cf7d7a5580",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T05:52:46.404Z"
     }
   },
   "ai-builder-brain": {

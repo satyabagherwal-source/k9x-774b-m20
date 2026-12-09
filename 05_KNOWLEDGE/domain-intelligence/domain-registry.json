@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T05:41:25.579Z",
-  "total_records": 3659,
+  "last_updated": "2026-12-09T05:52:46.713Z",
+  "total_records": 3660,
   "domains": {
     "A": {
       "total": 36,
@@ -3384,7 +3384,7 @@
       ]
     },
     "K": {
-      "total": 277,
+      "total": 278,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3662,7 +3662,8 @@
         "DOM-K-E75F0C1D",
         "domain_intelligence-quality-verification-intelligence-materializeinc-materialize-learnings-core-inva",
         "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar"
+        "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
+        "DOM-K-7ACBF149"
       ]
     },
     "L": {
@@ -9402,8 +9403,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "36c423ad482511b8f690be79a92e19b806456618ee432b32920698fc58018fd2",
-      "created_at": "2026-12-08T19:03:28.315Z"
+      "content_hash": "38c458c82988a5593770a3b645de7a9b91121a58549a0320fea63b4350ae828e",
+      "created_at": "2026-12-09T05:52:06.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9420,8 +9421,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "25f33fefadbe7d8dd081b20e69c4b2e260e5a10c4bc46204f71e01e42800488e",
-      "created_at": "2026-12-08T19:03:37.585Z"
+      "content_hash": "3ad5e342230fd82684b806e7d44d195971c884d487893e5af384a11064168ad7",
+      "created_at": "2026-12-09T05:52:46.713Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9555,8 +9556,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "e3940cb450b8fa456e91bdc138e5139a697068ea280f571e4ea938ea98422c0a",
-      "created_at": "2026-12-08T04:18:26.397Z"
+      "content_hash": "73f065cf260c40508ed225e57df1b6b1f75822b99958eb4176ca5a6b39c7d3b5",
+      "created_at": "2026-12-09T05:52:09.041Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -19616,8 +19617,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "d1900f48b0de9845d8e6535c631afa01c886222dcca6dd758d255cd418fd14ce",
-      "created_at": "2026-12-07T17:07:40.282Z"
+      "content_hash": "09af1e3526dd04bf6ad181fa2e0d7ed17c825b6fa564ae189bf1c3da4319e68d",
+      "created_at": "2026-12-09T05:51:55.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19625,8 +19626,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "c6875666ccd8b25fe5f0695fa79dc37d26a74d43753b645f6a0cf17b0bcd3ba6",
-      "created_at": "2026-12-07T17:07:56.492Z"
+      "content_hash": "40d2d3f80aa22c14cfd5371a4887be93e00fca25fa8551ebcb3739b2d7ee45fe",
+      "created_at": "2026-12-09T05:52:44.596Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -29165,8 +29166,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
-      "content_hash": "40554545e6b5c4cbf8cbfc17ed6824c5cb45ad872a5ecf043d430c94317fa450",
-      "created_at": "2026-12-04T16:28:30.021Z"
+      "content_hash": "99018a68dbe6e73969aad2f77e9f925dd7b628b8f442b383a505dae7d9f930da",
+      "created_at": "2026-12-09T05:51:53.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensor",
@@ -29174,8 +29175,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings",
-      "content_hash": "19bf39356b3b0145845a043fd9962a56639a52db71cdf1072fc15719c328e664",
-      "created_at": "2026-12-04T16:28:45.747Z"
+      "content_hash": "5375a0462959c049f0acf6dfd0d4de6ccec1b356de9d23b1215b54a9317222b9",
+      "created_at": "2026-12-09T05:52:45.593Z"
     },
     "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meta-docusaurus-core-invariants",
@@ -63923,6 +63924,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T05:41:21.893Z"
+    },
+    "DOM-K-7ACBF149": {
+      "record_id": "DOM-K-7ACBF149",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+      "content": "When implementing operations in `src/config/user/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "089e6ec35e11df6f52d3fcae0845133c5a586188f33143eed3ccd82e4d93c813",
+      "summary": "Prevents defects observed in production commit `c3d9629b`: drop dead config accessors, a duplicate gh probe and stale test fixtures. Unvalid -> When implementing operations in `src/config/user/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and m",
+      "provenance": {
+        "source_uri": "project://max-sixty-worktrunk/max-sixty-worktrunk-learnings.md",
+        "source_version": "d0ca8d12",
+        "observed_at": "2026-12-09T05:51:53.636Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (max-sixty-worktrunk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of max-sixty-worktrunk"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T05:52:43.324Z"
     }
   }
 }

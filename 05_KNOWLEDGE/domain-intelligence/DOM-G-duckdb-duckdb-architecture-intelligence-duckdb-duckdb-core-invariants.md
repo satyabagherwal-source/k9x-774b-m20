@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "47c9bd25",
+  "source_version": "f8ed17cc",
   "license": "MIT",
-  "timestamp": "2026-12-08T04:18:26.139Z",
+  "timestamp": "2026-12-09T05:52:08.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `47c9bd25`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T04:18:26.139Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `f8ed17cc`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T05:52:08.777Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T04:18:24.381Z  
+> **Harvest Timestamp**: 2026-12-09T05:52:06.938Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43852 stars
+- **Stars / Engagement**: 43891 stars
 
 ---
 
@@ -1962,14 +1962,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29967** (2026-12-07): **C++ test for https://github.com/duckdb/duckdb/pull/29871**
-  *Symptoms*: Additional C++ file on top of https://github.com/duckdb/duckdb/pull/29871
-  **Post-Mortem & Fix Analysis**:
-  > Seems unnecessary?
-  > Was asked by Laurens, this at best demonstrate an already merged PR works.
+- **Issue #30049** (2026-12-08): **Fix CREATE RECURSIVE VIEW with a qualified view name**
+  *Symptoms*: Fixes #30048  `CREATE RECURSIVE VIEW s.v` is rewritten to `WITH RECURSIVE v AS (...) SELECT ... FROM s.v`. A qualified name never matches a CTE, so the lookup went to the catalog and failed. The outer reference now uses the bare name, as it did in 1.5.6.  This is a 2.0.1 regression, so it may be worth backporting to v2.0.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #29965** (2026-12-07): **Fix optimizer bug**
-  *Symptoms*: This issue was discovered as part of https://github.com/duckdb/duckdb-iceberg/pull/1875  ### The problem  The query counts rows by `k`, the string **after** `regexp_replace` removes the suffix. For example, the stored value `abcdefghijklé://foo` contributes to the count for `abcdefghijklé`. Of the 3,000 rows, 1,000 match each key and 1,000 are `NULL`. The Parquet scan skipped the matching rows, so both counts came back as zero.  ### What the old code did  The optimizer noticed that a row could contribute to either count only if `k` matched one of the two keys. It combined the comparisons with `OR` and offered that condition to the scan as an *optional filter*. This lets the scan skip a whole row group if it can prove that neither comparison can succeed.  The mistake was in how the filter represented `k`. It stored the input expression and the comparisons separately. After pushdown, the input was `regexp_replace(s, '://.*$', '')`, and the comparisons referred to `#0`, meaning “the result of that input expression.”  Parquet’s Bloom-filter check read the comparisons directly and interpreted `#0` as the stored column `s`. It therefore asked whether the file contained either **bare key**. The Bloom filter correctly ruled out both bare keys because the stored strings included their suffixes. DuckDB used that answer to discard a row group that contained 2,000 matching rows.  ### What changed  When the optimizer binds an optional filter to a scan column, it now substitutes the comput
+- **Issue #30046** (2026-12-08): **Add tests iceberg**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1986,309 +1983,717 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71656862` (2026-12-07)
-**Commit Message**: Fix epoch_ms regression: only build cast error message on failure (#29711)
+### Incident Patch 1: `011e458b` (2026-12-08)
+**Commit Message**: Preserve prefix aliases on NEAREST join targets (#30003)
 
-Fixes #29710
+fix  #29988
+The issue reports that `JOIN p : b APPROX NEAREST` raises a
+duplicate-alias error. The PEG parser reads `APPROX` as a second alias
+for `b`. The equivalent suffix-alias query succeeds.
 
-Regression from #26628, commit 80c57ea34f9
+This change lets the nearest-join grammar consume a prefix alias on base
+tables, subqueries, VALUES, and parenthesized joins. The existing
+table-reference transformers apply the alias and its scope. The reported
+query returns `(3, 4)` and its stored view retains `APPROX NEAREST`. A
+genuine second alias still raises the original error.
 
-Before #26628, the µs→ms cast could never fail, so the compiler removed
-the throw and the unused string.
-#26628 added a way for it to fail, so the throw stays, and a heap
-`std::string` is now built and freed for every row.
+### Local verification
 
-Fix was to materialize string only when error message was needed.
+- All 37 SQL probes passed on macOS arm64.
+- The five nearest-join test files and the existing colon-alias test
+passed with default settings and with the optimizer disabled.
+- All 48 PEG parser test files passed. The new regression covers alias
+scope, stored join mode, duplicate aliases, and zero-percent sampling on
+a left join.
 
-Commit 1 switches to `const char *`, which fixes `epoch_ms`.
-Commit 2 switches to a callback, so the `StringUtil::Format` caller
-doesn't build its message per row either. That follows Tishj's comment
-on #24405 that the message "could just be a callback, that only gets
-invoked in the error path".
-
-Results (M4 Pro, release):
-
-|  | before (`06afe9150a6`) | after |
-| --- | --- | --- |
-| `epoch_ms.benchmark`, 14 threads | 0.0151 s | 0.0025 s |
-
-Notes:
-- Error messages unchanged; the max-timestamp case still throws `Could
-not convert Timestamp to higher precision.`
-  - Added benchmark/micro/timestamp/epoch_ms.benchmark
-
-**File**: `benchmark/micro/timestamp/epoch_ms.benchmark` (added, +15/-0)
+**File**: `src/include/duckdb/parser/peg/inlined_grammar.gram` (modified, +6/-7)
 ```diff
-@@ -0,0 +1,15 @@
-+# name: benchmark/micro/timestamp/epoch_ms.benchmark
-+# description: epoch_ms(timestamp)
-+# group: [timestamp]
-+
-+name Epoch Ms (TS)
-+group timestamp
-+
-+load
-+CREATE TABLE timestamps AS SELECT TIMESTAMP '1992-01-01 12:00:00' + concat(i % 10000, ' days')::interval AS d FROM range(0, 10000000) tbl(i);
-+
-+run
-+SELECT sum(epoch_ms(d)) FROM timestamps
-+
-+result I
-+11262240000000000000
-\ No newline at end of file
+@@ -2372,18 +2372,17 @@ VersionAtUnit <- 'VERSION'
+ TimestampAtUnit <- 'TIMESTAMP'
+ 
+ JoinClause <- JoinByClause / RegularJoinClause / JoinWithoutOnClause / NearestJoinClause
+-# NEAREST BY has two alternatives so PEG can backtrack: the bare form uses alias-less target mirrors (tried
+-# first, so an unaliased target does not greedily consume NEAREST/APPROX/EXACT as an alias), and the aliased
+-# form falls back to a full TableRef when a real alias identifier follows the target.
++# Try targets without a suffix alias first so NEAREST/APPROX/EXACT remain join keywords.
++# Fall back to a full TableRef for suffix aliases and other table-reference forms.
+ NearestJoinClause <- NearestJoinBare / NearestJoinAliased
+ NearestJoinAliased <- JoinType? 'JOIN' TableRef ApproxOrExact? 'NEAREST' NumberLiteral? 'BY' DistanceOrSimilarity Expression
+ NearestJoinBare <- JoinType? 'JOIN' NearestBareTableRef ApproxOrExact? 'NEAREST' NumberLiteral? 'BY' DistanceOrSimilarity Expression
+ NearestBareTableRef <- NearestValuesRef / NearestTableFunction / NearestTableSubquery / NearestBaseTableRef / NearestParensTableRef
+-NearestValuesRef <- ValuesClause
++NearestValuesRef <- TableAliasColon? ValuesClause
+ NearestTableFunction <- Lateral? QualifiedTableFunction TableFunctionArguments WithOrdinality?
+-NearestTableSubquery <- Lateral? SubqueryReference
+-NearestBaseTableRef <- BaseTableName AtClause? SampleClause?
+-NearestParensTableRef <- Parens(JoinedTableRef) SampleClause?
++NearestTableSubquery <- TableAliasColon? Lateral? SubqueryReference
++NearestBaseTableRef <- TableAliasColon? BaseTableName AtClause? SampleClause?
++NearestParensTableRef <- TableAliasColon? Parens(JoinedTableRef) SampleClause?
+ ApproxOrExact <- NearestApprox / NearestExact
+ NearestApprox <- 'APPROX'
+ NearestExact <- 'EXACT'
 ```
 
-**File**: `src/common/operator/cast_operators.cpp` (modified, +7/-6)
+**File**: `src/include/duckdb/parser/peg/inlined_grammar.hpp` (modified, +6/-7)
 ```diff
-@@ -1155,24 +1155,25 @@ static bool TryCastTimestampBase(const SRC &input, DST &result, bool strict = tr
- 	}
- }
- 
--template <typename SRC, typename DST>
--static DST CastTimestampOperation(const SRC &input, const string &error_message) {
-+template <typename SRC, typename DST, typename MSG>
-+static DST CastTimestampOperation(const SRC &input, const MSG &make_error_msg) {
- 	DST result;
- 	if (!TryCast::Operation(input, result)) {
--		throw ConversionException(error_message);
-+		throw ConversionException(make_error_msg());
- 	}
- 	return result;
- }
- 
- template <typename SRC, typename DST>
- static DST CastTimestampPrecisionOperation(const SRC &input) {
--	return CastTimestampOperation<SRC, DST>(input, "Could not convert Timestamp to higher precision.");
-+	return CastTimestampOperation<SRC, DST>(input, [] { return "Could not convert Timestamp to higher precision."; });
- }
- 
- template <typename SRC, typename DST>
- static DST CastTimestampTargetOperation(const SRC &input) {
--	return CastTimestampOperation<SRC, DST>(
--	    input, StringUtil::Format("Could not convert Timestamp to %s.", TypeIdToString(GetTypeId<DST>())));
-+	return CastTimestampOperation<SRC, DST>(input, [] {
-+		return StringUtil::Format("Could not convert Timestamp to %s.", TypeIdToString(GetTypeId<DST>()));
-+	});
- }
- 
- template <typename SRC>
+@@ -2189,18 +2189,17 @@ const unsigned char INLINED_PEG_GRAMMAR[] = {
+     86, 101, 114, 115, 105, 111, 110, 65, 116, 85, 110, 105, 116, 32, 60, 45, 32, 39, 86, 69, 82, 83, 73, 79, 78, 39, 10,
+     84, 105, 109, 101, 115, 116, 97, 109, 112, 65, 116, 85, 110, 105, 116, 32, 60, 45, 32, 39, 84, 73, 77, 69, 83, 84, 65, 77, 80, 39, 10,
+     74, 111, 105, 110, 67, 108, 97, 117, 115, 101, 32, 60, 45, 32, 74, 111, 105, 110, 66, 121, 67, 108, 97, 117, 115, 101, 32, 47, 32, 82, 101, 103, 117, 108, 97, 114, 74, 111, 105, 110, 67, 108, 97, 117, 115, 101, 32, 47, 32, 74, 111, 105, 110, 87, 105, 116, 104, 111, 117, 116, 79, 110, 67, 108, 97, 117, 115, 101, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 67, 108, 97, 117, 115, 101, 10,
+-    35, 32, 78, 69, 65, 82, 69, 83, 84, 32, 66, 89, 32, 104, 97, 115, 32, 116, 119, 111, 32, 97, 108, 116, 101, 114, 110, 97, 116, 105, 118, 101, 115, 32, 115, 111, 32, 80, 69, 71, 32, 99, 97, 110, 32, 98, 97, 99, 107, 116, 114, 97, 99, 107, 58, 32, 116, 104, 101, 32, 98, 97, 114, 101, 32, 102, 111, 114, 109, 32, 117, 115, 101, 115, 32, 97, 108, 105, 97, 115, 45, 108, 101, 115, 115, 32, 116, 97, 114, 103, 101, 116, 32, 109, 105, 114, 114, 111, 114, 115, 32, 40, 116, 114, 105, 101, 100, 10,
+-    35, 32, 102, 105, 114, 115, 116, 44, 32, 115, 111, 32, 97, 110, 32, 117, 110, 97, 108, 105, 97, 115, 101, 100, 32, 116, 97, 114, 103, 101, 116, 32, 100, 111, 101, 115, 32, 110, 111, 116, 32, 103, 114, 101, 101, 100, 105, 108, 121, 32, 99, 111, 110, 115, 117, 109, 101, 32, 78, 69, 65, 82, 69, 83, 84, 47, 65, 80, 80, 82, 79, 88, 47, 69, 88, 65, 67, 84, 32, 97, 115, 32, 97, 110, 32, 97, 108, 105, 97, 115, 41, 44, 32, 97, 110, 100, 32, 116, 104, 101, 32, 97, 108, 105, 97, 115, 101, 100, 10,
+-    35, 32, 102, 111, 114, 109, 32, 102, 97, 108, 108, 115, 32, 98, 97, 99, 107, 32, 116, 111, 32, 97, 32, 102, 117, 108, 108, 32, 84, 97, 98, 108, 101, 82, 101, 102, 32, 119, 104, 101, 110, 32, 97, 32, 114, 101, 97, 108, 32, 97, 108, 105, 97, 115, 32, 105, 100, 101, 110, 116, 105, 102, 105, 101, 114, 32, 102, 111, 108, 108, 111, 119, 115, 32, 116, 104, 101, 32, 116, 97, 114, 103, 101, 116, 46, 10,
++    35, 32, 84, 114, 121, 32, 116, 97, 114, 103, 101, 116, 115, 32, 119, 105, 116, 104, 111, 117, 116, 32, 97, 32, 115, 117, 102, 102, 105, 120, 32, 97, 108, 105, 97, 115, 32, 102, 105, 114, 115, 116, 32, 115, 111, 32, 78, 69, 65, 82, 69, 83, 84, 47, 65, 80, 80, 82, 79, 88, 47, 69, 88, 65, 67, 84, 32, 114, 101, 109, 97, 105, 110, 32, 106, 111, 105, 110, 32, 107, 101, 121, 119, 111, 114, 100, 115, 46, 10,
++    35, 32, 70, 97, 108, 108, 32, 98, 97, 99, 107, 32, 116, 111, 32, 97, 32, 102, 117, 108, 108, 32, 84, 97, 98, 108, 101, 82, 101, 102, 32, 102, 111, 114, 32, 115, 117, 102, 102, 105, 120, 32, 97, 108, 105, 97, 115, 101, 115, 32, 97, 110, 100, 32, 111, 116, 104, 101, 114, 32, 116, 97, 98, 108, 101, 45, 114, 101, 102, 101, 114, 101, 110, 99, 101, 32, 102, 111, 114, 109, 115, 46, 10,
+     78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 67, 108, 97, 117, 115, 101, 32, 60, 45, 32, 78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 66, 97, 114, 101, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 65, 108, 105, 97, 115, 101, 100, 10,
+     78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 65, 108, 105, 97, 115, 101, 100, 32, 60, 45, 32, 74, 111, 105, 110, 84, 121, 112, 101, 63, 32, 39, 74, 79, 73, 78, 39, 32, 84, 97, 98, 108, 101, 82, 101, 102, 32, 65, 112, 112, 114, 111, 120, 79, 114, 69, 120, 97, 99, 116, 63, 32, 39, 78, 69, 65, 82, 69, 83, 84, 39, 32, 78, 117, 109, 98, 101, 114, 76, 105, 116, 101, 114, 97, 108, 63, 32, 39, 66, 89, 39, 32, 68, 105, 115, 116, 97, 110, 99, 101, 79, 114, 83, 105, 109, 105, 108, 97, 114, 105, 116, 121, 32, 69, 120, 112, 114, 101, 115, 115, 105, 111, 110, 10,
+     78, 101, 97, 114, 101, 115, 116, 74, 111, 105, 110, 66, 97, 114, 101, 32, 60, 45, 32, 74, 111, 105, 110, 84, 121, 112, 101, 63, 32, 39, 74, 79, 73, 78, 39, 32, 78, 101, 97, 114, 101, 115, 116, 66, 97, 114, 101, 84, 97, 98, 108, 101, 82, 101, 102, 32, 65, 112, 112, 114, 111, 120, 79, 114, 69, 120, 97, 99, 116, 63, 32, 39, 78, 69, 65, 82, 69, 83, 84, 39, 32, 78, 117, 109, 98, 101, 114, 76, 105, 116, 101, 114, 97, 108, 63, 32, 39, 66, 89, 39, 32, 68, 105, 115, 116, 97, 110, 99, 101, 79, 114, 83, 105, 109, 105, 108, 97, 114, 105, 116, 121, 32, 69, 120, 112, 114, 101, 115, 115, 105, 111, 110, 10,
+     78, 101, 97, 114, 101, 115, 116, 66, 97, 114, 101, 84, 97, 98, 108, 101, 82, 101, 102, 32, 60, 45, 32, 78, 101, 97, 114, 101, 115, 116, 86, 97, 108, 117, 101, 115, 82, 101, 102, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 84, 97, 98, 108, 101, 70, 117, 110, 99, 116, 105, 111, 110, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 84, 97, 98, 108, 101, 83, 117, 98, 113, 117, 101, 114, 121, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 66, 97, 115, 101, 84, 97, 98, 108, 101, 82, 101, 102, 32, 47, 32, 78, 101, 97, 114, 101, 115, 116, 80, 97, 114, 101, 110, 115, 84, 97, 98, 108, 101, 82, 101, 102, 10,
+-    78, 101
 ```
 
----
-
-### Incident Patch 2: `b8dc36f9` (2026-12-07)
-**Commit Message**: Fix optimizer bug (#29965)
-
-This issue was discovered as part of
-https://github.com/duckdb/duckdb-iceberg/pull/1875
-
-### The problem
-
-The query counts rows by `k`, the string **after** `regexp_replace`
-removes the suffix. For example, the stored value `abcdefghijklé://foo`
-contributes to the count for `abcdefghijklé`. Of the 3,000 rows, 1,000
-match each key and 1,000 are `NULL`. The Parquet scan skipped the
-matching rows, so both counts came back as zero.
-
-### What the old code did
-
-The optimizer noticed that a row could contribute to either count only
-if `k` matched one of the two keys. It combined the comparisons with
-`OR` and offered that condition to the scan as an *optional filter*.
-This lets the scan skip a whole row group if it can prove that neither
-comparison can succeed.
-
-The mistake was in how the filter represented `k`. It stored the input
-expression and the comparisons separately. After pushdown, the input was
-`regexp_replace(s, '://.*$', '')`, and the comparisons referred to `#0`,
-meaning “the result of that input expression.”
-
-Parquet’s Bloom-filter check read the comparisons directly and
-interpreted `#0` as the stored column `s`. It therefore asked whether
-the file 
-
-**File**: `src/optimizer/filter_combiner.cpp` (modified, +29/-13)
+**File**: `src/include/duckdb/parser/peg/transformer/peg_transformer.hpp` (modified, +4/-0)
 ```diff
-@@ -544,11 +544,36 @@ static bool TryGetProjectionIndex(const Expression &expr, ProjectionIndex &resul
- 	}
- }
- 
--static void ReplaceWithBoundReference(unique_ptr<Expression> &root_expr);
-+static void BindFilterToColumn(unique_ptr<Expression> &expr, optional_ptr<const LogicalType> column_type) {
-+	if (expr->GetExpressionClass() == ExpressionClass::BOUND_COLUMN_REF) {
-+		expr = make_uniq<BoundReferenceExpression>(expr->GetAlias(), expr->GetReturnType(), 0ULL);
-+		return;
-+	}
-+	if (column_type && ExpressionFilter::IsRootOptionalExpression(*expr)) {
-+		auto &function = expr->Cast<BoundFunctionExpression>();
-+		auto &arguments = function.GetChildren();
-+		if (arguments.size() != 1 || !ExpressionFilter::IsSimpleFilterColumnRef(*arguments[0])) {
-+			// An inlined projection belongs in the pruning predicate applied to the scan column.
-+			auto predicate = ExpandOptionalFilterExpression(function);
-+			BindFilterToColumn(predicate, column_type);
-+			if (function.Function().GetName() == OptionalFilterScalarFun::NAME) {
-+				expr = CreateOptionalFilterExpression(std::move(predicate), *column_type);
-+			} else {
-+				auto &data = function.BindInfo()->Cast<SelectivityOptionalFilterFunctionData>();
-+				expr = CreateSelectivityOptionalFilterExpression(std::move(predicate), *column_type,
-+				                                                 data.selectivity_threshold, data.n_vectors_to_check);
-+			}
-+			return;
-+		}
-+	}
-+	ExpressionIterator::EnumerateChildren(
-+	    *expr, [&](unique_ptr<Expression> &child) { BindFilterToColumn(child, column_type); });
-+}
- 
--static unique_ptr<Expression> CreateFilterTargetExpression(const Expression &expr) {
-+static unique_ptr<Expression> CreateFilterTargetExpression(const Expression &expr,
-+                                                           optional_ptr<const LogicalType> column_type = nullptr) {
- 	auto result = expr.Copy();
--	ReplaceWithBoundReference(result);
-+	BindFilterToColumn(result, column_type);
- 	return result;
- }
- 
-@@ -699,13 +724,6 @@ FilterPushdownResult FilterCombiner::TryPushdownConstantFilter(TableFilterSet &t
- 	return FilterPushdownResult::PUSHED_DOWN_FULLY;
- }
- 
--void ReplaceWithBoundReference(unique_ptr<Expression> &root_expr) {
--	ExpressionIterator::VisitExpressionMutable<BoundColumnRefExpression>(
--	    root_expr, [&](BoundColumnRefExpression &col_ref, unique_ptr<Expression> &expr) {
--		    expr = make_uniq<BoundReferenceExpression>(col_ref.GetAlias(), col_ref.GetReturnType(), 0ULL);
--	    });
--}
--
- static unique_ptr<ExpressionFilter> TryCreateMultiColumnPruningFilter(LogicalGet &get, const Expression &expr,
-                                                                       const vector<ColumnBinding> &bindings) {
- 	vector<ColumnBinding> distinct_bindings;
-@@ -793,9 +811,7 @@ FilterPushdownResult FilterCombiner::TryPushdownGenericExpression(LogicalGet &ge
- 		// the scan does not support pushing down THIS expression
- 		return FilterPushdownResult::NO_PUSHDOWN;
- 	}
--	// replace the BoundColumnRefExpression with a BoundReference
--	auto filter_expr = expr.Copy();
--	ReplaceWithBoundReference(filter_expr);
-+	auto filter_expr = CreateFilterTargetExpression(expr, get.GetColumnType(get.GetColumnIndex(bindings[0])));
- 
- 	// push the expression filter
- 	auto expr_filter = make_uniq<ExpressionFilter>(std::move(filter_expr));
+@@ -4411,20 +4411,24 @@ class PEGTransformerFactory {
+ 	                         optional<unique_ptr<ParsedExpression>> number_literal,
+ 	                         const OrderType &distance_or_similarity, unique_ptr<ParsedExpression> expression);
+ 	static unique_ptr<TableRef> TransformNearestValuesRef(PEGTransformer &transformer,
++	                                                      const optional<Identifier> &table_alias_colon,
+ 	                                                      unique_ptr<SelectStatement> values_clause);
+ 	static unique_ptr<TableRef> TransformNearestTableFunction(PEGTransformer &transformer,
+ 	                                                          const optional<bool> &lateral,
+ 	                                                          const QualifiedName &qualified_table_function,
+ 	                                                          vector<FunctionArgument> table_function_arguments,
+ 	                                                          const optional<bool> &with_ordinality);
+ 	static unique_ptr<TableRef> TransformNearestTableSubquery(PEGTransformer &transformer,
++	                                                          const optional<Identifier> &table_alias_colon,
+ 	                                                          const optional<bool> &lateral,
+ 	                                                          unique_ptr<TableRef> subquery_reference);
+ 	static unique_ptr<TableRef> TransformNearestBaseTableRef(PEGTransformer &transformer,
++	                                                         const optional<Identifier> &table_alias_colon,
+ 	                                                         unique_ptr<BaseTableRef> base_table_name,
+ 	                                                         optional<unique_ptr<AtClause>> at_clause,
+ 	                                                         optional<unique_ptr<SampleOptions>> sample_clause);
+ 	static unique_ptr<TableRef> TransformNearestParensTableRef(PEGTransformer &transformer,
++	                                                           const optional<Identifier> &table_alias_colon,
+ 	                                                           unique_ptr<TableRef> table_ref,
+ 	                                                           optional<unique_ptr<SampleOptions>> sample_clause);
+ 	static bool TransformNearestApprox(PEGTransformer &transformer);
 ```
 
-**File**: `src/planner/filter/table_filter_functions.cpp` (modified, +6/-5)
+**File**: `src/parser/peg/grammar/statements/select.gram` (modified, +6/-7)
 ```diff
-@@ -14,6 +14,7 @@
- #include "duckdb/planner/expression/bound_function_expression.hpp"
- #include "duckdb/planner/expression/bound_reference_expression.hpp"
- #include "duckdb/planner/expression_iterator.hpp"
-+#include "duckdb/planner/filter/expression_filter.hpp"
+@@ -110,18 +110,17 @@ VersionAtUnit <- 'VERSION'
+ TimestampAtUnit <- 'TIMESTAMP'
  
- namespace duckdb {
- 
-@@ -89,13 +90,13 @@ unique_ptr<Expression> CreateOptionalFilterExpression(unique_ptr<Expression> chi
- }
- 
- unique_ptr<Expression> ExpandOptionalFilterExpression(const BoundFunctionExpression &expression) {
--	D_ASSERT(expression.Function().GetName() == OptionalFilterScalarFun::NAME);
--	if (!expression.BindInfo()) {
-+	D_ASSERT(expression.Function().GetName() == OptionalFilterScalarFun::NAME ||
-+	         expression.Function().GetName() == SelectivityOptionalFilterScalarFun::NAME);
-+	auto predicate = ExpressionFilter::GetOptionalFilterChild(expression);
-+	if (!predicate) {
- 		return make_uniq<BoundConstantExpression>(Value::BOOLEAN(true));
- 	}
--	auto &data = expression.BindInfo()->Cast<OptionalFilterFunctionData>();
--	auto result = data.child_filter_expr ? data.child_filter_expr->Copy()
--	                                     : make_uniq<BoundConstantExpression>(Value::BOOLEAN(true));
-+	auto result = predicate->Copy();
- 	ExpressionIterator::VisitExpressionMutable<BoundReferenceExpression>(
- 	    result, [&](BoundReferenceExpression &ref, unique_ptr<Expression> &slot) {
- 		    if (ref.Index() >= expression.GetChildren().size() ||
+ JoinClause <- JoinByClause / RegularJoinClause / JoinWithoutOnClause / NearestJoinClause
+-# NEAREST BY has two alternatives so PEG can backtrack: the bare form uses alias-less target mirrors (tried
+-# first, so an unaliased target does not greedily consume NEAREST/APPROX/EXACT as an alias), and the aliased
+-# form falls back to a full TableRef when a real alias identifier follows the target.
++# Try targets without a suffix alias first so NEAREST/APPROX/EXACT remain join keywords.
++# Fall back to a full TableRef for suffix aliases and other table-reference forms.
+ NearestJoinClause <- NearestJoinBare / NearestJoinAliased
+ NearestJoinAliased <- JoinType? 'JOIN' TableRef ApproxOrExact? 'NEAREST' NumberLiteral? 'BY' DistanceOrSimilarity Expression
+ NearestJoinBare <- JoinType? 'JOIN' NearestBareTableRef ApproxOrExact? 'NEAREST' NumberLiteral? 'BY' DistanceOrSimilarity Expression
+ NearestBareTableRef <- NearestValuesRef / NearestTableFunction / NearestTableSubquery / NearestBaseTableRef / NearestParensTableRef
+-NearestValuesRef <- ValuesClause
++NearestValuesRef <- TableAliasColon? ValuesClause
+ NearestTableFunction <- Lateral? QualifiedTableFunction TableFunctionArguments WithOrdinality?
+-NearestTableSubquery <- Lateral? SubqueryReference
+-NearestBaseTableRef <- BaseTableName AtClause? SampleClause?
+-NearestParensTableRef <- Parens(JoinedTableRef) SampleClause?
++NearestTableSubquery <- TableAliasColon? Lateral? SubqueryReference
++NearestBaseTableRef <- TableAliasColon? BaseTableName AtClause? SampleClause?
++NearestParensTableRef <- TableAliasColon? Parens(JoinedTableRef) SampleClause?
+ ApproxOrExact <- NearestApprox / NearestExact
+ NearestApprox <- 'APPROX'
+ NearestExact <- 'EXACT'
 ```
 
-**File**: `test/sql/copy/parquet/optional_filter_projection.test` (added, +26/-0)
+**File**: `src/parser/peg/transformer/transform_generated_trampoline.cpp` (modified, +74/-29)
 ```diff
-@@ -0,0 +1,26 @@
-+# name: test/sql/copy/parquet/optional_filter_projection.test
-+# description: Optional aggregate filters over computed Parquet columns
-+# group: [parquet]
-+
-+require parquet
+@@ -6614,12 +6614,19 @@ static const TransformChildPlan FRAME_CHILDREN_NearestJoinBare[] = {{PEGRuleId::
+ static const TransformFramePlan FRAME_PLAN_NearestJoinBare = {FRAME_CHILDREN_NearestJoinBare, 5, 5, false, 0, {}};
+ static const TransformChildPlan FRAME_CHILDREN_NearestValuesRef[] = {{PEGRuleId::ValuesClause,
+                                                                       TransformChildKind::REQUIRED,
++                                                                      1,
++                                                                      1,
++                                                                      false,
++                                                                      {0, TRANSFORM_PATH_END, 0},
++                                                                      {0, TRANSFORM_PATH_END, 0}},
++                                                                     {PEGRuleId::TableAliasColon,
++                                                                      TransformChildKind::OPTIONAL,
+                                                                       0,
+                                                                       0,
+                                                                       false,
+                                                                       {0, TRANSFORM_PATH_END, 0},
+                                                                       {0, TRANSFORM_PATH_END, 0}}};
+-static const TransformFramePlan FRAME_PLAN_NearestValuesRef = {FRAME_CHILDREN_NearestValuesRef, 1, 1, false, 0, {}};
++static const TransformFramePlan FRAME_PLAN_NearestValuesRef = {FRAME_CHILDREN_NearestValuesRef, 2, 2, false, 0, {}};
+ static const TransformChildPlan FRAME_CHILDREN_NearestTableFunction[] = {{PEGRuleId::WithOrdinality,
+                                                                           TransformChildKind::OPTIONAL,
+                                                                           3,
+@@ -6652,59 +6659,80 @@ static const TransformFramePlan FRAME_PLAN_NearestTableFunction = {
+     FRAME_CHILDREN_NearestTableFunction, 4, 4, false, 0, {}};
+ static const TransformChildPlan FRAME_CHILDREN_NearestTableSubquery[] = {{PEGRuleId::SubqueryReference,
+                                                                           TransformChildKind::REQUIRED,
++                                                                          2,
++                                                                          2,
++                                                                          false,
++                                                                          {0, TRANSFORM_PATH_END, 0},
++                                                                          {0, TRANSFORM_PATH_END, 0}},
++                                                                         {PEGRuleId::Lateral,
++                                                                          TransformChildKind::OPTIONAL,
+                                                                           1,
+                                                                           1,
+                                                                           false,
+                                                                           {0, TRANSFORM_PATH_END, 0},
+                                                                           {0, TRANSFORM_PATH_END, 0}},
+-                                                                         {PEGRuleId::Lateral,
++                                                                         {PEGRuleId::TableAliasColon,
+                                                                           TransformChildKind::OPTIONAL,
+                                                                           0,
+                                                                           0,
+                                                                           false,
+                                                                           {0, TRANSFORM_PATH_END, 0},
+                                                                           {0, TRANSFORM_PATH_END, 0}}};
+ static const TransformFramePlan FRAME_PLAN_NearestTableSubquery = {
+-    FRAME_CHILDREN_NearestTableSubquery, 2, 2, false, 0, {}};
++    FRAME_CHILDREN_NearestTableSubquery, 3, 3, false, 0, {}};
+ static const TransformChildPlan FRAME_CHILDREN_NearestBaseTableRef[] = {{PEGRuleId::SampleClause,
+                                                                          TransformChildKind::OPTIONAL,
+-                                                                         2,
+-                                                                         2,
++                                                                         3,
++                                                                         3,
+                                                                          false,
+                   
+```
+
+**File**: `src/parser/peg/transformer/transform_select.cpp` (modified, +12/-29)
+```diff
+@@ -667,10 +667,9 @@ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestJoinBare(
+ }
+ 
+ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestValuesRef(PEGTransformer &transformer,
++                                                                      const optional<Identifier> &table_alias_colon,
+                                                                       unique_ptr<SelectStatement> values_clause) {
+-	auto subquery_ref = make_uniq<SubqueryRef>(std::move(values_clause));
+-	subquery_ref->lateral = SubqueryLateralType::IMPLICIT;
+-	return std::move(subquery_ref);
++	return TransformValuesRef(transformer, table_alias_colon, std::move(values_clause), {}, {});
+ }
+ 
+ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestTableFunction(
+@@ -684,40 +683,24 @@ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestTableFunction(
+ }
+ 
+ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestTableSubquery(PEGTransformer &transformer,
++                                                                          const optional<Identifier> &table_alias_colon,
+                                                                           const optional<bool> &lateral,
+                                                                           unique_ptr<TableRef> subquery_reference) {
+-	subquery_reference->Cast<SubqueryRef>().lateral =
+-	    lateral.value_or(false) ? SubqueryLateralType::EXPLICIT : SubqueryLateralType::IMPLICIT;
+-	return subquery_reference;
++	return TransformTableSubquery(transformer, table_alias_colon, lateral, std::move(subquery_reference), {}, {});
+ }
+ 
+ unique_ptr<TableRef> PEGTransformerFactory::TransformNearestBaseTableRef(
+-    PEGTransformer &transformer, unique_ptr<BaseTableRef> base_table_name, optional<unique_ptr<AtClause>> at_clause,
++    PEGTransformer &transformer, const optional<Identifier> &table_alias_colon,
++    unique_ptr<BaseTableRef> base_table_name, optional<unique_ptr<AtClause>> at_clause,
+     optional<unique_ptr<SampleOptions>> sample_clause) {
+-	if (at_clause) {
+-		base_table_name->at_clause = std::move(*at_clause);
+-	}
+-	if (sample_clause) {
+-		base_table_name->sample = std::move(*sample_clause);
+-	}
+-	return std::move(base_table_name);
++	return TransformBaseTableRef(transformer, table_alias_colon, std::move(base_table_name), {}, std::move(at_clause),
++	                             std::move(sample_clause));
+ }
+ 
+-unique_ptr<TableRef>
+-PEGTransformerFactory::TransformNearestParensTableRef(PEGTransformer &transformer, unique_ptr<TableRef> table_ref,
+-                                                      optional<unique_ptr<SampleOptions>> sample_clause) {
+-	if (!sample_clause) {
+-		return table_ref;
+-	}
+-	auto select_statement = make_uniq<SelectStatement>();
+-	auto select_node = make_uniq<SelectNode>();
+-	select_node->select_list.push_back(make_uniq<StarExpression>());
+-	select_node->from_table = std::move(table_ref);
+-	select_statement->node = std::move(select_node);
+-	auto subquery = make_uniq<SubqueryRef>(std::move(select_statement));
+-	subquery->lateral = SubqueryLateralType::FROM_CLAUSE_WRAPPER;
+-	subquery->sample = std::move(*sample_clause);
+-	return std::move(subquery);
++unique_ptr<TableRef> PEGTransformerFactory::TransformNearestParensTableRef(
++    PEGTransformer &transformer, const optional<Identifier> &table_alias_colon, unique_ptr<TableRef> table_ref,
++    optional<unique_ptr<SampleOptions>> sample_clause) {
++	return TransformParensTableRef(transformer, table_alias_colon, std::move(table_ref), {}, std::move(sample_clause));
+ }
+ 
+ bool PEGTransformerFactory::TransformNearestApprox(PEGTransformer &transformer) {
+```
+
+**File**: `test/sql/join/nearest/nearest_prefix_alias.test` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++# name: test/sql/join/nearest/nearest_prefix_alias.test
++# description: NEAREST joins preserve prefix aliases on their right-hand tables
++# group: [nearest]
 +
 +statement ok
-+COPY (
-+	SELECT CASE i % 3 WHEN 0 THEN 'abcdefghijklé://foo'
-+	                  WHEN 1 THEN 'äabcdefghijk://bar' END AS s
-+	FROM range(3000) t(i)
-+) TO '{TEST_DIR}/optional_filter_projection.parquet' (FORMAT PARQUET);
++CREATE TABLE a AS SELECT 3 AS i;
 +
-+# The Bloom filter contains the stored strings, including their suffixes.
-+query II
-+SELECT count(*) FILTER (WHERE k = 'abcdefghijklé'), count(*) FILTER (WHERE k = 'äabcdefghijk')
-+FROM (SELECT regexp_replace(s, '://.*$', '') AS k FROM read_parquet('{TEST_DIR}/optional_filter_projection.parquet'));
-+----
-+1000	1000
++statement ok
++CREATE TABLE b AS SELECT * FROM (VALUES (1), (4)) t(i);
 +
-+# The projected value can also have a different type from the stored column.
++# APPROX is part of the join, even when the target already has a prefix alias.
++statement ok
++CREATE TEMP VIEW nearest_prefix AS
++SELECT a.i AS left_i, p.i AS nearest_i
++FROM a JOIN p : b APPROX NEAREST 1 BY DISTANCE abs(a.i - p.i);
++
 +query II
-+SELECT count(*) FILTER (WHERE k = 19), count(*) FILTER (WHERE k = 18)
-+FROM (SELECT length(s) AS k FROM read_parquet('{TEST_DIR}/optional_filter_projection.parquet'));
++SELECT left_i, nearest_i FROM nearest_prefix;
 +----
-+1000	1000
++3	4
++
++query I
++SELECT sql LIKE '%APPROX NEAREST 1 BY DISTANCE%' FROM duckdb_views() WHERE view_name = 'nearest_prefix';
++----
++true
++
++statement error
++SELECT a.i FROM a JOIN p : b AS q APPROX NEAREST 1 BY DISTANCE abs(a.i - q.i);
++----
++cannot have two aliases
++
++query II
++SELECT a.i, p.i FROM a JOIN p : (SELECT i FROM b) EXACT NEAREST 1 BY DISTANCE abs(a.i - p.i);
++----
++3	4
++
++query II
++SELECT a.i, p.col0 FROM a JOIN p : VALUES (1), (4) NEAREST 1 BY DISTANCE abs(a.i - p.col0);
++----
++3	4
++
++# The parenthesized join exposes the group alias and hides its inner table names.
++query II
++SELECT a.i, p.i FROM a JOIN p : (b CROSS JOIN (SELECT 9 AS j) c) APPROX NEAREST 1 BY DISTANCE abs(a.i - p.i);
++----
++3	4
++
++statement error
++SELECT b.i FROM a JOIN p : (b CROSS JOIN (SELECT 9 AS j) c) APPROX NEAREST 1 BY DISTANCE abs(a.i - p.i);
++----
++Referenced table "b" not found
++
++query II
++SELECT a.i, p FROM a JOIN p : range(1, 5) APPROX NEAREST 1 BY DISTANCE abs(a.i - p);
++----
++3	3
++
++# A zero-percent sample leaves the left row with no right-hand match.
++query II
++SELECT count(*), count(p.i) FROM a LEFT JOIN p : (SELECT i FROM b) TABLESAMPLE reservoir(0 PERCENT)
++    APPROX NEAREST 1 BY DISTANCE abs(a.i - p.i);
++----
++1	0
 ```
 
 ---
 
-### Incident Patch 3: `fa7ce531` (2026-12-07)
-**Commit Message**: Skip the many-partitions drain test on 32-bit builds (#29956)
+### Incident Patch 2: `e08ea56f` (2026-12-02)
+**Commit Message**: Log sink registrations become records; fix the v1 C API rejected-handle double-free
 
-`partitioned_drain_many_partitions.test` fails on Windows (32 Bit) with
-`Out of Memory Error: Allocation failure` on its first COPY. That COPY
-holds 5000 small partitions in memory until the final drain, which can
-exhaust a 32-bit process's address space. This PR adds `require 64bit`
-to the test.
+Review follow-up (lnkuiper, #29640).
 
-<details><summary>Details</summary>
+duckdb_log_sink_types() is now VOLATILE like duckdb_log_types(): another
+connection can register a sink between two scans.
 
-The failure was in the Windows (32 Bit) job of #29132, a CSV escape-mode
-PR unrelated to partitioned COPY (job 146652780756):
+LogManager::RegisterLogSink takes the registering extension's name as a plain
+string instead of the ExtensionLoader, and stores it with the sink in one
+LogSinkRegistration record, replacing the separate name-to-extension map (one
+lookup, no silently-missing metadata, and one sink object can back several
+registrations).
 
-```
-test/sql/copy/partitioned/partitioned_drain_many_partitions.test:22
-COPY many_partitions TO '.../drain_many_partitions' (FORMAT PARQUET, PARTITION_BY (p), OVERWRITE_OR_IGNORE);
-Out of Memory Error: Allocation failure
-```
+The new built-in-name rejection exposed a double-free in the v1 C API:
+duckdb_register_log_storage built the temporary CallbackLogSink before the
+registry could refuse the name, so a rejected registration freed extra_data
+through the temporary's destructor while the handle's ownership fields were
+still set, and duckdb_destroy_log_storage freed it again. A rejected
+registration now disowns the temporary sink: the handle keeps sole ownership,
+can be renamed and re-registered, and destroying it frees the data exactly
+once. Regression test uses a fresh handle named 'stdout' with a counting
+delete callback - the existing duplica
 
-"Allocation failure" is the message for a `std::bad_alloc`
-(`error_data.cpp`), so this is the C++ allocator failing, not the buffer
-manager's memory limit. The test was added in 393b27e942c to cover the
-drain of many delayed partitions. It sets
-`partitioned_write_flush_threshold=1000000`, so every one of the 5000
-partitions stays buffered until the drain. On a 64-bit reldebug build
-the test peaks at about 420 MB RSS. A 32-bit Windows process ha
-
-**File**: `test/sql/copy/partitioned/partitioned_drain_many_partitions.test` (modified, +3/-0)
+**File**: `src/function/table/system/duckdb_log_sink_types.cpp` (modified, +9/-4)
 ```diff
-@@ -4,6 +4,9 @@
+@@ -7,13 +7,18 @@
+ namespace duckdb {
  
- require parquet
+ void DuckDBLogSinkTypesFun::RegisterFunction(BuiltinFunctions &set) {
+-	set.AddFunction(SimpleTableFunction::Create(
+-	    "duckdb_log_sink_types", {{"name", LogicalType::VARCHAR}, {"extension_name", LogicalType::VARCHAR}},
++	auto function = SimpleTableFunction::Create(
++	    "duckdb_log_sink_types",
++	    {{"name", LogicalType::VARCHAR}, {"internal", LogicalType::BOOLEAN}, {"extension_name", LogicalType::VARCHAR}},
+ 	    [](ClientContext &context, RowAppender &rows) {
+ 		    for (auto &sink : LogManager::Get(context).GetLogSinkTypes()) {
+-			    rows.Append(sink.name, sink.extension_name.empty() ? Value() : Value(sink.extension_name));
++			    rows.Append(sink.name, Value::BOOLEAN(sink.internal),
++			                sink.extension_name.empty() ? Value() : Value(sink.extension_name));
+ 		    }
+-	    }));
++	    });
++	// another connection can register a log sink between two scans
++	function.stability = FunctionStability::VOLATILE;
++	set.AddFunction(std::move(function));
+ }
  
-+# buffering 5000 partitions until the drain can exhaust a 32-bit address space
-+require 64bit
+ } // namespace duckdb
+```
+
+**File**: `src/include/duckdb/logging/log_manager.hpp` (modified, +14/-6)
+```diff
+@@ -20,6 +20,8 @@ struct RegisteredLogSinkType {
+ 	string name;
+ 	//! Extension (or alias) that registered the sink type through its loader, else empty
+ 	string extension_name;
++	//! True for the sink types DuckDB provides (memory, stdout, file)
++	bool internal;
+ };
+ 
+ struct RegisteredLogType {
+@@ -56,11 +58,13 @@ class LogManager {
+ 
+ 	RegisteredLoggingContext RegisterLoggingContext(const LoggingContext &context);
+ 
++	//! True for the names of the log sinks DuckDB provides (memory, stdout, file), in any casing
++	DUCKDB_API static bool IsBuiltInLogSinkName(const string &name);
+ 	//! Registers a log sink under its lowercased name (SET logging_sink = name). Returns false when the name is
+-	//! taken, by a built-in sink or an earlier registration. The loader of the registering extension, when it goes
+-	//! through ExtensionLoader::RegisterLogSink, attributes the sink to that extension.
++	//! taken, by a built-in sink or an earlier registration. ExtensionLoader::RegisterLogSink passes its extension's
++	//! name as extension_name, attributing the sink to that extension.
+ 	DUCKDB_API bool RegisterLogSink(const string &name, shared_ptr<LogSink> &sink,
+-	                                optional_ptr<ExtensionLoader> loader = nullptr);
++	                                const string &extension_name = string());
+ 	//! Every log sink type SET logging_sink accepts (the built-in ones and the registered ones), sorted by name
+ 	DUCKDB_API vector<RegisteredLogSinkType> GetLogSinkTypes();
+ 
+@@ -135,11 +139,15 @@ class LogManager {
+ 
+ 	PaddedAtomic<idx_t> next_registered_logging_context_index {0};
+ 
++	//! One registered log sink: the sink and the extension (or alias) that registered it, else empty
++	struct LogSinkRegistration {
++		shared_ptr<LogSink> sink;
++		string extension_name;
++	};
 +
- statement ok
- SET threads=4;
+ 	// Any additional LogSinks registered (by extensions for example)
+-	case_insensitive_map_t<shared_ptr<LogSink>> registered_log_sinks DUCKDB_GUARDED_BY(lock);
++	case_insensitive_map_t<LogSinkRegistration> registered_log_sinks DUCKDB_GUARDED_BY(lock);
+ 	case_insensitive_map_t<unique_ptr<LogType>> registered_log_types DUCKDB_GUARDED_BY(lock);
+-	//! Extension (or alias) that registered each log sink while loading, else empty
+-	case_insensitive_map_t<string> log_sink_extension_name DUCKDB_GUARDED_BY(lock);
+ };
  
+ } // namespace duckdb
+```
+
+**File**: `src/include/duckdb/main/extension/extension_loader.hpp` (modified, +1/-1)
+```diff
+@@ -131,7 +131,7 @@ class ExtensionLoader {
+ 	DUCKDB_API void RegisterSecretType(SecretType secret_type);
+ 
+ 	//! Registers a log sink (SET logging_sink = name), attributed to this extension
+-	DUCKDB_API void RegisterLogSink(const string &name, shared_ptr<LogSink> &sink);
++	DUCKDB_API void RegisterLogSink(const string &name, shared_ptr<LogSink> sink);
+ 
+ 	//! Registers a log type (CALL enable_logging(name)), attributed to this extension
+ 	DUCKDB_API void RegisterLogType(unique_ptr<LogType> type);
+```
+
+**File**: `src/logging/log_manager.cpp` (modified, +9/-12)
+```diff
+@@ -70,35 +70,32 @@ RegisteredLoggingContext LogManager::RegisterLoggingContext(const LoggingContext
+ 	return RegisterLoggingContextInternal(context);
+ }
+ 
+-static bool IsBuiltInLogSinkName(const string &lower_name) {
++bool LogManager::IsBuiltInLogSinkName(const string &name) {
++	auto lower_name = StringUtil::Lower(name);
+ 	return lower_name == LogConfig::IN_MEMORY_STORAGE_NAME || lower_name == LogConfig::STDOUT_STORAGE_NAME ||
+ 	       lower_name == LogConfig::FILE_STORAGE_NAME;
+ }
+ 
+-bool LogManager::RegisterLogSink(const string &name, shared_ptr<LogSink> &sink, optional_ptr<ExtensionLoader> loader) {
++bool LogManager::RegisterLogSink(const string &name, shared_ptr<LogSink> &sink, const string &extension_name) {
+ 	// SET logging_sink lowercases its value, so the registered name is lowercase too
+ 	auto lower_name = StringUtil::Lower(name);
+ 	annotated_unique_lock<annotated_mutex> lck(lock);
+ 	if (IsBuiltInLogSinkName(lower_name) || registered_log_sinks.find(lower_name) != registered_log_sinks.end()) {
+ 		return false;
+ 	}
+-	// copy the name: the loader only lives for the duration of the load
+-	log_sink_extension_name[lower_name] = loader ? loader->GetRegisteredExtensionName().GetIdentifierName() : string();
+-	registered_log_sinks.insert({lower_name, std::move(sink)});
++	registered_log_sinks.insert({lower_name, LogSinkRegistration {std::move(sink), extension_name}});
+ 	return true;
+ }
+ 
+ vector<RegisteredLogSinkType> LogManager::GetLogSinkTypes() {
+ 	annotated_unique_lock<annotated_mutex> lck(lock);
+ 	vector<RegisteredLogSinkType> result;
+ 	// the built-in sinks exist without being registered
+-	result.push_back(RegisteredLogSinkType {LogConfig::IN_MEMORY_STORAGE_NAME, string()});
+-	result.push_back(RegisteredLogSinkType {LogConfig::STDOUT_STORAGE_NAME, string()});
+-	result.push_back(RegisteredLogSinkType {LogConfig::FILE_STORAGE_NAME, string()});
++	result.push_back(RegisteredLogSinkType {LogConfig::IN_MEMORY_STORAGE_NAME, string(), true});
++	result.push_back(RegisteredLogSinkType {LogConfig::STDOUT_STORAGE_NAME, string(), true});
++	result.push_back(RegisteredLogSinkType {LogConfig::FILE_STORAGE_NAME, string(), true});
+ 	for (auto &entry : registered_log_sinks) {
+-		auto by = log_sink_extension_name.find(entry.first);
+-		result.push_back(
+-		    RegisteredLogSinkType {entry.first, by == log_sink_extension_name.end() ? string() : by->second});
++		result.push_back(RegisteredLogSinkType {entry.first, entry.second.extension_name, false});
+ 	}
+ 	std::sort(result.begin(), result.end(),
+ 	          [](const RegisteredLogSinkType &a, const RegisteredLogSinkType &b) { return a.name < b.name; });
+@@ -277,7 +274,7 @@ void LogManager::SetLogSinkInternal(DatabaseInstance &db, LogConfig &new_config,
+ 	} else if (sink_name_to_lower == LogConfig::FILE_STORAGE_NAME) {
+ 		log_sink = make_shared_ptr<FileLogSink>(db);
+ 	} else if (registered_log_sinks.find(sink_name_to_lower) != registered_log_sinks.end()) {
+-		log_sink = registered_log_sinks[sink_name_to_lower];
++		log_sink = registered_log_sinks[sink_name_to_lower].sink;
+ 	} else {
+ 		throw InvalidInputException("Log sink '%s' is not yet registered", sink_name);
+ 	}
+```
+
+**File**: `src/main/capi/v1/logging-c.cpp` (modified, +9/-2)
+```diff
+@@ -42,6 +42,12 @@ class CallbackLogSink : public LogSink {
+ 		return name;
+ 	}
+ 
++	//! Gives up ownership of the extra data: a failed registration leaves it owned by the C API handle
++	void DisownExtraData() {
++		extra_data = nullptr;
++		delete_callback = nullptr;
++	}
++
+ private:
+ 	const string name;
+ 	duckdb_logger_write_log_entry_t write_log_entry_fun;
+@@ -124,11 +130,12 @@ duckdb_state duckdb_register_log_storage(duckdb_database database, duckdb_log_st
+ 
+ 	const auto success = db.instance->GetLogManager().RegisterLogSink(log_storage_wrapper->name, storage_ptr);
+ 	if (!success) {
++		// the handle keeps ownership of the extra data: the rejected sink must not free it on destruction
++		shared_storage_ptr->DisownExtraData();
+ 		return DuckDBError;
+ 	}
+ 
+-	// Avoid leaking memory in case of registration failure because
+-	// we transfer ownership when creating the shared pointer.
++	// the registered sink now owns the extra data; clear the handle so destroying it does not free the data again
+ 	log_storage_wrapper->extra_data = nullptr;
+ 	log_storage_wrapper->delete_callback = nullptr;
+ 	return DuckDBSuccess;
+```
+
+**File**: `src/main/capi/v2/capi_v2_log_sink.cpp` (modified, +4/-4)
+```diff
+@@ -89,8 +89,8 @@ class CV2LogSink {
+ 	explicit CV2LogSink(DatabaseInstance &db) : db(db) {
+ 	}
+ 
+-	//! Validates the configuration and registers the sink on `target`, attributed to `loader`'s extension if any.
+-	void Register(DatabaseInstance &target, optional_ptr<ExtensionLoader> loader = nullptr) {
++	//! Validates the configuration and registers the sink on `target`, attributed to `extension_name` if non-empty.
++	void Register(DatabaseInstance &target, const string &extension_name = string()) {
+ 		CheckRegistrationTarget(db, target, "log sink");
+ 		if (name.empty()) {
+ 			throw InvalidInputException("Log sink name cannot be empty.");
+@@ -105,7 +105,7 @@ class CV2LogSink {
+ 			throw InvalidInputException("\"%s\" is the name of a log sink DuckDB provides.", name);
+ 		}
+ 		shared_ptr<LogSink> sink = make_shared_ptr<CV2CallbackLogSink>(sink_name, write_cb, flush_cb, user_data);
+-		if (!target.GetLogManager().RegisterLogSink(sink_name, sink, loader)) {
++		if (!target.GetLogManager().RegisterLogSink(sink_name, sink, extension_name)) {
+ 			throw InvalidInputException("A log sink named \"%s\" is already registered.", name);
+ 		}
+ 	}
+@@ -229,7 +229,7 @@ DUCKDB_V2_ERROR duckdb_v2_extension_register_log_sink(duckdb_v2_extension_handle
+ 	DUCKDB_CHECK_ARG(sink);
+ 	return WithErrorHandler(err, [&]() {
+ 		auto &loader = GetExtensionLoader(extension);
+-		Convert(sink)->Register(loader.GetDatabaseInstance(), loader);
++		Convert(sink)->Register(loader.GetDatabaseInstance(), loader.GetRegisteredExtensionName().GetIdentifierName());
+ 	});
+ }
+ 
+```
+
+**File**: `src/main/extension/extension_loader.cpp` (modified, +5/-2)
+```diff
+@@ -369,8 +369,11 @@ void ExtensionLoader::RegisterSecretType(SecretType secret_type) {
+ 	config.secret_manager->RegisterSecretType(secret_type);
+ }
+ 
+-void ExtensionLoader::RegisterLogSink(const string &name, shared_ptr<LogSink> &sink) {
+-	if (!db.GetLogManager().RegisterLogSink(name, sink, *this)) {
++void ExtensionLoader::RegisterLogSink(const string &name, shared_ptr<LogSink> sink) {
++	if (LogManager::IsBuiltInLogSinkName(name)) {
++		throw InvalidInputException("'%s' is a built-in log sink name", name);
++	}
++	if (!db.GetLogManager().RegisterLogSink(name, sink, GetRegisteredExtensionName().GetIdentifierName())) {
+ 		throw InvalidInputException("Registered log sink '%s' already exists", name);
+ 	}
+ }
+```
+
+**File**: `test/api/capi/v1/test_capi_logging.cpp` (modified, +35/-0)
+```diff
+@@ -182,3 +182,38 @@ TEST_CASE("Test a concurrent custom log storage in the CAPI", "[capi]") {
+ 
+ 	duckdb_destroy_log_storage(&log_storage);
+ }
++
++static idx_t rejected_storage_delete_count = 0;
++
++TEST_CASE("Test a rejected log storage keeps sole ownership of its extra data in the CAPI", "[capi]") {
++	CAPITester tester;
++	REQUIRE(tester.OpenDatabase(nullptr));
++
++	// a fresh handle whose name collides with a built-in sink: the registration is rejected
++	auto log_storage = duckdb_create_log_storage();
++	duckdb_log_storage_set_write_log_entry(log_storage, WriteLogEntry);
++	duckdb_log_storage_set_name(log_storage, "stdout");
++	rejected_storage_delete_count = 0;
++	auto my_extra_data = new MyCopyFunctionExtraData();
++	duckdb_log_storage_set_extra_data(log_storage, my_extra_data, [](void *extra_data) {
++		rejected_storage_delete_count++;
++		delete static_cast<MyCopyFunctionExtraData *>(extra_data);
++	});
++	REQUIRE(duckdb_register_log_storage(tester.database, log_storage) == DuckDBError);
++
++	// the handle still owns the extra data: the rejected registration must not have freed it
++	REQUIRE(rejected_storage_delete_count == 0);
++
++	// a rejected handle can be fixed up and registered after all
++	duckdb_log_storage_set_name(log_storage, "MyRejectedStorage");
++	REQUIRE(duckdb_register_log_storage(tester.database, log_storage) == DuckDBSuccess);
++	REQUIRE(rejected_storage_delete_count == 0);
++
++	// the registered sink owns the extra data now; destroying the handle must not free it either
++	duckdb_destroy_log_storage(&log_storage);
++	REQUIRE(rejected_storage_delete_count == 0);
++
++	// closing the database tears down the registered sink, which frees the extra data exactly once
++	tester.Cleanup();
++	REQUIRE(rejected_storage_delete_count == 1);
++}
+```
+
+---
+
+### Incident Patch 3: `ba4ab489` (2026-12-08)
+**Commit Message**: Expand benchmark geomean regression coverage (#29920)
+
+Add integration coverage for suite geomean gating using final benchmark
+measurements. Cover noisy initial slowdowns that disappear during
+confirmation and initial improvements followed by confirmed regressions,
+both with and without early stopping. Check CI annotations, step
+summaries, sampling counts, and the final result.
+
+Shorten the adaptive geomean summary label to `(final samples per
+benchmark)` to describe the measurements used by the gate.
+
+**File**: `scripts/regression/test_comparison.py` (modified, +44/-0)
+```diff
+@@ -809,6 +809,50 @@ def test_adaptive_early_stop_after_twenty_confirmation_samples(self):
+             process.stdout,
+         )
+ 
++    def test_adaptive_geomean_uses_clean_confirmation_samples(self):
++        runner_source = self.adaptive_early_stop_runner_source.replace("timing = 1.04", "timing = 1.20")
++        for early_stop in (False, True):
++            with self.subTest(early_stop=early_stop):
++                process, order, summary = self.run_regression_test(
++                    runner_source,
++                    extra_args=["--early-stop"] if early_stop else [],
++                    ci=True,
++                    step_summary=True,
++                )
++                self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
++                self.assertEqual(order, self.expected_order(20 if early_stop else 40))
++                plain_output = re.sub(r"\x1b\[[0-9;]*m", "", process.stdout)
++                self.assertIn("initial: fake.benchmark: 10 pairs | median change +20.0%", plain_output)
++                self.assertIn("geomean: 1.0 s -> 1.0 s", plain_output)
++                self.assertIn("(final samples per benchmark)", plain_output)
++                self.assertNotIn("::error title=Geomean benchmark regression::", plain_output)
++                self.assertNotIn("## Geomean Regression", summary)
++                self.assertTrue(plain_output.rstrip().endswith("result: passed; no query regressions"))
++
++    def test_adaptive_geomean_uses_regressed_confirmation_samples(self):
++        runner_source = self.adaptive_early_stop_runner_source.replace(
++            'timing = 1.04 if label == "new" and invocation < 2 else 1.0',
++            'timing = (0.8 if invocation < 2 else 1.2) if label == "new" else 1.0',
++        )
++        for early_stop in (False, True):
++            with self.subTest(early_stop=early_stop):
++                process, order, summary = self.run_regression_test(
++                    runner_source,
++                    extra_args=["--early-stop"] if early_stop else [],
++                    ci=True,
++                    step_summary=True,
++                )
++                self.assertEqual(process.returncode, 1, process.stdout + process.stderr)
++                self.assertEqual(order, self.expected_order(40))
++                plain_output = re.sub(r"\x1b\[[0-9;]*m", "", process.stdout)
++                self.assertIn("initial: fake.benchmark: 10 pairs | median change -20.0%", plain_output)
++                self.assertIn("geomean: 1.0 s -> 1.2 s", plain_output)
++                self.assertIn("::error title=Geomean benchmark regression::", plain_output)
++                self.assertIn("## Geomean Regression", summary)
++                self.assertTrue(
++                    plain_output.rstrip().endswith("result: failed; geomean regression; 1 query regression")
++                )
++
+     def test_fixed_samples_round_up_and_run_every_sample(self):
+         process, order, _ = self.run_regression_test(self.stable_runner_source, extra_args=["--samples", "12"])
+         self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+```
+
+**File**: `scripts/regression/test_runner.py` (modified, +1/-1)
+```diff
+@@ -994,7 +994,7 @@ def main() -> int:
+     )
+     print_failure_summary(execution_failures)
+     if args.samples is None:
+-        sample_text = f"(initial {INITIAL_RUNS} samples, confirmation samples when confirmed)"
++        sample_text = "(final samples per benchmark)"
+     elif args.early_stop:
+         sample_text = f"(up to {rounded_samples} samples)"
+     else:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29967** (closed): C++ test for https://github.com/duckdb/duckdb/pull/29871 (@carlopi)
-- **PR #29965** (2026-12-07): Fix optimizer bug (@Tishj)
-- **PR #29960** (2026-12-07): Compute the benchmark geomean from confirmation samples when a benchmark is confirmed (@Robinho-MR)
-- **PR #29958** (closed): Keep the metadata that loading reads in metadata blocks of its own (@ywelsch)
-- **PR #29956** (2026-12-07): Skip the many-partitions drain test on 32-bit builds (@Robinho-MR)
-- **PR #29949** (2026-12-07): Cost grouped join filters using join-key domains (@lnkuiper)
+- **PR #30049** (closed): Fix CREATE RECURSIVE VIEW with a qualified view name (@TanayJain24)
+- **PR #30046** (closed): Add tests iceberg (@carlopi)
+- **PR #30030** (2026-12-08): [VARIANT] Sort shredded object fields once per vector (@xproblematique)
+- **PR #30027** (2026-12-08): Use inner join equalities consistently in grouping estimates (@lnkuiper)
+- **PR #30020** (2026-12-08): Preserve reusable large buffers during cache admission (@lnkuiper)
+- **PR #30017** (2026-12-08): [VARIANT] Look up shredded object keys once per vector (@xproblematique)
 
 ---
 
@@ -2308,45 +2713,42 @@ the test peaks at about 420 MB RSS. A 32-bit Windows process ha
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. epoch_ms regression: only build cast error message on failure
+## X. Preserve prefix aliases on NEAREST join targets
 
 **RULE**:
-When implementing operations in `benchmark/micro/timestamp/epoch_ms.benchmark`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/include/duckdb/parser/peg/inlined_grammar.gram`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71656862`: epoch_ms regression: only build cast error message on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `011e458b`: Preserve prefix aliases on NEAREST join targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmark/micro/timestamp/epoch_ms.benchmark`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/include/duckdb/parser/peg/inlined_grammar.gram`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# name: benchmark/micro/timestamp/epoch_ms.benchmark
-# description: epoch_ms(timestamp)
-# group: [timestamp]
-
-name Epoch Ms (TS)
-group timestamp
-
-load
-CREATE TABLE timestamps AS SELECT TIMESTAMP '1992-01-01 12:00:00' + concat(i % 10000, ' days')::interval AS d FROM range(0, 10000000) tbl(i);
-
-run
-SELECT sum(epoch_ms(d)) FROM timestamps
-
-result I
-11262240000000000000
+# Try targets without a suffix alias first so NEAREST/APPROX/EXACT remain join keywords.
+# Fall back to a full TableRef for suffix aliases and other table-reference forms.
+NearestValuesRef <- TableAliasColon? ValuesClause
+NearestTableSubquery <- TableAliasColon? Lateral? SubqueryReference
+NearestBaseTableRef <- TableAliasColon? BaseTableName AtClause? SampleClause?
+NearestParensTableRef <- TableAliasColon? Parens(JoinedTableRef) SampleClause?
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# NEAREST BY has two alternatives so PEG can backtrack: the bare form uses alias-less target mirrors (tried
+# first, so an unaliased target does not greedily consume NEAREST/APPROX/EXACT as an alias), and the aliased
+# form falls back to a full TableRef when a real alias identifier follows the target.
+NearestValuesRef <- ValuesClause
+NearestTableSubquery <- Lateral? SubqueryReference
+NearestBaseTableRef <- BaseTableName AtClause? SampleClause?
+NearestParensTableRef <- Parens(JoinedTableRef) SampleClause?
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71656862` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `011e458b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

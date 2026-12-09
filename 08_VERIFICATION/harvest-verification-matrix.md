@@ -17387,3 +17387,8 @@
 | `CYCLE-20261209-945M` | `2026-12-09T05:40:35.530Z` | `a2ui-project/a2ui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13059` | Yes (`8f5c683e...`) |
 | `CYCLE-20261209-99AL` | `2026-12-09T05:40:42.189Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13060` | Yes (`6d5cfd99...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T05:41:21.939Z` | `a2ui-project-a2ui` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-BAC3644F` [Domain B] | Yes (`29e080fd...`) |
+| `CYCLE-20261209-NN9H` | `2026-12-09T05:51:53.477Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`5f700939...`) |
+| `CYCLE-20261209-NOKA` | `2026-12-09T05:51:55.162Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13061` | Yes (`bfb9f945...`) |
+| `CYCLE-20261209-NX2N` | `2026-12-09T05:52:06.191Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13062` | Yes (`64bfda2c...`) |
+| `CYCLE-20261209-NYTS` | `2026-12-09T05:52:08.464Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13063` | Yes (`4ba7e1b8...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T05:52:43.379Z` | `max-sixty-worktrunk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-7ACBF149` [Domain K] | Yes (`089e6ec3...`) |

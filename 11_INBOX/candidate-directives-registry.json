@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T05:41:25.190Z",
+  "last_updated": "2026-12-09T05:52:46.404Z",
   "directives": [
     {
       "id": "CD-001",
@@ -125738,6 +125738,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-OQGF",
+      "directive_title": "drop dead config accessors, a duplicate gh probe and stale test fixtures",
+      "source_repo": "max-sixty-worktrunk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OQGF-drop-dead-config-accessors-a-duplicate-gh-probe-and-stale-test-fixtures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-NXBG",
+      "directive_title": "nodeport: reuse AUX storage for IPv4 FIB parameters",
+      "source_repo": "cilium/cilium",
+      "source_commit": "f6f749f4",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXBG-nodeport-reuse-aux-storage-for-ipv4-fib-parameters.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-NZ2H",
+      "directive_title": "Preserve prefix aliases on NEAREST join targets",
+      "source_repo": "duckdb/duckdb",
+      "source_commit": "f8ed17cc",
+      "staged_file": "11_INBOX/candidate-directives/CD-NZ2H-preserve-prefix-aliases-on-nearest-join-targets.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9DA334",
+      "directive_title": "Forensic Learning Record (Deep Inspection): xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9DA334-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-OS3O",
+      "directive_title": "bpf: nodeport: reuse AUX storage for IPv4 FIB parameters",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OS3O-bpf-nodeport-reuse-aux-storage-for-ipv4-fib-parameters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "B"
     }
   ]
 }

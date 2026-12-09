@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "282a1186",
+  "source_version": "f6f749f4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T19:03:27.981Z",
+  "timestamp": "2026-12-09T05:52:06.509Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `282a1186`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T19:03:27.981Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f6f749f4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:52:06.509Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T19:03:25.878Z  
+> **Harvest Timestamp**: 2026-12-09T05:52:04.647Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25968 stars
+- **Stars / Engagement**: 25974 stars
 
 ---
 
@@ -1271,16 +1271,17 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50571** (2026-12-09): **bpf: nodeport: reuse AUX storage for IPv4 FIB parameters**
+  *Symptoms*: Use the existing `nodeport_fib_params` AUX scratch area in `nodeport_rev_dnat_ipv4()` and `tail_nodeport_nat_egress_ipv4()` instead of allocating on the stack. This reduces stack use by 60 bytes in both paths.  AIL: 1 
+  **Post-Mortem & Fix Analysis**:
+  > /ci-verifier
+  > /test
+
 - **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
   *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
   **Post-Mortem & Fix Analysis**:
   > /test
   > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
-
-- **Issue #50562** (2026-12-08): **v1.20 Backports 2026-12-08**
-  *Symptoms*:  * [x] #47589 (@kaworu) :warning: resolved conflicts  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  47589 ``` 
-  **Post-Mortem & Fix Analysis**:
-  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1297,188 +1298,103 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `12fa0e53` (2026-10-19)
-**Commit Message**: envoy: require matching nonces for ADS ACKs and NACKs
+### Incident Patch 1: `f6f749f4` (2026-12-08)
+**Commit Message**: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
 
-go-control-plane invokes request callbacks before validating the response
-nonce. Our callbacks allowed requests without a nonce to acknowledge an
-outstanding response or trigger its rollback, even though go-control-plane
-would subsequently discard those requests.
+Use the existing nodeport_fib_params AUX scratch area in
+nodeport_rev_dnat_ipv4() and tail_nodeport_nat_egress_ipv4() instead of
+allocating on the stack.  This reduces stack use by 60 bytes in both
+paths.
 
-Require ACKs and NACKs to echo the outstanding response's nonempty nonce.
-Preserve initial subscriptions and first-response NACKs with an empty
-accepted version. A matching response supplies the rejected version, so
-remove the unreachable fallback to the request's last accepted version.
+AIL: 1
+Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
-Extend regression coverage to verify that missing and stale nonces leave
-waits and rollback state untouched. Update existing callback fixtures to
-supply valid response nonces.
-
-Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
-
-**File**: `pkg/envoy/xdsnew/callbacks/completion_callbacks.go` (modified, +5/-5)
+**File**: `bpf/lib/nodeport.h` (modified, +14/-20)
 ```diff
-@@ -715,8 +715,9 @@ func (cb *CompletionCallbacks) OnStreamRequest(streamID int64, req *discovery.Di
- 		return nil
+@@ -2347,12 +2347,7 @@ static __always_inline int
+ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
+ 		       __s8 *ext_err)
+ {
+-	struct bpf_fib_lookup_padded fib_params = {
+-		.l = {
+-			.family		= AF_INET,
+-			.ifindex	= ctx_get_ifindex(ctx),
+-		},
+-	};
++	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
+ 	const struct remote_endpoint_info *info __maybe_unused = NULL;
+ 	int ifindex = 0, ret, l3_off = ETH_HLEN, l4_off;
+ 	struct ipv4_ct_tuple tuple = {};
+@@ -2460,8 +2455,10 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
+ 	}
+ #endif /* IS_BPF_LXC */
+ 
+-	fib_params.l.ipv4_src = ip4->saddr;
+-	fib_params.l.ipv4_dst = ip4->daddr;
++	fib_params->l.family = AF_INET;
++	fib_params->l.ifindex = ctx_get_ifindex(ctx);
++	fib_params->l.ipv4_src = ip4->saddr;
++	fib_params->l.ipv4_dst = ip4->daddr;
+ 
+ 	ret = ipv4_l3(ctx, l3_off, NULL, NULL, ip4);
+ 	if (unlikely(ret != CTX_ACT_OK))
+@@ -2487,14 +2484,14 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
+ 		if (ret == CTX_ACT_REDIRECT && ifindex)
+ 			return ctx_redirect(ctx, ifindex, 0);
+ 
+-		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
+-		fib_params.l.ipv4_dst = tunnel_endpoint;
++		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
++		fib_params->l.ipv4_dst = tunnel_endpoint;
+ 
+ 		/* neigh map doesn't contain DMACs for other nodes */
+ 		allow_neigh_map = false;
  	}
  
--	if req.GetResponseNonce() != "" &&
--		(response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce()) {
-+	// go-control-plane checks nonces after invoking callbacks. Require the
-+	// outstanding response's nonce before resolving waits or recording acceptance.
-+	if response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce() {
- 		cb.Log.Debug("Ignoring stale xDS ACK/NACK",
- 			logfields.XDSTypeURL, typeURL,
- 			logfields.Version, req.GetVersionInfo(),
-@@ -830,11 +831,10 @@ func (cb *CompletionCallbacks) handleNACKLocked(streamID int64, req *discovery.D
- 	coverage := response.coverage
- 	var completed []*completion.Completion
- 	var generationReverts []generationRevert
-+	// Nonce validation guarantees a recorded response with a nonempty version.
-+	// The request reports the last accepted version, which may be empty.
- 	rejectedVersion := response.pendingVersion
- 	rejectedGeneration := response.pendingGeneration
--	if rejectedVersion == "" {
--		rejectedVersion = req.GetVersionInfo()
--	}
- 	nackErr := fmt.Errorf("%w from %s for %s version %s: %s",
- 		xds.ErrNackReceived, nodeID, typeURL, rejectedVersion, req.GetErrorDetail().GetMessage())
- 	*response = pendingResponse{}
-```
-
-**File**: `pkg/envoy/xdsnew/callbacks/completion_callbacks_test.go` (modified, +76/-59)
-```diff
-@@ -596,12 +596,13 @@ func TestCompletionCallbacksUseStreamNodeIDWhenACKOmitsNode(t *testing.T) {
- 
- 	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 1), 1,
- 		&discovery.DiscoveryRequest{TypeUrl: listenerTypeURL.URL()},
--		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL()},
-+		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-1"},
- 	)
- 
- 	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
--		VersionInfo: "version-1",
--		TypeUrl:     listenerTypeURL.URL(),
-+		VersionInfo:   "version-1",
-+		TypeUrl:       listenerTypeURL.URL(),
-+		ResponseNonce: "nonce-1",
- 	}))
- 	require.NoError(t, wg.Wait())
- 	require.Zero(t, cb.PendingCompletionCount())
-@@ -789,53 +790,74 @@ func TestNACKRevertsUntrackedGeneration(t *testing.T) {
- 
- 	sendTypeGenerationResponse(cb, listenerTypeURL, 2, "version-2")
- 	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
--		Node:        &core.Node{Id: "node-1"},
--		TypeUrl:     listenerTypeURL.URL(),
--		VersionInfo: "version-0",
--		ErrorDetail: &status.Status{Message: "rejected listener"},
-+		Node:          &core.Node{Id: "node-1"},
-+		TypeUrl:       listenerTypeURL.URL(),
-+		VersionInfo:   "version-0",
-+		ResponseNonce: "nonce-version-2",
-+		ErrorDetail:   &status.Status{Message: "rejected listener"},
- 	}))
- 
- 	require.Equal(t, []string{"version-2", "version-1"}, reverted)
- 	require.Zero(t, cb.PendingCompletionCount())
+-	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
++	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
  }
  
--func TestStaleNACKDoesNotAffectNewerResponse(t *testing.T) {
--	cb := newTestCompletionCallbacks()
--	wg1, comp1, pending1 := cb.newTestCompletion(t, listenerTypeURL, 1)
--	wg2, comp2, pending2 := cb.newTestCompletion(t, listenerTypeURL, 2)
--
--	registerTypeGenerationCompletion(t, cb, comp1, pending1, "version-1")
--	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 1), 1,
--		&discovery.DiscoveryRequest{Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL()},
--		&discovery.DiscoveryResponse{VersionInfo: "version-1", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-1"})
--
--	registerTypeGenerationCompletion(t, cb, comp2, pending2, "version-2")
--	cb.OnStreamResponse(WithSnapshotGeneration(context.Background(), 2), 1,
--		&discovery.DiscoveryRequest{Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL()},
--		&discovery.DiscoveryResponse{VersionInfo: "version-2", TypeUrl: listenerTypeURL.URL(), Nonce: "nonce-2"})
--
--	// go-control-plane invokes callbacks before its stale-nonce check. Ignore
--	// this request rather than applying it to the newer pending generation.
--	require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
--		Node:          &core.Node{Id: "node-1"},
--		TypeUrl:       listenerTypeURL.URL(),
--		VersionInfo:   "version-0",
--		ResponseNonce: "nonce-1",
--		ErrorDetail:   &status.Status{Message: "stale rejection"},
--	}))
--	require.Equal(t, 2, cb.PendingCompletionCount())
--	requireCompletionPending(t, comp1)
--	requireCompletionPending(t, comp2)
-+func TestUnmatchedNonceDoesNotAffectPendingResponses(t *testing.T) {
-+	for _, tt := range []struct {
-+		name       string
-+		version    string
-+		nonce      string
-+		rejection  string
-+		noResponse bool
-+	}{
-+		{name: "stale-ack", version: "version-2", nonce: "nonce-version-1"},
-+		{name: "stale-nack", version: "version-0", nonce: "nonce-version-1", rejection: "stale rejection"},
-+		{name: "missing-nonce-ack", version: "version-2"},
-+		{name: "missing-nonce-nack", version: "version-0", rejection: "nonce-less rejection"},
-+		{name: "missing-nonce-first-nack", rejection: "nonce-less first rejection"},
-+		{name: "nack-before-response", rejection: "rejection before response", noResponse: true},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			cb := newTestCompletionCallbacks()
-+			var waits []*completion.WaitGroup
-+			var completions []*completion.Completion
-+			reverted := false
-+			for generation := Generation(1); generation <= 2; generation++ {
-+				wg, comp, pending := cb.newTestCompletion(t, listenerTypeURL, generation)
-+				waits, completions = append(waits, wg), append(completions, comp)
-+				version := fmt.Sprintf("version-%d", generation)
-+				registerTypeGenerationCompletion(t, cb, comp, pending, version)
-+				registerTypeGenerationRollback(t, cb, generation, listenerTypeURL, func() error { reverted = true; return nil })
-+				if !tt.noResponse {
-+					sendTypeGenerationResponse(cb, listenerTypeURL, generation, version)
-+				}
-+			}
-+			var detail *status.Status
-+			if tt.rejection != "" {
-+				detail = &status.Status{Message: tt.rejection}
-+			}
-+			// go-control-plane invokes callbacks before checking the nonce. An
-+			// unmatched request must not complete waits or consume rollback state.
-+			require.NoError(t, cb.OnStreamRequest(1, &discovery.DiscoveryRequest{
-+				Node: &core.Node{Id: "node-1"}, TypeUrl: listenerTypeURL.URL(),
-+				VersionInfo: tt.version, ResponseNonce: tt.nonce, ErrorDetail: detail,
-+			}))
-+			require.Equal(t, 2, cb.Pending
-```
-
-**File**: `pkg/envoy/xdsnew/callbacks/nack.go` (modified, +4/-2)
-```diff
-@@ -67,9 +67,11 @@ func (cb *CompletionCallbacks) handleNACK(streamID int64, req *discovery.Discove
- 		cb.mutex.Lock()
- 		// The stream may have closed or progressed while acquiring the cache
- 		// lock. Revalidate instead of acting on an earlier response identity.
-+		// A NACK must echo the outstanding nonempty nonce, even if its accepted
-+		// version is empty because Envoy rejected its first response.
- 		stream := cb.streams[streamKey{streamID: streamID, mode: StreamModeSotW}]
--		if stream == nil || stream.nodeID != nodeID || (req.GetResponseNonce() != "" &&
--			(stream.responses[typeURL].pendingNonce == "" || stream.responses[typeURL].pendingNonce != req.GetResponseNonce())) {
-+		if stream == nil || stream.nodeID != nodeID || stream.responses[typeURL].pendingNonce == "" ||
-+			stream.responses[typeURL].pendingNonce != req.GetResponseNonce() {
- 			cb.mutex.Unlock()
- 			return nil
- 		}
+ #ifndef SKIP_NODEPORT_PROGS
+@@ -2628,12 +2625,7 @@ __declare_tail(CILIUM_CALL_IPV4_NODEPORT_NAT_EGRESS)
+ static __always_inline
+ int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
+ {
+-	struct bpf_fib_lookup_padded fib_params = {
+-		.l = {
+-			.family		= AF_INET,
+-			.ifindex	= ctx_get_ifindex(ctx),
+-		},
+-	};
++	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
+ 	struct ipv4_nat_target target = {
+ 		.addr = CONFIG(ipv4_direct_routing).be32,
+ 	};
+@@ -2756,10 +2748,12 @@ int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
+ 		goto drop_err;
+ 	}
+ 
+-	fib_params.l.ipv4_src = ip4->saddr;
+-	fib_params.l.ipv4_dst = ip4->daddr;
++	fib_params->l.family = AF_INET;
++	fib_params->l.ifindex = ctx_get_ifindex(ctx);
++	fib_params->l.ipv4_src = ip4->saddr;
++	fib_params->l.ipv4_dst = ip4->daddr;
+ 
+-	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
++	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
+ 	if (fib_ok(ret))
+ 		return ret;
+ drop_err:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50571** (2026-12-09): bpf: nodeport: reuse AUX storage for IPv4 FIB parameters (@tklauser)
 - **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
 - **PR #50562** (2026-12-08): v1.20 Backports 2026-12-08 (@kaworu)
 - **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
 - **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
 - **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
-- **PR #50552** (closed): ci: Update Go test formatters and track their pins in Renovate (@mhofstetter)
 
 ---
 
@@ -1498,39 +1414,63 @@ Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. envoy: require matching nonces for ADS ACKs and NACKs
+## X. bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
 
 **RULE**:
-When implementing operations in `pkg/envoy/xdsnew/callbacks/completion_callbacks.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bpf/lib/nodeport.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `12fa0e53`: envoy: require matching nonces for ADS ACKs and NACKs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f6f749f4`: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/xdsnew/callbacks/completion_callbacks.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/lib/nodeport.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// go-control-plane checks nonces after invoking callbacks. Require the
-	// outstanding response's nonce before resolving waits or recording acceptance.
-	if response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce() {
-	// Nonce validation guarantees a recorded response with a nonempty version.
-	// The request reports the last accepted version, which may be empty.
+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
+	fib_params->l.family = AF_INET;
+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
+	fib_params->l.ipv4_src = ip4->saddr;
+	fib_params->l.ipv4_dst = ip4->daddr;
+		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
+		fib_params->l.ipv4_dst = tunnel_endpoint;
+	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
+	fib_params->l.family = AF_INET;
+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
+	fib_params->l.ipv4_src = ip4->saddr;
+	fib_params->l.ipv4_dst = ip4->daddr;
+	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if req.GetResponseNonce() != "" &&
-		(response.pendingNonce == "" || response.pendingNonce != req.GetResponseNonce()) {
-	if rejectedVersion == "" {
-		rejectedVersion = req.GetVersionInfo()
-	}
+	struct bpf_fib_lookup_padded fib_params = {
+		.l = {
+			.family		= AF_INET,
+			.ifindex	= ctx_get_ifindex(ctx),
+		},
+	};
+	fib_params.l.ipv4_src = ip4->saddr;
+	fib_params.l.ipv4_dst = ip4->daddr;
+		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
+		fib_params.l.ipv4_dst = tunnel_endpoint;
+	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
+	struct bpf_fib_lookup_padded fib_params = {
+		.l = {
+			.family		= AF_INET,
+			.ifindex	= ctx_get_ifindex(ctx),
+		},
+	};
+	fib_params.l.ipv4_src = ip4->saddr;
+	fib_params.l.ipv4_dst = ip4->daddr;
+	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `12fa0e53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f6f749f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

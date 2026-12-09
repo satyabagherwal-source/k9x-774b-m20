@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T05:41:26.556Z",
+  "last_updated": "2026-12-09T05:52:47.268Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -293,9 +293,9 @@
       "staged_for_review": 1
     },
     "max-sixty-worktrunk-learnings.md": {
-      "processed_at": "2026-12-07T17:07:54.637Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-09T05:52:43.379Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "hf-baidu-ernie-5.5-flash-base-learnings.md": {
       "processed_at": "2026-12-08T21:46:42.606Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-08T19:03:36.625Z",
+      "processed_at": "2026-12-09T05:52:45.929Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3318,7 +3318,7 @@
       "staged_for_review": 1
     },
     "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md": {
-      "processed_at": "2026-12-04T16:28:45.462Z",
+      "processed_at": "2026-12-09T05:52:45.195Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9144,
-  "total_canonical_promoted": 828,
-  "total_staged_for_review": 6866
+  "total_dossiers_evaluated": 9147,
+  "total_canonical_promoted": 829,
+  "total_staged_for_review": 6868
 }

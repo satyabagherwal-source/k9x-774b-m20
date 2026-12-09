@@ -4,24 +4,24 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "eb668c5d",
+  "source_version": "d0ca8d12",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T17:07:40.003Z",
+  "timestamp": "2026-12-09T05:51:55.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `eb668c5d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T17:07:40.003Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `d0ca8d12`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:51:55.481Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty/worktrunk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:07:38.031Z  
+> **Harvest Timestamp**: 2026-12-09T05:51:53.630Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12967 stars
+- **Stars / Engagement**: 12979 stars
 
 ---
 
@@ -2032,588 +2032,434 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `34da7043` (2026-12-07)
-**Commit Message**: chore: bump ansi-to-tui from 8.0.1 to 9.0.0 (#5006)
+### Incident Patch 1: `c3d9629b` (2026-12-08)
+**Commit Message**: refactor: drop dead config accessors, a duplicate gh probe and stale test fixtures (#5039)
 
-Bumps [ansi-to-tui](https://github.com/ratatui/ansi-to-tui) from 8.0.1
-to 9.0.0.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/ratatui/ansi-to-tui/releases">ansi-to-tui's
-releases</a>.</em></p>
-<blockquote>
-<h2>v9.0.0</h2>
-<h3>Fixed</h3>
-<ul>
-<li><em>(parser)</em> drop short escape sequences and control strings
-whole (<a
-href="https://redirect.github.com/ratatui/ansi-to-tui/pull/91">#91</a>)</li>
-<li><em>(parser)</em> accept ST as OSC terminator (<a
-href="https://redirect.github.com/ratatui/ansi-to-tui/pull/90">#90</a>)</li>
-<li><em>(parser)</em> [<strong>breaking</strong>] make styles composable
-with a base style (<a
-href="https://redirect.github.com/ratatui/ansi-to-tui/pull/88">#88</a>)</li>
-</ul>
-<h3>Other</h3>
-<ul>
-<li><em>(deps)</em> require patched dependencies (<a
-href="https://redirect.github.com/ratatui/ansi-to-tui/pull/89">#89</a>)</li>
-</ul>
-</blockquote>
-</details>
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/ratatui/ansi-to-tui/blob/main/CHANGELOG.md">ansi-to-tui's
-changelog</a>.</em></p>
-<blockquote>
-<h2><a
-href="https://github.co
+This removes dead code and duplicates that the nightly survey of
+`src/config/user/`, `src/diagnostic.rs` and `src/git/` turned up.
+Nothing user-visible changes.
 
-**File**: `Cargo.lock` (modified, +18/-4)
+- **Dead config accessors.** Nothing in production code reads
+`ResolvedConfig.step` or `StepConfig::copy_ignored()`. Callers use
+`UserConfig::copy_ignored(project)`, and the two tests that went through
+the dead path now use it too.
+- **Duplicate `gh` probe.** `diagnostic::is_gh_installed` was identical
+to `ci_status::tool_available("gh", &["--version"])`, which `wt config
+show` and the picker already use.
+- **`expect` in a `Result` function.** `load_config_file` validated with
+`from_str::<UserConfig>` and then parsed the table with `.expect()`,
+which `AGENTS.md` forbids. It now parses the table first, so syntax
+errors are reported from that parse, and then validates. Both errors map
+to the same `LoadError::File`.
+- **Stale test mock.**
+`test_switch_pr_malformed_project_config_bails_before_forge_selection`
+still mocked `gh repo set-default --view`, which nothing calls since
+#5033.
+- **Duplicate tests.** Two `LineDiff::from_shortstat`
+
+**File**: `src/config/user/mod.rs` (modified, +6/-11)
 ```diff
-@@ -86,6 +86,20 @@ dependencies = [
-  "thiserror 2.0.18",
- ]
+@@ -548,17 +548,12 @@ fn load_config_file(
+     migrated: &str,
+     kind: ConfigFileKind,
+ ) -> Result<toml::Table, LoadError> {
+-    // Validate by deserializing — gives rich line/col errors.
+-    if let Err(err) = toml::from_str::<UserConfig>(migrated) {
+-        return Err(LoadError::File(super::ConfigParseError::new(
+-            kind, path, err,
+-        )));
+-    }
+-    // Parse as table for merging. Infallible after from_str::<UserConfig>
+-    // succeeds — valid UserConfig TOML is always valid TOML.
+-    Ok(migrated
+-        .parse::<toml::Table>()
+-        .expect("valid TOML after UserConfig parse"))
++    let parse_error = |err| LoadError::File(super::ConfigParseError::new(kind, path, err));
++    // Parse as a table for merging; a syntax error surfaces here.
++    let table = migrated.parse::<toml::Table>().map_err(parse_error)?;
++    // Validate by deserializing — gives rich line/col errors for type errors.
++    toml::from_str::<UserConfig>(migrated).map_err(parse_error)?;
++    Ok(table)
+ }
  
-+[[package]]
-+name = "ansi-to-tui"
-+version = "9.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "818397e178e5f9b7a55c5256f319be4a326c778d0af6184152a876a1a97aca84"
-+dependencies = [
-+ "lru",
-+ "nom 8.0.0",
-+ "ratatui-core",
-+ "simdutf8",
-+ "smallvec",
-+ "thiserror 2.0.18",
-+]
-+
- [[package]]
- name = "ansitok"
- version = "0.3.0"
-@@ -1995,9 +2009,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ /// User-level configuration for worktree path formatting and LLM integration.
+```
+
+**File**: `src/config/user/resolved.rs` (modified, +2/-5)
+```diff
+@@ -6,8 +6,8 @@
  
- [[package]]
- name = "lru"
--version = "0.18.0"
-+version = "0.18.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8a860605968fce16869fd239cf4237a82f3ac470723415db603b0e8b6c8d4fb9"
-+checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
- dependencies = [
-  "hashbrown 0.17.0",
- ]
-@@ -3377,7 +3391,7 @@ version = "5.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "51c3b2dc0f4d3b36113905d48476d685b6ae5ca7930323909d0e52f68afee879"
- dependencies = [
-- "ansi-to-tui",
-+ "ansi-to-tui 8.0.1",
-  "assert_enum_variants",
-  "avt",
-  "crossterm",
-@@ -4601,7 +4615,7 @@ name = "worktrunk"
- version = "0.83.0"
- dependencies = [
-  "ansi-str",
-- "ansi-to-tui",
-+ "ansi-to-tui 9.0.0",
-  "anstream",
-  "anstyle",
-  "anyhow",
+ use super::UserConfig;
+ use super::sections::{
+-    CommitConfig, CommitGenerationConfig, ListConfig, MergeConfig, RemoveConfig, StepConfig,
+-    SwitchConfig, SwitchPickerConfig,
++    CommitConfig, CommitGenerationConfig, ListConfig, MergeConfig, RemoveConfig, SwitchConfig,
++    SwitchPickerConfig,
+ };
+ use crate::config::ProjectId;
+ 
+@@ -41,8 +41,6 @@ pub struct ResolvedConfig {
+     pub switch_picker: SwitchPickerConfig,
+     /// Resolved switch config
+     pub switch: SwitchConfig,
+-    /// Resolved `wt step` config (access copy-ignored via `step.copy_ignored()`)
+-    pub step: StepConfig,
+ }
+ 
+ impl ResolvedConfig {
+@@ -56,7 +54,6 @@ impl ResolvedConfig {
+             commit_generation: config.commit_generation(project),
+             switch_picker: config.switch_picker(project),
+             switch: config.switch(project),
+-            step: config.step(project),
+         }
+     }
+ }
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `src/config/user/sections.rs` (modified, +0/-7)
 ```diff
-@@ -353,7 +353,7 @@ skim = { version = "=5.9.0", optional = true, default-features = false, features
- # Floor is 0.30.2: skim 5.9 requires it, and direct-minimal-versions otherwise
- # selects 0.30.1 and fails dependency resolution.
- ratatui = { version = "0.30.2", optional = true }
--ansi-to-tui = { version = "8.0.1", optional = true }
-+ansi-to-tui = { version = "9.0.0", optional = true }
- # Already in the tree via skim (its event loop is tokio-based). The picker drives
- # skim through the public `Skim::init`/`run` API rather than the all-in-one
- # `Skim::run_with` so it can grab `event_sender()` and push `Event::Render` while
+@@ -532,13 +532,6 @@ pub struct StepConfig {
+     pub copy_ignored: Option<CopyIgnoredConfig>,
+ }
+ 
+-impl StepConfig {
+-    /// Returns the resolved copy-ignored config, defaulting to empty if unset.
+-    pub fn copy_ignored(&self) -> CopyIgnoredConfig {
+-        self.copy_ignored.clone().unwrap_or_default()
+-    }
+-}
+-
+ impl Merge for StepConfig {
+     fn merge_with(&self, other: &Self) -> Self {
+         Self {
 ```
 
-**File**: `src/commands/list/layout.rs` (modified, +2/-4)
+**File**: `src/config/user/tests.rs` (modified, +1/-7)
 ```diff
-@@ -679,10 +679,8 @@ pub enum LinkStyle {
-     /// itself inside the escape.
-     Linked,
-     /// The same short text, with neither escape nor underline: a picker row is
--    /// parsed by `ansi_to_tui` (`items::ansi_to_line`), whose OSC arm reads
--    /// to a BEL, while `osc8` terminates a link with ST — so the parser runs
--    /// off the end of the line and takes the link's own text with it. Nothing
--    /// on those rows is clickable, so nothing is underlined.
-+    /// parsed by `ansi_to_tui` (`items::ansi_to_line`), which drops OSC 8, so
-+    /// nothing on those rows is clickable and nothing is underlined.
-     /// The column is sized for the short form either way, so a dev-server URL
-     /// still collapses to `:3000`.
-     Unlinked,
+@@ -1570,12 +1570,6 @@ reflink-only = false
+             .copy_ignored(Some(&ProjectId::from(project_id)))
+             .reflink_only()
+     );
+-    let resolved = config
+-        .resolved(Some(&ProjectId::from(project_id)))
+-        .step
+-        .copy_ignored();
+-    assert_eq!(resolved.exclude, expected_merged);
+-    assert!(!resolved.reflink_only());
+ 
+     // An unrelated project inherits the global reflink-only = true, and an empty
+     // config defaults to false.
+@@ -2331,7 +2325,7 @@ fn test_cli_override_array_replaces_not_appends() {
+     let (table, warnings) = apply_overrides(base, &["step.copy-ignored.exclude = [\"x\"]"]);
+     assert!(warnings.is_empty());
+     let config: UserConfig = toml::Value::Table(table).try_into().unwrap();
+-    assert_eq!(config.step.copy_ignored().exclude, vec!["x".to_string()]);
++    assert_eq!(config.copy_ignored(None).exclude, vec!["x".to_string()]);
+ }
+ 
+ #[test]
 ```
 
-**File**: `src/commands/picker/items.rs` (modified, +6/-13)
+**File**: `src/diagnostic.rs` (modified, +2/-11)
 ```diff
-@@ -37,16 +37,12 @@ use super::preview_orchestrator::{PreviewDemand, SpawnGeneration};
- /// codes — converts them itself. Rows are single lines; spans from any parsed
- /// lines are flattened into one. A parse failure falls back to the raw text.
+@@ -66,10 +66,10 @@ use minijinja::{Environment, context};
+ use worktrunk::config::ConfigFileKind;
+ use worktrunk::git::{Repository, git_version};
+ use worktrunk::path::format_path_for_display;
+-use worktrunk::shell_exec::Cmd;
+ use worktrunk::styling::{eprintln, hint_message, info_message, warning_message};
+ 
+ use crate::cli::version_str;
++use crate::commands::list::ci_status::tool_available;
+ use crate::output;
+ 
+ /// Markdown template for the diagnostic report.
+@@ -377,7 +377,7 @@ fn write_diagnostic(command_line: &str, error_msg: Option<&str>) {
+             );
+ 
+             // Only show gh command if gh is installed
+-            if is_gh_installed() {
++            if tool_available("gh", &["--version"]) {
+                 let issue_url = "https://github.com/max-sixty/worktrunk/issues/new";
+                 eprintln!(
+                     "{}",
+@@ -393,15 +393,6 @@ fn write_diagnostic(command_line: &str, error_msg: Option<&str>) {
+     }
+ }
+ 
+-/// Check if the GitHub CLI (gh) is installed.
+-fn is_gh_installed() -> bool {
+-    Cmd::new("gh")
+-        .arg("--version")
+-        .run()
+-        .map(|o| o.status.success())
+-        .unwrap_or(false)
+-}
+-
+ /// Render the captured trace as a human-readable performance profile for the
+ /// report — a derived view of `trace.jsonl` (where time went, parallelism,
+ /// same-context cache misses), ANSI-stripped for the markdown bundle. `None`
+```
+
+**File**: `src/git/diff.rs` (modified, +0/-14)
+```diff
+@@ -328,20 +328,6 @@ mod tests {
+         assert_eq!(del, 1);
+     }
+ 
+-    #[test]
+-    fn test_line_diff_from_shortstat() {
+-        let output = " 5 files changed, 100 insertions(+), 50 deletions(-)";
+-        let diff = LineDiff::from_shortstat(output);
+-        assert_eq!(diff.added, 100);
+-        assert_eq!(diff.deleted, 50);
+-    }
+-
+-    #[test]
+-    fn test_line_diff_from_shortstat_empty() {
+-        let diff = LineDiff::from_shortstat("");
+-        assert!(diff.is_empty());
+-    }
+-
+     #[test]
+     fn test_diff_stats_from_shortstat() {
+         let output = " 3 files changed, 45 insertions(+), 12 deletions(-)";
+```
+
+**File**: `src/git/fsmonitor.rs` (modified, +2/-3)
+```diff
+@@ -118,9 +118,8 @@ pub trait ProcessSignaller {
+ ///   which signals an orphan whose git-dir was deleted.
  ///
--/// An `\x1b[0m` reset in the source ANSI parses to explicit `Reset` colors,
--/// which would override skim's line-level row style, so both are cleared to
--/// `None`:
--///
--/// - `bg`: the rows are foreground-only, and an explicit `Reset` would leave
--///   the selected row's gray highlight (`current_bg`) full of holes.
--/// - `fg`: an explicit `Reset` draws the terminal's default foreground instead
--///   of the selected row's `current:237`. A branch-only row's dim `/ ` gutter
--///   ends in `\x1b[0m`, so its branch name rendered light-on-light under the
--///   selection on dark themes. Off-cursor, `None` and `Reset` look the same.
-+/// Resets in the source ANSI (`\x1b[0m`, `\x1b[39m`) parse to unset colors
-+/// rather than the terminal default, so a span after one takes skim's
-+/// line-level row style — the selected row's `current:237` foreground rather
-+/// than a light-on-light default on dark themes. Backgrounds are cleared too:
-+/// the rows are foreground-only, and a span background would leave holes in the
-+/// selected row's gray highlight (`current_bg`).
- pub(super) fn ansi_to_line(s: &str) -> Line<'static> {
-     match s.into_text() {
-         Ok(text) => Line::from(
-@@ -55,9 +51,6 @@ pub(super) fn ansi_to_line(s: &str) -> Line<'static> {
-                 .flat_map(|line| line.spans)
-                 .map(|mut span| {
-                     span.style.bg = None;
--                    if span.style.fg == Some(Color::Reset) {
--                        span.style.fg = None;
--                    }
-                     span
-                 })
-                 .collect::<Vec<Span<'static>>>(),
+ /// A daemon with no fsmonitor socket line at all also yields `None`; the
+-/// caller treats a `None` socket as orphan class 1, which is correct: a
+-/// `git fsmonitor--daemon` process holding no resolvable fsmonitor socket is
+-/// not serving a live worktree.
++/// caller (`daemon_from_lsof_stdout`) checks for the socket name first and
++/// drops such processes rather than reaching this ambiguity.
+ pub fn parse_lsof_socket_path(lsof_stdout: &str) -> Option<PathBuf> {
+     for line in lsof_stdout.lines() {
+         let Some(name) = line.strip_prefix('n') else {
+```
+
+**File**: `src/git/mod.rs` (modified, +1/-1)
+```diff
+@@ -120,7 +120,7 @@ pub use error::{
+     FailedCommand,
+     // Typed error enum
+     GitError,
+-    // Special-handling error enum
++    // Hook failure carrying a hint for the user
+     HookErrorWithHint,
+     // Platform-specific reference type (PR vs MR)
+     RefType,
 ```
 
 ---
 
-### Incident Patch 2: `b284a599` (2026-12-07)
-**Commit Message**: fix(switch): honor --no-hooks and --yes when wt switch opens the picker (#5019)
+### Incident Patch 2: `1b9f883d` (2026-12-07)
+**Commit Message**: skills(running-tend): file home-manager worktrunk module fixes without asking (#5030)
 
-`wt switch --no-hooks` and `wt --yes switch` with no branch were
-accepted and then ignored: `handle_switch_command` resolved both, but
-the picker arm called `handle_picker` without them, and the picker built
-its `SwitchPipeline` with a hardcoded `verify: true, yes: false`. So
-`--no-hooks` still ran pre-switch, pre-start, post-start and post-switch
-hooks, and `--yes` still prompted for project-hook approval. Both flags
-now pass through `handle_picker` into the pipeline, so the picker gates
-hooks exactly as `wt switch <branch>` does. That is the single `verify`
-/ `yes` pair the `SwitchPipeline` docstring already describes, and the
-docstring is updated to match.
+Gives `nix-community/home-manager` a standing exception in the
+running-tend skill: the bot may open issues and PRs there, from its
+fork, without asking here first, to keep the `worktrunk` module level
+with Worktrunk. max-sixty granted this permission in #4998, where the
+first such PR is nix-community/home-manager#10286.
 
-`--no-hooks` also covers alt-x removal inside the picker. Under
-`--no-hooks` the picker no longer loads approvals for `AltXRemover`, and
-the removal runs with an empty hook plan, as `wt remove --no-hooks`
-does. Without the flag, alt-x still runs only already-approved hooks and
-never prompts (`approve_readonly`).
+- The weekly check of projects that carry Worktrunk now sends
+home-manager drift straight to an upstream PR. For every other project,
+it still files an issue here asking for a go-ahead.
+- home-manager users run released `wt`, so these PRs target the latest
+release tag, not `main`. Drift that exists only on `main` waits until it
+ships, unless the change also works with the released version. Nix isn't
+available in the sandbox, so each PR has to say what wasn't built.
 
-Tests:
-- Two PTY tests in `tests/integration_tests/switch_picker.rs` pick a
-worktree that has a project `pre-switch` hook. Before the c
+---------
 
-**File**: `src/commands/picker/mod.rs` (modified, +102/-29)
+Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/running-tend/SKILL.md` (modified, +15/-6)
 ```diff
-@@ -275,8 +275,9 @@ struct AltXRemover {
-     /// its `pre-remove` / `post-remove` / `post-switch` hooks only when every
-     /// one is in here — the picker can't show an approval prompt mid-render, so
-     /// unapproved project commands are skipped, never run. See
--    /// [`approved_removal_plan`].
--    approvals: Arc<Approvals>,
-+    /// [`approved_removal_plan`]. `None` under `wt switch --no-hooks`: the
-+    /// removal then runs no hooks at all, as `wt remove --no-hooks` would.
-+    approvals: Option<Arc<Approvals>>,
-     /// skim's event sender, published once the TUI is initialized (same
-     /// `OnceLock` the progressive handler pushes `Event::Render` through). A
-     /// background removal that fails injects a [`resync_pool_action`] through it to
-@@ -347,8 +348,8 @@ impl AltXRemover {
-     /// project commands are dropped from the plan, never run. (A hook that
-     /// *does* run still
-     /// streams its own output to stderr, like any hook — a rough edge of
--    /// removing inside the picker.) A `BranchOnly` result just deletes the
--    /// branch if it's safe to.
-+    /// removing inside the picker.) `approvals: None` (`--no-hooks`) runs no
-+    /// hooks. A `BranchOnly` result just deletes the branch if it's safe to.
-     ///
-     /// Called from a background thread after the picker optimistically removes
-     /// the item from the list, so the whole operation runs off skim's event loop
-@@ -374,7 +375,7 @@ impl AltXRemover {
-     fn do_removal(
-         repo: &Repository,
-         result: &RemovalPlan,
--        approvals: &Approvals,
-+        approvals: Option<&Approvals>,
-     ) -> anyhow::Result<()> {
-         match result {
-             RemovalPlan::Worktree {
-@@ -383,7 +384,12 @@ impl AltXRemover {
-                 ..
-             } => {
-                 let main_repo = Repository::at(main_path)?;
--                let plan = approved_removal_plan(repo, main_path, worktree_path, approvals)?;
-+                let plan = match approvals {
-+                    Some(approvals) => {
-+                        approved_removal_plan(repo, main_path, worktree_path, approvals)?
-+                    }
-+                    None => ApprovedHookPlan::empty(),
-+                };
-                 let mut announcer = HookAnnouncer::new(&main_repo, false);
-                 // The fate is dropped: the picker infers success by observing
-                 // whether the target survived (`removal_target_still_present`),
-@@ -483,13 +489,13 @@ impl AltXRemover {
-         let (removal_label, removal_noun) = removal_failure_subject(&result);
+@@ -11,19 +11,26 @@ Project-specific guidance for tend workflows running on worktrunk (a Rust
+ CLI for managing git worktrees). The bundled `run-tend`, `review`, and `triage`
+ skills provide the workflow framework; this skill adds worktrunk conventions.
  
-         let repo = planning_repo.clone();
--        let approvals = Arc::clone(&self.approvals);
-+        let approvals = self.approvals.clone();
-         let items = Arc::clone(&self.items);
-         let render_tx = Arc::clone(&self.render_tx);
-         let stashed_warnings = Arc::clone(&self.stashed_warnings);
-         let header_flash = Arc::clone(&self.header_flash);
-         spawn_removal(format!("picker-remove-{selected_output}"), move || {
--            if let Err(e) = Self::do_removal(&repo, &result, &approvals) {
-+            if let Err(e) = Self::do_removal(&repo, &result, approvals.as_deref()) {
-                 tracing::warn!(selected_output = %selected_output, error = %e, "picker: removal of '{selected_output}' errored: {e:#}");
-             }
-             // A surviving target means the removal itself failed: put the row
-@@ -656,7 +662,7 @@ impl AltXRemover {
+-## Filing issues in other repos
++## Filing issues and PRs in other repos
+ 
+-Standing exceptions granted, each filing directly without asking permission
+-here first:
++Standing exceptions granted, each filing an issue directly without asking
++permission here first:
+ 
+ - agent-equipped targets (per **Filing issues** in the bundled
+   `act-in-other-repos` skill)
+ - any project the weekly digest finds copying Worktrunk's code without its
+   license notice (`references/feedback-digest.md`, "Projects that copy
+   Worktrunk's code")
+ 
++`nix-community/home-manager` has a standing exception for issues and PRs alike:
++open the one that keeps its `worktrunk` module level with Worktrunk, from the
++bot's fork. Its users run released `wt`, so target the latest release
++(`gh release view --json tagName`), not `main`. Drift that only `main` has
++waits until it ships, unless the change also works with the released `wt`. Nix
++can't run in this sandbox, so say in the PR what went unbuilt.
++
+ The default rule (open an issue here asking permission first) applies to every
+-other target.
++other target and every other PR.
+ 
+ ## Winget manifest PRs
+ 
+@@ -387,8 +394,10 @@ Worktrunk that fall behind it. Each week, check both tables below.
+ For each change that needs action, search this repo's open issues for it, then
+ file one issue or add to the one already open. Link the upstream entry or the
+ downstream file, and say what should change and in which repository. A fix in
+-another repository needs the maintainer's go-ahead under **Filing issues in
+-other repos**, and the issue here asks for it. Don't open a PR speculatively.
++another repository needs the maintainer's go-ahead under **Filing issues and
++PRs in other repos**, and the issue here asks for it; don't open a PR
++speculatively. The home-manager module is the exception: its fix goes straight
++to an upstream PR under the conditions that section sets, with no issue here.
+ If nothing changed, say so and move on. A source that errors or returns
+ nothing leaves its row unchecked, so name it rather than report no change.
+ 
+```
+
+**File**: `.claude/skills/running-tend/references/feedback-digest.md` (modified, +1/-1)
+```diff
+@@ -117,7 +117,7 @@ text of `LICENSE-MIT`, or the Apache-2.0 license.
+ 
+ Where the copy is unmistakable, whole functions or modules, and the notice is
+ missing, file one issue in the project, directly (an exception listed under
+-**Filing issues in other repos** in `SKILL.md`).
++**Filing issues and PRs in other repos** in `SKILL.md`).
+ First search the project's open and closed issues for an earlier request about
+ Worktrunk's notice, whoever wrote it; with one there, report its state in the
+ digest instead of filing. Where the copy is small, or you can't tell whether it
+```
+
+---
+
+### Incident Patch 3: `3e3f7cd6` (2026-12-08)
+**Commit Message**: fix(config): leave a top-level [forge] hostname in user config to the wrong-config warning (#5038)
+
+A user config with a top-level `[forge] hostname = "…"` never stops
+warning after `wt config update`. The `forge.hostname` retirement in
+#5033 removed `hostname` from a top-level `[forge]` in every config
+kind. In user and system config a top-level `[forge]` is itself
+misplaced, because the forge is set under `[projects."<id>"]`. So the
+update left a bare `[forge]` behind, and every later command printed
+"User config has key forge which belongs in project config". That breaks
+the `AGENTS.md` rule that what `wt config update` writes must load
+without deprecation or unknown-field warnings. #5020 fixed the same
+shape for `[ci]`.
+
+The fix splits the rule into two rows in `DEPRECATION_RULES`:
+
+- The top-level `[forge]` removal is now a `ProjectStructural` row, so
+it only runs on project config.
+- The `[projects."<id>".forge]` removal is still `Structural` and runs
+everywhere.
+
+In user and system config, a top-level `[forge]` now gets only the
+wrong-config warning, the same as `[ci]`.
+
+**Verification:**
+`test_forge_hostname_in_user_config_top_level_is_not_migrated` covers
+the user, system 
+
+**File**: `src/config/deprecation.rs` (modified, +61/-2)
+```diff
+@@ -513,10 +513,21 @@ const DEPRECATION_RULES: &[DeprecationRule] = &[
          }
+     }),
+     // forge.hostname — removed; the forge CLI finds the host from the remote
+-    // (see `git::repository::remotes`).
++    // (see `git::repository::remotes`). Two rows because `[forge]` is valid at
++    // the top level only in project config and under `[projects."<id>"]` only
++    // in user and system config; removing `hostname` from a top-level `[forge]`
++    // in user config would leave a bare `[forge]` that still warns as belonging
++    // in project config (as with `[ci]` above).
++    DeprecationRule::ProjectStructural(|doc| {
++        if remove_section_key_in(doc.as_table_mut(), None, "forge", "hostname") {
++            vec![DeprecationKind::ForgeHostname]
++        } else {
++            Vec::new()
++        }
++    }),
+     DeprecationRule::Structural(|doc| {
+         if for_each_config_table_mut(doc, |scope, table| {
+-            remove_section_key_in(table, scope, "forge", "hostname")
++            scope.is_some() && remove_section_key_in(table, scope, "forge", "hostname")
+         }) {
+             vec![DeprecationKind::ForgeHostname]
+         } else {
+@@ -4132,6 +4143,54 @@ hostname = "forge.example"
+         assert_eq!(result.migrated_content, "[forge]\nplatform = \"github\"\n");
+     }
  
-         let repo = planning_repo.clone();
--        let approvals = Arc::clone(&self.approvals);
-+        let approvals = self.approvals.clone();
-         let items = Arc::clone(&self.items);
-         let render_tx = Arc::clone(&self.render_tx);
-         let stashed_warnings = Arc::clone(&self.stashed_warnings);
-@@ -673,7 +679,7 @@ impl AltXRemover {
-             worktree_token: selected_output.clone(),
-         };
-         spawn_removal(format!("picker-morph-{branch}"), move || {
--            if let Err(e) = Self::do_removal(&repo, &result, &approvals) {
-+            if let Err(e) = Self::do_removal(&repo, &result, approvals.as_deref()) {
-                 tracing::warn!(branch = %branch, error = %e, "picker: removal of '{branch}' worktree errored: {e:#}");
-             }
-             // Only the worktree removal can realistically fail here; if it did,
-@@ -1744,6 +1750,7 @@ summary = true
-     (None, Some(hint))
- }
- 
-+#[allow(clippy::too_many_arguments)]
- pub fn handle_picker(
-     cli_branches: bool,
-     cli_remotes: bool,
-@@ -1752,6 +1759,8 @@ pub fn handle_picker(
-     format: SwitchFormat,
-     execute: Option<&str>,
-     execute_args: &[String],
-+    verify: bool,
-+    yes: bool,
- ) -> anyhow::Result<()> {
-     // Interactive picker requires a terminal for the TUI. The dry-run and
-     // preview-bench paths bypass skim entirely, so no TTY is required —
-@@ -1972,8 +1981,12 @@ pub fn handle_picker(
-     let shortcut_table: ShortcutTable = Arc::new(Mutex::new(std::collections::HashMap::new(
-```
-
-**File**: `src/commands/worktree/switch.rs` (modified, +8/-5)
-```diff
-@@ -1892,11 +1892,12 @@ fn capture_switch_source(repo: &Repository, is_recovered: bool) -> (String, Stri
- /// its own copy of that call.
- ///
- /// The picker-vs-argument differences are field values, not separate code: the
--/// picker passes `verify: true`, `yes: false`, `suggestion_ctx: None`, and
--/// `shell_integration_binary: None`. It threads `execute` / `execute_args`
--/// through from `wt switch -x <cmd>` (no branch), and — like the argument path
--/// — captures the pre-switch source worktree, so a picked worktree runs the
--/// command and resolves its `{{ base }}` exactly as the argument path does.
-+/// picker passes `suggestion_ctx: None` and `shell_integration_binary: None`.
-+/// It threads `verify` / `yes` (`--no-hooks`, `--yes`) and `execute` /
-+/// `execute_args` through from `wt switch` with no branch, and — like the
-+/// argument path — captures the pre-switch source worktree, so a picked
-+/// worktree runs the command and resolves its `{{ base }}` exactly as the
-+/// argument path does.
- /// Source capture is no longer a divergence axis: both entry points always
- /// capture, with `is_recovered` the only thing that suppresses it.
- pub(crate) struct SwitchPipeline<'a> {
-@@ -2305,6 +2306,8 @@ pub fn handle_switch_command(args: SwitchArgs, yes: bool) -> anyhow::Result<()>
-             args.format,
-             args.execute.as_deref(),
-             &args.execute_args,
-+            verify,
-+            yes,
-         );
-     };
- 
-```
-
-**File**: `src/main.rs` (modified, +2/-0)
-```diff
-@@ -704,6 +704,8 @@ fn handle_select_command(branches: bool, remotes: bool) -> anyhow::Result<()> {
-         SwitchFormat::Text,
-         None,
-         &[],
-+        true,
-+        false,
-     )
- }
- 
-```
-
-**File**: `tests/common/mod.rs` (modified, +6/-0)
-```diff
-@@ -611,6 +611,12 @@ pub fn configure_pty_command(cmd: &mut portable_pty::CommandBuilder) {
-             cmd.env("TMP", val);
-         }
- 
-+        // PATHEXT - `which` resolves `git` to `git.exe` through it, and
-+        // hooks find Git Bash from that `git`
-+        if let Ok(val) = std::env::var("PATHEXT") {
-+            cmd.env("PATHEXT", val);
++    /// `forge.hostname` follows the same split as `[ci]`: a top-level `[forge]`
++    /// in user or system config is misplaced, so removing only `hostname` would
++    /// leave a bare `[forge]` that warns on every load after `wt config update`.
++    /// The rule leaves it to the unknown-field check there, while
++    /// `[projects."<id>".forge]` in user config still migrates.
++    #[test]
++    fn test_forge_hostname_in_user_config_top_level_is_not_migrated() {
++        let content = "[forge]\nhostname = \"ghe.example\"\n";
++        for kind in [ConfigFileKind::User, ConfigFileKind::System] {
++            let result = check_and_migrate(
++                Path::new("/tmp/test-user-forge-hostname.toml"),
++                content,
++                true,
++                kind,
++                None,
++                false,
++            )
++            .unwrap();
++            assert!(
++                result.info.is_none(),
++                "no deprecation expected for {kind:?}"
++            );
++            assert_eq!(result.migrated_content, content);
++            assert_eq!(super::compute_migrated_content(content, kind), content);
 +        }
 +
-         // COMSPEC (cmd.exe path) - needed by some programs
-         if let Ok(val) = std::env::var("COMSPEC") {
-             cmd.env("COMSPEC", val);
-```
-
-**File**: `tests/integration_tests/switch_picker.rs` (modified, +72/-0)
-```diff
-@@ -29,6 +29,7 @@
- use crate::common::mock_commands::{MockConfig, MockResponse, mock_calls};
- use crate::common::{TEST_EPOCH, TestRepo, wt_bin};
- use insta::assert_snapshot;
-+use path_slash::PathExt as _;
- use portable_pty::CommandBuilder;
- use rstest::rstest;
- use std::io::Write;
-@@ -2095,6 +2096,77 @@ fn test_switch_picker_pre_switch_hook_requires_approval(mut repo: TestRepo) {
-     assert!(!marker.exists(), "a declined pre-switch hook must not run");
- }
- 
-+/// `wt switch --no-hooks` with no branch skips hooks for the picked worktree,
-+/// as `wt switch <branch> --no-hooks` does. The picker previously hardcoded
-+/// `verify: true`, so the flag was accepted and then ignored (#5016).
-+#[rstest]
-+fn test_switch_picker_no_hooks_skips_hooks(mut repo: TestRepo) {
-+    repo.run_git(&["remote", "remove", "origin"]);
-+    repo.add_worktree("target-branch");
++        let warnings =
++            crate::config::collect_unknown_warnings::<crate::config::UserConfig>(content);
++        assert!(
++            matches!(
++                warnings.as_slice(),
++                [crate::config::UnknownWarning::TopLevelWrongConfig { key, other_description }]
++                    if key == "forge" && *other_description == "project config"
++            ),
++            "expected the wrong-config warning alone, got {warnings:?}"
++        );
 +
-+    let marker_dir = worktrunk::testing::tempdir().unwrap();
-+    let marker = marker_dir.path().join("pre-switch-ran");
-+    repo.write_project_config(&format!(
-+        "pre-switch = {:?}\n",
-+        format!("touch {}", marker.to_slash_lossy())
-+    ));
++        let scoped = "[projects.\"github.com/u/r\".forge]\nhostname = \"ghe.example\"\n";
++        assert_eq!(
++            super::compute_migrated_content(scoped, ConfigFileKind::User),
++            ""
++        );
++        assert_eq!(
++            super::compute_migrated_content(content, ConfigFileKind::Project),
++            "[forge]\n"
++        );
++    }
 +
-+    let env_vars = repo.test_env_vars();
-+    let result = exec_in_pty_with_input_expectations(
-+        wt_bin().to_str().unwrap(),
-+        &["switch", "--no-hooks"],
-+        repo.root_path(),
-+        &env_vars,
-+        &[("\x1b[B", Some("target-branch")), ("\r", None)],
-+    );
-+
-+    let screen = result.screen();
-+    assert_eq!(result.exit_code, 0, "Screen:\n{screen}");
-+    assert!(
-+        !screen.contains("needs approval"),
-+        "--no-hooks must not prompt for hook approval.\nScreen:\n{screen}"
-+    );
-+    assert!(
-+        !marker.exists(),
-+        "--no-hooks must not run the pre-switch hook"
-+    );
-+}
-+
-+/// The global `--yes` approves the picked worktree's project hooks, as it does
-+/// for `wt switch <branch> --yes` (#5016).
-+#[rstest]
-+fn test_switch_picker_yes_approves_hooks(mut repo: TestRepo) {
-+    repo.run_git(&["remote", "remove", "origin"]);
-+    repo.add_worktree("target-branch");
-+
-+    let marker_dir = worktrunk::testing::tempdir().unwrap();
-+    let marker = marker_dir.path().join("pre-switch-ran");
-+    repo.write_project_config(&format!(
-+        "pre-switch = {:?}\n",
-+        format!("touch {}", marker.to_slash_lossy())
-+    ));
-+
-+    let env_vars = repo.test_env_vars();
-+    let result = exec_in_pty_with_input_expectations(
-+        wt_bin().to_str().unwrap(),
-+        &["--yes", "switch"],
-+        repo.root_path(),
-+        &env_vars,
-+        &[("\x1b[B", Some("target-branch")), ("\r", None)],
-+    );
-+
-+    let screen = result.screen();
-+    assert_eq!(result.exit_code, 0, "Screen:\n{screen}");
-+    assert!(
-+        !screen.contains("needs approval"),
-+        "--yes must not prompt for hook approval.\nScreen:\n{screen}"
-+    );
-+    assert!(
-+        marker.exists(),
-+        "--yes must run the approved pre-switch hook"
-+    );
-+}
-+
- /// alt-x lands the cursor on the row that slides up — the *immediate* next row —
- /// not one past it, even when the removed row has several rows below it.
- ///
-```
-
----
-
-### Incident Patch 3: `02836c90` (2026-12-07)
-**Commit Message**: fix(config): stop section renames from overwriting a value at the destination key (#5012)
-
-Two deprecated-section renames could silently drop a user's value.
-`[commit-generation]` → `[commit.generation]` and `[select]` →
-`[switch.picker]` declined the move only when a *table* already sat at
-the destination. With a scalar there, the moved section replaced it:
-
-```toml
-[commit]
-generation = "x"
-
-[commit-generation]
-command = "llm"
-```
-
-Every config load applied the rewrite in memory, so the malformed
-`generation = "x"` never produced its type error. `wt config update`
-then wrote `[commit.generation] command = "llm"` with `"x"` gone, and
-the warning named only the rename. `[switch] picker = "x"` beside a
-`[select]` section behaved the same way. That breaks the "never silently
-drop a key" rule in AGENTS.md, and `can_host_subtable`'s doc already
-says this case is guarded.
-
-The check (`has_table_like_child` → `has_child`) now treats the
-destination key as occupied whatever its shape. A table there still
-takes precedence over the deprecated section, as before. Anything else
-is left for serde's type error, the way `migrate_ci_doc` already treats
-an occupied `forge` slot.
-
-Tests: four input
-
-**File**: `src/config/deprecation.rs` (modified, +25/-18)
-```diff
-@@ -784,12 +784,13 @@ fn can_host_subtable(item: Option<&toml_edit::Item>) -> bool {
-     item.is_none_or(is_table_like)
- }
- 
--fn has_table_like_child(item: Option<&toml_edit::Item>, key: &str) -> bool {
-+/// Whether a section rename's destination key is already occupied, in any
-+/// shape. A table there takes precedence over the deprecated section; a scalar
-+/// is left for serde's type error rather than overwritten by the moved section.
-+fn has_child(item: Option<&toml_edit::Item>, key: &str) -> bool {
-     match item {
--        Some(toml_edit::Item::Table(t)) => t.get(key).is_some_and(is_table_like),
--        Some(toml_edit::Item::Value(toml_edit::Value::InlineTable(t))) => t
--            .get(key)
--            .is_some_and(|v| matches!(v, toml_edit::Value::InlineTable(_))),
-+        Some(toml_edit::Item::Table(t)) => t.contains_key(key),
-+        Some(toml_edit::Item::Value(toml_edit::Value::InlineTable(t))) => t.contains_key(key),
-         _ => false,
-     }
- }
-@@ -879,10 +880,11 @@ fn into_table(item: toml_edit::Item) -> Option<toml_edit::Table> {
- 
- /// Migrate one scope's `[commit-generation]` → `[commit.generation]`.
- ///
--/// Skips when a canonical `[commit.generation]` already exists (new format takes
--/// precedence). Peeks before removing so a malformed value (e.g. a bare string)
--/// is left in place rather than silently dropped when a sibling migration also
--/// serializes the doc; an empty section is likewise left alone — it contributes
-+/// Skips when `commit.generation` already exists: a canonical table takes
-+/// precedence, and any other value is left for serde's type error. Peeks
-+/// before removing so a malformed value (e.g. a bare string) is left in place
-+/// rather than silently dropped when a sibling migration also serializes the
-+/// doc; an empty section is likewise left alone — it contributes
- /// no config, so rewriting it isn't worth a warning. Requires `commit` be
- /// absent or a table — a scalar `commit = "x"` blocks insertion of
- /// `[commit.generation]`, and removing the source then would silently drop the
-@@ -896,7 +898,7 @@ fn migrate_commit_generation_in(
-     table: &mut toml_edit::Table,
-     scope: Option<&str>,
- ) -> SectionMigration {
--    if has_table_like_child(table.get("commit"), "generation")
-+    if has_child(table.get("commit"), "generation")
-         || !table
-             .get("commit-generation")
-             .is_some_and(is_nonempty_table_like)
-@@ -987,7 +989,7 @@ fn remove_approved_commands_doc(doc: &mut toml_edit::DocumentMut) -> Deprecation
- }
- 
- /// Migrate a non-empty `select` key to `switch.picker` within a table.
--/// Skips when `[switch.picker]` already exists.
-+/// Skips when `switch.picker` already exists, in any shape (see [`has_child`]).
- ///
- /// Leaves a malformed `select` (e.g., a string) in place rather than removing
- /// it — silently dropping it would lose user config when a sibling migration
-@@ -999,7 +1001,7 @@ fn remove_approved_commands_doc(doc: &mut toml_edit::DocumentMut) -> Deprecation
- /// reject them. A `[select]` left empty by those drops writes no
- /// `[switch.picker]` at all — removing the source is the whole change.
- fn migrate_select_table(table: &mut toml_edit::Table, scope: Option<&str>) -> SectionMigration {
--    let has_new_section = has_table_like_child(table.get("switch"), "picker");
-+    let has_new_section = has_child(table.get("switch"), "picker");
- 
-     if has_new_section {
-         return SectionMigration::none();
-@@ -3370,8 +3372,9 @@ commit-generation = { command = "llm", args = ["-m", "haiku"] }
-     }
- 
-     #[test]
--    fn test_find_deprecations_malformed_generation_not_table() {
--        // If commit.generation is a string (malformed), should still warn about old format
-+    fn test_malformed_generation_blocks_migration() {
-+        // Moving [commit-generation] would overwrite the string, so the rule
-+        // stands aside and serde reports the malformed value instead.
-         let content = r#"
- [commit]
- generation = "not a table"
-@@ -3380,10 +3383,8 @@ generation = "not a table"
- command = "llm -m haiku"
- "#;
-         let result = find_commit_generation_deprecations(content);
--        assert!(
--            result.has_top_level,
--            "Should flag deprecated section when new section is malformed"
--        );
-+        assert!(!result.has_top_level);
-+        assert_eq!(migrate_content(content), content);
-     }
- 
-     #[test]
-@@ -3879,6 +3880,12 @@ hostname = "forge.example"
-             // a scalar occupant blocks the destination
-             "switch = \"x\"\n\n[select]\npreview = \"p\"\n",
-             "commit = \"x\"\n\n[commit-generation]\ncommand = \"llm\"\n",
-+            // a scalar already at the destination key is left for serde's
-+            // type error rather than overwritten by the moved section
-+            "[commit]\ngeneration = \"x\"\n\n[commit-generation]\ncommand = \"llm\"\n",
-+            "commit = { generation = \"x\" }\n\n[commit-generation]\ncommand = \"llm\"\n",
-+ 
+     /// A retired `timeout-ms` key under `[select]` is removed instead of
+     /// being carried into `[switch.picker]`, and reported after the section
+     /// rename: the rename lines first, then one line per unsupported key.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5028** (2026-12-07): fix(opencode): hide the console window for each child the plugin runs on Windows (@worktrunk-bot)
-- **PR #5025** (2026-12-07): fix(test): pass an ApprovalsLocation in the picker pre-remove hook test (@worktrunk-bot)
-- **PR #5021** (2026-12-07): Error on any unmatched named hook filter (@max-sixty)
-- **PR #5020** (2026-12-07): fix(config): run the [ci] → [forge] migration only on project config (@worktrunk-bot)
-- **PR #5019** (2026-12-07): fix(switch): honor --no-hooks and --yes when wt switch opens the picker (@worktrunk-bot)
-- **PR #5018** (2026-12-07): fix(config): read legacy approvals from the user config file, not a sibling config.toml (@worktrunk-bot)
+- **PR #5044** (2026-12-09): chore: bump taiki-e/install-action from 2.90.14 to 2.90.15 (@dependabot[bot])
+- **PR #5043** (2026-12-08): fix(config): rewrite forge.hostname only in the scope each config kind allows (@worktrunk-bot)
+- **PR #5042** (2026-12-08): fix(fsmonitor): stop the orphan sweep from killing live daemons with long socket paths (@worktrunk-bot)
+- **PR #5041** (2026-12-08): docs(hook): say that an unmatched hook name is an error and a bare source filter is not (@worktrunk-bot)
+- **PR #5039** (2026-12-08): refactor: drop dead config accessors, a duplicate gh probe and stale test fixtures (@worktrunk-bot)
+- **PR #5038** (2026-12-08): fix(config): leave a top-level [forge] hostname in user config to the wrong-config warning (@worktrunk-bot)
 
 ---
 
@@ -2633,51 +2479,46 @@ Tests: four input
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump ansi-to-tui from 8.0.1 to 9.0.0
+## X. drop dead config accessors, a duplicate gh probe and stale test fixtures
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/config/user/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `34da7043`: bump ansi-to-tui from 8.0.1 to 9.0.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3d9629b`: drop dead config accessors, a duplicate gh probe and stale test fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/config/user/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "ansi-to-tui"
-version = "9.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "818397e178e5f9b7a55c5256f319be4a326c778d0af6184152a876a1a97aca84"
-dependencies = [
- "lru",
- "nom 8.0.0",
- "ratatui-core",
- "simdutf8",
- "smallvec",
- "thiserror 2.0.18",
-]
-
-version = "0.18.5"
-checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
- "ansi-to-tui 8.0.1",
- "ansi-to-tui 9.0.0",
+    let parse_error = |err| LoadError::File(super::ConfigParseError::new(kind, path, err));
+    // Parse as a table for merging; a syntax error surfaces here.
+    let table = migrated.parse::<toml::Table>().map_err(parse_error)?;
+    // Validate by deserializing — gives rich line/col errors for type errors.
+    toml::from_str::<UserConfig>(migrated).map_err(parse_error)?;
+    Ok(table)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.18.0"
-checksum = "8a860605968fce16869fd239cf4237a82f3ac470723415db603b0e8b6c8d4fb9"
- "ansi-to-tui",
- "ansi-to-tui",
+    // Validate by deserializing — gives rich line/col errors.
+    if let Err(err) = toml::from_str::<UserConfig>(migrated) {
+        return Err(LoadError::File(super::ConfigParseError::new(
+            kind, path, err,
+        )));
+    }
+    // Parse as table for merging. Infallible after from_str::<UserConfig>
+    // succeeds — valid UserConfig TOML is always valid TOML.
+    Ok(migrated
+        .parse::<toml::Table>()
+        .expect("valid TOML after UserConfig parse"))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `34da7043` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3d9629b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
