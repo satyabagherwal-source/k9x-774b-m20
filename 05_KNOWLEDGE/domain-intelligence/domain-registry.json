@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T18:36:06.513Z",
-  "total_records": 3728,
+  "last_updated": "2026-12-09T18:47:11.793Z",
+  "total_records": 3729,
   "domains": {
     "A": {
       "total": 38,
@@ -3732,7 +3732,7 @@
       ]
     },
     "L": {
-      "total": 55,
+      "total": 56,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3788,7 +3788,8 @@
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
         "DOM-L-5F84C305",
         "DOM-L-8AF77D82",
-        "DOM-L-3229544D"
+        "DOM-L-3229544D",
+        "DOM-L-C403A723"
       ]
     },
     "M": {
@@ -13119,8 +13120,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "ba90e24355ec95e4e79329621a8a76b39bfb197ab343c5bafc890760fb9291f3",
-      "created_at": "2026-12-09T18:07:15.420Z"
+      "content_hash": "9302bb4f069d86f27a1a506b61733f8f405e7178155877ece6eeea1ce988eb04",
+      "created_at": "2026-12-09T18:47:11.793Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -48455,8 +48456,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.2-Design Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-research-knowledge-intelligence-inclusionai.md",
       "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "content_hash": "219b64b73b853bd7f133aa8ffd132ba716109a206db0c4a67c9498b1d3752f63",
-      "created_at": "2026-12-05T02:45:27.181Z"
+      "content_hash": "4e491835ebe6c381b377384853cb7cfdd3eb41ba54014e9e865ae8b41cad9010",
+      "created_at": "2026-12-09T18:46:27.876Z"
     },
     "DOM-F-B48FD193": {
       "record_id": "DOM-F-B48FD193",
@@ -48512,8 +48513,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.2-design-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ming-image-0-2-design-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-inclusionai-ming-image-0.2-design-learnings",
-      "content_hash": "ceb54810f92de8b64301ecf1a2d9b814acc738655e9cdfc9fddc53e479b25829",
-      "created_at": "2026-12-05T02:45:38.533Z"
+      "content_hash": "e2013b1ce2b267eb3f3e8fce3d58161702463244a4b7697f3725390efdbc4cf8",
+      "created_at": "2026-12-09T18:47:10.772Z"
     },
     "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-abue-ammar-tinycast-core-invariants",
@@ -59650,8 +59651,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "repository": "mtkennerly/ludusavi",
-      "content_hash": "5581a2fc3c9c2d97d17ed7b27a9ca8bc74eab4a527c7a12214b23ef76c5f103c",
-      "created_at": "2026-12-08T08:01:02.588Z"
+      "content_hash": "fabcc3c8ed00416f44994460877e26977ab69cac504fa44c46688dce415ab92f",
+      "created_at": "2026-12-09T18:46:31.588Z"
     },
     "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-mtkennerly-ludusavi-learnings-core-invariants",
@@ -59659,8 +59660,8 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-learnings-deployment-operations-intelligence-mtkennerly-ludu.md",
       "repository": "mtkennerly-ludusavi-learnings",
-      "content_hash": "46009575447481a7b52a29fa89ee2785502c293e13e23e440fbfb611ef656932",
-      "created_at": "2026-12-08T08:01:42.837Z"
+      "content_hash": "3858cbe039f48a0da6f9e799583c531d9419e635d033b30d6b8188a1e24e264e",
+      "created_at": "2026-12-09T18:47:09.658Z"
     },
     "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-unsloth-qwen3-8-27b-gguf-core-invariants",
@@ -65331,6 +65332,48 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T18:07:12.102Z"
+    },
+    "DOM-L-C403A723": {
+      "record_id": "DOM-L-C403A723",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Merge remote-tracking branch 'origin/master' into fix/666-keep-backups-on-failur",
+      "content": "When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "035b364341767a1207d948d907bef47b52e5904a6df8271b600759b398652f7b",
+      "summary": "Prevents defects observed in production commit `7a2efa4d`: Merge remote-tracking branch 'origin/master' into fix/666-keep-backups-on-failure -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "provenance": {
+        "source_uri": "project://mtkennerly-ludusavi/mtkennerly-ludusavi-learnings.md",
+        "source_version": "9917157d",
+        "observed_at": "2026-12-09T18:46:29.547Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mtkennerly-ludusavi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mtkennerly-ludusavi"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T18:47:07.864Z"
     }
   }
 }

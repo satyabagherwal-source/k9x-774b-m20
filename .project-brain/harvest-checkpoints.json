@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T18:35:59.392Z",
+  "last_updated": "2026-12-09T18:46:31.012Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7536,14 +7536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mtkennerly-ludusavi",
-      "content_hash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
-      "verified_at": "2026-12-08T08:01:01.835Z",
+      "content_hash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
+      "verified_at": "2026-12-09T18:46:31.011Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:01:01.835Z"
+      "last_updated": "2026-12-09T18:46:31.011Z"
     },
     "nativewind/nativewind": {
       "repository": "nativewind/nativewind",
@@ -20571,14 +20571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "content_hash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
-      "verified_at": "2026-12-05T02:45:26.869Z",
+      "content_hash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
+      "verified_at": "2026-12-09T18:46:27.594Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:45:26.869Z"
+      "last_updated": "2026-12-09T18:46:27.594Z"
     },
     "ai-sage/GigaChat4-708B-A41B": {
       "repository": "ai-sage/GigaChat4-708B-A41B",

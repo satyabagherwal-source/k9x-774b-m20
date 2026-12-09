@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T18:07:12.154Z",
+  "updated_at": "2026-12-09T18:47:07.905Z",
   "statistics": {
-    "total_nodes": 856,
-    "total_edges": 317,
+    "total_nodes": 857,
+    "total_edges": 318,
     "domain_distribution": {
       "D": 464,
       "M": 1,
       "H": 193,
       "J": 27,
       "K": 70,
-      "L": 17,
+      "L": 18,
       "G": 1,
       "F": 50,
       "B": 9,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 308,
+      "CONSTRAINED_BY_ARCHITECTURE": 309,
       "VERIFIED_BY_TEST": 5,
       "STYLED_BY_DESIGN": 4
     }
@@ -19095,6 +19095,29 @@
       ],
       "created_at": "2026-12-09T18:07:12.153Z",
       "updated_at": "2026-12-09T18:07:12.153Z"
+    },
+    "DOM-L-C403A723": {
+      "id": "DOM-L-C403A723",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Merge remote-tracking branch 'origin/master' into fix/666-keep-backups-on-failur",
+      "summary": "Prevents defects observed in production commit `7a2efa4d`: Merge remote-tracking branch 'origin/master' into fix/666-keep-backups-on-failure -> When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/conc",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mtkennerly-ludusavi/mtkennerly-ludusavi-learnings.md",
+        "source_version": "9917157d",
+        "observed_at": "2026-12-09T18:46:29.547Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mtkennerly-ludusavi)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-09T18:47:07.905Z",
+      "updated_at": "2026-12-09T18:47:07.905Z"
     }
   },
   "edges": [
@@ -22267,6 +22290,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-F3FB48D1 [H] with Domain M",
       "created_at": "2026-12-09T18:07:12.154Z"
+    },
+    {
+      "id": "EDGE-DC7853BE2D17",
+      "sourceId": "DOM-L-C403A723",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-C403A723 [L] with Domain G",
+      "created_at": "2026-12-09T18:47:07.905Z"
     }
   ]
 }

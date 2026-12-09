@@ -17619,3 +17619,6 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `f3046a93` | Multi-dimensional audit evidence | 2026-12-09T18:35:54.257Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `0dcca004` | Multi-dimensional audit evidence | 2026-12-09T18:35:56.748Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c6a84ee9` | Multi-dimensional audit evidence | 2026-12-09T18:35:59.382Z |
+| `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T18:46:27.585Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `9917157d` | Multi-dimensional audit evidence | 2026-12-09T18:46:31.003Z |
+| `learn-dom-l-c403a723` | `project://mtkennerly-ludusavi` | `9917157d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md` | 2026-12-09T18:47:07.909Z |

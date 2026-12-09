@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:35:59.388Z",
-  "total_cycles_completed": 16608,
-  "total_learnings_persisted": 16608,
-  "total_rules_promoted": 14291,
+  "last_updated": "2026-12-09T18:46:31.009Z",
+  "total_cycles_completed": 16610,
+  "total_learnings_persisted": 16610,
+  "total_rules_promoted": 14292,
   "history": [
-    {
-      "timestamp": "2026-12-09T04:09:14.121Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:09:22.401Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T04:09:26.066Z",
       "repository": "freenet/freenet-core",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T18:35:59.388Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:46:27.592Z",
+      "repository": "inclusionAI/Ming-Image-0.2-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:46:31.009Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

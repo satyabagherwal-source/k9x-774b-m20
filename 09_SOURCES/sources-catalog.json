@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "3fa6cd82",
+    "sourceVersion": "9917157d",
     "license": "MIT",
-    "contentHash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
-    "lastHarvestedAt": "2026-12-08T08:01:01.824Z",
+    "contentHash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
+    "lastHarvestedAt": "2026-12-09T18:46:31.003Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -13625,8 +13625,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.2-design",
     "license": "Open-Source",
-    "contentHash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
-    "lastHarvestedAt": "2026-12-05T02:45:26.860Z",
+    "contentHash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
+    "lastHarvestedAt": "2026-12-09T18:46:27.585Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design"
   },
   "hf-ai-sage-gigachat4-708b-a41b": {

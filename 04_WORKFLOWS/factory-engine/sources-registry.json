@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T18:36:03.227Z",
-    "lastVerified": "2026-12-09T18:36:03.227Z",
+    "lastChecked": "2026-12-09T18:46:39.037Z",
+    "lastVerified": "2026-12-09T18:46:39.037Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T17:55:20.029Z",
+    "lastChecked": "2026-12-09T18:46:39.027Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T17:55:20.029Z"
+    "lastVerified": "2026-12-09T18:46:39.027Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -380,12 +380,12 @@
     "lastVerified": "2026-12-09T10:12:27.792Z"
   },
   "nginx-kubernetes-ingress": {
-    "name": "nginx/kubernetes-ingress",
+    "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T20:01:57.638Z",
-    "lastVerified": "2026-12-08T20:01:57.638Z",
+    "lastChecked": "2026-12-09T18:46:31.725Z",
+    "lastVerified": "2026-12-09T18:46:31.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nginx-kubernetes-ingress",
@@ -394,7 +394,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b6cb934d"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1873,8 +1874,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T12:38:27.392Z",
-    "lastVerified": "2026-12-09T12:38:27.392Z",
+    "lastChecked": "2026-12-09T18:46:34.174Z",
+    "lastVerified": "2026-12-09T18:46:34.174Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -3297,9 +3298,9 @@
   "devhubapp-devhub": {
     "name": "devhub",
     "officialUrl": "https://github.com/devhubapp/devhub",
-    "lastChecked": "2026-12-06T19:07:47.758Z",
+    "lastChecked": "2026-12-09T18:46:29.396Z",
     "revisionIdentifier": "1d0d66a3",
-    "lastVerified": "2026-12-06T19:07:47.758Z"
+    "lastVerified": "2026-12-09T18:46:29.396Z"
   },
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
@@ -3311,9 +3312,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-08T18:05:07.100Z",
+    "lastChecked": "2026-12-09T18:46:36.569Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-08T18:05:07.100Z"
+    "lastVerified": "2026-12-09T18:46:36.569Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -4582,14 +4583,14 @@
     "officialUrl": "https://github.com/mtkennerly/ludusavi",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T08:00:49.060Z",
-    "lastVerified": "2026-12-08T08:00:49.060Z",
+    "lastChecked": "2026-12-09T18:46:29.542Z",
+    "lastVerified": "2026-12-09T18:46:29.542Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "3fa82efa34a54ecc49e9e333737a3c4de617ce02b1f87a464d27dd2e0d521385",
+    "contentHash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16016,12 +16017,12 @@
     "officialUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T02:45:25.922Z",
-    "lastVerified": "2026-12-05T02:45:25.922Z",
+    "lastChecked": "2026-12-09T18:46:26.785Z",
+    "lastVerified": "2026-12-09T18:46:26.785Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-    "contentHash": "60c29763d09e499853fb566f0f6117a341e8443ed7b09fca30d14c2656e43761",
+    "contentHash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

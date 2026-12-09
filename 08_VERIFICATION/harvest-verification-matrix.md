@@ -17586,3 +17586,6 @@
 | `CYCLE-20261209-Y68C` | `2026-12-09T18:35:54.252Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13196` | Yes (`29b793e2...`) |
 | `CYCLE-20261209-Y85K` | `2026-12-09T18:35:56.744Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13197` | Yes (`9e4b578e...`) |
 | `CYCLE-20261209-YA6P` | `2026-12-09T18:35:59.377Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13198` | Yes (`36fdcad0...`) |
+| `CYCLE-20261209-BQWS` | `2026-12-09T18:46:27.580Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`a4c75f78...`) |
+| `CYCLE-20261209-BTJO` | `2026-12-09T18:46:30.996Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13199` | Yes (`f5b5af02...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:47:07.909Z` | `mtkennerly-ludusavi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C403A723` [Domain L] | Yes (`035b3643...`) |

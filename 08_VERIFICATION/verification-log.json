@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-CYZF",
-    "timestamp": "2026-12-08T04:59:55.803Z",
-    "repository": "BoardUI/boardui",
-    "learningId": "learn-github-boardui-boardui",
-    "contentHash": "54ad680c60217d63396a5abcd66b47e1c6b37c133564abc06759963bc93cfa1c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-DAMQ",
-    "timestamp": "2026-12-08T05:00:10.898Z",
-    "repository": "Open-Source-Legal/OpenContracts",
-    "learningId": "learn-github-open-source-legal-opencontracts",
-    "contentHash": "b5fadbffa8e00e97b3776ec4718c7f467c21421d692d936ed596b10c0b35ee7f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-SC0O",
     "timestamp": "2026-12-08T05:11:52.536Z",
     "repository": "XHToken/Spark-X2.6-4B",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-BQWS",
+    "timestamp": "2026-12-09T18:46:27.580Z",
+    "repository": "inclusionAI/Ming-Image-0.2-Design",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
+    "contentHash": "a4c75f78a8080e11c8eafdb232029152bfddf00af63159780be826ee66c15c11",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-BTJO",
+    "timestamp": "2026-12-09T18:46:30.996Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "f5b5af02212008a7251f18b5a1d3b423e574df3d31120c4e9c074dd8ce5f897e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
