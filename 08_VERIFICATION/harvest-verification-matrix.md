@@ -17553,3 +17553,7 @@
 | `CYCLE-20261209-CX8H` | `2026-12-09T15:59:24.737Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13181` | Yes (`45c23ae2...`) |
 | `CYCLE-20261209-W8VZ` | `2026-12-09T16:14:26.303Z` | `ai-coustics/quail-voice-focus` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | Yes (`f99860f7...`) |
 | `CYCLE-20261209-WKDZ` | `2026-12-09T16:14:41.207Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13182` | Yes (`8af54225...`) |
+| `CYCLE-20261209-C05Q` | `2026-12-09T16:26:41.486Z` | `weightspacelabs/theta-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md` | Yes (`c7a51d0a...`) |
+| `CYCLE-20261209-C2BH` | `2026-12-09T16:26:44.285Z` | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md` | Yes (`eca0c865...`) |
+| `CYCLE-20261209-CATH` | `2026-12-09T16:26:55.301Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13183` | Yes (`bf8975a5...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T16:27:39.699Z` | `hf-weightspacelabs-theta-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B95950F9` [Domain D] | Yes (`92e04872...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:14:41.220Z",
-  "total_cycles_completed": 16577,
-  "total_learnings_persisted": 16577,
-  "total_rules_promoted": 14273,
+  "last_updated": "2026-12-09T16:26:55.314Z",
+  "total_cycles_completed": 16580,
+  "total_learnings_persisted": 16580,
+  "total_rules_promoted": 14274,
   "history": [
-    {
-      "timestamp": "2026-12-09T02:22:48.125Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:22:52.983Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T02:22:53.980Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T02:33:42.108Z",
       "repository": "Edge0/Edge0-145B-NVFP4",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T16:14:41.220Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:26:41.499Z",
+      "repository": "weightspacelabs/theta-3B",
+      "learningId": "learn-huggingface-weightspacelabs-theta-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:26:44.299Z",
+      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T16:26:55.314Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -23746,5 +23746,17 @@
     "qualityScore": 1811,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-09T13:56:50.549Z"
+  },
+  {
+    "name": "weightspacelabs/theta-3B",
+    "fullName": "weightspacelabs/theta-3B",
+    "url": "https://huggingface.co/weightspacelabs/theta-3B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: weightspacelabs/theta-3B (151 likes, 0 downloads)",
+    "likes": 151,
+    "downloads": 0,
+    "qualityScore": 1510,
+    "discoveredAt": "2026-12-09T16:24:25.940Z"
   }
 ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T16:14:49.338Z",
-  "total_records": 3720,
+  "last_updated": "2026-12-09T16:27:43.046Z",
+  "total_records": 3723,
   "domains": {
     "A": {
       "total": 38,
@@ -109,7 +109,7 @@
       ]
     },
     "D": {
-      "total": 1292,
+      "total": 1295,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1402,7 +1402,10 @@
         "DOM-D-70744FA0",
         "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva",
         "domain_intelligence-research-knowledge-intelligence-llamaindex-ocria-nano-core-invariants",
-        "DOM-D-1905D6B9"
+        "DOM-D-1905D6B9",
+        "domain_intelligence-research-knowledge-intelligence-weightspacelabs-theta-3b-core-invariants",
+        "DOM-D-B95950F9",
+        "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar"
       ]
     },
     "E": {
@@ -12031,8 +12034,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "6069745f9a5da80a63a299b6559da2739a7b62b2b6d1488dfbb7c2afd05cd8aa",
-      "created_at": "2026-12-08T17:42:07.434Z"
+      "content_hash": "ae0bb9abf5d59cb2f30bab6437f34e474f09073aedc1f8a9282036e06fe3c47d",
+      "created_at": "2026-12-09T16:26:56.158Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -29637,8 +29640,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "160e4fb7ded0e31dae8da8000b6ffa69ef71172f24349ca4fe272bb9d349f1f4",
-      "created_at": "2026-12-08T17:42:14.763Z"
+      "content_hash": "aff1782f88e39e65631d8ea2f547e966b2504435dcd272cce30beb2e8d90cac9",
+      "created_at": "2026-12-09T16:27:43.046Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -44300,8 +44303,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-research-knowledge-intelligence-or.md",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "content_hash": "9bd52f15073eda783e67d23900295acd86a9465658586b1315d35edae28a1447",
-      "created_at": "2026-12-05T00:45:58.240Z"
+      "content_hash": "52d28a82de2367f4dba50de682a54d9d2506a993c652c91adb48f831be47ce88",
+      "created_at": "2026-12-09T16:26:44.734Z"
     },
     "DOM-D-3B305647": {
       "record_id": "DOM-D-3B305647",
@@ -44351,8 +44354,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings-research-knowledge-intel.md",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
-      "content_hash": "31ee1093d79ffaf631a49f90d21939cfd2da801a371adbd847d55dd3dd9b817e",
-      "created_at": "2026-12-05T00:46:41.382Z"
+      "content_hash": "2780761f08822a5b2c3ed9db7bb0a5db1f73e4bb7b9dbb818d026454f3886b4e",
+      "created_at": "2026-12-09T16:27:41.289Z"
     },
     "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants",
@@ -65179,6 +65182,66 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T14:58:07.704Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-weightspacelabs-theta-3b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-weightspacelabs-theta-3b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: weightspacelabs/theta-3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-research-knowledge-intelligence-weightspacelabs-thet.md",
+      "repository": "weightspacelabs/theta-3B",
+      "content_hash": "ec508df9dd6d7f9c85fab494c480d9d7d8677e7346886bcad04b857959eeeca4",
+      "created_at": "2026-12-09T16:26:41.910Z"
+    },
+    "DOM-D-B95950F9": {
+      "record_id": "DOM-D-B95950F9",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): weightspacelabs/theta-3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/weightspacelabs/theta-3B](https://huggingface.co/weightspacelabs/theta-3B))  \n> **Source Version**: `hf-weightspa`  \n> **License**: Open-Source  \n> *",
+      "content_hash": "92e04872e57bc71e356ef26d59b63a13362341276b0f7351fd189ba0eb8bf365",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "provenance": {
+        "source_uri": "project://hf-weightspacelabs-theta-3b/hf-weightspacelabs-theta-3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T16:26:59.547Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-weightspacelabs-theta-3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-weightspacelabs-theta-3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T16:27:39.640Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-weightspacelabs-theta-3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-learnings-research-knowledge-intelligence-hf-weights.md",
+      "repository": "hf-weightspacelabs-theta-3b-learnings",
+      "content_hash": "12f039cd10ae2528bd75c39f90eed5ab380db6e02b13c4c7e210ecf33ef0f3ee",
+      "created_at": "2026-12-09T16:27:40.364Z"
     }
   }
 }

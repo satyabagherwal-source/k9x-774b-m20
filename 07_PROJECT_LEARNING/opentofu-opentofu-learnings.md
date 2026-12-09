@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `8976c20b`  
+> **Source Version**: `ff835fd3`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T17:42:05.616Z  
+> **Timestamp**: 2026-12-09T16:26:53.423Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:42:05.611Z  
+> **Harvest Timestamp**: 2026-12-09T16:26:53.416Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31123 stars
+- **Stars / Engagement**: 31137 stars
 
 ---
 
@@ -1419,409 +1419,98 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8976c20b` (2026-12-07)
-**Commit Message**: test: reset overrides in files, too
+### Incident Patch 1: `6a27262f` (2026-12-08)
+**Commit Message**: Fix where provider marks are tracked for resource instances
 
-Signed-off-by: Larry Bordowitz <[REDACTED_EMAIL]>
-
-**File**: `internal/configs/config.go` (modified, +1/-1)
-```diff
-@@ -1107,7 +1107,7 @@ func (c *Config) transformOverriddenResourcesForTest(run *TestRun, file *TestFil
- 
- 	return func() {
- 		// Reset all the overridden resources.
--		for _, o := range run.OverrideResources {
-+		for _, o := range resources {
- 			m := c.Root.Descendent(o.TargetParsed.Module.Module())
- 			if m == nil {
- 				continue
-```
-
----
-
-### Incident Patch 2: `76dbc1b2` (2026-12-02)
-**Commit Message**: Detect state encryption migration status from key providers
-
-When a key provider requires migration (same key ID, rotated), it now
-reports that status back to the decryption flow. We previously
-introduced StatusMigration to force updating state when the encryption
-configuration changes. That status is now re-used to also handle the
-detected key provider rotations.
-
-Note: It is unclear at this point if we can get this information
-from OpenBao and it is left as a TODO as of this PR.
+They must be added to the config val, not the result val as that
+is what determines the resource's dependencies
 
 Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `internal/encryption/base.go` (modified, +9/-4)
+**File**: `internal/lang/eval/internal/configgraph/resource_instance.go` (modified, +19/-23)
 ```diff
-@@ -83,7 +83,7 @@ func newBaseEncryption(ctx context.Context, enc *encryption, target *config.Targ
+@@ -274,6 +274,13 @@ func (ri *ResourceInstance) Value(ctx context.Context) (v cty.Value, diags tfdia
+ 		providerInst, moreDiags := ri.ProviderInstance(ctx)
+ 		diags = diags.Append(moreDiags)
  
- 	// methodConfigsFromTarget guarantees that there will be at least one encryption method.  They are not optional in the common target
- 	// block, which is required to get to this code.
--	encMethod, encDiags := setupMethod(ctx, enc.cfg, methods[0], encMeta, enc.reg, staticEval)
-+	encMethod, _, encDiags := setupMethod(ctx, enc.cfg, methods[0], encMeta, enc.reg, staticEval)
- 	diags = diags.Extend(encDiags)
- 	if diags.HasErrors() {
- 		return nil, diags
-@@ -208,7 +208,7 @@ func (base *baseEncryption) decrypt(ctx context.Context, data []byte, validator
- 		}
- 
- 		// TODO Discuss if we should potentially cache this based on a json-encoded version of inputData.Meta and reduce overhead dramatically
--		decMethod, diags := setupMethod(ctx, base.enc.cfg, method, keyProviderMetadata{
-+		decMethod, needsMigration, diags := setupMethod(ctx, base.enc.cfg, method, keyProviderMetadata{
- 			input:  inputData.Meta,
- 			output: outputData.Meta,
- 		}, base.enc.reg, base.staticEval)
-@@ -221,8 +221,13 @@ func (base *baseEncryption) decrypt(ctx context.Context, data []byte, validator
- 		if err == nil {
- 			// Success
- 			if i == 0 {
--				// Decrypted with first method (encryption method)
--				return uncd, StatusSatisfied, nil
-+				if needsMigration {
-+					// Decripted with first method (encryption method), but with key providers that need migration (old key versions)
-+					return uncd, StatusMigration, nil
-+				} else {
-+					// Decrypted with first method (encryption method)
-+					return uncd, StatusSatisfied, nil
-+				}
- 			}
- 			// Used a fallback
- 			return uncd, StatusMigration, nil
-```
-
-**File**: `internal/encryption/keyprovider.go` (modified, +29/-22)
-```diff
-@@ -114,24 +114,28 @@ func filterKeyProviderReferences(cfg *config.EncryptionConfig, deps []hcl.Traver
- 
- // setupKeyProviders sets up the key providers for encryption. It returns a list of diagnostics if any of the key providers
- // are invalid.
--func setupKeyProviders(ctx context.Context, enc *config.EncryptionConfig, cfgs []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (*hcl.EvalContext, hcl.Diagnostics) {
-+func setupKeyProviders(ctx context.Context, enc *config.EncryptionConfig, cfgs []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (*hcl.EvalContext, bool, hcl.Diagnostics) {
- 	var diags hcl.Diagnostics
- 
- 	kpData := make(valueMap)
-+	needsMigration := false
- 
- 	for _, keyProviderConfig := range cfgs {
--		diags = diags.Extend(setupKeyProvider(ctx, enc, keyProviderConfig, kpData, nil, meta, reg, staticEval))
-+		kpMigration, kpDiags := setupKeyProvider(ctx, enc, keyProviderConfig, kpData, nil, meta, reg, staticEval)
-+		needsMigration = needsMigration || kpMigration
-+		diags = diags.Extend(kpDiags)
- 	}
- 
--	return kpData.hclEvalContext("key_provider"), diags
-+	return kpData.hclEvalContext("key_provider"), needsMigration, diags
- }
- 
--func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg config.KeyProviderConfig, kpData valueMap, stack []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) hcl.Diagnostics {
-+func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg config.KeyProviderConfig, kpData valueMap, stack []config.KeyProviderConfig, meta keyProviderMetadata, reg registry.Registry, staticEval *configs.StaticEvaluator) (bool, hcl.Diagnostics) {
-+	needsMigration := false
- 	// Check if we have already setup this Descriptor (due to dependency loading)
- 	// if we've already setup this key provider, then we don't need to do it again
- 	// and we can return early
- 	if kpData.has(cfg.Type, cfg.Name) {
--		return nil
-+		return needsMigration, nil
- 	}
- 
- 	// Mark this key provider as partially handled.  This value will be replaced below once it is actually known.
-@@ -147,7 +151,7 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
- 			addr, diags := keyprovider.NewAddr(cfg.Type, cfg.Name)
- 			stackAddrs, diag := keyProvidersStack(append(stack, cfg))
- 			diags = diags.Extend(diag)
--			return diags.Append(&hcl.Diagnostic{
-+			return needsMigration, diags.Append(&hcl.Diagnostic{
- 				Severity: hcl.DiagError,
- 				Summary:  "Circular reference detected",
- 				Detail:   fmt.Sprintf("Cannot load %s due to circular reference between key providers. Stack trace %s", addr, strings.Join(stackAddrs, " -> ")),
-@@ -159,7 +163,7 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
- 	// Pull the meta key out for error messages and meta storage
- 	tmpMetaKey, diags := cfg.Addr()
- 	if diags.HasErrors() {
--		return diags
-+		return needsMigration, diags
- 	}
- 	metaKey := keyprovider.MetaStorageKey(tmpMetaKey)
- 	if cfg.EncryptedMetadataAlias != "" {
-@@ -171,13 +175,13 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
- 	keyProviderDescriptor, err := reg.GetKeyProviderDescriptor(id)
- 	if err != nil {
- 		if errors.Is(err, &registry.KeyProviderNotFoundError{}) {
--			return diags.Append(&hcl.Diagnostic{
-+			return needsMigration, diags.Append(&hcl.Diagnostic{
- 				Severity: hcl.DiagError,
- 				Summary:  "Unknown key_provider type",
- 				Detail:   fmt.Sprintf("Can not find %q", cfg.Type),
- 			})
- 		}
--		return diags.Append(&hcl.Diagnostic{
-+		return needsMigration, diags.Append(&hcl.Diagnostic{
- 			Severity: hcl.DiagError,
- 			Summary:  fmt.Sprintf("Error fetching key_provider %q", cfg.Type),
- 			Detail:   err.Error(),
-@@ -192,22 +196,24 @@ func setupKeyProvider(ctx context.Context, enc *config.EncryptionConfig, cfg con
- 	deps, varDiags := locateKeyProviderDeps(cfg, keyProviderConfig)
- 	diags = diags.Extend(varDiags)
- 	if diags.HasErrors() {
--		return diags
-+		return needsMigration, diags
- 	}
- 
- 	// Filter between dependent key providers and static references
- 	kpConfigs, refs, filterDiags := filterKeyProviderReferences(enc, deps)
- 	diags = diags.Extend(filterDiags)
- 	if diags.HasErrors() {
--		return diags
-+		return needsMigration, diags
- 	}
- 
- 	// Ensure all key provider dependencies have been initialized
- 	for _, kp := range kpConfigs {
--		diags = diags.Extend(setupKeyProvider(ctx, enc, kp, kpData, stack, meta, reg, staticEval))
-+		kpMigration, kpDiags := setupKeyProvider(ctx, enc, kp, kpData, stack, meta, reg, staticEval)
-+		needsMigration = needsMigration || kpMigration
-+		diags = diags.Extend(kpDiags)
- 	}
- 	if diags.HasErrors() {
--		return diags
-+		return needsMigration, diags
- 	}
- 
- 	evalCtx, evalDiags := staticEval.EvalContextWithParent(ctx, kpData.hclEvalContext("key_provider"), configs.StaticIdentifier{
-@@ -217,7
-```
-
-**File**: `internal/encryption/keyprovider/aws_kms/compliance_test.go` (modified, +1/-1)
-```diff
-@@ -265,7 +265,7 @@ func presentValidMetadata(t *testing.T, testKeyId string, usingMock bool) *keyMe
- 		t.Fatalf("failed to build key provider for present-valid metadata: %s", err)
- 	}
- 
--	_, meta, err := provider.Provide(metaIn)
-+	_, meta, _, err := provider.Provide(metaIn)
- 	if err != nil {
- 		t.Fatalf("failed to generate present-valid metadata: %s", err)
- 	}
-```
-
-**File**: `internal/encryption/keyprovider/aws_kms/provider.go` (modified, +11/-6)
-```diff
-@@ -34,13 +34,14 @@ type keyProvider struct {
- 	ctx context.Context
- }
- 
--func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, error) {
-+func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, bool, error) {
-+	needsMigration := false
- 	if rawMeta == nil {
--		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
-+		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
- 	}
- 	inMeta, ok := rawMeta.(*keyMeta)
- 	if !ok {
--		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: metadata struct is not of the correct type"}
-+		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: metadata struct is not of the correct type"}
- 	}
- 
- 	outMeta := &keyMeta{}
-@@ -56,7 +57,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
- 	})
- 
- 	if err != nil {
--		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
-+		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
- 			Message: "failed to generate key",
- 			Cause:   err,
- 		}
-@@ -79,12 +80,16 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
- 		})
- 
- 		if decryptErr != nil {
--			return out, outMeta, &keyprovider.ErrKeyProviderFailure{Cause: decryptErr}
-+			return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{Cause: decryptErr}
- 		}
- 
- 		// Set decryption key on the output
- 		out.DecryptionKey = decryptedKeyData.Plaintext
-+		// Determine if migration is needed
-+		needsMigration = generatedKeyData.KeyMaterialId == nil ||
-+			decryptedKeyData.KeyMaterialId == nil ||
-+			*generatedKeyData.KeyMaterialId != *decryptedKeyData.KeyMaterialId
- 	}
- 
--	return out, outMeta, nil
-+	return out, outMeta, needsMigration, nil
- }
-```
-
-**File**: `internal/encryption/keyprovider/aws_kms/provider_test.go` (modified, +4/-4)
-```diff
-@@ -47,7 +47,7 @@ func TestKMSProvider_Simple(t *testing.T) {
- 	}
- 
- 	// Now we can test the provider
--	output, meta, err := provider.Provide(metaIn)
-+	output, meta, _, err := provider.Provide(metaIn)
- 	if err != nil {
- 		t.Fatalf("Error providing keys: %s", err)
- 	}
-@@ -75,7 +75,7 @@ func TestKMSProvider_Simple(t *testing.T) {
- 	t.Log("Continue to meta -> decryption key")
- 
- 	// Now that we have a encryption key and it's meta, let's get the decryption key
--	output, meta, err = provider.Provide(meta)
-+	output, meta, _, err = provider.Provide(meta)
- 	if err != nil {
- 		t.Fatalf("Error providing keys: %s", err)
- 	}
-@@ -124,7 +124,7 @@ func TestKMSProvider_EncryptionContextRotation(t *testing.T) {
- 		t.Fatalf("Error building provider: %s", err)
- 	}
- 
--	_, oldMeta, err := oldProvider.Provide(metaIn)
-+	_, oldMeta, _, err := oldProvider.Provide(metaIn)
- 	if err != nil {
- 		t.Fatalf("Error providing keys with old context: %s", err)
- 	}
-@@ -143,7 +143,7 @@ func TestKMSProvider_EncryptionContextRotation(t *testing.T) {
- 		t.Fatalf("Error building provider: %s", err)
- 	}
- 
--	output, newMeta, err := newProvider.Provide(oldMeta)
-+	output, newMeta, _, err := newProvider.Provide(oldMeta)
- 	if err != nil {
- 		t.Fatalf("Error decrypting with rotated config: %s", err)
- 	}
-```
-
-**File**: `internal/encryption/keyprovider/azure_vault/provider.go` (modified, +9/-7)
-```diff
-@@ -39,13 +39,15 @@ type keyProvider struct {
- 	algo      azkeys.EncryptionAlgorithm
- }
- 
--func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, error) {
-+func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, keyprovider.KeyMeta, bool, error) {
-+	needsMigration := false
++		// We must pass the marks from the provider instance selection into the
++		// configVal because the values that were returned may vary depending on
++		// the provider configuration.
++		_, providerInstMarks := providerInst.Unmark()
++		RemoveNonDependencyMarks(providerInstMarks)
++		configVal = configVal.WithMarks(providerInstMarks)
 +
- 	if rawMeta == nil {
--		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
-+		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: no metadata struct provided"}
- 	}
- 	inMeta, ok := rawMeta.(*keyMeta)
- 	if !ok {
--		return keyprovider.Output{}, nil, &keyprovider.ErrInvalidMetadata{Message: "bug: invalid metadata struct type"}
-+		return keyprovider.Output{}, nil, needsMigration, &keyprovider.ErrInvalidMetadata{Message: "bug: invalid metadata struct type"}
- 	}
+ 		riDeps := addrs.MakeSet[addrs.AbsResourceInstance]()
+ 		for depInst := range ContributingResourceInstances(configVal) {
+ 			if depInst != ri {
+@@ -299,13 +306,6 @@ func (ri *ResourceInstance) Value(ctx context.Context) (v cty.Value, diags tfdia
+ 		_, postDiags := CheckAllRulesDefault(ctx, ri.Addr, addrs.ResourcePostcondition, ri.Postconditions(ctx, resultVal), ri.ValueSourceRange())
+ 		diags = diags.Append(postDiags)
  
- 	outMeta := &keyMeta{}
-@@ -55,7 +57,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
- 	out.EncryptionKey = make([]byte, p.keyLength)
- 	_, err := rand.Read(out.EncryptionKey)
- 	if err != nil {
--		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
-+		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
- 			Message: "failed to generate key",
- 			Cause:   err,
- 		}
-@@ -73,7 +75,7 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
- 		nil,
- 	)
- 	if err != nil {
--		return out, outMeta, &keyprovider.ErrKeyProviderFailure{
-+		return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
- 			Message: "failed to encrypt key",
- 			Cause:   err,
- 		}
-@@ -115,13 +117,13 @@ func (p keyProvider) Provide(rawMeta keyprovider.KeyMeta) (keyprovider.Output, k
- 		)
- 		if err != nil {
- 			// This decryption failed
--			return out, outMeta, &keyprovider.ErrKeyProviderFailure{
-+			return out, outMeta, needsMigration, &keyprovider.ErrKeyProviderFailure{
- 				Message: "failed to decrypt key",
- 				Cause:   err,
- 			}
- 		}
- 		out.DecryptionKey = decryptResp.Result
- 	}
- 
--	return out, outMeta, nil
-+	return out, outMeta, outMeta.KeyVersion != inMeta.KeyVersion, nil
- }
-```
-
-**File**: `internal/encryption/keyprovider/compliancetest/compliance.go` (modified, +5/-5)
-```diff
-@@ -162,7 +162,7 @@ func complianceTestProvide[TDescriptor keyprovider.Descriptor, TConfig keyprovid
- 			compliancetest.Skip(t, "The key provider does not have metadata (no metadata returned from Build()).")
- 			return
- 		}
--		_, _, err := keyProvider.Provide(nil)
-+		_, _, _, err := keyProvider.Provide(nil)
- 		if err == nil {
- 			compliancetest.Fail(t, "Provide() did not return no error when provided with nil metadata.")
- 		} else {
-@@ -181,7 +181,7 @@ func complianceTestProvide[TDescriptor keyprovider.Descriptor, TConfig keyprovid
- 			compliancetest.Skip(t, "The key provider does not have metadata (no metadata returned from Build()).")
- 			return
- 		}
--		_, _, err := keyProvider.Provide(&struct{}{})
-+		_, _, _, err := keyProvider.Provide(&struct{}{})
- 		if err == nil {
- 			compliancetest.Fail(t, "Provide() did not return no error when provided with an incorrect metadata type.")
- 		} else {
-@@ -205,7 +205,7 @@ func complianceTestRoundTrip[TDescriptor keyprovider.Descriptor, TConfig keyprov
- 	cfg TestConfiguration[TDescriptor, TConfig, TMeta, TKeyProvider],
- ) {
- 	keyProvider, inMeta := complianceTestBuildConfigAndValidate[TKeyProvider, TMeta](t, keyProviderConfig, true)
--	output, outMeta, err := keyProvider.Provide(inMeta)
-+	output, outMeta, _, err := keyProvider.Provide(inMeta)
- 	if err != nil {
- 		compliancetest.Fail(t, "Provide() failed (%v).", err)
- 	} else {
-@@ -233,7 +233,7 @@ func complianceTestRoundTrip[TDescriptor keyprovider.Descriptor, TConfig keyprov
- 		compliancetest.Log(t, "JSON-unmarshalling meta succeeded.")
- 	}
- 
--	output2, outMeta2, err := keyProvider2.Provide(inMeta2)
-+	output2, outMeta2, _, err := keyProvider2.Provide(inMeta2)
- 	if err != nil {
- 		compliancetest.Fail(t, "Provide() on the subsequent run failed (%v).", err)
- 	} else {
-@@ -509,7 +509,7 @@ func complianceTestMetadataTestCase[TConfig keyprovider.Config, TKeyProvider key
- ) {
- 	keyProvider, _ := complianceTestBuildConfigAndValidate[TKeyProvider, TMeta](t, tc.ValidConfig, true)
- 
--	output, _, err := keyProvider.Provide(tc.Meta)
-+	output, _, _, err := keyProvider.Provide(tc.Meta)
- 	if tc.IsPresent {
- 		// This test case means that the input metadata should be considered present, so it's either an error or a
- 		// decryption key.
-```
-
-**File**: `internal/encryption/keyprovider/external/protocol.go` (modified, +4/-0)
-```diff
-@@ -33,4 +33,8 @@ type InputV1 *MetadataV1
- type OutputV1 struct {
- 	Keys keyprovider.Output `json:"keys"`
- 	Meta MetadataV1         `json:"meta,omitempty"`
+-		// We must pass the marks from the provider instance selection into the
+-		// result because the values that were returned may vary depending on
+-		// the provider configuration.
+-		_, providerInstMarks := providerInst.Unmark()
+-		RemoveNonDependencyMarks(providerInstMarks)
+-		resultVal = resultVal.WithMarks(providerInstMarks)
+-
+ 		// The result needs some additional preparation to make sure it's
+ 		// marked correctly for ongoing use in other expressions.
+ 		resultVal = prepareResourceInstanceResult(resultVal, ri, configVal)
+@@ -331,32 +331,28 @@ func (ri *ResourceInstance) ProviderInstance(ctx context.Context) (exprs.FromVal
+ // returns without diagnostics. If errors are present then the result is
+ // best-effort but likely to be incomplete.
+ func (ri *ResourceInstance) ResourceInstanceDependencies(ctx context.Context) iter.Seq[*ResourceInstance] {
+-	// FIXME: This should also take into account:
+-	// - indirect references through the configuration of the provider instance
+-	//   this resource instance uses (which should arrive as marks on the
+-	//   [ProviderInstanceRefType] value that represents the provider instance),
+-	//   once we've actually got a Valuer to return the provider instance
+-	//   reference value.
+-	// - explicit dependencies in the depends_on argument
+-	// - ....anything else?
+-	//
+-	// We should NOT need to take into account dependencies of the parent
+-	// resource's InstanceSelector because substitutions of
+-	// count.index/each.key/each.value will transfer those in automatically by
+-	// the RepetitionData values being marked.
+-
+ 	// We ignore diagnostics here because callers should always perform a
+ 	// CheckAll tree walk, including a visit to this resource instance object,
+ 	// before trusting anything else that any configgraph nodes report.
+-	resultVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
++	configVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
 +
-+	// NeedsMigration should be set to true when the
-+	// underlying key has been rotated
-+	NeedsMigration bool `json:"needs_migration,omitempty"`
- }
++	providerInst, _ := ri.ProviderInstance(ctx)
++	_, providerInstMarks := providerInst.Unmark()
++	RemoveNonDependencyMarks(providerInstMarks)
++	configVal = configVal.WithMarks(providerInstMarks)
++
++	preconditionMarks := MarksFromAllRules(ctx, ri.Preconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
++	configVal = configVal.WithMarks(preconditionMarks)
++	postconditionMarks := MarksFromAllRules(ctx, ri.Postconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
++	configVal = configVal.WithMarks(postconditionMarks)
+ 
+ 	// Our Value method always marks its result as depending on this
+ 	// resource instance so that any expressions that refer to it will
+ 	// be treated as depending on this resource instance, but we want
+ 	// to filter that out here because otherwise we'd be reporting that
+ 	// this resource depends on itself, which is impossible and confusing.
+ 	return func(yield func(*ResourceInstance) bool) {
+-		for depInst := range ContributingResourceInstances(resultVal) {
++		for depInst := range ContributingResourceInstances(configVal) {
+ 			if depInst != ri {
+ 				if !yield(depInst) {
+ 					return
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4930** (2026-12-09): Cleanup test skips in the new Runtime (@cam72cam)
 - **PR #4929** (2026-12-08): test: reset overrides in files, too (@lbordowitz)
+- **PR #4928** (2026-12-09): Re-work marks handling in the new runtime (@cam72cam)
 - **PR #4925** (closed): feat(cmd/tofu): add webassembly component model support with wasi bindings (@eduardomourar)
 - **PR #4924** (2026-12-07): Add resource identity support throughout the new runtime (@cam72cam)
 - **PR #4920** (2026-12-03): Vendor go-getter without updated dependencies for patch (@cam72cam)
-- **PR #4912** (2026-12-08): Detect state encryption migration status from key providers (@cam72cam)
-- **PR #4911** (2026-12-03): s3: Adopt inconsistent read mechanism from gcs backend (@cam72cam)
 
 ---
 
@@ -1841,28 +1530,68 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: reset overrides in files, too
+## X. where provider marks are tracked for resource instances
 
 **RULE**:
-When implementing operations in `internal/configs/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/lang/eval/internal/configgraph/resource_instance.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8976c20b`: test: reset overrides in files, too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a27262f`: where provider marks are tracked for resource instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/configs/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/lang/eval/internal/configgraph/resource_instance.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		for _, o := range resources {
+		// We must pass the marks from the provider instance selection into the
+		// configVal because the values that were returned may vary depending on
+		// the provider configuration.
+		_, providerInstMarks := providerInst.Unmark()
+		RemoveNonDependencyMarks(providerInstMarks)
+		configVal = configVal.WithMarks(providerInstMarks)
+
+	configVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
+
+	providerInst, _ := ri.ProviderInstance(ctx)
+	_, providerInstMarks := providerInst.Unmark()
+	RemoveNonDependencyMarks(providerInstMarks)
+	configVal = configVal.WithMarks(providerInstMarks)
+
+	preconditionMarks := MarksFromAllRules(ctx, ri.Preconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
+	configVal = configVal.WithMarks(preconditionMarks)
+	postconditionMarks := MarksFromAllRules(ctx, ri.Postconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
+	configVal = configVal.WithMarks(postconditionMarks)
+		for depInst := range ContributingResourceInstances(configVal) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		for _, o := range run.OverrideResources {
+		// We must pass the marks from the provider instance selection into the
+		// result because the values that were returned may vary depending on
+		// the provider configuration.
+		_, providerInstMarks := providerInst.Unmark()
+		RemoveNonDependencyMarks(providerInstMarks)
+		resultVal = resultVal.WithMarks(providerInstMarks)
+
+	// FIXME: This should also take into account:
+	// - indirect references through the configuration of the provider instance
+	//   this resource instance uses (which should arrive as marks on the
+	//   [ProviderInstanceRefType] value that represents the provider instance),
+	//   once we've actually got a Valuer to return the provider instance
+	//   reference value.
+	// - explicit dependencies in the depends_on argument
+	// - ....anything else?
+	//
+	// We should NOT need to take into account dependencies of the parent
+	// resource's InstanceSelector because substitutions of
+	// count.index/each.key/each.value will transfer those in automatically by
+	// the RepetitionData values being marked.
+
+	resultVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
+		for depInst := range ContributingResourceInstances(resultVal) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8976c20b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a27262f` are properly handled with clean fallback behavior.

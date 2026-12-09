@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T16:14:41.224Z",
+  "last_updated": "2026-12-09T16:26:55.319Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "1f44e184b613d2b819d8f7e95519427beae716117da50dd2fcb8bee4f0294452",
-      "verified_at": "2026-12-08T17:42:06.861Z",
+      "content_hash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
+      "verified_at": "2026-12-09T16:26:55.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:42:06.861Z"
+      "last_updated": "2026-12-09T16:26:55.318Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -20211,14 +20211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
-      "verified_at": "2026-12-05T00:45:57.972Z",
+      "content_hash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
+      "verified_at": "2026-12-09T16:26:44.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T00:45:57.972Z"
+      "last_updated": "2026-12-09T16:26:44.303Z"
     },
     "dembrandt/dembrandt": {
       "repository": "dembrandt/dembrandt",
@@ -22034,6 +22034,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T14:57:20.420Z"
+    },
+    "weightspacelabs/theta-3B": {
+      "repository": "weightspacelabs/theta-3B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-weightspacelabs-theta-3b",
+      "content_hash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
+      "verified_at": "2026-12-09T16:26:41.503Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T16:26:41.503Z"
     }
   },
   "repos": {

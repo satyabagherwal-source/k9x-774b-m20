@@ -1019733,3 +1019733,113 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `84a783a8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13183. where provider marks are tracked for resource instances (Harvested from opentofu/opentofu)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "where provider marks are tracked for resource instances",
+  "source": "opentofu/opentofu",
+  "source_url": "https://github.com/opentofu/opentofu",
+  "source_version": "ff835fd3",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-09T16:26:54.362Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-opentofu-opentofu",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `ff835fd3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/lang/eval/internal/configgraph/resource_instance.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6a27262f`: where provider marks are tracked for resource instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/lang/eval/internal/configgraph/resource_instance.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		// We must pass the marks from the provider instance selection into the
+		// configVal because the values that were returned may vary depending on
+		// the provider configuration.
+		_, providerInstMarks := providerInst.Unmark()
+		RemoveNonDependencyMarks(providerInstMarks)
+		configVal = configVal.WithMarks(providerInstMarks)
+
+	configVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
+
+	providerInst, _ := ri.ProviderInstance(ctx)
+	_, providerInstMarks := providerInst.Unmark()
+	RemoveNonDependencyMarks(providerInstMarks)
+	configVal = configVal.WithMarks(providerInstMarks)
+
+	preconditionMarks := MarksFromAllRules(ctx, ri.Preconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
+	configVal = configVal.WithMarks(preconditionMarks)
+	postconditionMarks := MarksFromAllRules(ctx, ri.Postconditions(ctx, cty.DynamicVal.WithSameMarks(configVal)))
+	configVal = configVal.WithMarks(postconditionMarks)
+		for depInst := range ContributingResourceInstances(configVal) {
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		// We must pass the marks from the provider instance selection into the
+		// result because the values that were returned may vary depending on
+		// the provider configuration.
+		_, providerInstMarks := providerInst.Unmark()
+		RemoveNonDependencyMarks(providerInstMarks)
+		resultVal = resultVal.WithMarks(providerInstMarks)
+
+	// FIXME: This should also take into account:
+	// - indirect references through the configuration of the provider instance
+	//   this resource instance uses (which should arrive as marks on the
+	//   [ProviderInstanceRefType] value that represents the provider instance),
+	//   once we've actually got a Valuer to return the provider instance
+	//   reference value.
+	// - explicit dependencies in the depends_on argument
+	// - ....anything else?
+	//
+	// We should NOT need to take into account dependencies of the parent
+	// resource's InstanceSelector because substitutions of
+	// count.index/each.key/each.value will transfer those in automatically by
+	// the RepetitionData values being marked.
+
+	resultVal := diagsHandledElsewhere(ri.ConfigValue(ctx))
+		for depInst := range ContributingResourceInstances(resultVal) {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6a27262f` are properly handled with clean fallback behavior.

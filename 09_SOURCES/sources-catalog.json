@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "8976c20b",
+    "sourceVersion": "ff835fd3",
     "license": "MPL-2.0",
-    "contentHash": "1f44e184b613d2b819d8f7e95519427beae716117da50dd2fcb8bee4f0294452",
-    "lastHarvestedAt": "2026-12-08T17:42:06.853Z",
+    "contentHash": "bf8975a579a3a0b318e06cbceec75f3c1602db189ab50e6fabf9bd83ec746307",
+    "lastHarvestedAt": "2026-12-09T16:26:55.306Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -13395,8 +13395,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "5fbb5a445d29ce7904c829f1af3ee9d9aa5599d0201a58214846b711fd1b5f85",
-    "lastHarvestedAt": "2026-12-05T00:45:57.964Z",
+    "contentHash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
+    "lastHarvestedAt": "2026-12-09T16:26:44.291Z",
     "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf"
   },
   "dembrandt-dembrandt": {
@@ -14548,5 +14548,15 @@
     "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
     "lastHarvestedAt": "2026-12-09T13:59:51.658Z",
     "learningId": "learn-github-bilalgursen-liquid-glass"
+  },
+  "hf-weightspacelabs-theta-3b": {
+    "repository": "weightspacelabs/theta-3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/weightspacelabs/theta-3B",
+    "sourceVersion": "hf-weightspacelabs-theta-3b",
+    "license": "Open-Source",
+    "contentHash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
+    "lastHarvestedAt": "2026-12-09T16:26:41.491Z",
+    "learningId": "learn-huggingface-weightspacelabs-theta-3b"
   }
 }

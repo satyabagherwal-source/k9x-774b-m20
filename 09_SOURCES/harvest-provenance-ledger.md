@@ -17586,3 +17586,7 @@ Every entry in this ledger must capture:
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `e44bc96a` | Multi-dimensional audit evidence | 2026-12-09T15:59:24.742Z |
 | `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2026-12-09T16:14:26.309Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `84a783a8` | Multi-dimensional audit evidence | 2026-12-09T16:14:41.213Z |
+| `learn-huggingface-weightspacelabs-theta-3b` | `https://huggingface.co/weightspacelabs/theta-3B` | `hf-weights` | Multi-dimensional audit evidence | 2026-12-09T16:26:41.491Z |
+| `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf` | `https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-09T16:26:44.291Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `ff835fd3` | Multi-dimensional audit evidence | 2026-12-09T16:26:55.306Z |
+| `learn-dom-d-b95950f9` | `project://hf-weightspacelabs-theta-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md` | 2026-12-09T16:27:39.699Z |

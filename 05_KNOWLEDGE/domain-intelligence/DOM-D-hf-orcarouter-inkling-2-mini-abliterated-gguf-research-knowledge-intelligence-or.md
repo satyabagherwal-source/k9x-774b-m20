@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
   "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T00:45:58.239Z",
+  "timestamp": "2026-12-09T16:26:44.733Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orcarouter/Inkling-2-Mini-abliterated-GGUF](https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF) (Revision: `hf-orcarou`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T00:45:58.239Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T16:26:44.733Z`  
 > **Learning ID**: `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF](https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T00:45:57.322Z  
+> **Harvest Timestamp**: 2026-12-09T16:26:43.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 38415 downloads | 490 likes
+- **Stars / Engagement**: 42523 downloads | 546 likes
 
 ---
 

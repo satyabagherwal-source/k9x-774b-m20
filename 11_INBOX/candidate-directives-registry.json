@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T16:14:48.965Z",
+  "last_updated": "2026-12-09T16:27:42.654Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127881,6 +127881,26 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B47CB4-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-DBCT",
+      "directive_title": "where provider marks are tracked for resource instances",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DBCT-where-provider-marks-are-tracked-for-resource-instances.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3C8034",
+      "directive_title": "where provider marks are tracked for resource instances",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "opentofu-opentofu",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3C8034-where-provider-marks-are-tracked-for-res.md",
       "staged_date": "2026-12-09"
     }
   ]

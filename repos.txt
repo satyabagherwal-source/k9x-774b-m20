@@ -5836,3 +5836,7 @@ https://huggingface.co/SyzygyResearch/Majorana-1
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T13:59:40.244Z] ---
 # [FULLSTACK-UI] bilalgursen/liquid-glass (1811 score) - Open-source glass controls for React: every button, switch and slider is a refra
 https://github.com/bilalgursen/liquid-glass
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T16:26:34.295Z] ---
+# [HUGGINGFACE-AI-MODELS] weightspacelabs/theta-3B (1510 score) - Verified Hugging Face Model: weightspacelabs/theta-3B (151 likes, 0 downloads)
+https://huggingface.co/weightspacelabs/theta-3B
