@@ -17633,3 +17633,9 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `05a81614` | Multi-dimensional audit evidence | 2026-12-09T19:10:48.463Z |
 | `learn-huggingface-ai-sage-gigachat4-37b-a4b` | `https://huggingface.co/ai-sage/GigaChat4-37B-A4B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-09T19:21:25.249Z |
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `9874f44e` | Multi-dimensional audit evidence | 2026-12-09T19:21:34.978Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev` | `hf-ideogra` | Multi-dimensional audit evidence | 2026-12-09T19:35:06.819Z |
+| `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-09T19:35:09.490Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `fd362365` | Multi-dimensional audit evidence | 2026-12-09T19:35:16.156Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `c8c489fc` | Multi-dimensional audit evidence | 2026-12-09T19:35:21.492Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `80594934` | Multi-dimensional audit evidence | 2026-12-09T19:35:25.668Z |
+| `learn-dom-d-9bc484b8` | `project://hf-ideogram-ai-ideogram-4.6-dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md` | 2026-12-09T19:36:00.352Z |

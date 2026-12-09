@@ -23758,5 +23758,17 @@
     "downloads": 0,
     "qualityScore": 1510,
     "discoveredAt": "2026-12-09T16:24:25.940Z"
+  },
+  {
+    "name": "ideogram-ai/Ideogram-4.6-dev",
+    "fullName": "ideogram-ai/Ideogram-4.6-dev",
+    "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ideogram-ai/Ideogram-4.6-dev (130 likes, 106 downloads)",
+    "likes": 130,
+    "downloads": 106,
+    "qualityScore": 1406,
+    "discoveredAt": "2026-12-09T19:32:52.115Z"
   }
 ]

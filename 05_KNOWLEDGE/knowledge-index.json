@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T19:21:43.140Z",
-  "total_verified_learnings": 9272,
+  "last_updated": "2026-12-09T19:36:05.813Z",
+  "total_verified_learnings": 9273,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33202,
+  "total_items": 33211,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "60a9318d",
-      "content_hash": "6b62ff38f9b656b02e162daef74d1d87a633a3694c0ce9642a5511da0d41b63d",
+      "source_version": "c8c489fc",
+      "content_hash": "546e560adf90e9c5a3801041e0f6a68d81faa215737dd73851bbc7ba9538c192",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:33:21.737Z"
+      "persisted_at": "2026-12-09T19:35:22.076Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "60a9318d",
-      "content_hash": "e20e9c1bb558827971b57505054edd2e763af0dc29b33eb13f45e7213b2d879e",
+      "source_version": "c8c489fc",
+      "content_hash": "7001e5cc6d5ef0cfb6b588397ec908aeeba8d959c2907d53f919135b72cdfe52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:33:22.078Z"
+      "persisted_at": "2026-12-09T19:35:22.328Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226835,8 +226835,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "29c7cc2c",
-      "content_hash": "8fb44ec3175fce9b06ce20156d26837969c89a3925f99262595ab5c972705138",
+      "source_version": "80594934",
+      "content_hash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -226954,6 +226954,11 @@
           "number": 12967,
           "title": "make metric batch replay idempotent",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13211,
+          "title": "apply backpressure to vacuum scans",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226961,7 +226966,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:03:29.872Z",
+      "verified_at": "2026-12-09T19:35:25.334Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227015,10 +227020,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "29c7cc2c",
-      "content_hash": "48bb284999c7ac18580d1736526abd9b2c803149fa9c0e88ae436eae6b5ada0b",
+      "source_version": "80594934",
+      "content_hash": "06e656d1db543938ca0f3dda81a8ee6f9143cb704d7b7a5327a3786680a7f123",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:31.684Z"
+      "persisted_at": "2026-12-09T19:35:26.529Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -227446,8 +227451,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "60a9318d",
-      "content_hash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
+      "source_version": "c8c489fc",
+      "content_hash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -227790,6 +227795,11 @@
           "number": 13161,
           "title": "cmd/k8s-nameserver: match record names case-insensitively",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13210,
+          "title": "feature/taildrop: allow symlink at the receive root",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227797,7 +227807,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:33:20.539Z",
+      "verified_at": "2026-12-09T19:35:21.168Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228904,8 +228914,8 @@
       "slug": "aws-amplify-amplify-js",
       "platform": "github",
       "source_url": "https://github.com/aws-amplify/amplify-js",
-      "source_version": "86769432",
-      "content_hash": "f98de2a8e03534b2a2bdfd8957c202536ab08a8a49fe755bd8dfc3bd461f5237",
+      "source_version": "fd362365",
+      "content_hash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
       "dossier_path": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
       "promoted_rules": [
@@ -228933,6 +228943,11 @@
           "number": 11620,
           "title": "close a real-time socket whose connection ack timed out",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "bump cross-spawn from 7.0.5 to 7.1.2",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228940,7 +228955,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:32:37.439Z",
+      "verified_at": "2026-12-09T19:35:15.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228994,10 +229009,10 @@
       "relative_path": "08_VERIFICATION/aws-amplify-amplify-js-verification-protocol-empirical-defect-shield-for-aws-amp.md",
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify/amplify-js",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "86769432",
-      "content_hash": "5f61e53fbdc8422cde485497604e2ca5bde4c6f989d12cc1ba2487fa0c0fe04b",
+      "source_version": "fd362365",
+      "content_hash": "32070205806c5d2e7502463a769f9f72473a788a4df9942e904427b504923b25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:32:38.442Z"
+      "persisted_at": "2026-12-09T19:35:17.022Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants",
@@ -229067,9 +229082,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-amplify-amplify-js-learnings",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "c07178b506df67a91c09df70d2b61441527bc6245dbbc30fed050c769ea42abd",
+      "content_hash": "a3ae392e00405ad0143482765c2e17973e69b750eaa4567da164821bccee9c0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:32:51.047Z"
+      "persisted_at": "2026-12-09T19:36:05.813Z"
     },
     "learn-github-berty-berty": {
       "learning_id": "learn-github-berty-berty",
@@ -260128,10 +260143,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "29c7cc2c",
-      "content_hash": "7e206525183fc72ccb3a2b4cb440de8a841e015647b1938621ce3a8e92ee37eb",
+      "source_version": "80594934",
+      "content_hash": "795f228d90b8abf061607b7a94371cde1f292a6ffa71571c67231f25286d48e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T19:03:30.976Z"
+      "persisted_at": "2026-12-09T19:35:26.267Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -371170,10 +371185,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "repository": "aws-amplify/amplify-js",
-      "source_version": "86769432",
-      "content_hash": "0933a9a1b479cbcdefbae2fc3121fc2e23b70075b42250b8614674b1cf623406",
+      "source_version": "fd362365",
+      "content_hash": "683727d587351017cbbe2a4236672bfb862e620edbe0e4ad69e39d55f1cb713f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:32:38.218Z"
+      "persisted_at": "2026-12-09T19:35:16.765Z"
     },
     "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry": {
       "item_id": "candidate_directive-api-graphql-record-connecting-state-on-each-connection-retry",
@@ -371195,9 +371210,9 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "repository": "aws-amplify-amplify-js-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d0b463ab5dd4ee31e27b8b88887beb1335fda4a8cc4c98ce4e7f1e325c451e3",
+      "content_hash": "13b7b51f305fb74bf5e7b92dc97cdda93f7f72d1b54cb265dc84a9c71ce1f108",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:32:50.807Z"
+      "persisted_at": "2026-12-09T19:36:05.522Z"
     },
     "rule-10783": {
       "learning_id": "rule-10783",
@@ -390138,7 +390153,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
+      "content_hash": "e201f09e951fcc53764d17cbf4a7cc9475dab29554af36327f1c8ee029186136",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -390147,7 +390162,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T03:25:01.668Z",
+      "verified_at": "2026-12-09T19:35:09.151Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -390164,9 +390179,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "4df256634cde97322cc82142f901e56843cfa32aad65e94c62a21901ca50cbcf",
+      "content_hash": "5dda43320ca5ff24ddad14b0f944967ba006025e26b121d2cbc8f2fb5875d678",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:25:02.269Z"
+      "persisted_at": "2026-12-09T19:35:09.805Z"
     },
     "rule-11292": {
       "learning_id": "rule-11292",
@@ -390202,9 +390217,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "74507b6bc9f814b3e5e6afedc58480e0a95f6f2c28cc2eb345f94c830167f805",
+      "content_hash": "66baeb14bcbc362a0c212e6fc80b008854cb19577088817611e18c7c4da57610",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T03:25:13.835Z"
+      "persisted_at": "2026-12-09T19:36:02.644Z"
     },
     "rule-11293": {
       "learning_id": "rule-11293",
@@ -462574,6 +462589,133 @@
       "content_hash": "e7479a3fb0d939baad1718d7fdbe9d1311e8664b6a92023ab70134920bffa4d0",
       "domain_letter": "I",
       "persisted_at": "2026-12-09T19:21:41.109Z"
+    },
+    "learn-huggingface-ideogram-ai-ideogram-4-6-dev": {
+      "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ideogram-ai/Ideogram-4.6-dev",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "slug": "hf-ideogram-ai-ideogram-4.6-dev",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "source_version": "hf-ideogram-ai-ideogram-4.6-dev",
+      "content_hash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-09T19:35:06.473Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-research-knowledge-intelligence-ideogram-ai-ideo.md",
+      "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev Core Invariants",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "source_version": "hf-ideogram-ai-ideogram-4.6-dev",
+      "content_hash": "0dce8362299409474e140bc067a808b46e96fa8f40a26d84b89d3cb870a67b6b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T19:35:07.137Z"
+    },
+    "candidate_directive-bump-cross-spawn-from-7-0-5-to-7-1-2": {
+      "item_id": "candidate_directive-bump-cross-spawn-from-7-0-5-to-7-1-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IV8-bump-cross-spawn-from-7-0-5-to-7-1-2.md",
+      "title": "bump cross-spawn from 7.0.5 to 7.1.2",
+      "repository": "aws-amplify/amplify-js",
+      "source_version": "fd362365",
+      "content_hash": "eee5ca41fc81e7ba2e635b2e01fc11c89c61ad618fb827668eba66e599e9fb5f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T19:35:16.486Z"
+    },
+    "rule-13210": {
+      "learning_id": "rule-13210",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13210,
+      "title": "feature/taildrop: allow symlink at the receive root",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "c8c489fc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T19:35:21.168Z"
+    },
+    "candidate_directive-feature-taildrop-allow-symlink-at-the-receive-root": {
+      "item_id": "candidate_directive-feature-taildrop-allow-symlink-at-the-receive-root",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2MZ2-feature-taildrop-allow-symlink-at-the-receive-root.md",
+      "title": "feature/taildrop: allow symlink at the receive root",
+      "repository": "tailscale/tailscale",
+      "source_version": "c8c489fc",
+      "content_hash": "046de7fd6c63c96168c5d3643505e67fc2f2af6f1165765bf14905cb98564ed7",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T19:35:21.807Z"
+    },
+    "rule-13211": {
+      "learning_id": "rule-13211",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13211,
+      "title": "apply backpressure to vacuum scans",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "80594934",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T19:35:25.334Z"
+    },
+    "candidate_directive-apply-backpressure-to-vacuum-scans": {
+      "item_id": "candidate_directive-apply-backpressure-to-vacuum-scans",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Q7C-apply-backpressure-to-vacuum-scans.md",
+      "title": "apply backpressure to vacuum scans",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "80594934",
+      "content_hash": "0fc27ecb101098825a82354f4d2915c979a10da4ba7c1d3f550f7d760e4f8050",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T19:35:25.996Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-learnings-research-knowledge-intelligence-hf-ide.md",
+      "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-learnings Core Invariants",
+      "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d6f2a7b217bf0f97f1e065e9bad684074a491bf1df50ad22bab6f61f92fd113",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T19:36:01.902Z"
+    },
+    "candidate_directive-deps-bump-cross-spawn-from-7-0-5-to-7-1-2": {
+      "item_id": "candidate_directive-deps-bump-cross-spawn-from-7-0-5-to-7-1-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3KGR-deps-bump-cross-spawn-from-7-0-5-to-7-1-2.md",
+      "title": "deps): bump cross-spawn from 7.0.5 to 7.1.2",
+      "repository": "aws-amplify-amplify-js-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fff28545a8ecfdffb5f751f6aab067c5332fcdd9018d32041ab7669aa3d77ff",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T19:36:05.211Z"
     }
   },
   "ai-builder-brain": {

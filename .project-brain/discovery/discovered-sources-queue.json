@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T19:21:40.678Z",
+  "updated_at": "2026-12-09T19:36:04.798Z",
   "stats": {
-    "total_discovered": 16467,
-    "approved_pending_harvest": 15652,
+    "total_discovered": 16477,
+    "approved_pending_harvest": 15662,
     "harvested_count": 0,
     "rejected_count": 815,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15622,
+      "COMMUNITY_AND_EXPERT": 15632,
       "OFFICIAL_DOCUMENTATION": 500,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -356599,6 +356599,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
         "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-E8DD2D0261D0": {
+      "id": "SRC-E8DD2D0261D0",
+      "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "title": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:00.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
+        "fileName": "hf-ideogram-ai-ideogram-4.6-dev-learnings.md"
+      }
+    },
+    "SRC-01E4E45B511A": {
+      "id": "SRC-01E4E45B511A",
+      "url": "https://github.com/moxystudio/node-cross-spawn/compare/v7.0.5...v7.1.2",
+      "title": "https://github.com/moxystudio/node-cross-spawn/compare/v7.0.5...v7.1.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:03.440Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-A6D2B5FC0514": {
+      "id": "SRC-A6D2B5FC0514",
+      "url": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.5.tgz",
+      "title": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:03.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-7E88BC372753": {
+      "id": "SRC-7E88BC372753",
+      "url": "https://github.com/websockets/ws/compare/6.2.4...6.2.7",
+      "title": "https://github.com/websockets/ws/compare/6.2.4...6.2.7",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:03.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-E3AB027FD490": {
+      "id": "SRC-E3AB027FD490",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-6.2.4.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-6.2.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-51396272D9B9": {
+      "id": "SRC-51396272D9B9",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-6.2.7.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-6.2.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.262Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-5C24B47DB31E": {
+      "id": "SRC-5C24B47DB31E",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-7.5.11.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-7.5.11.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.397Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-FE4C2BCB77E9": {
+      "id": "SRC-FE4C2BCB77E9",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-7.5.14.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-7.5.14.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.530Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-B0CD0F6B2F00": {
+      "id": "SRC-B0CD0F6B2F00",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-8.21.0.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-8.21.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.663Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
+      }
+    },
+    "SRC-24FDB0992005": {
+      "id": "SRC-24FDB0992005",
+      "url": "https://registry.yarnpkg.com/ws/-/ws-8.23.1.tgz",
+      "title": "https://registry.yarnpkg.com/ws/-/ws-8.23.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T19:36:04.798Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md",
+        "fileName": "aws-amplify-amplify-js-learnings.md"
       }
     }
   }

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-ZQ74",
-    "timestamp": "2026-12-08T05:45:37.120Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "b1c253c4706707fb1c6e27c208b7311d426296b13cfabc4159152c1ed6aab0e3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ZSYS",
-    "timestamp": "2026-12-08T05:45:40.708Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "323a5fa2108fbad9ee515893222ccdbf89420463a5a934638e843884be3f0aa9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-ZWW9",
-    "timestamp": "2026-12-08T05:45:45.801Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "8efd19a33e31965c417183f9580cf6e2bbb81911a5f5806b3821c484142b31fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-F788",
-    "timestamp": "2026-12-08T05:57:39.032Z",
-    "repository": "PKU-DAIR/AutoSci",
-    "learningId": "learn-github-pku-dair-autosci",
-    "contentHash": "03baddabb7612fa3e685e0712e0d17a41acc7dee9317d4f1eab75b8563d7313d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-F9PB",
-    "timestamp": "2026-12-08T05:57:42.239Z",
-    "repository": "unsloth/flint-GGUF",
-    "learningId": "learn-huggingface-unsloth-flint-gguf",
-    "contentHash": "73fc04957bcbad12dbb3b71bab174acddf6fd5d74affb2b0f2ba99cb8a96f232",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-FF65",
     "timestamp": "2026-12-08T05:57:49.325Z",
     "repository": "zoontek/react-native-permissions",
@@ -7490,6 +7415,81 @@
     "repository": "projectcontour/contour",
     "learningId": "learn-github-projectcontour-contour",
     "contentHash": "5936786835ae59a4802bf2349eeda8ec5a4c90067a2f7f4760e5f8bca49deb9a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-2BEL",
+    "timestamp": "2026-12-09T19:35:06.813Z",
+    "repository": "ideogram-ai/Ideogram-4.6-dev",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+    "contentHash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-2DGS",
+    "timestamp": "2026-12-09T19:35:09.484Z",
+    "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+    "contentHash": "e201f09e951fcc53764d17cbf4a7cc9475dab29554af36327f1c8ee029186136",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-2ILY",
+    "timestamp": "2026-12-09T19:35:16.150Z",
+    "repository": "aws-amplify/amplify-js",
+    "learningId": "learn-github-aws-amplify-amplify-js",
+    "contentHash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-2MQ7",
+    "timestamp": "2026-12-09T19:35:21.487Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-2PY6",
+    "timestamp": "2026-12-09T19:35:25.662Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
   "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T03:25:02.268Z",
+  "timestamp": "2026-12-09T19:35:09.804Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF) (Revision: `hf-atomicc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T03:25:02.268Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T19:35:09.804Z`  
 > **Learning ID**: `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF](https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T03:25:01.179Z  
+> **Harvest Timestamp**: 2026-12-09T19:35:08.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 99662 downloads | 212 likes
+- **Stars / Engagement**: 115241 downloads | 225 likes
 
 ---
 

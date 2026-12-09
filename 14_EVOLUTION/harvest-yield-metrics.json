@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:21:34.984Z",
-  "total_cycles_completed": 16620,
-  "total_learnings_persisted": 16620,
-  "total_rules_promoted": 14302,
+  "last_updated": "2026-12-09T19:35:25.674Z",
+  "total_cycles_completed": 16625,
+  "total_learnings_persisted": 16625,
+  "total_rules_promoted": 14305,
   "history": [
-    {
-      "timestamp": "2026-12-09T04:55:24.851Z",
-      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:55:41.875Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:06:15.042Z",
-      "repository": "nex-agi/Nex-N2.6",
-      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:06:23.402Z",
-      "repository": "kirillzyusko/react-native-keyboard-controller",
-      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:18:51.970Z",
-      "repository": "maxwell-model/Maxwell-V1-Flash",
-      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T05:19:08.168Z",
       "repository": "genkit-ai/genkit",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-09T19:21:34.984Z",
       "repository": "projectcontour/contour",
       "learningId": "learn-github-projectcontour-contour",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:35:06.826Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:35:09.496Z",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:35:16.163Z",
+      "repository": "aws-amplify/amplify-js",
+      "learningId": "learn-github-aws-amplify-amplify-js",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:35:21.498Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T19:35:25.674Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -17600,3 +17600,9 @@
 | `CYCLE-20261209-724P` | `2026-12-09T19:10:48.457Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13208` | Yes (`347ebbd0...`) |
 | `CYCLE-20261209-KPH7` | `2026-12-09T19:21:25.243Z` | `ai-sage/GigaChat4-37B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigachat4-37b-a4b-learnings.md` | Yes (`674c4b42...`) |
 | `CYCLE-20261209-KWZH` | `2026-12-09T19:21:34.973Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13209` | Yes (`59367868...`) |
+| `CYCLE-20261209-2BEL` | `2026-12-09T19:35:06.813Z` | `ideogram-ai/Ideogram-4.6-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md` | Yes (`ff1b75e5...`) |
+| `CYCLE-20261209-2DGS` | `2026-12-09T19:35:09.484Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md` | Yes (`e201f09e...`) |
+| `CYCLE-20261209-2ILY` | `2026-12-09T19:35:16.150Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`2e0e6e7a...`) |
+| `CYCLE-20261209-2MQ7` | `2026-12-09T19:35:21.487Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13210` | Yes (`0353fa70...`) |
+| `CYCLE-20261209-2PY6` | `2026-12-09T19:35:25.662Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13211` | Yes (`1648fffa...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T19:36:00.352Z` | `hf-ideogram-ai-ideogram-4.6-dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9BC484B8` [Domain D] | Yes (`6434157a...`) |

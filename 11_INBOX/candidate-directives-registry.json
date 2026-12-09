@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T19:21:42.413Z",
+  "last_updated": "2026-12-09T19:36:05.211Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128416,6 +128416,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CDFDF6-buddy-list-fix-duplicate-and-missing-row.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-2IV8",
+      "directive_title": "bump cross-spawn from 7.0.5 to 7.1.2",
+      "source_repo": "aws-amplify/amplify-js",
+      "source_commit": "fd362365",
+      "staged_file": "11_INBOX/candidate-directives/CD-2IV8-bump-cross-spawn-from-7-0-5-to-7-1-2.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-2MZ2",
+      "directive_title": "feature/taildrop: allow symlink at the receive root",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "c8c489fc",
+      "staged_file": "11_INBOX/candidate-directives/CD-2MZ2-feature-taildrop-allow-symlink-at-the-receive-root.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-2Q7C",
+      "directive_title": "apply backpressure to vacuum scans",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "80594934",
+      "staged_file": "11_INBOX/candidate-directives/CD-2Q7C-apply-backpressure-to-vacuum-scans.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-8420E8",
+      "directive_title": "Forensic Learning Record (Deep Inspection): AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8420E8-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-3KGR",
+      "directive_title": "deps): bump cross-spawn from 7.0.5 to 7.1.2",
+      "source_repo": "aws-amplify-amplify-js-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3KGR-deps-bump-cross-spawn-from-7-0-5-to-7-1-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
     }
   ]
 }

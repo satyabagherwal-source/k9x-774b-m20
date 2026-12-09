@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T19:21:42.669Z",
-  "total_records": 3732,
+  "last_updated": "2026-12-09T19:36:05.522Z",
+  "total_records": 3735,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1295,
+      "total": 1298,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1407,7 +1407,10 @@
         "DOM-D-1905D6B9",
         "domain_intelligence-research-knowledge-intelligence-weightspacelabs-theta-3b-core-invariants",
         "DOM-D-B95950F9",
-        "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar"
+        "domain_intelligence-research-knowledge-intelligence-hf-weightspacelabs-theta-3b-learnings-core-invar",
+        "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants",
+        "DOM-D-9BC484B8",
+        "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i"
       ]
     },
     "E": {
@@ -9619,8 +9622,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "6b62ff38f9b656b02e162daef74d1d87a633a3694c0ce9642a5511da0d41b63d",
-      "created_at": "2026-12-09T13:33:21.737Z"
+      "content_hash": "546e560adf90e9c5a3801041e0f6a68d81faa215737dd73851bbc7ba9538c192",
+      "created_at": "2026-12-09T19:35:22.076Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -23302,8 +23305,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "7e206525183fc72ccb3a2b4cb440de8a841e015647b1938621ce3a8e92ee37eb",
-      "created_at": "2026-12-08T19:03:30.976Z"
+      "content_hash": "795f228d90b8abf061607b7a94371cde1f292a6ffa71571c67231f25286d48e0",
+      "created_at": "2026-12-09T19:35:26.267Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -47940,8 +47943,8 @@
       "title": "Architecture Intelligence: aws-amplify/amplify-js Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-architecture-intelligence-aws-amplify-amplify-js-core-inv.md",
       "repository": "aws-amplify/amplify-js",
-      "content_hash": "0933a9a1b479cbcdefbae2fc3121fc2e23b70075b42250b8614674b1cf623406",
-      "created_at": "2026-12-01T18:32:38.218Z"
+      "content_hash": "683727d587351017cbbe2a4236672bfb862e620edbe0e4ad69e39d55f1cb713f",
+      "created_at": "2026-12-09T19:35:16.765Z"
     },
     "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aws-amplify-amplify-js-learnings-core-invariants",
@@ -47949,8 +47952,8 @@
       "title": "Architecture Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aws-amplify-amplify-js-learnings-architecture-intelligence-aws-amplify-amplify-j.md",
       "repository": "aws-amplify-amplify-js-learnings",
-      "content_hash": "1d0b463ab5dd4ee31e27b8b88887beb1335fda4a8cc4c98ce4e7f1e325c451e3",
-      "created_at": "2026-12-01T18:32:50.807Z"
+      "content_hash": "13b7b51f305fb74bf5e7b92dc97cdda93f7f72d1b54cb265dc84a9c71ce1f108",
+      "created_at": "2026-12-09T19:36:05.522Z"
     },
     "DOM-D-A715B2E4": {
       "record_id": "DOM-D-A715B2E4",
@@ -51569,8 +51572,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-research-knowledge-intellig.md",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-      "content_hash": "4df256634cde97322cc82142f901e56843cfa32aad65e94c62a21901ca50cbcf",
-      "created_at": "2026-12-05T03:25:02.269Z"
+      "content_hash": "5dda43320ca5ff24ddad14b0f944967ba006025e26b121d2cbc8f2fb5875d678",
+      "created_at": "2026-12-09T19:35:09.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
@@ -51578,8 +51581,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-research-knowledg.md",
       "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
-      "content_hash": "74507b6bc9f814b3e5e6afedc58480e0a95f6f2c28cc2eb345f94c830167f805",
-      "created_at": "2026-12-05T03:25:13.835Z"
+      "content_hash": "66baeb14bcbc362a0c212e6fc80b008854cb19577088817611e18c7c4da57610",
+      "created_at": "2026-12-09T19:36:02.644Z"
     },
     "DOM-D-E4FA6356": {
       "record_id": "DOM-D-E4FA6356",
@@ -65429,6 +65432,66 @@
       "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
       "content_hash": "67767fc4eaff1671e4193f49bd8e45cced1f1cf91e720a9c97ac49b43b118ea2",
       "created_at": "2026-12-09T18:59:57.598Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ideogram-ai-ideogram-4-6-dev-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-research-knowledge-intelligence-ideogram-ai-ideo.md",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "content_hash": "0dce8362299409474e140bc067a808b46e96fa8f40a26d84b89d3cb870a67b6b",
+      "created_at": "2026-12-09T19:35:07.137Z"
+    },
+    "DOM-D-9BC484B8": {
+      "record_id": "DOM-D-9BC484B8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ideogram-ai/Ideogram-4.6-dev",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev))  \n> **Source Version**: `hf-ideogram-`  \n> **License**: Open-",
+      "content_hash": "6434157ac6aadc916fbb718921728e7694b0c35771df46bd67556aa03663287f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-ideogram-ai-ideogram-4.6-dev/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T19:35:29.480Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ideogram-ai-ideogram-4.6-dev)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ideogram-ai-ideogram-4.6-dev"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T19:36:00.307Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ideogram-ai-ideogram-4-6-dev-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-learnings-research-knowledge-intelligence-hf-ide.md",
+      "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
+      "content_hash": "9d6f2a7b217bf0f97f1e065e9bad684074a491bf1df50ad22bab6f61f92fd113",
+      "created_at": "2026-12-09T19:36:01.902Z"
     }
   }
 }

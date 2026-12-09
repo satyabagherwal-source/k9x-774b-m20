@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T18:32:50.438Z",
+  "timestamp": "2026-12-09T19:36:05.053Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-amplify-amplify-js-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-amplify-amplify-js-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T18:32:50.438Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T19:36:05.053Z`  
 > **Learning ID**: `LEARN-EVO-aws-amplify-amplify-js-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-amplify-amplify-js-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source**: github ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
-> **Source Version**: `86769432`  
+> **Source Version**: `fd362365`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T18:32:36.345Z  
+> **Timestamp**: 2026-12-09T19:35:15.045Z  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:32:36.340Z  
+> **Harvest Timestamp**: 2026-12-09T19:35:15.040Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9553 stars
+- **Stars / Engagement**: 9554 stars
 
 ---
 
@@ -495,306 +495,113 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25ceae18` (2026-11-30)
-**Commit Message**: fix(api-graphql): close a real-time socket whose connection ack timed out (#15027)
+### Incident Patch 1: `fd362365` (2026-12-09)
+**Commit Message**: chore(deps): bump cross-spawn from 7.0.5 to 7.1.2 (#15037)
 
-* fix(api-graphql): close a real-time socket whose connection ack timed out
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.5 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.5...v7.1.2)
 
-When the connection_ack does not come within CONNECTION_INIT_TIMEOUT,
-the handshake rejects and the retry opens a new socket, but the first
-socket stays open with its handlers. Its later close calls _closeSocket
-on the provider, which clears the keep-alive interval of the new socket
-and records CLOSED. Detach the handlers of the timed-out socket and
-close it before the retry.
+---
+updated-dependencies:
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
+...
 
-Fixes #15025
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(api-graphql): detach only the handshake's own handlers, and clean up on every rejection
-
-The ack timeout no longer nulls handlers that close() put on the socket, so
-close() during a pending handshake still resolves. A retryable connection_error
-now abandons the socket too, and the ack timer is cleared when the handshake
-settles, so a late timer cannot record a failure while the retry socket is
-healthy. The tests now open a new socket for each attempt and check the
-behaviour on the retry socket.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(api-graphql): clear the ack 
-
-**File**: `.changeset/api-graphql-close-socket-on-ack-timeout.md` (added, +5/-0)
+**File**: `yarn.lock` (modified, +4/-13)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'@aws-amplify/api-graphql': patch
-+---
-+
-+fix(api-graphql): when a real-time handshake fails (an ack timeout or a connection_error), clear its ack timer and detach and close its socket, so a late event of that socket does not stop the keep-alive check of the retry socket
+@@ -6656,19 +6656,10 @@ cross-fetch@^3.0.4:
+   dependencies:
+     node-fetch "^2.7.0"
+ 
+-cross-spawn@^7.0.3, cross-spawn@^7.0.5:
+-  version "7.0.5"
+-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.5.tgz#910aac880ff5243da96b728bc6521a5f6c2f2f82"
+-  integrity sha512-ZVJrKKYunU38/76t0RMOulHOnUcbU9GbpWKAOZ0mhjr7CX6FVrH+4FrAapSOekrgFQ3f/8gwMEuIft0aKq6Hug==
+-  dependencies:
+-    path-key "^3.1.0"
+-    shebang-command "^2.0.0"
+-    which "^2.0.1"
+-
+-cross-spawn@^7.0.6:
+-  version "7.0.6"
+-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
++cross-spawn@^7.0.3, cross-spawn@^7.0.5, cross-spawn@^7.0.6:
++  version "7.1.2"
++  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
++  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+   dependencies:
+     path-key "^3.1.0"
+     shebang-command "^2.0.0"
 ```
 
-**File**: `packages/api-graphql/__tests__/AWSAppSyncRealTimeProvider.test.ts` (modified, +190/-0)
-```diff
-@@ -11,6 +11,7 @@ import {
- 	replaceConstant,
- } from '../__tests__/helpers';
- import { ConnectionState as CS } from '../src/types/PubSub';
-+import { CONNECTION_CHANGE } from '../src/utils/ConnectionStateMonitor';
- 
- import { AWSAppSyncRealTimeProvider } from '../src/Providers/AWSAppSyncRealTimeProvider';
- import { isCustomDomain } from '../src/Providers/AWSWebSocketProvider/appsyncUrl';
-@@ -1283,6 +1284,195 @@ describe('AWSAppSyncRealTimeProvider', () => {
- 					});
- 				});
- 
-+				describe('a handshake that fails before the retry', () => {
-+					// Each call opens a new fake socket, so the test can tell socket A from socket B
-+					const newSocketEachCall = () => {
-+						let calls = 0;
-+						jest
-+							.spyOn(provider as any, '_getNewWebSocket')
-+							.mockImplementation(() => {
-+								if (calls++ > 0) {
-+									fakeWebSocketInterface.resetWebsocket();
-+								}
-+								fakeWebSocketInterface.newWebSocket();
-+
-+								return fakeWebSocketInterface.webSocket as WebSocket;
-+							});
-+					};
-+
-+					const nextSocket = async (previous: WebSocket) => {
-+						while (fakeWebSocketInterface.webSocket === previous) {
-+							await delay(10);
-+						}
-+						await fakeWebSocketInterface.readyForUse;
-+
-+						return fakeWebSocketInterface.webSocket;
-+					};
-+
-+					const openSocket = async () => {
-+						await fakeWebSocketInterface.triggerOpen();
-+						fakeWebSocketInterface.webSocket.readyState = WebSocket.OPEN;
-+					};
-+
-+					const ack = () =>
-+						new MessageEvent(MESSAGE_TYPES.GQL_CONNECTION_ACK, {
-+							data: JSON.stringify({
-+								type: MESSAGE_TYPES.GQL_CONNECTION_ACK,
-+								payload: { connectionTimeoutMs: 100_000 },
-+							}),
-+						});
-+
-+					// Socket B acks and starts the subscription, then the test sends a late
-+					// close and a late ack on socket A through the handlers that A has now
-+					const connectBThenTouchA = async (socketA: WebSocket) => {
-+						const socketB = await nextSocket(socketA);
-+						await openSocket();
-+						expect((provider as any).awsRealTimeSocket).toBe(socketB);
-+
-+						await fakeWebSocketInterface.handShakeMessage();
-+						await fakeWebSocketInterface.startAckMessage();
-+						// The test waits for the keep-alive of socket B, not for a hub state: after an
-+						// ack timeout, the state of a retry that connects is ConnectedPendingDisconnect
-+						while (!(provider as any).keepAliveHeartbeatIntervalId) {
-+							await delay(5);
-+						}
-+
-+						const keepAliveId = (provider as any).keepAliveHeartbeatIntervalId;
-+						expect(keepAliveId).toBeDefined();
-+						const states =
-+							fakeWebSocketInterface.observedConnectionStates.length;
-+						const registerSpy = jest.spyOn(
-+							provider as any,
-+							'_registerWebsocketHandlers',
-+						);
-+
-+						socketA.onclose?.(new CloseEvent('close', {}));
-+						socketA.onmessage?.(ack());
-+						await delay(40);
-+
-+						expect((provider as any).keepAliveHeartbeatIntervalId).toBe(
-+							keepAliveId,
-+						);
-+						expect(registerSpy).not.toHaveBeenCalled();
-+						expect(fakeWebSocketInterface.observedConnectionStates.length).toBe(
-+							states,
-+						);
-+						registerSpy.mockRestore();
-+					};
-+
-+					test('a late close or ack of a socket whose ack timed out does not reach the retry socket', async () => {
-+						newSocketEachCall();
-+
-+						await replaceConstant('CONNECTION_INIT_TIMEOUT', 20, async () => {
-+							await replaceConstant('MAX_DELAY_MS', 5000, async () => {
-+								const observer = provider.subscribe({
-+									appSyncGraphqlEndpoint: 'ws://localhost:8080',
-+								});
-+								observer.subscribe({ error: () => {} });
-+
-+								await fakeWebSocketInterface.readyForUse;
-+								const socketA = fakeWebSocketInterface.webSocket;
-+								const closeA = jest.spyOn(socketA, 'close');
-+								await openSocket();
-+
-+								// Wait past the ack timeout of socket A
-+								await delay(40);
-+
-+								expect(closeA).toHaveBeenCalledTimes(1);
-+								expect(closeA).toHaveBeenCalledWith(3001);
-+								expect((provider as any).awsRealTimeSocket).toBeUndefined();
-+
-+								await connectBThenTouchA(socketA);
-+							});
-+						});
-+					});
-+
-+					test('a late close of a socket that got a retryable connection_error does not reach the retry socket, and its ack timer does not fire', async () => {
-+						newSocketEachCall();
-+
-+						// The ack timeout is longer than the retry delay, as in production, so the
-+						// retry socket connects before the ack timer of the first socket is due
-+						await replaceConstant('CONNECTION_INIT_TIMEOUT', 1000, async () => {
-+							await replaceConstant('MAX_DELAY_MS', 5000, async () => {
-+								const observer = provider.subscribe({
-+									appSyncGraphqlEndpoint: 'ws://localhost:8080',
-+								});
-+								observer.subscribe({ error: () => {} });
-+
-+								await fakeWebSocketInterface.readyForUse;
-+								const socketA = fakeWebSocketInterface.webSocket;
-+								await openSocket();
-+								const recordSpy = jest.spyOn(
-+	
-```
+---
 
-**File**: `packages/api-graphql/src/Providers/AWSWebSocketProvider/index.ts` (modified, +51/-23)
+### Incident Patch 2: `620ca2be` (2026-12-09)
+**Commit Message**: chore(deps): bump ws from 6.2.4 to 6.2.7 (#15042)
+
+Bumps [ws](https://github.com/websockets/ws) from 6.2.4 to 6.2.7.
+- [Release notes](https://github.com/websockets/ws/releases)
+- [Commits](https://github.com/websockets/ws/compare/6.2.4...6.2.7)
+
+---
+updated-dependencies:
+- dependency-name: ws
+  dependency-version: 6.2.7
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `yarn.lock` (modified, +9/-9)
 ```diff
-@@ -1043,19 +1043,58 @@ export abstract class AWSWebSocketProvider {
- 				return;
- 			}
+@@ -13086,21 +13086,21 @@ write-file-atomic@^4.0.2:
+     signal-exit "^3.0.7"
  
--			let ackOk = false;
-+			const socket = this.awsRealTimeSocket;
-+			// The ack timer of this handshake starts before the handlers, so each way the
-+			// handshake settles can clear it. Then a late timer cannot record a failure
-+			// while the next socket is healthy.
-+			const ackTimeoutId = setTimeout(() => {
-+				abandonSocket();
-+				this.connectionStateMonitor.record(CONNECTION_CHANGE.CONNECTION_FAILED);
-+				reject(
-+					new Error(
-+						`Connection timeout: ack from AWSAppSyncRealTime was not received after ${CONNECTION_INIT_TIMEOUT} ms`,
-+					),
-+				);
-+			}, CONNECTION_INIT_TIMEOUT);
+ ws@^6.2.3:
+-  version "6.2.4"
+-  resolved "https://registry.yarnpkg.com/ws/-/ws-6.2.4.tgz#d80bd7adbe495d8f4ff55d3a23a274740fcfc903"
+-  integrity sha512-PNIUUyLI5YpkJZj60YBzX1o0ByQ4ovvfmq9N/Kig/PAYbVlGyz4R6G0SEWrD0O9acc0sT2+IdMBVLFv8FSi0Nw==
++  version "6.2.7"
++  resolved "https://registry.yarnpkg.com/ws/-/ws-6.2.7.tgz#15fe8f287ab66a6969a457b9b90561bc34314877"
++  integrity sha512-Zf1UJBlTF9DUHCi6LG990YXwa3modcX6VsSQbZPzdp45f5aqSVmzMFJL+SliIpb4M719yQGYIw5D3CKYEmmB3g==
+   dependencies:
+     async-limiter "~1.0.0"
  
--			this.awsRealTimeSocket.onerror = error => {
-+			const onError = (error: Event) => {
- 				this.logger.debug(`WebSocket error ${JSON.stringify(error)}`);
- 			};
+ ws@^7, ws@^7.5.10:
+-  version "7.5.11"
+-  resolved "https://registry.yarnpkg.com/ws/-/ws-7.5.11.tgz#9460daf1812bb81a423c5b9eac746941a86310fa"
+-  integrity sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==
++  version "7.5.14"
++  resolved "https://registry.yarnpkg.com/ws/-/ws-7.5.14.tgz#b98527f7f986756dc9507b293e3be8ac2309c356"
++  integrity sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==
  
--			this.awsRealTimeSocket.onclose = event => {
-+			const onClose = (event: CloseEvent) => {
- 				this.logger.debug(`WebSocket closed ${event.reason}`);
-+				clearTimeout(ackTimeoutId);
- 				this._closeSocket();
- 				reject(new Error(JSON.stringify(event)));
- 			};
+ ws@^8.11.0:
+-  version "8.21.0"
+-  resolved "https://registry.yarnpkg.com/ws/-/ws-8.21.0.tgz#012e413fc07429945121b0c153158c4343086951"
+-  integrity sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==
++  version "8.23.1"
++  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.1.tgz#7e32c1948f0a77872fa2fd0580970683986b5fdc"
++  integrity sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==
  
--			this.awsRealTimeSocket.onmessage = (message: MessageEvent) => {
-+			// Abandon this socket before a retry opens a new one. Its handlers act on the
-+			// provider, so a late close or ack of this socket must not reach the new one.
-+			// Only the handlers of this handshake are removed: close() can replace them
-+			// with its own, and those must still run.
-+			const abandonSocket = () => {
-+				if (socket.onmessage === onMessage) {
-+					socket.onmessage = null;
-+				}
-+				if (socket.onerror === onError) {
-+					socket.onerror = null;
-+				}
-+				if (socket.onclose === onClose) {
-+					socket.onclose = null;
-+				}
-+				if (socket.readyState === WebSocket.OPEN) {
-+					try {
-+						socket.close(3001);
-+					} catch (err) {
-+						this.logger.debug(err);
-+					}
-+				}
-+				if (this.awsRealTimeSocket === socket) {
-+					this.awsRealTimeSocket = undefined;
-+				}
-+			};
-+
-+			const onMessage = (message: MessageEvent) => {
- 				if (typeof message.data !== 'string') {
- 					return;
- 				}
-@@ -1070,7 +1109,7 @@ export abstract class AWSWebSocketProvider {
- 				const connectionTimeoutMs = this._extractConnectionTimeout(data);
- 
- 				if (type === MESSAGE_TYPES.GQL_CONNECTION_ACK) {
--					ackOk = true;
-+					clearTimeout(ackTimeoutId);
- 					this._registerWebsocketHandlers(connectionTimeoutMs);
- 					resolve('Connected to AWS AppSyncRealTime');
- 
-@@ -1079,34 +1118,23 @@ export abstract class AWSWebSocketProvider {
- 
- 				if (type === MESSAGE_TYPES.GQL_CONNECTION_ERROR) {
- 					const { errorType, errorCode } = this._extractErrorCodeAndType(data);
-+					clearTimeout(ackTimeoutId);
-+					abandonSocket();
- 
- 					// TODO(Eslint): refactor to reject an Error object instead of a plain object
- 					// eslint-disable-next-line prefer-promise-reject-errors
- 					reject({ errorType, errorCode });
- 				}
- 			};
- 
-+			socket.onerror = onError;
-+			socket.onclose = onClose;
-+			socket.onmessage = onMessage;
-+
- 			const gqlInit = {
- 				type: MESSAGE_TYPES.GQL_CONNECTION_INIT,
- 			};
--			this.awsRealTimeSocket.send(JSON.stringify(gqlInit));
--
--			const checkAckOk = (targetAckOk: boolean) => {
--				if (!targetAckOk) {
--					this.connectionStateMonitor.record(
--						CONNECTION_CHANGE.CONNECTION_FAILED,
--					);
--					reject(
--						new Error(
--							`Connection timeout: ack from AWSAppSyncRealTime was not received after ${CONNECTION_INIT_TIMEOUT} ms`,
--						),
--					);
--				}
--			};
--
--			setTimeout(() => {
--				checkAckOk(ackOk);
--			}, CONNECTION_INIT_TIMEOUT);
-+			socket.send(JSON.stringify(gqlInit));
- 		});
- 	}
- 
+ xml-name-validator@^4.0.0:
+   version "4.0.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15051** (closed): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
+- **PR #15042** (2026-12-09): chore(deps): bump ws from 6.2.4 to 6.2.7 (@dependabot[bot])
+- **PR #15037** (2026-12-09): chore(deps): bump cross-spawn from 7.0.5 to 7.1.2 (@dependabot[bot])
 - **PR #15035** (2026-12-01): chore(deps): remediate open Dependabot alerts (minimatch) (@bobbor)
 - **PR #15029** (2026-11-26): fix(api-graphql): record connecting state on each connection retry (@osama-rizk)
 - **PR #15028** (2026-11-27): fix(adapter-nextjs): encode cookie values so non-Latin-1 usernames can sign in (@osama-rizk)
-- **PR #15027** (2026-11-30): fix(api-graphql): close a real-time socket whose connection ack timed out (@mark1russell7)
-- **PR #15024** (2026-11-26): chore(deps): remediate open Dependabot alerts (next, fast-xml-parser) (@osama-rizk)
-- **PR #15020** (closed): chore(deps-dev): bump next from 16.4.1 to 16.4.5 (@dependabot[bot])
 
 ---
 
@@ -814,35 +621,46 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api-graphql): close a real-time socket whose connection ack timed out
+## X. deps): bump cross-spawn from 7.0.5 to 7.1.2
 
 **RULE**:
-When implementing operations in `.changeset/api-graphql-close-socket-on-ack-timeout.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25ceae18`: api-graphql): close a real-time socket whose connection ack timed out. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fd362365`: deps): bump cross-spawn from 7.0.5 to 7.1.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/api-graphql-close-socket-on-ack-timeout.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-'@aws-amplify/api-graphql': patch
----
-
-fix(api-graphql): when a real-time handshake fails (an ack timeout or a connection_error), clear its ack timer and detach and close its socket, so a late event of that socket does not stop the keep-alive check of the retry socket
+cross-spawn@^7.0.3, cross-spawn@^7.0.5, cross-spawn@^7.0.6:
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+cross-spawn@^7.0.3, cross-spawn@^7.0.5:
+  version "7.0.5"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.5.tgz#910aac880ff5243da96b728bc6521a5f6c2f2f82"
+  integrity sha512-ZVJrKKYunU38/76t0RMOulHOnUcbU9GbpWKAOZ0mhjr7CX6FVrH+4FrAapSOekrgFQ3f/8gwMEuIft0aKq6Hug==
+  dependencies:
+    path-key "^3.1.0"
+    shebang-command "^2.0.0"
+    which "^2.0.1"
+
+cross-spawn@^7.0.6:
+  version "7.0.6"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25ceae18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fd362365` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

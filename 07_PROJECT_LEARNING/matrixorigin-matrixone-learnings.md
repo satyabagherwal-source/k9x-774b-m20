@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `29c7cc2c`  
+> **Source Version**: `80594934`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T19:03:28.646Z  
+> **Timestamp**: 2026-12-09T19:35:24.117Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T19:03:28.640Z  
+> **Harvest Timestamp**: 2026-12-09T19:35:24.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2070 stars
+- **Stars / Engagement**: 2071 stars
 
 ---
 
@@ -2374,11 +2374,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34105** (2026-12-08): **ci: roll out coverage selector liveness fix**
-  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  matrixorigin/CI#531  ## What this PR does / why we need it:  Roll out matrixorigin/CI#530, merged as `7fd858f2c3cd75bf896c5836644cb7d1bec57ee1`. GitHub can report a parent run as queued or expose incomplete selector steps while its Coverage selector is already running. The fix avoids failing that selector solely because its own job metadata is late.  All selector, worker, merge and identity-contract pins move together to the merged CI commit. Workers still require the matching grant, current PR authorization and positive final selector/parent evidence before running PR code. If selector evidence remains incomplete, an assigned worker can wait longer than before, within its existing 19-minute admission budget. The `main` pull-request-target entrypoint serves eligible PRs targeting both `main` and `4.2-dev`.  ## Validation  - Confirmed the merged CI commit has the same tree as the reviewed and tested #530 head. - Passed the pinned cross-repository dispatch, retry and cleanup contract against the merged commit. - Passed the nine Coverage identity metadata contract tests, actionlint for the changed workflows, and `git diff --check`. - The merged CI code passed its GitHub workflow checks and 240 related Linux tests.  The Coverage jobs triggered by this PR use the base branch's existing workflow pins. Verify an actual selector and worker run after this rollout is merged. 
+- **Issue #34188** (2026-12-09): **perf(test): reduce duplicate UT input work**
+  *Symptoms*: ## Summary  - reuse aggregate SUM input batches within selected parent subtests - reduce repeated multi-batch inputs while preserving two-sided BatchMerge checks - remove Decimal64 order combinations that are identical for zero or one keyed row - reduce ordinary AVG spill inputs while retaining a full-size 5,000-row two-stage control  The PR contains only four deterministic SUM/AVG test changes. It does not change production logging, shared fixtures, test timeouts, or short-mode coverage.  ## Validation  - Independent focused reviews: no blocking findings - Full non-short race for the changed SUM tests - Full non-short race for `TestGroupDerivesAvgFromSumAndCount`: 11.067s - Exact FLOAT/DOUBLE parent+chunk filtering: 1.909s - `go vet ./pkg/sql/colexec/aggexec ./pkg/sql/colexec/group`  Targeted local macOS/arm64 runs showed wall-time reductions of about 26% for the SUM counting test, 25% for the float-fill test, and 47% for the AVG spill test. Incremental SCA and incremental UT Racing remain required for final acceptance. 
 
-- **Issue #34101** (2026-12-08): **test: avoid disk-bound metric collector drain timeout**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #33256.  ## What this PR does / why we need it:  The saturated metric collector test creates hundreds of local files and requires all uploads to drain in three seconds. Under race and disk contention the test can time out while writes are still making progress, as in [CI run 48064994168](https://github.com/matrixorigin/matrixone/actions/runs/48064994168/job/147475913001).  Use the existing in-memory file service for this queue-isolation test and make its waits bounded hang guards. Keep the saturation, CU isolation, recovery, original-key, and persisted-content assertions. The existing pending-upload recovery tests continue to exercise LocalETLFS.  Validation on macOS/arm64, Go 1.27.1: - Target test: `-race -count=30` passed; about 0.32s per run. - Both LocalETLFS pending-upload tests and the slow-upload drain test passed with `-race -count=1`. - Incremental golangci-lint for `pkg/util/metric/mometric`: 0 issues; `git diff --check` passed.  The baseline test timed out twice in 10 locally instrumented race runs while file creation and directory sync were still active. Linux CI validation remains pending. 
+- **Issue #34187** (2026-12-09): **[4.2-dev] Fix correlated DISTINCT cardinality and EXISTS ancestor gates**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [x] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Closes #34118. Related to #33981 and #33982.  ## What this PR does / why we need it:  - Count the original DISTINCT key among matching scalar subquery rows. Return a matched row and keep the ordinary SINGLE-join cardinality error when two distinct values match. Preserve hash lookup for equality predicates and use bounded, execution-local reuse for repeated range probes. - Preserve branch-local, row-independent ancestor predicates across nested EXISTS reductions. Keep NULL and NOT EXISTS behavior and the enclosing row filters. - Validate framed ENUM domain definitions without allocating member headers when the binder only needs validation.  The review follow-up enforces the memo allocation-owner invariant and prepares the first matched grouping key once per probe. Correlation pull-up keeps local filter terms below the scalar aggregate, including in UPDATE.  The 4.2.10 scope covers the qualified DISTINCT and ancestor-gate cases. A UNION arm that reads both its own rows and multiple ancestor bindings can still return 20102. Some conditional and paginated scalar shapes also remain open.  Validation against the current 4.2-dev base includes 177 passing correlated-subquery BVT statements, 270 outer-join comparisons against MySQL, 21 native prepared-statement controls, targeted race tests, two-CN execu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2395,8 +2395,8 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ef189645` (2026-12-08)
-**Commit Message**: fix(export): make metric batch replay idempotent (#33327)
+### Incident Patch 1: `33c7751b` (2026-12-09)
+**Commit Message**: fix(merge): apply backpressure to vacuum scans (#34015)
 
 ## What type of PR is this?
 
@@ -2410,278 +2410,1144 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-issue #33256
+Related: https://github.com/matrixorigin/matrixflow/issues/23655
 
 ## What this PR does / why we need it:
 
-When a metric write commits but its response is lost, the producer can
-publish the same payload as a fallback CSV. Replaying that file can
-duplicate rows in system_metrics.metric and
-system_metrics.sql_statement_cu.
+Vacuum checks could keep scanning and enqueueing compact candidates
+while merge scheduling was paused for memory pressure. Apply
+backpressure within the existing MergeScheduler:
 
-Assign each batch one UUID. The first write and CSV replay insert its
-receipt and data in the same transaction. Replay records the delivered
-publication and retires the UUID receipt before deleting a sequenced
-file. Different UUIDs can store identical samples. During a stopped
-upgrade, the importer can replay a verified undelivered legacy CSV at
-its original key using a sibling approval bound to its content digest.
-Files with ambiguous delivery stay available for reconciliation. The
-catalog bootstrap and 4.0.7 upgrade create the receipt and file-progress
-tables.
+- Coalesce recurring Vacuum intents per table; preserve explicit
+manual/policy lifetimes.
+- Gate scans on existing memory headroom, same-table merge completion,
+and one in-flight slot. Background scans also wait for pending
+same-table manual requests (merge or Vacuum). Ready manual Vacuum
+requests have priority for the global slot; unrelated scans can still
+proceed during cooldown. Bound automatic compact batches to 10
+candidates.
+- Admit fresh results via the existing reservation lifecycle. Discard
+denied candidates; a batch with no admission progress cools down for one
+minute without changing ordinary merge backoff.
+- Preserve one final manual Vacuum attempt when 
 
-Replay sizes LOAD statements for the current connection and keeps all
-chunks in the same transaction. Wide rows use 
-
-**File**: `docs/design/20261028-catalog-upgrade-407.md` (modified, +1/-1)
+**File**: `pkg/vm/engine/tae/db/merge/object_notification_test.go` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ Status: design reviewed; validation is required for the final change before deli
+@@ -83,7 +83,7 @@ func TestObjectOpsDoesNotPostponeEarlierTrigger(t *testing.T) {
+ 	for i := 0; i <= objectOpsTriggerThreshold; i++ {
+ 		sched.OnCreateNonAppendObject(table)
+ 	}
+-	sched.handleTaskTrigger(sched.generation.Load(), NewMMsgTaskTrigger(table).WithByUser(true))
++	sched.handleTaskTrigger(NewMMsgTaskTrigger(table).WithByUser(true))
+ 	readyAt := supp.todo.readyAt
  
- The original #31490 design considered stopped, intact 4.1 and 4.2 deployments. For the #32278 follow-up, the supported source is a stopped 4.2 release upgraded directly to current main; intermediate main versions, mixed-version operation and downgrade are out of scope. References to a 4.1 source below describe the earlier design, not an additional acceptance target for this follow-up. This boundary does not erase older data: a 4.2 source can contain snapshots created before that release. The migration must preserve data, existing snapshot records and retention. Ambiguous historical snapshot ownership must follow the user's explicit decision: pause and obtain administrator confirmation by snapshot UUID; do not guess from the snapshot name alone.
- 
--The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 27 tenant entries and 17 cluster entries, offset 44 after the three SQL-task ownership entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
-+The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 36 tenant entries and 19 cluster entries, offset 55 including the metric batch receipt and file progress entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
- 
- On a v4.2.6 source, unmodified main reached 4.0.17 and retained the sampled user rows, but lacked foreign-key metadata columns and UDF `arg_types`: main had appended them to the already-consumed 4.0.6 handler. On a freshly initialized v4.1.0 source, first startup on PR head timed out waiting for query-ready CN inventory while the older upgrade route had not yet created `mo_view_refresh`. On one unmodified restart, the route created that table and the CN appeared in query-ready inventory about two seconds later. The source fixture had working indexed/FK tables, a function, a procedure and account snapshots. After the resumed upgrade, table/tenant rows and FK enforcement remained, but the function, procedure and restoring the 4.1 account snapshot all failed because `sql_mode` was missing; historical table reads still worked.
- 
+ 	sched.drainPendingObjectOps()
 ```
 
-**File**: `docs/design/20261126-metric-batch-delivery.md` (added, +184/-0)
+**File**: `pkg/vm/engine/tae/db/merge/reservation_accounting_probe_test.go` (modified, +49/-51)
 ```diff
-@@ -0,0 +1,184 @@
-+# Metric batch delivery after an unknown commit outcome
-+
-+The metrics exporter can receive a MySQL error or lose its connection after
-+sending a write. The TN may still commit that write. The exporter then saves
-+the same CSV payload, and the ETL job can insert the batch again. Both metric
-+tables accept duplicate rows. The problem affects the initial SQL write and
-+every subsequent attempt to replay a retained file.
-+[Issue #33256](https://github.com/matrixorigin/matrixone/issues/33256)
-+
-+## Batch identity and transaction
-+
-+The writer factory assigns one random UUID to a batch for either
-+system_metrics.metric or system_metrics.sql_statement_cu. The SQL writer and
-+the CSV filename carry this UUID. SQL-disabled writers also name their CSV
-+with a batch UUID. The table directory and CSV body layout stay the same.
-+New files use `@<uuid>.csv`, with the full 16-byte UUID encoded as 22
-+unpadded URL-safe Base64 characters. The 27-byte name avoids growing the
-+object key and leaves room for the disk-cache suffix. Each new file starts
-+with a 16-byte publisher UUID and an 8-byte big-endian sequence, followed
-+by the original CSV. The publisher assigns a positive sequence when it
-+takes ownership of the upload, including in file-only mode. It admits up to three
-+first writes or confirmations and one retry per account and table.
-+After the publisher admits a collector CSV, it owns a copy of the payload
-+and the collector worker can take another batch. Other write callers and
-+receipt confirmations wait for the result. Concurrent callers for the same
-+key join the existing upload. The storage call keeps ownership of the key,
-+capacity, and payload until it returns, even when the backend ignores
-+cancellation. A retry reuses the original key, sequence, and bytes. An
-+existing object at that key also acknowledges the upload.
-+
-+The pending queue holds up to 16 files and 4 MiB of payload per account and
-+table, with an exception for one oversized batch. A queued upload continues
-+to count toward this limit while in flight. In normal operation the publisher
-+schedules retries in its reserved slot, including when no new batches arrive.
-+The ten-second retry deadline applies during normal operation. At shutdown,
-+the drain watchdog takes over for queued and already-running collector uploads.
-+If a new upload fails while the queue is full, it retains its
-+key, sequence, and buffer while retrying or until cancellation. Other keys
-+can use the remaining in-flight capacity.
-+
-+The collector gives each table at least two workers, an independent queue
-+for 256 metric families, and two constructed batches. Each batch holds
-+up to 64 families, with the existing row-based flush thresholds still applied.
-+A full family queue rejects new families for that table and counts the drops.
-+The other table continues accepting families.
-+
-+On graceful shutdown, each table stops accepting metrics and hands the
-+remaining batches to the pending queue, including fallbacks from in-flight
-+SQL. The drain uses all free upload slots. Each table has a ten-second
-+inactivity window while there are uploads to finish. A successful upload
-+renews it, so slow storage can drain across multiple windows. If the window
-+expires, the collector logs the stalled drain and cancels that table's
-+workers and uploads. A storage call
-+that ignores cancellation retains ownership until it returns.
-+Each writer factory uses a separate publisher identity per account and
-+table. A restart uses a new identity, and a missing upload can leave
-+a gap in the retired publisher's delivered ranges.
-+
-+Both write paths insert the UUID into the primary key of
-+system_metrics.metric_batch_receipt and load the rows in the same transaction.
-+Replay splits LOAD statements at CSV record boundaries using the connection's
-+packet limit. A record too wide for a single inline LOAD uses a prepared
-+INSERT in that same transaction. Large field values are split at UTF-8
-+boundaries and concatenated in SQL when a single parameter would exceed
-+the connection limit. Inline LOAD encodes backslashes according to the
-+writer connection's SQL mode. Replay reads that mode with the packet
-+limit and uses it to size each statement. Partial loads are rolled back
-+with the receipt.
-+Replay observes task cancellation throughout the transaction. CN discovery,
-+connection acquisition, each SQL statement and COMMIT each get a fresh
-+10-second deadline, so a large file can finish while its statements make
-+progress. Each exporter process admits one file replay at a time and allows
-+two connections in its shared pool, leaving capacity for foreground writes.
-+The synchronous first write retains its 10-second total budget.
-+An interrupted COMMIT leaves the file available for receipt-based
-+adjudication. A connection error, operation timeout or rolling-restart
-+refusal marks the pool for CN reselection even if the next replay runs
-+minutes later.
-+A rollback removes both effects. When the
-```
-
-**File**: `docs/guides/upgrade-4.2-to-main.md` (modified, +18/-2)
-```diff
-@@ -22,8 +22,9 @@ own account and run `DROP CDC TASK <name>` there; a system-account session does
- not drop another account's task. `DROP CDC` removes task metadata and
- watermarks. Return to the system account and confirm the query above is empty.
- Complete the snapshot preflight below while the 4.2 system account is still
--accessible, then stop and drain every old CN and take a verified backup of the
--complete stopped deployment before starting the new version. Recreate CDC after upgrading against a clean or independent
-+accessible. Then stop and drain every old CN, complete the legacy metric CSV
-+preflight below, and take a verified backup of the complete stopped deployment
-+before starting the new version. Recreate CDC after upgrading against a clean or independent
- target; the old watermark does not prove that target is safe to resume.
- 
- Enable automatic catalog upgrade for this stopped migration. If it was disabled,
-@@ -59,6 +60,21 @@ any commits with an unknown outcome have resolved; a network error can leave a
- remote commit pending after its local operation exits. Do not treat an empty
- metadata or job table as proof that remote writes have finished.
- 
-+## Legacy metric CSV preflight
-+
-+After stopping the 4.2 metric importer and draining the old producers, record
-+the storage keys and SHA-256 digests of the remaining legacy metric CSV files.
-+Keep this inventory with the stopped deployment backup. Check whether each file
-+was already imported. A file produced after an uncertain SQL outcome, or left
-+behind after a failed deletion, may already be present in the database.
-+
-+For every file verified as undelivered, place a digest-bound replay approval
-+beside the original object using the
-+[legacy metric CSV recovery procedure](../design/20261126-metric-batch-delivery.md#legacy-csv-during-a-shutdown-upgrade).
-+Keep files with uncertain delivery outcomes and their inventory entries for
-+reconciliation. The upgraded importer retains legacy CSV files without a
-+matching approval. Use the original key and bytes for approved replays.
-+
- ## Floating-point `BIT_COUNT` after upgrade
- 
- Existing generated columns keep their v4.2.8 `BIT_COUNT` bindings on later
-```
-
-**File**: `pkg/bootstrap/versions/v4_0_7/catalog_upgrade_entries_test.go` (modified, +44/-2)
-```diff
-@@ -28,15 +28,16 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/defines"
- 	"github.com/matrixorigin/matrixone/pkg/util/executor"
-+	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
- 	"github.com/matrixorigin/matrixone/pkg/util/sysview"
- 	"github.com/stretchr/testify/require"
- )
- 
- func TestConsolidatedTenantEntriesKeepWriterProtocolGates(t *testing.T) {
- 	require.Equal(t, "4.0.7", Handler.Metadata().Version)
--	require.Equal(t, uint32(53), Handler.Metadata().VersionOffset)
-+	require.Equal(t, uint32(55), Handler.Metadata().VersionOffset)
- 	require.Len(t, tenantUpgEntries, 36)
--	require.Len(t, clusterUpgEntries, 17)
-+	require.Len(t, clusterUpgEntries, 19)
- 	require.Contains(t, upgradeInformationSchemaStatistics().UpgSql, "sub_part")
- 	for _, tc := range []struct {
- 		table   string
-@@ -1249,3 +1250,44 @@ func TestCleanupLegacyOrphanSQLTaskChildren(t *testing.T) {
- 		}, executed)
+@@ -242,7 +242,7 @@ func runMergeReservationAccountingProbe(t *testing.T, originSize uint32, checkGl
+ 					// Run the real single-threaded scheduler transition directly.
+ 					// No service, worker goroutine, wall-clock sleep, or fake
+ 					// operator state is involved.
+-					sched.handleTaskTrigger(nil, trigger)
++					sched.handleTaskTrigger(trigger)
+ 					supp := sched.supps[table.ID()]
+ 					require.False(t, sched.allPaused)
+ 					require.False(t, supp.paused)
+@@ -333,7 +333,7 @@ func TestMergeReservationContinuesAfterDenial(t *testing.T) {
+ 	trigger := NewMMsgTaskTrigger(table).WithByUser(true).WithAssignedTasks([]mergeTask{
+ 		{objs: table.stats[:3]}, {objs: table.stats[3:6]}, {objs: table.stats[6:]},
  	})
- }
+-	sched.handleTaskTrigger(nil, trigger)
++	sched.handleTaskTrigger(trigger)
+ 	supp := sched.supps[table.ID()]
+ 	sched.doSched(nil, supp.todo)
+ 	require.Len(t, executor.tasks, 2)
+@@ -410,7 +410,7 @@ func TestMergeReservationInlineCompletion(t *testing.T) {
+ 	trigger := NewMMsgTaskTrigger(table).WithAssignedTasks([]mergeTask{
+ 		{objs: table.stats[:3]}, {objs: table.stats[3:6]}, {objs: table.stats[6:]},
+ 	})
+-	sched.handleTaskTrigger(nil, trigger)
++	sched.handleTaskTrigger(trigger)
+ 	supp := sched.supps[table.ID()]
+ 	sched.doSched(nil, supp.todo)
+ 	t.Cleanup(func() {
+@@ -744,7 +744,7 @@ func TestOldMergeCompletionCannotWakeReplacementTable(t *testing.T) {
+ 	oldSupporter.AddTask()
+ 	observer := sched.taskObserverFactory(oldSupporter, 40, rc)
+ 	observer.Admit()
+-	sched.handleTaskTrigger(nil, NewMMsgTaskTrigger(table).WithAssignedTasks([]mergeTask{{eSize: 1}}))
++	sched.handleTaskTrigger(NewMMsgTaskTrigger(table).WithAssignedTasks([]mergeTask{{eSize: 1}}))
+ 	oldSupporter.todo.table = &droppedMergeTable{MergeTable: table}
+ 	sched.doSched(nil, oldSupporter.todo)
+ 	require.Empty(t, sched.pendingOneShots)
+@@ -792,7 +792,7 @@ func TestManualMergeRetrySurvivesMetadataCommit(t *testing.T) {
+ 	retry := NewMMsgTaskTrigger(table).WithByUser(true)
+ 	retry.retryUntil = clock.Now().Add(manualMergeRetryWindow)
+ 	retry.assigns = []mergeTask{{eSize: 80, note: "retained after ALTER"}}
+-	sched.handleTaskTrigger(nil, retry)
++	sched.handleTaskTrigger(retry)
+ 	sched.pq.Update(supp.todo, clock.Now())
+ 
+ 	replacement := promotionTable(table.ID())
+@@ -826,7 +826,7 @@ func TestExpiredManualMergeRetryReleasesMetadataUnderMemoryPressure(t *testing.T
+ 	retry := NewMMsgTaskTrigger(table).WithByUser(true)
+ 	retry.retryUntil = clock.Now().Add(manualMergeRetryWindow)
+ 	retry.assigns = []mergeTask{{eSize: 40 * mpool.MB, note: "expire under pressure"}}
+-	sched.handleTaskTrigger(nil, retry)
++	sched.handleTaskTrigger(retry)
+ 	sched.pq.Update(supp.todo, clock.Now())
+ 	sched.Start()
+ 	t.Cleanup(sched.Stop)
+@@ -874,7 +874,7 @@ func TestExpiredManualMergeRetryReleasesMetadataWhilePaused(t *testing.T) {
+ 	retry := NewMMsgTaskTrigger(table).WithByUser(true)
+ 	retry.retryUntil = clock.Now().Add(manualMergeRetryWindow)
+ 	retry.assigns = []mergeTask{{eSize: 1, note: "expire while paused"}}
+-	sched.handleTaskTrigger(nil, retry)
++	sched.handleTaskTrigger(retry)
+ 	sched.Start()
+ 	t.Cleanup(sched.Stop)
+ 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+@@ -920,7 +920,7 @@ func TestManualMergeRetryChecksRecoveredHeadroomBeforeDeadline(t *testing.T) {
+ 	retry := NewMMsgTaskTrigger(table).WithByUser(true)
+ 	retry.retryUntil = clock.Now().Add(15 * time.Second)
+ 	retry.assigns = []mergeTask{{eSize: 80 * mpool.MB, note: "headroom recovered"}}
+-	sched.handleTaskTrigger(nil, retry)
++	sched.handleTaskTrigger(retry)
+ 	sched.pq.Update(supp.todo, clock.Now())
+ 	sched.Start()
+ 	t.Cleanup(sched.Stop)
+@@ -1004,7 +1004,7 @@ func TestNamedObjectMergeUsesVisibleStatisticsForAdmission(t *testing.T) {
+ 			sched := NewMergeScheduler(time.Hour,
+ 				&dummyCatalogSource{initTables: []catalog.MergeTable{table}}, executor, newFakeClock())
+ 			sched.PatchTestRscController(rc)
+-			sched.handleTaskTrigger(nil, NewMMsgTaskTrigger(table).WithByUser(true).
++			sched.handleTaskTrigger(NewMMsgTaskTrigger(table).WithByUser(true).
+ 				WithAssignedTasks(NewMergeTaskFromSpecObjects(slices.Clone(named), 1)))
+ 			sched.doSched(nil, sched.supps[table.ID()].todo)
+ 			if tc.wantAsk {
+@@ -1062,7 +1062,7 @@ func TestManualMergeRetryRetainsExecutorRejection(t *testing.T) {
+ 	sched := NewMergeScheduler(time.Second,
+ 		&dummyCatalogSource{initTables: []catalog.MergeTable{table}}, executor, clock)
+ 	sched.PatchTestRscController(rc)
+-	sched.handleTaskTrigger(nil, NewMMsgTaskTrigger(table).WithByUser(true).
++	sched.handleTaskTrigger(NewMMsgTaskTrigger(table).WithByUser(true).
+ 		WithAssignedTasks(NewMergeTaskFromSpecObjects([]*objectio.ObjectStats{stat}, 1)))
+ 	supp := sched.supps[table.ID()]
+ 	sched.doSched(nil, supp.todo)
+@@ -1103,7 +1103,7 @@ func TestEmptyVacuumTriggersBackOffOnlyOncePerPass(t *testing.T) {
+ 
+ 	// Separate vacuum notifications can also wake an otherwise idle table.
+ 	for range 64 {
+-		sched.handleTaskTrigger(nil, NewMMsgTaskTrigger(table).WithTombstone(Defaul
+```
+
+**File**: `pkg/vm/engine/tae/db/merge/scheduler.go` (modified, +532/-175)
+```diff
+@@ -44,6 +44,9 @@ const (
+ 	bigDataTaskCntThreshold   = 4
+ 	objectOpsTriggerThreshold = 5
+ 	manualMergeRetryWindow    = time.Minute
++	maxVacuumBatchCandidates  = 10
++	vacuumDenialBackoff       = time.Minute
++	mergePauseHeadroom        = 500 * mpool.MB
+ 	maxIdleMergeInterval      = 24 * time.Hour
+ 	// The deadline timer can fire a little late. Allow one final attempt, then
+ 	// expire retained candidates at the end of this bounded grace period.
+@@ -104,6 +107,9 @@ type MergeScheduler struct {
+ 	// Only tables with queued one-shot work need release notifications or retry timers.
+ 	pendingOneShots map[*todoSupporter]struct{}
+ 
++	// One scan (including its unread result) across scheduler generations.
++	vacuumInFlight atomic.Pointer[vacuumScan]
 +
-+func TestMetricBatchReceiptUpgradeIsIdempotent(t *testing.T) {
-+	for _, tc := range []struct{ table, ddl string }{
-+		{dbholder.MetricBatchReceiptTable, dbholder.CreateMetricBatchReceipt},
-+		{dbholder.MetricFileProgressTable, dbholder.CreateMetricFileProgress},
+ 	msgChan      chan *MMsg
+ 	bootstrapMsg *MMsg
+ 
+@@ -184,6 +190,7 @@ func (a *MergeScheduler) Stop() {
+ 		generation := a.generation.Load()
+ 		if generation != nil {
+ 			close(generation.stopCh)
++			a.cancelVacuum(generation)
+ 		}
+ 		<-a.stopRecv
+ 	}
+@@ -387,11 +394,6 @@ type MMsgTableChange struct {
+ 	EstSize   int
+ }
+ 
+-type MMsgVacuumCheck struct {
+-	Table catalog.MergeTable
+-	opts  *VacuumOpts
+-}
+-
+ type MMsgConfigBootstrap struct {
+ 	ReadSettingsBatch func() (*batch.Batch, func())
+ }
+@@ -412,9 +414,10 @@ var DefaultTrigger = &MMsgTaskTrigger{
+ }
+ 
+ type MMsgTaskTrigger struct {
+-	expire     time.Time
+-	retryUntil time.Time // final scheduled check for already gathered, denied one-shot tasks
+-	byUser     bool
++	expire      time.Time
++	retryUntil  time.Time // deadline for deferred one-shot tasks or vacuum requests
++	vacuumAfter time.Time // scan cooldown, independent of the table merge schedule
++	byUser      bool
+ 
+ 	table catalog.MergeTable
+ 
+@@ -441,6 +444,7 @@ func (b *MMsgTaskTrigger) Clone() *MMsgTaskTrigger {
+ 	return &MMsgTaskTrigger{
+ 		expire:       b.expire,
+ 		retryUntil:   b.retryUntil,
++		vacuumAfter:  b.vacuumAfter,
+ 		byUser:       b.byUser,
+ 		table:        b.table,
+ 		l0:           b.l0.Clone(),
+@@ -654,6 +658,8 @@ func (a *MergeScheduler) sendIOForGeneration(
+ 		return true
+ 	case <-generation.stopCh:
+ 		return false
++	default:
++		return false
+ 	}
+ }
+ 
+@@ -819,71 +825,334 @@ func (m *todoSupporter) AddTask() {
+ 	m.mergingTaskCnt.Add(1)
+ }
+ 
+-func (a *MergeScheduler) ioVacuumCheck(
+-	generation *mergeSchedulerGeneration,
+-	msg MMsgVacuumCheck,
+-) {
+-	stats, err := CalculateVacuumStats(context.Background(),
+-		msg.Table,
+-		msg.opts,
+-		a.clock.Now(),
+-	)
+-	if err != nil {
+-		logutil.Warn("MergeExecutorEvent",
+-			zap.String("warn", "calculate vacuum stats"),
+-			zap.String("table", msg.Table.GetNameDesc()),
+-			zap.Error(err),
+-		)
+-		return
++// region: vacuum scans
++
++// vacuumScan is the scheduler-wide slot, from dispatch through consumption of
++// the result. The main loop owns the intent in supp.triggers; the I/O loop
++// reads only the captured table and options. No second scan can be queued while
++// the slot contains a result, even across Stop/Start.
++type vacuumScan struct {
++	generation  *mergeSchedulerGeneration
++	supp        *todoSupporter
++	trigger     *MMsgTaskTrigger
++	table       catalog.MergeTable
++	opts        VacuumOpts
++	ctx         context.Context
++	cancel      context.CancelFunc
++	result      chan vacuumResult
++	ordinaryDue bool // main-loop owned: an ordinary table check was postponed by this scan
++}
++
++type vacuumResult struct {
++	scan           *vacuumScan
++	tasks          []mergeTask
++	mergeTombstone bool
++	err            error
++}
++
++func (b *MMsgTaskTrigger) isVacuumRequest() bool {
++	return b.expire.IsZero() && b.vacuum != nil &&
++		b.l0 == nil && b.ln == nil && b.tomb == nil && len(b.assigns) == 0
++}
++
++// Coalesce recurring requests separately from explicit policy requests.
++// Their lifetimes differ: an expired patch must not consume an automatic
++// request. Manual commands are independent one-shots.
++func (a *MergeScheduler) queueVacuumRequest(supp *todoSupporter, request *MMsgTaskTrigger) {
++	if !request.byUser {
++		for _, pending := range supp.triggers {
++			if pending.byUser || !pending.isVacuumRequest() ||
++				pending.retryUntil.IsZero() != request.retryUntil.IsZero() {
++				continue
++			}
++			if !request.retryUntil.IsZero() {
++				// Update a pending patch check, without restarting a scan
++				// just because its deadline changed.
++				if *pending.vacuum != *request.vacuum {
++					pending.vacuum = request.vacuum
++					pending.vacuumAfter = request.vacuumAfter
++					if scan := a.vacuumInFlight.Load(); scan != nil && scan.trigger == pending {
++						scan.cancel()
++					}
++				}
++				pending.retryUntil = request.retryUntil
++			}
++			if request.vacuumAfter.After(pending.vacuumAfter) {
++				pending.vacuumAfter = request.vacuumAfter
++			}
++			return
++		}
+ 	}
++	if request.vacuumAfter.IsZero() {
++		request.vacuumAfter = a.clock.Now()
++	}
++	if request.byUser || !request.retryUntil.IsZero() {
++		supp.triggers = append(supp.triggers, request)
++	} else {
++		supp.requeueManualRetry(request)
++	}
++	a.pendingOneShots[supp] = st
+```
+
+**File**: `pkg/vm/engine/tae/db/merge/scheduler_test.go` (modified, +937/-149)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"container/heap"
+ 	"context"
+ 	"iter"
++	"strings"
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
+@@ -230,7 +231,7 @@ func TestHandleTaskTriggerNilPointerFixed(t *testing.T) {
+ 	// After the fix: This should NOT panic
+ 	// The early nil check should return gracefully
+ 	require.NotPanics(t, func() {
+-		scheduler.handleTaskTrigger(nil, msg)
++		scheduler.handleTaskTrigger(msg)
+ 	}, "Should not panic after moving nil check before vacuum check")
+ }
+ 
+@@ -376,15 +377,13 @@ func TestScheduler(t *testing.T) {
+ 			opts.testInject = &vacuumTestInject{
+ 				err: moerr.NewInternalError(context.Background(), "test"),
+ 			}
+-			trigger := NewMMsgTaskTrigger(tables[0]).WithVacuumCheck(opts)
++			trigger := NewMMsgTaskTrigger(tables[0]).WithByUser(true).WithVacuumCheck(opts)
+ 			sched.SendTrigger(trigger)
+ 		}
+ 
+ 		opts2 := NewVacuumOpts()
+-		// Keep HollowTopK above the injected task count: a full HollowTopK arms a
+-		// wall-clock 10s vacuum recheck whose persistent inject would emit an
+-		// extra ExecuteFor event into the exactly-sized drain below under CI
+-		// stalls. The recheck path has its own fake-clock test.
++		// A full batch asks for another scan after its merges finish.
++		// This fixture injects one candidate; the rescan has its own test.
+ 		opts2.HollowTopK = 2
+ 		opts2.testInject = &vacuumTestInject{
+ 			compactTask: []mergeTask{
+@@ -398,7 +397,7 @@ func TestScheduler(t *testing.T) {
+ 			},
+ 			tombstoneVacPercent: 0.6,
+ 		}
+-		trigger := NewMMsgTaskTrigger(tables[0]).WithVacuumCheck(opts2)
++		trigger := NewMMsgTaskTrigger(tables[0]).WithByUser(true).WithVacuumCheck(opts2)
+ 		sched.SendTrigger(trigger)
+ 
+ 		// assert: answer.DataMergeCnt == 1
+@@ -499,60 +498,129 @@ func TestSchedulerQueryDeadlineUsesInjectedClock(t *testing.T) {
+ 	}
+ }
+ 
+-func TestVacuumRecheckArmsOnFullHollowTopKUsingInjectedClock(t *testing.T) {
+-	clock := newFakeClock()
+-	db := catalog.MockDBEntryWithAccInfo(1, 1001)
+-	table := catalog.ToMergeTable(catalog.MockTableEntryWithDB(db, 1001))
+-	sched := NewMergeScheduler(
+-		time.Hour,
+-		&dummyCatalogSource{initTables: []catalog.MergeTable{table}},
+-		&dummyExecutor{},
+-		clock,
+-	)
+-	generation := newMergeSchedulerGeneration()
+-
+-	newOpts := func(hollowTopK int) *VacuumOpts {
+-		opts := NewVacuumOpts()
+-		opts.HollowTopK = hollowTopK
+-		opts.testInject = &vacuumTestInject{
+-			compactTask: []mergeTask{{
+-				objs: []*objectio.ObjectStats{
+-					newTestObjectStats(t, 1, 2, 30*mpool.MB, 1000, 1, nil, 0),
+-				},
+-				note:  "test",
+-				level: 1,
+-			}},
+-		}
+-		return opts
++// takeVacuumScan consumes only the I/O handoff, without advancing the main
++// loop. Tests can independently control scan completion and result admission.
++func takeVacuumScan(t *testing.T, sched *MergeScheduler, generation *mergeSchedulerGeneration) *vacuumScan {
++	t.Helper()
++	select {
++	case msg := <-generation.ioChan:
++		require.Equal(t, MMsgKindVacuumCheck, msg.Kind)
++		scan := msg.Value.(*vacuumScan)
++		require.Same(t, scan, sched.vacuumInFlight.Load())
++		return scan
++	default:
++		t.Fatal("a vacuum scan must have been admitted")
++		return nil
+ 	}
++}
+ 
+-	// A partially hollow table (tasks < HollowTopK) sends only the compact
+-	// trigger and must not arm the recheck.
+-	sched.ioVacuumCheck(generation, MMsgVacuumCheck{Table: table, opts: newOpts(2)})
+-	require.Len(t, sched.msgChan, 1)
+-	clock.Advance(time.Minute)
+-	require.Never(t, func() bool { return len(sched.msgChan) > 1 },
+-		50*time.Millisecond, time.Millisecond,
+-		"a partially hollow table must not schedule a vacuum recheck")
+-
+-	// A fully hollow table (tasks == HollowTopK) arms one recheck that fires
+-	// only after the injected clock crosses the 10s deadline.
+-	sched.ioVacuumCheck(generation, MMsgVacuumCheck{Table: table, opts: newOpts(1)})
+-	require.Len(t, sched.msgChan, 2)
+-	clock.Advance(10*time.Second - time.Nanosecond)
+-	require.Never(t, func() bool { return len(sched.msgChan) > 2 },
+-		50*time.Millisecond, time.Millisecond,
+-		"the vacuum recheck must not fire before its deadline")
+-	clock.Advance(time.Nanosecond)
+-	require.Eventually(t, func() bool { return len(sched.msgChan) == 3 },
+-		schedulerTestHangTimeout, time.Millisecond,
+-		"the vacuum recheck must fire once the injected clock crosses the deadline")
+-	<-sched.msgChan
+-	<-sched.msgChan
+-	recheck := <-sched.msgChan
+-	require.Equal(t, MMsgKindTrigger, recheck.Kind)
+-	trigger := recheck.Value.(*MMsgTaskTrigger)
+-	require.NotNil(t, trigger.vacuum, "the recheck must carry a vacuum check")
++func TestVacuumBackpressure(t *testing.T) {
++	clock := newFakeClock()
++	table, other := promotionTable(9010), promotionTable(9011)
++	executor := &delayedCompletionExecutor{tasks: make(chan mergeTask, 2)}
++	sched := NewMergeScheduler(time.Second,
++		&dummyCatalogSource{initTables: []catalog.MergeTable{table, other}}, executor, clock)
++	rc := newTestRscController(0)
++	sched.PatchTestRscController(rc)
++	gen := sched.generation.Load()
++	supp, otherSupp := sched.supps[table.ID()], sched.supps[other
+```
+
+**File**: `pkg/vm/engine/tae/db/merge/statVacuum.go` (modified, +17/-1)
+```diff
+@@ -313,6 +313,9 @@ func CalculateVacuumStats(ctx context.Context,
+ 	opts *VacuumOpts,
+ 	now time.Time,
+ ) (*VacuumStats, error) {
++	if err := ctx.Err(); err != nil {
++		return nil, err
++	}
+ 	if opts.testInject != nil {
+ 		if opts.testInject.err != nil {
+ 			return nil, opts.testInject.err
+@@ -332,7 +335,14 @@ func CalculateVacuumStats(ctx context.Context,
+ 		bufferBatch        any
+ 		bufferBatchCleanup func()
+ 		objDelCounter      = make(map[types.Objectid]int)
+-		each               = func(rowid types.Rowid, _ bool, _ int) error {
++		each               = func(rowid types.Rowid, _ bool, rowIdx int) error {
++			// Check cancellation during long scans without polling the context
++			// for every row in the tombstone block.
++			if rowIdx&1023 == 0 {
++				if err := ctx.Err(); err != nil {
++					return err
++				}
++			}
+ 			objDelCounter[*rowid.BorrowObjectID()]++
+ 			return nil
+ 		}
+@@ -342,6 +352,9 @@ func CalculateVacuumStats(ctx context.Context,
+ 
+ 	// collect stats
+ 	for item := range tbl.IterTombstoneItem() {
++		if err := ctx.Err(); err != nil {
++			return nil, err
++		}
+ 		stat := item.GetObjectStats()
+ 		oSize := stat.OriginSize()
+ 		if opts.CheckBigOnly && oSize < options.DefaultMaxOsizeObjBytes {
+@@ -380,6 +393,9 @@ func CalculateVacuumStats(ctx context.Context,
+ 		totalDataRows := uint64(0)
+ 		hittedDelRows := uint64(0)
+ 		for item := range tbl.IterDataItem() {
++			if err := ctx.Err(); err != nil {
++				return nil, err
++			}
+ 			stat := item.GetObjectStats()
+ 			totalDataRows += uint64(stat.Rows())
+ 			del := objDelCounter[*stat.ObjectName().ObjectId()]
+```
+
+---
+
+### Incident Patch 2: `5b589eca` (2026-12-09)
+**Commit Message**: perf: reduce loop join and numeric evaluation overhead (#34121)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [ ] BUG
+- [x] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Related to #34109. The mixed-input JOIN correctness check is already
+present on main (#29919); this PR reduces the cost of executing such
+valid predicates.
+
+## What this PR does / why we need it:
+
+A loop join predicate can be evaluated for many candidate rows.
+Profiling a mixed-input integer predicate showed repeated boolean
+parameter construction for each candidate and repeated scalar integer
+widening, with considerable allocation and GC cost.
+
+- Reuse the boolean parameter wrapper within an already-produced
+condition window, without carrying it across windows or
+dependent-condition suspension.
+- Reuse fixed-width value slices in the existing no-NULL, non-constant
+binary evaluation paths. NULL and error handling continue through the
+existing branches.
+- Extend the existing safe integer widening path to broadcast non-NULL
+constants. Unsupported casts and NULLs keep the existing fallback.
+
+### Validation
+
+- `go vet -mod=readonly ./pkg/sql
+
+**File**: `pkg/sql/colexec/loopjoin/join_test.go` (modified, +31/-0)
+```diff
+@@ -1033,6 +1033,37 @@ func TestLoopJoinConditionEvaluationWindowsOnlyOversizedBuildBatches(t *testing.
+ 	require.Zero(t, proc.Mp().CurrNB())
+ }
+ 
++func TestLoopJoinConstantConditionAcrossBuildRows(t *testing.T) {
++	for _, tc := range []struct {
++		name      string
++		joinType  plan.Node_JoinType
++		condition *plan.Literal
++		rows      int
++		markNull  bool
++	}{
++		{"inner true", plan.Node_INNER, &plan.Literal{Value: &plan.Literal_Bval{Bval: true}}, 3, false},
++		{"mark null", plan.Node_MARK, &plan.Literal{Isnull: true}, 1, true},
 +	} {
-+		t.Run(tc.table, func(t *testing.T) {
-+			testMetricTableUpgrade(t, tc.table, tc.ddl)
++		t.Run(tc.name, func(t *testing.T) {
++			join, proc, _ := newLoopJoinCancellationFixture(t, tc.joinType, [][]int32{{1, 2, 3}})
++			join.NonEqCond = &plan.Expr{
++				Typ:  plan.Type{Id: int32(types.T_bool)},
++				Expr: &plan.Expr_Lit{Lit: tc.condition},
++			}
++			require.NoError(t, join.Prepare(proc))
++			result, err := join.Call(proc)
++			require.NoError(t, err)
++			require.NotNil(t, result.Batch)
++			require.Equal(t, tc.rows, result.Batch.RowCount())
++			if tc.markNull {
++				require.True(t, result.Batch.Vecs[1].IsNull(0))
++			} else {
++				require.Equal(t, []int32{1, 2, 3}, vector.MustFixedColNoTypeCheck[int32](result.Batch.Vecs[1])[:tc.rows])
++			}
 +		})
 +	}
 +}
 +
-+func testMetricTableUpgrade(t *testing.T, table, ddl string) {
-+	t.Helper()
-+	var receiptEntry *versions.UpgradeEntry
-+	for i := range clusterUpgEntries {
-+		if clusterUpgEntries[i].TableName == table {
-+			receiptEntry = &clusterUpgEntries[i]
-+			break
-+		}
-+	}
-+	require.NotNil(t, receiptEntry)
-+	require.Equal(t, int64(0), receiptEntry.RequiredProtocolVersion)
-+	created := false
-+	ddlCount := 0
-+	txn := newVersionTxnExecutor(t, func(sql string) (executor.Result, error) {
-+		if sql == ddl {
-+			created = true
-+			ddlCount++
-+			return executor.Result{}, nil
-+		}
-+		require.Contains(t, sql, table)
-+		if created {
-+			return newProtocolVersionResultValue(t, table), nil
-+		}
-+		return executor.Result{}, nil
-+	})
-+	require.NoError(t, receiptEntry.Upgrade(txn, catalog.System_Account))
-+	require.NoError(t, receiptEntry.Upgrade(txn, catalog.System_Account))
-+	require.Equal(t, 1, ddlCount)
-+}
+ func TestLoopJoinConditionWindowAccountsForWideNullableBatches(t *testing.T) {
+ 	mp := mpool.MustNewZero()
+ 	const columns = 128
 ```
 
-**File**: `pkg/bootstrap/versions/v4_0_7/cluster_upgrade_list.go` (modified, +19/-0)
+**File**: `pkg/sql/colexec/loopjoin/probe.go` (modified, +10/-10)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/defines"
- 	"github.com/matrixorigin/matrixone/pkg/frontend"
- 	"github.com/matrixorigin/matrixone/pkg/util/executor"
-+	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
- )
- 
- var clusterUpgEntries = []versions.UpgradeEntry{
-@@ -40,6 +41,24 @@ var clusterUpgEntries = []versions.UpgradeEntry{
- 	addSQLTaskRunClaim,
- 	addSQLTaskScheduleGeneration,
- 	addSQLTaskRunningIndex,
-+	{
-+		Schema:    "system_metrics",
-+		TableName: dbholder.MetricBatchReceiptTable,
-+		UpgType:   versions.CREATE_NEW_TABLE,
-+		UpgSql:    dbholder.CreateMetricBatchReceipt,
-+		CheckFunc: func(txn executor.TxnExecutor, accountID uint32) (bool, error) {
-+			return versions.CheckTableDefinition(txn, accountID, "system_metrics", dbholder.MetricBatchReceiptTable)
-+		},
-+	},
-+	{
-+		Schema:    "system_metrics",
-+		TableName: dbholder.MetricFileProgressTable,
-+		UpgType:   versions.CREATE_NEW_TABLE,
-+		UpgSql:    dbholder.CreateMetricFileProgress,
-+		CheckFunc: func(txn executor.TxnExecutor, accountID uint32) (bool, error) {
-+			return versions.CheckTableDefinition(txn, accountID, "system_metrics", dbholder.MetricFileProgressTable)
-+		},
-+	},
+@@ -283,13 +283,8 @@ func (ctr *container) conditionResult(
+ 	return vec, end, nil
  }
  
- // EnsureViewMetadataCatalogs prepares the metadata required by CN admission.
+-func conditionMatchAt(vec *vector.Vector, row int) (match, isNull bool) {
+-	rs := vector.GenerateFunctionFixedTypeParameter[bool](vec)
+-	idx := uint64(row)
+-	if vec.IsConst() {
+-		idx = 0
+-	}
+-	value, null := rs.GetValue(idx)
++func conditionMatchAt(values vector.FunctionParameterWrapper[bool], row int) (match, isNull bool) {
++	value, null := values.GetValue(uint64(row))
+ 	return !null && value, null
+ }
+ 
+@@ -339,10 +334,14 @@ func (ctr *container) scanProbeMatches(
+ 					return
+ 				}
+ 			}
++			var values vector.FunctionParameterWrapper[bool]
++			if vec != nil {
++				values = vector.GenerateFunctionFixedTypeParameter[bool](vec)
++			}
+ 			for row := start; row < end; row++ {
+ 				match, null := true, false
+-				if vec != nil {
+-					match, null = conditionMatchAt(vec, row-ctr.condStart)
++				if values != nil {
++					match, null = conditionMatchAt(values, row-ctr.condStart)
+ 				}
+ 				hasNull = hasNull || null
+ 				if !match {
+@@ -604,8 +603,9 @@ func (ctr *container) probe(
+ 							return nil
+ 						}
+ 						windowStart := ctr.condStart
++						values := vector.GenerateFunctionFixedTypeParameter[bool](vec)
+ 						for ; row < windowEnd; row++ {
+-							match, _ := conditionMatchAt(vec, row-windowStart)
++							match, _ := conditionMatchAt(values, row-windowStart)
+ 							if !match {
+ 								continue
+ 							}
 ```
 
-**File**: `pkg/embed/metric_batch_receipt_test.go` (added, +785/-0)
+**File**: `pkg/sql/plan/function/baseTemplate.go` (modified, +27/-36)
 ```diff
-@@ -0,0 +1,785 @@
+@@ -140,10 +140,6 @@ func opBinaryFixedFixedToFixed[
+ 
+ 	c1, c2 := parameters[0].IsConst(), parameters[1].IsConst()
+ 	rsNull := rsVec.GetNulls()
+-	rsAnyNull := false
+-	if length == 0 {
+-		return nil
+-	}
+ 	if c1 && c2 {
+ 		v1, null1 := p1.GetValue(0)
+ 		v2, null2 := p2.GetValue(0)
+@@ -165,7 +161,7 @@ func opBinaryFixedFixedToFixed[
+ 		if null1 {
+ 			rsNull.AddRange(0, uint64(length))
+ 		} else {
+-			if p2.WithAnyNullValue() || rsAnyNull {
++			if p2.WithAnyNullValue() {
+ 				nulls.Or(rsNull, parameters[1].GetNulls(), rsNull)
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+@@ -176,10 +172,10 @@ func opBinaryFixedFixedToFixed[
+ 					rss[i] = resultFn(v1, v2)
+ 				}
+ 			} else {
++				values := p2.UnSafeGetAllValue()
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+-					v2, _ := p2.GetValue(i)
+-					rss[i] = resultFn(v1, v2)
++					rss[i] = resultFn(v1, values[i])
+ 				}
+ 			}
+ 		}
+@@ -191,7 +187,7 @@ func opBinaryFixedFixedToFixed[
+ 		if null2 {
+ 			rsVec.GetNulls().AddRange(0, uint64(length))
+ 		} else {
+-			if p1.WithAnyNullValue() || rsAnyNull {
++			if p1.WithAnyNullValue() {
+ 				nulls.Or(rsVec.GetNulls(), parameters[0].GetNulls(), rsVec.GetNulls())
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+@@ -202,18 +198,18 @@ func opBinaryFixedFixedToFixed[
+ 					rss[i] = resultFn(v1, v2)
+ 				}
+ 			} else {
++				values := p1.UnSafeGetAllValue()
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+-					v1, _ := p1.GetValue(i)
+-					rss[i] = resultFn(v1, v2)
++					rss[i] = resultFn(values[i], v2)
+ 				}
+ 			}
+ 		}
+ 		return nil
+ 	}
+ 
+ 	// basic case.
+-	if p1.WithAnyNullValue() || p2.WithAnyNullValue() || rsAnyNull {
++	if p1.WithAnyNullValue() || p2.WithAnyNullValue() {
+ 		nulls.Or(rsNull, parameters[0].GetNulls(), rsNull)
+ 		nulls.Or(rsNull, parameters[1].GetNulls(), rsNull)
+ 		rowCount := uint64(length)
+@@ -228,11 +224,10 @@ func opBinaryFixedFixedToFixed[
+ 		return nil
+ 	}
+ 
++	values1, values2 := p1.UnSafeGetAllValue(), p2.UnSafeGetAllValue()
+ 	rowCount := uint64(length)
+ 	for i := uint64(0); i < rowCount; i++ {
+-		v1, _ := p1.GetValue(i)
+-		v2, _ := p2.GetValue(i)
+-		rss[i] = resultFn(v1, v2)
++		rss[i] = resultFn(values1[i], values2[i])
+ 	}
+ 	return nil
+ }
+@@ -251,7 +246,6 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 
+ 	c1, c2 := parameters[0].IsConst(), parameters[1].IsConst()
+ 	rsNull := rsVec.GetNulls()
+-	rsAnyNull := false
+ 
+ 	if c1 && c2 {
+ 		v1, null1 := p1.GetValue(0)
+@@ -277,7 +271,7 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 		if null1 {
+ 			rsNull.AddRange(0, uint64(length))
+ 		} else {
+-			if p2.WithAnyNullValue() || rsAnyNull {
++			if p2.WithAnyNullValue() {
+ 				nulls.Or(rsNull, parameters[1].GetNulls(), rsNull)
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+@@ -292,10 +286,10 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 					rss[i] = r
+ 				}
+ 			} else {
++				values := p2.UnSafeGetAllValue()
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+-					v2, _ := p2.GetValue(i)
+-					r, err := resultFn(v1, v2)
++					r, err := resultFn(v1, values[i])
+ 					if err != nil {
+ 						return err
+ 					}
+@@ -311,7 +305,7 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 		if null2 {
+ 			rsNull.AddRange(0, uint64(length))
+ 		} else {
+-			if p1.WithAnyNullValue() || rsAnyNull {
++			if p1.WithAnyNullValue() {
+ 				nulls.Or(rsNull, parameters[0].GetNulls(), rsNull)
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+@@ -326,10 +320,10 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 					rss[i] = r
+ 				}
+ 			} else {
++				values := p1.UnSafeGetAllValue()
+ 				rowCount := uint64(length)
+ 				for i := uint64(0); i < rowCount; i++ {
+-					v1, _ := p1.GetValue(i)
+-					r, err := resultFn(v1, v2)
++					r, err := resultFn(values[i], v2)
+ 					if err != nil {
+ 						return err
+ 					}
+@@ -341,7 +335,7 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 	}
+ 
+ 	// basic case.
+-	if p1.WithAnyNullValue() || p2.WithAnyNullValue() || rsAnyNull {
++	if p1.WithAnyNullValue() || p2.WithAnyNullValue() {
+ 		nulls.Or(rsNull, parameters[0].GetNulls(), rsNull)
+ 		nulls.Or(rsNull, parameters[1].GetNulls(), rsNull)
+ 		rowCount := uint64(length)
+@@ -360,11 +354,10 @@ func opBinaryFixedFixedToFixedWithErrorCheck[
+ 		return nil
+ 	}
+ 
++	values1, values2 := p1.UnSafeGetAllValue(), p2.UnSafeGetAllValue()
+ 	rowCount := uint64(length)
+ 	for i := uint64(0); i < rowCount; i++ {
+-		v1, _ := p1.GetValue(i)
+-		v2, _ := p2.GetValue(i)
+-		r, err := resultFn(v1, v2)
++		r, err := resultFn(values1[i], values2[i])
+ 		if err != nil {
+ 			return err
+ 		}
+@@ -387,7 +380,6 @@ func opBinaryFixedFixedToFixedWithNullOnError[
+ 
+ 	c1, c2 := parameters[0].IsConst(), parameters[1].IsConst()
+ 	rsNull := rsVec.GetNulls()
+-	rsAnyNull := false
+ 
+ 	if c1 && c2 {
+ 		v1, null1 := p1.GetValue(0)
+@@ -414,7 +406,7 @@ func opBinaryFixedFixedToFixedWithNullOnError[
+ 		if null1 
+```
+
+**File**: `pkg/sql/plan/function/base_template_selection_test.go` (modified, +17/-0)
+```diff
+@@ -382,6 +382,7 @@ func TestBinaryFixedExecutionContracts(t *testing.T) {
+ 		{"constants", constant, constant, []int64{14, 14}, nil, 1},
+ 		{"left constant", constant, right, []int64{17, 27, 37}, nil, 3},
+ 		{"right constant", flat, constant, []int64{8, 9, 10}, nil, 3},
++		{"two vectors", flat, right, []int64{11, 22, 33}, nil, 3},
+ 		{"source null", NewFunctionTestInput(types.T_int64.ToType(), []int64{1, 2, 3}, []bool{false, true, false}), right, []int64{11, 0, 33}, []bool{false, true, false}, 2},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+@@ -395,6 +396,22 @@ func TestBinaryFixedExecutionContracts(t *testing.T) {
+ 		})
+ 	}
+ 
++	t.Run("null on error keeps other rows", func(t *testing.T) {
++		eval := func(parameters []*vector.Vector, result vector.FunctionResultWrapper, proc *process.Process, length int) error {
++			return opBinaryFixedFixedToFixedWithNullOnError(parameters, result, proc, length, func(left, right int64) (int64, error) {
++				if right == 20 {
++					return 0, moerr.NewInvalidInputNoCtx("invalid value")
++				}
++				return left + right, nil
++			})
++		}
++		c := NewFunctionTestCase(proc, []FunctionTestInput{flat, right},
++			NewFunctionTestResult(types.T_int64.ToType(), false, []int64{11, 0, 33}, []bool{false, true, false}), eval)
++		t.Cleanup(c.Free)
++		ok, info := c.Run()
++		require.True(t, ok, info)
++	})
++
+ 	t.Run("reuse with changed constant", func(t *testing.T) {
+ 		calls = 0
+ 		c := NewFunctionTestCase(proc, []FunctionTestInput{constant, right}, NewFunctionTestResult(types.T_int64.ToType(), false, []int64{17, 27}, nil), fn)
+```
+
+**File**: `pkg/sql/plan/function/func_cast.go` (modified, +9/-2)
+```diff
+@@ -3980,7 +3980,7 @@ func floatNumToFixFloat[T1 constraints.Float](
+ func widenIntegerBatch[T1, T2 constraints.Integer | constraints.Float](
+ 	from vector.FunctionParameterWrapper[T1], to *vector.FunctionResult[T2], length int) bool {
+ 	source := from.GetSourceVector()
+-	if length <= 0 || source.IsConst() || !source.GetNulls().IsEmpty() {
++	if length <= 0 || source.IsConstNull() || !source.GetNulls().IsEmpty() {
+ 		return false
+ 	}
+ 	sourceOID, targetOID := source.GetType().Oid, to.GetType().Oid
+@@ -3990,8 +3990,15 @@ func widenIntegerBatch[T1, T2 constraints.Integer | constraints.Float](
+ 	}
+ 	values := vector.MustFixedColWithTypeCheck[T1](source)
+ 	dst := vector.MustFixedColWithTypeCheck[T2](to.GetResultVector())
+-	_ = values[length-1]
+ 	_ = dst[length-1]
++	if source.IsConst() {
++		value := T2(values[0])
++		for i := 0; i < length; i++ {
++			dst[i] = value
++		}
++		return true
++	}
++	_ = values[length-1]
+ 	for i := 0; i < length; i++ {
+ 		dst[i] = T2(values[i])
+ 	}
+```
+
+**File**: `pkg/sql/plan/function/func_cast_integer_widen_test.go` (modified, +16/-1)
+```diff
+@@ -121,7 +121,7 @@ func TestIntegerWideningReuse(t *testing.T) {
+ 			source.SetClass(vector.CONSTANT)
+ 		}
+ 		require.NoError(t, fc.result.PreExtendAndReset(state.length))
+-		require.Equal(t, state.length > 0 && !state.nullable && !state.constant, widenIntegerBatch(from, to, state.length))
++		require.Equal(t, state.length > 0 && !state.nullable, widenIntegerBatch(from, to, state.length))
+ 		// Recreate the parameter wrapper after changing const/NULL classification.
+ 		from = vector.GenerateFunctionFixedTypeParameter[int8](source)
+ 		require.NoError(t, fc.result.PreExtendAndReset(state.length))
+@@ -176,6 +176,21 @@ func TestIntegerWideningConstNull(t *testing.T) {
+ 	}
+ }
+ 
++func TestIntegerWideningConstUnsigned(t *testing.T) {
++	proc := newMemoryFunctionTestProcess(t)
++	t.Cleanup(func() { proc.Free(); require.Zero(t, proc.Mp().CurrNB()) })
++	source, err := vector.NewConstFixed(types.T_uint32.ToType(), uint32(math.MaxUint32), 3, proc.Mp())
++	require.NoError(t, err)
++	t.Cleanup(func() { source.Free(proc.Mp()) })
++	result := vector.NewFunctionResultWrapper(types.T_uint64.ToType(), proc.Mp())
++	t.Cleanup(result.Free)
++	require.NoError(t, result.PreExtendAndReset(3))
++	from := vector.GenerateFunctionFixedTypeParameter[uint32](source)
++	to := vector.MustFunctionResult[uint64](result)
++	require.True(t, widenIntegerBatch(from, to, 3))
++	require.Equal(t, []uint64{math.MaxUint32, math.MaxUint32, math.MaxUint32}, vector.MustFixedColWithTypeCheck[uint64](result.GetResultVector()))
++}
++
+ func BenchmarkIntegerWideningCastPipeline(b *testing.B) {
+ 	const rows = 8192
+ 	for _, sourceOID := range []types.T{types.T_int8, types.T_int16, types.T_int32, types.T_uint8, types.T_uint16, types.T_uint32} {
+```
+
+---
+
+### Incident Patch 3: `80594934` (2026-12-09)
+**Commit Message**: fix: unblock distributed runtime filters and reduce ANALYZE I/O (#34169)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [x] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Related to #26768.
+
+## What this PR does / why we need it:
+
+- Remove optional scan runtime-filter waits when a distributed scan has no publisher on its execution CN. Retain colocated and required filters without changing the reusable logical plan.
+- Avoid unnecessary data reads during `ANALYZE`: retain the SELECT privilege and column-binding checks with a zero-row probe, and use exact column reads for sparse block or column selections.
+- Prefetch only the selected physical extents through the existing bounded FileService scheduler. Dense scans retain their existing caching policy; missing prefetches fall back to ordinary reads.
+
+TPC-DS SF1000 on TKE (2 × 14 CPUs / 55 GiB; identical dataset manifest):
+
+| Build | Time for 25 ANALYZE calls | Q1 |
+| --- | ---: | ---: |
+| [Original, `1343e90`](https://github.com/matrixorigin/mo-auto-test/actions/runs/48045993929/job/147410996430) | Not timed separately; ≤17m47s including other work |
+
+**File**: `pkg/embed/prepared_analyze_test.go` (modified, +5/-1)
+```diff
+@@ -381,6 +381,8 @@ func TestPreparedAnalyzeOverMySQLProtocol(t *testing.T) {
+ 		userStmt, err := userConn.PrepareContext(ctx, "analyze table t(a)")
+ 		require.NoError(t, err)
+ 		defer userStmt.Close()
++		querySingle(userStmt, expectedAnalyzeRow{
++			tableName: "prepared_analyze_test.t", columnsAnalyzed: 1, populationRows: 3})
+ 		exec("revoke select on table prepared_analyze_test.t from prepared_analyze_role")
+ 		func() {
+ 			unauthorizedRows, queryErr := userStmt.QueryContext(ctx)
+@@ -390,7 +392,9 @@ func TestPreparedAnalyzeOverMySQLProtocol(t *testing.T) {
+ 				}()
+ 				require.NoError(t, unauthorizedRows.Err())
+ 			}
+-			require.Error(t, queryErr)
++			require.ErrorContains(t, queryErr, "privilege")
+ 		}()
++		_, err = userConn.ExecContext(ctx, "analyze table t(a)")
++		require.ErrorContains(t, err, "privilege")
+ 	})
+ }
+```
+
+**File**: `pkg/frontend/manual_analyze.go` (modified, +3/-1)
+```diff
+@@ -270,7 +270,9 @@ func buildAnalyzeAuthorizationProbe(
+ 	ctx.WriteIdentifier(tree.Identifier(databaseName))
+ 	ctx.WriteByte('.')
+ 	ctx.WriteIdentifier(tree.Identifier(tableName))
+-	ctx.WriteString(" where false")
++	// Keep the SELECT privilege check and column bindings, but eliminate the
++	// physical scan. A constant-false filter alone can still open table readers.
++	ctx.WriteString(" limit 0")
+ 	return ctx.String()
+ }
+ 
+```
+
+**File**: `pkg/frontend/manual_analyze_test.go` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ func TestBuildAnalyzeAuthorizationProbeQuotesIdentifiers(t *testing.T) {
+ 	probe := buildAnalyzeAuthorizationProbe(
+ 		"select-db", "tick`table", tree.IdentifierList{"select", "a-b", "tick`name"})
+ 	require.Equal(t,
+-		"select `select`,`a-b`,`tick``name` from `select-db`.`tick``table` where false",
++		"select `select`,`a-b`,`tick``name` from `select-db`.`tick``table` limit 0",
+ 		probe)
+ }
+ 
+```
+
+**File**: `pkg/sql/compile/compile.go` (modified, +3/-0)
+```diff
+@@ -1560,6 +1560,9 @@ func (c *Compile) compileQuery(qry *plan.Query) ([]*Scope, error) {
+ 		return nil, err
+ 	}
+ 	c.validateDeepRuntimeFilterTopology(deepTags, deepLogicalSafe, steps)
++	if c.execType == plan2.ExecTypeAP_MULTICN {
++		pruneUnreachableOptionalScanRuntimeFilters(qry, steps)
++	}
+ 	c.bindLocalRuntimeFilterDomains(qry, steps)
+ 
+ 	c.installMarkScanGuard(qry, steps)
+```
+
+**File**: `pkg/sql/compile/runtime_filter_topology.go` (modified, +75/-21)
+```diff
+@@ -330,35 +330,89 @@ func perCNLocalRuntimeFilterTopologyError(
+ 	return nil
+ }
+ 
+-func disableOptionalRuntimeFilter(tag int32, topology runtimeFilterTopology) {
+-	// Optional filters may be disabled only as a pair before pipelines start.
+-	// Preserve the logical plan for reuse, but prevent physical initialization
+-	// from restoring a consumer whose publisher is no longer present.
+-	for _, consumer := range topology.consumers[tag] {
+-		if consumer == nil || consumer.DataSource == nil {
++// Broadcast placement can gather a join on the coordinator while its table
++// scans remain distributed (for example, when the build reads a materialized
++// CTE). The logical filter then has no publisher on some scan CNs. A scan
++// waits for its tag before opening readers, and messages are current-CN only.
++// Remove just those optional scan waits; colocated filters and join execution
++// remain unchanged. Index, dedup and required filters have separate contracts.
++func pruneUnreachableOptionalScanRuntimeFilters(qry *plan.Query, roots []*Scope) {
++	if qry == nil {
++		return
++	}
++	scanTags := make(map[int32]bool)
++	for _, node := range qry.Nodes {
++		if node == nil || node.NodeType != plan.Node_TABLE_SCAN {
++			continue
++		}
++		for _, spec := range node.RuntimeFilterProbeList {
++			if spec != nil && spec.Tag > 0 {
++				scanTags[spec.Tag] = scanTags[spec.Tag] || spec.MustApply
++			}
++		}
++	}
++	if len(scanTags) == 0 {
++		return
++	}
++	var tags []int32
++	for _, node := range qry.Nodes {
++		if node == nil || node.NodeType != plan.Node_JOIN ||
++			node.JoinType == plan.Node_INDEX || node.JoinType == plan.Node_DEDUP {
+ 			continue
+ 		}
+-		specs := consumer.DataSource.RuntimeFilterSpecs
++		for _, spec := range node.RuntimeFilterBuildList {
++			if spec != nil && !spec.MustApply {
++				if required, ok := scanTags[spec.Tag]; ok && !required {
++					tags = append(tags, spec.Tag)
++				}
++			}
++		}
++	}
++	topology := collectRuntimeFilterTopology(roots, tags)
++	for _, tag := range tags {
++		for _, consumer := range topology.consumers[tag] {
++			reachable := false
++			for _, producer := range topology.producers[tag] {
++				if sameRuntimeFilterExecutionNode(consumer.NodeInfo, producer.NodeInfo) {
++					reachable = true
++					break
++				}
++			}
++			if !reachable {
++				removeRuntimeFilterScanConsumer(consumer, tag)
++			}
++		}
++	}
++}
++
++func removeRuntimeFilterScanConsumer(consumer *Scope, tag int32) {
++	if consumer == nil || consumer.DataSource == nil {
++		return
++	}
++	withoutTag := func(specs []*plan.RuntimeFilterSpec) []*plan.RuntimeFilterSpec {
+ 		kept := make([]*plan.RuntimeFilterSpec, 0, len(specs))
+ 		for _, spec := range specs {
+ 			if spec == nil || spec.Tag != tag {
+ 				kept = append(kept, spec)
+ 			}
+ 		}
+-		consumer.DataSource.RuntimeFilterSpecs = kept
+-		if node := consumer.DataSource.node; node != nil {
+-			// Datasource initialization, scan clones and remote serialization
+-			// read this node again. Keep a per-source copy so they cannot
+-			// resurrect the disabled consumer, without mutating a reusable plan.
+-			private := *node
+-			private.RuntimeFilterProbeList = make([]*plan.RuntimeFilterSpec, 0, len(node.RuntimeFilterProbeList))
+-			for _, spec := range node.RuntimeFilterProbeList {
+-				if spec == nil || spec.Tag != tag {
+-					private.RuntimeFilterProbeList = append(private.RuntimeFilterProbeList, spec)
+-				}
+-			}
+-			consumer.DataSource.node = &private
+-		}
++		return kept
++	}
++	consumer.DataSource.RuntimeFilterSpecs = withoutTag(consumer.DataSource.RuntimeFilterSpecs)
++	if node := consumer.DataSource.node; node != nil {
++		// Datasource initialization, scan clones and remote serialization
++		// read this node again. Keep a per-source copy so they cannot
++		// resurrect the disabled consumer, without mutating a reusable plan.
++		private := *node
++		private.RuntimeFilterProbeList = withoutTag(node.RuntimeFilterProbeList)
++		consumer.DataSource.node = &private
++	}
++}
++
++func disableOptionalRuntimeFilter(tag int32, topology runtimeFilterTopology) {
++	// The publisher can be disabled only after removing every scan consumer.
++	for _, consumer := range topology.consumers[tag] {
++		removeRuntimeFilterScanConsumer(consumer, tag)
+ 	}
+ 
+ 	seen := make(map[*Scope]struct{})
+```
+
+**File**: `pkg/sql/compile/runtime_filter_topology_test.go` (modified, +31/-0)
+```diff
+@@ -86,6 +86,37 @@ func makeRuntimeFilterProducerScope(tag int32, cn engine.Node) (*Scope, *hashbui
+ 	return &Scope{NodeInfo: cn, RootOp: build}, build
+ }
+ 
++func TestPruneUnreachableOptionalScanRuntimeFilters(t *testing.T) {
++	cn1 := engine.Node{Id: "cn1", Addr: "cn1:6001"}
++	cn2 := engine.Node{Id: "cn2", Addr: "cn2:6001"}
++	localOnly := &plan.RuntimeFilterSpec{Tag: 1}
++	colocated := &plan.RuntimeFilterSpec{Tag: 2}
++	required := &plan.RuntimeFilterSpec{Tag: 3, MustApply: true}
++	all := []*plan.RuntimeFilterSpec{localOnly, colocated, required}
++	logical := &plan.Node{NodeType: plan.Node_TABLE_SCAN, RuntimeFilterProbeList: all}
++	qry := &plan.Query{Nodes: []*plan.Node{logical, {
++		NodeType: plan.Node_JOIN, JoinType: plan.Node_INNER, RuntimeFilterBuildList: all,
++	}}}
++	local := &Scope{NodeInfo: cn1, DataSource: &Source{node: logical, RuntimeFilterSpecs: all}}
++	remote := &Scope{NodeInfo: cn2, DataSource: &Source{node: logical, RuntimeFilterSpecs: all}}
++	producer1, build1 := makeRuntimeFilterProducerScope(localOnly.Tag, cn1)
++	defer build1.Release()
++	producer2, build2 := makeRuntimeFilterProducerScope(colocated.Tag, cn1)
++	defer build2.Release()
++	producer3, build3 := makeRuntimeFilterProducerScope(colocated.Tag, cn2)
++	defer build3.Release()
++	pruneUnreachableOptionalScanRuntimeFilters(qry, []*Scope{local, remote, producer1, producer2, producer3})
++	// Preserve useful filters, required waits, and the logical plan reused by
++	// other scans. Only the remote scan's unreachable optional tag is removed.
++	require.Equal(t, all, local.DataSource.RuntimeFilterSpecs)
++	require.Equal(t, []*plan.RuntimeFilterSpec{colocated, required}, remote.DataSource.RuntimeFilterSpecs)
++	require.Equal(t, remote.DataSource.RuntimeFilterSpecs, remote.DataSource.node.RuntimeFilterProbeList)
++	require.Equal(t, all, logical.RuntimeFilterProbeList)
++	require.NotNil(t, build1.RuntimeFilterSpec)
++	require.NotNil(t, build2.RuntimeFilterSpec)
++	require.NotNil(t, build3.RuntimeFilterSpec)
++}
++
+ func TestValidateLocalRuntimeFilterTopology(t *testing.T) {
+ 	const tag int32 = 7
+ 	cn1 := engine.Node{Id: "cn1", Addr: "cn1:6001"}
+```
+
+**File**: `pkg/tests/sqlintegration/multicn/runtime_filter_placement_test.go` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
 +// You may obtain a copy of the License at
 +//
-+//      http://www.apache.org/licenses/LICENSE-2.0
++//     http://www.apache.org/licenses/LICENSE-2.0
 +//
 +// Unless required by applicable law or agreed to in writing, software
 +// distributed under the License is distributed on an "AS IS" BASIS,
@@ -2689,1238 +3555,215 @@ chunks in the same transaction. Wide rows use
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package embed
++package multicn
 +
 +import (
-+	"bytes"
 +	"context"
-+	"crypto/sha256"
 +	"database/sql"
-+	"encoding/base64"
-+	"encoding/binary"
-+	"encoding/hex"
 +	"fmt"
-+	"math"
-+	"os"
-+	"path"
-+	"regexp"
 +	"strings"
-+	"sync"
 +	"testing"
 +	"time"
 +
-+	"github.com/DATA-DOG/go-sqlmock"
-+	"github.com/go-sql-driver/mysql"
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/fileservice"
-+	"github.com/matrixorigin/matrixone/pkg/lockservice"
-+	"github.com/matrixorigin/matrixone/pkg/pb/lock"
++	_ "github.com/go-sql-driver/mysql"
++	"github.com/matrixorigin/matrixone/pkg/clusterservice"
++	"github.com/matrixorigin/matrixone/pkg/embed"
 +	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
-+	"github.com/matrixorigin/matrixone/pkg/pb/txn"
-+	"github.com/matrixorigin/matrixone/pkg/util/export"
-+	"github.com/matrixorigin/matrixone/pkg/util/export/etl"
-+	dbholder "github.com/matrixorigin/matrixone/pkg/util/export/etl/db"
-+	"github.com/matrixorigin/matrixone/pkg/util/export/table"
-+	"github.com/matrixorigin/matrixone/pkg/util/metric/mometric"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan"
++	"github.com/matrixorigin/matrixone/pkg/tests/testutils"
++	"github.com/stretchr/testify/require"
 +)
 +
-+func TestMetricBatchReceiptSQL(t *testing.T) {
-+	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
-+		ctx, cancel := context.WithTimeoutCause(context.Background(), 45*time.Second, moerr.CauseWriteRowRecords)
++func TestRuntimeFilterMaterializedBuildMultiCN(t *testing.T) {
++	embed.RunBaseClusterTests(t, func(cluster embed.Cluster) {
++		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 +		defer cancel()
 +		cn, err := cluster.GetCNService(0)
 +		require.NoError(t, err)
-+		user, err := dbholder.GetSQLWriterDBUser()
-+		require.NoError(t, err)
-+		require.Equal(t, dbholder.MOLoggerUser, user.UserName)
-+		cfg := mysql.NewConfig()
-+		cfg.User = user.UserName
-+		cfg.Passwd = user.Password
-+		cfg.Net = "tcp"
-+		cfg.Addr = fmt.Sprintf("127.0.0.1:%d", cn.GetServiceConfig().CN.Frontend.Port)
-+		pool, err := sql.Open("mysql", cfg.FormatDSN())
-+		require.NoError(t, err)
-+		defer pool.Close()
-+
-+		var receiptTableID uint64
-+		require.NoError(t, pool.QueryRowContext(ctx, "select rel_id from mo_catalog.mo_tables where account_id=0 and reldatabase='system_metrics' and relname='metric_batch_receipt'").Scan(&receiptTableID))
-+		locks := lockservice.GetLockServiceByServiceID(cn.ServiceID())
-+		require.NotNil(t, locks)
-+
-+		for _, fixture := range []struct {
-+			name string
-+			csv  func(string) string
-+		}{
-+			{"metric", func(node string) string {
-+				return fmt.Sprintf("test_receipt,2026-11-25 09:36:01.123456,1,%s,CN,sys,0,select\n"+
-+					"test_receipt,2026-11-25 09:36:01.123456,2,%s,TN,tenant,1,insert\n", node, node)
-+			}},
-+			{"sql_statement_cu", func(node string) string {
-+				return fmt.Sprintf("sys,2026-11-25 09:36:01.123456,1,%s,CN,internal_sql\n"+
-+					"sys,2026-11-25 09:36:01.123456,2,%s,TN,external_sql\n", node, node)
-+			}},
-+		} {
-+			t.Run(fixture.name, func(t *testing.T) {
-+				relation := "system_metrics." + fixture.name
-+				node := uuid.NewString()
-+				batchID := uuid.New()
-+				otherID := uuid.New()
-+				packer := types.NewPacker()
-+				packer.EncodeStringType([]byte(batchID.String()))
-+				receiptKey := bytes.Clone(packer.Bytes())
-+				packer.Close()
-+				t.Cleanup(func() {
-+					cleanup, stop := context.WithTimeoutCause(context.Background(), 5*time.Second, moerr.CauseWriteRowRecords)
-+					defer stop()
-+					_, err := pool.ExecContext(cleanup, "delete from "+relation+" where node = ?", node)
-+					require.NoError(t, err)
-+					for _, id := range []uuid.UUID{batchID, otherID} {
-+						require.NoError(t, dbholder.DeleteMetricBatchReceipt(cleanup, pool, id))
-+					}
-+				})
-+				loadSQL := fmt.Sprintf("LOAD DATA INLINE FORMAT='csv', DATA='%s' INTO TABLE %s FIELDS TERMINATED BY ','", fixture.csv(node), relation)
-+				load := func(query string) func(*sql.Conn) error {
-+					return func(conn *sql.Conn) error {
-+						_, err := conn.ExecContext(ctx, query)
-+						return err
-+					}
-+				}
-+				count := func(want int) {
-+					t.Helper()
-+					var rows int
-+					require.NoError(t, pool.QueryRowContext(ctx, "select count(*) from "+relation+" where node = ?", node).Scan(&rows))
-+					require.Equal(t, want, rows)
-+				}
-+
-+				// A failed LOAD must roll back its receipt as well.
-+				require.Error(t, dbholder.CommitMetricBatch(ctx, pool, batchID, load("LOAD DATA bad syntax")))
-+				count(0)
-+				var receiptCount int
-+				require.NoError(t, pool.QueryRowContext(ctx, "select count(*) from system_metrics.metric_batch_receipt where batch_id = ?", batchID.String()).Scan(&receiptCount))
-+				require.Zero(t, receiptCount)
-+
-+				// Hold a real first
-```
-
-**File**: `pkg/embed/sql_task_ownership_upgrade_test.go` (modified, +3/-2)
-```diff
-@@ -165,7 +165,8 @@ func TestSQLTaskOwnershipUpgradeFromReleasedCatalog(t *testing.T) {
- 			return err
- 		}, executor.Options{}.WithDatabase(catalog.MO_CATALOG).WithWaitCommittedLogApplied())
- 	}
--	ownershipStart := v4_0_7.Handler.ClusterUpgradeEntryCount() - 3
-+	// The 4.0.7 cluster upgrade list assigns entries 14 through 16 to task ownership.
-+	const ownershipStart, ownershipEnd = 14, 17
- 	_, err = taskDB.ExecContext(ctx, "alter table mo_task.sql_task add column schedule_generation bigint not null default 2")
- 	require.NoError(t, err)
- 	require.ErrorContains(t, applyEntry(ownershipStart+1), "incompatible definition")
-@@ -196,7 +197,7 @@ func TestSQLTaskOwnershipUpgradeFromReleasedCatalog(t *testing.T) {
- 		require.Equal(t, "4.0.6", steps[0].FromVersion)
- 		require.Equal(t, "4.0.7", steps[0].ToVersion)
- 		require.Equal(t, versions.StateReady, steps[0].State)
--		for index := ownershipStart; index < v4_0_7.Handler.ClusterUpgradeEntryCount(); index++ {
-+		for index := ownershipStart; index < ownershipEnd; index++ {
- 			require.NoError(t, applyEntry(index), "replaying a completed migration must be idempotent")
- 		}
- 
-```
-
-**File**: `pkg/util/batchpipe/batch_pipe.go` (modified, +37/-11)
-```diff
-@@ -30,6 +30,8 @@ import (
- 
- const chanCapConst = 10000
- 
-+var ErrItemQueueFull = moerr.NewInvalidStateNoCtx("collector item queue is full")
-+
- // HasName decides which table the owner will go to
- type HasName interface {
- 	GetName() string
-@@ -147,7 +149,9 @@ type baseBatchPipeOpts struct {
- 	// the number of goroutines to merge items into a buffer, default is 1
- 	BufferWorkerNum int
- 	// ItemNameFormatter
--	ItemNameFormatter func(HasName) string
-+	ItemNameFormatter  func(HasName) string
-+	ItemQueueCapacity  int
-+	BatchQueueCapacity int
- }
- 
- type BaseBatchPipeOpt interface {
-@@ -172,6 +176,16 @@ func (x PipeWithItemNameFormatter) ApplyTo(o *baseBatchPipeOpts) {
- 	o.ItemNameFormatter = x
- }
- 
-+// PipeWithBoundedQueues caps both stages and reports rejected items to the sender.
-+type PipeWithBoundedQueues struct {
-+	Items, Batches int
-+}
-+
-+func (x PipeWithBoundedQueues) ApplyTo(o *baseBatchPipeOpts) {
-+	o.ItemQueueCapacity = x.Items
-+	o.BatchQueueCapacity = x.Batches
-+}
-+
- func defaultBaseBatchPipeOpts() baseBatchPipeOpts {
- 	return baseBatchPipeOpts{
- 		BatchWorkerNum:  runtime.NumCPU(),
-@@ -199,26 +213,34 @@ func NewBaseBatchPipe[T HasName, B any](impl PipeImpl[T, B], opts ...BaseBatchPi
- 	for _, o := range opts {
- 		o.ApplyTo(&initOpts)
- 	}
-+	itemCapacity, batchCapacity := chanCapConst, chanCapConst
-+	if initOpts.ItemQueueCapacity > 0 {
-+		itemCapacity, batchCapacity = initOpts.ItemQueueCapacity, initOpts.BatchQueueCapacity
-+	}
- 	return &BaseBatchPipe[T, B]{
- 		impl:    impl,
- 		opts:    initOpts,
--		itemCh:  make(chan T, chanCapConst),
--		batchCh: make(chan B, chanCapConst),
-+		itemCh:  make(chan T, itemCapacity),
-+		batchCh: make(chan B, batchCapacity),
- 	}
- }
- 
--// SendItem returns error when pipe is closed
-+// SendItem reports a closed pipe or overflow on a bounded pipe. On overflow,
-+// items before the first rejected item have already been queued.
- func (bc *BaseBatchPipe[T, B]) SendItem(ctx context.Context, items ...T) error {
-+	// Recheck while holding the lock shared with channel closure.
-+	bc.sendingLock.RLock()
-+	defer bc.sendingLock.RUnlock()
- 	if atomic.LoadInt32(&bc.isRunning) == 0 {
- 		return moerr.NewWarn(ctx, "Collector has been stopped")
- 	}
--	// avoid data race on itemCh between concurrent sending and closing
--	bc.sendingLock.RLock()
--	defer bc.sendingLock.RUnlock()
- 	for _, item := range items {
- 		select {
- 		case bc.itemCh <- item:
- 		default:
-+			if bc.opts.ItemQueueCapacity > 0 {
-+				return ErrItemQueueFull
++		inventory := clusterservice.GetMOCluster(cn.ServiceID())
++		refresher, ok := inventory.(clusterservice.AuthoritativeRefresher)
++		require.True(t, ok)
++		var peer string
++		require.Eventually(t, func() bool {
++			if refresher.Refresh(ctx) != nil {
++				return false
 +			}
- 		}
- 	}
- 	return nil
-@@ -235,7 +257,8 @@ func (bc *BaseBatchPipe[T, B]) Start(ctx context.Context) bool {
- }
- 
- // Stop terminates all workers. If graceful asked, wait until all items are processed,
--// otherwise, quit immediately. Caller can use the returned channel to wait Stop finish
-+// unless the context passed to Start is canceled. A non-graceful stop cancels
-+// workers immediately. The returned channel closes after the workers exit.
- func (bc *BaseBatchPipe[T, B]) Stop(graceful bool) (<-chan struct{}, bool) {
- 	if atomic.SwapInt32(&bc.isRunning, 0) == 0 {
- 		return nil, false
-@@ -325,8 +348,11 @@ func (bc *BaseBatchPipe[T, B]) mergeWorker(ctx context.Context) {
- 
- 	doFlush := func(name string, itembuf ItemBuffer[T, B]) {
- 		batch := itembuf.GetBatch(ctx, batchbuf)
--		bc.batchCh <- batch
--		v2.TraceCollectorMetricQueueLength.Set(float64(len(bc.batchCh)))
-+		select {
-+		case bc.batchCh <- batch:
-+			v2.TraceCollectorMetricQueueLength.Set(float64(len(bc.batchCh)))
-+		case <-ctx.Done():
-+		}
- 		itembuf.Reset()
- 		itembuf.RemindReset()
- 		registry.Reset(name, itembuf.RemindNextAfter())
-@@ -340,7 +366,7 @@ func (bc *BaseBatchPipe[T, B]) mergeWorker(ctx context.Context) {
- 		case item, ok := <-bc.itemCh:
- 			if !ok {
- 				for name, buf := range bufByNames {
--					if !buf.IsEmpty() {
-+					if ctx.Err() == nil && !buf.IsEmpty() {
- 						doFlush(name, buf)
- 					}
- 				}
-```
-
----
-
-### Incident Patch 2: `4ff99d78` (2026-12-08)
-**Commit Message**: fix(aggexec): return the error when AVG's NULL bitmap cannot grow (#34048)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #34047
-
-## What this PR does / why we need it:
-
-This addresses a review finding on the derived-AVG change (commit
-2a479c1c14), raised after that change merged.
-
-`aggexec.AvgFromSum` finishes AVG from SUM and COUNT. A group with no
-values is NULL, and `avgFromSumRows` marked it with `GetNulls().Add(i)`.
-That call grows the NULL bitmap and panics when the memory pool refuses
-the allocation. On the new-result path it also left the already
-allocated result outside the error cleanup.
-
-NULLs are now marked with `Vector.TrySetNull`, which grows the bitmap
-and returns the pool's error (it also refuses a read-only vector). On
-that error:
-- a new result is freed;
-- a reused SUM vector is left to the caller, as `AvgFromSum` documents.
-
-`GroupAggregates.Outputs` and the group operator's final flush already
-free everything when this function returns an error
-(`TestGroupOutputsFreesEverythingOnError`).
-
-Cost: one pool check and one bo
-
-**File**: `pkg/sql/colexec/aggexec/avg_finish.go` (modified, +8/-2)
-```diff
-@@ -183,7 +183,10 @@ func avgFromSumRows[S, R any](
- 		// A failure leaves some rows finished; the caller frees the vector.
- 		for i, sum := range sumValues {
- 			if counts[i] == 0 {
--				sums.GetNulls().Add(uint64(i))
-+				// Growing the NULL bitmap can be refused by the pool.
-+				if err := sums.TrySetNull(uint64(i)); err != nil {
-+					return nil, err
++			count := 0
++			inventory.GetCNService(clusterservice.NewSelector(), func(service metadata.CNService) bool {
++				count++
++				if service.ServiceID != cn.ServiceID() {
++					peer = service.PipelineServiceAddress
 +				}
- 				continue
- 			}
- 			var err error
-@@ -203,7 +206,10 @@ func avgFromSumRows[S, R any](
- 	values := vector.MustFixedColNoTypeCheck[R](result)
- 	for i, sum := range sumValues {
- 		if counts[i] == 0 {
--			result.GetNulls().Add(uint64(i))
-+			if err := result.TrySetNull(uint64(i)); err != nil {
-+				result.Free(mp)
-+				return nil, err
-+			}
- 			continue
- 		}
- 		var err error
-```
-
-**File**: `pkg/sql/colexec/aggexec/avg_finish_alloc_test.go` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package aggexec
-+
-+import (
-+	"fmt"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+const (
-+	avgNullBitmapPool    = "avg-null-bitmap"
-+	avgNullBitmapSumPool = "avg-null-bitmap-sums"
-+)
-+
-+// TestAvgFromSumNullBitmapRefused: a group with no values is NULL, and
-+// marking it can need a larger NULL bitmap. When the pool refuses that
-+// allocation, AvgFromSum returns the error, never panics, and leaves nothing
-+// behind: a new result is freed, a reused SUM vector stays the caller's. The
-+// SUM vector nearly fills a 1 MiB pool, and the pool's cap grows in steps
-+// until the bitmap fits, so the steps cover a refused bitmap after the values
-+// were placed.
-+//
-+// The pools are NoLock pools, whose deletion frees every block still
-+// allocated from them and returns it to the global accounting. A panic or a
-+// failed assertion therefore leaks nothing past the step, while the CurrNB
-+// checks, made before the pools are deleted, still catch a leak in AvgFromSum.
-+func TestAvgFromSumNullBitmapRefused(t *testing.T) {
-+	const capacity = 1 << 20
-+	// Every pool the test makes is deleted again.
-+	defer func() {
-+		for _, tag := range []string{avgNullBitmapPool, avgNullBitmapSumPool} {
-+			require.Equal(t, "[]", mpool.ReportMemUsage(tag), "pools tagged %s left behind", tag)
-+		}
-+	}()
-+	arg := types.T_float64.ToType()
-+	for _, reuse := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("reuse=%v", reuse), func(t *testing.T) {
-+			// float64 values, 8 bytes a row, leave 4 KiB of the pool for the
-+			// NULL bitmap, which needs 1 bit a row. AVG is as wide as SUM, so
-+			// with reuse it is written over the sums.
-+			rows := (capacity - 4096) / 8
-+			counts := make([]int64, rows)
-+			for i := range counts {
-+				if i%2 == 1 {
-+					counts[i] = 1
-+				}
-+			}
-+			refused, finished := 0, 0
-+			// step runs one cap. Its pools are deleted on every exit, a panic
-+			// or an assertion failure included, and deleting them frees what
-+			// is still allocated.
-+			step := func(extra int64) {
-+				// The capped pool takes the result, and with reuse the SUM
-+				// vector too. Without reuse the SUM vector comes from a pool
-+				// of its own, made only for that case.
-+				pool, err := mpool.NewMPool(avgNullBitmapPool, capacity+extra, mpool.NoLock)
-+				require.NoError(t, err)
-+				defer mpool.DeleteMPool(pool)
-+				sumPool := pool
-+				if !reuse {
-+					sumPool, err = mpool.NewMPool(avgNullBitmapSumPool, 0, mpool.NoLock)
-+					require.NoError(t, err)
-+					defer mpool.DeleteMPool(sumPool)
-+				}
-+				sums := vector.NewVec(arg, sumPool)
-+				if err := sums.PreExtend(rows, sumPool); err != nil {
-+					sums.Free(sumPool)
-+					return
-+				}
-+				sums.SetLength(rows)
-+				var avg *vector.Vector
-+				require.NotPanics(t, func() {
-+					avg, err = AvgFromSum(pool, arg, sums, counts, reuse)
-+				})
-+				if err != nil {
-+					refused++
-+					// The caller still owns sums; nothing else is left.
-+					sums.Free(sumPool)
-+					require.Zero(t, pool.CurrNB(), "cap +%d", extra)
-+				} else {
-+					finished++
-+					require.Equal(t, rows, avg.Length())
-+					require.True(t, avg.IsNull(0))
-+					require.False(t, avg.IsNull(1))
-+					avg.Free(pool)
-+					if !reuse {
-+						sums.Free(sumPool)
-+					}
-+					require.Zero(t, pool.CurrNB())
-+				}
-+				require.Zero(t, sumPool.CurrNB())
-+			}
-+			for extra := int64(0); extra <= 64<<10 && finished == 0; extra += 256 {
-+				step(extra)
-+			}
-+			// Some caps refused the bitmap after placing the values, and a
-+			// larger one finished.
-+			require.Positive(t, refused)
-+			require.Positive(t, finished)
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `ee9a904d` (2026-12-08)
-**Commit Message**: fix(cdc): preserve generated column values in SQL sinks (#33252)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #33138
-
-## What this PR does / why we need it:
-
-SQL CDC now copies the source materialized value when the target column
-is writable. It omits a generated target column only when guarded
-metadata proves compatible generation and the expression can be
-reproduced without writer-session state. Unverifiable or incompatible
-mappings fail before writing or acknowledging the affected range.
-Ordinary MatrixOne targets retain guarded admission, including
-mixed-case field names. Generated target primary keys are now rejected
-at guarded admission if they would need recomputation, before any row
-writes or range acknowledgement. Pre-created ordinary writable targets
-can still receive a source-generated key. Mappings with any recomputed
-target generated column are also rejected if a source secondary unique
-index selects REPLACE, regardless of which column is indexed. The
-original issue's generated non-key case remains supported with a
-writable p
-
-**File**: `pkg/cdc/enum_sink_integration_test.go` (modified, +3/-3)
-```diff
-@@ -67,7 +67,7 @@ func TestCDCEnumSinkIntegration(t *testing.T) {
- 		},
- 		Pkey: &plan.PrimaryKeyDef{Names: []string{"id"}}, Name2ColIndex: map[string]int32{"id": 0},
- 	}
--	builder, err := NewCDCStatementBuilder(database, name, def, 4096, false)
-+	builder, err := NewCDCStatementBuilder(database, name, def, 4096, false, omitGeneratedContractFor(def))
- 	require.NoError(t, err)
- 	info := &DbTableInfo{SinkDbName: database, SinkTblName: name, SourceTblId: 1}
- 	sinkType := CDCSinkType_MySQL
-@@ -222,7 +222,7 @@ func TestCDCEnumSinkIntegration(t *testing.T) {
- 		Cols: []*plan.ColDef{{Name: "e", Typ: enumType([]string{"", "a"})}},
- 		Pkey: &plan.PrimaryKeyDef{Names: []string{"e"}}, Name2ColIndex: map[string]int32{"e": 0},
- 	}
--	pkBuilder, err := NewCDCStatementBuilder(database, "cdc_enum_pk_test", pkDef, 4096, false)
-+	pkBuilder, err := NewCDCStatementBuilder(database, "cdc_enum_pk_test", pkDef, 4096, false, omitGeneratedContractFor(pkDef))
- 	require.NoError(t, err)
- 	key, err := pkBuilder.formatDeleteRow(ctx, types.Enum(0))
- 	require.NoError(t, err)
-@@ -284,7 +284,7 @@ func TestCDCEnumSinkNonStrictRestrictedUser(t *testing.T) {
- 		},
- 		Pkey: &plan.PrimaryKeyDef{Names: []string{"id"}}, Name2ColIndex: map[string]int32{"id": 0},
- 	}
--	builder, err := NewCDCStatementBuilder(database, "cdc_enum_restricted_test", def, 4096, false)
-+	builder, err := NewCDCStatementBuilder(database, "cdc_enum_restricted_test", def, 4096, false, omitGeneratedContractFor(def))
- 	require.NoError(t, err)
- 	mp, err := mpool.NewMPool("cdc-enum-restricted", 0, mpool.NoFixed)
- 	require.NoError(t, err)
-```
-
-**File**: `pkg/cdc/generation_revalidation_retry_test.go` (added, +104/-0)
-```diff
-@@ -0,0 +1,104 @@
-+// Copyright 2024 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package cdc
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"errors"
-+	"testing"
-+
-+	"github.com/DATA-DOG/go-sqlmock"
-+	"github.com/go-sql-driver/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// TestCDCRevalidationWrapsPreserveTransientCause proves the generation
-+// revalidation error wraps keep the typed backend cause discoverable: an
-+// injected MO transient (txn-need-retry) and a MySQL deadlock stay retryable
-+// through ClassifyRetryableError, while the permission-equivalent MySQL code
-+// stays classified and non-retryable. Losing the cause would flip a
-+// replayable unacknowledged range into a permanent stream stop.
-+func TestCDCRevalidationWrapsPreserveTransientCause(t *testing.T) {
-+	tblDef := &plan.TableDef{Cols: []*plan.ColDef{{Name: "id"}, {Name: "a"}}}
-+	contract := CDCOmitGeneratedContractFor(tblDef)
-+	// The revalidation fence short-circuits contracts that are provably not
-+	// projection-sensitive (no generated slot on either side), so the oracle
-+	// pins a projection-sensitive mapping: one omitted generated column.
-+	contract.Copy = []bool{true, false}
-+	contract.GeneratedOrdinals = []int32{1}
-+	contract.ProjectionSensitive = true
-+	info := &DbTableInfo{
-+		SinkDbName:         "d",
-+		SinkTblName:        "t",
-+		TargetSinkType:     CDCSinkType_MO,
-+		GenerationContract: contract,
-+	}
-+	ctx := context.Background()
-+
-+	newMockTx := func(t *testing.T) (*sql.Tx, sqlmock.Sqlmock) {
-+		db, mock, err := sqlmock.New()
-+		require.NoError(t, err)
-+		t.Cleanup(func() { _ = db.Close() })
-+		mock.ExpectBegin()
-+		tx, err := db.BeginTx(ctx, nil)
-+		require.NoError(t, err)
-+		return tx, mock
-+	}
-+
-+	// MO native transient: the wrapped error must stay classified retryable.
-+	tx, mock := newMockTx(t)
-+	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(moerr.NewTxnNeedRetryNoCtx())
-+	err := revalidateCDCTargetGeneration(ctx, tx, info)
-+	require.Error(t, err, "a transient revalidation failure must return an error, not a silent pass")
-+	require.Contains(t, err.Error(), "generation signature revalidation failed", "the wrap keeps its operator context")
-+	var native *moerr.Error
-+	require.True(t, errors.As(err, &native), "the MO typed cause survives the wrap")
-+	nativeRetryable, nativeClassified := ClassifyRetryableError(err)
-+	require.True(t, nativeClassified, "the wrapped MO error stays classified by the retry policy")
-+	require.True(t, nativeRetryable, "an MO txn-need-retry transient must replay the unacknowledged range")
-+	mock.ExpectRollback()
-+	require.NoError(t, tx.Rollback())
-+	require.NoError(t, mock.ExpectationsWereMet())
-+
-+	// MySQL backend transient: the same contract across the wire protocol.
-+	tx, mock = newMockTx(t)
-+	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(
-+		&mysql.MySQLError{Number: 1213, Message: "Deadlock found when trying to get lock"})
-+	err = revalidateCDCTargetGeneration(ctx, tx, info)
-+	require.Error(t, err)
-+	var wireErr *mysql.MySQLError
-+	require.True(t, errors.As(err, &wireErr), "the MySQL typed cause survives the wrap")
-+	wireRetryable, wireClassified := ClassifyRetryableError(err)
-+	require.True(t, wireClassified, "the wrapped MySQL error stays classified by the retry policy")
-+	require.True(t, wireRetryable, "a MySQL deadlock transient must replay the unacknowledged range")
-+	mock.ExpectRollback()
-+	require.NoError(t, tx.Rollback())
-+	require.NoError(t, mock.ExpectationsWereMet())
-+
-+	// Non-retryable permission code: typed, classified, and never replayed.
-+	tx, mock = newMockTx(t)
-+	mock.ExpectQuery("mo_cdc_target_generation_signature").WillReturnError(
-+		&mysql.MySQLError{Number: 1142, Message: "SELECT command denied"})
-+	err = revalidateCDCTargetGeneration(ctx, tx, info)
-+	permRetryable, permClassified := ClassifyRetryableError(err)
-+	require.True(t, permClassified, "a permission denial is classified")
-+	require.False(t, permRetryable, "a permission denial must never replay")
-+	mock.ExpectRollback()
-+	require.NoError(t, tx.Rollback())
-+	require.NoError(t, mock.ExpectationsWereMet())
-+}
-```
-
-**File**: `pkg/cdc/generation_signature.go` (added, +783/-0)
-```diff
-@@ -0,0 +1,783 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package cdc
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"encoding/binary"
-+	"fmt"
-+	"hash/fnv"
-+	"reflect"
-+	"sort"
-+	"strings"
-+
-+	"github.com/matrixorigin/matrixone/pkg/catalog"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+)
-+
-+// CDC generation classification for one visible target column. The stored
-+// variants never expose the bound expression: the CALL handlers digest the
-+// typed tree and return only the classification plus the digest, so an
-+// INSERT-only role learns whether a column is writable (ordinary) or
-+// generated, and - for generated columns - only a fully canonical digest of
-+// the value-relevant typed semantics.
-+const (
-+	CDCColumnOrdinary        byte = 'O'
-+	CDCColumnGeneratedStored byte = 'S'
-+	CDCColumnGeneratedVirt   byte = 'V'
-+)
-+
-+// CDCGenerationColumnSignature is the minimal scoped classification row the
-+// guarded metadata call returns per visible ordinal column.
-+type CDCGenerationColumnSignature struct {
-+	Ordinal             int32
-+	Class               byte
-+	NullabilityMismatch bool
-+	TypedDigest         uint64
-+	SrcDigest           uint64 // digest of the raw types.Type for the column
-+}
-+
-+// safeFunctionNames lists the resolved overload names the CDC generated
-+// recompute admission may trust: session-context-free, server-implementation
-+// proven in review 6058670243. Anything not listed is unknown and therefore
-+// rejected before acknowledgement. This set is positively proved: DATE in any
-+// overload, FROM_UNIXTIME, CONVERT_TZ and all clock/env/session readers are
-+// deliberately absent (see design-v3 section 2).
-+var safeFunctionNames = map[string]struct{}{
-+	"+":               {},
-+	"-":               {},
-+	"*":               {},
-+	"~":               {}, // unary int minus
-+	"abs":             {},
-+	"st_geomfromtext": {},
-+}
-+
-+// intFamily reports whether the encoded type is an integer family value the
-+// int arithmetic path has proven session-free (and that integer scaling casts
-+// cannot observe session context). Time-derived decimal/dates are excluded.
-+func intFamily(t types.T) bool {
-+	switch t {
-+	case types.T_int8, types.T_int16, types.T_int32, types.T_int64,
-+		types.T_uint8, types.T_uint16, types.T_uint32, types.T_uint64:
-+		return true
-+	}
-+	return false
-+}
-+
-+// geometryFamily reports the only non-int stored result admitted for
-+// recompute: the constant-WKT geometry constructor case pinned by the
-+// committed fixture (ST_GeomFromText over a literal).
-+func geometryFamily(t types.T) bool {
-+	return t == types.T_geometry
-+}
-+
-+// literalExpr extracts a constant literal, or nil when the node is not a
-+// compile-time constant.
-+func literalExpr(e *plan.Expr) (interface{}, bool) {
-+	if e == nil || e.Expr == nil {
-+		return nil, false
-+	}
-+	switch n := e.Expr.(type) {
-+	case *plan.Expr_Lit:
-+		if n == nil || n.Lit == nil || n.Lit.GetIsnull() {
-+			return nil, false
-+		}
-+		switch v := n.Lit.Value.(type) {
-+		case *plan.Literal_I64Val:
-+			return v.I64Val, true
-+		case *plan.Literal_U64Val:
-+			return v.U64Val, true
-+		case *plan.Literal_I32Val:
-+			return v.I32Val, true
-+		case *plan.Literal_U32Val:
-+			return v.U32Val, true
-+		case *plan.Literal_Sval:
-+			return v.Sval, true
-+		default:
-+			return nil, true // constant, but not one of the trusted shapes
-+		}
-+	case *plan.Expr_F:
-+		if n == nil || n.F.Func == nil {
-+			return nil, false
-+		}
-+		name := strings.ToLower(n.F.Func.GetObjName())
-+		// Fold-stage constants: trust an explicit constant fold of an int
-+		// literal only. St_ct functions inside vector overlays keep the
-+		// signature walk bounded: anything else is rejected.
-+		if name == "cast" || name == "decimal" {
-+			return nil, false
-+		}
-+	}
-+	return nil, false
-+}
-+
-+// columnOrdinalOf returns the absolute ordinal referenced by a column expr.
-+func columnOrdinalOf(e *plan.Expr) (int32, string, bool) {
-+	if e == nil || e.Expr == nil {
-+		return 0, "", false
-+	}
-+	if c, ok := e.Expr.(*plan.Expr_Col); ok && c != nil && c.Col != nil {
-+		return c.Col.GetColPos(), c.Col.GetName(), true
-+	}
-+	return 0, "", false
-+}
-+
-+// safeGeneratedExpr walks the typed bound expression tree and verifies the
-+// session-free closure: each node must be one of the allowed function
-+// overloads, a reference to an ordinary repl
-```
-
-**File**: `pkg/cdc/generation_signature_oracle_test.go` (added, +1281/-0)
-```diff
-@@ -0,0 +1,1281 @@
-+// Copyright 2025 MatrixOne
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package cdc
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"regexp"
-+	"strings"
-+	"testing"
-+
-+	sqlmock "github.com/DATA-DOG/go-sqlmock"
-+	"github.com/go-sql-driver/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// --------------------------------------------------------------------------------
-+// Bound-tree builders matching the persisted generated-expression shapes that
-+// the real binder produces (proven by the instrumented e2e fence dump):
-+//
-+//	int g AS (a + 1):
-+//	  Cast(result=int32, funcid-cast, argc=2) {
-+//	    Plus(result=int64, funcid-+, argc=2) {
-+//	      Cast(result=int64) { ColRef(pos of a, typ=int32) ; Expr_T(typ=int64) }
-+//	    ,
-+//	      Lit(I64Val 1, typ=int64) ... wrapped entries below follow the same shapes }
-+//	    , Expr_T(typ=int32) }
-+//
-+// The positive pins here keep the real persisted layout: explicit cast nodes,
-+// pos-only column references (empty names), int64 literals and Expr_T markers.
-+// --------------------------------------------------------------------------------
-+
-+func genSigColRef(pos int32, typ int32) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_Col{
-+			Col: &plan.ColRef{ColPos: pos},
-+		},
-+		Typ: plan.Type{Id: typ},
-+	}
-+}
-+
-+func genSigI64(v int64) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_Lit{
-+			Lit: &plan.Literal{
-+				Value: &plan.Literal_I64Val{I64Val: v},
-+			},
-+		},
-+		Typ: plan.Type{Id: int32(types.T_int64)},
-+	}
-+}
-+
-+func genSigTargetType(typ int32) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_T{T: &plan.TargetType{}},
-+		Typ:  plan.Type{Id: typ},
-+	}
-+}
-+
-+func genSigCast(resultTyp int32, args ...*plan.Expr) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_F{
-+			F: &plan.Function{
-+				Func: &plan.ObjectRef{ObjName: "cast", Obj: 90194313216},
-+				Args: args,
-+			},
-+		},
-+		Typ: plan.Type{Id: resultTyp},
-+	}
-+}
-+
-+func genSigFunc(name string, resultTyp int32, args ...*plan.Expr) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_F{
-+			F: &plan.Function{
-+				Func: &plan.ObjectRef{ObjName: name},
-+				Args: args,
-+			},
-+		},
-+		Typ: plan.Type{Id: resultTyp},
-+	}
-+}
-+
-+func genSigStrLit(v string, typ int32) *plan.Expr {
-+	return &plan.Expr{
-+		Expr: &plan.Expr_Lit{
-+			Lit: &plan.Literal{
-+				Value: &plan.Literal_Sval{Sval: v},
-+			},
-+		},
-+		Typ: plan.Type{Id: typ},
-+	}
-+}
-+
-+// genSigOrdinaryBelow is the actual-class predicate for a layout whose
-+// ordinary replicated base columns are exactly the ordinals below the first
-+// generated column: every ordinal at or past it is a generated slot.
-+func genSigOrdinaryBelow(firstGenerated int32) func(int32) bool {
-+	return func(ordinal int32) bool { return ordinal >= 0 && ordinal < firstGenerated }
-+}
-+
-+// genSigOrdinaryAt is the actual-class predicate for a concrete visible
-+// layout: exactly the listed ordinals are ordinary replicated base columns,
-+// at any position - including ordinary columns declared AFTER the first
-+// generated column (MatrixOne supports forward references to them).
-+func genSigOrdinaryAt(ordinary ...int32) func(int32) bool {
-+	return func(ordinal int32) bool {
-+		for _, o := range ordinary {
-+			if ordinal == o {
 +				return true
++			})
++			return count == 2 && peer != ""
++		}, 30*time.Second, 100*time.Millisecond)
++		db, err := sql.Open("mysql", fmt.Sprintf("dump:111@tcp(127.0.0.1:%d)/", cn.GetServiceConfig().CN.Frontend.Port))
++		require.NoError(t, err)
++		defer db.Close()
++		conn, err := db.Conn(ctx)
++		require.NoError(t, err)
++		defer conn.Close()
++		const schema = "runtime_filter_materialized_build"
++		defer func() {
++			cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 30*time.Second)
++			defer cleanupCancel()
++			_, err := db.ExecContext(cleanupCtx, "drop database if exists "+schema)
++			require.NoError(t, err)
++		}()
++		for _, statement := range []string{
++			"create database " + schema, "use " + schema,
++			"create table fact(k int primary key)",
++			"insert into fact select result from generate_series(1,16384) g",
++			"create table dim(k int)",
++			"insert into dim values (1),(2),(2),(3),(20000),(null)",
++			"select mo_ctl('dn','flush','" + schema + ".fact')",
++			"select mo_ctl('dn','flush','" + schema + ".dim')",
++			"set session optimizer_hints='disableRightJoin=1'",
++			"set max_dop=2",
++		} {
++			_, err := conn.ExecContext(ctx, statement)
++			require.NoError(t, err, statement)
++		}
++		oldForce := plan.GetForceScanOnMultiCN()
++		defer plan.SetForceScanOnMultiCN(oldForce)
++		plan.SetForceScanOnMultiCN(true)
++		// The reused CTE is materialized on the coordinator. Its join's
++		// optional runtime filter must not block the remote fact scan.
++		const query = `with keys_cte as (select k from dim group by k)
++select count(*) from fact join keys_cte c on fact.k=c.k
++union all select count(*) from keys_cte order by 1`
++		logical, err := testutils.QueryText(ctx, conn, "explain "+query)
++		require.NoError(t, err)
++		require.Contains(t, strings.ToLower(logical), "sink scan", logical)
++		require.Contains(t, strings.ToLower(logical), "runtime filter probe: fact.k", logical)
++		runCtx, runCancel := context.WithTimeout(ctx, 20*time.Second)
++		defer runCancel()
++		result, err := testutils.QueryText(runCtx, conn, query)
++		require.NoError(t, err)
++		require.Equal(t, "3\n5", result)
++		physical, err := testutils.QueryText(runCtx, conn, "explain phyplan analyze "+query)
++		require.NoError(t, err)
++		require.Contains(t, physical, peer, "must retain remote scan work")
++	})
++}
+```
+
+**File**: `pkg/vm/engine/disttae/analyze.go` (modified, +41/-6)
+```diff
+@@ -40,6 +40,7 @@ import (
+ 	analyzestats "github.com/matrixorigin/matrixone/pkg/statistics/analyze"
+ 	"github.com/matrixorigin/matrixone/pkg/util/fault"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/readutil"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/index"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/process"
+ 	"go.uber.org/zap"
+@@ -101,6 +102,7 @@ type analyzeColumnState struct {
+ 	column       *plan.ColDef
+ 	tableVersion uint32
+ 	name         string
++	seqnum       uint16
+ 	typ          types.Type
+ 	ndv          *analyzestats.NDVAccumulator
+ 	sampleNulls  uint64
+@@ -190,6 +192,7 @@ func (tbl *txnTable) AnalyzeTable(
+ 	if err = selectedData.AttachTombstones(tombstones); err != nil {
+ 		return nil, err
+ 	}
++	scanCtx := analyzeScanReadContext(ctx, tableDef, len(columns), uint64(len(selectedBlocks)), populationBlocks)
+ 
+ 	stats := plan2.NewStatsInfo()
+ 	stats.TableName = tbl.tableName
+@@ -242,9 +245,10 @@ func (tbl *txnTable) AnalyzeTable(
+ 				ndv = analyzestats.NewFullScanNDVAccumulator()
+ 			}
+ 			states[i] = analyzeColumnState{
+-				name: column.Name,
+-				typ:  types.New(types.T(column.Typ.Id), column.Typ.Width, column.Typ.Scale),
+-				ndv:  ndv,
++				name:   column.Name,
++				seqnum: uint16(column.Seqnum),
++				typ:    types.New(types.T(column.Typ.Id), column.Typ.Width, column.Typ.Scale),
++				ndv:    ndv,
+ 			}
+ 			if stringSlots > 0 && !column.Typ.PadSpace && analyzestats.SupportsByteRange(types.NewWithCharset(types.T(column.Typ.Id), column.Typ.Width, column.Typ.Scale, uint8(column.Typ.Charset))) {
+ 				states[i].distribution = analyzestats.NewByteRangeSampler(stringSlots)
+@@ -282,9 +286,9 @@ func (tbl *txnTable) AnalyzeTable(
+ 		}
+ 		var passRows, passBytes uint64
+ 		if workers > 1 {
+-			passRows, passBytes, err = tbl.scanAnalyzeColumnParallel(ctx, proc, selectedData, selected, states, request.Seed, workers, memo.rows)
++			passRows, passBytes, err = tbl.scanAnalyzeColumnParallel(scanCtx, proc, selectedData, selected, states, request.Seed, workers, memo.rows)
+ 		} else {
+-			passRows, passBytes, err = tbl.scanAnalyzeColumnGroup(ctx, proc, selectedData, selected, states, request.Seed, memo.rows, nil)
++			passRows, passBytes, err = tbl.scanAnalyzeColumnGroup(scanCtx, proc, selectedData, selected, states, request.Seed, memo.rows, nil)
+ 		}
+ 		if err != nil {
+ 			return nil, err
+@@ -336,6 +340,28 @@ func (tbl *txnTable) AnalyzeTable(
+ 	return result, nil
+ }
+ 
++// A sparse block or column selection must not download unrelated object data.
++// Preserve whole-object caching for dense scans, where later column passes
++// can reuse the downloaded bytes. The decision covers all passes, not just
++// the width of an individual reader.
++func analyzeScanReadContext(ctx context.Context, tableDef *plan.TableDef, columns int, selectedBlocks, populationBlocks uint64) context.Context {
++	if selectedBlocks == populationBlocks {
++		visible := 0
++		for _, col := range tableDef.Cols {
++			if !col.Hidden {
++				visible++
 +			}
 +		}
-+		return false
-+	}
-+}
-+
-+// genSigOrdinaryAll is the actual-class predicate for a generated-free
-+// visible layout: every visible ordinal is an ordinary replicated base
-+// column.
-+func genSigOrdinaryAll() func(int32) bool {
-+	return func(ordinal int32) bool { return ordinal >= 0 }
-+}
-+
-+// genSigPersistedAPlusOne reproduces the persisted shape of int g AS (a+1).
-+func genSigPersistedAPlusOne(aPos int32) *plan.Expr {
-+	innerPlus := genSigFunc("+", int32(types.T_int64),
-+		genSigCast(int32(types.T_int64), genSigColRef(aPos, int32(types.T_int32)), genSigTargetType(int32(types.T_int64))),
-+		genSigI64(1))
-+	return genSigCast(int32(types.T_int32), innerPlus, genSigTargetType(int32(types.T_int32)))
-+}
-+
-+func TestCDCGeneratedExprSafePersistedShapes(t *testing.T) {
-+	int32ID := int32(types.T_int32)
-+	int64ID := int32(types.T_int64)
-+
-+	// Positive: persisted int arithmetic (a + 1)Stored real layout.
-+	require.True(t, CDCGeneratedExprSafe(
-+		&plan.GeneratedCol{Expr: genSigPersistedAPlusOne(1), IsStored: true},
-+		genS
-```
-
-**File**: `pkg/cdc/lowprec_float_test.go` (modified, +23/-1)
-```diff
-@@ -57,10 +57,32 @@ func TestLowPrecisionFloatColumnSQL(t *testing.T) {
- 			row := make([]any, 1)
- 			require.NoError(t, extractRowFromVector(ctx, vec, 0, row, r))
- 			require.Equal(t, []any{vector.GetAny(vec, r, false)}, row, oid.String())
--			sql, err := convertColIntoSql(ctx, row[0], vec.GetType(), nil)
-+			sql, err := convertColIntoSql(ctx, row[0], vec.GetType(), nil, false)
- 			require.NoError(t, err)
- 			require.Equal(t, want, string(sql), oid.String())
- 		}
- 		vec.Free(mp)
- 	}
- }
-+
-+// TestCopyDecodePinsTheWholeFloatFamily records the admission pin's float
-+// family truth table: every member of the family the type-switch auditor
-+// guards is decodable for replication by the proven pipeline above, while
-+// the fence stays closed for types outside the supported set.
-+func TestCopyDecodePinsTheWholeFloatFamily(t *testing.T) {
-+	for _, oid := range append([]types.T{types.T_float32, types.T_float64,
-+		types.T_binary, types.T_varbinary, types.T_blob, types.T_time, types.T_enum}, lowPrecTypes...) {
-+		require.True(t, CopyDecodeSupported(oid),
-+			"%s is decoded and rendered by the CDC copy pipeline and must stay admitted", oid)
-+	}
-+	for _, unsupported := range []types.T{
-+		types.T_geometry,
-+		types.T_json,
-+		types.T_array_float32,
-+		types.T_decimal256,
-+		types.T_year,
-+	} {
-+		require.False(t, CopyDecodeSupported(unsupported),
-+			"%s still fails closed at admission", unsupported)
-+	}
-+}
-```
-
-**File**: `pkg/cdc/mysql_target_keys_test.go` (added, +275/-0)
-```diff
-@@ -0,0 +1,275 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package cdc
-+
-+import (
-+	"context"
-+	"database/sql"
-+	"database/sql/driver"
-+	"os"
-+	"testing"
-+	"time"
-+
-+	"github.com/DATA-DOG/go-sqlmock"
-+	gomysql "github.com/go-sql-driver/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/container/batch"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	mysql "github.com/matrixorigin/mysql"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestCDCTargetKeyRevalidation(t *testing.T) {
-+	pk := func(column string, seq int64) []driver.Value {
-+		return []driver.Value{"PRIMARY", int64(0), seq, column, nil}
-+	}
-+	uk := func(name, column string, seq int64) []driver.Value {
-+		return []driver.Value{name, int64(0), seq, column, nil}
-+	}
-+	primary := [][]driver.Value{pk("id", 1), pk("part", 2)}
-+	original := append(append([][]driver.Value{}, primary...), uk("u", "g", 1), uk("u", "part", 2))
-+	for _, tc := range []struct {
-+		name     string
-+		keys     [][]driver.Value
-+		queryErr error
-+		rowErr   error
-+		wantErr  string
-+		retry    bool
-+	}{
-+		{name: "same", keys: original},
-+		{name: "rename and ordinary index", keys: append(append([][]driver.Value{}, primary...), uk("renamed", "g", 1), uk("renamed", "part", 2), []driver.Value{"nonunique", int64(1), int64(1), "g", nil})},
-+		{name: "removed primary part", keys: original[1:], wantErr: "primary key order is invalid"},
-+		{name: "reordered primary", keys: append([][]driver.Value{pk("part", 1), pk("id", 2)}, original[2:]...), wantErr: "changed key definition"},
-+		{name: "missing unique", keys: primary, wantErr: "changed key definition"},
-+		{name: "additional unique", keys: append(append([][]driver.Value{}, original...), uk("extra", "g", 1)), wantErr: "changed key definition"},
-+		{name: "duplicate unique definition", keys: append(append([][]driver.Value{}, original...), uk("extra", "g", 1), uk("extra", "part", 2)), wantErr: "changed key definition"},
-+		{name: "different unique order", keys: append(append([][]driver.Value{}, primary...), uk("u", "part", 1), uk("u", "g", 2)), wantErr: "changed key definition"},
-+		{name: "prefix", keys: append(append([][]driver.Value{}, primary...), []driver.Value{"u", int64(0), int64(1), "g", int64(1)}), wantErr: "prefix unique key"},
-+		{name: "unavailable keys", wantErr: "changed key definition"},
-+		{name: "query denied", queryErr: &gomysql.MySQLError{Number: 1142}, wantErr: "key definition revalidation failed"},
-+		{name: "query transient", queryErr: &gomysql.MySQLError{Number: 1213}, wantErr: "key definition revalidation failed", retry: true},
-+		{name: "row transient", keys: original, rowErr: &gomysql.MySQLError{Number: 1213}, wantErr: "key definition revalidation failed", retry: true},
-+	} {
-+		for _, sinkType := range []string{CDCSinkType_MO, CDCSinkType_MySQL} {
-+			t.Run(sinkType+"/"+tc.name, func(t *testing.T) {
-+				ctx := t.Context()
-+				db, mock, err := sqlmock.New()
-+				require.NoError(t, err)
-+				defer db.Close()
-+				info := &DbTableInfo{SinkDbName: "dst", SinkTblName: "t", TargetSinkType: sinkType,
-+					GenerationContract: &CDCTargetGenerationContract{
-+						Copy: []bool{true, true, true}, TargetNames: []string{"id", "part", "g"},
-+						TargetClass:         []byte{CDCColumnOrdinary, CDCColumnOrdinary, CDCColumnOrdinary},
-+						TargetDigest:        []uint64{7, 8, 9},
-+						ProjectionSensitive: true,
-+						targetKeys:          &cdcTargetKeys{primary: []string{"id", "part"}, unique: map[string]int{"g\x00part": 1}},
-+					}}
-+				mock.ExpectBegin()
-+				tx, err := db.BeginTx(ctx, nil)
-+				require.NoError(t, err)
-+				if sinkType == CDCSinkType_MO {
-+					mock.ExpectQuery("CALL mo_cdc_target_generation_signature").WillReturnRows(
-+						sqlmock.NewRows([]string{"column_ordinal", "column_name", "generation_class", "not_null", "typed_digest"}).
-+							AddRow(0, "id", "O", 1, 7).AddRow(1, "part", "O", 1, 8).AddRow(2, "g", "O", 0, 9))
-+				} else {
-+					mock.ExpectQuery("SELECT column_name, extra FROM information_schema.columns").WithArgs("dst", "t").
-+						WillReturnRows(sqlmock.NewRows([]string{"column_name", "extra"}).AddRow("id", "").AddRow("part", "").AddRow("g", ""))
-+				}
-+
-+				var q *sqlmock.ExpectedQuery
-+				headers := []string{"index_name", "non_unique", "seq_in_index", "column_name", "sub_part"}
-+				if sinkType == CDCSinkType
-```
-
-**File**: `pkg/cdc/reader_v2_txn_manager_test.go` (modified, +5/-0)
-```diff
-@@ -212,6 +212,8 @@ type mockWatermarkUpdater struct {
- 	updateOwnerFence       *OwnerFence
- 	updateSourceGeneration uint64
- 	getFromCacheErr        error
-+
-+	onPublish func()
- }
- 
- func newMockWatermarkUpdater() *mockWatermarkUpdater {
-@@ -256,6 +258,9 @@ func (m *mockWatermarkUpdater) UpdateWatermarkOnly(ctx context.Context, key *Wat
- 	m.updateOwnerFence, _ = ctx.Value(watermarkOwnerFenceContextKey{}).(*OwnerFence)
- 	m.updateSourceGeneration, _ = ctx.Value(watermarkSourceTableIDContextKey{}).(uint64)
- 	m.watermarks[m.keyString(key)] = *watermark
-+	if m.onPublish != nil {
-+		m.onPublish()
-+	}
- 	return nil
- }
- 
-```
-
-**File**: `pkg/cdc/sinker_v2.go` (modified, +715/-51)
-```diff
-@@ -19,7 +19,9 @@ import (
- 	"database/sql"
- 	"errors"
- 	"fmt"
-+	"maps"
- 	"regexp"
-+	"slices"
- 	"strings"
- 	"sync"
- 	"sync/atomic"
-@@ -296,9 +298,25 @@ func createMysqlSinker2(
- 				executor.Close()
- 				return nil, rollbackErr
- 			}
--		} else if err = verifyCDCTargetTable(ctx, executor, dbTblInfo, tableDef, sinkUri.SinkTyp); err != nil {
--			executor.Close()
--			return nil, err
-+		} else {
-+			// The guarded metadata reads - including the generation
-+			// signature call - require an explicit transaction on the lock
-+			// connection, never an autocommit pool.
-+			verifyTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
-+			if beginErr != nil {
-+				executor.Close()
-+				return nil, beginErr
-+			}
-+			err = verifyCDCTargetTableWithQuery(ctx, verifyTx, dbTblInfo, tableDef, sinkUri.SinkTyp)
-+			verifyRollbackErr := verifyTx.Rollback()
-+			if err != nil {
-+				executor.Close()
-+				return nil, err
-+			}
-+			if verifyRollbackErr != nil {
-+				executor.Close()
-+				return nil, verifyRollbackErr
-+			}
- 		}
- 	}
- 
-@@ -339,10 +357,21 @@ func createMysqlSinker2(
- 			}
- 		}
- 		if ownerFence != nil && dbTblInfo.targetIdentityAck == nil {
--			if err = verifyCDCTargetTable(ctx, executor, dbTblInfo, tableDef, sinkUri.SinkTyp); err != nil {
-+			verifyTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
-+			if beginErr != nil {
-+				executor.Close()
-+				return nil, beginErr
-+			}
-+			err = verifyCDCTargetTableWithQuery(ctx, verifyTx, dbTblInfo, tableDef, sinkUri.SinkTyp)
-+			verifyRollbackErr := verifyTx.Rollback()
-+			if err != nil {
- 				executor.Close()
- 				return nil, err
- 			}
-+			if verifyRollbackErr != nil {
-+				executor.Close()
-+				return nil, verifyRollbackErr
-+			}
- 		}
- 		if dbTblInfo.targetIdentityAck != nil {
- 			guardTx, beginErr := executor.targetLockConn.BeginTx(ctx, nil)
-@@ -380,12 +409,27 @@ func createMysqlSinker2(
- 	}
- 
- 	// 4. Create SQL Statement Builder
-+	builderContract := dbTblInfo.GenerationContract
-+	if builderContract == nil {
-+		// Legacy unverified creation may proceed without a target observation
-+		// only when the projection provably uses no generated source slot. An
-+		// unobserved generated slot has no value-copy proof and fails closed
-+		// before any write or acknowledgement, never silently omitted.
-+		if CDCSourceHasGeneratedColumn(tableDef.Cols) {
-+			executor.Close()
-+			return nil, moerr.NewInternalErrorf(ctx,
-+				"CDC target %s.%s has no observed generation contract while the source defines generated columns: explicit target verification or a generated-free mapping is required",
-+				dbTblInfo.SinkDbName, dbTblInfo.SinkTblName)
++		if columns == visible {
++			return ctx
 +		}
-+		builderContract = CDCOmitGeneratedContractFor(tableDef)
 +	}
- 	builder, err := NewCDCStatementBuilder(
- 		dbTblInfo.SinkDbName,
- 		dbTblInfo.SinkTblName,
- 		tableDef,
- 		maxSqlLength,
- 		sinkUri.SinkTyp == CDCSinkType_MO,
-+		builderContract,
- 	)
- 	if err != nil {
- 		executor.Close()
-@@ -421,6 +465,503 @@ func createMysqlSinker2(
- 	return sinker, nil
- }
++	// ColumnPrefetch may fetch unselected blocks of an object's column.
++	// The collector prefetches only its selected extents instead.
++	policy := fileservice.GetFileServicePolicy(ctx) &^ fileservice.ColumnPrefetch
++	return fileservice.WithFileServicePolicy(ctx, policy|fileservice.ExactColumnsRead)
++}
++
+ // At K=32768 the incidence arrays use 1.375 MiB. Allow for the bounded
+ // row witness set and overlapping old/new backing storage during growth.
+ const analyzeSketchCharge = 4 << 20
+@@ -687,7 +713,7 @@ func (tbl *txnTable) scanAnalyzeColumnParallel(ctx context.Context, proc *proces
+ 		}
+ 		p := &parts[i]
+ 		typ := states[0].typ
+-		p.s = []analyzeColumnState{{name: states[0].name, typ: typ, ndv: analyzestats.NewNDVAccumulator(defaultAnalyzeDistinctValues), zoneMap: index.NewZM(typ.Oid, typ.Scale)}}
++		p.s = []analyzeColumnState{{name: states[0].name, seqnum: states[0].seqnum, typ: typ, ndv: analyzestats.NewNDVAccumulator(defaultAnalyzeDistinctValues), zoneMap: index.NewZM(typ.Oid, typ.Scale)}}
+ 		shard := data.DataSlice(lo, hi)
+ 		memo := analyzeDecisionShard(decisions, lo, hi)
+ 		g.Go(func() error {
+@@ -741,7 +767,16 @@ func (tbl *txnTable) scanAnalyzeColumnGroup(
  
-+// CopyDecodeSupported pins the typed conversions the row extractor and SQL
-+// renderer supports for a replicated source value written into an ordinary
-+// writable target column. Generated slots outside this type set are fenced
-+// at admission. Value-dependent domains are checked by the SQL writer:
-+// non-finite FLOAT/DOUBLE are copied only to MatrixOne non-key columns;
-+// portable targets, key values and narrow-float values must remain finite.
-+func CopyDecodeSupported(t types.T) bool {
-+	// typeswitch:partial T_decimal256 and T_year stay fenced at admission.
-+	// The admitted conversions are covered by CDC copy-decode oracles.
-+	switch t {
-+	case types.T_int8, types.T_int16, types.T_int32, types.T_int64,
-+		types.T_uint8, types.T_uint16, types.T_uint32, types.T_uint64,
-+		types.T_decimal64, types.T_decimal128,
-+		types.T_bool, types.T_enum,
-+		types.T_char, types.T_varchar, types.T_text,
-+		types.T_date, types.T_time, types.T_datetime, types.T_timestamp:
-+		return true
-+	// The binary-string family is named explicitly: extractRowFromEveryVector
-+	// decodes all of it through vec.GetBytesAt and convertColIntoSql renders
-+	// it as a hexadecimal literal, so a generated payload of any of these
-+	// types copies byte-exactly (proven by the NoFull VARBINARY fixture).
-+	// Naming the whole family keeps a later binary type from hiding behind
-+	// another entry here.
-+	case types.T_binary, types.T_varbinary, types.T_blob:
-+		return true
-+	// The whole float family is named explicitly. The low-precision members
-+	// complete the same proven pipeline the ordinary floats use: the row
-+	// extractor exports their physical scalar types, and the SQL renderer
-+	// emits their exact finite float text, both witnessed by
-+	// TestLowPrecisionFloatColumnSQL. Given the last member its own case
-+	// keeps a later float type from being read as another entry here.
-+	case types.T_float32, types.T_float64,
-+		types.T_bf16, types.T_float16, types.T_float8:
-+		return true
-+	case types.T_float4:
-+		retu
+ 	data := batch.NewWithTypes(attrTypes, proc.Mp())
+ 	defer data.Clean(proc.Mp())
++	fs := tbl.getTxn().engine.fs
++	var prefetch fileservice.PrefetchScan
++	defer prefetch.End()
++	policy := fileservice.GetFileServicePolicy(ctx)
++	prefetcher, canPrefetch := fs.(fileservice.ObjectPrefetcher)
++	canPrefetch = canPrefetch && policy.Any(fileservice.ExactRead) && policy.SkipsFullFilePreloads() && !policy.Any(fileservice.SkipDiskCache)
+ 	for rangeIndex := range selected {
++		if canPrefetch && rangeIndex%readutil.BatchPrefetchSize == 0 {
++			prefetchAnalyzeBlocks(ctx, fs, prefetcher, &prefetch, selected[rangeIndex:min(rangeIndex+readutil.BatchPrefetchSize, len(selected))], states)
++		}
+ 		descriptor := &selected[rangeIndex]
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34105** (2026-12-08): ci: roll out coverage selector liveness fix (@XuPeng-SH)
-- **PR #34101** (2026-12-08): test: avoid disk-bound metric collector drain timeout (@XuPeng-SH)
-- **PR #34098** (2026-12-08): perf(plan): remove derived DISTINCT below scalar MIN/MAX (@XuPeng-SH)
-- **PR #34088** (2026-12-08): [4.2-dev] fix(malloc): aggregate shared offheap inuse gauge with signed deltas (@VioletQwQ-0)
-- **PR #34085** (2026-12-08): fix: avoid restore cancellation factory race (@XuPeng-SH)
-- **PR #34084** (2026-12-08): perf(group): count the rows once for two or more COUNTs (@zuyu)
+- **PR #34188** (2026-12-09): perf(test): reduce duplicate UT input work (@XuPeng-SH)
+- **PR #34187** (2026-12-09): [4.2-dev] Fix correlated DISTINCT cardinality and EXISTS ancestor gates (@XuPeng-SH)
+- **PR #34186** (2026-12-09): fix(test): stabilize reconnect and starcount admission (@XuPeng-SH)
+- **PR #34173** (2026-12-09): perf(plan): collapse derived grouped BIGINT MAX (@VioletQwQ-0)
+- **PR #34169** (2026-12-09): fix: unblock distributed runtime filters and reduce ANALYZE I/O (@aptend)
+- **PR #34167** (2026-12-09): Fix numeric bitwise aggregates on 4.2-dev (@VioletQwQ-0)
 
 ---
 
@@ -3940,28 +3783,28 @@ writable p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. export): make metric batch replay idempotent
+## X. merge): apply backpressure to vacuum scans
 
 **RULE**:
-When implementing operations in `docs/design/20261028-catalog-upgrade-407.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/vm/engine/tae/db/merge/object_notification_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ef189645`: export): make metric batch replay idempotent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33c7751b`: merge): apply backpressure to vacuum scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design/20261028-catalog-upgrade-407.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/vm/engine/tae/db/merge/object_notification_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 36 tenant entries and 19 cluster entries, offset 55 including the metric batch receipt and file progress entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
+	sched.handleTaskTrigger(NewMMsgTaskTrigger(table).WithByUser(true))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-The target catalog version is `4.0.7`, above published 4.2's `4.0.6/5`; its offset follows the existing handler metadata contract and is fixed when the final entry set is frozen. Freeze the released 4.0.6 effects; place necessary subsequent effects in 4.0.7, using the version/tenant task and startup reconciliation owners described below. Do not register unpublished 4.0.8–4.0.19 identities as new upgrade steps. Before release, fold the later COLUMNS and prefix-aware STATISTICS refreshes into the existing 4.0.7 entries: 27 tenant entries and 17 cluster entries, offset 44 after the three SQL-task ownership entries. COLUMNS uses the current declared-type definition; STATISTICS uses the current numeric prefix-length projection, with SQL NULL for whole-column indexes. This explicitly supersedes the previous assumption that main's unreleased 4.0.7 was already frozen. Its identity becomes immutable when released, not merely when merged into main. Preserve unrelated current-main behavior.
+	sched.handleTaskTrigger(sched.generation.Load(), NewMMsgTaskTrigger(table).WithByUser(true))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ef189645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33c7751b` are properly handled with clean fallback behavior.

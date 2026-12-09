@@ -5840,3 +5840,7 @@ https://github.com/bilalgursen/liquid-glass
 # --- Automatically Discovered by AI Scout Engine [2026-12-09T16:26:34.295Z] ---
 # [HUGGINGFACE-AI-MODELS] weightspacelabs/theta-3B (1510 score) - Verified Hugging Face Model: weightspacelabs/theta-3B (151 likes, 0 downloads)
 https://huggingface.co/weightspacelabs/theta-3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T19:35:00.370Z] ---
+# [HUGGINGFACE-AI-MODELS] ideogram-ai/Ideogram-4.6-dev (1406 score) - Verified Hugging Face Model: ideogram-ai/Ideogram-4.6-dev (130 likes, 106 downlo
+https://huggingface.co/ideogram-ai/Ideogram-4.6-dev

@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "29c7cc2c",
+    "sourceVersion": "80594934",
     "license": "Apache-2.0",
-    "contentHash": "8fb44ec3175fce9b06ce20156d26837969c89a3925f99262595ab5c972705138",
-    "lastHarvestedAt": "2026-12-08T19:03:30.262Z",
+    "contentHash": "1648fffa66c20f5918b6cdd32485ad4771c679dfa016019c3e55ec87595dbc19",
+    "lastHarvestedAt": "2026-12-09T19:35:25.668Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "60a9318d",
+    "sourceVersion": "c8c489fc",
     "license": "BSD-3-Clause",
-    "contentHash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
-    "lastHarvestedAt": "2026-12-09T13:33:20.948Z",
+    "contentHash": "0353fa70df5ed1cd2d16bd21d21d046ec90da7f1195448e38c9b9fe23e4917bf",
+    "lastHarvestedAt": "2026-12-09T19:35:21.492Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4253,10 +4253,10 @@
     "repository": "aws-amplify/amplify-js",
     "platform": "github",
     "sourceUrl": "https://github.com/aws-amplify/amplify-js",
-    "sourceVersion": "86769432",
+    "sourceVersion": "fd362365",
     "license": "Apache-2.0",
-    "contentHash": "f98de2a8e03534b2a2bdfd8957c202536ab08a8a49fe755bd8dfc3bd461f5237",
-    "lastHarvestedAt": "2026-12-01T18:32:37.726Z",
+    "contentHash": "2e0e6e7a5003756ad6428d2d2547cb9fe9c6eb781ca701b849bd786cd1d154d4",
+    "lastHarvestedAt": "2026-12-09T19:35:16.156Z",
     "learningId": "learn-github-aws-amplify-amplify-js"
   },
   "go-eagle-eagle": {
@@ -13675,8 +13675,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "92d794be68228cdb8fe8f7431b5fb0eec2a2b03f86670d556f7ad80b5d1a0ee1",
-    "lastHarvestedAt": "2026-12-05T03:25:01.995Z",
+    "contentHash": "e201f09e951fcc53764d17cbf4a7cc9475dab29554af36327f1c8ee029186136",
+    "lastHarvestedAt": "2026-12-09T19:35:09.490Z",
     "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf"
   },
   "hf-ai-sage-gigaam-v4": {
@@ -14558,5 +14558,15 @@
     "contentHash": "c7a51d0abffc78c9756c29c0e3c24a56d5f0a6e9b716913cd49372f78dec3dca",
     "lastHarvestedAt": "2026-12-09T16:26:41.491Z",
     "learningId": "learn-huggingface-weightspacelabs-theta-3b"
+  },
+  "hf-ideogram-ai-ideogram-4.6-dev": {
+    "repository": "ideogram-ai/Ideogram-4.6-dev",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev",
+    "license": "Open-Source",
+    "contentHash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
+    "lastHarvestedAt": "2026-12-09T19:35:06.819Z",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev"
   }
 }
