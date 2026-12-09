@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-09T22:20:33.481Z",
-    "lastVerified": "2026-12-09T22:20:33.481Z",
+    "lastChecked": "2026-12-09T23:04:01.845Z",
+    "lastVerified": "2026-12-09T23:04:01.845Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T22:53:08.086Z",
-    "lastVerified": "2026-12-09T22:53:08.086Z",
+    "lastChecked": "2026-12-09T23:04:01.857Z",
+    "lastVerified": "2026-12-09T23:04:01.857Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -924,12 +924,12 @@
     "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T06:40:39.700Z",
-    "lastVerified": "2026-12-05T06:40:39.700Z",
+    "lastChecked": "2026-12-09T23:03:49.451Z",
+    "lastVerified": "2026-12-09T23:03:49.451Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
+    "contentHash": "533171145c3446d440ce666e9da441c3a28bd49b63e38cdc719b3a197b46a54a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -2304,9 +2304,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-09T00:15:17.059Z",
+    "lastChecked": "2026-12-09T23:03:54.325Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-09T00:15:17.059Z"
+    "lastVerified": "2026-12-09T23:03:54.325Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -4695,12 +4695,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "typedb-typedb": {
-    "name": "typedb/typedb",
+    "name": "typedb",
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T22:22:17.685Z",
-    "lastVerified": "2026-12-08T22:22:17.685Z",
+    "lastChecked": "2026-12-09T23:03:59.311Z",
+    "lastVerified": "2026-12-09T23:03:59.311Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
@@ -4709,7 +4709,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9a82d4eb"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -4748,9 +4749,9 @@
   "react-native-device-info-react-native-device-info": {
     "name": "react-native-device-info",
     "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
-    "lastChecked": "2026-12-06T23:56:24.980Z",
+    "lastChecked": "2026-12-09T23:03:51.962Z",
     "revisionIdentifier": "06a9ed6d",
-    "lastVerified": "2026-12-06T23:56:24.980Z"
+    "lastVerified": "2026-12-09T23:03:51.962Z"
   },
   "nitrictech-nitric": {
     "name": "nitric",
@@ -6243,9 +6244,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-08T15:31:53.160Z",
+    "lastChecked": "2026-12-09T23:03:46.851Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-08T15:31:53.160Z"
+    "lastVerified": "2026-12-09T23:03:46.851Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -15259,8 +15260,8 @@
     "officialUrl": "https://github.com/rosenpass/rosenpass",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T17:30:12.587Z",
-    "lastVerified": "2026-12-09T17:30:12.587Z",
+    "lastChecked": "2026-12-09T23:03:56.769Z",
+    "lastVerified": "2026-12-09T23:03:56.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rosenpass-rosenpass",

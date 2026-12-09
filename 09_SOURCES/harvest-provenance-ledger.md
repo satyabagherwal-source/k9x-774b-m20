@@ -17684,3 +17684,4 @@ Every entry in this ledger must capture:
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `6ec30544` | Multi-dimensional audit evidence | 2026-12-09T22:42:08.858Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `39280b41` | Multi-dimensional audit evidence | 2026-12-09T22:42:20.033Z |
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-09T22:52:56.503Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-09T23:03:50.416Z |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T22:52:56.509Z",
-  "total_cycles_completed": 16668,
-  "total_learnings_persisted": 16668,
+  "last_updated": "2026-12-09T23:03:50.423Z",
+  "total_cycles_completed": 16669,
+  "total_learnings_persisted": 16669,
   "total_rules_promoted": 14331,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:45:57.580Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:46:06.176Z",
       "repository": "openyurtio/openyurt",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-09T22:52:56.509Z",
       "repository": "deepseek-ai/DeepSeek-R1",
       "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:03:50.423Z",
+      "repository": "moonshotai/Kimi-K3",
+      "learningId": "learn-huggingface-moonshotai-kimi-k3",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
-    "lastHarvestedAt": "2026-12-05T06:40:40.462Z",
+    "contentHash": "533171145c3446d440ce666e9da441c3a28bd49b63e38cdc719b3a197b46a54a",
+    "lastHarvestedAt": "2026-12-09T23:03:50.416Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {

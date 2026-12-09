@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T22:53:12.181Z",
+  "last_updated": "2026-12-09T23:04:05.839Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6367dcfbe59b06cb0d3ed77e82fa3c41d9ed98c35a83cced63274ce095072cd9",
+      "content_hash": "9da9b849ddff4895a9d2aeaad25c62047d8cd3058c3f495a1b2838b11d2c72de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:53:09.766Z"
+      "persisted_at": "2026-12-09T23:04:05.278Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "80b44b712bc3e33f56d9f80fe8ddc5a486c4b3a6c3c455ab32aa7373d5eaa261",
+      "content_hash": "cbbc024f0d6a0a4a094962a783945fa4565c3a2620ff49698aac8d0738bba8e4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:53:10.276Z"
+      "persisted_at": "2026-12-09T23:04:05.839Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f49161790d91723b6a8d79e613c98d22c8a7177c3a5b5357957cc100c75feee",
+      "content_hash": "fffdc70f7e89acaf76f445a751a354b2b4d39965b48bb20eb84f414b4113c518",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:20:47.280Z"
+      "persisted_at": "2026-12-09T23:04:03.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "66d9b49ad8ae8e99ee76817c0561fac13d7c5dfd6a5e894c71b8cfb27d30c308",
+      "content_hash": "7b6577df097df2012670279df15265b3699ca9bde9e1ab0144e9a636870a205d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T22:20:47.580Z"
+      "persisted_at": "2026-12-09T23:04:04.006Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -296160,7 +296160,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3",
       "source_version": "hf-moonshotai-kimi-k3",
-      "content_hash": "d6f7e5fec43e5696a9dc4166aba0a99ebd1c64b3743f85ae058202b659082e1c",
+      "content_hash": "533171145c3446d440ce666e9da441c3a28bd49b63e38cdc719b3a197b46a54a",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md",
       "promoted_rules": [],
@@ -296169,7 +296169,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:40:40.152Z",
+      "verified_at": "2026-12-09T23:03:50.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296186,9 +296186,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3 Core Invariants",
       "repository": "moonshotai/Kimi-K3",
       "source_version": "hf-moonshotai-kimi-k3",
-      "content_hash": "005ddd459a5873075eca25fafb241680f8f09b90b801a7a9672cb1e0f74fcae8",
+      "content_hash": "ee11760831a751d1be814cbb72f9f6add3d0857d4699b00698d660bb2f32e919",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:40:40.735Z"
+      "persisted_at": "2026-12-09T23:03:50.777Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-learnings-core-invariants",
@@ -296198,9 +296198,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3-learnings",
       "source_version": "HEAD",
-      "content_hash": "b78048dc6f6f48a6fc4f88f990a8337aa5ed85b0801f6bf3680826532548b5f3",
+      "content_hash": "1164bf0ae0014e09f311e3fc802eb87490d9cc3161a582dfe37e647c5b652f8d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:40:59.154Z"
+      "persisted_at": "2026-12-09T23:04:02.472Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-learnings-core-invaria",
@@ -372295,13 +372295,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZD92-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J0NN-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "35126d596531bb16636de02fabb7ca782aa09d10f89e0a8d56099745b0f3d7b5",
+      "content_hash": "07cc7ff97a2f5467d149757019774a28a2618a50a183b088b2de8fb7f47ac2ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T22:20:46.940Z"
+      "persisted_at": "2026-12-09T23:04:03.354Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -460663,13 +460663,13 @@
       "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-504P-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J1V7-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
       "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f745f12e921c4f6d1f408bc12c64539049e4bdfde354bd32de47cf163a79f619",
+      "content_hash": "8109d81dbbdfa1f785b449c75090f4f721e29a3c037d8f339be1e30b50239bb2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:53:09.481Z"
+      "persisted_at": "2026-12-09T23:04:04.916Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
@@ -460679,9 +460679,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "57b0c887d6de9d75763a58e45425e689171a42efdc5b9754c69b5cd56a358104",
+      "content_hash": "d58d4face00e1902becf70df9d0fada18038aa32bb9919ca114ac0b52ed1b29e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T22:53:10.044Z"
+      "persisted_at": "2026-12-09T23:04:05.582Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
