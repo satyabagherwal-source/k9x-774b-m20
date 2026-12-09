@@ -17693,3 +17693,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-09T23:36:13.021Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `5e1563f4` | Multi-dimensional audit evidence | 2026-12-09T23:36:14.290Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `5d378d47` | Multi-dimensional audit evidence | 2026-12-09T23:36:20.628Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-09T23:48:20.166Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `92490c85` | Multi-dimensional audit evidence | 2026-12-09T23:48:21.933Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `d56e2a69` | Multi-dimensional audit evidence | 2026-12-09T23:48:31.127Z |

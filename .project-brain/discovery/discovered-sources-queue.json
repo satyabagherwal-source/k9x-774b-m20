@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T23:36:25.320Z",
+  "updated_at": "2026-12-09T23:48:37.148Z",
   "stats": {
-    "total_discovered": 16533,
-    "approved_pending_harvest": 15713,
+    "total_discovered": 16534,
+    "approved_pending_harvest": 15714,
     "harvested_count": 0,
     "rejected_count": 820,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15685,
+      "COMMUNITY_AND_EXPERT": 15686,
       "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -358016,6 +358016,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
         "fileName": "kubearmor-kubearmor-learnings.md"
+      }
+    },
+    "SRC-5402B490D02B": {
+      "id": "SRC-5402B490D02B",
+      "url": "https://example.com/api:v2",
+      "title": "https://example.com/api:v2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T23:48:37.147Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
+        "fileName": "goodrain-rainbond-learnings.md"
       }
     }
   }

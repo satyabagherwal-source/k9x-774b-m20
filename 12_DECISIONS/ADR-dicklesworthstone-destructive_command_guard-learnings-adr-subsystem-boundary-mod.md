@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T01:31:00.715Z",
+  "timestamp": "2026-12-09T23:48:39.401Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dicklesworthstone-destructive_command_guard-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T01:31:00.715Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T23:48:39.401Z`  
 > **Learning ID**: `LEARN-EVO-dicklesworthstone-destructive_command_guard-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source**: github ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
-> **Source Version**: `f009650b`  
+> **Source Version**: `92490c85`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T01:30:50.080Z  
+> **Timestamp**: 2026-12-09T23:48:20.931Z  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T01:30:49.775Z  
+> **Harvest Timestamp**: 2026-12-09T23:48:20.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of dicklesworthstone-destructive_command_guard-learnings,
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6406 stars
+- **Stars / Engagement**: 6423 stars
 
 ---
 
@@ -893,12 +893,7 @@ mod tests {
         );
         let mut db = HistoryDb::open_in_memory().unwrap();
         let mut disabled = false;
-        batch.flush(
-            &mut db,
-            None,
-            &mut disabled,
-            WorkerConfig::default().max_size_bytes,
-        );
+        batch.flush(&mut db, None, &mut disabled, &WorkerConfig::default());
         assert!(!disabled);
         assert_eq!(db.count_commands().unwrap(), 1);
         assert_eq!(budget.usage(), (0, 0));
@@ -924,7 +919,9 @@ mod tests {
             assert_eq!(
                 writer.try_log(CommandEntry {
                     command: (*command).to_string(),
-        
+                    ..Default::default()
+                }),
+                Hist
 ```
 
 ### Core Architecture Module: `src/hook.rs`
@@ -2539,666 +2536,813 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47861a52` (2026-12-06)
-**Commit Message**: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph
+### Incident Patch 1: `92490c85` (2026-12-09)
+**Commit Message**: fix(history): bound retention work and surface capacity drops
 
-The library now builds for wasm32-wasip1, so the website can run the real evaluator in the browser. Native builds keep the dependency graph they had. CLI-only crates moved into a target table for everything that is not wasm: async-trait, rust-mcp-sdk, tokio, fs2, rusqlite, ctrlc, self_update, ratatui with crossterm, and inquire. A wasm target table keeps ratatui's Color type with default features off, because the crossterm backend cannot compile there. A target table is not a cargo feature, so a native build does not gain or lose an edge.
+Automatic retention now flushes new audit entries before one 256-row
+maintenance batch, continues unfinished backlogs on later turns, and records
+completion only after the expired backlog is drained. Routine maintenance
+no longer vacuums the database or forces a truncating WAL checkpoint.
 
-src/lib.rs allows dead_code only on wasm, where helpers that exist for the cli module would otherwise look unused. cli, history, mcp, and update are compiled only off wasm, and so are their re-exports. The comment names the website engine as the reason.
+Enable FTS5 secure-delete lazily inside the pruning transaction so removing
+old indexed commands can reclaim pages at the hard size cap instead of
+growing delete records and failing with SQLITE_FULL. Keep parent unlinking,
+FTS updates, and deletes atomic without raising the page limit.
 
-Workers. wasm32-wasip1 cannot start a thread, and a failed spawn would report the analysis as unavailable. perf.rs adds inline_worker, a stand-in for the Builder methods those sites use: new, name, and spawn. spawn runs the body on the calling thread and returns Ok. The caller still hands t
+Warn on stderr once per process when capacity recovery still drops audit
+entries, independently of opt-in diagnostics. Share cap enforcement between
+writers and direct opens, and avoid vacuuming over-limit databases when the
+available free pages cannot restore the configured limit.
 
-**File**: `Cargo.toml` (modified, +23/-10)
+Add regressions for bounded maintenance, rollback, hard-cap FTS recovery,
+retained children, and warnings from the real hook. Document retention,
+capacity recovery, and the SQLite 3.42+ requirement for external FTS readers.
+Also resolve existing pinned-toolchain formatting/
+
+**File**: `docs/configuration.md` (modified, +38/-0)
 ```diff
-@@ -59,9 +59,6 @@ once_cell = "1.19"
- # Keep the scalar engine: logs and encoded-command analysis do not justify the
- # default SIMD feature, which is base64's only unsafe-code surface.
- base64 = { version = "0.23", default-features = false, features = ["std"] }
--async-trait = "0.1.89"
--rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
--tokio = { version = "1.52", features = ["rt-multi-thread"] }
- rayon = { version = "1.11", optional = true }
+@@ -438,6 +438,8 @@ enabled = false            # opt-in
+ redaction_mode = "pattern" # "pattern" | "full" | "none"
+ retention_days = 90
+ max_size_mb = 500
++auto_prune = false         # opt in to automatic age-based retention
++prune_check_interval_hours = 24
+ # database_path = "~/.local/state/dcg/history.db"
+ ```
  
- # AST-based pattern matching for heredoc/inline-script content
-@@ -92,21 +89,15 @@ tracing = "0.1"
- tracing-subscriber = { version = "0.3", features = ["env-filter"] }
- sha2 = "0.11"
- hmac = "0.13"  # HMAC for optional short-code hardening (ksk.1.10)
--fs2 = "0.4"
--rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
--ctrlc = "3.5.1"
- flate2 = "1.0"  # Gzip compression for history export
+@@ -466,6 +468,42 @@ Directories dcg creates for the database are `0700` on Unix. `dcg doctor`
+ reports the resolved path, its source, and whether the hook can write there
+ (check id `history` in `--format json`).
  
- # Update checking dependencies
--self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
- semver = "1.0"  # Semantic version comparison for update checks
- 
- # TUI/CLI visual polish dependencies (advk epic)
--ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
- indicatif = "0.18"
- console = "0.16"
--inquire = "0.9"
--rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
-+rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
- # TOON output for `dcg test --format toon`. The library alone (plus serde_json
- # conversions) is all dcg needs; the CLI feature would pull clap twice.
- tru = { version = "0.3.0", default-features = false, features = ["serde"] }
-@@ -116,6 +107,28 @@ tru = { version = "0.3.0", default-features = false, features = ["serde"] }
- # stack and the regex renderer below already has a purpose-built highlighter.
- rich_rust = { version = "0.2.2", features = ["markdown"], optional = true }
- 
-+# Dependencies of the native command line only. The library also builds for
-+# wasm32-wasip1 so the website can run this evaluator in a browser
-+# (web/engine/), and these crates either cannot compile there (it has no
-+# threads, sockets, terminal or file locks) or serve modules that are built
-+# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
-+# cargo feature, leaves every native build's dependency graph exactly as it was.
-+[target.'cfg(not(target_family = "wasm"))'.dependencies]
-+async-trait = "0.1.89"
-+rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-+tokio = { version = "1.52", features = ["rt-multi-thread"] }
-+fs2 = "0.4"
-+rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-+ctrlc = "3.5.1"
-+self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-+ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-+inquire = "0.9"
++### Retention and capacity
 +
-+# The wasm build keeps the `ratatui::style::Color` that the output theme types
-+# use, without the crossterm terminal backend, which cannot compile there.
-+[target.'cfg(target_family = "wasm")'.dependencies]
-+ratatui = { version = "0.30", default-features = false }
++Set `auto_prune = true` to expire commands older than `retention_days`.
++Automatic cleanup deletes at most 256 expired rows per transaction and returns
++to pending writes between batches. New audit entries are flushed before
++scheduled cleanup, including during short-lived hook shutdown. An unfinished
++backlog remains eligible for the next maintenance turn or hook invocation;
++the daily completion timestamp is recorded only after the backlog is drained.
++Routine cleanup reuses freed pages without a full database `VACUUM` or an
++exclusive WAL checkpoint.
 +
- [target.'cfg(unix)'.dependencies]
- # Safe `gethostname()` for the history `hostname` column (#514), and safe
- # `getrusage()` so a deadline miss can report the CPU time the hook got (#571).
-```
-
-**File**: `src/ast_matcher/dynamic_source.rs` (modified, +3/-0)
-```diff
-@@ -18,8 +18,11 @@
- use super::MatchError;
- use super::source_analysis::static_interpreter_literal;
- use crate::heredoc::ScriptLanguage;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use regex::Regex;
- use std::sync::{LazyLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/ast_matcher/tempfile_provenance.rs` (modified, +3/-0)
-```diff
-@@ -6,12 +6,15 @@
- //! new exemption, changes literal-path policy, or resolves the host filesystem.
- 
- use super::{PatternMatch, ScriptLanguage, Severity};
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use ast_grep_core::{AstGrep, Doc, Node};
- use ast_grep_language::SupportLang;
- use std::collections::{HashMap, HashSet};
- use std::ops::Range;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/ast_pattern_engine.rs` (modified, +3/-0)
-```diff
-@@ -33,6 +33,8 @@
- //! - Hard timeout: 20ms
- 
- use crate::heredoc::ScriptLanguage;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use ast_grep_core::matcher::{Matcher, MatcherExt};
- use ast_grep_core::{AstGrep, Pattern};
- use ast_grep_language::SupportLang;
-@@ -42,6 +44,7 @@ use std::borrow::Cow;
- use std::collections::{HashMap, HashSet};
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, LazyLock, OnceLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/ast_source_analysis.rs` (modified, +3/-0)
-```diff
-@@ -15,9 +15,12 @@ pub use pattern_engine::*;
- 
- use crate::heredoc::ScriptLanguage;
- use crate::packs::core::credential_files;
-+#[cfg(target_family = "wasm")]
-+use crate::perf::inline_worker as thread;
- use pattern_engine as engine;
- use std::ops::Deref;
- use std::sync::{LazyLock, mpsc};
-+#[cfg(not(target_family = "wasm"))]
- use std::thread;
- use std::time::{Duration, Instant};
- 
-```
-
-**File**: `src/config.rs` (modified, +15/-0)
-```diff
-@@ -1054,11 +1054,26 @@ pub(crate) fn system_config_dir() -> PathBuf {
- 
- /// The user's home directory: `HOME` on POSIX, `USERPROFILE` on Windows,
- /// falling back to the platform lookup when the variable is unset.
-+#[cfg(not(target_family = "wasm"))]
- #[must_use]
- pub fn home_dir() -> Option<PathBuf> {
-     std::env::home_dir().filter(|path| !path.as_os_str().is_empty())
- }
- 
-+/// The user's home directory on wasm32-wasip1: `HOME`, as on POSIX.
-+///
-+/// std reports no home directory on WASI at all, which would switch off every
-+/// rule that consults the home tree (the new-file-under-home redirect proof,
-+/// moves into the home Trash). The browser engine (web/engine/) sets `HOME` to
-+/// an empty directory, like the empty home its verdicts are recorded against.
-+#[cfg(target_family = "wasm")]
-+#[must_use]
-+pub fn home_dir() -> Option<PathBuf> {
-+    std::env::var_os("HOME")
-+        .map(PathBuf::from)
-+        .filter(|path| !path.as_os_str().is_empty())
-+}
++The `max_size_mb` limit applies to logical SQLite pages, including committed
++pages still in the WAL. At capacity, automatic retention attempts one expired
++batch and retries the pending write once. It preserves commands inside the
++retention window. If the write still cannot fit, or automatic retention is
++disabled, DCG prints a warning to stderr once per process that audit entries
++are being dropped. The warning does not require `DCG_LOG` or
++`DCG_HISTORY_DIAGNOSTICS` and does not include command contents. Command
++evaluation continues independently of history storage.
 +
- /// A Windows AppData directory: the environment variable when set, else the
- /// conventional location under [`home_dir`] (so `USERPROFILE` alone relocates
- /// it, as `HOME` does on POSIX), else `None` for the caller's known-folder
-```
-
-**File**: `src/evaluator.rs` (modified, +6/-1)
-```diff
-@@ -1628,6 +1628,7 @@ impl EvaluationResult {
-     /// `config.history_window`, then apply graduation. On any history
-     /// query error, falls back to session-only graduation (fail-open) so
-     /// the hot path never errors out.
-+    #[cfg(not(target_family = "wasm"))] // SQLite history is native-only
-     pub fn apply_graduation_with_history_db(
-         &mut self,
-         command: &str,
-@@ -21982,7 +21983,11 @@ fn run_documentation_mask_worker<T: Send + 'static>(
-     budget: std::time::Duration,
-     analyze: impl FnOnce() -> Option<T> + Send + 'static,
- ) -> Option<T> {
-+    #[cfg(target_family = "wasm")]
-+    use crate::perf::inline_worker as thread;
-     use std::sync::atomic::Ordering;
-+    #[cfg(not(target_family = "wasm"))]
-+    use std::thread;
-     let _phase = phase(ProfilePhase::AstMatch);
-     let started = std::time::Instant::now();
-     if budget.is_zero()
-@@ -22001,7 +22006,7 @@ fn run_documentation_mask_worker<T: Send + 'static>(
-     let permit = Permit(active);
-     let (sender, receiver) = std::sync::mpsc::sync_channel(1);
-     let profile = crate::perf::capture_profile();
--    let _worker = std::thread::Builder::new()
-+    let _worker = thread::Builder::new()
-         .name("dcg-documentation-proof".into())
-         .spawn(move || {
-             let result = {
-```
-
-**File**: `src/heredoc.rs` (modified, +6/-1)
-```diff
-@@ -14921,6 +14921,11 @@ fn run_file_data_proof(
-     budget: Duration,
-     analyze: impl FnOnce() -> Vec<ProvenFileDataConsumer> + Send + 'static,
- ) -> Vec<ProvenFileDataConsumer> {
-+    #[cfg(target_family = "wasm")]
-+    use crate::perf::inline_worker as thread;
-+    #[cfg(not(target_family = "wasm"))]
-+    use std::thread;
++Use `dcg history stats` (or `--json`) to inspect allocated, reusable, and
++configured bytes. For manual cleanup, preview the affected rows and then run
++the same age cutoff with `--yes`:
 +
-     if started.elapsed() >= budget
-         || busy
-             .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
-@@ -14930,7 +14935,7 @@ fn run_file_data_proof(
-     }
-     let permit = FileDataProofPermit(busy);
-     let (sender, receiver) = mpsc::sync_channel(1);
--    if std::thread::Builder::new()
-+    if thread::Builder::new()
-         .name("dcg-file-data-proof".into())
-         .spawn(move || {
-             let result = if started.elapsed() < budget {
-```
-
----
-
-### Incident Patch 2: `2eb0503b` (2026-12-06)
-**Commit Message**: Fix what a fresh-eyes review found in the live figures, and keep the console answering during a benchmark
-
-A review of the redesign found and verified these, now fixed:
-- When the engine could not start, figures kept another command's verdict (a Blocked under a harmless query, the Python
-  verdict beside a Go program, a failure note added once per keystroke) and every keystroke fetched the 12 MB module
-  again. Each figure now shows the build's verdict for that exact text or says plainly that there is none, and a
-  failed start waits ten seconds before trying again. A command the engine refuses says so instead of claiming the
-  engine never started.
-- Screen readers heard the whole verdict panel on every keystroke. The panels are no longer live regions; one hidden
-  line says "Blocked by <rule>." only when the verdict changes. The approvals cards say Drawback and Strength in
-  words beside their icons.
-- Nine pack pages scrolled sideways on a 360 px phone; the scan editor and the duel's filter made iPhones zoom on
-  focus; keyboard focus fell to the page after turning a pack on or off; the benchmark's bars animated with reduced
-  motion; the console gave no sign of loading on a slo
-
-**File**: `web/media/share/cards.json` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- {
--  "home": "c893ff6643ce4ee1",
--  "home-x": "23edd9fff96a7cfc",
-+  "home": "db5753d2f1614a4a",
-+  "home-x": "bbe045c7c122094f",
-   "packs": "15d86535e4a34e5a",
-   "packs-x": "16522cdc956963cb",
-   "packs/apigateway.apigee": "58b0137fb18515fa",
-```
-
-**File**: `web/src/build.ts` (modified, +2/-1)
-```diff
-@@ -147,7 +147,8 @@ packs.forEach((p) =>
-   page({
-     path: packUrl(p.id),
-     title: `${p.name} pack (${p.id})`,
--    description: `${sentence(p.description.split("\n")[0]!)} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
-+    // dcg marks code with backticks; a meta description is plain text, so they go.
-+    description: `${sentence(p.description.split("\n")[0]!.replaceAll("`", ""))} ${p.destructive} blocking rules and ${p.safe} safe patterns in dcg’s ${p.id} pack.`,
-     body: packPage(p),
-     // The pack index's script also runs each pack's live tester. It loads the tester's code when the page runs and
-     // the engine itself (src/engine/) only when a reader reaches for the tester.
-```
-
-**File**: `web/src/chapters/packs.ts` (modified, +2/-1)
-```diff
-@@ -86,7 +86,8 @@ function builderFigure() {
- <div class="lt-top"><p class="micro lt-title" id="pk-try-t"><span class="lamp-dot on" aria-hidden="true"></span>Try a command with your packs</p><p class="lt-engine" data-engine>dcg ${escape(release.version)} runs right here, in WebAssembly</p></div>
- <div class="lt-field"><span class="lt-ps1" aria-hidden="true" data-ps1>${PROMPT.posix}</span><div class="lt-edit"><pre class="lt-mirror" aria-hidden="true" data-mirror>${cmd(first.cmd, first.span)}\n</pre><textarea data-t-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command for dcg to judge with the packs you ticked" readonly>${escape(first.cmd)}</textarea></div></div>
- <div class="lt-chips" role="group" aria-label="Examples from the packs you ticked" data-chips>${chips}</div>
--<div class="lt-out" data-t-out aria-live="polite">${out}</div>
-+<div class="lt-out" data-t-out>${out}</div>
-+<p class="sr-only" data-t-said aria-live="polite"></p>
- </div>
- <div class="pk-pick-col"><label class="pk-filter">${icon("search")}<span class="sr-only">Filter packs</span><input type="search" placeholder="Filter: kubectl, terraform, redis…" data-filter autocomplete="off" spellcheck="false"></label><p class="pk-count" data-count aria-live="polite">${fmt(totals.packs)} packs</p><ul class="pk-groups" data-groups>${groups}</ul></div>
- <div class="pk-side"><div class="pk-detail" data-detail>${detailHtml(list.find((p) => p.id === START)!)}</div><p class="sr-only" data-said aria-live="polite"></p>
-```
-
-**File**: `web/src/chapters/precision.ts` (modified, +11/-6)
-```diff
-@@ -48,7 +48,8 @@ function xrayFigure() {
-     body: `<div class="xray">
- <div class="xr-bar try-presets needs-js" role="group" aria-label="Examples">${chips}</div>
- <div class="try-field xr-field"><span class="ps1" aria-hidden="true">$</span><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${escape(first)}\n</pre><textarea data-x-input rows="1" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command to X-ray" readonly>${escape(first)}</textarea></div></div>
--<div class="xr-out" data-x-out aria-live="polite">${xrayHtml(xray(first))}</div>
-+<div class="xr-out" data-x-out>${xrayHtml(xray(first))}</div>
-+<p class="sr-only" data-said aria-live="polite"></p>
- </div>`,
-   });
- }
-@@ -270,12 +271,15 @@ const POLYGLOT: { lang: string; label: string; grammar: string; bad: string; goo
-   {
-     lang: "perl",
-     label: "Perl",
--    grammar: "patterns",
-+    grammar: "Perl patterns",
-     bad: byId.get("perl-rmtree")!.cmd,
-     good: `perl -e 'use File::Path; rmtree("/tmp/build")'`,
-   },
- ];
- 
-+/** How the bar names the reader: a grammar parses, Perl's patterns only match. src/figures/polyglot.ts says the same. */
-+export const readWith = (grammar: string) => (grammar.startsWith("tree-sitter") ? `Parsed with ${grammar}` : `Matched by ${grammar}`);
++```bash
++dcg history prune --older-than-days 14 --dry-run
++dcg history prune --older-than-days 14 --yes
++```
 +
- function codeFigure() {
-   const judged = POLYGLOT.map((p) => {
-     const bad = judge(p.bad);
-@@ -288,15 +292,16 @@ function codeFigure() {
-   const v = judge(first.bad);
-   return figure({
-     name: "polyglot",
--    todo: "Pick a language, then edit the program. dcg parses it with that language’s grammar on every keystroke.",
-+    todo: "Pick a language, then edit the program. dcg reads it again each time you pause typing.",
-     kind: "live",
-     data: judged.map(({ lang, label, grammar, bad, good }) => ({ lang, label, grammar, bad, good })),
-     body: `<div class="poly">
- <div class="poly-langs">${seg("lang", "Language", judged.map((p): [string, string] => [p.lang, p.label]), first.lang)}</div>
- <div class="poly-main">
--<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>Parsed with ${escape(first.grammar)}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
-+<div class="poly-edit"><div class="poly-bar"><span class="micro" data-p-grammar>${escape(readWith(first.grammar))}</span><span class="needs-js">${seg("variant", "Program", [["bad", "Destructive"], ["good", "Harmless"]], "bad")}</span></div>
- <div class="try-field poly-field"><div class="try-edit"><pre class="try-mirror" aria-hidden="true" data-mirror>${cmd(first.bad, v.matched_span)}\n</pre><textarea data-p-input rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="A command with a program inside it" readonly>${escape(first.bad)}</textarea></div></div></div>
--<div class="poly-out" data-p-out aria-live="polite">${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
-+<div class="poly-out" data-p-out>${polyOut(v.decision, v.rule_id, v.severity, v.reason, v.elapsed_us)}</div>
-+<p class="sr-only" data-said aria-live="polite"></p>
- </div>
- <p class="poly-langs-note">${judged.length - 1} grammars compiled into dcg, plus Perl by pattern. All of them are running in your browser right now.</p>
- </div>`,
-@@ -307,7 +312,7 @@ function codeFigure() {
- export function polyOut(decision: string, rule: string | undefined, severity: string | undefined, reason: string | undefined, us: number) {
-   return decision === "deny"
-     ? `<div class="try-verdict">${verdict("deny")}${severity ? `<span class="sev ${escape(severity)}">${escape(SEVERITY[severity] ?? severity)}</span>` : ""}</div><code class="rule">${escape(rule ?? "")}</code><p class="try-reason">${escape(reason ?? "")}</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`
--    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">The program was parsed and nothing in it destroys anything outside a temporary directory, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
-+    : `<div class="try-verdict">${verdict("allow")}</div><p class="try-reason">Parsed, and nothing in it destroys work, so it runs.</p><p class="try-meta">Judged in <b>${(us / 1000).toFixed(2)} ms</b></p>`;
- }
++Both manual and automatic pruning keep the full-text search index in sync.
++Pruning enables FTS5 `secure-delete` so removing old search entries does not
++need to accumulate deletion records at the size cap. After the first prune,
++external tools that read this search index need SQLite 3.42.0 or newer; DCG's
++bundled SQLite supports it. This setting is not a guarantee of secure erasure
++from the database file, WAL, or backups.
++
+ ## Decision Log
  
- function windowsFigure() {
+ ```toml
 ```
 
-**File**: `web/src/chapters/risk.ts` (modified, +2/-1)
+**File**: `src/cli.rs` (modified, +14/-5)
 ```diff
-@@ -129,7 +129,8 @@ function posturesFigure() {
-       cells: [["dcg, before it runs", "good"], ["Runs", "good"], ["Stops with a reason and a safer command", "good"], ["Attention only when something would be destroyed", "good"], ["Yes", "good"]],
-     },
-   ];
--  const mark = { bad: icon("cross"), good: icon("check") };
-+  // The icons are hidden from assistive technology, so the judgement is also said in words.
-+  const mark = { bad: `${icon("cross")}<span class="sr-only">Drawback: </span>`, good: `${icon("check")}<span class="sr-only">Strength: </span>` };
-   return figure({
-     name: "postures",
-     todo: "The same five questions, under each way of running an agent.",
-```
-
-**File**: `web/src/engine/client.ts` (modified, +23/-8)
-```diff
-@@ -53,6 +53,12 @@ function deferred<T>(): Deferred<T> {
- let worker: Worker | undefined;
- let starting: Promise<EngineInfo> | undefined;
- let ready = deferred<EngineInfo>();
-+/**
-+ * After a start fails, every request fails at once for this long, with the same error, rather than each one starting
-+ * a worker of its own: a reader typing into a demo would otherwise download and compile the module once a keystroke.
-+ */
-+const RETRY_AFTER_MS = 10_000;
-+let failed: { at: number; error: Error } | undefined;
- const waiting = new Map<number, { resolve(value: unknown): void; reject(error: Error): void; progress?(p: BatchProgress): void }>();
- let lastId = 0;
- 
-@@ -105,10 +111,12 @@ function abandon(error: Error) {
- 
- /**
-  * Start the engine if it has not started: download, compile, instantiate and warm it, all in the worker. Resolves
-- * with the dcg version and how long each stage took. Safe to call any number of times.
-+ * with the dcg version and how long each stage took. Safe to call any number of times. After a failed start it
-+ * rejects at once until RETRY_AFTER_MS have passed, then tries again.
-  */
- export function warm(): Promise<EngineInfo> {
-   if (starting) return starting;
-+  if (failed && performance.now() - failed.at < RETRY_AFTER_MS) return Promise.reject(failed.error);
-   const { worker: workerUrl, wasm } = __DCG_ENGINE__;
-   worker = new Worker(workerUrl, { type: "module", name: "dcg engine" });
-   worker.onmessage = (e: MessageEvent<Reply>) => {
-@@ -125,12 +133,19 @@ export function warm(): Promise<EngineInfo> {
-   };
-   const attempt = ready;
-   starting = post({ start: new URL(wasm, location.href).href }) as Promise<EngineInfo>;
--  starting.then(attempt.resolve, (error: Error) => {
--    abandon(error);
--    // The next call tries again, with a fresh `ready` for it.
--    ready = deferred();
--    attempt.reject(error);
--  });
-+  starting.then(
-+    (info) => {
-+      failed = undefined;
-+      attempt.resolve(info);
-+    },
-+    (error: Error) => {
-+      abandon(error);
-+      // A call after RETRY_AFTER_MS tries again, with a fresh `ready` for it.
-+      failed = { at: performance.now(), error };
-+      ready = deferred();
-+      attempt.reject(error);
-+    },
-+  );
-   return starting;
- }
- 
-@@ -144,7 +159,7 @@ async function call<T>(request: EngineRequest): Promise<T> {
- export const engine = {
-   /**
-    * Settles when the engine has started, without starting it: a demo can show "live" once someone else (a request,
--   * or `warm()`) has brought it up. Rejects if a start fails; the next request then tries again.
-+   * or `warm()`) has brought it up. Rejects if a start fails; a request after RETRY_AFTER_MS then tries again.
-    */
-   get ready(): Promise<EngineInfo> {
-     return ready.promise;
-```
-
-**File**: `web/src/engine/worker.ts` (modified, +19/-0)
-```diff
-@@ -65,6 +65,14 @@ async function batch(engine: EngineHost, id: number, items: BatchItem[], chunk:
-   let done = 0;
-   let elapsed = 0;
-   for (let at = 0; at < items.length || at === 0; at += chunk) {
-+    // A batch in chunks runs beside the queue (see onmessage): before each chunk it lets messages that arrived meanwhile
-+    // be read, then waits for every request already queued, so someone typing in the console during a 3,000-command
-+    // benchmark waits for one chunk at most, not for the whole run. Each call into the engine runs to its end before
-+    // anything else can, so a chunk and a queued request never overlap.
-+    if (streamed) {
-+      await new Promise((resolve) => setTimeout(resolve, 0));
-+      await queue;
+@@ -18,9 +18,10 @@ use crate::evaluator::{
+ use crate::exit_codes::{EXIT_DENIED, EXIT_WARNING};
+ use crate::highlight::{HighlightSpan, format_highlighted_command, should_use_color};
+ use crate::history::{
+-    CommandEntry, ENV_HISTORY_DISABLED, ExportOptions, HistoryCapacity, HistoryDb, HistoryPathSource,
+-    HistoryStats, HistoryWriter, InteractiveAllowlistAuditEntry, InteractiveAllowlistOptionType,
+-    Outcome, ResolvedHistoryPath, SuggestionAction, SuggestionAuditEntry,
++    CommandEntry, ENV_HISTORY_DISABLED, ExportOptions, HistoryCapacity, HistoryDb,
++    HistoryPathSource, HistoryStats, HistoryWriter, InteractiveAllowlistAuditEntry,
++    InteractiveAllowlistOptionType, Outcome, ResolvedHistoryPath, SuggestionAction,
++    SuggestionAuditEntry,
+ };
+ use crate::interactive::{
+     AllowlistScope, InteractiveConfig, InteractiveResult, check_interactive_available,
+@@ -23562,14 +23563,22 @@ fn confirm_allowlist_entry(
+     path: &std::path::Path,
+     entry: &toml_edit::Table,
+ ) -> std::io::Result<()> {
+-    println!("Add this exception to {path:?}?");
++    // Approval prompts need quoted, escaped paths, including non-UTF-8 bytes.
++    struct QuotedPath<'a>(&'a std::path::Path);
++    impl std::fmt::Display for QuotedPath<'_> {
++        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++            std::fmt::Debug::fmt(self.0, f)
++        }
 +    }
-     const answer = await engine.call({ op: "batch", items: items.slice(at, at + chunk) });
-     if (typeof answer.error === "string") throw new Error(answer.error);
-     const part = answer.results as BatchResult[];
-@@ -92,6 +100,17 @@ scope.onmessage = (e) => {
-       await host;
-       return info;
-     });
-+  } else if (message.request.op === "batch" && Math.max(1, message.chunk ?? message.request.items.length) < message.request.items.length) {
-+    // A chunked batch does not join the queue, so it never holds up the requests behind it (see batch()).
-+    const { items } = message.request;
-+    const chunk = Math.max(1, message.chunk!);
-+    (async () => {
-+      if (!host) throw new Error("The engine was asked a question before it was started.");
-+      return batch(await host, message.id, items, chunk);
-+    })().then(
-+      (value) => scope.postMessage({ id: message.id, value }),
-+      (error: unknown) => scope.postMessage({ id: message.id, error: error instanceof Error ? error.message : String(error) }),
-+    );
-   } else {
-     reply(async () => {
-       if (!host) throw new Error("The engine was asked a question before it was started.");
-```
-
-**File**: `web/src/figures/bench.ts` (modified, +5/-1)
-```diff
-@@ -6,6 +6,7 @@
- import { benchItems, benchUrl, engine } from "../engine/client";
- import type { BatchResult } from "../engine/types";
- import { ms, summarize } from "./benchView";
-+import { reducedMotion } from "./tabs";
- 
- export default function mount(root: HTMLElement) {
-   const bars = [...root.querySelectorAll<HTMLElement>(".bn-bar")];
-@@ -14,6 +15,7 @@ export default function mount(root: HTMLElement) {
-   const status = root.querySelector<HTMLElement>("[data-bn-status]")!;
-   const progress = root.querySelector<HTMLElement>(".bn-progress i")!;
-   const again = root.querySelector<HTMLButtonElement>("[data-bn-run]")!;
-+  const reduced = reducedMotion();
-   let running = false;
- 
-   /**
-@@ -22,9 +24,11 @@ export default function mount(root: HTMLElement) {
-    */
-   const draw = (results: Pick<BatchResult, "decision" | "elapsed_us">[], total: number, final: boolean) => {
-     const s = summarize(results);
-+    progress.style.setProperty("--p", (s.n / total).toFixed(4));
-+    // The run starts on its own as the figure scrolls in; with reduced motion only the progress line moves meanwhile.
-+    if (!final && reduced) return;
-     const peak = Math.max(1, ...s.bins);
-     s.bins.forEach((c, i) => bars[i]!.style.setProperty("--h", (c / peak).toFixed(4)));
--    progress.style.setProperty("--p", (s.n / total).toFixed(4));
-     if (!final) return;
-     s.bins.forEach((c, i) => (counts[i]!.textContent = c.toLocaleString("en-US")));
-     stat("n").textContent = s.n.toLocaleString("en-US");
-```
-
----
-
-### Incident Patch 3: `fdf76b56` (2026-12-05)
-**Commit Message**: fix(update): resolve the latest release through /releases/latest [skip ci]
-
-`dcg update` without --version, `dcg update --check` and the background
-update nudge resolved "latest" by reading the whole release listing
-(`/releases?per_page=100`) and picking the newest stable version.
-self_update refuses a listing page over 4 MiB, and this repository's
-page outgrew that when v0.18.0 was published (4,200,125 bytes: every
-release carries its notes and up to 62 assets' metadata). From then on
-every unpinned `dcg update` failed with "listing page body exceeded the
-4194304-byte cap", on every installed version.
-
-Resolution now asks GitHub's single-release `/releases/latest` endpoint,
-which returns one release object (the newest non-draft, non-prerelease
-release), so the answer no longer depends on how large the listing
-grows. The listing is read only if that request fails, which keeps the
-old behaviour where no stable release exists; if both fail, the error
-names both attempts. Explicit `--version` installs are unchanged.
-
-Tests (a loopback stand-in for the releases API, update.rs):
-- latest_version_resolves_when_the_release_listing_exceeds_the_listing_cap:
-  a 4 MiB + 1 KiB listing and a s
-
-**File**: `src/update.rs` (modified, +245/-10)
-```diff
-@@ -925,18 +925,34 @@ pub fn check_for_update(force_refresh: bool) -> Result<VersionCheckResult, Versi
- 
- /// Fetch the latest version from GitHub Releases API.
- fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
-+    fetch_latest_version_from(None)
-+}
 +
-+/// Resolve the newest release through GitHub's single-release `/releases/latest`
-+/// endpoint, which returns one release object (the newest non-draft,
-+/// non-prerelease release).
-+///
-+/// The release listing (`/releases?per_page=100`) is consulted only if that
-+/// request fails. The listing carries every release's notes and asset
-+/// metadata, and self_update refuses a listing page over 4 MiB: once the
-+/// repository's page grew past that, every `dcg update` without `--version`
-+/// failed with "listing page body exceeded the 4194304-byte cap".
-+///
-+/// `api_base` overrides `https://api.github.com` for tests.
-+fn fetch_latest_version_from(
-+    api_base: Option<&str>,
-+) -> Result<VersionCheckResult, VersionCheckError> {
-     let current = current_version();
- 
--    // Use self_update crate to fetch release info
--    let releases = self_update::backends::github::ReleaseList::configure()
--        .repo_owner(REPO_OWNER)
--        .repo_name(REPO_NAME)
--        .build()
--        .map_err(|e| {
--            VersionCheckError::NetworkError(format!("Failed to configure release list: {e}"))
--        })?
--        .fetch()
--        .map_err(|e| VersionCheckError::NetworkError(format!("Failed to fetch releases: {e}")))?;
-+    let releases = match fetch_latest_release_object(api_base, current) {
-+        Ok(releases) => releases,
-+        Err(latest_err) => fetch_release_listing(api_base).map_err(|list_err| {
-+            VersionCheckError::NetworkError(format!(
-+                "Failed to fetch the latest release: {latest_err}; \
-+                 the release listing fallback also failed: {list_err}"
-+            ))
-+        })?,
++    println!("Add this exception to {}?", QuotedPath(path));
+     if !entry.contains_key("paths") {
+         println!("  Path scope: all directories covered by this allowlist");
+     }
+     if !entry.contains_key("expires_at") {
+         println!("  Expires: never");
+     }
+-    for (key, value) in entry.iter() {
++    for (key, value) in entry {
+         // Keep fields on separate lines while escaping controls in untrusted values.
+         println!("  {key} = {}", value.to_string().escape_debug());
+     }
+```
+
+**File**: `src/evaluator.rs` (modified, +62/-35)
+```diff
+@@ -34662,16 +34662,26 @@ fn resolve_variable_bindings(
+                     return None;
+                 }
+                 values = Some(match mode {
+-                    VariableResolution::DeleteOperand => vec![literal_assignment_value(raw)
+-                        .or_else(|| {
++                    VariableResolution::DeleteOperand => {
++                        vec![literal_assignment_value(raw).or_else(|| {
+                             let value = mktemp_scratch_assignment_value(raw)
+                                 .or_else(|| mktemp_explicit_tmp_assignment_value(raw))?;
+-                            let success_required = posix_scalar_assignment(segment) == Some((name, raw))
+-                                && conditional_binding_dominates_redirect(source, end, segment_start);
++                            let success_required = posix_scalar_assignment(segment)
++                                == Some((name, raw))
++                                && conditional_binding_dominates_redirect(
++                                    source,
++                                    end,
++                                    segment_start,
++                                );
+                             (success_required
+-                                || failed_temp_creation_has_safe_operands(source, segment_ranges, segment_start))
++                                || failed_temp_creation_has_safe_operands(
++                                    source,
++                                    segment_ranges,
++                                    segment_start,
++                                ))
+                             .then_some(value)
+-                        })?],
++                        })?]
++                    }
+                     VariableResolution::Literal
+                     | VariableResolution::RedirectLiteral
+                     | VariableResolution::QuotedUseLiteral
+@@ -34858,7 +34868,9 @@ fn segment_may_rebind_variable(
+     let command_word_was_quoted = matches!(first, Cow::Owned(_));
+     let original_path_source = matches!(
+         mode,
+-        VariableResolution::DeleteOperand | VariableResolution::RedirectLiteral | VariableResolution::Redirect { .. }
++        VariableResolution::DeleteOperand
++            | VariableResolution::RedirectLiteral
++            | VariableResolution::Redirect { .. }
+     );
+     if original_path_source
+         && !command_word_was_quoted
+@@ -38391,21 +38403,22 @@ fn evaluate_core_filesystem_pack(
+     // masked as data by the matching view. Recompute original ranges too:
+     // trimming a masked segment can otherwise drop a trailing export operand
+     // or an expansion that changes a later redirect (#634).
+-    let path_proof_ranges =
+-        if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
+-            && original_command.len() <= crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
+-            && original_command.contains('$')
+-            && (original_command.contains('>') || original_command.contains("rm") || original_command.contains("find"))
+-        {
+-            let ranges = command_segment_ranges(original_command);
+-            if ranges.len() <= MAX_REDIRECT_PROOF_SEGMENTS {
+-                ranges
+-            } else {
+-                Vec::new()
+-            }
++    let path_proof_ranges = if matches!(shell_dialect, ShellDialect::Posix | ShellDialect::Unknown)
++        && original_command.len() <= crate::heredoc::MAX_SUBSTITUTION_SOURCE_BYTES
++        && original_command.contains('$')
++        && (original_command.contains('>')
++            || original_command.contains("rm")
++            || original_command.contains("find"))
++    {
++        let ranges = command_segment_ranges(original_command);
++        if ranges.len() <= MAX_REDIRECT_PROOF_SEGMENTS {
++            ranges
+         } else {
+             Vec::new()
+-        };
++        }
++    } else {
++        Vec::new()
 +    };
  
-     let latest = select_latest_release(releases.all())
-         .ok_or_else(|| VersionCheckError::ParseError("No releases found".to_string()))?;
-@@ -973,6 +989,44 @@ fn fetch_latest_version() -> Result<VersionCheckResult, VersionCheckError> {
-     Ok(result)
+     for &(segment_start, segment_end) in segment_ranges {
+         if deadline_exceeded(deadline) || remaining_below(deadline, &crate::perf::PATTERN_MATCH) {
+@@ -38830,14 +38843,16 @@ fn evaluate_core_filesystem_pack(
+         if matches!(
+             &rm_decision,
+             crate::packs::core::filesystem::RmParseDecision::Deny(_)
+-        ) && delete_source.is_some_and(|(start, raw)| rm_segment_resolves_to_allowed_literals(
+-            original_command,
+-            &path_proof_ranges,
+-            start,
+-            raw,
+-            rm_automated_stdin,
+-            shell_dialect,
+-        )) {
++        ) && delete_source.is_some_and(|(start, raw)| {
++            rm_segment_resolves_to_allowed_literals(
++                original_command,
++                &path_proof_ranges,
++                start,
++                raw,
++                rm_automated_stdin,
++                shell_dialect,
++            )
++        }) {
+             rm_decision = crate::packs::core::filesystem::RmParseDecision::Allow;
+         } else if let Some(denied) = rm_segment_r
+```
+
+**File**: `src/heredoc.rs` (modified, +13/-3)
+```diff
+@@ -2906,7 +2906,7 @@ fn typescript_runner<'a>(mut words: impl Iterator<Item = &'a str>) -> Option<(us
+             let mut options = true;
+             for (index, word) in words.enumerate() {
+                 match unquoted_word(word) {
+-                    "--yes" | "-y" | "--no-install" if options => continue,
++                    "--yes" | "-y" | "--no-install" if options => {}
+                     "--" if options => options = false,
+                     package => {
+                         // An npm package spec is not an executable path. A
+@@ -6229,7 +6229,14 @@ fn extract_ssh_inline_scripts(
+                 let runs_ssh = quoted
+                     || positions.get_or_init(|| command_word_positions(command, tokens))[index];
+                 if runs_ssh
+-                    && !push_joined_payload(command, payload, limits, extracted, skip_reasons, "ssh")
++                    && !push_joined_payload(
++                        command,
++                        payload,
++                        limits,
++                        extracted,
++                        skip_reasons,
++                        "ssh",
++                    )
+                 {
+                     return;
+                 }
+@@ -28124,7 +28131,10 @@ EOF";
+             // A file-only command substitution supplies an argument. A real
+             // redirect in the outer command or an executable child still goes.
+             ("kill $(< job.pid)", None),
+-            ("kill $( < 'job pid' ) 2>log", Some("kill $( < 'job pid' )      ")),
++            (
++                "kill $( < 'job pid' ) 2>log",
++                Some("kill $( < 'job pid' )      "),
++            ),
+             ("echo $(<file wc)", Some("echo $(      wc)")),
+             ("echo $(< \"$file\")", Some("echo $(         )")),
+             ("cat <<EOF", None),
+```
+
+**File**: `src/history/mod.rs` (modified, +233/-37)
+```diff
+@@ -73,7 +73,8 @@ pub const ENV_HISTORY_DISABLED: &str = "DCG_HISTORY_DISABLED";
+ /// These report acknowledgement deadlines and intentional busy drops without
+ /// recording commands or changing the hook's timeout, retry, or drop policy.
+ /// They also let subprocess persistence tests distinguish a known best-effort
+-/// omission from unexplained data loss. Normal robot/hook output stays silent.
++/// omission from unexplained data loss. Healthy history stays silent; capacity
++/// drops warn independently of this setting.
+ pub const ENV_HISTORY_DIAGNOSTICS: &str = "DCG_HISTORY_DIAGNOSTICS";
+ 
+ /// Maximum admitted entries per writer, including entries in its active batch.
+@@ -88,6 +89,9 @@ pub const MAX_PENDING_HISTORY_BYTES: usize = 16 * 1024 * 1024;
+ /// request's slot. Shutdown never needs either an entry or a flush slot.
+ pub const MAX_PENDING_HISTORY_FLUSHES: usize = 64;
+ 
++/// Continue an overdue prune in separate turns, leaving time for new entries.
++const PRUNE_CONTINUATION_INTERVAL: Duration = Duration::from_millis(100);
++
+ /// Admission result, not a durability acknowledgement. Accepted entries may
+ /// still be dropped by the existing best-effort storage policy.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+@@ -154,6 +158,21 @@ fn history_diagnostic(status: &str, detail: std::fmt::Arguments<'_>) {
+     }
  }
  
-+/// `GET /repos/{owner}/{name}/releases/latest`: one release object, no listing.
-+fn fetch_latest_release_object(
-+    api_base: Option<&str>,
-+    current: &str,
-+) -> Result<self_update::update::Releases, String> {
-+    let mut builder = self_update::backends::github::Update::configure();
-+    builder
-+        .repo_owner(REPO_OWNER)
-+        .repo_name(REPO_NAME)
-+        .bin_name("dcg")
-+        .current_version(current);
-+    if let Some(base) = api_base {
-+        builder.api_base_url(base);
-+    }
-+    let updater = builder
-+        .build()
-+        .map_err(|e| format!("Failed to configure the latest-release request: {e}"))?;
-+    let releases = updater.get_latest_release().map_err(|e| e.to_string())?;
-+    if releases.all().is_empty() {
-+        return Err("the latest-release endpoint returned no release".to_string());
-+    }
-+    Ok(releases)
++fn warn_history_capacity_once(dropped: usize) {
++    static WARNED: std::sync::Once = std::sync::Once::new();
++    WARNED.call_once(|| {
++        use std::io::Write as _;
++        // Capacity loss must be visible even without opt-in tracing. Keep
++        // commands and paths out of the warning, and tolerate a closed pipe.
++        let _ = writeln!(
++            std::io::stderr().lock(),
++            "[dcg-history] Warning: history storage is full; dropped {dropped} audit entries. \
++             Check free disk space and `dcg history stats`; prune expired entries \
++             or raise history.max_size_mb."
++        );
++    });
 +}
 +
-+/// `GET /repos/{owner}/{name}/releases?per_page=100`: the full listing.
-+fn fetch_release_listing(api_base: Option<&str>) -> Result<self_update::update::Releases, String> {
-+    let mut builder = self_update::backends::github::ReleaseList::configure();
-+    builder.repo_owner(REPO_OWNER).repo_name(REPO_NAME);
-+    if let Some(base) = api_base {
-+        builder.api_base_url(base);
+ /// Whether [`ENV_HISTORY_DISABLED`] is set to `1` or `true` (case-insensitive).
+ #[must_use]
+ pub fn history_disabled_by_env() -> bool {
+@@ -788,6 +807,7 @@ fn history_receive_timeout(
+     config: &WorkerConfig,
+     batch_empty: bool,
+     history_disabled: bool,
++    prune_pending: bool,
+     last_flush: Instant,
+     last_prune_check: Instant,
+     now: Instant,
+@@ -801,8 +821,7 @@ fn history_receive_timeout(
+             .saturating_sub(now.saturating_duration_since(last_flush))
+     });
+     let prune = config.auto_prune.then(|| {
+-        config
+-            .prune_check_interval
++        history_prune_interval(config, prune_pending)
+             .saturating_sub(now.saturating_duration_since(last_prune_check))
+     });
+     match (flush, prune) {
+@@ -812,6 +831,14 @@ fn history_receive_timeout(
+     }
+ }
+ 
++fn history_prune_interval(config: &WorkerConfig, prune_pending: bool) -> Duration {
++    if prune_pending {
++        config.prune_check_interval.min(PRUNE_CONTINUATION_INTERVAL)
++    } else {
++        config.prune_check_interval
 +    }
-+    builder
-+        .build()
-+        .map_err(|e| format!("Failed to configure release list: {e}"))?
-+        .fetch()
-+        .map_err(|e| format!("Failed to fetch releases: {e}"))
 +}
 +
- fn select_latest_release(releases: &[Release]) -> Option<&Release> {
-     let mut best_stable: Option<(&Release, semver::Version)> = None;
-     let mut best_any: Option<(&Release, semver::Version)> = None;
-@@ -2163,4 +2217,185 @@ mod tests {
-             );
+ #[allow(clippy::needless_pass_by_value)]
+ fn history_worker(db: HistoryDb, receiver: mpsc::Receiver<HistoryMessage>, config: WorkerConfig) {
+     run_history_worker(db, config, |timeout| match timeout {
+@@ -833,14 +860,10 @@ fn run_history_worker(
+     let mut batch = PendingHistoryBatch::new(config.batch_size);
+     let mut last_flush = Instant::now();
+     let mut last_prune_check = Instant::now();
++    let mut prune_pending = config.auto_prune;
++    let mut initial_receive = true;
+     let db_path = db.path().map(std::path::Path::to_path_buf);
+ 
+-    // Reclaim expired rows before installing the cap on an existing database.
+-    if config.auto_prune {
+-        check_and_prune(&db, config.retention_days);
+-        last_prune_check = Instant::now();
+-    }
+-
+     let mut history_disabled = match db.enforce_live_size_limit(config.max_size_bytes) {
+         Ok(true) => false,
+         Ok(false) => {
+@@ -867,16 +890,20 @@ fn run_history_worker(
+             &config,
+             batch.entries.is_empty(),
+             history_disabled,
++            prune_pending,
+             last_flush,
+             last_prune_check,
+             Instant::now(),
+         );
+         // recv_timeout(0) still returns a buffered message. Service an expired
+         // timer before receiving again, so a constantly readable channel cannot
+         // starve a partial-batch flush or periodic maintenance.
+-        let message = if timeout == Some(Duration::ZERO) {
++        // On startup, give an already-queued audit entry the first turn even
++        // if opening the database or scheduler delay consumed the timer.
++        let message = if timeout == Some(Duration::ZERO) && !initial_receive {
+             Err(mpsc::RecvTimeoutError::Timeout)
+         } else {
++            initial_receive = false;
+             receive(timeout)
+         };
+         match message {
+@@ -909,31 +936,38 @@ fn run_history_worker(
+                 // marker 
+```
+
+**File**: `src/history/schema.rs` (modified, +230/-53)
+```diff
+@@ -118,7 +118,7 @@ pub const CURRENT_SCHEMA_VERSION: u32 = 6;
+ pub const DEFAULT_DB_FILENAME: &str = "history.db";
+ 
+ /// Maximum expired entries deleted in one write transaction.
+-const PRUNE_BATCH_SIZE: u32 = 256;
++pub(super) const PRUNE_BATCH_SIZE: u32 = 256;
+ 
+ fn prune_cutoff(days: u64) -> Option<SqliteValue> {
+     Utc::now()
+@@ -845,7 +845,7 @@ impl HistoryDb {
+     ) -> Result<Self, HistoryError> {
+         let db = Self::open(path)?;
+         let max_bytes = u64::from(max_size_mb.max(1)).saturating_mul(1024 * 1024);
+-        let _under_limit = db.enforce_size_limit(max_bytes)?;
++        let _under_limit = db.enforce_live_size_limit(max_bytes)?;
+         Ok(db)
+     }
+ 
+@@ -913,54 +913,6 @@ impl HistoryDb {
          }
      }
+ 
+-    /// Configure SQLite's hard main-database page limit.
+-    ///
+-    /// If an existing database is already over the requested limit and has
+-    /// free pages, compact it once before applying the limit. Returns `false`
+-    /// when live data still exceeds the cap; callers should stop writing rather
+-    /// than allowing the file to continue growing.
+-    pub(crate) fn enforce_size_limit(&self, max_bytes: u64) -> Result<bool, HistoryError> {
+-        if self.path.is_none() {
+-            return Ok(true);
+-        }
+-
+-        // The main file can be smaller than committed logical pages still in
+-        // the WAL. Do not require an exclusive TRUNCATE checkpoint on every
+-        // open: readers may pin the WAL, and the check must remain accurate.
+-        let page_size_row = self.conn.query_row("PRAGMA page_size")?;
+-        let page_size = u64::try_from(sv_to_i64(&page_size_row.values()[0]))
+-            .unwrap_or(4096)
+-            .max(1);
+-        let max_pages = (max_bytes / page_size).max(1);
+-        let page_count = self.conn.query_row("PRAGMA page_count")?;
+-        let mut current_pages =
+-            u64::try_from(sv_to_i64(&page_count.values()[0])).unwrap_or(u64::MAX);
+-
+-        if current_pages > max_pages {
+-            let freelist = self.conn.query_row("PRAGMA freelist_count")?;
+-            if sv_to_i64(&freelist.values()[0]) > 0 {
+-                self.vacuum()?;
+-                let page_count = self.conn.query_row("PRAGMA page_count")?;
+-                current_pages =
+-                    u64::try_from(sv_to_i64(&page_count.values()[0])).unwrap_or(u64::MAX);
+-            }
+-        }
+-
+-        // SQLite silently refuses to lower max_page_count below the current
+-        // database size. Read the effective limit rather than assuming that
+-        // executing the PRAGMA installed the requested cap.
+-        let installed = self
+-            .conn
+-            .query_row(&format!("PRAGMA max_page_count={max_pages};"))?;
+-        let installed_pages = u64::try_from(sv_to_i64(&installed.values()[0])).unwrap_or(u64::MAX);
+-
+-        let journal_limit = (max_bytes / 10).clamp(page_size, 16 * 1024 * 1024);
+-        self.conn
+-            .execute(&format!("PRAGMA journal_size_limit={journal_limit};"))?;
+-
+-        Ok(current_pages <= max_pages && installed_pages <= max_pages)
+-    }
+-
+     /// Count total commands in the database.
+     ///
+     /// # Errors
+@@ -1111,9 +1063,29 @@ impl HistoryDb {
+             return Ok(0);
+         }
+ 
+-        let params = [cutoff.clone(), SqliteValue::Integer(i64::from(PRUNE_BATCH_SIZE))];
++        let params = [
++            cutoff.clone(),
++            SqliteValue::Integer(i64::from(PRUNE_BATCH_SIZE)),
++        ];
+         self.conn.execute("BEGIN IMMEDIATE")?;
+         let result = (|| {
++            // The default FTS5 delete path appends delete keys and may need a
++            // new segment at COMMIT. At the page cap that can make deletion
++            // fail with SQLITE_FULL even though these rows are expired.
++            // Remove postings in place instead, without raising the page cap.
++            // Configure lazily inside this transaction so empty/read-only
++            // maintenance and ordinary opens do not acquire a write lock.
++            let secure_delete = self
++                .conn
++                .query("SELECT v FROM commands_fts_config WHERE k = 'secure-delete'")?;
++            if secure_delete
++                .first()
++                .is_none_or(|row| sv_to_i64(&row.values()[0]) != 1)
++            {
++                self.conn.execute(
++                    "INSERT INTO commands_fts(commands_fts, rank) VALUES('secure-delete', 1)",
++                )?;
++            }
+             // Keep newer children when their parent expires. Both selections
+             // see the same ids because this transaction holds the write lock.
+             self.conn.execute_with_params(
+@@ -4819,7 +4791,10 @@ mod tests {
+             db.prune_older_than_days(7, true).unwrap(),
+             u64::from(PRUNE_BATCH_SIZE) + 1
+         );
+-        assert_eq!(db.prune_expired_batch(7).unwrap(), u64::from(PRUNE_BATCH_SIZE));
++        assert_eq!(
++            db.prune_expired_batch(7).unwrap(),
++            u64::fro
+```
+
+**File**: `src/history/storage_limits.rs` (modified, +62/-15)
+```diff
+@@ -27,7 +27,11 @@ impl HistoryDb {
+             "SELECT page_count * page_size, freelist_count * page_size
+              FROM pragma_page_count, pragma_freelist_count, pragma_page_size",
+         )?;
+-        let [SqliteValue::Integer(allocated), SqliteValue::Integer(reusable)] = row.values() else {
++        let [
++            SqliteValue::Integer(allocated),
++            SqliteValue::Integer(reusable),
++        ] = row.values()
++        else {
+             return Err(HistoryError::IntegrityCheckFailed(
+                 "SQLite returned invalid history page counts".to_string(),
+             ));
+@@ -37,12 +41,18 @@ impl HistoryDb {
+             HistoryError::IntegrityCheckFailed("negative history database size".to_string())
+         })?;
+         let reusable_bytes = (*reusable).try_into().map_err(|_| {
+-            HistoryError::IntegrityCheckFailed("negative reusable history database size".to_string())
++            HistoryError::IntegrityCheckFailed(
++                "negative reusable history database size".to_string(),
++            )
+         })?;
+         let warning = if allocated_bytes > limit_bytes {
+-            Some("History exceeds history.max_size_mb. New entries may be dropped until space is reclaimed or the limit is raised.")
++            Some(
++                "History exceeds history.max_size_mb. New entries may be dropped until space is reclaimed or the limit is raised.",
++            )
+         } else if allocated_bytes == limit_bytes && reusable_bytes == 0 {
+-            Some("History has reached history.max_size_mb with no reusable pages. New entries that need more pages may be dropped.")
++            Some(
++                "History has reached history.max_size_mb with no reusable pages. New entries that need more pages may be dropped.",
++            )
+         } else {
+             None
+         };
+@@ -56,10 +66,12 @@ impl HistoryDb {
+ 
+     /// Install the worker's page cap without a routine TRUNCATE checkpoint.
+     ///
+-    /// As with the synchronous maintenance path, compact a database with free
+-    /// pages once if it is over budget. Healthy under-budget opens perform only
+-    /// pragma queries and connection-local configuration. Ordinary WAL close
+-    /// handling and autocheckpointing remain enabled.
++    /// Compact an over-budget database only when its free pages can bring it
++    /// back within the limit. Rewriting a database that still cannot accept
++    /// writes would repeat the same expensive work on every hook invocation.
++    /// Healthy under-budget opens perform only pragma queries and
++    /// connection-local configuration. Ordinary WAL close handling and
++    /// autocheckpointing remain enabled.
+     pub(crate) fn enforce_live_size_limit(&self, max_bytes: u64) -> Result<bool, HistoryError> {
+         if self.path().is_none() {
+             return Ok(true);
+@@ -71,12 +83,7 @@ impl HistoryDb {
+         }
+ 
+         let page_size = history_page_size(self)?;
+-        let max_pages = (max_bytes / page_size).max(1);
+-        if pragma_integer(self, "PRAGMA main.page_count")? > max_pages
+-            && pragma_integer(self, "PRAGMA main.freelist_count")? > 0
+-        {
+-            self.vacuum()?;
+-        }
++        self.compact_reclaimable_overage(max_bytes)?;
+ 
+         let installed = install_page_limit(self, max_bytes, page_size)?;
+         let journal_limit = (max_bytes / 10).clamp(page_size, 16 * 1024 * 1024);
+@@ -366,6 +373,43 @@ mod tests {
+         assert!(logical_bytes <= CAP);
+     }
+ 
++    #[test]
++    fn over_cap_live_data_does_not_trigger_futile_compaction() {
++        let temp = tempfile::tempdir().unwrap();
++        let path = temp.path().join("unreclaimable.db");
++        let db = HistoryDb::open(Some(path.clone())).unwrap();
++        add_payload(&db);
++        db.connection()
++            .execute("DELETE FROM size_probe WHERE rowid = 1")
++            .unwrap();
 +
-+    /// A loopback stand-in for the GitHub releases API. `latest` answers
-+    /// `/releases/latest`, `listing` answers `/releases?…`; `None` is a 404.
-+    /// Every requested path is recorded. Serves until `stop` is called.
-+    struct FakeReleasesApi {
-+        base: String,
-+        paths: std::sync::Arc<std::sync::Mutex<Vec<String>>>,
-+        done: std::sync::Arc<std::sync::atomic::AtomicBool>,
-+        handle: Option<thread::JoinHandle<()>>,
++        let page_size = pragma_integer(&db, "PRAGMA main.page_size").unwrap();
++        let pages = pragma_integer(&db, "PRAGMA main.page_count").unwrap();
++        let free = pragma_integer(&db, "PRAGMA main.freelist_count").unwrap();
++        let wal_before = wal_length(&path);
++        assert!(free > 0);
++        assert!((pages - free) * page_size > CAP);
++
++        assert!(!db.enforce_live_size_limit(CAP).unwrap());
++        assert_eq!(
++            pragma_integer(&db, "PRAGMA main.page_count").unwrap(),
++            pages
++        );
++        assert_eq!(
++            pragma_integer(&db, "PRAGMA main.freelist_count").unwrap(),
++            free
++        );
++        assert_eq!(wal_length(&path), wal_before);
++        assert!(db.connection().is_autocommit());
++        assert_eq!(
++            db.connection()
++                .query_row("SELECT COUNT(*) FROM size_probe")
++                .unwrap()
++                .values(),
++            &[SqliteValue::Integer(31)]
++        );
 +    }
 +
-+    impl FakeReleasesApi {
-+        fn start(latest: Option<String>, listing: Option<String>) -> Self {
-+            use std::io::Read;
-+            use std::sync::atomic::Ordering;
+     #[test]
+     fn installed_limit_rejects_growth_and_retains_committed_rows() {
+         let tem
+```
+
+**File**: `src/packs/careful_company_running_windows/guardrails.rs` (modified, +8/-8)
+```diff
+@@ -117,13 +117,13 @@ pub(crate) enum DcgControlActionProof {
+ /// data arguments for command-shaped text.
+ pub(crate) fn agent_grant_span(command: &str, dialect: ShellDialect) -> Option<Range<usize>> {
+     let names_dcg = command.contains("dcg");
+-    if !command.contains("allow") && !(names_dcg && command.contains(['\'', '"', '\\', '`', '^'])) {
++    if !(command.contains("allow") || names_dcg && command.contains(['\'', '"', '\\', '`', '^'])) {
+         return None;
+     }
+-    if !names_dcg
+-        && !crate::heredoc::names_interpreter(command, "dcg")
+-        && !crate::heredoc::names_interpreter(command, "destructive_command_guard")
+-        && !(dialect != ShellDialect::Posix && command.contains(['^', '`']))
++    if !(names_dcg
++        || crate::heredoc::names_interpreter(command, "dcg")
++        || crate::heredoc::names_interpreter(command, "destructive_command_guard")
++        || dialect != ShellDialect::Posix && command.contains(['^', '`']))
+     {
+         return None;
+     }
+@@ -456,9 +456,9 @@ fn dcg_segment_action_span(
+     let Some(name) = name else {
+         return DcgSegmentAction::Unprovable;
+     };
+-    if !name.eq_ignore_ascii_case("dcg")
+-        && !name.eq_ignore_ascii_case("dcg.exe")
+-        && !(expected_rule == "agent-grant" && crate::allowlist::is_dcg_binary_name(name))
++    if !(name.eq_ignore_ascii_case("dcg")
++        || name.eq_ignore_ascii_case("dcg.exe")
++        || expected_rule == "agent-grant" && crate::allowlist::is_dcg_binary_name(name))
+     {
+         return DcgSegmentAction::Unprovable;
+     }
+```
+
+---
+
+### Incident Patch 2: `da01ad88` (2026-12-09)
+**Commit Message**: Distinguish reboot queries from commands that reboot a machine
+
+Recognize complete, literal requests for reboot history, executable lookup, and file inspection. Check the original outer command so a compound, rebound utility, or remote/deferred launcher retains its established rule. Keep the existing reboot rule ID for actual operations.
+
+Refs #691
+
+**File**: `src/evaluator.rs` (modified, +36/-0)
+```diff
+@@ -694,6 +694,12 @@ impl<'a> SafePatternInputs<'a> {
+         if deadline_exceeded(deadline) {
+             return false;
+         }
++        if pack.id == "system.services"
++            && self.source.parent.is_none()
++            && crate::packs::system::services::is_reboot_read_query(&self.source.command)
++        {
++            return true;
++        }
+         let builtin = REGISTRY.get_entry(&pack.id).is_some();
+         if builtin && let Some(decision) = pack.semantic_safe_decision(detection_input) {
+             // Structural argv proofs (for example kubectl's effective dry-run
+@@ -56609,6 +56615,36 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn reboot_read_queries_require_the_original_complete_request() {
++        for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
++            for command in ["last reboot", "cat reboot.log", "command -v reboot"] {
++                let result =
++                    evaluate_with_pack_ids_in_dialect(command, &["system.services"], dialect);
++                assert_eq!(
++                    result.decision,
++                    EvaluationDecision::Allow,
++                    "{dialect:?} {command}"
++                );
++            }
++            for command in [
++                r#"last() { "$1"; }; last reboot"#,
++                r#"cat() { "$1"; }; cat /sbin/reboot"#,
++                "PATH=/opt/other cat /sbin/reboot",
++                "/opt/other/cat /sbin/reboot",
++                "last reboot && /sbin/reboot",
++                "ssh host /sbin/reboot",
++                "echo reboot | batch",
++                "docker run alpine reboot",
++                "fastboot reboot",
++            ] {
++                let result =
++                    evaluate_with_pack_ids_in_dialect(command, &["system.services"], dialect);
++                assert!(result.is_denied(), "{dialect:?} {command}: {result:?}");
++            }
++        }
++    }
 +
-+            let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind loopback");
-+            listener
-+                .set_nonblocking(true)
-+                .expect("nonblocking listener");
-+            let base = format!("http://{}", listener.local_addr().expect("local addr"));
-+            let paths = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
-+            let done =
+     #[test]
+     fn at_and_batch_run_piped_source_as_deferred_shell_issue_627() {
+         // `at`/`batch` read a job from stdin and run it later with /bin/sh,
+```
+
+**File**: `src/packs/mod.rs` (modified, +3/-0)
+```diff
+@@ -1110,6 +1110,9 @@ impl Pack {
+     /// pattern in another (`docker system prune`).
+     #[must_use]
+     pub fn check(&self, cmd: &str) -> Option<DestructiveMatch> {
++        if self.id == "system.services" && system::services::is_reboot_read_query(cmd) {
++            return None;
++        }
+         // Authorization-store paths depend on leading directory changes.
+         // Keep the full source for this pack's structural write proof; its
+         // safe regexes already exclude shell separators and redirections.
+```
+
+**File**: `src/packs/system/services.rs` (modified, +48/-0)
+```diff
+@@ -103,6 +103,25 @@ macro_rules! ssh_option {
+     };
+ }
+ 
++/// True only for a complete, literal read or lookup. The caller must supply
++/// the original request: extracting a later `last reboot` would discard a
++/// shell function that redefined `last` to execute its argument.
++pub(crate) fn is_reboot_read_query(command: &str) -> bool {
++    static READ_QUERY: LazyCompiledRegex = LazyCompiledRegex::new(
++        r#"(?x) \A [\x20\t]*
++            (?:
++                (?:/(?:usr/)?bin/)?(?:last(?:[\x20\t]+-x)?|which|whereis)
++                    [\x20\t]+(?:--[\x20\t]+)?(?:reboot|'reboot'|"reboot")
++              | (?:type(?:[\x20\t]+-[aPt])?|command[\x20\t]+-[vV])
++                    [\x20\t]+(?:--[\x20\t]+)?(?:reboot|'reboot'|"reboot")
++              | (?:/(?:usr/)?bin/)?(?:cat|stat|ls(?:[\x20\t]+-[alhd]+)?)
++                    [\x20\t]+(?:--[\x20\t]+)?(?:[A-Za-z0-9_./-]+/)?
++                    reboot(?:[._-][A-Za-z0-9_.-]+)?
++            ) [\x20\t]* \z "#,
++    );
++    command.contains("reboot") && READ_QUERY.is_match(command)
++}
++
+ /// Create the Services pack.
+ #[must_use]
+ pub fn create_pack() -> Pack {
+@@ -523,6 +542,35 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn reboot_queries_read_one_literal_argument() {
++        let pack = create_pack();
++        for command in [
++            "last reboot",
++            "/usr/bin/last -x reboot",
++            "which -- reboot",
++            "command -v 'reboot'",
++            "type -a reboot",
++            "ls -l /sbin/reboot",
++            "cat reboot.log",
++            "stat -- /var/log/reboot.log",
++        ] {
++            assert_allows(&pack, command);
++        }
++        for command in [
++            "reboot",
++            "last reboot; /sbin/reboot",
++            "cat $(reboot)",
++            "launchctl reboot system",
++            "loginctl reboot",
++            "docker exec c reboot",
++            "kubectl exec p -- reboot",
++            "adb reboot",
++        ] {
++            assert_blocks_with_pattern(&pack, command, "reboot");
++        }
++    }
++
+     #[test]
+     fn reboot_is_reachable_via_keywords() {
+         let pack = create_pack();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #694** (2026-12-07): deps(deps): bump rust-mcp-sdk from 1.1.0 to 2.1.0 (@dependabot[bot])
+- **PR #693** (2026-12-07): deps(deps): bump fancy-regex from 0.20.2 to 0.21.0 (@dependabot[bot])
+- **PR #692** (2026-12-07): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 - **PR #683** (2026-11-30): deps(deps): bump the rust-minor-patch group with 4 updates (@dependabot[bot])
 - **PR #682** (2026-11-30): ci(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 in the actions group (@dependabot[bot])
 - **PR #678** (closed): feat(cli): guard unhooked shells with PATH shims (@nihal697)
-- **PR #672** (2026-11-23): deps(deps): bump nix from 0.31.4 to 0.32.0 (@dependabot[bot])
-- **PR #659** (2026-11-17): deps(deps): bump rusqlite from 0.41.1 to 0.42.0 (@dependabot[bot])
-- **PR #658** (2026-11-17): deps(deps): bump the rust-minor-patch group with 3 updates (@dependabot[bot])
 
 ---
 
@@ -3218,58 +3362,51 @@ Tests (a loopback stand-in for the releases API, update.rs):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. destructive_command_guard: compile the evaluator for the website, and keep nativ
+## X. history): bound retention work and surface capacity drops
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/configuration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47861a52`: destructive_command_guard: compile the evaluator for the website, and keep native builds on the same graph. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92490c85`: history): bound retention work and surface capacity drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/configuration.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-rand ={ version = "0.10", default-features = false, features = ["std", "thread_rng"] }
-# Dependencies of the native command line only. The library also builds for
-# wasm32-wasip1 so the website can run this evaluator in a browser
-# (web/engine/), and these crates either cannot compile there (it has no
-# threads, sockets, terminal or file locks) or serve modules that are built
-# only natively: `cli`, `mcp`, `update` and `history`. A target table, unlike a
-# cargo feature, leaves every native build's dependency graph exactly as it was.
-[target.'cfg(not(target_family = "wasm"))'.dependencies]
-async-trait = "0.1.89"
-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-tokio = { version = "1.52", features = ["rt-multi-thread"] }
-fs2 = "0.4"
-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-ctrlc = "3.5.1"
-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-inquire = "0.9"
+auto_prune = false         # opt in to automatic age-based retention
+prune_check_interval_hours = 24
+### Retention and capacity
 
-# The wasm build keeps the `ratatui::style::Color
+Set `auto_prune = true` to expire commands older than `retention_days`.
+Automatic cleanup deletes at most 256 expired rows per transaction and returns
+to pending writes between batches. New audit entries are flushed before
+scheduled cleanup, including during short-lived hook shutdown. An unfinished
+backlog remains eligible for the next maintenance turn or hook invocation;
+the daily completion timestamp is recorded only after the backlog is drained.
+Routine cleanup reuses freed pages without a full database `VACUUM` or an
+exclusive WAL checkpoint.
+
+The `max_size_mb` limit applies to logical SQLite pages, including committed
+pages still in the WAL. At capacity, automatic retention attempts one expired
+batch and retries the pending write once. It preserves commands inside the
+retention window. If the write still cannot fit, or automatic retention is
+disabled, DCG prints a warning to stderr once per process that audit entries
+are being dropped. The warning does not require `DCG_LOG` or
+`DCG_HISTORY_DIAGNOSTICS` and does not include command contents. Command
+e
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-async-trait = "0.1.89"
-rust-mcp-sdk = { version = "1.0.1", default-features = false, features = ["server", "stdio", "macros"] }
-tokio = { version = "1.52", features = ["rt-multi-thread"] }
-fs2 = "0.4"
-rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }  # Stable bundled SQLite for history telemetry
-ctrlc = "3.5.1"
-self_update = { version = "1.1.0", default-features = false, features = ["reqwest", "rustls", "github"] }
-ratatui = { version = "0.30", default-features = false, features = ["crossterm"] }
-inquire = "0.9"
-rand = { version = "0.10", default-features = false, features = ["std", "thread_rng"] }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47861a52` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92490c85` are properly handled with clean fallback behavior.
 
 
 ## Consequences

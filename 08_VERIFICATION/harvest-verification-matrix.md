@@ -17660,3 +17660,6 @@
 | `CYCLE-20261209-ODLI` | `2026-12-09T23:36:13.014Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`cd3ba38c...`) |
 | `CYCLE-20261209-OEKS` | `2026-12-09T23:36:14.284Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13239` | Yes (`47da01c4...`) |
 | `CYCLE-20261209-OJGV` | `2026-12-09T23:36:20.623Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13240` | Yes (`f827e257...`) |
+| `CYCLE-20261209-3YO1` | `2026-12-09T23:48:20.161Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`9fb02264...`) |
+| `CYCLE-20261209-4014` | `2026-12-09T23:48:21.928Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md` | Yes (`293ba4f7...`) |
+| `CYCLE-20261209-474H` | `2026-12-09T23:48:31.121Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13241` | Yes (`3ebcea62...`) |

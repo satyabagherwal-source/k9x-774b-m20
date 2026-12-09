@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T23:36:28.878Z",
+  "last_updated": "2026-12-09T23:48:40.906Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T23:04:04.308Z",
@@ -1808,7 +1808,7 @@
       "staged_for_review": 0
     },
     "hf-xingchen-agi-teleocr-learnings.md": {
-      "processed_at": "2026-12-05T07:14:27.089Z",
+      "processed_at": "2026-12-09T23:48:35.729Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3038,7 +3038,7 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-09T01:08:05.953Z",
+      "processed_at": "2026-12-09T23:48:36.627Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3073,7 +3073,7 @@
       "staged_for_review": 0
     },
     "dicklesworthstone-destructive_command_guard-learnings.md": {
-      "processed_at": "2026-12-07T01:31:00.329Z",
+      "processed_at": "2026-12-09T23:48:39.021Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4678,7 +4678,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9387,
+  "total_dossiers_evaluated": 9390,
   "total_canonical_promoted": 857,
-  "total_staged_for_review": 7018
+  "total_staged_for_review": 7020
 }

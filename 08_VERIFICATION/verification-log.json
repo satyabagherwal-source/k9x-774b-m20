@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-NSHN",
-    "timestamp": "2026-12-08T12:08:14.843Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "813e28c135f2b7815c0d15b4f3456cc029b601451e8dfd196b614d722dd6bceb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-NYWO",
-    "timestamp": "2026-12-08T12:08:23.160Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "e430b07b02eba074e20f5766a266fd702db7b33234c0c30040d4d9eac411526c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-O2IO",
-    "timestamp": "2026-12-08T12:08:27.840Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "e86ae9b25ec51e20b02b210bddf9c5ef741695cf78c05e07c8b9dca0f80ec08e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-HX59",
     "timestamp": "2026-12-08T12:31:40.557Z",
     "repository": "openbmb/MiniCPM-OCR-1.0",
@@ -7490,6 +7445,51 @@
     "repository": "czy0729/Bangumi",
     "learningId": "learn-github-czy0729-bangumi",
     "contentHash": "f827e2578af2f3a2b2ecf01d3b88f6da617ce78fd5450a32850afc8937f515a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-3YO1",
+    "timestamp": "2026-12-09T23:48:20.161Z",
+    "repository": "XingChen-AGI/TeleOCR",
+    "learningId": "learn-huggingface-xingchen-agi-teleocr",
+    "contentHash": "9fb022646b040beddce9291bad876b1dbb52e1f1d5c8778c13115784749897e6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-4014",
+    "timestamp": "2026-12-09T23:48:21.928Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "293ba4f73c241258b0c04d5a94c21e1df0d02d67f4b04c313d24d21f132a2ea2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-474H",
+    "timestamp": "2026-12-09T23:48:31.121Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

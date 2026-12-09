@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T23:36:28.668Z",
+  "last_updated": "2026-12-09T23:48:40.606Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33297,
+  "total_items": 33303,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -260715,8 +260715,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "0c37a4fb",
-      "content_hash": "a87dbcacf0a92d4d87565db30cecd0f3a730bf2ba76007ecc779cc02c277891c",
+      "source_version": "d56e2a69",
+      "content_hash": "3ebcea6222b239df7f76d083be05ad6b06586498f2480ee06b0abf3ef30a3802",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -260779,6 +260779,11 @@
           "number": 13015,
           "title": "verify legacy catalog when compiled defaults are used",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13241,
+          "title": "verify online upgrade results and protect in-memory MQ",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260786,7 +260791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:07:57.244Z",
+      "verified_at": "2026-12-09T23:48:30.714Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260828,10 +260833,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "0c37a4fb",
-      "content_hash": "e58494133040128e56065941c45390de67634b313f3195cd4b0600ff1af3b4e4",
+      "source_version": "d56e2a69",
+      "content_hash": "7363ddd8ae4eb5349fb0ca64e008a6c6640a1c81a574cfa66f451354b78c3653",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:07:58.350Z"
+      "persisted_at": "2026-12-09T23:48:31.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -260840,10 +260845,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "0c37a4fb",
-      "content_hash": "072f99cd3240bfe394e8aa4e81a917aa9c89265ca2e126fe29a9cf7ad6867a8a",
+      "source_version": "d56e2a69",
+      "content_hash": "32a2af64779990fcaa6b0397c7747406b1fe3d079aedca96741047ef3c65b760",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:07:58.648Z"
+      "persisted_at": "2026-12-09T23:48:32.580Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -260956,9 +260961,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf379d9051b167bb6b69d72a6dbd1640166d0ce8bf1cb45e6bc54d7ac617ea72",
+      "content_hash": "894c3026ccf726ca21d41526c233c067edd3ca0837dcb11e7688d6acf35ac6fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T01:08:08.513Z"
+      "persisted_at": "2026-12-09T23:48:38.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -260968,9 +260973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8ea978bc211d391c1053e0147ed10f37ae4bc8d57a21e088e714e14ae594b98",
+      "content_hash": "a7db06f0c705e3e673b57fb9ab838a3b05b6e8b8191ca8199e4ca91933e3aabd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T01:08:08.786Z"
+      "persisted_at": "2026-12-09T23:48:38.668Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -262873,8 +262878,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "ca9d1310",
-      "content_hash": "db92e3b09518cd03c3af69b775b3c7f238ef42dd1f18f376ecf0b9741e7515b9",
+      "source_version": "92490c85",
+      "content_hash": "293ba4f73c241258b0c04d5a94c21e1df0d02d67f4b04c313d24d21f132a2ea2",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -262954,7 +262959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T16:31:52.016Z",
+      "verified_at": "2026-12-09T23:48:21.533Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262996,34 +263001,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "ca9d1310",
-      "content_hash": "ee2e37bd87c0a2e4fa188db5bb413cb91817f2fc48e43075f151f26142a20d87",
+      "source_version": "92490c85",
+      "content_hash": "60a82f1c3c9e48f03603954bed7f615baaa887bebd742e4791442667373d1c58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:31:52.866Z"
+      "persisted_at": "2026-12-09T23:48:22.852Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "ca9d1310",
-      "content_hash": "59c0020f30cf81a8e5f2587ffed795c32b85d2936ad44c99bc9b84165f481ca1",
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54b854e06215f832b9de2a76b90d8a8001c927c803eade690ebcbe2a0afecba8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T16:31:53.122Z"
+      "persisted_at": "2026-12-09T23:48:40.307Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
-      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "ca9d1310",
-      "content_hash": "818f928af615f2c482c89a3a99c2dae5911f81cc87b41f8fa0327f48a3185d19",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4517b90a792c1117efa6b56f58b9cb976335b691e1a8c16c4acca057ae671324",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T16:31:53.339Z"
+      "persisted_at": "2026-12-09T23:48:40.606Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -263095,9 +263100,9 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
       "source_version": "HEAD",
-      "content_hash": "23773796d7960555e0b15b59d03750cb6659df410a8cafd1f203f1c939284241",
+      "content_hash": "e04bc2bb85abada3311111b29c97a9cc9143b1bff1a7923ffcc74f0b433d3330",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T07:40:14.621Z"
+      "persisted_at": "2026-12-09T23:48:39.948Z"
     },
     "rule-8662": {
       "learning_id": "rule-8662",
@@ -296531,7 +296536,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "9fbf344edfbefe6c4b2961d8cae7e427665f9c9939f84361ba7b1b56e677042c",
+      "content_hash": "9fb022646b040beddce9291bad876b1dbb52e1f1d5c8778c13115784749897e6",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [],
@@ -296540,7 +296545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T07:14:04.765Z",
+      "verified_at": "2026-12-09T23:48:19.711Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296557,9 +296562,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "85dd678f2d354dc6829cdecc8361641cd2cbe92d02f796b00def9746297a0f74",
+      "content_hash": "c038177ef20c7dabff58302bef1af9a50796e12ab95f0914d4c019b889759009",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:14:05.550Z"
+      "persisted_at": "2026-12-09T23:48:20.599Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -296647,9 +296652,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c1204bd41d2a270d7d86a44afa3c8e9be070c7fc67ccd8e1a61395cacd99095",
+      "content_hash": "b1894437372094dd1b01491cd42102ac36e141307d0324c0656a3592a400fd23",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T07:14:27.499Z"
+      "persisted_at": "2026-12-09T23:48:36.210Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -463958,6 +463963,80 @@
       "content_hash": "059aa9a2a978c6579455de75930b0740fb0cffb59f084b94f91ed29df91eb6ad",
       "domain_letter": "L",
       "persisted_at": "2026-12-09T23:36:25.721Z"
+    },
+    "candidate_directive-bound-retention-work-and-surface-capacity-drops": {
+      "item_id": "candidate_directive-bound-retention-work-and-surface-capacity-drops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-40G1-bound-retention-work-and-surface-capacity-drops.md",
+      "title": "bound retention work and surface capacity drops",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "92490c85",
+      "content_hash": "4dbc4c6d8fc62d69b1315561bb609b2090617de5fd6757c947ebd95b3ab5726d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T23:48:22.473Z"
+    },
+    "rule-13241": {
+      "learning_id": "rule-13241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13241,
+      "title": "verify online upgrade results and protect in-memory MQ",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "d56e2a69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T23:48:30.714Z"
+    },
+    "candidate_directive-verify-online-upgrade-results-and-protect-in-memory-mq": {
+      "item_id": "candidate_directive-verify-online-upgrade-results-and-protect-in-memory-mq",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4C5U-verify-online-upgrade-results-and-protect-in-memory-mq.md",
+      "title": "verify online upgrade results and protect in-memory MQ",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2bad997161902a5bd357258ad33aac66bbecf0eb90030681dc996982763da03",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:48:37.658Z"
+    },
+    "agent_contract-agent-contract-goodrain-rainbond-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-goodrain-rainbond-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/goodrain-rainbond-agent-contract-goodrain-rainbond-autonomous-specialist-persona.md",
+      "title": "Agent Contract: goodrain/rainbond Autonomous Specialist Persona",
+      "repository": "goodrain/rainbond",
+      "source_version": "d56e2a69",
+      "content_hash": "25794001ead264e2b33c55214dbab09e04d9cd79cf1b6ba6cdecaa532e4e6a9b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:48:32.282Z"
+    },
+    "agent_contract-agent-contract-goodrain-rainbond-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-goodrain-rainbond-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/goodrain-rainbond-learnings-agent-contract-goodrain-rainbond-learnings-autonomou.md",
+      "title": "Agent Contract: goodrain-rainbond-learnings Autonomous Specialist Persona",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8db1fa771704393c0e0698ba69fde5925b0ba2b656b3ac6f1f1112e77ba8e019",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T23:48:38.365Z"
+    },
+    "candidate_directive-history-bound-retention-work-and-surface-capacity-drops": {
+      "item_id": "candidate_directive-history-bound-retention-work-and-surface-capacity-drops",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DNQ-history-bound-retention-work-and-surface-capacity-drops.md",
+      "title": "history): bound retention work and surface capacity drops",
+      "repository": "dicklesworthstone-destructive_command_guard-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a70d89445e0e849b2fe4bf526d1ffe9075d3ba0dc21f95c43056e7e3609c35b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T23:48:39.598Z"
     }
   },
   "ai-builder-brain": {

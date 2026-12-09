@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T23:36:28.411Z",
+  "last_updated": "2026-12-09T23:48:39.948Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -23431,8 +23431,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "e58494133040128e56065941c45390de67634b313f3195cd4b0600ff1af3b4e4",
-      "created_at": "2026-12-09T01:07:58.350Z"
+      "content_hash": "7363ddd8ae4eb5349fb0ca64e008a6c6640a1c81a574cfa66f451354b78c3653",
+      "created_at": "2026-12-09T23:48:31.946Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -23500,8 +23500,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "bf379d9051b167bb6b69d72a6dbd1640166d0ce8bf1cb45e6bc54d7ac617ea72",
-      "created_at": "2026-12-09T01:08:08.513Z"
+      "content_hash": "894c3026ccf726ca21d41526c233c067edd3ca0837dcb11e7688d6acf35ac6fa",
+      "created_at": "2026-12-09T23:48:38.009Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -24178,8 +24178,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "ee2e37bd87c0a2e4fa188db5bb413cb91817f2fc48e43075f151f26142a20d87",
-      "created_at": "2026-12-08T16:31:52.866Z"
+      "content_hash": "60a82f1c3c9e48f03603954bed7f615baaa887bebd742e4791442667373d1c58",
+      "created_at": "2026-12-09T23:48:22.852Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -24196,8 +24196,8 @@
       "title": "Architecture Intelligence: dicklesworthstone-destructive_command_guard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-learnings-architecture-intelligence-.md",
       "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "content_hash": "23773796d7960555e0b15b59d03750cb6659df410a8cafd1f203f1c939284241",
-      "created_at": "2026-12-04T07:40:14.621Z"
+      "content_hash": "e04bc2bb85abada3311111b29c97a9cc9143b1bff1a7923ffcc74f0b433d3330",
+      "created_at": "2026-12-09T23:48:39.948Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-learnings-core-invariants",
@@ -30918,8 +30918,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "85dd678f2d354dc6829cdecc8361641cd2cbe92d02f796b00def9746297a0f74",
-      "created_at": "2026-12-05T07:14:05.550Z"
+      "content_hash": "c038177ef20c7dabff58302bef1af9a50796e12ab95f0914d4c019b889759009",
+      "created_at": "2026-12-09T23:48:20.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -30927,8 +30927,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "1c1204bd41d2a270d7d86a44afa3c8e9be070c7fc67ccd8e1a61395cacd99095",
-      "created_at": "2026-12-05T07:14:27.499Z"
+      "content_hash": "b1894437372094dd1b01491cd42102ac36e141307d0324c0656a3592a400fd23",
+      "created_at": "2026-12-09T23:48:36.210Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",

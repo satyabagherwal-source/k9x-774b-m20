@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T23:36:20.634Z",
-  "total_cycles_completed": 16677,
-  "total_learnings_persisted": 16677,
-  "total_rules_promoted": 14336,
+  "last_updated": "2026-12-09T23:48:31.134Z",
+  "total_cycles_completed": 16680,
+  "total_learnings_persisted": 16680,
+  "total_rules_promoted": 14337,
   "history": [
-    {
-      "timestamp": "2026-12-09T08:35:55.169Z",
-      "repository": "thejagstudio/tessera-small",
-      "learningId": "learn-huggingface-thejagstudio-tessera-small",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T08:37:10.500Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T08:38:08.522Z",
-      "repository": "pulumi/pulumi",
-      "learningId": "learn-github-pulumi-pulumi",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T08:38:24.707Z",
       "repository": "metalbear-co/mirrord",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T23:36:20.634Z",
       "repository": "czy0729/Bangumi",
       "learningId": "learn-github-czy0729-bangumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:48:20.174Z",
+      "repository": "XingChen-AGI/TeleOCR",
+      "learningId": "learn-huggingface-xingchen-agi-teleocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:48:22.034Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:48:31.134Z",
+      "repository": "goodrain/rainbond",
+      "learningId": "learn-github-goodrain-rainbond",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

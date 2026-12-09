@@ -4,24 +4,24 @@
 {
   "source_repository": "goodrain/rainbond",
   "source_url": "https://github.com/goodrain/rainbond",
-  "source_version": "0c37a4fb",
+  "source_version": "d56e2a69",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T01:07:58.040Z",
+  "timestamp": "2026-12-09T23:48:31.585Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goodrain-rainbond",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `0c37a4fb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T01:07:58.040Z`  
+> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `d56e2a69`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T23:48:31.585Z`  
 > **Learning ID**: `learn-github-goodrain-rainbond`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goodrain/rainbond:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:07:56.008Z  
+> **Harvest Timestamp**: 2026-12-09T23:48:29.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6320 stars
+- **Stars / Engagement**: 6321 stars
 
 ---
 
@@ -1304,1601 +1304,2018 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2652402` (2026-12-08)
-**Commit Message**: fix(cnb): verify legacy catalog when compiled defaults are used (#2796)
+### Incident Patch 1: `433f119c` (2026-12-09)
+**Commit Message**: fix: verify online upgrade results and protect in-memory MQ
 
-A legacy-bootstrap release has no manifest or lock, so every language
-was reported unknown and automatic default builds failed with
-"capability is unknown" in builder, console and UI.
+Preserve partial component/region failures, bind completion to target images and owned Pod evidence, and run configured-namespace coordination preflight before image changes. Wait for the current rollout generation and avoid attributing old Pod failures to a new target.
 
-Treat the legacy catalog as verified exactly when the final configuration
-uses the compiled default images (or their offline goodrain.me copies).
-Any CNB_BUILDER_IMAGE / CNB_RUN_IMAGE override keeps the state unknown,
-and digest-pinned releases are unchanged.
+Block actual volatile MQ image replacement before any patch, keep unchanged MQ references without rolling the broker, and correct the prefixed read-only queue-size lookup. Document the official 6.12 drain-evidence limitation.
 
-Signed-off-by: yangkaa <[REDACTED_EMAIL]>
+Validated with full Go build/vet, relevant package and MQ race tests, managed test inventory, independent review and successful complete PR CI.
 
-**File**: `builder/build/cnb/automatic_default_test.go` (modified, +25/-8)
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+
+**File**: `api/controller/cluster.go` (modified, +152/-22)
 ```diff
-@@ -137,14 +137,6 @@ func TestGeneratedRuntimeCapabilitiesDriveActualAutomaticSelection(t *testing.T)
- 	t.Setenv("CNB_BUILDER_IMAGE", "")
- 	t.Setenv("CNB_RUN_IMAGE", "")
- 	capabilities := RuntimeCapabilities()
--	if constants.CNBReleaseManifestSHA256 == "" || constants.CNBReleaseLockSHA256 == "" {
--		for key, value := range capabilities.Languages {
--			if value.State != "unknown" || value.Identity != "" {
--				t.Fatalf("legacy %s was attested: %+v", key, value)
--			}
--		}
--		return
--	}
- 	for _, lang := range []code.Lang{code.JavaMaven, code.Nodejs, code.Python, code.Golang, code.NetCore, code.PHP} {
- 		rule := versionPolicyRules[lang]
- 		capability := capabilities.Languages[rule.policyKey]
-@@ -342,3 +334,28 @@ func TestAutomaticNodeDefaultStillRejectsForbiddenOrMissingDefault(t *testing.T)
- 		t.Fatalf("explicit current selection remains forbidden: %v", err)
- 	}
+@@ -21,37 +21,46 @@ package controller
+ import (
+ 	"context"
+ 	"encoding/json"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"net/http"
+ 	"os"
+ 	"path"
+ 	"path/filepath"
++	"sort"
+ 	"strconv"
+ 	"strings"
+ 
++	"github.com/distribution/reference"
+ 	"github.com/go-chi/chi"
+ 	"github.com/goodrain/rainbond-operator/api/v1alpha1"
+ 	"github.com/goodrain/rainbond-operator/util/constants"
+ 	"github.com/goodrain/rainbond/api/handler"
+ 	"github.com/goodrain/rainbond/api/model"
+ 	"github.com/goodrain/rainbond/builder/parser/code"
++	"github.com/goodrain/rainbond/config/configs"
+ 	"github.com/goodrain/rainbond/db"
+ 	dbmodel "github.com/goodrain/rainbond/db/model"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
++	"github.com/goodrain/rainbond/pkg/upgradepreflight"
+ 	utils "github.com/goodrain/rainbond/util"
+ 	"github.com/goodrain/rainbond/util/cnbruntime"
+ 	releaseconstants "github.com/goodrain/rainbond/util/constants"
+ 	"github.com/jinzhu/gorm"
+ 	"github.com/sirupsen/logrus"
+ 	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/apimachinery/pkg/util/validation"
+ 	k8sclient "sigs.k8s.io/controller-runtime/pkg/client"
+ 
+ 	httputil "github.com/goodrain/rainbond/util/http"
+ )
+ 
+ // ClusterController -
+ type ClusterController struct {
++	upgradeClient        k8sclient.Client
++	upgradePreflight     func(context.Context, k8sclient.Client, string) error
++	upgradeStatusHandler handler.ClusterHandler
  }
-+
-+// A legacy release trusts only its compiled default images; an operator override
-+// of either image leaves the catalog unknown so automatic defaults stay blocked.
-+func TestLegacyReleaseVerifiesOnlyCompiledDefaultImages(t *testing.T) {
-+	if constants.CNBReleaseVersion != cnbruntime.LegacyRelease {
-+		t.Skip("generated release pins images by digest")
+ 
+ // GetClusterInfo -
+@@ -433,39 +442,160 @@ func (c *ClusterController) ListRainbondComponents(w http.ResponseWriter, r *htt
+ 	httputil.ReturnSuccess(r, w, components)
+ }
+ 
+-// Upgrade 自动升级集群端的镜像
++// Upgrade changes the requested component images. Accepted does not mean rolled out.
+ func (c *ClusterController) Upgrade(w http.ResponseWriter, r *http.Request) {
+-	body := make(map[string]string)
+-	err := json.NewDecoder(r.Body).Decode(&body)
+-	if err != nil {
+-		httputil.ReturnBcodeError(r, w, err)
++	var targets map[string]string
++	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64*1024))
++	if err := decoder.Decode(&targets); err != nil {
++		httputil.ReturnError(r, w, http.StatusBadRequest, "invalid upgrade targets")
++		return
 +	}
-+	t.Setenv("CNB_BUILDER_IMAGE", "")
-+	t.Setenv("CNB_RUN_IMAGE", "")
-+	for key, value := range RuntimeCapabilities().Languages {
-+		if value.State != "verified" || value.Identity == "" {
-+			t.Fatalf("legacy %s with compiled defaults must be verified: %+v", key, value)
++	var extra interface{}
++	if err := decoder.Decode(&extra); err != io.EOF || validateUpgradeTargets(targets) != nil {
++		httputil.ReturnError(r, w, http.StatusBadRequest, "invalid upgrade targets")
++		return
++	}
++	cli := c.upgradeClient
++	if cli == nil {
++		cli = k8s.Default().K8sClient
++	}
++	namespace := utils.GetenvDefault("RBD_NAMESPACE", constants.Namespace)
++	if configuration := configs.Default(); configuration != nil && configuration.PublicConfig != nil && configuration.PublicConfig.RbdNamespace != "" {
++		namespace = configuration.PublicConfig.RbdNamespace
++	}
++	names := make([]string, 0, len(targets))
++	for name := range targets {
++		names = append(names, name)
++	}
++	sort.Strings(names)
++	result := model.UpgradeResult{Success: true, Components: make([]model.UpgradeComponentResult, 0, len(names))}
++	legacyErrors := make([]string, 0)
++	preflight := c.upgradePreflight
++	if preflight == nil {
++		preflight = upgradepreflight.CheckRegistryCoordination
++	}
++	// Inspect the current installation once before any requested image is changed.
++	if err := preflight(r.Context(), cli, namespace); err != nil {
++		message := "Upgrade preflight failed; verify the platform registry coordination configuration before retrying"
++		var coordinationError *upgradepreflight.RegistryCoordinationError
++		if errors.As(err, &coordinationError) {
++			message = coordinationError.Message
++			result.PreflightCode = coordinationError.Code
 +		}
++		result.Success = false
++		for _, name := range names {
++			result.Components = append(result.Components, model.UpgradeComponentResult{Name: name, TargetImage: targets[name], Status: "Failed", Message: message})
++			legacyErrors = append(legacyErrors, fmt.Sprintf("%s: %s", name, message))
++		}
++		httputil.Return(r, w, http.StatusConflict, httputil.ResponseBody{Bean: result, List: legacyErrors})
+ 		return
+ 	}
+-	res := make([]string, 0)
+-	for k, v := range body {
+-		var cpt v1alpha1.RbdComponent
+-		err := k8s.Default().K8sClient.Get(context.Background(),
+-			types.NamespacedName{Namespace: utils.GetenvDefault("RBD_NAMESPACE", constants.Namespace), Name: k}, &cpt)
+-		if err != nil {
+-			res = append(res, fmt.Sprintf(`%s获取异常%s`, k, err.Error()))
++
++	// The broker holds queued work in memory. A paused consumer or a legacy zero
++	// metric cannot prove that replacing it is safe. Never roll MQ from this API.
++	var retainedMQ *v1alpha1.RbdComponent
++	if image, requested := targets[handler.ComponentRBDMQ]; requested {
++		var current v1alpha1.RbdComponent
++		if err := cli.Get(r.Context(), types.NamespacedName{Namespace: namespace, Name: handler.ComponentRBDMQ}, &current); err != nil {
++			refuseUpgradeTargets(w, r, names, targets, http.StatusBadGateway, "MQ_INSPECTION_FAILED", "Cannot inspect the current MQ image; no component images were changed")
++			return
++		}
++		if !sameUpgradeImageReference(current.Spec.Image, ima
+```
+
+**File**: `api/controller/cluster_upgrade_results_test.go` (added, +317/-0)
+```diff
+@@ -0,0 +1,317 @@
++package controller
++
++import (
++	"context"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
++	"net/url"
++	"strings"
++	"testing"
++
++	"github.com/goodrain/rainbond/api/handler"
++	"github.com/goodrain/rainbond/api/model"
++	"github.com/goodrain/rainbond/config/configs"
++	"github.com/spf13/pflag"
++
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/types"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++)
++
++type upgradeFailureClient struct {
++	client.Client
++	getFailure, patchFailure string
++	patches                  int
++	gets                     int
++}
++
++func (c *upgradeFailureClient) Get(ctx context.Context, key types.NamespacedName, obj client.Object, opts ...client.GetOption) error {
++	c.gets++
++	if key.Name == c.getFailure {
++		return fmt.Errorf("get denied")
 +	}
-+	for _, env := range []string{"CNB_BUILDER_IMAGE", "CNB_RUN_IMAGE"} {
-+		t.Run(env, func(t *testing.T) {
-+			t.Setenv(env, "custom.example/changed:mutable")
-+			for key, value := range RuntimeCapabilities().Languages {
-+				if value.State != "unknown" || value.Identity != "" {
-+					t.Fatalf("legacy %s with %s override must stay unknown: %+v", key, env, value)
-+				}
++	return c.Client.Get(ctx, key, obj, opts...)
++}
++func (c *upgradeFailureClient) Patch(ctx context.Context, obj client.Object, patch client.Patch, opts ...client.PatchOption) error {
++	c.patches++
++	if obj.GetName() == c.patchFailure {
++		return fmt.Errorf("patch denied")
++	}
++	return c.Client.Patch(ctx, obj, patch, opts...)
++}
++func upgradeHTTPClient(t *testing.T) *upgradeFailureClient {
++	t.Helper()
++	scheme := runtime.NewScheme()
++	if err := operator.AddToScheme(scheme); err != nil {
++		t.Fatal(err)
++	}
++	objects := []client.Object{}
++	for _, name := range []string{"rbd-api", "rbd-worker"} {
++		objects = append(objects, &operator.RbdComponent{ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: "rbd-system", Annotations: map[string]string{"preserve": "yes"}}, Spec: operator.RbdComponentSpec{Image: "example.com/rbd/old:v1"}})
++	}
++	return &upgradeFailureClient{Client: fake.NewClientBuilder().WithScheme(scheme).WithObjects(objects...).Build()}
++}
++
++// capability_id: rainbond.upgrade.http-component-results
++func TestUpgradeHTTPComponentResults(t *testing.T) {
++	for _, failure := range []string{"", "get", "patch"} {
++		t.Run(failure, func(t *testing.T) {
++			t.Setenv("RBD_NAMESPACE", "rbd-system")
++			cli := upgradeHTTPClient(t)
++			if failure == "get" {
++				cli.getFailure = "rbd-worker"
++			}
++			if failure == "patch" {
++				cli.patchFailure = "rbd-worker"
++			}
++			controller := &ClusterController{upgradeClient: cli, upgradePreflight: allowUpgradeTestPreflight}
++			w := httptest.NewRecorder()
++			controller.Upgrade(w, httptest.NewRequest(http.MethodPost, "/v2/cluster/rbd-upgrade", strings.NewReader(`{"rbd-worker":"example.com/rbd/worker:v2","rbd-api":"example.com/rbd/api:v2"}`)))
++			var body struct {
++				List []string `json:"list"`
++				Bean struct {
++					Success    bool `json:"success"`
++					Components []struct {
++						Name, Status, Message string
++						TargetImage           string `json:"target_image"`
++					} `json:"components"`
++				} `json:"bean"`
++			}
++			if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
++				t.Fatal(err)
++			}
++			wantCode := http.StatusOK
++			if failure != "" {
++				wantCode = http.StatusBadGateway
++			}
++			if w.Code != wantCode || body.Bean.Success != (failure == "") || len(body.Bean.Components) != 2 {
++				t.Fatalf("unexpected upgrade result: HTTP %d %s", w.Code, w.Body.String())
++			}
++			if body.Bean.Components[0].Name != "rbd-api" || body.Bean.Components[0].Status != "Accepted" || body.Bean.Components[0].TargetImage != "example.com/rbd/api:v2" {
++				t.Fatalf("missing accepted target: %s", w.Body.String())
++			}
++			if failure != "" && (len(body.List) != 1 || body.Bean.Components[1].Status != "Failed" || body.Bean.Components[1].Message == "") {
++				t.Fatalf("partial failure hidden: %s", w.Body.String())
++			}
++			var updated operator.RbdComponent
++			if err := cli.Client.Get(context.Background(), types.NamespacedName{Namespace: "rbd-system", Name: "rbd-api"}, &updated); err != nil {
++				t.Fatal(err)
++			}
++			if updated.Spec.Image != "example.com/rbd/api:v2" || updated.Annotations["preserve"] != "yes" {
++				t.Fatal("valid component was not safely patched")
 +			}
 +		})
 +	}
 +}
-```
-
-**File**: `builder/build/cnb/config.go` (modified, +21/-21)
-```diff
-@@ -42,12 +42,7 @@ func GetCNBBuilderImage() string {
- 	if v := os.Getenv("CNB_BUILDER_IMAGE"); v != "" {
- 		return v
- 	}
--	if isOfflineMode() {
--		img := path.Join(builder.REGISTRYDOMAIN, cnbBuilderShortName)
--		logrus.Infof("Offline mode: using CNB builder image from internal registry: %s", img)
--		return img
--	}
--	return DefaultCNBBuilder
-+	return defaultImage(DefaultCNBBuilder, cnbBuilderShortName)
- }
- 
- // GetCNBRunImage returns the CNB run image reference.
-@@ -56,25 +51,35 @@ func GetCNBRunImage() string {
- 	if v := os.Getenv("CNB_RUN_IMAGE"); v != "" {
- 		return v
- 	}
-+	return defaultImage(DefaultCNBRunImage, cnbRunShortName)
-+}
 +
-+// defaultImage is the compiled default image, or its internal registry copy in
-+// offline mode. Env overrides are applied by the callers.
-+func defaultImage(online, shortName string) string {
- 	if isOfflineMode() {
--		img := path.Join(builder.REGISTRYDOMAIN, cnbRunShortName)
--		logrus.Infof("Offline mode: using CNB run image from internal registry: %s", img)
-+		img := path.Join(builder.REGISTRYDOMAIN, shortName)
-+		logrus.Infof("Offline mode: using CNB image from internal registry: %s", img)
- 		return img
- 	}
--	return DefaultCNBRunImage
-+	return online
-+}
-+
-+// defaultImagesForLanguage returns the compiled defaults the final configuration
-+// is expected to use when no env override is set.
-+func defaultImagesForLanguage(lang code.Lang) (string, string) {
-+	if lang == code.PHP {
-+		return defaultImage(DefaultPHPCNBBuilder, phpBuilderShortName), defaultImage(DefaultPHPCNBRunImage, phpRunShortName)
++// capability_id: rainbond.upgrade.http-invalid-targets
++func TestUpgradeHTTPRejectsInvalidTargetsBeforeMutation(t *testing.T) {
++	for _, body := range []string{`{}`, `null`, `[]`, `{"rbd-api":""}`, `{"../bad":"example.com/rbd/api:v2"}`, `{"rbd-api":"https://example.com/api:v2"}`, `{"rbd-api":"example.com/api:v2"} {}`, `{"rbd-api":"example.com/api:v2","rbd-worker":1}`} {
++		t.Run(body, func(t *testing.T) {
++			cli := upgradeHTTPClient(t)
++			w := httptest.NewRecorder()
++			(&ClusterController{upgradeClient: cli, upgradePreflight: allowUpgradeTestPreflight}).Upgrade(w, httptest.NewRequest(http.MethodPost, "/", strings.NewReader(body)))
++			if w.Code != http.StatusBadRequest || cli.patches != 0 {
++				t.Fatalf("invalid input mutated resources: HTTP %d patches %d", w.Code, cli.patches)
++			}
++		})
 +	}
-+	return defaultImage(DefaultCNBBuilder, cnbBuilderShortName), defaultImage(DefaultCNBRunImage, cnbRunShortName)
- }
- 
- func GetCNBBuilderImageForLanguage(lang code.Lang) string {
- 	if lang == code.PHP {
- 		if v := os.Getenv("CNB_BUILDER_IMAGE"); v != "" {
- 			return v
- 		}
--		if isOfflineMode() {
--			img := path.Join(builder.REGISTRYDOMAIN, phpBuilderShortName)
--			logrus.Infof("Offline mode: using PHP CNB builder image from internal registry: %s", img)
--			return img
--		}
--		return DefaultPHPCNBBuilder
-+		return defaultImage(DefaultPHPCNBBuilder, phpBuilderShortName)
- 	}
- 	return GetCNBBuilderImage()
- }
-@@ -84,12 +89,7 @@ func GetCNBRunImageForLanguage(lang code.Lang) string {
- 		if v := os.Getenv("CNB_RUN_IMAGE"); v != "" {
- 			return v
- 		}
--		if isOfflineMode() {
--			img := path.Join(builder.REGISTRYDOMAIN, phpRunShortName)
--			logrus.Infof("Offline mode: using PHP CNB run image from internal registry: %s", img)
--			return img
--		}
--		return DefaultPHPCNBRunImage
-+		return defaultImage(DefaultPHPCNBRunImage, phpRunShortName)
- 	}
- 	return GetCNBRunImage()
- }
-```
-
-**File**: `builder/build/cnb/runtime_capabilities.go` (modified, +15/-4)
-```diff
-@@ -11,22 +11,33 @@ func RuntimeCapabilities() cnbruntime.Capabilities {
- 	expected, actual := map[string]cnbruntime.Images{}, map[string]cnbruntime.Images{}
- 	for key := range cnbruntime.CompiledCatalog() {
- 		lang := code.Nodejs
--		images := cnbruntime.Images{Builder: constants.CNBBuilderImage, Run: constants.CNBRunImage}
- 		if key == "php" {
- 			lang = code.PHP
--			images = cnbruntime.Images{Builder: constants.PHPCNBBuilderImage, Run: constants.PHPCNBRunImage}
- 		}
--		expected[key] = images
-+		expected[key] = expectedImages(key)
- 		actual[key] = cnbruntime.Images{Builder: GetCNBBuilderImageForLanguage(lang), Run: GetCNBRunImageForLanguage(lang)}
- 	}
- 	return cnbruntime.New(constants.CNBReleaseVersion, constants.CNBReleaseManifestSHA256, constants.CNBReleaseLockSHA256, cnbruntime.CompiledCatalog(), expected, actual)
- }
- 
--func runtimeCapabilityForImages(key, builderImage, runImage string) cnbruntime.Language {
-+// expectedImages is what a release binds its catalog to: generated digest pins
-+// for a real release, or the compiled defaults (offline copies included) for a
-+// legacy release.
-+func expectedImages(key string) cnbruntime.Images {
-+	lang := code.Nodejs
- 	images := cnbruntime.Images{Builder: constants.CNBBuilderImage, Run: constants.CNBRunImage}
- 	if key == "php" {
-+		lang = code.PHP
- 		images = cnbruntime.Images{Builder: constants.PHPCNBBuilderImage, Run: constants.PHPCNBRunImage}
- 	}
-+	if constants.CNBReleaseVersion == cnbruntime.LegacyRelease {
-+		images.Builder, images.Run = defaultImagesForLanguage(lang)
-+	}
-+	return images
 +}
 +
-+func runtimeCapabilityForImages(key, builderImage, runImage string) cnbruntime.Language {
-+	images := expectedImages(key)
- 	return cnbruntime.New(constants.CNBReleaseVersion, constants.CNBReleaseManifestSHA256, constants.CNBReleaseLockSHA256,
- 		map[string]cnbruntime.Language{key: cnbruntime.CompiledCatalog()[key]}, map[string]cnbruntime.Images{key: images},
- 		map[string]cnbruntime.Images{key: {Builder: builderImage, Run: runImage}}).Languages[key]
++type upgrade
 ```
 
-**File**: `util/cnbruntime/capabilities.go` (modified, +26/-4)
+**File**: `api/controller/cluster_upgrade_test.go` (modified, +16/-7)
 ```diff
-@@ -11,6 +11,10 @@ import (
- 	"github.com/goodrain/rainbond/util/constants"
+@@ -11,6 +11,7 @@ import (
+ 
+ 	jsonpatch "github.com/evanphx/json-patch/v5"
+ 	"github.com/goodrain/rainbond-operator/api/v1alpha1"
++	"github.com/goodrain/rainbond/config/configs"
+ 	"github.com/goodrain/rainbond/pkg/component/k8s"
+ 	httputil "github.com/goodrain/rainbond/util/http"
+ 	"k8s.io/apimachinery/pkg/api/meta"
+@@ -130,8 +131,8 @@ func TestUpgradeReportsComponentErrorsAndContinues(t *testing.T) {
+ 		failMethod string
+ 		message    string
+ 	}{
+-		{name: "get failure", failMethod: http.MethodGet, message: "rbd-failed获取异常"},
+-		{name: "patch failure", failMethod: http.MethodPatch, message: "rbd-failed更新异常"},
++		{name: "get failure", failMethod: http.MethodGet, message: "rbd-failed: access denied"},
++		{name: "patch failure", failMethod: http.MethodPatch, message: "rbd-failed: access denied"},
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			t.Setenv("RBD_NAMESPACE", "rbd-system")
+@@ -154,7 +155,7 @@ func TestUpgradeReportsComponentErrorsAndContinues(t *testing.T) {
+ 				_, _ = io.WriteString(w, `{"apiVersion":"rainbond.io/v1alpha1","kind":"RbdComponent","metadata":{"name":"`+name+`","namespace":"rbd-system"},"spec":{"image":"example.invalid/rainbond:old"}}`)
+ 			})
+ 
+-			response := runUpgradeRequest(t, `{"rbd-failed":"example.invalid/rainbond:new","rbd-success":"example.invalid/rainbond:new"}`)
++			response := runUpgradeRequest(t, `{"rbd-failed":"example.invalid/rainbond:new","rbd-success":"example.invalid/rainbond:new"}`, http.StatusBadGateway)
+ 			failures, ok := response.List.([]interface{})
+ 			if !ok || len(failures) != 1 {
+ 				t.Fatalf("expected one component error, got %v", response.List)
+@@ -169,13 +170,21 @@ func TestUpgradeReportsComponentErrorsAndContinues(t *testing.T) {
+ 	}
+ }
+ 
+-func runUpgradeRequest(t *testing.T, body string) httputil.ResponseBody {
++func runUpgradeRequest(t *testing.T, body string, expectedStatus ...int) httputil.ResponseBody {
+ 	t.Helper()
++	configuration := configs.Default()
++	previousNamespace := configuration.PublicConfig.RbdNamespace
++	t.Cleanup(func() { configuration.PublicConfig.RbdNamespace = previousNamespace })
++	configuration.PublicConfig.RbdNamespace = "" // Fixture exercises the existing env/default fallback.
+ 	req := httptest.NewRequest(http.MethodPost, "/v2/cluster/rbd-upgrade", strings.NewReader(body))
+ 	recorder := httptest.NewRecorder()
+-	(&ClusterController{}).Upgrade(recorder, req)
+-	if recorder.Code != http.StatusOK {
+-		t.Fatalf("expected status 200, got %d: %s", recorder.Code, recorder.Body.String())
++	(&ClusterController{upgradePreflight: allowUpgradeTestPreflight}).Upgrade(recorder, req)
++	wantStatus := http.StatusOK
++	if len(expectedStatus) > 0 {
++		wantStatus = expectedStatus[0]
++	}
++	if recorder.Code != wantStatus {
++		t.Fatalf("expected status %d, got %d: %s", wantStatus, recorder.Code, recorder.Body.String())
+ 	}
+ 	var response httputil.ResponseBody
+ 	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+```
+
+**File**: `api/handler/cluster.go` (modified, +1/-251)
+```diff
+@@ -40,7 +40,6 @@ import (
+ 	"github.com/pkg/errors"
+ 	"github.com/shirou/gopsutil/v4/disk"
+ 	"github.com/sirupsen/logrus"
+-	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	"k8s.io/apimachinery/pkg/api/meta"
+@@ -54,7 +53,6 @@ import (
+ 	"k8s.io/client-go/dynamic"
+ 	"k8s.io/client-go/kubernetes"
+ 	"k8s.io/client-go/rest"
+-	"k8s.io/client-go/util/retry"
+ 	"sigs.k8s.io/controller-runtime/pkg/client"
+ 	gateway "sigs.k8s.io/gateway-api/pkg/client/clientset/versioned/typed/apis/v1beta1"
+ )
+@@ -107,7 +105,7 @@ type ClusterHandler interface {
+ 	UpdateAbility(abilityID string, ability *unstructured.Unstructured) error
+ 	GenerateAbilityID(ability *unstructured.Unstructured) string
+ 	ListRainbondComponents(ctx context.Context) (res []*model.RainbondComponent, err error)
+-	ListUpgradeStatus() ([]model.ComponentStatus, error)
++	ListUpgradeStatus(targets ...map[string]string) ([]model.ComponentStatus, error)
+ 	GetClusterRegionStatus() (map[string]interface{}, error)
+ 	CheckReadiness(ctx context.Context) (*model.RegionReadiness, error)
+ 	BootstrapAgentKubeconfig(ctx context.Context, req *AgentKubeconfigBootstrapRequest) (*AgentKubeconfigBootstrapResponse, error)
+@@ -1092,254 +1090,6 @@ const (
+ 	ComponentRBDMQ            = "rbd-mq"            // deployment
  )
  
-+// LegacyRelease marks binaries that compile their CNB catalog and images in
-+// directly, without a generated release manifest and lock.
-+const LegacyRelease = "legacy-bootstrap"
-+
- type Images struct {
- 	Builder string `json:"builder"`
- 	Run     string `json:"run"`
-@@ -36,21 +40,39 @@ type Capabilities struct {
- // New compares the final configured image references with the generated expected
- // pins. Registry aliases are equivalent only when their immutable digests agree.
- // ManifestSHA256 is the platform_sync semantic snapshot identity, not a raw file hash.
-+//
-+// A legacy release has no manifest or lock. Its catalog was compiled together
-+// with its default images, so it is verified exactly when the final
-+// configuration still uses those compiled defaults; any override stays unknown.
- func New(release, manifest, lock string, catalog map[string]Language, expected, actual map[string]Images) Capabilities {
- 	result := Capabilities{Version: 1, ReleaseVersion: release, ManifestSHA256: manifest, LockSHA256: lock, Languages: map[string]Language{}}
-+	legacy := release == LegacyRelease && manifest == "" && lock == ""
- 	for key, value := range catalog {
- 		value.Versions = append([]constants.CNBVersion{}, value.Versions...)
- 		value.SupportedArchitectures = append([]string{}, value.SupportedArchitectures...)
- 		value.State, value.Identity = "unknown", ""
- 		value.BuilderDigest, value.RunDigest = digest(actual[key].Builder), digest(actual[key].Run)
--		if validSHA(manifest) && validSHA(lock) && value.BuilderDigest != "" && value.RunDigest != "" &&
--			value.BuilderDigest == digest(expected[key].Builder) && value.RunDigest == digest(expected[key].Run) {
--			value.State = "verified"
--			encoded, _ := json.Marshal(struct {
-+		var encoded []byte
-+		switch {
-+		case legacy:
-+			if actual[key].Builder != "" && actual[key].Run != "" && actual[key] == expected[key] {
-+				encoded, _ = json.Marshal(struct {
-+					Release  string
-+					Key      string
-+					Images   Images
-+					Language Language
-+				}{release, key, actual[key], value})
-+			}
-+		case validSHA(manifest) && validSHA(lock) && value.BuilderDigest != "" && value.RunDigest != "" &&
-+			value.BuilderDigest == digest(expected[key].Builder) && value.RunDigest == digest(expected[key].Run):
-+			encoded, _ = json.Marshal(struct {
- 				Manifest, Lock string
- 				Key            string
- 				Language       Language
- 			}{manifest, lock, key, value})
-+		}
-+		if encoded != nil {
-+			value.State = "verified"
- 			hash := sha256.Sum256(encoded)
- 			value.Identity = hex.EncodeToString(hash[:])
- 		}
+-func (c *clusterAction) ListUpgradeStatus() ([]model.ComponentStatus, error) {
+-	components := []string{ComponentRainbondOperator, ComponentRBDAPI, ComponentRBDWorker, ComponentRBDAPPUI, ComponentRBDChaos, ComponentRBDMQ}
+-	var statuses []model.ComponentStatus
+-
+-	// 遍历所有组件并查询其状态
+-	for _, component := range components {
+-		var status model.ComponentStatus
+-		status.Name = component
+-
+-		// 根据组件类型查询状态
+-		if component == ComponentRBDChaos {
+-			// DaemonSet 状态检查，包含重试机制
+-			dsStatus, err := retryStatusCheck(func() (model.ComponentStatus, error) {
+-				return c.checkDaemonSetStatus(component)
+-			})
+-			if err != nil {
+-				status.Status = "Failed"
+-				status.Message = err.Error()
+-			} else {
+-				status = dsStatus
+-			}
+-		} else {
+-			// 检查组件是否存在，ComponentRBDAPPUI 是可选的
+-			exists, err := c.checkComponentExists(component)
+-			if err != nil {
+-				// 处理组件存在性检查中的错误
+-				status.Status = "Failed"
+-				status.Message = fmt.Sprintf("error checking component existence: %v", err)
+-				statuses = append(statuses, status)
+-				continue
+-			}
+-			if !exists {
+-				// 如果组件不存在则跳过
+-				continue
+-			}
+-			// Deployment 状态检查，包含重试机制
+-			deployStatus, err := retryStatusCheck(func() (model.ComponentStatus, error) {
+-				return c.checkDeploymentStatus(component)
+-			})
+-			if err != nil {
+-				status.Status = "Failed"
+-				status.Message = err.Error()
+-			} else {
+-				status = deployStatus
+-			}
+-		}
+-		statuses = append(statuses, status)
+-	}
+-	return statuses, nil
+-}
+-
+-// 重试机制封装，防止短暂的错误导致失败
+-func retryStatusCheck(checkFunc func() (model.ComponentStatus, error)) (model.ComponentStatus, error) {
+-	var status model.ComponentStatus
+-	var err error
+-	retryErr := retry.OnError(retry.DefaultRetry, func(err error) bool {
+-		// Retry on any error
+-		return true
+-	}, func() error {
+-		status, err = checkFunc()
+-		return err
+-	})
+-	if retryErr != nil {
+-		return model.ComponentStatus{}, retryErr
+-	}
+-	return status, nil
+-}
+-
+-// 检查组件是否存在（用于处理可选的组件，如 ComponentRBDAPPUI）
+-func (c *clusterAction) checkComponentExists(componentName string) (bool, error) {
+-	// 检查 Deployment 是否存在
+-	_, err := c.clientset.AppsV1().Deployments(c.namespace).Get(context.TODO(), componentName, metav1.GetOptions{})
+-	if err == nil {
+-		return true, nil
+-	} else if apierrors.IsNotFound(err) {
+-		// 如果返回 404 错误，说明该组件不存在
+-		return false, nil
+-	} else {
+-		// 其他类型的错误
+-		return false, fmt.Errorf("error checking component %s existence: %v", componentName, err)
+-	}
+-}
+-
+-func (c *clusterAction) checkDeploymentStatus(deploymentName string) (model.ComponentStatus, error) {
+-	deployment, err := c.clientset.AppsV1().Deployments(c.namespace).Get(context.TODO(), deploymentName, metav1.GetOptions{})
+-	if err != nil {
+-		return model.ComponentStatus{}, fmt.Errorf("error getting deployment %s: %v", deploymentName, err)
+-	}
+-
+-	replicas := *deployment.Spec.Replicas                        // 总期望副本数
+-	updatedReplicas := deployment.Status.UpdatedReplicas         // 更新到新镜像的副本数
+-	availableReplicas := deployment.Status.AvailableReplicas     // 可用副本数
+-	unavailableReplicas := deployment.Status.UnavailableReplicas // 不可用副本数
+-
+-	status := model.ComponentStatus{
+-		Name: deploymentName,
+-	}
+-
+-	// 检查升级是否还在进行
+-	isProgressing := false
+-	for _, condition := range deployment.Status.Conditions {
+-		if condition.Type == appsv1.DeploymentProgressing && condition.Status == corev1.ConditionTrue {
+-			isProgressing = true
+-			break
+-		}
+-	}
+-
+-	// 如果 replicas 与 updatedReplicas 相等，且 unavailableReplicas 为 0，说明升级完成
+-	if updatedReplicas == replicas && unavailableReplicas == 0 {
+-		status.Status = "Completed"
+-		status.Progress = 100
+-	} else {
+-		status.Status = "Upgrading"
+-		// 更新进度：结合 updatedReplicas
 ```
 
-**File**: `util/cnbruntime/capabilities_test.go` (modified, +20/-0)
+**File**: `api/handler/cluster_upgrade_status.go` (added, +354/-0)
 ```diff
-@@ -39,3 +39,23 @@ func TestCapabilitiesBindActualImageDigestsAndSemanticReleaseIdentity(t *testing
- 		}
- 	}
- }
+@@ -0,0 +1,354 @@
++package handler
 +
-+func TestLegacyReleaseVerifiesCompiledDefaultImagesOnly(t *testing.T) {
-+	catalog := map[string]Language{"nodejs": {Versions: []constants.CNBVersion{{Version: "24.13.0", Default: true}}}}
-+	defaults := map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:1", Run: "registry.example/goodrain/run:1"}}
-+	verified := New(LegacyRelease, "", "", catalog, defaults, defaults).Languages["nodejs"]
-+	if verified.State != "verified" || len(verified.Identity) != 64 {
-+		t.Fatalf("legacy defaults must be verified: %+v", verified)
++import (
++	"context"
++	"fmt"
++	"sort"
++	"strings"
++
++	"github.com/distribution/reference"
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
++	"github.com/goodrain/rainbond/api/model"
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/types"
++)
++
++// ListUpgradeStatus accepts the original target images so a failed CR patch can
++// never be mistaken for a completed rollout of the previously installed image.
++// Calls without targets retain the legacy inventory and verify current CR images.
++func (c *clusterAction) ListUpgradeStatus(targets ...map[string]string) ([]model.ComponentStatus, error) {
++	components := []string{ComponentRainbondOperator, ComponentRBDAPI, ComponentRBDWorker, ComponentRBDAPPUI, ComponentRBDChaos, ComponentRBDMQ}
++	requested := map[string]string{}
++	if len(targets) > 0 && len(targets[0]) > 0 {
++		requested = targets[0]
++		components = make([]string, 0, len(requested))
++		for name := range requested {
++			components = append(components, name)
++		}
++		sort.Strings(components)
 +	}
-+	moved := New(LegacyRelease, "", "", catalog, defaults, map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:2", Run: defaults["nodejs"].Run}}).Languages["nodejs"]
-+	if moved.State != "unknown" || moved.Identity != "" {
-+		t.Fatalf("legacy override must stay unknown: %+v", moved)
++	statuses := make([]model.ComponentStatus, 0, len(components))
++	for _, name := range components {
++		var status model.ComponentStatus
++		var err error
++		if name == ComponentRBDChaos {
++			status, err = c.checkDaemonSetStatus(name, requested[name])
++		} else {
++			status, err = c.checkDeploymentStatus(name, requested[name])
++		}
++		if err != nil {
++			if name == ComponentRBDAPPUI && requested[name] == "" && apierrors.IsNotFound(err) {
++				continue
++			}
++			status.Name = name
++			if status.TargetImage == "" {
++				status.TargetImage = requested[name]
++			}
++			status.Status = "Failed"
++			status.Message = err.Error()
++			if status.PodImages == nil {
++				status.PodImages = []model.UpgradePodImage{}
++			}
++		}
++		statuses = append(statuses, status)
 +	}
-+	if other := New("v6.13.0", "", "", catalog, defaults, defaults).Languages["nodejs"]; other.State != "unknown" {
-+		t.Fatalf("a non-legacy release without hashes must stay unknown: %+v", other)
++	return statuses, nil
++}
++
++func (c *clusterAction) upgradeDesiredImage(name, requested, template string) (string, bool, error) {
++	if name == ComponentRainbondOperator {
++		if requested != "" {
++			return requested, true, nil
++		}
++		return template, true, nil
 +	}
-+	changed := New(LegacyRelease, "", "", catalog, defaults, map[string]Images{"nodejs": {Builder: "registry.example/goodrain/builder:1", Run: "registry.example/goodrain/run:1"}}).Languages["nodejs"]
-+	if changed.Identity != verified.Identity {
-+		t.Fatal("legacy identity must be deterministic")
++	if c.client == nil {
++		return requested, false, fmt.Errorf("cannot read component %s desired image", name)
 +	}
++	var component operator.RbdComponent
++	if err := c.client.Get(context.Background(), types.NamespacedName{Namespace: c.namespace, Name: name}, &component); err != nil {
++		return requested, false, fmt.Errorf("read component %s desired image: %w", name, err)
++	}
++	if requested != "" {
++		return requested, upgradeImagesMatch(component.Spec.Image, requested), nil
++	}
++	if component.Spec.Image == "" {
++		return "", false, fmt.Errorf("component %s has no desired image", name)
++	}
++	return component.Spec.Image, true, nil
++}
++
++func upgradeImagesMatch(actual, target string) bool {
++	if actual == "" || target == "" {
++		return false
++	}
++	actualRef, actualErr := reference.ParseNormalizedNamed(actual)
++	targetRef, targetErr := reference.ParseNormalizedNamed(target)
++	if actualErr != nil || targetErr != nil {
++		return false
++	}
++	actualDigest, actualHasDigest := actualRef.(reference.Digested)
++	targetDigest, targetHasDigest := targetRef.(reference.Digested)
++	if actualHasDigest && targetHasDigest {
++		return actualRef.Name() == targetRef.Name() && actualDigest.Digest() == targetDigest.Digest()
++	}
++	return reference.TagNameOnly(actualRef).String() == reference.TagNameOnly(targetRef).String()
++}
++
++func upgradeContainer(containers []corev1.Container, component string) (corev1.Container, bool) {
++	for _, container := range containers {
++		if container.Name == component {
++			return container, true
++		}
++	}
++	// Older operator installations may use a different container name. A single
++	// container is unambiguous; never pick a sidecar from a multi-container Pod.
++	if len(containers) == 1 {
++		return containers[0], true
++	}
++	return corev1.Container{}, false
++}
++
++func upgradeProgress(updated, available, desired int32) int64 {
++	if desired <= 0 {
++		return 0
++	}
++	progress := (int64(updated) + int64(available)) * 50 / int64(desired)
++	if progress > 99 {
++		return 99
++	}
++	if progress < 0 {
++		return 0
++	}
++	return progress
++}
++
++func (c *clusterAction) checkDeploymentStatus(name string, requested ...string) (model.ComponentStatus, error) {
++	deployment, err := c.clientset.AppsV1().Deployments(c.namespace).Get(context.Background(), name, metav1.GetOptions{})
++	if err != nil {
++		return model.ComponentStatus{}, fmt.Errorf("get deployment %s: %w", name, err)
++	}
++	container, found := upgradeContainer(deployment.Spec.Template.Spec.Containers, name)
++	target := ""
++	if len(requested) > 0 {
++		target = requested[0]
++	}
++	target, desiredMatches, err := c.upgradeDesiredImage(name, target, container.Image)
++	if err != nil {
++		return model.ComponentStatus{}, err
++	}
++	status := model.ComponentStatus{Name: name, TargetImage: targ
+```
+
+**File**: `api/handler/cluster_upgrade_status_test.go` (added, +385/-0)
+```diff
+@@ -0,0 +1,385 @@
++package handler
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	operator "github.com/goodrain/rainbond-operator/api/v1alpha1"
++	"github.com/stretchr/testify/require"
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
++	runtimefake "sigs.k8s.io/controller-runtime/pkg/client/fake"
++)
++
++const upgradeTarget = "registry.local/rbd-api:v6.13.0"
++
++func upgradeOwner(kind, name, uid string) metav1.OwnerReference {
++	controller := true
++	return metav1.OwnerReference{APIVersion: "apps/v1", Kind: kind, Name: name, UID: types.UID(uid), Controller: &controller}
++}
++
++type upgradeStatusFixture struct {
++	action     *clusterAction
++	deployment *appsv1.Deployment
++	replicaSet *appsv1.ReplicaSet
++	pods       []*corev1.Pod
++	component  *operator.RbdComponent
++	failPath   string
++	daemonSet  *appsv1.DaemonSet
++}
++
++func newUpgradeStatusFixture() *upgradeStatusFixture {
++	replicas := int32(1)
++	deployment := &appsv1.Deployment{
++		ObjectMeta: metav1.ObjectMeta{Name: ComponentRBDAPI, Namespace: "rbd-system", UID: "deployment", Generation: 2},
++		Spec:       appsv1.DeploymentSpec{Replicas: &replicas, Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"component": ComponentRBDAPI}}, Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{Containers: []corev1.Container{{Name: ComponentRBDAPI, Image: upgradeTarget}}}}},
++		Status:     appsv1.DeploymentStatus{ObservedGeneration: 2, Replicas: 1, UpdatedReplicas: 1, ReadyReplicas: 1, AvailableReplicas: 1},
++	}
++	rs := &appsv1.ReplicaSet{ObjectMeta: metav1.ObjectMeta{Name: "api-new", Namespace: "rbd-system", UID: "replicaset", OwnerReferences: []metav1.OwnerReference{upgradeOwner("Deployment", ComponentRBDAPI, "deployment")}}}
++	pod := &corev1.Pod{
++		ObjectMeta: metav1.ObjectMeta{Name: "api-new-pod", Namespace: "rbd-system", UID: "pod", Labels: map[string]string{"component": ComponentRBDAPI}, OwnerReferences: []metav1.OwnerReference{upgradeOwner("ReplicaSet", rs.Name, string(rs.UID))}},
++		Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: ComponentRBDAPI, Image: upgradeTarget}}},
++		Status:     corev1.PodStatus{Phase: corev1.PodRunning, Conditions: []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionTrue}}, ContainerStatuses: []corev1.ContainerStatus{{Name: ComponentRBDAPI, Image: upgradeTarget, ImageID: "containerd://sha256:resolved", Ready: true, State: corev1.ContainerState{Running: &corev1.ContainerStateRunning{}}}}},
++	}
++	return &upgradeStatusFixture{deployment: deployment, replicaSet: rs, pods: []*corev1.Pod{pod}, component: &operator.RbdComponent{ObjectMeta: metav1.ObjectMeta{Name: ComponentRBDAPI, Namespace: "rbd-system"}, Spec: operator.RbdComponentSpec{Image: upgradeTarget}}}
++}
++
++func (f *upgradeStatusFixture) build(t *testing.T) *clusterAction {
++	t.Helper()
++	scheme := runtime.NewScheme()
++	require.NoError(t, operator.AddToScheme(scheme))
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		if f.failPath != "" && r.URL.Path == f.failPath {
++			w.WriteHeader(http.StatusForbidden)
++			_ = json.NewEncoder(w).Encode(metav1.Status{TypeMeta: metav1.TypeMeta{Kind: "Status", APIVersion: "v1"}, Status: "Failure", Message: "forbidden", Reason: metav1.StatusReasonForbidden, Code: 403})
++			return
++		}
++		var result interface{}
++		switch r.URL.Path {
++		case "/apis/apps/v1/namespaces/rbd-system/deployments/" + ComponentRBDAPI:
++			result = f.deployment
++		case "/apis/apps/v1/namespaces/rbd-system/replicasets/" + f.replicaSet.Name:
++			result = f.replicaSet
++		case "/apis/apps/v1/namespaces/rbd-system/daemonsets/" + ComponentRBDChaos:
++			result = f.daemonSet
++		case "/api/v1/namespaces/rbd-system/pods":
++			pods := corev1.PodList{Items: []corev1.Pod{}}
++			for _, pod := range f.pods {
++				pods.Items = append(pods.Items, *pod)
++			}
++			result = pods
++		default:
++			w.WriteHeader(http.StatusNotFound)
++			_ = json.NewEncoder(w).Encode(metav1.Status{TypeMeta: metav1.TypeMeta{Kind: "Status", APIVersion: "v1"}, Status: "Failure", Message: "not found", Reason: metav1.StatusReasonNotFound, Code: 404})
++			return
++		}
++		_ = json.NewEncoder(w).Encode(result)
++	}))
++	t.Cleanup(server.Close)
++	clientset, err := kubernetes.NewForConfig(&rest.Config{Host: server.URL})
++	require.NoError(t, err)
++	f.action = &clusterAction{namespace: "rbd-system", clientset: clientset, client: runtimefake.NewClientBuilder().WithScheme(scheme).WithObjects(f.component).Build()}
++	return f.action
++}
++
++// capability_id: rainbond.upgrade.target-rollout-status
++func TestUpgradeDeploymentStatusRequiresTargetRollout(t *testing.T) {
++	tests := []struct {
++		name   string
++		mutate func(*upgradeStatusFixture)
++		want   string
++	}{
++		{n
+```
+
+**File**: `api/model/ability.go` (modified, +18/-4)
+```diff
+@@ -18,8 +18,22 @@ type AbilityResp struct {
+ 
+ // ComponentStatus holds the status information of a component
+ type ComponentStatus struct {
+-	Name     string `json:"name"`
+-	Status   string `json:"status"` // Completed, Upgrading, Failed
+-	Progress int64  `json:"progress"`
+-	Message  string `json:"message"`
++	Name               string            `json:"name"`
++	Status             string            `json:"status"` // Completed, Upgrading, Failed
++	Progress           int64             `json:"progress"`
++	Message            string            `json:"message"`
++	TargetImage        string            `json:"target_image"`
++	Generation         int64             `json:"generation"`
++	ObservedGeneration int64             `json:"observed_generation"`
++	PodImages          []UpgradePodImage `json:"pod_images"`
++}
++
++// UpgradePodImage records the image and runtime evidence used to verify a rollout.
++type UpgradePodImage struct {
++	PodName       string `json:"pod_name"`
++	ContainerName string `json:"container_name"`
++	Image         string `json:"image"`
++	RuntimeImage  string `json:"runtime_image"`
++	ImageID       string `json:"image_id"`
++	Ready         bool   `json:"ready"`
+ }
+```
+
+**File**: `api/model/upgrade.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++package model
++
++// UpgradeResult reports whether all requested image changes were accepted.
++// Callers must poll status with the same targets before reporting completion.
++type UpgradeResult struct {
++	PreflightCode string                   `json:"preflight_code,omitempty"`
++	Success       bool                     `json:"success"`
++	Components    []UpgradeComponentResult `json:"components"`
++}
++
++// UpgradeComponentResult is the outcome of updating one component specification.
++type UpgradeComponentResult struct {
++	Name        string `json:"name"`
++	TargetImage string `json:"target_image"`
++	Status      string `json:"status"`
++	Message     string `json:"message,omitempty"`
++	Generation  int64  `json:"generation"`
 +}
 ```
 
 ---
 
-### Incident Patch 2: `eacb5911` (2026-12-07)
-**Commit Message**: feat: bind native Console OS security evidence
+### Incident Patch 2: `9c726da0` (2026-12-09)
+**Commit Message**: fix: validate fresh CNB candidates and manual release intents
+
+Bind fresh online CNB candidates to exact locks, current preparation sources, native runtime receipts and complete generated Core/Console catalogs. Keep legacy recovery evidence test-only and align the reviewed .NET default at 10.0.
+
+Checkpoint explicit manual release intents with reviewed private-source pins and preserve their original mode, notes and immutable candidate identity. Export typed references to original manifest, lock and checksum files with verified workflow/run/attempt provenance.
+
+Validation: full PR CI and all five component image builds passed; local Go build/vet and related tests passed; 824 CNB tests completed with 822 passed and 2 existing skips; Console isolated tests passed. Independent reviews found no remaining P1/P2. The fixed CNB and offline-consumer source combination completed 831 tests with 829 passed and 2 existing skips. Offline consumers are fixed separately in 73472118a760c75cbbb2a34d5c91408731a7362a and release inputs are fixed in da343d6cc76f989269b77bab79a3fdae6cfccbc2.
+
+Real candidate production and acceptance remain separate controlled steps. No release publication is triggered by
+
+**File**: `.github/workflows/cnb-release-continuation.yml` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ name: cnb-release-continuation
+ 
+-# Paused: the formal release no longer resumes through CNB release intents.
+-# Run it by hand only while that mechanism is being retired.
++# Manually reconcile explicitly prepared release intents after source review.
++# Full private E2E and the existing release approvals remain required.
+ on:
+   workflow_dispatch:
+ 
+```
+
+**File**: `.github/workflows/prepare-cnb-release.yml` (modified, +144/-7)
+```diff
+@@ -8,6 +8,12 @@ on:
+       release_intent:
+         type: boolean
+         default: false
++      mode:
++        type: string
++        default: production
++      notes:
++        type: string
++        default: ''
+       version:
+         required: true
+         type: string
+@@ -21,14 +27,33 @@ on:
+         type: string
+         default: online
+     outputs:
++      release_intent_id_ap:
++        description: Original manual intent SHA256 encoded as A-P digits; decode before continuation_id
++        value: ${{ jobs.lock.outputs.release_intent_id_ap }}
+       manifest_sha256_ap:
+         value: ${{ jobs.finalize.outputs.manifest_sha256_ap }}
+       platform_pr_ap:
+         value: ${{ jobs.finalize.outputs.platform_pr_ap }}
+       console_pr_ap:
+         value: ${{ jobs.finalize.outputs.console_pr_ap }}
++      cnb_candidate_ref_ap:
++        description: Original online candidate receipt as an APGZ typed artifact reference
++        value: ${{ jobs.finalize.outputs.cnb_candidate_ref_ap }}
+   workflow_dispatch:
+     inputs:
++      release_intent:
++        description: Create or resume the original release intent before preparing (does not publish)
++        type: boolean
++        default: false
++      mode:
++        description: Intent continuation mode; production still requires full E2E and release approvals
++        type: choice
++        options: [test, production]
++        default: production
++      notes:
++        description: Release notes recorded by the original intent
++        type: string
++        default: ''
+       delivery:
+         description: Online runtime readiness or complete offline delivery
+         type: choice
+@@ -65,6 +90,7 @@ jobs:
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+     outputs:
++      release_intent_id_ap: ${{ steps.restore-intent-lock.outputs.intent_id_ap }}
+       lock: ${{ steps.payload.outputs.payload }}
+       go: ${{ steps.resolve.outputs.go }}
+       branch: ${{ steps.resolve.outputs.branch }}
+@@ -80,13 +106,73 @@ jobs:
+           go-version: '1.27.4'
+       - name: Install bootstrap registry inspector
+         run: go install github.com/google/go-containerregistry/cmd/crane@v0.20.7
++      - name: Start the explicitly requested manual release intent with reviewed source pins
++        id: start-intent
++        if: inputs.release_intent && github.event_name == 'workflow_dispatch' && startsWith(github.workflow_ref, format('{0}/.github/workflows/prepare-cnb-release.yml@', github.repository))
++        shell: python3 {0}
++        env:
++          GH_TOKEN: ${{ github.token }}
++          VERSION: ${{ inputs.version }}
++          MODE: ${{ inputs.mode || 'production' }}
++          RELEASE_NOTES: ${{ inputs.notes }}
++          DELIVERY: ${{ inputs.delivery }}
++          LOCK_RUN_ID: ${{ inputs.lock_run_id }}
++          REVIEWED_ROI_SOURCE_SHA: ${{ vars.REVIEWED_ROI_SOURCE_SHA }}
++          REVIEWED_E2E_HEAD_SHA: ${{ vars.REVIEWED_E2E_HEAD_SHA }}
++          REVIEWED_E2E_PR: ${{ vars.REVIEWED_E2E_PR }}
++        run: |
++          import os, re, subprocess, sys
++          from pathlib import Path
++          version, mode = os.environ['VERSION'], os.environ['MODE']
++          if not re.fullmatch(r'v[0-9]+\.[0-9]+\.[0-9]+-release', version) or version == 'v0.0.0-release':
++              raise SystemExit('manual release intent requires a concrete release version')
++          if mode not in ('test', 'production'):
++              raise SystemExit('manual release intent mode must be test or production')
++          if mode == 'production' and os.environ['GITHUB_REPOSITORY'] != 'goodrain/rainbond':
++              raise SystemExit('production release intents must originate from goodrain/rainbond')
++          if os.environ['DELIVERY'] != 'online' or os.environ['LOCK_RUN_ID']:
++              raise SystemExit('manual release intent requires online preparation and its own immutable lock')
++          for name in ('REVIEWED_ROI_SOURCE_SHA', 'REVIEWED_E2E_HEAD_SHA'):
++              if not re.fullmatch(r'[0-9a-f]{40}', os.environ.get(name, '')):
++                  raise SystemExit('configure the reviewed immutable source pin in repository variable ' + name)
++          if not re.fullmatch(r'[1-9][0-9]*', os.environ.get('REVIEWED_E2E_PR', '')):
++              raise SystemExit('configure the reviewed E2E pull request in repository variable REVIEWED_E2E_PR')
++          output = Path(os.environ['GITHUB_OUTPUT'])
++          previous_size = output.stat().st_size if output.exists() else 0
++          subprocess.run([sys.executable, 'hack/cnb-release/release_entry.py', 'start',
++                          '--version', version, '--mode', mode], check=True)
++          reply = dict(line.split('=', 1) for line in output.read_bytes()[previous_size:].decode().splitlines() if '=' in line)
++          if not re.fullmatch(r'[0-9a-f]{64}', reply.get('intent_id', '')):
++              raise SystemExit('original release intent identity was not returned')
++          if reply.get('prepare') != 'true':
++              raise S
+```
+
+**File**: `hack/cnb-release/README.md` (modified, +121/-13)
+```diff
+@@ -39,12 +39,14 @@ Run **prepare-cnb-release** with the same `vX.Y.Z-release` that will be passed t
+ 6. Generate Region's shared language/image catalog and Console image defaults;
+    open one PR per repository. The platform PR explicitly lists added/removed
+    language versions. Merge both PRs, run the existing full prerelease E2E, and
+-   then run **release**. Its gate rejects stale/missing snapshots and changed
+-   generated code. Both existing publication approvals remain required.
+-7. The release attaches `cnb-release.json` and `.sha256`. The normal ROI follow-up
+-   automatically runs its dual-architecture offline packaging on standard GitHub
+-   runners. Installers use that exact tag to obtain and verify immutable CNB
+-   packages; they do not infer versions from a mutable TOS directory.
++   then supply the exact candidate to the formal release gate. Preparation runs
++   the target-version verifier against both source checkouts before uploading
++   readiness or opening PRs. Both existing publication approvals remain required.
++7. Online readiness does not certify an offline archive. Offline production must
++   consume the same original manifest/lock, role indexes and dependency catalog,
++   produce its own verified archives, and pass the separate offline contract.
++   Installers must verify immutable package identities rather than infer a
++   version from a mutable storage directory.
+ 
+ All compute uses standard GitHub-hosted `ubuntu-24.04` and `ubuntu-24.04-arm`
+ runners. Images, each dependency architecture, the complete OCI archive, and
+@@ -128,13 +130,18 @@ remains global; this adds no architecture database or new management API.
+ Supporting an end-of-life language and providing a security fix are
+ separate decisions: a new Builder cannot manufacture an upstream security patch.
+ 
+-This official candidate changes the Go default from 1.25 to 1.26. The pinned
+-Go buildpack 4.23.6 (`sha256:ab3e428983a1925b6e581babc916018e87db5ae40ca829563c8838962e2b7e2f`)
+-contains Go Distribution 2.11.5: its finished Noble metadata on both amd64 and
+-arm64 removes 1.25 and recommends `1.26.*`. Existing components' explicit Go
+-versions are not rewritten; an unavailable explicit version still fails rather
+-than moving to another line. Future removal of a default requires an explicit
+-review of this central policy; preparation keeps its existing rejection gate.
++The 6.13 policy keeps the generated .NET default at **10.0**, with 10.0 as
++its explicitly eligible default, and selects **Go 1.26**. An unavailable .NET
++10.0 fails preparation until its replacement is reviewed. The newly built
++inventory remains authoritative for exact versions and architecture support.
++The preceding 6.12 catalog included Node 18/20; those lines are absent from the
++current upstream-derived catalog and are not restored as unverified EOL choices.
++A project constraint requiring an unavailable line fails its next build. An old
++saved selection may fall back only to a verified, visible, administrator-allowed
++current default that still satisfies the project constraint. PHP currently
++supports amd64 only; use a supported architecture or a Dockerfile/other build
++strategy. A custom Builder whose digest lacks a matching verified inventory has
++capability **unknown** and cannot inherit the official Builder's default proof.
+ 
+ Updating a platform affects subsequent builds. Existing application images and
+ running containers receive runtime security fixes only after rebuilding and
+@@ -143,6 +150,107 @@ The offline packages cover the CNB environment and its declared dependencies;
+ application npm/Maven/Gradle/pip/Go/NuGet dependencies require separately configured
+ internal mirrors. They are not automatically crawled from customer source code.
+ 
++## Manual release-intent preparation
++
++An ordinary preparation produces candidate evidence and PRs. To prepare the
++original intent required by the formal gate, explicitly set
++`release_intent=true`, `mode=production` and the release `notes` on
++`prepare-cnb-release`. This still performs preparation only. Configure all three
++reviewed repository variables first:
++`REVIEWED_ROI_SOURCE_SHA`, `REVIEWED_E2E_HEAD_SHA`, `REVIEWED_E2E_PR`.
++The SHA values are exact reviewed commits; the E2E PR must be merged with that
++reviewed head before the observer accepts its workflow source. Missing pins fail
++before a journal is written. Dispatch inputs cannot replace those pins.
++
++```sh
++gh workflow run prepare-cnb-release.yml --repo goodrain/rainbond --ref main \
++  -f version=v6.13.0-release -f delivery=online -f refresh=true \
++  -f release_intent=true -f mode=production -f notes='<reviewed release notes>'
++```
++
++Use `refresh=true` only for the first preparation before the intent has a pinned
++lock. A retry restores that original lock and must use `refresh=false`; another
++run's `lock_run_id` cannot replace it. An already finalized intent is resumed
++through the continuation rather than rebuilt. The reusable output
+
+```
+
+**File**: `hack/cnb-release/candidate_lock_test.py` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++"""Reject stale candidate locks before any native publishing job starts."""
++import copy
++import json
++import tempfile
++import unittest
++from contextlib import ExitStack
++from pathlib import Path
++from unittest.mock import patch
++
++import release
++
++
++# capability_id: rainbond.release.cnb-candidate-lock
++class CandidateLockTests(unittest.TestCase):
++    def lock(self):
++        lock = {'schema_version': 1, 'release': 'v6.13.0-release', 'go_version': '1.27.4',
++                'policy': json.loads((release.HERE / 'policy.json').read_text()),
++                'preparer_sha256': {}, 'worker_sha256': {}, 'buildpacks': {},
++                'php': {'builder': 'upstream'}, 'noble_repair': {'recipe_version': 'current'}}
++        lock['snapshot'] = release.snapshot_id(lock)
++        return lock
++
++    def checked(self, lock, version='v6.13.0-release'):
++        with tempfile.TemporaryDirectory() as folder, ExitStack() as stack:
++            path = Path(folder) / 'lock.json'
++            release.write_json(path, lock)
++            stack.enter_context(patch.object(release, 'verify_preparers', return_value=True))
++            stack.enter_context(patch.object(release.buildkit_proof, 'verify_sources', return_value=True))
++            stack.enter_context(patch.object(release, 'resolve_noble_repair', return_value={'recipe_version': 'current'}))
++            stack.enter_context(patch.object(release, 'resolve_php_repair', return_value=None))
++            return release.load_candidate_lock(path, version)
++
++    def test_accepts_exact_lock_and_rejects_other_release_or_mutated_snapshot(self):
++        lock = self.lock()
++        self.assertEqual(self.checked(lock), lock)
++        with self.assertRaisesRegex(ValueError, 'release'):
++            self.checked(lock, 'v6.14.0-release')
++        lock['go_version'] = '1.27.5'
++        with self.assertRaisesRegex(ValueError, 'snapshot'):
++            self.checked(lock)
++
++    def test_rejects_stale_policy_and_repair_even_with_recomputed_snapshot(self):
++        for key in ('policy', 'noble_repair', 'php'):
++            lock = self.lock()
++            if key == 'policy': lock[key]['defaults']['dotnet'] = '8.0'
++            elif key == 'php': lock[key]['repair'] = {'recipe_version': 'stale'}
++            else: lock[key]['recipe_version'] = 'stale'
++            lock.pop('snapshot')
++            lock['snapshot'] = release.snapshot_id(lock)
++            with self.subTest(key=key), self.assertRaisesRegex(ValueError, 'policy|repair'):
++                self.checked(lock)
++
++    def test_source_changes_are_checked_before_native_jobs(self):
++        with tempfile.TemporaryDirectory() as folder:
++            path = Path(folder) / 'lock.json'
++            release.write_json(path, self.lock())
++            with patch.object(release, 'verify_preparers', side_effect=ValueError('preparation code changed')), \
++                    self.assertRaisesRegex(ValueError, 'preparation code changed'):
++                release.load_candidate_lock(path, 'v6.13.0-release')
++
++    def test_policy_keeps_reviewed_dotnet_ten_default_and_rejects_unreviewed_fallback(self):
++        policy = json.loads((release.HERE / 'policy.json').read_text())
++        languages = {'dotnet': [{'version': v, 'default': False} for v in ('8.0', '9.0', '10.0')]}
++        result = release.apply_defaults(languages, {'dotnet': policy['defaults']['dotnet']},
++                                        eligible=policy.get('default_eligibility'))
++        self.assertEqual([v['version'] for v in result['dotnet'] if v['default']], ['10.0'])
++        with self.assertRaisesRegex(ValueError, 'eligible'):
++            release.apply_defaults({'dotnet': [{'version': '11.0'}]}, {'dotnet': '10.0'},
++                                   declared={'dotnet': {'amd64': ['11.0'], 'arm64': ['11.0']}},
++                                   architectures={'dotnet': ['amd64', 'arm64']}, eligible=policy['default_eligibility'])
+```
+
+**File**: `hack/cnb-release/candidate_receipt.py` (added, +174/-0)
+```diff
+@@ -0,0 +1,174 @@
++#!/usr/bin/env python3
++"""Reference original verified online candidate files without replacing native proof."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import re
++
++import buildkit_proof
++import continuation_contract as contract
++import inventory
++import offline_wire
++import online
++
++KIND = 'rainbond-cnb-online-candidate/v1'
++WORKFLOWS = frozenset(('.github/workflows/prepare-cnb-release.yml', '.github/workflows/release.yml'))
++REFERENCES = ('manifest_ref', 'lock_ref', 'checksum_ref')
++
++
++def _sha(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++
++def _positive(environment, name):
++    value = environment.get(name)
++    if not isinstance(value, str) or not re.fullmatch(r'[1-9][0-9]*', value):
++        raise ValueError('positive workflow or Artifact identity required: ' + name)
++    return int(value)
++
++
++def producer(environment):
++    repository = environment.get('GITHUB_REPOSITORY')
++    contract.require(isinstance(repository, str) and contract.REPOSITORY.fullmatch(repository)
++                     and all(part not in ('.', '..') for part in repository.split('/')),
++                     'invalid candidate producer repository')
++    reference = environment.get('GITHUB_WORKFLOW_REF')
++    match = re.fullmatch(re.escape(repository) + r'/(\.github/workflows/(?:prepare-cnb-release|release)\.yml)@([^@\s]+)',
++                         reference) if isinstance(reference, str) else None
++    contract.require(match is not None, 'candidate requires an exact allowed workflow reference in its own repository')
++    ref = match[2]
++    contract.require(re.fullmatch(r'(?:refs/(?:heads|tags)/[A-Za-z0-9_./+-]+|[a-f0-9]{40})', ref)
++                     and not any(part in ('', '.', '..') for part in ref.split('/')) and not ref.endswith('.'),
++                     'invalid candidate workflow Git reference')
++    identity = {'repository': repository, 'run_id': _positive(environment, 'GITHUB_RUN_ID'),
++                'attempt': _positive(environment, 'GITHUB_RUN_ATTEMPT'),
++                'source_sha': environment.get('GITHUB_SHA'), 'workflow_path': match[1]}
++    contract.validate_identity(identity)
++    return identity
++
++
++def _unlinked(path):
++    path = Path(path).absolute()
++    if any(part == '..' for part in path.parts) or any(p.is_symlink() for p in (path, *path.parents)):
++        raise ValueError('candidate receipt paths must not be linked')
++    return path
++
++
++def _read(path):
++    path = _unlinked(path)
++    if (not path.is_file() or not re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', path.name)
++            or not 0 < path.stat().st_size <= contract.MAX_META):
++        raise ValueError('bounded regular candidate metadata file required')
++    with path.open('rb') as stream:
++        raw = stream.read(contract.MAX_META + 1)
++    if not 0 < len(raw) <= contract.MAX_META:
++        raise ValueError('candidate metadata exceeds its bounded format')
++    return path, raw
++
++
++def _artifact(environment, api, identity):
++    artifact_id = _positive(environment, 'READY_ARTIFACT_ID')
++    name = environment.get('READY_ARTIFACT_NAME')
++    if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,200}', name):
++        raise ValueError('actual uploaded candidate Artifact name required')
++    base = 'repos/' + identity['repository'] + '/actions/'
++    run = api('GET', base + 'runs/' + str(identity['run_id']) + '/attempts/' + str(identity['attempt']))
++    contract.require(isinstance(run, dict) and type(run.get('id')) is int and run['id'] == identity['run_id']
++                     and type(run.get('run_attempt')) is int and run['run_attempt'] == identity['attempt']
++                     and run.get('head_sha') == identity['source_sha'] and run.get('path') == identity['workflow_path']
++                     and isinstance(run.get('repository'), dict) and run['repository'].get('full_name') == identity['repository']
++                     and run.get('event') == 'workflow_dispatch',
++                     'actual candidate workflow source, event or attempt differs from its producer')
++    row = api('GET', base + 'artifacts/' + str(artifact_id))
++    contract.require(isinstance(row, dict) and type(row.get('id')) is int and row['id'] == artifact_id and row.get('name') == name
++                     and row.get('expired') is False and isinstance(row.get('workflow_run'), dict)
++                     and type(row['workflow_run'].get('id')) is int and row['workflow_run']['id'] == identity['run_id']
++                     and row['workflow_run'].get('head_sha') == identity['source_sha'],
++                     'actual candidate Artifact identity differs from its producer')
++    return {'kind': 'github_artifact', 'repository': identity['repository'], 'run_id': identity['run_id'],
++            'attempt': identity['attempt'], 'artifact_id': artifact_id, 'name': name}
++
++
++def _reference(artifact, path, raw):
++    result = {**artifact, 'file': path.name, 'sha256': _sha(raw)
+```
+
+**File**: `hack/cnb-release/candidate_receipt_test.py` (added, +190/-0)
+```diff
+@@ -0,0 +1,190 @@
++"""Typed candidate receipts retain the original uploaded file bytes and native gate."""
++import contextlib
++import copy
++import io
++import json
++import os
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++import candidate_receipt as receipt
++import continuation_contract as contract
++import offline_wire
++import online_candidate_test as candidates
++import release
++
++
++def environment():
++    return {'GITHUB_REPOSITORY': 'goodrain/rainbond', 'GITHUB_RUN_ID': '500', 'GITHUB_RUN_ATTEMPT': '1',
++            'GITHUB_SHA': 'b' * 40,
++            'GITHUB_WORKFLOW_REF': 'goodrain/rainbond/.github/workflows/prepare-cnb-release.yml@refs/heads/main',
++            'READY_ARTIFACT_ID': '700', 'READY_ARTIFACT_NAME': 'cnb-online-ready-500-1'}
++
++
++def api_fixture(environment, *, mutate=None, mutate_run=None):
++    row = {'id': int(environment['READY_ARTIFACT_ID']), 'name': environment['READY_ARTIFACT_NAME'], 'expired': False,
++           'workflow_run': {'id': int(environment['GITHUB_RUN_ID']), 'head_sha': environment['GITHUB_SHA']}}
++    if mutate: mutate(row)
++    run = {'id': int(environment['GITHUB_RUN_ID']), 'run_attempt': int(environment['GITHUB_RUN_ATTEMPT']),
++           'repository': {'full_name': environment['GITHUB_REPOSITORY']}, 'head_sha': environment['GITHUB_SHA'],
++           'path': environment['GITHUB_WORKFLOW_REF'].split('@')[0].removeprefix(environment['GITHUB_REPOSITORY'] + '/'),
++           'event': 'workflow_dispatch'}
++    if mutate_run: mutate_run(run)
++    def api(method, path):
++        if method == 'GET' and path == ('repos/' + environment['GITHUB_REPOSITORY'] + '/actions/runs/'
++                                      + environment['GITHUB_RUN_ID'] + '/attempts/' + environment['GITHUB_RUN_ATTEMPT']):
++            return run
++        if method != 'GET' or path != 'repos/' + environment['GITHUB_REPOSITORY'] + '/actions/artifacts/' + environment['READY_ARTIFACT_ID']:
++
++            raise AssertionError('unexpected artifact request')
++        return row
++    return api
++
++
++# capability_id: rainbond.release.cnb-candidate-receipt
++class CandidateReceiptTests(unittest.TestCase):
++    def setUp(self):
++        temporary = tempfile.TemporaryDirectory(); self.addCleanup(temporary.cleanup)
++        self.root = Path(temporary.name).resolve()
++        manifest, lock, _ = candidates.OnlineCandidateTests().accepted()
++        self.manifest = self.root / 'cnb-release.json'; self.lock = self.root / 'lock.json'
++        self.manifest.write_bytes(contract_bytes(manifest)); self.lock.write_bytes(candidates.canonical(lock))
++        self.checksum = self.root / 'cnb-release.json.sha256'
++        self.checksum.write_text(release.sha256(self.manifest) + '  cnb-release.json\n')
++        self.env = environment(); self.api = api_fixture(self.env)
++
++    def create(self):
++        return receipt.build_receipt(self.manifest, self.lock, self.env, self.api)
++
++    def test_receipt_binds_exact_original_manifest_lock_checksum_and_actual_producer(self):
++        result = self.create()
++        self.assertEqual(result['kind'], 'rainbond-cnb-online-candidate/v1')
++        self.assertEqual(result['schema_version'], 1)
++        self.assertEqual(result['version'], 'v6.13.0-release')
++        self.assertEqual(result['snapshot'], json.loads(self.manifest.read_bytes())['snapshot'])
++        self.assertEqual(result['producer'], {'repository': 'goodrain/rainbond', 'run_id': 500, 'attempt': 1,
++                                            'source_sha': 'b' * 40,
++                                            'workflow_path': '.github/workflows/prepare-cnb-release.yml'})
++        for key, path in [('manifest_ref', self.manifest), ('lock_ref', self.lock), ('checksum_ref', self.checksum)]:
++            reference = result[key]; self.assertTrue(contract.validate_ref(reference))
++            self.assertEqual(reference, {'kind': 'github_artifact', 'repository': 'goodrain/rainbond',
++                'run_id': 500, 'attempt': 1, 'artifact_id': 700, 'name': 'cnb-online-ready-500-1',
++                'file': path.name, 'sha256': release.sha256(path), 'size': path.stat().st_size})
++
++    def test_reusable_prepare_records_actual_release_caller_and_keeps_it_when_emitting_receipt_ref(self):
++        # Reusable workflow github context retains the dispatching caller run.
++        env = dict(self.env, GITHUB_WORKFLOW_REF='goodrain/rainbond/.github/workflows/release.yml@refs/heads/main')
++        api = api_fixture(env)
++        value = receipt.build_receipt(self.manifest, self.lock, env, api)
++        self.assertEqual(value['producer']['workflow_path'], '.github/workflows/release.yml')
++        self.assertTrue(receipt.validate_receipt(value))
++        output = self.root / 'release-caller-receipt.json'; output.write_bytes(contract_bytes(value))
++        reference = receipt.receipt_reference(output, env, api)
++        self.assertEqual(reference['run_id'], value['producer']['run_id'])
++        self.ass
+```
+
+**File**: `hack/cnb-release/candidate_workflow_test.py` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++"""Normal candidate preparation must self-verify before publishing PRs."""
++from pathlib import Path
++import unittest
++import yaml
++
++ROOT = Path(__file__).resolve().parents[2]
++
++
++# capability_id: rainbond.release.cnb-candidate-workflow
++class CandidateWorkflowTests(unittest.TestCase):
++    def setUp(self):
++        self.jobs = yaml.safe_load((ROOT / '.github/workflows/prepare-cnb-release.yml').read_text())['jobs']
++
++    def test_restored_lock_is_checked_before_any_native_job(self):
++        steps = self.jobs['lock']['steps']
++        check = next(s for s in steps if 'release.py check-lock' in s.get('run', ''))
++        self.assertIn('--release "$VERSION"', check['run'])
++        self.assertIn('--lock hack/cnb-release/lock.json', check['run'])
++        emit = next(s for s in steps if s.get('id') == 'payload')
++        self.assertLess(steps.index(check), steps.index(emit))
++
++    def test_online_assembly_uses_the_same_restored_lock(self):
++        steps = self.jobs['assemble']['steps']
++        assemble = next(s for s in steps if 'hosted.py assemble-online' in s.get('run', ''))
++        self.assertIn('--lock "$RUNNER_TEMP/lock.json"', assemble['run'])
++
++    def test_exact_candidate_self_check_precedes_any_ready_upload_or_pr(self):
++        steps = self.jobs['finalize']['steps']
++        check = next(s for s in steps if 'release.py verify' in s.get('run', ''))
++        self.assertEqual(check['env']['VERSION'], '${{ inputs.version }}')
++        self.assertEqual(check['env']['DELIVERY'], '${{ inputs.delivery }}')
++        self.assertIn('--release "$VERSION"', check['run'])
++        self.assertIn('--delivery "$DELIVERY"', check['run'])
++        self.assertIn('--console ../console', check['run'])
++        for step in steps:
++            if step.get('uses', '').startswith(('actions/upload-artifact', 'peter-evans/create-pull-request')):
++                self.assertLess(steps.index(check), steps.index(step))
++
++    def test_ready_artifact_preserves_all_original_files_and_exports_typed_receipt(self):
++        steps = self.jobs['finalize']['steps']
++        ready = next(s for s in steps if s.get('id') == 'online-ready-artifact')
++        self.assertEqual(set(ready['with']['path'].split()), {
++            'rainbond/hack/cnb-release/cnb-release.json',
++            'rainbond/hack/cnb-release/cnb-release.json.sha256', 'rainbond/hack/cnb-release/lock.json'})
++        receipt = next(s for s in steps if 'candidate_receipt.py create' in s.get('run', ''))
++        self.assertEqual(receipt['env']['READY_ARTIFACT_ID'], '${{ steps.online-ready-artifact.outputs.artifact-id }}')
++        self.assertLess(steps.index(ready), steps.index(receipt))
++        for step in steps:
++            if step.get('uses', '').startswith('peter-evans/create-pull-request'):
++                self.assertIs(step['with']['signoff'], True)
+```
+
+**File**: `hack/cnb-release/catalog_binding_test.py` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++"""Bind generated runtime catalogs to the candidate they describe."""
++import copy
++import hashlib
++from pathlib import Path
++import tempfile
++import unittest
++from types import SimpleNamespace
++from unittest.mock import patch
++
++import console_os_metadata
++import platform_sync
++from platform_sync_test import fixture
++from orchestration_test import manifest_fixture
++import release
++
++
++# capability_id: rainbond.cnb-release.catalog-binding
++class CatalogBindingTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temporary.cleanup)
++        self.root = Path(self.temporary.name)
++        self.repo = self.root / 'repo'
++        self.console = self.root / 'console'
++        self.manifest = fixture()
++        self.source = self.console / 'console/utils/cnb_build.py'
++        self.source.parent.mkdir(parents=True)
++        self.source.write_text('DEFAULT_CNB_BUILDER_IMAGE = "old"\nDEFAULT_PHP_CNB_BUILDER_IMAGE = "old-php"\n')
++        for relative, content in release.console_files(self.manifest, self.console).items():
++            (self.console / relative).write_text(content)
++        self.manifest['console_generated_files'] = {'console/utils/cnb_build.py': release.sha256(self.source)}
++        self.generate_platform()
++
++    def generate_platform(self):
++        platform_sync.apply_manifest(self.manifest, self.repo)
++        self.manifest['generated_files'] = {
++            relative: hashlib.sha256(content.encode()).hexdigest()
++            for relative, content in platform_sync.generate_files(self.manifest).items()}
++
++    def test_accepts_exact_core_and_console_catalogs_without_mutating_inputs(self):
++        before = copy.deepcopy(self.manifest)
++        release.verify_generated_catalogs(self.manifest, self.repo, self.console)
++        self.assertEqual(before, self.manifest)
++
++    def test_rejects_omitted_or_unrelated_console_receipt(self):
++        for receipt in ({}, {'unrelated.py': hashlib.sha256(b'fixture').hexdigest()}):
++            with self.subTest(receipt=receipt):
++                self.manifest['console_generated_files'] = receipt
++                self.generate_platform()
++                with self.assertRaisesRegex(ValueError, 'console.*catalog|console.*defaults'):
++                    release.verify_generated_catalogs(self.manifest, self.repo, self.console)
++
++    def test_rejects_stale_console_images_even_if_receipt_was_rehashed(self):
++        self.source.write_text('DEFAULT_CNB_BUILDER_IMAGE = "old"\nDEFAULT_PHP_CNB_BUILDER_IMAGE = "old-php"\n')
++        self.manifest['console_generated_files']['console/utils/cnb_build.py'] = release.sha256(self.source)
++        self.generate_platform()
++        with self.assertRaisesRegex(ValueError, 'console.*defaults|console.*catalog'):
++            release.verify_generated_catalogs(self.manifest, self.repo, self.console)
++
++    def test_requires_exact_platform_generated_file_contract(self):
++        for receipt in ({}, {**self.manifest['generated_files'], 'unrelated.go': 'a' * 64}):
++            with self.subTest(receipt=receipt):
++                self.manifest['generated_files'] = receipt
++                with self.assertRaisesRegex(ValueError, 'platform.*catalog'):
++                    release.verify_generated_catalogs(self.manifest, self.repo)
++
++    def test_rejects_partial_console_os_metadata_binding(self):
++        relative = console_os_metadata.FILES[0]
++        path = self.console / relative
++        path.parent.mkdir(parents=True)
++        path.write_text('fixture signed metadata')
++        self.manifest['console_generated_files'][relative] = release.sha256(path)
++        self.generate_platform()
++        with self.assertRaisesRegex(ValueError, 'console.*catalog'):
++            release.verify_generated_catalogs(self.manifest, self.repo, self.console)
++
++    def test_accepts_complete_console_os_metadata_binding(self):
++        for relative in console_os_metadata.FILES:
++            path = self.console / relative
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_text('fixture signed metadata ' + relative)
++            self.manifest['console_generated_files'][relative] = release.sha256(path)
++        self.generate_platform()
++        release.verify_generated_catalogs(self.manifest, self.repo, self.console)
++
++    def test_prepared_gate_rejects_a_substituted_console_receipt_before_http(self):
++        root = self.root / 'integration'
++        manifest_path, _, _, _ = manifest_fixture(root)
++        repo = root / 'repo'
++        release.finalize(SimpleNamespace(manifest=manifest_path, repo=repo, console=self.console))
++        import json
++        manifest = json.loads(manifest_path.read_text())
++        unrelated = self.console / 'unrelated.py'
++        unrelated.write_text('not the generated runtime defaults')
++        manifest['console_generated_files'] = {'unrelated.py': release.sha256(unrelated)}
++        platform_s
+```
+
+---
+
+### Incident Patch 3: `1cd034fc` (2026-12-09)
+**Commit Message**: fix: guard required migrations and registry coordination upgrades (#2807)
+
+* fix: fail startup on required language schema migration errors
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/cnb-os-native-source-check.yml` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+name: Console OS native evidence source checks
-+'on':
-+  push:
-+    branches: [codex/public-source-check-20261207-os-evidence]
-+    paths: [.github/workflows/cnb-os-native-source-check.yml]
-+permissions:
-+  contents: read
-+concurrency:
-+  group: console-os-native-source-check
-+  cancel-in-progress: false
-+jobs:
-+  source-check:
-+    uses: ./.github/workflows/normal-public-source-check.yml
-+    with:
-+      expected_source_sha: ${{ github.sha }}
-```
+* fix: preflight legacy registry coordination before upgrades
 
-**File**: `.github/workflows/release-v6.yml` (modified, +51/-2)
-```diff
-@@ -580,6 +580,7 @@ jobs:
- 
-       - name: Build and push to Docker Hub
-         id: build
-+        if: inputs.producer_context == ''
-         uses: docker/build-push-action@v6
-         with:
-           platforms: linux/${{ matrix.arch }}
-@@ -602,9 +603,54 @@ jobs:
-           tags: |
-             rainbond/rainbond:${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
- 
-+      - name: Build the exact image and export its original native source outputs
-+        id: native-build
-+        if: inputs.producer_context != ''
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          RELEASE_DESC: ${{ env.release_desc }}
-+          VERSION: ${{ env.VERSION }}
-+          IMAGE_VERSION: ${{ env.VERSION }}${{ env.IS_MULTI_ARCH == 'true' && format('-{0}', matrix.arch) || '' }}
-+          BUILD_OUTPUTS: ${{ inputs.outputs }}
-+          CACHE_FROM: type=registry,ref=rainbond/rainbond:buildcache-${{ matrix.arch }}-${{ hashFiles('Dockerfile', 'requirements.txt', 'scripts/install_openapi_client.sh') }}
-+          CACHE_TO: type=registry,ref=rainbond/rainbond:buildcache-${{ matrix.arch }}-${{ hashFiles('Dockerfile', 'requirements.txt', 'scripts/install_openapi_client.sh') }},mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
-+          RAINBOND_ERROR_REPORTING_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_DSN }}
-+          RAINBOND_ERROR_REPORTING_FRONTEND_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_FRONTEND_DSN }}
-+          RAINBOND_ERROR_REPORTING_CONSOLE_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_CONSOLE_DSN }}
-+          RAINBOND_ERROR_REPORTING_BACKEND_DSN: ${{ secrets.RAINBOND_ERROR_REPORTING_BACKEND_DSN }}
-+        run: python3 .release-control/hack/release/console_native_export.py build --root source --metadata "$RUNNER_TEMP/native-metadata.json" --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
-+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-+        if: inputs.producer_context != ''
-+        id: os-captures
-+        with:
-+          name: console-native-security-data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
-+          path: ${{ runner.temp }}/console-native-security-${{ matrix.arch }}/captures/*.json
-+          retention-days: 30
-+          if-no-files-found: error
-+      - name: Bind actual native capture file references
-+        if: inputs.producer_context != ''
-+        env:
-+          OS_CAPTURE_ARTIFACT_ID: ${{ steps.os-captures.outputs.artifact-id }}
-+          OS_CAPTURE_ARTIFACT_NAME: console-native-security-data-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
-+        run: python3 .release-control/hack/release/console_native_export.py bind --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
-+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-+        if: inputs.producer_context != ''
-+        id: os-envelope
-+        with:
-+          name: console-native-security-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
-+          path: ${{ runner.temp }}/console-native-security-${{ matrix.arch }}/envelope/*.json
-+          retention-days: 30
-+          if-no-files-found: error
-+      - name: Attach original native OS capture to the original image part
-+        if: inputs.producer_context != ''
-+        env:
-+          OS_ENVELOPE_ARTIFACT_ID: ${{ steps.os-envelope.outputs.artifact-id }}
-+          OS_ENVELOPE_ARTIFACT_NAME: console-native-security-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.arch }}
-+        run: python3 .release-control/hack/release/console_native_export.py attach --metadata "$RUNNER_TEMP/native-metadata.json" --work "$RUNNER_TEMP/console-native-security-${{ matrix.arch }}"
-+
-       - name: Save image digest for Aliyun sync
-         env:
--          IMAGE_DIGEST: ${{ steps.build.outputs.digest }}
-+          IMAGE_DIGEST: ${{ inputs.producer_context != '' && steps.native-build.outputs.digest || steps.build.outputs.digest }}
-         run: printf '%s\n' "$IMAGE_DIGEST" > "$RUNNER_TEMP/image-digest"
- 
-       - name: Upload image digest
-@@ -619,7 +665,7 @@ jobs:
-         if: inputs.producer_context != ''
-         id: native-proof
-         env:
--          BUILDX_DIGEST: ${{ steps.build.outputs.digest }}
-+          BUILDX_DIGEST: ${{ inputs.producer_context != '' && steps.native-build.outputs.digest || steps.build.outputs.digest }}
-         run: python3 .release-control/hack/release/release_build_proof.py record --context "$RUNNER_TEMP/release-context/context.json" --metadata "$RUNNER_TEMP/native-metadata.json" --output "$RUNNER_TEMP/native-parts"
-       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-         if: inputs.producer_context != ''
-@@ -628,6 +674,9 @@ jobs:
-           path: ${{ runner.temp }}/native-parts/release-native-*.json
-           retention-days: 30
-           if-no-files-found: error
-+      - name: Delete native payloads, temporary recipes and synthe
-```
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/release/console-curl-package-policy.json` (added, +396/-0)
-```diff
-@@ -0,0 +1,396 @@
-+{
-+  "CVEs": [
-+    "CVE-2026-12064",
-+    "CVE-2026-8458"
-+  ],
-+  "lock_policy": {
-+    "group": "curl",
-+    "indexes": {
-+      "amd64": {
-+        "file": "curl-amd64-Packages.xz",
-+        "repository_path": "main/binary-amd64/Packages.xz"
-+      },
-+      "arm64": {
-+        "file": "curl-arm64-Packages.xz",
-+        "repository_path": "main/binary-arm64/Packages.xz"
-+      }
-+    },
-+    "inrelease_file": "curl-InRelease",
-+    "key_file": "/usr/share/keyrings/debian-archive-keyring.gpg",
-+    "official_repository": "https://deb.debian.org/debian trixie-backports",
-+    "package_sets": {
-+      "build": [
-+        "curl",
-+        "libcurl4t64",
-+        "libnghttp3-9",
-+        "libngtcp2-16",
-+        "libngtcp2-crypto-ossl0",
-+        "libcurl4-openssl-dev",
-+        "libnghttp3-dev",
-+        "libngtcp2-dev",
-+        "libngtcp2-crypto-ossl-dev"
-+      ],
-+      "runtime": [
-+        "curl",
-+        "libcurl4t64",
-+        "libnghttp3-9",
-+        "libngtcp2-16",
-+        "libngtcp2-crypto-ossl0"
-+      ]
-+    },
-+    "packages": {
-+      "amd64": [
-+        {
-+          "Architecture": "amd64",
-+          "Depends": "libcurl4t64 (= 8.23.0-2~bpo13+1), libc6 (>= 2.34), zlib1g (>= 1:1.1.4)",
-+          "Description": "command line tool for transferring data with URL syntax",
-+          "Description-md5": "f83293d10df083ae6f7bb7d01642913c",
-+          "Filename": "pool/main/c/curl/curl_8.23.0-2~bpo13+1_amd64.deb",
-+          "Homepage": "https://curl.se/",
-+          "Installed-Size": "527",
-+          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
-+          "Multi-Arch": "foreign",
-+          "Package": "curl",
-+          "Priority": "optional",
-+          "Recommends": "bash-completion",
-+          "SHA256": "7f3285e1f0045243b95aa77f41b042696381579a07d6a9ba5ff376d40cd1c903",
-+          "Section": "web",
-+          "Size": "295864",
-+          "Version": "8.23.0-2~bpo13+1"
-+        },
-+        {
-+          "Architecture": "amd64",
-+          "Conflicts": "libcurl4-gnutls-dev, libssl1.0-dev",
-+          "Depends": "libbrotli-dev, libcurl4t64 (= 8.23.0-2~bpo13+1), libidn2-dev, libkrb5-dev, libldap-dev, libnghttp2-dev, libnghttp3-dev (>= 1.11.0~), libngtcp2-crypto-ossl-dev (>= 1.16.0~), libngtcp2-dev (>= 1.16.0~), libpsl-dev, librtmp-dev, libssh2-1-dev, libssl-dev, libzstd-dev, zlib1g-dev",
-+          "Description": "development files and documentation for libcurl (OpenSSL flavour)",
-+          "Description-md5": "133120dd689c1a9785ccd7cd427dd344",
-+          "Filename": "pool/main/c/curl/libcurl4-openssl-dev_8.23.0-2~bpo13+1_amd64.deb",
-+          "Homepage": "https://curl.se/",
-+          "Installed-Size": "2489",
-+          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
-+          "Multi-Arch": "same",
-+          "Package": "libcurl4-openssl-dev",
-+          "Priority": "optional",
-+          "Provides": "libcurl-dev, libcurl-ssl-dev, libcurl3-dev, libcurl3-openssl-dev, libcurl4-dev",
-+          "SHA256": "bbc44a5fa968e657a9b7f75ddcb5fd3e6d9acb3bb881476fdc4fdd0f18680a20",
-+          "Section": "libdevel",
-+          "Size": "572840",
-+          "Source": "curl",
-+          "Suggests": "dpkg-dev, libcurl4-doc, libidn-dev, pkgconf",
-+          "Version": "8.23.0-2~bpo13+1"
-+        },
-+        {
-+          "Architecture": "amd64",
-+          "Breaks": "libcurl4 (<< 8.23.0-2~bpo13+1)",
-+          "Conflicts": "libcurl3",
-+          "Depends": "libnghttp3-9 (>= 1.11.0~), libngtcp2-16 (>= 1.20.0), libbrotli1 (>= 0.6.0), libc6 (>= 2.34), libgssapi-krb5-2 (>= 1.17), libidn2-0 (>= 2.0.0), libldap2 (>= 2.6.2), libnghttp2-14 (>= 1.50.0), libngtcp2-crypto-ossl0 (>= 1.22.0), libpsl5t64 (>= 0.16.0), libssh2-1t64 (>= 1.11.1), libssl3t64 (>= 3.5.0), libzstd1 (>= 1.5.5), zlib1g (>= 1:1.2.3.4)",
-+          "Description": "easy-to-use client-side URL transfer library (OpenSSL flavour)",
-+          "Description-md5": "f1c7f18aba2d8ab7a7e32acea1dc61e7",
-+          "Filename": "pool/main/c/curl/libcurl4t64_8.23.0-2~bpo13+1_amd64.deb",
-+          "Homepage": "https://curl.se/",
-+          "Installed-Size": "1127",
-+          "Maintainer": "Debian Curl Maintainers <team+curl@tracker.debian.org>",
-+          "Multi-Arch": "same",
-+          "Package": "libcurl4t64",
-+          "Priority": "optional",
-+          "Provides": "libcurl4 (= 8.23.0-2~bpo13+1)",
-+          "Recommends": "ca-certificates",
-+          "Replaces": "libcurl3, libcurl4",
-+          "SHA256": "947e7da3e54561a81c4c8597fedf1b484ce3d71abea50c0fd630aa5600c91a8b",
-+          "Section": "libs",
-+          "Size": "441396",
-+          "Source": "curl",
-+          "Version": "8.23.0-2~bpo13+1"
-+        },
-+        {
-+          "Architecture": "amd64",
-+          "Depends": "libc6 (>= 2.14)",
-+          "Description": "HTTP/3 mapping over QUIC and QPACK (library)",
-+          "Description-md5": "a31982b29f83bb8f288135cfcd531be2",
-+          "Filename": "pool/main/n/nghttp3/libnghttp3-9_1.1
-```
+* chore: format required migration test imports
 
-**File**: `hack/release/console-ncurses-source-lock.json` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+{
-+  "schema": 1,
-+  "source_package": "ncurses",
-+  "source_version": "6.5+20250216-2",
-+  "base_version": "6.5",
-+  "base_patchdate": "20250216",
-+  "source_directory": "ncurses-6.5-20250216",
-+  "CVE": "CVE-2025-69720",
-+  "archives": [
-+    {
-+      "name": "ncurses_6.5+20250216.orig.tar.gz",
-+      "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5+20250216.orig.tar.gz",
-+      "size": 3774714,
-+      "sha256": "b37baafa436e7133bb12a185cb8f60e1599b1947e9f0181c76f3190acf28b6eb"
-+    },
-+    {
-+      "name": "ncurses_6.5+20250216-2.debian.tar.xz",
-+      "url": "https://deb.debian.org/debian/pool/main/n/ncurses/ncurses_6.5+20250216-2.debian.tar.xz",
-+      "size": 50420,
-+      "sha256": "546930a8992ae3325d8c38378f290265d969cf6333cfae9648ac6d69e1e8a8a6"
-+    }
-+  ],
-+  "functional_patch_sha256": "8baa9ed0dce561fa07de34f87a945d8be9205ccf3a1192129be9e6c1113bb0c1",
-+  "infocmp_c_before_sha256": "a409632f2ac61da2e6f91fb7dd4ffcb66d15391d746ef41a14be590050efb67f",
-+  "infocmp_c_after_sha256": "43008ab6058b9325269d419de72eba36450227dcb3500845f4e33e6ca2cbd1b2",
-+  "upstream_patch": {
-+    "url": "https://invisible-island.net/archives/ncurses/6.5/ncurses-6.5-20251213.patch.gz",
-+    "sha256": "2f5ddabe050a92d33b1351cb71c3c7cf12e2b6bd495dde0389aae89064412ece",
-+    "signature_url": "https://invisible-island.net/archives/ncurses/6.5/ncurses-6.5-20251213.patch.gz.asc",
-+    "signature_sha256": "ae5e933d44a7a4c2113f1fe1c6b394aad6caebd8b37fee11a4f943ea5cbf324c",
-+    "key_sha256": "625ba6adbd01b26df703f58e444adc5db5878483483801970b0ef709825061b4",
-+    "fingerprint": "19882D92DDA4C400C22C0D56CC2AF4472167BE03"
-+  },
-+  "reviewed_base_source_chain": {
-+    "origin": "Debian trixie signed Sources",
-+    "source_index_sha256": "b449439c113900c8607c1005f7a1ec0704d0f3b7376ba312b2150c79e4e4e06c",
-+    "source_index_path": "main/source/Sources.xz",
-+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
-+    "base_upstream_signature_currently_rechecked": false,
-+    "archive_hashes_authenticated_by_signed_Debian_Source_index": true
-+  },
-+  "expected_debian_patches": [
-+    "01-debian-no-ada-doc.diff",
-+    "02-debian-backspace.diff",
-+    "03-debian-ncursesconfig-omit-L.diff"
-+  ],
-+  "package_version_and_RCS_rewritten": false
-+}
-```
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `hack/release/console-os-reference-components.json` (added, +926/-0)
-```diff
-@@ -0,0 +1,926 @@
-+{
-+  "signed_index_proof": "evidence/signed-index-verification.json",
-+  "systemd": {
-+    "amd64": {
-+      "libsystemd0": {
-+        "version": "257.13-1~deb13u1",
-+        "deb_sha256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1",
-+        "files": [
-+          {
-+            "path": "usr/lib/x86_64-linux-gnu/libsystemd.so.0.40.0",
-+            "size": 1131784,
-+            "mode": "0o644",
-+            "uid": 0,
-+            "gid": 0,
-+            "type": "file",
-+            "link_target": null,
-+            "sha256": "c59f9015342de9c2dcb2decccb3d83218849fe3e4388c723a6528254fd7606f0",
-+            "elf": {
-+              "class": 2,
-+              "byte_order": 1,
-+              "machine": 62
-+            },
-+            "homed_marker_hits": [
-+              "org.freedesktop.home1"
-+            ]
-+          }
-+        ],
-+        "package_fields": {
-+          "Package": "libsystemd0",
-+          "Version": "257.13-1~deb13u1",
-+          "Source": "systemd",
-+          "Architecture": "amd64",
-+          "Depends": "libc6 (>= 2.39), libcap2 (>= 1:2.10)",
-+          "Pre-Depends": null,
-+          "Filename": "pool/main/s/systemd/libsystemd0_257.13-1~deb13u1_amd64.deb",
-+          "SHA256": "ab0d4127b5e46e6f8c015a1db15a62ba9ae274cdefa150083adf90ada0600ea1"
-+        }
-+      },
-+      "libudev1": {
-+        "version": "257.13-1~deb13u1",
-+        "deb_sha256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88",
-+        "files": [
-+          {
-+            "path": "usr/lib/x86_64-linux-gnu/libudev.so.1.7.10",
-+            "size": 280936,
-+            "mode": "0o644",
-+            "uid": 0,
-+            "gid": 0,
-+            "type": "file",
-+            "link_target": null,
-+            "sha256": "902fd5e300dacfd8f8292ce18fb8aca4775d67218cb44414a2a6fd89e09cc9a9",
-+            "elf": {
-+              "class": 2,
-+              "byte_order": 1,
-+              "machine": 62
-+            },
-+            "homed_marker_hits": []
-+          }
-+        ],
-+        "package_fields": {
-+          "Package": "libudev1",
-+          "Version": "257.13-1~deb13u1",
-+          "Source": "systemd",
-+          "Architecture": "amd64",
-+          "Depends": "libc6 (>= 2.38), libcap2 (>= 1:2.10)",
-+          "Pre-Depends": null,
-+          "Filename": "pool/main/s/systemd/libudev1_257.13-1~deb13u1_amd64.deb",
-+          "SHA256": "5d41c284f5a93b05bc7d648b61a02dd2bb9ff05b2261ad1a8b7d96044a0cfa88"
-+        }
-+      },
-+      "libsystemd-shared": {
-+        "version": "257.13-1~deb13u1",
-+        "deb_sha256": "2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9",
-+        "files": [
-+          {
-+            "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-core-257.so",
-+            "size": 2455984,
-+            "mode": "0o644",
-+            "uid": 0,
-+            "gid": 0,
-+            "type": "file",
-+            "link_target": null,
-+            "sha256": "1f7ea1b1aae9272febf71b7a74321c85327c53f1b163016063e6d09bc2677fc5",
-+            "elf": {
-+              "class": 2,
-+              "byte_order": 1,
-+              "machine": 62
-+            },
-+            "homed_marker_hits": []
-+          },
-+          {
-+            "path": "usr/lib/x86_64-linux-gnu/systemd/libsystemd-shared-257.so",
-+            "size": 4451744,
-+            "mode": "0o644",
-+            "uid": 0,
-+            "gid": 0,
-+            "type": "file",
-+            "link_target": null,
-+            "sha256": "9f6f06ff4883d23eee5e628c625878e8bc7f60613e945e04ead7793ae969f37c",
-+            "elf": {
-+              "class": 2,
-+              "byte_order": 1,
-+              "machine": 62
-+            },
-+            "homed_marker_hits": [
-+              "org.freedesktop.home1"
-+            ]
-+          }
-+        ],
-+        "package_fields": {
-+          "Package": "libsystemd-shared",
-+          "Version": "257.13-1~deb13u1",
-+          "Source": "systemd",
-+          "Architecture": "amd64",
-+          "Depends": "libacl1 (>= 2.2.23), libaudit1 (>= 1:2.2.1), libblkid1 (>= 2.30.2), libc6 (>= 2.39), libcap2 (>= 1:2.10), libcrypt1 (>= 1:4.4.0), libmount1 (>= 2.30), libpam0g (>= 0.99.7.1), libseccomp2 (>= 2.4.1), libselinux1 (>= 3.1~), libssl3t64 (>= 3.4.0)",
-+          "Pre-Depends": null,
-+          "Filename": "pool/main/s/systemd/libsystemd-shared_257.13-1~deb13u1_amd64.deb",
-+          "SHA256": "2d349824e57f88507e2a33360610d8afc143a4ad5e80ee4bf8f37b826d6f37f9"
-+        }
-+      },
-+      "systemd-homed": {
-+        "version": "257.13-1~deb13u1",
-+        "deb_sha256": "8057d41992ef5da6344e19ec73411e451533b258102621556655780c1975a461",
-+        "files": [
-+          {
-+            "path": "etc/systemd/homed.conf",
-+            "size": 890,
-+            "mode": "0o644",
-+            "uid": 0,
-+            "gid": 0,
-+            "type": "file",
-+            "link_target": null,
-+            "sha256": "4ec3ffcb5776cc7f1e35a3ddeea93cb241a1784864b3d3e395510db1d2325247"
-+          },
-+  
-```
-
-**File**: `hack/release/console-os-source-helpers.json` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+{
-+  "curl": {
-+    "build/os-security/install_curl.sh": "4012e52a211a620cb3d2d4d7606ad001759a96b2ef8d77ae5af7749cfc9c741c",
-+    "build/os-security/verify_packages.py": "700048bfd69b761967ad747100d45312f9248bf8e24d609376739b344b03f2c0"
-+  },
-+  "ncurses": {
-+    "build/ncurses-security/artifact.py": "bed143607acae1268d36079bfcd2036b7c8d0786d0d876048287a021a51ca35f",
-+    "build/ncurses-security/build.sh": "847e659ca5b76878eb65128947f9528643d34384aad2a8406a0473c77ffbf8c9",
-+    "build/ncurses-security/fetch_source.py": "6304cd9df0657586a0fbcc0bba269ffe31f689965a7d4f5d4f5eaa797cebdf71",
-+    "build/ncurses-security/source-lock.json": "d829a2c6c752f5d0cdbb83340c864596a08b6dc109104355e6ceea389dabd079"
-+  },
-+  "sqlite": {
-+    "build/sqlite-security/build.sh": "edc1071b8a4d5ab94bd2589e5c07366b9277f31b7078c1987019caaebabccabc",
-+    "build/sqlite-security/fetch_source.py": "90c231d0d2a2ff2a0f6546fdbfd01a163e14101c4d81d370b27ca1ef65fecfde",
-+    "build/sqlite-security/install_fixed.py": "c55b7e91d82922f1cbfe93352c860acf28eaf7b156ca4eae05286f9e2be3c139",
-+    "build/sqlite-security/record_build.py": "8c4d7131985d7b07474a203e1dd882d019519ffe24835cfcb7d210f93afa07a4"
-+  },
-+  "util": {
-+    "build/util-linux-security/artifact.py": "47da8624c7d37f9689a9a0361965e8fa0126c5949b5ea16775fe555f5ba3ad82",
-+    "build/util-linux-security/baseline-components.json": "1fc14ef260675aa5cb90aff34a3a3b4f28baca0a4dcd2633adaa6bd1400999d2",
-+    "build/util-linux-security/build.sh": "c48ff6ac378ce438da6e957b1c71d3caf48b78b7916a765f6b96435a7e1615ea",
-+    "build/util-linux-security/upstream-signing-key.asc": "04538d71df1c7887fe82659baf38120509960060bf3831d93f0bd671bc4a8fda",
-+    "build/util-linux-security/verify_source.py": "9c1ae5264c0aebba6ccbd4492343b8b1caeb91ee58025a8541f8e8d34034d8dc"
-+  }
-+}
-```
-
-**File**: `hack/release/console-security-probes/curl_identity.py` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+"""Final readonly Curl CLI and benign library version mapping; no network request."""
-+import ctypes
-+import ctypes.util
-+import hashlib
-+import json
-+import os
-+from pathlib import Path
-+import shutil
-+import subprocess
-+
-+sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
-+assert Path(shutil.which('curl')).resolve()==Path('/usr/bin/curl').resolve()
-+version=subprocess.check_output(['/usr/bin/curl','--version'],text=True).strip()
-+assert version.split()[:2]==['curl','8.23.0']
-+library=ctypes.CDLL(ctypes.util.find_library('curl'));library.curl_version.restype=ctypes.c_char_p
-+client=library.curl_version().decode();assert client.startswith('libcurl/8.23.0 ')
-+paths=sorted({line.split(None,5)[-1].strip()for line in Path('/proc/self/maps').read_text().splitlines()if'libcurl.so.'in line and len(line.split(None,5))==6})
-+loader={k:os.environ[k]for k in('LD_PRELOAD','LD_LIBRARY_PATH')if os.environ.get(k)}
-+assert paths and not loader
-+print(json.dumps({'CLI':{'path':'/usr/bin/curl','sha256':sha('/usr/bin/curl'),'version':version},
-+                  'loaded_libraries':[{'path':p,'sha256':sha(p)}for p in paths],
-+                  'client_library_version':client,'loader_environment':loader},sort_keys=True))
-```
-
-**File**: `hack/release/console-security-probes/libmount_identity.py` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+"""Benign library-only check; never invokes mount or a namespace program."""
-+import ctypes
-+import hashlib
-+import json
-+import os
-+from pathlib import Path
-+
-+record = json.loads(Path('/usr/local/share/rainbond-util-linux/actual-code-provenance.json').read_text())
-+library = ctypes.CDLL('libmount.so.1')
-+version = ctypes.c_char_p()
-+library.mnt_get_library_version.argtypes = [ctypes.POINTER(ctypes.c_char_p)]
-+library.mnt_get_library_version(ctypes.byref(version))
-+features = ctypes.POINTER(ctypes.c_char_p)()
-+library.mnt_get_library_features.argtypes = [ctypes.POINTER(ctypes.POINTER(ctypes.c_char_p))]
-+count = library.mnt_get_library_features(ctypes.byref(features))
-+assert 0 <= count < 100
-+actual = {'version': version.value.decode(), 'features': [features[i].decode() for i in range(count)]}
-+assert actual == record['build']['libmount_after']
-+paths = sorted({line.split(None, 5)[-1].strip() for line in Path('/proc/self/maps').read_text().splitlines()
-+                if 'libmount.so.' in line and len(line.split(None, 5)) == 6})
-+sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
-+assert paths and all(sha(path) == record['build']['artifacts']['libmount.so.1.1.0']['sha256'] for path in paths)
-+loader = {name: os.environ[name] for name in ('LD_PRELOAD', 'LD_LIBRARY_PATH') if os.environ.get(name)}
-+assert not loader
-+print(json.dumps({'logical_library': 'libmount.so.1', 'actual_library': actual,
-+                  'actual_loaded_library_paths': [{'path': p, 'sha256': sha(p)} for p in paths],
-+                  'loader_environment': loader, 'mount_or_namespace_command_executed': False}, sort_keys=True))
-```
-
----
-
-### Incident Patch 3: `cfa64a45` (2026-12-08)
-**Commit Message**: fix: surface build progress and log collection failures (#2794)
+---------
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `builder/build/cnb/build.go` (modified, +7/-1)
+**File**: `db/mysql/mysql.go` (modified, +52/-25)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"fmt"
- 	"os"
- 	"path/filepath"
-+	"time"
- 
- 	"github.com/goodrain/rainbond/builder/build"
- 	jobc "github.com/goodrain/rainbond/builder/job"
-@@ -89,14 +90,19 @@ func (b *Builder) Build(re *build.Request) (*build.Response, error) {
- 		logrus.Warnf("inject mirror config failed: %v", err)
- 	}
- 
-+	preparing := time.Now()
-+	re.Logger.Info("Preparing source directory access", map[string]string{"step": "build-prepare"})
- 	if err := b.setSourceDirPermissions(re); err != nil {
- 		logrus.Warnf("set source dir permissions failed: %v", err)
-+		re.Logger.Info(fmt.Sprintf("Warning: source directory access preparation encountered an error: %v", err), map[string]string{"step": "build-prepare"})
-+	} else {
-+		re.Logger.Info(fmt.Sprintf("Source directory access ready (elapsed %s)", time.Since(preparing).Round(time.Millisecond)), map[string]string{"step": "build-prepare"})
- 	}
- 
- 	buildImageName := build.CreateImageName(re.ServiceID, re.DeployVersion)
- 
- 	if err := b.runCNBBuildJob(re, buildImageName); err != nil {
--		re.Logger.Error(util.Translation("CNB build failed"), map[string]string{"step": "build-code", "status": "failure"})
-+		re.Logger.Error(fmt.Sprintf("%s: %v", util.Translation("CNB build failed"), err), map[string]string{"step": "build-code", "status": "failure"})
- 		logrus.Error("CNB build job error:", err.Error())
- 		return nil, err
- 	}
-```
-
-**File**: `builder/build/cnb/job.go` (modified, +34/-5)
-```diff
-@@ -19,6 +19,20 @@ import (
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- )
- 
-+// cnbStartupScript emits markers before work that can otherwise remain silent.
-+// Keep the failing command's exit code and exec the lifecycle without a wrapper.
-+const cnbStartupScript = `echo '[BUILD STAGE] Preparing source directory permissions'
-+started=$(date +%s)
-+chown -R cnb:cnb /workspace
-+result=$?
-+if [ "$result" -ne 0 ]; then
-+  echo "[BUILD STAGE] Source directory permission preparation failed (exit code $result)" >&2
-+  exit "$result"
-+fi
-+echo "[BUILD STAGE] Source directory permissions ready (elapsed $(($(date +%s)-started))s)"
-+echo '[BUILD STAGE] Starting CNB lifecycle'
-+exec "$@"`
-+
- // runCNBBuildJob creates and runs the CNB build pod
- func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error {
- 	name := fmt.Sprintf("%s-%s", re.ServiceID, re.DeployVersion)
-@@ -74,7 +88,11 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
- 		RunAsGroup: &rootUser,
- 	}
- 
--	ctx, cancel := context.WithCancel(context.Background())
-+	parent := re.Ctx
-+	if parent == nil {
-+		parent = context.Background()
-+	}
-+	ctx, cancel := context.WithCancel(parent)
- 	defer cancel()
- 
- 	secret, err := b.createAuthSecret(re)
-@@ -139,7 +157,7 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
- 		ImagePullPolicy: corev1.PullIfNotPresent,
- 		Stdin:           true,
- 		StdinOnce:       true,
--		Command:         []string{"sh", "-c", `chown -R cnb:cnb /workspace && exec "$@"`, "--"},
-+		Command:         []string{"sh", "-c", cnbStartupScript, "--"},
- 		Args:            append([]string{CNBLifecycleCreatorPath}, creatorArgs...),
- 		Env:             b.buildEnvVars(re),
- 		VolumeMounts:    mounts,
-@@ -153,6 +171,7 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
- 
- 	writer := newCNBPhaseWriter(re.Logger.GetWriter("builder", "info"), re.Logger)
- 	defer writer.finish()
-+	re.Logger.Info(fmt.Sprintf("CNB build image: %s; run image: %s", cnbBuilderImage, cnbRunImage), map[string]string{"step": "build-prepare"})
- 	reChan := channels.NewRingChannel(10)
- 
- 	logrus.Debugf("create CNB job[name: %s; namespace: %s]", job.Name, job.Namespace)
-@@ -165,9 +184,10 @@ func (b *Builder) runCNBBuildJob(re *build.Request, buildImageName string) error
- 
- 	re.Logger.Info(util.Translation("create CNB build job success"), map[string]string{"step": "build-exector"})
- 
--	defer b.jobCtrl.DeleteJob(job.Name)
-+	defer func() { cancel(); b.jobCtrl.DeleteJob(job.Name) }()
- 
- 	err = b.waitingComplete(re, reChan)
-+	cancel()
- 	writer.finish()
- 	return err
+@@ -48,6 +48,7 @@ type Manager struct {
+ 	db      *gorm.DB
+ 	config  config.Config
+ 	initOne sync.Once
++	initErr error
+ 	models  []model.Interface
  }
-@@ -431,14 +451,23 @@ func (b *Builder) waitingComplete(re *build.Request, reChan *channels.RingChanne
- 	logComplete := false
- 	jobComplete := false
- 	var err error
-+	ctx := re.Ctx
-+	if ctx == nil {
-+		ctx = context.Background()
-+	}
  
- 	timeout := time.NewTimer(time.Minute * 60)
- 	defer timeout.Stop()
- 	for {
- 		select {
-+		case <-ctx.Done():
-+			return ctx.Err()
- 		case <-timeout.C:
--			return fmt.Errorf("cnb build timed out (exceeded 60 minutes)")
--		case jobStatus := <-reChan.Out():
-+			return fmt.Errorf("cnb build timed out (exceeded 60 minutes): %w", context.DeadlineExceeded)
-+		case jobStatus, open := <-reChan.Out():
-+			if !open {
-+				return fmt.Errorf("cnb build status channel closed before completion")
+@@ -146,7 +147,10 @@ func CreateManager(config config.Config) (*Manager, error) {
+ 	logrus.Info("register table model")
+ 	manager.RegisterTableModel()
+ 	logrus.Info("check table")
+-	manager.CheckTable()
++	if err := manager.CheckTable(); err != nil {
++		_ = manager.CloseManager()
++		return nil, fmt.Errorf("required database migration failed: %w", err)
++	}
+ 	logrus.Debug("mysql db driver create")
+ 	return manager, nil
+ }
+@@ -244,9 +248,22 @@ func (m *Manager) RegisterTableModel() {
+ }
+ 
+ // CheckTable check and create tables
+-func (m *Manager) CheckTable() {
++func (m *Manager) CheckTable() error {
+ 	m.initOne.Do(func() {
+ 		for _, md := range m.models {
++			// Only the language catalog is a required 6.13 migration here.
++			// Leave unrelated historical best-effort DDL unchanged.
++			if _, required := md.(*model.EnterpriseLanguageVersion); required {
++				database := m.db
++				if m.config.DBType == "mysql" {
++					database = database.Set("gorm:table_options", "ENGINE=InnoDB charset=utf8mb4")
++				}
++				if err := database.AutoMigrate(md).Error; err != nil {
++					m.initErr = fmt.Errorf("migrate required table %s: %w", md.TableName(), err)
++					return
++				}
++				continue
 +			}
- 			status, ok := jobStatus.(string)
- 			if !ok {
- 				logrus.Warnf("unexpected job status type: %T", jobStatus)
+ 			if !m.db.HasTable(md) {
+ 				if m.config.DBType == "mysql" {
+ 					err := m.db.Set("gorm:table_options", "ENGINE=InnoDB charset=utf8mb4").CreateTable(md).Error
+@@ -278,30 +295,36 @@ func (m *Manager) CheckTable() {
+ 				}
+ 			}
+ 		}
+-		m.patchTable()
++		m.initErr = m.patchTable()
+ 	})
++	return m.initErr
+ }
+ 
+-func (m *Manager) patchTable() {
++func (m *Manager) patchTable() error {
+ 	count := -1
+ 	if err := backfillLegacyLongVersionStrategy(m.db); err != nil {
+-		logrus.Errorf("backfill legacy language versions error: %s", err.Error())
++		return fmt.Errorf("backfill legacy language versions: %w", err)
+ 	}
+ 	if err := deduplicateLanguageVersions(m.db); err != nil {
+-		logrus.Errorf("deduplicate enterprise_language_version rows error: %s", err.Error())
++		return fmt.Errorf("deduplicate enterprise_language_version rows: %w", err)
+ 	}
+ 	if err := m.patchLanguageVersionUniqueIndex(); err != nil {
+-		logrus.Errorf("patch enterprise_language_version unique index error: %s", err.Error())
++		return fmt.Errorf("patch enterprise_language_version unique index: %w", err)
+ 	}
+-	m.db.Model(&model.EnterpriseLanguageVersion{}).Count(&count)
++	if err := m.db.Model(&model.EnterpriseLanguageVersion{}).Count(&count).Error; err != nil {
++		return fmt.Errorf("count language versions: %w", err)
++	}
++	var err error
+ 	if count == 0 {
+-		m.initLanguageVersion()
++		err = m.initLanguageVersion()
+ 	} else {
+-		// Update existing or insert new language versions
+-		m.updateLanguageVersions()
++		err = m.updateLanguageVersions()
++	}
++	if err != nil {
++		return fmt.Errorf("initialize language versions: %w", err)
+ 	}
+ 	if m.config.DBType == "sqlite" {
+-		return
++		return nil
+ 	}
+ 	if err := m.db.Exec("alter table tenant_services_envs modify column attr_value text;").Error; err != nil {
+ 		logrus.Errorf("alter table tenant_services_envs error %s", err.Error())
+@@ -340,34 +363,35 @@ func (m *Manager) patchTable() {
+ 	if err := m.db.Exec("alter table tenant_services_volume_type modify column storage_class_detail longtext;").Error; err != nil {
+ 		logrus.Errorf("alter table applications error: %s", err.Error())
+ 	}
++	return nil
+ }
+ 
+-func (m *Manager) initLanguageVersion() {
++func (m *Manager) initLanguageVersion() error {
+ 	versions := allSeedLanguageVersions()
+ 	dbType := m.db.Dialect().GetName()
+ 	if dbType == "sqlite3" {
+ 		for _, version := range versions {
+ 			if err := m.db.Create(version).Error; err != nil {
+-				logrus.Error("batch Update or update k8sResources error:", err)
++				return err
+ 			}
+ 		}
+-		return
++		return nil
+ 	}
+ 	var objects []interface{}
+ 	for _, version := range versions {
+ 		objects = append(objects, *version)
+ 	}
+-	if err := gormbulkups.BulkUpsert(m.db, objects, 2000); err != nil {
+-		logrus.Errorf("create K8sResource groups in batch failure: %v", err)
+-	}
++	return gormbulkups.BulkUpsert(m.db, objects, 2000)
+ }
+ 
+-func (m *Manager) updateLanguageVersions() {
++func (m *Manager) updateLanguageVersions() (err error) {
+ 	versions := slugSeedLanguageVersions()
+ 	cnbVersions := cnbSeedLanguageVersions()
+ 	defer func() {
+-		if err := syncCNBLanguageVersions(m.db, cnbVersions); err != nil {
+-			logrus.Errorf("sync cnb language versions failure: %v", err)
++		if err == nil {
++			if syncErr := syncCNBLanguageVersions(m.db, cnbVersions); syncErr != nil {
++				err = fmt.Errorf("sync CNB language versions: %w", syncErr)
++			}
+ 		}
+ 	}()
+ 
+@@ -380,10 +404,12 @@ func (m *Manager) updateLanguageVersions() {
+ 				if gorm.IsRecordNotFoundError(err) {
+ 					// Version doesn't exist, create it
+ 					if err := m.db.Create(version).Error; err != nil {
+-						logrus.Errorf("create language version %s-%s error: %v", 
 ```
 
-**File**: `builder/build/cnb/startup_test.go` (added, +78/-0)
+**File**: `db/mysql/required_schema_test.go` (added, +188/-0)
 ```diff
-@@ -0,0 +1,78 @@
-+package cnb
+@@ -0,0 +1,188 @@
++package mysql
 +
 +import (
-+	"context"
-+	"io"
-+	"os"
-+	"os/exec"
++	"errors"
 +	"path/filepath"
++	"regexp"
 +	"strings"
 +	"testing"
 +
-+	"github.com/eapache/channels"
-+	"github.com/goodrain/rainbond/builder/build"
-+	"github.com/goodrain/rainbond/builder/parser/code"
-+	"github.com/goodrain/rainbond/event"
-+	corev1 "k8s.io/api/core/v1"
++	"github.com/DATA-DOG/go-sqlmock"
++
++	"github.com/goodrain/rainbond/db/config"
++	"github.com/goodrain/rainbond/db/model"
++	"github.com/goodrain/rainbond/util/constants"
++	"github.com/jinzhu/gorm"
 +)
 +
-+// capability_id: rainbond.cnb.build-startup-observability
-+func TestCNBStartupReportsPermissionPreparationAndPreservesExit(t *testing.T) {
-+	for _, fail := range []bool{false, true} {
-+		t.Run(map[bool]string{false: "success", true: "permission failure"}[fail], func(t *testing.T) {
-+			dir := t.TempDir()
-+			chown := "#!/bin/sh\nexit 0\n"
-+			if fail {
-+				chown = "#!/bin/sh\nexit 17\n"
-+			}
-+			if err := os.WriteFile(filepath.Join(dir, "chown"), []byte(chown), 0755); err != nil {
++// capability_id: rainbond.database.required-language-migration
++func TestRequiredSchemaFailureIsRetainedUntilManagerRecreated(t *testing.T) {
++	database, err := gorm.Open("sqlite3", filepath.Join(t.TempDir(), "required.db"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer database.Close()
++	database.DB().SetMaxOpenConns(1)
++	database.Exec("PRAGMA query_only = ON")
++	manager := &Manager{db: database, config: config.Config{DBType: "sqlite"}, models: []model.Interface{&model.EnterpriseLanguageVersion{}}}
++	if err := manager.CheckTable(); err == nil || !strings.Contains(err.Error(), "enterprise_language_version") {
++		t.Fatalf("required table creation must fail: %v", err)
++	}
++	database.Exec("PRAGMA query_only = OFF")
++	if err := manager.CheckTable(); err == nil {
++		t.Fatal("same failed manager must not report initialization success")
++	}
++	retry := &Manager{db: database, config: config.Config{DBType: "sqlite"}, models: manager.models}
++	if err := retry.CheckTable(); err != nil {
++		t.Fatalf("new initialization after recovery: %v", err)
++	}
++}
++
++// capability_id: rainbond.database.required-language-migration
++func TestRequiredLegacyLanguageMigrationIsReentrant(t *testing.T) {
++	database, err := gorm.Open("sqlite3", filepath.Join(t.TempDir(), "legacy.db"))
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer database.Close()
++	// Representative pre-build_strategy layout, without the composite unique index.
++	if err := database.Exec(`CREATE TABLE enterprise_language_version (ID integer PRIMARY KEY, lang varchar(255), version varchar(255), first_choice bool, file_name varchar(255), system bool, is_show bool)`).Error; err != nil {
++		t.Fatal(err)
++	}
++	for i := 0; i < 2; i++ {
++		if err := database.Exec("INSERT INTO enterprise_language_version (lang,version,first_choice,file_name,system,is_show) VALUES (?,?,?,?,?,?)", "python", "python-legacy", true, "legacy.tar.gz", true, true).Error; err != nil {
++			t.Fatal(err)
++		}
++	}
++	for i := 0; i < 2; i++ {
++		manager := &Manager{db: database, config: config.Config{DBType: "sqlite"}, models: []model.Interface{&model.EnterpriseLanguageVersion{}}}
++		if err := manager.CheckTable(); err != nil {
++			t.Fatal(err)
++		}
++		var rows []model.EnterpriseLanguageVersion
++		if err := database.Where("version = ?", "python-legacy").Find(&rows).Error; err != nil {
++			t.Fatal(err)
++		}
++		if len(rows) != 1 || rows[0].BuildStrategy != "slug" || !rows[0].FirstChoice || !rows[0].IsAllowed || rows[0].FileName != "legacy.tar.gz" {
++			t.Fatalf("legacy data not preserved: %+v", rows)
++		}
++		current := constants.DefaultCNBVersion("golang")
++		if i == 0 {
++			if err := database.Model(&model.EnterpriseLanguageVersion{}).Where("lang = ? AND version = ? AND build_strategy = ?", "golang", current, "cnb").Updates(map[string]interface{}{"is_allowed": false, "is_show": false, "first_choice": false}).Error; err != nil {
 +				t.Fatal(err)
 +			}
-+			command := exec.Command("sh", "-c", cnbStartupScript, "--", "sh", "-c", "echo lifecycle-started")
-+			command.Env = append(os.Environ(), "PATH="+dir+":"+os.Getenv("PATH"))
-+			output, err := command.CombinedOutput()
-+			if !strings.Contains(string(output), "Preparing source directory permissions") {
-+				t.Fatalf("missing startup log: %s", output)
++		} else {
++			var row model.EnterpriseLanguageVersion
++			if err := database.Where("lang = ? AND version = ? AND build_strategy = ?", "golang", current, "cnb").First(&row).Error; err != nil {
++				t.Fatal(err)
 +			}
-+			if fail {
-+				if err == nil || command.ProcessState.ExitCode() != 17 || strings.Contains(string(output), "lifecycle-started") || !strings.Contains(string(output), "failed") {
-+					t.Fatalf("permission failure was hidden: %s, %v", output, err)
-+				}
-+			} else if err != nil || !strings.Contains(string(output), "Starting CNB lifecycle") || !strings.Contains(string(output), "elapsed") || !strings.Contains(string(output), "lifecycle-started") {
-+				t.Fatalf("missing stage transition: %s, %v", output, err)
++			if row.IsAllowed || row.Show || row.FirstChoice {
++				t.Fatalf("administrator policy overwritten: %+v", row)
 +			}
-+		})
-+	}
-+}
-+
-+// capability_id: rainbond.cnb.build-startup-observability
-+func TestCNBWaitingRespectsCancellationAndClosedResults(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	result := channels.NewRingChannel(1)
-+	defer result.Close()
-+	if err := (&Builder{}).waitingComplete(&build.Request{Ctx: ctx, Logger: event.GetTestLogger()}, result); err != context.Canceled {
-+		t.Fatalf("cancellation not propagated: %v", err)
-+	}
-+	closed := channels.NewRingChannel(1)
-+	closed.Close()
-+	if err := (&Builder{}).waitingComplete(&build.Request{Logger: event.GetTestLogger()}, closed); err == nil {
-+		t.Fatal("closed result channel must not wait for the build timeout")
-+	}
-+}
-+
-+// capability_id: rainbond.cnb.build-startup-observability
-+func TestCNBJobInheritsCancellation(t *testing.T) {
-+	ctx, cancel := context.WithCancel(context.Background())
-+	cancel()
-+	ctrl := &mockJobCtrl{execJobFn: func(jobCtx context.Context, _ *corev1.Pod, _ io.Writer, _ *channels.RingChannel) error {
-+		if jobCtx.Err() != context.Canceled {
-+			t.Fatal("build pod context detached from the request")
 +		}
-+		return jobCtx.Err()
-+	}}
-+	err := newTestBuilder(ctrl).runCNBBuildJob(&build.Request{Ctx: ctx, ServiceID: "svc", DeployVersion: "v1", SourceDir: newNodeDir(t), Lang: code.Nodejs, BuildEnvs: map[string]string{}, Logger: event.GetTestLogger()}, "registry.example/app:v1")
-+	if err == nil {
-+		t.Fatal("canceled build must not continue")
++	}
++	if err := database.Create(&model.EnterpriseLanguageVersion{Lang: "python", Version: "python-legacy", BuildStrategy: "slug"}).Error; err == nil {
++		t.Fatal("required unique index must reject duplicate language")
 +	}
 +}
++
++// capability_id: rainbond.database.required-language-migration
++func TestRequiredLanguageBackfillFailureStopsInitialization(t *testing.T) {
++	database := newLongVersionPatchTestDB(t)
++	defer database.Close()
++	if err := database.Create(&model.EnterpriseLanguageVersion{Lang: "python", Version: "old"}).Error; err != nil {
++		t.Fatal(err)
++	}
++	if err := database.Exec(`CREATE TRIGGER reject_backfill BEFORE UPDATE ON enterprise_language_version BEGIN SELECT RAISE(FAIL, 'injected required migration failure'); END`).Error; err != nil {
++		t.Fatal(err)
++	}
++	manager := &Manager{db: database, config: config.Config{DBType: "sqlite"}, models: []model.Interface{&model.EnterpriseLanguageVersion{}}}
++	if err := manager.CheckTable(); err == nil || !strings.Contains(err.Error(), "backfill") {
++		t.Fatalf("backfill failure was hidden: %v", err)
++	}
++	var count int
++	database.Model(&model.EnterpriseLanguageVersion{}).Count(&count)
++	if count != 1 {
++		t.Fatalf("seeding continued after failed migration: %d rows", count)
++	}
++	database.Exec("DROP TRIGGER reject_backfill")
++	retry := &Manager{db: database, config: config.Config{DBType: "sqlite"}, models: manager.models}
++	if err := retry.CheckTable(); err != nil {
++		t
 ```
 
-**File**: `builder/job/job.go` (modified, +201/-157)
+**File**: `pkg/upgradepreflight/registry.go` (added, +393/-0)
 ```diff
-@@ -19,7 +19,6 @@
- package job
- 
- import (
--	"bufio"
- 	"context"
- 	"fmt"
- 	"io"
-@@ -55,6 +54,7 @@ type controller struct {
- 	namespace          string
- 	subJobStatus       sync.Map
- 	jobContainerStatus sync.Map
-+	jobLogs            sync.Map
- }
- 
- var jobController *controller
-@@ -70,56 +70,23 @@ func InitJobController(rbdNamespace string, stop chan struct{}, kubeClient kuber
- 		AddFunc: func(obj interface{}) {
- 			job, _ := obj.(*corev1.Pod)
- 			logrus.Infof("[Watch] Build job pod %s created", job.Name)
-+			jobController.publishPodState(job)
- 		},
- 		DeleteFunc: func(obj interface{}) {
--			job, _ := obj.(*corev1.Pod)
--			if val, exist := jobController.subJobStatus.Load(job.Name); exist {
--				ch := val.(*channels.RingChannel)
--				ch.In() <- "cancel"
-+			job, ok := obj.(*corev1.Pod)
-+			if !ok {
-+				if tombstone, valid := obj.(cache.DeletedFinalStateUnknown); valid {
-+					job, _ = tombstone.Obj.(*corev1.Pod)
-+				}
- 			}
--
-+			if job == nil {
-+				return
-+			}
-+			jobController.publishJobDeletion(job.Name)
- 			logrus.Infof("[Watch] Build job pod %s deleted", job.Name)
- 		},
- 		UpdateFunc: func(old, cur interface{}) {
--			job, _ := cur.(*corev1.Pod)
--			if len(job.Status.ContainerStatuses) > 0 {
--				buildContainer := job.Status.ContainerStatuses[0]
--				terminated := buildContainer.State.Terminated
--				if terminated != nil && terminated.ExitCode == 0 {
--					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
--						logrus.Infof("job %s container exit 0 and complete", job.Name)
--						ch := val.(*channels.RingChannel)
--						ch.In() <- "complete"
--					}
--				}
--				if terminated != nil && terminated.ExitCode > 0 {
--					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
--						logrus.Infof("job[%s] container exit %d and failed", job.Name, terminated.ExitCode)
--						ch := val.(*channels.RingChannel)
--						ch.In() <- "failed"
--					}
--				}
--				waiting := buildContainer.State.Waiting
--				if waiting != nil && waiting.Reason == "CrashLoopBackOff" {
--					logrus.Infof("job %s container status is waiting and reason is CrashLoopBackOff", job.Name)
--					if val, exist := jobController.subJobStatus.Load(job.Name); exist {
--						ch := val.(*channels.RingChannel)
--						ch.In() <- "failed"
--					}
--				}
--				if buildContainer.State.Running != nil || terminated != nil || (waiting != nil && waiting.Reason == "CrashLoopBackOff") {
--					// job container is ready
--					if val, exist := jobController.jobContainerStatus.Load(job.Name); exist {
--						jobContainerCh := val.(chan struct{})
--						// no block channel write
--						select {
--						case jobContainerCh <- struct{}{}:
--						default:
--							// if channel is block, ignore it
--						}
--					}
--				}
--			}
-+			jobController.publishPodState(cur.(*corev1.Pod))
- 		},
- 	}
- 	infFactory := informers.NewSharedInformerFactoryWithOptions(
-@@ -156,102 +123,157 @@ func (c *controller) GetServiceJobs(serviceID string) ([]*corev1.Pod, error) {
- }
- 
- func (c *controller) ExecJob(ctx context.Context, job *corev1.Pod, logger io.Writer, result *channels.RingChannel) error {
--	// one job, one job container channel
-+	existing, _ := c.GetJob(job.Name)
-+	if existing == nil {
-+		if err := applyBuildPodResources(job); err != nil {
-+			return fmt.Errorf("configure build pod resources: %w", err)
-+		}
-+	}
-+	output := newBuildLogWriter(logger, time.Now())
- 	jobContainerCh := make(chan struct{}, 1)
--	if j, _ := c.GetJob(job.Name); j != nil {
--		c.jobContainerStatus.Store(job.Name, jobContainerCh)
--		go c.getLogger(ctx, job.Name, logger, result, jobContainerCh)
-+	c.jobLogs.Store(job.Name, output)
-+	c.jobContainerStatus.Store(job.Name, jobContainerCh)
-+	if result != nil {
- 		c.subJobStatus.Store(job.Name, result)
--		return nil
- 	}
--	if err := applyBuildPodResources(job); err != nil {
--		return fmt.Errorf("configure build pod resources: %w", err)
-+	if existing == nil {
-+		created, err := c.KubeClient.CoreV1().Pods(c.namespace).Create(ctx, job, metav1.CreateOptions{})
-+		if err != nil {
-+			c.jobLogs.Delete(job.Name)
-+			c.jobContainerStatus.Delete(job.Name)
-+			c.subJobStatus.Delete(job.Name)
-+			return err
-+		}
-+		existing = created
-+		output.message("build container created; waiting for scheduling and image preparation")
- 	}
--	c.jobContainerStatus.Store(job.Name, jobContainerCh)
--	_, err := c.KubeClient.CoreV1().Pods(c.namespace).Create(ctx, job, metav1.CreateOptions{})
--	if err != nil {
--		return err
-+	go c.getLogger(ctx, job.Name, output, result, jobContainerCh)
-+	if ctx.Err() == nil {
-+		c.publishPodState(existing)
-+		go c.monitorJob(ctx, job.Name, output)
- 	}
-+	return nil
-+}
- 
--	// 检查 Pod 是否成功创建并运行
--	go func() {
--		// 最多检查 30 次，每次间隔 2 秒
--		for i := 0; i < 30; i++ {
-+// publishPodState is shared by informer add/update events and the bounded poll
-+// fallback, so fast-starting and already-running containers cannot miss logging.
-+func (c *controller) publishPodState(pod *corev1.Pod) {
-+	value, ok := c.jobLogs.Load(pod.Name)
-+	if !ok {
-+		return
-+	}
-+	o
-```
-
-**File**: `builder/job/log_stream.go` (added, +120/-0)
-```diff
-@@ -0,0 +1,120 @@
-+package job
-+
-+import (
-+	"bufio"
-+	"context"
-+	"fmt"
-+	"io"
-+	"strings"
-+	"time"
-+
-+	corev1 "k8s.io/api/core/v1"
-+	k8sErrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+)
-+
-+type buildLogOpener func(context.Context, *corev1.PodLogOptions) (io.ReadCloser, error)
-+
-+// followBuildLogs retries log collection, never the build itself. Timestamps and
-+// occurrence counts reconcile only the replay boundary, preserving real repeats.
-+func followBuildLogs(ctx context.Context, open buildLogOpener, finished func(context.Context) bool, writer io.Writer, notice func(string), wait func(context.Context, time.Duration) bool) error {
-+	var last time.Time
-+	counts := make(map[string]int)
-+	var lastErr error
-+	for attempt := 1; attempt <= 3; attempt++ {
-+		if err := ctx.Err(); err != nil {
-+			return err
-+		}
-+		opts := &corev1.PodLogOptions{Follow: true, Timestamps: true}
-+		if !last.IsZero() {
-+			since := metav1.NewTime(last)
-+			opts.SinceTime = &since
-+		}
-+		budget := make(map[string]int, len(counts))
-+		for line, count := range counts {
-+			budget[line] = count
-+		}
-+		streamCtx, cancel := context.WithCancel(ctx)
-+		opening := time.AfterFunc(15*time.Second, cancel)
-+		reader, err := open(streamCtx, opts)
-+		opening.Stop()
-+		if err == nil {
-+			if attempt > 1 {
-+				notice("build log connection restored")
-+			}
-+			buffer := bufio.NewReader(reader)
-+			for {
-+				line, readErr := buffer.ReadString('\n')
-+				if line != "" {
-+					stamp, body, timestamped := strings.Cut(line, " ")
-+					timestamp, parseErr := time.Parse(time.RFC3339Nano, stamp)
-+					if !timestamped || parseErr != nil {
-+						body = line
-+					} else {
-+						if timestamp.Before(last) {
-+							if readErr != nil {
-+								err = readErr
-+								break
-+							}
-+							continue
-+						}
-+						if timestamp.Equal(last) && budget[body] > 0 {
-+							budget[body]--
-+							if readErr != nil {
-+								err = readErr
-+								break
-+							}
-+							continue
-+						}
-+						if timestamp.After(last) {
-+							last = timestamp
-+							counts = make(map[string]int)
-+							budget = make(map[string]int)
-+						}
-+						counts[body]++
-+					}
-+					if !strings.HasSuffix(body, "\n") {
-+						body += "\n"
-+					}
-+					if _, err = io.WriteString(writer, body); err != nil {
-+						reader.Close()
-+						cancel()
-+						return fmt.Errorf("write build log: %w", err)
-+					}
-+				}
-+				if readErr != nil {
-+					err = readErr
-+					break
-+				}
-+			}
-+			reader.Close()
-+		}
-+		cancel()
-+		if ctx.Err() != nil {
-+			return ctx.Err()
-+		}
-+		if err == io.EOF && finished(ctx) {
-+			return nil
-+		}
-+		lastErr = err
-+		notice(fmt.Sprintf("build log connection interrupted (attempt %d/3): %v", attempt, err))
-+		if k8sErrors.IsForbidden(err) || k8sErrors.IsUnauthorized(err) {
-+			return err
-+		}
-+		if attempt < 3 && !wait(ctx, time.Duration(attempt)*time.Second) {
-+			return ctx.Err()
-+		}
-+	}
-+	return fmt.Errorf("build logs unavailable after 3 attempts: %w", lastErr)
-+}
-+
-+func waitForLogRetry(ctx context.Context, delay time.Duration) bool {
-+	timer := time.NewTimer(delay)
-+	defer timer.Stop()
-+	select {
-+	case <-ctx.Done():
-+		return false
-+	case <-timer.C:
-+		return true
-+	}
-+}
-```
-
-**File**: `builder/job/observability.go` (added, +165/-0)
-```diff
-@@ -0,0 +1,165 @@
-+package job
-+
-+import (
-+	"fmt"
-+	"io"
-+	"net/url"
-+	"regexp"
-+	"strings"
-+	"sync"
-+	"time"
-+
-+	corev1 "k8s.io/api/core/v1"
-+)
-+
-+const buildSilenceInterval = time.Minute
-+
-+var diagnosticURL = regexp.MustCompile(`https?://[^\s"<>]+`)
-+var diagnosticCredential = regexp.MustCompile(`(?i)(authorization\s*[:=]\s*(?:bearer\s+|basic\s+)?|(?:password|token|api[_-]?key|secret)\s*[:=]\s*)[^\s,;]+`)
-+var logANSI = regexp.MustCompile(`\x1b\[[0-?]*[ -/]*[@-~]`)
-+
-+// buildLogWriter serializes build output and platform diagnostics. Platform
-+// status messages never count as fresh output from the build process.
-+type buildLogWriter struct {
-+	mu           sync.Mutex
-+	writer       io.Writer
-+	lastOutput   time.Time
-+	lastReminder time.Time
-+	stage        string
-+	stageStarted time.Time
-+	podState     string
-+	terminal     bool
-+	terminalSent sync.Once
-+	seenEvents   map[string]bool
-+}
-+
-+func newBuildLogWriter(writer io.Writer, now time.Time) *buildLogWriter {
-+	if writer == nil {
-+		writer = io.Discard
-+	}
-+	return &buildLogWriter{writer: writer, lastOutput: now, stage: "waiting for build container", stageStarted: now, seenEvents: make(map[string]bool)}
-+}
-+
-+func (w *buildLogWriter) Write(data []byte) (int, error) {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+	n, err := w.writer.Write(data)
-+	if n > 0 {
-+		now := time.Now()
-+		w.lastOutput = now
-+		for _, line := range strings.Split(string(data[:n]), "\n") {
-+			line = strings.TrimSpace(logANSI.ReplaceAllString(line, ""))
-+			stage := ""
-+			switch line {
-+			case "[BUILD STAGE] Preparing source directory permissions":
-+				stage = "preparing source directory permissions"
-+			case "[BUILD STAGE] Starting CNB lifecycle":
-+				stage = "starting CNB lifecycle; waiting for its first phase log"
-+			case "===> ANALYZING", "===> DETECTING", "===> RESTORING", "===> BUILDING", "===> EXPORTING":
-+				stage = strings.TrimPrefix(line, "===> ")
-+			}
-+			if stage != "" && stage != w.stage {
-+				w.stage, w.stageStarted = stage, now
-+			}
-+		}
-+	}
-+	return n, err
-+}
-+
-+func (w *buildLogWriter) message(message string) {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+	w.messageLocked(message)
-+}
-+
-+func (w *buildLogWriter) messageLocked(message string) {
-+	if _, err := fmt.Fprintf(w.writer, "[BUILD STATUS] %s\n", sanitizeBuildDiagnostic(message)); err != nil {
-+		// The caller still tracks the real build outcome when its log sink fails.
-+		return
-+	}
-+}
-+
-+func (w *buildLogWriter) reportSilence(now time.Time) {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+	if w.terminal || now.Sub(w.lastOutput) < buildSilenceInterval || (!w.lastReminder.IsZero() && now.Sub(w.lastReminder) < buildSilenceInterval) {
-+		return
-+	}
-+	w.lastReminder = now
-+	w.messageLocked(fmt.Sprintf("no new build output for %s; last confirmed stage: %s (elapsed %s); container state: %s. Build execution is still being monitored", now.Sub(w.lastOutput).Round(time.Second), w.stage, now.Sub(w.stageStarted).Round(time.Second), w.podState))
-+}
-+
-+func (w *buildLogWriter) observePod(pod *corev1.Pod, now time.Time) {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+	state := string(pod.Status.Phase)
-+	if state == "" {
-+		state = "Pending"
-+	}
-+	var details []string
-+	if pod.Status.Reason != "" {
-+		details = append(details, pod.Status.Reason)
-+	}
-+	for _, condition := range pod.Status.Conditions {
-+		if condition.Type == corev1.PodScheduled && condition.Status == corev1.ConditionFalse {
-+			details = append(details, condition.Reason+": "+condition.Message)
-+		}
-+	}
-+	for _, container := range append(append([]corev1.ContainerStatus{}, pod.Status.InitContainerStatuses...), pod.Status.ContainerStatuses...) {
-+		if waiting := container.State.Waiting; waiting != nil {
-+			details = append(details, container.Name+": "+waiting.Reason+": "+waiting.Message)
-+		}
-+		if terminated := container.State.Terminated; terminated != nil {
-+			details = append(details, fmt.Sprintf("%s: %s (exit code %d)", container.Name, terminated.Reason, terminated.ExitCode))
-+		}
-+	}
-+	if len(details) > 0 {
-+		state += "; " + strings.Join(details, "; ")
-+	}
-+	state = sanitizeBuildDiagnostic(state)
-+	if state != w.podState {
-+		w.podState = state
-+		w.messageLocked("build container state: " + state)
-+	}
-+	if pod.Status.Phase == corev1.PodRunning && w.stage == "waiting for build container" {
-+		w.stage, w.stageStarted = "container started; waiting for build process output", now
-+	}
-+	w.terminal = pod.Status.Phase == corev1.PodFailed || pod.Status.Phase == corev1.PodSucceeded
-+}
-+
-+func (w *buildLogWriter) observeEvents(events []corev1.Event) {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+	for _, e := range events {
-+		if e.Type != corev1.EventTypeWarning && e.Reason != "Pulling" && e.Reason != "Pulled" && e.Reason != "Failed" {
-+			continue
-+		}
-+		message := sanitizeBuildDiagnostic(e.Reason + ": " + e.Message)
-+		if w.seenEvents[message] {
-+			continue
-+		}
-+		// Events are bounded per build so repeated cluster errors cannot grow memory forever.
-+		if len(w.seenEvents) >= 100 {
-+			retu
-```
-
-**File**: `builder/job/observability_test.go` (added, +355/-0)
-```diff
-@@ -0,0 +1,355 @@
-+package job
+@@ -0,0 +1,393 @@
++// Package upgradepreflight checks prerequisites without modifying an installation.
++package upgradepreflight
 +
 +import (
 +	"bytes"
 +	"context"
-+	"errors"
-+	"io"
++	"crypto/hmac"
++	"encoding/base64"
++	"encoding/json"
++	"path"
 +	"strings"
-+	"sync"
-+	"testing"
-+	"time"
 +
-+	"github.com/eapache/channels"
++	cleanup "github.com/goodrain/rainbond/pkg/cleanup"
++	appsv1 "k8s.io/api/apps/v1"
 +	corev1 "k8s.io/api/core/v1"
-+	k8sErrors "k8s.io/apimachinery/pkg/api/errors"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/client-go/informers"
-+	"k8s.io/client-go/kubernetes/fake"
-+	k8stesting "k8s.io/client-go/testing"
++	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/util/validation"
++	"sigs.k8s.io/controller-runtime/pkg/client"
 +)
 +
-+// capability_id: rainbond.builder.build-observability
-+func TestBuildObservationReportsSilenceWithoutFailingBuild(t *testing.T) {
-+	var output bytes.Buffer
-+	now := time.Unix(100, 0)
-+	w := newBuildLogWriter(&output, now)
-+	w.observePod(&corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodRunning}}, now)
-+	w.Write([]byte("\x1b[36m===> RESTORING\x1b[0m\n"))
-+	w.mu.Lock()
-+	w.lastOutput = now
-+	w.stageStarted = now
-+	w.mu.Unlock()
-+	w.reportSilence(now.Add(59 * time.Second))
-+	if strings.Contains(output.String(), "no new build output") {
-+		t.Fatal("silence warning was emitted before the threshold")
-+	}
-+	w.reportSilence(now.Add(time.Minute))
-+	w.reportSilence(now.Add(61 * time.Second))
-+	if strings.Count(output.String(), "no new build output") != 1 || !strings.Contains(output.String(), "RESTORING") || !strings.Contains(output.String(), "1m0s") {
-+		t.Fatalf("missing or repeated silence warning: %s", output.String())
-+	}
-+	if strings.Contains(output.String(), "failed") {
-+		t.Fatal("silence must not imply build failure")
-+	}
-+	w.reportSilence(now.Add(2 * time.Minute))
-+	if strings.Count(output.String(), "no new build output") != 2 {
-+		t.Fatal("status messages incorrectly reset the last build output time")
-+	}
-+	w.observePod(&corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodSucceeded}}, now.Add(2*time.Minute))
-+	w.reportSilence(now.Add(3 * time.Minute))
-+	if strings.Count(output.String(), "no new build output") != 2 {
-+		t.Fatal("completed builds must not keep emitting silence warnings")
-+	}
++// RegistryCoordinationError is safe to return to an upgrade caller. It never
++// contains credential contents or errors returned by the Kubernetes API.
++type RegistryCoordinationError struct {
++	Code    string `json:"code"`
++	Message string `json:"message"`
 +}
 +
-+// capability_id: rainbond.builder.build-observability
-+func TestBuildObservationPreservesFailureAndDeduplicatesEvents(t *testing.T) {
-+	var output bytes.Buffer
-+	w := newBuildLogWriter(&output, time.Now())
-+	pod := &corev1.Pod{Status: corev1.PodStatus{Phase: corev1.PodPending, ContainerStatuses: []corev1.ContainerStatus{{Name: "build", State: corev1.ContainerState{Waiting: &corev1.ContainerStateWaiting{Reason: "ImagePullBackOff", Message: "Get https://registry.example/v2/: connection timed out"}}}}}}
-+	w.observePod(pod, time.Now())
-+	w.observePod(pod, time.Now())
-+	if strings.Count(output.String(), "ImagePullBackOff") != 1 || !strings.Contains(output.String(), "registry.example") {
-+		t.Fatalf("missing or duplicate waiting reason: %s", output.String())
-+	}
-+	e := corev1.Event{ObjectMeta: metav1.ObjectMeta{UID: "event"}, Reason: "Failed", Message: "registry connection timed out"}
-+	w.observeEvents([]corev1.Event{e, e})
-+	if strings.Count(output.String(), "registry connection timed out") != 1 {
-+		t.Fatal("duplicate Kubernetes events must be suppressed")
-+	}
-+	pod.Status = corev1.PodStatus{Phase: corev1.PodFailed, ContainerStatuses: []corev1.ContainerStatus{{Name: "build", State: corev1.ContainerState{Terminated: &corev1.ContainerStateTerminated{Reason: "OOMKilled", ExitCode: 137}}}}}
-+	w.observePod(pod, time.Now())
-+	if !strings.Contains(output.String(), "OOMKilled") || !strings.Contains(output.String(), "137") {
-+		t.Fatalf("missing container failure evidence: %s", output.String())
-+	}
++func (e *RegistryCoordinationError) Error() string { return e.Message }
++func refusal(code, message string) error {
++	return &RegistryCoordinationError{Code: code, Message: message}
 +}
 +
-+// capability_id: rainbond.builder.build-observability
-+func TestBuildDiagnosticRemovesSensitiveURLParts(t *testing.T) {
-+	message := sanitizeBuildDiagnostic("Get https://$REGISTRY_USER:$REGISTRY_PASSWORD@registry.example/v2/?token=$REGISTRY_TOKEN: timeout")
-+	for _, placeholder := range []string{"$REGISTRY_USER", "$REGISTRY_PASSWORD", "$REGISTRY_TOKEN"} {
-+		if strings.Contains(message, placeholder) {
-+			t.Fatal("diagnostic exposed a sensitive URL component")
++// CheckRegistryCoordination must run before any component image is patched.
++// Standard installations need no coordination identity. Existing customized
++// installations must already declare a supported coordinator and its identities;
++// this check never provisions, rotates, or migrates a Secret or storage binding.
++func CheckRegistryCoordination(ctx context.Context, cli client.Client, namespace string) error {
++	if cli == nil || namespace == "" {
++		return refusal("COORDINATION_INSPECTION_FAILED", "Cannot inspect registry coordination; verify the Kubernetes client and namespace before retrying.")
++	}
++	check := &inspection{ctx: ctx, cli: cli, namespace: namespace}
++	hub, err := check.component("rbd-hub", true)
++	if err != nil {
++		return err
++	}
++	templates, err := check.hubTemplates()
++	if err != nil {
++		return err
++	}
++	cfg, configured, err := unstructured.NestedMap(hub.Object, "spec", "registryCoordination")
++	if err != nil {
++		return refusal("COORDINATION_CONFIGURATION_INVALID", "Registry coordination declaration is invalid; repair the existing Operator configuration before upgrading.")
++	}
++	enabled := configured
++	for _, pod := range templates {
++		if hasCoordinator(pod) {
++			enabled = true
 +		}
 +	}
-+	if !strings.Contains(message, "registry.example") || !strings.Contains(message, "timeout") {
-+		t.Fatal("diagnostic removed the useful error context")
++	if !enabled {
++		return nil
 +	}
-+	if len(sanitizeBuildDiagnostic(strings.Repeat("x", 10000))) > 2200 {
-+		t.Fatal("diagnostics must be bounded")
++	if !configured {
++		return refusal("COORDINATION_DECLARATION_REQUIRED", "Registry coordinator is enabled without a durable registryCoordination declaration. Preserve the existing identities and storage binding, install a compatible Operator/CRD, and reconcile the declaration before retrying the upgrade.")
 +	}
-+}
++	scope := cleanup.ConsoleCoordinationScope{Enterprise: stringField(cfg, "enterpriseID"), Region: stringField(cfg, "regionName"), System: true}
++	controlName, permitName := stringField(cfg, "controlSecret"), stringField(cfg, "permitSecret")
++	if !scope.ValidIdentity() || !secretName(controlName) || !secretName(permitName) || controlName == permitName {
++		return refusal("COORDINATION_CONFIGURATION_INVALID", "Registry coordination scope or independent Secret references are invalid; repair the existing declaration before upgrading.")
++	}
++	if len(templates) == 0 {
++		return refusal("COORDINATION_RECONCILE_REQUIRED", "Registry coordinator declaration has no observed workload. Reconcile the compatible Operator and verify the existing coordinator before upgrading.")
++	}
++	for _, pod := range templates {
++		if err = checkCoordinator(pod, cfg, controlName, permitName); err != nil {
++			return err
++		}
++	}
++	console, err := check.component("rbd-app-ui", false)
++	if err != nil {
++		return err
++	}
++	projection, err := componentProjection(console)
++	if err != nil {
++		return err
++	}
++	if !projectionFile(projection, "CLEANUP_SYSTEM_COORDINATION_FILE", controlName, "console.json", true) {
++		return refusal("COORDINATION_CONSOLE_PROJECTION_REQUIRED", "Console must declare CLEANUP_SYSTEM_COORDINATION_FILE with a dedicated read-only console.json projection from the existing control Secret in rbd-app-ui. Reconcile it before retrying; do not replace the control key.")
++	}
++	api, err := check.component("rbd-api", false)
++	if err != nil {
++		return err
++	}
++	apiProjection, err := componentProjection(api)
++	if err != nil {
++		return err
++	}
++	if !projectionFile(apiProjection, "CLEANUP_REGISTRY_PERMIT_KEY_FILE", permitName, "key", true) {
++		return refusal("COORDINATION_PERMIT_PROJECTION_REQUIRED", "Core API must declare CLEANUP_REGISTRY_PERMIT_KEY_FILE with a read-only projection of the existing independent permit Secret in rbd-api. Reconcile it before retrying.")
++	}
 +
-+// capability_id: rainbond.builder.build-observability
-+func TestBuildObservationSerializesWrites(t *testing.T) {
-+	var output bytes.Buffer
-+	w := newBuildLogWriter(&output, time.Now())
-+	var group sync.WaitGroup
-+	for i := 0; i < 20; i++ {
-+		group.Add(1)
-+		go func() { defer group.Done(); w.Write([]byte("build output\n")); w.message("status update") }()
++	if err = check.workloadProjection("rbd-app-ui", "CLEANUP_SYSTEM_COORDINATION_FILE", controlName, "console.json"); err != nil {
++		return err
 +	}
-+	group.Wait()
-+	if strings.Count(output.String(), "build output\n") != 20 || strings.Count(output.String(), "status update") != 20 {
-+		t.Fatal("concurrent log messages were lost")
++	if err = check.workloadProjection("rbd-api", "CLEANUP_REGISTRY_PERMIT_KEY_FILE", permitName, "key"); err != nil {
++		return err
 +	}
-+}
-+
-+type interruptedLogReader struct{ read bool }
-+
-+func (r *interruptedLogReader) Read(p []byte) (int, error) {
-+	if r.read {
-+		return 0, io.ErrUnexpectedEOF
++	control, err := check.secret(controlName)
++	if err != nil {
++		return err
 +	}
-+	r.read = true
-+	return copy(p, "2026-12-08T01:0
++	permit, err := check.secret(permitName)
++	if err != nil {
++		return 
 ```
 
-**File**: `test-manifest.json` (modified, +37/-0)
+**File**: `pkg/upgradepreflight/registry_test.go` (added, +310/-0)
 ```diff
-@@ -611,6 +611,25 @@
+@@ -0,0 +1,310 @@
++package upgradepreflight
++
++import (
++	"bytes"
++	"context"
++	"encoding/base64"
++	"encoding/json"
++	"errors"
++	"strings"
++	"testing"
++
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++)
++
++const testNamespace = "system"
++
++func component(name string, spec map[string]interface{}) *unstructured.Unstructured {
++	return &unstructured.Unstructured{Object: map[string]interface{}{
++		"apiVersion": "rainbond.io/v1alpha1", "kind": "RbdComponent",
++		"metadata": map[string]interface{}{"name": name, "namespace": testNamespace}, "spec": spec,
++	}}
++}
++
++func registryFixture(t *testing.T) (client.Client, []client.Object) {
++	t.Helper()
++	key, permit := bytes.Repeat([]byte{'c'}, 64), bytes.Repeat([]byte{'p'}, 64)
++	document, err := json.Marshal(map[string]string{"enterprise": "enterprise", "region": "region", "key": base64.StdEncoding.EncodeToString(key)})
++	if err != nil {
++		t.Fatal(err)
++	}
++	cfg := map[string]interface{}{"enterpriseID": "enterprise", "regionName": "region", "controlSecret": "control", "permitSecret": "permit", "storageID": "store", "generation": "one", "volumeUID": "volume", "registryPath": "/var/lib/registry"}
++	sidecar := corev1.Container{Name: "registry-coordinator", Command: []string{"/registry-coordinator"}, Args: []string{"--console-system-identity=true", "--console-enterprise=enterprise", "--console-region=region", "--storage-id=store", "--storage-generation=one", "--volume-uid=volume", "--registry-path=/var/lib/registry", "--credential-file=/control/key", "--permit-key-file=/permit/key"}, VolumeMounts: []corev1.VolumeMount{{Name: "control", MountPath: "/control", ReadOnly: true}, {Name: "permit", MountPath: "/permit", ReadOnly: true}}}
++	volumes := []corev1.Volume{secretVolume("control", "control", "key"), secretVolume("permit", "permit", "key")}
++	hub := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "rbd-hub", Namespace: testNamespace}, Spec: appsv1.DeploymentSpec{Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{Containers: []corev1.Container{{Name: "rbd-hub"}, sidecar}, Volumes: volumes}}}}
++	console := corev1.Container{Name: "rbd-app-ui", Env: []corev1.EnvVar{{Name: "CLEANUP_SYSTEM_COORDINATION_FILE", Value: "/identity/console.json"}}, VolumeMounts: []corev1.VolumeMount{{Name: "identity", MountPath: "/identity", ReadOnly: true}}}
++	consoleVolumes := []corev1.Volume{secretVolume("identity", "control", "console.json")}
++	api := corev1.Container{Name: "rbd-api", Env: []corev1.EnvVar{{Name: "CLEANUP_REGISTRY_PERMIT_KEY_FILE", Value: "/permit/key"}}, VolumeMounts: []corev1.VolumeMount{{Name: "permit", MountPath: "/permit", ReadOnly: true}}}
++	apiVolumes := []corev1.Volume{secretVolume("permit", "permit", "key")}
++	projectionSpec := func(c corev1.Container, vols []corev1.Volume) map[string]interface{} {
++		raw, e := json.Marshal(map[string]interface{}{"env": c.Env, "volumeMounts": c.VolumeMounts, "volumes": vols})
++		if e != nil {
++			t.Fatal(e)
++		}
++		var spec map[string]interface{}
++		if e = json.Unmarshal(raw, &spec); e != nil {
++			t.Fatal(e)
++		}
++		return spec
++	}
++	yes := true
++	objects := []client.Object{component("rbd-hub", map[string]interface{}{"registryCoordination": cfg}), hub,
++		component("rbd-app-ui", projectionSpec(console, consoleVolumes)), component("rbd-api", projectionSpec(api, apiVolumes)),
++		&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "control", Namespace: testNamespace}, Immutable: &yes, Data: map[string][]byte{"key": key, "console.json": document}},
++		&corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "permit", Namespace: testNamespace}, Immutable: &yes, Data: map[string][]byte{"key": permit}},
++		&appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "rbd-app-ui", Namespace: testNamespace}, Spec: appsv1.DeploymentSpec{Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{Containers: []corev1.Container{console}, Volumes: consoleVolumes}}}},
++		&appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "rbd-api", Namespace: testNamespace}, Spec: appsv1.DeploymentSpec{Template: corev1.PodTemplateSpec{Spec: corev1.PodSpec{Containers: []corev1.Container{api}, Volumes: apiVolumes}}}},
++	}
++	return newClient(t, objects...), objects
++}
++
++func secretVolume(name, secret, key string) corev1.Volume {
++	return corev1.Volume{Name: name, VolumeSource: corev1.VolumeSource{Secret: &corev1.SecretVolumeSource{SecretName: secret, Items: []corev1.KeyToPath{{Key: key, Path: key}}}}}
++}
++
++func newClient(t *testing.T, objects ...client.Object) client.Client {
++	t.Helper()
++	scheme := runtime.NewScheme()
++	if err := corev1.AddToScheme(scheme); err != nil {
++		t.Fatal(err)
++	}
++	if err := appsv1.AddToScheme(scheme); err != nil {
++		t.Fata
+```
+
+**File**: `test-manifest.json` (modified, +34/-0)
+```diff
+@@ -5433,6 +5433,23 @@
        "test_type": "regression",
        "status": "active"
      },
 +    {
-+      "id": "rainbond.builder.build-observability",
-+      "title": "Build startup status, silence reminders and resilient log collection",
-+      "title_zh": "Build startup status, silence reminders and resilient log collection",
++      "id": "rainbond.database.required-language-migration",
++      "title": "Required language schema migration fails closed and supports retry",
++      "title_zh": "Required language schema migration fails closed and supports retry",
 +      "interface_type": "workflow",
-+      "interface": "builder.job.ExecJob",
++      "interface": "mysql.Manager.CheckTable",
 +      "code_paths": [
-+        "builder/job/job.go",
-+        "builder/job/observability.go",
-+        "builder/job/log_stream.go"
++        "db/mysql/mysql.go"
 +      ],
 +      "tests": [
 +        {
-+          "path": "builder/job/observability_test.go"
++          "path": "db/mysql/required_schema_test.go"
 +        }
 +      ],
 +      "test_type": "regression",
 +      "status": "active"
 +    },
      {
-       "id": "rainbond.builder.build-pod-resources",
-       "title": "Build pod CPU and memory from chaos environment",
-@@ -4311,6 +4330,24 @@
+       "id": "rainbond.delivery.default-publish-registry",
+       "title": "Publish delivery artifacts to the configured registry instead of read-only sources",
+@@ -11785,6 +11802,23 @@
        "test_type": "regression",
        "status": "active"
      },
 +    {
-+      "id": "rainbond.cnb.build-startup-observability",
-+      "title": "CNB permission preparation logs and cancellation propagation",
-+      "title_zh": "CNB permission preparation logs and cancellation propagation",
-+      "interface_type": "workflow",
-+      "interface": "builder.build.cnb.runCNBBuildJob",
++      "id": "rainbond.upgrade.registry-coordination-preflight",
++      "title": "Block unsafe legacy registry coordination before image changes",
++      "title_zh": "Block unsafe legacy registry coordination before image changes",
++      "interface_type": "package_function",
++      "interface": "upgradepreflight.CheckRegistryCoordination",
 +      "code_paths": [
-+        "builder/build/cnb/job.go",
-+        "builder/build/cnb/build.go"
++        "pkg/upgradepreflight/registry.go"
 +      ],
 +      "tests": [
 +        {
-+          "path": "builder/build/cnb/startup_test.go"
++          "path": "pkg/upgradepreflight/registry_test.go"
 +        }
 +      ],
 +      "test_type": "regression",
 +      "status": "active"
 +    },
      {
-       "id": "rainbond.cnb.builder-image",
-       "title": "Resolve CNB builder image from environment",
+       "id": "rainbond.util.array-deduplicate",
+       "title": "Deduplicate string slices while preserving non-empty entries",
+```
+
+**File**: `test-manifest.md` (modified, +22/-0)
+```diff
+@@ -275,6 +275,7 @@
+ | rainbond.config-files.read-npmrc | 读取源码中的 npmrc 内容 | active | regression | builder/parser/code.ConfigFiles.GetNpmrcContent | builder/parser/code/config_files_test.go::TestConfigFiles_GetNpmrcContent |
+ | rainbond.config-files.read-yarnrc | 读取源码中的 yarnrc 内容 | active | regression | builder/parser/code.ConfigFiles.GetYarnrcContent | builder/parser/code/config_files_test.go::TestConfigFiles_GetYarnrcContent |
+ | rainbond.config-files.resolve-relevant-file | 为包管理器选择相关配置文件 | active | regression | builder/parser/code.ConfigFiles.GetRelevantConfigFile | builder/parser/code/config_files_test.go::TestConfigFiles_GetRelevantConfigFile |
++| rainbond.database.required-language-migration | Required language schema migration fails closed and supports retry | active | regression | mysql.Manager.CheckTable | db/mysql/required_schema_test.go |
+ | rainbond.delivery.default-publish-registry | 交付产物默认发布到平台仓库而非只读镜像源 | active | regression | api/handler/share.prepareArtifactShare | api/handler/share/artifact_share_test.go::TestArtifactShareUsesConfiguredRegistryInsteadOfSourceHost<br>api/handler/share/artifact_share_test.go::TestArtifactShareDefaultRegistryDoesNotChangeSlugDestinations |
+ | rainbond.dockerfile-build.proxy-env-inheritance | Dockerfile BuildKit proxy environment inheritance | active | regression | builder/build.buildKitProxyEnvVars | builder/build/dockerfile_build_test.go::TestBuildKitProxyEnvVars |
+ | rainbond.dockerfile-build.registry-mirror-toml | Render BuildKit TOML with optional registry mirrors | active | regression | builder/sources.buildKitTomlContent | builder/sources/buildkit_toml_test.go::TestBuildKitTomlContent<br>builder/sources/buildkit_toml_test.go::TestBuildKitTomlContentLegacyEquivalence |
+@@ -601,6 +602,7 @@
+ | rainbond.upgrade-configmap-aggregates-create-update-errors | Aggregate ConfigMap create/update errors during upgrade | active | regression | worker/appm/controller.upgradeController.upgradeConfigMap | worker/appm/controller/upgrade_test.go::TestUpgradeConfigMapErrorAggregation |
+ | rainbond.upgrade-configmap-preserves-resource-version | Use observed ConfigMap versions and retain data on failed updates | active | regression | worker/appm/controller.upgradeController.upgradeConfigMap | worker/appm/controller/upgrade_test.go::TestUpgradeConfigMapUsesCurrentVersionAndRetriesConflicts<br>worker/appm/controller/upgrade_test.go::TestUpgradeConfigMapUpdateFailurePreservesExistingData |
+ | rainbond.upgrade-service-aggregates-create-update-errors | Aggregate Service create/update errors during upgrade | active | regression | worker/appm/controller.upgradeController.upgradeService | worker/appm/controller/upgrade_test.go::TestUpgradeServiceErrorAggregation |
++| rainbond.upgrade.registry-coordination-preflight | Block unsafe legacy registry coordination before image changes | active | regression | upgradepreflight.CheckRegistryCoordination | pkg/upgradepreflight/registry_test.go |
+ | rainbond.util.array-deduplicate | 对字符串切片去重并保留非空元素 | active | regression | util.Deweight | util/comman_test.go::TestDeweight |
+ | rainbond.util.bytes-equality | 比较字节切片是否完全相等并区分 nil 情况 | active | regression | util.BytesSliceEqual | util/bytes_test.go::TestBytesSliceEqual |
+ | rainbond.util.bytes-to-string | 使用零拷贝辅助将字节切片转换为字符串 | active | regression | util.ToString | util/bytes_test.go::TestToString |
+@@ -3643,6 +3645,16 @@
+ - 代码路径: `builder/parser/code/config_files.go`
+ - 测试路径: `builder/parser/code/config_files_test.go::TestConfigFiles_GetRelevantConfigFile`
+ 
++### Required language schema migration fails closed and supports retry
++
++- Capability ID: `rainbond.database.required-language-migration`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `mysql.Manager.CheckTable`
++- 代码路径: `db/mysql/mysql.go`
++- 测试路径: `db/mysql/required_schema_test.go`
++
+ ### 交付产物默认发布到平台仓库而非只读镜像源
+ 
+ - Capability ID: `rainbond.delivery.default-publish-registry`
+@@ -6903,6 +6915,16 @@
+ - 代码路径: `worker/appm/controller/upgrade.go`
+ - 测试路径: `worker/appm/controller/upgrade_test.go::TestUpgradeServiceErrorAggregation`
+ 
++### Block unsafe legacy registry coordination before image changes
++
++- Capability ID: `rainbond.upgrade.registry-coordination-preflight`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `package_function`
++- 业务入口: `upgradepreflight.CheckRegistryCoordination`
++- 代码路径: `pkg/upgradepreflight/registry.go`
++- 测试路径: `pkg/upgradepreflight/registry_test.go`
++
+ ### 对字符串切片去重并保留非空元素
+ 
+ - Capability ID: `rainbond.util.array-deduplicate`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2799** (2026-12-08): fix: publish delivery artifacts to the managed registry (@ZhangSetSail)
-- **PR #2798** (2026-12-08): fix: retain Pod type metadata in resource center YAML (@ZhangSetSail)
-- **PR #2797** (2026-12-09): fix: pin startup identity for stopped VM snapshots (@ZhangSetSail)
-- **PR #2796** (2026-12-08): fix(cnb): verify legacy catalog when compiled defaults are used (@yangkaa)
-- **PR #2795** (2026-12-08): fix: use Aliyun tags for the BuildKit and PHP build images (@yangkaa)
-- **PR #2794** (2026-12-08): fix: surface build progress and log collection failures (@ZhangSetSail)
+- **PR #2815** (2026-12-09): fix: isolate CNB candidate release helper imports (@ZhangSetSail)
+- **PR #2814** (2026-12-09): test: bind genuine signed wrong-architecture acceptance assets (@ZhangSetSail)
+- **PR #2812** (2026-12-09): test: add real MySQL upgrade acceptance (@ZhangSetSail)
+- **PR #2810** (2026-12-09): feat: complete offline acceptance asset production inputs (@ZhangSetSail)
+- **PR #2809** (2026-12-09): fix: validate fresh CNB candidates and manual release intents (@ZhangSetSail)
+- **PR #2808** (2026-12-09): fix: verify online upgrades against target rollout evidence (@ZhangSetSail)
 
 ---
 
@@ -2918,62 +3335,69 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cnb): verify legacy catalog when compiled defaults are used
+## X. verify online upgrade results and protect in-memory MQ
 
 **RULE**:
-When implementing operations in `builder/build/cnb/automatic_default_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/controller/cluster.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2652402`: cnb): verify legacy catalog when compiled defaults are used. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `433f119c`: verify online upgrade results and protect in-memory MQ. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/build/cnb/automatic_default_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/cluster.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-// A legacy release trusts only its compiled default images; an operator override
-// of either image leaves the catalog unknown so automatic defaults stay blocked.
-func TestLegacyReleaseVerifiesOnlyCompiledDefaultImages(t *testing.T) {
-	if constants.CNBReleaseVersion != cnbruntime.LegacyRelease {
-		t.Skip("generated release pins images by digest")
+	"errors"
+	"sort"
+	"github.com/distribution/reference"
+	"github.com/goodrain/rainbond/config/configs"
+	"github.com/goodrain/rainbond/pkg/upgradepreflight"
+	"k8s.io/apimachinery/pkg/util/validation"
+	upgradeClient        k8sclient.Client
+	upgradePreflight     func(context.Context, k8sclient.Client, string) error
+	upgradeStatusHandler handler.ClusterHandler
+// Upgrade changes the requested component images. Accepted does not mean rolled out.
+	var targets map[string]string
+	decoder := json.NewDecoder(http.MaxBytesReader(w, r.Body, 64*1024))
+	if err := decoder.Decode(&targets); err != nil {
+		httputil.ReturnError(r, w, http.StatusBadRequest, "invalid upgrade targets")
+		return
 	}
-	t.Setenv("CNB_BUILDER_IMAGE", "")
-	t.Setenv("CNB_RUN_IMAGE", "")
-	for key, value := range RuntimeCapabilities().Languages {
-		if value.State != "verified" || value.Identity == "" {
-			t.Fatalf("legacy %s with compiled defaults must be verified: %+v", key, value)
-		}
+	var extra interface{}
+	if err := decoder.Decode(&extra); err != io.EOF || validateUpgradeTargets(targets) != nil {
+		httputil.ReturnError(r, w, http.StatusBadRequest, "invalid upgrade targets")
+		return
 	}
-	for _, env := range []string{"CNB_BUILDER_IMAGE", "CNB_RUN_IMAGE"} {
-		t.Run(env, func(t *testing.T) {
-			t.Setenv(env, "custom.example/changed:mutable")
-			for key, value := range RuntimeCapabilities().Languages {
-				if value.State != "unknown" || value.Identity != "" {
-					t.Fatalf("legacy %s with %s override must stay unknown: %+v", key, env, value)
-				}
-			}
-		})
+	cli := c.upgradeClient
+	if cli == nil {
+		cli = k8s.Default().K8sClient
 	}
-}
+	namespace := utils.GetenvDefault("RBD_NAMESPACE", constants.Namespace)
+	if configuration := configs.Default(); configuration != nil && configuration.PublicConfig != nil && configuration.PublicConfig.RbdNamespace != "" {
+		namespace
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if constants.CNBReleaseManifestSHA256 == "" || constants.CNBReleaseLockSHA256 == "" {
-		for key, value := range capabilities.Languages {
-			if value.State != "unknown" || value.Identity != "" {
-				t.Fatalf("legacy %s was attested: %+v", key, value)
-			}
-		}
-		return
-	}
+// Upgrade 自动升级集群端的镜像
+	body := make(map[string]string)
+	err := json.NewDecoder(r.Body).Decode(&body)
+	if err != nil {
+		httputil.ReturnBcodeError(r, w, err)
+	res := make([]string, 0)
+	for k, v := range body {
+		var cpt v1alpha1.RbdComponent
+		err := k8s.Default().K8sClient.Get(context.Background(),
+			types.NamespacedName{Namespace: utils.GetenvDefault("RBD_NAMESPACE", constants.Namespace), Name: k}, &cpt)
+		if err != nil {
+			res = append(res, fmt.Sprintf(`%s获取异常%s`, k, err.Error()))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2652402` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `433f119c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
