@@ -17459,3 +17459,7 @@
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:57:19.974Z` | `hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-A5336A68` [Domain F] | Yes (`5373b1bb...`) |
 | `CYCLE-20261209-YPMY` | `2026-12-09T10:12:26.314Z` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | Yes (`d29f0e05...`) |
 | `CYCLE-20261209-YXQ4` | `2026-12-09T10:12:36.796Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13127` | Yes (`062ee7a6...`) |
+| `CYCLE-20261209-IE5M` | `2026-12-09T10:27:44.554Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`06907beb...`) |
+| `CYCLE-20261209-IGGM` | `2026-12-09T10:27:47.542Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13128` | Yes (`d2c2dd03...`) |
+| `CYCLE-20261209-IKRJ` | `2026-12-09T10:27:53.119Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13129` | Yes (`5b8b99da...`) |
+| `CYCLE-20261209-LG8F` | `2026-12-09T10:30:07.215Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13130, Rule 13131, Rule 13132` | Yes (`f901dfe1...`) |

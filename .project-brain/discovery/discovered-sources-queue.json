@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T09:57:22.877Z",
+  "updated_at": "2026-12-09T10:30:14.925Z",
   "stats": {
-    "total_discovered": 16223,
-    "approved_pending_harvest": 15419,
+    "total_discovered": 16225,
+    "approved_pending_harvest": 15420,
     "harvested_count": 0,
-    "rejected_count": 804,
+    "rejected_count": 805,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15425,
+      "COMMUNITY_AND_EXPERT": 15427,
       "OFFICIAL_DOCUMENTATION": 455,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -351308,6 +351308,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md",
         "fileName": "storybookjs-storybook-learnings.md"
+      }
+    },
+    "SRC-2B02F66ED7BA": {
+      "id": "SRC-2B02F66ED7BA",
+      "url": "http://localhost:4173/",
+      "title": "http://localhost:4173/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T10:30:14.802Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-B02A1B7FA0FB": {
+      "id": "SRC-B02A1B7FA0FB",
+      "url": "https://example.com/callback",
+      "title": "https://example.com/callback",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T10:30:14.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T10:12:44.988Z",
+  "last_updated": "2026-12-09T10:30:15.342Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126817,6 +126817,79 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9FAAF3-benchmark-accept-pdf-detail-with-hidden-.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-IGPV",
+      "directive_title": "add /blocks/apply quick-action links",
+      "source_repo": "appwrite/appwrite",
+      "source_commit": "22e4f0a2",
+      "staged_file": "11_INBOX/candidate-directives/CD-IGPV-add-blocks-apply-quick-action-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IL0O",
+      "directive_title": "hide restore terminal state until source snapshot pin is released",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "59719add",
+      "staged_file": "11_INBOX/candidate-directives/CD-IL0O-hide-restore-terminal-state-until-source-snapshot-pin-is-released.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-LK6A",
+      "directive_title": "Identity Verification for Concurrent File-System Locks via Inode and Device Matching",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LK6A-identity-verification-for-concurrent-file-system-locks-via-inode-and-device-matc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-LK6B",
+      "directive_title": "State-Machine Precedence for Multi-Valued Process Lifecycle Statuses",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LK6B-state-machine-precedence-for-multi-valued-process-lifecycle-statuses.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-6BED86",
+      "directive_title": "Linux Zombie Process Parsing Loop Leading to Disk and CPU Exhaustion (BUG-FLOX-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "flox-flox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6BED86-linux-zombie-process-parsing-loop-leadin.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-011F2F",
+      "directive_title": "Inconsistent Service Status Flapping in Process-Compose Integration (BUG-FLOX-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "flox-flox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-011F2F-inconsistent-service-status-flapping-in-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-LMI2",
+      "directive_title": "console): add /blocks/apply quick-action links",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-LMI2-console-add-blocks-apply-quick-action-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
     }
   ]
 }

@@ -17492,3 +17492,7 @@ Every entry in this ledger must capture:
 | `learn-dom-f-a5336a68` | `project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | 2026-12-09T09:57:19.974Z |
 | `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-09T10:12:26.320Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `12bd01f6` | Multi-dimensional audit evidence | 2026-12-09T10:12:36.802Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-09T10:27:44.560Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `22e4f0a2` | Multi-dimensional audit evidence | 2026-12-09T10:27:47.548Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `59719add` | Multi-dimensional audit evidence | 2026-12-09T10:27:53.125Z |
+| `learn-github-flox-flox` | `https://github.com/flox/flox` | `a583b2b6` | Multi-dimensional audit evidence | 2026-12-09T10:30:07.221Z |

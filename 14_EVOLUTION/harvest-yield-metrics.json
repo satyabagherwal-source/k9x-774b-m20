@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T10:12:36.810Z",
-  "total_cycles_completed": 16492,
-  "total_learnings_persisted": 16492,
-  "total_rules_promoted": 14215,
+  "last_updated": "2026-12-09T10:30:07.227Z",
+  "total_cycles_completed": 16496,
+  "total_learnings_persisted": 16496,
+  "total_rules_promoted": 14220,
   "history": [
-    {
-      "timestamp": "2026-12-08T20:42:21.174Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:52:42.392Z",
-      "repository": "ricursiveAI/Ripple-65B-Preview",
-      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:52:57.478Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T21:03:26.055Z",
-      "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T21:03:36.963Z",
       "repository": "gardener/gardener",
@@ -1403,6 +1375,34 @@
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:27:44.566Z",
+      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:27:47.554Z",
+      "repository": "appwrite/appwrite",
+      "learningId": "learn-github-appwrite-appwrite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:27:53.131Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T10:30:07.227Z",
+      "repository": "flox/flox",
+      "learningId": "learn-github-flox-flox",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T10:12:45.337Z",
+  "last_updated": "2026-12-09T10:30:15.624Z",
   "total_records": 3695,
   "domains": {
     "A": {
@@ -20963,8 +20963,8 @@
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "repository": "flox/flox",
-      "content_hash": "0a89c511c41495c7728cc63b30beb95d44db0b4b15df09eb2f85e17a78ccb97e",
-      "created_at": "2026-12-08T01:08:01.285Z"
+      "content_hash": "e09aea2835af1d7f247e0065d66d2ba3676fbf72f811fc7e4a684e1a364a5776",
+      "created_at": "2026-12-09T10:30:08.343Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-learnings-core-invariants",
@@ -20972,8 +20972,8 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-learnings-architecture-intelligence-flox-flox-learnings-core-invariant.md",
       "repository": "flox-flox-learnings",
-      "content_hash": "537f0cddaf4db4653e6bab44291e83dfeaa153c749cc3618cd9d2e827643e736",
-      "created_at": "2026-12-08T01:08:59.690Z"
+      "content_hash": "ab1576f851865d4b41a9790d81893edd8d31440b3dcd7931ce63a6a660c625cc",
+      "created_at": "2026-12-09T10:30:13.135Z"
     },
     "DOM-D-8240E8AC": {
       "record_id": "DOM-D-8240E8AC",
@@ -32420,8 +32420,8 @@
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "repository": "appwrite/appwrite",
-      "content_hash": "f4efb39371542c6d233ac891c4f4f48dbd90f19a465000738f02fa69534e2ad5",
-      "created_at": "2026-12-06T07:59:16.272Z"
+      "content_hash": "7590946642922e0a2b597cfc67e1a531d4c216f69ae46a7f717c51fb5b8d04a3",
+      "created_at": "2026-12-09T10:27:48.149Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-core-inva",
@@ -32524,8 +32524,8 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-learnings-technical-construction-intelligence-appwrite-appwrit.md",
       "repository": "appwrite-appwrite-learnings",
-      "content_hash": "2ddaa23228f2dc450e478da0c977babc33a41de46c2d0bdc682d56aa45b491ae",
-      "created_at": "2026-12-06T07:59:21.767Z"
+      "content_hash": "e1e323db5e1c394563f9f69e4cf94a5ad3b472389bd0d15dd1124f243ae44326",
+      "created_at": "2026-12-09T10:30:15.624Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "record_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -34834,8 +34834,8 @@
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "a719879c879bfe5c88d1713ae1c97aacc12e32171e19bf0bc26cb1207734d8bb",
-      "created_at": "2026-12-06T00:57:34.760Z"
+      "content_hash": "4f505313830dd47e0e50ccd34da3a36c6d20586bafcc94913df084d60f0ef925",
+      "created_at": "2026-12-09T10:27:53.722Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -37251,8 +37251,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-research-knowledge-intelligence-harn.md",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "content_hash": "d6a36dcfceaad77ee30ab1a50ffdb53d16cdfa02fa3411d3525b880b7c06fb9a",
-      "created_at": "2026-12-04T20:12:19.789Z"
+      "content_hash": "04596a697ef4ecc204a51f7fe42e19783e4bf4095505df3645cf674de074e36a",
+      "created_at": "2026-12-09T10:27:44.869Z"
     },
     "DOM-D-04A5E986": {
       "record_id": "DOM-D-04A5E986",
@@ -37302,8 +37302,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-learnings-research-knowledge-intelli.md",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
-      "content_hash": "9967b5650ece0224de95d0139e3439f7136df828ada965afbb1dc87076c9cd8f",
-      "created_at": "2026-12-04T20:12:41.542Z"
+      "content_hash": "ffd0b776ae3a843c4e1469a4d95724e75fdfbd48b640279d8e428d9cc83387fe",
+      "created_at": "2026-12-09T10:30:14.221Z"
     },
     "DOM-D-19E80851": {
       "record_id": "DOM-D-19E80851",

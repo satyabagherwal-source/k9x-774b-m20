@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "40822e67",
+    "sourceVersion": "a583b2b6",
     "license": "GPL-2.0",
-    "contentHash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
-    "lastHarvestedAt": "2026-12-08T01:08:00.839Z",
+    "contentHash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
+    "lastHarvestedAt": "2026-12-09T10:30:07.221Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "0432522f",
+    "sourceVersion": "59719add",
     "license": "Apache-2.0",
-    "contentHash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
-    "lastHarvestedAt": "2026-12-08T07:38:55.107Z",
+    "contentHash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
+    "lastHarvestedAt": "2026-12-09T10:27:53.125Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -10323,10 +10323,10 @@
     "repository": "appwrite/appwrite",
     "platform": "github",
     "sourceUrl": "https://github.com/appwrite/appwrite",
-    "sourceVersion": "c5e48045",
+    "sourceVersion": "22e4f0a2",
     "license": "BSD-3-Clause",
-    "contentHash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
-    "lastHarvestedAt": "2026-12-06T07:59:15.727Z",
+    "contentHash": "d2c2dd035582b3a58e889d3b519cbbbd45ef09c97df76d52bc597885eab56a10",
+    "lastHarvestedAt": "2026-12-09T10:27:47.548Z",
     "learningId": "learn-github-appwrite-appwrite"
   },
   "expo-expo": {
@@ -13035,8 +13035,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
     "license": "Open-Source",
-    "contentHash": "0da0d7393b00b8d3c43f2602b13a176e8159b337870b0cc7c20590e9f8d0350e",
-    "lastHarvestedAt": "2026-12-04T20:12:19.504Z",
+    "contentHash": "06907beba26183faf2824690df63c47e5652bf7495c10c5d4c698252cf5eaa6d",
+    "lastHarvestedAt": "2026-12-09T10:27:44.560Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted"
   },
   "itsdecodingai-llm-twin-course": {

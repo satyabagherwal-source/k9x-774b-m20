@@ -4,22 +4,22 @@
 {
   "source_repository": "appwrite/appwrite",
   "source_url": "https://github.com/appwrite/appwrite",
-  "source_version": "c5e48045",
+  "source_version": "22e4f0a2",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-06T07:59:16.022Z",
+  "timestamp": "2026-12-09T10:27:47.878Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-appwrite-appwrite",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `c5e48045`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-06T07:59:16.022Z`  
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `22e4f0a2`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-09T10:27:47.878Z`  
 > **Learning ID**: `learn-github-appwrite-appwrite`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `appwrite/appwrite` (Commit: `c5e48045`)
+- **Target Repository**: `appwrite/appwrite` (Commit: `22e4f0a2`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T07:59:14.282Z  
+> **Harvest Timestamp**: 2026-12-09T10:27:43.729Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58892 stars
+- **Stars / Engagement**: 58962 stars
 
 ---
 
@@ -70,6 +70,8 @@ PROVENANCE_END -->
         emailCertificates: null,
         forceHttps: null,
         opensslKey: null,
+        databasePassword: null,
+        clickhousePassword: null,
         topology: null,
         accountName: null,
         accountEmail: null,
@@ -138,6 +140,8 @@ PROVENANCE_END -->
         const sanitizedPayload = payload ? { ...payload } : null;
         if (sanitizedPayload) {
             delete sanitizedPayload.opensslKey;
+            delete sanitizedPayload.databasePassword;
+            delete sanitizedPayload.clickhousePassword;
             delete sanitizedPayload.accountPassword;
         }
         const lock = {
@@ -2097,402 +2101,840 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5e48045` (2026-12-06)
-**Commit Message**: Merge pull request #16631 from appwrite/fix/rust-users-mfa-mqtt-revoke
+### Incident Patch 1: `6e5d60b5` (2026-12-09)
+**Commit Message**: feat(console): add /blocks/apply quick-action links
 
-fix(rust): revoke a user's MQTT connections when an admin changes their MFA
-
-**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
-```diff
-@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
-     action: action
- );
- 
--/// `PATCH /v1/users/:userId/mfa`.
-+/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
-+/// short of factors no longer authorizes them.
- pub async fn action(context: &mut Context) -> Result<Response> {
-     let user_id = context.required_str("userId", &uid())?;
-     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
-     let user = base::user_for_change(context, &user_id, &[]).await?;
-     let mut updates = Document::default();
-     updates.put("mfa", DbValue::Bool(mfa));
-     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
-+    context.mqtt_revoke(&user.id).await;
-     context.event_param("userId", user.id.clone());
-     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
- }
-```
-
-**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
-```diff
-@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
-     rig.done();
- }
- 
-+#[utopia_async::test]
-+async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
-+    let rig = Rig::new("mfa-mqtt").await;
-+
-+    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
-+    assert_eq!(envelope["status"], 200, "{envelope}");
-+    let published = envelope["effects"]["pubsub"].as_array().unwrap();
-+    assert!(
-+        published
-+            .iter()
-+            .any(|p| p["channel"] == "mqtt" && p["message"]["action"] == "revoke" && p["message"]["userId"] == "u2"),
-+        "{published:?}"
-+    );
-+    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
-+
-+    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
-+    assert_eq!(status, 200, "{body}");
-+    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
-+    rig.done();
-+}
-+
- /// One write route, the request the tests make to it, and the keys under which a dry run and
- /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
- /// are compared by shape, as are the times each took as now.
-```
-
----
-
-### Incident Patch 2: `67ee3787` (2026-12-06)
-**Commit Message**: fix(rust): revoke a user's MQTT connections when an admin changes their MFA
-
-PHP's PATCH /v1/users/:userId/mfa revokes the user's MQTT connections
-(9b0891821b): a session left short of factors no longer authorizes them.
-The Rust route never did. Cloud's write shadow found it, comparing the
-messages each side would publish for the same write.
+Operators can open one link that lists the projects, organization and
+accounts to block, untick any, and apply them all after one confirm.
+Projects that already carry a block start unticked. The abuse report
+links each open abuser here.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/appwrite/users/src/http/users/mfa/update.rs` (modified, +3/-1)
+**File**: `apps/console/e2e/console.mocked.blocks-apply.spec.ts` (added, +175/-0)
 ```diff
-@@ -24,14 +24,16 @@ pub const ROUTE: Route = route!(
-     action: action
- );
- 
--/// `PATCH /v1/users/:userId/mfa`.
-+/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
-+/// short of factors no longer authorizes them.
- pub async fn action(context: &mut Context) -> Result<Response> {
-     let user_id = context.required_str("userId", &uid())?;
-     let mfa = php::truthy(&context.required("mfa", &Boolean::STRICT)?);
-     let user = base::user_for_change(context, &user_id, &[]).await?;
-     let mut updates = Document::default();
-     updates.put("mfa", DbValue::Bool(mfa));
-     let user = base::update_user(context, &user.id, updates, &[base::TARGETS]).await?;
-+    context.mqtt_revoke(&user.id).await;
-     context.event_param("userId", user.id.clone());
-     Ok(context.ok(&UserModel { user: &user, render: context.render() }))
- }
-```
-
-**File**: `crates/appwrite/users/tests/shadow_writes.rs` (modified, +21/-0)
-```diff
-@@ -1213,6 +1213,27 @@ async fn a_dry_run_of_a_create_gets_php_s_ids_and_a_delete_reads_the_documents_t
-     rig.done();
- }
- 
-+#[utopia_async::test]
-+async fn an_mfa_change_revokes_the_users_mqtt_connections_and_a_dry_run_records_it() {
-+    let rig = Rig::new("mfa-mqtt").await;
+@@ -0,0 +1,175 @@
++import type { Page, Route } from '@playwright/test'
++import { expect, test } from './fixtures'
++import { env } from './config/env'
++import { appwriteApiPath } from './helpers/appwrite-url'
 +
-+    let envelope = rig.dry_run("PATCH", "/v1/users/u2/mfa", r#"{"mfa":true}"#).await;
-+    assert_eq!(envelope["status"], 200, "{envelope}");
-+    let published = envelope["effects"]["pubsub"].as_array().unwrap();
-+    assert!(
-+        published.iter().any(|p| p["channel"] == "mqtt"
-+            && p["message"]["action"] == "revoke"
-+            && p["message"]["userId"] == "u2"),
-+        "{published:?}"
-+    );
-+    assert!(!effects(&rig.shadow_redis).iter().any(|c| c.starts_with("PUBLISH")), "the dry run published");
++/**
++ * `/blocks/apply` quick-action links from the abuse report.
++ *
++ * Blocking needs a console account with the `impersonator` flag, which no
++ * public API can grant, so the Appwrite API is mocked at the network layer.
++ */
 +
-+    let (status, body, _, _) = rig.live("PATCH", "/v1/users/u2/mfa", r#"{"mfa":false}"#).await;
-+    assert_eq!(status, 200, "{body}");
-+    assert!(effects(&rig.live_redis).contains(&"PUBLISH mqtt".to_owned()), "{:?}", effects(&rig.live_redis));
-+    rig.done();
++const OPERATOR = {
++  $id: 'operator0000000000001',
++  name: 'Ops Operator',
++  email: 'operator@appwrite.io',
++  impersonator: true,
 +}
 +
- /// One write route, the request the tests make to it, and the keys under which a dry run and
- /// the write each hold a value of their own (a generated id, a salted hash, a secret): those
- /// are compared by shape, as are the times each took as now.
++const PROJECT = 'abuseproject0000001'
++const BLOCKED_PROJECT = 'abuseproject0000002'
++const ORG = 'abuseorg00000000001'
++const USER = 'abuseuser0000000001'
++
++function userResponse(overrides: Record<string, unknown>) {
++  const now = new Date().toISOString()
++  return {
++    $createdAt: now,
++    $updatedAt: now,
++    registration: now,
++    status: true,
++    labels: [],
++    passwordUpdate: now,
++    phone: '',
++    emailVerification: true,
++    phoneVerification: false,
++    mfa: false,
++    prefs: {},
++    targets: [],
++    accessedAt: now,
++    ...overrides,
++  }
++}
++
++function blockResponse(projectId: string, reason: string) {
++  return {
++    $createdAt: new Date().toISOString(),
++    resourceType: 'projects',
++    resourceId: '',
++    projectId,
++    projectName: 'Phishing kit',
++    organizationName: 'Personal projects',
++    reason,
++    mode: 'full',
++    expiredAt: null,
++  }
++}
++
++function corsHeaders(route: Route): Record<string, string> {
++  const request = route.request()
++  const origin = request.headers()['origin'] ?? 'http://localhost:4173'
++  const requested = request.headers()['access-control-request-headers']
++  return {
++    'access-control-allow-origin': origin,
++    'access-control-allow-credentials': 'true',
++    'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
++    'access-control-allow-headers':
++      requested ?? 'content-type,x-appwrite-project,x-appwrite-response-format',
++  }
++}
++
++type Calls = { method: string; path: string; body: Record<string, unknown> }[]
++
++async function mockAppwriteApi(page: Page, calls: Calls) {
++  await page.route(`${env.VITE_APPWRITE_ENDPOINT}/**`, async (route) => {
++    const request = route.request()
++    const headers = corsHeaders(route)
++    if (request.method() === 'OPTIONS') {
++      await route.fulfill({ status: 204, headers })
++      return
++    }
++    const json = (status: number, body: unknown) =>
++      route.fulfill({
++        status,
++        headers: { ...headers, 'content-type': 'application/json' },
++        body: JSON.stringify(body),
++      })
++
++    const path = appwriteApiPath(request.url())
++    const method = request.method()
++
++    if (method === 'GET' && path === '/account') {
++      return json(200, userResponse(OPERATOR))
++    }
++    if (method === 'GET' && path === '/account/prefs') return json(200, {})
++    if (method === 'GET' && path === `/manager/blocks/${BLOCKED_PROJECT}`) {
++      return json(200, {
++        total: 1,
++        blocks: [blockResponse(BLOCKED_PROJECT, 'Phishing')],
++      })
++    }
++    if (method === 'GET' && path.startsWith('/manager/blocks/')) {
++      return json(200, { total: 0, blocks: [] })
++    }
++    if (method !== 'GET' && path.startsWith('/manager/')) {
++      const body = JSON.parse(request.postData() || '{}')
++      calls.push({ method, path, body })
++      if (path === '/manager/blocks') {
++        return json(201, blockResponse(String(body.projectId), String(body.reason)))
++      }
++      if (path === '/manager/organizations/status') {
++        return json(200, { $id: ORG, name: 'Personal projects', total: 1 })
++      }
++      if (path === '/manager/users/status') {
++        return json(200, userResponse({ $id: USER, status: false }))
++      }
++    }
++    return json(404, {
++      message: 'Not found',
++      code: 404,
++      type: 'general_route_not_found',
++      version: '1.0',
++    })
++  })
++}
++
++test.describe('blocks apply link (mocked API)', () => {
++  test('applies the linked blocks in order and skips blocked projects', async ({
++    page,
++  }) => {
++    const calls: Calls = []
++    await mockAppwriteApi(page, calls)
++
++    const params = new URLSearchParams({
++      projects: `${PROJECT},${BLOCKED_PROJECT}`,
++      org: ORG,
++      users: USER,
++      reason: 'Phishing (abuse report)',
++      ref: 'phishing',
++    })
++    await page.goto(`/blocks/apply?${params}`, { waitUntil: 'domcontentloaded' })
++
++    await expect(page.getByRole('heading', { name: 'Apply blocks' })).toBeVisible()
++    await expect(page.getByText('Already blocked')).toBeVisible()
++    await expect(page.locator(`[id="project:${BLOCKED_PROJECT}"]`)).not.toBeChecked()
++    await expect(page.getByLabel('Reason (optional)')).toHaveValue(
++      'Phishing (abuse report)',
++    )
++
++    await page.getByRole('button', { name: 'Apply blocks' }).click()
++    const dialog = page.getByRole('dialog')
++    await expect(dialog).
+```
+
+**File**: `apps/console/src/components/pages/blocks/apply/View.tsx` (added, +432/-0)
+```diff
+@@ -0,0 +1,432 @@
++import { useEffect, useMemo, useState } from 'react'
++import { Link, useNavigate } from '@tanstack/react-router'
++import { useQueries } from '@tanstack/react-query'
++import { toast } from 'sonner'
++import {
++  AlertCircle,
++  Building2,
++  CheckCircle2,
++  FolderX,
++  Loader2,
++  ShieldAlert,
++  UserX,
++} from 'lucide-react'
++import { BlockResourceType, type Models } from '@appwrite.io/console'
++import { useAuth } from '@/components/global/auth/RequireAuth'
++import { ConsoleLayout } from '@/components/global/layout/ConsoleLayout'
++import { EmptyState } from '@/components/global/shared/EmptyState'
++import { Badge } from '@/components/ui/badge'
++import { Button } from '@/components/ui/button'
++import { Checkbox } from '@/components/ui/checkbox'
++import {
++  Dialog,
++  DialogContent,
++  DialogDescription,
++  DialogHeader,
++  DialogTitle,
++} from '@/components/ui/dialog'
++import { Label } from '@/components/ui/label'
++import { Textarea } from '@/components/ui/textarea'
++import { isOperatorAccount, type OperatorAccount } from '@/lib/operator-account'
++import {
++  blocksQueryOptions,
++  useCreateBlocks,
++  useUpdateOrganizationStatus,
++  useUpdateUserStatus,
++} from '@/lib/react-query/hooks/manager'
++import { formatProjectNameForDisplay } from '@/lib/react-query/hooks/projects'
++import { cn } from '@/lib/utils'
++import {
++  BLOCK_APPLY_REASON_MAX,
++  buildBlockApplyPlan,
++  isInactivityPause,
++  stepKey,
++  type BlockApplySearch,
++  type BlockApplyStep,
++} from './plan'
++
++type StepState =
++  | { status: 'idle' }
++  | { status: 'running' }
++  | { status: 'done' }
++  | { status: 'failed'; message: string }
++
++const KIND_META = {
++  project: { label: 'Block project', icon: FolderX },
++  organization: { label: 'Block organization', icon: Building2 },
++  user: { label: 'Block account', icon: UserX },
++} as const
++
++const KIND_HINT = {
++  project: 'Stops the project serving requests, sites and functions.',
++  organization: 'Makes the organization read-only. Its sites answer 402.',
++  user: 'Blocks the console account and signs it out everywhere.',
++} as const
++
++function errorMessage(error: unknown): string {
++  if (error instanceof Error && error.message) return error.message
++  return String(error)
++}
++
++/**
++ * `/blocks/apply`: one confirm for every block an abuse report recommends.
++ * The link lists the targets; the operator reviews, unticks what to skip,
++ * and applies. Steps run in order: projects, organization, accounts.
++ */
++export function BlocksApplyView({ search }: { search: BlockApplySearch }) {
++  const { account: rawAccount } = useAuth()
++  const account = rawAccount as OperatorAccount | undefined
++  const navigate = useNavigate()
++
++  useEffect(() => {
++    if (!account) return
++    if (!isOperatorAccount(account)) {
++      navigate({ to: '/account', replace: true })
++    }
++  }, [account, navigate])
++
++  const steps = useMemo(() => buildBlockApplyPlan(search), [search])
++  const projectSteps = steps.filter((s) => s.kind === 'project')
++
++  // Existing blocks per project, so an already blocked project starts unticked.
++  const projectBlocks = useQueries({
++    queries: projectSteps.map((s) => blocksQueryOptions(s.id)),
++  })
++  const projectInfo = new Map<
++    string,
++    { loading: boolean; blocked: boolean; paused: boolean; meta?: Models.ManagerBlock }
++  >()
++  projectSteps.forEach((s, i) => {
++    const q = projectBlocks[i]
++    const blocks = q?.data?.blocks ?? []
++    const projectLevel = blocks.filter(
++      (b) => b.resourceType === BlockResourceType.Projects,
++    )
++    projectInfo.set(s.id, {
++      loading: !!q?.isLoading,
++      blocked: projectLevel.some((b) => !isInactivityPause(b.reason)),
++      paused: projectLevel.some((b) => isInactivityPause(b.reason)),
++      meta: blocks[0],
++    })
++  })
++
++  const [reason, setReason] = useState(
++    (search.reason ?? '').slice(0, BLOCK_APPLY_REASON_MAX),
++  )
++  const [skipped, setSkipped] = useState<Set<string>>(new Set())
++  const [states, setStates] = useState<Record<string, StepState>>({})
++  const [confirmOpen, setConfirmOpen] = useState(false)
++  const [running, setRunning] = useState(false)
++
++  // Untick projects that are already blocked, once their lookup lands.
++  const alreadyBlockedKey = projectSteps
++    .filter((s) => projectInfo.get(s.id)?.blocked)
++    .map(stepKey)
++    .join('|')
++  useEffect(() => {
++    if (!alreadyBlockedKey) return
++    setSkipped((prev) => {
++      const next = new Set(prev)
++      for (const key of alreadyBlockedKey.split('|')) next.add(key)
++      return next
++    })
++  }, [alreadyBlockedKey])
++
++  const createBlocks = useCreateBlocks()
++  const updateOrganization = useUpdateOrganizationStatus()
++  const updateUser = useUpdateUserStatus()
++
++  const selected = steps.filter((s) => !skipped.has(stepKey(s)))
++  const finished = steps.length > 0 && steps.every((s) => {
++    const st = states[stepKey(s)]?.status
++    return skipped.has(stepKey(s)) || st === 'done'
++  })
++
++  const se
+```
+
+**File**: `apps/console/src/components/pages/blocks/apply/plan.ts` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++import { parseBlockResourceIds } from '../parse-resource-ids'
++
++/**
++ * Search params of `/blocks/apply`, the page abuse reports link to.
++ *
++ * `/blocks/apply?projects=<id>,<id>&org=<teamId>&users=<userId|email>,...&reason=<text>&ref=<label>`
++ *
++ * Every param is optional; the page lists one step per ID and runs them only
++ * after the operator confirms.
++ */
++export type BlockApplySearch = {
++  /** Comma-separated project IDs to block as whole projects. */
++  projects?: string
++  /** Organization (team) ID to block. Blocking makes the organization read-only. */
++  org?: string
++  /** Comma-separated console user IDs or emails to block. */
++  users?: string
++  /** Reason recorded on every block. */
++  reason?: string
++  /** Free-text label of where the link came from, such as a report case. */
++  ref?: string
++}
++
++export type BlockApplyStepKind = 'project' | 'organization' | 'user'
++
++export type BlockApplyStep = {
++  kind: BlockApplyStepKind
++  /** Project ID, organization ID, user ID or email. */
++  id: string
++}
++
++/** Organization and user block reasons are capped at 255 characters by the API. */
++export const BLOCK_APPLY_REASON_MAX = 255
++
++/**
++ * Turn the link's params into ordered steps: projects first (stops serving at
++ * once), then the organization, then user accounts. IDs are deduplicated.
++ */
++export function buildBlockApplyPlan(search: BlockApplySearch): BlockApplyStep[] {
++  const steps: BlockApplyStep[] = []
++
++  for (const id of parseBlockResourceIds(search.projects ?? '').ids) {
++    steps.push({ kind: 'project', id })
++  }
++
++  const org = search.org?.trim()
++  if (org) steps.push({ kind: 'organization', id: org })
++
++  for (const id of parseBlockResourceIds(search.users ?? '').ids) {
++    steps.push({ kind: 'user', id })
++  }
++
++  return steps
++}
++
++export function stepKey(step: BlockApplyStep): string {
++  return `${step.kind}:${step.id}`
++}
++
++/** Inactivity pauses are Free-plan housekeeping, not abuse blocks. */
++export function isInactivityPause(reason: string | null | undefined): boolean {
++  return (reason ?? '').startsWith('Project paused due to inactivity')
++}
+```
+
+**File**: `apps/console/src/routeTree.gen.ts` (modified, +21/-1)
+```diff
+@@ -142,6 +142,7 @@ import { Route as PublicAgentAgentIdRouteImport } from './routes/_public/agent.$
+ import { Route as PublicAgentAutomationsRouteImport } from './routes/_public/agent.automations'
+ import { Route as PublicAgentSettingsRouteImport } from './routes/_public/agent.settings'
+ import { Route as PublicAuthPreviewRouteImport } from './routes/_public/auth.preview'
++import { Route as PublicBlocksApplyRouteImport } from './routes/_public/blocks_.apply'
+ import { Route as PublicDebugAuthorizeContributorPreviewRouteImport } from './routes/_public/debug.authorize-contributor-preview'
+ import { Route as PublicDebugCodeEditorPreviewRouteImport } from './routes/_public/debug.code-editor-preview'
+ import { Route as PublicDebugCommunityShareExamplesRouteImport } from './routes/_public/debug.community-share-examples'
+@@ -1224,6 +1225,11 @@ const PublicAuthPreviewRoute = PublicAuthPreviewRouteImport.update({
+   path: '/auth/preview',
+   getParentRoute: () => PublicRoute,
+ } as any)
++const PublicBlocksApplyRoute = PublicBlocksApplyRouteImport.update({
++  id: '/blocks_/apply',
++  path: '/blocks/apply',
++  getParentRoute: () => PublicRoute,
++} as any)
+ const PublicDebugAuthorizeContributorPreviewRoute =
+   PublicDebugAuthorizeContributorPreviewRouteImport.update({
+     id: '/debug/authorize-contributor-preview',
+@@ -4007,6 +4013,7 @@ export interface FileRoutesByFullPath {
+   '/agent/automations': typeof PublicAgentAutomationsRouteWithChildren
+   '/agent/settings': typeof PublicAgentSettingsRouteWithChildren
+   '/auth/preview': typeof PublicAuthPreviewRoute
++  '/blocks/apply': typeof PublicBlocksApplyRoute
+   '/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
+   '/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
+   '/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
+@@ -4539,6 +4546,7 @@ export interface FileRoutesByTo {
+   '/account/sessions': typeof PublicAccountSessionsRoute
+   '/agent/$agentId': typeof PublicAgentAgentIdRoute
+   '/auth/preview': typeof PublicAuthPreviewRoute
++  '/blocks/apply': typeof PublicBlocksApplyRoute
+   '/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
+   '/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
+   '/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
+@@ -5029,6 +5037,7 @@ export interface FileRoutesById {
+   '/_public/agent/automations': typeof PublicAgentAutomationsRouteWithChildren
+   '/_public/agent/settings': typeof PublicAgentSettingsRouteWithChildren
+   '/_public/auth/preview': typeof PublicAuthPreviewRoute
++  '/_public/blocks_/apply': typeof PublicBlocksApplyRoute
+   '/_public/debug/authorize-contributor-preview': typeof PublicDebugAuthorizeContributorPreviewRoute
+   '/_public/debug/code-editor-preview': typeof PublicDebugCodeEditorPreviewRoute
+   '/_public/debug/community-share-examples': typeof PublicDebugCommunityShareExamplesRoute
+@@ -5569,6 +5578,7 @@ export interface FileRouteTypes {
+     | '/agent/automations'
+     | '/agent/settings'
+     | '/auth/preview'
++    | '/blocks/apply'
+     | '/debug/authorize-contributor-preview'
+     | '/debug/code-editor-preview'
+     | '/debug/community-share-examples'
+@@ -6101,6 +6111,7 @@ export interface FileRouteTypes {
+     | '/account/sessions'
+     | '/agent/$agentId'
+     | '/auth/preview'
++    | '/blocks/apply'
+     | '/debug/authorize-contributor-preview'
+     | '/debug/code-editor-preview'
+     | '/debug/community-share-examples'
+@@ -6590,6 +6601,7 @@ export interface FileRouteTypes {
+     | '/_public/agent/automations'
+     | '/_public/agent/settings'
+     | '/_public/auth/preview'
++    | '/_public/blocks_/apply'
+     | '/_public/debug/authorize-contributor-preview'
+     | '/_public/debug/code-editor-preview'
+     | '/_public/debug/community-share-examples'
+@@ -8000,6 +8012,13 @@ declare module '@tanstack/react-router' {
+       preLoaderRoute: typeof PublicAuthPreviewRouteImport
+       parentRoute: typeof PublicRoute
+     }
++    '/_public/blocks_/apply': {
++      id: '/_public/blocks_/apply'
++      path: '/blocks/apply'
++      fullPath: '/blocks/apply'
++      preLoaderRoute: typeof PublicBlocksApplyRouteImport
++      parentRoute: typeof PublicRoute
++    }
+     '/_public/debug/authorize-contributor-preview': {
+       id: '/_public/debug/authorize-contributor-preview'
+       path: '/debug/authorize-contributor-preview'
+@@ -12961,6 +12980,7 @@ interface PublicRouteChildren {
+   PublicSalesRoute: typeof PublicSalesRoute
+   PublicUpgradeRoute: typeof PublicUpgradeRoute
+   PublicAuthPreviewRoute: typeof PublicAuthPreviewRoute
++  PublicBlocksApplyRoute: typeof PublicBlocksApplyRoute
+   PublicDebugAuthorizeContributorPreviewRoute: typeof PublicDebugAuthorizeContributorPreviewRoute
+   PublicDebugCodeEditorPreviewRoute: typeof PublicDebugCodeEditorPreviewRoute
+   PublicDebugCommunityShareExamplesRoute: typeof PublicDebugCommunityShareExamplesRoute
+@@ -13
+```
+
+**File**: `apps/console/src/routes/_public/blocks_.apply.tsx` (added, +33/-0)
+```diff
+@@ -0,0 +1,33 @@
++import { createFileRoute } from '@tanstack/react-router'
++import { z } from 'zod'
++import { RequireAuth } from '@/components/global/auth/RequireAuth'
++import { BlocksApplyView } from '@/components/pages/blocks/apply/View'
++import { pageTitle } from '@/lib/utils/page-title'
++
++const blocksApplySearchSchema = z.object({
++  projects: z.string().trim().min(1).optional(),
++  org: z.string().trim().min(1).optional(),
++  users: z.string().trim().min(1).optional(),
++  reason: z.string().trim().min(1).optional(),
++  ref: z.string().trim().min(1).optional(),
++})
++
++/**
++ * `/blocks/apply?projects=<id>,<id>&org=<teamId>&users=<id|email>&reason=<text>&ref=<label>`:
++ * the quick-action link the abuse report gives for each open abuser.
++ * Nothing runs until an operator confirms on the page.
++ */
++export const Route = createFileRoute('/_public/blocks_/apply')({
++  validateSearch: blocksApplySearchSchema,
++  component: BlocksApplyPage,
++  head: () => ({ meta: [{ title: pageTitle('Apply blocks') }] }),
++})
++
++function BlocksApplyPage() {
++  const search = Route.useSearch()
++  return (
++    <RequireAuth>
++      <BlocksApplyView search={search} />
++    </RequireAuth>
++  )
++}
+```
+
+**File**: `apps/console/tests/unit/blocks-apply-plan.test.ts` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++import { describe, expect, test } from 'bun:test'
++import {
++  buildBlockApplyPlan,
++  isInactivityPause,
++  stepKey,
++} from '@/components/pages/blocks/apply/plan'
++
++describe('buildBlockApplyPlan', () => {
++  test('orders projects, then the organization, then users', () => {
++    const steps = buildBlockApplyPlan({
++      users: 'u1,a@b.co',
++      org: 'org1',
++      projects: 'p1, p2',
++    })
++    expect(steps.map(stepKey)).toEqual([
++      'project:p1',
++      'project:p2',
++      'organization:org1',
++      'user:u1',
++      'user:a@b.co',
++    ])
++  })
++
++  test('deduplicates IDs and ignores blank params', () => {
++    const steps = buildBlockApplyPlan({ projects: 'p1 p1\np2', org: '  ', users: '' })
++    expect(steps.map(stepKey)).toEqual(['project:p1', 'project:p2'])
++  })
++
++  test('returns no steps for an empty link', () => {
++    expect(buildBlockApplyPlan({})).toEqual([])
++  })
++})
++
++describe('isInactivityPause', () => {
++  test('matches Free-plan inactivity pauses only', () => {
++    expect(isInactivityPause('Project paused due to inactivity')).toBe(true)
++    expect(isInactivityPause('Phishing')).toBe(false)
++    expect(isInactivityPause(null)).toBe(false)
++  })
++})
 ```
 
 ---
 
-### Incident Patch 3: `e6038d7a` (2026-12-06)
-**Commit Message**: Merge pull request #16628 from appwrite/fix/database-10-4-filter-signatures
+### Incident Patch 2: `84b65e6f` (2026-12-09)
+**Commit Message**: Merge pull request #16882 from appwrite/fix/oauth2-scope-delimiter
 
-fix(database): sign the default filters at utopia-php/database 10.4.0's lines
+fix(oauth2): send Etsy and WordPress scopes as one space-separated value
 
-**File**: `composer.json` (modified, +1/-1)
+**File**: `src/Appwrite/Auth/OAuth2/Etsy.php` (modified, +1/-1)
 ```diff
-@@ -151,7 +151,7 @@
-         "ext-sockets": "*",
-         "appwrite/php-runtimes": "0.20.*",
-         "appwrite/php-clamav": "2.0.*",
--        "utopia-php/database": "^10.3.9",
-+        "utopia-php/database": "^10.4.0",
-         "mustangostang/spyc": "0.6.*",
-         "dragonmantank/cron-expression": "3.4.*",
-         "chillerlan/php-qrcode": "4.3.*",
+@@ -49,7 +49,7 @@ public function getLoginURL(): string
+             'redirect_uri' => $this->callback,
+             'response_type' => 'code',
+             'state' => \json_encode($this->withPKCEState($this->state)),
+-            'scope' => $this->scopes,
++            'scope' => \implode(' ', $this->getScopes()),
+             'code_challenge' => $this->getPKCEChallenge(),
+             'code_challenge_method' => 'S256',
+         ]);
 ```
 
-**File**: `composer.lock` (modified, +8/-8)
+**File**: `src/Appwrite/Auth/OAuth2/WordPress.php` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@
-         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
-         "This file is @generated automatically"
-     ],
--    "content-hash": "1678c6eb03acbded1e2b8d90dcbe449f",
-+    "content-hash": "417d443b4aaac4d1cd44414827918580",
-     "packages": [
-         {
-             "name": "adhocore/jwt",
-@@ -4412,16 +4412,16 @@
-         },
-         {
-             "name": "utopia-php/database",
--            "version": "10.3.11",
-+            "version": "10.4.0",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/utopia-php/database.git",
--                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b"
-+                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/utopia-php/database/zipball/a95e87e8faef6d0571a90d072712dc5a83ad504b",
--                "reference": "a95e87e8faef6d0571a90d072712dc5a83ad504b",
-+                "url": "https://api.github.com/repos/utopia-php/database/zipball/5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
-+                "reference": "5f7d1c9825b0e71b2a512b0e21c6ce0f3c1abef5",
-                 "shasum": ""
-             },
-             "require": {
-@@ -4479,10 +4479,10 @@
-             ],
-             "support": {
-                 "issues": "https://github.com/utopia-php/database/issues",
--                "source": "https://github.com/utopia-php/database/tree/10.3.11"
-+                "source": "https://github.com/utopia-php/database/tree/10.4.0"
-             },
--            "time": "2026-12-04T20:27:12+00:00",
--            "published-time": "2026-12-04T20:27:20+00:00"
-+            "time": "2026-12-05T17:42:18+00:00",
-+            "published-time": "2026-12-05T18:23:47+00:00"
-         },
-         {
-             "name": "utopia-php/mongo",
-```
-
-**File**: `crates/appwrite/core/src/database/filters.rs` (modified, +3/-3)
-```diff
-@@ -685,16 +685,16 @@ pub(crate) mod tests {
-     }
- 
-     /// A document's cache key with every filter registered, as PHP
--    /// (utopia-php/database 10.3.9) computes it: recorded from
-+    /// (utopia-php/database 10.4.0) computes it: recorded from
-     /// `Database::getCacheKeys('users', 'u1')` with these filters loaded
-     /// from CE's path ([`FILTERS_PHP`]) and from Cloud's ([`VENDOR`]). A
-     /// changed signature changes the key; registering another path replaces
-     /// the signatures.
-     #[test]
-     fn cache_keys_match_php() {
-         serial(async {
--            let ce = "default-cache-:appwrite:_1::collection:users:u1:d054b9e27abe35cb96a482a515106fa7";
--            let vendor = "default-cache-:appwrite:_1::collection:users:u1:587e11645fcb649a8d29190efb96709a";
-+            let ce = "default-cache-:appwrite:_1::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b";
-+            let vendor = "default-cache-:appwrite:_1::collection:users:u1:cf7b6c3503526b182c3fc2ab42415570";
-             assert_eq!(cache_key(FILTERS_PHP).await, ce);
-             assert_eq!(cache_key(VENDOR).await, vendor);
-             assert_eq!(cache_key(FILTERS_PHP).await, ce);
-```
-
-**File**: `crates/appwrite/core/src/database/mod.rs` (modified, +4/-4)
-```diff
-@@ -468,21 +468,21 @@ mod tests {
-                 [
-                     "default-cache-console:appwrite:_console::collection:projects",
-                     "default-cache-console:appwrite:_console::collection:projects:p1",
--                    "default-cache-console:appwrite:_console::collection:projects:p1:d054b9e27abe35cb96a482a515106fa7",
-+                    "default-cache-console:appwrite:_console::collection:projects:p1:2c1d696dcfac0af84157b09a8f94d85b",
-                 ]
-             );
-             assert_eq!(
-                 keys(db.cache_keys("users", Some("u1"), &[]).await.unwrap()),
-                 [
-                     "default-cache-database_db_main:appwrite:_7::collection:users",
-                     "default-cache-database_db_main:appwrite:_7::collection:users:u1",
--                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7",
-+                    "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b",
-                 ]
-             );
-             let selects = ["name".to_owned(), "$id".to_owned()];
-             assert_eq!(
-                 db.cache_keys("users", Some("u1"), &selects).await.unwrap().2,
--                "default-cache-database_db_main:appwrite:_7::collection:users:u1:5d15d4c2c0bee345155810abb7ee6ec5"
-+                "default-cache-database_db_main:appwrite:_7::collection:users:u1:9472919e216ce00d4cafbf9a99d131e7"
-             );
-             assert_eq!(
-                 db.query_cache_key("users", None).await.unwrap(),
-@@ -495,7 +495,7 @@ mod tests {
-                 db.skip_filters(Some(skipped.as_slice()), db.cache_keys("users", Some("u1"), &[])).await.unwrap();
-             assert_eq!(
-                 hash,
--                "default-cache-database_db_main:appwrite:_7::collection:users:u1:d054b9e27abe35cb96a482a515106fa7"
-+                "default-cache-database_db_main:appwrite:_7::collection:users:u1:2c1d696dcfac0af84157b09a8f94d85b"
-             );
-         });
+@@ -43,7 +43,7 @@ public function getLoginURL(): string
+             'client_id' => $this->appID,
+             'redirect_uri' => $this->callback,
+             'response_type' => 'code',
+-            'scope' => $this->getScopes(),
++            'scope' => \implode(' ', $this->getScopes()),
+             'state' => \json_encode($this->state)
+         ]);
      }
 ```
 
-**File**: `crates/utopia/database/src/adapter/memory/documents.rs` (modified, +3/-3)
+**File**: `tests/unit/Auth/OAuth2/EtsyTest.php` (added, +41/-0)
 ```diff
-@@ -14,7 +14,7 @@
- 
- use super::operators::{self, apply_operators};
- use super::schema::{normalize_index_value, prepend, serialize};
--use super::store::{self, array_merge, k, key_of, key_text, key_value, s};
-+use super::store::{self, array_replace, k, key_of, key_text, key_value, s};
- use super::{Ctx, Store, filter};
- use crate::collection::Collection;
- use crate::database::METADATA;
-@@ -469,7 +469,7 @@ impl Store {
-             return Err(Error::duplicate("Document already exists"));
-         }
-         let update = Self::document_to_row(ctx, &document)?;
--        let mut row = array_merge(&[&existing, &update]);
-+        let mut row = array_replace(&[&existing, &update]);
-         let new_signatures = self.row_unique_signatures(ctx, &key, &row);
-         let old_signatures = self.row_unique_signatures(ctx, &key, &existing);
-         self.check_unique_signatures(&key, &new_signatures, &old_key)?;
-@@ -629,7 +629,7 @@ impl Store {
-             } else {
-                 let mut id = Array::new();
-                 id.set(k(document::ID), s(&uid));
--                let merged = Document::from_storage(array_merge(&[
-+                let merged = Document::from_storage(array_replace(&[
-                     &self.row_to_document(&existing, None, None),
-                     &resolved,
-                     &id,
+@@ -0,0 +1,41 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Auth\OAuth2;
++
++use Appwrite\Auth\OAuth2\Etsy;
++use PHPUnit\Framework\TestCase;
++use Utopia\Client\Adapter\Curl\Client as CurlAdapter;
++use Utopia\Client\Client;
++
++final class EtsyTest extends TestCase
++{
++    protected function setUp(): void
++    {
++        parent::setUp();
++        \putenv('_APP_OPENSSL_KEY_V1=unit-test-openssl-key');
++    }
++
++    protected function tearDown(): void
++    {
++        \putenv('_APP_OPENSSL_KEY_V1');
++        parent::tearDown();
++    }
++
++    public function testLoginURL(): void
++    {
++        $oauth2 = new Etsy(new Client(new CurlAdapter()), 'client-id', 'client-secret', 'https://example.com/callback', [], ['transactions_r']);
++
++        $url = \parse_url($oauth2->getLoginURL());
++        \parse_str((string) ($url['query'] ?? ''), $query);
++
++        $this->assertSame('www.etsy.com', $url['host']);
++        $this->assertSame('/oauth/connect', $url['path']);
++        $this->assertSame('code', $query['response_type']);
++        $this->assertSame('client-id', $query['client_id']);
++        $this->assertSame('https://example.com/callback', $query['redirect_uri']);
++        $this->assertSame('email_r profile_r transactions_r', $query['scope']);
++        $this->assertSame('S256', $query['code_challenge_method']);
++    }
++}
 ```
 
-**File**: `crates/utopia/database/src/adapter/memory/store.rs` (modified, +4/-11)
+**File**: `tests/unit/Auth/OAuth2/WordPressTest.php` (added, +29/-0)
 ```diff
-@@ -129,20 +129,13 @@ pub fn s(text: &str) -> Value {
-     Value::Str(Str::from(text))
+@@ -0,0 +1,29 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Tests\Unit\Auth\OAuth2;
++
++use Appwrite\Auth\OAuth2\WordPress;
++use PHPUnit\Framework\TestCase;
++use Utopia\Client\Adapter\Curl\Client as CurlAdapter;
++use Utopia\Client\Client;
++
++final class WordPressTest extends TestCase
++{
++    public function testLoginURL(): void
++    {
++        $oauth2 = new WordPress(new Client(new CurlAdapter()), 'client-id', 'client-secret', 'https://example.com/callback', ['success' => 'https://example.com'], ['global']);
++
++        $url = \parse_url($oauth2->getLoginURL());
++        \parse_str((string) ($url['query'] ?? ''), $query);
++
++        $this->assertSame('public-api.wordpress.com', $url['host']);
++        $this->assertSame('/oauth2/authorize', $url['path']);
++        $this->assertSame('code', $query['response_type']);
++        $this->assertSame('client-id', $query['client_id']);
++        $this->assertSame('https://example.com/callback', $query['redirect_uri']);
++        $this->assertSame('auth global', $query['scope']);
++        $this->assertSame('{"success":"https:\/\/example.com"}', $query['state']);
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `6b7a4774` (2026-12-09)
+**Commit Message**: fix(worker-screenshots): use Device::write ETag and byte length directly
+
+**File**: `apps/worker-screenshots/Cargo.lock` (modified, +0/-1)
+```diff
+@@ -2955,7 +2955,6 @@ dependencies = [
+  "serde_json",
+  "sha2 0.10.9",
+  "tempfile",
+- "time",
+  "tokio",
+  "utopia-auth",
+  "utopia-cache",
+```
+
+**File**: `apps/worker-screenshots/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -39,7 +39,6 @@ utopia-validators = { path = "../../crates/utopia/validators" }
+ 
+ [dev-dependencies]
+ tempfile = "3"
+-time = "0.3"
+ tokio = { version = "1", features = ["io-util", "macros", "net", "time"] }
+ 
+ [profile.release]
+```
+
+**File**: `apps/worker-screenshots/src/storage.rs` (modified, +15/-123)
+```diff
+@@ -81,8 +81,11 @@ impl ScreenshotStorage for UtopiaScreenshotStorage {
+     }
  }
  
--/// `array_merge($a, $b)`: string keys of `$b` overwrite in place, integer
--/// keys are renumbered after `$a`'s.
--pub fn array_merge(arrays: &[&Array]) -> Array {
-+/// `array_replace($a, $b)`: every key of `$b` overwrites `$a`'s in place,
-+/// an all-digit attribute's integer key included.
-+pub fn array_replace(arrays: &[&Array]) -> Array {
-     let mut out = Array::new();
-     for a in arrays {
-         for (key, value) in a.iter() {
--            match key {
--                KeyRef::Int(_) => {
--                    let _ = out.push(value.clone());
--                }
--                KeyRef::Str(_) => {
--                    out.set(key.to_owned(), value.clone());
--                }
--            }
-+            out.set(key.to_owned(), value.clone());
-         }
-     }
-     out
-```
-
-**File**: `crates/utopia/database/src/adapter/redis/documents.rs` (modified, +8/-15)
-```diff
-@@ -23,19 +23,12 @@ fn empty(value: Option<&Value>) -> bool {
-     value.is_none_or(|v| !v.truthy())
- }
+-/// Writes `png` to `device` and reads its hash + actual size, deleting the uploaded object if a
+-/// subsequent metadata call fails so retries never leave an unindexed orphan behind.
++/// Writes `png` to `device` and returns its path, ETag/MD5 signature, and byte size.
++///
++/// `Device::write` returns the stored object's unquoted ETag/MD5 directly, and screenshots are
++/// stored uncompressed (`algorithm = "none"`), so no follow-up `file_hash`/`file_size` roundtrips
++/// are needed and no post-write metadata failure can leave an untracked object behind.
+ async fn write_png_to_device(
+     device: &dyn Device,
+     bucket_id: &str,
+@@ -91,29 +94,14 @@ async fn write_png_to_device(
+ ) -> Result<StoredFile, String> {
+     let file_name = format!("{file_id}.png");
+     let path = bucket_file_path(device, bucket_id, &file_name);
+-    let size_original = png.len() as u64;
++    let size = png.len() as u64;
  
--/// PHP's `array_merge($a, $b)`: string keys of `b` replace those of `a`,
--/// integer keys are appended and renumbered.
--pub(super) fn array_merge(a: Array, b: Array) -> Array {
--    let mut out = Array::with_capacity(a.len() + b.len());
--    for (k, v) in a.into_iter().chain(b) {
--        match k.as_ref() {
--            KeyRef::Int(_) => {
--                let _ = out.push(v);
--            }
--            KeyRef::Str(_) => {
--                out.set(k, v);
--            }
+-    device
++    let signature = device
+         .write(&path, Body::from(Bytes::from(png)), "image/png")
+         .await
+         .map_err(|e| format!("Screenshot failed to save: {e}"))?;
+ 
+-    let signature = match device.file_hash(&path).await {
+-        Ok(hash) => hash,
+-        Err(e) => {
+-            let _ = device.delete(&path, false).await;
+-            return Err(format!("Failed to read screenshot hash: {e}"));
 -        }
-+/// PHP's `array_replace($a, $b)`: every key of `b` replaces `a`'s, an
-+/// all-digit attribute's integer key included.
-+pub(super) fn array_replace(a: Array, b: Array) -> Array {
-+    let mut out = a;
-+    for (k, v) in b {
-+        out.set(k, v);
-     }
-     out
- }
-@@ -215,7 +208,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
-             }
-             let existing_copy = existing.array_copy();
-             let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
--            let mut merged = array_merge(existing_copy, resolved);
-+            let mut merged = array_replace(existing_copy, resolved);
-             merged.set(document::ID.into(), string(new_id.as_str()));
-             let merged = Document::new(merged)?;
-             self.enforce_unique(&col, &merged, Some(id)).await?;
-@@ -376,7 +369,7 @@ impl<C: ConnectionLike + Clone + Send + Sync + 'static> Redis<C> {
-                 let existing = surface_using(&keys, Self::decode(&payload)?);
-                 let existing_copy = existing.array_copy();
-                 let resolved = self.apply_operators(document.array_copy(), &existing_copy)?;
--                let mut merged = array_merge(existing_copy, resolved);
-+                let mut merged = array_replace(existing_copy, resolved);
-                 merged.set(document::ID.into(), string(id.as_str()));
-                 if !attribute.is_empty() {
-                     let number = |v: Option<&Value>| super::operators::numeric_or_zero(v.unwrap_or(&Value::Null));
-```
-
-**File**: `crates/utopia/database/src/adapter/sql/row.rs` (modified, +3/-6)
-```diff
-@@ -96,18 +96,15 @@ fn decode_permissions(value: &Value) -> Value {
-     php_std::json::decode_ext(json, Some(true), 512, php_std::json::Flags::NONE).unwrap_or(Value::Null)
+-    };
+-    let size_actual = match device.file_size(&path).await {
+-        Ok(size) => size,
+-        Err(e) => {
+-            let _ = device.delete(&path, false).await;
+-            return Err(format!("Failed to read screenshot size: {e}"));
+-        }
+-    };
+-
+-    Ok(StoredFile { path, signature, size_original, size_actual })
++    Ok(StoredFile { path, signature, size_original: size, size_actual: size })
  }
  
--/// `remapRow()`: integer keys and full outer join order columns dropped,
--/// `alias.column` keys renamed `alias.$attribute` (and copied bare for the
-+/// `remapRow()`: full outer join order columns dropped (an all-digit
-+/// column's integer key kept), `alias.column` keys renamed `alias.$attribute` (and copied bare for the
- /// main alias), the internal columns renamed to their attributes, the
- /// permissions decoded and the distance read as a float.
- pub(crate) fn remap_row(row: &mut Array, labels: &JoinLabels) {
-     let keys: Vec<ArrayKey> = row.keys().map(KeyRef::to_owned).collect();
-     for mut k in keys {
-         let mut name = match &k {
--            ArrayKey::Int(_) => {
--                row.remove(&k);
--                continue;
+ /// `APP_STORAGE_UPLOADS . '/app-' . $projectId`.
+@@ -357,111 +345,15 @@ mod tests {
+         let dir = tempfile::tempdir().unwrap();
+         let root = dir.path().to_str().unwrap();
+         let dev = Local::new(root);
+-        let path = bucket_file_path(&dev, "screenshots", "file1.png");
+         let png = b"\x89PNG\r\n\x1a\nhello".to_vec();
+ 
+-        dev.write(&path, Body::from(Bytes::from(png.clone())), "image/png").await.unwrap();
+-        assert!(dev.exists(&path).await.unwrap());
+-        assert_eq!(dev.file_size(&path).await.unwrap(), png.len() as u64);
+-        let hash = dev.file_hash(&path).await.unwrap();
+-        assert_eq!(hash.len(), 32);
+-
+-        assert!(dev.delete(&path, false).await.unwrap());
+-        assert!(!dev.exists(&path).await.unwrap());
+-    }
+-
+-    #[tokio::test]
+-    async fn write_png_cleans_up_object_when_metadata_read_fails() {
+-        use std::any::Any;
+-        use time::OffsetDateTime;
+-        use utopia_storage::{Error as StorageError, FileInfo, FileList, Metadata, Result as StorageResult};
+-
+-        struct FailHashDevice(Local);
+-
+-        #[async_trait]
+-        impl Device for FailHashDevice {
+-            fn kind(&self) -> DeviceType {
+-                self.0.kind()
 -            }
-+            ArrayKey::Int(_) => continue,
-             ArrayKey::Str(s) => String::from_utf8_lossy(s.as_bytes()).into_owned(),
-         };
-         if let Some(label) = labels.get(&name) {
+-            fn root(&self) -> &str {
+-                self.0.root()
+-            }
+-            fn path(&self, filename: &str) -> String {
+-                self.0.path(filename)
+-            }
+-            async fn prepare(&self, p: &str, ct: &str, c: i64, m: &mut Metadata) -> StorageResult<()> {
+-                self.0.prepare(p, ct, c, m).await
+-            }
+-            async fn upload_chunk(&self, d: Body, p: &str, ch: i64, cs: i64, m: &mut Metadata) -> StorageResult<i64> {
+-                self.0.upload_chunk(d, p, ch, cs, m).await
+-            }
+-            async fn finalize(&self, p: &str, cs: i64, m: &mut Metadata) -> StorageResult<bool> {
+-                self.0.finalize(p, cs, m).await
+-            }
+-            async fn abort(&self, p: &str, u: &str) -> StorageResult<bool> {
+-                self.0.abort(p, u).await
+-            }
+-            async fn read(
+-                &self,
+-                p: &str,
+-                o: u64,
+-                l: Option<u64>,
+-                e: Option<&str>,
+-                ms: Option<OffsetDateTime>,
+-            ) -> StorageResult<Body> {
+-                self.0.read(p, o, l, e, ms).await
+-            }
+-            async fn write(&self, p: &str, d: Body, ct: &str) -> StorageResult<String> {
+-                self.0.write(p, d, ct).await
+-            }
+-            async fn create(&self, p: &str, d: Body, ct: &str) -> StorageResult<String> {
+-                self.0.create(p, d, ct).await
+-            }
+-            async fn replace(&self, p: &str, d: Body, e: &str, ct: &str) -> StorageResult<String> {
+-                self.0.replace(p, d, e, ct).await
+-            }
+-            async fn copy(&self, s: &str, t: &str, to: Option<&dyn Device>, cs: i64) -> StorageResult<bool> {
+-                self.0.copy(s, t, to, cs).await
+-            }
+-            async fn move_file(&self, s: &str, t: &str) -> Stora
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16631** (2026-12-06): fix(rust): revoke a user's MQTT connections when an admin changes their MFA (@ChiragAgg5k)
-- **PR #16629** (closed): fix(database): keep all-digit attribute keys on read and update (@ChiragAgg5k)
-- **PR #16628** (2026-12-06): fix(database): sign the default filters at utopia-php/database 10.4.0's lines (@ChiragAgg5k)
-- **PR #16626** (2026-12-05): fix(rust): refuse a plain http origin when HTTPS is forced, except loopback (@ChiragAgg5k)
-- **PR #16624** (2026-12-05): perf(database): cast only the values casting changes (@ChiragAgg5k)
-- **PR #16623** (2026-12-05): fix(compat): make the MongoDB cases reproducible from the recorder (@ChiragAgg5k)
+- **PR #16882** (2026-12-09): fix(oauth2): send Etsy and WordPress scopes as one space-separated value (@Meldiron)
+- **PR #16881** (2026-12-09): docs(console): Appwrite 2.8.0 release (@ChiragAgg5k)
+- **PR #16880** (2026-12-09): docs(releases): reopen specs PRs from a maintainer account so the review bot approves them (@ChiragAgg5k)
+- **PR #16878** (2026-12-09): fix(rust): keep every query keyed as a map through the old-format filters (@ChiragAgg5k)
+- **PR #16877** (2026-12-09): feat(console): add /blocks/apply quick-action links (@eldadfux)
+- **PR #16874** (2026-12-09): perf(rust-shadow): fail a shadow cache swap instead of reporting a conflict (@ChiragAgg5k)
 
 ---
 
@@ -2512,33 +2954,77 @@ fix(database): sign the default filters at utopia-php/database 10.4.0's lines
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in update.rs
+## X. console): add /blocks/apply quick-action links
 
 **RULE**:
-When implementing operations in `crates/appwrite/users/src/http/users/mfa/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/console/e2e/console.mocked.blocks-apply.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5e48045`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e5d60b5`: console): add /blocks/apply quick-action links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/appwrite/users/src/http/users/mfa/update.rs`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/console/e2e/console.mocked.blocks-apply.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/// `PATCH /v1/users/:userId/mfa`. The user's MQTT connections are revoked: a session left
-/// short of factors no longer authorizes them.
-    context.mqtt_revoke(&user.id).await;
+import type { Page, Route } from '@playwright/test'
+import { expect, test } from './fixtures'
+import { env } from './config/env'
+import { appwriteApiPath } from './helpers/appwrite-url'
+
+/**
+ * `/blocks/apply` quick-action links from the abuse report.
+ *
+ * Blocking needs a console account with the `impersonator` flag, which no
+ * public API can grant, so the Appwrite API is mocked at the network layer.
+ */
+
+const OPERATOR = {
+  $id: 'operator0000000000001',
+  name: 'Ops Operator',
+  email: 'operator@appwrite.io',
+  impersonator: true,
+}
+
+const PROJECT = 'abuseproject0000001'
+const BLOCKED_PROJECT = 'abuseproject0000002'
+const ORG = 'abuseorg00000000001'
+const USER = 'abuseuser0000000001'
+
+function userResponse(overrides: Record<string, unknown>) {
+  const now = new Date().toISOString()
+  return {
+    $createdAt: now,
+    $updatedAt: now,
+    registration: now,
+    status: true,
+    labels: [],
+    passwordUpdate: now,
+    phone: '',
+    emailVerification: true,
+    phoneVerification: false,
+    mfa: false,
+    prefs: {},
+    targets: [],
+    accessedAt: now,
+    ...overrides,
+  }
+}
+
+function blockResponse(projectId: string, reason: string) {
+  return {
+    $createdAt: new Date().t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-/// `PATCH /v1/users/:userId/mfa`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5e48045` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e5d60b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T10:12:45.993Z",
+  "last_updated": "2026-12-09T10:30:16.108Z",
   "total_verified_learnings": 9267,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32966,
+  "total_items": 32979,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114194,10 +114194,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "0432522f",
-      "content_hash": "1b7628006a009620da0cd20b760b99b0a047acf08f6b85e59c4d4b6de6ecdb60",
+      "source_version": "59719add",
+      "content_hash": "20e0a141ccd09363e10a13007e9843d857fb1d67f794445bdd0897dbf9f35e9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T07:38:55.914Z"
+      "persisted_at": "2026-12-09T10:27:53.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114518,10 +114518,10 @@
       "relative_path": "08_VERIFICATION/appwrite-appwrite-verification-protocol-empirical-defect-shield-for-appwrite-app.md",
       "title": "Verification Protocol: Empirical Defect Shield for appwrite/appwrite",
       "repository": "appwrite/appwrite",
-      "source_version": "c5e48045",
-      "content_hash": "496d354d87d7e9e08e495d903100cee4592877cb7bfde284d0ba824804990558",
+      "source_version": "22e4f0a2",
+      "content_hash": "95da17e4085684c8982d20b23507245eefa60b93a35ef78a4e5ad335a15da205",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:59:16.746Z"
+      "persisted_at": "2026-12-09T10:27:48.645Z"
     },
     "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411": {
       "item_id": "candidate_directive-add-patch-cluster-consensus_state-api-to-fix-consensus-state-11411",
@@ -114591,9 +114591,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for appwrite-appwrite-learnings",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "d338764d87380949e94724dab7ce5ce4b8b4ac7513a45ef1bb1c9003cc5d1328",
+      "content_hash": "9f9643ed70ab37777786252e1e5ef5f68a417a534c115f06a84d3f4fce69b69b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T07:59:22.231Z"
+      "persisted_at": "2026-12-09T10:30:16.108Z"
     },
     "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-provablehq-snarkos-learnings-core-invariants",
@@ -251318,8 +251318,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "0432522f",
-      "content_hash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
+      "source_version": "59719add",
+      "content_hash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -251447,6 +251447,11 @@
           "number": 12905,
           "title": "wake cgo future waiters through eventfd instead of a cgo callback",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13129,
+          "title": "hide restore terminal state until source snapshot pin is released",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251454,7 +251459,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:38:54.793Z",
+      "verified_at": "2026-12-09T10:27:52.788Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252328,8 +252333,8 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "40822e67",
-      "content_hash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
+      "source_version": "a583b2b6",
+      "content_hash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
@@ -252402,6 +252407,21 @@
           "number": 12355,
           "title": "approve owner-endorsed low-risk pull requests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13130,
+          "title": "Robust Linux `/proc/[pid]/stat` Tokenization via Right-to-Left Delimiter Scanning",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13131,
+          "title": "Identity Verification for Concurrent File-System Locks via Inode and Device Matching",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13132,
+          "title": "State-Machine Precedence for Multi-Valued Process Lifecycle Statuses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252409,7 +252429,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T01:08:00.458Z",
+      "verified_at": "2026-12-09T10:30:06.888Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252451,10 +252471,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flox-flox-architecture-intelligence-flox-flox-core-invariants.md",
       "title": "Architecture Intelligence: flox/flox Core Invariants",
       "repository": "flox/flox",
-      "source_version": "40822e67",
-      "content_hash": "0a89c511c41495c7728cc63b30beb95d44db0b4b15df09eb2f85e17a78ccb97e",
+      "source_version": "a583b2b6",
+      "content_hash": "e09aea2835af1d7f247e0065d66d2ba3676fbf72f811fc7e4a684e1a364a5776",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:08:01.285Z"
+      "persisted_at": "2026-12-09T10:30:08.343Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox",
@@ -252463,10 +252483,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "b40ee0ec",
-      "content_hash": "e3f8fcc67a8af812256e003c8573a7ad63393f6d7e711b68167b7e04d99f2b4f",
+      "source_version": "a583b2b6",
+      "content_hash": "cab755d00b66435979aa116ec5a7e6d1d9f4a5d5d014760821027e07f892492f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:19:50.908Z"
+      "persisted_at": "2026-12-09T10:30:08.830Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -252514,9 +252534,9 @@
       "title": "Architecture Intelligence: flox-flox-learnings Core Invariants",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "537f0cddaf4db4653e6bab44291e83dfeaa153c749cc3618cd9d2e827643e736",
+      "content_hash": "ab1576f851865d4b41a9790d81893edd8d31440b3dcd7931ce63a6a660c625cc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T01:08:59.690Z"
+      "persisted_at": "2026-12-09T10:30:13.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-flox-flox-learnings",
@@ -252526,9 +252546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b9c03fb4c004527c0eb89c21a6cc3f288bae3b3be5ab67241e0e5f6b34b4490",
+      "content_hash": "7a1d65288147d5fb6e34b73373a2f7946457a7d031b5bd615575fa65012b19ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:20:08.699Z"
+      "persisted_at": "2026-12-09T10:30:13.631Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -284123,8 +284143,8 @@
       "slug": "appwrite-appwrite",
       "platform": "github",
       "source_url": "https://github.com/appwrite/appwrite",
-      "source_version": "c5e48045",
-      "content_hash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
+      "source_version": "22e4f0a2",
+      "content_hash": "d2c2dd035582b3a58e889d3b519cbbbd45ef09c97df76d52bc597885eab56a10",
       "dossier_path": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
       "promoted_rules": [
@@ -284172,6 +284192,11 @@
           "number": 12563,
           "title": "Empirical Invariant Guard in update.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13128,
+          "title": "add /blocks/apply quick-action links",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284179,7 +284204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T07:59:15.427Z",
+      "verified_at": "2026-12-09T10:27:47.212Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302364,10 +302389,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-appwrite-appwrite-technical-construction-intelligence-appwrite-appwrite-core-inv.md",
       "title": "Technical Construction Intelligence: appwrite/appwrite Core Invariants",
       "repository": "appwrite/appwrite",
-      "source_version": "c5e48045",
-      "content_hash": "f4efb39371542c6d233ac891c4f4f48dbd90f19a465000738f02fa69534e2ad5",
+      "source_version": "22e4f0a2",
+      "content_hash": "7590946642922e0a2b597cfc67e1a531d4c216f69ae46a7f717c51fb5b8d04a3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:16.272Z"
+      "persisted_at": "2026-12-09T10:27:48.149Z"
     },
     "learn-github-kubernetes-sigs-aws-load-balancer-controller": {
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -302647,9 +302672,9 @@
       "title": "Technical Construction Intelligence: appwrite-appwrite-learnings Core Invariants",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ddaa23228f2dc450e478da0c977babc33a41de46c2d0bdc682d56aa45b491ae",
+      "content_hash": "e1e323db5e1c394563f9f69e4cf94a5ad3b472389bd0d15dd1124f243ae44326",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:21.767Z"
+      "persisted_at": "2026-12-09T10:30:15.624Z"
     },
     "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings": {
       "item_id": "domain_intelligence-architecture-intelligence-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -310879,10 +310904,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-milvus-io-milvus-architecture-intelligence-milvus-io-milvus-core-invariants.md",
       "title": "Architecture Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "4c0f2dc7",
-      "content_hash": "a719879c879bfe5c88d1713ae1c97aacc12e32171e19bf0bc26cb1207734d8bb",
+      "source_version": "59719add",
+      "content_hash": "4f505313830dd47e0e50ccd34da3a36c6d20586bafcc94913df084d60f0ef925",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T00:57:34.760Z"
+      "persisted_at": "2026-12-09T10:27:53.722Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-milvus-io-milvus",
@@ -319432,7 +319457,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
       "source_version": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
-      "content_hash": "0da0d7393b00b8d3c43f2602b13a176e8159b337870b0cc7c20590e9f8d0350e",
+      "content_hash": "06907beba26183faf2824690df63c47e5652bf7495c10c5d4c698252cf5eaa6d",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md",
       "promoted_rules": [],
@@ -319441,7 +319466,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:12:19.164Z",
+      "verified_at": "2026-12-09T10:27:44.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319458,9 +319483,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
       "source_version": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
-      "content_hash": "d6a36dcfceaad77ee30ab1a50ffdb53d16cdfa02fa3411d3525b880b7c06fb9a",
+      "content_hash": "04596a697ef4ecc204a51f7fe42e19783e4bf4095505df3645cf674de074e36a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:12:19.789Z"
+      "persisted_at": "2026-12-09T10:27:44.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-qwen3-8-27b-opencode-adapted-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-qwen3-8-27b-opencode-adapted-lear",
@@ -319470,9 +319495,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "9967b5650ece0224de95d0139e3439f7136df828ada965afbb1dc87076c9cd8f",
+      "content_hash": "ffd0b776ae3a843c4e1469a4d95724e75fdfbd48b640279d8e428d9cc83387fe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T20:12:41.542Z"
+      "persisted_at": "2026-12-09T10:30:14.221Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-learnings-core-invariants",
@@ -328668,10 +328693,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/appwrite-appwrite-agent-contract-appwrite-appwrite-autonomous-specialist-persona.md",
       "title": "Agent Contract: appwrite/appwrite Autonomous Specialist Persona",
       "repository": "appwrite/appwrite",
-      "source_version": "c5e48045",
-      "content_hash": "afb5160feafc2f2b54a8ff1bcf8035e8c6b138679f4cadda9ff6968cad88f747",
+      "source_version": "22e4f0a2",
+      "content_hash": "9bc332b3409fa716730564e858dd3ef4bd3e65a9f6222df54d81d3fb929c1eea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:16.518Z"
+      "persisted_at": "2026-12-09T10:27:48.412Z"
     },
     "rule-9768": {
       "learning_id": "rule-9768",
@@ -328757,9 +328782,9 @@
       "title": "Agent Contract: appwrite-appwrite-learnings Autonomous Specialist Persona",
       "repository": "appwrite-appwrite-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ea0e6503eef8df488564e3229fdc174cb6bcadd53130ac97ee3406924d99f33",
+      "content_hash": "370a6b312c7017469c05c5e4d1c0a269258708bcf7355c52ea64341c7f4d0e75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T07:59:22.019Z"
+      "persisted_at": "2026-12-09T10:30:15.883Z"
     },
     "rule-9770": {
       "learning_id": "rule-9770",
@@ -459080,6 +459105,172 @@
       "content_hash": "b9278d2821632566a647c86abb3bddcc8fb7400f4e168ec848f55b05161132ce",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T10:12:42.841Z"
+    },
+    "rule-13128": {
+      "learning_id": "rule-13128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13128,
+      "title": "add /blocks/apply quick-action links",
+      "source_url": "https://github.com/appwrite/appwrite",
+      "source_version": "22e4f0a2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:27:47.212Z"
+    },
+    "candidate_directive-add-blocks-apply-quick-action-links": {
+      "item_id": "candidate_directive-add-blocks-apply-quick-action-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IGPV-add-blocks-apply-quick-action-links.md",
+      "title": "add /blocks/apply quick-action links",
+      "repository": "appwrite/appwrite",
+      "source_version": "22e4f0a2",
+      "content_hash": "5efdde864542e038cb4a4e979a7629313dc234f5c495f9e00a3ffec03089a25c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T10:27:47.879Z"
+    },
+    "rule-13129": {
+      "learning_id": "rule-13129",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13129,
+      "title": "hide restore terminal state until source snapshot pin is released",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "59719add",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:27:52.788Z"
+    },
+    "candidate_directive-hide-restore-terminal-state-until-source-snapshot-pin-is-released": {
+      "item_id": "candidate_directive-hide-restore-terminal-state-until-source-snapshot-pin-is-released",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IL0O-hide-restore-terminal-state-until-source-snapshot-pin-is-released.md",
+      "title": "hide restore terminal state until source snapshot pin is released",
+      "repository": "milvus-io/milvus",
+      "source_version": "59719add",
+      "content_hash": "0c269e619907d7d7ba70bd90b6b48d360d40748aaa8a6b9de4fe15183c5ce44e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T10:27:53.452Z"
+    },
+    "rule-13130": {
+      "learning_id": "rule-13130",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13130,
+      "title": "Robust Linux `/proc/[pid]/stat` Tokenization via Right-to-Left Delimiter Scanning",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "a583b2b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:30:06.888Z"
+    },
+    "rule-13131": {
+      "learning_id": "rule-13131",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13131,
+      "title": "Identity Verification for Concurrent File-System Locks via Inode and Device Matching",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "a583b2b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:30:06.888Z"
+    },
+    "rule-13132": {
+      "learning_id": "rule-13132",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13132,
+      "title": "State-Machine Precedence for Multi-Valued Process Lifecycle Statuses",
+      "source_url": "https://github.com/flox/flox",
+      "source_version": "a583b2b6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T10:30:06.888Z"
+    },
+    "candidate_directive-robust-linux-proc-pid-stat-tokenization-via-right-to-left-delimiter-scanning": {
+      "item_id": "candidate_directive-robust-linux-proc-pid-stat-tokenization-via-right-to-left-delimiter-scanning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LK6A-robust-linux-proc-pid-stat-tokenization-via-right-to-left-delimiter-scanning.md",
+      "title": "Robust Linux `/proc/[pid]/stat` Tokenization via Right-to-Left Delimiter Scanning",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02cf432117b6e686afe6d9fcff6f7bafdf923e1a9f8985653517af27a6b846be",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T10:30:12.324Z"
+    },
+    "candidate_directive-identity-verification-for-concurrent-file-system-locks-via-inode-and-device-matc": {
+      "item_id": "candidate_directive-identity-verification-for-concurrent-file-system-locks-via-inode-and-device-matc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LK6A-identity-verification-for-concurrent-file-system-locks-via-inode-and-device-matc.md",
+      "title": "Identity Verification for Concurrent File-System Locks via Inode and Device Matching",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ccbb0f765fd75b607cae86c1a3c547c2a9c57f51b3f10bb6bb6d51f49950b20",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T10:30:12.606Z"
+    },
+    "candidate_directive-state-machine-precedence-for-multi-valued-process-lifecycle-statuses": {
+      "item_id": "candidate_directive-state-machine-precedence-for-multi-valued-process-lifecycle-statuses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LK6B-state-machine-precedence-for-multi-valued-process-lifecycle-statuses.md",
+      "title": "State-Machine Precedence for Multi-Valued Process Lifecycle Statuses",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ad8b43db6669427376639520867e0c1be5e3f695005a4b4c124529424aeeabf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T10:30:12.872Z"
+    },
+    "agent_contract-agent-contract-flox-flox-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-flox-flox-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/flox-flox-agent-contract-flox-flox-autonomous-specialist-persona.md",
+      "title": "Agent Contract: flox/flox Autonomous Specialist Persona",
+      "repository": "flox/flox",
+      "source_version": "a583b2b6",
+      "content_hash": "7418807b131076ce67e592f465445f15a39264f6bf98b6067858fa1f652948c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T10:30:08.599Z"
+    },
+    "agent_contract-agent-contract-flox-flox-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-flox-flox-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/flox-flox-learnings-agent-contract-flox-flox-learnings-autonomous-specialist-per.md",
+      "title": "Agent Contract: flox-flox-learnings Autonomous Specialist Persona",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80ca958e611960aba7f8f2d39cb37697786ac0a91319e0918ce1f3e7edb4bdda",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T10:30:13.408Z"
+    },
+    "candidate_directive-console-add-blocks-apply-quick-action-links": {
+      "item_id": "candidate_directive-console-add-blocks-apply-quick-action-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMI2-console-add-blocks-apply-quick-action-links.md",
+      "title": "console): add /blocks/apply quick-action links",
+      "repository": "appwrite-appwrite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1474cb658371adbdff537b8f88612d369e1db5fd2c2a93766b0d44d5d9cf9cc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T10:30:15.342Z"
     }
   },
   "ai-builder-brain": {

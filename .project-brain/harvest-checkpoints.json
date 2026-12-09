@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T10:12:36.815Z",
+  "last_updated": "2026-12-09T10:30:07.230Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
-      "verified_at": "2026-12-08T01:08:00.850Z",
+      "content_hash": "f901dfe12868ea286d7923c2d60cd61c206cf24e8fe44f469905f261e96da1c9",
+      "verified_at": "2026-12-09T10:30:07.229Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:08:00.850Z"
+      "last_updated": "2026-12-09T10:30:07.229Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "463bb1a738270677c42709a17f94c24d41af6c57111eb2f23af52b8d5a8700bd",
-      "verified_at": "2026-12-08T07:38:55.115Z",
+      "content_hash": "5b8b99dabe72e5b8a293ecd57a3f6403f10d4206647cd065b5b8012333dc9d3f",
+      "verified_at": "2026-12-09T10:27:53.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:38:55.115Z"
+      "last_updated": "2026-12-09T10:27:53.134Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -15501,14 +15501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-appwrite-appwrite",
-      "content_hash": "d894975c62aadd37394097dcb4087466952a95215d3c7069cc6401ad575348b4",
-      "verified_at": "2026-12-06T07:59:15.735Z",
+      "content_hash": "d2c2dd035582b3a58e889d3b519cbbbd45ef09c97df76d52bc597885eab56a10",
+      "verified_at": "2026-12-09T10:27:47.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T07:59:15.735Z"
+      "last_updated": "2026-12-09T10:27:47.557Z"
     },
     "expo/expo": {
       "repository": "expo/expo",
@@ -19641,14 +19641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "content_hash": "0da0d7393b00b8d3c43f2602b13a176e8159b337870b0cc7c20590e9f8d0350e",
-      "verified_at": "2026-12-04T20:12:19.513Z",
+      "content_hash": "06907beba26183faf2824690df63c47e5652bf7495c10c5d4c698252cf5eaa6d",
+      "verified_at": "2026-12-09T10:27:44.569Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T20:12:19.513Z"
+      "last_updated": "2026-12-09T10:27:44.569Z"
     },
     "itsdecodingai/llm-twin-course": {
       "repository": "itsdecodingai/llm-twin-course",

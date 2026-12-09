@@ -4,24 +4,24 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "4c0f2dc7",
+  "source_version": "59719add",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T00:57:34.512Z",
+  "timestamp": "2026-12-09T10:27:53.448Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `4c0f2dc7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T00:57:34.512Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `59719add`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T10:27:53.448Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io/milvus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T00:57:32.787Z  
+> **Harvest Timestamp**: 2026-12-09T10:27:51.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46816 stars
+- **Stars / Engagement**: 46837 stars
 
 ---
 
@@ -1561,14 +1561,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56434** (2026-12-05): **test: [2.6] fix scheduler test calls after the Requery queue split**
-  *Symptoms*: #56182 added `TestDeleteQueryQueueWaitExemption` (`internal/util/searchutil/scheduler/queue_wait_test.go`) with the `setupExecListener` and `handleAddTaskRequest` signatures from before #56241, which added per-queue policy, counter and head parameters. The 2.6 branch no longer compiles this package's tests, so `ci-v2/code-check` (static-check typecheck) fails for every 2.6 PR.  This PR passes the regular queue arguments, as the other call sites in the same file do: `setupExecListener(..., s.policy, &s.regularCounter, &s.head, s.execChan)` and `handleAddRegularTaskRequest` instead of `handleAddTaskRequest`. Test-only change.  Not verified locally; CI code-check and ut-go cover it.
+- **Issue #56675** (2026-12-09): **test: [3.0] fix MatchExprStructText GetParam tuple access**
+  *Symptoms*: pr: #55994  #55998 added two `!GetParam()` expectations to `MatchExprStructText::QuantifiesTextDocumentsOnGrowingAndSealed` while `MatchExprStructText` was `TestWithParam<bool>`, and #56390 subsequently changed `MatchExprStructText` to `TestWithParam<std::tuple<bool, bool>>` without a git conflict, leaving those two lines failing C++ UT compilation on `3.0`.  This PR replaces those two `!GetParam()` calls in `internal/core/src/exec/expression/MatchExprTest.cpp` with `!std::get<0>(GetParam())`.  Verification: formatting verified with `clang-format-12`; C++ UT build verified by Jenkins CI `ci-v2/build-ut-cov` (no local C++ build tree in this worktree).
   **Post-Mortem & Fix Analysis**:
-  > @zhengbuqian Please associate the related pr of master to the body of your Pull Request.  (eg. "pr: #<xyz>") 
-  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: To complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please ask for approval from **zhengbuqian** after the PR has been reviewed.  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=milvus-io%2Fmilvus).  <details open> Needs approval from an approver in each of these files:  - **[internal/core/OWNERS](https://github.com/milvus-io/milvus/blob/3.0/internal/core/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["zhengbuqian"]} -->
+  > [ci-v2-notice] Notice: ci-v2 system is enabled for this PR (3.0 branch).  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build-ut-cov  // for ci-v2/build-ut-cov (build + unit tests) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e tests) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp (Tencent distributed woodpecker-service boundary) - /ci-rerun-gosdk  // for ci-v2/go-sdk (Go SDK E2E tests) - /ci-rerun-gosdk-std  // for ci-v2/go-sdk-std (Go SDK E2E, standalone) - /ci-rerun-gosdk-dist-wp // for ci-v2/go-sdk-dist-wp (distributed + Woodpecker service)  If you have any questions or requests, please contact @zhikunyao. 
 
-- **Issue #56432** (2026-12-05): **fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation**
-  *Symptoms*: ### Summary  Fix `StringIndexSort` signed `int` narrowing for `>= 2 GiB` string sections, add full binary/entry bounds validation, decouple string reads from posting-list reads, and fail fast instead of truncating on `>= 4 GiB` v1 serialization limits.  ### Root Cause & Changes  - **64-bit string section size in `ParseBinaryData`**: `total_string_size` was declared as `auto total_string_size = 0;` (`int`), overflowing to a negative value when the string section reached `[2 GiB, 4 GiB)` and shifting `post_list_offsets` / `post_list_data_start` backward by `2^32` bytes. Changed `total_string_size` and section offset arithmetic to `size_t`. - **Full binary and entry bounds validation**: Added payload length checks, trailing `MAGIC_CODE` verification, `unique_count` and offset-table bounds/monotonicity checks (`ValidateMonotonicOffsets`), section end verification, unaligned-safe `ReadUint32` (`memcpy`), `row_id < total_num_rows` checks, `BinarySet` metadata size checks in `LoadWithoutAssemble` / `LoadFromBinary`, and `LoadEntries` / `LoadFromData` / `MmapAndParse` size-overflow and stream-bounds checks, throwing `DataFormatBroken` on malformed persisted data. - **Lazy posting-list access**: Removed `MmapEntry` / `GetEntry` which eagerly read posting-list length and data pointers before string matching. Replaced with separate `GetStringView` and `ForEachRowId` helpers so `PatternMatch` (including `RegexMatch`, `PostfixMatch`, `InnerMatch`, and `Match`), binary search (`FindValueIn
+- **Issue #56662** (2026-12-09): **test: fix cipher fixture and snapshot import teardown**
+  *Symptoms*: The CI investigation for #55847 exposed two existing test failures on master. Keep these corrections separate from the PK Update implementation.  - Update the lazy cipher-provider fixture to use `messageImpl.bodyBytes`, matching the framed-payload implementation and the other cipher fixtures. - Snapshot export can report Completed before its background checker releases the source pin. In the import fixture teardown, retry DropSnapshot only for error 2601 for up to 60 seconds between attempts. Other errors propagate immediately; a persistent pin still fails teardown. Production pin protection and export completion semantics are unchanged.  Validation: - Full message package passed on macOS with `-tags dynamic,test -gcflags="all=-N -l" -race -count=1`, both on master plus this patch and in the rebased #55847 validation checkout. - Executed the actual snapshot fixture body with controlled SDK errors: immediate success, delayed pin release, unrelated error and persistent-pin timeout; verified collection cleanup and client closure. - Ruff 0.15.11 lint and format checks passed. - Real cluster snapshot E2E has not been rerun.  The embedded-etcd cleanup failure from the same CI run is already corrected on master and is not changed here.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1585,583 +1585,984 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c0f2dc7` (2026-12-05)
-**Commit Message**: fix: Preserve sealed segment ownership across worker failures (#56386)
+### Incident Patch 1: `503d81be` (2026-12-09)
+**Commit Message**: fix: hide restore terminal state until source snapshot pin is released (#55974)
 
-issue: #55984
+issue: #55952
 
-## Summary
+### Why
+`updateJobStateAndReleaseRef` persists and exposes the terminal state
+(`Completed` / `Failed`) of a `CopySegmentJob` before calling
+`SnapshotMeta.UnpinSnapshot`. Clients polling `GetRestoreSnapshotState`
+/ `ListRestoreSnapshotJobs` can observe the terminal state while the
+job's pin is still active and immediately hit `2601 snapshot is pinned`
+on `DropSnapshot`. In addition, if the initial `UnpinSnapshot` fails or
+DataCoord restarts before unpin completes, the pin previously stayed
+active until its 24h TTL expired.
 
-A read can be dispatched to QueryNode A, then report a server ID
-mismatch after a sealed segment has moved to B. The legacy delegator
-used only the segment ID to mark it offline, which could invalidate B's
-healthy route. Search, Query, QueryStream and Materialize now compare
-the original request's target node with the current owner under the
-distribution lock. Standard Proxy searches on master use the versioned
-QueryView path.
+### Changes
+Keep the existing atomic write order (persist terminal job state under
+`m.mu` first, then unpin outside `m.mu`) and close visibility, retry,
+upgrade/rollback, and etcd `NOSPACE` edge cases cleanly:
+- **`internal/datacoord/snapshot/meta.go`**: Add
+`SnapshotMeta.IsPinActive(pinID)` for O(1) in-memory pin liveness checks
+using the same `PinExpireAtMs` TTL rule as `countActivePins` with no
+etcd IO.
+- **`internal/datacoord/snapshot/manager.go`**: In
+`Manager.buildRestoreInfo` (shared by `GetRestoreState` and
+`ListRestoreJobs`), when a job is internally `Complete
 
-For streaming deletes, FilterByBF and Direct retain the destination node
-for each failed sealed segment. Failures across workers are published in
-one distribution snapshot. A growing delete failure cannot invalidate a
-healthy sealed copy that shares its ID. The delegator waits for every
-submitted delete task before collecting its results. A terminal error on
-one segment or batch leaves other deletes on that worker free to finish.
-The existing worker-level failures can still cancel outstanding RPCs.
-The QueryNode's DeleteBatch handler also waits for every segment before
-pairing its failed ID with its typed status. Direct continues to retry
-the retryable subset.
-
-
-**File**: `internal/querynodev2/delegator/delegator.go` (modified, +8/-8)
+**File**: `docs/design-docs/design_docs/20251114-snapshot_design.md` (modified, +1/-1)
 ```diff
-@@ -482,8 +482,8 @@ func (sd *shardDelegator) executeSearchSubTasks(
- 		func(ctx context.Context, req *querypb.SearchRequest, worker cluster.Worker) (*internalpb.SearchResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.SearchSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Search", log)
-@@ -829,8 +829,8 @@ func (sd *shardDelegator) QueryStream(ctx context.Context, req *querypb.QueryReq
- 		// ClientBase only retries stream creation; it never replays received data.
- 		ctx = workerReadContext(ctx)
- 		err := worker.QueryStreamSegments(ctx, req, srv)
--		if grpcclient.IsServerIDMismatchErr(err) {
--			sd.markSegmentOffline(req.GetSegmentIDs()...)
-+		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 		}
- 		return nil, err
- 	}, "QueryStream", log)
-@@ -961,8 +961,8 @@ func (sd *shardDelegator) Query(ctx context.Context, req *querypb.QueryRequest)
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.RetrieveResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.QuerySegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			return resp, err
- 		}, "Query", log)
-@@ -997,8 +997,8 @@ func (sd *shardDelegator) Materialize(ctx context.Context, req *querypb.QueryReq
- 		results, err = executeSubTasks(ctx, tasks, NewRowCountBasedEvaluator(sealedRowCount), func(ctx context.Context, req *querypb.QueryRequest, worker cluster.Worker) (*internalpb.MaterializeResults, error) {
- 			ctx = workerReadContext(ctx)
- 			resp, err := worker.MaterializeSegments(ctx, req)
--			if grpcclient.IsServerIDMismatchErr(err) {
--				sd.markSegmentOffline(req.GetSegmentIDs()...)
-+			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-+				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
- 			}
- 			if resp != nil {
- 				receivedMu.Lock()
+@@ -708,7 +708,7 @@ message CopySegmentTask {
+ 
+ **GC Protection Strategy**:
+ - Only cleans up jobs in `Completed` or `Failed` state
+-- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
++- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
+ - **Protection Mechanisms**:
+   - If target segments of failed job still exist in meta → Delay cleanup (requires manual intervention)
+   - If task is still running on DataNode → Delay cleanup (wait for node release)
 ```
 
-**File**: `internal/querynodev2/delegator/delegator_data.go` (modified, +2/-7)
+**File**: `internal/datacoord/copysegment/checker.go` (modified, +38/-0)
 ```diff
-@@ -438,23 +438,18 @@ func (sd *shardDelegator) applyDelete(ctx context.Context,
- 					return false, nil
- 				}, retry.Attempts(10))
- 				if err != nil {
--					log.Warn(ctx, "apply delete for segment failed, marking it offline")
-+					log.Warn(ctx, "failed to apply delete to segment", mlog.Stringer("scope", scope), mlog.Err(err))
- 					offlineSegments.Insert(segmentEntry.SegmentID)
- 				}
- 				return struct{}{}, err
- 			})
- 			futures = append(futures, future)
- 		}
+@@ -893,6 +893,44 @@ func (c *Checker) checkGC(job CopySegmentJob) {
+ 		job.GetState() != datapb.CopySegmentJobState_CopySegmentJobFailed {
+ 		return
  	}
--	conc.AwaitAll(futures...)
-+	_ = conc.BlockOnAll(futures...)
- 	return offlineSegments.Collect()
- }
- 
--// markSegmentOffline makes segment go offline and waits for QueryCoord to fix.
--func (sd *shardDelegator) markSegmentOffline(segmentIDs ...int64) {
--	sd.distribution.MarkOfflineSegments(segmentIDs...)
--}
--
- // addGrowing add growing segment record for delegator.
- func (sd *shardDelegator) addGrowing(entries ...SegmentEntry) {
- 	log := sd.getLogger(context.Background())
++	// Retry releasing any lingering snapshot pin if the initial unpin failed
++	// or DataCoord restarted after persisting the terminal state. Already-released
++	// pins fast-path out in memory without writing to catalog.
++	if job.GetPinId() > 0 && c.SnapshotSource != nil {
++		if unpinCollID, unpinName, remaining, err := c.SnapshotSource.UnpinSnapshot(c.Ctx, job.GetPinId()); err != nil {
++			if c.SnapshotSource.IsPinActive(job.GetPinId()) {
++				mlog.Warn(c.Ctx, "failed to unpin active source snapshot pin for terminal job, will retry on next tick",
++					mlog.FieldJobID(job.GetJobId()),
++					mlog.Int64("pinID", job.GetPinId()),
++					mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
++					mlog.String("snapshot", job.GetSnapshotName()),
++					mlog.Err(err))
++				return
++			}
++			mlog.Warn(c.Ctx, "failed to unpin expired or missing source snapshot pin for terminal job, continuing GC",
++				mlog.FieldJobID(job.GetJobId()),
++				mlog.Int64("pinID", job.GetPinId()),
++				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
++				mlog.String("snapshot", job.GetSnapshotName()),
++				mlog.Err(err))
++		} else if unpinName != "" {
++			SetSnapshotActivePinsGauge(unpinCollID, unpinName, remaining)
++			mlog.Info(c.Ctx, "unpinned source snapshot for terminal job on checker retry",
++				mlog.FieldJobID(job.GetJobId()),
++				mlog.Int64("pinID", job.GetPinId()),
++				mlog.Int64("sourceCollectionID", job.GetSourceCollectionId()),
++				mlog.String("snapshot", job.GetSnapshotName()),
++				mlog.Int("remainingPins", remaining))
++			// Older jobs may already be past their deadline when the pin is released.
++			if c.CopyMeta != nil {
++				if err := c.CopyMeta.UpdateJob(c.Ctx, job.GetJobId(), UpdateCopyJobCleanupTs()); err != nil {
++					mlog.Warn(c.Ctx, "failed to update cleanup ts after unpinning source snapshot",
++						mlog.FieldJobID(job.GetJobId()), mlog.Err(err))
++				}
++			}
++			return
++		}
++	}
+ 	if job.(*Job).GetCreatesCollection() {
+ 		for _, mapping := range job.GetIdMappings() {
+ 			segment := c.Meta.GetSegment(c.Ctx, mapping.GetTargetSegmentId())
 ```
 
-**File**: `internal/querynodev2/delegator/delegator_test.go` (modified, +69/-5)
+**File**: `internal/datacoord/copysegment/checker_test.go` (modified, +184/-0)
 ```diff
-@@ -788,7 +788,7 @@ func (s *DelegatorSuite) TestSearch() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Search(ctx, &querypb.SearchRequest{
- 			Req: &internalpb.SearchRequest{
-@@ -815,6 +815,47 @@ func (s *DelegatorSuite) TestSearch() {
- 	})
+@@ -36,6 +36,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/datacoord/meta"
+ 	"github.com/milvus-io/milvus/internal/metacache"
+ 	"github.com/milvus-io/milvus/internal/metastore"
++	kvdatacoord "github.com/milvus-io/milvus/internal/metastore/kv/datacoord"
+ 	"github.com/milvus-io/milvus/internal/metastore/mocks"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/taskcommon"
+@@ -679,6 +680,189 @@ func (s *CopySegmentCheckerSuite) TestCheckGC_RemoveCompletedJob() {
+ 	s.Nil(removedTask)
  }
  
-+func TestSearchLateWorkerMismatchAfterSegmentMove(t *testing.T) {
-+	paramtable.Init()
-+	const oldWorker, newWorker int64 = 10, 20
-+	const movedSegment, unmovedSegment int64 = 101, 102
++func (s *CopySegmentCheckerSuite) TestTryTimeoutJob_SkipsWhenAllRestoreSegmentsCopied() {
++	s.catalog.EXPECT().SaveCopySegmentJob(mock.Anything, mock.Anything).Return(nil).Once()
++	s.catalog.EXPECT().SaveCopySegmentTask(mock.Anything, mock.Anything).Return(nil).Once()
 +
-+	dist := NewDistribution("channel", NewChannelQueryView(nil, nil, nil, initialTargetVersion))
-+	dist.AddDistributions(
-+		SegmentEntry{NodeID: oldWorker, SegmentID: movedSegment, Version: 1},
-+		SegmentEntry{NodeID: oldWorker, SegmentID: unmovedSegment, Version: 1},
-+	)
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion:         1,
-+		SealedInTarget:        []int64{movedSegment, unmovedSegment},
-+		SealedSegmentRowCount: map[int64]int64{movedSegment: 1, unmovedSegment: 1},
-+	}, []int64{0})
-+	sealed, growing, rows, version, err := dist.PinReadableSegments(1)
-+	require.NoError(t, err)
-+	defer dist.Unpin(version)
++	unpinCalls := 0
++	src := &restoreSnapshotSource{}
++	mockUnpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).To(
++		func(_ *restoreSnapshotSource, _ context.Context, _ int64) (int64, string, int, error) {
++			unpinCalls++
++			return 0, "", 0, nil
++		}).Build()
++	defer mockUnpin.UnPatch()
 +
-+	worker := cluster.NewMockWorker(t)
-+	manager := cluster.NewMockManager(t)
-+	manager.EXPECT().GetWorker(mock.Anything, oldWorker).Return(worker, nil).Once()
-+	worker.EXPECT().SearchSegments(mock.Anything, mock.Anything).
-+		Run(func(_ context.Context, req *querypb.SearchRequest) {
-+			assert.Equal(t, oldWorker, req.GetReq().GetBase().GetTargetID())
-+			assert.ElementsMatch(t, []int64{movedSegment, unmovedSegment}, req.GetSegmentIDs())
-+			// The move finishes while the old worker is serving the pinned request.
-+			dist.AddDistributions(SegmentEntry{NodeID: newWorker, SegmentID: movedSegment, Version: 2})
-+		}).Return(nil, merr.WrapErrNodeNotMatch(oldWorker, newWorker)).Once()
++	s.copyMeta.(*Meta).SnapshotMeta = src
++	job := &Job{
++		CopySegmentJob: &datapb.CopySegmentJob{
++			JobId:              s.jobID,
++			CollectionId:       s.collectionID,
++			SourceCollectionId: 10,
++			SnapshotName:       "snap_race",
++			State:              datapb.CopySegmentJobState_CopySegmentJobExecuting,
++			TimeoutTs:          CopyJobTimeoutTs(-time.Minute),
++			PinId:              42,
++			CreatesCollection:  true,
++			IdMappings: []*datapb.CopySegmentIDMapping{
++				{SourceSegmentId: 1, TargetSegmentId: 2},
++			},
++		},
++		Tr: timerecord.NewTimeRecorder("test job"),
++	}
++	s.NoError(s.copyMeta.AddJob(context.TODO(), job))
 +
-+	sd := &shardDelegator{vchannelName: "channel", distribution: dist, workerManager: manager}
-+	req := &querypb.SearchRequest{Req: &internalpb.SearchRequest{}}
-+	_, err = sd.executeSearchSubTasks(context.Background(), req, sealed, growing, rows)
-+	require.Error(t, err)
-+	moved := dist.sealedSegments[movedSegment]
-+	assert.Equal(t, newWorker, moved.NodeID)
-+	assert.EqualValues(t, 2, moved.Version)
-+	assert.False(t, moved.Offline)
-+	assert.True(t, dist.sealedSegments[unmovedSegment].Offline)
++	task := &Task{
++		CopyMeta: s.copyMeta,
++		Tr:       timerecord.NewTimeRecorder("task"),
++		Times:    taskcommon.NewTimes(),
++	}
++	task.Task.Store(&datapb.CopySegmentTask{
++		TaskId:       1001,
++		JobId:        s.jobID,
++		CollectionId: s.collectionID,
++		State:        datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
++		IdMappings: []*datapb.CopySegmentIDMapping{
++			{SourceSegmentId: 1, TargetSegmentId: 2},
++		},
++	})
++	s.NoError(s.copyMeta.AddTask(context.TODO(), task))
++
++	s.checker.tryTimeoutJob(job)
++
++	updatedJob := s.copyMeta.GetJob(context.TODO(), s.jobID)
++	s.Equal(datapb.CopySegmentJobState_CopySegmentJobExecuting, updatedJob.GetState())
++	s.Equal(0, unpinCalls, "completed restore segments must not be timed out or unpinned")
 +}
 +
- func (s *DelegatorSuite) TestQuery() {
- 	s.delegator.Start()
- 	paramtable.SetNodeID(1)
-@@ -982,7 +1023,7 @@ func (s *DelegatorSuite) TestQuery() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.Query(ctx, &querypb.QueryRequest{
- 			Req:         &internalpb.RetrieveRequest{QueryLabel: "query", Base: commonpbutil.NewMsgBase()},
-@@ -1082,6 +1123,29 @@ func (s *DelegatorSuite) TestMaterialize() {
- 		s.NotZero(pool.gets.Load(), "worker 1 replied")
- 		s.Zero(pool.outstanding(), "its receive buffers are returned to the pool")
- 	})
++func (s *CopySegmentCheckerSuite) TestCheckGC_UnpinsTerminalJob() {
++	ctx := context.Background()
++	saveJob := mockey.Mock((*mocks.DataCoordCatalog).SaveCopySegmentJob).Return(nil).Build()
++	defer saveJob.UnPatch()
++	job := &Job{CopySegmentJob: &datapb.CopySegmentJob{JobId: s.jobID, PinId: 88}}
++	UpdateCopyJobState(datapb.CopySegmentJobState_CopySegmentJobCompleted)(job)
++	s.Require().NoError(s.copyMeta.AddJob(ctx, job))
++	s.checker.SnapshotSource = &restoreSnapshotSource{}
++	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).When(
++		func(_ *restoreSnapshotSource, _ context.Context, pinID int64) bool { return pinID == job.GetPinId() },
++	).Return(int64(10), "snap_gc", 0, nil).Build()
++	defer unpin.UnPatch()
 +
-+	s.Run("late mismatch preserves a moved segment", func() {
-+		dist := s.delegator.(*shardDelegator).distribution
-+		worker1.ExpectedCalls = nil
-+		worker1.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).Return(ok(1), nil)
-+		worker2.ExpectedCalls = nil
-+		worker2.EXPECT().MaterializeSegments(mock.Anything, mock.Anything).
-+			Run(func(_ context.Context, req *querypb.QueryRequest) {
-+				s.EqualValues(2, req.GetReq().GetBase().GetTargetID())
-+				s.ElementsMatch([]int64{1002, 1003}, req.GetSegmentIDs())
-+				dist.AddDistributions(SegmentEntry{NodeID: 1, SegmentID: 1002, PartitionID: 500, Version: 2002})
-+			}).Return(nil, merr.WrapErrNodeNotMatch(2, 1)).Once()
++	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
++	before := time.Now().Truncate(time.Millisecond)
++	s.checker.checkGC(job)
++	updated := s.copyMeta.GetJob(ctx, s.jobID)
++	s.Require().NotNil(updated)
++	s.WithinRange(tsoutil.PhysicalTime(updated.GetCleanupTs()), before.Add(retention), time.Now().Add(retention))
++	s.Less(updated.GetCleanupTs(), job.GetCleanupTs())
 +
-+		req := newReq()
-+		req.Req.IgnoreGrowing = true
-+		_, err := s.delegator.Materialize(context.Background(), req)
-+		s.ErrorIs(err, merr.ErrNodeNotMatch)
-+		moved := dist.sealedSegments[1002]
-+		s.EqualValues(1, moved.NodeID)
-+		s.EqualValues(2002, moved.Version)
-+		s.False(moved.Offline)
-+		s.True(dist.sealedSegments[1003].Offline)
++	unpin.Return(int64(0), "", 0, nil)
++	s.checker.checkGC(updated)
++	s.Equal(updated.GetCleanupTs(), s.copyMeta.GetJob(ctx, s.jobID).GetCleanupTs())
++	s.Equal(2, saveJob.Times(), "only AddJob and the successful unpin write the job")
++}
++
++func (s *CopySegmentCheckerSuite) TestCheckGC_NospaceDeletesExpiredJobWithoutSavingIt() {
++	ctx := context.Background()
++	catalog := kvdatacoord.NewCatalog(meta.NewMetaMemoryKV(), "", "")
++	s.Require().NoError(catalog.SaveCopySegmentJob(ctx, &datapb.CopySegmentJob{
++		JobId:     s.jobID,
++		PinId:     89,
++		State:     datapb.CopySegmentJobState_CopySegmentJobCompleted,
++		CleanupTs: tsoutil.ComposeTSByTime(time.Now().Add(-time.Hour)),
++	}))
++	s.Require().NoError(catalog.SaveCopySegmentTask(ctx, &datapb.CopySegmentTask{
++		TaskId: 2001,
++		JobId:  s.jobID,
++		NodeId: meta.NullNodeID,
++		State:  datapb.CopySegmentTaskState_CopySegmentTaskCompleted,
++	}))
++
++	nospace := errors.New("etcdserver: mvcc: database space exceeded")
++	unpin := mockey.Mock((*restoreSnapshotSource).UnpinSnapshot).Return(int64(0), "", 0, nospace).Build()
++	defer unpin.UnPatch()
++	saveJob := mockey.Mock((*kvdatacoord.Catalog).SaveCopySegmentJob).Return(nospace).Build()
++	defer saveJob.UnPatch()
++	active := mockey.Mock((*restoreSnapshotSource).IsPinActive).Return(true).Build()
++	defer active.UnPatch()
++
++	// Each tick uses a fresh che
+```
+
+**File**: `internal/datacoord/copysegment/job.go` (modified, +23/-9)
+```diff
+@@ -70,20 +70,34 @@ func CopyJobTimeoutTs(timeout time.Duration) uint64 {
+ 
+ type UpdateCopySegmentJobAction func(job CopySegmentJob)
+ 
++func setCopyJobCleanupTs(job CopySegmentJob, pinTTL time.Duration) {
++	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
++	cleanupTime := time.Now().Add(pinTTL).Add(retention)
++	cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
++	job.(*Job).CleanupTs = cleanupTs
++	mlog.Info(context.TODO(), "set copy segment job cleanup ts",
++		mlog.FieldJobID(job.GetJobId()),
++		mlog.Time("cleanupTime", cleanupTime),
++		mlog.Uint64("cleanupTs", cleanupTs))
++}
++
++func UpdateCopyJobCleanupTs() UpdateCopySegmentJobAction {
++	return func(job CopySegmentJob) {
++		setCopyJobCleanupTs(job, 0)
++	}
++}
++
+ func UpdateCopyJobState(state datapb.CopySegmentJobState) UpdateCopySegmentJobAction {
+ 	return func(job CopySegmentJob) {
+ 		job.(*Job).State = state
+ 		if state == datapb.CopySegmentJobState_CopySegmentJobCompleted ||
+ 			state == datapb.CopySegmentJobState_CopySegmentJobFailed {
+-			// Set cleanup ts based on copy segment task retention
+-			dur := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
+-			cleanupTime := time.Now().Add(dur)
+-			cleanupTs := tsoutil.ComposeTSByTime(cleanupTime)
+-			job.(*Job).CleanupTs = cleanupTs
+-			mlog.Info(context.TODO(), "set copy segment job cleanup ts",
+-				mlog.FieldJobID(job.GetJobId()),
+-				mlog.Time("cleanupTime", cleanupTime),
+-				mlog.Uint64("cleanupTs", cleanupTs))
++			// Persist a deadline that survives restart even if the pin can only expire by TTL.
++			var pinTTL time.Duration
++			if job.GetPinId() > 0 {
++				pinTTL = max(0, Params.DataCoordCfg.SnapshotRestorePinTTLSeconds.GetAsDuration(time.Second))
++			}
++			setCopyJobCleanupTs(job, pinTTL)
+ 		}
+ 	}
+ }
+```
+
+**File**: `internal/datacoord/copysegment/job_test.go` (modified, +31/-0)
+```diff
+@@ -476,6 +476,37 @@ func (s *CopySegmentJobSuite) TestUpdateCopyJobState_CleanupTsCalculation() {
+ 		"cleanup time %v should be before or equal to %v", cleanupTime, expectedMax)
+ }
+ 
++func (s *CopySegmentJobSuite) TestUpdateCopyJobState_PinnedUsesPinTTLPlusRetention() {
++	retention := Params.DataCoordCfg.CopySegmentTaskRetention.GetAsDuration(time.Second)
++	for _, tc := range []struct {
++		state      datapb.CopySegmentJobState
++		ttlSeconds string
++		pinTTL     time.Duration
++	}{
++		{datapb.CopySegmentJobState_CopySegmentJobCompleted, "3600", time.Hour},
++		{datapb.CopySegmentJobState_CopySegmentJobFailed, "7200", 2 * time.Hour},
++		{datapb.CopySegmentJobState_CopySegmentJobFailed, "-60", 0},
++	} {
++		s.Run(tc.state.String()+"/ttl="+tc.ttlSeconds, func() {
++			param := &Params.DataCoordCfg.SnapshotRestorePinTTLSeconds
++			old := param.SwapTempValue(tc.ttlSeconds)
++			defer param.SwapTempValue(old)
++
++			job := &Job{CopySegmentJob: &datapb.CopySegmentJob{PinId: 77}}
++			before := time.Now().Truncate(time.Millisecond)
++			UpdateCopyJobState(tc.state)(job)
++			s.Equal(tc.state, job.GetState())
++			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
++				before.Add(tc.pinTTL+retention), time.Now().Add(tc.pinTTL+retention))
++
++			before = time.Now().Truncate(time.Millisecond)
++			UpdateCopyJobCleanupTs()(job)
++			s.WithinRange(tsoutil.PhysicalTime(job.GetCleanupTs()),
++				before.Add(retention), time.Now().Add(retention))
++		})
++	}
++}
++
+ func (s *CopySegmentJobSuite) TestJobWithEmptyIdMappings() {
+ 	job := &Job{
+ 		CopySegmentJob: &datapb.CopySegmentJob{
+```
+
+**File**: `internal/datacoord/copysegment/meta.go` (modified, +12/-0)
+```diff
+@@ -619,6 +619,18 @@ func (m *Meta) updateJobStateAndReleaseRef(ctx context.Context, jobID int64, tar
+ 		mlog.String("snapshot", snapshotName),
+ 		mlog.String("previousState", previousState.String()),
+ 		mlog.String("newState", newState.String()))
++
++	// Early release starts retention now. A failed write leaves the original pin TTL plus retention.
++	m.mu.Lock()
++	if m.Jobs[jobID] != nil {
++		if _, _, err := m.updateJob(ctx, jobID, UpdateCopyJobCleanupTs()); err != nil {
++			mlog.Warn(ctx, "failed to update cleanup ts after unpinning source snapshot",
++				mlog.FieldJobID(jobID),
++				mlog.Int64("pinID", pinID),
++				mlog.Err(err))
++		}
++	}
++	m.mu.Unlock()
+ 	return nil
+ }
+ 
+```
+
+**File**: `internal/datacoord/copysegment/restore_fixtures_test.go` (modified, +4/-0)
+```diff
+@@ -33,6 +33,10 @@ func (*restoreSnapshotSource) UnpinSnapshot(context.Context, int64) (int64, stri
+ 	panic("UnpinSnapshot must be patched")
+ }
+ 
++func (*restoreSnapshotSource) IsPinActive(int64) bool {
++	panic("IsPinActive must be patched")
++}
++
+ type restoreCollectionTarget struct{}
+ 
+ func (*restoreCollectionTarget) IsCollectionDropped(context.Context, int64) (bool, error) {
+```
+
+**File**: `internal/datacoord/copysegment/source.go` (modified, +2/-0)
+```diff
+@@ -41,6 +41,8 @@ type SnapshotSource interface {
+ 	) (*snapshotstorage.SnapshotData, error)
+ 	// UnpinSnapshot removes a pin ID from its snapshot and returns the collection ID, snapshot name and active pin count.
+ 	UnpinSnapshot(ctx context.Context, pinID int64) (int64, string, int, error)
++	// IsPinActive reports whether pinID is currently present on a snapshot and not yet expired.
++	IsPinActive(pinID int64) bool
+ }
+ 
+ func IsPermanentSnapshotError(err error) bool {
+```
+
+---
+
+### Incident Patch 2: `6c2b3497` (2026-12-09)
+**Commit Message**: fix: rebuild MinIO client on IAM 403 during bucket check retry (#56413)
+
+issue: #56412
+
+## Why
+
+On newly provisioned AWS instances during IAM eventual consistency
+propagation, `objectstorage.NewMinioClient` (and the same startup
+pattern in `internal/proxy/accesslog/minio_handler.go`) can hit HTTP
+`403 Access Denied.` on the initial `BucketExists` or `MakeBucket` call.
+Because `minio-go v7.0.73` does not expire cached IAM credentials on
+HTTP 403 and keeps the same TCP connection alive across `retry.Do`
+backoff (`IdleConnTimeout` 60s > 3s max sleep), all 20 startup retries
+keep failing even after IAM propagation completes.
+
+## What changed
+
+- Added `MinioBucketCheckOptions` and `InitMinioClientWithBucketCheck`
+in `pkg/objectstorage/util.go` to unify startup bucket check/create
+retries and IAM 403 client rebuilds. On `UseIAM` + HTTP 403 /
+`AccessDenied`, idle connections on the failed transport close
+immediately, `client` and `tr` reset to `nil`, and reconstruction runs
+at the start of the next retry attempt after backoff.
+- Extracted `buildMinioClient` in `pkg/objectstorage/util.go` so each
+construction allocates fresh credentials, `minio.Options`, and
+`minio.DefaultTransport(secure)
+
+**File**: `internal/proxy/accesslog/minio_handler.go` (modified, +27/-44)
+```diff
+@@ -18,6 +18,7 @@ package accesslog
+ 
+ import (
+ 	"context"
++	"net/http"
+ 	"os"
+ 	"path"
+ 	"strings"
+@@ -28,9 +29,8 @@ import (
+ 	"github.com/minio/minio-go/v7/pkg/credentials"
+ 
+ 	"github.com/milvus-io/milvus/pkg/v3/mlog"
+-	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/objectstorage"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+-	"github.com/milvus-io/milvus/pkg/v3/util/retry"
+ )
+ 
+ type config struct {
+@@ -100,59 +100,42 @@ func NewMinioHandler(ctx context.Context, cfg *paramtable.MinioConfig, rootPath
+ }
+ 
+ func newMinioClient(ctx context.Context, cfg config) (*minio.Client, error) {
+-	var creds *credentials.Credentials
+-	if cfg.useIAM {
+-		creds = credentials.NewIAM(cfg.iamEndpoint)
+-	} else {
+-		creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
+-	}
+-
+ 	// We must set the cert path by os environment variable "SSL_CERT_FILE",
+ 	// because the minio.DefaultTransport() need this path to read the file content,
+ 	// we shouldn't read this file by ourself.
+ 	if cfg.useSSL && len(cfg.sslCACert) > 0 {
+-		err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert)
+-		if err != nil {
++		if err := os.Setenv("SSL_CERT_FILE", cfg.sslCACert); err != nil {
+ 			return nil, err
+ 		}
+ 	}
+ 
+-	minioClient, err := minio.New(cfg.address, &minio.Options{
+-		Creds:  creds,
+-		Secure: cfg.useSSL,
+-	})
+-	// options nil or invalid formatted endpoint, don't need to retry
+-	if err != nil {
+-		return nil, err
+-	}
+-
+-	var bucketExists bool
+-	// check valid in first query
+-	checkBucketFn := func() error {
+-		bucketExists, err = minioClient.BucketExists(ctx, cfg.bucketName)
++	return objectstorage.InitMinioClientWithBucketCheck(ctx, objectstorage.MinioBucketCheckOptions{
++		BucketName:    cfg.bucketName,
++		CreateBucket:  cfg.createBucket,
++		UseIAM:        cfg.useIAM,
++		RetryAttempts: CheckBucketRetryAttempts,
++	}, func() (*minio.Client, *http.Transport, error) {
++		var creds *credentials.Credentials
++		if cfg.useIAM {
++			creds = credentials.NewIAM(cfg.iamEndpoint)
++		} else {
++			creds = credentials.NewStaticV4(cfg.accessKeyID, cfg.secretAccessKeyID, "")
++		}
++		tr, err := minio.DefaultTransport(cfg.useSSL)
+ 		if err != nil {
+-			mlog.Warn(context.TODO(), "failed to check blob bucket exist", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
+-			return err
++			return nil, nil, err
+ 		}
+-		if !bucketExists {
+-			if cfg.createBucket {
+-				mlog.Info(context.TODO(), "blob bucket not exist, create bucket.", mlog.String("bucket name", cfg.bucketName))
+-				err := minioClient.MakeBucket(ctx, cfg.bucketName, minio.MakeBucketOptions{})
+-				if err != nil {
+-					mlog.Warn(context.TODO(), "failed to create blob bucket", mlog.String("bucket", cfg.bucketName), mlog.Err(err))
+-					return err
+-				}
+-			} else {
+-				return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", cfg.bucketName)
+-			}
++		client, err := minio.New(cfg.address, &minio.Options{
++			Creds:     creds,
++			Secure:    cfg.useSSL,
++			Transport: tr,
++		})
++		if err != nil {
++			tr.CloseIdleConnections()
++			return nil, nil, err
+ 		}
+-		return nil
+-	}
+-	err = retry.Do(ctx, checkBucketFn, retry.Attempts(CheckBucketRetryAttempts))
+-	if err != nil {
+-		return nil, err
+-	}
+-	return minioClient, nil
++		return client, tr, nil
 +	})
  }
  
- func (s *DelegatorSuite) TestQueryStream() {
-@@ -1348,7 +1412,7 @@ func (s *DelegatorSuite) TestQueryStream() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		client := streamrpc.NewLocalQueryClient(ctx)
- 		server := client.CreateServer()
-@@ -1608,7 +1672,7 @@ func (s *DelegatorSuite) TestGetStats() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 		s.Require().True(ok)
--		sd.distribution.MarkOfflineSegments(1001)
-+		sd.distribution.MarkOfflineSegments(1, []int64{1001})
- 
- 		_, err := s.delegator.GetStatistics(ctx, &querypb.GetStatisticsRequest{
- 			Req:         &internalpb.GetStatisticsRequest{Base: commonpbutil.NewMsgBase()},
-@@ -1743,7 +1807,7 @@ func (s *DelegatorSuite) TestUpdateSchema() {
- 
- 		sd, ok := s.delegator.(*shardDelegator)
- 	
+ func (c *minioHandler) scheduler() {
 ```
 
-**File**: `internal/querynodev2/delegator/delta_forward.go` (modified, +38/-29)
+**File**: `internal/proxy/accesslog/minio_handler_test.go` (modified, +71/-0)
 ```diff
-@@ -20,6 +20,7 @@ import (
+@@ -18,12 +18,20 @@ package accesslog
+ 
+ import (
  	"context"
- 	"fmt"
- 	"runtime"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
+ 	"os"
+ 	"path"
++	"strings"
 +	"sync"
++	"sync/atomic"
+ 	"testing"
  	"time"
  
- 	"github.com/cockroachdb/errors"
-@@ -191,8 +192,26 @@ func (sd *shardDelegator) getLevel0Deltalogs(partitionID int64) []*datapb.FieldB
- 	return deltalogs
++	"github.com/minio/minio-go/v7"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ )
+@@ -45,6 +53,69 @@ func TestMinioHandler_ConnectError(t *testing.T) {
+ 	assert.Error(t, err)
  }
  
-+// failedSealedDeletes collects worker results until all delete RPCs have finished.
-+type failedSealedDeletes struct {
-+	mu     sync.Mutex
-+	byNode map[int64][]int64
++func TestMinioHandler_NewMinioClientIAMForbiddenRetry(t *testing.T) {
++	origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
++	CheckBucketRetryAttempts, minio.MaxRetry = 2, 1
++	t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
++
++	var credentialCalls atomic.Int32
++	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
++			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
++	}))
++	defer iam.Close()
++	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
++	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
++	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
++	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
++	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
++
++	type recordedRequest struct {
++		addr          string
++		authorization string
++	}
++	var mu sync.Mutex
++	var requests []recordedRequest
++	var s3Calls atomic.Int32
++	s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		if r.URL.Query().Has("location") {
++			w.WriteHeader(http.StatusOK)
++			_, _ = w.Write([]byte(`<LocationConstraint xmlns="http://s3.amazonaws.com/doc/2006-03-01/">us-east-1</LocationConstraint>`))
++			return
++		}
++		mu.Lock()
++		requests = append(requests, recordedRequest{
++			addr:          r.RemoteAddr,
++			authorization: r.Header.Get("Authorization"),
++		})
++		mu.Unlock()
++		if s3Calls.Add(1) == 1 || !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
++			w.WriteHeader(http.StatusForbidden)
++			return
++		}
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer s3.Close()
++
++	client, err := newMinioClient(context.Background(), config{
++		address:     strings.TrimPrefix(s3.URL, "http://"),
++		bucketName:  "bucket",
++		useIAM:      true,
++		iamEndpoint: iam.URL,
++	})
++	require.NoError(t, err)
++	require.NotNil(t, client)
++
++	mu.Lock()
++	gotRequests := append([]recordedRequest(nil), requests...)
++	mu.Unlock()
++	require.Len(t, gotRequests, 2)
++	assert.EqualValues(t, 2, credentialCalls.Load())
++	assert.Contains(t, gotRequests[0].authorization, "Credential=iam-key-1/")
++	assert.Contains(t, gotRequests[1].authorization, "Credential=iam-key-2/")
++	assert.NotEqual(t, gotRequests[0].addr, gotRequests[1].addr)
 +}
 +
-+func (f *failedSealedDeletes) add(nodeID int64, segmentIDs []int64) {
-+	if len(segmentIDs) == 0 {
-+		return
-+	}
-+	f.mu.Lock()
-+	defer f.mu.Unlock()
-+	if f.byNode == nil {
-+		f.byNode = make(map[int64][]int64)
-+	}
-+	f.byNode[nodeID] = append(f.byNode[nodeID], segmentIDs...)
-+}
-+
- func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData []*DeleteData) {
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 
- 	// Pin segments first to protect candidates from being released during BF check
- 	sealed, growing, version := sd.distribution.PinOnlineSegments()
-@@ -232,17 +251,18 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 			worker, err := sd.workerManager.GetWorker(ctx, entry.NodeID)
- 			if err != nil {
- 				mlog.Warn(ctx, "failed to get worker",
--					mlog.FieldNodeID(paramtable.GetNodeID()),
-+					mlog.FieldNodeID(entry.NodeID),
- 					mlog.Err(err),
- 				)
- 				// skip if node down
- 				// delete will be processed after loaded again
- 				return nil
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
-+			failed := sd.applyDelete(ctx, entry.NodeID, worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, entry.Segments, querypb.DataScope_Historical)...)
-+			}, entry.Segments, querypb.DataScope_Historical)
-+			failures.add(entry.NodeID, failed)
- 			return nil
- 		})
- 	}
-@@ -257,10 +277,10 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 				// panic here, local worker shall not have error
- 				panic(err)
- 			}
--			offlineSegments.Upsert(sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
-+			sd.applyDelete(ctx, paramtable.GetNodeID(), worker, func(segmentID int64) (DeleteData, bool) {
- 				data, ok := delRecords[segmentID]
- 				return data, ok
--			}, growing, querypb.DataScope_Streaming)...)
-+			}, growing, querypb.DataScope_Streaming)
- 			return nil
- 		})
- 	}
-@@ -269,11 +289,7 @@ func (sd *shardDelegator) forwardStreamingByBF(ctx context.Context, deleteData [
- 	forwardDeleteCost := time.Since(start)
- 
- 	sd.distribution.Unpin(version)
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeApplyBFCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(bfCost.Microseconds()) / 1000.0)
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtable.GetStringNodeID()).Observe(float64(forwardDeleteCost.Microseconds()) / 1000.0)
-@@ -287,7 +303,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 		return delData.PartitionID
- 	})
- 
--	offlineSegments := typeutil.NewConcurrentSet[int64]()
-+	var failures failedSealedDeletes
- 	eg, ctx := errgroup.WithContext(ctx)
- 
- 	for partitionID, group := range groups {
-@@ -320,7 +336,8 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 				})
- 
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)...)
-+					failed := sd.applyDeleteBatch(ctx, entry.NodeID, worker, group, segments, querypb.DataScope_Historical)
-+					failures.add(entry.NodeID, failed)
- 					return nil
- 				})
- 			}
-@@ -336,7 +353,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 					panic(err)
- 				}
- 				eg.Go(func() error {
--					offlineSegments.Upsert(sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)...)
-+					sd.applyDeleteBatch(ctx, paramtable.GetNodeID(), worker, group, growing, querypb.DataScope_Streaming)
- 					return nil
- 				})
- 			}
-@@ -347,11 +364,7 @@ func (sd *shardDelegator) forwardStreamingDirect(ctx context.Context, deleteData
- 	_ = eg.Wait()
- 	forwardDeleteCost := time.Since(start)
- 
--	offlineSegIDs := offlineSegments.Collect()
--	if len(offlineSegIDs) > 0 {
--		mlog.Warn(ctx, "failed to apply delete, mark segment offline", mlog.Int64s("offlineSegments", offlineSegIDs))
--		sd.markSegmentOffline(offlineSegIDs...)
--	}
-+	sd.distribution.markOfflineSegmentsByNode(failures.byNode)
- 
- 	metrics.QueryNodeForwardDeleteCost.WithLabelValues("ProcessDelete", paramtabl
+ func TestMinHandler_Basic(t *testing.T) {
+ 	var Params paramtable.ComponentParam
+ 	Params.Init(paramtable.NewBaseTable(paramtable.SkipRemote(true)))
 ```
 
-**File**: `internal/querynodev2/delegator/delta_forward_test.go` (modified, +249/-0)
+**File**: `pkg/objectstorage/util.go` (modified, +144/-63)
 ```diff
-@@ -20,10 +20,14 @@ import (
+@@ -32,6 +32,14 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/retry"
+ )
+ 
++// MinioBucketCheckOptions configures startup bucket verification and IAM 403 client rebuilds.
++type MinioBucketCheckOptions struct {
++	BucketName    string
++	CreateBucket  bool
++	UseIAM        bool
++	RetryAttempts uint
++}
++
+ const (
+ 	CloudProviderGCP       = "gcp"
+ 	CloudProviderGCPNative = "gcpnative"
+@@ -63,37 +71,154 @@ func ResolveCloudProvider(c *Config) string {
+ }
+ 
+ func NewMinioClient(ctx context.Context, c *Config) (*minio.Client, error) {
++	if c.BucketName == "" {
++		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
++	}
++	var minVer uint16
++	if c.UseSSL && c.SslTLSMinVersion != "" && c.SslTLSMinVersion != "default" {
++		var err error
++		minVer, err = parseTLSMinVersion(c.SslTLSMinVersion)
++		if err != nil {
++			return nil, err
++		}
++	}
++
++	// We must set the cert path by os environment variable "SSL_CERT_FILE",
++	// because the minio.DefaultTransport() need this path to read the file content,
++	// we shouldn't read this file by ourself.
++	if c.UseSSL && len(c.SslCACert) > 0 {
++		if err := os.Setenv("SSL_CERT_FILE", c.SslCACert); err != nil {
++			return nil, err
++		}
++	}
++
++	provider := ResolveCloudProvider(c)
++	build := func() (*minio.Client, *http.Transport, error) {
++		return buildMinioClient(c, provider, minVer)
++	}
++	if c.SkipBucketCheck {
++		client, _, err := build()
++		return client, err
++	}
++	return InitMinioClientWithBucketCheck(ctx, MinioBucketCheckOptions{
++		BucketName:    c.BucketName,
++		CreateBucket:  c.CreateBucket,
++		UseIAM:        c.UseIAM,
++		RetryAttempts: CheckBucketRetryAttempts,
++	}, build)
++}
++
++// InitMinioClientWithBucketCheck builds a MinIO client, verifies or creates the target bucket
++// with retries, and rebuilds the client after backoff when IAM requests fail with HTTP 403.
++func InitMinioClientWithBucketCheck(
++	ctx context.Context,
++	opts MinioBucketCheckOptions,
++	build func() (*minio.Client, *http.Transport, error),
++) (*minio.Client, error) {
++	if opts.BucketName == "" {
++		return nil, merr.WrapErrParameterInvalidMsg("invalid empty bucket name")
++	}
++	client, tr, err := build()
++	if err != nil {
++		return nil, err
++	}
++
++	handleBucketErr := func(message string, err error) error {
++		var response minio.ErrorResponse
++		hasResponse := errors.As(err, &response)
++		rebuild := opts.UseIAM && hasResponse && isAccessDeniedResponse(response)
++		if rebuild {
++			tr.CloseIdleConnections()
++			client, tr = nil, nil
++		}
++		fields := []mlog.Field{
++			mlog.String("bucket", opts.BucketName),
++			mlog.Err(err),
++			mlog.Bool("rebuildClient", rebuild),
++		}
++		if hasResponse {
++			fields = append(fields,
++				mlog.Int("statusCode", response.StatusCode),
++				mlog.String("errorCode", response.Code),
++				mlog.String("requestID", response.RequestID),
++				mlog.String("region", response.Region),
++			)
++		}
++		mlog.Warn(ctx, message, fields...)
++		return err
++	}
++
++	checkBucketFn := func() error {
++		if client == nil {
++			// Rebuild after retry.Do backoff so IAM propagation can settle before re-fetching credentials.
++			nextClient, nextTransport, err := build()
++			if err != nil {
++				mlog.Warn(ctx, "failed to rebuild minio client", mlog.String("bucket", opts.BucketName), mlog.Err(err))
++				return err
++			}
++			client, tr = nextClient, nextTransport
++		}
++		exists, err := client.BucketExists(ctx, opts.BucketName)
++		if err != nil {
++			return handleBucketErr("failed to check blob bucket exist", err)
++		}
++		if exists {
++			return nil
++		}
++		if !opts.CreateBucket {
++			return merr.WrapErrParameterInvalidMsg("bucket %s not Existed", opts.BucketName)
++		}
++		mlog.Info(ctx, "blob bucket not exist, create bucket.", mlog.String("bucket name", opts.BucketName))
++		if err := client.MakeBucket(ctx, opts.BucketName, minio.MakeBucketOptions{}); err != nil {
++			return handleBucketErr("failed to create blob bucket", err)
++		}
++		return nil
++	}
++	if err := retry.Do(ctx, checkBucketFn, retry.Attempts(opts.RetryAttempts)); err != nil {
++		if tr != nil {
++			tr.CloseIdleConnections()
++		}
++		return nil, err
++	}
++	return client, nil
++}
++
++func buildMinioClient(c *Config, provider string, minVer uint16) (*minio.Client, *http.Transport, error) {
+ 	var creds *credentials.Credentials
+ 	newMinioFn := minio.New
+ 	bucketLookupType := minio.BucketLookupAuto
+-
+ 	if c.UseVirtualHost {
+ 		bucketLookupType = minio.BucketLookupDNS
+ 	}
+ 
+-	switch ResolveCloudProvider(c) {
++	secure := c.UseSSL
++	switch provider {
+ 	case CloudProviderAliyun:
+ 		// auto doesn't work for aliyun, so we set to dns deliberately
+ 		bucketLookupType = minio.BucketLookupDNS
+ 		if c.UseIAM {
+ 			newMinioFn = aliyun.NewMinioClient
++			secure = secure || c.Address == ""
+ 		} else {
+ 			creds = credentials.NewStaticV4(c.AccessKeyID, c.SecretAccessKeyID, "")
+ 		}
+ 	case CloudProviderGCP:
+ 		newMinioFn = gcp.NewMinioClient
++		secure = secure || c.Address == ""
+ 		if !c.UseIAM {
+ 			creds = credentials.NewStaticV2(c.AccessKeyID, c.S
+```
+
+**File**: `pkg/objectstorage/util_test.go` (modified, +241/-0)
+```diff
+@@ -3,17 +3,23 @@ package objectstorage
+ import (
  	"context"
- 	"math/rand"
+ 	"crypto/tls"
++	"crypto/x509"
+ 	"encoding/base64"
++	"encoding/pem"
+ 	"fmt"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"os"
++	"path/filepath"
+ 	"strings"
++	"sync"
+ 	"sync/atomic"
  	"testing"
-+	"testing/synctest"
 +	"time"
  
+ 	"cloud.google.com/go/storage"
  	"github.com/cockroachdb/errors"
- 	"github.com/samber/lo"
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"github.com/stretchr/testify/suite"
- 
- 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
-@@ -37,6 +41,7 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/segcorepb"
-+	"github.com/milvus-io/milvus/pkg/v3/util/lifetime"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/metric"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
-@@ -277,6 +282,250 @@ func (s *StreamingForwardSuite) TestDirectStreamingForward() {
- 	s.ElementsMatch([]int64{100, 101, 102}, deletedSegment.Collect())
++	"github.com/minio/minio-go/v7"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/api/googleapi"
+@@ -637,3 +643,238 @@ func TestNewAzureClientWITakesPriorityOverSPN(t *testing.T) {
+ 	require.Error(t, err)
+ 	assert.NotContains(t, err.Error(), "SPN authentication requires")
  }
- 
-+func (s *StreamingForwardSuite) TestBFDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyBF)
++
++func startMockIAMServer(t *testing.T) *atomic.Int32 {
++	t.Helper()
++	var credentialCalls atomic.Int32
++	iam := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		fmt.Fprintf(w, `{"AccessKeyId":"iam-key-%d","SecretAccessKey":"secret","Token":"token","Expiration":%q}`,
++			credentialCalls.Add(1), time.Now().Add(time.Hour).UTC().Format(time.RFC3339))
++	}))
++	t.Cleanup(iam.Close)
++	t.Setenv("AWS_CONTAINER_CREDENTIALS_FULL_URI", iam.URL)
++	t.Setenv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "")
++	t.Setenv("AWS_WEB_IDENTITY_TOKEN_FILE", "")
++	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN", "")
++	t.Setenv("AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE", "")
++	return &credentialCalls
 +}
 +
-+func (s *StreamingForwardSuite) TestDirectDeleteFailureChecksSegmentOwner() {
-+	s.checkDeleteFailureOwner(StreamingForwardPolicyDirect)
-+}
-+
-+func (s *StreamingForwardSuite) checkDeleteFailureOwner(policy string) {
-+	key := paramtable.Get().QueryNodeCfg.StreamingDeltaForwardPolicy.Key
-+	paramtable.Get().Save(key, policy)
-+	defer paramtable.Get().Reset(key)
-+
-+	localNode := paramtable.GetNodeID()
-+	const flushedSegment int64 = 101
-+	dist := s.delegator.distribution
-+	// Both copies are on the local worker during handoff. Only the growing delete fails.
-+	dist.AddGrowing(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Growing),
-+	})
-+	dist.AddDistributions(SegmentEntry{
-+		NodeID: localNode, SegmentID: flushedSegment, PartitionID: 1, Version: 2,
-+		Candidate: pkoracle.NewCandidateKey(flushedSegment, 1, commonpb.SegmentState_Sealed),
-+	})
-+	local := cluster.NewMockWorker(s.T())
-+	s.workerManager.EXPECT().GetWorker(mock.Anything, localNode).Return(local, nil).Twice()
-+	failing := cluster.NewMockWorker(s.T())
-+	failedSegments := map[int64]int64{102: 2, 103: 3}
-+	rows := map[int64]int64{flushedSegment: 1}
-+	for segmentID, nodeID := range failedSegments {
-+		rows[segmentID] = 1
-+		dist.AddDistributions(SegmentEntry{
-+			NodeID: nodeID, SegmentID: segmentID, PartitionID: 1,
-+			Candidate: pkoracle.NewCandidateKey(segmentID, 1, commonpb.SegmentState_Sealed),
++func TestIsAccessDeniedResponse(t *testing.T) {
++	tests := []struct {
++		name     string
++		response minio.ErrorResponse
++		want     bool
++	}{
++		{name: "empty", response: minio.ErrorResponse{}, want: false},
++		{name: "http_403", response: minio.ErrorResponse{StatusCode: http.StatusForbidden}, want: true},
++		{name: "code_access_denied", response: minio.ErrorResponse{StatusCode: http.StatusBadRequest, Code: "AccessDenied"}, want: true},
++		{name: "http_500", response: minio.ErrorResponse{StatusCode: http.StatusInternalServerError, Code: "InternalError"}, want: false},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			assert.Equal(t, tc.want, isAccessDeniedResponse(tc.response))
 +		})
-+		s.workerManager.EXPECT().GetWorker(mock.Anything, nodeID).Return(failing, nil).Once()
 +	}
-+	withScope := func(scope querypb.DataScope) any {
-+		return mock.MatchedBy(func(req interface{ GetScope() querypb.DataScope }) bool { return req.GetScope() == scope })
-+	}
-+	if policy == StreamingForwardPolicyBF {
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(nil).Once()
-+		local.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Streaming)).Return(merr.ErrNodeNotFound).Once()
-+		failing.EXPECT().Delete(mock.Anything, withScope(querypb.DataScope_Historical)).Return(merr.ErrNodeNotFound).Twice()
-+	} else {
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).Return(&querypb.DeleteBatchResponse{}, nil).Once()
-+		local.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Streaming)).
-+			Return(&querypb.DeleteBatchResponse{
-+				FailedIds: []int64{flushedSegment}, FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+			}, nil).Once()
-+		failing.EXPECT().DeleteBatch(mock.Anything, withScope(querypb.DataScope_Historical)).
-+			RunAndReturn(func(_ context.Context, req *querypb.DeleteBatchRequest) (*querypb.DeleteBatchResponse, error) {
-+				return &querypb.DeleteBatchResponse{
-+					FailedIds: req.GetSegmentIds(), FailedStatuses: []*commonpb.Status{merr.Status(merr.ErrIoPermissionDenied)},
-+				}, nil
-+			}).Twice()
-+	}
-+
-+	dist.SyncTargetVersion(&querypb.SyncAction{
-+		TargetVersion: 1, SealedInTarget: lo.Keys(rows), SealedSegmentRowCount: rows,
-+	}, []int64{1})
-+	previousSnapshot := dist.current.Load()
-+	var notifiedVersions []int64
-+	dist.leaderViewUpdatedCallback = func(string) {
-+		notifiedVersions = append(notifiedVersions, dist.current.Load().version)
-+	}
-+	s.delegator.ProcessDelete([]*DeleteData{{
-+		PartitionID: 1, PrimaryKeys: []storage.PrimaryKey{storage.NewInt64PrimaryKey(10)},
-+		Timestamps: []uint64{10}, RowCount: 1,
-+	}}, 10)
-+	flushed := dist.sealedSegments[flushedSegment]
-+	s.Equal(localNode, flushed.NodeID)
-+	s.EqualValues(2, flushed.Version)
-+	s.False(flushed.Offline)
-+	for segmentID := range failedSegments {
-+		s.True(dist.sealedSegments[segmentID].Offline)
-+	}
-+	currentVersion := dist.current.Load().version
-+	s.Equal(previousSnapshot.version+1, currentVersion)
-+	s.Equal([]int64{currentVersion}, notifiedVersions)
 +}
 +
-+func TestDeleteWaitsForSiblingFailures(t *testing.T) {
-+	for _, polic
-```
-
-**File**: `internal/querynodev2/delegator/distribution.go` (modified, +29/-14)
-```diff
-@@ -428,28 +428,43 @@ func (d *distribution) AddGrowing(entries ...SegmentEntry) {
- 	d.mut.Unlock()
- }
- 
--// AddOffline set segmentIDs to offlines.
--func (d *distribution) MarkOfflineSegments(segmentIDs ...int64) {
-+// MarkOfflineSegments marks sealed segments still owned by the worker whose RPC failed.
-+func (d *distribution) MarkOfflineSegments(nodeID int64, segmentIDs []int64) {
-+	d.markOfflineSegmentsByNode(map[int64][]int64{nodeID: segmentIDs})
-+}
-+
-+// Publish all failures from a delete batch in the same snapshot.
-+func (d *distribution) markOfflineSegmentsByNode(segmentsByNode map[int64][]int64) {
-+	if len(segmentsByNode) == 0 {
-+		return
++func TestNewMinioClientBucketRetry(t *testing.T) {
++	tests := []struct {
++		name         string
++		useIAM       bool
++		createBucket bool
++		status       int
++		rebuild      bool
++		attempts     uint
++	}{
++		{name: "iam_head_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
++		{name: "static_head_forbidden", useIAM: false, status: http.StatusForbidden, rebuild: false, attempts: 2},
++		{name: "iam_head_server_error", useIAM: true, status: http.StatusInternalServerError, rebuild: false, attempts: 2},
++		{name: "iam_final_forbidden", useIAM: true, status: http.StatusForbidden, rebuild: false, attempts: 1},
++		{name: "iam_put_forbidden", useIAM: true, createBucket: true, status: http.StatusForbidden, rebuild: true, attempts: 2},
 +	}
- 	d.mut.Lock()
- 	defer d.mut.Unlock()
- 
- 	updated := false
--	for _, segmentID := range segmentIDs {
--		entry, ok := d.sealedSegments[segmentID]
--		if !ok {
--			continue
-+	for nodeID, segmentIDs := range segmentsByNode {
-+		var marked []int64
-+		for _, segmentID := range segmentIDs {
-+			entry, ok := d.sealedSegments[segmentID]
-+			if !ok || entry.NodeID != nodeID || entry.Offline {
-+				continue
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			origAttempts, origMaxRetry := CheckBucketRetryAttempts, minio.MaxRetry
++			CheckBucketRetryAttempts, minio.MaxRetry = tc.attempts, 1
++			t.Cleanup(func() { CheckBucketRetryAttempts, minio.MaxRetry = origAttempts, origMaxRetry })
++
++			credentialCalls := startMockIAMServer(t)
++
++			type recordedRequest struct {
++				method        string
++				path          string
++				addr          string
++				authorization string
 +			}
-+			entry.Offline = true
-+			entry.Version = unreadableTargetVersion
-+			entry.NodeID = -1
-+			d.sealedSegments[segmentID] = entry
-+			marked = append(marked, segmentID)
-+		}
-+		if len(marked) > 0 {
-+			updated = true
-+			mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
-+				mlog.String("channelName", d.channelName),
-+				mlog.FieldNodeID(nodeID),
-+				mlog.Int64s("segmentIDs", marked))
- 		}
--		updated = true
--		entry.Offline = true
--		entry.Version = unreadableTargetVersion
--		entry.NodeID = -1
--		d.sealedSegments[segmentID] = entry
- 	}
- 
- 	if updated {
--		mlog.Info(context.TODO(), "mark sealed segment offline from distribution",
--			mlog.String("channelName", d.channelName),
--			mlog.Int64s("segmentIDs", segmentIDs))
- 		d.genSnapshot()
- 		d.updateServiceable("MarkOfflineSegments")
- 	}
++			var mu sync.Mutex
++			var requests []recordedRequest
++			var calls atomic.Int32
++			s3 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				if tc.createBucket && r.Method == http.MethodHead {
++					w.WriteHeader(http.StatusNotFound)
++					return
++				}
++				mu.Lock()
++				requests = append(requests, recordedRequest{
++					method:        r.Method,
++					path:          strings.TrimSuffix(r.URL.Path, "/"),
++					addr:          r.RemoteAddr,
++					authorization: r.Header.Get("Authorization"),
++				})
++				mu.Unlock()
++				if calls.Add(1) == 1 {
++					w.WriteHeader(tc.status)
++					return
++				}
++				if tc.rebuild && !strings.Contains(r.Header.Get("Authorization"), "Credential=iam-key-2/") {
++					w.WriteHeader(http.StatusForbidden)
++					return
++				}
++				w.WriteHeader(http.StatusOK)
++			}))
++			defer s3.Close()
++
++			client, err := NewMinioClient(context.Background(), &Config{
++				Address:           strings.TrimPrefix(s3.URL, "http://"),
++				BucketName:        "bucket",
++				Region:            "us-east-1",
++				UseIAM:            tc.useIAM,
++				CreateBucket:      tc.createBucket,
++				AccessKeyID:       "static-key",
++				SecretAccessKeyID: "secret",
++			})
++
++			expectedMethod := http.MethodHead
++			if tc.createBucket {
++				expectedMethod = http.MethodPut
++			}
++			mu.Lock()
++			gotRequests := append([]recordedRequest(nil), requests...)
++			mu.Unlock()
++			for _, req := range gotRequests {
++				assert.Equal(t, "/bucket", req.path)
++				assert.Equal(t, expectedMethod, req.method)
++			}
++
++			if tc.attempts == 1 {
++				var response minio.ErrorResponse
++				requ
 ```
 
-**File**: `internal/querynodev2/delegator/distribution_test.go` (modified, +2/-2)
+---
+
+### Incident Patch 3: `f2040e69` (2026-12-09)
+**Commit Message**: test: fix cipher fixture and snapshot import teardown (#56662)
+
+The CI investigation for #55847 exposed two existing test failures on
+master. Keep these corrections separate from the PK Update
+implementation.
+
+- Update the lazy cipher-provider fixture to use
+`messageImpl.bodyBytes`, matching the framed-payload implementation and
+the other cipher fixtures.
+- Snapshot export can report Completed before its background checker
+releases the source pin. In the import fixture teardown, retry
+DropSnapshot only for error 2601 for up to 60 seconds between attempts.
+Other errors propagate immediately; a persistent pin still fails
+teardown. Production pin protection and export completion semantics are
+unchanged.
+
+Validation:
+- Full message package passed on macOS with `-tags dynamic,test
+-gcflags="all=-N -l" -race -count=1`, both on master plus this patch and
+in the rebased #55847 validation checkout.
+- Executed the actual snapshot fixture body with controlled SDK errors:
+immediate success, delayed pin release, unrelated error and
+persistent-pin timeout; verified collection cleanup and client closure.
+- Ruff 0.15.11 lint and format checks passed.
+- Real cluster snapshot E2E has not been rerun.
+
+**File**: `pkg/streaming/util/message/cipher_test.go` (modified, +3/-3)
 ```diff
-@@ -729,7 +729,7 @@ func (s *DistributionSuite) TestMarkOfflineSegments() {
- 			s.dist.leaderViewUpdatedCallback = func(channel string) {
- 				notifiedChannels = append(notifiedChannels, channel)
- 			}
--			s.dist.MarkOfflineSegments(tc.offlines...)
-+			s.dist.MarkOfflineSegments(1, tc.offlines)
- 			s.Equal(tc.serviceable, s.dist.Serviceable())
- 			if tc.notify {
- 				s.Equal([]string{s.dist.channelName}, notifiedChannels)
-@@ -1043,7 +1043,7 @@ func TestDistribution_MarkOfflineSegments(t *testing.T) {
- 	}
+@@ -76,15 +76,15 @@ func TestCipherProviderDecryptsOnFirstUse(t *testing.T) {
+ 	})
+ 	require.Zero(t, calls)
  
- 	// Mark segments offline
--	dist.MarkOfflineSegments(1, 2)
-+	dist.MarkOfflineSegments(100, []int64{1, 2})
+-	plain := &messageImpl{payload: []byte("plain payload")}
++	plain := &messageImpl{bodyBytes: []byte("plain payload")}
+ 	payload, err := plain.decodePayload(context.Background())
+ 	require.NoError(t, err)
+-	require.Equal(t, plain.payload, payload)
++	require.Equal(t, plain.bodyBytes, payload)
+ 	require.Zero(t, calls)
  
- 	// Verify the changes
- 	assert.True(t, dist.sealedSegments[1].Offline)
+ 	header, err := EncodeProto(&messagespb.CipherHeader{EzId: 1, CollectionId: 10})
+ 	require.NoError(t, err)
+-	encrypted := &messageImpl{payload: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
++	encrypted := &messageImpl{bodyBytes: []byte("ciphertext"), properties: propertiesImpl{messageCipherHeader: header}}
+ 	payload, err = encrypted.decodePayload(context.Background())
+ 	require.NoError(t, err)
+ 	require.Equal(t, []byte("plaintext"), payload)
 ```
 
-**File**: `internal/querynodev2/services.go` (modified, +2/-2)
+**File**: `tests/python_client/milvus_client/test_milvus_client_snapshot_import.py` (modified, +10/-1)
 ```diff
-@@ -1967,8 +1967,8 @@ func (node *QueryNode) DeleteBatch(ctx context.Context, req *querypb.DeleteBatch
- 		}))
- 	}
- 
--	// ignore error returned, since error segment is recorded into error map
--	_ = conc.AwaitAll(futures...)
-+	// Wait for every segment to record its result before returning FailedIds.
-+	_ = conc.BlockOnAll(futures...)
- 
- 	// Carry the typed per-segment failure (index-aligned with failed_ids) so
- 	// the delegator can distinguish a retryable failure (OOM, transient IO --
+@@ -3578,7 +3578,16 @@ def snapshot_resources(self, db_name):
+                 else:
+                     if self.has_collection(client, source)[0]:
+                         if snapshot in self.list_snapshots(client, source, db_name=db_name)[0]:
+-                            self.drop_snapshot(client, snapshot, source, db_name=db_name)
++                            # Export completion can precede asynchronous source-pin release.
++                            deadline = time.monotonic() + 60
++                            while True:
++                                try:
++                                    client.drop_snapshot(snapshot, source, db_name=db_name, timeout=30)
++                                    break
++                                except MilvusException as err:
++                                    if err.code != 2601 or time.monotonic() >= deadline:
++                                        raise
++                                    time.sleep(1)
+                     for name in (target, source):
+                         if self.has_collection(client, name)[0]:
+                             self.drop_collection(client, name)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56434** (2026-12-05): test: [2.6] fix scheduler test calls after the Requery queue split (@zhengbuqian)
-- **PR #56432** (closed): fix: [3.0] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56430** (2026-12-05): fix: [hotfix-2.6.24] use size_t for StringIndexSort string section size (@zhengbuqian)
-- **PR #56426** (closed): fix: [2.6] Fix StringIndexSort 2GiB+ offset overflow and bounds validation (@zhengbuqian)
-- **PR #56408** (2026-12-04): fix: guard array Take offset access for Clang (@sijie-ni-0214)
-- **PR #56398** (2026-12-04): enhance: [3.0] raise default Take output result-count limit to 1000000 (@weiliu1031)
+- **PR #56675** (2026-12-09): test: [3.0] fix MatchExprStructText GetParam tuple access (@zhengbuqian)
+- **PR #56662** (2026-12-09): test: fix cipher fixture and snapshot import teardown (@MrPresent-Han)
+- **PR #56641** (2026-12-09): enhance: [3.0] Remove obsolete QueryNode load helpers (@congqixia)
+- **PR #56634** (2026-12-09): [automated] Bump milvus version to v2.6.28 (@sre-ci-robot)
+- **PR #56629** (2026-12-09): fix: [3.0] preserve zero-hit shards in grouped search reduction (@108474839)
+- **PR #56623** (2026-12-09): fix: [2.6] backport #52687 #53977 #51097 (@czs007)
 
 ---
 
@@ -2181,45 +2582,31 @@ the retryable subset.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve sealed segment ownership across worker failures
+## X. hide restore terminal state until source snapshot pin is released
 
 **RULE**:
-When implementing operations in `internal/querynodev2/delegator/delegator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/20251114-snapshot_design.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c0f2dc7`: Preserve sealed segment ownership across worker failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `503d81be`: hide restore terminal state until source snapshot pin is released. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/querynodev2/delegator/delegator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20251114-snapshot_design.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-		if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-			sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
-			if grpcclient.IsServerIDMismatchErr(err) && req.GetScope() == querypb.DataScope_Historical {
-				sd.distribution.MarkOfflineSegments(req.GetReq().GetBase().GetTargetID(), req.GetSegmentIDs())
+- GC is executed only after reaching `CleanupTs` (based on `CopySegmentTaskRetention`, configured by `dataCoord.copySegmentTaskRetention`, default 3 hours)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-		if grpcclient.IsServerIDMismatchErr(err) {
-			sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
-			if grpcclient.IsServerIDMismatchErr(err) {
-				sd.markSegmentOffline(req.GetSegmentIDs()...)
+- GC is executed only after reaching `CleanupTs` (based on `ImportTaskRetention` configuration)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c0f2dc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `503d81be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
