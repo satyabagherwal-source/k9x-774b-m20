@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T13:19:45.516Z",
-  "total_records": 3712,
+  "last_updated": "2026-12-09T13:34:07.828Z",
+  "total_records": 3713,
   "domains": {
     "A": {
       "total": 38,
@@ -2170,7 +2170,7 @@
       ]
     },
     "H": {
-      "total": 944,
+      "total": 945,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3115,7 +3115,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
         "DOM-H-D46FE13E",
         "DOM-H-C7DE6189",
-        "DOM-H-CBCA5CF7"
+        "DOM-H-CBCA5CF7",
+        "DOM-H-DB711313"
       ]
     },
     "I": {
@@ -9599,8 +9600,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "fadb273e4a27a17da023418db3d6e69b09d510e95c8e27353434269b7f9631bf",
-      "created_at": "2026-12-09T06:26:18.651Z"
+      "content_hash": "6b62ff38f9b656b02e162daef74d1d87a633a3694c0ce9642a5511da0d41b63d",
+      "created_at": "2026-12-09T13:33:21.737Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14626,8 +14627,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "d477b0b64dad0426fdf89727d095baccf1377cf0849581fbf9ba036f0cb2365b",
-      "created_at": "2026-12-08T00:11:50.400Z"
+      "content_hash": "5c1fa0585b783a5e78826d1052adf25d54c5088648df4f34e28f4bb8f3724e79",
+      "created_at": "2026-12-09T13:34:07.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -28906,8 +28907,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "e6bbfd58a5a61c77597f1eb71f95c9b332f2ea25ba47a5846a15971f4b797936",
-      "created_at": "2026-12-06T12:41:23.048Z"
+      "content_hash": "a53886e6d6b06fbbae5bf80391eceb1633b2ab70ad5a0b49b1453964119cfae6",
+      "created_at": "2026-12-09T13:33:18.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -28966,8 +28967,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "dc86f0f8dfdef95ec8b3e387aa21322cb1e73cf9e7c5813e1a0d9bd49362ba6a",
-      "created_at": "2026-12-06T12:42:09.858Z"
+      "content_hash": "2feb31dc94e29897b12a08c0ead000b4b4f3a603806cf3427f381929b2aae4ec",
+      "created_at": "2026-12-09T13:34:05.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -39875,10 +39876,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "fc0e6d5896b2992074931f8d4bb88c9e8a6c8b49e02791a860cd035124e9f220",
-      "created_at": "2026-12-08T17:18:33.126Z"
+      "content_hash": "abdd667ad24e8f0cfcfb1de689da6d3a08032a1b6ef43f009ce4f3d7170e2336",
+      "created_at": "2026-12-09T13:33:08.805Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -39928,8 +39929,8 @@
       "title": "Research & Knowledge Intelligence: hf-sulphurai-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-learnings-research-knowledge-intelligence-hf-sulphurai-su.md",
       "repository": "hf-sulphurai-sulphur-3-learnings",
-      "content_hash": "df63876301b3b131f46ee420bde1f9c9a32deff49c16a994461f5d9ec7f88ca4",
-      "created_at": "2026-12-04T22:43:29.891Z"
+      "content_hash": "28b1372e1b59d7d9063a5e23da9adb7d8cca6f345986c73bc5abd50c178d36db",
+      "created_at": "2026-12-09T13:33:25.685Z"
     },
     "DOM-D-8372CBCD": {
       "record_id": "DOM-D-8372CBCD",
@@ -65033,6 +65034,48 @@
       "confidence": 0.79,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T13:19:44.332Z"
+    },
+    "DOM-H-DB711313": {
+      "record_id": "DOM-H-DB711313",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "snap drawer when the width or position changes while closed",
+      "content": "When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "3a9647ca2f5365dcc02d63ff7eaf4deca2fe15b5e94d5c3c6f3cb28e73f5aa6a",
+      "summary": "Prevents defects observed in production commit `23a01b09`: snap drawer when the width or position changes while closed. Unvalidated executio -> When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary ",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "23a01b09",
+        "observed_at": "2026-12-09T13:33:15.614Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T13:34:03.746Z"
     }
   }
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T05:22:50.773Z",
+  "timestamp": "2026-12-09T13:34:07.260Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T05:22:50.773Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T13:34:07.260Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `1780eabb`  
+> **Source Version**: `60a9318d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T05:22:43.574Z  
+> **Timestamp**: 2026-12-09T13:33:19.054Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:22:43.569Z  
+> **Harvest Timestamp**: 2026-12-09T13:33:19.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40504 stars
+- **Stars / Engagement**: 40625 stars
 
 ---
 
@@ -825,11 +825,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23002** (2026-12-09): **k8s-nameserver: record names are matched case-sensitively**
+  *Symptoms*: `k8s-nameserver` stores the records from the DNS records ConfigMap under the names exactly as written ([main.go#L273](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L273), [#L294](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L294)), and looks a query up by its exact name ([#L130](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L130), [#L160](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L160)). `dnsname.ToFQDN` keeps the letter case. DNS names are compared case-insensitively (RFC 1034 section 3.1, RFC 4343 section 3), so a query whose case differs from the stored name gets NXDOMAIN:  - a lowercase query for an egress Service whose `tailscale.com/tailnet-fqdn` contains uppercase letters, which the operator accepts ([operator.go#L1292](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-operator/operator.go#L1292) allows `[a-zA-Z0-9-]`) and writes to the ConfigMap unchanged; the egress proxy itself matches that name case-insensitively ([containerboot/main.go#L1251](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/containerboot/main.go#L1251)) - a query with randomised case (DNS 0x20) for a lowercase record  For records under `foo.bar.com.`, 
+
 - **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
   *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
-
-- **Issue #22959** (2026-12-07): **Exit node does nothing since build 1.105.312 (Headscale)**
-  *Symptoms*: ### What is the issue?  Hi, since TestFlight build 1.105.312 the iOS app says it's connected and shows the exit node as active, but no traffic from my phone actually reaches the exit node. I checked with tcpdump on the exit node and nothing from the phone arrives at all. Web pages just never load.  Same iPhone 15, same iOS (27.2.1), same Headscale server (0.29.4), same exit nodes the whole time. Builds before 1.105.312 work fine. The last one that works is 1.105.251. 1.105.312 and everything after it, including 1.106.4 from the App Store, is broken. My iPad on 1.104.7 and my Mac use the same exit nodes without any problem.  I already tried reinstalling, resetting network settings, and deleting the node in Headscale and registering it again. Nothing helped. Only going back to an older build did.  I know Headscale isn't officially supported, so tell me if there's something I can send that would help.  ### Steps to reproduce  - Log the iPhone into a self-hosted Headscale tailnet (0.29.4) with a pre-auth key. - Open the exit node picker and select a Linux exit node that has IP forwarding on. - Open Safari and load any website, for example https://1.1.1.1/. - The page never loads. tcpdump -ni tailscale0 src <phone-ip> on the exit node shows no packets from the phone.  ### Are there any recent changes that introduced the issue?  Yes, the app update. Build 1.105.251 works fine. It breaks from TestFlight build 1.105.312 onwards, and 1.106.4 from the App Store is broken too. Nothing e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,111 +846,132 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1780eabb` (2026-12-08)
-**Commit Message**: all: fix tests on OpenBSD
+### Incident Patch 1: `60a9318d` (2026-12-09)
+**Commit Message**: cmd/k8s-nameserver: match record names case-insensitively (#23003)
 
-Fill in the generic Version in the clientupdate test server, skip the
-portlist tests where no poller exists, skip the huge UDP TXT response
-case that OpenBSD's default socket buffers can't carry (as on macOS),
-and skip the ./tool/go and ./tool/helm tests on OSes those scripts
-can't download binaries for.
+Records were stored under the names written in the ConfigMap and looked
+up by the exact query name, so a query whose letter case differed from
+the record got NXDOMAIN. DNS names compare case-insensitively (RFC 4343),
+so lowercase both with dns.CanonicalName.
 
-Updates tailscale/corp#38937
+Fixes #23002
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: I792a0365a307e41e91035f212c7cf88872847fdc
+Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
+Co-authored-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
-**File**: `clientupdate/clientupdate_test.go` (modified, +1/-0)
+**File**: `cmd/k8s-nameserver/main.go` (modified, +6/-4)
 ```diff
-@@ -375,6 +375,7 @@ func TestCheckOutdatedAlpineRepo(t *testing.T) {
- 			testServ := httptest.NewServer(http.HandlerFunc(
- 				func(w http.ResponseWriter, _ *http.Request) {
- 					version := TrackPackages{
-+						Version:         tt.latestHTTPVersion,
- 						MSIsVersion:     tt.latestHTTPVersion,
- 						MacZipsVersion:  tt.latestHTTPVersion,
- 						TarballsVersion: tt.latestHTTPVersion,
-```
-
-**File**: `cmd/k8s-operator/generate/main_test.go` (modified, +4/-0)
-```diff
-@@ -12,6 +12,7 @@ import (
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-+	"runtime"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -21,6 +22,9 @@ import (
- )
- 
- func TestGenerate(t *testing.T) {
-+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
-+		t.Skipf("./tool/helm only downloads helm for linux and darwin, not %s", runtime.GOOS)
-+	}
- 	nettest.SkipIfNoNetwork(t)
- 
- 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-```
-
-**File**: `net/dns/resolver/tsdns_test.go` (modified, +6/-0)
-```diff
-@@ -819,6 +819,12 @@ func TestDelegate(t *testing.T) {
- 			if tt.title == "hugetxt" && runtime.GOOS == "darwin" {
- 				t.Skip("known to not work on macOS: https://github.com/tailscale/tailscale/issues/2229")
- 			}
-+			if tt.title == "hugetxt" && runtime.GOOS == "openbsd" {
-+				// OpenBSD's default UDP socket buffers are smaller
-+				// than the response, so the server can't send it
-+				// and the forwarder couldn't receive it.
-+				t.Skip("UDP socket buffers too small on OpenBSD")
-+			}
- 			payload, err := syncRespond(r, tt.query)
+@@ -127,7 +127,9 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
+ 		switch r.Question[0].Qtype {
+ 		case dns.TypeA:
+ 			q := r.Question[0].Name
+-			fqdn, err := dnsname.ToFQDN(q)
++			// DNS names are case-insensitive (RFC 4343), so look up
++			// the lowercased name; the records are stored lowercased.
++			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
  			if err != nil {
- 				t.Errorf("err = %v; want nil", err)
+ 				m = r.SetRcodeFormatError(r)
+ 				return
+@@ -157,7 +159,7 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
+ 			m.SetRcode(r, dns.RcodeSuccess)
+ 		case dns.TypeAAAA:
+ 			q := r.Question[0].Name
+-			fqdn, err := dnsname.ToFQDN(q)
++			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+ 			if err != nil {
+ 				m = r.SetRcodeFormatError(r)
+ 				return
+@@ -270,7 +272,7 @@ func (n *nameserver) resetRecords() error {
+ 
+ 	// Process IPv4 records
+ 	for fqdn, ips := range dnsCfg.IP4 {
+-		fqdn, err := dnsname.ToFQDN(fqdn)
++		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+ 		if err != nil {
+ 			log.Printf("invalid nameserver's configuration: %s is not a valid FQDN: %v; skipping this record", fqdn, err)
+ 			continue // one invalid hostname should not break the whole nameserver
+@@ -291,7 +293,7 @@ func (n *nameserver) resetRecords() error {
+ 
+ 	// Process IPv6 records
+ 	for fqdn, ips := range dnsCfg.IP6 {
+-		fqdn, err := dnsname.ToFQDN(fqdn)
++		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+ 		if err != nil {
+ 			log.Printf("invalid nameserver's configuration: %s is not a valid FQDN: %v; skipping this record", fqdn, err)
+ 			continue // one invalid hostname should not break the whole nameserver
 ```
 
-**File**: `portlist/portlist_test.go` (modified, +3/-0)
+**File**: `cmd/k8s-nameserver/main_test.go` (modified, +46/-0)
 ```diff
-@@ -12,6 +12,9 @@ import (
- )
- 
- func maybeSkip(t testing.TB) {
-+	if newOSImpl == nil {
-+		t.Skipf("portlist poller not implemented on %s", runtime.GOOS)
-+	}
- 	if runtime.GOOS == "linux" {
- 		tstest.SkipOnKernelVersions(t,
- 			"https://github.com/tailscale/tailscale/issues/16966",
-```
-
-**File**: `version_test.go` (modified, +4/-3)
-```diff
-@@ -15,10 +15,11 @@ import (
- 
- // TestGoVersion tests that the Go version specified in go.mod matches ./tool/go version.
- func TestGoVersion(t *testing.T) {
--	// We could special-case ./tool/go path for Windows, but really there is no
-+	// ./tool/go only downloads toolchains for linux and darwin. We could
-+	// special-case the ./tool/go path for Windows, but really there is no
- 	// need to run it there.
--	if runtime.GOOS == "windows" {
--		t.Skip("Skipping test on Windows")
-+	if runtime.GOOS != "linux" && runtime.GOOS != "darwin" {
-+		t.Skipf("./tool/go has no toolchain for %s", runtime.GOOS)
+@@ -173,6 +173,46 @@ func TestNameserver(t *testing.T) {
+ 					Authoritative: true,
+ 				}},
+ 		},
++		{
++			name: "A-query-mixed-case",
++			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
++			query: &dns.Msg{
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeA}},
++				MsgHdr:   dns.MsgHdr{Id: 1},
++			},
++			wantResp: &dns.Msg{
++				Answer: []dns.RR{&dns.A{Hdr: dns.RR_Header{
++					Name: "Foo.BAR.com", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 0},
++					A: net.IP{1, 2, 3, 4}}},
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeA}},
++				MsgHdr: dns.MsgHdr{
++					Id:            1,
++					Rcode:         dns.RcodeSuccess,
++					Response:      true,
++					Opcode:        dns.OpcodeQuery,
++					Authoritative: true,
++				}},
++		},
++		{
++			name: "AAAA-query-mixed-case",
++			ip6:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {net.ParseIP("2001:db8::1")}},
++			query: &dns.Msg{
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeAAAA}},
++				MsgHdr:   dns.MsgHdr{Id: 1},
++			},
++			wantResp: &dns.Msg{
++				Answer: []dns.RR{&dns.AAAA{Hdr: dns.RR_Header{
++					Name: "Foo.BAR.com", Rrtype: dns.TypeAAAA, Class: dns.ClassINET, Ttl: 0},
++					AAAA: net.ParseIP("2001:db8::1")}},
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeAAAA}},
++				MsgHdr: dns.MsgHdr{
++					Id:            1,
++					Rcode:         dns.RcodeSuccess,
++					Response:      true,
++					Opcode:        dns.OpcodeQuery,
++					Authoritative: true,
++				}},
++		},
+ 		{
+ 			name: "CNAME-query",
+ 			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
+@@ -262,6 +302,12 @@ func TestResetRecords(t *testing.T) {
+ 			wantsIp4: map[dnsname.FQDN][]net.IP{"dual.bar.com.": {{10, 0, 0, 1}}},
+ 			wantsIp6: map[dnsname.FQDN][]net.IP{"dual.bar.com.": {net.ParseIP("2001:db8::1")}},
+ 		},
++		{
++			name:     "mixed-case-names-get-lowercased",
++			config:   []byte(`{"version": "v1alpha1", "ip4": {"Foo.Bar.com": ["10.0.0.1"]}, "ip6": {"Foo.Bar.com": ["2001:db8::1"]}}`),
++			wantsIp4: map[dnsname.FQDN][]net.IP{"foo.bar.com.": {{10, 0, 0, 1}}},
++			wantsIp6: map[dnsname.FQDN][]net.IP{"foo.bar.com.": {net.ParseIP("2001:db8::1")}},
++		},
  	}
- 	goModVersion := mustGetGoModVersion(t)
- 
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23012** (2026-12-08): ssh/tailssh: report early session exits on OpenBSD, test on the BSDs (@bradfitz)
-- **PR #23011** (2026-12-08): all: fix tests on OpenBSD (@bradfitz)
-- **PR #23005** (2026-12-08): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #23000** (2026-12-07): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #22999** (2026-12-07): feature/conn25: don't send icmp unreachable for Magic IPs whose Transit IP isn't in WireGuard yet (@mazdakn)
-- **PR #22996** (2026-12-07): go.mod: bump github.com/creack/pty (@tailscale-code-updater[bot])
+- **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
+- **PR #23032** (2026-12-09): tempfork/autocert,cmd/derper: gate EAB account key rollover behind opt-in flag (@raggi)
+- **PR #23031** (2026-12-09): tempfork/autocert,cmd/derper: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #23030** (2026-12-09): cmd/derper: generate ECDSA P-384 keys for ACME IP certificates and accounts (@raggi)
+- **PR #23029** (2026-12-09): cmd/derper,cmd/proxy-test-server: use tempfork/autocert for P-384 keys (@raggi)
+- **PR #23028** (2026-12-09): tempfork/autocert: use ECDSA P-384 for new certs and accounts (@raggi)
 
 ---
 
@@ -970,31 +991,39 @@ Change-Id: I792a0365a307e41e91035f212c7cf88872847fdc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all: fix tests on OpenBSD
+## X. cmd/k8s-nameserver: match record names case-insensitively
 
 **RULE**:
-When implementing operations in `clientupdate/clientupdate_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-nameserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1780eabb`: all: fix tests on OpenBSD. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60a9318d`: cmd/k8s-nameserver: match record names case-insensitively. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-nameserver/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-						Version:         tt.latestHTTPVersion,
+			// DNS names are case-insensitive (RFC 4343), so look up
+			// the lowercased name; the records are stored lowercased.
+			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+			fqdn, err := dnsname.ToFQDN(q)
+			fqdn, err := dnsname.ToFQDN(q)
+		fqdn, err := dnsname.ToFQDN(fqdn)
+		fqdn, err := dnsname.ToFQDN(fqdn)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1780eabb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60a9318d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

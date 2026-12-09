@@ -17547,3 +17547,7 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `2b675227` | Multi-dimensional audit evidence | 2026-12-09T13:18:53.856Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1c7ff3b4` | Multi-dimensional audit evidence | 2026-12-09T13:18:55.705Z |
 | `learn-dom-l-3229544d` | `project://t8y2-dbx` | `2b675227` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md` | 2026-12-09T13:19:44.392Z |
+| `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-12-09T13:33:08.373Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `23a01b09` | Multi-dimensional audit evidence | 2026-12-09T13:33:17.541Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `60a9318d` | Multi-dimensional audit evidence | 2026-12-09T13:33:20.948Z |
+| `learn-dom-h-db711313` | `project://react-navigation-react-navigation` | `23a01b09` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-09T13:34:03.818Z |

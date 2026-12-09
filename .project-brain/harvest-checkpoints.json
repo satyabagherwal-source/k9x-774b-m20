@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T13:18:55.720Z",
+  "last_updated": "2026-12-09T13:33:20.960Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4236,14 +4236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-navigation-react-navigation",
-      "content_hash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
-      "verified_at": "2026-12-06T12:41:22.393Z",
+      "content_hash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
+      "verified_at": "2026-12-09T13:33:17.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T12:41:22.393Z"
+      "last_updated": "2026-12-09T13:33:17.553Z"
     },
     "easegress-io/easegress": {
       "repository": "easegress-io/easegress",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "30535d932a426e250035ba4a5d208631c8a647d14bfe58a6a2758318a46a094f",
-      "verified_at": "2026-12-09T06:26:17.881Z",
+      "content_hash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
+      "verified_at": "2026-12-09T13:33:20.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:26:17.881Z"
+      "last_updated": "2026-12-09T13:33:20.959Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -19820,15 +19820,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "7d9beced7dc940b6b606e65490e6eae390f6e94a67e7ab202107afd0f60f022a",
-      "verified_at": "2026-12-08T17:18:32.696Z",
+      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
+      "content_hash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
+      "verified_at": "2026-12-09T13:33:08.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:18:32.696Z"
+      "last_updated": "2026-12-09T13:33:08.385Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

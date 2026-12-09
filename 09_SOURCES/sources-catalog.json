@@ -2733,10 +2733,10 @@
     "repository": "react-navigation/react-navigation",
     "platform": "github",
     "sourceUrl": "https://github.com/react-navigation/react-navigation",
-    "sourceVersion": "d795c088",
+    "sourceVersion": "23a01b09",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
-    "lastHarvestedAt": "2026-12-06T12:41:22.382Z",
+    "contentHash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
+    "lastHarvestedAt": "2026-12-09T13:33:17.541Z",
     "learningId": "learn-github-react-navigation-react-navigation"
   },
   "easegress-io-easegress": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "dbe00de7",
+    "sourceVersion": "60a9318d",
     "license": "BSD-3-Clause",
-    "contentHash": "30535d932a426e250035ba4a5d208631c8a647d14bfe58a6a2758318a46a094f",
-    "lastHarvestedAt": "2026-12-09T06:26:17.870Z",
+    "contentHash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
+    "lastHarvestedAt": "2026-12-09T13:33:20.948Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -13155,8 +13155,8 @@
     "sourceUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
     "sourceVersion": "hf-sulphurai-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
-    "lastHarvestedAt": "2026-12-04T22:43:17.950Z",
+    "contentHash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
+    "lastHarvestedAt": "2026-12-09T13:33:08.373Z",
     "learningId": "learn-huggingface-sulphurai-sulphur-3"
   },
   "apache-maka": {

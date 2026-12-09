@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:19:46.244Z",
+  "last_updated": "2026-12-09T13:34:08.537Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T13:06:06.149Z",
@@ -118,7 +118,7 @@
       "staged_for_review": 1
     },
     "tailscale-tailscale-learnings.md": {
-      "processed_at": "2026-12-08T05:22:50.070Z",
+      "processed_at": "2026-12-09T13:34:05.843Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2163,7 +2163,7 @@
       "staged_for_review": 0
     },
     "react-navigation-react-navigation-learnings.md": {
-      "processed_at": "2026-12-06T12:42:08.375Z",
+      "processed_at": "2026-12-09T13:34:03.819Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -3678,7 +3678,7 @@
       "staged_for_review": 1
     },
     "hf-sulphurai-sulphur-3-learnings.md": {
-      "processed_at": "2026-12-04T22:43:29.584Z",
+      "processed_at": "2026-12-09T13:33:25.214Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4653,7 +4653,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9237,
-  "total_canonical_promoted": 848,
-  "total_staged_for_review": 6926
+  "total_dossiers_evaluated": 9240,
+  "total_canonical_promoted": 849,
+  "total_staged_for_review": 6927
 }

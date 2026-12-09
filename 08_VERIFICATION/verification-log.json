@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-FU15",
-    "timestamp": "2026-12-08T00:22:13.193Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "4006fd32f360b404e3cb5503e2503be746a420826cef7250c29431c6255b59e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-FVL7",
-    "timestamp": "2026-12-08T00:22:15.211Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "40ff494b53bb9b11d8d831bfdf78b252a994ca6cf428a7771b7396ab92829592",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-FY79",
-    "timestamp": "2026-12-08T00:22:18.597Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "237f20d9080d27c8d2e7829ae4b6acfb427251e10b7e8afb417327f034bf909f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-TI4Y",
     "timestamp": "2026-12-08T00:32:50.962Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-4TCG",
+    "timestamp": "2026-12-09T13:33:08.368Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-sulphurai-sulphur-3",
+    "contentHash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-50F4",
+    "timestamp": "2026-12-09T13:33:17.536Z",
+    "repository": "react-navigation/react-navigation",
+    "learningId": "learn-github-react-navigation-react-navigation",
+    "contentHash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-531Q",
+    "timestamp": "2026-12-09T13:33:20.942Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

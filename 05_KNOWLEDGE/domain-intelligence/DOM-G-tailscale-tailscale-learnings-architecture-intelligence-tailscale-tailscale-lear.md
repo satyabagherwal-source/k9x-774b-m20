@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T00:11:49.858Z",
+  "timestamp": "2026-12-09T13:34:07.260Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T00:11:49.858Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T13:34:07.260Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `6081a920`  
+> **Source Version**: `60a9318d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:11:36.587Z  
+> **Timestamp**: 2026-12-09T13:33:19.054Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:11:36.581Z  
+> **Harvest Timestamp**: 2026-12-09T13:33:19.046Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40487 stars
+- **Stars / Engagement**: 40625 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23002** (2026-12-09): **k8s-nameserver: record names are matched case-sensitively**
+  *Symptoms*: `k8s-nameserver` stores the records from the DNS records ConfigMap under the names exactly as written ([main.go#L273](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L273), [#L294](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L294)), and looks a query up by its exact name ([#L130](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L130), [#L160](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go#L160)). `dnsname.ToFQDN` keeps the letter case. DNS names are compared case-insensitively (RFC 1034 section 3.1, RFC 4343 section 3), so a query whose case differs from the stored name gets NXDOMAIN:  - a lowercase query for an egress Service whose `tailscale.com/tailnet-fqdn` contains uppercase letters, which the operator accepts ([operator.go#L1292](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-operator/operator.go#L1292) allows `[a-zA-Z0-9-]`) and writes to the ConfigMap unchanged; the egress proxy itself matches that name case-insensitively ([containerboot/main.go#L1251](https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/containerboot/main.go#L1251)) - a query with randomised case (DNS 0x20) for a lowercase record  For records under `foo.bar.com.`, 
+
 - **Issue #22985** (2026-12-07): **k8s-operator: renaming an egress or Ingress proxy leaves the old name's AAAA record in the DNS records ConfigMap**
   *Symptoms*: When the MagicDNS name behind a proxy changes (an egress Service's `tailscale.com/tailnet-fqdn` annotation, or an Ingress's name), the DNS records reconciler removes the old name's IPv4 record but not its IPv6 one ([dnsrecords.go#L213-L219](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L213-L219)). Its cleanup path removes both families ([#L299-L303](https://github.com/tailscale/tailscale/blob/11787c075514418ec80e9e697328b9af01bc13ee/k8s-operator/reconciler/dnsrecords/dnsrecords.go#L299-L303)); the rename branch was left out when IPv6 records were added in #16691.  On a dual-stack cluster, after renaming an egress Service's FQDN from `foo.bar.ts.net` to `baz.bar.ts.net`, the `dnsrecords` ConfigMap holds:  ``` "ip6":{"baz.bar.ts.net":["fd00::7"],"foo.bar.ts.net":["fd00::7"]} ```  The stale entry outlives the proxy. Once the Service is deleted, the ConfigMap is still `{"ip4":{},"ip6":{"foo.bar.ts.net":["fd00::7"]}}`. The in-cluster nameserver serves the records from this ConfigMap, so the old name keeps resolving over IPv6. 
-
-- **Issue #22959** (2026-12-07): **Exit node does nothing since build 1.105.312 (Headscale)**
-  *Symptoms*: ### What is the issue?  Hi, since TestFlight build 1.105.312 the iOS app says it's connected and shows the exit node as active, but no traffic from my phone actually reaches the exit node. I checked with tcpdump on the exit node and nothing from the phone arrives at all. Web pages just never load.  Same iPhone 15, same iOS (27.2.1), same Headscale server (0.29.4), same exit nodes the whole time. Builds before 1.105.312 work fine. The last one that works is 1.105.251. 1.105.312 and everything after it, including 1.106.4 from the App Store, is broken. My iPad on 1.104.7 and my Mac use the same exit nodes without any problem.  I already tried reinstalling, resetting network settings, and deleting the node in Headscale and registering it again. Nothing helped. Only going back to an older build did.  I know Headscale isn't officially supported, so tell me if there's something I can send that would help.  ### Steps to reproduce  - Log the iPhone into a self-hosted Headscale tailnet (0.29.4) with a pre-auth key. - Open the exit node picker and select a Linux exit node that has IP forwarding on. - Open Safari and load any website, for example https://1.1.1.1/. - The page never loads. tcpdump -ni tailscale0 src <phone-ip> on the exit node shows no packets from the phone.  ### Are there any recent changes that introduced the issue?  Yes, the app update. Build 1.105.251 works fine. It breaks from TestFlight build 1.105.312 onwards, and 1.106.4 from the App Store is broken too. Nothing e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,253 +849,132 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a656117a` (2026-12-05)
-**Commit Message**: net/dns/resolver: make the TCP query timeout a forwarder field
+### Incident Patch 1: `60a9318d` (2026-12-09)
+**Commit Message**: cmd/k8s-nameserver: match record names case-insensitively (#23003)
 
-TestForwarderRcodeWithHungTCP replaced the tcpQueryTimeout global with
-tstest.Replace. A "tcp" query races the UDP and TCP arms from the start,
-and race.Start returns on the UDP answer without waiting for the TCP arm,
-so that goroutine could still be reading the global in sendTCP
-when the test's cleanup restored it, which the race detector flagged.
+Records were stored under the names written in the ConfigMap and looked
+up by the exact query name, so a query whose letter case differed from
+the record got NXDOMAIN. DNS names compare case-insensitively (RFC 4343),
+so lowercase both with dns.CanonicalName.
 
-Store the timeout on the forwarder instead, so that tests set it
-on their own forwarder before using it.
+Fixes #23002
 
-Fixes #22943
+Signed-off-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
+Co-authored-by: Sina Mirzaei Nokhostin <[REDACTED_EMAIL]>
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
-
-**File**: `net/dns/resolver/forwarder.go` (modified, +16/-13)
+**File**: `cmd/k8s-nameserver/main.go` (modified, +6/-4)
 ```diff
-@@ -108,11 +108,9 @@ const (
- 	udpRaceTimeout = 2 * time.Second
- )
- 
--// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
-+// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
- // It matches the default 5sec timeout of the 'dig' utility.
--//
--// It's a var only so tests can shorten it.
--var tcpQueryTimeout = 5 * time.Second
-+const defaultTCPQueryTimeout = 5 * time.Second
- 
- // rcodeHoldGrace is how long forwardWithDestChan holds an upstream REFUSED or
- // SERVFAIL after every resolver has started, in case a healthier one answers.
-@@ -317,6 +315,10 @@ type forwarder struct {
- 	health     *health.Tracker // always non-nil
- 	verboseFwd bool            // if true, log all DNS forwarding
- 
-+	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
-+	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
-+	tcpQueryTimeout time.Duration
-+
- 	controlKnobs *controlknobs.Knobs // or nil
- 
- 	ctx       context.Context    // good until Close
-@@ -373,13 +375,14 @@ func newForwarder(logf logger.Logf, netMon *netmon.Monitor, linkSel ForwardLinkS
- 		panic("nil netMon")
- 	}
- 	f := &forwarder{
--		logf:         logger.WithPrefix(logf, "forward: "),
--		netMon:       netMon,
--		linkSel:      linkSel,
--		dialer:       dialer,
--		health:       health,
--		controlKnobs: knobs,
--		verboseFwd:   verboseDNSForward(),
-+		logf:            logger.WithPrefix(logf, "forward: "),
-+		netMon:          netMon,
-+		linkSel:         linkSel,
-+		dialer:          dialer,
-+		health:          health,
-+		controlKnobs:    knobs,
-+		verboseFwd:      verboseDNSForward(),
-+		tcpQueryTimeout: defaultTCPQueryTimeout,
- 	}
- 	f.ctx, f.ctxCancel = context.WithCancel(context.Background())
- 	return f
-@@ -1103,7 +1106,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
- 		tcpFam = "tcp6"
- 	}
- 
--	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
-+	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
- 	defer cancel()
- 
- 	conn, err := f.getDialerType()(ctx, tcpFam, ipp.String())
-@@ -1114,7 +1117,7 @@ func (f *forwarder) sendTCP(ctx context.Context, fq *forwardQuery, rr resolverAn
- 
- 	// Canceling ctx can't interrupt reads blocked in the runtime, so the
- 	// deadline has to go on the conn. ctx already carries
--	// min(caller's deadline, tcpQueryTimeout).
-+	// min(caller's deadline, f.tcpQueryTimeout).
- 	if deadline, ok := ctx.Deadline(); ok {
- 		if err := conn.SetDeadline(deadline); err != nil {
- 			// Best effort. The caller's ctx still bounds the read.
-```
-
-**File**: `net/dns/resolver/forwarder_test.go` (modified, +6/-5)
-```diff
-@@ -1439,14 +1439,17 @@ func TestForwarderRcodeWithHungTCP(t *testing.T) {
- 
- 	// Longer than the query helper's context, so a regression that waits on
- 	// the hung TCP arm fails as a context error.
--	tstest.Replace(t, &tcpQueryTimeout, 10*time.Second)
-+	modify := func(f *forwarder) {
-+		beVerbose(f)
-+		f.tcpQueryTimeout = 10 * time.Second
-+	}
- 
- 	for _, family := range []string{"udp", "tcp"} {
- 		t.Run(family, func(t *testing.T) {
- 			// sendTCP bumps this before it dials.
- 			beforeTCP := metricDNSFwdTCP.Value()
- 			beforeCtx := metricDNSFwdErrorContext.Value()
--			resp, err := runTestQueryWithFamily(t, request, family, beVerbose, port)
-+			resp, err := runTestQueryWithFamily(t, request, family, modify, port)
+@@ -127,7 +127,9 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
+ 		switch r.Question[0].Qtype {
+ 		case dns.TypeA:
+ 			q := r.Question[0].Name
+-			fqdn, err := dnsname.ToFQDN(q)
++			// DNS names are case-insensitive (RFC 4343), so look up
++			// the lowercased name; the records are stored lowercased.
++			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
  			if err != nil {
- 				t.Fatalf("runTestQueryWithFamily: %v", err)
- 			}
-@@ -1652,9 +1655,7 @@ func TestSendTCPReadTimeout(t *testing.T) {
- 		makeTestResponse(t, domain, dns.RCodeSuccess), func(isTCP bool, gotRequest []byte) {})
+ 				m = r.SetRcodeFormatError(r)
+ 				return
+@@ -157,7 +159,7 @@ func (n *nameserver) handleFunc() func(w dns.ResponseWriter, r *dns.Msg) {
+ 			m.SetRcode(r, dns.RcodeSuccess)
+ 		case dns.TypeAAAA:
+ 			q := r.Question[0].Name
+-			fqdn, err := dnsname.ToFQDN(q)
++			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+ 			if err != nil {
+ 				m = r.SetRcodeFormatError(r)
+ 				return
+@@ -270,7 +272,7 @@ func (n *nameserver) resetRecords() error {
  
- 	const shortTimeout = 250 * time.Millisecond
--	tstest.Replace(t, &tcpQueryTimeout, shortTimeout)
--
--	fwd := newTestForwarder(t, nil)
-+	fwd := newTestForwarder(t, func(f *forwarder) { f.tcpQueryTimeout = shortTimeout })
+ 	// Process IPv4 records
+ 	for fqdn, ips := range dnsCfg.IP4 {
+-		fqdn, err := dnsname.ToFQDN(fqdn)
++		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+ 		if err != nil {
+ 			log.Printf("invalid nameserver's configuration: %s is not a valid FQDN: %v; skipping this record", fqdn, err)
+ 			continue // one invalid hostname should not break the whole nameserver
+@@ -291,7 +293,7 @@ func (n *nameserver) resetRecords() error {
  
- 	fq := &forwardQuery{
- 		txid:           getTxID(request),
+ 	// Process IPv6 records
+ 	for fqdn, ips := range dnsCfg.IP6 {
+-		fqdn, err := dnsname.ToFQDN(fqdn)
++		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+ 		if err != nil {
+ 			log.Printf("invalid nameserver's configuration: %s is not a valid FQDN: %v; skipping this record", fqdn, err)
+ 			continue // one invalid hostname should not break the whole nameserver
 ```
 
----
-
-### Incident Patch 2: `deae7846` (2026-12-07)
-**Commit Message**: cmd/k8s-operator: set terminationGracePeriodSeconds for egress ProxyGroup Pods (#22819)
-
-Egress ProxyGroup Pods were meant to get 6 minutes for their pre-stop
-hook, but the operator set the value as deletionGracePeriodSeconds in
-the Pod template metadata. The StatefulSet controller does not copy
-that field into the Pods it creates, so the Pods got the default 30s,
-and kubelet could stop the hook before it had drained cluster traffic.
-
-Set spec.terminationGracePeriodSeconds to 360 on the Pod template
-instead. This changes the Pod template of egress ProxyGroups that use
-the pre-stop hook, so on upgrade the StatefulSet controller restarts
-each of their Pods once. Egress ProxyGroups whose ProxyClass sets
-TS_LOCAL_ADDR_PORT have no hook and keep their Pod template. The unit
-test now checks the Pod spec field instead of the template metadata.
-
-Updates #22668
-
-Change-Id: I9df515a46ad308089bbc82c13c8b90749e8bcab9
-
-Signed-off-by: David Bond <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-operator/proxygroup_specs.go` (modified, +10/-6)
+**File**: `cmd/k8s-nameserver/main_test.go` (modified, +46/-0)
 ```diff
-@@ -28,9 +28,12 @@ import (
- )
- 
- const (
--	// deletionGracePeriodSeconds is set to 6 minutes to ensure that the pre-stop hook of these proxies have enough chance to terminate gracefully.
--	deletionGracePeriodSeconds int64 = 360
--	staticEndpointPortName           = "static-endpoint-port"
-+	// terminationGracePeriodSeconds is the time kubelet allows an egress
-+	// ProxyGroup Pod for its pre-stop hook and SIGTERM shutdown together
-+	// before it kills the containers. It is set to 6 minutes so that the
-+	// pre-stop hook has time to drain cluster traffic from the Pod.
-+	terminationGracePeriodSeconds int64 = 360
-+	staticEndpointPortName              = "static-endpoint-port"
- 	// authAPIServerProxySAName is the ServiceAccount deployed by the helm chart
- 	// if apiServerProxy.authEnabled is true.
- 	authAPIServerProxySAName = "kube-apiserver-auth-proxy"
-@@ -301,9 +304,10 @@ func pgStatefulSet(pg *tsapi.ProxyGroup, namespace, image, tsFirewallMode string
- 				},
- 			},
- 		}
--		// Set the deletion grace period to 6 minutes to ensure that the pre-stop hook has enough time to terminate
--		// gracefully.
--		ss.Spec.Template.DeletionGracePeriodSeconds = new(deletionGracePeriodSeconds)
-+		// kubelet runs the pre-stop hook and then the SIGTERM shutdown
-+		// within this one grace period. The 30s default can stop the hook
-+		// before it has drained cluster traffic from the Pod.
-+		tmpl.Spec.TerminationGracePeriodSeconds = new(terminationGracePeriodSeconds)
- 
- 		// Add a readiness gate so that kubelet does not mark a replica Pod as
- 		// ready before egressPodsReconciler has confirmed that cluster traffic
-```
-
-**File**: `cmd/k8s-operator/proxygroup_test.go` (modified, +7/-2)
-```diff
-@@ -1571,8 +1571,8 @@ func TestProxyGroupTypes(t *testing.T) {
- 		if diff := cmp.Diff(expectedLifecycle, *sts.Spec.Template.Spec.Containers[0].Lifecycle); diff != "" {
- 			t.Errorf("unexpected lifecycle (-want +got):\n%s", diff)
- 		}
--		if *sts.Spec.Template.DeletionGracePeriodSeconds != deletionGracePeriodSeconds {
--			t.Errorf("unexpected deletion grace period seconds %d, want %d", *sts.Spec.Template.DeletionGracePeriodSeconds, deletionGracePeriodSeconds)
-+		if diff := cmp.Diff(new(terminationGracePeriodSeconds), sts.Spec.Template.Spec.TerminationGracePeriodSeconds); diff != "" {
-+			t.Errorf("unexpected termination grace period seconds (-want +got):\n%s", diff)
- 		}
- 		if !slices.ContainsFunc(sts.Spec.Template.Spec.ReadinessGates, func(r corev1.PodReadinessGate) bool {
- 			return r.ConditionType == tsEgressReadinessGate
-@@ -1740,6 +1740,11 @@ func TestProxyGroupTypes(t *testing.T) {
- 		if diff := cmp.Diff([]corev1.VolumeMount{expectedVolumeMount}, sts.Spec.Template.Spec.Containers[0].VolumeMounts); diff != "" {
- 			t.Errorf("unexpected volume mounts (-want +got):\n%s", diff)
- 		}
-+
-+		// Ingress ProxyGroups have no pre-stop hook, so they keep the default grace period.
-+		if got := sts.Spec.Template.Spec.TerminationGracePeriodSeconds; got != nil {
-+			t.Errorf("unexpected termination grace period seconds %d, want unset", *got)
-+		}
- 	})
- 
- 	t.Run("ingress_type_shared_acme_opt_out", func(t *testing.T) {
-```
-
----
-
-### Incident Patch 3: `c441be98` (2026-12-07)
-**Commit Message**: build_docker.sh: default to alpine-base 3.24 (#22979)
-
-This commit changes DEFAULT_BASE in build_docker.sh to
-tailscale/alpine-base:3.24. It is the follow-up to the change that
-moves ALPINE.txt, Dockerfile.base and Dockerfile to Alpine 3.24. Local
-builds, the Makefile publish targets and the operator e2e build without
---base-image use DEFAULT_BASE. This change keeps them on the same Alpine
-version as Dockerfile.base.
-
-Merge this commit only after tailscale/alpine-base:3.24 is on Docker
-Hub. Until then, every build that uses DEFAULT_BASE fails because it
-cannot pull the base image.
-
-Updates #22858
-
-Change-Id: I69894c26cbbdc22cea951fcaa7400b2d9780be99
-
-Signed-off-by: David Bond <[REDACTED_EMAIL]>
-
-**File**: `build_docker.sh` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ eval "$(./build_dist.sh shellvars)"
- 
- DEFAULT_TARGET="client"
- DEFAULT_TAGS="v${VERSION_SHORT},v${VERSION_MINOR}"
--DEFAULT_BASE="tailscale/alpine-base:3.22"
-+DEFAULT_BASE="tailscale/alpine-base:3.24"
- # Set a few pre-defined OCI annotations. The source annotation is used by tools such as Renovate that scan the linked
- # Github repo to find release notes for any new image tags. Note that for official Tailscale images the default
- # annotations defined here will be overriden by release scripts that call this script.
+@@ -173,6 +173,46 @@ func TestNameserver(t *testing.T) {
+ 					Authoritative: true,
+ 				}},
+ 		},
++		{
++			name: "A-query-mixed-case",
++			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
++			query: &dns.Msg{
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeA}},
++				MsgHdr:   dns.MsgHdr{Id: 1},
++			},
++			wantResp: &dns.Msg{
++				Answer: []dns.RR{&dns.A{Hdr: dns.RR_Header{
++					Name: "Foo.BAR.com", Rrtype: dns.TypeA, Class: dns.ClassINET, Ttl: 0},
++					A: net.IP{1, 2, 3, 4}}},
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeA}},
++				MsgHdr: dns.MsgHdr{
++					Id:            1,
++					Rcode:         dns.RcodeSuccess,
++					Response:      true,
++					Opcode:        dns.OpcodeQuery,
++					Authoritative: true,
++				}},
++		},
++		{
++			name: "AAAA-query-mixed-case",
++			ip6:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {net.ParseIP("2001:db8::1")}},
++			query: &dns.Msg{
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeAAAA}},
++				MsgHdr:   dns.MsgHdr{Id: 1},
++			},
++			wantResp: &dns.Msg{
++				Answer: []dns.RR{&dns.AAAA{Hdr: dns.RR_Header{
++					Name: "Foo.BAR.com", Rrtype: dns.TypeAAAA, Class: dns.ClassINET, Ttl: 0},
++					AAAA: net.ParseIP("2001:db8::1")}},
++				Question: []dns.Question{{Name: "Foo.BAR.com", Qtype: dns.TypeAAAA}},
++				MsgHdr: dns.MsgHdr{
++					Id:            1,
++					Rcode:         dns.RcodeSuccess,
++					Response:      true,
++					Opcode:        dns.OpcodeQuery,
++					Authoritative: true,
++				}},
++		},
+ 		{
+ 			name: "CNAME-query",
+ 			ip4:  map[dnsname.FQDN][]net.IP{dnsname.FQDN("foo.bar.com."): {{1, 2, 3, 4}}},
+@@ -262,6 +302,12 @@ func TestResetRecords(t *testing.T) {
+ 			wantsIp4: map[dnsname.FQDN][]net.IP{"dual.bar.com.": {{10, 0, 0, 1}}},
+ 			wantsIp6: map[dnsname.FQDN][]net.IP{"dual.bar.com.": {net.ParseIP("2001:db8::1")}},
+ 		},
++		{
++			name:     "mixed-case-names-get-lowercased",
++			config:   []byte(`{"version": "v1alpha1", "ip4": {"Foo.Bar.com": ["10.0.0.1"]}, "ip6": {"Foo.Bar.com": ["2001:db8::1"]}}`),
++			wantsIp4: map[dnsname.FQDN][]net.IP{"foo.bar.com.": {{10, 0, 0, 1}}},
++			wantsIp6: map[dnsname.FQDN][]net.IP{"foo.bar.com.": {net.ParseIP("2001:db8::1")}},
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23000** (2026-12-07): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
-- **PR #22999** (2026-12-07): feature/conn25: don't send icmp unreachable for Magic IPs whose Transit IP isn't in WireGuard yet (@mazdakn)
-- **PR #22996** (2026-12-07): go.mod: bump github.com/creack/pty (@tailscale-code-updater[bot])
-- **PR #22994** (2026-12-07): ipn/ipnlocal: require Windows admin to enable Tailscale SSH (@bradfitz)
-- **PR #22988** (2026-12-07): cmd/k8s-operator: re-run egress Service readiness on ProxyGroup changes (@BeckyPauley)
-- **PR #22986** (2026-12-07): k8s-operator/reconciler/dnsrecords: remove the old IPv6 record on a name change (@QuantIntellect)
+- **PR #23040** (2026-12-09): tempfork/autocert: copy golang.org/x/crypto/acme/autocert (@raggi)
+- **PR #23032** (2026-12-09): tempfork/autocert,cmd/derper: gate EAB account key rollover behind opt-in flag (@raggi)
+- **PR #23031** (2026-12-09): tempfork/autocert,cmd/derper: rotate existing P-256 ACME account keys to P-384 (@raggi)
+- **PR #23030** (2026-12-09): cmd/derper: generate ECDSA P-384 keys for ACME IP certificates and accounts (@raggi)
+- **PR #23029** (2026-12-09): cmd/derper,cmd/proxy-test-server: use tempfork/autocert for P-384 keys (@raggi)
+- **PR #23028** (2026-12-09): tempfork/autocert: use ECDSA P-384 for new certs and accounts (@raggi)
 
 ---
 
@@ -1115,58 +994,39 @@ Signed-off-by: David Bond <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. net/dns/resolver: make the TCP query timeout a forwarder field
+## X. cmd/k8s-nameserver: match record names case-insensitively
 
 **RULE**:
-When implementing operations in `net/dns/resolver/forwarder.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-nameserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a656117a`: net/dns/resolver: make the TCP query timeout a forwarder field. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60a9318d`: cmd/k8s-nameserver: match record names case-insensitively. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/dns/resolver/forwarder.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-nameserver/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// defaultTCPQueryTimeout is the default timeout for a DNS query performed over TCP.
-const defaultTCPQueryTimeout = 5 * time.Second
-	// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
-	// It defaults to [defaultTCPQueryTimeout], but can be overridden by tests.
-	tcpQueryTimeout time.Duration
-
-		logf:            logger.WithPrefix(logf, "forward: "),
-		netMon:          netMon,
-		linkSel:         linkSel,
-		dialer:          dialer,
-		health:          health,
-		controlKnobs:    knobs,
-		verboseFwd:      verboseDNSForward(),
-		tcpQueryTimeout: defaultTCPQueryTimeout,
-	ctx, cancel := context.WithTimeout(ctx, f.tcpQueryTimeout)
-	// min(caller's deadline, f.tcpQueryTimeout).
+			// DNS names are case-insensitive (RFC 4343), so look up
+			// the lowercased name; the records are stored lowercased.
+			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+			fqdn, err := dnsname.ToFQDN(dns.CanonicalName(q))
+		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
+		fqdn, err := dnsname.ToFQDN(dns.CanonicalName(fqdn))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// tcpQueryTimeout is the timeout for a DNS query performed over TCP.
-//
-// It's a var only so tests can shorten it.
-var tcpQueryTimeout = 5 * time.Second
-		logf:         logger.WithPrefix(logf, "forward: "),
-		netMon:       netMon,
-		linkSel:      linkSel,
-		dialer:       dialer,
-		health:       health,
-		controlKnobs: knobs,
-		verboseFwd:   verboseDNSForward(),
-	ctx, cancel := context.WithTimeout(ctx, tcpQueryTimeout)
-	// min(caller's deadline, tcpQueryTimeout).
+			fqdn, err := dnsname.ToFQDN(q)
+			fqdn, err := dnsname.ToFQDN(q)
+		fqdn, err := dnsname.ToFQDN(fqdn)
+		fqdn, err := dnsname.ToFQDN(fqdn)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a656117a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60a9318d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

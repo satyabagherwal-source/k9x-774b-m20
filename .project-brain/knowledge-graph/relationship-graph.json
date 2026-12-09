@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T13:19:44.387Z",
+  "updated_at": "2026-12-09T13:34:03.813Z",
   "statistics": {
-    "total_nodes": 852,
+    "total_nodes": 853,
     "total_edges": 314,
     "domain_distribution": {
       "D": 462,
       "M": 1,
-      "H": 191,
+      "H": 192,
       "J": 27,
       "K": 70,
       "L": 17,
@@ -19004,6 +19004,28 @@
       ],
       "created_at": "2026-12-09T13:19:44.386Z",
       "updated_at": "2026-12-09T13:19:44.386Z"
+    },
+    "DOM-H-DB711313": {
+      "id": "DOM-H-DB711313",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "snap drawer when the width or position changes while closed",
+      "summary": "Prevents defects observed in production commit `23a01b09`: snap drawer when the width or position changes while closed. Unvalidated executio -> When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary ",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "23a01b09",
+        "observed_at": "2026-12-09T13:33:15.614Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T13:34:03.813Z",
+      "updated_at": "2026-12-09T13:34:03.813Z"
     }
   },
   "edges": [

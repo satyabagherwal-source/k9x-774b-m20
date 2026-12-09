@@ -17514,3 +17514,7 @@
 | `CYCLE-20261209-MHZT` | `2026-12-09T13:18:53.849Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13158` | Yes (`81aa0109...`) |
 | `CYCLE-20261209-MJF8` | `2026-12-09T13:18:55.700Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13159` | Yes (`337cec37...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:19:44.392Z` | `t8y2-dbx` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-3229544D` [Domain L] | Yes (`08859a4a...`) |
+| `CYCLE-20261209-4TCG` | `2026-12-09T13:33:08.368Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`aabc0936...`) |
+| `CYCLE-20261209-50F4` | `2026-12-09T13:33:17.536Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13160` | Yes (`b8c55425...`) |
+| `CYCLE-20261209-531Q` | `2026-12-09T13:33:20.942Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13161` | Yes (`1beefb27...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:34:03.818Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-DB711313` [Domain H] | Yes (`3a9647ca...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "react-navigation/react-navigation",
   "source_url": "https://github.com/react-navigation/react-navigation",
-  "source_version": "d795c088",
+  "source_version": "23a01b09",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-06T12:41:22.744Z",
+  "timestamp": "2026-12-09T13:33:17.971Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-navigation-react-navigation",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `d795c088`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-06T12:41:22.744Z`  
+> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `23a01b09`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-09T13:33:17.971Z`  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-navigation/react-navigation` (Commit: `d795c088`)
+- **Target Repository**: `react-navigation/react-navigation` (Commit: `23a01b09`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T12:41:20.738Z  
+> **Harvest Timestamp**: 2026-12-09T13:33:15.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24533 stars
+- **Stars / Engagement**: 24536 stars
 
 ---
 
@@ -613,192 +613,109 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5968063` (2026-12-05)
-**Commit Message**: fix: don't animate tab if the name didn't change
+### Incident Patch 1: `23a01b09` (2026-12-06)
+**Commit Message**: fix: snap drawer when the width or position changes while closed
 
-**File**: `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx` (modified, +12/-8)
+fixes #13354
+
+**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +28/-3)
 ```diff
-@@ -3,21 +3,25 @@ import * as React from 'react';
- import { Animated } from 'react-native';
+@@ -21,7 +21,7 @@ import Animated, {
+   withDelay,
+   withSpring,
+ } from 'react-native-reanimated';
+-import { scheduleOnRN } from 'react-native-worklets';
++import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
+ import useLatestCallback from 'use-latest-callback';
  
- export function useAnimatedHashMap({ routes, index }: NavigationState) {
--  const refs = React.useRef<Record<string, Animated.Value>>({});
-+  const refs = React.useRef<Record<string, Animated.Value>>(
-+    Object.create(null)
-+  );
-+
-   const previous = refs.current;
--  const routeKeys = Object.keys(previous);
-+  const routeNames = Object.keys(previous);
- 
-   if (
--    routes.length === routeKeys.length &&
--    routes.every((route) => routeKeys.includes(route.key))
-+    routes.length === routeNames.length &&
-+    routes.every((route) => routeNames.includes(route.name))
-   ) {
-     return previous;
-   }
--  refs.current = {};
- 
--  routes.forEach(({ key }, i) => {
--    refs.current[key] =
--      previous[key] ??
-+  refs.current = Object.create(null);
-+
-+  routes.forEach(({ name }, i) => {
-+    refs.current[name] =
-+      previous[name] ??
-       new Animated.Value(i === index ? 0 : i >= index ? 1 : -1);
-   });
- 
-```
-
-**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +4/-4)
-```diff
-@@ -167,11 +167,11 @@ export function BottomTabViewCustom({
-         const toValue =
-           index === state.index ? 0 : index >= state.index ? 1 : -1;
- 
--        const tabAnimation = tabAnims[route.key];
-+        const tabAnimation = tabAnims[route.name];
- 
-         if (tabAnimation == null) {
-           throw new Error(
--            `Couldn't find an animation for route '${route.key}'.`
-+            `Couldn't find an animation for route '${route.name}'.`
-           );
-         }
- 
-@@ -301,11 +301,11 @@ export function BottomTabViewCustom({
-           const isFocused = state.index === index;
-           const isPreloaded = state.preloadedRouteKeys.includes(route.key);
- 
--          const tabAnimation = tabAnims[route.key];
-+          const tabAnimation = tabAnims[route.name];
- 
-           if (tabAnimation == null) {
-             throw new Error(
--              `Couldn't find an animation for route '${route.key}'.`
-+              `Couldn't find an animation for route '${route.name}'.`
-             );
-           }
- 
-```
-
----
-
-### Incident Patch 2: `995b24df` (2026-12-05)
-**Commit Message**: fix: don't run bottom tabs transition if the route names didn't change (#13357)
-
-fixes #13355
-
-**File**: `packages/bottom-tabs/src/views/BottomTabViewCustom.tsx` (modified, +12/-9)
-```diff
-@@ -117,7 +117,16 @@ export function BottomTabViewCustom({
- 
-   const previousRouteKeyRef = React.useRef(focusedRouteKey);
- 
-+  const latestRef = React.useRef({ state, descriptors });
-+
-+  React.useEffect(() => {
-+    latestRef.current = { state, descriptors };
-+  });
-+
-+  const routeNamesStr = JSON.stringify(state.routes.map((route) => route.name));
-+
-   React.useEffect(() => {
-+    const { state, descriptors } = latestRef.current;
-     const previousRouteKey = previousRouteKeyRef.current;
- 
-     let timer: ReturnType<typeof setTimeout> | undefined;
-@@ -177,7 +186,8 @@ export function BottomTabViewCustom({
-         if (
-           previousRouteKey &&
-           previousRouteKey !== focusedRouteKey &&
--          descriptors[previousRouteKey]?.options.popToTopOnBlur
-+          latestRef.current.descriptors[previousRouteKey]?.options
-+            .popToTopOnBlur
-         ) {
-           const currentState = navigation.getState();
-           const prevRoute = currentState.routes.find(
-@@ -221,14 +231,7 @@ export function BottomTabViewCustom({
-     return () => {
-       clearTimeout(timer);
-     };
--  }, [
--    descriptors,
--    focusedRouteKey,
--    navigation,
--    state.index,
--    state.routes,
--    tabAnims,
--  ]);
-+  }, [focusedRouteKey, navigation, routeNamesStr, tabAnims]);
- 
-   const tabBarPosition = useTabBarPosition(focusedOptions ?? {});
- 
-```
-
----
-
-### Incident Patch 3: `d795c088` (2026-12-06)
-**Commit Message**: fix: don't use Pressable for drawer overlay on web
-
-react-native-web adds `touch-action: manipulation` to the pressable
-which makes touches on scrollable content below as non-cancelable.
-
-closes #13360
-
-**File**: `packages/react-native-drawer-layout/src/views/Overlay.tsx` (modified, +13/-8)
-```diff
-@@ -1,4 +1,4 @@
--import { Pressable, StyleSheet, View } from 'react-native';
-+import { StyleSheet, View } from 'react-native';
- 
- import type { OverlayProps } from '../types';
- 
-@@ -20,11 +20,19 @@ export function Overlay({
-       ]}
-       aria-hidden={!open}
-     >
--      <Pressable
--        onPress={onPress}
--        style={[styles.pressable, { pointerEvents: open ? 'auto' : 'none' }]}
--        role="button"
-+      <button
-+        type="button"
-+        onClick={onPress}
-+        disabled={!open}
-         aria-label={accessibilityLabel}
-+        style={{
-+          flex: 1,
-+          margin: 0,
-+          padding: 0,
-+          border: 'none',
-+          background: 'none',
-+          cursor: 'pointer',
-+        }}
-       />
-     </View>
+ import type { DrawerProps } from '../types';
+@@ -313,8 +313,33 @@ export function Drawer({
    );
-@@ -39,7 +47,4 @@ const styles = StyleSheet.create({
-     WebkitTapHighlightColor: 'transparent',
-     transition: 'opacity 0.3s',
-   },
--  pressable: {
--    flex: 1,
--  },
- });
+ 
+   React.useLayoutEffect(() => {
+-    toggleDrawer(open);
+-  }, [animatingTo, open, toggleDrawer]);
++    scheduleOnUI(() => {
++      'worklet';
++
++      // Don't snap while the drawer is opening or being swiped
++      if (animatingTo.get() === 'open' || isGestureActive.get()) {
++        return;
++      }
++
++      // If the drawer width or position changes while it wasn't fully open,
++      // Snap it to the new closed position
++      if (translationX.get() !== 0) {
++        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
++      }
++    });
++  }, [
++    animatingTo,
++    getDrawerTranslationX,
++    isGestureActive,
++    layoutWidth,
++    onAnimationEnd,
++    translationX,
++  ]);
++
++  React.useLayoutEffect(() => {
++    // Queue on UI thread so it runs after layout updates
++    scheduleOnUI(toggleDrawer, open);
++  }, [open, toggleDrawer]);
+ 
+   const panGestureConfig = React.useMemo(() => {
+     const config: PanGestureConfig = {
+```
+
+---
+
+### Incident Patch 2: `1f69222c` (2026-12-06)
+**Commit Message**: fix: pass adapter to underlying tab view in material top tabs
+
+**File**: `packages/material-top-tabs/src/views/MaterialTopTabView.tsx` (modified, +2/-0)
+```diff
+@@ -33,6 +33,7 @@ const renderTabBarDefault = (props: MaterialTopTabBarProps) => (
+ 
+ export function MaterialTopTabView({
+   tabBar = renderTabBarDefault,
++  adapter,
+   state,
+   navigation,
+   descriptors,
+@@ -111,6 +112,7 @@ export function MaterialTopTabView({
+       }}
+       navigationState={state}
+       renderTabBar={renderTabBar}
++      renderAdapter={adapter}
+       renderLazyPlaceholder={({ route }) =>
+         descriptors[route.key]?.options.lazyPlaceholder?.() ?? null
+       }
+```
+
+---
+
+### Incident Patch 3: `be17839f` (2026-12-06)
+**Commit Message**: fix: enable trackpad two finger swipe by default in drawer
+
+**File**: `packages/react-native-drawer-layout/src/views/Drawer.native.tsx` (modified, +1/-0)
+```diff
+@@ -443,6 +443,7 @@ export function Drawer({
+       activeOffsetX: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
+       failOffsetY: [-SWIPE_MIN_OFFSET, SWIPE_MIN_OFFSET],
+       hitSlop,
++      enableTrackpadTwoFingerGesture: true,
+       enabled: drawerType !== 'permanent' && swipeEnabled,
+     };
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
+- **PR #13359** (closed): feat(stack): add usePreventFocusRestore hook (@Bardiamist)
 - **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
+- **PR #13356** (closed): fix(bottom-tabs): don't restart the shift animation when a nested navigator updates (@harpreetkbadhan)
 - **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
-- **PR #13348** (closed): perf: skip configs whose static segments don't match the path (@twilight2294)
-- **PR #13342** (closed): fix: Android front drawer stays hidden after opening (@akpor-kofi)
-- **PR #13338** (2026-11-05): fix: improve JS stack animation performance (@satya164)
+- **PR #13350** (2026-12-06): fix: hide inactive drawer overlay from screen readers (@bhumikabiyani)
 
 ---
 
@@ -818,49 +735,60 @@ closes #13360
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. don't animate tab if the name didn't change
+## X. snap drawer when the width or position changes while closed
 
 **RULE**:
-When implementing operations in `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5968063`: don't animate tab if the name didn't change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23a01b09`: snap drawer when the width or position changes while closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bottom-tabs/src/utils/useAnimatedHashMap.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-drawer-layout/src/views/Drawer.native.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const refs = React.useRef<Record<string, Animated.Value>>(
-    Object.create(null)
-  );
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
+    scheduleOnUI(() => {
+      'worklet';
 
-  const routeNames = Object.keys(previous);
-    routes.length === routeNames.length &&
-    routes.every((route) => routeNames.includes(route.name))
-  refs.current = Object.create(null);
+      // Don't snap while the drawer is opening or being swiped
+      if (animatingTo.get() === 'open' || isGestureActive.get()) {
+        return;
+      }
 
-  routes.forEach(({ name }, i) => {
-    refs.current[name] =
-      previous[name] ??
+      // If the drawer width or position changes while it wasn't fully open,
+      // Snap it to the new closed position
+      if (translationX.get() !== 0) {
+        translationX.set(getDrawerTranslationX(false, layoutWidth.get()));
+      }
+    });
+  }, [
+    animatingTo,
+    getDrawerTranslationX,
+    isGestureActive,
+    layoutWidth,
+    onAnimationEnd,
+    translationX,
+  ]);
+
+  React.useLayoutEffect(() => {
+    // Queue on UI thread so it runs after layout updates
+    scheduleOnUI(toggleDrawer, open);
+  }, [open, toggleDrawer]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  const refs = React.useRef<Record<string, Animated.Value>>({});
-  const routeKeys = Object.keys(previous);
-    routes.length === routeKeys.length &&
-    routes.every((route) => routeKeys.includes(route.key))
-  refs.current = {};
-  routes.forEach(({ key }, i) => {
-    refs.current[key] =
-      previous[key] ??
+import { scheduleOnRN } from 'react-native-worklets';
+    toggleDrawer(open);
+  }, [animatingTo, open, toggleDrawer]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5968063` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23a01b09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

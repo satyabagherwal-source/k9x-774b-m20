@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T13:06:06.283Z",
+  "updated_at": "2026-12-09T13:34:06.894Z",
   "stats": {
-    "total_discovered": 16252,
-    "approved_pending_harvest": 15446,
+    "total_discovered": 16257,
+    "approved_pending_harvest": 15451,
     "harvested_count": 0,
     "rejected_count": 806,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15452,
+      "COMMUNITY_AND_EXPERT": 15455,
       "OFFICIAL_DOCUMENTATION": 457,
-      "STANDARDS_AND_SPECIFICATIONS": 206,
+      "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 111,
       "LEGAL_AND_REGULATORY": 3,
@@ -351932,6 +351932,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
         "fileName": "zulip-zulip-learnings.md"
+      }
+    },
+    "SRC-FDFCA6231F0C": {
+      "id": "SRC-FDFCA6231F0C",
+      "url": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go",
+      "title": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-nameserver/main.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:34:06.095Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-E42CF04076BF": {
+      "id": "SRC-E42CF04076BF",
+      "url": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-operator/operator.go",
+      "title": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/k8s-operator/operator.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:34:06.277Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-090FB3AF8E55": {
+      "id": "SRC-090FB3AF8E55",
+      "url": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/containerboot/main.go",
+      "title": "https://github.com/tailscale/tailscale/blob/83dd5fdbd45cf65d2caccc369fea70c0dafde7cb/cmd/containerboot/main.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:34:06.455Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-692241393BEA": {
+      "id": "SRC-692241393BEA",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034",
+      "title": "IETF RFC 1034",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:34:06.720Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-AB2336C14666": {
+      "id": "SRC-AB2336C14666",
+      "url": "https://www.rfc-editor.org/rfc/rfc4343",
+      "title": "IETF RFC 4343",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:34:06.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

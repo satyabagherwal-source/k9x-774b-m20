@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T13:18:59.725Z",
-    "lastVerified": "2026-12-09T13:18:59.725Z",
+    "lastChecked": "2026-12-09T13:33:24.972Z",
+    "lastVerified": "2026-12-09T13:33:24.972Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -233,9 +233,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T12:38:32.535Z",
+    "lastChecked": "2026-12-09T13:33:20.032Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T12:38:32.535Z"
+    "lastVerified": "2026-12-09T13:33:20.032Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1542,8 +1542,8 @@
     "officialUrl": "https://github.com/valeriansaliou/sonic",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T13:06:50.635Z",
-    "lastVerified": "2026-12-08T13:06:50.635Z",
+    "lastChecked": "2026-12-09T13:33:17.005Z",
+    "lastVerified": "2026-12-09T13:33:17.005Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-valeriansaliou-sonic",
@@ -1584,14 +1584,14 @@
     "officialUrl": "https://github.com/react-navigation/react-navigation",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-06T12:41:20.738Z",
-    "lastVerified": "2026-12-06T12:41:20.738Z",
+    "lastChecked": "2026-12-09T13:33:15.608Z",
+    "lastVerified": "2026-12-09T13:33:15.608Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "ed906da7a8ab0eb3eec6fc377bc0c7b5e01495628b2195baac9055dfb9dabf0e",
+    "contentHash": "b8c554251746a24b90e65b9c150b4bca91347d93c3424443b595f400ac1be098",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2218,12 +2218,12 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-09T06:26:16.009Z",
-    "lastVerified": "2026-12-09T06:26:16.009Z",
+    "lastChecked": "2026-12-09T13:33:19.046Z",
+    "lastVerified": "2026-12-09T13:33:19.046Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "30535d932a426e250035ba4a5d208631c8a647d14bfe58a6a2758318a46a094f",
+    "contentHash": "1beefb2724e8994d247a6808a80371af2fd1d676760bdd09f82fd3f779cef055",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3090,9 +3090,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-12-08T03:11:22.051Z",
+    "lastChecked": "2026-12-09T13:33:04.517Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-12-08T03:11:22.051Z"
+    "lastVerified": "2026-12-09T13:33:04.517Z"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -6198,9 +6198,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-08T14:57:32.600Z",
+    "lastChecked": "2026-12-09T13:33:12.073Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-08T14:57:32.600Z"
+    "lastVerified": "2026-12-09T13:33:12.073Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -15591,12 +15591,12 @@
     "officialUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T22:43:17.072Z",
-    "lastVerified": "2026-12-04T22:43:17.072Z",
+    "lastChecked": "2026-12-09T13:33:07.252Z",
+    "lastVerified": "2026-12-09T13:33:07.252Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sulphurai-sulphur-3",
-    "contentHash": "7a3c1ac8f50cd07ae85a78764de1ce7f909f5ed5e079a75af8ab42289a9148fb",
+    "contentHash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
