@@ -13065,8 +13065,8 @@
     "sourceUrl": "https://huggingface.co/Sentinel7/h3",
     "sourceVersion": "hf-sentinel7-h3",
     "license": "Open-Source",
-    "contentHash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
-    "lastHarvestedAt": "2026-12-04T21:08:57.815Z",
+    "contentHash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
+    "lastHarvestedAt": "2026-12-09T11:48:26.738Z",
     "learningId": "learn-huggingface-sentinel7-h3"
   },
   "hf-angelslim-hy4-flash-gguf": {

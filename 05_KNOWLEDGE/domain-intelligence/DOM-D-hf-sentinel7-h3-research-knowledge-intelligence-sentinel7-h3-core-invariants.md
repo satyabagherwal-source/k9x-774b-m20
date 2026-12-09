@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Sentinel7/h3",
   "source_version": "hf-sentinel7-h3",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T21:08:58.197Z",
+  "timestamp": "2026-12-09T11:48:27.168Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sentinel7-h3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Sentinel7/h3](https://huggingface.co/Sentinel7/h3) (Revision: `hf-sentine`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T21:08:58.197Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T11:48:27.168Z`  
 > **Learning ID**: `learn-huggingface-sentinel7-h3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Sentinel7/h3](https://huggingface.co/Sentinel7/h3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:08:56.818Z  
+> **Harvest Timestamp**: 2026-12-09T11:48:25.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 2208 likes
+- **Stars / Engagement**: 0 downloads | 2237 likes
 
 ---
 

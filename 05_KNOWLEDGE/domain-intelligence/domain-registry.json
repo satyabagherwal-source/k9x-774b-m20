@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T11:34:28.448Z",
+  "last_updated": "2026-12-09T11:48:43.724Z",
   "total_records": 3702,
   "domains": {
     "A": {
@@ -19352,8 +19352,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "842a1eafbdd5ccff066376df4e59d008d55787e8500141b33b93cf0586cfc90a",
-      "created_at": "2026-12-09T02:01:19.272Z"
+      "content_hash": "813c2018d25db9473f86467649ff4e2c480ae8eb73e64d679800a400b58a683d",
+      "created_at": "2026-12-09T11:48:43.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34832,8 +34832,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e22e83c46fd8628f7d7115e6fe1b52c83235980964361a586aa6650388ace5fe",
-      "created_at": "2026-12-09T10:12:45.337Z"
+      "content_hash": "5819df682f89bf0cd1ac9024f735f143a232cb4d7b23ced9e92943ea4cd24696",
+      "created_at": "2026-12-09T11:48:40.511Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -43841,8 +43841,8 @@
       "title": "Research & Knowledge Intelligence: Sentinel7/h3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-research-knowledge-intelligence-sentinel7-h3-core-invariants.md",
       "repository": "Sentinel7/h3",
-      "content_hash": "83a4e5ca01e66b66df261007f5129ff4aa5442383c195d055d92c72271c10eb7",
-      "created_at": "2026-12-04T21:08:58.198Z"
+      "content_hash": "88772a9257fb20fb602da9aa88b4a89a6b72cad46ff0b1c5b97f5344310bd8f3",
+      "created_at": "2026-12-09T11:48:27.169Z"
     },
     "DOM-D-A5C5FED6": {
       "record_id": "DOM-D-A5C5FED6",
@@ -43892,8 +43892,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentinel7-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-learnings-research-knowledge-intelligence-hf-sentinel7-h3-learni.md",
       "repository": "hf-sentinel7-h3-learnings",
-      "content_hash": "449775058ba714ea7579d3b55a5b61822370fcd322c1c3c1d049d64c44821c76",
-      "created_at": "2026-12-04T21:09:22.079Z"
+      "content_hash": "2fe1cfa5409317b38faeaf1018c1e7070ddbd6f295370aebdac69a51261f0b94",
+      "created_at": "2026-12-09T11:48:38.679Z"
     },
     "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants",

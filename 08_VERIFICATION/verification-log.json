@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-N2UD",
-    "timestamp": "2026-12-07T18:23:56.197Z",
-    "repository": "TableProApp/TablePro",
-    "learningId": "learn-github-tableproapp-tablepro",
-    "contentHash": "50d0391122bb64f244e7d538d26c429ef4eb3f79dca115b55db4a2d9789f10c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-N3TM",
     "timestamp": "2026-12-07T18:23:57.466Z",
     "repository": "goharbor/harbor",
@@ -7492,6 +7477,21 @@
     "contentHash": "874182e88adbc9cd537a911dadb52dd34edf5b57f98fb8e4890b95b916cf0869",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-E6EK",
+    "timestamp": "2026-12-09T11:48:26.732Z",
+    "repository": "Sentinel7/h3",
+    "learningId": "learn-huggingface-sentinel7-h3",
+    "contentHash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

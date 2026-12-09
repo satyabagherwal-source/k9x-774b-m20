@@ -17514,3 +17514,4 @@ Every entry in this ledger must capture:
 | `learn-github-react-hook-form-react-hook-form` | `https://github.com/react-hook-form/react-hook-form` | `76ab8d78` | Multi-dimensional audit evidence | 2026-12-09T11:33:46.986Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b308b292` | Multi-dimensional audit evidence | 2026-12-09T11:33:50.286Z |
 | `learn-dom-h-d46fe13e` | `project://react-hook-form-react-hook-form` | `76ab8d78` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-hook-form-react-hook-form-learnings.md` | 2026-12-09T11:34:26.561Z |
+| `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-09T11:48:26.738Z |

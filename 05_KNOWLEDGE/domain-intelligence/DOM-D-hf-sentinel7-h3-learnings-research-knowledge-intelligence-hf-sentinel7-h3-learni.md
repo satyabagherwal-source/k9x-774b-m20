@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T21:09:21.921Z",
+  "timestamp": "2026-12-09T11:48:38.508Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-sentinel7-h3-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-sentinel7-h3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T21:09:21.921Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T11:48:38.508Z`  
 > **Learning ID**: `LEARN-EVO-hf-sentinel7-h3-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-sentinel7`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:08:56.960Z  
+> **Timestamp**: 2026-12-09T11:48:25.811Z  
 > **Learning ID**: `learn-huggingface-sentinel7-h3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Sentinel7/h3](https://huggingface.co/Sentinel7/h3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:08:56.818Z  
+> **Harvest Timestamp**: 2026-12-09T11:48:25.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 2208 likes
+- **Stars / Engagement**: 0 downloads | 2237 likes
 
 ---
 

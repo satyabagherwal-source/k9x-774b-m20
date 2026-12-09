@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T11:34:28.755Z",
+  "last_updated": "2026-12-09T11:48:43.724Z",
   "total_verified_learnings": 9268,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "22f83cc5bf6b77cb3ffe7495152f5fdee4016093673f3b5f569676dd37672b9f",
+      "content_hash": "ecf5a3ce26736f4c18da304401101e069e464952b40f42ed8e3a3b9083bfdbd7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T10:12:45.693Z"
+      "persisted_at": "2026-12-09T11:48:40.848Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a7266d41c41caec352b93e36a37fa98fef690d0e955f700c846462f51c09ba",
+      "content_hash": "e3df470afe833ae7a03dba47cb3cee6016c76f17a40ce5393437612a4ded574b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T10:12:45.993Z"
+      "persisted_at": "2026-12-09T11:48:41.144Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -245229,9 +245229,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "842a1eafbdd5ccff066376df4e59d008d55787e8500141b33b93cf0586cfc90a",
+      "content_hash": "813c2018d25db9473f86467649ff4e2c480ae8eb73e64d679800a400b58a683d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T02:01:19.272Z"
+      "persisted_at": "2026-12-09T11:48:43.724Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -310879,9 +310879,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e22e83c46fd8628f7d7115e6fe1b52c83235980964361a586aa6650388ace5fe",
+      "content_hash": "5819df682f89bf0cd1ac9024f735f143a232cb4d7b23ced9e92943ea4cd24696",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T10:12:45.337Z"
+      "persisted_at": "2026-12-09T11:48:40.511Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -320534,7 +320534,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Sentinel7/h3",
       "source_version": "hf-sentinel7-h3",
-      "content_hash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
+      "content_hash": "0b697fae846423ff9516de50d36e1d69f04b36262773e5e48b0c917d336887f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md",
       "promoted_rules": [
@@ -320559,7 +320559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T21:08:57.424Z",
+      "verified_at": "2026-12-09T11:48:26.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -350968,9 +350968,9 @@
       "title": "Research & Knowledge Intelligence: Sentinel7/h3 Core Invariants",
       "repository": "Sentinel7/h3",
       "source_version": "hf-sentinel7-h3",
-      "content_hash": "83a4e5ca01e66b66df261007f5129ff4aa5442383c195d055d92c72271c10eb7",
+      "content_hash": "88772a9257fb20fb602da9aa88b4a89a6b72cad46ff0b1c5b97f5344310bd8f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:08:58.198Z"
+      "persisted_at": "2026-12-09T11:48:27.169Z"
     },
     "rule-10294": {
       "learning_id": "rule-10294",
@@ -351006,9 +351006,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentinel7-h3-learnings Core Invariants",
       "repository": "hf-sentinel7-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "449775058ba714ea7579d3b55a5b61822370fcd322c1c3c1d049d64c44821c76",
+      "content_hash": "2fe1cfa5409317b38faeaf1018c1e7070ddbd6f295370aebdac69a51261f0b94",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T21:09:22.079Z"
+      "persisted_at": "2026-12-09T11:48:38.679Z"
     },
     "candidate_directive-cli-support-http-https-yt-export-proxies-with-regression-tests": {
       "item_id": "candidate_directive-cli-support-http-https-yt-export-proxies-with-regression-tests",
@@ -454176,13 +454176,13 @@
       "item_id": "candidate_directive-benchmark-accept-pdf-detail-with-hidden-workspace-status",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z41G-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EGQT-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "title": "benchmark): accept PDF detail with hidden workspace status",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87481e5d63d092a3b66aa96481a9a311a8155847177d9ec5f96661dd3ff94005",
+      "content_hash": "c206364b545ef90808f0a089b3097c773929b4ed7c6c587925de968c0023561f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T10:12:44.988Z"
+      "persisted_at": "2026-12-09T11:48:40.140Z"
     },
     "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates": {
       "item_id": "candidate_directive-cli-recognise-bracketed-ipv6-loopback-in-open_urls-gates",

@@ -17481,3 +17481,4 @@
 | `CYCLE-20261209-VBL0` | `2026-12-09T11:33:46.980Z` | `react-hook-form/react-hook-form` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13140` | Yes (`070f4dcc...`) |
 | `CYCLE-20261209-VE4P` | `2026-12-09T11:33:50.281Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13141` | Yes (`874182e8...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T11:34:26.561Z` | `react-hook-form-react-hook-form` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D46FE13E` [Domain H] | Yes (`15e5aa20...`) |
+| `CYCLE-20261209-E6EK` | `2026-12-09T11:48:26.732Z` | `Sentinel7/h3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md` | Yes (`0b697fae...`) |
