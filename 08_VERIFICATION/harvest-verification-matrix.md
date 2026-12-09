@@ -17429,3 +17429,9 @@
 | `CYCLE-20261209-3VQH` | `2026-12-09T07:56:29.417Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`b9a42b90...`) |
 | `CYCLE-20261209-429D` | `2026-12-09T07:56:37.873Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13083` | Yes (`85b1a9c4...`) |
 | `CYCLE-20261209-42X6` | `2026-12-09T07:56:38.730Z` | `hashicorp/terraform` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13084` | Yes (`f1dbad65...`) |
+| `CYCLE-20261209-RXEH` | `2026-12-09T08:15:11.321Z` | `RadixArk/DaisyRose-27B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13085, Rule 13086, Rule 13087` | Yes (`31ddf002...`) |
+| `CYCLE-20261209-S0II` | `2026-12-09T08:15:15.354Z` | `alejandrobujan/tendedero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13088, Rule 13089, Rule 13090` | Yes (`6ba3c6d5...`) |
+| `CYCLE-20261209-STDK` | `2026-12-09T08:15:52.760Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13091, Rule 13092, Rule 13093` | Yes (`670a165d...`) |
+| `CYCLE-20261209-U9G8` | `2026-12-09T08:17:00.248Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13094, Rule 13095, Rule 13096` | Yes (`5e86027a...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:17:33.396Z` | `hf-radixark-daisyrose-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-706800C5` [Domain F] | Yes (`19c439b6...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T08:18:09.787Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-91222811` [Domain H] | Yes (`f554644d...`) |

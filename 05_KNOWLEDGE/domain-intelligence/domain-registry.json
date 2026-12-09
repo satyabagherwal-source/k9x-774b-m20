@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:56:45.572Z",
-  "total_records": 3669,
+  "last_updated": "2026-12-09T08:18:11.123Z",
+  "total_records": 3675,
   "domains": {
     "A": {
-      "total": 36,
+      "total": 38,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -42,7 +42,9 @@
         "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-core-invariants",
         "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-tuist-tuist-core-invariants",
-        "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-tuist-tuist-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants",
+        "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants"
       ]
     },
     "B": {
@@ -1404,7 +1406,7 @@
       ]
     },
     "F": {
-      "total": 158,
+      "total": 159,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1563,7 +1565,8 @@
         "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-core-invariants",
         "domain_intelligence-design-intelligence-rlaope-oh-my-hermes-learnings-core-invariants",
         "DOM-F-80056673",
-        "DOM-F-8753F02F"
+        "DOM-F-8753F02F",
+        "DOM-F-706800C5"
       ]
     },
     "G": {
@@ -2154,7 +2157,7 @@
       ]
     },
     "H": {
-      "total": 930,
+      "total": 931,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3085,7 +3088,8 @@
         "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-core-invariants",
         "domain_intelligence-technical-construction-intelligence-rerun-io-rerun-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-openyurtio-openyurt-learnings-core-invariant",
+        "DOM-H-91222811"
       ]
     },
     "I": {
@@ -3392,7 +3396,7 @@
       ]
     },
     "K": {
-      "total": 279,
+      "total": 281,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3672,7 +3676,9 @@
         "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-core-invariants",
         "domain_intelligence-quality-verification-intelligence-vercel-labs-agent-desktop-learnings-core-invar",
         "DOM-K-7ACBF149",
-        "domain_intelligence-quality-verification-intelligence-lingyired-status-trio-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-lingyired-status-trio-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar"
       ]
     },
     "L": {
@@ -19031,8 +19037,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "d5244240c4d60da1d7e1661910f9245a16b27038980867e4ec4c9dd3d3d67fdd",
-      "created_at": "2026-12-08T08:38:07.936Z"
+      "content_hash": "118e85426f77abf09896d0e4b7212a5605f74a1ad6b090ac17f150f2df86efad",
+      "created_at": "2026-12-09T08:17:01.288Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19058,8 +19064,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "c418799679cfd6d278a46566c9f4598dd00fe2fb9710c3328e48fed09eb53d64",
-      "created_at": "2026-12-02T17:14:39.339Z"
+      "content_hash": "3abe792ba243995c078f64b1aaac32530d2a385188866c3a90ea380e0ca03776",
+      "created_at": "2026-12-09T08:18:11.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -48336,8 +48342,8 @@
       "title": "Technical Construction Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-technical-construction-intelligence-oracle.md",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "content_hash": "fc6e26faa85ff978f238d9238bb8339071f14d45dc74627d36a806cbcd1e0b0d",
-      "created_at": "2026-12-02T05:44:18.107Z"
+      "content_hash": "8a02dab317bc6aacd6a8d6009f85ba50bbc7a7711efd35e0a422f1a2d6cdfb39",
+      "created_at": "2026-12-09T08:15:53.863Z"
     },
     "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oracle-devrel-oracle-ai-developer-hub-learni",
@@ -64089,6 +64095,110 @@
       "repository": "openyurtio-openyurt-learnings",
       "content_hash": "ff50d32184958af0d2b6ba9bd687bf35510474c4f36d262fcffb2457f923bfc4",
       "created_at": "2026-12-09T07:46:13.484Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: RadixArk/DaisyRose-27B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-radixark-daisyrose-27b-quality-verification-intelligence-radixark-daisyrose-2.md",
+      "repository": "RadixArk/DaisyRose-27B",
+      "content_hash": "184213c71cf146e57ddb21b07c915dcbacceaeba0e565afa2324ac33385af600",
+      "created_at": "2026-12-09T08:15:12.028Z"
+    },
+    "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: alejandrobujan/tendedero Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alejandrobujan-tendedero-human-need-intelligence-alejandrobujan-tendedero-core-i.md",
+      "repository": "alejandrobujan/tendedero",
+      "content_hash": "48796a792b4f5a94f417ed8dd9ab7215d8836c4775b33f8a32ff10b8ed1bc46a",
+      "created_at": "2026-12-09T08:15:16.484Z"
+    },
+    "DOM-F-706800C5": {
+      "record_id": "DOM-F-706800C5",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "ChatML Turn Truncation Failure & Hallucinatory Looping (BUG-DAISYROSE-01)",
+      "content": "Generation stopping tokens must be resolved from the structural union of base config, generation config, and chat template token definitions.",
+      "content_hash": "19c439b6440b3309a2fedfab35a7ce184ab2e76ec23189651399b74442a33666",
+      "summary": "Configuration divergence between root model configuration and generation configuration. The model was trained with ChatML format where turns -> Generation stopping tokens must be resolved from the structural union of base config, generation config, and chat template token definitions",
+      "provenance": {
+        "source_uri": "project://hf-radixark-daisyrose-27b/hf-radixark-daisyrose-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:17:04.476Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-radixark-daisyrose-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` text config sets `\"eos_token_id\": 248044` (scalar `<|endoftext|>`), whereas `generation_config.json` sets `\"eos_token_id\": [248046, 248044]`. Older generation pipelines loading via `AutoConfig.from_pretrained()` only read `config.json`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:17:33.354Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-radixark-daisyrose-27b-learnings-quality-verification-intelligence-hf-radixar.md",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "content_hash": "940dac8a5e482c5a3c732b720ede4f17889cc1c714167ec025753fb2a39b289a",
+      "created_at": "2026-12-09T08:17:34.698Z"
+    },
+    "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: alejandrobujan-tendedero-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alejandrobujan-tendedero-learnings-human-need-intelligence-alejandrobujan-tended.md",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "content_hash": "4e7241cc749bb3a2446648ca7e6fbf0a339bb8fe208bce11140dd340493f8800",
+      "created_at": "2026-12-09T08:17:36.526Z"
+    },
+    "DOM-H-91222811": {
+      "record_id": "DOM-H-91222811",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Panic on Unknown Dynamic Values in `for_each` Local Expansion (BUG-IAC-EVAL-02)",
+      "content": "AST evaluation engines cannot assume that structural presence implies value resolution. Any recursive descent into AST attributes must check `.IsKnown()` prior to extracting elements.",
+      "content_hash": "f554644d48c2d08d65644d8b43757ff44e8d1dcb8efb9bdc726763f2806d4772",
+      "summary": "`localHasDynamicValues` called `cty.Value.AsValueMap()` directly on a nested attribute whose outer structure was known, but whose leaf entri -> AST evaluation engines cannot assume that structural presence implies value resolution. Any recursive descent into AST attributes must check",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:17:37.035Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Closed Issue `#11048` (Referencing Issue `#11035`), Version v0.72.0."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T08:18:09.736Z"
     }
   }
 }

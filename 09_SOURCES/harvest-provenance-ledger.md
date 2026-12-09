@@ -17462,3 +17462,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-09T07:56:29.422Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `d0cd2b63` | Multi-dimensional audit evidence | 2026-12-09T07:56:37.879Z |
 | `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `ff79b3b4` | Multi-dimensional audit evidence | 2026-12-09T07:56:38.735Z |
+| `learn-huggingface-radixark-daisyrose-27b` | `https://huggingface.co/RadixArk/DaisyRose-27B` | `hf-radixar` | Multi-dimensional audit evidence | 2026-12-09T08:15:11.327Z |
+| `learn-github-alejandrobujan-tendedero` | `https://github.com/alejandrobujan/tendedero` | `9a8da34d` | Multi-dimensional audit evidence | 2026-12-09T08:15:15.360Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `5ea8ccdc` | Multi-dimensional audit evidence | 2026-12-09T08:15:52.766Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `131ecc42` | Multi-dimensional audit evidence | 2026-12-09T08:17:00.253Z |
+| `learn-dom-f-706800c5` | `project://hf-radixark-daisyrose-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md` | 2026-12-09T08:17:33.396Z |
+| `learn-dom-h-91222811` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-09T08:18:09.787Z |

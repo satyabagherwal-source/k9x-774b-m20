@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:56:45.805Z",
+  "last_updated": "2026-12-09T08:18:11.402Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32842,
+  "total_items": 32872,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -244084,8 +244084,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "568ebeb9",
-      "content_hash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
+      "source_version": "131ecc42",
+      "content_hash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -244168,6 +244168,21 @@
           "number": 12911,
           "title": "expand dpkg rf-marker coverage for debian rebuilds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13094,
+          "title": "In-Memory Virtual Filesystem Traversal Sandboxing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13095,
+          "title": "Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13096,
+          "title": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244175,7 +244190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T08:38:07.083Z",
+      "verified_at": "2026-12-09T08:16:59.949Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244217,10 +244232,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "568ebeb9",
-      "content_hash": "d5244240c4d60da1d7e1661910f9245a16b27038980867e4ec4c9dd3d3d67fdd",
+      "source_version": "131ecc42",
+      "content_hash": "118e85426f77abf09896d0e4b7212a5605f74a1ad6b090ac17f150f2df86efad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T08:38:07.936Z"
+      "persisted_at": "2026-12-09T08:17:01.288Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -244229,10 +244244,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "568ebeb9",
-      "content_hash": "ea24090f222560373c4eb6978f1ba7d1f0595b65577931c0b711b52136852d9d",
+      "source_version": "131ecc42",
+      "content_hash": "f0e65f7f4a48b1379ce13310e3deece0534d8a58a68e153298e05827600763a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T08:38:08.160Z"
+      "persisted_at": "2026-12-09T08:17:01.552Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -244328,9 +244343,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c418799679cfd6d278a46566c9f4598dd00fe2fb9710c3328e48fed09eb53d64",
+      "content_hash": "3abe792ba243995c078f64b1aaac32530d2a385188866c3a90ea380e0ca03776",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:39.339Z"
+      "persisted_at": "2026-12-09T08:18:11.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -244340,9 +244355,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c44a4f3074b89b6707bde1a3e54335e9e9452cda5d061234539fbc34b82fac32",
+      "content_hash": "25ad5974b9aa4a62bcafdfd7e78f43f77f2cb01f9c0f109f68adc63145e0a1da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:14:39.634Z"
+      "persisted_at": "2026-12-09T08:18:11.402Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -310562,16 +310577,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
       "source_version": "hf-radixark-daisyrose-27b",
-      "content_hash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
+      "content_hash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
       "dossier_path": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-radixark-daisyrose-27b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13085,
+          "title": "Heterogeneous Hybrid Attention State Synchronization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13086,
+          "title": "Multi-Terminus Token Union Invariant in Agentic Inference Engines",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13087,
+          "title": "Spatial-Visual Coordinate Bounding Token Canonicalization",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T19:08:15.034Z",
+      "verified_at": "2026-12-09T08:15:10.998Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -358463,14 +358494,29 @@
       "slug": "alejandrobujan-tendedero",
       "platform": "github",
       "source_url": "https://github.com/alejandrobujan/tendedero",
-      "source_version": "483e54ba",
-      "content_hash": "00c613eeba3f7243cf2add417fae8c203e74d383c15931aa9197feede299fc6e",
+      "source_version": "9a8da34d",
+      "content_hash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
       "dossier_path": "07_PROJECT_LEARNING/alejandrobujan-tendedero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alejandrobujan-tendedero-learnings.md",
       "promoted_rules": [
         {
           "number": 10480,
           "title": "prevent crash when reattaching the screenshot line",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13088,
+          "title": "Reversible External Preference Synchronization Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13089,
+          "title": "Non-Activating Window Mouse Cursor Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13090,
+          "title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -358479,7 +358525,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:22:24.608Z",
+      "verified_at": "2026-12-09T08:15:15.040Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -358533,10 +358579,10 @@
       "relative_path": "08_VERIFICATION/alejandrobujan-tendedero-verification-protocol-empirical-defect-shield-for-aleja.md",
       "title": "Verification Protocol: Empirical Defect Shield for alejandrobujan/tendedero",
       "repository": "alejandrobujan/tendedero",
-      "source_version": "483e54ba",
-      "content_hash": "72911da4a601723512d7a80205e4effd7c3df966abdb8d8b7da9aca0fd7014d3",
+      "source_version": "9a8da34d",
+      "content_hash": "ca419a306e4b4138d006324a37e4f43e4800f8151fc2c058d84c1a438abf9cf8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:22:25.492Z"
+      "persisted_at": "2026-12-09T08:15:16.736Z"
     },
     "rule-10481": {
       "learning_id": "rule-10481",
@@ -358584,9 +358630,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alejandrobujan-tendedero-learnings",
       "repository": "alejandrobujan-tendedero-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d071402f5ca269e82e510410d0ee3f85d4597da3893150abe6a0bcb0b62745d",
+      "content_hash": "be513d457deb58bb632221c06a3590b03b93b92cf01769d7592a67a769113366",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:22:42.045Z"
+      "persisted_at": "2026-12-09T08:17:36.793Z"
     },
     "candidate_directive-deps-bump-gorilla-websocket-to-fix-go-2026-6278": {
       "item_id": "candidate_directive-deps-bump-gorilla-websocket-to-fix-go-2026-6278",
@@ -373038,8 +373084,8 @@
       "slug": "oracle-devrel-oracle-ai-developer-hub",
       "platform": "github",
       "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "ad195837",
-      "content_hash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
+      "source_version": "5ea8ccdc",
+      "content_hash": "670a165dbffa6c92d413f90b1b82f8ecac4e286b4c7d9650826d47d41c651f91",
       "dossier_path": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "promoted_rules": [
@@ -373057,6 +373103,21 @@
           "number": 11714,
           "title": "Add the continual learning in token space notebook and appbook",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13091,
+          "title": "Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13092,
+          "title": "Client-Side Race-Condition Invalidation Guard for Async Streams",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13093,
+          "title": "Oracle LOB Driver Output Handler Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -373064,7 +373125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:30:59.217Z",
+      "verified_at": "2026-12-09T08:15:52.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -373106,22 +373167,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oracle-devrel-oracle-ai-developer-hub-technical-construction-intelligence-oracle.md",
       "title": "Technical Construction Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "9905c582",
-      "content_hash": "fc6e26faa85ff978f238d9238bb8339071f14d45dc74627d36a806cbcd1e0b0d",
+      "source_version": "5ea8ccdc",
+      "content_hash": "8a02dab317bc6aacd6a8d6009f85ba50bbc7a7711efd35e0a422f1a2d6cdfb39",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T05:44:18.107Z"
+      "persisted_at": "2026-12-09T08:15:53.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel-oracle-ai-developer-hub-learnings",
-      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
-      "source_version": "HEAD",
-      "content_hash": "954d0ee51a15f5534f57639f5728908d922ce5b7ab2deb1e0fbcbbf5eb91d9eb",
+      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel/oracle-ai-developer-hub",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "content_hash": "0a27cd716e42312ab3bfd72dd525cb2e443c6cc5c76615d7f781c2a1af838ab4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T06:31:07.715Z"
+      "persisted_at": "2026-12-09T08:15:54.339Z"
     },
     "rule-10842": {
       "learning_id": "rule-10842",
@@ -390070,10 +390131,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/oracle-devrel-oracle-ai-developer-hub-agent-contract-oracle-devrel-oracle-ai-dev.md",
       "title": "Agent Contract: oracle-devrel/oracle-ai-developer-hub Autonomous Specialist Persona",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "9905c582",
-      "content_hash": "7185534e487d503a117a188d7fdb51ea57c0ddaaa105d495dce5d50d7a206a60",
+      "source_version": "5ea8ccdc",
+      "content_hash": "3d8838f91e09cf47d3964c90f70792b01c69337beccb01248da372393dc6ae6b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T05:44:18.584Z"
+      "persisted_at": "2026-12-09T08:15:54.115Z"
     },
     "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-": {
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-learnings-",
@@ -457270,6 +457331,390 @@
       "content_hash": "24596f0eafa96c4c214c70d1f30b57b68f04f064b2fa9ee1ed38bfe1efd5f6ec",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T07:56:45.307Z"
+    },
+    "rule-13085": {
+      "learning_id": "rule-13085",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13085,
+      "title": "Heterogeneous Hybrid Attention State Synchronization Invariant",
+      "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+      "source_version": "hf-radixark-daisyrose-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:10.998Z"
+    },
+    "rule-13086": {
+      "learning_id": "rule-13086",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13086,
+      "title": "Multi-Terminus Token Union Invariant in Agentic Inference Engines",
+      "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+      "source_version": "hf-radixark-daisyrose-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:10.998Z"
+    },
+    "rule-13087": {
+      "learning_id": "rule-13087",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13087,
+      "title": "Spatial-Visual Coordinate Bounding Token Canonicalization",
+      "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+      "source_version": "hf-radixark-daisyrose-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:10.998Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-radixark-daisyrose-27b-quality-verification-intelligence-radixark-daisyrose-2.md",
+      "title": "Quality & Verification Intelligence: RadixArk/DaisyRose-27B Core Invariants",
+      "repository": "RadixArk/DaisyRose-27B",
+      "source_version": "hf-radixark-daisyrose-27b",
+      "content_hash": "184213c71cf146e57ddb21b07c915dcbacceaeba0e565afa2324ac33385af600",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:15:12.028Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-radixark-daisyrose-27b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-radixark-daisyrose-27b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-radixark-daisyrose-27b-verification-protocol-empirical-defect-shield-for-radi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for RadixArk/DaisyRose-27B",
+      "repository": "RadixArk/DaisyRose-27B",
+      "source_version": "hf-radixark-daisyrose-27b",
+      "content_hash": "cda9b68da120917d5d4ac4b804a0406249b028c202b39d93cd3d3c9db95fa1da",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:15:12.287Z"
+    },
+    "rule-13088": {
+      "learning_id": "rule-13088",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13088,
+      "title": "Reversible External Preference Synchronization Rule",
+      "source_url": "https://github.com/alejandrobujan/tendedero",
+      "source_version": "9a8da34d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:15.040Z"
+    },
+    "rule-13089": {
+      "learning_id": "rule-13089",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13089,
+      "title": "Non-Activating Window Mouse Cursor Invariant",
+      "source_url": "https://github.com/alejandrobujan/tendedero",
+      "source_version": "9a8da34d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:15.040Z"
+    },
+    "rule-13090": {
+      "learning_id": "rule-13090",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13090,
+      "title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
+      "source_url": "https://github.com/alejandrobujan/tendedero",
+      "source_version": "9a8da34d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:15.040Z"
+    },
+    "candidate_directive-reversible-external-preference-synchronization-rule": {
+      "item_id": "candidate_directive-reversible-external-preference-synchronization-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0SF-reversible-external-preference-synchronization-rule.md",
+      "title": "Reversible External Preference Synchronization Rule",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5ae26e4991ae9693dfabbfd341a2f0f2d26138c20c5f7add4d894f2750c4b5e",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T08:17:35.680Z"
+    },
+    "candidate_directive-non-activating-window-mouse-cursor-invariant": {
+      "item_id": "candidate_directive-non-activating-window-mouse-cursor-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0SG-non-activating-window-mouse-cursor-invariant.md",
+      "title": "Non-Activating Window Mouse Cursor Invariant",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "717434d0457c111d1a3c2a1299b5397e0f2c3defe287e37358de144b57451827",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:17:35.964Z"
+    },
+    "candidate_directive-interactive-multi-input-hit-test-pass-through-boundary-invariant": {
+      "item_id": "candidate_directive-interactive-multi-input-hit-test-pass-through-boundary-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V0SG-interactive-multi-input-hit-test-pass-through-boundary-invariant.md",
+      "title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48a52f372f663c930b98df0d46c9318a1748598e26a1908a6e6c6f15790062d3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T08:17:36.244Z"
+    },
+    "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alejandrobujan-tendedero-human-need-intelligence-alejandrobujan-tendedero-core-i.md",
+      "title": "Human & Need Intelligence: alejandrobujan/tendedero Core Invariants",
+      "repository": "alejandrobujan/tendedero",
+      "source_version": "9a8da34d",
+      "content_hash": "48796a792b4f5a94f417ed8dd9ab7215d8836c4775b33f8a32ff10b8ed1bc46a",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T08:15:16.484Z"
+    },
+    "rule-13091": {
+      "learning_id": "rule-13091",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13091,
+      "title": "Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:52.448Z"
+    },
+    "rule-13092": {
+      "learning_id": "rule-13092",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13092,
+      "title": "Client-Side Race-Condition Invalidation Guard for Async Streams",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:52.448Z"
+    },
+    "rule-13093": {
+      "learning_id": "rule-13093",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13093,
+      "title": "Oracle LOB Driver Output Handler Invariant",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:15:52.448Z"
+    },
+    "candidate_directive-two-stage-retrieval-over-fetch-and-lexical-reranking-invariant": {
+      "item_id": "candidate_directive-two-stage-retrieval-over-fetch-and-lexical-reranking-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STM7-two-stage-retrieval-over-fetch-and-lexical-reranking-invariant.md",
+      "title": "Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "content_hash": "dd6e454e6270100c32e62bee942a6de534d8bb7534d095b117d533a362530c09",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:15:53.073Z"
+    },
+    "candidate_directive-client-side-race-condition-invalidation-guard-for-async-streams": {
+      "item_id": "candidate_directive-client-side-race-condition-invalidation-guard-for-async-streams",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STM8-client-side-race-condition-invalidation-guard-for-async-streams.md",
+      "title": "Client-Side Race-Condition Invalidation Guard for Async Streams",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "content_hash": "5fcad8e9748cddabcb2c0bf0e3e7a24dc5fffa31439a55455ead8b8e29cd8d1c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T08:15:53.338Z"
+    },
+    "candidate_directive-oracle-lob-driver-output-handler-invariant": {
+      "item_id": "candidate_directive-oracle-lob-driver-output-handler-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STM8-oracle-lob-driver-output-handler-invariant.md",
+      "title": "Oracle LOB Driver Output Handler Invariant",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "5ea8ccdc",
+      "content_hash": "d99c90e9eeca94e05dd6dc7e501e9abc46dd7049f35a3069d28a5a82b5b37850",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:15:53.601Z"
+    },
+    "rule-13094": {
+      "learning_id": "rule-13094",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13094,
+      "title": "In-Memory Virtual Filesystem Traversal Sandboxing",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "131ecc42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:16:59.949Z"
+    },
+    "rule-13095": {
+      "learning_id": "rule-13095",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13095,
+      "title": "Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "131ecc42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:16:59.949Z"
+    },
+    "rule-13096": {
+      "learning_id": "rule-13096",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13096,
+      "title": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "131ecc42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T08:16:59.949Z"
+    },
+    "candidate_directive-in-memory-virtual-filesystem-traversal-sandboxing": {
+      "item_id": "candidate_directive-in-memory-virtual-filesystem-traversal-sandboxing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRFY-in-memory-virtual-filesystem-traversal-sandboxing.md",
+      "title": "In-Memory Virtual Filesystem Traversal Sandboxing",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "37d65d4dd7e63c430fe5979c760df70df27f13dc73ede7f3ce66498115a662c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T08:18:10.223Z"
+    },
+    "candidate_directive-guarded-iteration-over-unknown-dynamic-values-in-ast-static-interpreters": {
+      "item_id": "candidate_directive-guarded-iteration-over-unknown-dynamic-values-in-ast-static-interpreters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRFY-guarded-iteration-over-unknown-dynamic-values-in-ast-static-interpreters.md",
+      "title": "Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c3830b2704ad08f71a6b4e9eed0ddf4a8c834b6c20c373032c349e39ff161107",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T08:18:10.532Z"
+    },
+    "candidate_directive-protocol-serialization-parity-between-standalone-and-distributed-execution-modes": {
+      "item_id": "candidate_directive-protocol-serialization-parity-between-standalone-and-distributed-execution-modes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VRFZ-protocol-serialization-parity-between-standalone-and-distributed-execution-modes.md",
+      "title": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96c5f553ccd00751e6209e54991c88b064c8c077819eeac04a09803c21a936d6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T08:18:10.830Z"
+    },
+    "candidate_directive-heterogeneous-hybrid-attention-state-synchronization-invariant": {
+      "item_id": "candidate_directive-heterogeneous-hybrid-attention-state-synchronization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZDC-heterogeneous-hybrid-attention-state-synchronization-invariant.md",
+      "title": "Heterogeneous Hybrid Attention State Synchronization Invariant",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f5bc3435966576b21bd7c0cc4b449f3cd7d9250346c1918cd0c7bed7a4f9dc6c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T08:17:33.842Z"
+    },
+    "candidate_directive-multi-terminus-token-union-invariant-in-agentic-inference-engines": {
+      "item_id": "candidate_directive-multi-terminus-token-union-invariant-in-agentic-inference-engines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZDD-multi-terminus-token-union-invariant-in-agentic-inference-engines.md",
+      "title": "Multi-Terminus Token Union Invariant in Agentic Inference Engines",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b6abda3f9869e70d49244aec8e04b9d94ca5489acd9300fcde4ab6832020d7e6",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:17:34.130Z"
+    },
+    "candidate_directive-spatial-visual-coordinate-bounding-token-canonicalization": {
+      "item_id": "candidate_directive-spatial-visual-coordinate-bounding-token-canonicalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UZDD-spatial-visual-coordinate-bounding-token-canonicalization.md",
+      "title": "Spatial-Visual Coordinate Bounding Token Canonicalization",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cacf9c708626d1a3a1e85af2e764a6d6e88e96e239046b0e237b33b3e59f74ec",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:17:34.414Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-radixark-daisyrose-27b-learnings-quality-verification-intelligence-hf-radixar.md",
+      "title": "Quality & Verification Intelligence: hf-radixark-daisyrose-27b-learnings Core Invariants",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "940dac8a5e482c5a3c732b720ede4f17889cc1c714167ec025753fb2a39b289a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:17:34.698Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-radixark-daisyrose-27b-lear": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-radixark-daisyrose-27b-lear",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-radixark-daisyrose-27b-learnings-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-radixark-daisyrose-27b-learnings",
+      "repository": "hf-radixark-daisyrose-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c0f89b22e79a8c3f3d9defc66cbfcf5a46498bb2a10dacf4f91d65588e778a8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T08:17:34.968Z"
+    },
+    "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-alejandrobujan-tendedero-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-alejandrobujan-tendedero-learnings-human-need-intelligence-alejandrobujan-tended.md",
+      "title": "Human & Need Intelligence: alejandrobujan-tendedero-learnings Core Invariants",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4e7241cc749bb3a2446648ca7e6fbf0a339bb8fe208bce11140dd340493f8800",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-09T08:17:36.526Z"
     }
   },
   "ai-builder-brain": {

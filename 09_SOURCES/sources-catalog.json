@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "568ebeb9",
+    "sourceVersion": "131ecc42",
     "license": "Apache-2.0",
-    "contentHash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
-    "lastHarvestedAt": "2026-12-08T08:38:07.399Z",
+    "contentHash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
+    "lastHarvestedAt": "2026-12-09T08:17:00.253Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
@@ -12965,8 +12965,8 @@
     "sourceUrl": "https://huggingface.co/RadixArk/DaisyRose-27B",
     "sourceVersion": "hf-radixark-daisyrose-27b",
     "license": "Open-Source",
-    "contentHash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
-    "lastHarvestedAt": "2026-12-04T19:08:15.325Z",
+    "contentHash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
+    "lastHarvestedAt": "2026-12-09T08:15:11.327Z",
     "learningId": "learn-huggingface-radixark-daisyrose-27b"
   },
   "xevrion-hatchzip": {
@@ -13433,10 +13433,10 @@
     "repository": "alejandrobujan/tendedero",
     "platform": "github",
     "sourceUrl": "https://github.com/alejandrobujan/tendedero",
-    "sourceVersion": "483e54ba",
+    "sourceVersion": "9a8da34d",
     "license": "NOASSERTION",
-    "contentHash": "00c613eeba3f7243cf2add417fae8c203e74d383c15931aa9197feede299fc6e",
-    "lastHarvestedAt": "2026-11-25T07:22:24.834Z",
+    "contentHash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
+    "lastHarvestedAt": "2026-12-09T08:15:15.360Z",
     "learningId": "learn-github-alejandrobujan-tendedero"
   },
   "hf-inclusionai-lingsante-3.1-air-vl": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "ad195837",
+    "sourceVersion": "5ea8ccdc",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
-    "lastHarvestedAt": "2026-12-08T06:30:59.640Z",
+    "contentHash": "670a165dbffa6c92d413f90b1b82f8ecac4e286b4c7d9650826d47d41c651f91",
+    "lastHarvestedAt": "2026-12-09T08:15:52.766Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {

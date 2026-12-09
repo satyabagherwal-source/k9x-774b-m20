@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T06:49:53.988Z",
+  "updated_at": "2026-12-09T08:18:09.784Z",
   "statistics": {
-    "total_nodes": 834,
+    "total_nodes": 836,
     "total_edges": 309,
     "domain_distribution": {
       "D": 460,
       "M": 1,
-      "H": 181,
+      "H": 182,
       "J": 27,
       "K": 69,
       "L": 14,
       "G": 1,
-      "F": 48,
+      "F": 49,
       "B": 9,
       "E": 3,
       "I": 19,
@@ -18603,6 +18603,50 @@
       ],
       "created_at": "2026-12-09T06:49:53.988Z",
       "updated_at": "2026-12-09T06:49:53.988Z"
+    },
+    "DOM-F-706800C5": {
+      "id": "DOM-F-706800C5",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ChatML Turn Truncation Failure & Hallucinatory Looping (BUG-DAISYROSE-01)",
+      "summary": "Configuration divergence between root model configuration and generation configuration. The model was trained with ChatML format where turns -> Generation stopping tokens must be resolved from the structural union of base config, generation config, and chat template token definitions",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-radixark-daisyrose-27b/hf-radixark-daisyrose-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:17:04.476Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-radixark-daisyrose-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-09T08:17:33.392Z",
+      "updated_at": "2026-12-09T08:17:33.392Z"
+    },
+    "DOM-H-91222811": {
+      "id": "DOM-H-91222811",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Panic on Unknown Dynamic Values in `for_each` Local Expansion (BUG-IAC-EVAL-02)",
+      "summary": "`localHasDynamicValues` called `cty.Value.AsValueMap()` directly on a nested attribute whose outer structure was known, but whose leaf entri -> AST evaluation engines cannot assume that structural presence implies value resolution. Any recursive descent into AST attributes must check",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T08:17:37.035Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T08:18:09.784Z",
+      "updated_at": "2026-12-09T08:18:09.784Z"
     }
   },
   "edges": [

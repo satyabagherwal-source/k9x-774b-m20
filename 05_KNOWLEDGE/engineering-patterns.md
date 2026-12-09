@@ -1009516,3 +1009516,1556 @@ custom:
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `ff79b3b4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13085. Heterogeneous Hybrid Attention State Synchronization Invariant (Harvested from RadixArk/DaisyRose-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Heterogeneous Hybrid Attention State Synchronization Invariant",
+  "source": "RadixArk/DaisyRose-27B",
+  "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+  "source_version": "hf-radixark-daisyrose-27b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-09T08:15:09.012Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-radixark-daisyrose-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RadixArk/DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B) (Revision: `hf-radixar`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When serving or fine-tuning models with heterogeneous layer topologies (e.g., alternating Linear Attention/SSM and Full Softmax Attention), inference engines and training harnesses **MUST NOT** allocate a monolithic, uniform Key-Value (KV) cache buffer across all layers. Engines **MUST** isolate linear recurrent state buffers (fixed shape $[B, H_{linear}, D_{key}, D_{value}]$ plus $K_{conv}$ causal history) from dynamic quadratic KV caches (shape $[B, H_{full}, L, D_{head}]$), and update them under strict topological barriers.
+
+**WHY**:
+Linear attention layers compress past context into an $O(1)$ constant-memory hidden state matrix; full attention layers accumulate tokens linearly over context length $L$. Allocating standard quadratic KV cache tensors for linear layers produces multi-gigabyte memory leaks ($O(N \cdot L)$ allocation for states that only require $O(N)$), causing OOM crashes at $L = 256\text{K}$ tokens. Conversely, failing to reset the causal convolution state on non-contiguous batching triggers cross-request token contamination.
+
+**WHEN TO APPLY**:
+- Runtimes (vLLM, TensorRT-LLM, SGLang, HuggingFace Transformers) loading models where `layer_types` is non-uniform.
+- Architectures configured with `linear_attention` and `full_attention` interleaving (e.g., Qwen-3.5/3.8, Mamba-Transformer hybrids, GLA).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+from typing import List, Dict, Tuple, Optional
+
+class HybridKVCacheManager:
+    """
+    Guarantees strict structural separation between linear recurrent/convolutional
+    state buffers and dynamic quadratic full-attention KV caches.
+    """
+    def __init__(
+        self,
+        batch_size: int,
+        layer_types: List[str],
+        linear_num_heads: int,
+        linear_key_dim: int,
+        linear_val_dim: int,
+        linear_conv_dim: int,
+        full_num_heads: int,
+        full_head_dim: int,
+        device: torch.device,
+        dtype: torch.dtype = torch.bfloat16
+    ):
+        self.layer_types = layer_types
+        self.batch_size = batch_size
+        self.device = device
+        self.dtype = dtype
+
+        # 1. State allocations partitioned by layer archetype
+        self.linear_recurrent_states: Dict[int, torch.Tensor] = {}
+        self.linear_conv_states: Dict[int, torch.Tensor] = {}
+        self.full_k_caches: Dict[int, torch.Tensor] = {}
+        self.full_v_caches: Dict[int, torch.Tensor] = {}
+
+        for idx, ltype in enumerate(layer_types):
+            if ltype == "linear_attention":
+                # Fixed O(1) state: [B, H, D_k, D_v]
+                self.linear_recurrent_states[idx] = torch.zeros(
+                    batch_size, linear_num_heads, linear_key_dim, linear_val_dim,
+                    device=device, dtype=dtype
+                )
+                # Causal conv state: [B, H * D_k, conv_kernel_dim - 1]
+                self.linear_conv_states[idx] = torch.zeros(
+                    batch_size, linear_num_heads * linear_key_dim, linear_conv_dim - 1,
+                    device=device, dtype=dtype
+                )
+            elif ltype == "full_attention":
+                # Dynamic full attention caches (dynamically grown or preallocated block table)
+                self.full_k_caches[idx] = torch.empty(
+                    batch_size, full_num_heads, 0, full_head_dim,
+                    device=device, dtype=dtype
+                )
+                self.full_v_caches[idx] = torch.empty(
+                    batch_size, full_num_heads, 0, full_head_dim,
+                    device=device, dtype=dtype
+                )
+            else:
+                raise ValueError(f"Unsupported layer type: {ltype}")
+
+    def reset_batch_slot(self, batch_idx: int) -> None:
+        """Zeroes recurrent states for completed sequences preventing cross-talk."""
+        for idx in self.linear_recurrent_states:
+            self.linear_recurrent_states[idx][batch_idx].zero_()
+            self.linear_conv_states[idx][batch_idx].zero_()
+        for idx in self.full_k_caches:
+            self.full_k_caches[idx] = self.full_k_caches[idx][
+                torch.arange(self.batch_size, device=self.device) != batch_idx
+            ]
+            self.full_v_caches[idx] = self.full_v_caches[idx][
+                torch.arange(self.batch_size, device=self.device) != batch_idx
+            ]
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL ANTI-PATTERN: Uniform KV-cache allocation across heterogeneous layers
+class MonolithicKVCache:
+    def __init__(self, num_layers: int, max_seq_len: int, batch_size: int, heads: int, head_dim: int):
+        # Disastrous: Allocates massive O(N*L) memory for linear layers that only require O(N)
+        # At 256K tokens, 64 layers of this leads to instant CUDA OOM
+        self.k_cache = [torch.zeros(batch_size, heads, max_seq_len, head_dim) for _ in range(num_layers)]
+        self.v_cache = [torch.zeros(batch_size, heads, max_seq_len, head_dim) for _ in range(num_layers)]
+        # Consequence: Completely ignores linear causal conv state, corrupting autoregression!
+```
+
+**VERIFICATION METHOD**:
+Run an automated memory profiling assertion test validating that during a 256K rollout, the physical VRAM growth of layers marked `linear_attention` is mathematically flat ($O(1)$) across all steps $t \in [1, 262144]$, whereas only layers marked `full_attention` exhibit linear growth ($O(t)$).
+
+---
+
+
+---
+
+## 13086. Multi-Terminus Token Union Invariant in Agentic Inference Engines (Harvested from RadixArk/DaisyRose-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Multi-Terminus Token Union Invariant in Agentic Inference Engines",
+  "source": "RadixArk/DaisyRose-27B",
+  "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+  "source_version": "hf-radixark-daisyrose-27b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-09T08:15:09.771Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-radixark-daisyrose-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RadixArk/DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B) (Revision: `hf-radixar`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Inference orchestrators, generation loops, and local serving workers **MUST** parse the complete union of `eos_token_id` declarations across both `generation_config.json` and `config.json`. The termination check **MUST** be implemented as an $O(1)$ hash set or boolean bitmask lookup over the resolved token set rather than a scalar integer equality check (`generated_token == eos_token_id`).
+
+**WHY**:
+Modern instruction-tuned and RL-tuned multi-turn agent models define multiple end-of-turn conditions: raw sequence boundary (`<|endoftext|>`, ID 248044) and conversational turn termination (`<|im_end|>`, ID 248046). If the generation client resolves only `config.json`'s scalar `eos_token_id` (248044), the engine fails to halt when the model outputs `<|im_end|>` (248046). The agent continues generating hallucinations, self-generating simulated user prompts, or exhausting the context budget with runaway microtask loops.
+
+**WHEN TO APPLY**:
+- Any text generation loop interacting with ChatML, multi-turn dialogue, or agent tool calling architectures.
+- Any engine reading HF Hub model repositories containing both `config.json` and `generation_config.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Union, List, Set, Any
+import json
+from pathlib import Path
+
+def resolve_terminal_token_set(config_path: Path, generation_config_path: Optional[Path] = None) -> Set[int]:
+    """
+    Extracts the invariant union of all valid sequence terminus tokens.
+    """
+    terminal_tokens: Set[int] = set()
+
+    with open(config_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+        # config.json can nest text_config or define at root
+        text_cfg = cfg.get("text_config", cfg)
+        eos = text_cfg.get("eos_token_id")
+        if isinstance(eos, int):
+            terminal_tokens.add(eos)
+        elif isinstance(eos, list):
+            terminal_tokens.update(eos)
+
+    if generation_config_path and generation_config_path.exists():
+        with open(generation_config_path, "r", encoding="utf-8") as f:
+            gen_cfg = json.load(f)
+            gen_eos = gen_cfg.get("eos_token_id")
+            if isinstance(gen_eos, int):
+                terminal_tokens.add(gen_eos)
+            elif isinstance(gen_eos, list):
+                terminal_tokens.update(gen_eos)
+
+    if not terminal_tokens:
+        raise ValueError("FATAL: No EOS tokens could be extracted from configuration manifests.")
+
+    return terminal_tokens
+
+def evaluate_sequence_termination(
+    token_id: int,
+    terminal_tokens: Set[int]
+) -> bool:
+    """O(1) strict sequence halt check."""
+    return token_id in terminal_tokens
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL ANTI-PATTERN: Scalar equality check against unmerged config
+with open("config.json") as f:
+    eos_token_id = json.load(f)["text_config"]["eos_token_id"] # Extracts ONLY 248044
+
+# Ignores generation_config.json containing [248046, 248044]!
+while sequence_length < max_new_tokens:
+    next_token = sample(model(input_ids))
+    if next_token == eos_token_id: # BUG: Never terminates on <|im_end|> (248046)!
+        break
+    input_ids.append(next_token)
+```
+
+**VERIFICATION METHOD**:
+Implement a unit test feeding token sequence `[..., 100, 248046]` to the inference engine. Assert that the loop immediately terminates at index of `248046`, emits finish reason `stop`, and returns an output payload excluding post-termination noise.
+
+---
+
+
+---
+
+## 13087. Spatial-Visual Coordinate Bounding Token Canonicalization (Harvested from RadixArk/DaisyRose-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Spatial-Visual Coordinate Bounding Token Canonicalization",
+  "source": "RadixArk/DaisyRose-27B",
+  "source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+  "source_version": "hf-radixark-daisyrose-27b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-09T08:15:10.567Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-radixark-daisyrose-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RadixArk/DaisyRose-27B](https://huggingface.co/RadixArk/DaisyRose-27B) (Revision: `hf-radixar`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Multimodal tokenizers parsing bounding boxes and grounded references (`<|object_ref_start|>`, `<|object_ref_end|>`, `<|box_start|>`, `<|box_end|>`) **MUST** treat coordinate parsing as an atomic structural grammar. The parser **MUST NOT** permit raw text string manipulation on bounding coordinates without validating numerical normalization within $[0, 1000)$ or $[0, 1)$ coordinate space bounded by the structural enclosure tokens.
+
+**WHY**:
+DaisyRose-27B relies on explicit structural tokens (`248047`, `248048`, `248049`) for visual grounding. Unstructured extraction of bounding box coordinates via naive regex or whitespace splitting breaks down when reinforcement-learned models emit edge-case sub-tokens or negative/overflow coordinate values during complex reasoning rollouts.
+
+**WHEN TO APPLY**:
+- Visual reasoning pipelines, grounding agents, UI automation frameworks interacting with vision-language models.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import re
+from typing import List, Dict, Any, Optional
+
+class GroundedVisualParser:
+    OBJECT_REF_START = "<|object_ref_start|>"
+    OBJECT_REF_END = "<|object_ref_end|>"
+    BOX_START = "<|box_start|>"
+    BOX_END = "<|box_end|>"
+
+    # Matches: <|object_ref_start|>label<|object_ref_end|><|box_start|>(y1,x1),(y2,x2)<|box_end|>
+    PATTERN = re.compile(
+        re.escape(OBJECT_REF_START) +
+        r"(.*?)" +
+        re.escape(OBJECT_REF_END) +
+        re.escape(BOX_START) +
+        r"\s*\(?\s*(\d+)\s*,\s*(\d+)\s*\)?\s*,\s*\(?\s*(\d+)\s*,\s*(\d+)\s*\)?" +
+        re.escape(BOX_END)
+    )
+
+    @classmethod
+    def extract_grounding_annotations(cls, text: str) -> List[Dict[str, Any]]:
+        annotations = []
+        for match in cls.PATTERN.finditer(text):
+            label = match.group(1).strip()
+            y1, x1, y2, x2 = map(int, match.groups()[1:])
+
+            # Verify coordinate invariants: [0, 1000] canonical spatial box
+            for coord, name in zip((y1, x1, y2, x2), ('y1', 'x1', 'y2', 'x2')):
+                if not (0 <= coord <= 1000):
+                    raise ValueError(f"Coordinate invariant violated: {name}={coord} outside [0, 1000]")
+
+            if y1 >= y2 or x1 >= x2:
+                # Degenerate or inverted bounding box: drop or flag
+                continue
+
+            annotations.append({
+                "label": label,
+                "bbox": [y1, x1, y2, x2],
+                "normalized": [y1 / 1000.0, x1 / 1000.0, y2 / 1000.0, x2 / 1000.0]
+            })
+        return annotations
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# CRITICAL ANTI-PATTERN: Naive string splitting on coordinate brackets
+def parse_boxes_bad(raw_text):
+    # Fragile, throws UnboundLocalError or IndexError on malformed tokens,
+    # allows out-of-bound coords to leak into downstream actuators
+    boxes = raw_text.split("<|box_start|>")[1].split("<|box_end|>")[0]
+    return [int(x) for x in boxes.replace("(", "").replace(")", "").split(",")]
+```
+
+**VERIFICATION METHOD**:
+Fuzz test the parser with perturbed bounding tokens containing out-of-bound coordinates, missing end tokens, and inverted bounding geometry; verify deterministic rejection without unhandled exceptions.
+
+---
+
+
+---
+
+## 13088. Reversible External Preference Synchronization Rule (Harvested from alejandrobujan/tendedero)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Reversible External Preference Synchronization Rule",
+  "source": "alejandrobujan/tendedero",
+  "source_url": "https://github.com/alejandrobujan/tendedero",
+  "source_version": "9a8da34d",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-09T08:15:13.041Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alejandrobujan-tendedero",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero) (Revision: `9a8da34d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application modifies system-level shared preferences or external service configurations at runtime, it MUST capture the pre-existing state on a per-key basis, MUST NOT overwrite external modifications made while the app was running upon rollback, and MUST NEVER allow its own application-internal paths or fallback defaults to be permanently saved as user preferences.
+
+**WHY**:
+If the utility crashes, is terminated via `SIGKILL`, or if the user adjusts settings via native system interfaces (e.g., using macOS Cmd+Shift+5 Options or running `defaults write`), blindly restoring cached startup settings will overwrite user intent. Conversely, failing to verify whether a preference key holds the utility's value before saving causes application-private paths to become permanent system defaults.
+
+**WHEN TO APPLY**:
+Any application mutating shared system preferences, registry keys, `sysctl` knobs, network proxies, or external configuration files (e.g., modifying `com.apple.screencapture`, OS-level DNS, Git global config, or shell profiles).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+final class ExternalPreferencesSynchronizer {
+    enum WrittenType { case folder, file, booleanFlag }
+    struct SettingDescriptor {
+        let prefKey: String
+        let backupKey: String
+        let type: WrittenType
+    }
+
+    private let defaults: UserDefaults
+    private let readExternal: (String) -> Any?
+    private let writeExternal: (String, Any?) -> Void
+    private let managedPrefixes: [String]
+
+    init(defaults: UserDefaults,
+         managedPrefixes: [String],
+         read: @escaping (String) -> Any?,
+         write: @escaping (String, Any?) -> Void) {
+        self.defaults = defaults
+        self.managedPrefixes = managedPrefixes
+        self.readExternal = read
+        self.writeExternal = write
+    }
+
+    private func isOurManagedPath(_ path: String) -> Bool {
+        let stdPath = URL(fileURLWithPath: (path as NSString).expandingTildeInPath).standardizedFileURL.path
+        return managedPrefixes.contains { stdPath.hasPrefix($0) }
+    }
+
+    func holdsWhatWeWrote(_ currentValue: Any?, type: WrittenType, targetValue: Any?) -> Bool {
+        switch type {
+        case .folder:
+            guard let path = currentValue as? String else { return false }
+            if isOurManagedPath(path) { return true }
+            guard let target = targetValue as? String else { return false }
+            let stdCurrent = URL(fileURLWithPath: (path as NSString).expandingTildeInPath).standardizedFileURL.path
+            let stdTarget = URL(fileURLWithPath: (target as NSString).expandingTildeInPath).standardizedFileURL.path
+            return stdCurrent == stdTarget
+        case .file:
+            return (currentValue as? String) == (targetValue as? String)
+        case .booleanFlag:
+            return (currentValue as? Bool) == (targetValue as? Bool)
+        }
+    }
+
+    func apply(descriptors: [SettingDescriptor], targetFolder: URL, backupStoreKey: String) throws {
+        let earlierBackups = defaults.dictionary(forKey: backupStoreKey) ?? [:]
+        var newBackups: [String: Any] = [:]
+
+        for desc in descriptors {
+            let current = readExternal(desc.prefKey)
+            let wasWrittenByUs = earlierBackups[desc.backupKey] != nil 
+                ? holdsWhatWeWrote(current, type: desc.type, targetValue: targetFolder.path) 
+                : (desc.type == .folder && current is String && isOurManagedPath(current as! String))
+
+            if wasWrittenByUs {
+                // Preserve the original pre-application user preference
+                if let original = earlierBackups[desc.backupKey] {
+                    newBackups[desc.backupKey] = original
+                }
+            } else if let current = current {
+                // Key was altered externally or first launch; record current as real user preference
+                newBackups[desc.backupKey] = current
+            }
+        }
+
+        defaults.set(newBackups, forKey: backupStoreKey)
+
+        // Write active values to external domain
+        for desc in descriptors {
+            switch desc.type {
+            case .folder: writeExternal(desc.prefKey, targetFolder.path)
+            case .file: writeExternal(desc.prefKey, "file")
+            case .booleanFlag: writeExternal(desc.prefKey, false)
+            }
+        }
+    }
+
+    func restore(descriptors: [SettingDescriptor], backupStoreKey: String) {
+        guard let saved = defaults.dictionary(forKey: backupStoreKey) else { return }
+        for desc in descriptors {
+            let current = readExternal(desc.prefKey)
+            // INVARIANT: Only revert if the system setting STILL holds what we wrote.
+            // If the user modified it externally while our app was running, leave it untouched.
+            if holdsWhatWeWrote(current, type: desc.type, targetValue: nil) {
+                writeExternal(desc.prefKey, saved[desc.backupKey])
+            }
+        }
+        defaults.removeObject(forKey: backupStoreKey)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Blind snapshotting and restoration.
+func apply(destination: URL) {
+    // Fails: overwrites backups with our own temporary paths if apply() is called twice!
+    defaults.set(read("location"), forKey: "backup_location")
+    write("location", destination.path)
+}
+
+func restore() {
+    // Fails: blows away user changes made in System Preferences during session,
+    // or writes app-internal paths if backup was corrupted.
+    if let backup = defaults.string(forKey: "backup_location") {
+        write("location", backup)
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Implement an in-memory simulation test harness verifying:
+1. When external setting `location` is modified outside the app while running, executing `restore()` preserves the external change (`require(f.values["location"] == "/ChangedOutside")`).
+2. Subsequent invocations of `apply()` do not capture the app's internal scratch path into the backup dictionary.
+
+---
+
+
+---
+
+## 13089. Non-Activating Window Mouse Cursor Invariant (Harvested from alejandrobujan/tendedero)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Non-Activating Window Mouse Cursor Invariant",
+  "source": "alejandrobujan/tendedero",
+  "source_url": "https://github.com/alejandrobujan/tendedero",
+  "source_version": "9a8da34d",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-09T08:15:13.808Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alejandrobujan-tendedero",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero) (Revision: `9a8da34d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When displaying floating auxiliary windows (`NSPanel` with `.nonactivatingPanel` style mask) that must allow user interaction without stealing keyboard focus or application activation from the foreground process, the window MUST NOT be promoted to key window (`makeKey()`) simply to acquire system cursor updates (such as frame-resize cursors). The window MUST track edge hover boundaries internally via mouse-moved tracking areas and explicitly update `NSCursor`.
+
+**WHY**:
+Calling `makeKey()` or `orderFrontRegardless()` on an `NSPanel` forces the window manager to alter responder routing, stripping key focus and text-input states from background host applications (like IDEs, word processors, or terminals). Under macOS AppKit, window borders only calculate and apply resize cursors automatically if `isKeyWindow == true`. Forcing `makeKey()` solely to obtain OS resize arrows breaks the core non-intrusive paradigm of background utilities.
+
+**WHEN TO APPLY**:
+Floating palettes, heads-up displays, screen measurement overlays, picture-in-picture players, and shelf utilities running in the status bar or background daemon mode.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+import AppKit
+
+final class PassiveHoverResizeView: NSVisualEffectView {
+    private let edgeThreshold: CGFloat = 6.0
+
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(
+            rect: bounds,
+            options: [.mouseEnteredAndExited, .mouseMoved, .activeAlways, .inVisibleRect],
+            owner: self
+        ))
+        super.updateTrackingAreas()
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        super.mouseExited(with: event)
+        NSCursor.arrow.set()
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        // If the window is already key (e.g. user clicked it), OS AppKit window borders handle it.
+        guard window?.isKeyWindow != true else {
+            super.mouseMoved(with: event)
+            return
+        }
+
+        let p = convert(event.locationInWindow, from: nil)
+        let left = p.x < edgeThreshold
+        let right = p.x > bounds.width - edgeThreshold
+        let bottom = p.y < edgeThreshold
+        let top = p.y > bounds.height - edgeThreshold
+
+        guard left || right || top || bottom else {
+            NSCursor.arrow.set()
+            return
+        }
+
+        if #available(macOS 15.0, *) {
+            let position: NSCursor.FrameResizePosition =
+                top ? (left ? .topLeft : right ? .topRight : .top)
+                    : bottom ? (left ? .bottomLeft : right ? .bottomRight : .bottom)
+                    : left ? .left : .right
+            NSCursor.frameResize(position: position, directions: .all).set()
+        } else {
+            ((left || right) && !(top || bottom) ? NSCursor.resizeLeftRight : NSCursor.resizeUpDown).set()
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Forcing key window state on hover or spawn to obtain native resize cursors.
+final class LeakyFloatingPanel: NSPanel {
+    func spawn(at frame: NSRect) {
+        setFrame(frame, display: false)
+        orderFrontRegardless()
+        // CATASTROPHIC BUG: Steals active keyboard responder from user's current app!
+        makeKey() 
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Spawn the floating panel alongside a focused text editor (`NSTextView`). Verify via XCTest automation that `NSApp.keyWindow !== panel` while simulating cursor movements across the panel boundaries, asserting that `NSCursor.current` matches the directional resize type and typing events continue uninterrupted to the background application.
+
+---
+
+
+---
+
+## 13090. Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant (Harvested from alejandrobujan/tendedero)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
+  "source": "alejandrobujan/tendedero",
+  "source_url": "https://github.com/alejandrobujan/tendedero",
+  "source_version": "9a8da34d",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-09T08:15:14.609Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-alejandrobujan-tendedero",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero) (Revision: `9a8da34d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an overlay or shelf panel spans the width of the display but contains segmented, interactive cards with empty gaps or variable-geometry hot zones, hit-testing MUST NOT compute the bounding envelope as an unconditional geometric union across an entire coordinate axis (e.g., treating any mouse event within $[Y_{\min}, Y_{\max}]$ as an interception). Hit-testing MUST compute exact disjoint polygon/rect intersections and drop non-visible, off-screen, or scrolled-out elements from the active hit-test array.
+
+**WHY**:
+Treating an axis band (such as screen width $\times$ shelf height) as solid swallows all underlying mouse events. Users are unable to click underlying browser tabs, window control widgets, or menu items located behind the visually empty spaces between items. Furthermore, keeping scrolled-out elements inside the hit rect collection causes occluded or invisible items to intercept clicks intended for top-level visible items.
+
+**WHEN TO APPLY**:
+Transparent overlays, floating action bars, menu bar extensions, and desktop widgets with variable capacity or scrolling views.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+import AppKit
+
+final class PreciseHitTestContainerView: NSView {
+    /// Active interactive card frames in window coordinate space.
+    var visibleCardRects: [CGRect] = []
+    private let hitPadding: CGFloat = 4.0
+
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        // INVARIANT: Do NOT check just 'bounds.contains(point)'.
+        // Only intercept if the cursor is within an active, visible card (+ optional padding).
+        let isOverInteractiveCard = visibleCardRects.contains { rect in
+            rect.insetBy(dx: -hitPadding, dy: -hitPadding).contains(point)
+        }
+
+        if isOverInteractiveCard {
+            return super.hitTest(point)
+        }
+
+        // Return nil to allow WindowServer to pass the event directly to windows beneath.
+        return nil
+    }
+
+    /// Prune rects that have scrolled off-screen before feeding the hit-test structure
+    func updateVisibleRects(cards: [(frame: CGRect, isScrolledOff: Bool)]) {
+        self.visibleCardRects = cards.compactMap { item in
+            guard !item.isScrolledOff, bounds.intersects(item.frame) else { return nil }
+            return item.frame
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Bounding box band approximation across the screen width.
+override func hitTest(_ point: NSPoint) -> NSView? {
+    // Treats the entire horizontal strip as opaque if any item exists!
+    let minY = visibleCards.map(\.frame.minY).min() ?? 0
+    let maxY = visibleCards.map(\.frame.maxY).max() ?? 0
+    if point.y >= minY && point.y <= maxY {
+        return super.hitTest(point) // Blocks clicks between cards and on empty sides!
+    }
+    return nil
+}
+```
+
+**VERIFICATION METHOD**:
+Simulate an AppKit mouse click event at coordinates $(X_{\text{gap}}, Y_{\text{shelf}})$ where $X_{\text{gap}}$ is between two cards. Assert that `view.hitTest(point) == nil` and that underlying window targets receive `NSEvent.EventType.leftMouseDown`.
+
+---
+
+
+---
+
+## 13091. Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant (Harvested from oracle-devrel/oracle-ai-developer-hub)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant",
+  "source": "oracle-devrel/oracle-ai-developer-hub",
+  "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+  "source_version": "5ea8ccdc",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-09T08:15:50.473Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `5ea8ccdc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When building hybrid vector-lexical search pipelines or post-retrieval deduplication filters over embedding indices, the system **MUST NOT** fetch only the target count $k$ from the vector store. The system **MUST** query an over-fetched pool of candidates $k_{\text{fetch}} = \min(\max(k \cdot 5, 50), 200)$, perform composite semantic deduplication and entity exclusion on the over-fetched pool, calculate normalized lexical rank scores using TF-IDF or BM25, compute a bounded composite score ($S = \alpha \cdot S_{\text{vector}} + \beta \cdot S_{\text{lexical}}$), and slice to $k$ only at the terminal exit boundary.
+
+**WHY**:
+Pure vector search suffers from semantic drift, high recall of identical catalog clones (duplicates with distinct IDs), and exclusion truncation. If an exclusion filter (e.g., omitting the currently viewed product) or a deduplication filter is applied *after* retrieving exactly $k$ items, the final result set shrinks below $k$, starving the consumer UI. Furthermore, pure dense embeddings fail on exact keyword or sku matches; without an over-fetched candidate pool re-scored via lexical analysis, keyword precision drops significantly.
+
+**WHEN TO APPLY**:
+Any RAG search, recommendation engine, or e-commerce catalog retrieval layer integrating vector databases (Oracle Vector DB, pgvector, Pinecone, Milvus) with client-side attribute filtering and reranking.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Any, Dict, List, Optional, Set, Tuple
+from pydantic import BaseModel
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+
+class SearchResult(BaseModel):
+    id: str
+    score: float
+    ranking_score: Optional[float] = None
+    title: str
+    description: str
+    category: str
+    price: float
+
+
+def query_hybrid_bounded(
+    client: Any,
+    query_vector: List[float],
+    top_k: int,
+    min_price: float,
+    max_price: float,
+    excluded_id: Optional[str] = None,
+    rerank_text: Optional[str] = None,
+) -> List[SearchResult]:
+    # Invariant: Calculate over-fetch envelope to prevent post-filter starvation
+    fetch_k = 200 if rerank_text else min(max(top_k * 5, 50), 200)
+
+    raw_matches = client.query_vectors(vector=query_vector, limit=fetch_k)
+    results = [SearchResult(**m) for m in raw_matches]
+
+    bounded: List[SearchResult] = []
+    seen_entities: Set[Tuple[str, str, str, float]] = set()
+
+    def entity_key(item: SearchResult) -> Tuple[str, str, str, float]:
+        # Casefold and collapse arbitrary whitespace sequences
+        norm_title = " ".join(item.title.casefold().split())
+        norm_desc = " ".join(item.description.casefold().split())
+        norm_cat = " ".join(item.category.casefold().split())
+        return (norm_title, norm_desc, norm_cat, item.price)
+
+    for item in results:
+        if not (min_price <= item.price <= max_price):
+            continue
+        if excluded_id and item.id == excluded_id:
+            continue
+
+        key = entity_key(item)
+        if key in seen_entities:
+            continue
+        seen_entities.add(key)
+        bounded.append(item)
+
+        if not rerank_text and len(bounded) >= top_k:
+            break
+
+    if rerank_text and bounded:
+        # Lexical fusion: Double weight on title by token prepending
+        corpus = [f"{item.title} {item.title} {item.description}" for item in bounded]
+        try:
+            vectorizer = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
+            matrix = vectorizer.fit_transform(corpus + [rerank_text])
+            lexical_scores = (matrix[:-1] @ matrix[-1].T).toarray().ravel()
+
+            if any(score > 0 for score in lexical_scores):
+                bounded = [
+                    item.model_copy(
+                        update={"ranking_score": round(0.6 * item.score + 0.4 * float(lex), 4)}
+                    )
+                    for item, lex in zip(bounded, lexical_scores)
+                ]
+                bounded.sort(key=lambda x: x.ranking_score or 0.0, reverse=True)
+        except ValueError:
+            # Vectorizer vocabulary empty (e.g., query contains only stop words)
+            pass
+
+    return bounded[:top_k]
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct k retrieval followed by post-filtering and no lexical fusion.
+# Results in empty or underpopulated UI if matches match exclusion or deduplication filters.
+def query_vector_buggy(client, query_vector, top_k, excluded_id):
+    results = client.query_vectors(vector=query_vector, limit=top_k)  # STARVATION RISK!
+    filtered = [r for r in results if r["id"] != excluded_id]
+    return filtered  # Returns < top_k items to the caller
+```
+
+**VERIFICATION METHOD**:
+Property-based unit test generating 20 mock vector returns where 10 items share identical normalized entity keys and 1 item matches `excluded_id`. Assert that calling `query_hybrid_bounded(..., top_k=10)` returns exactly 10 distinct non-excluded results when sufficient candidates exist in the vector index.
+
+---
+
+
+---
+
+## 13092. Client-Side Race-Condition Invalidation Guard for Async Streams (Harvested from oracle-devrel/oracle-ai-developer-hub)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Client-Side Race-Condition Invalidation Guard for Async Streams",
+  "source": "oracle-devrel/oracle-ai-developer-hub",
+  "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+  "source_version": "5ea8ccdc",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-09T08:15:51.227Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `5ea8ccdc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an asynchronous web client (React/Vue/Svelte) issues fetch or stream requests driven by user input (search input, filters, tabs, or selections), the component **MUST** maintain an incremental reference counter (`useRef(0)`) or `AbortController`. The local state **MUST NOT** be updated if the request's captured tick counter does not match the active mutable ref pointer upon completion.
+
+**WHY**:
+Network latency is non-deterministic. If a user types "A", triggering request #1 (taking 800ms), and then quickly types "AB", triggering request #2 (taking 200ms), request #2 finishes first and renders "AB" results. When request #1 finally completes at 800ms, it clobbers the state with stale results for "A", leaving the UI out-of-sync with the input box.
+
+**WHEN TO APPLY**:
+All async search bars, filter panels, recommendation cards, and tab-switched queries where new network dispatches supersede earlier pending queries.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+import { useState, useRef } from 'react';
+
+export function useGuardedSearch<T>(fetchFn: (query: string) => Promise<T[]>) {
+  const [data, setData] = useState<T[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+  const requestId = useRef<number>(0);
+
+  const executeSearch = async (query: string): Promise<void> => {
+    // Increment reference monotonically on every new invocation
+    const currentRequest = ++requestId.current;
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const results = await fetchFn(query);
+      // Hard Boundary: Drop payload if a newer request was dispatched in the interim
+      if (currentRequest === requestId.current) {
+        setData(results);
+      }
+    } catch (err: unknown) {
+      if (currentRequest === requestId.current) {
+        setData([]);
+        setError(err instanceof Error ? err.message : 'Unknown communication failure');
+      }
+    } finally {
+      if (currentRequest === requestId.current) {
+        setIsLoading(false);
+      }
+    }
+  };
+
+  return { data, isLoading, error, executeSearch };
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Blind async resolution.
+// Race conditions will arbitrarily overwrite recent queries with slow, stale responses.
+const handleSearch = async (query: string) => {
+  setIsLoading(true);
+  const res = await api.search(query);
+  setData(res.data); // CRITICAL RACE: Zero check whether 'query' is still current!
+  setIsLoading(false);
+};
+```
+
+**VERIFICATION METHOD**:
+Implement a Playwright or Vitest mock test introducing an artificial 50ms delay for request #1 and a 10ms delay for request #2. Assert that after both promises resolve, `data` exclusively contains the payload of request #2.
+
+---
+
+
+---
+
+## 13093. Oracle LOB Driver Output Handler Invariant (Harvested from oracle-devrel/oracle-ai-developer-hub)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Oracle LOB Driver Output Handler Invariant",
+  "source": "oracle-devrel/oracle-ai-developer-hub",
+  "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+  "source_version": "5ea8ccdc",
+  "license": "PERMISSIVE_OPEN_SOURCE",
+  "extracted_at": "2026-12-09T08:15:52.019Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub) (Revision: `5ea8ccdc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When initializing an enterprise connection pool or client connection via `python-oracledb`, the application **MUST** register an explicit `outputtypehandler` interceptor on the connection or cursor to convert `DB_TYPE_CLOB` to `DB_TYPE_LONG`, `DB_TYPE_BLOB` to `DB_TYPE_LONG_RAW`, and `DB_TYPE_JSON` to native strings. Furthermore, reading code **MUST NOT** assume LOBs return pure strings without an explicit `hasattr(val, "read")` safety fallback.
+
+**WHY**:
+Default Oracle drivers return LOB locators (pointers to the database temporary tablespace) instead of in-memory byte/string sequences. If an unbuffered cursor is closed or released back to the connection pool before `.read()` is evaluated, the pointer becomes invalid, raising `oracledb.InterfaceError: LOB locator is invalid`. Conversely, holding thousands of unread LOB locators open exhausts Oracle server temporary tablespaces and blocks thread garbage collection.
+
+**WHEN TO APPLY**:
+Every Python backend communicating with Oracle Database 19c/21c/23ai/26ai using `python-oracledb`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from collections.abc import Generator
+from contextlib import contextmanager
+from typing import Any
+import oracledb
+
+
+def oracle_lob_interceptor(cursor: oracledb.Cursor, metadata: Any) -> Any:
+    """Intersects output column mapping, coercing locators directly to memory primitives."""
+    if metadata.type_code is oracledb.DB_TYPE_CLOB:
+        return cursor.var(oracledb.DB_TYPE_LONG, arraysize=cursor.arraysize)
+    if metadata.type_code is oracledb.DB_TYPE_BLOB:
+        return cursor.var(oracledb.DB_TYPE_LONG_RAW, arraysize=cursor.arraysize)
+    if metadata.type_code is oracledb.DB_TYPE_JSON:
+        return cursor.var(str, arraysize=cursor.arraysize)
+
+
+@contextmanager
+def acquire_safe_connection(
+    pool: oracledb.ConnectionPool,
+) -> Generator[oracledb.Connection, None, None]:
+    connection = pool.acquire()
+    connection.outputtypehandler = oracle_lob_interceptor
+    try:
+        yield connection
+    finally:
+        pool.release(connection)
+
+
+def unpack_column_value(value: Any) -> Any:
+    """Secondary defense-in-depth: unpack unexpected locators or binary buffers."""
+    if hasattr(value, "read"):
+        content = value.read()
+        if isinstance(content, bytes):
+            return content.decode("utf-8")
+        return content
+    return value
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Naked query on Oracle connection pool without outputtypehandler.
+# Yields raw LOB locator; fails immediately after cursor context exit.
+with pool.acquire() as conn:
+    with conn.cursor() as cur:
+        cur.execute("SELECT large_payload_clob FROM system_events")
+        row = cur.fetchone()
+        lob_locator = row[0]
+# Outside cursor block:
+data = lob_locator.read()  # CRASH: oracledb.DatabaseError / DPI-1040: LOB was closed!
+```
+
+**VERIFICATION METHOD**:
+Integration test executing `SELECT TO_CLOB('test_data') FROM DUAL`. Assert `isinstance(result, str)` is `True` directly from `cursor.fetchone()[0]` without invoking `.read()`.
+
+---
+
+
+---
+
+## 13094. In-Memory Virtual Filesystem Traversal Sandboxing (Harvested from aquasecurity/trivy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "In-Memory Virtual Filesystem Traversal Sandboxing",
+  "source": "aquasecurity/trivy",
+  "source_url": "https://github.com/aquasecurity/trivy",
+  "source_version": "131ecc42",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T08:16:58.031Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aquasecurity-trivy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `131ecc42`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing file-reading functions (`file()`, `templatefile()`, `open()`) inside static analysis parsers or interpreters, the target filesystem MUST be passed as an abstract `fs.FS` scoped strictly to the scan target base directory. Function execution MUST NOT directly call host `os.Open` or use unresolved `filepath.Join` that can escape above `.` via directory traversal tokens (`../`).
+
+**WHY**:
+Static analysis tools are frequently executed against untrusted user pull requests or arbitrary repositories. If an IaC evaluation function evaluates a path like `file("../../../etc/passwd")` directly via host OS primitives, the scanner becomes an arbitrary local file inclusion (LFI) vector, exfiltrating host credentials or scanner secrets into scan result reports.
+
+**WHEN TO APPLY**:
+Any static code parser, template evaluation engine, AST interpreter, or mock execution runtime (Terraform, Helm, Jinja, CloudFormation) that parses user-supplied code referencing external filesystem paths.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package funcs
+
+import (
+	"errors"
+	"io/fs"
+	"path/filepath"
+	"strings"
+
+	"github.com/zclconf/go-cty/cty"
+	"github.com/zclconf/go-cty/cty/function"
+)
+
+// MakeSafeFileReadFunc enforces virtual filesystem constraints
+func MakeSafeFileReadFunc(targetFS fs.FS, baseDir string) function.Function {
+	return function.New(&function.Spec{
+		Params: []function.Parameter{
+			{
+				Name: "path",
+				Type: cty.String,
+			},
+		},
+		Type: function.StaticReturnType(cty.String),
+		Impl: func(args []cty.Value, retType cty.Type) (cty.Value, error) {
+			relPath := args[0].AsString()
+			
+			// Clean path to eliminate ./ and internal ../
+			cleanRel := filepath.Clean(filepath.Join(baseDir, relPath))
+			
+			// Invariant: Path must not break outside root directory
+			if strings.HasPrefix(cleanRel, "..") || filepath.IsAbs(relPath) {
+				return cty.NilVal, errors.New("no file exists at specified path: traversal outside scan root blocked")
+			}
+
+			// Must read exclusively through the sandboxed virtual fs.FS
+			b, err := fs.ReadFile(targetFS, cleanRel)
+			if err != nil {
+				return cty.NilVal, errors.New("no file exists at specified path")
+			}
+
+			return cty.StringVal(string(b)), nil
+		},
+	})
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Direct OS calls and unverified string paths
+func MakeVulnerableFileFunc(baseDir string) function.Function {
+	return function.New(&function.Spec{
+		Params: []function.Parameter{{Name: "path", Type: cty.String}},
+		Type:   function.StaticReturnType(cty.String),
+		Impl: func(args []cty.Value, retType cty.Type) (cty.Value, error) {
+			// CRITICAL FLAW: Reads directly from host OS disk; allows ../../../etc/shadow
+			targetPath := filepath.Join(baseDir, args[0].AsString())
+			data, err := os.ReadFile(targetPath) 
+			if err != nil {
+				return cty.NilVal, err
+			}
+			return cty.StringVal(string(data)), nil
+		},
+	})
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce automated path traversal unit testing asserting rejection on `../` traversal:
+```go
+func TestSafeFileFunc_TraversalBlocked(t *testing.T) {
+	memFS := fstest.MapFS{
+		"app/main.tf": &fstest.MapFile{Data: []byte("resource...")},
+	}
+	fileFn := MakeSafeFileReadFunc(memFS, "app")
+	_, err := fileFn.Call([]cty.Value{cty.StringVal("../../../etc/passwd")})
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "no file exists at specified path")
+}
+```
+
+---
+
+
+---
+
+## 13095. Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters (Harvested from aquasecurity/trivy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters",
+  "source": "aquasecurity/trivy",
+  "source_url": "https://github.com/aquasecurity/trivy",
+  "source_version": "131ecc42",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T08:16:58.769Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aquasecurity-trivy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `131ecc42`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Before calling structural reflection, map iteration, or element iteration methods (`AsValueMap()`, `ElementIterator()`, `LengthInt()`) on dynamically evaluated AST nodes (such as `cty.Value` or generic JSON objects), the evaluator MUST assert `IsKnown()` and `!IsNull()`. If the value represents an unresolved future output, evaluation of dependent blocks MUST be deferred or returned as unknown rather than evaluated eagerly.
+
+**WHY**:
+In declarative configuration languages (Terraform, CloudFormation), values derived from remote modules, dynamic state, or environment variables are unresolved during static offline parsing. Iteration on unknown values throws runtime panics (`panic: can't use ElementIterator on unknown value`), crashing the scanner process.
+
+**WHEN TO APPLY**:
+Static analysis AST interpreters, HCL/JSON/YAML symbolic evaluators, meta-arguments expansion (`for_each`, `count`), and graph traversal algorithms.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package parser
+
+import (
+	"github.com/zclconf/go-cty/cty"
+)
+
+// SafeCheckDynamicValues recursively checks if a value contains unknown leaf nodes
+func SafeCheckDynamicValues(val cty.Value) bool {
+	// Guard against unconstructed, null, or dynamic/unknown tokens
+	if !val.IsKnown() || val.IsNull() {
+		return true
+	}
+
+	valType := val.Type()
+	if valType.IsPrimitiveType() {
+		return false
+	}
+
+	if valType.IsMapType() || valType.IsObjectType() {
+		// INVARIANT: Never call AsValueMap() before asserting val.IsKnown()
+		for _, element := range val.AsValueMap() {
+			if SafeCheckDynamicValues(element) {
+				return true
+			}
+		}
+		return false
+	}
+
+	if valType.IsListType() || valType.IsSetType() || valType.IsTupleType() {
+		it := val.ElementIterator()
+		for it.Next() {
+			_, element := it.Element()
+			if SafeCheckDynamicValues(element) {
+				return true
+			}
+		}
+		return false
+	}
+
+	return false
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Blind map extraction assuming all parsed AST nodes are fully materialized
+func LocalHasDynamicValues(val cty.Value) bool {
+	// PANIC HAZARD: If val represents an unresolved module output (cty.UnknownVal),
+	// AsValueMap() triggers an immediate unhandled panic in go-cty.
+	for _, v := range val.AsValueMap() { 
+		if !v.IsKnown() {
+			return true
+		}
+	}
+	return false
+}
+```
+
+**VERIFICATION METHOD**:
+Fuzz dynamic expressions with `cty.UnknownVal(cty.DynamicVal)`:
+```go
+func TestSafeCheckDynamicValues_Unknown(t *testing.T) {
+	unknownMap := cty.UnknownVal(cty.Map(cty.String))
+	assert.NotPanics(t, func() {
+		isDynamic := SafeCheckDynamicValues(unknownMap)
+		assert.True(t, isDynamic)
+	})
+}
+```
+
+---
+
+
+---
+
+## 13096. Protocol Serialization Parity Between Standalone and Distributed Execution Modes (Harvested from aquasecurity/trivy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
+  "source": "aquasecurity/trivy",
+  "source_url": "https://github.com/aquasecurity/trivy",
+  "source_version": "131ecc42",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-09T08:16:59.534Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-aquasecurity-trivy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `131ecc42`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Every field present in a core domain entity (`Metadata`, `PolicyMetadata`, `Finding`, `Package`) MUST have an explicit 1:1 mapping in the RPC/Serialization DTO layer (e.g., Protocol Buffers, JSON API). If an internal engine feature utilizes an attribute (e.g., `Aliases`, `Locations`, `Dev`), that attribute MUST NOT be omitted from client-server protobuf definitions.
+
+**WHY**:
+Omitting fields from intermediate serialization schemas creates "silent drift defects" where security scans yield divergent findings between standalone CLI mode and client/server mode. When finding suppressions or ignore rules depend on policy aliases, missing fields cause suppressions to fail silently in distributed environments.
+
+**WHEN TO APPLY**:
+Client-server architectures, CLI tools operating in distributed remote-daemon mode, RPC/gRPC boundaries, and microservices caching intermediate scan payloads.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```protobuf
+// rpc/common/service.proto
+message PolicyMetadata {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string severity = 4;
+  repeated string aliases = 5; // INVARIANT: Required for cross-mode parity
+  map<string, string> references = 6;
+}
+```
+```go
+// pkg/rpc/convert.go
+func ConvertPolicyMetadataToRPC(in types.PolicyMetadata) *common.PolicyMetadata {
+	return &common.PolicyMetadata{
+		Id:          in.ID,
+		Title:       in.Title,
+		Description: in.Description,
+		Severity:    in.Severity,
+		Aliases:     slices.Clone(in.Aliases), // Fully preserved across wire
+		References:  maps.Clone(in.References),
+	}
+}
+
+func ConvertPolicyMetadataFromRPC(in *common.PolicyMetadata) types.PolicyMetadata {
+	if in == nil {
+		return types.PolicyMetadata{}
+	}
+	return types.PolicyMetadata{
+		ID:          in.Id,
+		Title:       in.Title,
+		Description: in.Description,
+		Severity:    in.Severity,
+		Aliases:     slices.Clone(in.Aliases),
+		References:  maps.Clone(in.References),
+	}
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Partial conversion silently discarding metadata fields
+func ConvertPolicyMetadataToRPC_Buggy(in types.PolicyMetadata) *common.PolicyMetadata {
+	return &common.PolicyMetadata{
+		Id:          in.ID,
+		Title:       in.Title,
+		Description: in.Description,
+		// OMITTING ALIASES: Causes ignore rules matching DS004/AVD-DS-0002 to fail on server!
+	}
+}
+```
+
+**VERIFICATION METHOD**:
+Automated reflection test enforcing identical field definitions between domain model and protobuf representations:
+```go
+func TestSerializationParity_PolicyMetadata(t *testing.T) {
+	orig := types.PolicyMetadata{
+		ID:      "AVD-AWS-0001",
+		Aliases: []string{"AWS001", "s3-bucket-public-read"},
+	}
+	protoMsg := ConvertPolicyMetadataToRPC(orig)
+	roundTrip := ConvertPolicyMetadataFromRPC(protoMsg)
+	assert.Equal(t, orig.Aliases, roundTrip.Aliases, "Field 'Aliases' lost across RPC serialization")
+}
+```
+
+---

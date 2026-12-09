@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:56:38.744Z",
+  "last_updated": "2026-12-09T08:17:00.262Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "fb432083c5195fa6c83e9f24a97cfa1f7f27b91d47291af90d5ba0423b8faa1d",
-      "verified_at": "2026-12-08T08:38:07.407Z",
+      "content_hash": "5e86027a0d7d5d2da24bdc218abf94ad84c735131508f05a01091e698c05288d",
+      "verified_at": "2026-12-09T08:17:00.261Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T08:38:07.407Z"
+      "last_updated": "2026-12-09T08:17:00.261Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -19536,14 +19536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-radixark-daisyrose-27b",
-      "content_hash": "09662fac4326e03005833b5346df58cf17d48d42b99194d8402fa41b6d50290b",
-      "verified_at": "2026-12-04T19:08:15.333Z",
+      "content_hash": "31ddf002778d5c8409a95ea31327052064a9cba09ae50cff2c2f51b490f73d63",
+      "verified_at": "2026-12-09T08:15:11.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:08:15.333Z"
+      "last_updated": "2026-12-09T08:15:11.336Z"
     },
     "xevrion/hatchzip": {
       "repository": "xevrion/hatchzip",
@@ -20271,14 +20271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alejandrobujan-tendedero",
-      "content_hash": "00c613eeba3f7243cf2add417fae8c203e74d383c15931aa9197feede299fc6e",
-      "verified_at": "2026-11-25T07:22:24.849Z",
+      "content_hash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
+      "verified_at": "2026-12-09T08:15:15.369Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:22:24.849Z"
+      "last_updated": "2026-12-09T08:15:15.369Z"
     },
     "inclusionAI/LingSante-3.1-air-VL": {
       "repository": "inclusionAI/LingSante-3.1-air-VL",
@@ -20556,14 +20556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "ecb4ecc02bdf3272e9a9f15966c2fdf281df2cfbcf3d81709d5a8ca865e31a5f",
-      "verified_at": "2026-12-08T06:30:59.743Z",
+      "content_hash": "670a165dbffa6c92d413f90b1b82f8ecac4e286b4c7d9650826d47d41c651f91",
+      "verified_at": "2026-12-09T08:15:52.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:30:59.743Z"
+      "last_updated": "2026-12-09T08:15:52.774Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",

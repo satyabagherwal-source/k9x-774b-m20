@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:56:38.741Z",
-  "total_cycles_completed": 16473,
-  "total_learnings_persisted": 16473,
-  "total_rules_promoted": 14172,
+  "last_updated": "2026-12-09T08:17:00.259Z",
+  "total_cycles_completed": 16477,
+  "total_learnings_persisted": 16477,
+  "total_rules_promoted": 14184,
   "history": [
-    {
-      "timestamp": "2026-12-08T19:29:39.797Z",
-      "repository": "domcyrus/rustnet",
-      "learningId": "learn-github-domcyrus-rustnet",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:29:49.259Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:29:52.532Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T19:40:07.562Z",
-      "repository": "googleanalytics/google-analytics-mcp",
-      "learningId": "learn-github-googleanalytics-google-analytics-mcp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T19:40:10.905Z",
       "repository": "Qwen/Qwen3-Embedding-0.6B",
@@ -1403,6 +1375,34 @@
       "repository": "hashicorp/terraform",
       "learningId": "learn-github-hashicorp-terraform",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T08:15:11.333Z",
+      "repository": "RadixArk/DaisyRose-27B",
+      "learningId": "learn-huggingface-radixark-daisyrose-27b",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T08:15:15.367Z",
+      "repository": "alejandrobujan/tendedero",
+      "learningId": "learn-github-alejandrobujan-tendedero",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T08:15:52.772Z",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T08:17:00.259Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

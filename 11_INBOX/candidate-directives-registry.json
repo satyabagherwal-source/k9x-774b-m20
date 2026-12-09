@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:56:45.307Z",
+  "last_updated": "2026-12-09T08:18:10.830Z",
   "directives": [
     {
       "id": "CD-001",
@@ -126249,6 +126249,141 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-V0SG",
+      "directive_title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
+      "source_repo": "alejandrobujan-tendedero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V0SG-interactive-multi-input-hit-test-pass-through-boundary-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-S0RL",
+      "directive_title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
+      "source_repo": "alejandrobujan/tendedero",
+      "source_commit": "9a8da34d",
+      "staged_file": "11_INBOX/candidate-directives/CD-S0RL-interactive-multi-input-hit-test-pass-through-boundary-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-STM7",
+      "directive_title": "Two-Stage Retrieval Over-Fetch and Lexical Reranking Invariant",
+      "source_repo": "oracle-devrel/oracle-ai-developer-hub",
+      "source_commit": "5ea8ccdc",
+      "staged_file": "11_INBOX/candidate-directives/CD-STM7-two-stage-retrieval-over-fetch-and-lexical-reranking-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-STM8",
+      "directive_title": "Oracle LOB Driver Output Handler Invariant",
+      "source_repo": "oracle-devrel/oracle-ai-developer-hub",
+      "source_commit": "5ea8ccdc",
+      "staged_file": "11_INBOX/candidate-directives/CD-STM8-oracle-lob-driver-output-handler-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-VRFY",
+      "directive_title": "Guarded Iteration Over Unknown Dynamic Values in AST Static Interpreters",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VRFY-guarded-iteration-over-unknown-dynamic-values-in-ast-static-interpreters.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VRFZ",
+      "directive_title": "Protocol Serialization Parity Between Standalone and Distributed Execution Modes",
+      "source_repo": "aquasecurity-trivy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VRFZ-protocol-serialization-parity-between-standalone-and-distributed-execution-modes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-504EEC",
+      "directive_title": "Recurrent State Desynchronization Across Attention Blocks (BUG-DAISYROSE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-radixark-daisyrose-27b",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-504EEC-recurrent-state-desynchronization-across.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-UZDC",
+      "directive_title": "Heterogeneous Hybrid Attention State Synchronization Invariant",
+      "source_repo": "hf-radixark-daisyrose-27b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UZDC-heterogeneous-hybrid-attention-state-synchronization-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-UZDD",
+      "directive_title": "Spatial-Visual Coordinate Bounding Token Canonicalization",
+      "source_repo": "hf-radixark-daisyrose-27b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UZDD-spatial-visual-coordinate-bounding-token-canonicalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-C760DB",
+      "directive_title": "Panel Desync & Lockout in Multi-App Workflow (BUG-TEND-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "alejandrobujan-tendedero",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C760DB-panel-desync-lockout-in-multi-app-workfl.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-ABA4A6",
+      "directive_title": "TOCTOU Array Out-of-Bounds Crash on Mid-Drag Span Deletion (BUG-TEND-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "alejandrobujan-tendedero",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-ABA4A6-toctou-array-out-of-bounds-crash-on-mid-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-V0SF",
+      "directive_title": "Reversible External Preference Synchronization Rule",
+      "source_repo": "alejandrobujan-tendedero-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V0SF-reversible-external-preference-synchronization-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-D832E9",
+      "directive_title": "Terraform `templatefile` Sandboxed Evaluation & Traversal Boundary (BUG-IAC-TPL-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aquasecurity-trivy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D832E9-terraform-templatefile-sandboxed-evaluat.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

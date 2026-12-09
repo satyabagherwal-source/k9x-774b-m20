@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:56:46.011Z",
+  "last_updated": "2026-12-09T08:18:11.655Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -988,8 +988,8 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-02T17:14:38.086Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T08:18:09.788Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "clickhouse-clickhouse-learnings.md": {
@@ -3508,9 +3508,9 @@
       "staged_for_review": 1
     },
     "hf-radixark-daisyrose-27b-learnings.md": {
-      "processed_at": "2026-12-04T19:08:37.091Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-09T08:17:33.447Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "xevrion-hatchzip-learnings.md": {
       "processed_at": "2026-12-09T03:46:14.290Z",
@@ -3913,9 +3913,9 @@
       "staged_for_review": 1
     },
     "alejandrobujan-tendedero-learnings.md": {
-      "processed_at": "2026-11-25T07:22:41.186Z",
+      "processed_at": "2026-12-09T08:17:35.295Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 2
     },
     "hf-inclusionai-lingsante-3.1-air-vl-learnings.md": {
       "processed_at": "2026-12-05T01:17:54.707Z",
@@ -4638,7 +4638,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 9180,
-  "total_canonical_promoted": 830,
-  "total_staged_for_review": 6890
+  "total_dossiers_evaluated": 9183,
+  "total_canonical_promoted": 832,
+  "total_staged_for_review": 6894
 }
