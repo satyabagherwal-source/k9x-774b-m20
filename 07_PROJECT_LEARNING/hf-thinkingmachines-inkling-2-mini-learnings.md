@@ -3,7 +3,7 @@
 > **Source Version**: `hf-thinkingm`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T21:59:45.064Z  
+> **Timestamp**: 2026-12-09T12:38:20.018Z  
 > **Learning ID**: `learn-huggingface-thinkingmachines-inkling-2-mini`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T21:59:44.947Z  
+> **Harvest Timestamp**: 2026-12-09T12:38:19.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 300528 downloads | 4148 likes
+- **Stars / Engagement**: 399778 downloads | 4179 likes
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:27:45.213Z",
+  "last_updated": "2026-12-09T12:38:42.465Z",
   "directives": [
     {
       "id": "CD-001",
@@ -43212,14 +43212,14 @@
       "staged_date": "2026-11-21"
     },
     {
-      "id": "CD-4QZU",
+      "id": "CD-6RW3",
       "directive_title": "Update crates",
       "source_repo": "orange-opensource-hurl-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4QZU-update-crates.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6RW3-update-crates.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-08",
+      "date_staged": "2026-12-09",
       "domain_letter": "G"
     },
     {
@@ -127184,6 +127184,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-6TCX",
+      "directive_title": "release(mobile): prepare 1.17.0",
+      "source_repo": "karakeep-app-karakeep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6TCX-release-mobile-prepare-1-17-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6KMA",
+      "directive_title": "build(deps): force glob v14 and minimatch v11 to clear npm advisories",
+      "source_repo": "DNSControl/dnscontrol",
+      "source_commit": "fa9d8eda",
+      "staged_file": "11_INBOX/candidate-directives/CD-6KMA-build-deps-force-glob-v14-and-minimatch-v11-to-clear-npm-advisories.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6OBH",
+      "directive_title": "Flush subscription output before the CLI exits",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "ee46ac0a",
+      "staged_file": "11_INBOX/candidate-directives/CD-6OBH-flush-subscription-output-before-the-cli-exits.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-59C6F7",
+      "directive_title": "Update crates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-59C6F7-update-crates.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-REV-C95D7B",
+      "directive_title": "release(mobile): prepare 1.17.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "karakeep-app-karakeep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C95D7B-release-mobile-prepare-1-17-0.md",
+      "staged_date": "2026-12-09"
     }
   ]
 }

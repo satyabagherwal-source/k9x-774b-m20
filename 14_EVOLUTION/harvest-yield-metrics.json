@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:27:08.543Z",
-  "total_cycles_completed": 16522,
-  "total_learnings_persisted": 16522,
-  "total_rules_promoted": 14237,
+  "last_updated": "2026-12-09T12:38:35.633Z",
+  "total_cycles_completed": 16527,
+  "total_learnings_persisted": 16527,
+  "total_rules_promoted": 14241,
   "history": [
-    {
-      "timestamp": "2026-12-08T22:55:03.114Z",
-      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T22:55:09.938Z",
-      "repository": "mikelikesdesign/SwiftUI-experiments",
-      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T23:06:10.397Z",
-      "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T23:06:19.855Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T23:18:32.495Z",
-      "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T23:18:44.402Z",
       "repository": "siderolabs/talos",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-09T12:27:08.543Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:38:20.779Z",
+      "repository": "thinkingmachines/Inkling-2-Mini",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:38:22.192Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:38:27.583Z",
+      "repository": "karakeep-app/karakeep",
+      "learningId": "learn-github-karakeep-app-karakeep",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:38:30.824Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T12:38:35.633Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

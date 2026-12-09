@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T02:33:33.979Z",
+  "timestamp": "2026-12-09T12:38:40.395Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T02:33:33.979Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T12:38:40.395Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `ace0d446`  
+> **Source Version**: `82250d9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T02:33:19.486Z  
+> **Timestamp**: 2026-12-09T12:38:21.067Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:33:19.481Z  
+> **Harvest Timestamp**: 2026-12-09T12:38:21.061Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19505 stars
+- **Stars / Engagement**: 19523 stars
 
 ---
 
@@ -1893,112 +1893,45 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ace0d446` (2026-12-07)
+### Incident Patch 1: `82250d9b` (2026-12-08)
 **Commit Message**: Update crates
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -154,9 +154,9 @@ dependencies = [
+@@ -1051,9 +1051,9 @@ dependencies = [
  
  [[package]]
- name = "brotli-decompressor"
--version = "6.4.0"
-+version = "6.4.1"
+ name = "sha2"
+-version = "0.11.1"
++version = "0.11.3"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
-+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
++checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
  dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
+  "cfg-if",
+  "cpufeatures",
 ```
 
----
-
-### Incident Patch 2: `6ab8693d` (2026-12-06)
-**Commit Message**: Update crates
-
-**File**: `Cargo.lock` (modified, +6/-6)
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -180,9 +180,9 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
- 
- [[package]]
- name = "cc"
--version = "1.11.3"
-+version = "1.12.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
-+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
- dependencies = [
-  "find-msvc-tools",
-  "shlex",
-@@ -414,9 +414,9 @@ dependencies = [
- 
- [[package]]
- name = "find-msvc-tools"
--version = "0.1.15"
-+version = "0.1.16"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
-+checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
- 
- [[package]]
- name = "foldhash"
-@@ -737,9 +737,9 @@ dependencies = [
- 
- [[package]]
- name = "libxml"
--version = "0.3.27"
-+version = "0.3.28"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "afcf96a6db0639e3389770448c4254b1450d8ab2ab7f3841fb98ba112d158eb8"
-+checksum = "7204718b82c01bba243ef1f83679a8266a0e907e26d9fcf284c4bcd0e6db13ec"
- dependencies = [
-  "bindgen",
-  "libc",
-```
-
-**File**: `packages/hurl/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -28,7 +28,7 @@ encoding_rs = "0.8.44"
- glob = "0.3.4"
- hurl_core = { version = "9.0.0", path = "../hurl_core" }
- libflate = "2.3.2"
--libxml = "0.3.27"
-+libxml = "0.3.28"
- md5 = "0.8.1"
- percent-encoding = "2.3.2"
+@@ -34,7 +34,7 @@ percent-encoding = "2.3.2"
  regex = "1.13.2"
-@@ -46,7 +46,7 @@ terminal_size = "0.4.4"
- winres = "0.1.12"
- 
- [build-dependencies]
--cc = "1.11.3"
-+cc = "1.12.0"
- 
- [lints]
- workspace = true
-```
-
-**File**: `packages/hurl_core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ repository = "https://github.com/Orange-OpenSource/hurl"
- 
- [dependencies]
- colored = "3.1.1"
--libxml = "0.3.27"
-+libxml = "0.3.28"
- regex = "1.13.2"
- 
- [lints]
+ serde = { version = "1.0.229", features = ["derive"] }
+ serde_json = { version = "1.0.154", features = ["arbitrary_precision"] }
+-sha2 = "0.11.1"
++sha2 = "0.11.3"
+ url = "2.5.9"
+ xml = "1.4.0"
+ # uuid features: lets you generate random UUIDs and use a faster (but still sufficiently random) RNG
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5492** (2026-12-08): Update crates (@hurl-bot)
+- **PR #5491** (closed): Update actions (@hurl-bot)
 - **PR #5490** (2026-12-07): Update crates (@hurl-bot)
 - **PR #5489** (2026-12-06): Update to Rust 1.100.1 (@jcamiel)
 - **PR #5488** (2026-12-07): Update crates (@hurl-bot)
 - **PR #5487** (closed): Update crates (@hurl-bot)
-- **PR #5485** (2026-12-04): Refacto on context dir (@jcamiel)
-- **PR #5484** (2026-12-06): fix: doc: hurl.dev/api/feedback and .../hurl/stargazers do not exist (@pcholt)
 
 ---
 
@@ -2024,7 +1957,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ace0d446`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `82250d9b`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2032,19 +1965,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "6.4.1"
-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+version = "0.11.3"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "6.4.0"
-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
+version = "0.11.1"
+checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ace0d446` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `82250d9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

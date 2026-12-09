@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-GMXT",
-    "timestamp": "2026-12-07T19:14:54.881Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "0fa96f8abe123e47b09c4471286a8aa5697c528f4dd79227a14ede4196df4c6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-P6G6",
-    "timestamp": "2026-12-07T23:33:29.958Z",
-    "repository": "mhss1/MyBrain",
-    "learningId": "learn-github-mhss1-mybrain",
-    "contentHash": "f900b056eaf21e32fb58b2eadd4d8d9a9b43c9259a190a4bd52703b71f26ff85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-P8P6",
-    "timestamp": "2026-12-07T23:33:32.874Z",
-    "repository": "faker-js/faker",
-    "learningId": "learn-github-faker-js-faker",
-    "contentHash": "e033076d0b415109a3bafa6f4ae596bb8c571cef177f6354831eab745d358a7e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-PCFW",
-    "timestamp": "2026-12-07T23:33:37.724Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "907e55c0ffc17f6a533818084d014311fd6bc481c5f43f5bce515cfd413de997",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-PF47",
-    "timestamp": "2026-12-07T23:33:41.191Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "8b273334e8b832ea1583546e62533c11a672f9cdbfaacca5eaeb2c07e9570fdc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-PHP4",
     "timestamp": "2026-12-07T23:33:44.536Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7415,81 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "7dc639f82b9684936ca3a81d63bfe3ffdd27ba874508f87d5049579370f3d4d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6CM6",
+    "timestamp": "2026-12-09T12:38:20.766Z",
+    "repository": "thinkingmachines/Inkling-2-Mini",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+    "contentHash": "3d6410676612e7f07b9911b08fd867ef189db6fe177ee6061df1338331aaaca2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6DPB",
+    "timestamp": "2026-12-09T12:38:22.175Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "c11455f1da92f519eca8fa2cc633b4866ee3e5915b88c78450045be4da1e97db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6HV8",
+    "timestamp": "2026-12-09T12:38:27.572Z",
+    "repository": "karakeep-app/karakeep",
+    "learningId": "learn-github-karakeep-app-karakeep",
+    "contentHash": "bbed116b1f270bdc5c2b20d5f76cc09cbd92a2da54feb057ee18513be20a806e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6KD9",
+    "timestamp": "2026-12-09T12:38:30.813Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-6O2T",
+    "timestamp": "2026-12-09T12:38:35.621Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

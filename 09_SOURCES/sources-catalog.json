@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "481c712e",
+    "sourceVersion": "7e5d87b0",
     "license": "AGPL-3.0",
-    "contentHash": "992713d49dcdd284c183c2dce0a990c0d950d6de3f242c363fdd6559e8ceeb39",
-    "lastHarvestedAt": "2026-12-06T11:03:50.985Z",
+    "contentHash": "bbed116b1f270bdc5c2b20d5f76cc09cbd92a2da54feb057ee18513be20a806e",
+    "lastHarvestedAt": "2026-12-09T12:38:27.577Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "ace0d446",
+    "sourceVersion": "82250d9b",
     "license": "Apache-2.0",
-    "contentHash": "3d541ff5ffa7f446b23e3b11a9eb7738a4aa5fc95df2f8d6f7296772bbbc5043",
-    "lastHarvestedAt": "2026-12-08T02:33:20.414Z",
+    "contentHash": "c11455f1da92f519eca8fa2cc633b4866ee3e5915b88c78450045be4da1e97db",
+    "lastHarvestedAt": "2026-12-09T12:38:22.183Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "e6593f93",
+    "sourceVersion": "fa9d8eda",
     "license": "MIT",
-    "contentHash": "72732998cdddf4a2afa3c06c8d608a6923beb9b26430479754f805092f83dd91",
-    "lastHarvestedAt": "2026-12-07T09:50:57.588Z",
+    "contentHash": "18d9587d298d10a919fae7fbfa242947b93a2ca27fa05ba199b7ca60c0b84f9b",
+    "lastHarvestedAt": "2026-12-09T12:38:30.818Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "2ae65294",
+    "sourceVersion": "ee46ac0a",
     "license": "NOASSERTION",
-    "contentHash": "8b16d713fcc0f4d1e904496ddbea3519a59c6c3d83d70b39bfc45f9acf6dd863",
-    "lastHarvestedAt": "2026-12-08T11:45:24.685Z",
+    "contentHash": "27c23a07be908f19086756c963ad440d11a7947658fe72317302c56c3865d120",
+    "lastHarvestedAt": "2026-12-09T12:38:35.627Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -13105,8 +13105,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
     "sourceVersion": "hf-thinkingmachines-inkling-2-mini",
     "license": "Open-Source",
-    "contentHash": "957d96fa590a03449f01783d497a78bde60a3fbd6a524bae411152397e7ca9cc",
-    "lastHarvestedAt": "2026-12-04T21:59:45.778Z",
+    "contentHash": "3d6410676612e7f07b9911b08fd867ef189db6fe177ee6061df1338331aaaca2",
+    "lastHarvestedAt": "2026-12-09T12:38:20.772Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini"
   },
   "hf-unsloth-inkling-2-mini-gguf": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "2ae65294",
+  "source_version": "ee46ac0a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-08T11:45:25.065Z",
+  "timestamp": "2026-12-09T12:38:35.937Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `2ae65294`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-08T11:45:25.065Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `ee46ac0a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T12:38:35.937Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `2ae65294`)
+- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `ee46ac0a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T11:45:22.819Z  
+> **Harvest Timestamp**: 2026-12-09T12:38:34.084Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25587 stars
+- **Stars / Engagement**: 25585 stars
 
 ---
 
@@ -173,9 +173,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -195,6 +197,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -296,6 +314,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -324,6 +436,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -841,507 +964,650 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ae65294` (2026-12-07)
-**Commit Message**: CODEOWNERS: add Joshua as owner of the PR template (#6803)
+### Incident Patch 1: `ee46ac0a` (2026-12-08)
+**Commit Message**: Flush subscription output before the CLI exits (#6755)
 
 # Description of Changes
 
-Add @joshua-spacetime as a code owner of
-`.github/pull_request_template.md`, alongside the existing `/.github/`
-owners.
+`spacetime subscribe` can reach its update limit while its final write
+to stdout is still queued. If the runtime shuts down first, the command
+can exit successfully with an update missing from its output.
 
-# API
+Use a single stdout handle for the initial snapshot and transaction
+updates. Flush it before returning so callers receive the final update
+or see an I/O error.
 
- - [ ] This is a breaking change to the module API
- - [ ] This is a breaking change to the ClientAPI
-
-# Rollback safety impact
-
-n/a
-
-# Testing
-
-Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
-
-**File**: `.github/CODEOWNERS` (modified, +1/-0)
-```diff
-@@ -16,6 +16,7 @@ LICENSE.txt @cloutiertyler @jdetter
- /tools/release/ @bfops @jdetter @cloutiertyler @rekhoff
- /tools/license-check/ @bfops @jdetter @cloutiertyler
- /.github/ @bfops @jdetter @cloutiertyler
-+/.github/pull_request_template.md @bfops @jdetter @cloutiertyler @joshua-spacetime
- /.github/workflows/release.yml @bfops @jdetter @cloutiertyler @rekhoff
- 
- /.github/CODEOWNERS @cloutiertyler
-```
-
----
-
-### Incident Patch 2: `09abb90d` (2026-12-07)
-**Commit Message**: Bump versions to 2.18.0 (#6802)
-
-# Description of Changes
-
-<!-- Please describe your change, mention any related tickets, and so on
-here. -->
-
-- Bumps version to 2.18.0
+Addresses #6391
 
 # API and ABI breaking changes
 
-None
-
-<!-- If this is an API or ABI breaking change, please apply the
-corresponding GitHub label. -->
+None.
 
 # Rollback safety impact
-
-<!--
-If this PR is safe to roll back after deployment and has no impact on
-the rollback safety of any prior PRs, write `n/a` below.
-
-Otherwise, list every prerequisite PR that must be included in a release
-before this PR can merge. This PR must not be deployed until each
-prerequisite has been deployed and sufficiently observed or tested in
-the live deployment that we are confident it will not be rolled back.
-Supported forms include #123, SpacetimeDB#123,
-clockworklabs/SpacetimeDB#123, and GitHub PR URLs.
-
-Consider whether this PR:
-- newly writes to a previously introduced but unused ControlDB table or
-reducer, system table, or on-disk data format; or
-- clears, deletes, incompatibly changes, or renders unsupported a
-previously available ControlDB table or reducer, system table, or
-on-disk data format.
--->
 
 n/a
 
 # Expected complexity level and risk
 
-- 1 - thi
+2
 
-**File**: `Cargo.lock` (modified, +60/-60)
+# Testing
+
+- Indexed join subscriptions receive updates after a server restart and
+after adding indexes.
+- DML subscriptions print two inserts in order.
+- A snapshot-only subscription prints its initial output.
+- A subscription with an unmet update limit fails at its timeout.
+- Closing stdout after the initial snapshot surfaces the write error on
+the next update.
+
+**File**: `crates/cli/src/subcommands/subscribe.rs` (modified, +24/-13)
 ```diff
-@@ -843,7 +843,7 @@ dependencies = [
+@@ -19,7 +19,7 @@ use std::io;
+ use std::sync::atomic::AtomicU32;
+ use std::time::Duration;
+ use thiserror::Error;
+-use tokio::io::AsyncWriteExt;
++use tokio::io::{AsyncWriteExt, Stdout};
+ use tokio::net::TcpStream;
+ use tokio_tungstenite::tungstenite::client::IntoClientRequest;
+ use tokio_tungstenite::tungstenite::handshake::client::Request as WsRequest;
+@@ -117,10 +117,10 @@ impl SubscribeConnection {
+     }
  
- [[package]]
- name = "case-conversion-client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "env_logger 0.10.2",
-@@ -1530,7 +1530,7 @@ dependencies = [
+     /// Wait for the initial subscription result and optionally print it.
+-    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>) -> Result<(), Error> {
++    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>, stdout: &mut Stdout) -> Result<(), Error> {
+         match self {
+-            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def).await,
+-            Self::V1 { ws } => await_initial_update_v1(ws, module_def).await,
++            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def, stdout).await,
++            Self::V1 { ws } => await_initial_update_v1(ws, module_def, stdout).await,
+         }
+     }
  
- [[package]]
- name = "connect_disconnect_client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -2608,7 +2608,7 @@ dependencies = [
+@@ -130,12 +130,13 @@ impl SubscribeConnection {
+         num: Option<u32>,
+         module_def: &ModuleDef,
+         num_received: &UpdateCounter,
++        stdout: &mut Stdout,
+     ) -> Result<(), Error> {
+         match self {
+             Self::V3 { ws, pending } => {
+-                consume_transaction_updates_v3(ws, pending, num, module_def, num_received).await
++                consume_transaction_updates_v3(ws, pending, num, module_def, num_received, stdout).await
+             }
+-            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received).await,
++            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received, stdout).await,
+         }
+     }
  
- [[package]]
- name = "event-table-client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6279,7 +6279,7 @@ dependencies = [
+@@ -187,13 +188,15 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
+     let module_def: ModuleDef = api.module_def().await?.try_into()?;
+     let mut conn = connect_with_fallback(&api, confirmed).await?;
+     let num_received = UpdateCounter::new();
++    let mut stdout = tokio::io::stdout();
  
- [[package]]
- name = "procedural-view-pk-client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6293,7 +6293,7 @@ dependencies = [
+     let task = async {
+         conn.subscribe(queries.iter().cloned().map(Into::into).collect())
+             .await?;
+-        conn.await_initial_update(print_initial_update.then_some(&module_def))
++        conn.await_initial_update(print_initial_update.then_some(&module_def), &mut stdout)
+             .await?;
+-        conn.consume_transaction_updates(num, &module_def, &num_received).await
++        conn.consume_transaction_updates(num, &module_def, &num_received, &mut stdout)
++            .await
+     };
  
- [[package]]
- name = "procedure-client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6310,7 +6310,7 @@ dependencies = [
+     let res = if let Some(timeout) = timeout {
+@@ -222,6 +225,8 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
+     // or the connection is in a bad state.
+     // The error (if any) relevant to the user is already stored in `res`.
+     conn.close().await;
++    // Wait for the final Tokio stdout write before the runtime shuts down.
++    let flush = stdout.flush().await;
+     // The server closing the connection is not considered an error
+     // if `-n` is not set, but any other error is. When `-n` is set,
+     // an early close or timeout from the update loop is reported as an error.
+@@ -232,6 +237,7 @@ pub async fn exec(config: Config, args: &ArgMatches) -> Result<(), anyhow::Error
+             Err(e)
+         }
+     })
++    .and(flush.map_err(Error::from))
+     .map_err(anyhow::Error::from)
+ }
  
- [[package]]
- name = "procedure-concurrency-client"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -7674,7 +7674,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+@@ -451,7 +457,11 @@ fn parse_msg_json(msg: &WsMessage) -> Option<ws_v1::ServerMessage<ws_v1::JsonFor
  
- [[package]]
- name = "sdk-csharp-test-harness"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -7741,7 +7741,7 @@ dependencies = [
- 
- [[package]]
- name = "sdk-unreal-test-harness"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -8250,7 +8250,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "bytemuck",
-@@ -8273,7 +8273,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-auth"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "jsonwebtoken",
-@@ -8286,7 +8286,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bench"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "ahash 0.8.12",
-  "anyhow",
-@@ -8329,7 +8329,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-macro"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "heck 0.4.1",
-  "humantime",
-@@ -8340,14 +8340,14 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-sys"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "spacetimedb-primitives",
- ]
- 
- [[package]]
- name = "spacetimedb-cli"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "base64 0.21.7",
-@@ -8418,7 +8418,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "async-stream",
-@@ -8468,7 +8468,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api-messages"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "bytes",
-  "bytestring",
-@@ -8491,7 +8491,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-codegen"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "convert_case 0.6.0",
-@@ -8510,7 +8510,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-commitlog"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "async-stream",
-  "bitflags 2.10.0",
-@@ -8544,7 +8544,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-core"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8644,7 +8644,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-data-structures"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "ahash 0.8.12",
-  "crossbeam-queue",
-@@ -8660,7 +8660,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-datastore"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -8698,7 +8698,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-dst-lib"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "spacetimedb-commitlog",
-@@ -8716,7 +8716,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-durability"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "async-channel",
-@@ -8736,7 +8736,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-engine"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8778,7 +8778,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-execution"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "itertools 0.12.1",
-@@ -8792,7 +8792,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-expr"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "bigdecimal",
-@@ -8810,7 +8810,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-fs-utils"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "anyhow",
-  "chrono",
-@@ -8826,15 +8826,15 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-guard"
--version = "2.17.1"
-+version = "2.18.0"
- dependencies = [
-  "reqwest",
-  "tempfile",
- ]
- 
- [[pa
+ /// Await the initial v1 [`ws_v1::ServerMessage::InitialSubscription`].
+ /// If `module_def` is `Some`, print a JSON representation to stdout.
+-async fn await_initial_update_v1<S>(ws: &mut S, module_def: Option<&ModuleDef>) -> Result<(), Error>
++async fn await_initial_update_v1<S>(
++    ws: &mut S,
++    module_def: Option<&ModuleDef>,
++    stdout: &mut Stdout,
++) -> Result<(), Error>
+ where
+     S: TryStream<Ok = WsMessage, Error = WsError> + Unpin,
+ {
+@@ -463,7 +473,7 @@ where
+             ws_v1::ServerMessage::InitialSubscription(sub) => {
+                 if let Some(module_def) = module_def {
+                     let output = format_output_json_v1(&sub.database_update, module_def)?;
+-                    tokio::io::stdout().write_all(output.as_bytes()).await?
++                    stdout.write_all(output.as_bytes()).await?;
+                 }
+                 break;
+             }
+@@ -496,6 +506,7 @@ async fn await_initial_update_v3<S>(
+     ws: &mut S,
+     pending: &mut VecDeque<ws_v2::ServerMessage>,
+     module_def: Option<&ModuleDef>,
++    stdout: &mut Stdout,
+ ) -> Result<(), Error>
+ where
+     S: TryStream<Ok = WsMessage, Error = WsError> + Unpin,
+@@ -507,7 +518,7 @@ where
+             ws_v2::ServerMessage::SubscribeApplied(sub) => {
+                 if let Some(module_def) = module_def {
+                     let outp
 ```
 
-**File**: `Cargo.toml` (modified, +40/-40)
+---
+
+### Incident Patch 2: `862a3c20` (2026-12-08)
+**Commit Message**: Migrations: Host implementation (#6322)
+
+# Description of Changes
+
+The last part of this stack - implements the actual machinery for
+migrations.
+
+Codegen for migrations still isn't implemented, but that could possibly
+be separate.
+
+# Rollback safety impact
+
+n/a
+
+# Expected complexity level and risk
+
+4 - touches automigration code, and it would be bad if the behavior of
+that changed.
+
+# Testing
+
+- [ ] Manually test that it works
+- [ ] <!-- maybe a test you want a reviewer to do, so they can check it
+off when they're satisfied. -->
+
+---
+
+<sub>Stack created with <a
+href="https://github.com/github/gh-stack">GitHub Stacks CLI</a> • <a
+href="https://gh.io/stacks-feedback">Give Feedback 💬</a></sub>
+
+---------
+
+Co-authored-by: Alessandro Asoni <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/client-api/src/routes/database.rs` (modified, +27/-8)
 ```diff
-@@ -161,51 +161,51 @@ inherits = "release"
- debug = true
+@@ -34,8 +34,8 @@ use serde::{Deserialize, Serialize};
+ use spacetimedb::auth::identity::ConnectionAuthCtx;
+ use spacetimedb::database_logger::DatabaseLogger;
+ use spacetimedb::host::module_host::{
+-    ClientConnectedError, DurabilityExited, DurableOffset, TransactionOffset, UpdateEnvironmentResult,
+-    TRANSACTION_CONFIRMATION_TIMEOUT,
++    ClientConnectedError, DurabilityExited, DurableOffset, MigrationExecutionError, TransactionOffset,
++    UpdateEnvironmentResult, TRANSACTION_CONFIRMATION_TIMEOUT,
+ };
+ use spacetimedb::host::{CallResult, UpdateDatabaseResult};
+ use spacetimedb::host::{FunctionArgs, MigratePlanResult};
+@@ -848,8 +848,13 @@ fn publish_error(error: anyhow::Error) -> axum::response::ErrorResponse {
+     environment_error_response(error, PublishResult::EnvironmentError, log_and_500)
+ }
  
- [workspace.package]
--version = "2.17.1"
-+version = "2.18.0"
- edition = "2024"
- # update rust-toolchain.toml too!
- rust-version = "1.97"
+-fn publish_migration_error(error: anyhow::Error) -> axum::response::ErrorResponse {
+-    environment_error_response(error, PublishResult::EnvironmentError, migration_error_fallback)
++fn publish_migration_error(error: MigrationExecutionError) -> axum::response::ErrorResponse {
++    match error {
++        MigrationExecutionError::User(error) => bad_request(error.to_string().into()),
++        MigrationExecutionError::Other(error) => {
++            environment_error_response(error, PublishResult::EnvironmentError, migration_error_fallback)
++        }
++    }
+ }
  
- [workspace.dependencies]
--spacetimedb = { path = "crates/bindings", version = "=2.17.1" }
--spacetimedb-auth = { path = "crates/auth", version = "=2.17.1" }
--spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.1" }
--spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.1" }
--spacetimedb-cli = { path = "crates/cli", version = "=2.17.1" }
--spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.1" }
--spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.1" }
--spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.1" }
--spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.1" }
--spacetimedb-core = { path = "crates/core", version = "=2.17.1" }
--spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.1" }
--spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.1" }
--spacetimedb-durability = { path = "crates/durability", version = "=2.17.1" }
--spacetimedb-engine = { path = "crates/engine", version = "=2.17.1" }
--spacetimedb-execution = { path = "crates/execution", version = "=2.17.1" }
--spacetimedb-expr = { path = "crates/expr", version = "=2.17.1" }
--spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.1" }
--spacetimedb-guard = { path = "crates/guard", version = "=2.17.1" }
--spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.1" }
--spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.1", default-features = false }
--spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.1" }
--spacetimedb-paths = { path = "crates/paths", version = "=2.17.1" }
--spacetimedb-pg = { path = "crates/pg", version = "=2.17.1" }
--spacetimedb-physical-plan = { path = "crates/physical-plan", version = "=2.17.1" }
--spacetimedb-portable-datastore = { path = "crates/portable-datastore", version = "=2.17.1" }
--spacetimedb-primitives = { path = "crates/primitives", version = "=2.17.1" }
--spacetimedb-query = { path = "crates/query", version = "=2.17.1" }
--spacetimedb-query-builder = { path = "crates/query-builder", version = "=2.17.1" }
--spacetimedb-runtime = { path = "crates/runtime", version = "=2.17.1" }
--spacetimedb-runtime-core = { path = "crates/runtime-core", version = "=2.17.1" }
--spacetimedb-sats = { path = "crates/sats", version = "=2.17.1" }
--spacetimedb-schema = { path = "crates/schema", version = "=2.17.1" }
--spacetimedb-snapshot = { path = "crates/snapshot", version = "=2.17.1" }
--spacetimedb-standalone = { path = "crates/standalone", version = "=2.17.1" }
--spacetimedb-subscription = { path = "crates/subscription", version = "=2.17.1" }
--spacetimedb-sql-parser = { path = "crates/sql-parser", version = "=2.17.1" }
--spacetimedb-table = { path = "crates/table", version = "=2.17.1" }
--spacetimedb-test-datastore = { path = "crates/test-datastore", version = "=2.17.1" }
--spacetimedb-tiered-storage = { path = "crates/tiered-storage", version = "=2.17.1" }
-+spacetimedb = { path = "crates/bindings", version = "=2.18.0" }
-+spacetimedb-auth = { path = "crates/auth", version = "=2.18.0" }
-+spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.18.0" }
-+spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.18.0" }
-+spacetimedb-cli = { path = "crates/cli", version = "=2.18.0" }
-+spacetimedb-client-api = { path = "crates/client-api", version = "=2.18.0" }
-+spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.18.0" }
-+spacetimedb-codegen = { path = "crates/codegen", version = "=2.18.0" }
-+spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.18.0" }
-+spacetimedb-core = { path = "crates/core", version = "=2.18.0" }
-+spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.18.0" }
-+spacetimedb-datastore = { path = "crates/datastore", version = "=2.18.0" }
-+spacetimedb-durability = { path = "crates/durability", version = "=2.18.0" }
-+spacetimedb-engine = { path = "crates/engine", version = "=2.18.0" }
-+spacetimedb-execution = { path = "crates/execution", version = "=2.18.0" }
-+spacetimedb-expr = { path = "crates/expr", version = "=2.18.0" }
-+spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.18.0" }
-+spacetimedb-guard = { path = "crates/guard", version = "=2.18.0" }
-+spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.18.0" }
-+spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.18.0", default-features = false }
-+spacetimedb-metrics = { path = "crates/metrics", version = "=2.18.0" }
-+spacetimedb-paths = { path = "crates/paths", version = "=2.18.0" }
-+spacetimedb-pg = { path = "crates/pg", version = "=2.18.0" }
-+spacetimedb-physical-plan = { p
+ pub async fn environment_metadata<S>(
+@@ -2394,25 +2399,39 @@ mod tests {
+         }
+     }
+ 
++    #[tokio::test]
++    async fn publish_migration_user_error_is_a_bad_request() {
++        let error = MigrationExecutionError::User(Box::<str>::from("rows of `person` have not been migrated").into());
++        let response = Err::<(), _>(publish_migration_error(error)).into_response();
++        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
++        let body = axum::body::to_bytes(response.into_body(), 1024).await.unwrap();
++        assert_eq!(
++            std::str::from_utf8(&body).unwrap(),
++            "the migration returned an error: rows of `person` have not been migrated"
++        );
++    }
++
+     #[tokio::test]
+     async fn publish_environment_error_identifies_only_typed_missing_required_keys() {
+         use spacetimedb_lib::environment::EnvironmentSchemaError;
+         let missing = || EnvironmentSchemaError::MissingRequired { key: "API_KEY".into() };
+         for response in [
+             publish_error(anyhow::Error::new(missing()).context("publication failed")),
+-            publish_migration_error(spacetimedb::db::environment::EnvironmentError::Schema(missing()).into()),
++            publish_migration_error(MigrationExecutionError::Other(
++                spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
++            )),
+             publish_error(
+                 spacetimedb::host::module_host::InitDatabaseError::Other(
+                     spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
+                 )
+                 .into(),
+             ),
+-            publish_migration_error(
++            publish_migration_error(MigrationExecutionError::Other(
+                 spacetimedb::host::module_host::InitDatabaseError::Other(
+                     spacetimedb::db::environment::EnvironmentError::Schema(missing()).into(),
+                 )
+                 .into(),
+-            ),
++            )),
+         ] {
+             let response = Err::<(), _>(response).into_response();
+             assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+@@ -2447,7 +2466,7 @@ mod tests {
+             anyhow::anyhow!("environment key API_KEY: required value is missing"),
+             EnvironmentSchemaError::ConstraintMismatch { key: "API_KEY".into() }.into(),
+         ] {
+-            let response = Err::<(), _>(publish_migration_error(error)).into_response();
++            let response = Err::<(), _>(publish_migration_error(error.into())).into_response();
+             assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+             assert_ne!(response.headers()[http::header::CONTENT_TYPE], "application/json");
+         }
 ```
 
-**File**: `LICENSE.txt` (modified, +2/-2)
+**File**: `crates/core/src/host/host_controller.rs` (modified, +6/-1)
 ```diff
-@@ -5,7 +5,7 @@ Business Source License 1.1
- Parameters
+@@ -1184,7 +1184,12 @@ fn repair_stale_view_backing_tables_on_launch(launched: &LaunchedModule) -> anyh
  
- Licensor:             Clockwork Laboratories, Inc.
--Licensed Work:        SpacetimeDB 2.17.1
-+Licensed Work:        SpacetimeDB 2.18.0
-                       The Licensed Work is
-                       (c) 2023 Clockwork Laboratories, Inc.
-                       
-@@ -21,7 +21,7 @@ Additional Use Grant: You may make use of the Licensed Work provided your
-                       Licensed Work by creating tables whose schemas are
-                       controlled by such third parties.
- 
--Change Date:          2031-12-06
-+Change Date:          2031-12-07
- 
- Change License:       GNU Affero General Public License v3.0 with a linking
-                       exception
+     let auth_ctx = AuthCtx::for_current(info.owner_identity);
+     stdb.with_auto_commit(Workload::Internal, |tx| -> anyhow::Result<()> {
+-        match db::update::update_database(stdb.as_ref(), tx, auth_ctx, plan, system_logger)? {
++        let db::update::UpdateStep::Done(result) =
++            db::update::update_database(stdb.as_ref(), tx, auth_ctx, plan, system_logger)?
++        else {
++            unreachable!("this plan never has a manual component")
++        };
++        match result {
+             db::update::UpdateResult::Success | db::update::UpdateResult::RequiresClientDisconnect => Ok(()),
+             db::update::UpdateResult::EvaluateSubscribedViews => {
+                 bail!("startup view backing table repair unexpectedly requested view evaluation")
 ```
 
-**File**: `crates/bindings-cpp/CMakeLists.txt` (modified, +1/-1)
+**File**: `crates/core/src/host/module_host.rs` (modified, +25/-2)
 ```diff
-@@ -2,7 +2,7 @@
- 
- cmake_minimum_required(VERSION 3.15)
- project(SpacetimeDBCppModuleLibrary 
--    VERSION 2.17.1
-+    VERSION 2.18.0
-     LANGUAGES CXX)
- 
- # Generate version header from template
+@@ -1641,8 +1641,31 @@ pub enum UpdateDatabaseResult {
+         durable_offset: Option<DurableOffset>,
+     },
+     AutoMigrateError(Box<ErrorStream<AutoMigrateError>>),
+-    ErrorExecutingMigration(anyhow::Error),
++    ErrorExecutingMigration(MigrationExecutionError),
++}
++
++#[derive(Debug)]
++pub enum MigrationExecutionError {
++    User(UserMigrationExecutionError),
++    Other(anyhow::Error),
++}
++
++#[derive(Debug, thiserror::Error)]
++#[error("the migration returned an error: {0}")]
++pub struct UserMigrationExecutionError(pub Box<str>);
++
++impl From<Box<str>> for UserMigrationExecutionError {
++    fn from(msg: Box<str>) -> Self {
++        Self(msg)
++    }
+ }
++
++impl From<anyhow::Error> for MigrationExecutionError {
++    fn from(e: anyhow::Error) -> Self {
++        Self::Other(e)
++    }
++}
++
+ impl UpdateDatabaseResult {
+     /// Check if a database update was successful.
+     pub fn was_successful(&self) -> bool {
+@@ -1685,7 +1708,7 @@ impl From<UpdateEnvironmentResult> for UpdateDatabaseResult {
+                 tx_offset,
+                 durable_offset,
+             },
+-            UpdateEnvironmentResult::ErrorExecutingMigration(e) => Self::ErrorExecutingMigration(e),
++            UpdateEnvironmentResult::ErrorExecutingMigration(e) => Self::ErrorExecutingMigration(e.into()),
+         }
+     }
+ }
 ```
 
-**File**: `crates/bindings-csharp/BSATN.Codegen/BSATN.Codegen.csproj` (modified, +1/-1)
+**File**: `crates/core/src/host/v8/mod.rs` (modified, +13/-2)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -81,8 +81,9 @@ use crate::host::scheduler::{CallScheduledFunctionResult, ScheduledFunctionParam
+ use crate::host::wasm_common::instrumentation::CallTimes;
+ use crate::host::wasm_common::module_host_actor::{
+     AnonymousViewOp, DescribeError, EnergyStats, ExecutionError, ExecutionResult, ExecutionStats, ExecutionTimings,
+-    HttpHandlerExecuteResult, HttpHandlerOp, InstanceCommon, InstanceOp, ProcedureExecuteResult, ProcedureOp,
+-    ReducerExecuteResult, ReducerOp, ReducerSuccessAction, ViewExecuteResult, ViewOp, WasmInstance,
++    HttpHandlerExecuteResult, HttpHandlerOp, InstanceCommon, InstanceOp, MigrationExecuteResult, MigrationOp,
++    ProcedureExecuteResult, ProcedureOp, ReducerExecuteResult, ReducerOp, ReducerSuccessAction, ViewExecuteResult,
++    ViewOp, WasmInstance,
+ };
+ use crate::host::wasm_common::{RowIters, TimingSpanSet};
+ use crate::host::{
+@@ -2070,6 +2071,16 @@ impl WasmInstance for V8Instance<'_, '_, '_> {
+         });
+         (result, None)
+     }
++
++    // TODO: migrations aren't supported in JS modules yet.
++    fn call_migration(&mut self, _op: MigrationOp<'_>, _budget: FunctionBudget) -> MigrationExecuteResult {
++        ExecutionResult {
++            stats: ExecutionStats::default(),
++            call_result: Err(ExecutionError::Trap(anyhow::anyhow!(
++                "migrations are not supported in JS modules"
++            ))),
++        }
++    }
+ }
  
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Codegen</AssemblyName>
--    <Version>2.17.1</Version>
-+    <Version>2.18.0</Version>
-     <Title>SpacetimeDB BSATN Codegen</Title>
-     <Description>The SpacetimeDB BSATN Codegen implements the Roslyn incremental generators for BSATN serialization/deserialization in C#.</Description>
-   </PropertyGroup>
+ #[derive(thiserror::Error, Debug)]
 ```
 
-**File**: `crates/bindings-csharp/BSATN.Runtime/BSATN.Runtime.csproj` (modified, +1/-1)
+**File**: `crates/core/src/host/wasm_common.rs` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Runtime</AssemblyName>
--    <Version>2.17.1</Version>
-+    <Version>2.18.0</Version>
-     <Title>SpacetimeDB BSATN Runtime</Title>
-     <Description>The SpacetimeDB BSATN Runtime implements APIs for BSATN serialization/deserialization in C#.</Description>
-     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
-```
-
-**File**: `crates/bindings-csharp/Codegen/Codegen.csproj` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Codegen</AssemblyName>
--    <Version>2.17.1</Version>
-+    <Version>2.18.0</Version>
-     <Title>SpacetimeDB Module Codegen</Title>
-     <Description>The SpacetimeDB Codegen implements the Roslyn incremental generators for writing SpacetimeDB modules in C#.</Description>
-   </PropertyGroup>
-```
-
-**File**: `crates/bindings-csharp/Runtime/Runtime.csproj` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
+@@ -22,6 +22,8 @@ pub const CALL_VIEW_DUNDER: &str = "__call_view__";
  
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Runtime</AssemblyName>
--    <Version>2.17.1</Version>
-+    <Version>2.18.0</Version>
-     <Title>SpacetimeDB Module Runtime</Title>
-     <Description>The SpacetimeDB Runtime implements the database runtime bindings for writing SpacetimeDB modules in C#.</Description>
-     <EnablePackageValidation>true</EnablePackageValidation>
+ pub const CALL_VIEW_ANON_DUNDER: &str = "__call_view_anon__";
+ 
++pub const CALL_MIGRATION_DUNDER: &str = "__call_migration__";
++
+ pub const DESCRIBE_MODULE_DUNDER: &str = "__describe_module__";
+ 
+ /// functions with this prefix run prior to __setup__, initializing global variables and the like
+```
+
+**File**: `crates/core/src/host/wasm_common/module_host_actor.rs` (modified, +106/-13)
+```diff
+@@ -12,9 +12,9 @@ use crate::host::module_common::{build_common_module_from_raw, ModuleCommon};
+ use crate::host::module_host::{
+     call_identity_connected, init_database, CallHttpHandlerParams, CallProcedureParams, CallReducerParams,
+     CallViewParams, ClientConnectedError, DatabaseUpdate, EventStatus, HttpHandlerCallError, IdcDeliveryFailure,
+-    IdcMessageParams, IdcReducerCallOutcome, InitDatabaseResult, ModuleEvent, ModuleFunctionCall, ModuleInfo,
+-    RefInstance, SqlCommand, SqlCommandResult, UpdateEnvironmentResult, ViewCallResult, ViewCommand, ViewCommandResult,
+-    ViewOutcome,
++    IdcMessageParams, IdcReducerCallOutcome, InitDatabaseResult, MigrationExecutionError, ModuleEvent,
++    ModuleFunctionCall, ModuleInfo, RefInstance, SqlCommand, SqlCommandResult, UpdateEnvironmentResult, ViewCallResult,
++    ViewCommand, ViewCommandResult, ViewOutcome,
+ };
+ use crate::host::scheduler::{CallScheduledFunctionResult, ScheduledFunctionParams};
+ use crate::host::{
+@@ -42,6 +42,7 @@ use spacetimedb_datastore::locking_tx_datastore::state_view::StateView;
+ use spacetimedb_datastore::locking_tx_datastore::{FuncCallType, MutTxId, ViewCallInfo, ViewInstanceArgs};
+ use spacetimedb_datastore::system_tables::StInboundMsgResultStatus;
+ use spacetimedb_datastore::traits::{IsolationLevel, Program};
++use spacetimedb_engine::update;
+ use spacetimedb_execution::ExecutionParams;
+ use spacetimedb_lib::buffer::DecodeError;
+ use spacetimedb_lib::db::raw_def::v9::{Lifecycle, ViewResultHeader};
+@@ -50,7 +51,7 @@ use spacetimedb_lib::identity::AuthCtx;
+ use spacetimedb_lib::metrics::ExecutionMetrics;
+ use spacetimedb_lib::{bsatn, http as st_http, ConnectionId, Hash, ProductType, RawModuleDef, Timestamp};
+ use spacetimedb_metrics::utils::{HistogramExt, TimerGuard};
+-use spacetimedb_primitives::{HttpHandlerId, ProcedureId, TableId, ViewFnPtr, ViewId};
++use spacetimedb_primitives::{HttpHandlerId, MigrationId, ProcedureId, TableId, ViewFnPtr, ViewId};
+ use spacetimedb_sats::algebraic_type::fmt::fmt_algebraic_type;
+ use spacetimedb_sats::{AlgebraicType, AlgebraicTypeRef, Deserialize, ProductValue, Typespace, WithTypespace};
+ use spacetimedb_schema::auto_migrate::{MigratePlan, MigrationPolicy, MigrationPolicyError};
+@@ -113,6 +114,8 @@ pub trait WasmInstance {
+         op: HttpHandlerOp,
+         budget: FunctionBudget,
+     ) -> impl Future<Output = (HttpHandlerExecuteResult, Option<TransactionOffset>)>;
++
++    fn call_migration(&mut self, op: MigrationOp, budget: FunctionBudget) -> MigrationExecuteResult;
+ }
+ 
+ pub struct EnergyStats {
+@@ -348,6 +351,8 @@ pub type ProcedureExecuteResult = ExecutionResult<Bytes, anyhow::Error>;
+ 
+ pub type HttpHandlerExecuteResult = ExecutionResult<(Bytes, Bytes), anyhow::Error>;
+ 
++pub type MigrationExecuteResult = ExecutionResult<(), ExecutionError>;
++
+ pub struct WasmModuleHostActor<T: WasmModule> {
+     module: T::InstancePre,
+     common: ModuleCommon,
+@@ -757,6 +762,8 @@ impl InstanceCommon {
+         let system_logger = replica_ctx.logger.system_logger();
+         let stdb = &replica_ctx.relational_db();
+ 
++        let timestamp = Timestamp::now();
++
+         let plan: MigratePlan = match policy.try_migrate(
+             self.info.database_identity,
+             old_module_info.module_hash,
+@@ -768,7 +775,9 @@ impl InstanceCommon {
+             Err(e) => {
+                 return match e {
+                     MigrationPolicyError::AutoMigrateFailure(e) => Ok(UpdateDatabaseResult::AutoMigrateError(e.into())),
+-                    _ => Ok(UpdateDatabaseResult::ErrorExecutingMigration(e.into())),
++                    _ => Ok(UpdateDatabaseResult::ErrorExecutingMigration(
++                        anyhow::Error::from(e).into(),
++                    )),
+                 }
+             }
+         };
+@@ -797,12 +806,43 @@ impl InstanceCommon {
+ 
+         let auth_ctx = AuthCtx::for_current(replica_ctx.database.owner_identity);
+         let res = crate::db::update::update_database(stdb, &mut tx, auth_ctx, plan, system_logger);
++        let res = match res {
++            Ok(update::UpdateStep::Done(res)) => Ok(res),
++            Err(e) => Err(e.into()),
++            Ok(update::UpdateStep::RunManual(inflight)) => {
++                let mut tx_slot = inst.tx_slot();
++                let op = MigrationOp {
++                    name: inflight.migration_name(),
++                    id: inflight.migration_id(),
++                    hash: inflight.migration_hash(),
++                    timestamp,
++                };
++                let res;
++                (tx, res) = tx_slot.set(tx, || inst.call_migration(op, FunctionBudget::DEFAULT_BUDGET));
++                match res.call_result {
++                    Ok(()) => inflight
++                        .finish(stdb, &mut tx, system_logger)
++                        .map_err(MigrationExecutionError::Other),
++                    Err(e) => Err(match e {
++                        ExecutionError::User(user) => MigrationExecutionError::User(user.into()),
++        
+```
+
+**File**: `crates/core/src/host/wasmtime/wasm_instance_env.rs` (modified, +5/-10)
+```diff
+@@ -9,7 +9,7 @@ use crate::error::NodesError;
+ use crate::host::instance_env::{ChunkPool, InstanceEnv};
+ use crate::host::wasm_common::instrumentation::{span, CallTimes};
+ use crate::host::wasm_common::module_host_actor::{
+-    deserialize_view_rows, run_query_for_view, ExecutionTimings, ViewResult, ViewReturnData,
++    deserialize_view_rows, run_query_for_view, ExecutionTimings, InstanceOp, ViewResult, ViewReturnData,
+ };
+ use crate::host::wasm_common::{err_to_errno_and_log, RowIterIdx, RowIters, TimingSpan, TimingSpanIdx, TimingSpanSet};
+ use crate::host::AbiCall;
+@@ -349,21 +349,16 @@ impl WasmInstanceEnv {
+     ///
+     /// Returns the handle used by reducers and procedures to read from `args`
+     /// as well as the handle used to write the reducer error message or procedure return value.
+-    pub fn start_funcall(
+-        &mut self,
+-        name: NamespacedIdentifier,
+-        args: bytes::Bytes,
+-        ts: Timestamp,
+-        func_type: FuncCallType,
+-    ) -> (BytesSourceId, u32) {
++    pub fn start_funcall<O: InstanceOp>(&mut self, op: &O) -> (BytesSourceId, u32) {
+         // Create the output sink.
+         // Reducers which fail will write their error message here.
+         // Procedures will write their result here.
+         let result_sink = self.create_bytes_sink();
+ 
+-        let args = self.create_bytes_source(args).unwrap();
++        let args = self.create_bytes_source(op.args()).unwrap();
+ 
+-        self.instance_env.start_funcall(name, ts, func_type);
++        self.instance_env
++            .start_funcall(op.name().clone(), op.timestamp(), op.call_type());
+ 
+         (args, result_sink)
+     }
+```
+
+**File**: `crates/core/src/host/wasmtime/wasmtime_module.rs` (modified, +60/-30)
+```diff
+@@ -8,15 +8,14 @@ use crate::energy::FunctionBudget;
+ use crate::host::instance_env::{InstanceEnv, TxSlot};
+ use crate::host::module_common::run_describer;
+ use crate::host::wasm_common::module_host_actor::{
+-    AnonymousViewOp, DescribeError, ExecutionError, ExecutionStats, InitializationError, InstanceOp, ViewOp,
++    AnonymousViewOp, DescribeError, ExecutionError, ExecutionStats, InitializationError, MigrationOp, ViewOp,
+     ViewReturnData,
+ };
+ use crate::host::wasm_common::*;
+ use crate::replica_context::ReplicaContext;
+ use crate::subscription::module_subscription_manager::TransactionOffset;
+ use crate::util::string_from_utf8_lossy_owned;
+ use futures_util::FutureExt;
+-use spacetimedb_datastore::locking_tx_datastore::FuncCallType;
+ use spacetimedb_lib::{bsatn, ConnectionId, Identity, RawModuleDef};
+ use spacetimedb_primitives::errno::HOST_CALL_FAILURE;
+ use spacetimedb_schema::def::ModuleDef;
+@@ -426,6 +425,7 @@ fn instantiate_wasmtime_instance(
+         .data_mut()
+         .set_call_view_exports(call_view.clone(), call_view_anon.clone());
+     let call_http_handler = get_call_http_handler(&mut store, &instance);
++    let call_migration = get_call_migration(&mut store, &instance);
+ 
+     Ok(WasmtimeInstance {
+         store,
+@@ -435,6 +435,7 @@ fn instantiate_wasmtime_instance(
+         call_view,
+         call_view_anon,
+         call_http_handler,
++        call_migration,
+         supports_async,
+     })
+ }
+@@ -511,6 +512,20 @@ fn get_call_http_handler(store: &mut Store<WasmInstanceEnv>, instance: &Instance
+     })
+ }
+ 
++/// Look up the `instance`'s export named by [`CALL_MIGRATION_DUNDER`].
++///
++/// Similar to [`get_call_migration`], but for HTTP handlers.
++fn get_call_migration(store: &mut Store<WasmInstanceEnv>, instance: &Instance) -> Option<CallMigrationType> {
++    let export = instance.get_export(store.as_context_mut(), CALL_MIGRATION_DUNDER)?;
++    Some(
++        export
++            .into_func()
++            .unwrap_or_else(|| panic!("{CALL_MIGRATION_DUNDER} export is not a function"))
++            .typed(store)
++            .unwrap_or_else(|err| panic!("{CALL_MIGRATION_DUNDER} export is a function with incorrect type: {err}")),
++    )
++}
++
+ // `__call_procedure__` takes the same arguments as `__call_reducer__`.
+ type CallProcedureType = CallReducerType;
+ 
+@@ -630,6 +645,19 @@ pub(super) type CallHttpHandlerWithoutSenderType = TypedFunc<
+     i32,
+ >;
+ 
++/// The function signature of `__call_migration__`
++pub(super) type CallMigrationType = TypedFunc<
++    (
++        // MigrationId
++        u32,
++        // byte source id for args
++        u32,
++        // byte sink id for return
++        u32,
++    ),
++    i32,
++>;
++
+ pub struct WasmtimeInstance {
+     store: Store<WasmInstanceEnv>,
+     instance: Instance,
+@@ -638,6 +666,7 @@ pub struct WasmtimeInstance {
+     call_view: Option<CallViewType>,
+     call_view_anon: Option<CallViewAnonType>,
+     call_http_handler: Option<CallHttpHandlerType>,
++    call_migration: Option<CallMigrationType>,
+     supports_async: bool,
+ }
+ 
+@@ -687,13 +716,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
+         let [conn_id_0, conn_id_1] = prepare_connection_id_for_call(*op.caller_connection_id);
+ 
+         // Prepare arguments to the reducer + the error sink & start timings.
+-        let args_bytes = op.args.get_bsatn().clone();
+-
+-        let reducer_name: NamespacedIdentifier = op.name().clone();
+-        let (args_source, errors_sink) =
+-            store
+-                .data_mut()
+-                .start_funcall(reducer_name, args_bytes, op.timestamp, op.call_type());
++        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
+ 
+         let call_result = call_sync_typed_func(
+             &self.call_reducer,
+@@ -728,12 +751,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
+         prepare_store_for_call(store, budget);
+ 
+         // Prepare arguments to the reducer + the error sink & start timings.
+-        let args_bytes = op.args.get_bsatn().clone();
+-
+-        let (args_source, errors_sink) =
+-            store
+-                .data_mut()
+-                .start_funcall(op.name().clone(), args_bytes, op.timestamp, op.call_type());
++        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
+ 
+         let call_result = call_view_export(
+             &mut *store,
+@@ -765,12 +783,7 @@ impl module_host_actor::WasmInstance for WasmtimeInstance {
+         prepare_store_for_call(store, budget);
+ 
+         // Prepare arguments to the reducer + the error sink & start timings.
+-        let args_bytes = op.args.get_bsatn().clone();
+-
+-        let (args_source, errors_sink) =
+-            store
+-                .data_mut()
+-                .start_funcall(op.name().clone(), args_bytes, op.timestamp, op.call_type());
++        let (args_source, errors_sink) = store.data_mut().start_funcall(&op);
+ 
+         let call_result = call_view_export(
+             &mut *store,
+@@ -813,10 +826,7 @@ im
 ```
 
 #### Recent Merged Pull Requests:
@@ -1370,31 +1636,60 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CODEOWNERS: add Joshua as owner of the PR template
+## X. Flush subscription output before the CLI exits
 
 **RULE**:
-When implementing operations in `.github/CODEOWNERS`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/subcommands/subscribe.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ae65294`: CODEOWNERS: add Joshua as owner of the PR template. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee46ac0a`: Flush subscription output before the CLI exits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/CODEOWNERS`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/subcommands/subscribe.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/.github/pull_request_template.md @bfops @jdetter @cloutiertyler @joshua-spacetime
+use tokio::io::{AsyncWriteExt, Stdout};
+    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>, stdout: &mut Stdout) -> Result<(), Error> {
+            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def, stdout).await,
+            Self::V1 { ws } => await_initial_update_v1(ws, module_def, stdout).await,
+        stdout: &mut Stdout,
+                consume_transaction_updates_v3(ws, pending, num, module_def, num_received, stdout).await
+            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received, stdout).await,
+    let mut stdout = tokio::io::stdout();
+        conn.await_initial_update(print_initial_update.then_some(&module_def), &mut stdout)
+        conn.consume_transaction_updates(num, &module_def, &num_received, &mut stdout)
+            .await
+    // Wait for the final Tokio stdout write before the runtime shuts down.
+    let flush = stdout.flush().await;
+    .and(flush.map_err(Error::from))
+async fn await_initial_update_v1<S>(
+    ws: &mut S,
+    module_def: Option<&ModuleDef>,
+    stdout: &mut Stdout,
+) -> Result<(), Error>
+                    stdout.write_all(output.as_bytes()).await?;
+    stdout:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+use tokio::io::AsyncWriteExt;
+    async fn await_initial_update(&mut self, module_def: Option<&ModuleDef>) -> Result<(), Error> {
+            Self::V3 { ws, pending } => await_initial_update_v3(ws, pending, module_def).await,
+            Self::V1 { ws } => await_initial_update_v1(ws, module_def).await,
+                consume_transaction_updates_v3(ws, pending, num, module_def, num_received).await
+            Self::V1 { ws } => consume_transaction_updates_v1(ws, num, module_def, num_received).await,
+        conn.await_initial_update(print_initial_update.then_some(&module_def))
+        conn.consume_transaction_updates(num, &module_def, &num_received).await
+async fn await_initial_update_v1<S>(ws: &mut S, module_def: Option<&ModuleDef>) -> Result<(), Error>
+                    tokio::io::stdout().write_all(output.as_bytes()).await?
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ae65294` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee46ac0a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

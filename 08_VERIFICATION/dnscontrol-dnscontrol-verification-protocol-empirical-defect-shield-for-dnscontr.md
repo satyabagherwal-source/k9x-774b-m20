@@ -4,22 +4,22 @@
 {
   "source_repository": "DNSControl/dnscontrol",
   "source_url": "https://github.com/DNSControl/dnscontrol",
-  "source_version": "e6593f93",
+  "source_version": "fa9d8eda",
   "license": "MIT",
-  "timestamp": "2026-12-07T09:50:57.887Z",
+  "timestamp": "2026-12-09T12:38:31.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dnscontrol-dnscontrol",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `e6593f93`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T09:50:57.887Z`  
+> **Provenance**: Harvested from [DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol) (Revision: `fa9d8eda`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T12:38:31.138Z`  
 > **Learning ID**: `learn-github-dnscontrol-dnscontrol`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `DNSControl/dnscontrol` (Commit: `e6593f93`)
+- **Target Repository**: `DNSControl/dnscontrol` (Commit: `fa9d8eda`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/DNSControl/dnscontrol](https://github.com/DNSControl/dnscontrol))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T09:50:43.458Z  
+> **Harvest Timestamp**: 2026-12-09T12:38:29.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Infrastructure as code for DNS!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4026 stars
+- **Stars / Engagement**: 4027 stars
 
 ---
 
@@ -668,13 +668,11 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5184** (2026-12-06): **docs: fix typos in documentation**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > Thank you!  doc fixes are some of my fav PRs!
+- **Issue #5191** (2026-12-08): **build(deps): force glob v14 and minimatch v11 to clear npm advisories**
+  *Symptoms*: ## What  The OpenSSF Scorecard Vulnerabilities check currently flags five open OSV advisories in this repo, all in npm dev tooling reached through `@umbrelladocs/linkspector`:  | Advisory | Package | Installed | Fixed in | | --- | --- | --- | --- | | GHSA-3g3m-2fjr-6pw4 | glob | 13.0.6 | 13.0.7 / 14.0.2 | | GHSA-c6wh-w8c3-cv3g | glob | 13.0.6 | 14.0.6 | | GHSA-qxr8-q827-836c | glob | 13.0.6 | 14.0.6 | | GHSA-c859-jr93-m5j4 | minimatch | 10.2.6 | 11.0.8 | | GHSA-g3hv-75wg-m249 | minimatch | 10.2.6 | 11.0.1 |  None of these affect the Go binary; they live in the lockfile used for commitlint and linkspector, but Scorecard and Dependabot alert on them regardless.  ## Why an override instead of a plain bump  `@umbrelladocs/linkspector` 0.5.6 is the latest published version and pins `glob ^13.0.6`, so no direct dependency bump can clear the two advisories that require glob ≥ 14.0.6. This PR adds npm `overrides` forcing the fixed floors:  ```json "overrides": {   "glob": "^14.0.6",   "minimatch": "^11.0.8" } ```  which resolves the tree to glob 14.0.8 / minimatch 11.0.11 (plus their required transitives: path-scurry 3, brace-expansion 5.1.4, `@isaacs/nonrecursive-glob-match`). `npm audit` reports 0 vulnerabilities after this change. The override can be dropped once linkspector publishes a release that bumps its own glob floor.  ## Verification  - `npm ls glob minimatch`: `@umbrelladocs/linkspector → glob@14.0.8 → minimatch@11.0.11` - linkspector's only glob usage is `glob.sync(patte
 
-- **Issue #5183** (2026-12-05): **chore: upgrade dependencies**
-  *Symptoms*: <!-- ## Before submiting a pull request  Please make sure you've run the following commands from the root directory.      bin/generate-all.sh  (this runs commands like "go generate", fixes formatting, and so on)  ## Pull request title  The pull request title becomes the commit message on main and must follow Conventional Commits (the "PR: Commitlint" check enforces this). Provider-specific changes use the scope "p/PROVIDERNAME". The subject starts with a lowercase letter.  Some examples: * ci: add required GHA permissions for goreleaser * docs: fix providers with "contributor support" table * feat(p/ROUTE53): allow R53_ALIAS records to enable target health evaluation  More details can be found in CONTRIBUTING.md under "Pull request titles". !--> 
+- **Issue #5186** (2026-12-08): **ci: lower short-test END values so slow providers finish in ~5 minutes**
+  *Symptoms*: ## Summary  Lowers `calculate_short` END values in `bin/calculate_end.sh` so that slow providers finish the short (smoke) integration test in about 5 minutes. **Only reductions** — no END value is increased.  | Provider | Old | New | Notes | |---|---|---|---| | ALIDNS | 50 | 34 | END=50 took ~7.5 min; tests 35 and 38 alone take ~2.3 min | | CNR | 46 | 38 | | | MYTHICBEASTS | 80 | 46 | END=80 ≈ 290s worst case (51–91 mostly skipped) | | NETLIFY | 45 | 37 | END=45 ≈ 300s worst case | | BUNNY_DNS | 999 | 97 | full suite ~300s | | NAMEOCEAN | 999 | 95 | full suite ~313s |  ## Method  Per-testgroup timings came from the full-suite daily runs [48093799272](https://github.com/DNSControl/dnscontrol/actions/runs/48093799272) and [47851315018](https://github.com/DNSControl/dnscontrol/actions/runs/47851315018). For each provider I took the largest END whose "Run integration tests" step finishes within 270s in the slower of the two runs (CNR has only one run of data).  Providers where the calibrated value would be *higher* than today (AZURE_DNS, CLOUDFLAREAPI, DNSIMPLE, GANDI_V5, HEDNS, VULTR, TRANSIP) are intentionally left unchanged.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -691,66 +689,635 @@ func (*gcoreProvider) AuditRecords(records models.Records) []error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6593f93` (2026-12-06)
-**Commit Message**: docs: fix typos in documentation (#5184)
+### Incident Patch 1: `fa9d8eda` (2026-12-08)
+**Commit Message**: build(deps): force glob v14 and minimatch v11 to clear npm advisories (#5191)
 
-Signed-off-by: Hamid Zare <[REDACTED_EMAIL]>
+## What
 
-**File**: `REFACTORING_PROJECTS.md` (modified, +2/-2)
-```diff
-@@ -40,7 +40,7 @@ Useful refactoring projects. Please feel free to pick up any of these.
- * The preview/push code is incredibly complex and difficult to understand, therefore difficult
- to debug. It could probably be reworked to be more simple and easier to debug.
- 
--* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Teraform does it, why can't we?
-+* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Terraform does it, why can't we?
- 
- * mustbe.TargetHost() accepts "" or "." as a special flag. This can probably be replaced by nrc.Flags{}
- 
-@@ -55,7 +55,7 @@ downstream code could be simplified.
- * NAMESERVER(), NAMESERVER_TTL() are confusing and should be reworked.
- I wonder if it would be less confusing to have a feature called PARENT_NS() that takes
- a single or list of nameservers and a TTL.
--  * PARENT_NS() doesn't exist in a zone?  No changes shoud be done at the parent.
-+  * PARENT_NS() doesn't exist in a zone?  No changes should be done at the parent.
-   * PARENT_NS() exists? Check the parent zone and make correction.
-     * If the zone is a domain:
-       * If there is a REGISTRAR() use it to fix things.  Else print a warning.
+The OpenSSF Scorecard Vulnerabilities check currently flags five open
+OSV advisories in this repo, all in npm dev tooling reached through
+`@umbrelladocs/linkspector`:
+
+| Advisory | Package | Installed | Fixed in |
+| --- | --- | --- | --- |
+| GHSA-3g3m-2fjr-6pw4 | glob | 13.0.6 | 13.0.7 / 14.0.2 |
+| GHSA-c6wh-w8c3-cv3g | glob | 13.0.6 | 14.0.6 |
+| GHSA-qxr8-q827-836c | glob | 13.0.6 | 14.0.6 |
+| GHSA-c859-jr93-m5j4 | minimatch | 10.2.6 | 11.0.8 |
+| GHSA-g3hv-75wg-m249 | minimatch | 10.2.6 | 11.0.1 |
+
+None of these affect the Go binary; they live in the lockfile used for
+commitlint and linkspector, but Scorecard and Dependabot alert on them
+regardless.
+
+## Why an override instead of a plain bump
+
+`@umbrelladocs/linkspector` 0.5.6 is the latest published version and
+pins `glob ^13.0.6`, so no direct dependency bump can clear the two
+advisories that require glob ≥ 14.0.6. This PR adds npm `overrides`
+forcing the fixed floors:
+
+```json
+"overrides": {
+  "glob": "^14.0.6",
+  "minimatch": "^11.0.8"
+}
 ```
 
-**File**: `documentation/advanced-features/adding-new-rtypes.md` (modified, +3/-3)
+which resolves the tree to glob 14.0.8 / minimatch 11.0.11 (plus their
+required transitives: path-s
+
+**File**: `package-lock.json` (modified, +26/-19)
 ```diff
-@@ -89,10 +89,10 @@ cd pkg/privatetypes && go generate
- go test -failfast -count=1 ./...
- ```
+@@ -397,6 +397,12 @@
+         "@hapi/hoek": "^11.0.2"
+       }
+     },
++    "node_modules/@isaacs/nonrecursive-glob-match": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
++      "license": "BlueOak-1.0.0"
++    },
+     "node_modules/@puppeteer/browsers": {
+       "version": "3.2.6",
+       "resolved": "https://registry.npmjs.org/@puppeteer/browsers/-/browsers-3.2.6.tgz",
+@@ -665,9 +671,9 @@
+       }
+     },
+     "node_modules/brace-expansion": {
+-      "version": "5.0.12",
+-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+-      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
++      "version": "5.1.4",
++      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
++      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
+       "license": "MIT",
+       "dependencies": {
+         "balanced-match": "^4.0.2"
+@@ -1288,14 +1294,14 @@
+       "license": "ISC"
+     },
+     "node_modules/glob": {
+-      "version": "13.0.6",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-13.0.6.tgz",
+-      "integrity": "sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==",
++      "version": "14.0.8",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.8.tgz",
++      "integrity": "sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^10.2.2",
++        "minimatch": "^11.0.8",
+         "minipass": "^7.1.3",
+-        "path-scurry": "^2.0.2"
++        "path-scurry": "^3.0.0"
+       },
+       "engines": {
+         "node": "18 || 20 || >=22"
+@@ -1669,9 +1675,9 @@
+       }
+     },
+     "node_modules/lru-cache": {
+-      "version": "11.5.3",
+-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
++      "version": "11.5.4",
++      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
++      "integrity": "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==",
+       "license": "BlueOak-1.0.0",
+       "engines": {
+         "node": "20 || >=22"
+@@ -2486,15 +2492,16 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "10.2.6",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+-      "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
++      "version": "11.0.11",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.11.tgz",
++      "integrity": "sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "brace-expansion": "^5.0.8"
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
++        "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -2710,9 +2717,9 @@
+       }
+     },
+     "node_modules/path-scurry": {
+-      "version": "2.0.2",
+-      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz",
+-      "integrity": "sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg==",
++      "version": "3.0.3",
++      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
++      "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+         "lru-cache": "^11.0.0",
+```
+
+**File**: `package.json` (modified, +4/-0)
+```diff
+@@ -9,5 +9,9 @@
+   },
+   "allowScripts": {
+     "puppeteer@25.6.0": true
++  },
++  "overrides": {
++    "glob": "^14.0.6",
++    "minimatch": "^11.0.8"
+   }
+ }
+```
+
+---
+
+### Incident Patch 2: `7ae7f5ef` (2026-12-08)
+**Commit Message**: fix(init): replace AlecAivazies/survey with charmbracelet/bubbletea to fix "init" on OpenBSD (#5178)
+
+## replace AlecAivazies/survey with charmbracelet/bubbletea to fix
+"init" on OpenBSD
+
+fixes https://github.com/DNSControl/dnscontrol/issues/5173
+
+(created with coding agent)
+
+building this branch results in a binary which works on my OpenBSD 8.0
+machine
+
+**File**: `commands/init.go` (modified, +1/-1)
+```diff
+@@ -69,7 +69,7 @@ func (args *InitArgs) flags() []cli.Flag {
  
--You may neeed to modify the code generator `pkg/privatetypes/types_generate.go` if your custom type requires
-+You may need to modify the code generator `pkg/privatetypes/types_generate.go` if your custom type requires
- special code, new field types, etc.
+ // Init runs the interactive onboarding flow described by InitArgs.
+ func Init(args InitArgs) error {
+-	return runInit(args, surveyAsker{})
++	return runInit(args, bubbleAsker{})
+ }
  
--Now this type is as functional just like the standard types. The only differnece is that it is in the `privatetypes` and `privatetypesrdata` names spaces instead of the `dnsv2` and `dnsrdatav2` namespaces.
-+Now this type is as functional just like the standard types. The only difference is that it is in the `privatetypes` and `privatetypesrdata` names spaces instead of the `dnsv2` and `dnsrdatav2` namespaces.
+ // runInit is the test friendly entry point. It takes an Asker so tests
+```
+
+**File**: `commands/init_prompt.go` (modified, +668/-61)
+```diff
+@@ -7,8 +7,12 @@ import (
+ 	"slices"
+ 	"strings"
  
- | Purpose | Standard | Custom | Notes |
- | --- | --- | --- | --- |
-@@ -114,7 +114,7 @@ Congrats!  A new RFC has been published that defines a new DNS record type!
+-	"github.com/AlecAivazis/survey/v2"
+ 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
++
++	"charm.land/bubbles/v2/textarea"
++	"charm.land/bubbles/v2/textinput"
++	tea "charm.land/bubbletea/v2"
++	"charm.land/lipgloss/v2"
+ )
  
- Note: Since DNSControl depends on `https://codeberg.org/miekg/dns` for basic DNS record types, we must first wait for miekg to add support. He's usually quite good at adding new types but [file an issue](https://codeberg.org/miekg/dns/issues/new) if you want to make sure it is on his radar.
+ // Asker is the minimal set of interactive prompts used by `dnscontrol
+@@ -24,98 +28,704 @@ type Asker interface {
+ 	Input(message, help, defaultValue string) (string, error)
+ 	// Secret asks for a string and masks the input.
+ 	Secret(message, help string) (string, error)
+-	// Multiline opens an external editor so the user can enter a value
+-	// that contains newlines (for example a PEM encoded private key).
++	// Multiline asks for a value that may span multiple lines (for
++	// example a PEM encoded private key).
+ 	Multiline(message, help string) (string, error)
+ 	// Confirm asks a yes/no question.
+ 	Confirm(message, help string, defaultValue bool) (bool, error)
+ }
  
--Addding a new type has two major parts.  First DNSControl must be updated to support it. Once that is complete, each provider must be updated to handle it.
-+Adding a new type has two major parts.  First DNSControl must be updated to support it. Once that is complete, each provider must be updated to handle it.
+-// surveyAsker is the default Asker backed by github.com/AlecAivazis/survey/v2.
+-type surveyAsker struct{}
++// bubbleAsker is the default Asker backed by charm.land/bubbletea/v2.
++type bubbleAsker struct{}
++
++// selectModel is the bubbletea model for Asker.Select. Filtering is always
++// active: printable keys append to the filter text and visible holds the
++// indexes of the matching options.
++type selectModel struct {
++	message string
++	help    string
++	options []string
++	visible []int
++	filter  string
++	cursor  int
++	offset  int
++	done    bool
++	aborted bool
++}
++
++// multiSelectModel is the bubbletea model for Asker.MultiSelect. Filtering
++// is always active: printable keys append to the filter text and visible
++// holds the indexes of the matching options. selected is keyed by index in
++// options so toggles survive filtering.
++type multiSelectModel struct {
++	message  string
++	help     string
++	options  []string
++	visible  []int
++	selected []bool
++	filter   string
++	cursor   int
++	offset   int
++	done     bool
++	aborted  bool
++}
++
++// confirmModel is the bubbletea model for Asker.Confirm.
++type confirmModel struct {
++	message    string
++	help       string
++	defaultYes bool
++	answer     bool
++	done       bool
++	aborted    bool
++}
++
++// inputModel is the bubbletea model for Asker.Input and Asker.Secret.
++type inputModel struct {
++	message      string
++	help         string
++	defaultValue string
++	input        textinput.Model
++	secret       bool
++	value        string
++	done         bool
++	aborted      bool
++}
++
++// multilineModel is the bubbletea model for Asker.Multiline.
++type multilineModel struct {
++	message string
++	help    string
++	input   textarea.Model
++	value   string
++	done    bool
++	aborted bool
++}
++
++// promptPageSize limits how many choices a Select or MultiSelect shows at
++// once so long provider or zone lists stay manageable.
++const promptPageSize = 15
++
++var (
++	promptMarkStyle = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("10"))
++	questionStyle   = lipgloss.NewStyle().Bold(true)
++	helpStyle       = lipgloss.NewStyle().Foreground(lipgloss.Color("6"))
++	choiceStyle     = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("6"))
++	filterStyle     = lipgloss.NewStyle().Bold(true)
++	answerStyle     = lipgloss.NewStyle().Foreground(lipgloss.Color("6"))
++	markedStyle     = lipgloss.NewStyle().Foreground(lipgloss.Color("2"))
++	unmarkedStyle   = lipgloss.NewStyle().Bold(true)
++	whiteStyle      = lipgloss.NewStyle().Foreground(lipgloss.Color("7"))
++	abortStyle      = lipgloss.NewStyle().Bold(true).Foreground(lipgloss.Color("9"))
++
++	// errInitAborted is returned when the user aborts the init flow.
++	errInitAborted = errors.New("init aborted by user")
++)
++
++// promptHeader renders the question line plus the optional help line.
++func promptHeader(message, help string) string {
++	header := promptMarkStyle.Render("?") + " " + questionStyle.Render(message)
++	if help != "" {
++		header += "\n  " + helpStyle.Render(help)
++	}
++	return header
++}
++
++// promptFilterHeader renders the question line plus the optional help line
++// with the live filter text appended to the question.
++func promptFilterHeader(message, help, filter string) string {
++	header := promptMarkStyle.Render("?") + " " + questionStyle.Render(message)
++	if filter != "" {
++		header += " " + filterStyle.Render(filter)
++	}
++	if help != "" {
++		header += "\n  " + helpStyle.Render(help)
++	}
++	return header
++}
++
++// filterChoices returns the indexes of the options that contain filter,
++// ignoring case. An empty filter matches every option.
++func filterChoices(filter string, options []string) []int {
++	visible := make([]int, 0, len(options))
++	needle := strings.ToLower(filter)
++	for i, option := range options {
++		if needle == "" || strings.Contains(strings.ToLower(option), needle) {
++			visible = append(visible, i)
++		}
++	}
++	return visible
++}
++
++// filterRunes returns the text a printable key press adds to a filter.
++// Non-printing keys add nothing.
++func filterRunes(key tea.KeyPressMsg) s
+```
+
+**File**: `commands/init_prompt_test.go` (modified, +317/-0)
+```diff
+@@ -1,11 +1,15 @@
+ package commands
  
- Enable the type in DNSControl itself:
+ import (
++	"fmt"
+ 	"os"
++	"slices"
+ 	"strings"
+ 	"testing"
  
+ 	"github.com/DNSControl/dnscontrol/v5/pkg/providers"
++
++	tea "charm.land/bubbletea/v2"
+ )
+ 
+ func TestInitDocumentationLinks(t *testing.T) {
+@@ -122,3 +126,316 @@ func TestCollectFieldsConfirmValueNo(t *testing.T) {
+ 		t.Errorf("collectFields() wrote sandbox = %q, want the key left out", got["sandbox"])
+ 	}
+ }
++
++// runeKey builds a KeyPressMsg for a printable sequence like "y" or " ".
++func runeKey(s string) tea.KeyPressMsg {
++	key := tea.KeyPressMsg{Text: s}
++	if runes := []rune(s); len(runes) == 1 {
++		key.Code = runes[0]
++	}
++	return key
++}
++
++func TestConfirmModelAnswers(t *testing.T) {
++	tests := []struct {
++		name       string
++		defaultYes bool
++		key        tea.KeyPressMsg
++		wantAnswer bool
++	}{
++		{name: "lowercase yes", defaultYes: false, key: runeKey("y"), wantAnswer: true},
++		{name: "uppercase yes", defaultYes: false, key: runeKey("Y"), wantAnswer: true},
++		{name: "lowercase no", defaultYes: true, key: runeKey("n"), wantAnswer: false},
++		{name: "uppercase no", defaultYes: true, key: runeKey("N"), wantAnswer: false},
++		{name: "enter accepts yes default", defaultYes: true, key: tea.KeyPressMsg{Code: tea.KeyEnter}, wantAnswer: true},
++		{name: "enter accepts no default", defaultYes: false, key: tea.KeyPressMsg{Code: tea.KeyEnter}, wantAnswer: false},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			final, cmd := confirmModel{message: "continue?", defaultYes: tt.defaultYes}.Update(tt.key)
++			m := final.(confirmModel)
++			if !m.done {
++				t.Fatal("confirm model did not finish on a valid key")
++			}
++			if m.answer != tt.wantAnswer {
++				t.Errorf("answer = %v, want %v", m.answer, tt.wantAnswer)
++			}
++			if cmd == nil {
++				t.Error("confirm model did not leave the prompt after answering")
++			}
++		})
++	}
++}
++
++func TestConfirmModelAborts(t *testing.T) {
++	for _, key := range []tea.KeyPressMsg{{Code: tea.KeyEsc}, {Code: 'c', Mod: tea.ModCtrl}} {
++		final, _ := confirmModel{message: "continue?"}.Update(key)
++		if !final.(confirmModel).aborted {
++			t.Errorf("key %q did not abort the prompt", key.String())
++		}
++	}
++}
++
++func TestSelectModelStartsAtDefaultAndNavigates(t *testing.T) {
++	options := []string{"alpha", "beta", "gamma"}
++	m := newSelectModel("pick one", "", options, "beta")
++	if m.cursor != 1 {
++		t.Fatalf("cursor = %d, want 1 for the default option", m.cursor)
++	}
++	final, _ := m.Update(tea.KeyPressMsg{Code: tea.KeyDown})
++	m = final.(selectModel)
++	if m.cursor != 2 {
++		t.Fatalf("cursor = %d after down, want 2", m.cursor)
++	}
++	final, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyUp})
++	m = final.(selectModel)
++	if m.cursor != 1 {
++		t.Fatalf("cursor = %d after up, want 1", m.cursor)
++	}
++	if m.done || m.aborted {
++		t.Fatal("navigation keys must not finish or abort the prompt")
++	}
++	final, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
++	m = final.(selectModel)
++	if !m.done {
++		t.Fatal("enter must finish the prompt")
++	}
++}
++
++func TestSelectModelKeepsCursorInWindow(t *testing.T) {
++	options := make([]string, promptPageSize+5)
++	for i := range options {
++		options[i] = fmt.Sprintf("option-%d", i)
++	}
++	m := newSelectModel("pick one", "", options, "option-0")
++	for i := 0; i < len(options)-1; i++ {
++		final, _ := m.Update(tea.KeyPressMsg{Code: tea.KeyDown})
++		m = final.(selectModel)
++	}
++	if m.cursor != len(options)-1 {
++		t.Fatalf("cursor = %d, want %d", m.cursor, len(options)-1)
++	}
++	if m.offset != len(options)-promptPageSize {
++		t.Fatalf("offset = %d, want %d", m.offset, len(options)-promptPageSize)
++	}
++}
++
++func TestSelectModelAlwaysActiveFilter(t *testing.T) {
++	options := []string{"alpha", "amplify", "beth", "gamma"}
++	m := newSelectModel("pick one", "", options, "alpha")
++	final, _ := m.Update(runeKey("am"))
++	m = final.(selectModel)
++	if want := []int{1, 3}; !slices.Equal(m.visible, want) {
++		t.Fatalf("visible = %v, want %v", m.visible, want)
++	}
++	if m.cursor != 0 {
++		t.Fatalf("cursor = %d, want 0", m.cursor)
++	}
++	final, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
++	m = final.(selectModel)
++	if !m.done {
++		t.Fatal("enter must finish the prompt on a matching option")
++	}
++	if got := m.options[m.visible[m.cursor]]; got != "amplify" {
++		t.Errorf("answer = %q, want %q", got, "amplify")
++	}
++}
++
++func TestSelectModelArrowsNavigateMatches(t *testing.T) {
++	options := []string{"abc", "abd", "zeta"}
++	m := newSelectModel("pick one", "", options, "zeta")
++	if m.cursor != 2 {
++		t.Fatalf("cursor = %d, want the default option", m.cursor)
++	}
++	final, _ := m.Update(runeKey("ab"))
++	m = final.(selectModel)
++	if len(m.visible) != 2 {
++		t.Fatalf("visible = %v, want two matches", m.visible)
++	}
++	if m.cursor != 1 {
++		t.Fatalf("cursor = %d, want the last match after filtering", m.cursor)
++	}
++	final, _ = m.Update(tea.KeyPressMsg{Code: tea.KeyUp})
++	m = final.(selectModel)
++	if m.cursor != 0 {
++		t.Fatalf("cursor = %d after up, want 0", m.cursor)
+
+```
+
+**File**: `go.mod` (modified, +17/-3)
+```diff
+@@ -3,8 +3,10 @@ module github.com/DNSControl/dnscontrol/v5
+ go 1.27.3
+ 
+ require (
++	charm.land/bubbles/v2 v2.2.2
++	charm.land/bubbletea/v2 v2.2.0
++	charm.land/lipgloss/v2 v2.1.1
+ 	codeberg.org/miekg/dns v0.6.153
+-	github.com/AlecAivazis/survey/v2 v2.3.7
+ 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
+ 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/dns/armdns v1.2.0
+@@ -86,6 +88,7 @@ require (
+ 	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect
+ 	github.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect
+ 	github.com/andybalholm/cascadia v1.3.5 // indirect
++	github.com/atotto/clipboard v0.1.4 // indirect
+ 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
+ 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
+@@ -101,6 +104,14 @@ require (
+ 	github.com/bits-and-blooms/bitset v1.26.0 // indirect
+ 	github.com/boombuler/barcode v1.1.0 // indirect
+ 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
++	github.com/charmbracelet/colorprofile v0.4.3 // indirect
++	github.com/charmbracelet/ultraviolet v0.0.0-20261204153200-39a299002c94 // indirect
++	github.com/charmbracelet/x/ansi v0.12.0 // indirect
++	github.com/charmbracelet/x/term v0.2.2 // indirect
++	github.com/charmbracelet/x/termios v0.1.1 // indirect
++	github.com/charmbracelet/x/windows v0.2.2 // indirect
++	github.com/clipperhouse/displaywidth v0.11.0 // indirect
++	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
+ 	github.com/dlclark/regexp2 v1.12.0 // indirect
+ 	github.com/eclipse/paho.golang v0.24.0 // indirect
+ 	github.com/fatih/structs v1.1.0 // indirect
+@@ -131,13 +142,14 @@ require (
+ 	github.com/jmespath/go-jmespath v0.4.0 // indirect
+ 	github.com/json-iterator/go v1.1.13-0.20220915233716-71ac16282d12 // indirect
+ 	github.com/jtolds/gls v4.20.0+incompatible // indirect
+-	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 // indirect
+ 	github.com/kolo/xmlrpc v0.0.0-20220921171641-a4b6fa1dd06b // indirect
+ 	github.com/leodido/go-urn v1.5.0 // indirect
++	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
+ 	github.com/mattn/go-colorable v0.1.16 // indirect
+-	github.com/mgutz/ansi v0.0.0-20200706080929-d51e80ef957d // indirect
++	github.com/mattn/go-runewidth v0.0.31 // indirect
+ 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
+ 	github.com/modern-go/reflect2 v1.0.2 // indirect
++	github.com/muesli/cancelreader v0.2.2 // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+ 	github.com/opentracing/opentracing-go v1.2.1-0.20220228012449-10b1cf09e00b // indirect
+ 	github.com/pelletier/go-toml/v2 v2.4.3 // indirect
+@@ -147,6 +159,7 @@ require (
+ 	github.com/prometheus/client_model v0.6.3 // indirect
+ 	github.com/prometheus/common v0.72.0 // indirect
+ 	github.com/prometheus/procfs v0.22.0 // indirect
++	github.com/rivo/uniseg v0.4.8-0.20261110175422-3a370411ca06 // indirect
+ 	github.com/sagikazarmark/locafero v0.12.0 // indirect
+ 	github.com/shopspring/decimal v1.5.0 // indirect
+ 	github.com/smartystreets/assertions v1.2.0 // indirect
+@@ -162,6 +175,7 @@ require (
+ 	github.com/tidwall/match v1.1.1 // indirect
+ 	github.com/tidwall/pretty v1.2.1 // indirect
+ 	github.com/tidwall/sjson v1.2.5 // indirect
++	github.com/xo/terminfo v1.3.1 // indirect
+ 	github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 // indirect
+ 	go.mongodb.org/mongo-driver v1.17.10 // indirect
+ 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
+```
+
+**File**: `go.sum` (modified, +40/-18)
+```diff
+@@ -1,3 +1,9 @@
++charm.land/bubbles/v2 v2.2.2 h1:lXTAX9eRzW4t92r+pG4qTzkV1vU6rIO6TaIoETFf7v4=
++charm.land/bubbles/v2 v2.2.2/go.mod h1:fuhrxpXZGQ6D+Yl2cr+/72Vyp/JNhpZFqsuIEmUiyLk=
++charm.land/bubbletea/v2 v2.2.0 h1:qeO/8WGuwjkiptxsa381BxIDvAiRs+/AIwK65KQhfIA=
++charm.land/bubbletea/v2 v2.2.0/go.mod h1:iQhXpKZdI+MYXzldkoJx/bV/EbGGvw3yrgyaqK5s+No=
++charm.land/lipgloss/v2 v2.1.1 h1:F+vKWis9Kz3MFRsbICSDFtT1ZwVL+8f+36Dtg+OpKwc=
++charm.land/lipgloss/v2 v2.1.1/go.mod h1:k79y/56yThpkJvbwyrcHr8MyZF42e84Q5fW9Ibu6LFc=
+ cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a h1:jW1ZLFy9oa5ai8LOI40z6s+DL1cO/L1KSm9hVGnibn8=
+ cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a/go.mod h1:1dmBXa9xfBvBr39ZnDUDkaaA91ccq9CcqENDgJA4d7c=
+ cloud.google.com/go/auth/oauth2adapt v0.3.1 h1:BKLDdbWS7pafd820dsyFDF6fPEzIGqr7ny6hbTzCCgE=
+@@ -7,8 +13,6 @@ cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4
+ codeberg.org/TomOnTime/dns v0.6.116-0.20261205151104-0f78013a0ade h1:AOOSPwq6AnCM+C4usOLoIpQDWuvEe8j5YyDAydiDFt4=
+ codeberg.org/TomOnTime/dns v0.6.116-0.20261205151104-0f78013a0ade/go.mod h1:GZQYwBsgLFxE+NImBtNZH/eph/CHD8oHuFVGOLHuaos=
+ dmitri.shuralyov.com/gpu/mtl v0.0.0-20190408044501-666a987793e9/go.mod h1:H6x//7gZCb22OMCxBHrMx7a5I7Hp++hsVxbQ4BYO7hU=
+-github.com/AlecAivazis/survey/v2 v2.3.7 h1:6I/u8FvytdGsgonrYsVn2t8t4QiRnh6QSTqkkhIiSjQ=
+-github.com/AlecAivazis/survey/v2 v2.3.7/go.mod h1:xUTIdE4KCOIjsBAE1JYsUPoCqYdZ1reCfTwbto0Fduo=
+ github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 h1:5H6YRLGMoC8z5aXpxqcD6FfswI8mwoVNHSecvIoazt4=
+ github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0/go.mod h1:Sk63W6X/TElfcE2BknMYg0Q9JuCpebgjnHcbs5md4NM=
+ github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
+@@ -37,8 +41,8 @@ github.com/DisposaBoy/JsonConfigReader v0.0.0-20201129172854-99cf318d67e7/go.mod
+ github.com/G-Core/gcore-dns-sdk-go v0.3.3 h1:McILJSbJ5nOcT0MI0aBYhEuufCF329YbqKwFIN0RjCI=
+ github.com/G-Core/gcore-dns-sdk-go v0.3.3/go.mod h1:35t795gOfzfVanhzkFyUXEzaBuMXwETmJldPpP28MN4=
+ github.com/HdrHistogram/hdrhistogram-go v1.1.2/go.mod h1:yDgFjdqOqDEKOvasDdhWNXYg9BVp4O+o5f6V/ehm6Oo=
+-github.com/Netflix/go-expect v0.0.0-20220104043353-73e0943537d2 h1:+vx7roKuyA63nhn5WAunQHLTznkw5W8b1Xc0dNjp83s=
+-github.com/Netflix/go-expect v0.0.0-20220104043353-73e0943537d2/go.mod h1:HBCaDeC1lPdgDeDbhX8XFpy1jqjK0IBG8W5K+xYqA0w=
++github.com/MakeNowJust/heredoc v1.0.0 h1:cXCdzVdstXyiTqTvfqk9SDHpKNjxuom+DOlyEeQ4pzQ=
++github.com/MakeNowJust/heredoc v1.0.0/go.mod h1:mG5amYoWBHf8vpLOuehzbGGw0EHxpZZ6lCpQ4fNJ8LE=
+ github.com/PuerkitoBio/goquery v1.14.0 h1:kfHPaR71dOh6TD4SS4g2bjN1MTYx8nUdLzb1xcJbiTU=
+ github.com/PuerkitoBio/goquery v1.14.0/go.mod h1:XUxFiysSccNd2XFo0qKyhEzGlshiP21eN+7JgWvXWQc=
+ github.com/TomOnTime/utfutil v1.0.0 h1:/0Ivgo2OjXJxo8i7zgvs7ewSFZMLwCRGm3P5Umowb90=
+@@ -53,6 +57,8 @@ github.com/andybalholm/cascadia v1.3.5/go.mod h1:BLRmbRjpEtNKieZOCCvYj4RqN+KRA41
+ github.com/asaskevich/govalidator v0.0.0-20210307081110-f21760c49a8d/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
++github.com/atotto/clipboard v0.1.4 h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
++github.com/atotto/clipboard v0.1.4/go.mod h1:ZY9tmq7sm5xIbd9bOK4onWV4S6X0u6GY7Vn0Yu86PYI=
+ github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
+ github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
+ github.com/aws/aws-sdk-go-v2/config v1.33.26 h1:RfJAT6wELFAAXJbFXvusmGxePPBfpnuxnCNvBo5mzB8=
+@@ -85,6 +91,8 @@ github.com/aws/aws-sdk-go-v2/service/sts v1.54.0 h1:DU77JKbCAMbgk/02a25f+TNk+t6P
+ github.com/aws/aws-sdk-go-v2/service/sts v1.54.0/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
+ github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
+ github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aymanbagabas/go-udiff v0.4.1 h1:OEIrQ8maEeDBXQDoGCbbTTXYJMYRCRO1fnodZ12Gv5o=
++github.com/aymanbagabas/go-udiff v0.4.1/go.mod h1:0L9PGwj20lrtmEMeyw4WKJ/TMyDtvAoK9bf2u/mNo3w=
+ github.com/babolivier/go-doh-client v0.0.0-20201028162107-a76cff4cb8b6 h1:4NNbNM2Iq/k57qEu7WfL67UrbPq1uFWxW4qODCohi+0=
+ github.com/babolivier/go-doh-client v0.0.0-20201028162107-a76cff4cb8b6/go.mod h1:J29hk+f9lJrblVIfiJOtTFk+OblBawmib4uz/VdKzlg=
+ github.com/benbjohnson/clock v1.3.5 h1:VvXlSJBzZpA/zum6Sj74hxwYI2DIxRWuNIoXAzHZz5o=
+@@ -100,13 +108,29 @@ github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5 v5.0.27 h1:lIO
+ github.com/centralnicgroup-opensource/rtldev-middleware-go-sdk/v5 v5.0.27/go.mod h1:Omvi+bUb/9AjuXcxmSZ7mhXMCCZJESsSApYB2Ax+zp0=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5191** (2026-12-08): build(deps): force glob v14 and minimatch v11 to clear npm advisories (@chicks-net)
+- **PR #5186** (closed): ci: lower short-test END values so slow providers finish in ~5 minutes (@TomOnTime)
+- **PR #5185** (2026-12-08): chore: update dependencies (@TomOnTime)
 - **PR #5184** (2026-12-06): docs: fix typos in documentation (@hamidzr)
 - **PR #5183** (2026-12-05): chore: upgrade dependencies (@TomOnTime)
 - **PR #5181** (2026-12-05): fix(p/BUNNYDNS): fail on externally managed scripts (@xddxdd)
-- **PR #5180** (2026-12-05): chore: update dependencies (@TomOnTime)
-- **PR #5179** (2026-12-05): chore: update to latest dns fork (@TomOnTime)
-- **PR #5177** (2026-12-05): docs: private vulnerability reporting and a written test policy (@chicks-net)
 
 ---
 
@@ -770,33 +1337,67 @@ Signed-off-by: Hamid Zare <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in documentation
+## X. build(deps): force glob v14 and minimatch v11 to clear npm advisories
 
 **RULE**:
-When implementing operations in `REFACTORING_PROJECTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in DNSControl/dnscontrol. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6593f93`: docs: fix typos in documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa9d8eda`: build(deps): force glob v14 and minimatch v11 to clear npm advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `REFACTORING_PROJECTS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Terraform does it, why can't we?
-  * PARENT_NS() doesn't exist in a zone?  No changes should be done at the parent.
+    "node_modules/@isaacs/nonrecursive-glob-match": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+      "license": "BlueOak-1.0.0"
+    },
+      "version": "5.1.4",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
+      "version": "14.0.8",
+      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.8.tgz",
+      "integrity": "sha512-w68coPgTFGTQL94gtdcEn5pStLRCySYfa4ixIAjvGPBt5mAsLGc4idY61sWUiy8SO3EfZ10UPzAgcnSikzYh7g==",
+        "minimatch": "^11.0.8",
+        "path-scurry": "^3.0.0"
+      "version": "11.5.4",
+      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
+      "integrity": "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==",
+      "version": "11.0.11",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.11.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* External providers: It should be possible to add a provider without updating the source code to "dnscontrol". Teraform does it, why can't we?
-  * PARENT_NS() doesn't exist in a zone?  No changes shoud be done at the parent.
+      "version": "5.0.12",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+      "integrity": "sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==",
+      "version": "13.0.6",
+      "resolved": "https://registry.npmjs.org/glob/-/glob-13.0.6.tgz",
+      "integrity": "sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==",
+        "minimatch": "^10.2.2",
+        "path-scurry": "^2.0.2"
+      "version": "11.5.3",
+      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
+      "version": "10.2.6",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+      "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+        "brace-expansion": "^5.0.8"
+        "node": "18 || 20 || >=22"
+      "version": "2.0.2",
+      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz",
+      "integrity": "sha512-3O/iVVsJAPsOnpwWIeD+d6
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6593f93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa9d8eda` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

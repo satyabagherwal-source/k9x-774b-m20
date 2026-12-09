@@ -17494,3 +17494,8 @@
 | `CYCLE-20261209-RUAP` | `2026-12-09T12:27:03.841Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13147` | Yes (`401b321d...`) |
 | `CYCLE-20261209-RXX0` | `2026-12-09T12:27:08.532Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13148` | Yes (`7dc639f8...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T12:27:42.715Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CBCA5CF7` [Domain H] | Yes (`44a981c5...`) |
+| `CYCLE-20261209-6CM6` | `2026-12-09T12:38:20.766Z` | `thinkingmachines/Inkling-2-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md` | Yes (`3d641067...`) |
+| `CYCLE-20261209-6DPB` | `2026-12-09T12:38:22.175Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`c11455f1...`) |
+| `CYCLE-20261209-6HV8` | `2026-12-09T12:38:27.572Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13149` | Yes (`bbed116b...`) |
+| `CYCLE-20261209-6KD9` | `2026-12-09T12:38:30.813Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13150` | Yes (`18d9587d...`) |
+| `CYCLE-20261209-6O2T` | `2026-12-09T12:38:35.621Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13151` | Yes (`27c23a07...`) |

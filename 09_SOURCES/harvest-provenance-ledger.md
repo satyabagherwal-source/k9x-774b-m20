@@ -17527,3 +17527,8 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1f1e11f5` | Multi-dimensional audit evidence | 2026-12-09T12:27:03.846Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `ee39b9b7` | Multi-dimensional audit evidence | 2026-12-09T12:27:08.537Z |
 | `learn-dom-h-cbca5cf7` | `project://dathere-qsv` | `ee39b9b7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-09T12:27:42.715Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-09T12:38:20.772Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `82250d9b` | Multi-dimensional audit evidence | 2026-12-09T12:38:22.183Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `7e5d87b0` | Multi-dimensional audit evidence | 2026-12-09T12:38:27.577Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `fa9d8eda` | Multi-dimensional audit evidence | 2026-12-09T12:38:30.818Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `ee46ac0a` | Multi-dimensional audit evidence | 2026-12-09T12:38:35.627Z |
