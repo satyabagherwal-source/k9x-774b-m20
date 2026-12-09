@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T03:19:43.078Z",
+  "last_updated": "2026-12-09T03:30:16.105Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32717,
+  "total_items": 32722,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -61306,14 +61306,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3642,
       "title": "update dependencies",
-      "source_url": "https://github.com/amir1376/ab-download-manager",
-      "source_version": "f96b1687",
+      "source_url": "https://github.com/olric-data/olric",
+      "source_version": "f70c1572",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T10:18:45.187Z"
+      "verified_at": "2026-12-09T03:30:08.450Z"
     },
     "rule-3643": {
       "learning_id": "rule-3643",
@@ -234260,8 +234260,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "b8241553",
-      "content_hash": "1085333167f7d0ce6aa6616f31745d9cbdfb86259f95afb0b47afbacba368769",
+      "source_version": "a05fc97c",
+      "content_hash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -234391,7 +234391,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:44:23.555Z",
+      "verified_at": "2026-12-09T03:30:02.880Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234433,10 +234433,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "b8241553",
-      "content_hash": "ccbaf25982a2d3003d582e56979fc7d5c1b099c8e7ffce9e6b0db375f8968a97",
+      "source_version": "a05fc97c",
+      "content_hash": "bc27ddd3f3e0de035212546e40a8b6e39a2bfcf8ccfe47031cb443020996de43",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:44:24.507Z"
+      "persisted_at": "2026-12-09T03:30:03.922Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -234445,10 +234445,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "b8241553",
-      "content_hash": "b276c8e5f17605e993e97c209e93acd8b7cc0b4befd09133656970d499a2b31d",
+      "source_version": "a05fc97c",
+      "content_hash": "c41ded6bab996a6c71de7df3b6000fdc373d3c045622d36643004d5c2bc1f9f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:44:24.987Z"
+      "persisted_at": "2026-12-09T03:30:04.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -234482,9 +234482,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "847ecd3832100ce634fe0145caf5e4a112ca273fe41ee564c5fe064c58e8d526",
+      "content_hash": "4ccdefb375a6f03ef37a25ab0dab47befe3be72481f1401cbb9c78dc5edb5a5b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T03:44:36.225Z"
+      "persisted_at": "2026-12-09T03:30:15.828Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -234494,9 +234494,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4190a4ec5eae34416b96441d92a85d20fa3d71e0d0b3e8a32bbe3ffaa5dd940",
+      "content_hash": "177e9340fbd03d3d146f960c6cf9dcb0da2c876bfadd40d49ec1e9276c374e8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T03:44:36.693Z"
+      "persisted_at": "2026-12-09T03:30:16.105Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -238254,7 +238254,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/higurashi-ai/Haru-4B",
       "source_version": "hf-higurashi-ai-haru-4b",
-      "content_hash": "1c2aa22eb35a93b4dc914fc16bcdd4a14b8330ac283318b1af7d03828c36432e",
+      "content_hash": "e72f47c3a6614d0c7ed7a868a3b0575e829ef6dd712342849dc68f03b8617a7b",
       "dossier_path": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md",
       "promoted_rules": [],
@@ -238263,7 +238263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:06:25.736Z",
+      "verified_at": "2026-12-09T03:29:54.579Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238292,9 +238292,9 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e70563a35c9e534946fc4191742cd36f0c3942eb102e1339d044501f43925c22",
+      "content_hash": "74459b03af43d779c89276e42506e78309b62a1e68b9e330460dddf08615ae48",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:06:45.880Z"
+      "persisted_at": "2026-12-09T03:30:14.296Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-bingsu-adetailer-learnings-core-invariants",
@@ -305973,8 +305973,8 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "d5e30d86",
-      "content_hash": "9a0b8e26d28a46251dc74e90b1d912af3f6c57231bc60ecf01a2938506eaf839",
+      "source_version": "eec93386",
+      "content_hash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
@@ -306052,6 +306052,11 @@
           "number": 12774,
           "title": "replace the 5 s wall-clock limits in two unit tests with a cou",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13039,
+          "title": "line up the two /pro waitlist forms",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -306059,7 +306064,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:50:35.563Z",
+      "verified_at": "2026-12-09T03:29:55.488Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306113,10 +306118,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "d5e30d86",
-      "content_hash": "980b948bec3845a0a7718233704369bb83b2d67e906e7f9b837cec095a4e1ff1",
+      "source_version": "eec93386",
+      "content_hash": "ca482284c01a772feca576dcea11143b34f788bb6933f07af0d7fb10b838d358",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:50:37.042Z"
+      "persisted_at": "2026-12-09T03:29:56.731Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -306164,9 +306169,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "b079a75aa4e0e157f09e6a2593d385350cbbf1bf57b32c97ade875e01215fd06",
+      "content_hash": "009c4f19b547827b2b65062af881cbfac0fb05df16971deed741b5f5b1610f3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:51:27.936Z"
+      "persisted_at": "2026-12-09T03:30:13.690Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -331695,10 +331700,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "d5e30d86",
-      "content_hash": "8b6dbaea544d25906800f85c073ee88cf6a63c81ae3e33198066936d4b9116fc",
+      "source_version": "eec93386",
+      "content_hash": "b85736c8812f7fd7c5a467b5b4ae29e8fe6c057340eca9b3de5835797ffb0c83",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T14:50:36.684Z"
+      "persisted_at": "2026-12-09T03:29:56.459Z"
     },
     "rule-9854": {
       "learning_id": "rule-9854",
@@ -331746,9 +331751,9 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c0afe635bdede9c9df2aa1564d0162886e043ba1c0844916847b17579edc032",
+      "content_hash": "6c72aa2bdc9dc54c484761d94f4c504559105d9f4f0eea9b4d0c34b004f3f975",
       "domain_letter": "D",
-      "persisted_at": "2026-12-07T14:51:27.555Z"
+      "persisted_at": "2026-12-09T03:30:13.409Z"
     },
     "rule-9855": {
       "learning_id": "rule-9855",
@@ -423531,13 +423536,13 @@
       "item_id": "candidate_directive-update-dependencies",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZPA9-update-dependencies.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LD98-update-dependencies.md",
       "title": "update dependencies",
-      "repository": "amir1376-ab-download-manager-learnings",
-      "source_version": "HEAD",
-      "content_hash": "6cba2781662717ed2db987bf2a3363e69c53c563334dca3a1291f2631c1e2154",
+      "repository": "olric-data/olric",
+      "source_version": "f70c1572",
+      "content_hash": "7102eeb739ab5398f3dce8f33bb369c6543862d42d16d4f48d1edb5700237739",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T10:18:51.201Z"
+      "persisted_at": "2026-12-09T03:30:09.117Z"
     },
     "rule-12204": {
       "learning_id": "rule-12204",
@@ -426743,11 +426748,16 @@
       "slug": "olric-data-olric",
       "platform": "github",
       "source_url": "https://github.com/olric-data/olric",
-      "source_version": "a0cb2922",
-      "content_hash": "b071f6fabca3276d593e354f5c8b4175b3ec82903b1e666e13231c2c141ab8e8",
+      "source_version": "f70c1572",
+      "content_hash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
       "dossier_path": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/olric-data-olric-learnings.md",
       "promoted_rules": [
+        {
+          "number": 3642,
+          "title": "update dependencies",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 12291,
           "title": "#292): read the routing table only while holding its lock in the cluster iterato",
@@ -426759,7 +426769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T20:39:12.076Z",
+      "verified_at": "2026-12-09T03:30:08.450Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -426801,10 +426811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
       "title": "Architecture Intelligence: olric-data/olric Core Invariants",
       "repository": "olric-data/olric",
-      "source_version": "a0cb2922",
-      "content_hash": "29aca91a7360d39ba87aa6d964dd99e081b53bc6757dd32b02f2d280cc06225b",
+      "source_version": "f70c1572",
+      "content_hash": "23ee4193fbb5164eda063faa861751b28f03d68b82ec5ea280fd249bfdc98ab5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T20:39:12.948Z"
+      "persisted_at": "2026-12-09T03:30:09.401Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-olric-data-olric",
@@ -426813,10 +426823,10 @@
       "relative_path": "08_VERIFICATION/olric-data-olric-verification-protocol-empirical-defect-shield-for-olric-data-ol.md",
       "title": "Verification Protocol: Empirical Defect Shield for olric-data/olric",
       "repository": "olric-data/olric",
-      "source_version": "a0cb2922",
-      "content_hash": "e28168e063cfc302912c3af6a83b6c1cc0fd305805e21435dfd9855ef5456fef",
+      "source_version": "f70c1572",
+      "content_hash": "5c556b1cf75655e8e7571cfa133ee8dc0ce7101ee5039e12821309fe7a7eb743",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T20:39:13.189Z"
+      "persisted_at": "2026-12-09T03:30:09.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-qwen4-35b-a3b-uncensored-gguf-lear",
@@ -455428,6 +455438,68 @@
       "content_hash": "b745ff30679e22672219d5adb4782cc48be4e792bee308cf0b1775e88ba430ec",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T03:19:40.944Z"
+    },
+    "rule-13039": {
+      "learning_id": "rule-13039",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13039,
+      "title": "line up the two /pro waitlist forms",
+      "source_url": "https://github.com/erkamyaman/rust-anything",
+      "source_version": "eec93386",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:29:55.488Z"
+    },
+    "candidate_directive-line-up-the-two-pro-waitlist-forms": {
+      "item_id": "candidate_directive-line-up-the-two-pro-waitlist-forms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L392-line-up-the-two-pro-waitlist-forms.md",
+      "title": "line up the two /pro waitlist forms",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "eec93386",
+      "content_hash": "329bd56e95d9bc99fe82769887027abf4ccaba0ee1d2bc4581cc598a0bdc5ccb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T03:29:56.154Z"
+    },
+    "candidate_directive-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix": {
+      "item_id": "candidate_directive-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L90C-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix.md",
+      "title": "conditional /gpus workspace and bare-metal GPU CapacityCard fix",
+      "repository": "skyhook-io/radar",
+      "source_version": "a05fc97c",
+      "content_hash": "01b3df3321ce5de0f3e0ab162be11d8ed43d8c87799cb85d68b3fc5c57985347",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T03:30:03.616Z"
+    },
+    "candidate_directive-site-line-up-the-two-pro-waitlist-forms": {
+      "item_id": "candidate_directive-site-line-up-the-two-pro-waitlist-forms",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LGCO-site-line-up-the-two-pro-waitlist-forms.md",
+      "title": "site): line up the two /pro waitlist forms",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1deabfe2020753244891fbb67f36d27f7d803bc8795d19281579e1d25310d39b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T03:30:13.133Z"
+    },
+    "candidate_directive-gpus-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix": {
+      "item_id": "candidate_directive-gpus-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LI81-gpus-conditional-gpus-workspace-and-bare-metal-gpu-capacitycard-fix.md",
+      "title": "gpus): conditional /gpus workspace and bare-metal GPU CapacityCard fix",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "14183958d05aa83d339770b0060eb94bdf63a440527630c90255d8a5c6c1f0be",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T03:30:15.557Z"
     }
   },
   "ai-builder-brain": {

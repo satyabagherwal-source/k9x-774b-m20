@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-REHE",
-    "timestamp": "2026-12-07T07:15:27.122Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "2ba112cef330fea6e144dcb7e908ce70944fda4852043460d66b35aea205950a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-6NI2",
-    "timestamp": "2026-12-07T07:27:18.650Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "26a569186e39b7698954657664968618292f47f51116ff5c9118888043f4b9ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-6OUR",
-    "timestamp": "2026-12-07T07:27:20.403Z",
-    "repository": "fb55/htmlparser2",
-    "learningId": "learn-github-fb55-htmlparser2",
-    "contentHash": "b2593b1d4de3866c62200004f65a8308d17dceffb16edb3be598f0162151d012",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-6R2A",
-    "timestamp": "2026-12-07T07:27:23.266Z",
-    "repository": "mikepenz/AboutLibraries",
-    "learningId": "learn-github-mikepenz-aboutlibraries",
-    "contentHash": "7d4a57f2c00bc7c85e63571558a8224a6c160f148f1ae00bb80a3ae0826879ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-LMWF",
     "timestamp": "2026-12-07T07:38:57.711Z",
     "repository": "inikulin/parse5",
@@ -7492,6 +7432,66 @@
     "contentHash": "e5cb31093f2d196ece24918ceb74a7d6e8c3cabc78c5109572089cfaf17c2dfa",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-L2BV",
+    "timestamp": "2026-12-09T03:29:54.955Z",
+    "repository": "higurashi-ai/Haru-4B",
+    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+    "contentHash": "e72f47c3a6614d0c7ed7a868a3b0575e829ef6dd712342849dc68f03b8617a7b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-L306",
+    "timestamp": "2026-12-09T03:29:55.830Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "b1921fbdeb6ba73ea94cc81b48afeb60b7a93ef78c63cc5698e5f988c1aa524c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-L8P7",
+    "timestamp": "2026-12-09T03:30:03.211Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "7ad2e5b1edd158c80e640e815c414039bd16bb31556bcca303f4b29acbdde756",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-LD00",
+    "timestamp": "2026-12-09T03:30:08.784Z",
+    "repository": "olric-data/olric",
+    "learningId": "learn-github-olric-data-olric",
+    "contentHash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

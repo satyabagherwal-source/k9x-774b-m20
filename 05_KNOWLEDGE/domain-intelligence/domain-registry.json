@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T03:19:42.641Z",
+  "last_updated": "2026-12-09T03:30:15.828Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -16581,8 +16581,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "ccbaf25982a2d3003d582e56979fc7d5c1b099c8e7ffce9e6b0db375f8968a97",
-      "created_at": "2026-12-08T03:44:24.507Z"
+      "content_hash": "bc27ddd3f3e0de035212546e40a8b6e39a2bfcf8ccfe47031cb443020996de43",
+      "created_at": "2026-12-09T03:30:03.922Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16692,8 +16692,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "847ecd3832100ce634fe0145caf5e4a112ca273fe41ee564c5fe064c58e8d526",
-      "created_at": "2026-12-08T03:44:36.225Z"
+      "content_hash": "4ccdefb375a6f03ef37a25ab0dab47befe3be72481f1401cbb9c78dc5edb5a5b",
+      "created_at": "2026-12-09T03:30:15.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -17544,8 +17544,8 @@
       "title": "Research & Knowledge Intelligence: higurashi-ai/Haru-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-research-knowledge-intelligence-higurashi-ai-haru-4b-cor.md",
       "repository": "higurashi-ai/Haru-4B",
-      "content_hash": "b42ea46ff12f62c4cd5b70a9cfee8359a4d9ff54da4a7473730c6c9b802b0830",
-      "created_at": "2026-12-04T13:06:26.327Z"
+      "content_hash": "6bec50eb7db786251623b4dea60a4e38d3726260b961ec262e5b1690bdbc06b3",
+      "created_at": "2026-12-09T03:29:55.282Z"
     },
     "DOM-D-B30F5813": {
       "record_id": "DOM-D-B30F5813",
@@ -17595,8 +17595,8 @@
       "title": "Research & Knowledge Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-higurashi-ai-haru-4b-learnings-research-knowledge-intelligence-hf-higurashi-a.md",
       "repository": "hf-higurashi-ai-haru-4b-learnings",
-      "content_hash": "e70563a35c9e534946fc4191742cd36f0c3942eb102e1339d044501f43925c22",
-      "created_at": "2026-12-04T13:06:45.880Z"
+      "content_hash": "74459b03af43d779c89276e42506e78309b62a1e68b9e330460dddf08615ae48",
+      "created_at": "2026-12-09T03:30:14.296Z"
     },
     "DOM-D-D4002B93": {
       "record_id": "DOM-D-D4002B93",
@@ -39763,8 +39763,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-research-knowledge-intelligence-erkamyaman-rust-anythin.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "8b6dbaea544d25906800f85c073ee88cf6a63c81ae3e33198066936d4b9116fc",
-      "created_at": "2026-12-07T14:50:36.684Z"
+      "content_hash": "b85736c8812f7fd7c5a467b5b4ae29e8fe6c057340eca9b3de5835797ffb0c83",
+      "created_at": "2026-12-09T03:29:56.459Z"
     },
     "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-erkamyaman-rust-anything-learnings-core-invarian",
@@ -39772,8 +39772,8 @@
       "title": "Research & Knowledge Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-erkamyaman-rust-anything-learnings-research-knowledge-intelligence-erkamyaman-ru.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "3c0afe635bdede9c9df2aa1564d0162886e043ba1c0844916847b17579edc032",
-      "created_at": "2026-12-07T14:51:27.555Z"
+      "content_hash": "6c72aa2bdc9dc54c484761d94f4c504559105d9f4f0eea9b4d0c34b004f3f975",
+      "created_at": "2026-12-09T03:30:13.409Z"
     },
     "DOM-D-DB0D402F": {
       "record_id": "DOM-D-DB0D402F",
@@ -58146,8 +58146,8 @@
       "title": "Architecture Intelligence: olric-data/olric Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-olric-data-olric-architecture-intelligence-olric-data-olric-core-invariants.md",
       "repository": "olric-data/olric",
-      "content_hash": "29aca91a7360d39ba87aa6d964dd99e081b53bc6757dd32b02f2d280cc06225b",
-      "created_at": "2026-12-04T20:39:12.948Z"
+      "content_hash": "23ee4193fbb5164eda063faa861751b28f03d68b82ec5ea280fd249bfdc98ab5",
+      "created_at": "2026-12-09T03:30:09.401Z"
     },
     "DOM-D-0B0F6B5F": {
       "record_id": "DOM-D-0B0F6B5F",

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:19:36.095Z",
-  "total_cycles_completed": 16395,
-  "total_learnings_persisted": 16395,
-  "total_rules_promoted": 14121,
+  "last_updated": "2026-12-09T03:30:08.796Z",
+  "total_cycles_completed": 16399,
+  "total_learnings_persisted": 16399,
+  "total_rules_promoted": 14123,
   "history": [
-    {
-      "timestamp": "2026-12-08T13:22:00.421Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T13:34:40.720Z",
-      "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T13:34:52.995Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T13:34:57.711Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T13:45:30.517Z",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
@@ -1403,6 +1375,34 @@
       "repository": "kumahq/kuma",
       "learningId": "learn-github-kumahq-kuma",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:29:54.967Z",
+      "repository": "higurashi-ai/Haru-4B",
+      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:29:55.843Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:30:03.298Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:30:08.796Z",
+      "repository": "olric-data/olric",
+      "learningId": "learn-github-olric-data-olric",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -17381,3 +17381,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `42c40ce6` | Multi-dimensional audit evidence | 2026-12-09T03:08:17.493Z |
 | `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-09T03:19:27.689Z |
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `6d104ccd` | Multi-dimensional audit evidence | 2026-12-09T03:19:36.022Z |
+| `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-09T03:29:54.961Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `eec93386` | Multi-dimensional audit evidence | 2026-12-09T03:29:55.836Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `a05fc97c` | Multi-dimensional audit evidence | 2026-12-09T03:30:03.217Z |
+| `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `f70c1572` | Multi-dimensional audit evidence | 2026-12-09T03:30:08.790Z |

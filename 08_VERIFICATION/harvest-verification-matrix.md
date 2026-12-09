@@ -17348,3 +17348,7 @@
 | `CYCLE-20261209-T971` | `2026-12-09T03:08:17.485Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13038` | Yes (`0c70bba7...`) |
 | `CYCLE-20261209-7MBO` | `2026-12-09T03:19:27.684Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`7ef4be55...`) |
 | `CYCLE-20261209-7SR6` | `2026-12-09T03:19:36.018Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`e5cb3109...`) |
+| `CYCLE-20261209-L2BV` | `2026-12-09T03:29:54.955Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | Yes (`e72f47c3...`) |
+| `CYCLE-20261209-L306` | `2026-12-09T03:29:55.830Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13039` | Yes (`b1921fbd...`) |
+| `CYCLE-20261209-L8P7` | `2026-12-09T03:30:03.211Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`7ad2e5b1...`) |
+| `CYCLE-20261209-LD00` | `2026-12-09T03:30:08.784Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3642` | Yes (`532d1bb5...`) |

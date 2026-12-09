@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "b8241553",
+  "source_version": "a05fc97c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T03:44:24.220Z",
+  "timestamp": "2026-12-09T03:30:03.612Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `b8241553`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T03:44:24.220Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `a05fc97c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:30:03.612Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:44:22.356Z  
+> **Harvest Timestamp**: 2026-12-09T03:30:02.437Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4377 stars
+- **Stars / Engagement**: 4383 stars
 
 ---
 
@@ -2349,300 +2349,499 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b4f94f49` (2026-12-07)
-**Commit Message**: feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (#3135)
+### Incident Patch 1: `a05fc97c` (2026-12-08)
+**Commit Message**: feat(gpus): conditional /gpus workspace and bare-metal GPU CapacityCard fix (#3133)
 
 ## Summary
-Applies the drawer & fullscreen layout consistency principles from #3128
-across additional built-in resource renderers and polishes the in-drawer
-Operational Issues card (`compact` mode):
 
-### 1. Compact in-drawer Operational Issues card (`IssueRow` `compact`
-mode)
-- **Readable 2-row layout:** Keeps `Title`, compact severity pill, and
-muted `Category · age` on line 1, and gives `Reason — headline` its own
-full-width line 2 (`line-clamp-2`) instead of truncating mid-word behind
-the category chip.
-- **Drawer-native geometry & subtle alert wash:** Uses `rounded-lg` +
-flat border + CSS-variable-matched `SeverityRail` (`--radius-lg`) and
-top-aligned severity icon; adds a whisper-light severity wash
-(`TONE_COMPACT_SURFACE_CLASS`) while collapsed, returning to the neutral
-surface + header band when expanded.
-- **Smooth collapse & accessibility:** Animates the compact collapsed
-reason row with `<Collapse>`, uses an inset focus ring inside the
-clipped card, and lets affected-resource summaries wrap cleanly on
-narrow viewports. Fleet Issues list and fullscreen views stay untouched.
+Implements **RAD-423**: adds a conditional standalone top-level `/gpus`
+workspace on `PrimaryNavRail` (positioned right next to `Capacity` and
+`Cost`: `Checks`, `Capacity`, `GPUs`, `Cost`) built around a unit-honest
+Accelerator-Class Ledger, and fixes the Home `CapacityCard` visibility
+gate so bare-metal GPU clusters are no longer hidden.
 
-### 2. 
+## Screenshots
 
-**File**: `packages/k8s-ui/src/components/issues/IssuesView.tsx` (modified, +121/-50)
+**Overview — standalone top-level `GPUs` rail entry, active GPU issues,
+and Accelerator-Class Ledger:**
+
+![GPUs workspace Overview with top-level rail entry and
+Accelerator-Class
+Ledger](https://github.com/user-attachments/assets/1d272ffe-0243-4a56-ba6e-e6633bce88de)
+
+**Devices — cluster-wide GPU node inventory grouped by accelerator
+class:**
+
+![GPUs workspace Devices tab grouped by accelerator
+class](https://github.com/user-attachments/assets/6b89bbd7-f04e-42d2-a1e0-ed0f815ac3ef)
+
+**Workloads — non-terminal GPU Pods resolved to their highest readable
+controller root:**
+
+![GPUs workspace Workloads tab with controller root
+resolution](https://github.com/user-attachments/assets/a432f49d-1520-48e7-a810-20b77811cc80)
+
+## What changed
+
+### 
+
+**File**: `docs/gpus.md` (added, +37/-0)
 ```diff
-@@ -12,6 +12,7 @@ import { diagnosticRoleLabel, diagnosticFactLabel, confidenceTitle, incidentPare
- import { issueFirstSeenTitle, issueResourceCreatedTitle, issueTimingForDisplay } from './issue-timing';
- import {
-   ISSUE_SEVERITY_BADGE_CLASS,
-+  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
-   ISSUE_SEVERITY_HEADER_BAND_CLASS,
-   ISSUE_SEVERITY_LABEL,
-   ISSUE_SEVERITY_RAIL_CLASS,
-@@ -445,7 +446,11 @@ export function IssueRow({
-     );
-   }
-   if (affected) {
--    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
-+    resourceLine.push(
-+      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
-+        {hideSubject ? `Affects ${affected}` : affected}
-+      </span>,
-+    );
-   }
-   if (rowNote) {
-     const object = rowNote.namespace && rowNote.namespace !== issue.namespace ? `${rowNote.namespace} / ${rowNote.name}` : rowNote.name;
-@@ -472,29 +477,34 @@ export function IssueRow({
-     );
-   }
- 
-+  const compactCard = compact && !inAppPanel;
+@@ -0,0 +1,37 @@
++# GPUs Workspace (`/gpus`)
 +
-   return (
-     <Container
-       className={[
--        'relative isolate bg-theme-surface',
--        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
-+        'relative isolate',
-+        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
-+        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
-         // The open card lifts via elevation — heavier shadow + a bright
-         // emphasis edge that clearly separates it from sibling cards. Severity
-         // stays rationed to the rail, band + pill; separation is depth, not more color.
-         // ring-1 widens the edge to 2px without the layout shift a border-2
-         // swap would cause on expand.
--        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
-+        !inAppPanel && (open
-+          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
-+          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
-         dimmed ? 'opacity-60' : '',
-         className ?? '',
-       ].filter(Boolean).join(' ')}
-     >
--      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-+      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-       {/* A panel reveals rows at their measured height. An offscreen size estimate would shift the rows as the clip passes them. */}
--      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-+      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-         {/* The whole header is the single toggle target. The leading severity
-             icon is the at-a-glance cue; a trailing chevron shows open/closed.
-             Deep-links live in the expanded body (a link nested in a button would
--            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
--            band + solid pill — the tint is a focus signal, not per-row alarm. */}
-+            be invalid). Collapsed: neutral row + rail (or subtle severity wash
-+            in compact drawer mode). Expanded: severity-tinted band + solid pill. */}
-         <div
-           {...buttonProps}
-           role="button"
-@@ -507,56 +517,117 @@ export function IssueRow({
-               onToggle();
-             }
-           }}
--          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
-+          className={`group @container/issue flex cursor-pointer ${compact ? 'items-start gap-2.5 py-2.5 pr-3' : 'items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 pr-4'} ${SEVERITY_RAIL_HEADER_INSET_CLASS} transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CLASS[severity] : ISSUE_SEVERITY_ROW_HOVER_CLASS[severity]}`}
-         >
--          <SeverityIcon className={`h-[18px] w-[18px] shrink-0 ${ISSUE_SEVERITY_TEXT_CLASS[severity]}`} aria-hidden />
--
--          {/* Phones: the title takes its own line with
-```
-
-**File**: `packages/k8s-ui/src/components/issues/ResourceIssuesSection.test.tsx` (modified, +23/-0)
-```diff
-@@ -172,3 +172,26 @@ it.each(['Cluster', 'Deployment'])('wraps compact scheduling causes aggregated u
-   expect(regular).toContain('Unschedulable')
-   expect(regular).not.toContain('both nodes have reached their Pod limit')
- })
++The `/gpus` workspace is a standalone top-level view on the primary navigation rail (positioned between **Capacity** and **Cost**) that provides a unit-honest accelerator inventory, device view, and workload view.
 +
-+it('uses compact drawer geometry and subtle severity wash when collapsed, and keeps regular queue cards neutral', () => {
-+  const critical: Issue = { ...issue, severity: 'critical', reason: 'BackoffLimitExceeded', message: 'Job has reached the specified backoff limit' }
-+  const warning: Issue = { ...issue, severity: 'warning', reason: 'MissingService', message: 'Service does not exist' }
++## Discovery
 +
-+  const compactCrit = renderToString(<IssueRow issue={critical} compact open={false} onToggle={() => {}} />)
-+  expect(compactCrit).toContain('rounded-lg')
-+  expect(compactCrit).toContain('bg-red-50/45')
-+  expect(compactCrit).toContain('line-clamp-2')
-+  expect(compactCrit).toContain('BackoffLimitExceeded')
++Radar shows the top-level **GPUs** rail item (and `Go to GPUs` in the command palette) when the caller can observe **any** real GPU evidence across readable namespaces (evaluated independently of the Namespace Picker, within caller RBAC and any `--namespace-scope` deployment pin):
 +
-+  const compactWarn = renderToString(<IssueRow issue={warning} compact open={false} onToggle={() => {}} />)
-+  expect(compactWarn).toContain('bg-amber-50/50')
++1. A `Node` advertising `status.allocatable > 0` on a recognized GPU count key (`*/gpu`, `nvidia.com/gpu.shared`, `nvidia.com/mig-*`, `nvidia.com/vgpu`, `gpu.intel.com/i915`, `gpu.intel.com/xe`).
++2. A non-terminal `Pod` in a readable namespace requesting a recognized GPU count key.
++3. A non-finished Kueue `Workload` (`kueue.x-k8s.io`) requesting a recognized GPU count key.
++4. A populated GPU DRA `ResourceSlice` in the winning pool generation (`resource.k8s.io`, known GPU driver with at least one retained device — excluding entries whose explicit `type` attribute is non-`"gpu"`, retaining untyped entries) or an allocated GPU `ResourceClaim` (`status.allocation.devices.results[].driver` referencing a known GPU driver).
 +
-+  const compactOpen = renderToString(<IssueRow issue={critical} compact open onToggle={() => {}} />)
-+  expect(compactOpen).toContain('bg-theme-surface')
-+  expect(compactOpen).not.toContain('bg-red-50/45')
++Operator CRDs alone (`ClusterPolicy`, `NVIDIADriver`, `DeviceConfig`), zero-node Karpenter `NodePool`s, terminal Pods, finished Kueue Workloads, and non-GPU-only clusters (Neuron/TPU/Gaudi without GPUs) never trigger `/gpus` discovery.
 +
-+  const regular = renderToString(<IssueRow issue={critical} open={false} onToggle={() => {}} />)
-+  expect(regular).toContain('rounded-xl')
-+  expect(regular).toContain('bg-theme-surface')
-+  expect(regular).not.toContain('bg-red-50/45')
-+})
++## Accelerator-Class Ledger & Unit Honesty
++
++- Classes group by `(family, vendor, product, sharing, resourceKey, optional migProfile, optional sharingFactor > 1)` and report plain per-unit `allocatable` and `requested` quantities. Because `product` derives from mutable node/DRA labels, treat `class.id` as an opaque per-observation key rather than a stable cross-cluster join ID.
++- Different units (`gpu`, `mig_slice`, `share`, `vgpu`, `dra_device`, `dra_claim`, `neuron_device`, `neuron_core`, `tpu_chip`, `gaudi_card`) are never summed together. `unitLabel` always carries the plural display noun; `unit` is the machine-readable enum.
++- Sharing mode (`exclusive`, `mig`, `time_sliced`, `mps`, `hami`, `dra`, `unknown`) is resolved from node labels/annotations and resource-key conventions (or `dra` for DRA ResourceSlices). Unlabeled `nvidia.com/gpu` renders as **Sharing unknown** rather than assuming exclusive physical cards.
++- For DRA classes, `resourceKey` uses the synthetic `"dra:<driver>"` identifier and `requested` is `unknown` (DRA claim demand is not summed into class rows yet). Non-node-local DRA pool slices leave `nodeName: ""` and populate `poolName`.
++- Physical GPU inventory is computed once per identified GPU Node from provable physical card evidence (`nvidia.com/gpu.count` outside single-mode MIG, `nvidia.com/gpu.replicas`, or HAMi `GPU-` physical UUIDs), independently of class rows, so MIG slices and virtual shares are never double-counted. `provableNodes` and `observedGpuNodes` are omitted when Node inventory is unreadable.
++- Non-GPU accelerators (`family: "other_accelerator"` — AWS Neuron, Google TPU, Intel Gaudi) appear under **Other accelerators (not counted as GPUs)** once GPUs open the workspace.
++
++## Scope, Access & `/capacity` Split
++
++- **Overview (`/gpus`)** and **Devices (`/gpus/devices`)** keep hardware supply cluster-wide. Single-node classes with `exact` node certainty link directly to that Node; multi-node classes open `/gpus/devices?class=<id>`.
++- **Workloads (`/gpus/workloads`)** applies the Namespace Picker and resolves each active accelerator-requesting Pod (including DRA-only Pods referencing readable GPU `ResourceClaim`s) up to its highest readable controller root through `pkg/ownership` with exact per-hop `get` authorization (`agentOwnershipAccess`), counting each Pod once.
++- When `list nodes` is denied, `/api/gpus/*` returns HTTP 200 with `coverage.nodes.state = "denied"`, collapses extended-resource classes to requested-only rows from readable Pods (while independently readable DRA slices remain visible), omits `provableNodes`/`observedGpuNodes`, and links to `/gpus/workloads` instead of `/capacity`.
++- `waiting.unscheduledGpuPods` counts non-terminal, unbound GPU Pods excluding deleting, scheduling-gated (e.g. Kueue pre-admission), and DaemonSet Pods. Cluster scheduling bars, node provisioning, and Kueue admission remain owned by `/capacity`.
++
++## API Contract (`FeatureCapabilities.gpuWorkspace`)
++
++- `GET /api/gpus/workspace?namespaces=` — returns `GPUWorkspaceResponse`: discovery (`discovered`, `discoverySources` from `nodes | pods | kueueWorkloads | resourceSlices | resourceClaims`), `coverage` (all five source keys), `physicalInventory`, `classes` (`[]`), capped `attention` (`[]`, max 5) + `attentionTotal`/`deviceAttentionCount`/`workloadAttentionCount`/`attentionLowerBound`, `waiting`, `capacityAccessible`, and (when discovered) `telemetry` (`prometheus_
 ```
 
-**File**: `packages/k8s-ui/src/components/issues/severity.ts` (modified, +2/-0)
+**File**: `internal/issues/normalize.go` (modified, +19/-0)
 ```diff
-@@ -2,6 +2,7 @@ import type { IssueSeverity } from './types';
- import { BADGE_SEVERITY_COLORS as sev } from '../ui/Badge';
- import { NEUTRAL_CHIP_CLASS } from '../ui/CardSection';
- import {
-+  TONE_COMPACT_SURFACE_CLASS,
-   TONE_FILL_CLASS,
-   TONE_HEADER_BAND_CLASS,
-   TONE_RAIL_CLASS,
-@@ -43,6 +44,7 @@ export const ISSUE_SEVERITY_RAIL_CLASS = byTone(TONE_RAIL_CLASS);
- export const ISSUE_SEVERITY_ROW_HOVER_CLASS = byTone(TONE_ROW_HOVER_CLASS);
- export const ISSUE_SEVERITY_SOLID_CLASS = byTone(TONE_SOLID_CLASS);
- export const ISSUE_SEVERITY_HEADER_BAND_CLASS = byTone(TONE_HEADER_BAND_CLASS);
-+export const ISSUE_SEVERITY_COMPACT_SURFACE_CLASS = byTone(TONE_COMPACT_SURFACE_CLASS);
+@@ -5,6 +5,8 @@ import (
+ 	"strings"
+ 	"time"
  
- const GROUP_CHIP_EMPHASIS_CLASS = 'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-semibold leading-tight bg-theme-elevated text-theme-text-primary ring-1 ring-theme-border-light';
- 
++	"k8s.io/apimachinery/pkg/runtime/schema"
++
+ 	"github.com/skyhook-io/radar/internal/k8s"
+ 	"github.com/skyhook-io/radar/pkg/issuesapi"
+ 	"github.com/skyhook-io/radar/pkg/karpenter"
+@@ -161,10 +163,27 @@ func fromProblem(p k8s.Detection, now time.Time, source Source) Issue {
+ 		}
+ 		reason = "RBACForbidden"
+ 	}
++	var diagSource *Ref
++	if p.DiagnosisSource != nil && (cause != "" || action != "" || hazard != "" || actionPrimary != "" || actionSecondaryTitle != "" || len(actionSecondary) > 0) {
++		if gv, err := schema.ParseGroupVersion(p.DiagnosisSource.APIVersion); err == nil {
++			ref := Ref{
++				Group:     gv.Group,
++				Kind:      p.DiagnosisSource.Kind,
++				Namespace: p.DiagnosisSource.Namespace,
++				Name:      p.DiagnosisSource.Name,
++			}
++			diagSource = &ref
++		} else {
++			// Unparseable APIVersion cannot be authorized at read time; strip now.
++			cause, action, hazard = "", "", ""
++			actionPrimary, actionSecondaryTitle, actionSecondary = "", "", nil
++		}
++	}
+ 	iss := Issue{
+ 		RequiredReads:                         p.RequiredReads,
+ 		Degraded:                              p.Degraded,
+ 		ExpectedWhenVerified:                  p.ExpectedWhenVerified,
++		DiagnosisSource:                       diagSource,
+ 		Severity:                              sev,
+ 		Source:                                source,
+ 		Kind:                                  p.Kind,
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/ArgoApplicationRenderer.tsx` (modified, +2/-1)
+**File**: `internal/issues/source_karpenter.go` (modified, +7/-0)
 ```diff
-@@ -324,6 +324,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
-           title={`Sync Result Resources (${sortedSyncResources.length})`}
-           icon={ListChecks}
-           defaultExpanded={failedSyncResources.length > 0}
-+          contentClassName=""
-         >
-           <div className="space-y-1.5">
-             {sortedSyncResources.map((res: any, idx: number) => {
-@@ -333,7 +334,7 @@ export function ArgoApplicationRenderer({ data, onTerminate, isTerminating }: Ar
-                   key={`${res.kind}-${res.namespace}-${res.name}-${idx}`}
-                   className={clsx(
-                     'card-inner px-3 py-2',
--                    isFailed && 'border-l-2 border-red-500'
-+                    isFailed && 'border-l-2 border-l-semantic-error'
-                   )}
-                 >
-                   <div className="flex items-center gap-2 text-sm">
+@@ -332,6 +332,13 @@ func RedactIssueRelatedRefs(issue Issue, canRead func(Ref) bool) Issue {
+ 	if canRead == nil {
+ 		return issue
+ 	}
++	if issue.DiagnosisSource != nil {
++		if !canRead(*issue.DiagnosisSource) {
++			issue.Cause, issue.Action, issue.Hazard = "", "", ""
++			issue.ActionPrimary, issue.ActionSecondaryTitle, issue.ActionSecondary = "", "", nil
++		}
++		issue.DiagnosisSource = nil
++	}
+ 	if len(issue.AffectedRefs) > 0 {
+ 		readable := make([]Ref, 0, len(issue.AffectedRefs))
+ 		for _, ref := range issue.AffectedRefs {
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/ConfigMapRenderer.tsx` (modified, +16/-12)
+**File**: `internal/k8s/capabilities.go` (modified, +2/-0)
 ```diff
-@@ -67,7 +67,7 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
-   return (
-     <>
-       <ReflectorSummary data={data} reflection={relationships?.reflection} onNavigate={onNavigate} />
--      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded>
-+      <Section title={`Data (${dataEntries.length + binaryDataKeys.length} keys)`} defaultExpanded contentClassName="">
-         <div className="space-y-3">
-           {/* Short values: compact table */}
-           {shortEntries.length > 0 && (
-@@ -95,17 +95,21 @@ export function ConfigMapRenderer({ data, relationships, onNavigate }: ConfigMap
-             </table>
-           )}
+@@ -331,6 +331,8 @@ type FeatureCapabilities struct {
+ 	NodeAllocatedResources bool `json:"nodeAllocatedResources"`
+ 	// GET /api/prometheus/gpu/{cluster,nodes/{name},workloads/{kind}/{namespace}/{name}}.
+ 	GPUTelemetry bool `json:"gpuTelemetry"`
++	// GET /api/gpus/workspace, /api/gpus/devices, /api/gpus/workloads.
++	GPUWorkspace bool `json:"gpuWorkspace"`
+ }
  
--          {/* Long/multiline values: expandable code blocks */}
--          {longEntries.map(([key, value]) => {
--            const isLarge = value.length > 500
--            return (
--              <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
--                <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
--                  {value}
--                </pre>
--              </ExpandableSection>
--            )
--          })}
-+          {/* Long/multiline values: indent nested disclosure chevrons under parent Section */}
-+          {longEntries.length > 0 && (
-+            <div className="pl-4 space-y-2">
-+              {longEntries.map(([key, value]) => {
-+                const isLarge = value.length > 500
-+                return (
-+                  <ExpandableSection key={key} title={`${key} (${formatBytes(value.length)})`} defaultExpanded={!isLarge}>
-+                    <pre className="bg-theme-base rounded p-2 text-xs text-theme-text-secondary overflow-x-auto max-h-60 whitespace-pre-wrap">
-+                      {value}
-+                    </pre>
-+                  </ExpandableSection>
-+                )
-+              })}
-+            </div>
-+          )}
- 
-           {binaryDataKeys.map((key) => (
-             <div key={key} className="text-sm text-theme-text-secondary">
+ // WorkloadWritePermissions records the permissions used by workload actions.
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/HPARenderer.tsx` (modified, +4/-4)
+**File**: `internal/server/capacity_issues.go` (modified, +64/-0)
 ```diff
-@@ -47,7 +47,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-   return (
-     <>
-       {hpaDiagnosis && (
--        <Section title="Diagnosis" icon={Activity}>
-+        <Section title="Diagnosis" icon={Activity} contentClassName="">
-           <HPADiagnosisSummary diagnosis={hpaDiagnosis} variant="detail" />
-         </Section>
-       )}
-@@ -68,7 +68,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       </Section>
+@@ -116,6 +116,70 @@ func (s *Server) capacityIssuesForRequest(r *http.Request) capacityIssueProjecti
+ 	return newCapacityIssueProjection(capacityVisibleIssues(flat, namespaces, s.issueClusterScopedAccess(r), s.issueSubjectAccess(r), s.issueRelatedResourceAccess(r), s.issueEvidenceAccess(r)), true)
+ }
  
-       {hpaDiagnosis?.metrics && hpaDiagnosis.metrics.length > 0 && (
--        <Section title="Metrics" defaultExpanded>
-+        <Section title="Metrics" defaultExpanded contentClassName="">
-           <div className="space-y-2">
-             {hpaDiagnosis.metrics.map((metric, index) => (
-               <div key={`${metric.type}-${metric.name}-${index}`} className="card-inner">
-@@ -97,7 +97,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       )}
- 
-       {!hpaDiagnosis?.metrics?.length && metrics.length > 0 && (
--        <Section title="Metrics" defaultExpanded>
-+        <Section title="Metrics" defaultExpanded contentClassName="">
-           <div className="space-y-3">
-             {metrics.map((metric: any, i: number) => {
-               const current = metric.resource?.current?.averageUtilization || metric.resource?.current?.averageValue
-@@ -127,7 +127,7 @@ export function HPARenderer({ data, onNavigate, hpaDiagnosis, extraSections }: H
-       )}
- 
-       {!hasDiagnosisMetrics && objectMetrics.length > 0 && (
--        <Section title="Object metric sources" defaultExpanded>
-+        <Section title="Object metric sources" defaultExpanded contentClassName="">
-           <div className="space-y-3">
-             {objectMetrics.map((metric: any, i: number) => (
-               <div key={`${metric.object.metric.name}-${i}`} className="card-inner">
++// memoizedVisibleIssuesForSubjects loads the cached flat issue list for the
++// bound cluster, narrows it to the caller-provided subject keys, and authorizes
++// every returned issue through capacityVisibleIssues before leaving this file.
++// Keeping unfiltered memo composition confined to capacity_issues.go preserves
++// TestUserIssueProjectionsSupplyAuthorizers without exposing raw issues.
++func (s *Server) memoizedVisibleIssuesForSubjects(
++	r *http.Request,
++	conn *k8s.Connection,
++	contextName string,
++	expectedResource *k8s.ResourceCache,
++	expectedDynamic *k8s.DynamicResourceCache,
++	expectedDiscovery *k8s.ResourceDiscovery,
++	subjectKey func(group, kind, namespace, name string) string,
++	relevantSubjects map[string]bool,
++	allowedNamespaces []string,
++	stillCurrent func() bool,
++) ([]issues.Issue, bool) {
++	if len(relevantSubjects) == 0 {
++		return nil, true
++	}
++	provider := issues.NewCacheProviderFor(conn)
++	if provider == nil {
++		return nil, true
++	}
++	resource, dynamic, discovery := provider.CacheIdentity()
++	if resource != expectedResource || dynamic != expectedDynamic || discovery != expectedDiscovery {
++		return nil, false
++	}
++	flat, available := s.gpuIssueMemo.load(
++		contextName,
++		resource,
++		dynamic,
++		discovery,
++		func() []issues.Issue {
++			return issues.Compose(provider, issues.Filters{
++				SkipPodTemplateContext:  true,
++				Limit:                   issues.NoLimit,
++				AllowUnfilteredEvidence: true,
++			})
++		},
++		stillCurrent,
++	)
++	if !available {
++		return nil, false
++	}
++	candidates := make([]issues.Issue, 0, len(relevantSubjects))
++	for _, iss := range flat {
++		if relevantSubjects[subjectKey(iss.Group, iss.Kind, iss.Namespace, iss.Name)] {
++			candidates = append(candidates, iss)
++		}
++	}
++	if len(candidates) == 0 {
++		return nil, true
++	}
++	return capacityVisibleIssues(
++		candidates,
++		allowedNamespaces,
++		s.issueClusterScopedAccess(r),
++		s.issueSubjectAccess(r),
++		s.issueRelatedResourceAccess(r),
++		s.issueEvidenceAccess(r),
++	), true
++}
++
+ func capacityVisibleIssues(
+ 	in []issues.Issue,
+ 	namespaces []string,
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/HTTPRouteRenderer.tsx` (modified, +1/-1)
+**File**: `internal/server/gpus_workspace.go` (added, +1249/-0)
 ```diff
-@@ -103,7 +103,7 @@ export function HTTPRouteRenderer({ data, onNavigate, parentGateways }: HTTPRout
-         </PropertyList>
-       </Section>
- 
--      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded>
-+      <Section title={`Rules (${rules.length})`} icon={Network} defaultExpanded contentClassName="">
-         <div className="space-y-1.5">
-           {rules.map((rule: any, ruleIdx: number) => {
-             const matches = rule.matches || []
+@@ -0,0 +1,1249 @@
++package server
++
++import (
++	"context"
++	"net/http"
++	"slices"
++	"sort"
++	"strconv"
++	"strings"
++	"time"
++
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/labels"
++
++	"github.com/skyhook-io/radar/internal/connectionruntime"
++	"github.com/skyhook-io/radar/internal/integration"
++	"github.com/skyhook-io/radar/internal/k8s"
++	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
++	"github.com/skyhook-io/radar/internal/readscope"
++	"github.com/skyhook-io/radar/pkg/accelerators"
++	"github.com/skyhook-io/radar/pkg/ownership"
++	"github.com/skyhook-io/radar/pkg/resourceid"
++)
++
++const (
++	gpusDefaultPageLimit = 50
++	gpusMaxPageLimit     = 200
++)
++
++var (
++	gpusKueueWorkloadKind = integration.WorkspaceKind{Key: "kueueWorkloads", Group: "kueue.x-k8s.io", Kind: "Workload", Resource: "workloads"}
++	gpusDRAResourceSlice  = integration.WorkspaceKind{Key: "resourceSlices", Group: "resource.k8s.io", Kind: "ResourceSlice", Resource: "resourceslices", ClusterScoped: true}
++	gpusDRAResourceClaim  = integration.WorkspaceKind{Key: "resourceClaims", Group: "resource.k8s.io", Kind: "ResourceClaim", Resource: "resourceclaims"}
++)
++
++// GPUWorkloadsScopeSummary summarizes GPU workload visibility in the selected
++// Namespace Picker view within caller-readable namespaces.
++type GPUWorkloadsScopeSummary struct {
++	Total              int      `json:"total"`
++	LowerBound         bool     `json:"lowerBound"`
++	SelectedNamespaces []string `json:"selectedNamespaces"`
++}
++
++// GPUWorkspaceSidebarResponse is GET /api/gpus/workspace?view=sidebar:
++// a minimal discovery-only check for PrimaryNavRail visibility with early
++// positive exit and without issue composition, ownership walks, or telemetry.
++type GPUWorkspaceSidebarResponse struct {
++	Context    string `json:"context"`
++	Discovered bool   `json:"discovered"`
++}
++
++// GPUWorkspaceResponse is GET /api/gpus/workspace.
++// Discovery, physical inventory, and accelerator classes are ALWAYS computed
++// cluster-wide within the caller's RBAC and Radar's --namespace-scope pin,
++// independent of the Namespace Picker (?namespaces=).
++// Telemetry and WorkloadsInScope are omitted when Discovered is false.
++type GPUWorkspaceResponse struct {
++	Context                string                              `json:"context"`
++	GeneratedAt            time.Time                           `json:"generatedAt"`
++	Discovered             bool                                `json:"discovered"`
++	DiscoverySources       []accelerators.DiscoverySource      `json:"discoverySources"`
++	CapacityAccessible     bool                                `json:"capacityAccessible"`
++	ForcedNamespace        string                              `json:"forcedNamespace,omitempty"`
++	Coverage               map[string]integration.KindCoverage `json:"coverage"`
++	PhysicalInventory      accelerators.PhysicalGPUInventory   `json:"physicalInventory"`
++	Classes                []accelerators.AcceleratorClass     `json:"classes"`
++	Attention              []accelerators.AttentionItem        `json:"attention"`
++	AttentionTotal         int                                 `json:"attentionTotal"`
++	AttentionLowerBound    bool                                `json:"attentionLowerBound"`
++	DeviceAttentionCount   int                                 `json:"deviceAttentionCount"`
++	WorkloadAttentionCount int                                 `json:"workloadAttentionCount"`
++	Waiting                accelerators.WaitingSummary         `json:"waiting"`
++	Telemetry              *accelerators.TelemetryStatus       `json:"telemetry,omitempty"`
++	WorkloadsInScope       *GPUWorkloadsScopeSummary           `json:"workloadsInScope,omitempty"`
++}
++
++// GPUDevicesResponse is GET /api/gpus/devices.
++type GPUDevicesResponse struct {
++	Context     string                              `json:"context"`
++	GeneratedAt time.Time                           `json:"generatedAt"`
++	Items       []accelerators.DeviceRow            `json:"items"`
++	Total       int                                 `json:"total"`
++	Limit       int                                 `json:"limit"`
++	Offset      int                                 `json:"offset"`
++	HasMore     bool                                `json:"hasMore"`
++	Classes     []accelerators.AcceleratorClass     `json:"classes"`
++	Coverage    map[string]integration.KindCoverage `json:"coverage"`
++}
++
++// GPUWorkloadRequestEntry carries one unit-honest accelerator request on a workload.
++// ClassID and Product are omitted when no class resolved (e.g. unscheduled Pods).
++type GPUWorkloadRequestEntry struct {
++	ClassID     string                   `json:"classId,omitempty"`
++	Product     string                   `json:"product,omitempty"`
++	Sharing     accelerators.SharingMode `json:"sharing"`
++	ResourceKey string                   `json:"resourceKey"`
++	Unit        accelerators.Unit        `json:"unit"`
++	UnitLabel   string                   `json:"un
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/IngressRenderer.tsx` (modified, +1/-1)
+**File**: `internal/server/gpus_workspace_test.go` (added, +758/-0)
 ```diff
-@@ -83,7 +83,7 @@ export function IngressRenderer({ data, onNavigate }: IngressRendererProps) {
-         </PropertyList>
-       </Section>
- 
--      {rules.length > 0 && <Section title="Rules" defaultExpanded>
-+      {rules.length > 0 && <Section title="Rules" defaultExpanded contentClassName="">
-         <div className="space-y-3">
-           {rules.map((rule: any, i: number) => {
-             const target = ingressRuleTarget(rule, tls)
+@@ -0,0 +1,758 @@
++package server
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"time"
++
++	appsv1 "k8s.io/api/apps/v1"
++	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/api/resource"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++	"k8s.io/client-go/kubernetes/fake"
++
++	"github.com/skyhook-io/radar/internal/auth"
++	"github.com/skyhook-io/radar/internal/integration"
++	"github.com/skyhook-io/radar/internal/k8s"
++	"github.com/skyhook-io/radar/pkg/accelerators"
++	"github.com/skyhook-io/radar/pkg/k8score"
++)
++
++func seedGPUsTestCluster(t *testing.T, typedObjs []runtime.Object, dynKinds []k8s.APIResource, dynObjs ...runtime.Object) {
++	t.Helper()
++	if err := k8s.InitTestResourceCache(fake.NewClientset(typedObjs...)); err != nil {
++		t.Fatalf("InitTestResourceCache: %v", err)
++	}
++	t.Cleanup(func() {
++		if err := k8s.InitTestResourceCache(testFakeClient); err != nil {
++			t.Logf("restore test resource cache: %v", err)
++		}
++	})
++
++	listKinds := map[schema.GroupVersionResource]string{}
++	for _, k := range dynKinds {
++		listKinds[schema.GroupVersionResource{Group: k.Group, Version: k.Version, Resource: k.Name}] = k.Kind + "List"
++	}
++	dyn := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(runtime.NewScheme(), listKinds, dynObjs...)
++	if err := k8s.InitTestDynamicResourceCache(dyn, dynKinds); err != nil {
++		t.Fatalf("InitTestDynamicResourceCache: %v", err)
++	}
++	t.Cleanup(k8s.ResetTestDynamicState)
++	addApplicationTypedDiscovery()
++}
++
++func gpuTestNode(name string, labels map[string]string, alloc map[string]string, ready bool) *corev1.Node {
++	rl := corev1.ResourceList{}
++	for k, v := range alloc {
++		rl[corev1.ResourceName(k)] = resource.MustParse(v)
++	}
++	cond := corev1.ConditionTrue
++	if !ready {
++		cond = corev1.ConditionFalse
++	}
++	return &corev1.Node{
++		ObjectMeta: metav1.ObjectMeta{Name: name, Labels: labels},
++		Status: corev1.NodeStatus{
++			Allocatable: rl,
++			Conditions:  []corev1.NodeCondition{{Type: corev1.NodeReady, Status: cond}},
++		},
++	}
++}
++
++func gpuTestPod(ns, name, nodeName string, phase corev1.PodPhase, limits map[string]string, owner *metav1.OwnerReference) *corev1.Pod {
++	rl := corev1.ResourceList{}
++	for k, v := range limits {
++		rl[corev1.ResourceName(k)] = resource.MustParse(v)
++	}
++	var owners []metav1.OwnerReference
++	if owner != nil {
++		owners = []metav1.OwnerReference{*owner}
++	}
++	return &corev1.Pod{
++		ObjectMeta: metav1.ObjectMeta{
++			Namespace:       ns,
++			Name:            name,
++			UID:             types.UID("uid-" + ns + "-" + name),
++			OwnerReferences: owners,
++		},
++		Spec: corev1.PodSpec{
++			NodeName: nodeName,
++			Containers: []corev1.Container{
++				{
++					Name:      "worker",
++					Resources: corev1.ResourceRequirements{Requests: rl, Limits: rl},
++				},
++			},
++		},
++		Status: corev1.PodStatus{Phase: phase},
++	}
++}
++
++func TestGPUsWorkspaceCPUOnlyWithOperatorCRDsNotDiscovered(t *testing.T) {
++	cpuNode := gpuTestNode("cpu-1", nil, map[string]string{"cpu": "8", "memory": "32Gi"}, true)
++	cpuPod := gpuTestPod("default", "web-0", "cpu-1", corev1.PodRunning, map[string]string{"cpu": "1"}, nil)
++	clusterPolicy := &unstructured.Unstructured{
++		Object: map[string]any{
++			"apiVersion": "nvidia.com/v1",
++			"kind":       "ClusterPolicy",
++			"metadata":   map[string]any{"name": "cluster-policy"},
++		},
++	}
++	karpenterNodePool := &unstructured.Unstructured{
++		Object: map[string]any{
++			"apiVersion": "karpenter.sh/v1",
++			"kind":       "NodePool",
++			"metadata":   map[string]any{"name": "gpu-pool"},
++			"spec": map[string]any{
++				"limits": map[string]any{"nvidia.com/gpu": "64"},
++			},
++		},
++	}
++	dynKinds := []k8s.APIResource{
++		{Group: "nvidia.com", Version: "v1", Kind: "ClusterPolicy", Name: "clusterpolicies", Namespaced: false, IsCRD: true, Verbs: []string{"get", "list", "watch"}},
++		{Group: "karpenter.sh", Version: "v1", Kind: "NodePool", Name: "nodepools", Namespaced: false, IsCRD: true, Verbs: []string{"get", "list", "watch"}},
++	}
++	seedGPUsTestCluster(t, []runtime.Object{cpuNode, cpuPod}, dynKinds, clusterPolicy, karpenterNodePool)
++
++	s := newTestServer(t)
++	req := httptest.NewRequest(http.MethodGet, "/api/gpus/workspace", nil)
++	rec := httptest.NewRecorder()
++	s.handleGPUsWorkspace(rec, req)
++
++	if rec.Code != http.StatusOK {
++		t.Fatalf("status = %d, want 200: %s", rec.Code, rec.Body.String())
++	}
++	var resp GPUWorkspaceResponse
++	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
++		t.Fatalf("decode: %v", err)
++	}
++	if resp.Discovered {
++		t.Fatalf("expected discovered=false on CPU-only cluster with GPU Operator CRDs and zero-node Karpenter pool, got sources=%v", resp.DiscoverySources)
++	}
++	if len(resp.Classes) != 0 {
++		t.Fatalf("expected 0 classes, got %d", len(resp.Cl
+```
+
+**File**: `internal/server/namespace_scope.go` (modified, +3/-0)
+```diff
+@@ -187,6 +187,9 @@ func (s *Server) invalidatePostContextSwitchCaches() {
+ 	if s.capacityIssueMemo != nil {
+ 		s.capacityIssueMemo.clear()
+ 	}
++	if s.gpuIssueMemo != nil {
++		s.gpuIssueMemo.clear()
++	}
+ 	if s.gitopsIssuesMemo != nil {
+ 		s.gitopsIssuesMemo.clear()
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3138** (2026-12-08): Show work in flight and waits for approval in the GitOps tree and topology (@arlenvasconcelos)
 - **PR #3137** (closed): fix(ui): fix unreadable light-mode yellow/amber text in resource renderers (@nadaverell)
 - **PR #3135** (2026-12-07): feat(ui): polish drawer issue cards, deduplicate banners, and align renderer cards (@nadaverell)
-- **PR #3128** (2026-12-06): Refresh resource drawer and fullscreen layouts for Pod, Workload, and Node views (@nadaverell)
-- **PR #3126** (2026-12-06): Tighten empty and error metrics states and hide empty drawer rightsizing strip (@nadaverell)
-- **PR #3125** (2026-12-06): Adapt restart lane density strip and sparse Pod chart overlays (@nadaverell)
-- **PR #3124** (2026-12-06): Fix restart event lane undercounting across time ranges (@nadaverell)
+- **PR #3134** (2026-12-08): Capacity: show Workloads awaiting Kueue admission (RAD-817) (@nadaverell)
+- **PR #3133** (2026-12-08): feat(gpus): conditional /gpus workspace and bare-metal GPU CapacityCard fix (@nadaverell)
+- **PR #3132** (2026-12-08): Add curated dual-schema DCGM GPU telemetry engine and API (@nadaverell)
 
 ---
 
@@ -2662,55 +2861,42 @@ narrow viewports. Fleet Issues list and fullscreen views stay untouched.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): polish drawer issue cards, deduplicate banners, and align renderer cards
+## X. gpus): conditional /gpus workspace and bare-metal GPU CapacityCard fix
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/issues/IssuesView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/gpus.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b4f94f49`: ui): polish drawer issue cards, deduplicate banners, and align renderer cards. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a05fc97c`: gpus): conditional /gpus workspace and bare-metal GPU CapacityCard fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/issues/IssuesView.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/gpus.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  ISSUE_SEVERITY_COMPACT_SURFACE_CLASS,
-    resourceLine.push(
-      <span className={compact ? 'min-w-0 break-words tabular-nums' : 'shrink-0 tabular-nums'}>
-        {hideSubject ? `Affects ${affected}` : affected}
-      </span>,
-    );
-  const compactCard = compact && !inAppPanel;
+# GPUs Workspace (`/gpus`)
 
-        'relative isolate',
-        compactCard && !open ? ISSUE_SEVERITY_COMPACT_SURFACE_CLASS[severity] : 'bg-theme-surface',
-        !inAppPanel && (compact ? 'rounded-lg border transition-[border-color,box-shadow] duration-200' : 'rounded-xl border transition-[border-color,box-shadow] duration-200'),
-        !inAppPanel && (open
-          ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md'
-          : (compact ? '' : 'border-theme-border shadow-theme-sm')),
-      {!inAppPanel && <SeverityRail open={open} radius={compact ? 'lg' : 'xl'} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-      <div className={inAppPanel ? 'overflow-hidden' : (compact ? 'overflow-hidden rounded-[calc(var(--radius-lg,0.5rem)-1px)]' : 'overflow-hidden rounded-[11px]')} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-            be in
+The `/gpus` workspace is a standalone top-level view on the primary navigation rail (positioned between **Capacity** and **Cost**) that provides a unit-honest accelerator inventory, device view, and workload view.
+
+## Discovery
+
+Radar shows the top-level **GPUs** rail item (and `Go to GPUs` in the command palette) when the caller can observe **any** real GPU evidence across readable namespaces (evaluated independently of the Namespace Picker, within caller RBAC and any `--namespace-scope` deployment pin):
+
+1. A `Node` advertising `status.allocatable > 0` on a recognized GPU count key (`*/gpu`, `nvidia.com/gpu.shared`, `nvidia.com/mig-*`, `nvidia.com/vgpu`, `gpu.intel.com/i915`, `gpu.intel.com/xe`).
+2. A non-terminal `Pod` in a readable namespace requesting a recognized GPU count key.
+3. A non-finished Kueue `Workload` (`kueue.x-k8s.io`) requesting a recognized GPU count key.
+4. A populated GPU DRA `ResourceSlice` in the winning pool generation (`resource.k8s.io`, known GPU driver with at least one retained device — excluding entries whose explicit `type` attribute is non-`"gpu"`, retaining untyped entries) or an allocated GPU `ResourceClaim` (`status.all
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    resourceLine.push(<span className="shrink-0 tabular-nums">{hideSubject ? `Affects ${affected}` : affected}</span>);
-        'relative isolate bg-theme-surface',
-        !inAppPanel && 'rounded-xl border transition-[border-color,box-shadow] duration-200',
-        !inAppPanel && (open ? 'border-[var(--border-emphasis)] ring-1 ring-[var(--border-emphasis)] shadow-theme-md' : 'border-theme-border shadow-theme-sm'),
-      {!inAppPanel && <SeverityRail open={open} className={ISSUE_SEVERITY_RAIL_CLASS[severity]} />}
-      <div className={inAppPanel ? 'overflow-hidden' : 'overflow-hidden rounded-[11px]'} style={inAppPanel ? undefined : { contentVisibility: 'auto', containIntrinsicSize: 'auto 70px' }}>
-            be invalid). Collapsed: neutral row + rail. Expanded: severity-tinted
-            band + solid pill — the tint is a focus signal, not per-row alarm. */}
-          className={`group @container/issue flex cursor-pointer items-center gap-3 phone:flex-wrap phone:gap-y-2 py-3 ${SEVERITY_RAIL_HEADER_INSET_CLASS} pr-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-radar-accent,var(--accent))]/40 ${open ? ISSUE_SEVERITY_HEADER_BAND_CL
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b4f94f49` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a05fc97c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

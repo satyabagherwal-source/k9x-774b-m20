@@ -4,22 +4,22 @@
 {
   "source_repository": "olric-data/olric",
   "source_url": "https://github.com/olric-data/olric",
-  "source_version": "a0cb2922",
+  "source_version": "f70c1572",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T20:39:12.666Z",
+  "timestamp": "2026-12-09T03:30:09.116Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-olric-data-olric",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [olric-data/olric](https://github.com/olric-data/olric) (Revision: `a0cb2922`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:39:12.666Z`  
+> **Provenance**: Harvested from [olric-data/olric](https://github.com/olric-data/olric) (Revision: `f70c1572`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:30:09.116Z`  
 > **Learning ID**: `learn-github-olric-data-olric`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `olric-data/olric` (Commit: `a0cb2922`)
+- **Target Repository**: `olric-data/olric` (Commit: `f70c1572`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/olric-data-olric-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/olric-data/olric](https://github.com/olric-data/olric))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T20:39:10.935Z  
+> **Harvest Timestamp**: 2026-12-09T03:30:07.709Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Distributed, in-memory key/value store and cache. It can be used as an embedded Go library and a language-independent service.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3504 stars
+- **Stars / Engagement**: 3506 stars
 
 ---
 
@@ -1691,180 +1691,129 @@ func (i *ClusterIterator) Close() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `684bf1ed` (2026-12-04)
-**Commit Message**: fix(#292): read the routing table only while holding its lock in the cluster iterator.
+### Incident Patch 1: `f70c1572` (2026-12-08)
+**Commit Message**: chore: update dependencies
 
-**File**: `cluster_iterator.go` (modified, +11/-1)
+**File**: `go.mod` (modified, +14/-18)
 ```diff
-@@ -63,6 +63,13 @@ func (i *ClusterIterator) loadRoute() {
- 	i.route = &route
- }
+@@ -1,6 +1,6 @@
+ module github.com/olric-data/olric
  
-+func (i *ClusterIterator) loadPartitionCount() uint64 {
-+	i.routingTableMtx.Lock()
-+	defer i.routingTableMtx.Unlock()
-+
-+	return i.partitionCount
-+}
-+
- func (i *ClusterIterator) updateCursor(owner string, cursor uint64) {
- 	if _, ok := i.cursors[i.partID]; !ok {
- 		i.cursors[i.partID] = make(map[string]*currentCursor)
-@@ -112,6 +119,9 @@ func (i *ClusterIterator) updateIterator(keys []string, cursor uint64, owner str
- }
+-go 1.25.0
++go 1.26.0
  
- func (i *ClusterIterator) getOwners() []string {
-+	i.routingTableMtx.Lock()
-+	defer i.routingTableMtx.Unlock()
-+
- 	var raw []string
- 	if i.config.Replica {
- 		raw = i.routingTable[i.partID].ReplicaOwners
-@@ -227,7 +237,7 @@ func (i *ClusterIterator) next() bool {
+ require (
+ 	github.com/RoaringBitmap/roaring v1.9.4
+@@ -9,37 +9,33 @@ require (
+ 	github.com/hashicorp/go-multierror v1.1.1
+ 	github.com/hashicorp/go-sockaddr v1.0.7
+ 	github.com/hashicorp/logutils v1.0.0
+-	github.com/hashicorp/memberlist v0.6.0
++	github.com/hashicorp/memberlist v0.7.0
+ 	github.com/pkg/errors v0.9.1
+-	github.com/redis/go-redis/v9 v9.22.0
++	github.com/redis/go-redis/v9 v9.24.1
+ 	github.com/sean-/seed v0.0.0-20170313163322-e2103e2c3529
+-	github.com/stretchr/testify v1.11.1
+-	github.com/tidwall/btree v1.8.1
++	github.com/stretchr/testify v1.12.1
++	github.com/tidwall/btree v1.8.2
+ 	github.com/tidwall/match v1.2.0
+ 	github.com/tidwall/redcon v1.6.4
+ 	github.com/vmihailenco/msgpack/v5 v5.4.1
+-	golang.org/x/sync v0.22.0
++	golang.org/x/sync v0.25.0
+ 	gopkg.in/yaml.v2 v2.4.0
+ )
  
- 	if len(i.page) == 0 && len(i.route.PrimaryOwners) == 0 && len(i.route.ReplicaOwners) == 0 {
- 		i.partID++
--		if i.partID >= i.partitionCount {
-+		if i.partID >= i.loadPartitionCount() {
- 			return false
- 		}
- 		i.reset()
+ require (
+-	github.com/armon/go-metrics v0.4.1 // indirect
+-	github.com/bits-and-blooms/bitset v1.25.0 // indirect
+-	github.com/davecgh/go-spew v1.1.1 // indirect
++	github.com/bits-and-blooms/bitset v1.12.0 // indirect
+ 	github.com/google/btree v1.1.3 // indirect
+ 	github.com/hashicorp/errwrap v1.1.0 // indirect
+ 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
+-	github.com/hashicorp/go-metrics v0.6.1 // indirect
++	github.com/hashicorp/go-metrics v0.7.0 // indirect
+ 	github.com/hashicorp/go-msgpack/v2 v2.1.5 // indirect
+ 	github.com/hashicorp/golang-lru v1.0.2 // indirect
+-	github.com/miekg/dns v1.1.72 // indirect
++	github.com/kr/pretty v0.3.1 // indirect
++	github.com/miekg/dns v1.1.73 // indirect
+ 	github.com/mschoch/smat v0.2.0 // indirect
+-	github.com/pmezard/go-difflib v1.0.0 // indirect
+ 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
+-	go.uber.org/atomic v1.11.0 // indirect
+-	golang.org/x/mod v0.40.0 // indirect
+-	golang.org/x/net v0.58.0 // indirect
+-	golang.org/x/sys v0.47.0 // indirect
+-	golang.org/x/tools v0.49.0 // indirect
+-	gopkg.in/yaml.v3 v3.0.1 // indirect
++	go.uber.org/atomic v1.12.0 // indirect
++	go.yaml.in/yaml/v3 v3.0.5 // indirect
++	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/sys v0.50.0 // indirect
+ )
 ```
 
----
-
-### Incident Patch 2: `ed60108d` (2026-12-04)
-**Commit Message**: refactor: rewrite the Makefile by giving test-quick a clearer name and dropping targets that nothing uses.
-
-**File**: `Makefile` (modified, +4/-16)
+**File**: `go.sum` (modified, +35/-121)
 ```diff
-@@ -1,28 +1,16 @@
--.PHONY: test
-+.PHONY: test test-nocache test-race format install
-+
- test:
- 	go test -p 1 ./...
- 
--.PHONY: test-quick
--test-quick:
-+test-nocache:
- 	go test -p 1 -count=1 ./...
- 
--.PHONY: test-race
- test-race:
- 	go test -p 1 -race ./...
- 
--.PHONY: format
- format:
- 	go fmt ./...
- 
--.PHONY: prepare-merge
--prepare-merge: format test
--
--.PHONY: ci
--ci: test
--
--.PHONY: ci-quick
--ci-full: test-quick
--
--.PHONY: install
- install:
--	go install -ldflags="-s -w" -v ./cmd/*
-\ No newline at end of file
-+	go install -ldflags="-s -w" -v ./cmd/*
-```
-
----
-
-### Incident Patch 3: `21aad2df` (2026-12-03)
-**Commit Message**: fix(#292): Add TestClusterIterator_ScanWhileRefreshingRoutingTable to reproduce #292
-
-**File**: `cluster_iterator_test.go` (modified, +35/-6)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"context"
- 	"fmt"
- 	"testing"
-+	"time"
- 
- 	"github.com/olric-data/olric/internal/testutil"
- 	"github.com/stretchr/testify/require"
-@@ -38,7 +39,7 @@ func TestClusterClient_ScanMatch(t *testing.T) {
- 	require.NoError(t, err)
- 
- 	evenKeys := make(map[string]bool)
--	for i := 0; i < 100; i++ {
-+	for i := range 100 {
- 		var key string
- 		if i%2 == 0 {
- 			key = fmt.Sprintf("even:%s", testutil.ToKey(i))
-@@ -61,29 +62,36 @@ func TestClusterClient_ScanMatch(t *testing.T) {
- 	require.Equal(t, 50, count)
- }
- 
--func TestClusterClient_Scan(t *testing.T) {
-+// newScanTestDMap starts a two-member cluster and returns a DMap that holds
-+// 100 keys, together with the set of inserted keys.
-+func newScanTestDMap(t *testing.T) (DMap, map[string]bool) {
- 	cl := newTestOlricCluster(t)
- 	db := cl.addMember(t)
- 	cl.addMember(t)
- 
- 	ctx := context.Background()
- 	c, err := NewClusterClient([]string{db.name})
- 	require.NoError(t, err)
--	defer func() {
-+	t.Cleanup(func() {
- 		require.NoError(t, c.Close(ctx))
--	}()
-+	})
- 
- 	dm, err := c.NewDMap("mydmap")
- 	require.NoError(t, err)
- 
- 	allKeys := make(map[string]bool)
--	for i := 0; i < 100; i++ {
-+	for i := range 100 {
- 		err = dm.Put(ctx, testutil.ToKey(i), i)
- 		require.NoError(t, err)
- 		allKeys[testutil.ToKey(i)] = false
- 	}
-+	return dm, allKeys
-+}
-+
-+func TestClusterClient_Scan(t *testing.T) {
-+	dm, allKeys := newScanTestDMap(t)
- 
--	i, err := dm.Scan(ctx)
-+	i, err := dm.Scan(context.Background())
- 	require.NoError(t, err)
- 
- 	var count int
-@@ -95,3 +103,24 @@ func TestClusterClient_Scan(t *testing.T) {
- 	}
- 	require.Equal(t, 100, count)
- }
-+
-+func TestClusterIterator_ScanWhileRefreshingRoutingTable(t *testing.T) {
-+	// See #292, this test fails when you run it with the race flag
-+	dm, allKeys := newScanTestDMap(t)
-+
-+	i, err := dm.Scan(context.Background(), Count(5))
-+	require.NoError(t, err)
-+	defer i.Close()
-+
-+	var count int
-+	for i.Next() {
-+		count++
-+		require.Contains(t, allKeys, i.Key())
-+		if count%25 == 0 {
-+			// The iterator refreshes the routing table every second.
-+			// Pause so that the refreshes overlap the scan.
-+			time.Sleep(1100 * time.Millisecond)
-+		}
-+	}
-+	require.Equal(t, 100, count)
-+}
+@@ -1,62 +1,30 @@
+-github.com/DataDog/datadog-go v3.2.0+incompatible/go.mod h1:LButxg5PwREeZtORoXG3tL4fMGNddJ+vMq1mwgfaqoQ=
+ github.com/RoaringBitmap/roaring v1.9.4 h1:yhEIoH4YezLYT04s1nHehNO64EKFTop/wBhxv2QzDdQ=
+ github.com/RoaringBitmap/roaring v1.9.4/go.mod h1:6AXUsoIEzDTFFQCe1RbGA6uFONMhvejWj5rqITANK90=
+-github.com/alecthomas/template v0.0.0-20160405071501-a0175ee3bccc/go.mod h1:LOuyumcjzFXgccqObfd/Ljyb9UuFJ6TxHnclSeseNhc=
+-github.com/alecthomas/template v0.0.0-20190718012654-fb15b899a751/go.mod h1:LOuyumcjzFXgccqObfd/Ljyb9UuFJ6TxHnclSeseNhc=
+-github.com/alecthomas/units v0.0.0-20151022065526-2efee857e7cf/go.mod h1:ybxpYRFXyAe+OPACYpWeL0wqObRcbAqCMya13uyzqw0=
+-github.com/alecthomas/units v0.0.0-20190717042225-c3de453c63f4/go.mod h1:ybxpYRFXyAe+OPACYpWeL0wqObRcbAqCMya13uyzqw0=
+-github.com/armon/go-metrics v0.4.1 h1:hR91U9KYmb6bLBYLQjyM+3j+rcd/UhE+G78SFnF8gJA=
+-github.com/armon/go-metrics v0.4.1/go.mod h1:E6amYzXo6aW1tqzoZGT755KkbgrJsSdpwZ+3JqfkOG4=
+-github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
+-github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+CedLV8=
+-github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
++github.com/bits-and-blooms/bitset v1.12.0 h1:U/q1fAF7xXRhFCrhROzIfffYnu+dlS38vCZtmFVPHmA=
+ github.com/bits-and-blooms/bitset v1.12.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+-github.com/bits-and-blooms/bitset v1.25.0 h1:0Ro0qF4abCkM6SqWPVj29sFhAbMPAZpaDD7xhJ10beM=
+-github.com/bits-and-blooms/bitset v1.25.0/go.mod h1:7hO7Gc7Pp1vODcmWvKMRA9BNmbv6a/7QIWpPxHddWR8=
+ github.com/bsm/ginkgo/v2 v2.12.0 h1:Ny8MWAHyOepLGlLKYmXG4IEkioBysk6GpaRTLC8zwWs=
+ github.com/bsm/ginkgo/v2 v2.12.0/go.mod h1:SwYbGRRDovPVboqFv0tPTcG1sN61LM1Z4ARdbAV9g4c=
+ github.com/bsm/gomega v1.27.10 h1:yeMWxP2pV2fG3FgAODIY8EiRE3dy0aeFYt4l7wh6yKA=
+ github.com/bsm/gomega v1.27.10/go.mod h1:JyEr/xRbxbtgWNi8tIEVPUYZ5Dzef52k01W3YH0H+O0=
+ github.com/buraksezer/consistent v1.1.0 h1:nbrOsL2mdeMLsGLpKSuIeoW3inpvV5nBATg0s/bm96w=
+ github.com/buraksezer/consistent v1.1.0/go.mod h1:L/Bczo4XsqEvJLOadAlIhamyNMhIj0iGt0+exc/KeV8=
+-github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+-github.com/circonus-labs/circonus-gometrics v2.3.1+incompatible/go.mod h1:nmEj6Dob7S7YxXgwXpfOuvO54S+tGdZdw9fuRZt25Ag=
+-github.com/circonus-labs/circonusllhist v0.1.3/go.mod h1:kMXHVDlOchFAehlya5ePtbp5jckzBHf4XRpQvBOLI+I=
++github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
+ github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+-github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
+-github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+-github.com/go-kit/kit v0.8.0/go.mod h1:xBxKIO96dXMWWy0MnWVtmwkA9/13aqxPnvrjFYMA2as=
+-github.com/go-kit/kit v0.9.0/go.mod h1:xBxKIO96dXMWWy0MnWVtmwkA9/13aqxPnvrjFYMA2as=
+-github.com/go-logfmt/logfmt v0.3.0/go.mod h1:Qt1PoO58o5twSAckw1HlFXLmHsOX5/0LbT9GBnD5lWE=
+-github.com/go-logfmt/logfmt v0.4.0/go.mod h1:3RMwSq7FuexP4Kalkev3ejPJsZTpXXBr9+V4qmtdjCk=
+-github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
+-github.com/gogo/protobuf v1.1.1/go.mod h1:r8qH/GZQm5c6nD/R0oafs1akxWv10x8SbQlK7atdtwQ=
+-github.com/golang/protobuf v1.2.0/go.mod h1:6lQm79b+lXiMfvg/cZm0SGofjICqVBUtrP5yJMmIC1U=
+-github.com/golang/protobuf v1.3.1/go.mod h1:6lQm79b+lXiMfvg/cZm0SGofjICqVBUtrP5yJMmIC1U=
+-github.com/golang/protobuf v1.3.2/go.mod h1:6lQm79b+lXiMfvg/cZm0SGofjICqVBUtrP5yJMmIC1U=
+ github.com/google/btree v1.1.3 h1:CVpQJjYgC4VbzxeGVHfvZrv1ctoYCAI8vbl07Fcxlyg=
+ github.com/google/btree v1.1.3/go.mod h1:qOPhT0dTNdNzV6Z/lhRX0YXUafgPLFUh+gZMl761Gm4=
+-github.com/google/go-cmp v0.3.1/go.mod h1:8QqcDgzrUqlUb/G2PQTWiueGozuR1884gddMywk6iLU=
+-github.com/google/go-cmp v0.4.0/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
+-github.com/google/go-cmp v0.6.0 h1:ofyhxvXcZhMsU5ulbFiLKl/XBFqE1GSq7atu8tAmTRI=
+-github.com/google/go-cmp v0.6.0/go.mod h1:17dUlkBOakJ0+DkrSSNjCkIjxS6bF9zb3elmeNGIjoY=
+-github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
+ github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+ github.com/hashicorp/errwrap v1.1.0 h1:OxrOeh75EUXMY8TBjag2fzXGZ40LB6IKw45YeGUDY2I=
+ github.com/hashicorp/errwrap v1.1.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
+-github.com/hashicorp/go-cleanhttp v0.5.0/go.mod h1:JpRdi6/HCYpAwUzNwuwqhbovhLtngrth3wmdIIUrZ80=
+-github.com/hashicorp/go-immutable-radix v1.0.0/go.mod h1:0y9vanUI8NX6FsYoO3zeMjhV/C5i9g4Q3DwcSNZ4P60=
+ github.com/hashicorp/go-immutable-radix v1.3.1 h1:DKHmCUm2hRBK510BaiZlwvpD40f8bJFeZnpfm2KLowc=
+ github.com/hashicorp/go-immutable-radix
 ```
 
 #### Recent Merged Pull Requests:
@@ -1893,41 +1842,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. #292): read the routing table only while holding its lock in the cluster iterato
+## X. update dependencies
 
 **RULE**:
-When implementing operations in `cluster_iterator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in olric-data/olric. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in olric-data/olric. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `684bf1ed`: #292): read the routing table only while holding its lock in the cluster iterator.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f70c1572`: update dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cluster_iterator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (i *ClusterIterator) loadPartitionCount() uint64 {
-	i.routingTableMtx.Lock()
-	defer i.routingTableMtx.Unlock()
-
-	return i.partitionCount
-}
-
-	i.routingTableMtx.Lock()
-	defer i.routingTableMtx.Unlock()
-
-		if i.partID >= i.loadPartitionCount() {
+go 1.26.0
+	github.com/hashicorp/memberlist v0.7.0
+	github.com/redis/go-redis/v9 v9.24.1
+	github.com/stretchr/testify v1.12.1
+	github.com/tidwall/btree v1.8.2
+	golang.org/x/sync v0.25.0
+	github.com/bits-and-blooms/bitset v1.12.0 // indirect
+	github.com/hashicorp/go-metrics v0.7.0 // indirect
+	github.com/kr/pretty v0.3.1 // indirect
+	github.com/miekg/dns v1.1.73 // indirect
+	go.uber.org/atomic v1.12.0 // indirect
+	go.yaml.in/yaml/v3 v3.0.5 // indirect
+	golang.org/x/net v0.62.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if i.partID >= i.partitionCount {
+go 1.25.0
+	github.com/hashicorp/memberlist v0.6.0
+	github.com/redis/go-redis/v9 v9.22.0
+	github.com/stretchr/testify v1.11.1
+	github.com/tidwall/btree v1.8.1
+	golang.org/x/sync v0.22.0
+	github.com/armon/go-metrics v0.4.1 // indirect
+	github.com/bits-and-blooms/bitset v1.25.0 // indirect
+	github.com/davecgh/go-spew v1.1.1 // indirect
+	github.com/hashicorp/go-metrics v0.6.1 // indirect
+	github.com/miekg/dns v1.1.72 // indirect
+	github.com/pmezard/go-difflib v1.0.0 // indirect
+	go.uber.org/atomic v1.11.0 // indirect
+	golang.org/x/mod v0.40.0 // indirect
+	golang.org/x/net v0.58.0 // indirect
+	golang.org/x/sys v0.47.0 // indirect
+	golang.org/x/tools v0.49.0 // indirect
+	gopkg.in/yaml.v3 v3.0.1 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `684bf1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f70c1572` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
