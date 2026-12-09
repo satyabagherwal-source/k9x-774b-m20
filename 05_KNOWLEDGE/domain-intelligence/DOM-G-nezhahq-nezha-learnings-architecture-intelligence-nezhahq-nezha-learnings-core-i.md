@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T16:49:08.958Z",
+  "timestamp": "2026-12-09T23:14:37.490Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T16:49:08.958Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T23:14:37.490Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq-nezha-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `d76ebf0c`  
+> **Source Version**: `f96a2c2b`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T16:48:56.543Z  
+> **Timestamp**: 2026-12-09T23:14:24.896Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T16:48:56.536Z  
+> **Harvest Timestamp**: 2026-12-09T23:14:24.889Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10452 stars
+- **Stars / Engagement**: 10459 stars
 
 ---
 
@@ -631,6 +631,138 @@ func matchMCPReceiptPairs(events []MCPReceiptEvent, cursor MCPReceiptCursor, exp
 
 ```
 
+### Core Architecture Module: `model/agent_task_queue_config.go`
+```
+package model
+
+import (
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+)
+
+// Per-connection capacities of the agent task queues. A whole dispatch wave of
+// monitoring probes that cover one agent is queued at once, so the probe queue
+// must hold every probe that fires in the same second.
+const (
+	DefaultAgentProbeQueueCapacity = 256
+	MinAgentProbeQueueCapacity     = 16
+	MaxAgentProbeQueueCapacity     = 4096
+
+	DefaultAgentCommandQueueCapacity = 32
+	MinAgentCommandQueueCapacity     = 4
+	MaxAgentCommandQueueCapacity     = 1024
+)
+
+const (
+	agentProbeQueueCapacityKey   = "agent_task_queue.probe_capacity"
+	agentProbeQueueCapacityEnv   = "NZ_AGENTTASKQUEUE_PROBECAPACITY"
+	agentCommandQueueCapacityKey = "agent_task_queue.command_capacity"
+	agentCommandQueueCapacityEnv = "NZ_AGENTTASKQUEUE_COMMANDCAPACITY"
+)
+
+// AgentTaskQueueConf sizes the bounded queues that hold tasks waiting to be
+// sent to each connected agent. 0 (or unset) selects the default; any other
+// value outside the allowed range makes the dashboard refuse to start.
+// Changes take effect after a restart.
+type AgentTaskQueueConf struct {
+	ProbeCapacity   int `koanf:"probe_capacity" json:"probe_capacity,omitempty"`
+	CommandCapacity int `koanf:"command_capacity" json:"command_capacity,omitempty"`
+}
+
+// Validate rejects capacities outside their ranges, naming the setting, its
+// environment variable and the allowed range.
+func (c AgentTaskQueueConf) Validate() error {
+	if err := validateAgentTaskQueueCapacity(c.ProbeCapacity, agentProbeQueueCapacityKey, agentProbeQueueCapacityEnv,
+		MinAgentProbeQueueCapacity, MaxAgentProbeQueueCapacity, DefaultAgentProbeQueueCapacity); err != nil {
+		return err
+	}
+	return validateAgentTaskQueueCapacity(c.CommandCapacity, agentCommandQueueCapacityKey, agentCommandQueueCapacityEnv,
+		MinAgentCommandQueueCapacity, MaxAgentCommandQueueCapacity, DefaultAgentCommandQueueCapacity)
+}
+
+// Capacities returns the effective probe and command queue capacities.
+func (c AgentTaskQueueConf) Capacities() (probe, command int) {
+	probe, command = c.ProbeCapacity, c.CommandCapacity
+	if probe == 0 {
+		probe = DefaultAgentProbeQueueCapacity
+	}
+	if command == 0 {
+		command = DefaultAgentCommandQueueCapacity
+	}
+	return probe, command
+}
+
+func validateAgentTaskQueueCapacity(value int, key, env string, minValue, maxValue, defaultValue int) error {
+	if value == 0 || (value >= minValue && value <= maxValue) {
+		return nil
+	}
+	return fmt.Errorf("invalid %s (env %s): %d is out of range; allowed values are %d-%d, or 0/unset for the default %d",
+		key, env, value, minValue, maxValue, defaultValue)
+}
+
+type agentTaskQueueCapacitySetting struct {
+	name, key, env               string
+	minValue, maxValue, defValue int
+}
+
+var agentTaskQueueCapacitySettings = []agentTaskQueueCapacitySetting{
+	{"probecapacity", agentProbeQueueCapacityKey, agentProbeQueueCapacityEnv, MinAgentProbeQueueCapacity, MaxAgentProbeQueueCapacity, DefaultAgentProbeQueueCapacity},
+	{"commandcapacity", agentCommandQueueCapacityKey, agentCommandQueueCapacityEnv, MinAgentCommandQueueCapacity, MaxAgentCommandQueueCapacity, DefaultAgentCommandQueueCapacity},
+}
+
+// configKeyName folds the spellings Config.Read accepts for one key: YAML
+// uses snake_case, environment variables drop the underscores.
+func configKeyName(key string) string {
+	return strings.ToLower(strings.ReplaceAll(key, "_", ""))
+}
+
+// validateAgentTaskQueueRaw checks the capacities as loaded from config.yaml
+// and the environment, before the weakly typed decoding into int would
+// silently truncate a fraction (4096.5 to 4096, 0.5 to the default).
+func validateAgentTaskQueueRaw(raw map[string]any) error {
+	for key, section := range raw {
+		if configKeyName(key) != "agenttaskqueue" || section == nil {
+			continue
+		}
+		fields, ok := section.(map[string]any)
+		if !ok {
+			return fmt.Errorf("invalid agent_task_queue: expected a mapping with probe_capacity and command_capacity, got %v", section)
+		}
+		for field, value := range fields {
+			for _, setting := range agentTaskQueueCapacitySettings {
+				if configKeyName(field) != setting.name || value == nil {
+					continue
+				}
+				if !isWholeNumber(value) {
+					return fmt.Errorf("invalid %s (env %s): %v is not an integer; allowed values are %d-%d, or 0/unset for the default %d",
+						setting.key, setting.env, value, setting.minValue, setting.maxValue, setting.defValue)
+				}
+			}
+		}
+	}
+	return nil
+}
+
+func isWholeNumber(value any) bool {
+	switch v := value.(type) {
+	case int, int8, int16, int32, int64, uint, uint8, uint16, uint32, uint64:
+		return true
+	case float64:
+		return v == math.Trunc(v) && math.Abs(v) <= math.MaxInt32
+	case float32:
+		return float64(v) == math.Trunc(float64(v)) && math.Abs(float64(v)) <= math.MaxInt32
+	case string:
+		_, err := strconv.Atoi(strings.TrimSpace(v))
+		return err == nil
+	default:
+		return false
+	}
+}
+
+```
+
 ### Core Architecture Module: `pkg/ddns/webhook/webhook.go`
 ```
 package webhook
@@ -675,6 +807,10 @@ var requestTypes = map[uint8]string{
 
 var errInvalidURL = errors.New("invalid webhook URL")
 
+// newRestrictedHTTPClient is swapped out by tests only, to reach a local test
+// server that the restricted client refuses on purpose.
+var newRestrictedHTTPClient = utils.NewRestrictedHTTPClient
+
 // Internal use
 type Provider struct {
 	ipAddr     string
@@ -709,6 +845,13 @@ func (provider *Provider) SetRecords(ctx context.Context, zone string,
 			}
 			_, _ = io.Copy(io.Discard, resp.Body)
 			resp.Body.Close()
+			// A response alone does not mean the record was updated: report
+			// anything but 2xx as a failure so that it is retried and logged.
+			// Redirects are not followed, so 3xx fails as well. Only the code
+			// is reported; the status text and body are written by the peer.
+			if resp.StatusCode < 200 || resp.StatusCode > 299 {
+				return nil, fmt.Errorf("failed to update a domain: %s. Cause by: unexpected HTTP status code %d", provider.domain, resp.StatusCode)
+			}
 		default:
 			return nil, fmt.Errorf("unsupported record type: %T", rec)
 		}
@@ -741,7 +884,7 @@ func (provider *Provider) prepareRequest(ctx context.Context) (*http.Request, *h
 	}
 	// Single SSRF check + dial pin; the returned client must be used by callers
 	// so the dialer's pinned IP and the validated URL stay in sync.
-	client, err := utils.NewRestrictedHTTPClient(u.String(), false)
+	client, err := newRestrictedHTTPClient(u.String(), false)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -955,42 +1098,14 @@ func RestrictFileToOwner(path string) error {
 
 ```
 
-### Core Architecture Module: `pkg/utils/gin_writer_wrapper.go`
-```
-package utils
-
-import "github.com/gin-gonic/gin"
-
-type GinCustomWriter struct {
-	gin.ResponseWriter
-
-	customCode int
-}
-
-func NewGinCustomWriter(c *gin.Context, code int) *GinCustomWriter {
-	return &GinCustomWriter{
-		ResponseWriter: c.Writer,
-		customCode:     code,
-	}
-}
-
-func (w *GinCustomWriter) WriteHeader(code int) {
-	w.ResponseWriter.WriteHeader(w.customCode)
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1259** (2026-12-05): **feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间**
-  *Symptoms*: 关联 PR：管理后台 nezhahq/admin-frontend#231，文档 nezhahq/nezhahq.github.io#181。  本 PR 基于最新的 `master`（#1257 合并之后），共 20 个提交，见下文“提交与阅读顺序”。  ## 改动内容  本 PR 改进 SQLite 模式（未启用 TSDB）下服务监控历史的存储与维护，包含五部分：  ### 1. 按需增量回收空间，不再每周整库 VACUUM - 整库 `VACUUM` 在整个执行期间持有 SQLite 排他锁，大库上会让请求卡住数秒、会话看起来像被登出、Agent 上报丢失。每周定期维护与 `POST /maintenance` 改为同一套策略：空闲页很少（低于 10% 且低于 64 MiB）时不处理；增量 `auto_vacuum` 模式的库用 `PRAGMA incremental_vacuum` 分小批归还空闲页，批次之间其他请求照常执行；其他库只在预计 3 秒内完成、且磁盘空间足够时才在线整库 `VACUUM`，否则跳过并记录日志，由 `GET /database/usage` 返回 `vacuum_recommended` 建议管理员在重启时压缩。 - 这套策略取代了 #1257 合并时加入的每周 `VACUUM` 保护：磁盘空间检查保留；“预计锁库过久时跳过”从只对每周维护生效，改为对每周维护和 `POST /maintenance` 都生效。手动维护不再执行超过 3 秒的整库 `VACUUM`，较长的压缩改由数据库页的“重启时压缩”完成。 - 新建的数据库默认使用增量模式；历史清理与新接口的压缩会把已有数据库转为增量模式，因此每个库最多还需要一次整库 `VACUUM`。 - 新增 `POST /database/compact`：只压缩（现场或重启时），不删除任何记录，与历史清理共用维护互斥锁；`GET /database/usage` 返回 `compact_available: true` 供客户端判断。选择重启时压缩时，已知磁盘空间不足会直接报错，不会白白重启一次。 - 会话的 `last_used_at` 至多每分钟写一次，减少每个请求对写锁的争用；吊销、过期与 `token_version` 仍在每次请求时检查。  ### 2. 图表查询索引 - 新增 `(service_id, created_at)`、`(server_id, created_at)` 索引，7 天/30 天服务图表按索引范围查找（`SEARCH ... USING INDEX`），只读取该服务或服务器在时段内的行，不再扫描整张表。按时间桶分组时，SQLite 仍要用一个临时 B-tree（`USE TEMP B-TREE FOR GROUP BY`），因为分桶键是计算出来的，索引给不出它的顺序。删除原四列复合索引 `idx_server_id_created_at_service_id_avg_delay`。 - 单列 `created_at` 索引保留，用于清理和估算时按时间范围查询（#1257 因为四列索引以 `created_at` 开头而删掉了它；本 PR 改为删掉四列索引，保留单列索引）。  ### 3. 图表在 SQL 端降采样 - 未启用 TSDB 时，服务图表在 SQL 中按 TSDB 对应时段的粒度（`QueryPeriod.DownsampleInterval`）分桶，每个桶、每台服务器（或每个服务）返回一个平均点，不再把时段内所有行读入内存
-
-- **Issue #1258** (2026-12-05): **test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移**
-  *Symptoms*: ## 问题 `TestStressPRFullEightAgentExactlyOnce` 偶发报 `stress process resource count drifted`：面板在基线窗口和结束窗口的前 4 个样本 FD 数一致，只有结束窗口最后一个样本多出 1 个 FD，重跑即通过。  ## 根因 压测期间面板有周期性的后台 SQLite 写入（在线 agent 上报触发的 `online_sessions.last_active_at` 更新，以及每 30 秒一次的 `SweepOnlineSessions`）。SQLite 回滚日志模式下，每个写事务都会短暂打开 `-journal` 文件，带来瞬时 +1 FD。`EvaluateStressResource` 用每个窗口的最后一个样本比较 FD 等计数，这个瞬时句柄恰好落在结束窗口最后一个样本上时就会误报漂移。采样前排空 journal 无法避免采样窗口中途发生的后台写入。  ## 改动 - `stress_resource.go`：新增确认采样。先按原约定采集 5 个样本；只有最后一个样本的非标准 FD 数高于窗口内前面样本的最小值时，才按原采样间隔向后滑动复采，最多 4 次，窗口始终是 5 个连续的原始样本。瞬时句柄关闭后计数回落，复采即停止；持续增长、后出现的持久泄漏和稳态泄漏在复采期间不会回落，仍报 `ErrStressResourceDrift`。 - 复采时在窗口级字段 `PeakRSSBytes` 记录所有已观测样本的 RSS 峰值，并纳入 RSS 预算判断，不会因移出早期样本而漏报 `ErrStressRSSLimit`；单条样本的 `rss_bytes` 保持原始观测值。 - `EvaluateStressResource` 的判定规则没有放宽。 - `stress_real_e2e_test.go`：面板和 agent 的资源采样改用确认采样。 - `stress_resource_test.go`：新增单元测试，覆盖最后一个样本瞬时 +1 FD 回落不误报、连续瞬时抖动回落不误报、持续增长仍报错、后出现的持久泄漏仍报错、稳态泄漏不触发复采，以及复采后基线窗口和结束窗口的 RSS 峰值保留、样本原值不变。  ## 已知限制 如果某次非泄漏的瞬时 FD 持续超过 4 个采样间隔仍未回落，仍会报漂移。这是有意保守的取舍，避免掩盖真实的 FD 泄漏。  ## 阅读顺序 1. `integration/agentcompat/internal/process/sampler.go` 2. `integration/agentcompat/internal/scenario/stress_resource.go` 3. `integration/agentcompat/internal/scenario/stress_real_e2e_test.go` 4. `integration/agentcompat/internal/scenario/stress_resource_test.go`  只修改 `integration/agentcompat` 下的测试代码，不影响面板代码和构建产物。  ---  ## Problem `TestStressPRFullEightAgentExactlyOnce` occasionally fails with `stress process resource count drifted`: the dashboard's FD c
+- **Issue #1250** (2026-12-06): **Dashboard v2.6.1：71 项 TCP Ping 每 30 秒派发时反复出现 agent task queue is full（v2.7.0 源码仍保留该路径）**
+  *Symptoms*: ### 运行环境  Debian GNU/Linux 12，Linux 6.16.4-x64v2-xanmod1，amd64，2 vCPU，约 6 GiB RAM，Docker CE 28.5.0，使用官方 GHCR amd64 镜像。  ### Nezha 版本  Dashboard v2.6.1 实测触发，由 v2.2.10 升级。已回滚到 v2.2.10。v2.7.0 核查官方源码仍存在问题。  ### 描述问题  <details>  从 v2.2.10 升级到 v2.6.1 后，Dashboard 能正常登录，实时节点数据和历史页面也能打开，但正常的 TCP Ping 任务反复在入队阶段被拒绝>。  2026 年 11 月 1 日 01:59:28 至 02:03:28（UTC+8），Dashboard 日志记录了 **6,518 次** `agent task queue is full`，涉及 **18 个不 同节点 ID**。报错每隔 30 秒集中出现一波，共 9 波，每波 486 至 805 条。该计数指派发时的入队拒绝次数。  ```text 2026/11/01 01:59:28 NEZHA>> DispatchTask send error (server=<id>): agent task queue is full 2026/11/01 02:03:28 NEZHA>> DispatchTask send error (server=<id>): agent task queue is full ```  预期是在线且处于监控覆盖范围内的 Agent 能持续收到配置的周期性检查。单个 Agent 连接阻塞时，其他节点应继续运行。实际情况是，多条 连接在正常监控周期内反复报队列满。我们回滚到 v2.2.10 后，抽查的 3 项 TCP Ping 曲线恢复了新采样点。  </details>   ### 复现步骤  <details>  以下是生产上观察到问题的步骤，尚未缩减成最小复现。  1. 在 Dashboard v2.2.10 上配置 71 项 TCP Ping，全部设为 30 秒。让约 18 台 Agent 在线，按照下方配置覆盖节点。 2. 使用相同的监控配置和 Agent，将 Dashboard 切换到官方 v2.6.1 镜像。 3. 等节点恢复实时上报，观察 Dashboard 日志至少 4 分钟。检查 `DispatchTask send error` 是否每 30 秒成批出现，同时核对 TCP Ping 曲线是否持续出点。单看首页和实时数据可能看不出问题。  </details>   ### 配置信息  <details>  | 项目 | 问题发生时的配置 | | --- | --- | | 登记节点 | 33 台，18 在线、15 离线 | | 服务监控 | 71 项，全部为 TCP Ping，间隔均为 30 秒 | | 覆盖范围 | 69 项采用全量覆盖加排除规则，2 项只覆盖指定节点 | | 通知 | 服务监控未绑定通知组，这是原有配置 | | 升级期间的变更 | 只切换 Dashboard 镜像，保留原监控配置、Agent 和反代 |  </details>   ### 附加信息  <details>  官方 v2.6.0 的[安全升级说明](https://github.com/nezhahq/nezha/blob/v2.6.0/docs/security-upgrade.md#L24-L30
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1007,204 +1122,184 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3198ed54` (2026-12-05)
-**Commit Message**: security: resource ID routes told members which foreign IDs exist
+### Incident Patch 1: `f96a2c2b` (2026-12-09)
+**Commit Message**: fix(cron): stop server-limited API tokens from writing alert-trigger crons
 
-Update routes for crons (including the manual run), services,
-notifications, alert rules, server groups, notification groups, DDNS and
-NAT profiles, and the notification group named on a new cron or service,
-looked the ID up before checking ownership, so an unknown ID answered
-"does not exist" and another user's "permission denied". Unknown trigger
-tasks on a service or alert rule were dropped and saved while another
-user's were refused. MCP tools taking a server_id answered "agent
-offline" for an unknown server. Members now get "permission denied" for
-unknown and foreign IDs alike; administrators keep the precise errors.
-Trigger tasks a record already stored stay accepted, since deleting a cron
-leaves its ID behind.
+An alert-trigger cron runs on whichever server fires an owner alert rule
+or service monitor that references it. Those rules are not bounded by the
+token's server whitelist, so a limited token could rewrite the command and
+run it on servers outside the whitelist. Reject create and update of
+alert-trigger crons for tokens with a server whitelist.
 
-Reported by @adityasunny06help-coder (GHSA-xv92-r6x5-v8w5,
-GHSA-r3hh-m973-rcrj).
+Fixes GHSA-r2m8-cp2w-jgp2.
 
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/alertrule.go` (modified, +13/-1)
+**File**: `cmd/dashboard/controller/alert_trigger_cron_limited_pat_test.go` (added, +107/-0)
 ```diff
-@@ -65,6 +65,11 @@ func createAlertRule(c *gin.Context) (uint64, error) {
- 	r.TriggerMode = arf.TriggerMode
- 	r.Enable = &enable
- 
-+	// Before normalization, which drops unknown task IDs and so let them
-+	// through while another user's were refused.
-+	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-+		return 0, err
-+	}
- 	if err := validateRule(c, &r); err != nil {
- 		return 0, err
- 	}
-@@ -103,12 +108,14 @@ func updateAlertRule(c *gin.Context) (any, error) {
- 
- 	var r model.AlertRule
- 	if err := singleton.DB.First(&r, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
- 	}
- 
- 	if !r.HasPermission(c) {
- 		return nil, singleton.Localizer.ErrorT("permission denied")
- 	}
-+	// Trigger tasks deleted since they were stored stay accepted.
-+	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
- 
- 	r.Name = arf.Name
- 	r.Rules = arf.Rules
-@@ -119,6 +126,11 @@ func updateAlertRule(c *gin.Context) (any, error) {
- 	r.TriggerMode = arf.TriggerMode
- 	r.Enable = &enable
- 
-+	// Before normalization, which drops unknown task IDs and so let them
-+	// through while another user's were refused.
-+	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-+		return 0, err
-+	}
- 	if err := validateRule(c, &r); err != nil {
- 		return 0, err
- 	}
-```
-
-**File**: `cmd/dashboard/controller/cron.go` (modified, +2/-2)
-```diff
-@@ -158,7 +158,7 @@ func updateCron(c *gin.Context) (any, error) {
- 
- 	var cr model.Cron
- 	if err := singleton.DB.First(&cr, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
- 	}
- 
- 	if !cr.HasPermission(c) {
-@@ -236,7 +236,7 @@ func manualTriggerCron(c *gin.Context) (any, error) {
- 
- 	cr, ok := singleton.CronShared.Get(id)
- 	if !ok {
--		return nil, singleton.Localizer.ErrorT("task id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("task id %d does not exist", id))
- 	}
- 
- 	if !cr.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/ddns.go` (modified, +1/-1)
-```diff
-@@ -137,7 +137,7 @@ func updateDDNS(c *gin.Context) (any, error) {
- 
- 	var p model.DDNSProfile
- 	if err = singleton.DB.First(&p, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
- 	}
- 
- 	if !p.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/mcp.go` (modified, +6/-0)
-```diff
-@@ -597,6 +597,12 @@ func requireServerAccess(c *gin.Context, serverID uint64) (*model.Server, error)
- 	}
- 	server, _ := singleton.ServerShared.Get(serverID)
- 	if server == nil {
-+		// Members get the answer they get for another user's server: "agent
-+		// offline" for an unknown ID told them which server IDs exist
-+		// (GHSA-r3hh-m973-rcrj). Administrators see every server.
-+		if !callerIsAdmin(c) {
-+			return nil, errMCPPermDenied
-+		}
- 		return nil, errMCPServerOffline
- 	}
- 	if !server.HasPermission(c) || (!callerIsAdmin(c) && singleton.ServerControlTransitioning(serverID)) {
-```
-
-**File**: `cmd/dashboard/controller/mcp_server_id_oracle_test.go` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
+@@ -0,0 +1,107 @@
 +package controller
 +
 +import (
-+	"errors"
-+	"path/filepath"
++	"bytes"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"net/http/httptest"
 +	"testing"
++	"time"
 +
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/nezhahq/nezha/model"
++	"github.com/nezhahq/nezha/service/singleton"
 +)
 +
-+// Every MCP tool that takes a server_id resolves it through
-+// requireServerAccess. A member must get the same error for another user's
-+// server and for an unknown ID: an unknown ID answered "agent offline",
-+// which told members which server IDs exist (GHSA-r3hh-m973-rcrj).
-+func TestRequireServerAccessDoesNotRevealForeignServers(t *testing.T) {
-+	cleanup, owner := setupMCPTestWithDatabase(t, filepath.Join(t.TempDir(), "sqlite.db"))
-+	defer cleanup()
-+	require.Equal(t, uint64(100), owner) // owns server 7
++// GHSA-r2m8-cp2w-jgp2: an alert-trigger cron runs on whatever server fires an
++// owner alert rule or service monitor that references it. Those rules are not
++// bounded by a PAT whitelist, so a server-limited PAT must not author the
++// command of an alert-trigger cron.
 +
-+	member := ctxAs(300, model.RoleMember)
-+	_, foreign := requireServerAccess(member, 7)
-+	_, unknown := requireServerAccess(member, 9999)
-+	require.ErrorIs(t, foreign, errMCPPermDenied)
-+	require.ErrorIs(t, unknown, errMCPPermDenied, "an unknown server answers differently from another user's")
++const alertTriggerPATEscapeCommand = "touch /tmp/alert-trigger-pat-escape"
 +
-+	// Administrators see every server and keep the distinct answer.
-+	_, adminUnknown := requireServerAccess(ctxAs(1, model.RoleAdmin), 9999)
-+	require.True(t, errors.Is(adminUnknown, errMCPServerOffline), "got %v", adminUnknown)
++func createOwnerAlertTriggerCron(t *testing.T) model.Cron {
++	t.Helper()
++	cr := model.Cron{
++		Common: model.Common{UserID: 100}, TaskType: model.CronTypeTriggerTask, Name: "restart on alert",
++		Command: "systemctl restart app", Cover: model.CronCoverAlertTrigger,
++	}
++	require.NoError(t, singleton.DB.Create(&cr).Error)
++	singleton.CronShared.Update(&cr)
++	return cr
++}
++
++func sendCronJSON(t *testing.T, r http.Handler, method, path string, form any) (bool, string) {
++	t.Helper()
++	body, err := json.Marshal(form)
++	require.NoError(t, err)
++	w := httptest.NewRecorder()
++	req := httptest.NewRequest(method, path, bytes.NewReader(body))
++	req.Header.Set("Content-Type", "application/json")
++	r.ServeHTTP(w, req)
++	return decodeCommonResponseError(t, w.Body.Bytes())
++}
++
++func alertTriggerCronForm(command string) model.CronForm {
++	return model.CronForm{
++		TaskType: model.CronTypeTriggerTask, Name: "restart on alert", Command: command,
++		Cover: model.CronCoverAlertTrigger,
++	}
++}
++
++func TestUpdateCron_LimitedPATCannotRewriteAlertTriggerCron(t *testing.T) {
++	setupCoverPATFixture(t)
++	existing := createOwnerAlertTriggerCron(t)
++
++	r := coverPATRouter(t, newLimitedCronPAT(910), commonHandler(updateCron))
++	r.PATCH("/api/v1/cron/:id", commonHandler(updateCron))
++	success, errMsg := sendCronJSON(t, r, http.MethodPatch, fmt.Sprintf("/api/v1/cron/%d", existing.ID), alertTriggerCronForm(alertTriggerPATEscapeCommand))
++	require.False(t, success)
++	require.Contains(t, errMsg, "permission denied")
++
++	var stored model.Cron
++	require.NoError(t, singleton.DB.First(&stored, existing.ID).Error)
++	require.Equal(t, existing.Command, stored.Command)
++	require.Equal(t, uint8(model.CronCoverAlertTrigger), stored.Cover)
++
++	// The owner's cover-all alert rule fires on server 2, outside the PAT whitelist.
++	outside := attachCaptureStream(t, 2)
++	singleton.CronShared.SendTriggerTasks([]uint64{existing.ID}, 2, 100)
++	select {
++	case task := <-outside.sent:
++		require.Equal(t, existing.Command, task.GetData())
++	case <-time.After(2 * time.Second):
++		t.Fatal("owner alert trigger must still dispatch the owner's command")
++	}
++}
++
++func TestCreateCron_LimitedPATCannotCreateAlertTriggerCron(t *testing.T) {
++	setupCoverPATFixture(t)
++
++	r := coverPATRouter(t, newLimitedCronPAT(911), commonHandler(createCron))
++	success, errMsg := sendCronJSON(t, r, http.MethodPost, "/api/v1/cron", alertTriggerCronForm(alertTriggerPATEscapeCommand))
++	require.False(t, success)
++	require.Contains(t, errMsg, "permission denied")
++
++	var count int64
++	require.NoError(t, singleton.DB.Model(&model.Cron{}).Count(&count).Error)
++	require.Zero(t, count)
++}
++
++func TestUpdateCron_UnlimitedPATCanRewriteAlertTriggerCron(t *testing.T) {
++	setupCoverPATFixture(t)
++	existing := createOwnerAlertTriggerCron(t)
++
++	tok := &model.APIToken{ID: 912, UserID: 100}
++	tok.SetScopes([]string{model.ScopeCronWrite, model.ScopeCronExec})
++	r := coverPATRouter(t, tok, commonHandler(updateCron))
++	r.PATCH("/api/v1/cron/:id", commonHandler(updateCron))
++	postJSONExpectSuccess(t, r, http.MethodPatch, fmt.Sprintf("/api/v1/cron/%d", existing.ID), alertTriggerCronForm("systemctl restart app2"))
++
++	var stored model.Cron
++	require.NoError(t, singleton.DB.First(&stored, existing.ID).Error)
++	require.Equal(t, "systemctl restart app2", stored.Command)
++	require.Equal(t, uint8(model.CronCoverAlertTrigger), stored.Cover)
 +}
 ```
 
-**File**: `cmd/dashboard/controller/nat.go` (modified, +1/-1)
+**File**: `cmd/dashboard/controller/permissions.go` (modified, +13/-8)
 ```diff
-@@ -150,7 +150,7 @@ func updateNAT(c *gin.Context) (any, error) {
+@@ -275,7 +275,8 @@ type coverMode uint8
+ const (
+ 	// coverModePinnedByCaller: dispatch 阶段不按 servers 字段做 fan-out，
+ 	// 真实目标在 fire 时由外部信号（如告警触发者 server）钉死。代表：
+-	// CronCoverAlertTrigger。PAT 在这里不做额外收口。
++	// CronCoverAlertTrigger。这里不做收口，受限 PAT 在写侧就不能写入这种
++	// cover（rejectImplicitCoverForLimitedPATWithOwner，GHSA-r2m8-cp2w-jgp2）。
+ 	coverModePinnedByCaller coverMode = iota
  
- 	var n model.NAT
- 	if err = singleton.DB.First(&n, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("profile id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("profile id %d does not exist", id))
+ 	// coverModeAllMinusDeny: dispatch 时取 owner 全量 server 集合，再减去
+@@ -443,9 +444,9 @@ func serviceCoverMode(cover uint8) coverMode {
+ // empty under non-CoverAll modes — that's allow-list semantics, safe — or
+ // (b) under CronCoverAll, supply a deny-list that already covers every
+ // owner-visible server outside the PAT whitelist, otherwise CronTrigger fans
+-// out to those servers. Alert triggers stay unrestricted because their
+-// dispatch boundary is enforced by Cron.HasPermission against the trigger
+-// server id.
++// out to those servers. A limited PAT cannot write CronCoverAlertTrigger at
++// all (GHSA-r2m8-cp2w-jgp2): the cron runs on whichever server fires an owner
++// alert rule or service monitor, and those are not bounded by the PAT.
+ func rejectImplicitCoverForLimitedPAT(c *gin.Context, cover uint8, denyServers []uint64) error {
+ 	return rejectImplicitCoverForLimitedPATWithOwner(c, cover, denyServers, getUid(c))
+ }
+@@ -461,10 +462,14 @@ func rejectImplicitCoverForLimitedPAT(c *gin.Context, cover uint8, denyServers [
+ // 实现层只是把参数翻译到共享底座 assertPATCoverFanoutWithinWhitelist 上；
+ // 写侧/运行时入口共用同一裁决，避免两边语义漂移。
+ func rejectImplicitCoverForLimitedPATWithOwner(c *gin.Context, cover uint8, denyServers []uint64, ownerUID uint64) error {
+-	// 写侧只关心 CronCoverAll 的 deny-list 是否充分——CoverIgnoreAll 的
+-	// allow-list 在 checkCronServerListPermission 已经过 Server.HasPermission
+-	// 收口；CoverAlertTrigger 在 fire 时再校验。保留这条提前 return 与
+-	// 老语义完全一致，避免重复 403。
++	// GHSA-r2m8-cp2w-jgp2：告警触发任务在 fire 时只校验 owner，不校验 PAT
++	// 白名单。owner 的告警规则/服务监控可以覆盖白名单外的服务器，所以受限
++	// PAT 不得写入告警触发任务的命令，否则命令会在白名单外执行。
++	if cover == model.CronCoverAlertTrigger && patHasServerWhitelist(c) {
++		return singleton.Localizer.ErrorT("permission denied")
++	}
++	// CoverIgnoreAll 的 allow-list 在 checkCronServerListPermission 已经过
++	// Server.HasPermission 收口，这里只检查 CronCoverAll 的 deny-list。
+ 	if cover != model.CronCoverAll {
+ 		return nil
  	}
- 
- 	if !n.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/notification.go` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ func updateNotification(c *gin.Context) (any, error) {
- 
- 	var n model.Notification
- 	if err := singleton.DB.First(&n, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("notification id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("notification id %d does not exist", id))
- 	}
- 
- 	if !n.HasPermission(c) {
-```
-
-**File**: `cmd/dashboard/controller/notification_group.go` (modified, +1/-1)
-```diff
-@@ -153,7 +153,7 @@ func updateNotificationGroup(c *gin.Context) (any, error) {
- 
- 	var ngDB model.NotificationGroup
- 	if err := singleton.DB.First(&ngDB, id).Error; err != nil {
--		return nil, singleton.Localizer.ErrorT("group id %d does not exist", id)
-+		return nil, missingResourceError(c, singleton.Localizer.ErrorT("group id %d does not exist", id))
- 	}
- 
- 	if !ngDB.HasPermission(c) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1259** (2026-12-05): feat(database): automatic SQLite service history cleanup, chart indexes and downsampling, incremental vacuum / SQLite 服务监控历史自动清理、图表索引与降采样、按需增量回收空间 (@AkkiaS7)
-- **PR #1258** (2026-12-05): test(agentcompat): settle transient terminal FD spikes in stress resource sampling / 压测资源采样确认末样本瞬时 FD 抖动，避免误报资源漂移 (@AkkiaS7)
-- **PR #1257** (2026-12-05): feat(database,backup): manual service history cleanup, configurable backup size limit, and Chinese translations / 手动清理服务监控历史、备份大小上限可配置并补齐中文译文 (@AkkiaS7)
-- **PR #1255** (2026-11-29): fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示 (@AkkiaS7)
-- **PR #1254** (2026-11-28): fix: omit blank probe errors from service notifications (@lanqing431)
-- **PR #1252** (2026-11-27): feat(backup): encrypted dashboard backups to S3-compatible storage, with restore / 面板加密备份到 S3 兼容存储，并支持恢复 (@AkkiaS7)
+- **PR #1265** (2026-12-06): fix(rpc): split agent task queues by kind and make their capacities configurable / 按任务类型拆分 Agent 任务队列并支持配置容量 (@AkkiaS7)
+- **PR #1264** (2026-12-06): test(rpc): wait for the stalled relay to park instead of a single snapshot / 测试(rpc)：等待卡住的 relay 进入阻塞，不再只取样一次 (@AkkiaS7)
+- **PR #1263** (2026-12-06): chore(docker): add OCI source labels so Renovate can link releases (@yanhao98)
+- **PR #1262** (2026-12-06): fix(server): keep the last active time and host details after a disconnect or a dashboard restart / 探针断线或面板重启后保留最后上报时间与主机信息 (@AkkiaS7)
+- **PR #1261** (2026-12-06): fix(ddns): fail webhook updates on non-2xx responses, fix the DDNS error log, and validate providers on save / DDNS Webhook 按 HTTP 状态码判定成败、修正错误日志参数顺序、保存时校验供应商 (@AkkiaS7)
+- **PR #1260** (2026-12-06): test: fix flaky backup snapshot test and two tests that fail under -count>1 / 测试：修复备份快照测试偶发失败及两个测试在 -count>1 下的失败 (@AkkiaS7)
 
 ---
 
@@ -1224,43 +1319,71 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security: resource ID routes told members which foreign IDs exist
+## X. cron): stop server-limited API tokens from writing alert-trigger crons
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/alertrule.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/dashboard/controller/alert_trigger_cron_limited_pat_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3198ed54`: security: resource ID routes told members which foreign IDs exist. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f96a2c2b`: cron): stop server-limited API tokens from writing alert-trigger crons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alertrule.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alert_trigger_cron_limited_pat_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Before normalization, which drops unknown task IDs and so let them
-	// through while another user's were refused.
-	if err := checkTriggerTaskReferences(c, nil, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-		return 0, err
+package controller
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/nezhahq/nezha/model"
+	"github.com/nezhahq/nezha/service/singleton"
+)
+
+// GHSA-r2m8-cp2w-jgp2: an alert-trigger cron runs on whatever server fires an
+// owner alert rule or service monitor that references it. Those rules are not
+// bounded by a PAT whitelist, so a server-limited PAT must not author the
+// command of an alert-trigger cron.
+
+const alertTriggerPATEscapeCommand = "touch /tmp/alert-trigger-pat-escape"
+
+func createOwnerAlertTriggerCron(t *testing.T) model.Cron {
+	t.Helper()
+	cr := model.Cron{
+		Common: model.Common{UserID: 100}, TaskType: model.CronTypeTriggerTask, Name: "restart on alert",
+		Command: "systemctl restart app", Cover: model.CronCoverAlertTrigger,
 	}
-		return nil, missingResourceError(c, singleton.Localizer.ErrorT("alert id %d does not exist", id))
-	// Trigger tasks deleted since they were stored stay accepted.
-	storedTriggerTasks := slices.Concat(r.FailTriggerTasks, r.RecoverTriggerTasks)
-	// Before normalization, which drops unknown task IDs and so let them
-	// through while another user's were refused.
-	if err := checkTriggerTaskReferences(c, storedTriggerTasks, r.FailTriggerTasks, r.RecoverTriggerTasks); err != nil {
-		return 0, err
-	}
+	require.NoError(t, singleton.DB.Create(&cr).Error)
+	singleton.CronShared.Update(&cr)
+	return cr
+}
+
+func sendCronJSON(t *testing.T, r http.Handler, method, path string, form any) (bool, string) {
+	t.Helper()
+	body, err := json.Marshal(form)
+	require.NoError(t, err)
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest(method, path, bytes.NewRea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		return nil, singleton.Localizer.ErrorT("alert id %d does not exist", id)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3198ed54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f96a2c2b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

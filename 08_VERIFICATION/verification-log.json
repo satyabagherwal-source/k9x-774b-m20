@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-U1HS",
-    "timestamp": "2026-12-08T10:21:07.984Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "edb7310d1d7a050b21b3072d36839e8eeb73aaba45b4e98c86e421b4289ad53a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-RYDZ",
-    "timestamp": "2026-12-08T10:47:30.263Z",
-    "repository": "ccore/Qwen3.5-4B-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-    "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-P5RQ",
     "timestamp": "2026-12-08T11:13:19.478Z",
     "repository": "LiquidAI/LFM3-1.7B",
@@ -7492,6 +7462,36 @@
     "contentHash": "533171145c3446d440ce666e9da441c3a28bd49b63e38cdc719b3a197b46a54a",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WCKC",
+    "timestamp": "2026-12-09T23:14:25.308Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "1794fab48aa673b48290329f8e496a6535b5848ab0dea295f9f6b716e1f6f530",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-WDHZ",
+    "timestamp": "2026-12-09T23:14:26.519Z",
+    "repository": "nezhahq/nezha",
+    "learningId": "learn-github-nezhahq-nezha",
+    "contentHash": "9cab08fe30ca1db60f44c6475785e4c6cffd34b3babb6626b36be1cd699e64a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

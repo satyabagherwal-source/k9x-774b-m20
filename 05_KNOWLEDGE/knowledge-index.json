@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T23:04:05.839Z",
+  "last_updated": "2026-12-09T23:14:40.152Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33283,
+  "total_items": 33286,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fffdc70f7e89acaf76f445a751a354b2b4d39965b48bb20eb84f414b4113c518",
+      "content_hash": "681162cb0166364777ef373d68f65a6bd268cab3c0dc473af7e270550e2ea455",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:04:03.702Z"
+      "persisted_at": "2026-12-09T23:14:39.878Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b6577df097df2012670279df15265b3699ca9bde9e1ab0144e9a636870a205d",
+      "content_hash": "72df268befa10a2205bf1a34ea6f2e89fbe56cfdaa36f45600eede9c3438d0c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T23:04:04.006Z"
+      "persisted_at": "2026-12-09T23:14:40.152Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -296301,7 +296301,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
       "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
-      "content_hash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
+      "content_hash": "1794fab48aa673b48290329f8e496a6535b5848ab0dea295f9f6b716e1f6f530",
       "dossier_path": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md",
       "promoted_rules": [
@@ -296326,7 +296326,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T06:52:21.784Z",
+      "verified_at": "2026-12-09T23:14:24.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303690,9 +303690,9 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
       "source_version": "hf-stabilityai-stable-diffusion-xl-base-1.0",
-      "content_hash": "b1d48457fc5959c8d5b5f81896daf40fa8bc20afc3b0d3d21bdfc1875ff2bad4",
+      "content_hash": "2f0f0003ec5763974f8922820d67130d0e89f8b4e95da4cdad5f00de360603c5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:33:17.290Z"
+      "persisted_at": "2026-12-09T23:14:25.641Z"
     },
     "rule-9210": {
       "learning_id": "rule-9210",
@@ -303776,9 +303776,9 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "27ab0315d43a3bad4f571943835722a72637b876551bd5706d6754f01ae44feb",
+      "content_hash": "dbc13931219d4121513bf4eee920efa3fce8abe20f6cf00c70ea0d8916b96cf5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T06:52:41.826Z"
+      "persisted_at": "2026-12-09T23:14:38.827Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -308774,8 +308774,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "7f68973a",
-      "content_hash": "04a3fe10c5b5b563963567dd1d866b56534d2ac6c1005ac05eafcf60113290e8",
+      "source_version": "f96a2c2b",
+      "content_hash": "9cab08fe30ca1db60f44c6475785e4c6cffd34b3babb6626b36be1cd699e64a4",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -308818,6 +308818,11 @@
           "number": 12680,
           "title": "server-limited tokens' cover-all tasks reached servers added later",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13236,
+          "title": "stop server-limited API tokens from writing alert-trigger crons",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -308825,7 +308830,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T01:01:10.679Z",
+      "verified_at": "2026-12-09T23:14:26.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -308867,10 +308872,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "repository": "nezhahq/nezha",
-      "source_version": "d76ebf0c",
-      "content_hash": "bab5a87b06230448b192d728a4c0b1342a4642d582a635c54cd277efc6acffc1",
+      "source_version": "f96a2c2b",
+      "content_hash": "4cba6d3f76980577f8debdfab5f9f1f7dfcefa8387f9cfa824fc49c75d4bca73",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:48:59.338Z"
+      "persisted_at": "2026-12-09T23:14:27.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha",
@@ -308879,10 +308884,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "7f68973a",
-      "content_hash": "6871ab9eec3ae0ad7d33bde33c077c2ea226f3bdaac1a17bb517d497c777439a",
+      "source_version": "f96a2c2b",
+      "content_hash": "184ea7b8baaab155957860201b1f088b90f643c1b83ce80e40ea3ce78c0c0599",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:01:12.198Z"
+      "persisted_at": "2026-12-09T23:14:27.418Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -308904,9 +308909,9 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "51ca446cb837085426cb07be48e2e98bf53f95d6bc1c7b338c0654762d9e85a0",
+      "content_hash": "a7608ee47cf137cc3578c507270b9ef9be102e1e7687cb8d80abd72b14bf90c4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T16:49:09.468Z"
+      "persisted_at": "2026-12-09T23:14:37.951Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings",
@@ -308916,9 +308921,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "b293e3b6a448b6c3a55ff089327e7904569686e12ff64547c5a4545618e7822b",
+      "content_hash": "12ab2e82c5c5755f19246205b321e50b5c08149c5d35f0f3b55f0ba8e88e4961",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T01:01:19.410Z"
+      "persisted_at": "2026-12-09T23:14:38.232Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -372295,13 +372300,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J0NN-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WNLI-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "07cc7ff97a2f5467d149757019774a28a2618a50a183b088b2de8fb7f47ac2ff",
+      "content_hash": "08ad388035579aba15b21059a7c113c7dceed55bf9e81607fd27cbd57eb47e46",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T23:04:03.354Z"
+      "persisted_at": "2026-12-09T23:14:39.610Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -463755,6 +463760,44 @@
       "content_hash": "c9c2de346f349e534ec75dcd58ecbdd4ab18f9e9a8f7021be3c3c879eeb94336",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T22:42:26.379Z"
+    },
+    "rule-13236": {
+      "learning_id": "rule-13236",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13236,
+      "title": "stop server-limited API tokens from writing alert-trigger crons",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "f96a2c2b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T23:14:26.181Z"
+    },
+    "candidate_directive-stop-server-limited-api-tokens-from-writing-alert-trigger-crons": {
+      "item_id": "candidate_directive-stop-server-limited-api-tokens-from-writing-alert-trigger-crons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WDRL-stop-server-limited-api-tokens-from-writing-alert-trigger-crons.md",
+      "title": "stop server-limited API tokens from writing alert-trigger crons",
+      "repository": "nezhahq/nezha",
+      "source_version": "f96a2c2b",
+      "content_hash": "249bafc25254273e09ac4742ed9d785b3f6b1d8d85dd43a19b40b25d29ede8f9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T23:14:26.866Z"
+    },
+    "candidate_directive-cron-stop-server-limited-api-tokens-from-writing-alert-trigger-crons": {
+      "item_id": "candidate_directive-cron-stop-server-limited-api-tokens-from-writing-alert-trigger-crons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WM3J-cron-stop-server-limited-api-tokens-from-writing-alert-trigger-crons.md",
+      "title": "cron): stop server-limited API tokens from writing alert-trigger crons",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcc16284581c5d388d9c02ef5e35294ca5e6587f671473351f649f0c95cc3166",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T23:14:37.664Z"
     }
   },
   "ai-builder-brain": {

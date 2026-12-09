@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T23:03:50.423Z",
-  "total_cycles_completed": 16669,
-  "total_learnings_persisted": 16669,
-  "total_rules_promoted": 14331,
+  "last_updated": "2026-12-09T23:14:26.531Z",
+  "total_cycles_completed": 16671,
+  "total_learnings_persisted": 16671,
+  "total_rules_promoted": 14332,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:46:06.176Z",
-      "repository": "openyurtio/openyurt",
-      "learningId": "learn-github-openyurtio-openyurt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:56:29.428Z",
-      "repository": "Reson8/Rumble-2-Flash",
-      "learningId": "learn-huggingface-reson8-rumble-2-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:56:37.885Z",
       "repository": "NihilDigit/piko",
@@ -1403,6 +1389,20 @@
       "repository": "moonshotai/Kimi-K3",
       "learningId": "learn-huggingface-moonshotai-kimi-k3",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:14:25.321Z",
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T23:14:26.531Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

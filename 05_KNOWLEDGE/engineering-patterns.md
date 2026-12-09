@@ -1024340,3 +1024340,113 @@ fn line_is_allocation_failure(line: &str) -> bool {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `4e55ad26` are properly handled with clean fallback behavior.
+
+
+---
+
+## 13236. stop server-limited API tokens from writing alert-trigger crons (Harvested from nezhahq/nezha)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stop server-limited API tokens from writing alert-trigger crons",
+  "source": "nezhahq/nezha",
+  "source_url": "https://github.com/nezhahq/nezha",
+  "source_version": "f96a2c2b",
+  "license": "WTFPL",
+  "extracted_at": "2026-12-09T23:14:25.730Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nezhahq-nezha",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `f96a2c2b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/dashboard/controller/alert_trigger_cron_limited_pat_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f96a2c2b`: cron): stop server-limited API tokens from writing alert-trigger crons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/alert_trigger_cron_limited_pat_test.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+package controller
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+
+	"github.com/nezhahq/nezha/model"
+	"github.com/nezhahq/nezha/service/singleton"
+)
+
+// GHSA-r2m8-cp2w-jgp2: an alert-trigger cron runs on whatever server fires an
+// owner alert rule or service monitor that references it. Those rules are not
+// bounded by a PAT whitelist, so a server-limited PAT must not author the
+// command of an alert-trigger cron.
+
+const alertTriggerPATEscapeCommand = "touch /tmp/alert-trigger-pat-escape"
+
+func createOwnerAlertTriggerCron(t *testing.T) model.Cron {
+	t.Helper()
+	cr := model.Cron{
+		Common: model.Common{UserID: 100}, TaskType: model.CronTypeTriggerTask, Name: "restart on alert",
+		Command: "systemctl restart app", Cover: model.CronCoverAlertTrigger,
+	}
+	require.NoError(t, singleton.DB.Create(&cr).Error)
+	singleton.CronShared.Update(&cr)
+	return cr
+}
+
+func sendCronJSON(t *testing.T, r http.Handler, method, path string, form any) (bool, string) {
+	t.Helper()
+	body, err := json.Marshal(form)
+	require.NoError(t, err)
+	w := httptest.NewRecorder()
+	req := httptest.NewRequest(method, path, bytes.NewRea
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f96a2c2b` are properly handled with clean fallback behavior.

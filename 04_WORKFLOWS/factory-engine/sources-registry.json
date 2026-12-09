@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T23:04:01.857Z",
-    "lastVerified": "2026-12-09T23:04:01.857Z",
+    "lastChecked": "2026-12-09T23:14:36.934Z",
+    "lastVerified": "2026-12-09T23:14:36.934Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -155,8 +155,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T22:31:29.543Z",
-    "lastVerified": "2026-12-09T22:31:29.543Z",
+    "lastChecked": "2026-12-09T23:14:36.925Z",
+    "lastVerified": "2026-12-09T23:14:36.925Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -997,12 +997,12 @@
     "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T06:52:21.122Z",
-    "lastVerified": "2026-12-05T06:52:21.122Z",
+    "lastChecked": "2026-12-09T23:14:24.381Z",
+    "lastVerified": "2026-12-09T23:14:24.381Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "19c6a9788e925a84fa04aa2deb80a3e85ad92f7273e9a35d9bb8d0b1fa1cc889",
+    "contentHash": "1794fab48aa673b48290329f8e496a6535b5848ab0dea295f9f6b716e1f6f530",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -1470,12 +1470,12 @@
     "revisionIdentifier": "09e7a9e4"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T17:41:01.225Z",
-    "lastVerified": "2026-12-09T17:41:01.225Z",
+    "lastChecked": "2026-12-09T23:14:31.881Z",
+    "lastVerified": "2026-12-09T23:14:31.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1484,7 +1484,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3b57c014"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2377,9 +2378,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-09T00:28:06.598Z",
+    "lastChecked": "2026-12-09T23:14:29.558Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-09T00:28:06.598Z"
+    "lastVerified": "2026-12-09T23:14:29.558Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -4763,9 +4764,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-08T22:32:45.614Z",
+    "lastChecked": "2026-12-09T23:14:34.379Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-08T22:32:45.614Z"
+    "lastVerified": "2026-12-09T23:14:34.379Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -4804,9 +4805,9 @@
   "ivpusic-react-native-image-crop-picker": {
     "name": "react-native-image-crop-picker",
     "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
-    "lastChecked": "2026-12-07T00:06:41.717Z",
+    "lastChecked": "2026-12-09T23:14:27.058Z",
     "revisionIdentifier": "a18a50d4",
-    "lastVerified": "2026-12-07T00:06:41.717Z"
+    "lastVerified": "2026-12-09T23:14:27.058Z"
   },
   "vinceanalytics-vince": {
     "name": "vince",
@@ -6297,22 +6298,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
-    "name": "nezha",
+    "name": "nezhahq/nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T15:49:20.679Z",
-    "lastVerified": "2026-12-08T15:49:20.679Z",
+    "lastChecked": "2026-12-09T23:14:24.889Z",
+    "lastVerified": "2026-12-09T23:14:24.889Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "04a3fe10c5b5b563963567dd1d866b56534d2ac6c1005ac05eafcf60113290e8",
+    "contentHash": "9cab08fe30ca1db60f44c6475785e4c6cffd34b3babb6626b36be1cd699e64a4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "7f68973a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",

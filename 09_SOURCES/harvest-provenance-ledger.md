@@ -17685,3 +17685,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `39280b41` | Multi-dimensional audit evidence | 2026-12-09T22:42:20.033Z |
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-09T22:52:56.503Z |
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-09T23:03:50.416Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-09T23:14:25.314Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `f96a2c2b` | Multi-dimensional audit evidence | 2026-12-09T23:14:26.525Z |
