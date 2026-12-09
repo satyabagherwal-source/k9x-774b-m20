@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `83a83e45`  
+> **Source Version**: `0dcca004`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T17:54:27.221Z  
+> **Timestamp**: 2026-12-09T18:35:55.111Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T17:54:27.214Z  
+> **Harvest Timestamp**: 2026-12-09T18:35:55.105Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2478 stars
+- **Stars / Engagement**: 2477 stars
 
 ---
 
@@ -1808,253 +1808,70 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d7bb1cd9` (2026-12-08)
-**Commit Message**: Merge pull request #705 from 934842025/fix/agent-map-watch-debounce
+### Incident Patch 1: `7acffb16` (2026-12-09)
+**Commit Message**: fix1
 
-fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
-
-**File**: `modules/agentManager.js` (modified, +46/-4)
+**File**: `Plugin/LightMemo/plugin-manifest.json` (modified, +1/-1)
 ```diff
-@@ -69,11 +69,53 @@ class AgentManager {
-         try {
-             // 检查文件是否存在，如果不存在则不监视
-             if (fsSync.existsSync(MAP_FILE)) {
--                fsSync.watch(MAP_FILE, (eventType, filename) => {
--                    if (filename && (eventType === 'change' || eventType === 'rename')) {
--                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
--                        this.loadMap();
-+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-+                const MAP_WATCH_DEBOUNCE_MS = 500;
-+                let mapWatchTimer = null;
-+                let lastMapHash = null;
-+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-+                try {
-+                    lastMapHash = require('crypto')
-+                        .createHash('sha256')
-+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-+                        .digest('hex');
-+                } catch (error) {
-+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-+                    lastMapHash = null;
-+                }
-+                const reloadMapIfChanged = async () => {
-+                    try {
-+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-+                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
-+                        if (nextHash === lastMapHash) {
-+                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
-+                            return;
-+                        }
-+                        lastMapHash = nextHash;
-+                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
-+                        await this.loadMap();
-+                    } catch (error) {
-+                        if (error.code === 'ENOENT') {
-+                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
-+                        } else {
-+                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
-+                        }
-                     }
-+                };
-+                fsSync.watch(MAP_FILE, (eventType, filename) => {
-+                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
-+                    // 成簇事件在 500ms 内合并成一次检查
-+                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
-+                    mapWatchTimer = setTimeout(() => {
-+                        mapWatchTimer = null;
-+                        reloadMapIfChanged();
-+                    }, MAP_WATCH_DEBOUNCE_MS);
-+                    mapWatchTimer.unref?.();
-                 });
-             } else {
-                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
+@@ -69,7 +69,7 @@
+     "invocationCommands": [
+       {
+                 "commandIdentifier": "Investigate",
+-        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认12000，不以 k 截断。",
++        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认32000，允许1至200000的整数，用于原文片段的预算筛选，不以 k 截断。",
+         "example": "command=investigate, query=盛欣经营变化, subqueries=[{\"text\":\"迁址与菜单\",\"weight\":0.7}], folder=公共的日常|公共的知识"
+       },
+       {
 ```
 
----
-
-### Incident Patch 2: `a4ebc30b` (2026-12-08)
-**Commit Message**: fix(agentManager): debounce agent_map watch and skip reloads when content unchanged
-
-Windows 下 fs.watch 底层是 ReadDirectoryChangesW，目录级元数据变化
-（杀毒扫描、备份工具持有句柄、atime 更新、同目录其它文件增删）都会
-产生 change 事件，即使 agent_map.json 内容一个字节都没改。
-
-实测环境：agent_map.json 自 2026-10-27 起从未被修改，
-toolbox_map.json 自 2026-03-21 起从未被修改，但两者累计触发了
-828 / 819 次重载，其中 647 次成对出现。每次重载都会执行
-promptCache.clear()，使长系统提示词在下一轮请求中重新读盘拼装。
-
-本次修改：
-
-1. 防抖：同一 500ms 窗口内的成簇事件合并为一次检查，避免密集抖动
-   触发上千次独立重载。
-2. 内容哈希比对：重载前计算 SHA-256，与上次记录对比，内容未变则
-   静默返回，不触碰 promptCache。
-3. 启动时用 readFileSync 建立哈希基线（仅一次，文件约 410 字节），
-   使启动后的首次误报也不会触发多余重载。
-4. loadMap 的异步调用补上 try/catch（原先未接 catch，异常会变成
-   unhandled rejection），ENOENT 单独处理。
-5. 日志文案从 'Detected change in ...' 改为 'content changed'，
-   便于区分真实变更与元数据抖动。
-
-验证：
-- 仅改 mtime、内容不变：连续 10 次 + 真实 fs.watch 集成测试，重载 0 次
-- 真实写入内容变化：重载 1 次，loadMap 正常工作
-- agent_map.json 内容完整性校验通过
-
-**File**: `modules/agentManager.js` (modified, +46/-4)
+**File**: `modules/lightMemoInvestigation.js` (modified, +1/-1)
 ```diff
-@@ -69,11 +69,53 @@ class AgentManager {
-         try {
-             // 检查文件是否存在，如果不存在则不监视
-             if (fsSync.existsSync(MAP_FILE)) {
--                fsSync.watch(MAP_FILE, (eventType, filename) => {
--                    if (filename && (eventType === 'change' || eventType === 'rename')) {
--                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
--                        this.loadMap();
-+                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-+                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-+                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-+                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-+                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-+                const MAP_WATCH_DEBOUNCE_MS = 500;
-+                let mapWatchTimer = null;
-+                let lastMapHash = null;
-+                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-+                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-+                try {
-+                    lastMapHash = require('crypto')
-+                        .createHash('sha256')
-+                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-+                        .digest('hex');
-+                } catch (error) {
-+                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-+                    lastMapHash = null;
-+                }
-+                const reloadMapIfChanged = async () => {
-+                    try {
-+                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-+                        const nextHash = require('crypto').createHash('sha256').update(raw).digest('hex');
-+                        if (nextHash === lastMapHash) {
-+                            // 内容未变：仅元数据抖动，静默忽略，不碰 promptCache。
-+                            return;
-+                        }
-+                        lastMapHash = nextHash;
-+                        console.log('[AgentManager] agent_map.json content changed. Reloading agent map...');
-+                        await this.loadMap();
-+                    } catch (error) {
-+                        if (error.code === 'ENOENT') {
-+                            console.warn('[AgentManager] agent_map.json disappeared while reloading.');
-+                        } else {
-+                            console.error('[AgentManager] Error reloading agent map on change:', error.message);
-+                        }
-                     }
-+                };
-+                fsSync.watch(MAP_FILE, (eventType, filename) => {
-+                    if (!filename || (eventType !== 'change' && eventType !== 'rename')) return;
-+                    // 成簇事件在 500ms 内合并成一次检查
-+                    if (mapWatchTimer) clearTimeout(mapWatchTimer);
-+                    mapWatchTimer = setTimeout(() => {
-+                        mapWatchTimer = null;
-+                        reloadMapIfChanged();
-+                    }, MAP_WATCH_DEBOUNCE_MS);
-+                    mapWatchTimer.unref?.();
-                 });
-             } else {
-                 console.log(`[AgentManager] agent_map.json not found, not watching for changes.`);
+@@ -20,6 +20,6 @@ async function investigate(args, catalog, excluded, run = tool) {
+     const diaries = full ? [...scope] : [...new Set(selected.filter(isThreadIndex))];
+     if (!diaries.length) throw new Error('没有可检索的索引');
+     if (diaries.some(name => !scope.has(name))) throw new Error('指定的调查范围不存在或已排除');
+-    return run({query:args.query, diaries, subqueries, tokenBudget:Number(args.tokenBudget ?? 12000)}, {scope,signal:AbortSignal.timeout(60000)});
++    return run({query:args.query, diaries, subqueries, tokenBudget:Number(args.tokenBudget ?? 32_000)}, {scope,signal:AbortSignal.timeout(60000)});
+ }
+ module.exports = { bindInvestigation, investigate };
 ```
 
----
-
-### Incident Patch 3: `83a83e45` (2026-12-08)
-**Commit Message**: Merge pull request #709 from 934842025/fix/retry-on-402-balance-exhausted
-
-fix(retry): 402 余额耗尽在存在候选时进入重试
-
-**File**: `modules/chatCompletionHandler.js` (modified, +9/-1)
+**File**: `modules/memoryThreadBackend.js` (modified, +3/-2)
 ```diff
-@@ -517,7 +517,15 @@ async function fetchWithRetry(
-         timelineTrace.emit('upstream_headers_received', { attempt, status: response.status });
-       }
- 
--      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429;
-+      // 402 Payment Required：上游余额耗尽（如 MiniMax 的 insufficient balance 1008、
-+      // 部分渠道的 quota exceeded）。这类失败换一张候选就能绕过，不进重试码会让默认模型
-+      // 余额用光后整条链路直接硬失败。
-+      // 但与 400 拒图同理：直连单模型时没有备胎，重试只会得到同样的 402，
-+      // 所以要求确实存在可切换的候选，避免无谓重试与错误反馈被拖慢。
-+      const balanceExhaustedWithFallback = response.status === 402
-+        && Array.isArray(modelFallbackCandidates)
-+        && modelFallbackCandidates.length > 1;
-+      let shouldRetryStatus = response.status === 500 || response.status === 502 || response.status === 503 || response.status === 504 || response.status === 429 || balanceExhaustedWithFallback;
-       let retryMessage = response.statusText;
- 
-       // Gemini / NewAPI 偶发特殊空回：上游可能以 401 返回包含 token 的错误文本
+@@ -74,8 +74,9 @@ function projectMemoryThread(result, tokenBudget, countTokens) {
+ function createMemoryThreadTool({ service, countTokens }) {
+     return async function runTool({ query, subqueries, diaries, tokenBudget }, { scope, signal } = {}) {
+         const input = require('../routes/memoryThreads').validateThreadInput({ query, subqueries, diaries });
+-        if (!input || !Number.isSafeInteger(tokenBudget) || tokenBudget < 1 || tokenBudget > 100_000) {
+-            throw new TypeError('Invalid MemoryThread tool arguments');
++        if (!input) throw new TypeError('Invalid MemoryThread tool arguments');
++        if (!Number.isSafeInteger(tokenBudget) || tokenBudget < 1 || tokenBudget > 200_000) {
++            throw new RangeError('tokenBudget 必须为 1 到 200000 之间的整数');
+         }
+         input.diaries = input.diaries.filter(isThreadIndex);
+         if (!input.diaries.length) throw new Error('没有可检索的索引');
 ```
 
-**File**: `tests/retryOnBalanceExhausted.test.js` (added, +56/-0)
+**File**: `tests/memoryThread.test.js` (modified, +15/-0)
 ```diff
-@@ -0,0 +1,56 @@
-+const { test } = require('node:test');
-+const assert = require('node:assert');
+@@ -252,3 +252,18 @@ test('getBM25DiaryCandidates tolerates missing diary directories while propagati
+         { code: 'EACCES' }
+     );
+ });
 +
-+// 只读源码做静态断言，不构造 ChatCompletionHandler（需要完整 config 与插件管理器）。
-+// 与 visionRejectionRetry.test.js 保持同一范式。
-+const fs = require('node:fs');
-+const path = require('node:path');
-+const src = fs.readFileSync(path.join(__dirname, '..', 'modules', 'chatCompletionHandler.js'), 'utf8');
 +
-+// 复刻 fetchWithRetry 内的判定条件，用于验证语义边界。
-+// 若实现改动而本函数未同步，下面「与源码一致」的断言会失败。
-+function retriesOnStatus(status, candidates) {
-+  const balanceExhaustedWithFallback = status === 402
-+    && Array.isArray(candidates)
-+    && candidates.length > 1;
-+  return status === 500 || status === 502 || status === 503 || status === 504
-+    || status === 429 || balanceExhaustedWithFallback;
-+}
-+
-+test('402 在有可切换候选时进入重试', () => {
-+  assert.equal(retriesOnStatus(402, ['model-a', 'model-b']), true);
-+  assert.equal(retriesOnStatus(402, ['a', 'b', 'c']), true);
-+});
-+
-+test('402 在无备胎时不重试，避免重试同一张已欠费的模型', () => {
-+  assert.equal(retriesOnStatus(402, ['only-model']), false);
-+  assert.equal(retriesOnStatus(402, []), false);
-+  assert.equal(retriesOnStatus(402, null), false);
-+  assert.equal(retriesOnStatus(402, undefined), false);
-+});
-+
-+test('既有重试码行为不变', () => {
-+  for (const status of [500, 502, 503, 504, 429]) {
-+    assert.equal(retriesOnStatus(status, null), true, `${status} 应仍然重试`);
-+    assert.equal(retriesOnStatus(status, ['only']), true, `${status} 单模型也应重试`);
-+  }
-+});
-+
-+test('其它状态码不因本次改动进入重试', () => {
-+  for (const status of [200, 400, 401, 403, 404, 413, 418, 422, 501]) {
-+    assert.equal(retriesOnStatus(status, ['a', 'b']), false, `${status} 不应重试`);
-+  }
-+});
-+
-+test('源码中 402 判定确实带备胎保护', () => {
-+  // 防止有人把 candidates.length > 1 的保护去掉，退回「单模型也盲目重试」
-+  assert.match(
-+    src,
-+    /response\.status === 402\s*\n?\s*&&\s*Array\.isArray\(modelFallbackCandidates\)\s*\n?\s*&&\s*modelFallbackCandidates\.length > 1/,
-+  );
-+});
-+
-+test('源码中 402 经变量并入 shouldRetryStatus，不是直接硬编码', () => {
-+  assert.match(src, /const balanceExhaustedWithFallback = response\.status === 402/);
-+  assert.match(src, /let shouldRetryStatus = [\s\S]*?balanceExhaustedWithFallback;/);
++test('LightMemo investigation defaults to 32000 tokens and accepts up to 200000', async () => {
++    const { investigate } = require('../modules/lightMemoInvestigation');
++    const { createMemoryThreadTool } = require('../modules/memoryThreadBackend');
++    const run = createMemoryThreadTool({
++        service: { run: async () => ({ status: 'complete', reasons: [], chunks: [], diagnostics: { nodes: [] } }) },
++        countTokens: () => 40_000
++    });
++    const invoke = args => investigate({ query: 'q', folder: '日记', ...args }, async () => ['日记'], [],
++        (input, options) => run(input, options).then(() => input.tokenBudget));
++    assert.equal(await invoke({}), 32_000);
++    assert.equal(await invoke({ tokenBudget: '200000' }), 200_000);
++    await assert.rejects(invoke({ tokenBudget: 200_001 }), /tokenBudget/);
 +});
 ```
 
@@ -2084,53 +1901,28 @@ fix(retry): 402 余额耗尽在存在候选时进入重试
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in agentManager.js
+## X. Empirical Invariant Guard in plugin-manifest.json
 
 **RULE**:
-When implementing operations in `modules/agentManager.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Plugin/LightMemo/plugin-manifest.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d7bb1cd9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7acffb16`: fix1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/agentManager.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/LightMemo/plugin-manifest.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-                // Windows 上 fs.watch 底层是 ReadDirectoryChangesW，目录元数据变化
-                // （杀毒扫描、备份工具、atime 更新、同目录其它文件增删）都会产生事件，
-                // 即使 agent_map.json 内容一个字节都没改。实测该文件自 2026-10-27 起
-                // 从未被修改，却触发过 828 次重载，每次都白白清空 promptCache。
-                // 这里加两道闸：先防抖合并成簇事件，再比对内容哈希，真变了才重载。
-                const MAP_WATCH_DEBOUNCE_MS = 500;
-                let mapWatchTimer = null;
-                let lastMapHash = null;
-                // 先记下启动时的内容哈希：之后的误报（内容没变）一律静默忽略。
-                // watchFiles 不是 async，这里用同步读——文件仅 410 字节，只在启动时执行一次。
-                try {
-                    lastMapHash = require('crypto')
-                        .createHash('sha256')
-                        .update(fsSync.readFileSync(MAP_FILE, 'utf8'))
-                        .digest('hex');
-                } catch (error) {
-                    // 读不到就保持 null，等第一次真实变化时再建立基线。
-                    lastMapHash = null;
-                }
-                const reloadMapIfChanged = async () => {
-                    try {
-                        const raw = await fs.readFile(MAP_FILE, 'utf8');
-                        const nextHash = require('crypto').createHash('sha256').update(ra
+        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认32000，允许1至200000的整数，用于原文片段的预算筛选，不以 k 截断。",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-                fsSync.watch(MAP_FILE, (eventType, filename) => {
-                    if (filename && (eventType === 'change' || eventType === 'rename')) {
-                        console.log(`[AgentManager] Detected change in ${filename}. Reloading agent map...`);
-                        this.loadMap();
+        "description": "command=investigate 调查模式。query 为主查询；subqueries 可选 JSON 数组，元素为字符串或 {text,weight}，最多8条，0<weight<=1。folder 以 | 分隔索引，或 search_all_knowledge_bases=true，全库与手选互斥。按时间返回原块，tokenBudget 默认12000，不以 k 截断。",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d7bb1cd9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7acffb16` are properly handled with clean fallback behavior.

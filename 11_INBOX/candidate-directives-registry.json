@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:19:41.037Z",
+  "last_updated": "2026-12-09T18:36:06.184Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128183,6 +128183,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-432730-buddy-list-fix-duplicate-and-missing-row.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-Y6IJ",
+      "directive_title": "panics during crs deserialization/decompression/conformance",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "f3046a93",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y6IJ-panics-during-crs-deserialization-decompression-conformance.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-YFFR",
+      "directive_title": "Empirical Invariant Guard in plugin-manifest.json",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFFR-empirical-invariant-guard-in-plugin-manifest-json.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-YAH3",
+      "directive_title": "use upstream csvlens now that our PR has been merged",
+      "source_repo": "dathere/qsv",
+      "source_commit": "c6a84ee9",
+      "staged_file": "11_INBOX/candidate-directives/CD-YAH3-use-upstream-csvlens-now-that-our-pr-has-been-merged.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YEDF",
+      "directive_title": "zk): panics during crs deserialization/decompression/conformance",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YEDF-zk-panics-during-crs-deserialization-decompression-conformance.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EF9FA5",
+      "directive_title": "Empirical Invariant Guard in plugin-manifest.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EF9FA5-empirical-invariant-guard-in-plugin-mani.md",
       "staged_date": "2026-12-09"
     }
   ]

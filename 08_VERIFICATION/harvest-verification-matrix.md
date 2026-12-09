@@ -17582,3 +17582,7 @@
 | `CYCLE-20261209-WE1U` | `2026-12-09T18:06:31.458Z` | `xerj-org/xerj` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13195` | Yes (`32340245...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:07:12.158Z` | `xerj-org-xerj` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F3FB48D1` [Domain H] | Yes (`f460c1b3...`) |
 | `CYCLE-20261209-CZY2` | `2026-12-09T18:19:26.330Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`d474b0c0...`) |
+| `CYCLE-20261209-XW34` | `2026-12-09T18:35:41.104Z` | `ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md` | Yes (`bc02936c...`) |
+| `CYCLE-20261209-Y68C` | `2026-12-09T18:35:54.252Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13196` | Yes (`29b793e2...`) |
+| `CYCLE-20261209-Y85K` | `2026-12-09T18:35:56.744Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13197` | Yes (`9e4b578e...`) |
+| `CYCLE-20261209-YA6P` | `2026-12-09T18:35:59.377Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13198` | Yes (`36fdcad0...`) |

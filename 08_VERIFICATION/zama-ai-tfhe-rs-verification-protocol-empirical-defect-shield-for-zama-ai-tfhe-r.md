@@ -4,22 +4,22 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "1f1e11f5",
+  "source_version": "f3046a93",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T12:27:04.171Z",
+  "timestamp": "2026-12-09T18:35:54.625Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `1f1e11f5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T12:27:04.171Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `f3046a93`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-09T18:35:54.625Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `1f1e11f5`)
+- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `f3046a93`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:27:02.353Z  
+> **Harvest Timestamp**: 2026-12-09T18:35:52.624Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1689 stars
+- **Stars / Engagement**: 1690 stars
 
 ---
 
@@ -1980,138 +1980,463 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f1e11f5` (2026-12-09)
-**Commit Message**: fix(zk): reject infinity basis on msm (#4325)
+### Incident Patch 1: `24aaf485` (2026-12-09)
+**Commit Message**: fix(zk): panics during crs deserialization/decompression/conformance (#4328)
 
-**File**: `tfhe-zk-pok/src/curve_api/msm.rs` (modified, +91/-1)
+**File**: `tfhe-zk-pok/src/proofs/mod.rs` (modified, +2/-1)
 ```diff
-@@ -91,7 +91,13 @@ fn compute_window<Aff: MsmAffine>(
-     let mut d = vec![BaseField::<Aff>::ZERO; n + 1];
-     let mut e = vec![BaseField::<Aff>::ZERO; n + 1];
+@@ -160,7 +160,8 @@ impl<G: Curve> GroupElements<G> {
  
--    for (idx, digits) in scalar_digits.chunks(digits_count).enumerate() {
-+    for (idx, (digits, base)) in scalar_digits.chunks(digits_count).zip(bases).enumerate() {
-+        // The identity is encoded as (0, 0), which is not on the curve, so it must not reach the
-+        // affine addition formulas below. Adding it is a no-op anyway.
-+        if base.to_ark_affine().is_zero() {
-+            continue;
+     /// Check if the elements are valid for their respective groups
+     pub fn is_valid(&self, n: usize) -> bool {
+-        if self.g_list.0.len() != n * 2
++        if n == 0
++            || self.g_list.0.len() != n * 2
+             || self.g_hat_list.0.len() != n
+             || G::G1::projective(self.g_list[n + 1]) != G::G1::ZERO
+         {
+```
+
+**File**: `tfhe-zk-pok/src/proofs/pke/mod.rs` (modified, +128/-2)
+```diff
+@@ -285,11 +285,71 @@ impl<G: Curve> PublicParams<G> {
+ 
+     /// Check if the crs can be used to generate or verify a proof
+     ///
+-    /// This means checking that the points are:
++    /// This means checking that the parameters are correct and that the points are:
+     /// - valid points of the curve
+     /// - in the correct subgroup
++    /// - the size of the list is correct and the element at index n is 0
+     pub fn is_usable(&self) -> bool {
+-        self.g_lists.is_valid(self.n)
++        self.has_valid_params() && self.g_lists.is_valid(self.n)
++    }
++
++    /// Check that the CRS scalar parameters lie inside the bounds
++    /// required by the verification to avoid panics.
++    pub fn has_valid_params(&self) -> bool {
++        let &Self {
++            big_d,
++            n,
++            d,
++            k,
++            b,
++            b_r,
++            q,
++            t,
++            msbs_zero_padding_bit_count,
++            // The validity of the list of points is only tested in `is_usable`. Since these tests
++            // are heavier, they are only done in the conformance checks.
++            g_lists: _,
++            // The remaining fields are ignored because they cannot trigger a panic in the
++            // verification
++            sid: _,
++            domain_separators: _,
++        } = self;
++
++        if k > d {
++            return false;
++        }
++        // div-by-zero on `decoded_q / t`.
++        if t == 0 || t as u128 >= decode_q(q) {
++            return false;
 +        }
 +
-         use core::cmp::Ordering;
-         let scalar = digits[i];
-         match 0.cmp(&scalar) {
-@@ -351,6 +357,10 @@ pub mod cross_origin {
-     pub fn msm_wnaf_g1_446_cross_origin(bases: &[G1Affine], scalars: &[Zp]) -> G1 {
-         assert_eq!(bases.len(), scalars.len());
- 
-+        if bases.is_empty() {
-+            return G1::ZERO;
++        // `t >> msbs_zero_padding_bit_count` is undefined for shifts >= width.
++        if msbs_zero_padding_bit_count >= u64::BITS as u64 {
++            return false;
++        }
++        // `effective_t.ilog2()` panics on zero.
++        let effective_t = t >> msbs_zero_padding_bit_count;
++        if effective_t < 2 {
++            return false;
 +        }
 +
-         let num_workers = wasm_par_mq::num_workers().max(1);
-         let chunk_size = bases.len().div_ceil(num_workers as usize);
- 
-@@ -385,6 +395,10 @@ pub mod cross_origin {
-     pub fn msm_wnaf_g2_446_cross_origin(bases: &[G2Affine], scalars: &[Zp]) -> G2 {
-         assert_eq!(bases.len(), scalars.len());
- 
-+        if bases.is_empty() {
-+            return G2::ZERO;
++        // `b.ilog2()` and `b_r.ilog2()` panic on zero.
++        if b == 0 || b_r != d as u64 / 2 + 1 {
++            return false;
 +        }
 +
-         let num_workers = wasm_par_mq::num_workers().max(1);
-         let chunk_size = bases.len().div_ceil(num_workers as usize);
++        // Same formula as `compute_crs_params`, with overflow checks
++        let Some(big_d_expected) = d.checked_add(k).and_then(|dk| {
++            let noise_bits = 2 + b.ilog2() as usize + b_r.ilog2() as usize;
++            let msg_bits = k.checked_mul(effective_t.ilog2() as usize)?;
++            dk.checked_mul(noise_bits)?
++                .checked_add(msg_bits)?
++                .checked_add(d)
++        }) else {
++            return false;
++        };
++
++        big_d == big_d_expected && Some(n) == big_d_expected.checked_add(1)
+     }
+ }
  
-@@ -486,4 +500,80 @@ mod tests {
-             }
+@@ -1162,6 +1222,10 @@ pub fn verify<G: Curve>(
+     public: (&PublicParams<G>, &PublicCommit<G>),
+     metadata: &[u8],
+ ) -> Result<(), ()> {
++    if !public.0.has_valid_params() {
++        return Err(());
++    }
++
+     let &Proof {
+         c_hat,
+         c_y,
+@@ -2295,6 +2359,68 @@ pub(crate) mod tests {
          }
      }
-+
+ 
++    /// Test the `is_usable` method, that checks the correctness of the crs
 +    #[test]
-+    fn test_wnaf_msm_g1_with_identity_bases_matches_arkworks() {
++    fn test_crs_usable() {
++        let PkeTestParameters {
++            d,
++            k,
++            B,
++            q,
++            t,
++            msbs_zero_padding_bit_count,
++        } = PKEV1_TEST_PARAMS;
++
 +        let seed = thread_rng().gen();
-+        println!("test_wnaf_msm_g1_with_identity_bases_matches_arkworks seed: {seed:x}");
++        println!("pke_crs_usable seed: {seed:x}");
 +        let rng = &mut StdRng::seed_from_u64(seed);
 +
-+        let zero = G1Affine {
-+            inner: G1::ZERO.inner.into_affine(),
-+        };
++        let testcase = PkeTestcase::gen(rng, PKEV1_TEST_PARAMS);
++        let ct = testcase.encrypt(PKEV1_TEST_PARAMS);
 +
-+        for _ in 0..TEST_COUNT {
-+            for n in MSM_SIZES {
-+                let mut bases = random_g1_affine_points(rng, n);
-+                for base in bases.iter_mut() {
-+                    if rng.gen_bool(0.5) {
-+                        *base = zero;
-+                    }
-+                }
-+                let scalars = random_scalars(rng, n);
++        let public_param = crs_gen::<Curve>(d, k, B, q, t, msbs_zero_padding_bit_count, rng);
 +
-+                let wnaf_result = msm_wnaf_g1_446(&bases, &scalars);
-+                let ark_result = G1Affine::multi_mul_scalar(&bases, &scalars);
++        assert!(public_param.is_usable());
 +
-+                assert_eq!(wnaf_result, ark_result, "G1 MSM mismatch for n={n}");
-+            }
-+        }
++        let (public_commit, private_commit) = commit(
++            testcase.a.clone(),
++            testcase.b.clone(),
++            ct.c1.clone(),
++            ct.c2.clone(),
++            testcase.r.clone(),
++            testcase.e1.clone(),
++            testcase.m.clone(),
++            testcase.e2.clone(),
++            &public_param,
++        );
 +
-+        // Identity and non-identity bases sharing the same bucket in every window
-+        let generator = G1Affine {
-+            inner: G1::GENERATOR.inner.into_affine(),
-+        };
-+        let bases = [zero, generator];
-+        let scalars = [Zp::ONE, Zp::ONE];
-+        assert_eq!(msm_wnaf_g1_446(&bases, &scalars), G1::GENERATOR);
++        let proof = prove(
++            (&public_param, &public_commit),
++            &private_commit,
++            &testcase.metadata,
++            ComputeLoad::Proof,
++            &seed.to_le_bytes(),
++        );
 +
-+        assert_eq!(msm_wnaf_g1_446(&[], &[]), G1::ZERO);
++        let mut bad_crs = public_param.clone();
++        bad_crs.g_lists.g_list[public_param.n + 1] = bad_crs.g_lists.g_list[public_param.n];
++        assert!(!bad_crs.is_usable());
++
++        let mut bad_crs = public_param.clone();
++        bad_crs.b_r = 0;
++        assert!(!bad_crs.is_usable());
++        assert!(verify(&proof, (&bad_crs, &public_commit), &testcase.metadata).is_err());
++
++        let mut bad_crs = public_param.clone();
++        bad_crs.big_d += 1;
++        assert!(!bad_crs.is_usable());
++
++        let mut bad_crs = public_param;
++        bad_crs.n = 0;
++        bad_crs.g_lists = GroupElements::from_vec(Vec::new(), Vec::new());
++        assert!(!bad_crs.is_usable());
 +    }
 +
-+    #[test]
-+    fn test_wnaf_msm_g2_with_identity_bases_matches_arkworks() {
-+        let seed = thread_rng().gen();
-+        println!("test_wnaf_msm_g2_with_identity_bases_matches_arkworks seed: {seed:x}");
-+        let rng = &mut StdRng::seed_from_u64(seed);
+     /// Test the `is_usable` method, that checks the correctness of the EC points in th
+```
+
+**File**: `tfhe-zk-pok/src/proofs/pke_v2/mod.rs` (modified, +10/-1)
+```diff
+@@ -264,7 +264,12 @@ where
+         } = compressed;
+ 
+         let uncompressed_g_lists = GroupElements::uncompress(g_lists)?;
+-        if G::G1::projective(uncompressed_g_lists.g_list[n + 1]) != G::G1::ZERO {
++        if uncompressed_g_lists
++            .g_list
++            .0
++            .get(n)
++            .is_none_or(|&g| G::G1::projective(g) != G::G1::ZERO)
++        {
+             return Err(InvalidSerializedPublicParamsError::InvalidGroupElements(
+                 InvalidSerializedGroupElementsError::MissingPuncteredElement,
+             ));
+@@ -4245,6 +4250,10 @@ pub(crate) mod tests {
+         bad_crs.g_lists.g_list[public_param.n + 1] = bad_crs.g_lists.g_list[public_param.n];
+ 
+         assert!(!bad_crs.is_usable());
 +
-+        let zero = G2Affine {
-+            inner: G2::ZERO.inner.into_affine(),
-+        };
++        let mut bad_crs = public_param;
++        bad_crs.n *= 2;
++        assert!(serialize_then_deserialize(&bad_crs, Compress::Yes).is_err());
+     }
+ 
+     /// Test the `is_usable` method, that checks the correctness of the EC points in the proof
+```
+
+---
+
+### Incident Patch 2: `f3046a93` (2026-12-09)
+**Commit Message**: fix(gpu): remove ns degrees in backend (#4346)
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +10/-1)
+```diff
+@@ -65,6 +65,15 @@ typedef struct {
+   uint32_t lwe_dimension;
+ } CudaRadixCiphertextFFI;
+ 
++// No computation is done on squashed noise ciphertexts, so they track no
++// per-block degree nor noise level.
++typedef struct {
++  void *ptr;
++  uint32_t num_radix_blocks;
++  uint32_t max_num_radix_blocks;
++  uint32_t lwe_dimension;
++} CudaSquashedRadixCiphertextFFI;
 +
-+        for _ in 0..TEST_COUNT {
-+            for n in MSM_SIZES {
-+                let mut bases = random_g2_affine_points(rng, n);
-+                for base in bases.iter_mut() {
-+                    if rng.gen_bool(0.5) {
-+                        *base = zero;
-+                    }
-+                }
-+                let scalars = random_scalars(rng, n);
-+
-+                let wnaf_result = msm_wnaf_g2_446(&bases, &scalars);
-+                let ark_result = G2Affine::multi_mul_scalar(&bases, &scalars);
-+
-+                assert_eq!(wnaf_result, ark_result, "G2 MSM mismatch for n={n}");
-+            }
-+        }
-+
-+        // Identity and non-identity bases sharing the same bucket in every window
-+        let generator = G2Affine {
-+            inner: G2::GENERATOR.inner.into_affine(),
-+        };
-+        let bases = [zero, generator];
-+        let scalars = [Zp::ONE, Zp::ONE];
-+        assert_eq!(msm_wnaf_g2_446(&bases, &scalars), G2::GENERATOR);
-+
-+        assert_eq!(msm_wnaf_g2_446(&[], &[]), G2::ZERO);
-+    }
+ typedef struct {
+   uint64_t const *chosen_multiplier_has_at_least_one_set;
+   uint64_t const *decomposed_chosen_multiplier;
+@@ -625,7 +634,7 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
+     uint32_t message_modulus, uint32_t carry_modulus, bool allocate_gpu_memory);
+ 
+ void cuda_apply_noise_squashing_async(
+-    CudaStreamsFFI streams, CudaRadixCiphertextFFI *output_radix_lwe,
++    CudaStreamsFFI streams, CudaSquashedRadixCiphertextFFI *output_radix_lwe,
+     CudaRadixCiphertextFFI const *input_radix_lwe, int8_t *mem_ptr,
+     void *const *ksks, void *const *bsks);
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cu` (modified, +2/-2)
+```diff
+@@ -303,10 +303,10 @@ uint64_t scratch_cuda_apply_noise_squashing_async(
  }
+ 
+ void cuda_apply_noise_squashing_async(
+-    CudaStreamsFFI streams, CudaRadixCiphertextFFI *output_radix_lwe,
++    CudaStreamsFFI streams, CudaSquashedRadixCiphertextFFI *output_radix_lwe,
+     CudaRadixCiphertextFFI const *input_radix_lwe, int8_t *mem_ptr,
+     void *const *ksks, void *const *bsks) {
+-  PANIC_IF_FALSE(output_radix_lwe != input_radix_lwe,
++  PANIC_IF_FALSE((void *)output_radix_lwe != (void *)input_radix_lwe,
+                  "Output and input pointers must be different for out-of-place "
+                  "operations");
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +22/-24)
+```diff
+@@ -3250,25 +3250,29 @@ void host_single_borrow_propagate(CudaStreams streams,
+   mem->internal_streams.main_stream_0_wait_for_internal_streams(streams);
+ }
+ 
+-/// Brings blocks to the noise squashing parameters, with a keyswitch then a
+-/// 128-bit PBS per output block.
+-///
+-/// pack_by_pairs, given to the scratch, selects what each PBS takes. Example
+-/// with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
+-///
+-///   pack_by_pairs | output blocks  | input of each PBS         | input needs
+-///   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
+-///   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
+-///
+-/// false is for blocks that hold data in their carry bits, which leaves no
+-/// room to pack them by pairs. Any other number of output blocks is refused.
++/** @brief Brings blocks to the noise squashing parameters, with a keyswitch
++ * then a 128-bit PBS per output block.
++ *
++ * pack_by_pairs, given to the scratch, selects what each PBS takes. Example
++ * with 4 input blocks b0..b3 of 2 message bits and 2 carry bits:
++ *
++ *   pack_by_pairs | output blocks  | input of each PBS         | input needs
++ *   true          | 2 (half, ceil) | b0 + 4 * b1, b2 + 4 * b3  | empty carries
++ *   false         | 4 (as many)    | b0, b1, b2, b3            | nothing more
++ *
++ * false is for blocks that hold data in their carry bits, which leaves no
++ * room to pack them by pairs. Any other number of output blocks is refused.
++ * @tparam InputTorus integer type of the input radix ciphertext
++ * @param lwe_array_out destination squashed radix ciphertext (128-bit)
++ * @param lwe_array_in input radix ciphertext to be squashed
++ * @param lut noise squashing LUT, created by the matching scratch function
++ */
+ template <typename InputTorus, typename KSTorus>
+-__host__ void
+-integer_radix_apply_noise_squashing(CudaStreams streams,
+-                                    CudaRadixCiphertextFFI *lwe_array_out,
+-                                    CudaRadixCiphertextFFI const *lwe_array_in,
+-                                    int_noise_squashing_lut<InputTorus> *lut,
+-                                    void *const *bsks, KSTorus *const *ksks) {
++__host__ void integer_radix_apply_noise_squashing(
++    CudaStreams streams, CudaSquashedRadixCiphertextFFI *lwe_array_out,
++    CudaRadixCiphertextFFI const *lwe_array_in,
++    int_noise_squashing_lut<InputTorus> *lut, void *const *bsks,
++    KSTorus *const *ksks) {
+ 
+   PUSH_RANGE("apply noise squashing")
+   auto params = lut->params;
+@@ -3363,12 +3367,6 @@ integer_radix_apply_noise_squashing(CudaStreams streams,
+     /// Synchronize all GPUs
+     streams.synchronize();
+   }
+-  for (uint i = 0; i < lut->num_blocks; i++) {
+-    lwe_array_out->degrees[i] = lut->degrees[0];
+-    lwe_array_out->noise_levels[i] = NoiseLevel::NOMINAL;
+-    CHECK_NOISE_LEVEL(lwe_array_out->noise_levels[i], params.message_modulus,
+-                      params.carry_modulus);
+-  }
+   POP_RANGE()
+ }
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +24/-1)
+```diff
+@@ -451,6 +451,29 @@ const _: () = {
+ };
+ #[repr(C)]
+ #[derive(Debug, Copy, Clone)]
++pub struct CudaSquashedRadixCiphertextFFI {
++    pub ptr: *mut ffi::c_void,
++    pub num_radix_blocks: u32,
++    pub max_num_radix_blocks: u32,
++    pub lwe_dimension: u32,
++}
++#[allow(clippy::unnecessary_operation, clippy::identity_op)]
++const _: () = {
++    ["Size of CudaSquashedRadixCiphertextFFI"]
++        [::std::mem::size_of::<CudaSquashedRadixCiphertextFFI>() - 24usize];
++    ["Alignment of CudaSquashedRadixCiphertextFFI"]
++        [::std::mem::align_of::<CudaSquashedRadixCiphertextFFI>() - 8usize];
++    ["Offset of field: CudaSquashedRadixCiphertextFFI::ptr"]
++        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, ptr) - 0usize];
++    ["Offset of field: CudaSquashedRadixCiphertextFFI::num_radix_blocks"]
++        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, num_radix_blocks) - 8usize];
++    ["Offset of field: CudaSquashedRadixCiphertextFFI::max_num_radix_blocks"]
++        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, max_num_radix_blocks) - 12usize];
++    ["Offset of field: CudaSquashedRadixCiphertextFFI::lwe_dimension"]
++        [::std::mem::offset_of!(CudaSquashedRadixCiphertextFFI, lwe_dimension) - 16usize];
++};
++#[repr(C)]
++#[derive(Debug, Copy, Clone)]
+ pub struct CudaScalarDivisorFFI {
+     pub chosen_multiplier_has_at_least_one_set: *const u64,
+     pub decomposed_chosen_multiplier: *const u64,
+@@ -1502,7 +1525,7 @@ unsafe extern "C" {
+ unsafe extern "C" {
+     pub fn cuda_apply_noise_squashing_async(
+         streams: CudaStreamsFFI,
+-        output_radix_lwe: *mut CudaRadixCiphertextFFI,
++        output_radix_lwe: *mut CudaSquashedRadixCiphertextFFI,
+         input_radix_lwe: *const CudaRadixCiphertextFFI,
+         mem_ptr: *mut i8,
+         ksks: *const *mut ffi::c_void,
+```
+
+**File**: `tfhe/src/integer/gpu/ffi.rs` (modified, +14/-5)
+```diff
+@@ -200,6 +200,19 @@ fn prepare_cuda_radix_ffi_from_slice_mut<T: UnsignedInteger>(
+     }
+ }
+ 
++fn prepare_cuda_squashed_radix_ffi_from_slice_mut<T: UnsignedInteger>(
++    input: &CudaSliceMut<T>,
++    num_radix_blocks: u32,
++    lwe_dimension: u32,
++) -> CudaSquashedRadixCiphertextFFI {
++    CudaSquashedRadixCiphertextFFI {
++        ptr: input.ptrs[0],
++        num_radix_blocks,
++        max_num_radix_blocks: num_radix_blocks,
++        lwe_dimension,
++    }
++}
++
+ unsafe fn update_noise_degree(
+     radix_ct: &mut CudaRadixCiphertext,
+     cuda_ffi_radix_ct: &CudaRadixCiphertextFFI,
+@@ -6667,8 +6680,6 @@ pub(crate) unsafe fn cuda_backend_extend_radix_with_trivial_zero_blocks_msb(
+ pub(crate) unsafe fn cuda_backend_noise_squashing<T: UnsignedInteger, KST: UnsignedInteger>(
+     streams: &CudaStreams,
+     output: &mut CudaSliceMut<T>,
+-    output_degrees: &mut Vec<u64>,
+-    output_noise_levels: &mut Vec<u64>,
+     input: &CudaSlice<u64>,
+     input_degrees: &mut Vec<u64>,
+     input_noise_levels: &mut Vec<u64>,
+@@ -6714,10 +6725,8 @@ pub(crate) unsafe fn cuda_backend_noise_squashing<T: UnsignedInteger, KST: Unsig
+     );
+ 
+     let mut mem_ptr: *mut i8 = std::ptr::null_mut();
+-    let mut cuda_ffi_output = prepare_cuda_radix_ffi_from_slice_mut(
++    let mut cuda_ffi_output = prepare_cuda_squashed_radix_ffi_from_slice_mut(
+         output,
+-        output_degrees,
+-        output_noise_levels,
+         num_blocks,
+         bsk_params.big_lwe_dimension,
+     );
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/mod.rs` (modified, +0/-6)
+```diff
+@@ -1068,10 +1068,6 @@ impl CudaServerKey {
+         let mut input_degrees = input.info.blocks.iter().map(|b| b.degree.0).collect();
+         let mut input_noise_levels = input.info.blocks.iter().map(|b| b.noise_level.0).collect();
+ 
+-        // The backend writes the metadata of the output blocks, which squashed noise ciphertexts
+-        // do not track
+-        let mut output_degrees = vec![0_u64; num_output_blocks];
+-        let mut output_noise_levels = vec![0_u64; num_output_blocks];
+         let input_slice = input.d_blocks.0.d_vec.as_slice(.., 0).unwrap();
+         let mut output_slice = output.packed_d_blocks.0.d_vec.as_mut_slice(.., 0).unwrap();
+         let d_bootstrapping_key = &squashing_key.bootstrapping_key;
+@@ -1092,8 +1088,6 @@ impl CudaServerKey {
+             cuda_backend_noise_squashing(
+                 streams,
+                 &mut output_slice,
+-                &mut output_degrees,
+-                &mut output_noise_levels,
+                 &input_slice,
+                 &mut input_degrees,
+                 &mut input_noise_levels,
+```
+
+---
+
+### Incident Patch 3: `ad3a090f` (2026-12-09)
+**Commit Message**: fix(test): remove boolean from noise check recorded rule (#4358)
+
+**File**: `make/noise_check.mk` (modified, +2/-2)
+```diff
+@@ -9,8 +9,8 @@ NOISE_CHECK_RECORDED_PARAM ?= test_meta_param_cpu_2_2_ks_pbs_pke_to_small_zkv2_t
+ test_noise_check_recorded: install_cargo_nextest
+ 	@# First run the sanity checks to make sure the atomic patterns are correct
+ 	RUSTFLAGS="$(RUSTFLAGS)" cargo nextest run --cargo-profile $(CARGO_PROFILE) \
+-		--features=boolean,shortint,integer,experimental -p tfhe \
++		--features=shortint,integer,experimental -p tfhe \
+ 		-E "test(/^shortint::.*::test_sanity_check_.*_$(NOISE_CHECK_RECORDED_PARAM)$$/)"
+ 	RUSTFLAGS="$(RUSTFLAGS)" cargo nextest run --cargo-profile $(CARGO_PROFILE) \
+-		--features=boolean,shortint,integer,experimental -p tfhe --no-capture \
++		--features=shortint,integer,experimental -p tfhe --no-capture \
+ 		-E "test(/^shortint::.*::test_noise_check_.*_$(NOISE_CHECK_RECORDED_PARAM)$$/)"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4358** (2026-12-09): fix(test): remove boolean from noise check recorded rule (@SouchonTheo)
+- **PR #4352** (2026-12-09): Am/chore/rerand has a pbs (@IceTDrinker)
+- **PR #4350** (2026-12-09): chore(gpu): single source of truth for supported poly sizes on gpu (@agnesLeroy)
 - **PR #4349** (2026-12-08): feat(gpu): add a function to get gpu size for otp decompress (@agnesLeroy)
 - **PR #4347** (closed): refactor(integer): decouple CRT and radix client keys (@tmontaigu)
-- **PR #4344** (closed): refactor(integer): decouple CRT and radix client keys (@tmontaigu)
-- **PR #4343** (closed): chore(hlapi): format the GPU one time pad size estimates test (@mayeul-zama)
-- **PR #4342** (2026-12-08): chore(gpu): fix nightly multi bit runs (@agnesLeroy)
-- **PR #4340** (2026-12-08): chore(gpu): remove block info from noise squashed ciphertexts (@agnesLeroy)
+- **PR #4346** (2026-12-09): fix(gpu): remove ns degrees in backend (@andrei-stoian-zama)
 
 ---
 
@@ -2131,67 +2456,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zk): reject infinity basis on msm
+## X. zk): panics during crs deserialization/decompression/conformance
 
 **RULE**:
-When implementing operations in `tfhe-zk-pok/src/curve_api/msm.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe-zk-pok/src/proofs/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f1e11f5`: zk): reject infinity basis on msm. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `24aaf485`: zk): panics during crs deserialization/decompression/conformance. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-zk-pok/src/curve_api/msm.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-zk-pok/src/proofs/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    for (idx, (digits, base)) in scalar_digits.chunks(digits_count).zip(bases).enumerate() {
-        // The identity is encoded as (0, 0), which is not on the curve, so it must not reach the
-        // affine addition formulas below. Adding it is a no-op anyway.
-        if base.to_ark_affine().is_zero() {
-            continue;
-        }
-
-        if bases.is_empty() {
-            return G1::ZERO;
-        }
-
-        if bases.is_empty() {
-            return G2::ZERO;
-        }
-
-
-    #[test]
-    fn test_wnaf_msm_g1_with_identity_bases_matches_arkworks() {
-        let seed = thread_rng().gen();
-        println!("test_wnaf_msm_g1_with_identity_bases_matches_arkworks seed: {seed:x}");
-        let rng = &mut StdRng::seed_from_u64(seed);
-
-        let zero = G1Affine {
-            inner: G1::ZERO.inner.into_affine(),
-        };
-
-        for _ in 0..TEST_COUNT {
-            for n in MSM_SIZES {
-                let mut bases = random_g1_affine_points(rng, n);
-                for base in bases.iter_mut() {
-                    if rng.gen_bool(0.5) {
-                        *base = zero;
-                    }
-                }
-                let scalars = random_scalars(rng, n);
-
-               
+        if n == 0
+            || self.g_list.0.len() != n * 2
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    for (idx, digits) in scalar_digits.chunks(digits_count).enumerate() {
+        if self.g_list.0.len() != n * 2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f1e11f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `24aaf485` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

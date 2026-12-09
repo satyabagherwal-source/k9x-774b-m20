@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T18:19:26.350Z",
+  "last_updated": "2026-12-09T18:35:59.392Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
-      "verified_at": "2026-12-09T13:18:55.719Z",
+      "content_hash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
+      "verified_at": "2026-12-09T18:35:59.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:18:55.719Z"
+      "last_updated": "2026-12-09T18:35:59.391Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
-      "verified_at": "2026-12-08T17:54:29.167Z",
+      "content_hash": "9e4b578ea90558a63920a61593643b3f6e48c71c07b0219749eae8acb51b2b40",
+      "verified_at": "2026-12-09T18:35:56.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T17:54:29.167Z"
+      "last_updated": "2026-12-09T18:35:56.758Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
-      "verified_at": "2026-12-09T12:27:03.855Z",
+      "content_hash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
+      "verified_at": "2026-12-09T18:35:54.267Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:27:03.855Z"
+      "last_updated": "2026-12-09T18:35:54.267Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -20511,14 +20511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "content_hash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
-      "verified_at": "2026-12-05T02:35:26.275Z",
+      "content_hash": "bc02936c3608863e465039c0d4250b2f88865ddccac90d0ee5bc86d57743a4be",
+      "verified_at": "2026-12-09T18:35:41.119Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T02:35:26.275Z"
+      "last_updated": "2026-12-09T18:35:41.119Z"
     },
     "GeoPortApp/GeoPort": {
       "repository": "GeoPortApp/GeoPort",

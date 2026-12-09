@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T18:19:42.062Z",
+  "last_updated": "2026-12-09T18:36:06.797Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33166,
+  "total_items": 33173,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "1c7ff3b4",
-      "content_hash": "b3d9dfda654c1fddb1288ff9565ae72044c5968f19c633098ecda9e2b5055585",
+      "source_version": "c6a84ee9",
+      "content_hash": "f27c95ac0c1e4f7c117e951a0a812ff1d14d79d892ee5bebe36d34f619ee7d08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:18:56.838Z"
+      "persisted_at": "2026-12-09T18:36:00.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -213921,8 +213921,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "1f1e11f5",
-      "content_hash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
+      "source_version": "f3046a93",
+      "content_hash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214120,6 +214120,11 @@
           "number": 13147,
           "title": "reject infinity basis on msm",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13196,
+          "title": "panics during crs deserialization/decompression/conformance",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214127,7 +214132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:27:03.515Z",
+      "verified_at": "2026-12-09T18:35:53.872Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214169,10 +214174,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1f1e11f5",
-      "content_hash": "aedc0aca5f3a9560adf76fdb90c572cbff1f1fbd4455a28357528c602917f108",
+      "source_version": "f3046a93",
+      "content_hash": "d46d5273ab6ba2174e098f89a6ae710112538e68606e40f1d7bd7db1d6ee2bfc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T12:27:04.427Z"
+      "persisted_at": "2026-12-09T18:35:55.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214181,10 +214186,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1f1e11f5",
-      "content_hash": "e4e1588183fd9d1a19033188ae44a925e714850cf42686dec51c3e9e29dc068a",
+      "source_version": "f3046a93",
+      "content_hash": "740e315920eaebe69347afcb0b6e14c3145283753209ee86e970f2572d5fdd43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:27:04.673Z"
+      "persisted_at": "2026-12-09T18:35:55.391Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -222615,8 +222620,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "1c7ff3b4",
-      "content_hash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
+      "source_version": "c6a84ee9",
+      "content_hash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -223059,6 +223064,11 @@
           "number": 13159,
           "title": "bump rand; jiff; lock file",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13198,
+          "title": "use upstream csvlens now that our PR has been merged",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223066,7 +223076,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:18:55.295Z",
+      "verified_at": "2026-12-09T18:35:58.971Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224563,10 +224573,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "1c7ff3b4",
-      "content_hash": "bda89b78e4ef00f442122e567638f1e8708e9f54b9d10292c1d2ec20671bd0ff",
+      "source_version": "c6a84ee9",
+      "content_hash": "0915ec6c68e6f7cfc6ea5dab02ca6f5bc45617f4b8860e9fef371c3a7b2ee5bb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T13:18:56.501Z"
+      "persisted_at": "2026-12-09T18:36:00.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -225270,8 +225280,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "83a83e45",
-      "content_hash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
+      "source_version": "0dcca004",
+      "content_hash": "9e4b578ea90558a63920a61593643b3f6e48c71c07b0219749eae8acb51b2b40",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -225379,6 +225389,11 @@
           "number": 12961,
           "title": "Empirical Invariant Guard in agentManager.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13197,
+          "title": "Empirical Invariant Guard in plugin-manifest.json",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225386,7 +225401,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:54:28.741Z",
+      "verified_at": "2026-12-09T18:35:56.402Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225440,10 +225455,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "83a83e45",
-      "content_hash": "705818af2592a773dabfbf37ff5768665313f2a1cd953af7030e738ef7558ec0",
+      "source_version": "0dcca004",
+      "content_hash": "6bfa55f8ece7ab62f1ab517d3507b7977abd901373974a933963d6bcf35a0669",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:54:30.302Z"
+      "persisted_at": "2026-12-09T18:35:57.777Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -259205,9 +259220,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c942f84a582790a47b4e781307c42074ed67938c4902544acb5dc5ad370f8d8",
+      "content_hash": "f936fc082d83ff5de6d9c07654d54e8dad224d95f6cf8d53b42bf69508e93748",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T17:54:37.487Z"
+      "persisted_at": "2026-12-09T18:36:06.797Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -287294,9 +287309,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e328730a72b4afaf81b9a148bf18f4f075b898a6b51eeba79df2b44e30f6c90",
+      "content_hash": "3cb2fe1f286d34f6cb0e2e812736d5ec5f00d28b18ae42daa3b347ffa62d7369",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T12:27:13.618Z"
+      "persisted_at": "2026-12-09T18:36:05.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -287306,9 +287321,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "a656e7b3533e74b17ba0b583b864ea3d8d6c8d65ef6a4ac7bca391dbb50025f3",
+      "content_hash": "7e4946db39049e759c5f6ae2309813e2020387457556dcc929efd8e1e41cc2ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T12:27:13.854Z"
+      "persisted_at": "2026-12-09T18:36:05.482Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -314492,10 +314507,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "5781b467",
-      "content_hash": "40f725f4889ba92f466d7206aaa27697bebc2fdd8558873c96aab7172bb6b711",
+      "source_version": "0dcca004",
+      "content_hash": "712c5be4dc353840e31da25d69a61f002d7af0f3d7fe96d017fa021bdc8a81c5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T13:53:39.418Z"
+      "persisted_at": "2026-12-09T18:35:57.496Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -314541,9 +314556,9 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a804c80f1c2e85c4138aed82bd89583836c5af5f6a5f3d0b58340c92785b60b",
+      "content_hash": "9ee591353668266fcf809d6b782564240b5b5d33ce6302729e0aa553cdda3b63",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T13:53:44.147Z"
+      "persisted_at": "2026-12-09T18:36:06.513Z"
     },
     "rule-9449": {
       "learning_id": "rule-9449",
@@ -372193,7 +372208,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "content_hash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
+      "content_hash": "bc02936c3608863e465039c0d4250b2f88865ddccac90d0ee5bc86d57743a4be",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -372202,7 +372217,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:35:25.904Z",
+      "verified_at": "2026-12-09T18:35:40.674Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372219,9 +372234,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "content_hash": "1e53828b71afbbfe0be4db68b4bc2e07f885fb56492299e6f7b2342c9b9a0df5",
+      "content_hash": "111d890f0927ef4958066e919015ee7cee021a07b0f5c29cd9c0e76cba1778fc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:35:26.591Z"
+      "persisted_at": "2026-12-09T18:35:41.479Z"
     },
     "rule-10810": {
       "learning_id": "rule-10810",
@@ -372257,9 +372272,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6583d0af91f04fa35d57d59fb13d50d40f9a0c90b7009a8571dedcd76a971310",
+      "content_hash": "0bb5dba31f75438e1d6ae28d95b04c8d9a198b366d1ec01b5a5370655e7230f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T02:35:38.378Z"
+      "persisted_at": "2026-12-09T18:36:03.865Z"
     },
     "rule-10811": {
       "learning_id": "rule-10811",
@@ -462043,6 +462058,96 @@
       "content_hash": "5fa053172e618009bd8c5ed0bf1adc49fbb18a3f337d14d3f0ec8958387cb780",
       "domain_letter": "H",
       "persisted_at": "2026-12-09T18:07:12.972Z"
+    },
+    "rule-13196": {
+      "learning_id": "rule-13196",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13196,
+      "title": "panics during crs deserialization/decompression/conformance",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "f3046a93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:35:53.872Z"
+    },
+    "candidate_directive-panics-during-crs-deserialization-decompression-conformance": {
+      "item_id": "candidate_directive-panics-during-crs-deserialization-decompression-conformance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y6IJ-panics-during-crs-deserialization-decompression-conformance.md",
+      "title": "panics during crs deserialization/decompression/conformance",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "f3046a93",
+      "content_hash": "84b62746e8b3115afa430be91c570e13a7bb771415dcbeeb4584df6d6cf5f084",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:35:54.625Z"
+    },
+    "rule-13197": {
+      "learning_id": "rule-13197",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13197,
+      "title": "Empirical Invariant Guard in plugin-manifest.json",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "0dcca004",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:35:56.402Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-plugin-manifest-json": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-plugin-manifest-json",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YFFR-empirical-invariant-guard-in-plugin-manifest-json.md",
+      "title": "Empirical Invariant Guard in plugin-manifest.json",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "49d6f5f5a8227271f042ee7208e976e6eb95fb43f3997f9c84d6222a73b0d006",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T18:36:06.184Z"
+    },
+    "rule-13198": {
+      "learning_id": "rule-13198",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13198,
+      "title": "use upstream csvlens now that our PR has been merged",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "c6a84ee9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:35:58.971Z"
+    },
+    "candidate_directive-use-upstream-csvlens-now-that-our-pr-has-been-merged": {
+      "item_id": "candidate_directive-use-upstream-csvlens-now-that-our-pr-has-been-merged",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YAH3-use-upstream-csvlens-now-that-our-pr-has-been-merged.md",
+      "title": "use upstream csvlens now that our PR has been merged",
+      "repository": "dathere/qsv",
+      "source_version": "c6a84ee9",
+      "content_hash": "7b7264fe7d42a97373dd46e21ad397efd375be3529e79c6328a846109e7ab7a3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T18:35:59.758Z"
+    },
+    "candidate_directive-zk-panics-during-crs-deserialization-decompression-conformance": {
+      "item_id": "candidate_directive-zk-panics-during-crs-deserialization-decompression-conformance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YEDF-zk-panics-during-crs-deserialization-decompression-conformance.md",
+      "title": "zk): panics during crs deserialization/decompression/conformance",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fb3f6dd01c1702f43ac0d3b11465e1399633abe2c4ff2117a4d9f7cb1be4aaa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:36:04.804Z"
     }
   },
   "ai-builder-brain": {

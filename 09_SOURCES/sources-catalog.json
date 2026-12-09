@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "1c7ff3b4",
+    "sourceVersion": "c6a84ee9",
     "license": "NOASSERTION",
-    "contentHash": "337cec37544a1ed6a6445dd63e1c1d1d9c024536309d9bca3f03f2ed6f532b93",
-    "lastHarvestedAt": "2026-12-09T13:18:55.705Z",
+    "contentHash": "36fdcad0e6a19f07fe867bbf6d2a88a9fb9ee75e73b30a939c1b5614e39b3aef",
+    "lastHarvestedAt": "2026-12-09T18:35:59.382Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "83a83e45",
+    "sourceVersion": "0dcca004",
     "license": "NOASSERTION",
-    "contentHash": "4a74a0161ad792af1887cc13d2ad60b69874fa2cc7213e63b7b763b288b2e78b",
-    "lastHarvestedAt": "2026-12-08T17:54:29.155Z",
+    "contentHash": "9e4b578ea90558a63920a61593643b3f6e48c71c07b0219749eae8acb51b2b40",
+    "lastHarvestedAt": "2026-12-09T18:35:56.748Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "1f1e11f5",
+    "sourceVersion": "f3046a93",
     "license": "NOASSERTION",
-    "contentHash": "401b321d7aa9d67b704114ffabcea15fccdf626f8a6a54f7ce333a8ae4a0a07f",
-    "lastHarvestedAt": "2026-12-09T12:27:03.846Z",
+    "contentHash": "29b793e22b50a570f1df1c8ad89ac00bc4f0b96faf6f0ed1a2e86aa5bca61dee",
+    "lastHarvestedAt": "2026-12-09T18:35:54.257Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -13595,8 +13595,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "f0852dac4b11fdf34ef634520f4a71270f5892a1595595399e5791a22cee4a12",
-    "lastHarvestedAt": "2026-12-05T02:35:26.266Z",
+    "contentHash": "bc02936c3608863e465039c0d4250b2f88865ddccac90d0ee5bc86d57743a4be",
+    "lastHarvestedAt": "2026-12-09T18:35:41.109Z",
     "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf"
   },
   "geoportapp-geoport": {

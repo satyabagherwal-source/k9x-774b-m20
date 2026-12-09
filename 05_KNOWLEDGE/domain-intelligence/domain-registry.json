@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T18:19:41.397Z",
+  "last_updated": "2026-12-09T18:36:06.513Z",
   "total_records": 3728,
   "domains": {
     "A": {
@@ -11577,8 +11577,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "aedc0aca5f3a9560adf76fdb90c572cbff1f1fbd4455a28357528c602917f108",
-      "created_at": "2026-12-09T12:27:04.427Z"
+      "content_hash": "d46d5273ab6ba2174e098f89a6ae710112538e68606e40f1d7bd7db1d6ee2bfc",
+      "created_at": "2026-12-09T18:35:55.044Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -13785,8 +13785,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "bda89b78e4ef00f442122e567638f1e8708e9f54b9d10292c1d2ec20671bd0ff",
-      "created_at": "2026-12-09T13:18:56.501Z"
+      "content_hash": "0915ec6c68e6f7cfc6ea5dab02ca6f5bc45617f4b8860e9fef371c3a7b2ee5bb",
+      "created_at": "2026-12-09T18:36:00.097Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -28724,8 +28724,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "4e328730a72b4afaf81b9a148bf18f4f075b898a6b51eeba79df2b44e30f6c90",
-      "created_at": "2026-12-09T12:27:13.618Z"
+      "content_hash": "3cb2fe1f286d34f6cb0e2e812736d5ec5f00d28b18ae42daa3b347ffa62d7369",
+      "created_at": "2026-12-09T18:36:05.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -35711,8 +35711,8 @@
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "40f725f4889ba92f466d7206aaa27697bebc2fdd8558873c96aab7172bb6b711",
-      "created_at": "2026-12-02T13:53:39.418Z"
+      "content_hash": "712c5be4dc353840e31da25d69a61f002d7af0f3d7fe96d017fa021bdc8a81c5",
+      "created_at": "2026-12-09T18:35:57.496Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -35729,8 +35729,8 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-learnings-architecture-intelligence-lioensky-vcptoolbox-lear.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "2a804c80f1c2e85c4138aed82bd89583836c5af5f6a5f3d0b58340c92785b60b",
-      "created_at": "2026-12-02T13:53:44.147Z"
+      "content_hash": "9ee591353668266fcf809d6b782564240b5b5d33ce6302729e0aa553cdda3b63",
+      "created_at": "2026-12-09T18:36:06.513Z"
     },
     "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-koderover-zadig-core-invariants",
@@ -48074,8 +48074,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-research-knowledge-intelligence-ista-.md",
       "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "content_hash": "1e53828b71afbbfe0be4db68b4bc2e07f885fb56492299e6f7b2342c9b9a0df5",
-      "created_at": "2026-12-05T02:35:26.591Z"
+      "content_hash": "111d890f0927ef4958066e919015ee7cee021a07b0f5c29cd9c0e76cba1778fc",
+      "created_at": "2026-12-09T18:35:41.479Z"
     },
     "DOM-D-D67ECC01": {
       "record_id": "DOM-D-D67ECC01",
@@ -48125,8 +48125,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-learnings",
-      "content_hash": "6583d0af91f04fa35d57d59fb13d50d40f9a0c90b7009a8571dedcd76a971310",
-      "created_at": "2026-12-05T02:35:38.378Z"
+      "content_hash": "0bb5dba31f75438e1d6ae28d95b04c8d9a198b366d1ec01b5a5370655e7230f7",
+      "created_at": "2026-12-09T18:36:03.865Z"
     },
     "domain_intelligence-technical-construction-intelligence-dicklesworthstone-destructive_command_guard-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dicklesworthstone-destructive_command_guard-",
