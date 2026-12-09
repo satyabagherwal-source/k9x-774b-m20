@@ -17350,3 +17350,7 @@ Every entry in this ledger must capture:
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `5cc4952f` | Multi-dimensional audit evidence | 2026-12-09T01:29:25.989Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `702c30b0` | Multi-dimensional audit evidence | 2026-12-09T01:29:34.524Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `9d9d7153` | Multi-dimensional audit evidence | 2026-12-09T01:29:38.100Z |
+| `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-09T01:40:00.688Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `5e034c09` | Multi-dimensional audit evidence | 2026-12-09T01:40:05.245Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `234dd595` | Multi-dimensional audit evidence | 2026-12-09T01:40:12.084Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `3eea02b3` | Multi-dimensional audit evidence | 2026-12-09T01:40:17.045Z |

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T01:29:38.106Z",
-  "total_cycles_completed": 16365,
-  "total_learnings_persisted": 16365,
-  "total_rules_promoted": 14103,
+  "last_updated": "2026-12-09T01:40:17.052Z",
+  "total_cycles_completed": 16369,
+  "total_learnings_persisted": 16369,
+  "total_rules_promoted": 14106,
   "history": [
-    {
-      "timestamp": "2026-12-08T10:20:54.132Z",
-      "repository": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA",
-      "learningId": "learn-huggingface-lpfchan-qwen4-35b-a3b-multilingual-fix-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T10:20:54.198Z",
-      "repository": "RecursiveSI/flint-v1.1",
-      "learningId": "learn-huggingface-recursivesi-flint-v1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T10:21:01.001Z",
-      "repository": "JuulLabs/kable",
-      "learningId": "learn-github-juullabs-kable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T10:21:04.689Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T10:21:07.995Z",
       "repository": "weaviate/weaviate",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T01:29:38.106Z",
       "repository": "apple/foundationdb",
       "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T01:40:00.695Z",
+      "repository": "facebook/sam-3d-body-dinov3",
+      "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T01:40:05.251Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T01:40:12.090Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T01:40:17.052Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

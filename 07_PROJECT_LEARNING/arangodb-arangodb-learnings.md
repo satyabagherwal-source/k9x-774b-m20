@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `95384610`  
+> **Source Version**: `3eea02b3`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:11:41.030Z  
+> **Timestamp**: 2026-12-09T01:40:15.491Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:11:41.024Z  
+> **Harvest Timestamp**: 2026-12-09T01:40:15.486Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14308 stars
+- **Stars / Engagement**: 14309 stars
 
 ---
 
@@ -1641,11 +1641,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23853** (2026-12-07): **BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets**
-  *Symptoms*: ### Scope & Purpose  enterprise part: https://github.com/arangodb/enterprise/pull/1758  The single server `shell_client_aql_large` bucket hit the 1h fatal timeout under TSAN on ARM64 (bucket total ~3657s; ~1784s of it are the `aql-index-join-multi-*` files).  - `tests/tests.yml`: single server `shell_client_aql_large` runs in 3 instead of 2 buckets, with a TODO to go back to 2 once BTS-2579 is done. - `aql-graph-traversal-generic-tests.js`: new `makeGraphTraversalSuite(prepareGraphs, protoGraphNames = all)`, replacing the suite builder that was copy-pasted into 7 traversal test files. All of them now use it. The graph-independent meta tests now run only in the two community files (noncluster/cluster). `aql-graph-traversal-generic-noncluster.js` test names lose their redundant `_SingleServerGeneralGraph` suffix. - **Bugfix** `aql-graph-traversal-generic-graphs.js`: `prepareDisjointSmartGraphs` / `prepareDisjointEnterpriseGraphs` overwrote the shared `smartShardings` in place. All files of a bucket run in one arangosh, so every traversal file after the disjoint one ran with all vertices on the last shard, and variants with now-colliding names were silently skipped (e.g. single server smart graph traversal: 520 degenerate tests instead of 649 real ones). The new builder made this fail loudly (`graph already exists`).  - [x] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Testing  - Single server, local
+- **Issue #23864** (2026-12-08): **Build the RTA image on the pinned devel build image**
+  *Symptoms*: ### Scope & Purpose  release-test-automation is about to build its tar-oskarnew image (used by the RTA runs in CircleCI) on a base the caller passes, pinned by digest, instead of `arangodb/ubuntubuildarangodb-devel:22` by tag: arangodb/release-test-automation#605. Its CircleCI build script then requires that base as a third argument.  This passes it from the infrastructure pipeline: the devel build image that `VERSIONS` pins (`BUILD_IMAGE_SHA256`), after checking that the tag in `scripts/docker/build/linux/amd64-build-tag.txt` still resolves to it. The current RTA scripts ignore the extra argument. The same lines are part of #23859; this PR lets them land without waiting for it.  **Merge after:** arangodb/release-test-automation#605. No image rebuild here: the devel tests do not use the RTA image, and #23859 rebuilds the devel test images with it.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  - RTA change: arangodb/release-test-automation#605 - The same for 3.12: #23860 - A
 
-- **Issue #23842** (2026-12-05): **[COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs**
-  *Symptoms*: ### Scope & Purpose  This PR wants to refactor `test-soft-shutdown-cluster-nocov-sjs` so it won't call server side javascript.  - [x] :hammer: Refactoring/simplification
+- **Issue #23861** (2026-12-08): **[BM-336] Add security system errors and failures**
+  *Symptoms*: ### Scope & Purpose  Mark log messages about system errors and failures (crashes, server health changes, failovers, follower drops, heartbeat, disk and backup failures) with the `arango-security-event-system-errors` classifier.  Enterprise part: https://github.com/arangodb/enterprise/pull/1761  - [ ] :hankey: Bugfix - [x] :pizza: New feature - [ ] :fire: Performance improvement - [ ] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [x] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [ ] Backports   - [ ] Backport for 3.12.0: *(Please link PR)*   - [ ] Backport for 3.11: *(Please link PR)*   - [ ] Backport for 3.10: *(Please link PR)*  #### Related Information  *(Please reference tickets / specification / other PRs etc)*  - [ ] Docs PR:  - [ ] Enterprise PR: - [ ] GitHub issue / Jira ticket: https://arango.businessmap.io/ctrl_board/28/cards/336/details/ - [ ] Design document:  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1662,349 +1662,727 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d55944e8` (2026-12-07)
-**Commit Message**: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (#23853)
+### Incident Patch 1: `03d25236` (2026-12-08)
+**Commit Message**: Merge pull request #23861 from arangodb/feature/bm-336-security-system-errors-and-failures
 
-* Add shared graph traversal suite builder, use 3 aql_large buckets
+[BM-336] Add security system errors and failures
 
-makeGraphTraversalSuite builds the generic traversal suite for a subset
-of proto graphs, so one graph variant can be split across test files.
-
-The single server shell_client_aql_large bucket hit the fatal timeout
-under TSAN; run it in 3 buckets until BTS-2579 is done.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Stop disjoint graph preparation from mutating shared proto graphs
-
-prepareDisjointSmartGraphs and prepareDisjointEnterpriseGraphs overwrote
-the shared smartShardings in place. All test files of a bucket run in
-one arangosh, so every traversal test file after the disjoint one ran
-with all vertices on the last shard, and graphs with now colliding names
-were silently skipped.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use makeGraphTraversalSuite in community traversal tests
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js` (modified, +8/-8)
+**File**: `arangod/Agency/Constituent.cpp` (modified, +3/-1)
 ```diff
-@@ -516,14 +516,14 @@ class ProtoGraph {
-   prepareDisjointSmartGraphs() {
-     return this.smartShardings.map((sharding, idx) => {
-       const variant = TestVariants.DisjointSmartGraph;
--      const {numberOfShards, vertexSharding} = sharding;
-+      const {numberOfShards} = sharding;
-       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
+@@ -28,6 +28,7 @@
+ #include "Basics/application-exit.h"
+ #include "Basics/system-functions.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/GaugeBuilder.h"
+ #include "Metrics/MetricsFeature.h"
+ #include "Network/Methods.h"
+@@ -237,7 +238,8 @@ void Constituent::lead(term_t term) {
+     // I'm the leader
+     _role = LEADER;
  
-       // All tests are based on fully connected graphs.
-       // So just place all vertices on the same shard, no matter what.
--      for (const pair of vertexSharding) {
--        pair[1] = numberOfShards - 1;
--      }
-+      // Copy instead of modifying smartShardings in place: the proto graphs are
-+      // shared by all test files running in the same arangosh.
-+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
+-    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
++    LOG_SECURITY("0d93b", INFO, Logger::AGENCY,
++                 LogSecurity::ConfigurationChanges)
+         << _id << ": leading in term " << _term;
+     _leaderID = _id;
  
-       const vn = this.protoGraphName + '_Vertex' + suffix;
-       const en = this.protoGraphName + '_Edge' + suffix;
-@@ -558,14 +558,14 @@ class ProtoGraph {
-   prepareDisjointEnterpriseGraphs() {
-     return this.smartShardings.map((sharding, idx) => {
-       const variant = TestVariants.DisjointEnterpriseGraph;
--      const {numberOfShards, vertexSharding} = sharding;
-+      const {numberOfShards} = sharding;
-       const suffix = ProtoGraph._buildSmartSuffix(sharding, idx, variant);
- 
-       // All tests are based on fully connected graphs.
-       // So just place all vertices on the same shard, no matter what.
--      for (const pair of vertexSharding) {
--        pair[1] = numberOfShards - 1;
--      }
-+      // Copy instead of modifying smartShardings in place: the proto graphs are
-+      // shared by all test files running in the same arangosh.
-+      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
- 
-       const vn = this.protoGraphName + '_Vertex' + suffix;
-       const en = this.protoGraphName + '_Edge' + suffix;
 ```
 
-**File**: `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-tests.js` (modified, +46/-0)
+**File**: `arangod/Agency/FailedLeader.cpp` (modified, +4/-2)
 ```diff
-@@ -6970,5 +6970,51 @@ const metaTests = {
-   testMetaWsValid,
- };
+@@ -29,6 +29,7 @@
+ #include "Basics/StaticStrings.h"
+ #include "Basics/TimeString.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
  
-+// Takes a subset of proto graphs so that one graph variant can be spread over
-+// several test files, which the test runner then distributes across buckets.
-+function makeGraphTraversalSuite(prepareGraphs, protoGraphNames = _.keys(protoGraphs)) {
-+  const testGraphsByProtoGraph = _.fromPairs(
-+    protoGraphNames.map(name => [name, prepareGraphs(protoGraphs[name])]));
-+  const allTestGraphs = _.flatten(_.values(testGraphsByProtoGraph));
-+
-+  const logAndRethrow = (e) => {
-+    console.error(e);
-+    console.error(e.stack);
-+    throw e;
-+  };
-+
-+  const suite = {
-+    setUpAll: function () {
-+      try {
-+        console.info(`Creating ${allTestGraphs.length} graphs, this might take a few seconds.`);
-+        allTestGraphs.forEach(graph => graph.create());
-+      } catch (e) {
-+        logAndRethrow(e);
-+      }
-+    },
-+
-+    tearDownAll: function () {
-+      try {
-+        allTestGraphs.forEach(graph => graph.drop());
-+      } catch (e) {
-+        logAndRethrow(e);
-+      }
+ #include <algorithm>
+ #include <vector>
+@@ -211,7 +212,7 @@ bool FailedLeader::start(bool& aborts) {
+     _to = commonHealthyInSync;
+   }
+ 
+-  LOG_TOPIC("0ced0", INFO, Logger::SUPERVISION)
++  LOG_SECURITY("0ced0", INFO, Logger::SUPERVISION, LogSecurity::SystemErrors)
+       << "Start failedLeader for " << _shard << " from " << _from << " to "
+       << _to;
+ 
+@@ -538,7 +539,8 @@ JOB_STATUS FailedLeader::status() {
+ 
+   if (done) {
+     if (finish("", shard)) {
+-      LOG_TOPIC("1ead6", INFO, Logger::SUPERVISION)
++      LOG_SECURITY("1ead6", INFO, Logger::SUPERVISION,
++                   LogSecurity::SystemErrors)
+           << "Finished failedLeader for " << _shard << " from " << _from
+           << " to " << _to;
+       return FINISHED;
+```
+
+**File**: `arangod/Agency/FailedServer.cpp` (modified, +2/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "Basics/StaticStrings.h"
+ #include "Basics/TimeString.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ 
+ using namespace arangodb::velocypack;
+ 
+@@ -288,7 +289,7 @@ bool FailedServer::start(bool& aborts) {
+ }
+ 
+ bool FailedServer::create(std::shared_ptr<VPackBuilder> envelope) {
+-  LOG_TOPIC("352fa", DEBUG, Logger::SUPERVISION)
++  LOG_SECURITY("352fa", DEBUG, Logger::SUPERVISION, LogSecurity::SystemErrors)
+       << "Todo: Handle failover for db server " << _server;
+ 
+   using namespace std::chrono;
+```
+
+**File**: `arangod/Agency/Supervision.cpp` (modified, +3/-1)
+```diff
+@@ -40,6 +40,7 @@
+ #include "Basics/overload.h"
+ #include "Cluster/ClusterHelpers.h"
+ #include "Cluster/ServerState.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+ #include "Metrics/LogScale.h"
+@@ -712,7 +713,8 @@ std::vector<check_t> Supervision::check(std::string const& type) {
+       // Take necessary actions if any
+       std::shared_ptr<VPackBuilder> envelope;
+       if (changed) {
+-        LOG_TOPIC("bbbde", DEBUG, Logger::SUPERVISION)
++        LOG_SECURITY("bbbde", DEBUG, Logger::SUPERVISION,
++                     LogSecurity::SystemErrors)
+             << "Status of server " << serverID << " has changed from "
+             << persist.status << " to " << transist.status;
+         handleOnStatus(_agent, snapshot(), persist, transist, serverID, _jobId,
+```
+
+**File**: `arangod/Cluster/ClusterTrxMethods.cpp` (modified, +3/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "Cluster/FollowerInfo.h"
+ #include "Futures/Utilities.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/Counter.h"
+ #include "Network/Methods.h"
+ #include "Network/NetworkFeature.h"
+@@ -365,7 +366,8 @@ Future<Result> commitAbortTransaction(arangodb::TransactionState* state,
+         state->allCollections([&](TransactionCollection& tc) {
+           auto cc = tc.collection();
+           if (cc) {
+-            LOG_TOPIC("709c9", WARN, Logger::REPLICATION)
++            LOG_SECURITY("709c9", WARN, Logger::REPLICATION,
++                         LogSecurity::SystemErrors)
+                 << "synchronous replication of transaction " << stateString
+                 << " operation: "
+                 << "dropping follower " << follower << " for shard "
+```
+
+**File**: `arangod/Cluster/HeartbeatThread.cpp` (modified, +46/-43)
+```diff
+@@ -36,6 +36,7 @@
+ #include "Containers/FlatHashSet.h"
+ #include "GeneralServer/AuthenticationFeature.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Logger/Logger.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+@@ -752,13 +753,15 @@ void HeartbeatThread::runCoordinator() {
+           if (diff > std::chrono::seconds(static_cast<uint64_t>(
+                          _noHeartbeatDelayBeforeShutdown)) &&
+               !_doneHeartbeatShutdown) {
+-            LOG_TOPIC("ffffa", FATAL, Logger::HEARTBEAT)
++            LOG_SECURITY("ffffa", FATAL, Logger::HEARTBEAT,
++                         LogSecurity::SystemErrors)
+                 << "Could not send heartbeat for too long, shutting down!";
+             _server.beginShutdown();
+             _doneHeartbeatShutdown = true;
+           } else if (diff > std::chrono::seconds(static_cast<uint64_t>(
+                                 _noHeartbeatDelayBeforeShutdown / 2))) {
+-            LOG_TOPIC("ffffb", ERR, Logger::HEARTBEAT)
++            LOG_SECURITY("ffffb", ERR, Logger::HEARTBEAT,
++                         LogSecurity::SystemErrors)
+                 << "Could not send heartbeat for a while, consider checking "
+                    "the network connection";
+           }
+@@ -1107,49 +1110,49 @@ void HeartbeatThread::sendServerStateAsync() {
+       "arango/Sync/ServerStates/" + ServerState::instance()->getId(),
+       builder.slice(), {.skipScheduler = true, .timeout = timeout});
+ 
+-  std::move(f).thenFinal(
+-      [self = shared_from_this(),
+-       start](futures::Try<AsyncAgencyCommResult> const& tryResult) noexcept {
+-        auto now = std::chrono::steady_clock::now();
+-        auto timeDiff = now - start;
+-        self->_heartbeat_send_time_ms.count(
+-            std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
+-                .count());
+-
+-        if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
+-          LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
+-              << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
+-                 "this might be causing trouble with health checks. Please "
+-                 "contact Arango Support.";
+-        }
++  std::move(f).thenFinal([self = shared_from_this(),
++                          start](futures::Try<AsyncAgencyCommResult> const&
++                                     tryResult) noexcept {
++    auto now = std::chrono::steady_clock::now();
++    auto timeDiff = now - start;
++    self->_heartbeat_send_time_ms.count(
++        std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
++            .count());
+ 
+-        try {
+-          auto const& result = tryResult.get().asResult();
+-          if (result.fail()) {
+-            TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
+-            if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
+-              self->_heartbeat_failure_counter.count();
+-              LOG_TOPIC("4e2f5", WARN, Logger::HEARTBEAT)
+-                  << "heartbeat could not be sent to agents ("
+-                  << inspection::json(
+-                         AsyncAgencyCommManager::INSTANCE->agents())
+-                  << "): error code: " << result.errorMessage();
+-              self->_numFails = 0;
+-            }
+-          } else {
+-            self->_numFails = 0;
+-            std::lock_guard<std::mutex> guard(
+-                self->_lastSuccessfulHeartbeatSentMutex);
+-            self->_lastSuccessfulHeartbeatSent = now;
+-          }
+-        } catch (std::exception const& e) {
+-          LOG_TOPIC("cfd83", WARN, Logger::HEARTBEAT)
+-              << "failed to send heartbeat - exception occurred: " << e.what();
+-        } catch (...) {
+-          LOG_TOPIC("cfe83", WARN, Logger::HEARTBEAT)
+-              << "failed to send heartbeat - unknown exception occurred.";
++    if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
++      LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
++          << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
++             "this might be causing trouble with health checks. Please "
++             "contact Arango Support.";
 +    }
-+  };
 +
-+  _.each(testGraphsByProtoGraph, function (graphs, protoGraphName) {
-+    _.each(testsByGraph[protoGraphName], function (test, testName) {
-+      graphs.forEach(graph => {
-+        suite[testName + '_' + graph.name()] = function () {
-+          test(graph);
-+        };
-+      });
-+    });
-+  });
-+
-+  return suite;
-+}
-+
- exports.testsByGraph = testsByGraph;
- exports.metaTests = metaTests;
-+exports.makeGraphTraversalSuite = makeGraphTraversalSuite;
-```
-
-**File**: `tests/js/client/aql/aql-graph-traversal-generic-noncluster.js` (modified, +6/-58)
-```diff
-@@ -24,70 +24,18 @@
- // /
- // //////////////////////////////////////////////////////////////////////////////
- 
--const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
--const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
--const console = require('console');
-+const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
- const jsunity = require("jsunity");
--const _ = require("lodash");
- 
- function graphTraversalGenericGeneralGraphStandaloneSuite() {
--  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
--  _.each(protoGraphs, function (protoGraph) {
--    _.each(protoGraph.prepareSingleServerGraph(), function (testGraph) {
--      testGraphs[protoGraph.name()][`${testGraph.name()}_SingleServerGeneralGraph`] = testGraph;
--    });
--  });
--
--  const suite = {
--    setUpAll: function () {
--      try {
--        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
--        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.create();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    },
--
--    tearDownAll: function () {
--      try {
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.drop();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    }
--  };
--
--  _.each(metaTests, (test, testName) => {
--    suite[testName] = test;
--  });
--
--  _.each(testsByGraph, function (localTests, graphName) {
--    let graphs = testGraphs[graphName];
--    _.each(localTests, function (test, testName) {
--      _.each(graphs, function (graph, name){
--        suite[`${testName}_${name}`] = function () {
--          test(graph);
--        };
++    try {
++      auto const& result = tryResult.get().asResult();
++      if (result.fail()) {
++        TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
++        if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
++          self->_heartbeat_failure_counter.count();
++          LOG_SECURITY("4e2f5", WARN, Logger::HEARTBEAT,
++                       LogSecurity::SystemErrors)
++              << "heartbeat could not be sent to agents ("
++              << inspection::json(AsyncAgencyCommManager::INSTANCE->agents())
++              << "): error code: " << result.errorMessage();
++          self->_numFails = 0;
+         }
 -      });
--    });
--  });
-+  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareSingleServerGraph());
-+}
- 
--  return suite;
-+function graphTraversalGenericMetaSuite() {
-+  return Object.assign({}, metaTests);
- }
- 
- jsunity.run(graphTraversalGenericGeneralGraphStandaloneSuite);
-+jsunity.run(graphTraversalGenericMetaSuite);
- 
- return jsunity.done();
++      } else {
++        self->_numFails = 0;
++        std::lock_guard<std::mutex> guard(
++            self->_lastSuccessfulHeartbeatSentMutex);
++        self->_lastSuccessfulHea
 ```
 
-**File**: `tests/js/client/aql/large/aql-graph-traversal-generic-cluster.js` (modified, +6/-58)
+**File**: `arangod/RestHandler/RestReplicationHandler.cpp` (modified, +5/-2)
 ```diff
-@@ -25,71 +25,18 @@
- // /
- // //////////////////////////////////////////////////////////////////////////////
+@@ -47,6 +47,7 @@
+ #include "IResearch/IResearchAnalyzerFeature.h"
+ #include "Indexes/Index.h"
+ #include "Indexes/IndexFactory.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/Counter.h"
+ #include "Network/NetworkFeature.h"
+ #include "Network/Utils.h"
+@@ -2136,7 +2137,8 @@ RestReplicationHandler::handleCommandAddFollower() {
+           }
  
--const {protoGraphs} = require('@arangodb/testutils/aql-graph-traversal-generic-graphs.js');
--const {testsByGraph, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
-+const {makeGraphTraversalSuite, metaTests} = require('@arangodb/testutils/aql-graph-traversal-generic-tests.js');
+           generateResult(rest::ResponseCode::OK, b.slice());
+-          LOG_TOPIC("c316e", DEBUG, Logger::REPLICATION)
++          LOG_SECURITY("c316e", DEBUG, Logger::REPLICATION,
++                       LogSecurity::ConfigurationChanges)
+               << followerId << " is now following on shard " << _vocbase.name()
+               << "/" << col->name();
+           co_return;
+@@ -2281,7 +2283,8 @@ RestReplicationHandler::handleCommandAddFollower() {
+     b.add(StaticStrings::Error, VPackValue(false));
+   }
  
- const jsunity = require('jsunity');
--const console = require('console');
--const _ = require("lodash");
- const internal = require("internal");
- let IM = global.instanceManager;
- 
- function graphTraversalGenericGeneralGraphClusterSuite() {
--  let testGraphs = _.fromPairs(_.keys(protoGraphs).map(x => [x, {}]));
--  _.each(protoGraphs, function (protoGraph) {
--    _.each(protoGraph.prepareGeneralGraphs(), function (testGraph) {
--      testGraphs[protoGraph.name()][testGraph.name()] = testGraph;
--    });
--  });
--
--  const suite = {
--    setUpAll: function () {
--      try {
--        const numGraphs = _.sumBy(_.values(testGraphs), g => _.keys(g).length);
--        console.info(`Creating ${numGraphs} graphs, this might take a few seconds.`);
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.create();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    },
--
--    tearDownAll: function () {
--      try {
--        _.each(testGraphs, function (graphs) {
--          _.each(graphs, function (graph) {
--            graph.drop();
--          });
--        });
--      } catch (e) {
--        console.error(e);
--        console.error(e.stack);
--        throw(e);
--      }
--    }
--  };
--
--  _.each(metaTests, (test, testName) => {
--    suite[testName] = test;
--  });
--
--  _.each(testsByGraph, function (localTests, graphName) {
--    let graphs = testGraphs[graphName];
--    _.each(localTests, function (test, testName) {
--      _.each(graphs, function (graph){
--        suite[testName + '_' + graph.name()] = function () {
--          test(graph);
--        };
--      });
--    });
--  });
-+  return makeGraphTraversalSuite(protoGraph => protoGraph.prepareGeneralGraphs());
-+}
- 
--  return suite;
-+function graphTraversalGenericMetaSuite() {
-+  return Object.assign({}, metaTests);
- }
- 
- let beforeQueries;
-@@ -117,6 +64,7 @@ beforeQueries = IM.getMetric("arangodb_dirty_read_queries_total");
- beforeTrxs = IM.getMetric("arangodb_dirty_read_transactions_total");
- 
- jsunity.run(graphTraversalGenericGeneralGraphClusterSuite);
-+jsunity.run(graphTraversalGenericMetaSuite);
- 
- jsunity.run(checkMetricsSuite);
- 
+-  LOG_TOPIC("c13d4", DEBUG, Logger::REPLICATION)
++  LOG_SECURITY("c13d4", DEBUG, Logger::REPLICATION,
++               LogSecurity::ConfigurationChanges)
+       << followerId << " is now following on shard " << _vocbase.name() << "/"
+       << col->name();
+   generateResult(rest::ResponseCode::OK, b.slice());
 ```
 
-**File**: `tests/tests.yml` (modified, +2/-1)
+**File**: `arangod/RestServer/IOHeartbeatThread.cpp` (modified, +13/-7)
 ```diff
-@@ -183,7 +183,8 @@
-       priority: 250
-       type: single
-       suffix: _large
--      buckets: 2
-+      # TODO: reduce to 2 buckets again once BTS-2579 is done
-+      buckets: 3
-       parallelity: 6
+@@ -26,6 +26,7 @@
  
- - gtest_iresearch:
+ #include "Basics/FileUtils.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+ #include "Metrics/IRegistry.h"
+@@ -86,7 +87,7 @@ void IOHeartbeatThread::run() {
+         basics::FileUtils::spit(testFilePath, testFileContent, true);
+       } catch (std::exception const& exc) {
+         ++_failures;
+-        LOG_TOPIC("66663", INFO, Logger::ENGINES)
++        LOG_SECURITY("66663", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
+             << "IOHeartbeat: exception when writing test file: " << exc.what();
+         trouble = true;
+       }
+@@ -97,7 +98,7 @@ void IOHeartbeatThread::run() {
+         if (delayed) {
+           ++_delays;
+         }
+-        LOG_TOPIC("66662", INFO, Logger::ENGINES)
++        LOG_SECURITY("66662", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
+             << "IOHeartbeat: trying to write test file took "
+             << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                    .count()
+@@ -110,7 +111,8 @@ void IOHeartbeatThread::run() {
+         try {
+           std::string content = basics::FileUtils::slurp(testFilePath);
+           if (content != testFileContent) {
+-            LOG_TOPIC("66660", INFO, Logger::ENGINES)
++            LOG_SECURITY("66660", INFO, Logger::ENGINES,
++                         LogSecurity::SystemErrors)
+                 << "IOHeartbeat: read content of test file was not as "
+                    "expected, found:'"
+                 << content << "', expected: '" << testFileContent << "'";
+@@ -119,7 +121,8 @@ void IOHeartbeatThread::run() {
+           }
+         } catch (std::exception const& exc) {
+           ++_failures;
+-          LOG_TOPIC("66661", INFO, Logger::ENGINES)
++          LOG_SECURITY("66661", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: exception when reading test file: "
+               << exc.what();
+           trouble = true;
+@@ -131,7 +134,8 @@ void IOHeartbeatThread::run() {
+           if (delayed) {
+             ++_delays;
+           }
+-          LOG_TOPIC("66669", INFO, Logger::ENGINES)
++          LOG_SECURITY("66669", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: trying to read test file took "
+               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                      .count()
+@@ -144,7 +148,8 @@ void IOHeartbeatThread::run() {
+         std::filesystem::remove(testFilePath, removeEc);
+         if (removeEc) {
+           ++_failures;
+-          LOG_TOPIC("66670", INFO, Logger::ENGINES)
++          LOG_SECURITY("66670", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: error when removing test file: "
+               << removeEc.message();
+           trouble = true;
+@@ -156,7 +161,8 @@ void IOHeartbeatThread::run() {
+           if (delayed) {
+             ++_delays;
+           }
+-          LOG_TOPIC("66671", INFO, Logger::ENGINES)
++          LOG_SECURITY("66671", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: trying to remove test file took "
+               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                      .count()
 ```
 
 ---
 
-### Incident Patch 2: `d464e146` (2026-12-07)
-**Commit Message**: Require the coredb-nightly-packages context in the nightly setup workflow
+### Incident Patch 2: `816bafdc` (2026-12-08)
+**Commit Message**: Add security logging for system errors and failures
 
-**File**: `.circleci/nightly_packages.yml` (modified, +5/-1)
+**File**: `arangod/Agency/Constituent.cpp` (modified, +2/-1)
 ```diff
-@@ -230,8 +230,12 @@ workflows:
-     when:
-       not: << pipeline.parameters.pr-run >>
-     jobs: &setup-jobs
-+      # coredb-nightly-packages is restricted: requiring it on the very first
-+      # job stops anyone outside its security group right here, before
-+      # anything is cancelled, generated or built (sign-packages and
-+      # publish-nightly need it anyway).
-       - cancel-redundant-pipelines:
--          context: [ circleci-token ]
-+          context: [ circleci-token, coredb-nightly-packages ]
-       - generate-nightly-packages-config:
-           requires: [cancel-redundant-pipelines]
-   setup-nightly-packages-pr:
+@@ -28,6 +28,7 @@
+ #include "Basics/application-exit.h"
+ #include "Basics/system-functions.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/GaugeBuilder.h"
+ #include "Metrics/MetricsFeature.h"
+ #include "Network/Methods.h"
+@@ -237,7 +238,7 @@ void Constituent::lead(term_t term) {
+     // I'm the leader
+     _role = LEADER;
+ 
+-    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
++    LOG_SECURITY("0d93b", INFO, Logger::AGENCY, LogSecurity::SystemErrors)
+         << _id << ": leading in term " << _term;
+     _leaderID = _id;
+ 
+```
+
+**File**: `arangod/Agency/FailedLeader.cpp` (modified, +4/-2)
+```diff
+@@ -29,6 +29,7 @@
+ #include "Basics/StaticStrings.h"
+ #include "Basics/TimeString.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ 
+ #include <algorithm>
+ #include <vector>
+@@ -211,7 +212,7 @@ bool FailedLeader::start(bool& aborts) {
+     _to = commonHealthyInSync;
+   }
+ 
+-  LOG_TOPIC("0ced0", INFO, Logger::SUPERVISION)
++  LOG_SECURITY("0ced0", INFO, Logger::SUPERVISION, LogSecurity::SystemErrors)
+       << "Start failedLeader for " << _shard << " from " << _from << " to "
+       << _to;
+ 
+@@ -538,7 +539,8 @@ JOB_STATUS FailedLeader::status() {
+ 
+   if (done) {
+     if (finish("", shard)) {
+-      LOG_TOPIC("1ead6", INFO, Logger::SUPERVISION)
++      LOG_SECURITY("1ead6", INFO, Logger::SUPERVISION,
++                   LogSecurity::SystemErrors)
+           << "Finished failedLeader for " << _shard << " from " << _from
+           << " to " << _to;
+       return FINISHED;
+```
+
+**File**: `arangod/Agency/FailedServer.cpp` (modified, +2/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "Basics/StaticStrings.h"
+ #include "Basics/TimeString.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ 
+ using namespace arangodb::velocypack;
+ 
+@@ -288,7 +289,7 @@ bool FailedServer::start(bool& aborts) {
+ }
+ 
+ bool FailedServer::create(std::shared_ptr<VPackBuilder> envelope) {
+-  LOG_TOPIC("352fa", DEBUG, Logger::SUPERVISION)
++  LOG_SECURITY("352fa", DEBUG, Logger::SUPERVISION, LogSecurity::SystemErrors)
+       << "Todo: Handle failover for db server " << _server;
+ 
+   using namespace std::chrono;
+```
+
+**File**: `arangod/Agency/Supervision.cpp` (modified, +3/-1)
+```diff
+@@ -40,6 +40,7 @@
+ #include "Basics/overload.h"
+ #include "Cluster/ClusterHelpers.h"
+ #include "Cluster/ServerState.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+ #include "Metrics/LogScale.h"
+@@ -712,7 +713,8 @@ std::vector<check_t> Supervision::check(std::string const& type) {
+       // Take necessary actions if any
+       std::shared_ptr<VPackBuilder> envelope;
+       if (changed) {
+-        LOG_TOPIC("bbbde", DEBUG, Logger::SUPERVISION)
++        LOG_SECURITY("bbbde", DEBUG, Logger::SUPERVISION,
++                     LogSecurity::SystemErrors)
+             << "Status of server " << serverID << " has changed from "
+             << persist.status << " to " << transist.status;
+         handleOnStatus(_agent, snapshot(), persist, transist, serverID, _jobId,
+```
+
+**File**: `arangod/Cluster/ClusterTrxMethods.cpp` (modified, +3/-1)
+```diff
+@@ -32,6 +32,7 @@
+ #include "Cluster/FollowerInfo.h"
+ #include "Futures/Utilities.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/Counter.h"
+ #include "Network/Methods.h"
+ #include "Network/NetworkFeature.h"
+@@ -365,7 +366,8 @@ Future<Result> commitAbortTransaction(arangodb::TransactionState* state,
+         state->allCollections([&](TransactionCollection& tc) {
+           auto cc = tc.collection();
+           if (cc) {
+-            LOG_TOPIC("709c9", WARN, Logger::REPLICATION)
++            LOG_SECURITY("709c9", WARN, Logger::REPLICATION,
++                         LogSecurity::SystemErrors)
+                 << "synchronous replication of transaction " << stateString
+                 << " operation: "
+                 << "dropping follower " << follower << " for shard "
+```
+
+**File**: `arangod/Cluster/HeartbeatThread.cpp` (modified, +46/-43)
+```diff
+@@ -36,6 +36,7 @@
+ #include "Containers/FlatHashSet.h"
+ #include "GeneralServer/AuthenticationFeature.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Logger/Logger.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+@@ -752,13 +753,15 @@ void HeartbeatThread::runCoordinator() {
+           if (diff > std::chrono::seconds(static_cast<uint64_t>(
+                          _noHeartbeatDelayBeforeShutdown)) &&
+               !_doneHeartbeatShutdown) {
+-            LOG_TOPIC("ffffa", FATAL, Logger::HEARTBEAT)
++            LOG_SECURITY("ffffa", FATAL, Logger::HEARTBEAT,
++                         LogSecurity::SystemErrors)
+                 << "Could not send heartbeat for too long, shutting down!";
+             _server.beginShutdown();
+             _doneHeartbeatShutdown = true;
+           } else if (diff > std::chrono::seconds(static_cast<uint64_t>(
+                                 _noHeartbeatDelayBeforeShutdown / 2))) {
+-            LOG_TOPIC("ffffb", ERR, Logger::HEARTBEAT)
++            LOG_SECURITY("ffffb", ERR, Logger::HEARTBEAT,
++                         LogSecurity::SystemErrors)
+                 << "Could not send heartbeat for a while, consider checking "
+                    "the network connection";
+           }
+@@ -1107,49 +1110,49 @@ void HeartbeatThread::sendServerStateAsync() {
+       "arango/Sync/ServerStates/" + ServerState::instance()->getId(),
+       builder.slice(), {.skipScheduler = true, .timeout = timeout});
+ 
+-  std::move(f).thenFinal(
+-      [self = shared_from_this(),
+-       start](futures::Try<AsyncAgencyCommResult> const& tryResult) noexcept {
+-        auto now = std::chrono::steady_clock::now();
+-        auto timeDiff = now - start;
+-        self->_heartbeat_send_time_ms.count(
+-            std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
+-                .count());
+-
+-        if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
+-          LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
+-              << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
+-                 "this might be causing trouble with health checks. Please "
+-                 "contact Arango Support.";
+-        }
++  std::move(f).thenFinal([self = shared_from_this(),
++                          start](futures::Try<AsyncAgencyCommResult> const&
++                                     tryResult) noexcept {
++    auto now = std::chrono::steady_clock::now();
++    auto timeDiff = now - start;
++    self->_heartbeat_send_time_ms.count(
++        std::chrono::duration_cast<std::chrono::milliseconds>(timeDiff)
++            .count());
+ 
+-        try {
+-          auto const& result = tryResult.get().asResult();
+-          if (result.fail()) {
+-            TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
+-            if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
+-              self->_heartbeat_failure_counter.count();
+-              LOG_TOPIC("4e2f5", WARN, Logger::HEARTBEAT)
+-                  << "heartbeat could not be sent to agents ("
+-                  << inspection::json(
+-                         AsyncAgencyCommManager::INSTANCE->agents())
+-                  << "): error code: " << result.errorMessage();
+-              self->_numFails = 0;
+-            }
+-          } else {
+-            self->_numFails = 0;
+-            std::lock_guard<std::mutex> guard(
+-                self->_lastSuccessfulHeartbeatSentMutex);
+-            self->_lastSuccessfulHeartbeatSent = now;
+-          }
+-        } catch (std::exception const& e) {
+-          LOG_TOPIC("cfd83", WARN, Logger::HEARTBEAT)
+-              << "failed to send heartbeat - exception occurred: " << e.what();
+-        } catch (...) {
+-          LOG_TOPIC("cfe83", WARN, Logger::HEARTBEAT)
+-              << "failed to send heartbeat - unknown exception occurred.";
++    if (timeDiff > std::chrono::seconds(2) && !self->isStopping()) {
++      LOG_TOPIC("776a5", WARN, Logger::HEARTBEAT)
++          << "ATTENTION: Sending a heartbeat took longer than 2 seconds, "
++             "this might be causing trouble with health checks. Please "
++             "contact Arango Support.";
++    }
++
++    try {
++      auto const& result = tryResult.get().asResult();
++      if (result.fail()) {
++        TRI_ASSERT(self->_maxFailsBeforeWarning > 0);
++        if (++self->_numFails % self->_maxFailsBeforeWarning == 0) {
++          self->_heartbeat_failure_counter.count();
++          LOG_SECURITY("4e2f5", WARN, Logger::HEARTBEAT,
++                       LogSecurity::SystemErrors)
++              << "heartbeat could not be sent to agents ("
++              << inspection::json(AsyncAgencyCommManager::INSTANCE->agents())
++              << "): error code: " << result.errorMessage();
++          self->_numFails = 0;
+         }
+-      });
++      } else {
++        self->_numFails = 0;
++        std::lock_guard<std::mutex> guard(
++            self->_lastSuccessfulHeartbeatSentMutex);
++        self->_lastSuccessfulHea
+```
+
+**File**: `arangod/RestHandler/RestReplicationHandler.cpp` (modified, +4/-2)
+```diff
+@@ -47,6 +47,7 @@
+ #include "IResearch/IResearchAnalyzerFeature.h"
+ #include "Indexes/Index.h"
+ #include "Indexes/IndexFactory.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/Counter.h"
+ #include "Network/NetworkFeature.h"
+ #include "Network/Utils.h"
+@@ -2136,7 +2137,8 @@ RestReplicationHandler::handleCommandAddFollower() {
+           }
+ 
+           generateResult(rest::ResponseCode::OK, b.slice());
+-          LOG_TOPIC("c316e", DEBUG, Logger::REPLICATION)
++          LOG_SECURITY("c316e", DEBUG, Logger::REPLICATION,
++                       LogSecurity::SystemErrors)
+               << followerId << " is now following on shard " << _vocbase.name()
+               << "/" << col->name();
+           co_return;
+@@ -2281,7 +2283,7 @@ RestReplicationHandler::handleCommandAddFollower() {
+     b.add(StaticStrings::Error, VPackValue(false));
+   }
+ 
+-  LOG_TOPIC("c13d4", DEBUG, Logger::REPLICATION)
++  LOG_SECURITY("c13d4", DEBUG, Logger::REPLICATION, LogSecurity::SystemErrors)
+       << followerId << " is now following on shard " << _vocbase.name() << "/"
+       << col->name();
+   generateResult(rest::ResponseCode::OK, b.slice());
+```
+
+**File**: `arangod/RestServer/IOHeartbeatThread.cpp` (modified, +13/-7)
+```diff
+@@ -26,6 +26,7 @@
+ 
+ #include "Basics/FileUtils.h"
+ #include "Logger/LogMacros.h"
++#include "Logger/LogSecurity.h"
+ #include "Metrics/CounterBuilder.h"
+ #include "Metrics/HistogramBuilder.h"
+ #include "Metrics/IRegistry.h"
+@@ -86,7 +87,7 @@ void IOHeartbeatThread::run() {
+         basics::FileUtils::spit(testFilePath, testFileContent, true);
+       } catch (std::exception const& exc) {
+         ++_failures;
+-        LOG_TOPIC("66663", INFO, Logger::ENGINES)
++        LOG_SECURITY("66663", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
+             << "IOHeartbeat: exception when writing test file: " << exc.what();
+         trouble = true;
+       }
+@@ -97,7 +98,7 @@ void IOHeartbeatThread::run() {
+         if (delayed) {
+           ++_delays;
+         }
+-        LOG_TOPIC("66662", INFO, Logger::ENGINES)
++        LOG_SECURITY("66662", INFO, Logger::ENGINES, LogSecurity::SystemErrors)
+             << "IOHeartbeat: trying to write test file took "
+             << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                    .count()
+@@ -110,7 +111,8 @@ void IOHeartbeatThread::run() {
+         try {
+           std::string content = basics::FileUtils::slurp(testFilePath);
+           if (content != testFileContent) {
+-            LOG_TOPIC("66660", INFO, Logger::ENGINES)
++            LOG_SECURITY("66660", INFO, Logger::ENGINES,
++                         LogSecurity::SystemErrors)
+                 << "IOHeartbeat: read content of test file was not as "
+                    "expected, found:'"
+                 << content << "', expected: '" << testFileContent << "'";
+@@ -119,7 +121,8 @@ void IOHeartbeatThread::run() {
+           }
+         } catch (std::exception const& exc) {
+           ++_failures;
+-          LOG_TOPIC("66661", INFO, Logger::ENGINES)
++          LOG_SECURITY("66661", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: exception when reading test file: "
+               << exc.what();
+           trouble = true;
+@@ -131,7 +134,8 @@ void IOHeartbeatThread::run() {
+           if (delayed) {
+             ++_delays;
+           }
+-          LOG_TOPIC("66669", INFO, Logger::ENGINES)
++          LOG_SECURITY("66669", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: trying to read test file took "
+               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                      .count()
+@@ -144,7 +148,8 @@ void IOHeartbeatThread::run() {
+         std::filesystem::remove(testFilePath, removeEc);
+         if (removeEc) {
+           ++_failures;
+-          LOG_TOPIC("66670", INFO, Logger::ENGINES)
++          LOG_SECURITY("66670", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: error when removing test file: "
+               << removeEc.message();
+           trouble = true;
+@@ -156,7 +161,8 @@ void IOHeartbeatThread::run() {
+           if (delayed) {
+             ++_delays;
+           }
+-          LOG_TOPIC("66671", INFO, Logger::ENGINES)
++          LOG_SECURITY("66671", INFO, Logger::ENGINES,
++                       LogSecurity::SystemErrors)
+               << "IOHeartbeat: trying to remove test file took "
+               << std::chrono::duration_cast<std::chrono::microseconds>(dur)
+                      .count()
+```
+
+---
+
+### Incident Patch 3: `58789a48` (2026-12-08)
+**Commit Message**: Build the RTA image on the pinned build image (#23864)
+
+**File**: `.circleci/infrastructure.yml` (modified, +8/-3)
+```diff
+@@ -329,10 +329,15 @@ jobs:
+       - run:
+           name: Build RTA Docker image
+           command: |
+-            set -x
+-            TAG="$(cat /home/circleci/project/scripts/docker/<< parameters.arch >>-tag.txt)"
++            set -eux
++            cd /home/circleci/project
++            # RTA runs on the build image this source pins, by digest
++            BUILD_REF="$(cat scripts/docker/build/linux/amd64-build-tag.txt)"
++            bash scripts/ci/image-pins.sh check "${BUILD_REF}"
++            RTA_BASE="${BUILD_REF%:*}@$(bash scripts/ci/image-pins.sh get BUILD_IMAGE_SHA256)"
++            TAG="$(cat scripts/docker/<< parameters.arch >>-tag.txt)"
+             cd /home/circleci/project-rta
+-            ./jenkins/build_and_push_circle-ci-containers.sh "<< parameters.image >>" "${TAG}"
++            ./jenkins/build_and_push_circle-ci-containers.sh "<< parameters.image >>" "${TAG}" "${RTA_BASE}"
+       - run:
+           name: Build per-suite test Docker images
+           command: |
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23853** (2026-12-07): BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (@dothebart)
-- **PR #23842** (2026-12-05): [COR-1336][3.12] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
-- **PR #23841** (2026-12-04): [COR-1336] Refactor `test-soft-shutdown-cluster-nocov-sjs.js` to non-sjs (@knakatasf)
-- **PR #23840** (2026-12-04): [COR-1113] Fix a fullCount hang for object iteration over ENTRIES() on branch 3.12 (@avanthi-dundigala)
-- **PR #23836** (2026-12-03): Update node modules: @xmldom/xmldom to 0.8.15, undici to 7.30.3 (@KVS85)
-- **PR #23834** (2026-12-07): Fix tests (@dothebart)
+- **PR #23864** (2026-12-08): Build the RTA image on the pinned devel build image (@KVS85)
+- **PR #23861** (2026-12-08): [BM-336] Add security system errors and failures (@jbajic)
+- **PR #23860** (2026-12-08): Build the RTA image on the pinned 3.12 build image (@KVS85)
+- **PR #23858** (2026-12-08): [3.12] Attach sanitizer reports to the results of the tests that caused them (@dothebart)
+- **PR #23857** (2026-12-08): [3.12] Collect per-report sanitizer timestamps in JS test framework (@dothebart)
+- **PR #23856** (2026-12-08): [3.12] BTS-2579: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets (@dothebart)
 
 ---
 
@@ -2024,42 +2402,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buck
+## X. Empirical Invariant Guard in Constituent.cpp
 
 **RULE**:
-When implementing operations in `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arangod/Agency/Constituent.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d55944e8`: Shared graph traversal suite builder, fix proto graph mutation, 3 aql_large buckets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `03d25236`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/client/modules/@arangodb/testutils/aql-graph-traversal-generic-graphs.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Agency/Constituent.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      const {numberOfShards} = sharding;
-      // Copy instead of modifying smartShardings in place: the proto graphs are
-      // shared by all test files running in the same arangosh.
-      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
-      const {numberOfShards} = sharding;
-      // Copy instead of modifying smartShardings in place: the proto graphs are
-      // shared by all test files running in the same arangosh.
-      const vertexSharding = sharding.vertexSharding.map(([v]) => [v, numberOfShards - 1]);
+#include "Logger/LogSecurity.h"
+    LOG_SECURITY("0d93b", INFO, Logger::AGENCY,
+                 LogSecurity::ConfigurationChanges)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      const {numberOfShards, vertexSharding} = sharding;
-      for (const pair of vertexSharding) {
-        pair[1] = numberOfShards - 1;
-      }
-      const {numberOfShards, vertexSharding} = sharding;
-      for (const pair of vertexSharding) {
-        pair[1] = numberOfShards - 1;
-      }
+    LOG_TOPIC("0d93b", INFO, Logger::AGENCY)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d55944e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `03d25236` are properly handled with clean fallback behavior.

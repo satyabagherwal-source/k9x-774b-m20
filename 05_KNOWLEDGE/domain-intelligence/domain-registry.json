@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T01:29:44.717Z",
+  "last_updated": "2026-12-09T01:40:24.245Z",
   "total_records": 3653,
   "domains": {
     "A": {
@@ -17806,8 +17806,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "445f1e94faf4dcde707fdf277efb935ff1d206d56b909fcd7d99c6e79e3cb8a1",
-      "created_at": "2026-12-08T00:11:43.759Z"
+      "content_hash": "5af37e9dda9505a670918ddd51ec07438bcf98c55ef88529a4208f842d82306d",
+      "created_at": "2026-12-09T01:40:17.662Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -26760,8 +26760,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "47cd3d5e3464594006756155c8e62b3d3490d88d77da93532e1a1898aa99449b",
-      "created_at": "2026-12-04T01:38:20.219Z"
+      "content_hash": "19a3546bffc3aaff6af0e508a4b5df894d06d6033b2fcfac4350725ef42a0ea7",
+      "created_at": "2026-12-09T01:40:12.682Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -26769,8 +26769,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "40ae79f7783a155e90c337b510dc2f7c64b4609af36be2eb4d8f76c7fb627762",
-      "created_at": "2026-12-04T01:38:27.758Z"
+      "content_hash": "381bc504d26800a55bfd054f83da784bac20c6922aeef13a96dc5b15a1888d5b",
+      "created_at": "2026-12-09T01:40:24.245Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",
@@ -27783,8 +27783,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-research-knowledge-intelligence-facebook-sam-3d-b.md",
       "repository": "facebook/sam-3d-body-dinov3",
-      "content_hash": "24d34dcab25eb022efc31ec446125635e58e03ce146d98a4380feb10d05cec69",
-      "created_at": "2026-12-04T09:15:11.440Z"
+      "content_hash": "a8bb6120329d60fa80025f812162c177a3d423a252f09e58f0e9a5ee4e5cb31a",
+      "created_at": "2026-12-09T01:40:01.000Z"
     },
     "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants",
@@ -27801,8 +27801,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
-      "content_hash": "dc16c7c791b7ec7148313a4bef1b4c70d56cbaa4d9a8d538d7161be452bae4a2",
-      "created_at": "2026-12-04T09:15:14.713Z"
+      "content_hash": "63e45ca9540fa100303d6a962a3c26276eccb8fd9bbfbb038a8323ee402cfea4",
+      "created_at": "2026-12-09T01:40:22.690Z"
     },
     "DOM-H-F8265FBB": {
       "record_id": "DOM-H-F8265FBB",
@@ -35287,8 +35287,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "a0e037ff4fc2db391395565742ea91dcc274d23d1f06b63bd127c15dd84ad836",
-      "created_at": "2026-12-04T21:09:03.763Z"
+      "content_hash": "4bcdb51cab2bb99ad9ec52630a4dfb86589e8880bff11a42e160842923a03a43",
+      "created_at": "2026-12-09T01:40:05.849Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -35305,8 +35305,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "2f211a5a85a4fdf3b73cd35311535f663234899a5f9f6e6c948f1db2cea53fe5",
-      "created_at": "2026-12-04T21:09:21.040Z"
+      "content_hash": "bc621f596e107c0480a56e6590b4f4f52e7f1d4f293036510b012a134311e5fa",
+      "created_at": "2026-12-09T01:40:21.826Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",

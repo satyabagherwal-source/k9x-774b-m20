@@ -17317,3 +17317,7 @@
 | `CYCLE-20261209-A4F4` | `2026-12-09T01:29:25.984Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13020` | Yes (`e4851672...`) |
 | `CYCLE-20261209-AB06` | `2026-12-09T01:29:34.518Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`59ba955e...`) |
 | `CYCLE-20261209-ADRI` | `2026-12-09T01:29:38.094Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13021` | Yes (`c074508b...`) |
+| `CYCLE-20261209-NQ5M` | `2026-12-09T01:40:00.682Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`43fb8b89...`) |
+| `CYCLE-20261209-NTO8` | `2026-12-09T01:40:05.240Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13022` | Yes (`b444dd89...`) |
+| `CYCLE-20261209-NYY6` | `2026-12-09T01:40:12.078Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11762` | Yes (`2b8dd496...`) |
+| `CYCLE-20261209-O2RZ` | `2026-12-09T01:40:17.039Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13023` | Yes (`9b190423...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T01:29:38.110Z",
+  "last_updated": "2026-12-09T01:40:17.055Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "0adac5ed48446e76fe34b36414998c8200dc7e4164aae062ae5d89abaee37d24",
-      "verified_at": "2026-12-08T01:51:41.527Z",
+      "content_hash": "2b8dd496e110fc4c41a1458eb1b3d3bffe77a64706e8f736456192b668db42c4",
+      "verified_at": "2026-12-09T01:40:12.093Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T01:51:41.527Z"
+      "last_updated": "2026-12-09T01:40:12.093Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "9442de964d87ba842a52486f3e365ccb9db0703c4ca55f715ff1df89d0b6ef5f",
-      "verified_at": "2026-12-08T00:11:42.960Z",
+      "content_hash": "9b190423544edac9e2a648fc8fe7ee4bcf096d9300e367f8cb694de007956fc9",
+      "verified_at": "2026-12-09T01:40:17.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:11:42.960Z"
+      "last_updated": "2026-12-09T01:40:17.054Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "9d67e4ca98a65178af1fb5265b9bdbe9beeb47028d436c9acabb20ed710577a5",
-      "verified_at": "2026-12-07T12:27:40.526Z",
+      "content_hash": "b444dd89c951e23fdd7e0cdbfd1df35c603494d7d95494dd4aceb31aa5b0bf6b",
+      "verified_at": "2026-12-09T01:40:05.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T12:27:40.526Z"
+      "last_updated": "2026-12-09T01:40:05.254Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -18681,14 +18681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "content_hash": "7f9c646befd83de22b4d737407fc29de4fdadbe52ecb5f0b267e3e064a4fb702",
-      "verified_at": "2026-12-04T09:15:11.163Z",
+      "content_hash": "43fb8b89f7d71231231f7b81f5825d08ffd776df72c4aec91eaddaf05d6bebfa",
+      "verified_at": "2026-12-09T01:40:00.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T09:15:11.163Z"
+      "last_updated": "2026-12-09T01:40:00.698Z"
     },
     "agentes-chat/agentes-chat": {
       "repository": "agentes-chat/agentes-chat",

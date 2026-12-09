@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T01:29:44.449Z",
+  "last_updated": "2026-12-09T01:40:23.962Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93955,14 +93955,14 @@
       "staged_date": "2026-12-02"
     },
     {
-      "id": "CD-P10X",
+      "id": "CD-O846",
       "directive_title": "Empirical Invariant Guard in swagger.json",
       "source_repo": "karmada-io-karmada-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-P10X-empirical-invariant-guard-in-swagger-json.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-O846-empirical-invariant-guard-in-swagger-json.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-09",
       "domain_letter": "D"
     },
     {
@@ -124816,6 +124816,48 @@
       "source_repo": "aleo-labs-protocol-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CCAA88-empirical-invariant-guard-in-mod-rs.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-NTXA",
+      "directive_title": "moving an oversized F14Vector set to another allocator crashes",
+      "source_repo": "meta/folly",
+      "source_commit": "5e034c09",
+      "staged_file": "11_INBOX/candidate-directives/CD-NTXA-moving-an-oversized-f14vector-set-to-another-allocator-crashes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-O30X",
+      "directive_title": "Empirical Invariant Guard in Constituent.cpp",
+      "source_repo": "arangodb/arangodb",
+      "source_commit": "3eea02b3",
+      "staged_file": "11_INBOX/candidate-directives/CD-O30X-empirical-invariant-guard-in-constituent-cpp.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-O68R",
+      "directive_title": "F14: moving an oversized F14Vector set to another allocator crashes",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-O68R-f14-moving-an-oversized-f14vector-set-to-another-allocator-crashes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E0A088",
+      "directive_title": "Empirical Invariant Guard in swagger.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "karmada-io-karmada",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E0A088-empirical-invariant-guard-in-swagger-jso.md",
       "staged_date": "2026-12-09"
     }
   ]

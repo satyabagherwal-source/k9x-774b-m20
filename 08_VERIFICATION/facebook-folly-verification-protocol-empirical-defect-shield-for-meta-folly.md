@@ -4,22 +4,22 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "173128ba",
+  "source_version": "5e034c09",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-07T12:27:40.977Z",
+  "timestamp": "2026-12-09T01:40:05.570Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `173128ba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-07T12:27:40.977Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `5e034c09`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T01:40:05.570Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `meta/folly` (Commit: `173128ba`)
+- **Target Repository**: `meta/folly` (Commit: `5e034c09`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T12:27:38.142Z  
+> **Harvest Timestamp**: 2026-12-09T01:40:03.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1984,6 +1984,10 @@ int writeFileAtomicNoThrowImpl(
     iovec* iov,
     int count,
     const WriteFileAtomicOptions& options) {
+  if (filename.find('\0') != std::string_view::npos ||
+      options.temporaryDirectory.find('\0') != std::string::npos) {
+    return EINVAL;
+  }
   // create a null-terminated version of the filename
   auto filePathString = std::string{filename};
   auto temporaryFilePathString = fileutil_detail::getTemporaryFilePathString(
@@ -2079,12 +2083,7 @@ void writeFileAtomic(
 }
 
 void writeFileAtomic(
-    std::string_view filename,
-    ByteRange data,
-    mode_t permissions,
-    SyncType syncType) {
-  auto iov = getIOVecFor(data);
-  writeFileAtomic(fil
+    std
 ```
 
 ### Core Architecture Module: `folly/FileUtil.h`
@@ -2397,125 +2396,260 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2852c85` (2026-12-06)
-**Commit Message**: Test owning-null atomic_shared_ptr loads
+### Incident Patch 1: `9b455bb7` (2026-12-08)
+**Commit Message**: F14: moving an oversized F14Vector set to another allocator crashes
 
 Summary:
-Exercise storing and loading a shared pointer with a null object pointer and a live control block. Drop the original owner and verify that the loaded pointer is still null and shares the original ownership. Clear the atomic and check that the loaded pointer alone keeps the resource alive until it is reset.
+**Benefit.** Moving an `F14VectorSet` or `F14VectorMap` into a container with an unequal allocator crashed (`FOLLY_SAFE_CHECK`, also in opt builds) or misplaced keys when the source was oversized and some of its chunks held overflowed keys. This fixes it.
 
-___
+**Example** (before this diff):
+```cpp
+// Alloc{1} != Alloc{2}; many keys overflow their home chunk.
+folly::F14VectorSet<std::string, Hash, Eq, Alloc> src{..., Alloc{1}};
+src.reserve(1000);                             // oversized
+src.insert(...);                               // 40 keys
+decltype(src) dst{std::move(src), Alloc{2}};   // FOLLY_SAFE_CHECK fails
+```
 
-landed-with-radar-review
+**Why.** When allocators differ, the table builds new storage and, for an oversized source, rebuilds into fewer chunks with `rehashBuildFrom`. For chunks that host overflow it rehashes each key to find its new home. For F14Vector, `beforeBuild` has already moved every value into the destination's value array before that loop runs, at the same indices, but the loop read the key from the source with `src.keyForValue(srcArg)`. It hashed moved-from values, so the tag no longer matched and the chec
 
-Differential Revision: D136642678
-
-fbshipit-source-id: bdd912cd5ed63d3143ab9fd23a578f75de69dff2
-
-**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +20/-0)
+**File**: `folly/container/detail/F14Table.h` (modified, +4/-1)
 ```diff
-@@ -576,6 +576,26 @@ TEST(AtomicSharedPtr, OwningNullCompareExchange) {
-   EXPECT_EQ(owner.use_count(), 1);
+@@ -2397,7 +2397,10 @@ class F14Table : public Policy {
+           auto i = iter.next();
+           auto& srcItem = srcChunk->item(i);
+           auto&& srcArg = std::forward<T>(src).buildArgForItem(srcItem);
+-          auto const& srcKey = src.keyForValue(srcArg);
++          // Read the key through this table: for F14Vector, beforeBuild has
++          // already moved (or, for a copy, copied) src's values into ours, at
++          // the same indices.
++          auto const& srcKey = this->keyForValue(srcArg);
+           auto hp = computeHash(srcKey);
+           FOLLY_SAFE_CHECK(hp.second == srcChunk->tag(i), "");
+           insertAtBlank(
+```
+
+**File**: `folly/container/test/F14SetTest.cpp` (modified, +35/-0)
+```diff
+@@ -2239,6 +2239,41 @@ TEST(F14Set, unequalAllocatorMoveThatThrowsEmptiesSource) {
  }
+ #endif // FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
  
-+TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
-+  auto owner = std::make_shared<int>(7);
-+  const std::weak_ptr<int> lifetime(owner);
++namespace {
++// Homes every key in chunk 0, so the keys that do not fit overflow into
++// other chunks; the high bits still give the keys different tags.
++struct Chunk0StringHasher {
++  using folly_is_avalanching = std::true_type;
++  size_t operator()(std::string const& s) const {
++    return std::hash<std::string>{}(s) & ~size_t{0xFFFFFFFF};
++  }
++};
++} // namespace
 +
-+  atomic_shared_ptr<int> ptr;
-+  ptr.store(std::shared_ptr<int>(owner, nullptr));
-+  owner.reset();
-+  ASSERT_FALSE(lifetime.expired());
-+
-+  auto loaded = ptr.load();
-+  EXPECT_EQ(loaded.get(), nullptr);
-+  EXPECT_FALSE(loaded.owner_before(lifetime));
-+  EXPECT_FALSE(lifetime.owner_before(loaded));
-+
-+  ptr.store({});
-+  EXPECT_FALSE(lifetime.expired());
-+  loaded.reset();
-+  EXPECT_TRUE(lifetime.expired());
++TEST(F14VectorSet, shrinkingUnequalAllocatorMoveFindsEveryKey) {
++  // An oversized source whose chunks host overflow is rebuilt into fewer
++  // chunks by rehashing each key, after its values have moved to the
++  // destination.
++  using A = IdentifiedAlloc<std::string>;
++  using S = F14VectorSet<std::string, Chunk0StringHasher, std::equal_to<>, A>;
++  S src{0, Chunk0StringHasher{}, std::equal_to<>{}, A{1}};
++  src.reserve(1000);
++  for (int i = 0; i < 40; ++i) {
++    src.insert(heapKey(i));
++  }
++  auto srcBuckets = src.bucket_count();
++  S dst{std::move(src), A{2}};
++#if FOLLY_F14_VECTOR_INTRINSICS_AVAILABLE
++  EXPECT_LT(dst.bucket_count(), srcBuckets);
++#else
++  (void)srcBuckets;
++#endif
++  EXPECT_EQ(dst.size(), 40);
++  for (int i = 0; i < 40; ++i) {
++    EXPECT_TRUE(dst.contains(heapKey(i))) << "key " << i;
++  }
 +}
 +
- TEST(AtomicSharedPtr, OwnerlessCompareExchangeAndExchange) {
-   int value = 7;
-   auto ownerless = std::shared_ptr<int>(std::shared_ptr<int>{}, &value);
+ #if FOLLY_F14_CONSTINIT_AVAILABLE
+ template <typename Set>
+ constinit Set constinitSet; // NOLINT
 ```
 
 ---
 
-### Incident Patch 2: `b18bcb73` (2026-12-06)
-**Commit Message**: Fix IOBufQueue::append(IOBufQueue&, pack, allowTailReuse) crash
+### Incident Patch 2: `d5e72f87` (2026-12-08)
+**Commit Message**: Fix backward BitIterator block arithmetic
 
-Summary:
-`IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse)` passed `allowTailReuse` to the guard of `other` instead of to its own guard:
-```
-auto otherGuard = other.updateGuard(allowTailReuse);
-auto guard = updateGuard();
-```
-The guard of `other` captures the old tail of `other`. The function then moves the whole chain of `other` into `this`. When that guard runs `maybeReuseTail`, it dereferences `other.head_->prev()`, but `other.head_` is null by then. With `allowTailReuse = true`, this is a null dereference, and the captured `oldTail` is a node that now belongs to `this` queue.
-
-The flag is meant for the destination queue, as in every other `append` overload: after appending, the destination's old tail can be moved to the end so its writable space is reused. The fix moves `allowTailReuse` to `this` queue's guard. As a result, the requested tail reuse now actually happens.
-
-Found by a read-only review of folly following the Paladin report of the `F14` copy bug.
+Summary: Keep the quotient and remainder signed in `BitIterator::advance`, and normalize the bounded residual offset with explicit borrow or carry before updating the base iterator. This fixes ordinary backward `operator-`, `operator-=` and negative `operator+=` movement, without changing the public iterator API or valid-range policy. Preserve the existing four cases and add three focused regressions plus two forward/exact-block controls.
 
 Reviewed By: yfeldblum
 
-Differential Revision: D136373327
+Differential Revision: D135839622
 
-fbshipit-source-id: 928dc743b5c2e3f30f741be06b4f8f2e57af94ad
+fbshipit-source-id: 8a02a94434239796a49b0c3d017f2ca5b0e159d9
 
-**File**: `folly/io/IOBufQueue.cpp` (modified, +2/-2)
+**File**: `folly/container/BitIterator.h` (modified, +9/-5)
 ```diff
-@@ -231,8 +231,8 @@ void IOBufQueue::append(IOBufQueue& other, bool pack, bool allowTailReuse) {
-     return;
+@@ -107,13 +107,17 @@ class BitIterator : public bititerator_detail::BitIteratorBase<BaseIter>::type {
    }
-   // We're going to chain other, thus we need to grab both guards.
--  auto otherGuard = other.updateGuard(allowTailReuse);
--  auto guard = updateGuard();
-+  auto otherGuard = other.updateGuard();
-+  auto guard = updateGuard(allowTailReuse);
-   if (options_.cacheChainLength) {
-     if (other.options_.cacheChainLength) {
-       chainLength_ += other.chainLength_;
+ 
+   void advance(ssize_t n) {
+-    size_t bpb = bitsPerBlock();
+-    ssize_t blocks = n / ssize_t(bpb);
+-    bitOffset_ += n % bpb;
+-    if (bitOffset_ >= bpb) {
+-      bitOffset_ -= bpb;
++    const ssize_t bpb = bitsPerBlock();
++    ssize_t blocks = n / bpb;
++    ssize_t offset = static_cast<ssize_t>(bitOffset_) + n % bpb;
++    if (offset < 0) {
++      offset += bpb;
++      --blocks;
++    } else if (offset >= bpb) {
++      offset -= bpb;
+       ++blocks;
+     }
++    bitOffset_ = static_cast<size_t>(offset);
+     this->base_reference() += blocks;
+   }
+ 
 ```
 
-**File**: `folly/io/test/IOBufQueueTest.cpp` (modified, +18/-0)
+**File**: `folly/container/test/BitIteratorTest.cpp` (modified, +60/-0)
 ```diff
-@@ -841,6 +841,24 @@ TEST_P(IOBufQueueAppendTest, ReuseTail) {
-   }
- }
+@@ -16,6 +16,7 @@
  
-+TEST(IOBufQueue, AppendQueueWithTailReuse) {
-+  IOBufQueue queue(clOptions);
-+  queue.preallocate(1024, 1024);
-+  queue.append("hello ");
-+  const auto oldTail = queue.writableTail();
+ #include <folly/container/BitIterator.h>
+ 
++#include <cstdint>
+ #include <forward_list>
+ #include <limits>
+ #include <list>
+@@ -126,3 +127,62 @@ TEST(BitIterator, IteratorCategory) {
+               std::forward_list<uint64_t>::iterator>>::iterator_category,
+           std::forward_iterator_tag>::value));
+ }
 +
-+  IOBufQueue other(clOptions);
-+  auto unpackable = IOBuf::create(IOBufQueue::kMaxPackCopy + 1);
-+  unpackable->append(IOBufQueue::kMaxPackCopy + 1);
-+  other.append(std::move(unpackable));
++TEST(BitIterator, SubtractInsideBlockMatchesDecrement) {
++  std::vector<uint32_t> words{0x10, 0x42, 0};
++  BitIterator start{words.begin(), 2};
++  auto expected = start;
++  --expected;
 +
-+  queue.append(other, /* pack */ false, /* allowTailReuse */ true);
-+
-+  EXPECT_TRUE(other.empty());
-+  EXPECT_EQ(queue.chainLength(), 6 + IOBufQueue::kMaxPackCopy + 1);
-+  EXPECT_EQ(queue.writableTail(), oldTail);
++  const auto actual = start - 1;
++  EXPECT_EQ(words.begin(), actual.base());
++  EXPECT_EQ(1u, actual.bitOffset());
++  EXPECT_EQ(expected, actual);
 +}
 +
- TEST(IOBufQueue, PackWithSharedTail) {
-   auto buf = stringToIOBuf("Hello ", 6, 10);
-   IOBufQueue queue;
++TEST(BitIterator, SubtractBorrowsFromPreviousBlock) {
++  std::vector<uint32_t> words{0x10, 0x42, 0};
++  BitIterator actual{words.begin() + 1};
++  BitIterator expected{words.begin(), 31};
++
++  actual -= 1;
++  EXPECT_EQ(words.begin(), actual.base());
++  EXPECT_EQ(31u, actual.bitOffset());
++  EXPECT_EQ(expected, actual);
++}
++
++TEST(BitIterator, NegativeAdvanceAcrossBlockPreservesOffset) {
++  std::vector<uint32_t> words{0x10, 0x42, 0};
++  BitIterator actual{words.begin() + 1, 2};
++  BitIterator expected{words.begin(), 1};
++
++  actual += -33;
++  EXPECT_EQ(words.begin(), actual.base());
++  EXPECT_EQ(1u, actual.bitOffset());
++  EXPECT_EQ(expected, actual);
++}
++
++TEST(BitIterator, ForwardAdvanceAcrossBlockPreservesOffset) {
++  std::vector<uint32_t> words{0x10, 0x42, 0};
++  BitIterator actual{words.begin(), 2};
++  BitIterator expected{words.begin() + 1, 3};
++
++  actual += 33;
++  EXPECT_EQ(words.begin() + 1, actual.base());
++  EXPECT_EQ(3u, actual.bitOffset());
++  EXPECT_EQ(expected, actual);
++}
++
++TEST(BitIterator, ExactBlockBackwardAndRoundTrip) {
++  std::vector<uint32_t> words{0x10, 0x42, 0};
++  BitIterator start{words.begin() + 1, 2};
++  auto actual = start;
++
++  actual += -32;
++  EXPECT_EQ(words.begin(), actual.base());
++  EXPECT_EQ(2u, actual.bitOffset());
++  actual += 32;
++  EXPECT_EQ(start, actual);
++  actual += 0;
++  EXPECT_EQ(start, actual);
++}
+```
+
+---
+
+### Incident Patch 3: `2a729e54` (2026-12-08)
+**Commit Message**: Reject overflowing minCapacity in IOBuf::goodSize
+
+Summary:
+`IOBuf::goodSize(minCapacity, combined)` in `xplat/folly/io/IOBuf.cpp` does not check `minCapacity > kMaxIOBufSize`, unlike every other allocation helper in `IOBuf.cpp` (`create()`, `createCombined()`, `goodExtBufferSize()`, `allocExtBuffer()`, `reserveSlow()`). For `minCapacity` near `SIZE_MAX` (such as `SIZE_MAX - 7`), `(minCapacity + 7) & ~7` wraps modulo 2^64 to `0`, `minCapacity + overhead` wraps to a small integer, and `goodSize()` returns a tiny capacity (for example `8` bytes) or underflows `goodSize - overhead`.
+
+**Attack vector.** Callers that compute an allocation size from untrusted or computed lengths via `IOBuf::goodSize(requested)` assume the returned capacity is at least `requested`. Wrapping to a tiny size causes downstream buffer allocations to be severely under-sized, leading to heap buffer overflows when writing the requested length.
+
+## Solution
+Throw `std::bad_alloc` when `minCapacity > kMaxIOBufSize` at the start of `IOBuf::goodSize()`, matching `IOBuf::goodExtBufferSize()` and `IOBuf::createCombined()`.
+
+Reviewed By: yfeldblum
+
+Differential Revision: D136580183
+
+fbshipit-source-id: 69ee66ff286087ee7
+
+**File**: `folly/io/IOBuf.cpp` (modified, +3/-0)
+```diff
+@@ -465,6 +465,9 @@ unique_ptr<IOBuf> IOBuf::createChain(
+ }
+ 
+ size_t IOBuf::goodSize(size_t minCapacity, CombinedOption combined) {
++  if (minCapacity > kMaxIOBufSize) {
++    throw_exception<std::bad_alloc>();
++  }
+   if (combined == CombinedOption::DEFAULT) {
+     combined = minCapacity <= kDefaultCombinedBufSize
+         ? CombinedOption::COMBINED
+```
+
+**File**: `folly/io/test/IOBufTest.cpp` (modified, +12/-0)
+```diff
+@@ -2272,3 +2272,15 @@ TEST(IOBuf, WithMemoryResource) {
+ }
+ 
+ #endif /* FOLLY_HAS_MEMORY_RESOURCE */
++
++TEST(IOBuf, GoodSizeRejectsOverflowingCapacity) {
++  // Without checking minCapacity > kMaxIOBufSize, (minCapacity + 7) & ~7 +
++  // overhead wraps modulo 2^64 and returns a tiny size (e.g. 8 bytes) or
++  // underflows goodSize - overhead.
++  const size_t huge = std::numeric_limits<size_t>::max() - 7;
++  EXPECT_THROW(IOBuf::goodSize(huge), std::bad_alloc);
++  EXPECT_THROW(
++      IOBuf::goodSize(huge, IOBuf::CombinedOption::COMBINED), std::bad_alloc);
++  EXPECT_THROW(
++      IOBuf::goodSize(huge, IOBuf::CombinedOption::SEPARATE), std::bad_alloc);
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
 - **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 - **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
-- **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
 
 ---
 
@@ -2535,50 +2669,34 @@ fbshipit-source-id: 928dc743b5c2e3f30f741be06b4f8f2e57af94ad
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Test owning-null atomic_shared_ptr loads
+## X. F14: moving an oversized F14Vector set to another allocator crashes
 
 **RULE**:
-When implementing operations in `folly/concurrency/test/AtomicSharedPtrTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/container/detail/F14Table.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2852c85`: Test owning-null atomic_shared_ptr loads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b455bb7`: F14: moving an oversized F14Vector set to another allocator crashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/concurrency/test/AtomicSharedPtrTest.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/container/detail/F14Table.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-TEST(AtomicSharedPtr, OwningNullStoreLoadKeepsOwnerAlive) {
-  auto owner = std::make_shared<int>(7);
-  const std::weak_ptr<int> lifetime(owner);
-
-  atomic_shared_ptr<int> ptr;
-  ptr.store(std::shared_ptr<int>(owner, nullptr));
-  owner.reset();
-  ASSERT_FALSE(lifetime.expired());
-
-  auto loaded = ptr.load();
-  EXPECT_EQ(loaded.get(), nullptr);
-  EXPECT_FALSE(loaded.owner_before(lifetime));
-  EXPECT_FALSE(lifetime.owner_before(loaded));
-
-  ptr.store({});
-  EXPECT_FALSE(lifetime.expired());
-  loaded.reset();
-  EXPECT_TRUE(lifetime.expired());
-}
-
+          // Read the key through this table: for F14Vector, beforeBuild has
+          // already moved (or, for a copy, copied) src's values into ours, at
+          // the same indices.
+          auto const& srcKey = this->keyForValue(srcArg);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          auto const& srcKey = src.keyForValue(srcArg);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2852c85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b455bb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
