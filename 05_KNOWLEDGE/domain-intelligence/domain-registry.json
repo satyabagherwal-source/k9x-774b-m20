@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T14:00:07.388Z",
-  "total_records": 3716,
+  "last_updated": "2026-12-09T14:09:56.756Z",
+  "total_records": 3718,
   "domains": {
     "A": {
       "total": 38,
@@ -1580,7 +1580,7 @@
       ]
     },
     "G": {
-      "total": 586,
+      "total": 588,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2167,7 +2167,9 @@
         "domain_intelligence-architecture-intelligence-cloudflare-clairic-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-cloudflare-clairic-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-maotoumao-musicfree-core-invariants",
-        "domain_intelligence-architecture-intelligence-maotoumao-musicfree-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-maotoumao-musicfree-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants",
+        "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants"
       ]
     },
     "H": {
@@ -26091,8 +26093,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "1b6eab571e5037ac988c8c69297af94c5d2a3d2a92f7122aa810477bac1d11ff",
-      "created_at": "2026-12-08T13:45:46.028Z"
+      "content_hash": "2f54576af5e3096f8daf20ae8aad33ac29e33a34d23d93213cfcd000d66aa173",
+      "created_at": "2026-12-09T14:09:50.793Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -41834,8 +41836,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-research-knowledge-intelligence-inclusionai-l.md",
       "repository": "inclusionAI/LingSante-3.1-flash",
-      "content_hash": "566c15de971235f3196c1c94fd0edabf02705754fdc8846f1a4c8e21131ab0c6",
-      "created_at": "2026-12-04T23:14:44.053Z"
+      "content_hash": "ceb29a79939aeb027846dbff5154e78f99412577a0a04ee2c58257b97537dd3f",
+      "created_at": "2026-12-09T14:09:32.004Z"
     },
     "DOM-D-ED1762B4": {
       "record_id": "DOM-D-ED1762B4",
@@ -41885,8 +41887,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
-      "content_hash": "e7855033c59e5e3d3e6b46f221792df00c7c1132f759f20808128594c18301fa",
-      "created_at": "2026-12-04T23:15:04.597Z"
+      "content_hash": "a64d3278414724787ec14d30a8be0eead141388a497aa65e8b501722a93b67a4",
+      "created_at": "2026-12-09T14:09:54.335Z"
     },
     "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants",
@@ -62929,8 +62931,8 @@
       "title": "Product Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-product-intelligence-gravitl-netmaker-core-invariants.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "3a1123e43746a72a1a25c7777be61b364041e2f45bd9dcb7439d23df1db64824",
-      "created_at": "2026-12-08T00:44:29.202Z"
+      "content_hash": "88b90f9000ee16c01ba88ca171f2e4ec2be7c9c3d6505edc513e181b1d206e5f",
+      "created_at": "2026-12-09T14:09:45.935Z"
     },
     "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-igorescodro-alkaa-learnings-core-invariants",
@@ -62947,8 +62949,8 @@
       "title": "Product Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-learnings-product-intelligence-gravitl-netmaker-learnings-core-.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "5ca7c401cccf02c30f31d408db29ce0922351301f716708beeff28331d089042",
-      "created_at": "2026-12-08T00:44:36.169Z"
+      "content_hash": "8be1b698cd5995c56cc6c19539d4d3e6ae3e78332f4b1a31c4008444fac5f07d",
+      "created_at": "2026-12-09T14:09:56.756Z"
     },
     "DOM-D-FAC3FF28": {
       "record_id": "DOM-D-FAC3FF28",
@@ -65106,6 +65108,24 @@
       "repository": "bilalgursen-liquid-glass-learnings",
       "content_hash": "4aed427b07f892d9da68b40e7f0fbdc278ebf0e2c59a4a9bd0e76fff3d8b916a",
       "created_at": "2026-12-09T14:00:05.103Z"
+    },
+    "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: anymorph-ai/morph-code Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-architecture-intelligence-anymorph-ai-morph-code-core-inv.md",
+      "repository": "anymorph-ai/morph-code",
+      "content_hash": "232ca9aa8ff62ac87f5d4d730e879c9e229b0351610fb625ff42c10af871c21d",
+      "created_at": "2026-12-09T14:09:42.055Z"
+    },
+    "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-learnings-architecture-intelligence-anymorph-ai-morph-cod.md",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "content_hash": "bbca1555d3f1277d8bb712d7e79bbaa766ee2dacc9cd105319416a89d28af659",
+      "created_at": "2026-12-09T14:09:55.306Z"
     }
   }
 }

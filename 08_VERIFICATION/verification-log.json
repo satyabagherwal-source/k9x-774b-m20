@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-N0MW",
-    "timestamp": "2026-12-08T00:55:47.960Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "72a2670a265bbb444f6b848bf6c6425d5b11ec2d70d52cd5bc8a6588680e9be6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-2Q4I",
-    "timestamp": "2026-12-08T01:08:00.834Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "64b3a6f5d995307a890fe09741f1a9003ced2b1e360f05add454de05204cea2a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-2X0N",
-    "timestamp": "2026-12-08T01:08:09.767Z",
-    "repository": "nats-io/nats.go",
-    "learningId": "learn-github-nats-io-nats-go",
-    "contentHash": "ae3c6fe92acd160a819413a6ea16748b45f9143143872608e6a4a33408dab33e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-32MC",
-    "timestamp": "2026-12-08T01:08:17.028Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "73b80eb18ded296535cf2d3f51ffc069beea1d48196c156209abd918c6ac4927",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-GE0N",
     "timestamp": "2026-12-08T01:18:38.327Z",
     "repository": "fastify/fastify",
@@ -7490,6 +7430,66 @@
     "repository": "bilalgursen/liquid-glass",
     "learningId": "learn-github-bilalgursen-liquid-glass",
     "contentHash": "7e779e1036cf0c10039ad03d7159b29bc959e0af9bc58073205c702e77307804",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FM0Y",
+    "timestamp": "2026-12-09T14:09:31.714Z",
+    "repository": "inclusionAI/LingSante-3.1-flash",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+    "contentHash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FTKO",
+    "timestamp": "2026-12-09T14:09:41.496Z",
+    "repository": "anymorph-ai/morph-code",
+    "learningId": "learn-github-anymorph-ai-morph-code",
+    "contentHash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-FWJM",
+    "timestamp": "2026-12-09T14:09:45.346Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-G0BX",
+    "timestamp": "2026-12-09T14:09:50.253Z",
+    "repository": "alibaba/zvec",
+    "learningId": "learn-github-alibaba-zvec",
+    "contentHash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

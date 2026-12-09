@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T00:44:35.749Z",
+  "timestamp": "2026-12-09T14:09:56.334Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gravitl-netmaker-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gravitl-netmaker-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T00:44:35.749Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T14:09:56.334Z`  
 > **Learning ID**: `LEARN-EVO-gravitl-netmaker-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gravitl-netmaker-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source**: github ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
-> **Source Version**: `cce9df6a`  
+> **Source Version**: `7b84257f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T00:44:27.075Z  
+> **Timestamp**: 2026-12-09T14:09:44.036Z  
 > **Learning ID**: `learn-github-gravitl-netmaker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T00:44:27.070Z  
+> **Harvest Timestamp**: 2026-12-09T14:09:44.032Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11895 stars
+- **Stars / Engagement**: 11897 stars
 
 ---
 
@@ -1045,477 +1045,209 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cce9df6a` (2026-12-07)
-**Commit Message**: NM-399: add auto relay reset apis (#4277)
+### Incident Patch 1: `7b84257f` (2026-12-09)
+**Commit Message**: NM-421: bind API key auth tenant scope on MSP installs (#4264)
 
-* NM-356: add username filter to nodes api
+API key requests failed when X-Tenant-ID was omitted because SoleTenant cannot default a tenant on multi-tenant MSP. Derive and rebind scope from the key after auth.
 
-* NM-356: disconnect user devices and force Desktop logout on disable/delete
-
-When a user is disabled or deleted (including IdP sync), disconnect their
-nodes and publish FORCE_LOGOUT so Desktop sessions end immediately.
-
-* NM-356: rm force logout from delete user path
-
-* NM-356: keep AllowAll when both default ACL policies are open
-
-Uni/proto-scoped policies were defeating FwUpdate.AllowAll even with All
-Resources and All Users enabled, leaving clients on DROP + per-peer ACCEPT
-rules. Short-circuit on open defaults only, and document the constraint.
-
-* fix: enrich topology and connections with location, is_gw, and egresses
-
-Add location/country and is_gw on topology vertices and connection peers,
-with egresses listing egress vs internet_gateway (exit). Also classify paths
-through a peer's RelayedBy as relayed even when that relay is an exit router.
-
-* add update fallback ns error
-
-* fix: require network query on network-scoped mutations for network admins
-
-ACL/egress/nameserver/tags/posture create-update-delete ignored ?network=
-after NM-378, so auth fell through to tenant checks and denied netwo
-
-**File**: `controllers/auto_relay.go` (modified, +126/-7)
+**File**: `logic/api_key_auth_test.go` (modified, +28/-0)
 ```diff
-@@ -8,6 +8,7 @@ import (
- 	"net/http"
- 	"strconv"
+@@ -6,6 +6,7 @@ import (
+ 	"time"
  
-+	"github.com/google/uuid"
- 	"github.com/gorilla/mux"
- 	"github.com/gravitl/netmaker/db"
- 	dbtypes "github.com/gravitl/netmaker/db/types"
-@@ -40,6 +41,10 @@ func autoRelayHandlers(r *mux.Router) {
- 		Methods(http.MethodGet)
- 	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(listAutoRelayedPeers)))).
- 		Methods(http.MethodGet)
-+	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/reset", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(resetNodeAutoRelayedPeers)))).
-+		Methods(http.MethodPost)
-+	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/{peerid}", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(clearNodeAutoRelayedPeer)))).
-+		Methods(http.MethodDelete)
+ 	"github.com/google/uuid"
++	"github.com/gravitl/netmaker/db"
+ 	"github.com/gravitl/netmaker/models"
+ 	"github.com/gravitl/netmaker/schema"
+ 	"github.com/gravitl/netmaker/scope"
+@@ -142,6 +143,33 @@ func TestAPIKeyTenantIsolation(t *testing.T) {
+ 	assert.Equal(t, key.TenantID, auth.TenantID)
  }
  
- // @Summary     Get auto relay nodes
-@@ -193,6 +198,112 @@ func listAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
- 	logic.ReturnSuccessResponseWithJson(w, r, response, "fetched auto relayed peers successfully")
- }
- 
-+// @Summary     Reset all auto-relayed peer connections for a node
-+// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/reset [post]
-+// @Tags        Auto Relay
-+// @Security    oauth
-+// @Produce     json
-+// @Param       nodeid path string true "Node ID"
-+// @Success     200 {object} models.SuccessResponse
-+// @Failure     400 {object} models.ErrorResponse
-+// @Failure     500 {object} models.ErrorResponse
-+func resetNodeAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
-+	var params = mux.Vars(r)
-+	nodeid := params["nodeid"]
-+	node, err := logic.GetNodeByID(nodeid)
-+	if err != nil {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
-+		return
-+	}
-+	peerIDs := make([]string, 0, len(node.AutoRelayedPeers))
-+	for peerID := range node.AutoRelayedPeers {
-+		peerIDs = append(peerIDs, peerID)
-+	}
-+	peerHostIDs := make([]uuid.UUID, 0, len(node.AutoRelayedPeers))
-+	seenPeerHosts := make(map[uuid.UUID]struct{}, len(node.AutoRelayedPeers))
-+	peersByID, peerErr := logic.GetNodesByIDs(r.Context(), peerIDs)
-+	if peerErr == nil {
-+		for _, peer := range peersByID {
-+			if peer.HostID == uuid.Nil || peer.HostID == node.HostID {
-+				continue
-+			}
-+			if _, ok := seenPeerHosts[peer.HostID]; ok {
-+				continue
-+			}
-+			seenPeerHosts[peer.HostID] = struct{}{}
-+			peerHostIDs = append(peerHostIDs, peer.HostID)
-+		}
-+	}
-+	affectedHostIDs, err := logic.ResetAutoRelayedPeer(r.Context(), &node)
-+	if err != nil {
-+		slog.Error("failed to reset auto relayed peers", "node", nodeid, "error", err)
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
-+		return
-+	}
-+	for _, hid := range affectedHostIDs {
-+		if hid == uuid.Nil || hid == node.HostID {
-+			continue
-+		}
-+		if _, ok := seenPeerHosts[hid]; ok {
-+			continue
-+		}
-+		seenPeerHosts[hid] = struct{}{}
-+		peerHostIDs = append(peerHostIDs, hid)
-+	}
-+	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
-+	go func() {
-+		_ = mq.PublishPeerUpdateToHostForAutoRelay(ctx, true, node.HostID)
-+		if len(peerHostIDs) > 0 {
-+			_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, node.HostID, peerHostIDs...)
-+		}
-+	}()
-+	w.Header().Set("Content-Type", "application/json")
-+	logic.ReturnSuccessResponse(w, r, "auto relayed peers reset successfully")
++// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
++// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
++// from the key's TenantID.
++func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
++	ctx := scopedTestContext(t)
++	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
++		Name:       "unscoped-auth",
++		Permission: schema.APIKeyPermissionRead,
++		NetworkScope: models.APIKeyNetworkScope{
++			Type: schema.APIKeyNetworkScopeAll,
++		},
++	}, "admin")
++	require.NoError(t, err)
++	t.Cleanup(func() {
++		_, _ = RevokeAPIKey(ctx, key.ID)
++	})
++
++	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
++	unscoped := db.WithContext(context.TODO())
++	auth, err := AuthenticateAPIKey(unscoped, secret)
++	require.NoError(t, err)
++	assert.Equal(t, key.TenantID, auth.TenantID)
++
++	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
++	assert.Equal(t, key.TenantID, scope.ID(bound))
 +}
 +
-+// @Summary     Clear one auto-relayed peer connection for a node
-+// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/{peerid} [delete]
-+// @Tags        Auto Relay
-+// @Security    oauth
-+// @Produce     json
-+// @Param       nodeid path string true "Node ID"
-+// @Param       peerid path string true "Peer Node ID"
-+// @Success     200 {object} models.SuccessResponse
-+// @Failure     400 {object} models.ErrorResponse
-+// @Failure     500 {object} models.ErrorResponse
-+func clearNodeAutoRelayedPeer(w http.ResponseWriter, r *http.Request) {
-+	var params = mux.Vars(r)
-+	nodeid := params["nodeid"]
-+	peerid := params["peerid"]
-+	node, err := logic.GetNodeByID(nodeid)
-+	if err != nil {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
-+		return
-+	}
-+	peerNode, err := logic.GetNodeByID(peerid)
-+	if err != nil {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("peer not found"), "badrequest"))
-+		return
-+	}
-+	clearResult, err := logic.ClearAutoRelayedPeerPair(&node, &peerNode)
-+	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
-+	// Issue throttle-clear peer updates for whichever side persisted, even on
-+	// partial failure, so hosts never keep stale state for a cleared pairing.
-+	if clearResult.NodeCleared {
-+		_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, peerNode.HostID, node.HostID)
-+	}
-+	if clearResult.PeerCleared {
-+		_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, node.HostID, peerNode.HostID)
-+	}
-+	if err != nil {
-+		slog.Error("failed 
+ func TestAPIKeyNetworkScopeAndPermissions(t *testing.T) {
+ 	ctx := scopedTestContext(t)
+ 	netA := createTestNetwork(t, ctx, "scope-a-"+uuid.NewString()[:8])
 ```
 
-**File**: `controllers/device.go` (modified, +3/-3)
+**File**: `logic/security.go` (modified, +7/-1)
 ```diff
-@@ -167,7 +167,7 @@ func joinDeviceNetwork(w http.ResponseWriter, r *http.Request) {
- 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
- 	go func() {
- 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
--			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
-+			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
- 		}
- 		_ = mq.PublishPeerUpdate(ctx, false)
- 	}()
-@@ -207,7 +207,7 @@ func leaveDeviceNetwork(w http.ResponseWriter, r *http.Request) {
- 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
- 	go func() {
- 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
--			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, []schema.Host{*host}, node, nil, false, nil)
-+			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, []schema.Host{*host}, node, nil, false, false, "", nil)
- 		}
- 		_ = mq.PublishDeletedNodePeerUpdate(ctx, host, node)
- 	}()
-@@ -345,7 +345,7 @@ func selectDeviceExitNode(w http.ResponseWriter, r *http.Request) {
- 	ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
- 	go func() {
- 		if g, err := logic.LoadPeerGraph(ctx); err == nil {
--			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
-+			_ = mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
- 		}
- 		_ = mq.PublishPeerUpdate(ctx, false)
- 	}()
-```
-
-**File**: `controllers/ext_client.go` (modified, +1/-1)
-```diff
-@@ -1581,7 +1581,7 @@ func bulkDeleteExtClients(w http.ResponseWriter, r *http.Request) {
- 					slog.Error("bulk extclient delete: gw host not found", "host_id", gwNode.HostID, "error", err)
- 					continue
- 				}
--				go mq.PublishSingleHostPeerUpdate(ctx, g, gwHost, nil, nil, clients, false, nil)
-+				go mq.PublishSingleHostPeerUpdate(ctx, g, gwHost, nil, nil, clients, false, false, "", nil)
- 
+@@ -37,7 +37,13 @@ func SecurityCheck(reqAdmin bool, next http.Handler) http.HandlerFunc {
+ 				ReturnErrorResponse(w, r, FormatError(err, "unauthorized"))
+ 				return
  			}
- 			go mq.PublishPeerUpdate(ctx, false)
-```
-
-**File**: `controllers/gateway.go` (modified, +2/-2)
-```diff
-@@ -331,14 +331,14 @@ func deleteGateway(w http.ResponseWriter, r *http.Request) {
- 				if err == nil {
- 					if h.OS == models.OS_Types.IoT {
- 						node.IsRelay = true // for iot update to recognise that it has to delete relay peer
--						if err = mq.PublishSingleHostPeerUpdate(ctx, g, h, nil, &node, nil, false, nil); err != nil {
-+						if err = mq.PublishSingleHostPeerUpdate(ctx, g, h, nil, &node, nil, false, false, "", nil); err != nil {
- 							logger.Log(1, "failed to publish peer update to host", h.ID.String(), ": ", err.Error())
- 						}
- 					}
- 				}
- 			}
- 			if len(removedClients) > 0 {
--				if err := mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, removedClients[:], false, nil); err != nil {
-+				if err := mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, removedClients[:], false, false, "", nil); err != nil {
- 					slog.Error("publishSingleHostUpdate", "host", host.Name, "error", err)
- 				}
- 			}
-```
-
-**File**: `controllers/hosts.go` (modified, +37/-2)
-```diff
-@@ -360,15 +360,49 @@ func pull(w http.ResponseWriter, r *http.Request) {
- 	resetFailovered := r.URL.Query().Get("reset_failovered") == "true"
- 	refresh := r.URL.Query().Get("refresh") == "true"
- 	if resetFailovered {
-+		peerHostIDs := make([]uuid.UUID, 0)
-+		seenPeerHosts := map[uuid.UUID]struct{}{}
-+		peerIDs := make([]string, 0)
- 		for _, nodeID := range host.Nodes {
- 			node, err := logic.GetNodeByID(nodeID)
- 			if err != nil {
- 				continue
- 			}
--			logic.ResetAutoRelayedPeer(r.Context(), &node)
-+			for peerID := range node.AutoRelayedPeers {
-+				peerIDs = append(peerIDs, peerID)
+-			ctx := WithAPIKeyContext(r.Context(), auth)
++			// Bind request scope to the key's tenant. On MSP (multi-tenant) installs
++			// callers may omit X-Tenant-ID; the key itself is the source of truth.
++			ctx := r.Context()
++			if auth.TenantID != "" {
++				ctx = scope.WithContext(ctx, scope.TenantScope, auth.TenantID)
 +			}
-+			affectedHostIDs, _ := logic.ResetAutoRelayedPeer(r.Context(), &node)
-+			for _, hid := range affectedHostIDs {
-+				if hid == uuid.Nil || hid == host.ID {
-+					continue
-+				}
-+				if _, ok := seenPeerHosts[hid]; ok {
-+					continue
-+				}
-+				seenPeerHosts[hid] = struct{}{}
-+				peerHostIDs = append(peerHostIDs, hid)
-+			}
-+		}
-+		peersByID, err := logic.GetNodesByIDs(r.Context(), peerIDs)
-+		if err == nil {
-+			for _, peer := range peersByID {
-+				if peer.HostID == uuid.Nil || peer.HostID == host.ID {
-+					continue
-+				}
-+				if _, ok := seenPeerHosts[peer.HostID]; ok {
-+					continue
-+				}
-+				seenPeerHosts[peer.HostID] = struct{}{}
-+				peerHostIDs = append(peerHostIDs, peer.HostID)
-+			}
- 		}
- 		ctx := scope.WithContext(db.WithContext(context.Background()), scope.Level(r.Context()), scope.ID(r.Context()))
--		go mq.PublishPeerUpdate(ctx, false)
-+		go func() {
-+			_ = mq.PublishPeerUpdateToHostForAutoRelay(ctx, true, host.ID)
-+			if len(peerHostIDs) > 0 {
-+				_ = mq.PublishPeerUpdateToHostsForAutoRelay(ctx, host.ID, peerHostIDs...)
-+			}
-+		}()
- 	}
- 
- 	hPU, ok := logic.GetCachedHostPeerUpdate(r.Context(), hostID.String())
-@@ -410,6 +444,7 @@ func pull(w http.ResponseWriter, r *http.Request) {
- 		GwNodes:                 hPU.GwNodes,
- 		AddressIdentityMap:      hPU.AddressIdentityMap,
- 		SshAuthorizedIdentities: hPU.SshAuthorizedIdentities,
-+		ClearAutoRelayThrottle:  resetFailovered,
- 	}
- 
- 	logger.Log(1, hostIDStr, host.Name, "completed a pull")
++			ctx = WithAPIKeyContext(ctx, auth)
+ 			r = r.WithContext(ctx)
+ 			if err := AuthorizeAPIKeyRequest(ctx, r); err != nil {
+ 				w.Header().Set("ACCESS_PERM", err.Error())
 ```
 
-**File**: `controllers/inet_gws.go` (modified, +2/-2)
+**File**: `middleware/scope.go` (modified, +37/-4)
 ```diff
-@@ -65,7 +65,7 @@ func createInternetGw(w http.ResponseWriter, r *http.Request) {
- 		_ = logic.SetNodeSelectedInternetEgress(&clientNode, e.ID, clientNode.UseTcpUplink)
- 	}
- 	if len(node.AutoRelayedPeers) > 0 {
--		if err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
-+		if _, err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
- 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
- 			return
- 		}
-@@ -129,7 +129,7 @@ func updateInternetGw(w http.ResponseWriter, r *http.Request) {
- 		_ = logic.SetNodeSelectedInternetEgress(&clientNode, e.ID, clientNode.UseTcpUplink)
- 	}
- 	if len(node.AutoRelayedPeers) > 0 {
--		if err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
-+		if _, err := logic.ResetAutoRelayedPeer(r.Context(), &node); err != nil {
- 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
- 			return
- 		}
-```
-
-**File**: `controllers/node.go` (modified, +5/-5)
-```diff
-@@ -958,7 +958,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
- 		g, peerErr := logic.LoadPeerGraph(r.Context())
- 		if peerErr != nil {
- 			slog.Error("pre-disconnect exit clear: failed to load peer graph", "error", peerErr)
--		} else if pubErr := mq.PublishSingleHostPeerUpdate(r.Context(), g, host, nil, nil, nil, false, nil); pubErr != nil {
-+		} else if pubErr := mq.PublishSingleHostPeerUpdate(r.Context(), g, host, nil, nil, nil, false, false, "", nil); pubErr != nil {
- 			slog.Error("pre-disconnect exit clear: peer update failed", "host", host.Name, "error", pubErr)
- 		} else {
- 			time.Sleep(1 * time.Second)
-@@ -975,7 +975,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
- 	updated = true
- 	if resetAutoRelayedPeers && len(newNode.AutoRelayedPeers) > 0 {
- 		// the node is becoming an internet gateway, so it can no longer be auto relayed.
--		if err := logic.ResetAutoRelayedPeer(r.Context(), newNode); err != nil {
-+		if _, err := logic.ResetAutoRelayedPeer(r.Context(), newNode); err != nil {
- 			logger.Log(0, r.Header.Get("user"),
- 				fmt.Sprintf("failed to reset auto relayed peers for node [ %s ]: %v", nodeid, err))
- 			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
-@@ -1030,12 +1030,12 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
- 			newNode.RelayedBy = ""
- 		}
- 		if len(currentNode.AutoRelayedPeers) > 0 {
--			logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
-+			_, _ = logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
- 		}
- 	}
- 	if !currentNode.AutoAssignGateway && newNode.AutoAssignGateway {
- 		if len(currentNode.AutoRelayedPeers) > 0 {
--			logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
-+			_, _ = logic.ResetAutoRelayedPeer(r.Context(), &currentNode)
- 		}
- 	}
- 
-@@ -1083,7 +1083,7 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
- 		}
- 		g, err := logic.LoadPeerGraph(ctx)
- 		if err == nil {
--			mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, nil)
-+			mq.PublishSingleHostPeerUpdate(ctx, g, host, nil, nil, nil, false, false, "", nil)
- 		}
- 		if servercfg.IsPro && newNode.AutoAssignGateway {
- 			mq.HostUpdate(&models.HostUpdate{Action: models.CheckAutoAssignGw, Host: *host, Node: *newNode})
-```
-
-**File**: `logic/auto_relay.go` (modified, +77/-6)
-```diff
-@@ -5,6 +5,7 @@ import (
+@@ -3,6 +3,7 @@ package middleware
+ import (
  	"errors"
- 	"net"
+ 	"net/http"
++	"strings"
+ 	"sync/atomic"
  
-+	"github.com/google/uuid"
  	"github.com/gravitl/netmaker/db"
- 	"github.com/gravitl/netmaker/db/expr"
- 	"github.com/gravitl/netmaker/logger"
-@@ -85,21 +86,24 @@ func DoesAutoRelayExist(ctx context.Context, network string) (autoRelayNodes []m
- 	return
+@@ -24,6 +25,26 @@ func ResetDefaultTenantID(oldID, newID string) {
+ 	defaultTenantID.CompareAndSwap(oldID, newID)
  }
  
--// ResetAutoRelayedPeer - removes auto relayed over node from network peers
--func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) error {
-+// ResetAutoRelayedPeer removes auto-relayed peer mappings for autoRelayedNode and
-+// the reverse entries on network peers. It returns the HostIDs of peers whose
-+// AutoRelayedPeers entry was deleted so callers can target peer updates.
-+func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) ([]uuid.UUID, error) {
- 	if len(autoRelayedNode.AutoRelayedPeers) == 0 {
--		return nil
-+		return nil, nil
- 	}
- 	nodes, err := GetNetworkNodes(ctx, autoRelayedNode.Network)
- 	if err != nil {
--		return err
-+		return nil, err
- 	}
- 	autoRelayedNode.AutoRelayedPeers = make(map[string]string)
- 	err = UpsertNode(autoRelayedNode)
- 	if err != nil {
--		return err
-+		return nil, err
- 	}
- 	nodeIDStr := autoRelayedNode.ID.String()
-+	affectedHostIDs := make([]uuid.UUID, 0)
- 	for _, node := range nodes {
- 		if node.AutoRelayedPeers == nil || node.ID == autoRelayedNode.ID {
- 			continue
-@@ -109,8 +113,75 @@ func ResetAutoRelayedPeer(ctx context.Context, autoRelayedNode *models.Node) err
- 		}
- 		delete(node.AutoRelayedPeers, nodeIDStr)
- 		UpsertNode(&node)
-+		if node.HostID != uuid.Nil {
-+			affectedHostIDs = append(affectedHostIDs, node.HostID)
-+		}
- 	}
--	return nil
-+	return affectedHostIDs, nil
++// requestUsesAPIKey reports whether Authorization is a Netmaker API key secret.
++// On MSP (multi-tenant) installs these requests may omit X-Tenant-ID; SecurityCheck
++// rebinds tenant scope from the authenticated key.
++func requestUsesAPIKey(r *http.Request) bool {
++	parts := strings.Split(r.Header.Get("Authorization"), " ")
++	if len(parts) < 2 {
++		return false
++	}
++	return logic.IsAPIKeySecret(parts[1])
 +}
 +
-+// removeAutoRelayedPeerPairFromMaps clears the bidirectional auto-relayed peer entries in memory.
-+func removeAutoRelayedPeerPairFromMaps(node, peer *models.Node) {
-+	if node == nil || peer == nil {
-+		return
++// resolveTenantID looks up a tenant by id or slug and returns the canonical ID.
++func resolveTenantID(r *http.Request, idOrSlug string) (string, error) {
++	t := &schema.Tenant{ID: idOrSlug, Slug: idOrSlug}
++	if err := t.Get(db.WithContext(r.Context())); err != nil {
++		return "", err
 +	}
-+	if node.AutoRelayedPeers != nil {
-+		delete(node.AutoRelayedPeers, peer.ID.String())
-+	}
-+	if peer.AutoRelayedPeers != nil {
-+		delete(peer.AutoRelayedPeers, node.ID.String())
-+	}
++	return t.ID, nil
 +}
 +
-+// ClearAutoRelayedPeerPairResult reports which sides of a pair clear were
-+// persisted. Callers should issue peer updates for every cleared side even
-+// when Err is non-nil (partial failure), so hosts are not left with stale
-+// auto-relay state for a pairing the DB no longer contains.
-+type ClearAutoRelayedPeerPairResult struct {
-+	NodeCleared bool
-+	PeerCleared bool
-+}
-+
-+// ClearAutoRelayedPeerPair removes the mutual auto-relayed peer mapping between
-+// node and peer. Each side is written with a targeted JSON-key remove
-+// (schema.Node.RemoveAutoRelayedPeer), matching SetAutoRelayCtx / SetAutoRelayedPeer,
-+// so concurrent pair updates on the same node never race or clobber each other's
-+// key (or any unrelated column). Both removes run in one DB transaction so either
-+// both keys are cleared or neither. On success both NodeCleared and PeerCleared
-+// are true; on failure both are false (the transaction rolls back). The result
-+// type exists so callers can still notify whichever side persisted if a future
-+// or fallback path reports a partial clear.
-+func ClearAutoRelayedPeerPair(node, peer *models.Node) (ClearAutoRelayedPeerPairResult, error) {
-+	if node == nil || peer == nil {
-+		return ClearAutoRelayedPeerPairResult{}, errors.New("node and peer are required")
-+	}
-+	removeAutoRelayedPeerPairFromMaps(node, peer)
-+
-+	txCtx := db.BeginTx(db.WithContext(context.TODO()))
-+	tx := db.FromContext(txCtx)
-+	if tx.Error != nil {
-+		return ClearAutoRelayedPeerPairResult{}, tx.Error
-+	}
-+	committed := false
-+	defer func() {
-+		if !committed {
-+			_ = tx.Rollback()
-+		}
-+	}()
-+
-+	_node := &schema.Node{ID: node.ID.String()}
-+	if err := _node.RemoveAutoRelayedPeer(txCtx, peer.ID.String()); err != nil {
-+		return ClearAutoRelayedPeerPairResult{}, err
-+	}
-+	_peer := &schema.Node{ID: peer.ID.String()}
-+	if err := _peer.RemoveAutoRelayedPeer(txCtx, node.ID.String()); err != nil {
-+		return ClearAutoRelayedPeerPairResult{}, err
-+	}
-+	if err := tx.Commit().Error; err != nil {
-+		return ClearAutoRelayedPeerPairResult{}, err
-+	}
-+	committed = true
-+	return ClearAutoRelayedPeerPairResult{NodeCleared: true, PeerCleared: true}, nil
- }
+ // Scope reads the scope header for the given level, validates the tenant/org,
+ // and stores the level and id in the request context.
+ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
+@@ -38,6 +59,11 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
+ 			}
  
- func ResetAutoRelay(ctx context.Context, autoRelayNode *models.Node) error {
+ 			if id == "" {
++				if requestUsesAPIKey(r) {
++					// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
++					next.ServeHTTP(w, r)
++					return
++				}
+ 				if defaultTenantID.Load() == nil {
+ 					t, err := logic.SoleTenant(r.Context())
+ 					if err != nil {
+@@ -49,11 +75,12 @@ func Scope(level scope.Scope, next http.Handler) http.HandlerFunc {
+ 
+ 				id = defaultTenantID.Load().(string)
+ 			} else {
+-				t := &schema.Tenant{ID: id}
+-				if err := t.Get(db.WithContext(r.Context())); err != nil {
++				canonicalID, err := resolveTenantID(r, id)
++				if err != nil {
+ 					logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
+ 					return
+ 				}
++				id = canonicalID
+ 			}
+ 
+ 		case scope.OrgScope:
+@@ -105,12 +132,18 @@ func InferScope(next http.Handler) http.HandlerFunc {
+ 			next.ServeHTTP(w, r.WithContext(scope.WithContext(r.Context(), scope.OrgScope, orgID)))
+ 			return
+ 		} else if tenantID != "" {
+-			t := &schema.Tenant{ID: tenantID}
+-			if err := t.Get(db.WithContext(r.Context())); err != nil {
++			canonicalID, err := resolveTenantID(r, tenantID)
++			if err != nil {
+ 				logic.ReturnErrorResponse(w, r, logic.FormatError(errTenantNotFound, logic.BadReq))
+ 				return
+ 			}
++			tenantID = canonicalID
+ 		} else {
++			if requestUsesAPIKey(r) {
++				// Defer tenant binding to SecurityCheck / AuthenticateAPIKey.
++				next.ServeHTTP(w, r)
++				return
++			}
+ 			if defaultTenantID.Load() == nil {
+ 				t, err := logic.SoleTenant(r.Context())
+ 				if err != nil {
+```
+
+**File**: `middleware/scope_test.go` (added, +43/-0)
+```diff
+@@ -0,0 +1,43 @@
++package middleware
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++
++	"github.com/gravitl/netmaker/logic"
++	"github.com/gravitl/netmaker/scope"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestScopeAllowsAPIKeyWithoutTenantHeader(t *testing.T) {
++	var sawRequest bool
++	handler := Scope(scope.TenantScope, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		sawRequest = true
++		// No tenant bound yet — SecurityCheck will derive it from the key.
++		assert.Empty(t, scope.ID(r.Context()))
++		w.WriteHeader(http.StatusOK)
++	}))
++
++	req := httptest.NewRequest(http.MethodGet, "/api/hosts", nil)
++	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
++	require.True(t, logic.IsAPIKeySecret("nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv"))
++
++	rr := httptest.NewRecorder()
++	handler.ServeHTTP(rr, req)
++
++	assert.True(t, sawRequest)
++	assert.Equal(t, http.StatusOK, rr.Code)
++}
++
++func TestRequestUsesAPIKey(t *testing.T) {
++	req := httptest.NewRequest(http.MethodGet, "/", nil)
++	assert.False(t, requestUsesAPIKey(req))
++
++	req.Header.Set("Authorization", "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.x")
++	assert.False(t, requestUsesAPIKey(req))
++
++	req.Header.Set("Authorization", "Bearer nm_live_abcdefghij1234567890abcdefghijklmnopqrstuv")
++	assert.True(t, requestUsesAPIKey(req))
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1544,44 +1276,48 @@ after NM-378, so auth fell through to tenant checks and denied netwo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NM-399: add auto relay reset apis
+## X. NM-421: bind API key auth tenant scope on MSP installs
 
 **RULE**:
-When implementing operations in `controllers/auto_relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `logic/api_key_auth_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cce9df6a`: NM-399: add auto relay reset apis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b84257f`: NM-421: bind API key auth tenant scope on MSP installs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/auto_relay.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `logic/api_key_auth_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/google/uuid"
-	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/reset", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(resetNodeAutoRelayedPeers)))).
-		Methods(http.MethodPost)
-	r.HandleFunc("/api/v1/node/{nodeid}/auto_relayed_peers/{peerid}", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(clearNodeAutoRelayedPeer)))).
-		Methods(http.MethodDelete)
-// @Summary     Reset all auto-relayed peer connections for a node
-// @Router      /api/v1/node/{nodeid}/auto_relayed_peers/reset [post]
-// @Tags        Auto Relay
-// @Security    oauth
-// @Produce     json
-// @Param       nodeid path string true "Node ID"
-// @Success     200 {object} models.SuccessResponse
-// @Failure     400 {object} models.ErrorResponse
-// @Failure     500 {object} models.ErrorResponse
-func resetNodeAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
-	var params = mux.Vars(r)
-	nodeid := params["nodeid"]
-	node, err := logic.GetNodeByID(nodeid)
-	if err != nil {
-		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "badrequest"))
-		return
-	}
-	peerIDs := make([]string, 0, len(node.AutoRelayedPeers))
-	for peerID := range node.AutoRel
+	"github.com/gravitl/netmaker/db"
+// TestAuthenticateAPIKeyWithoutTenantScope covers MSP-style calls where
+// X-Tenant-ID is omitted and scope is unbound until SecurityCheck rebinds
+// from the key's TenantID.
+func TestAuthenticateAPIKeyWithoutTenantScope(t *testing.T) {
+	ctx := scopedTestContext(t)
+	key, secret, err := CreateAPIKey(ctx, &models.CreateAPIKeyRequest{
+		Name:       "unscoped-auth",
+		Permission: schema.APIKeyPermissionRead,
+		NetworkScope: models.APIKeyNetworkScope{
+			Type: schema.APIKeyNetworkScopeAll,
+		},
+	}, "admin")
+	require.NoError(t, err)
+	t.Cleanup(func() {
+		_, _ = RevokeAPIKey(ctx, key.ID)
+	})
+
+	// DB context present, but no tenant scope — mirrors MSP requests that omit X-Tenant-ID.
+	unscoped := db.WithContext(context.TODO())
+	auth, err := AuthenticateAPIKey(unscoped, secret)
+	require.NoError(t, err)
+	assert.Equal(t, key.TenantID, auth.TenantID)
+
+	bound := scope.WithContext(unscoped, scope.TenantScope, auth.TenantID)
+	assert.Equal(t, key.TenantID, scope.ID(bound))
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1591,7 +1327,7 @@ func resetNodeAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cce9df6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b84257f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-inclusion`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T23:14:43.036Z  
+> **Timestamp**: 2026-12-09T14:09:31.034Z  
 > **Learning ID**: `learn-huggingface-inclusionai-lingsante-3-1-flash`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/inclusionAI/LingSante-3.1-flash](https://huggingface.co/inclusionAI/LingSante-3.1-flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T23:14:42.936Z  
+> **Harvest Timestamp**: 2026-12-09T14:09:30.892Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3924 downloads | 202 likes
+- **Stars / Engagement**: 5294 downloads | 212 likes
 
 ---
 

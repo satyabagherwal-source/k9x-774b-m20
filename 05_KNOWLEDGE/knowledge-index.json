@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T14:00:07.936Z",
+  "last_updated": "2026-12-09T14:09:56.999Z",
   "total_verified_learnings": 9270,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33071,
+  "total_items": 33083,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216772,8 +216772,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "af852205",
-      "content_hash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
+      "source_version": "037340f7",
+      "content_hash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -216846,6 +216846,11 @@
           "number": 12934,
           "title": "update README highlights for v0.9.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13167,
+          "title": "vectorize bitpacked postings on ARM64",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216853,7 +216858,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:45:45.168Z",
+      "verified_at": "2026-12-09T14:09:49.908Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216907,10 +216912,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "af852205",
-      "content_hash": "e168db00f9eadfc01cdeb6f81b22a5ce9b48087c0ff1169acda38d5d896fdfc1",
+      "source_version": "037340f7",
+      "content_hash": "69d5b3ad96b75d4f7cd6517c6a1f3e219779a7808262b35785a6bfedbe6e5bf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T13:45:46.273Z"
+      "persisted_at": "2026-12-09T14:09:51.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -255355,8 +255360,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "cce9df6a",
-      "content_hash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
+      "source_version": "7b84257f",
+      "content_hash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -255404,6 +255409,11 @@
           "number": 12848,
           "title": "add auto relay reset apis",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13166,
+          "title": "bind API key auth tenant scope on MSP installs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255411,7 +255421,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:44:28.291Z",
+      "verified_at": "2026-12-09T14:09:45.050Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255465,10 +255475,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "cce9df6a",
-      "content_hash": "8a715e887529d262726bae66bf63cfc2dc43b8dec3490f88683c5c98b03530e9",
+      "source_version": "7b84257f",
+      "content_hash": "362360dea765df7e4926fb3772b90ae8e6dea373ca20303569166483f81ff139",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:29.452Z"
+      "persisted_at": "2026-12-09T14:09:46.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -255538,9 +255548,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc81d49077e4b00a1176cca160e737517e3c703e6f4bfe62c865393179148c9e",
+      "content_hash": "28af2a53a856747579614b8d829bc0195c2235f98b4a9015036977368160b970",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:44:36.438Z"
+      "persisted_at": "2026-12-09T14:09:56.999Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -273384,10 +273394,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "af852205",
-      "content_hash": "1b6eab571e5037ac988c8c69297af94c5d2a3d2a92f7122aa810477bac1d11ff",
+      "source_version": "037340f7",
+      "content_hash": "2f54576af5e3096f8daf20ae8aad33ac29e33a34d23d93213cfcd000d66aa173",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:46.028Z"
+      "persisted_at": "2026-12-09T14:09:50.793Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -341067,7 +341077,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
       "source_version": "hf-inclusionai-lingsante-3.1-flash",
-      "content_hash": "84bfb1d24f1106fbc14660f5b5cf94f88198d25fe68b079cba3074a7fc24936d",
+      "content_hash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md",
       "promoted_rules": [],
@@ -341076,7 +341086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T23:14:43.413Z",
+      "verified_at": "2026-12-09T14:09:31.419Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341093,9 +341103,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-flash Core Invariants",
       "repository": "inclusionAI/LingSante-3.1-flash",
       "source_version": "hf-inclusionai-lingsante-3.1-flash",
-      "content_hash": "566c15de971235f3196c1c94fd0edabf02705754fdc8846f1a4c8e21131ab0c6",
+      "content_hash": "ceb29a79939aeb027846dbff5154e78f99412577a0a04ee2c58257b97537dd3f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:14:44.053Z"
+      "persisted_at": "2026-12-09T14:09:32.004Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-lingsante-3-1-flash-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-lingsante-3-1-flash-learnings-cor",
@@ -341105,9 +341115,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7855033c59e5e3d3e6b46f221792df00c7c1132f759f20808128594c18301fa",
+      "content_hash": "a64d3278414724787ec14d30a8be0eead141388a497aa65e8b501722a93b67a4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T23:15:04.597Z"
+      "persisted_at": "2026-12-09T14:09:54.335Z"
     },
     "candidate_directive-merge-stop-build-sh-when-the-swift-build-fails": {
       "item_id": "candidate_directive-merge-stop-build-sh-when-the-swift-build-fails",
@@ -440259,14 +440269,19 @@
       "slug": "anymorph-ai-morph-code",
       "platform": "github",
       "source_url": "https://github.com/anymorph-ai/morph-code",
-      "source_version": "52acd590",
-      "content_hash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
+      "source_version": "744c3756",
+      "content_hash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
       "dossier_path": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md",
       "promoted_rules": [
         {
           "number": 12628,
           "title": "show preview failures and clean up settings, dialogs and 404",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13165,
+          "title": "run hooks and approvals for subagent tool calls",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -440275,7 +440290,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T13:40:27.295Z",
+      "verified_at": "2026-12-09T14:09:41.219Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -440341,10 +440356,10 @@
       "relative_path": "08_VERIFICATION/anymorph-ai-morph-code-verification-protocol-empirical-defect-shield-for-anymorp.md",
       "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai/morph-code",
       "repository": "anymorph-ai/morph-code",
-      "source_version": "52acd590",
-      "content_hash": "9e2caaa53738f90a6cd3d6932418eb94aaf0ae14bfe0309a534d27f230a54a65",
+      "source_version": "744c3756",
+      "content_hash": "9492b493c3857413eecbeb9312d333490db179f56165737218405f6ef9a627ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:28.618Z"
+      "persisted_at": "2026-12-09T14:09:42.498Z"
     },
     "rule-12629": {
       "learning_id": "rule-12629",
@@ -440442,9 +440457,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anymorph-ai-morph-code-learnings",
       "repository": "anymorph-ai-morph-code-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff4801b297178424acc606a9a0a5fd12f912046a7827c60e39ce2d42769c40bb",
+      "content_hash": "0cf812f38dd490d471e975a459870c0065a128f1d973c2d7cb2cd12a3d319ed6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T13:40:39.489Z"
+      "persisted_at": "2026-12-09T14:09:55.751Z"
     },
     "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-ud-gguf",
@@ -449186,10 +449201,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-gravitl-netmaker-product-intelligence-gravitl-netmaker-core-invariants.md",
       "title": "Product Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "cce9df6a",
-      "content_hash": "3a1123e43746a72a1a25c7777be61b364041e2f45bd9dcb7439d23df1db64824",
+      "source_version": "7b84257f",
+      "content_hash": "88b90f9000ee16c01ba88ca171f2e4ec2be7c9c3d6505edc513e181b1d206e5f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T00:44:29.202Z"
+      "persisted_at": "2026-12-09T14:09:45.935Z"
     },
     "candidate_directive-audit-reject-non-file-worktree-lock-paths-on-access-denied": {
       "item_id": "candidate_directive-audit-reject-non-file-worktree-lock-paths-on-access-denied",
@@ -449235,9 +449250,9 @@
       "title": "Product Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ca7c401cccf02c30f31d408db29ce0922351301f716708beeff28331d089042",
+      "content_hash": "8be1b698cd5995c56cc6c19539d4d3e6ae3e78332f4b1a31c4008444fac5f07d",
       "domain_letter": "B",
-      "persisted_at": "2026-12-08T00:44:36.169Z"
+      "persisted_at": "2026-12-09T14:09:56.756Z"
     },
     "rule-12849": {
       "learning_id": "rule-12849",
@@ -460655,6 +460670,156 @@
       "content_hash": "76a559846fc54c8f45683c3bc85d282e00efc1e49dd03347fbe4d8553982d7da",
       "domain_letter": "K",
       "persisted_at": "2026-12-09T14:00:05.383Z"
+    },
+    "rule-13165": {
+      "learning_id": "rule-13165",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13165,
+      "title": "run hooks and approvals for subagent tool calls",
+      "source_url": "https://github.com/anymorph-ai/morph-code",
+      "source_version": "744c3756",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:09:41.219Z"
+    },
+    "candidate_directive-run-hooks-and-approvals-for-subagent-tool-calls": {
+      "item_id": "candidate_directive-run-hooks-and-approvals-for-subagent-tool-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FTTE-run-hooks-and-approvals-for-subagent-tool-calls.md",
+      "title": "run hooks and approvals for subagent tool calls",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "744c3756",
+      "content_hash": "7f8dad6d5fa571ecb840d8fd338937859373f4fce287676c23892bfbf378db0a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:41.818Z"
+    },
+    "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-architecture-intelligence-anymorph-ai-morph-code-core-inv.md",
+      "title": "Architecture Intelligence: anymorph-ai/morph-code Core Invariants",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "744c3756",
+      "content_hash": "232ca9aa8ff62ac87f5d4d730e879c9e229b0351610fb625ff42c10af871c21d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:42.055Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-anymorph-ai-morph-code-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in anymorph-ai/morph-code",
+      "repository": "anymorph-ai/morph-code",
+      "source_version": "744c3756",
+      "content_hash": "cc1b9e248a6ce1e4d0d8b5c6c399e409ac79d035b48cd9026a4d532112837048",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:42.287Z"
+    },
+    "rule-13166": {
+      "learning_id": "rule-13166",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13166,
+      "title": "bind API key auth tenant scope on MSP installs",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "7b84257f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:09:45.050Z"
+    },
+    "candidate_directive-bind-api-key-auth-tenant-scope-on-msp-installs": {
+      "item_id": "candidate_directive-bind-api-key-auth-tenant-scope-on-msp-installs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FWT5-bind-api-key-auth-tenant-scope-on-msp-installs.md",
+      "title": "bind API key auth tenant scope on MSP installs",
+      "repository": "gravitl/netmaker",
+      "source_version": "7b84257f",
+      "content_hash": "18598e268bed4728680bf14cee8c0c0fea10de18eb4e97cec97122e289f0dc9c",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T14:09:45.690Z"
+    },
+    "rule-13167": {
+      "learning_id": "rule-13167",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13167,
+      "title": "vectorize bitpacked postings on ARM64",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "037340f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T14:09:49.908Z"
+    },
+    "candidate_directive-vectorize-bitpacked-postings-on-arm64": {
+      "item_id": "candidate_directive-vectorize-bitpacked-postings-on-arm64",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G0K7-vectorize-bitpacked-postings-on-arm64.md",
+      "title": "vectorize bitpacked postings on ARM64",
+      "repository": "alibaba/zvec",
+      "source_version": "037340f7",
+      "content_hash": "f211e82827d35e6a66e1aafc7f4af756caf7dceb9c29290b047bdc7f0ac9bee1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T14:09:50.552Z"
+    },
+    "candidate_directive-morphcode-run-hooks-and-approvals-for-subagent-tool-calls": {
+      "item_id": "candidate_directive-morphcode-run-hooks-and-approvals-for-subagent-tool-calls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3ZZ-morphcode-run-hooks-and-approvals-for-subagent-tool-calls.md",
+      "title": "morphcode): run hooks and approvals for subagent tool calls",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "49ba573f72ca7e9db19a678082fcbb7bd8743ed627e0f0bf7f8376bf907bbce0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:55.014Z"
+    },
+    "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-anymorph-ai-morph-code-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anymorph-ai-morph-code-learnings-architecture-intelligence-anymorph-ai-morph-cod.md",
+      "title": "Architecture Intelligence: anymorph-ai-morph-code-learnings Core Invariants",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbca1555d3f1277d8bb712d7e79bbaa766ee2dacc9cd105319416a89d28af659",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:55.306Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-anymorph-ai-morph-code-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-anymorph-ai-morph-code-learnings-adr-subsystem-boundary-modular-decoupling-in-an.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in anymorph-ai-morph-code-learnings",
+      "repository": "anymorph-ai-morph-code-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1c5c8c536411372fbafc21bdf45c0168c58054e279e0acf29e724be186c43df7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T14:09:55.534Z"
+    },
+    "candidate_directive-nm-421-bind-api-key-auth-tenant-scope-on-msp-installs": {
+      "item_id": "candidate_directive-nm-421-bind-api-key-auth-tenant-scope-on-msp-installs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G54C-nm-421-bind-api-key-auth-tenant-scope-on-msp-installs.md",
+      "title": "NM-421: bind API key auth tenant scope on MSP installs",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f4b19c324fcabf7c1fd63e6f10053ac878f957d81c91327a09422399be49b96",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-09T14:09:56.461Z"
     }
   },
   "ai-builder-brain": {

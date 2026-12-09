@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "cce9df6a",
+    "sourceVersion": "7b84257f",
     "license": "NOASSERTION",
-    "contentHash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
-    "lastHarvestedAt": "2026-12-08T00:44:28.632Z",
+    "contentHash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
+    "lastHarvestedAt": "2026-12-09T14:09:45.350Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "af852205",
+    "sourceVersion": "037340f7",
     "license": "Apache-2.0",
-    "contentHash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
-    "lastHarvestedAt": "2026-12-08T13:45:45.476Z",
+    "contentHash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
+    "lastHarvestedAt": "2026-12-09T14:09:50.257Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -13255,8 +13255,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-flash",
     "license": "Open-Source",
-    "contentHash": "84bfb1d24f1106fbc14660f5b5cf94f88198d25fe68b079cba3074a7fc24936d",
-    "lastHarvestedAt": "2026-12-04T23:14:43.747Z",
+    "contentHash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
+    "lastHarvestedAt": "2026-12-09T14:09:31.718Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash"
   },
   "fei-craft-ds-bot": {
@@ -14293,10 +14293,10 @@
     "repository": "anymorph-ai/morph-code",
     "platform": "github",
     "sourceUrl": "https://github.com/anymorph-ai/morph-code",
-    "sourceVersion": "52acd590",
+    "sourceVersion": "744c3756",
     "license": "MIT",
-    "contentHash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
-    "lastHarvestedAt": "2026-12-06T13:40:27.586Z",
+    "contentHash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
+    "lastHarvestedAt": "2026-12-09T14:09:41.500Z",
     "learningId": "learn-github-anymorph-ai-morph-code"
   },
   "hf-sc117-qwen4-35b-a3b-abliterated-ud-gguf": {

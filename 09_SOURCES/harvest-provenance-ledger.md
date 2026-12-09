@@ -17557,3 +17557,7 @@ Every entry in this ledger must capture:
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `568447b0` | Multi-dimensional audit evidence | 2026-12-09T13:47:14.254Z |
 | `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-09T13:59:49.658Z |
 | `learn-github-bilalgursen-liquid-glass` | `https://github.com/bilalgursen/liquid-glass` | `54339a38` | Multi-dimensional audit evidence | 2026-12-09T13:59:51.658Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-flash` | `https://huggingface.co/inclusionAI/LingSante-3.1-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T14:09:31.718Z |
+| `learn-github-anymorph-ai-morph-code` | `https://github.com/anymorph-ai/morph-code` | `744c3756` | Multi-dimensional audit evidence | 2026-12-09T14:09:41.500Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `7b84257f` | Multi-dimensional audit evidence | 2026-12-09T14:09:45.350Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `037340f7` | Multi-dimensional audit evidence | 2026-12-09T14:09:50.257Z |

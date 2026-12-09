@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T13:59:51.665Z",
-  "total_cycles_completed": 16549,
-  "total_learnings_persisted": 16549,
-  "total_rules_promoted": 14255,
+  "last_updated": "2026-12-09T14:09:50.265Z",
+  "total_cycles_completed": 16553,
+  "total_learnings_persisted": 16553,
+  "total_rules_promoted": 14258,
   "history": [
-    {
-      "timestamp": "2026-12-09T00:56:35.775Z",
-      "repository": "nats-io/nats.go",
-      "learningId": "learn-github-nats-io-nats-go",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:56:37.791Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:56:40.635Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T01:07:46.809Z",
-      "repository": "Comfy-Org/RelayVSR",
-      "learningId": "learn-huggingface-comfy-org-relayvsr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T01:07:49.076Z",
       "repository": "astral-sh/uv",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T13:59:51.665Z",
       "repository": "bilalgursen/liquid-glass",
       "learningId": "learn-github-bilalgursen-liquid-glass",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:09:31.724Z",
+      "repository": "inclusionAI/LingSante-3.1-flash",
+      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:09:41.505Z",
+      "repository": "anymorph-ai/morph-code",
+      "learningId": "learn-github-anymorph-ai-morph-code",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:09:45.355Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T14:09:50.265Z",
+      "repository": "alibaba/zvec",
+      "learningId": "learn-github-alibaba-zvec",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

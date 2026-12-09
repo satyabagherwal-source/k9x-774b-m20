@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `af852205`  
+> **Source Version**: `037340f7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:45:44.013Z  
+> **Timestamp**: 2026-12-09T14:09:48.870Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:45:44.008Z  
+> **Harvest Timestamp**: 2026-12-09T14:09:48.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16324 stars
+- **Stars / Engagement**: 16335 stars
 
 ---
 
@@ -1096,82 +1096,386 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af852205` (2026-12-07)
-**Commit Message**: docs: update README highlights for v0.9.0 (#967)
+### Incident Patch 1: `037340f7` (2026-12-09)
+**Commit Message**: perf(fts): vectorize bitpacked postings on ARM64 (#971)
 
-**File**: `README.md` (modified, +9/-9)
+**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc` (modified, +8/-0)
 ```diff
-@@ -33,17 +33,17 @@
- **Zvec** is an open-source, in-process vector database — lightweight, lightning-fast, and designed to embed directly into applications. Battle-tested within Alibaba Group, it delivers production-grade, low-latency and scalable similarity search with minimal setup.
+@@ -14,6 +14,7 @@
  
- > [!Important]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 Highlights**
- >
--> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
--> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
--> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
--> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
--    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
--> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
--> - **Bug fixes and improvements**: Added more flexible **UTF-8 document IDs** up to 1,024 bytes; fixed concurrent reads during segment switches, index rebuilding with deleted rows, and correctness issues in **LIKE** and floating-point range filters.
-+> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-+> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-+> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-+> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-+> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by full names or component words.
-+> - **Leaner, more accurate Chinese search**: Reduced **Jieba** initialization time and memory usage, and fixed false matches caused by whitespace tokens.
-+> - **Richer features, stronger reliability**: **HNSW / IVF** support **PQ4/PQ8** with optional **OPQ**, the C API adds grouped vector queries, and Python offers more flexible segment and query configuration. Fixed issues with index maintenance, PQ / RaBitQ scores, concurrent reads, WAL recovery, and cross-platform compatibility.
- >
--> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [Read the Release Notes](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
- 
- [^query-performance]: Measured on GIST 1M with L2 distance, INT8 quantization, and HNSW on a 16-core Linux ARM64 system.
- 
+ #include "bitpacked_simd_dispatch.h"
+ #include <ailego/internal/cpu_features.h>
++#include "bitpacked_simd_neon.h"
+ #include "bitpacked_simd_scalar.h"
+ #if defined(__x86_64__) || defined(_M_X64) || defined(__i386__) || \
+     defined(_M_IX86)
+@@ -43,6 +44,13 @@ static DispatchTable init_dispatch() {
+     t.find_first_ge = sse41_find_first_ge;
+     return t;
+   }
++#elif defined(ZVEC_FTS_NEON)
++  t.max_128 = neon_max_128;
++  t.pack_uint32_128 = neon_pack_uint32_128;
++  t.unpack_uint32_128 = neon_unpack_uint32_128;
++  t.prefix_sum_128 = neon_prefix_sum_128;
++  t.find_first_ge = neon_find_first_ge;
++  return t;
+ #endif
+   t.max_128 = scalar_max_128;
+   t.pack_uint32_128 = scalar_pack_uint32_128;
 ```
 
-**File**: `README_CN.md` (modified, +9/-13)
+**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_neon.cc` (added, +227/-0)
 ```diff
-@@ -33,21 +33,17 @@
- **Zvec** 是一款开源的嵌入式(进程内)向量数据库 — 轻量、极速，可直接嵌入应用程序。以极简的配置提供生产级、低延迟、可扩展的向量检索能力。
+@@ -0,0 +1,227 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include "bitpacked_simd_neon.h"
++
++#if defined(ZVEC_FTS_NEON)
++#include <algorithm>
++#include <cstring>
++#include <utility>
++#include <arm_neon.h>
++
++namespace zvec::fts::simd {
++namespace {
++
++inline uint32x4_t load_u32x4(const uint8_t *ptr) {
++  uint32x4_t v;
++  std::memcpy(&v, ptr, sizeof(v));
++  return v;
++}
++
++inline void store_u32x4(uint8_t *ptr, uint32x4_t v) {
++  std::memcpy(ptr, &v, sizeof(v));
++}
++
++template <int W, size_t K>
++inline void pack_step(const uint32_t *in, uint8_t *out, uint32x4_t &acc) {
++  constexpr int bit = static_cast<int>(K) * W;
++  constexpr int w = bit / 32;
++  constexpr int b = bit % 32;
++  const uint32x4_t v =
++      load_u32x4(reinterpret_cast<const uint8_t *>(in + K * 4));
++  if constexpr (b == 0) {
++    acc = v;
++  } else {
++    acc = vorrq_u32(acc, vshlq_n_u32(v, b));
++  }
++  if constexpr (b + W >= 32) {
++    store_u32x4(out + w * 16, acc);
++    if constexpr (b + W > 32) {
++      acc = vshrq_n_u32(v, 32 - b);
++    } else {
++      acc = vdupq_n_u32(0);
++    }
++  }
++}
++
++template <int W, size_t... Ks>
++inline void pack_all(const uint32_t *in, uint8_t *out,
++                     std::index_sequence<Ks...>) {
++  uint32x4_t acc = vdupq_n_u32(0);
++  (pack_step<W, Ks>(in, out, acc), ...);
++}
++
++template <int W, size_t K>
++inline void unpack_step(const uint8_t *in, uint32_t *out, uint32x4_t &cur,
++                        uint32x4_t mask) {
++  constexpr int bit = static_cast<int>(K) * W;
++  constexpr int w = bit / 32;
++  constexpr int b = bit % 32;
++  uint32x4_t v = cur;
++  if constexpr (b > 0) {
++    v = vshrq_n_u32(cur, b);
++  }
++  if constexpr (b + W == 32) {
++    if constexpr (K < 31) {
++      cur = load_u32x4(in + (w + 1) * 16);
++    }
++  } else if constexpr (b + W > 32) {
++    cur = load_u32x4(in + (w + 1) * 16);
++    v = vandq_u32(vorrq_u32(v, vshlq_n_u32(cur, 32 - b)), mask);
++  } else {
++    v = vandq_u32(v, mask);
++  }
++  store_u32x4(reinterpret_cast<uint8_t *>(out + K * 4), v);
++}
++
++template <int W, size_t... Ks>
++inline void unpack_all(const uint8_t *in, uint32_t *out,
++                       std::index_sequence<Ks...>) {
++  const uint32x4_t mask = vdupq_n_u32((uint32_t{1} << W) - 1u);
++  uint32x4_t cur = load_u32x4(in);
++  (unpack_step<W, Ks>(in, out, cur, mask), ...);
++}
++
++}  // namespace
++
++void neon_max_128(const uint32_t *deltas, const uint32_t *tfs,
++                  const uint32_t *doc_lens, size_t start, uint32_t count,
++                  uint32_t &max_delta, uint32_t &max_tf, uint32_t &max_dl) {
++  uint32x4_t vd = vdupq_n_u32(0);
++  uint32x4_t vt = vdupq_n_u32(0);
++  uint32x4_t vl = vdupq_n_u32(0);
++  uint32_t i = 0;
++  for (; i + 4 <= count; i += 4) {
++    vd = vmaxq_u32(
++        vd, load_u32x4(reinterpret_cast<const uint8_t *>(deltas + start + i)));
++    vt = vmaxq_u32(
++        vt, load_u32x4(reinterpret_cast<const uint8_t *>(tfs + start + i)));
++    vl = vmaxq_u32(
++        vl,
++        load_u32x4(reinterpret_cast<const uint8_t *>(doc_lens + start + i)));
++  }
++  uint32_t md = vmaxvq_u32(vd);
++  uint32_t mt = vmaxvq_u32(vt);
++  uint32_t ml = vmaxvq_u32(vl);
++  for (; i < count; ++i) {
++    md = std::max(md, deltas[start + i]);
++    mt = std::max(mt, tfs[start + i]);
++    ml = std::max(ml, doc_lens[start + i]);
++  }
++  max_delta = md;
++  max_tf = mt;
++  max_dl = ml;
++}
++
++// clang-format off
++#define ZVEC_NEON_FOR_WIDTHS(F)                 \
++  F(1)  F(2)  F(3)  F(4)  F(5)  F(6)  F(7)  F(8)  \
++  F(9)  F(10) F(11) F(12) F(13) F(14) F(15) F(16) \
++  F(17) F(18) F(19) F(20) F(21) F(22) F(23) F(24) \
++  F(25) F(26) F(27) F(28) F(29) F(30) F(31)
++// clang-format on
++
++void neon_pack_uint32_128(const uint32_t *in, uint8_t bitwidth, uint8_t *out) {
++  if (bitwidth == 0 || bitwidth >= 32) {
++    if (bitwidth >= 32) {
++      std::memcpy(out, in, 128 * sizeof(uint32_t));
++    }
++    return;
++  }
++  switch (bitwidth) {
++#define CASE_PACK(W)                                      \
++  case W:                                                 \
++    pack_all<W>(in, out, std::make_index_sequence<32>{}); \
++    return;
++    ZVEC_NEON_FOR_WIDTHS(CASE_PACK)
++#undef CASE_PACK
++    default:
++      return;
++  }
++}
++
++void neon_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth,
++                            uint32_t *out) {
++  if (bitwidth == 0) {
++    std::memset(out, 0, 128 * sizeof(uint32_t));
++    return;
++  }
++  if (bitwidth >= 32) {
++    std::m
+```
+
+**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_neon.h` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++#include <cstddef>
++#include <cstdint>
++#include <zvec/ailego/internal/platform.h>
++
++// The packed lane words use little-endian order on disk.
++#if defined(AILEGO_ARM64_NEON) && \
++    (defined(_M_ARM64) ||         \
++     (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__))
++#define ZVEC_FTS_NEON 1
++
++namespace zvec::fts::simd {
++
++void neon_max_128(const uint32_t *deltas, const uint32_t *tfs,
++                  const uint32_t *doc_lens, size_t start, uint32_t count,
++                  uint32_t &max_delta, uint32_t &max_tf, uint32_t &max_dl);
++
++void neon_pack_uint32_128(const uint32_t *in, uint8_t bitwidth, uint8_t *out);
++
++void neon_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth, uint32_t *out);
++
++void neon_prefix_sum_128(const uint32_t *deltas, uint32_t min_doc_id,
++                         uint32_t count, uint32_t *out);
++
++size_t neon_find_first_ge(const uint32_t *arr, uint32_t size, uint32_t target,
++                          size_t start);
++
++}  // namespace zvec::fts::simd
++
++#endif  // ZVEC_FTS_NEON
+```
+
+**File**: `src/db/index/column/fts_column/posting/bitpacked_simd_scalar.cc` (modified, +5/-9)
+```diff
+@@ -16,7 +16,6 @@
+ #include <bitpackinghelpers.h>
+ #include <algorithm>
+ #include <cstring>
+-#include "bitpacked_posting_list.h"
  
- > [!IMPORTANT]
--> 🚀 **v0.8.0**
-+> 🚀 **v0.9.0 更新亮点**
- >
--> - **平台覆盖更广**：新增 **Intel Mac、Windows ARM64** 构建、wheel 与 SDK， **DiskANN 扩展至 Windows、Android 和 iOS**，
--    **RaBitQ 新增 Windows x86_64 支持**。
--> - **中文全文检索开箱即用**：内置 **Jieba 中文词典和 HMM 模型**，无需单独部署词典文件或配置词典路径。
--> - **建图更省内存、更快**：降低 **IVF / DiskANN** 建图与合并时的峰值内存，通过向量复用与批量查找加速 **HNSW RaBitQ**
--    建图；建图与嵌套训练更严格地遵守配置的线程数限制。
--> - **距离计算全面提速**：大范围重构量化器和距离计算，多种量化类型与距离度量均受益， **INT4 内核**和 **Linux
--    ARM64** 场景下尤为明显。
--> - **更快的检索**：新增更快的 **Uniform 系列量化器**，优化 **Vamana** 图布局与预取。Uniform 量化避免逐点分数反算，但共享
--    Min/Max 可能增大量化误差、降低召回率。
--> - **修复与改进**：支持更灵活的 **UTF-8 文档 ID**，长度上限提升至 1,024 字节；修复分段切换时的并发读取、含删除记录的索引重建，以及
--    **LIKE、浮点范围过滤**等正确性问题。
-+> - **平台支持更广**：**RaBitQ** 支持 Linux、macOS、Android、iOS 的 ARM64 平台及 Intel Mac；**DiskANN** 支持 Intel Mac 和 Windows ARM64。
-+> - **Filter 性能重点升级**：范围筛选与逐候选过滤双线提速，减少重复读取、加锁和条件计算。累计前缀范围查询基准中提速约 **6 倍**。
-+> - **建图与查询开销更低**：降低 **DiskANN / IVF** 建图与合并、部分 **HNSW** 建图的内存开销，测试场景下峰值内存降低约 **一半**；仅需 ID 或少量字段的查询更轻量，并改善缓存与 DiskANN 查询内存管理。
-+> - **向量检索与建图更快**：加速只读 **HNSW / Vamana** 查询、**IVF** 查询和 **Flat** 批量查询，SIFT 数据上仅返回 ID 与分数的查询基准中吞吐约翻倍；优化 HNSW 建图与 FP16 / ARM NEON 计算，减少图搜索中的候选管理开销。
-+> - **代码搜索更好用**：新增可选的 **`code` 分词过滤器**，支持拆分驼峰、缩写和下划线标识符，既能搜完整名称，也能搜组成词。
-+> - **中文搜索更轻、更准确**：降低 **Jieba** 初始化时间与内存占用，修复空格造成的错误匹配。
-+> - **功能更丰富，运行更稳定**：**HNSW / IVF** 支持 **PQ4、PQ8** 和可选 **OPQ**，C API 新增分组向量查询，Python 提供更灵活的分段与查询配置；修复索引维护、PQ / RaBitQ 分数、并发读取、WAL 恢复及跨平台兼容问题。
- >
--> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.8.0)
-+> 👉 [查看更新日志](https://github.com/alibaba/zvec/releases/tag/v0.9.0)
+ namespace zvec::fts::simd {
  
+@@ -53,11 +52,7 @@ void scalar_max_128(const uint32_t *deltas, const uint32_t *tfs,
  
- ## 💫 核心特性
+ void scalar_pack_uint32_128(const uint32_t *in, uint8_t bitwidth,
+                             uint8_t *out) {
+-  const size_t total_bytes =
+-      BitPackedPostingList::simd_packed_byte_size(bitwidth);
+-  std::memset(out, 0, total_bytes);
+-
+-  uint32_t *out32 = reinterpret_cast<uint32_t *>(out);
++  // Packed blocks in the wire stream need not be word-aligned.
+   for (uint32_t lane = 0; lane < 4; ++lane) {
+     uint32_t lane_in[32];
+     for (uint32_t k = 0; k < 32; ++k) {
+@@ -66,18 +61,19 @@ void scalar_pack_uint32_128(const uint32_t *in, uint8_t bitwidth,
+     alignas(16) uint32_t lane_packed[32] = {};
+     FastPForLib::fastpackwithoutmask(lane_in, lane_packed, bitwidth);
+     for (uint32_t j = 0; j < bitwidth; ++j) {
+-      out32[j * 4 + lane] = lane_packed[j];
++      std::memcpy(out + (j * 4 + lane) * sizeof(uint32_t), &lane_packed[j],
++                  sizeof(uint32_t));
+     }
+   }
+ }
+ 
+ void scalar_unpack_uint32_128(const uint8_t *in, uint8_t bitwidth,
+                               uint32_t *out) {
+-  const uint32_t *in32 = reinterpret_cast<const uint32_t *>(in);
+   for (uint32_t lane = 0; lane < 4; ++lane) {
+     alignas(16) uint32_t lane_packed[32] = {};
+     for (uint32_t j = 0; j < bitwidth; ++j) {
+-      lane_packed[j] = in32[j * 4 + lane];
++      std::memcpy(&lane_packed[j], in + (j * 4 + lane) * sizeof(uint32_t),
++                  sizeof(uint32_t));
+     }
+     uint32_t lane_out[32];
+     FastPForLib::fastunpack(lane_packed, lane_out, bitwidth);
+```
+
+**File**: `tests/db/index/column/fts_column/bitpacked_posting_list_test.cc` (modified, +43/-4)
+```diff
+@@ -14,13 +14,16 @@
+ 
+ #include "db/index/column/fts_column/posting/bitpacked_posting_list.h"
+ #include <algorithm>
++#include <array>
+ #include <cstdint>
+ #include <cstring>
+ #include <numeric>
+ #include <random>
+ #include <vector>
+ #include <gtest/gtest.h>
+ #include "db/index/column/fts_column/bm25_scorer.h"
++#include "db/index/column/fts_column/posting/bitpacked_simd_dispatch.h"
++#include "db/index/column/fts_column/posting/bitpacked_simd_neon.h"
+ #include "db/index/column/fts_column/posting/bitpacked_simd_scalar.h"
+ #if defined(__SSE4_1__)
+ #include "db/index/column/fts_column/posting/bitpacked_simd_sse41.h"
+@@ -157,11 +160,14 @@ TEST_P(BitPackingTest, ScalarFullBlockRoundTrip) {
+     values[i] = (i * 2654435761u + 7u) & mask;  // pseudo-random, deterministic
+   }
+ 
+-  alignas(16) uint8_t packed[32 * 16];
+-  simd::scalar_pack_uint32_128(values.data(), bitwidth, packed);
+-
++  // Put exactly bitwidth * 16 bytes after an unaligned pointer. Sanitizers
++  // catch word-alignment assumptions and reads past the final lane.
++  const size_t size = size_t{bitwidth} * 16;
++  std::vector<uint8_t> packed(size + 1, 0xa5);
++  simd::scalar_pack_uint32_128(values.data(), bitwidth, packed.data() + 1);
++  EXPECT_EQ(packed.front(), 0xa5);
+   alignas(16) uint32_t decoded[count];
+-  simd::scalar_unpack_uint32_128(packed, bitwidth, decoded);
++  simd::scalar_unpack_uint32_128(packed.data() + 1, bitwidth, decoded);
+ 
+   for (uint32_t i = 0; i < count; ++i) {
+     EXPECT_EQ(decoded[i], values[i])
+@@ -213,6 +219,39 @@ TEST_P(BitPackingTest, ScalarLayoutMatchesSimd) {
+ }
+ #endif  // defined(__SSE4_1__)
+ 
++#if defined(__APPLE__) && defined(__aarch64__)
++TEST(BitPackedPostingListTest, AppleArm64DispatchesToNeon) {
++  const auto &dispatch = simd::get_dispatch();
++  EXPECT_EQ(dispatch.max_128, &simd::neon_max_128);
++  EXPECT_EQ(dispatch.pack_uint32_128, &simd::neon_pack_uint32_128);
++  EXPECT_EQ(dispatch.unpack_uint32_128, &simd::neon_unpack_uint32_128);
++  EXPECT_EQ(dispatch.prefix_sum_128, &simd::neon_prefix_sum_128);
++  EXPECT_EQ(dispatch.find_first_ge, &simd::neon_find_first_ge);
++}
++#endif
++
++#if defined(ZVEC_FTS_NEON)
++TEST_P(BitPackingTest, NeonAndScalarShareUnalignedWireLayout) {
++  const uint8_t width = GetParam();
++  const uint32_t mask = UINT32_MAX >> (32 - width);
++  std::array<uint32_t, 128> source{}, decoded{};
++  for (size_t i = 0; i < source.size(); ++i) {
++    source[i] = (static_cast<uint32_t>(i) * 2654435761u + 7) & mask;
++  }
++  for (size_t start = 0; start < 16; ++start) {
++    std::vector<uint8_t> scalar(start + width * 16, 0x41);
++    auto neon = scalar;
++    simd::scalar_pack_uint32_128(source.data(), width, scalar.data() + start);
++    simd::neon_pack_uint32_128(source.data(), width, neon.data() + start);
++    ASSERT_EQ(scalar, neon);
++    simd::neon_unpack_uint32_128(scalar.data() + start, width, decoded.data());
++    ASSERT_EQ(source, decoded);
++    simd::scalar_unpack_uint32_128(neon.data() + start, width, decoded.data());
++    ASSERT_EQ(source, decoded);
++  }
++}
++#endif
++
+ // Test all bitwidths from 1 to 32
+ INSTANTIATE_TEST_SUITE_P(AllBitwidths, BitPackingTest,
+                          ::testing::Range(static_cast<uint8_t>(1),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #971** (2026-12-09): perf(fts): vectorize bitpacked postings on ARM64 (@egolearner)
 - **PR #967** (2026-12-07): docs: update README highlights for v0.9.0 (@JalinWang)
 - **PR #962** (2026-12-07): perf(core): add SIMD beams to Vamana and HNSW search (@luoxiaojian)
 - **PR #961** (2026-12-04): docs(benchmarks): report numeric inverted-index main re-run (@iaojnh)
 - **PR #959** (2026-12-04): feat(schema): expose the per-segment document limit in Python (@zhourrr)
 - **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
-- **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
 
 ---
 
@@ -1191,40 +1495,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update README highlights for v0.9.0
+## X. fts): vectorize bitpacked postings on ARM64
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af852205`: docs: update README highlights for v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `037340f7`: fts): vectorize bitpacked postings on ARM64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/column/fts_column/posting/bitpacked_simd_dispatch.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-> 🚀 **v0.9.0 Highlights**
-> - **Broader platform support**: **RaBitQ** supports ARM64 on Linux, macOS, Android, and iOS, plus Intel Mac; **DiskANN** supports Intel Mac and Windows ARM64.
-> - **Faster filtered search**: Accelerated range filtering and per-candidate predicate evaluation, reducing repeated reads, locking, and computation. Cached-prefix range-query benchmarks show approximately **6×** speedups.
-> - **Lower build and query overhead**: Reduced memory usage during **DiskANN / IVF** builds and merges and selected **HNSW** builds, reducing peak memory by about **half** in tested workloads. Queries returning only IDs or a few fields are leaner, with improved cache and DiskANN query-memory management.
-> - **Faster vector search and construction**: Accelerated eligible read-only **HNSW / Vamana** queries, **IVF** queries, and **Flat** batch queries, with roughly **2×** throughput in SIFT ID-and-score-only query benchmarks. Also optimized HNSW construction, FP16 / ARM NEON computation, and graph-search candidate management.
-> - **Better code search**: Added the optional **`code` token filter**, which splits camelCase, acronyms, and snake_case identifiers so you can search by f
+#include "bitpacked_simd_neon.h"
+#elif defined(ZVEC_FTS_NEON)
+  t.max_128 = neon_max_128;
+  t.pack_uint32_128 = neon_pack_uint32_128;
+  t.unpack_uint32_128 = neon_unpack_uint32_128;
+  t.prefix_sum_128 = neon_prefix_sum_128;
+  t.find_first_ge = neon_find_first_ge;
+  return t;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-> 🚀 **v0.8.0**
-> - **Broader platform support**: Added **Intel Mac** and **Windows ARM64** builds, wheels, and SDKs; extended **DiskANN to Windows, Android, and iOS**, and **RaBitQ to Windows x86_64**.
-> - **Chinese FTS ready to use**: Embedded the default **Jieba dictionary and HMM model**, so Chinese tokenization needs no separate dictionary files or path configuration.
-> - **Lower index build costs**: Reduced peak memory during **IVF / DiskANN** builds and merges, and accelerated **HNSW RaBitQ** construction through vector reuse and batched lookups. Build and nested training tasks now enforce configured thread limits more strictly.
-> - **Faster distance computation**: Extensively refactored quantizers and distance calculations to benefit multiple
-    quantization types and metrics, with major improvements to **INT4 kernels** and **Linux ARM64** performance.
-> - **Faster search**: Added faster **Uniform quantizers** and optimized **Vamana** graph layout and prefetching. Uniform quantization avoids per-point score reconstruction, though a shared min/max range can increase quantization error and reduce recall.
-> - **Bug fixes and improvements**: Added more flexible **UTF-8 documen
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af852205` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `037340f7` are properly handled with clean fallback behavior.

@@ -17524,3 +17524,7 @@
 | `CYCLE-20261209-MY13` | `2026-12-09T13:47:14.247Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13164` | Yes (`717d5f2b...`) |
 | `CYCLE-20261209-34WL` | `2026-12-09T13:59:49.653Z` | `Qwen/Qwen3-4B-Instruct-2507` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md` | Yes (`52b4374b...`) |
 | `CYCLE-20261209-36G4` | `2026-12-09T13:59:51.652Z` | `bilalgursen/liquid-glass` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`7e779e10...`) |
+| `CYCLE-20261209-FM0Y` | `2026-12-09T14:09:31.714Z` | `inclusionAI/LingSante-3.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md` | Yes (`b2681327...`) |
+| `CYCLE-20261209-FTKO` | `2026-12-09T14:09:41.496Z` | `anymorph-ai/morph-code` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13165` | Yes (`2e527b47...`) |
+| `CYCLE-20261209-FWJM` | `2026-12-09T14:09:45.346Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13166` | Yes (`81fc3c0f...`) |
+| `CYCLE-20261209-G0BX` | `2026-12-09T14:09:50.253Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13167` | Yes (`1603dd91...`) |

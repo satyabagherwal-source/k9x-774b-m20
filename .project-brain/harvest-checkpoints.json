@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T13:59:51.669Z",
+  "last_updated": "2026-12-09T14:09:50.268Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "89c2a1c432267f61484bf07026650a584aa2332a8b36eddf09cfc960b3847f87",
-      "verified_at": "2026-12-08T00:44:28.641Z",
+      "content_hash": "81fc3c0f11a40e98756a0784f573e996dd5a7833a827f83a0fc42a36a736f79d",
+      "verified_at": "2026-12-09T14:09:45.357Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:44:28.641Z"
+      "last_updated": "2026-12-09T14:09:45.357Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "b2bcbfdc3105d69ef9eee6c9d693857b60f77fb1b2e7854d8958d855b55a21c6",
-      "verified_at": "2026-12-08T13:45:45.484Z",
+      "content_hash": "1603dd9108894a246d1b9f1fd73d6aae1b2d9a709e002872acdc988476d9a2ca",
+      "verified_at": "2026-12-09T14:09:50.267Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:45:45.484Z"
+      "last_updated": "2026-12-09T14:09:50.267Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -20001,14 +20001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-lingsante-3-1-flash",
-      "content_hash": "84bfb1d24f1106fbc14660f5b5cf94f88198d25fe68b079cba3074a7fc24936d",
-      "verified_at": "2026-12-04T23:14:43.756Z",
+      "content_hash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
+      "verified_at": "2026-12-09T14:09:31.726Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T23:14:43.756Z"
+      "last_updated": "2026-12-09T14:09:31.726Z"
     },
     "Fei-Craft/DS-Bot": {
       "repository": "Fei-Craft/DS-Bot",
@@ -21636,14 +21636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-anymorph-ai-morph-code",
-      "content_hash": "4f4a20c4c5dc08e2ec39f5c6bdd0a2b65b5f1668f5fb244aca377a3916764e50",
-      "verified_at": "2026-12-06T13:40:27.597Z",
+      "content_hash": "2e527b47963ec104190abd8cddf1799c7e19463522f49bff609c89d1b11d4cd5",
+      "verified_at": "2026-12-09T14:09:41.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T13:40:27.597Z"
+      "last_updated": "2026-12-09T14:09:41.507Z"
     },
     "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF": {
       "repository": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
