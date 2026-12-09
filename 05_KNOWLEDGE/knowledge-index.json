@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T21:12:55.504Z",
+  "last_updated": "2026-12-09T21:24:59.630Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9161ca6cecab51b8e220cfe2c206f7957e22aa8468d219680b1659701d13dab3",
+      "content_hash": "246818393d972c28ab78640e91eaebe1e8b5e87393148a7a1936c369bb3e842a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:19:39.615Z"
+      "persisted_at": "2026-12-09T21:24:59.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fae515303de1541902be6848ab841b017808bd9212e5a541d438633b3d22576e",
+      "content_hash": "f4e034a2fd4bde796cd927581aecaf1d982f35cd02b9de63b1d1b74bf11fb117",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T18:19:39.979Z"
+      "persisted_at": "2026-12-09T21:24:59.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216217,10 +216217,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "2fd19ddf",
-      "content_hash": "c5c0947d37f9f10e4619fc0817209ecd7d8b55c71f864b257b41e1c04e6bc9b3",
+      "source_version": "6370d5b5",
+      "content_hash": "9f4adc3042090a70cf67d97153ab64780233381a33262a85c9f4c3f721350a53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:33.745Z"
+      "persisted_at": "2026-12-09T21:24:11.444Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -216229,10 +216229,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "2fd19ddf",
-      "content_hash": "0ee3a6590d95ad9bbf4edbad8a3b1140aeb01064a379c3a380d50709a24881b7",
+      "source_version": "6370d5b5",
+      "content_hash": "d7e6a9f1936843ee8db2422ecbe4b15d55fbbeb7ee0dacdfc0129539c9e399d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:33.988Z"
+      "persisted_at": "2026-12-09T21:24:11.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216540,9 +216540,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "da367815a36ce4a642477cec7157ce6242bc3a64b2a2107d1d06e961b4f4f2af",
+      "content_hash": "c17c346e80e2f076a8e8746d809b010119d024f441dae032e15728a4d01e85f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:50.768Z"
+      "persisted_at": "2026-12-09T21:24:57.119Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -216552,9 +216552,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8365bcf4260574fca491d2b6bb4e77eb721dbe9fe03e9cf5b078e87af3fe760c",
+      "content_hash": "a55a6ecde52371acdf8cfeb14b5e23e90afe285042dc406f7796109860fdc0bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T13:45:51.027Z"
+      "persisted_at": "2026-12-09T21:24:57.405Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -372250,13 +372250,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-D9X7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZLZN-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "09c94354e1e9d07895ec8e4831351d71256ac8772829df5f23a473ff49e7b0e2",
+      "content_hash": "34b184cfc17b4075733c35c212f446abc7b6b45fe855201869f1c9ea5e482747",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T18:19:39.267Z"
+      "persisted_at": "2026-12-09T21:24:59.038Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -398818,7 +398818,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
+      "content_hash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
       "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
       "promoted_rules": [],
@@ -398827,7 +398827,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:04:55.748Z",
+      "verified_at": "2026-12-09T21:24:10.216Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -398844,9 +398844,9 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
       "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
-      "content_hash": "c2ae44bc6bb97d3ca194f00f17c0172cb170cec8f39144c76c2e30e99c54bbc9",
+      "content_hash": "8a6942a527f4d174472ed72317fa8d86b32c2114c33b1b09b9741acb8db41d30",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:04:56.566Z"
+      "persisted_at": "2026-12-09T21:24:10.889Z"
     },
     "rule-11517": {
       "learning_id": "rule-11517",
@@ -398908,9 +398908,9 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
       "source_version": "HEAD",
-      "content_hash": "64a014e4d115e28f70e19981cb993bab91345b436cfae7e3428dd48e28f624d5",
+      "content_hash": "de51b55ed670bb3b4d04504e8ac2f5a00cd004f212de029e5ff16a3277e3bca0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:05:14.505Z"
+      "persisted_at": "2026-12-09T21:24:58.111Z"
     },
     "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
       "item_id": "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates",

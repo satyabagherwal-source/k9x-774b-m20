@@ -17628,3 +17628,6 @@
 | `CYCLE-20261209-JKJN` | `2026-12-09T21:12:30.659Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f3acda4b...`) |
 | `CYCLE-20261209-JR9F` | `2026-12-09T21:12:39.363Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13224` | Yes (`6ebdcd2b...`) |
 | `CYCLE-20261209-JXJ3` | `2026-12-09T21:12:47.487Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13225` | Yes (`6f052965...`) |
+| `CYCLE-20261209-YKL2` | `2026-12-09T21:24:10.550Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`366a4231...`) |
+| `CYCLE-20261209-YL0O` | `2026-12-09T21:24:11.112Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | Yes (`05b9d91b...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T21:24:55.523Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-72F2DA95` [Domain D] | Yes (`87a6ff70...`) |

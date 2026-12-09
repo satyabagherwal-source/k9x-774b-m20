@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:12:47.499Z",
-  "total_cycles_completed": 16646,
-  "total_learnings_persisted": 16646,
+  "last_updated": "2026-12-09T21:24:11.124Z",
+  "total_cycles_completed": 16648,
+  "total_learnings_persisted": 16648,
   "total_rules_promoted": 14320,
   "history": [
-    {
-      "timestamp": "2026-12-09T06:26:17.877Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:26:21.615Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:36:49.932Z",
       "repository": "apple/FastFrames-L",
@@ -1403,6 +1389,20 @@
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:24:10.562Z",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:24:11.124Z",
+      "repository": "salvo-rs/salvo",
+      "learningId": "learn-github-salvo-rs-salvo",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "2fd19ddf",
+    "sourceVersion": "6370d5b5",
     "license": "Apache-2.0",
-    "contentHash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
-    "lastHarvestedAt": "2026-12-08T13:45:33.114Z",
+    "contentHash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
+    "lastHarvestedAt": "2026-12-09T21:24:11.118Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -13805,8 +13805,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
     "sourceVersion": "hf-harness-hub-inkling-2-mini-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
-    "lastHarvestedAt": "2026-12-05T05:04:56.166Z",
+    "contentHash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
+    "lastHarvestedAt": "2026-12-09T21:24:10.555Z",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
   },
   "netease-youdao-lobsterai": {

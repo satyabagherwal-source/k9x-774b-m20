@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:12:55.213Z",
-  "total_records": 3746,
+  "last_updated": "2026-12-09T21:24:59.334Z",
+  "total_records": 3747,
   "domains": {
     "A": {
       "total": 38,
@@ -111,7 +111,7 @@
       ]
     },
     "D": {
-      "total": 1303,
+      "total": 1304,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1415,7 +1415,8 @@
         "DOM-D-6CE4CE3C",
         "domain_intelligence-research-knowledge-intelligence-hf-nanbeige-nanbeige4-3-3b-learnings-core-invari",
         "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-rerun-io-rerun-learnings-core-invariants",
+        "DOM-D-72F2DA95"
       ]
     },
     "E": {
@@ -10479,8 +10480,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9161ca6cecab51b8e220cfe2c206f7957e22aa8468d219680b1659701d13dab3",
-      "created_at": "2026-12-09T18:19:39.615Z"
+      "content_hash": "246818393d972c28ab78640e91eaebe1e8b5e87393148a7a1936c369bb3e842a",
+      "created_at": "2026-12-09T21:24:59.334Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12039,8 +12040,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "c5c0947d37f9f10e4619fc0817209ecd7d8b55c71f864b257b41e1c04e6bc9b3",
-      "created_at": "2026-12-08T13:45:33.745Z"
+      "content_hash": "9f4adc3042090a70cf67d97153ab64780233381a33262a85c9f4c3f721350a53",
+      "created_at": "2026-12-09T21:24:11.444Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -12066,8 +12067,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "da367815a36ce4a642477cec7157ce6242bc3a64b2a2107d1d06e961b4f4f2af",
-      "created_at": "2026-12-08T13:45:50.768Z"
+      "content_hash": "c17c346e80e2f076a8e8746d809b010119d024f441dae032e15728a4d01e85f6",
+      "created_at": "2026-12-09T21:24:57.119Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -53156,8 +53157,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "content_hash": "c2ae44bc6bb97d3ca194f00f17c0172cb170cec8f39144c76c2e30e99c54bbc9",
-      "created_at": "2026-12-05T05:04:56.566Z"
+      "content_hash": "8a6942a527f4d174472ed72317fa8d86b32c2114c33b1b09b9741acb8db41d30",
+      "created_at": "2026-12-09T21:24:10.889Z"
     },
     "DOM-D-41170248": {
       "record_id": "DOM-D-41170248",
@@ -53207,8 +53208,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
       "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
-      "content_hash": "64a014e4d115e28f70e19981cb993bab91345b436cfae7e3428dd48e28f624d5",
-      "created_at": "2026-12-05T05:05:14.505Z"
+      "content_hash": "de51b55ed670bb3b4d04504e8ac2f5a00cd004f212de029e5ff16a3277e3bca0",
+      "created_at": "2026-12-09T21:24:58.111Z"
     },
     "DOM-H-80E0B335": {
       "record_id": "DOM-H-80E0B335",
@@ -65635,6 +65636,48 @@
       "repository": "rerun-io-rerun-learnings",
       "content_hash": "d525c984ee6403968e6a9b177f1d3368fa23573882318ea100ce556522a792e4",
       "created_at": "2026-12-09T21:12:55.213Z"
+    },
+    "DOM-D-72F2DA95": {
+      "record_id": "DOM-D-72F2DA95",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): salvo-rs/salvo",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  \n> **Source Version**: `6370d5b5`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesize",
+      "content_hash": "87a6ff70cfd6dcdc6376fd36fb5d06ae6b79e47639f563afd95872bc7ad93e01",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  \n> **Source**: github ([https://github.com/salvo-rs/sa",
+      "provenance": {
+        "source_uri": "project://salvo-rs-salvo/salvo-rs-salvo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T21:24:22.361Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (salvo-rs-salvo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of salvo-rs-salvo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T21:24:55.469Z"
     }
   }
 }

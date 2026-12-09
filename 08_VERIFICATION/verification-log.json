@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-DH60",
-    "timestamp": "2026-12-08T07:48:17.064Z",
-    "repository": "XHToken/Spark-X2.6-4B-GGUF",
-    "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-    "contentHash": "7b988781c98b90a5237c2c23b639fc7e89e1f0187abbc10d2f887a31becffd4f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-DJAS",
-    "timestamp": "2026-12-08T07:48:19.828Z",
-    "repository": "jonnyoo/glance",
-    "learningId": "learn-github-jonnyoo-glance",
-    "contentHash": "e34405967e765d3400667cf52d2fed5bc54b9ae090b999f68ef55890b3e4f42f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-DT51",
     "timestamp": "2026-12-08T07:48:32.581Z",
     "repository": "VectifyAI/PageIndex",
@@ -7492,6 +7462,36 @@
     "contentHash": "6f05296592015e957933738525ea08ed1ec7301ed938d37bcbf3c544513b1e91",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YKL2",
+    "timestamp": "2026-12-09T21:24:10.550Z",
+    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-YL0O",
+    "timestamp": "2026-12-09T21:24:11.112Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

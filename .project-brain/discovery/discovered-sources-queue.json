@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T21:12:54.430Z",
+  "updated_at": "2026-12-09T21:24:56.595Z",
   "stats": {
-    "total_discovered": 16505,
+    "total_discovered": 16508,
     "approved_pending_harvest": 15690,
     "harvested_count": 0,
-    "rejected_count": 815,
+    "rejected_count": 818,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15660,
+      "COMMUNITY_AND_EXPERT": 15663,
       "OFFICIAL_DOCUMENTATION": 500,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357435,6 +357435,51 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
         "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-2ACE01F2BE7C": {
+      "id": "SRC-2ACE01F2BE7C",
+      "url": "http://localhost/early",
+      "title": "http://localhost/early",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T21:24:56.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-19239C91C227": {
+      "id": "SRC-19239C91C227",
+      "url": "http://localhost/around",
+      "title": "http://localhost/around",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T21:24:56.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
+      }
+    },
+    "SRC-130904DA6831": {
+      "id": "SRC-130904DA6831",
+      "url": "http://127.0.0.1:8698/some",
+      "title": "http://127.0.0.1:8698/some",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-09T21:24:56.595Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
+        "fileName": "salvo-rs-salvo-learnings.md"
       }
     }
   }

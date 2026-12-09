@@ -17661,3 +17661,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-09T21:12:30.664Z |
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `f4945228` | Multi-dimensional audit evidence | 2026-12-09T21:12:39.368Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `89cd17cd` | Multi-dimensional audit evidence | 2026-12-09T21:12:47.492Z |
+| `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-09T21:24:10.555Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `6370d5b5` | Multi-dimensional audit evidence | 2026-12-09T21:24:11.118Z |
+| `learn-dom-d-72f2da95` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-09T21:24:55.523Z |

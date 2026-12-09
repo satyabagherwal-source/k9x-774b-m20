@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T21:12:51.352Z",
-    "lastVerified": "2026-12-09T21:12:51.352Z",
+    "lastChecked": "2026-12-09T21:24:22.188Z",
+    "lastVerified": "2026-12-09T21:24:22.188Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -326,8 +326,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T20:39:25.114Z",
-    "lastVerified": "2026-12-09T20:39:25.114Z",
+    "lastChecked": "2026-12-09T21:24:22.178Z",
+    "lastVerified": "2026-12-09T21:24:22.178Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -682,9 +682,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-09T15:29:20.930Z",
+    "lastChecked": "2026-12-09T21:24:17.153Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-09T15:29:20.930Z"
+    "lastVerified": "2026-12-09T21:24:17.153Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1536,9 +1536,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-08T22:32:40.619Z",
+    "lastChecked": "2026-12-09T21:24:14.676Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-08T22:32:40.619Z"
+    "lastVerified": "2026-12-09T21:24:14.676Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -4111,9 +4111,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-08T20:42:17.792Z",
+    "lastChecked": "2026-12-09T21:24:19.793Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-08T20:42:17.792Z"
+    "lastVerified": "2026-12-09T21:24:19.793Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -4153,9 +4153,9 @@
   "margelo-react-native-mmkv": {
     "name": "react-native-mmkv",
     "officialUrl": "https://github.com/margelo/react-native-mmkv",
-    "lastChecked": "2026-12-06T22:07:16.334Z",
+    "lastChecked": "2026-12-09T21:24:12.467Z",
     "revisionIdentifier": "7780ab11",
-    "lastVerified": "2026-12-06T22:07:16.334Z"
+    "lastVerified": "2026-12-09T21:24:12.467Z"
   },
   "krakend-krakend-ce": {
     "name": "krakend-ce",
@@ -5487,14 +5487,14 @@
     "officialUrl": "https://github.com/salvo-rs/salvo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T13:45:32.395Z",
-    "lastVerified": "2026-12-08T13:45:32.395Z",
+    "lastChecked": "2026-12-09T21:24:10.310Z",
+    "lastVerified": "2026-12-09T21:24:10.310Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "eb36fc98146047744f23e5a9cb0f384aa8325d56da5feb45c542774c73b03642",
+    "contentHash": "05b9d91ba9fbeb48b0ac985cdd8c337b51622ea4b87d1827da5dccf4b2b26fb9",
     "promotedRulesCount": 0,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16271,12 +16271,12 @@
     "officialUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T05:04:55.172Z",
-    "lastVerified": "2026-12-05T05:04:55.172Z",
+    "lastChecked": "2026-12-09T21:24:09.695Z",
+    "lastVerified": "2026-12-09T21:24:09.695Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-    "contentHash": "4899e46f83b6fec5b65a1f764eb92e0fc29b3f8c67618a2d0a9dd83b52f00e2e",
+    "contentHash": "366a42312a191b2005c780f949ce263ff83846405332f6a68c3418b084cd5b8e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

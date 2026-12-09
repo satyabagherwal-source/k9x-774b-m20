@@ -4,17 +4,17 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "2fd19ddf",
+  "source_version": "6370d5b5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T13:45:33.486Z",
+  "timestamp": "2026-12-09T21:24:11.442Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `2fd19ddf`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T13:45:33.486Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `6370d5b5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T21:24:11.442Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
@@ -30,7 +30,7 @@ During deep inspection of salvo-rs/salvo, modular boundaries, performance charac
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:45:32.395Z  
+> **Harvest Timestamp**: 2026-12-09T21:24:10.310Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -64,8 +64,7 @@ use std::hint::black_box;
 
 use criterion::{Criterion, criterion_group, criterion_main};
 use salvo_core::routing::PathState;
-use salvo_core::test::TestClient;
-use salvo_core::{Router, handler};
+use salvo_core::{Request, Router, handler};
 
 #[handler]
 async fn goal() -> &'static str {
@@ -76,7 +75,8 @@ fn bench_detect(c: &mut Criterion, name: &str, router: &Router, url: &str) {
     let rt = tokio::runtime::Builder::new_current_thread()
         .build()
         .expect("build runtime");
-    let mut req = TestClient::get(url).build();
+    let mut req = Request::default();
+    *req.uri_mut() = url.parse().expect("valid benchmark uri");
     let path = req.uri().path().to_owned();
     c.bench_function(name, |b| {
         b.iter(|| {
@@ -200,8 +200,8 @@ criterion_main!(router_detect);
 use std::hint::black_box;
 
 use criterion::{Criterion, criterion_group, criterion_main};
+use salvo_core::http::Method;
 use salvo_core::prelude::*;
-use salvo_core::test::TestClient;
 
 #[handler]
 async fn hello() -> &'static str {
@@ -211,13 +211,20 @@ async fn hello() -> &'static str {
 #[handler]
 async fn noop_hoop() {}
 
+fn build_request(method: Method, url: &str) -> Request {
+    let mut req = Request::default();
+    *req.method_mut() = method;
+    *req.uri_mut() = url.parse().expect("valid benchmark uri");
+    req
+}
+
 fn bench_dispatch(c: &mut Criterion, name: &str, service: &Service, url: &str) {
     let rt = tokio::runtime::Builder::new_current_thread()
         .build()
         .expect("build runtime");
     c.bench_function(name, |b| {
         b.iter(|| {
-            let res = rt.block_on(async { TestClient::get(url).send(service).await });
+            let res = rt.block_on(service.handle(build_request(Method::GET, url)));
             assert_eq!(res.status_code, Some(StatusCode::OK));
             black_box(res);
         });
@@ -297,7 +304,7 @@ fn negative_routes(c: &mut Criterion) {
                 let url = format!("http://t.dev/{path}");
                 group.bench_function(format!("{count}/{multi}/{position}"), |b| {
                     b.iter(|| {
-                        let res = rt.block_on(TestClient::delete(&url).send(&service));
+                        let res = rt.block_on(service.handle(build_request(Method::DELETE, &url)));
                         assert_eq!(res.status_code, Some(status));
                         black_box(res);
                     })
@@ -1899,270 +1906,499 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2fd19ddf` (2026-12-07)
-**Commit Message**: Release 1.3.0
+### Incident Patch 1: `3919f14d` (2026-12-09)
+**Commit Message**: [v2.0] Use native async Future for Writer, generalize Option<Writer>, and short-circuit early 2xx hoops (#2067)
 
-**File**: `CHANGELOG.md` (modified, +38/-0)
+* [v2.0] Use native async Future for Writer, generalize Option<Writer>, and short-circuit early 2xx hoops
+
+* fix(core): track status modifications per handler in FlowCtrl::call_next
+
+* Short-circuit only when a hoop sets a successful status
+
+* Document successful status handling in middleware chains
+
+* Apply flow short-circuit rules to tuple handlers
+
+**File**: `crates/core/src/catcher.rs` (modified, +0/-1)
 ```diff
-@@ -6,12 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+@@ -711,7 +711,6 @@ mod tests {
+     }
  
- ## [Unreleased]
+     struct CustomError;
+-    #[async_trait]
+     impl Writer for CustomError {
+         async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+             res.status_code = Some(StatusCode::INTERNAL_SERVER_ERROR);
+```
+
+**File**: `crates/core/src/fs/named_file.rs` (modified, +1/-2)
+```diff
+@@ -29,7 +29,7 @@ use crate::http::{
+     HttpRange, Method, Request, Response, StatusCode, StatusError, http_date_encodable,
+     http_date_precision,
+ };
+-use crate::{Depot, Error, Result, Writer, async_trait};
++use crate::{Depot, Error, Result, Writer};
  
-+## [1.3.0] - 2026-12-07
+ const CHUNK_SIZE: u64 = 1024 * 1024;
+ const PRELOAD_THRESHOLD: u64 = 1024 * 1024;
+@@ -1095,7 +1095,6 @@ impl NamedFile {
+     }
+ }
+ 
+-#[async_trait]
+ impl Writer for NamedFile {
+     async fn write(self, req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+         self.send_with_method(req.method(), req.headers(), res)
+```
+
+**File**: `crates/core/src/handler.rs` (modified, +53/-3)
+```diff
+@@ -108,7 +108,6 @@
+ //! use salvo_core::prelude::*;
+ //!
+ //! struct CustomError;
+-//! #[async_trait]
+ //! impl Writer for CustomError {
+ //!     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+ //!         res.status_code(StatusCode::INTERNAL_SERVER_ERROR);
+@@ -494,8 +493,8 @@ macro_rules! handler_tuple_impls {
+         {
+             async fn handle(&self, req: &mut Request, depot: &mut Depot, res: &mut Response, ctrl: &mut FlowCtrl) {
+                 $(
+-                    if !ctrl.is_ceased() && (ctrl.is_catching() || !res.is_stamped()) {
+-                        self.$idx.handle(req, depot, res, ctrl).await;
++                    if ctrl.call_handler(&self.$idx, req, depot, res).await {
++                        return;
+                     }
+                 )+
+             }
+@@ -567,6 +566,57 @@ mod tests {
+         let _handler: HoopedHandler = hello.hooped();
+     }
+ 
++    #[tokio::test]
++    async fn tuple_handler_short_circuits_nested_success_without_skipping_around_delegation() {
++        #[handler]
++        async fn around(
++            req: &mut Request,
++            depot: &mut Depot,
++            res: &mut Response,
++            ctrl: &mut FlowCtrl,
++        ) {
++            res.status_code(StatusCode::OK);
++            ctrl.call_next(req, depot, res).await;
++        }
 +
-+### Added
++        #[handler]
++        async fn early_success() -> StatusCode {
++            StatusCode::NO_CONTENT
++        }
 +
-+- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
-+  middleware and `Coupler` implementations.
-+- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
-+- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
-+- Add `without_signing` session constructors for stores that already authenticate
-+  their payloads or use high-entropy server-side tokens.
-+- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
-+  expiration sweeping for the TUS disk store.
++        #[handler]
++        async fn header_only(res: &mut Response) {
++            res.headers_mut()
++                .insert("x-tuple", http::HeaderValue::from_static("ran"));
++        }
 +
- ### Changed
- 
- - Upgrade session support to saysion 0.5. Custom session stores use native async
-   trait methods and structured `SessionError` values. Read-only session renewal
-   uses `touch_session` to preserve concurrent data writes; malformed tokens and
-   lifecycle conflicts use saysion's error predicates.
-+- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
-+- Align `#[endpoint]` extraction, return types, and parameter destructuring with
-+  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
-+- Reduce routing allocations with inline path segments and unboxed built-in
-+  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
-+- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
++        #[handler]
++        async fn goal() -> StatusCode {
++            StatusCode::CREATED
++        }
 +
-+### Fixed
++        let router = crate::Router::new()
++            .push(
++                crate::Router::with_path("early")
++                    .hoop(((early_success, header_only), header_only))
++                    .get(goal),
++            )
++            .push(crate::Router::with_path("around").get((around, header_only)));
++        let service = crate::Service::new(router);
 +
-+- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
-+  tasks, and preserve middleware short-circuiting on 400, 404, and 405 responses.
-+- Validate HTTP/1.1 transport schemes and request-target forms, handle complete
-+  HTTP/3 buffers, and correct WebSocket version and upgrade negotiation.
-+- Bound range parsing and cached body reads, validate JSON extraction shapes,
-+  and preserve body failures when extracting `Option<T>`.
-+- Harden OIDC refresh budgets, session cookie parsing and HMAC name binding,
-+  CSRF proof verification, and embedded SVG content disposition.
-+- Correct CORS preflight grants and cache variation, bound blocking compression
-+  tasks, skip compression for default SSE responses, and preserve flash on 3xx.
-+- Honor custom rustls providers, avoid unsupported native-tls HTTP/2 negotiation,
-+  harden ACME renewal, and fix proxy URL and status handling.
-+- Preserve OpenTelemetry propagator context and avoid counting rejected requests
-+  or clock jumps in rate guards; bound TUS metadata parsing and Moka store limits.
-+- Omit connection-specific headers on HTTP/2 and HTTP/3 timeouts and discard
-+  partially parsed cookies after errors.
- 
- ## [1.2.2] - 2026-12-02
- 
++        let early = TestClient::get("http://localhost/early")
++            .send(&service)
++            .await;
++        assert_eq!(early.status_code, Some(StatusCode::NO_CONTENT));
++        assert!(!early.headers().contains_key("x-tuple"));
++
++        let delegated = TestClient::get("http://localhost/around")
++            .send(&service)
++            .await;
++        assert_eq!(delegated.status_code, Some(StatusCode::OK));
++        assert_eq!(delegated.headers()["x-tuple"], "ran");
++    }
++
+     #[tokio::test]
+     async fn tuple_handler_respects_cease_and_catcher_flows() {
+         #[handler]
 ```
 
-**File**: `Cargo.toml` (modified, +22/-22)
+**File**: `crates/core/src/http/errors/parse_error.rs` (modified, +1/-2)
 ```diff
-@@ -3,7 +3,7 @@ members = ["crates/*"]
- resolver = "3"
+@@ -6,7 +6,7 @@ use serde::de::value::Error as DeError;
+ use thiserror::Error;
  
- [workspace.package]
--version = "1.2.2"
-+version = "1.3.0"
- authors = ["Chris Young <chris@veco.id>"]
- edition = "2024"
- rust-version = "1.95"
-@@ -25,28 +25,28 @@ categories = [
+ use crate::http::{Request, Response, StatusError};
+-use crate::{BoxedError, Depot, Writer, async_trait};
++use crate::{BoxedError, Depot, Writer};
  
- [workspace.dependencies]
- # Internal crate requirements track workspace.package.version.
--salvo_macros = { version = "1.2.2", path = "crates/macros", default-features = false }
--salvo_core = { version = "1.2.2", path = "crates/core", default-features = false }
--salvo_extra = { version = "1.2.2", path = "crates/extra", default-features = false }
--salvo-acme = { version = "1.2.2", path = "crates/acme", default-features = false }
--salvo-compression = { version = "1.2.2", path = "crates/compression", default-features = false }
--salvo-cache = { version = "1.2.2", path = "crates/cache", default-features = false }
--salvo-cors = { version = "1.2.2", path = "crates/cors", default-features = false }
--salvo-csrf = { version = "1.2.2", path = "crates/csrf", default-features = false }
--salvo-flash = { version = "1.2.2", path = "crates/flash", default-features = false }
-+salvo_macros = { version = "1.3.0", path = "crates/macros", default-features = false }
-+salvo_core = { version = "1.3.0", path = "crates/core", default-features = false }
-+salvo_extra = { version = "1.3.0", path = "crates/extra", default-features = false }
-+salvo-acme = { version = "1.3.0", path = "crates/acme", default-features = false }
-+salvo-compression = { version = "1.3.0", path = "crates/compression", default-features = false }
-+salvo-cache = { version = "1.3.0", path = "crates/cache", default-features = false }
-+salvo-cors = { version = "1.3.0", path = "crates/cors", default-features = false }
-+salvo-csrf = { version = "1.3.0", path = "crates/csrf", default-features = false }
-+salvo-flash = { version = "1.3.0", path = "crates/flash", default-features = false }
- salvo-http3 = { version = "0.7.0", default-features = false }
--salvo-jwt-auth = { version = "1.2.2", path = "crates/jwt-auth", default-features = false }
--salvo-oapi = { version = "1.2.2", path = "./crates/oapi", default-features = false }
--salvo-oapi-macros = { version = "1.2.2", path = "crates/oapi-macros", default-features = false }
--salvo-otel = { version = "1.2.2", path = "crates/otel", default-features = false }
--salvo-proxy = { version = "1.2.2", path = "crates/proxy", default-features = false }
--salvo-rate-limiter = { version = "1.2.2", path = "crates/rate-limiter", default-features = false }
--salvo-serde-util = { version = "1.2.2", path = "crates/serde-util", default-features = true }
--salvo-serve-static = { version = "1.2.2", path = "crates/serve-static", default-features = false }
--salvo-session = { version = "1.2.2", path = "crates/session", default-features = false }
--salvo-craft = { version = "1.2.2", path = "crates/craft", default-features = false }
--salvo-craft-macros = { version = "1.2.2", path = "crates/craft-macros", default-features = false }
--salvo-tus = { version = "1.2.2", path = "crates/tus", default-features = false }
-+salvo-jwt-auth = { version = "1.3.0", path = "crates/jwt-auth", default-features = false }
-+salvo-oapi = { version = "1.3.0", path = "./crates/oapi", default-features = false }
-+salvo-oapi-macros = { version = "1.3.0", path = "crates/oapi-macros", default-features = false }
-+salvo-otel = { version = "1.3.0", path = "crates/otel", default-features = false }
-+salvo-proxy = { version = "1.3.0", path = "crates/proxy", default-features = false }
-+salvo-rate-limiter = { version = "1.3.0", path = "crates/rate-limiter", default-features = false }
-+salvo-serde-util = { version = "1.3.0", path = "crates/serde-util", default-features = true }
-+salvo-serve-static = { version = "1.3.0", path = "crates/serve-static", default-features = false }
-+salvo-session = { version = "1.3.0", path = "crates/session", default-features = false }
-+salvo-craft = { version = "1.3.0", path = "crates/craft", default-features = false }
-+salvo-craft-macros = { version = "1.3.0", path = "crates/craft-macros", default-features = false }
-+salvo-tus = { version = "1.3.0", path = "crates/tus", default-features = false }
+ /// Result type with `ParseError` as its error type.
+ pub type ParseResult<T> = Result<T, ParseError>;
+@@ -139,7 +139,6 @@ impl ParseError {
+     }
+ }
  
- certon = "0.4"
- 
+-#[async_trait]
+ impl Writer for ParseError {
+     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+         let status = match &self {
 ```
 
-**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
+**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +195/-8)
 ```diff
-@@ -691,14 +691,14 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+@@ -15,8 +15,10 @@ use crate::{ConnCtrl, Depot, Handler};
+ /// logic after later handlers have finished, or [`FlowCtrl::skip_rest`] to stop
+ /// the remaining handlers.
+ ///
+-/// **Note:** when the response becomes stamped, remaining handlers are skipped.
+-/// See [`Response::is_stamped`] for the exact status-code behavior.
++/// A stamped response skips the remaining handlers in a regular flow. A handler
++/// that sets a successful status and returns without calling
++/// [`FlowCtrl::call_next`] also ends the flow. Call [`FlowCtrl::call_next`]
++/// explicitly when setting a successful status ahead of downstream handlers.
+ ///
+ /// # Example
+ ///
+@@ -45,6 +47,8 @@ pub struct FlowCtrl {
+     catching: Option<bool>,
+     baseline_status: Option<StatusCode>,
+     is_ceased: bool,
++    is_skipped: bool,
++    call_next_count: u64,
+     pub(crate) cursor: usize,
+     pub(crate) handlers: Vec<Option<Arc<dyn Handler>>>,
+     conn: ConnCtrl,
+@@ -69,6 +73,8 @@ impl FlowCtrl {
+             catching: None,
+             baseline_status: None,
+             is_ceased: false,
++            is_skipped: false,
++            call_next_count: 0,
+             cursor: 0,
+             handlers: handlers.into_iter().map(Some).collect(),
+             conn: ConnCtrl::new(),
+@@ -83,6 +89,8 @@ impl FlowCtrl {
+             catching: None,
+             baseline_status: None,
+             is_ceased: false,
++            is_skipped: false,
++            call_next_count: 0,
+             cursor: 0,
+             handlers: handlers.into_iter().map(Some).collect(),
+             conn,
+@@ -97,6 +105,8 @@ impl FlowCtrl {
+             catching: Some(true),
+             baseline_status: None,
+             is_ceased: false,
++            is_skipped: false,
++            call_next_count: 0,
+             cursor: 0,
+             handlers: handlers.into_iter().map(Some).collect(),
+             conn,
+@@ -116,6 +126,8 @@ impl FlowCtrl {
+             catching: Some(false),
+             baseline_status: Some(baseline),
+             is_ceased: false,
++            is_skipped: false,
++            call_next_count: 0,
+             cursor: 0,
+             handlers: handlers.into_iter().map(Some).collect(),
+             conn,
+@@ -135,6 +147,51 @@ impl FlowCtrl {
+         }
+     }
  
- [[package]]
- name = "salvo"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "salvo_core",
- ]
- 
- [[package]]
- name = "salvo-serde-util"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -707,7 +707,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_core"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "async-trait",
-  "base64 0.23.1",
-@@ -747,7 +747,7 @@ dependencies = [
- 
- [[package]]
- name = "salvo_macros"
--version = "1.2.2"
-+version = "1.3.0"
- dependencies = [
-  "proc-macro-crate",
-  "proc-macro2",
++    #[inline]
++    fn should_skip_after_handler(
++        &self,
++        res: &Response,
++        called_next: bool,
++        handler_modified_status: bool,
++    ) -> bool {
++        if self.catching.unwrap_or_default() {
++            return false;
++        }
++        if self.should_skip_stamped(res) {
++            return true;
++        }
++        if called_next {
++            return false;
++        }
++        handler_modified_status && res.status_code.is_some_and(|status| status.is_success())
++    }
++
++    // Tuple members and top-level handlers share the same status and delegation rules.
++    pub(crate) async fn call_handler(
++        &mut self,
++        handler: &dyn Handler,
++        req: &mut Request,
++        depot: &mut Depot,
++        res: &mut Response,
++    ) -> bool {
++        if self.is_skipped || self.should_skip_stamped(res) {
++            return true;
++        }
++
++        let previous_status = res.status_code;
++        let previous_status_modified = std::mem::take(&mut res.status_modified);
++        let previous_call_next_count = self.call_next_count;
++        handler.handle(req, depot, res, self).await;
++        let status_modified = res.status_modified || res.status_code != previous_status;
++        let called_next = self.call_next_count != previous_call_next_count;
++        res.status_modified |= previous_status_modified;
++
++        if self.should_skip_after_handler(res, called_next, status_modified) {
++            self.skip_rest();
++        }
++        self.is_skipped
++    }
++
+     /// Returns the control for the connection serving this handler flow.
+     #[inline]
+     #[must_use]
+@@ -175,6 +232,7 @@ impl FlowCtrl {
+         depot: &mut Depot,
+         res: &mut Response,
+     ) -> bool {
++        self.call_next_count = self.call_next_count.wrapping_add(1);
+         if self.catching.is_none() {
+             self.catching = Some(res.is_stamped());
+         }
+@@ -186,12 +244,10 @@ impl FlowCtrl {
+         while self.cursor < self.handlers.len() {
+             let handler = self.handlers[self.cursor].take();
+             self.cursor += 1;
+-            if let Some(handler) = handler {
+-                handler.handle(req, depot, res, self).await;
+-                if self.should_skip_stamped(res) {
+-                    self.skip_rest();
+-                    return true;
+-                }
++            if let Some(handler) = handler
++                && self.call_handler(handler.as_ref(), req, depot, res).await
++            {
++                return true;
+             }
+         }
+         self.cursor > start
+@@ -206,6 +262,7 @@ impl FlowCtrl {
+     /// when that post-processing must be suppressed too.
+     #[inline]
+     pub fn skip_rest(&mut self) {
++        self.is_skipped = tr
 ```
 
-**File**: `examples/mcp/README.md` (modified, +1/-1)
+**File**: `crates/core/src/writing.rs` (modified, +59/-18)
 ```diff
-@@ -35,7 +35,7 @@ For a standalone application, enable these features:
+@@ -16,18 +16,22 @@ pub use seek::ReadSeeker;
+ pub use text::Text;
  
- ```toml
- [dependencies]
--salvo = { version = "1.2.2", features = ["tower-compat"] }
-+salvo = { version = "1.3.0", features = ["tower-compat"] }
- rmcp = { version = "3.5.1", features = ["server", "transport-streamable-http-server"] }
- tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
- ```
+ use crate::http::header::{CONTENT_TYPE, HeaderValue};
+-use crate::{Depot, Request, Response, async_trait};
++use crate::{Depot, Request, Response};
+ 
+ /// `Writer` is used to write data to [`Response`].
+ ///
+-/// `Writer` requires the use of [`Depot`] and Request, which allows for greater flexibility.
++/// `Writer` requires the use of [`Depot`] and [`Request`], which allows for greater flexibility.
+ /// For scenarios that do not require this flexibility, [`Scribe`] can be used, for example
+ /// [`Text`], [`Json`] are implemented from [`Scribe`].
+-#[async_trait]
+ pub trait Writer {
+     /// Write data to [`Response`].
+     #[must_use = "write future must be used"]
+-    async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response);
++    fn write(
++        self,
++        req: &mut Request,
++        depot: &mut Depot,
++        res: &mut Response,
++    ) -> impl Future<Output = ()> + Send;
+ }
+ 
+ /// `Scribe` is used to write data to [`Response`].
+@@ -57,7 +61,6 @@ pub trait Scribe {
+     /// Render data to [`Response`].
+     fn render(self, res: &mut Response);
+ }
+-#[async_trait]
+ impl<P> Writer for P
+ where
+     P: Scribe + Sized + Send,
+@@ -68,23 +71,21 @@ where
+     }
+ }
+ 
+-#[async_trait]
+-impl<P> Writer for Option<P>
++impl<T> Writer for Option<T>
+ where
+-    P: Scribe + Sized + Send,
++    T: Writer + Send,
+ {
+     #[inline]
+-    async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
++    async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response) {
+         match self {
+-            Some(v) => v.render(res),
++            Some(v) => v.write(req, depot, res).await,
+             None => {
+                 res.status_code(StatusCode::NOT_FOUND);
+             }
+         }
+     }
+ }
+ 
+-#[async_trait]
+ impl<T, E> Writer for Result<T, E>
+ where
+     T: Writer + Send,
+@@ -116,15 +117,15 @@ impl Scribe for StatusCode {
+     }
+ }
+ 
+-impl Scribe for &'static str {
++impl Scribe for &str {
+     #[inline]
+     fn render(self, res: &mut Response) {
+         try_set_header(
+             &mut res.headers,
+             CONTENT_TYPE,
+             HeaderValue::from_static("text/plain; charset=utf-8"),
+         );
+-        let _ = res.write_body(self);
++        let _ = res.write_body(Bytes::copy_from_slice(self.as_bytes()));
+     }
+ }
+ impl Scribe for &String {
+@@ -149,7 +150,7 @@ impl Scribe for String {
+         let _ = res.write_body(self);
+     }
+ }
+-impl Scribe for Cow<'static, str> {
++impl Scribe for Cow<'_, str> {
+     #[inline]
+     fn render(self, res: &mut Response) {
+         try_set_header(
+@@ -159,7 +160,7 @@ impl Scribe for Cow<'static, str> {
+         );
+         match self {
+             Cow::Borrowed(s) => {
+-                let _ = res.write_body(s);
++                let _ = res.write_body(Bytes::copy_from_slice(s.as_bytes()));
+             }
+             Cow::Owned(s) => {
+                 let _ = res.write_body(s);
+@@ -189,15 +190,15 @@ impl Scribe for Vec<u8> {
+         let _ = res.write_body(self);
+     }
+ }
+-impl Scribe for &'static [u8] {
++impl Scribe for &[u8] {
+     #[inline]
+     fn render(self, res: &mut Response) {
+         try_set_header(
+             &mut res.headers,
+             CONTENT_TYPE,
+             HeaderValue::from_static("application/octet-stream"),
+         );
+-        let _ = res.write_body(Bytes::from_static(self));
++        let _ = res.write_body(Bytes::copy_from_slice(self));
+     }
+ }
+ impl Scribe for std::convert::Infallible {
+@@ -211,7 +212,6 @@ macro_rules! writer_tuple_impls {
+             $(($idx:tt) -> $T:ident,)+
+         }
+     )+) => {$(
+-        #[async_trait::async_trait]
+         impl<$($T,)+> Writer for ($($T,)+) where $($T: Writer + Send,)+
+         {
+             async fn write(self, req: &mut Request, depot: &mut Depot, res: &mut Response) {
+@@ -318,4 +318,45 @@ mod tests {
+             assert_eq!(res.headers().get("content-type").unwrap(), expected_ct);
+         }
+     }
++
++    #[tokio::test]
++    async fn option_writer_supports_non_scribe_async_writers() {
++        struct CustomAsyncWriter(&'static str);
++        impl Writer for CustomAsyncWriter {
++            async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
++                res.status_code(StatusCode::CREATED);
++                res.render(self.0);
++            }
++        }
++
++        #[handler]
++        async fn some_writer() -> Option<Result<CustomAsyncWriter, StatusError>> {
++            Some(Ok(CustomAsyncWriter("created-via-option-writer")))
++        }
++
++        #[handler]
++        async fn none_writer() -> Option<CustomAsyncWriter> {
++            None
++        }
++
++        let service = Service::new(
++            Router::new()
++                .push(Router::with_path("some").get(some_writer))
++                .push(Router::with_path("none").get(none_writer)),
++        );
++
++        let mut some_res = TestClient::get("http://127.0.0.1:8698/some
 ```
 
----
-
-### Incident Patch 2: `2722f1a5` (2026-12-07)
-**Commit Message**: docs: remove CLI and learn more sections from READMEs
-
-**File**: `README.md` (modified, +0/-16)
+**File**: `crates/core/src/writing/seek.rs` (modified, +1/-2)
 ```diff
-@@ -164,22 +164,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 support
- ```
+@@ -10,7 +10,7 @@ use crate::http::{
+     HttpRange, Method, Request, Response, StatusCode, StatusError, http_date_encodable,
+     http_date_precision,
+ };
+-use crate::{Depot, Writer, async_trait};
++use crate::{Depot, Writer};
  
--## CLI Tool
--
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## Learn More
--
--- [Official Website](https://salvo.rs)
--- [API Documentation](https://docs.rs/salvo)
--- [Examples](./examples/)
--- [mTLS authentication and certificate-based authorization](./examples/mtls-rustls/)
--- [MCP server using the Rust SDK and Tower compatibility](./examples/mcp/)
--- [Feature-specific crates](./crates/)
--
- ## Performance
+ /// `ReadSeeker` is used to write data to [`Response`] from a reader which implements [`AsyncRead`]
+ /// and [`AsyncSeek`].
+@@ -230,7 +230,6 @@ where
+     }
+ }
  
- Salvo consistently ranks among the fastest Rust web frameworks:
+-#[async_trait]
+ impl<R> Writer for ReadSeeker<R>
+ where
+     R: AsyncSeek + AsyncRead + Unpin + Send + 'static,
 ```
 
-**File**: `README.zh-hant.md` (modified, +0/-15)
+**File**: `examples/catch-error/src/main.rs` (modified, +0/-1)
 ```diff
-@@ -165,21 +165,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 支援
- ```
+@@ -4,7 +4,6 @@ use salvo::prelude::*;
+ struct CustomError;
  
--## CLI 工具
--
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## 了解更多
--
--- [官方網站](https://salvo.rs)
--- [API 文件](https://docs.rs/salvo)
--- [範例程式碼](./examples/)
--- [mTLS 認證與基於用戶端憑證的授權](./examples/mtls-rustls/)
--- [按功能拆分的 crate](./crates/)
--
- ## 推薦專案
- 
- - **[Savhub](https://github.com/savhub-ai/savhub)** - 輕鬆管理你的 AI 技能。基於 Salvo 構建的 AI 能力管理和分享平台。
-```
-
-**File**: `README.zh.md` (modified, +0/-15)
-```diff
-@@ -167,21 +167,6 @@ let listener = TcpListener::new("0.0.0.0:443")
-     .quinn("0.0.0.0:443"); // HTTP/3 支持
- ```
- 
--## CLI 工具
--
--```bash
--cargo install salvo-cli
--salvo new my_project
--```
--
--## 了解更多
--
--- [官方网站](https://salvo.rs)
--- [API 文档](https://docs.rs/salvo)
--- [示例代码](./examples/)
--- [mTLS 认证与基于客户端证书的授权](./examples/mtls-rustls/)
--- [按功能拆分的 crate](./crates/)
--
- ## 推荐项目
- 
- - **[Savhub](https://github.com/savhub-ai/savhub)** - 轻松管理你的 AI 技能。基于 Salvo 构建的 AI 能力管理和分享平台。
+ // Implement Writer trait for CustomError to customize error response
+-#[async_trait]
+ impl Writer for CustomError {
+     async fn write(self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+         // Set response status code to 500 and custom error message
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2075** (2026-12-09): Prepare Salvo 2.0.0-rc.0 (@chrislearn)
+- **PR #2074** (2026-12-09): Integrate the compiled router from #2068 into main (@chrislearn)
+- **PR #2073** (2026-12-09): Upgrade certon to 0.5 and mime-infer to 5 (@chrislearn)
+- **PR #2072** (2026-12-09): feat(core): add opt-in TCP_NODELAY for accepted TCP connections (@gheorghitamutu)
 - **PR #2070** (2026-12-06): Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (@dependabot[bot])
-- **PR #2063** (2026-12-06): fix(session): use saysion 0.5 renewal and structured errors (@chrislearn)
-- **PR #2062** (2026-12-06): feat(core): publicly re-export HyperHandler for custom Coupler implementations (@chrislearn)
-- **PR #2061** (2026-12-06): fix(craft-macros): avoid requiring syn extra-traits Debug under -Z avoid-dev-deps (@chrislearn)
-- **PR #2060** (2026-12-06): Add sharded self-healing TowerLayerCompat and CSRF BREACH token masking (@chrislearn)
-- **PR #2059** (2026-12-06): Inline PathState segments with SmallVec and deduplicate static directory scans (@chrislearn)
+- **PR #2069** (2026-12-09): [v2.0] Unify proc-macro helpers, drop OAPI inventory/global namer, support generic handlers, and tighten Clippy CI (@chrislearn)
 
 ---
 
@@ -2176,60 +2412,6 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Release 1.3.0
-
-**RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `2fd19ddf`: Release 1.3.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-## [1.3.0] - 2026-12-07
-
-### Added
-
-- Expose `Request::normalized_path()` and re-export `HyperHandler` for custom
-  middleware and `Coupler` implementations.
-- Add sharded, self-healing Tower layer compatibility with `compat_sharded`.
-- Support optional per-response CSRF token masking and keyed `BcryptCipher`.
-- Add `without_signing` session constructors for stores that already authenticate
-  their payloads or use high-entropy server-side tokens.
-- Support Subresource Integrity for Scalar, RapiDoc, and ReDoc assets, and add
-  expiration sweeping for the TUS disk store.
-
-- Upgrade multipart parsing to multra 2.0 and enforce stage and part-count limits.
-- Align `#[endpoint]` extraction, return types, and parameter destructuring with
-  `#[handler]`; preserve handler identity and OpenAPI metadata through wrappers.
-- Reduce routing allocations with inline path segments and unboxed built-in
-  filters, deduplicate directory scans, and avoid copying OpenAPI response bodies.
-- Parse `#[craft]` attributes with syn to preserve spans and remove regex usage.
-
-### Fixed
-
-- Fall back from HEAD to GET routes, guard dot segments, reap idle connection
-  tasks, and preserve middleware short-circuitin
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2fd19ddf` are properly handled with clean fallback behavior.
 
 
 ## Consequences
