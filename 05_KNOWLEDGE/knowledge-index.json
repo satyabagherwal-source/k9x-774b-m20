@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T21:47:02.679Z",
+  "last_updated": "2026-12-09T21:57:42.026Z",
   "total_verified_learnings": 9274,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33263,
+  "total_items": 33265,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234093,9 +234093,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4cf8a130116968cc944d3c50d29a85a694cb0ceed6dff7022d7300e6a9f5fad",
+      "content_hash": "886bdab52b4e8e15f153cdecc18d6288aafbc30ff66f8a6bf41fc702dec5d88c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T21:02:30.569Z"
+      "persisted_at": "2026-12-09T21:57:41.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -234105,9 +234105,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9603a32eb61e5ff944142d8b3bb5eacf137a0c98ac1969f71a8595a53fc8ab5",
+      "content_hash": "6d5de84a9c346a728bec239248140a96e0babe2efb72ab47a06f2945fb307a5a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T21:02:30.939Z"
+      "persisted_at": "2026-12-09T21:57:42.026Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -294979,7 +294979,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
+      "content_hash": "c9dfb54d550a58f15b4d04621d3e8fda16e202058940b68f85bd30c1b1846883",
       "dossier_path": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md",
       "promoted_rules": [
@@ -294999,7 +294999,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T05:37:27.801Z",
+      "verified_at": "2026-12-09T21:57:26.158Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295016,9 +295016,9 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
       "source_version": "hf-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "45b329c65b084e9ae0095af638f325ebed62639c0a6a12be72c0cee1f93d63c1",
+      "content_hash": "59e121a4f35d2ae39b2c4fe5183cec3e4c7dc28f46bfcbd53641ed9d69018912",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:37:28.590Z"
+      "persisted_at": "2026-12-09T21:57:26.794Z"
     },
     "rule-9063": {
       "learning_id": "rule-9063",
@@ -295130,9 +295130,9 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "048d37a758ef63bed3ee78dec58e6d924136419804ed5fbed9b361f75d4d793d",
+      "content_hash": "4d31150bef43247d46e41e40954daa68677a28bd2887605d5428e8061fd6ee8e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T05:37:47.099Z"
+      "persisted_at": "2026-12-09T21:57:38.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -442385,8 +442385,8 @@
       "slug": "midudev-preguntas-entrevista-react",
       "platform": "github",
       "source_url": "https://github.com/midudev/preguntas-entrevista-react",
-      "source_version": "023c8fa8",
-      "content_hash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
+      "source_version": "332b39ab",
+      "content_hash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
       "dossier_path": "07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
       "promoted_rules": [
@@ -442394,6 +442394,11 @@
           "number": 12667,
           "title": "format with bun fmt instead of prettier and update oxlint",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "redesign with minimal monochrome theme and Geist fonts",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -442401,7 +442406,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T22:46:32.767Z",
+      "verified_at": "2026-12-09T21:57:33.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -442443,10 +442448,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-technical-construction-intelligence-midudev-p.md",
       "title": "Technical Construction Intelligence: midudev/preguntas-entrevista-react Core Invariants",
       "repository": "midudev/preguntas-entrevista-react",
-      "source_version": "023c8fa8",
-      "content_hash": "0a75744d95f018b7a7c914175b8853da897b669f4e7b1e0929dc26377c1a43cf",
+      "source_version": "332b39ab",
+      "content_hash": "fcdd2f7cee833fc07bde552d76cef626548f135520faacc309068fcd074a9b5d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:33.559Z"
+      "persisted_at": "2026-12-09T21:57:34.379Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-midudev-preguntas-entrevista-r": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-midudev-preguntas-entrevista-r",
@@ -442456,9 +442461,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for midudev-preguntas-entrevista-react-learnings",
       "repository": "midudev-preguntas-entrevista-react-learnings",
       "source_version": "HEAD",
-      "content_hash": "21e2dad52fe78bd743860006570daac08861de6f961821c0197c42c4d0e066f9",
+      "content_hash": "4b69cfdec06b74c5233a7be29826e4b168dc984f1d8cb1476ad217e534341e97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:46:42.961Z"
+      "persisted_at": "2026-12-09T21:57:40.620Z"
     },
     "rule-12668": {
       "learning_id": "rule-12668",
@@ -442494,9 +442499,9 @@
       "title": "Technical Construction Intelligence: midudev-preguntas-entrevista-react-learnings Core Invariants",
       "repository": "midudev-preguntas-entrevista-react-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fae03a726bbbfc42975c9d8070c80150df7f9d727faeb59f923f5ade8edb09f",
+      "content_hash": "4888c38d57040d9a61bb8cabd90a69f2a7734c8cc122057d48e25a8a710d3ece",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T22:46:42.740Z"
+      "persisted_at": "2026-12-09T21:57:40.367Z"
     },
     "rule-12669": {
       "learning_id": "rule-12669",
@@ -451472,13 +451477,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6P85-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5O94-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "76a13ee39da4455a68198c645f10e03d239aba6f5462ba10a4297afe16cc4d9f",
+      "content_hash": "500e36e35c676ca11614a4e0fb0dff7ee4b1297f3c95693b9535a09f677c3197",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T21:02:30.197Z"
+      "persisted_at": "2026-12-09T21:57:41.512Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -463468,6 +463473,30 @@
       "content_hash": "601f25922835ad322584aa962f637e6a0bf572f8575cd13a61691bb23508c392",
       "domain_letter": "F",
       "persisted_at": "2026-12-09T21:47:00.592Z"
+    },
+    "candidate_directive-redesign-with-minimal-monochrome-theme-and-geist-fonts": {
+      "item_id": "candidate_directive-redesign-with-minimal-monochrome-theme-and-geist-fonts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5IJH-redesign-with-minimal-monochrome-theme-and-geist-fonts.md",
+      "title": "redesign with minimal monochrome theme and Geist fonts",
+      "repository": "midudev/preguntas-entrevista-react",
+      "source_version": "332b39ab",
+      "content_hash": "4df38712912f0817760327b0b40f0d5278a4a347a3f4a046c10e6d6f6fbe8c57",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T21:57:34.113Z"
+    },
+    "candidate_directive-ui-redesign-with-minimal-monochrome-theme-and-geist-fonts": {
+      "item_id": "candidate_directive-ui-redesign-with-minimal-monochrome-theme-and-geist-fonts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5N5N-ui-redesign-with-minimal-monochrome-theme-and-geist-fonts.md",
+      "title": "ui): redesign with minimal monochrome theme and Geist fonts",
+      "repository": "midudev-preguntas-entrevista-react-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8a9b4d8582a30cc29ce8deea7194f13be207f0c19327b2ee54e17130fd95a6f",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-09T21:57:40.094Z"
     }
   },
   "ai-builder-brain": {

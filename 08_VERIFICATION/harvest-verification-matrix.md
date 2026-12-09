@@ -17637,3 +17637,5 @@
 | `CYCLE-20261209-DS91` | `2026-12-09T21:36:00.325Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13228` | Yes (`5d1a9c2c...`) |
 | `CYCLE-20261209-RHKK` | `2026-12-09T21:46:39.668Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`d0ee784c...`) |
 | `CYCLE-20261209-RT9M` | `2026-12-09T21:46:54.826Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13229` | Yes (`29408276...`) |
+| `CYCLE-20261209-5CNI` | `2026-12-09T21:57:26.478Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`c9dfb54d...`) |
+| `CYCLE-20261209-5IAK` | `2026-12-09T21:57:33.788Z` | `midudev/preguntas-entrevista-react` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`20ea4464...`) |

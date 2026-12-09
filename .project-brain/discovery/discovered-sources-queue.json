@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T21:47:00.243Z",
+  "updated_at": "2026-12-09T21:57:39.724Z",
   "stats": {
-    "total_discovered": 16518,
-    "approved_pending_harvest": 15700,
+    "total_discovered": 16521,
+    "approved_pending_harvest": 15703,
     "harvested_count": 0,
     "rejected_count": 818,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15671,
+      "COMMUNITY_AND_EXPERT": 15674,
       "OFFICIAL_DOCUMENTATION": 502,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357700,6 +357700,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
         "fileName": "risingwavelabs-risingwave-learnings.md"
+      }
+    },
+    "SRC-CD58342BB771": {
+      "id": "SRC-CD58342BB771",
+      "url": "https://leanpub.com/react-preguntas-tipicas",
+      "title": "https://leanpub.com/react-preguntas-tipicas",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:57:39.473Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-430C98F1A79E": {
+      "id": "SRC-430C98F1A79E",
+      "url": "https://github.com/midudev/preguntas-entrevista-react/issues/new",
+      "title": "https://github.com/midudev/preguntas-entrevista-react/issues/new",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:57:39.597Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
+      }
+    },
+    "SRC-C1AD76284B8E": {
+      "id": "SRC-C1AD76284B8E",
+      "url": "https://midu.dev/",
+      "title": "https://midu.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T21:57:39.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/midudev-preguntas-entrevista-react-learnings.md",
+        "fileName": "midudev-preguntas-entrevista-react-learnings.md"
       }
     }
   }

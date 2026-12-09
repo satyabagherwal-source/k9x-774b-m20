@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-Z8IU",
-    "timestamp": "2026-12-08T08:33:11.910Z",
-    "repository": "qdrant/qdrant",
-    "learningId": "learn-github-qdrant-qdrant",
-    "contentHash": "37c6750756d656fedff5ab3274b75f1a08ad9b46e2f60ab366c7d6acf6345428",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-2FB7",
-    "timestamp": "2026-12-08T08:35:40.675Z",
-    "repository": "yshrsmz/BuildKonfig",
-    "learningId": "learn-github-yshrsmz-buildkonfig",
-    "contentHash": "c441f113a1913f20a03b287105175426cd479d9a5798daade090460e64995a63",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-5KIP",
     "timestamp": "2026-12-08T08:38:07.393Z",
     "repository": "aquasecurity/trivy",
@@ -7490,6 +7460,36 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "294082762ad1c4ca1528efae9340aa79f1d48a0278f5203834ed1e17cf6edb86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-5CNI",
+    "timestamp": "2026-12-09T21:57:26.478Z",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "c9dfb54d550a58f15b4d04621d3e8fda16e202058940b68f85bd30c1b1846883",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-5IAK",
+    "timestamp": "2026-12-09T21:57:33.788Z",
+    "repository": "midudev/preguntas-entrevista-react",
+    "learningId": "learn-github-midudev-preguntas-entrevista-react",
+    "contentHash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

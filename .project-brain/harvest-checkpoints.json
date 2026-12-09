@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T21:46:54.841Z",
+  "last_updated": "2026-12-09T21:57:33.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
-      "verified_at": "2026-12-05T05:37:28.220Z",
+      "content_hash": "c9dfb54d550a58f15b4d04621d3e8fda16e202058940b68f85bd30c1b1846883",
+      "verified_at": "2026-12-09T21:57:26.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T05:37:28.220Z"
+      "last_updated": "2026-12-09T21:57:26.491Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -7701,14 +7701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-midudev-preguntas-entrevista-react",
-      "content_hash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
-      "verified_at": "2026-12-06T22:46:33.058Z",
+      "content_hash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
+      "verified_at": "2026-12-09T21:57:33.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:46:33.058Z"
+      "last_updated": "2026-12-09T21:57:33.802Z"
     },
     "Orange-Cyberdefense/GOAD": {
       "repository": "Orange-Cyberdefense/GOAD",

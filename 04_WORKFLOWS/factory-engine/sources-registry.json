@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T21:46:58.427Z",
-    "lastVerified": "2026-12-09T21:46:58.427Z",
+    "lastChecked": "2026-12-09T21:57:38.083Z",
+    "lastVerified": "2026-12-09T21:57:38.083Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -244,9 +244,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T21:12:42.049Z",
+    "lastChecked": "2026-12-09T21:57:38.074Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T21:12:42.049Z"
+    "lastVerified": "2026-12-09T21:57:38.074Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -372,12 +372,12 @@
     "officialUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T05:37:27.209Z",
-    "lastVerified": "2026-12-05T05:37:27.209Z",
+    "lastChecked": "2026-12-09T21:57:25.565Z",
+    "lastVerified": "2026-12-09T21:57:25.565Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "6e6950ec6a2665bb9e90a26b21fa2dc760ff7e8bc8dbdcee7831513cbb36f693",
+    "contentHash": "c9dfb54d550a58f15b4d04621d3e8fda16e202058940b68f85bd30c1b1846883",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -952,9 +952,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-09T16:14:32.623Z",
+    "lastChecked": "2026-12-09T21:57:33.037Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-09T16:14:32.623Z"
+    "lastVerified": "2026-12-09T21:57:33.037Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -1771,12 +1771,12 @@
     "lastVerified": "2026-12-09T13:59:51.386Z"
   },
   "loft-sh-vcluster": {
-    "name": "loft-sh/vcluster",
+    "name": "vcluster",
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T23:06:18.364Z",
-    "lastVerified": "2026-12-08T23:06:18.364Z",
+    "lastChecked": "2026-12-09T21:57:30.552Z",
+    "lastVerified": "2026-12-09T21:57:30.552Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
@@ -1785,7 +1785,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d2308aec"
   },
   "zama-ai-tfhe-rs": {
     "name": "zama-ai/tfhe-rs",
@@ -4340,9 +4341,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-08T21:14:12.939Z",
+    "lastChecked": "2026-12-09T21:57:35.742Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-08T21:14:12.939Z"
+    "lastVerified": "2026-12-09T21:57:35.742Z"
   },
   "chmln-sd": {
     "name": "sd",
@@ -4373,14 +4374,14 @@
     "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
     "sourceType": "github",
     "technology": "Astro",
-    "lastChecked": "2026-12-06T22:46:31.515Z",
-    "lastVerified": "2026-12-06T22:46:31.515Z",
+    "lastChecked": "2026-12-09T21:57:32.703Z",
+    "lastVerified": "2026-12-09T21:57:32.703Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-midudev-preguntas-entrevista-react",
-    "contentHash": "6871cabbefb2e616e07dbf2f94086c7204eb31ffcb205629a111a2f17421b8e6",
+    "contentHash": "20ea4464119d23585f950f5344d5f1810b046cecd9ba67d7753c6445823b0d39",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5692,9 +5693,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-08T14:23:00.231Z",
+    "lastChecked": "2026-12-09T21:57:23.017Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-08T14:23:00.231Z"
+    "lastVerified": "2026-12-09T21:57:23.017Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",

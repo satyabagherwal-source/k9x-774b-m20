@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T21:46:54.837Z",
-  "total_cycles_completed": 16654,
-  "total_learnings_persisted": 16654,
-  "total_rules_promoted": 14324,
+  "last_updated": "2026-12-09T21:57:33.799Z",
+  "total_cycles_completed": 16656,
+  "total_learnings_persisted": 16656,
+  "total_rules_promoted": 14325,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:00:27.200Z",
-      "repository": "KORMo-VL/KORMo-Web-11B",
-      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:00:30.311Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:00:34.215Z",
       "repository": "MetrolistGroup/Metrolist",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T21:46:54.837Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:57:26.489Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T21:57:33.799Z",
+      "repository": "midudev/preguntas-entrevista-react",
+      "learningId": "learn-github-midudev-preguntas-entrevista-react",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

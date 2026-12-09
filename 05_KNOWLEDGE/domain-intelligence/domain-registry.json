@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T21:47:02.181Z",
+  "last_updated": "2026-12-09T21:57:41.788Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -16538,8 +16538,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "f4cf8a130116968cc944d3c50d29a85a694cb0ceed6dff7022d7300e6a9f5fad",
-      "created_at": "2026-12-09T21:02:30.569Z"
+      "content_hash": "886bdab52b4e8e15f153cdecc18d6288aafbc30ff66f8a6bf41fc702dec5d88c",
+      "created_at": "2026-12-09T21:57:41.788Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30487,8 +30487,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "45b329c65b084e9ae0095af638f325ebed62639c0a6a12be72c0cee1f93d63c1",
-      "created_at": "2026-12-05T05:37:28.590Z"
+      "content_hash": "59e121a4f35d2ae39b2c4fe5183cec3e4c7dc28f46bfcbd53641ed9d69018912",
+      "created_at": "2026-12-09T21:57:26.794Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -30505,8 +30505,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "048d37a758ef63bed3ee78dec58e6d924136419804ed5fbed9b361f75d4d793d",
-      "created_at": "2026-12-05T05:37:47.099Z"
+      "content_hash": "4d31150bef43247d46e41e40954daa68677a28bd2887605d5428e8061fd6ee8e",
+      "created_at": "2026-12-09T21:57:38.634Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -61917,8 +61917,8 @@
       "title": "Technical Construction Intelligence: midudev/preguntas-entrevista-react Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-technical-construction-intelligence-midudev-p.md",
       "repository": "midudev/preguntas-entrevista-react",
-      "content_hash": "0a75744d95f018b7a7c914175b8853da897b669f4e7b1e0929dc26377c1a43cf",
-      "created_at": "2026-12-06T22:46:33.559Z"
+      "content_hash": "fcdd2f7cee833fc07bde552d76cef626548f135520faacc309068fcd074a9b5d",
+      "created_at": "2026-12-09T21:57:34.379Z"
     },
     "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings": {
       "record_id": "domain_intelligence-technical-construction-intelligence-midudev-preguntas-entrevista-react-learnings",
@@ -61926,8 +61926,8 @@
       "title": "Technical Construction Intelligence: midudev-preguntas-entrevista-react-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-midudev-preguntas-entrevista-react-learnings-technical-construction-intelligence.md",
       "repository": "midudev-preguntas-entrevista-react-learnings",
-      "content_hash": "5fae03a726bbbfc42975c9d8070c80150df7f9d727faeb59f923f5ade8edb09f",
-      "created_at": "2026-12-06T22:46:42.740Z"
+      "content_hash": "4888c38d57040d9a61bb8cabd90a69f2a7734c8cc122057d48e25a8a710d3ece",
+      "created_at": "2026-12-09T21:57:40.367Z"
     },
     "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tursodatabase-libsql-core-invariants",
