@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:39:29.107Z",
+  "last_updated": "2026-12-09T20:50:11.271Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128663,6 +128663,48 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-74B050-buddy-list-fix-duplicate-and-missing-row.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-QOJS",
+      "directive_title": "close index join inner executors on panic",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "0c55bd87",
+      "staged_file": "11_INBOX/candidate-directives/CD-QOJS-close-index-join-inner-executors-on-panic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-QV2F",
+      "directive_title": "ui dependency updates; npm audit fix",
+      "source_repo": "openziti-zrok-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QV2F-ui-dependency-updates-npm-audit-fix.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-QT9R",
+      "directive_title": "executor: close index join inner executors on panic",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QT9R-executor-close-index-join-inner-executors-on-panic.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-0576AF",
+      "directive_title": "ui dependency updates; npm audit fix",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "openziti-zrok",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0576AF-ui-dependency-updates-npm-audit-fix.md",
       "staged_date": "2026-12-09"
     }
   ]

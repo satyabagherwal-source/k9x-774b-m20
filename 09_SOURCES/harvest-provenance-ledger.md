@@ -17654,3 +17654,6 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `1a3adfd4` | Multi-dimensional audit evidence | 2026-12-09T20:27:46.015Z |
 | `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-09T20:39:13.563Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `9a9ca4aa` | Multi-dimensional audit evidence | 2026-12-09T20:39:22.458Z |
+| `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-09T20:49:51.490Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `0c55bd87` | Multi-dimensional audit evidence | 2026-12-09T20:50:02.495Z |
+| `learn-github-openziti-zrok` | `https://github.com/openziti/zrok` | `dee52cf5` | Multi-dimensional audit evidence | 2026-12-09T20:50:03.633Z |

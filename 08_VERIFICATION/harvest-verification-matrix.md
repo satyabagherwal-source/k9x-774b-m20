@@ -17621,3 +17621,6 @@
 | `CYCLE-20261209-Y121` | `2026-12-09T20:27:46.009Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13220` | Yes (`21866fde...`) |
 | `CYCLE-20261209-CRKM` | `2026-12-09T20:39:13.558Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`a1aa8696...`) |
 | `CYCLE-20261209-CYFQ` | `2026-12-09T20:39:22.454Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13221` | Yes (`2db21725...`) |
+| `CYCLE-20261209-QFST` | `2026-12-09T20:49:51.485Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`5430a681...`) |
+| `CYCLE-20261209-QOAI` | `2026-12-09T20:50:02.490Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13222` | Yes (`677d971c...`) |
+| `CYCLE-20261209-QP64` | `2026-12-09T20:50:03.628Z` | `openziti/zrok` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13223` | Yes (`b4fc1a30...`) |

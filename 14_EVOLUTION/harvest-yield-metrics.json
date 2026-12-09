@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:39:22.463Z",
-  "total_cycles_completed": 16639,
-  "total_learnings_persisted": 16639,
-  "total_rules_promoted": 14316,
+  "last_updated": "2026-12-09T20:50:03.639Z",
+  "total_cycles_completed": 16642,
+  "total_learnings_persisted": 16642,
+  "total_rules_promoted": 14318,
   "history": [
-    {
-      "timestamp": "2026-12-09T06:03:43.182Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:14:04.744Z",
-      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T06:14:12.767Z",
-      "repository": "sceneview/sceneview",
-      "learningId": "learn-github-sceneview-sceneview",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:14:16.749Z",
       "repository": "trufflesecurity/trufflehog",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T20:39:22.463Z",
       "repository": "BuilderIO/builder",
       "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:49:51.496Z",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:50:02.501Z",
+      "repository": "pingcap/tidb",
+      "learningId": "learn-github-pingcap-tidb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:50:03.639Z",
+      "repository": "openziti/zrok",
+      "learningId": "learn-github-openziti-zrok",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

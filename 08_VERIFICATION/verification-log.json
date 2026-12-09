@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-Q06H",
-    "timestamp": "2026-12-08T07:02:02.345Z",
-    "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-    "contentHash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-QB2M",
-    "timestamp": "2026-12-08T07:02:16.462Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "6974e8546ce76442404675b4a0d999dc0a89f18bbb3f7d194c4925aeb2795d62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-3FRV",
-    "timestamp": "2026-12-08T07:12:29.083Z",
-    "repository": "HuggingFaceBio/Carbon-X",
-    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-    "contentHash": "8cfe03060aeff15d1780594845699b5f68ff35e2120b7c95888bc38071426bbc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-NQSQ",
     "timestamp": "2026-12-08T07:28:16.490Z",
     "repository": "Nanbeige/Nanbeige4.3-33B",
@@ -7490,6 +7445,51 @@
     "repository": "BuilderIO/builder",
     "learningId": "learn-github-builderio-builder",
     "contentHash": "2db21725f2904498c2a89257435e8191863694a891105a20c0ed8377757e26fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-QFST",
+    "timestamp": "2026-12-09T20:49:51.485Z",
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-QOAI",
+    "timestamp": "2026-12-09T20:50:02.490Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-QP64",
+    "timestamp": "2026-12-09T20:50:03.628Z",
+    "repository": "openziti/zrok",
+    "learningId": "learn-github-openziti-zrok",
+    "contentHash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

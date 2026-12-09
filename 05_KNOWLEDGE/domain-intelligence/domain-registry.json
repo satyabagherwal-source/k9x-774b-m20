@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T20:39:29.407Z",
-  "total_records": 3742,
+  "last_updated": "2026-12-09T20:50:11.523Z",
+  "total_records": 3744,
   "domains": {
     "A": {
       "total": 38,
@@ -2190,7 +2190,7 @@
       ]
     },
     "H": {
-      "total": 950,
+      "total": 952,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3141,7 +3141,9 @@
         "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva",
         "DOM-H-F3FB48D1",
         "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor"
+        "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor",
+        "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants"
       ]
     },
     "I": {
@@ -13790,8 +13792,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "304c5c2c711010b7d9c462c570291afcc83b0df75b9d08c7e219c7c8939289aa",
-      "created_at": "2026-12-08T21:56:11.515Z"
+      "content_hash": "3290dceb71ab88c5ea8a6206fca81077189fe18ca4dfbaa71e6c1ef5e5aad8e7",
+      "created_at": "2026-12-09T20:50:03.157Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13859,8 +13861,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "26aa3e9a817be56db3f60b89412799dd3de34b842805f11de7ec636bc1e6375b",
-      "created_at": "2026-12-08T21:56:20.876Z"
+      "content_hash": "16314f5f7876a6e10e724da0b1c8eaaf40f0d53101936ed8e428378b9a6eeaef",
+      "created_at": "2026-12-09T20:50:09.212Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -52753,8 +52755,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-      "content_hash": "a2e6a12cc14a7f4769255f2468bf854327a8976e083fb980776ff81257af45f0",
-      "created_at": "2026-12-05T04:31:06.011Z"
+      "content_hash": "f53db4dedd8d16d6aa008e9be961056270c863a7ba4c99dadba328210b391380",
+      "created_at": "2026-12-09T20:49:51.791Z"
     },
     "DOM-D-83164F17": {
       "record_id": "DOM-D-83164F17",
@@ -52804,8 +52806,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
-      "content_hash": "70856ce7f85185d03889ec7d6c54e87939fdd55527de2ef3a1e959721c84d288",
-      "created_at": "2026-12-05T04:31:23.577Z"
+      "content_hash": "dde061f350ad1e52ae4f291d46f32a9860d8b0123bf18e65b668fecdda59799e",
+      "created_at": "2026-12-09T20:50:07.709Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
@@ -65595,6 +65597,24 @@
       "repository": "hf-nanbeige-nanbeige4.3-3b-learnings",
       "content_hash": "7f8041070e33bf1e4d1429887981d0053f34e53c9a5c2ad991e2eb3dccdce399",
       "created_at": "2026-12-09T20:15:22.926Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openziti/zrok Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openziti-zrok-technical-construction-intelligence-openziti-zrok-core-invariants.md",
+      "repository": "openziti/zrok",
+      "content_hash": "2e267a17f99f0de899d53100a086fe47a1af843257358884994d36637554dd71",
+      "created_at": "2026-12-09T20:50:04.186Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-openziti-zrok-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: openziti-zrok-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openziti-zrok-learnings-technical-construction-intelligence-openziti-zrok-learni.md",
+      "repository": "openziti-zrok-learnings",
+      "content_hash": "54c0d1289544d77d644b34e84de84879588adf0f778e5a2de969d71171ff96a7",
+      "created_at": "2026-12-09T20:50:11.523Z"
     }
   }
 }

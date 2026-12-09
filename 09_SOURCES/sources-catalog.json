@@ -2213,10 +2213,10 @@
     "repository": "openziti/zrok",
     "platform": "github",
     "sourceUrl": "https://github.com/openziti/zrok",
-    "sourceVersion": "d8e5316d",
+    "sourceVersion": "dee52cf5",
     "license": "Apache-2.0",
-    "contentHash": "dabb4604d2657a7ca9ad91de59950f11e692bad43d8d8707cab5636913e888dd",
-    "lastHarvestedAt": "2026-11-19T18:06:25.650Z",
+    "contentHash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
+    "lastHarvestedAt": "2026-12-09T20:50:03.633Z",
     "learningId": "learn-github-openziti-zrok"
   },
   "crate-crate": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "32438d05",
+    "sourceVersion": "0c55bd87",
     "license": "Apache-2.0",
-    "contentHash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
-    "lastHarvestedAt": "2026-12-08T21:56:10.952Z",
+    "contentHash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
+    "lastHarvestedAt": "2026-12-09T20:50:02.495Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -13755,8 +13755,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
     "sourceVersion": "hf-mistralai-mistral-multimodal-embed-1b",
     "license": "Open-Source",
-    "contentHash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
-    "lastHarvestedAt": "2026-12-05T04:31:05.634Z",
+    "contentHash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
+    "lastHarvestedAt": "2026-12-09T20:49:51.490Z",
     "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b"
   },
   "hf-poseljacob-inkling-2-mini-tweet-v5": {

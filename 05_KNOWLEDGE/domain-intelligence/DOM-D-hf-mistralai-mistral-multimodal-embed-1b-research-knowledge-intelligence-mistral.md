@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
   "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T04:31:06.010Z",
+  "timestamp": "2026-12-09T20:49:51.790Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mistralai/Mistral-Multimodal-Embed-1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B) (Revision: `hf-mistral`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T04:31:06.010Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T20:49:51.790Z`  
 > **Learning ID**: `learn-huggingface-mistralai-mistral-multimodal-embed-1b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T04:31:04.654Z  
+> **Harvest Timestamp**: 2026-12-09T20:49:50.605Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6338 downloads | 507 likes
+- **Stars / Engagement**: 10785 downloads | 853 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T20:39:22.467Z",
+  "last_updated": "2026-12-09T20:50:03.643Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3456,14 +3456,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-openziti-zrok",
-      "content_hash": "dabb4604d2657a7ca9ad91de59950f11e692bad43d8d8707cab5636913e888dd",
-      "verified_at": "2026-11-19T18:06:25.683Z",
+      "content_hash": "b4fc1a30cf37dee0b81ecb30a8831b7ea840a64ccd79a5e7b1241606077816c8",
+      "verified_at": "2026-12-09T20:50:03.642Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-19T18:06:25.683Z"
+      "last_updated": "2026-12-09T20:50:03.642Z"
     },
     "crate/crate": {
       "repository": "crate/crate",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "f5a88d02782bddb0ff8dc24e60fa3391bb4dd16dd1fccf7b83f73df8dc86b5da",
-      "verified_at": "2026-12-08T21:56:10.959Z",
+      "content_hash": "677d971c24d748005ce9db626ed216b5d58baa4f9b8a30a089cd3445cacf1e32",
+      "verified_at": "2026-12-09T20:50:02.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:56:10.959Z"
+      "last_updated": "2026-12-09T20:50:02.504Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -20796,14 +20796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "41b5b8a2f6d1e73a6d00647ad527efdf2ab81aa6c5a2e1d83f43b6f8f10016f6",
-      "verified_at": "2026-12-05T04:31:05.645Z",
+      "content_hash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
+      "verified_at": "2026-12-09T20:49:51.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:31:05.645Z"
+      "last_updated": "2026-12-09T20:49:51.499Z"
     },
     "poseljacob/Inkling-2-Mini-tweet-v5": {
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
