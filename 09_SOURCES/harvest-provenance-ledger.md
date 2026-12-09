@@ -17379,3 +17379,5 @@ Every entry in this ledger must capture:
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `6e002f82` | Multi-dimensional audit evidence | 2026-12-09T03:08:08.425Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `7e66adba` | Multi-dimensional audit evidence | 2026-12-09T03:08:17.315Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `42c40ce6` | Multi-dimensional audit evidence | 2026-12-09T03:08:17.493Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-09T03:19:27.689Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `6d104ccd` | Multi-dimensional audit evidence | 2026-12-09T03:19:36.022Z |

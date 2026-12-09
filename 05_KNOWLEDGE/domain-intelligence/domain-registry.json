@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T03:08:27.289Z",
+  "last_updated": "2026-12-09T03:19:42.641Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -16563,8 +16563,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-research-knowledge-intelligence-deepseek-ai-deepsee.md",
       "repository": "deepseek-ai/DeepSeek-V3.2",
-      "content_hash": "de9441ee084c28547f2e668390f6f77fe6cd3388f6f5c31d9c3c2731d02ebc31",
-      "created_at": "2026-11-29T18:11:00.027Z"
+      "content_hash": "14df3d9294a9b89a9a98b444cc0f29a84d08ab16e6c8f281447a892076c31747",
+      "created_at": "2026-12-09T03:19:27.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-community-gpt2-core-invariants",
@@ -16632,8 +16632,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-2-learnings-research-knowledge-intelligence-hf-deepse.md",
       "repository": "hf-deepseek-ai-deepseek-v3.2-learnings",
-      "content_hash": "a5e05f85e85c26c7cf1cc57c13845866283f9a5d1f73ee3355bba02d650dbbf0",
-      "created_at": "2026-11-29T18:11:13.068Z"
+      "content_hash": "7a97b0a8b2a1dc098794d487720a8b63e4c59dc6d801f2fb98ebe4d5da8ed9aa",
+      "created_at": "2026-12-09T03:19:40.124Z"
     },
     "DOM-D-E4E3EE21": {
       "record_id": "DOM-D-E4E3EE21",
@@ -34788,8 +34788,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "fd881b8ee6941fcb193b7ad65194eafd85a9516f99f686b549a71850f81f361d",
-      "created_at": "2026-12-09T02:33:57.035Z"
+      "content_hash": "00dedf72be0db1b01e6b074ce2d898604502a7ce04fa66460600edd558772692",
+      "created_at": "2026-12-09T03:19:42.641Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -42688,8 +42688,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "43f8b857ee4470e35a4add9fb50056347c472efff3a854b1be0f5eabf14c8413",
-      "created_at": "2026-12-08T03:33:59.702Z"
+      "content_hash": "a31216f1d4f7d89a48f7a1edbaf360995e694eef424c59290c62d7edc17fa4f3",
+      "created_at": "2026-12-09T03:19:36.622Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42697,8 +42697,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "2a662a784b27dc7bc7a7b6e71e25d9cf6d2ddb2d476717d8c6b76f8c39beff6b",
-      "created_at": "2026-12-08T03:34:05.794Z"
+      "content_hash": "168548ba2bd01d4d1097e4ee15bf61362031944cbcadcfbd0cb39bf17c5e7ba6",
+      "created_at": "2026-12-09T03:19:41.208Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",

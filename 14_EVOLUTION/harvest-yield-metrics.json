@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:08:17.502Z",
-  "total_cycles_completed": 16393,
-  "total_learnings_persisted": 16393,
+  "last_updated": "2026-12-09T03:19:36.095Z",
+  "total_cycles_completed": 16395,
+  "total_learnings_persisted": 16395,
   "total_rules_promoted": 14121,
   "history": [
-    {
-      "timestamp": "2026-12-08T13:21:47.821Z",
-      "repository": "LiquidAI/LFM3-VL-2B",
-      "learningId": "learn-huggingface-liquidai-lfm3-vl-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T13:21:57.014Z",
-      "repository": "react/react-native",
-      "learningId": "learn-github-react-react-native",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T13:22:00.421Z",
       "repository": "projectdiscovery/nuclei",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:19:27.695Z",
+      "repository": "deepseek-ai/DeepSeek-V3.2",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T03:19:36.095Z",
+      "repository": "kumahq/kuma",
+      "learningId": "learn-github-kumahq-kuma",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

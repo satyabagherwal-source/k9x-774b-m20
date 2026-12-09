@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:08:26.928Z",
+  "last_updated": "2026-12-09T03:19:42.402Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123950,11 +123950,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-L356",
+      "id": "CD-7XOF",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-L356-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7XOF-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -125199,6 +125199,37 @@
       "source_repo": "electron-electron",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2A537B-crash-when-calling-a-removed-subframe-s-.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-7T14",
+      "directive_title": "allow TLS 1.3 on the ADS connection",
+      "source_repo": "kumahq/kuma",
+      "source_commit": "6d104ccd",
+      "staged_file": "11_INBOX/candidate-directives/CD-7T14-allow-tls-1-3-on-the-ads-connection.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7WK0",
+      "directive_title": "xds): allow TLS 1.3 on the ADS connection",
+      "source_repo": "kumahq-kuma-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7WK0-xds-allow-tls-1-3-on-the-ads-connection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C90063",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C90063-benchmark-accept-pdf-detail-with-hidden-.md",
       "staged_date": "2026-12-09"
     }
   ]

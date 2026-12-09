@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-RBON",
-    "timestamp": "2026-12-07T07:15:23.495Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "3a3742af882de4f3b5e7ed280870fa0d74286f7ac8d8295fc49fdb5e599d8d66",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-RCUW",
-    "timestamp": "2026-12-07T07:15:25.016Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "532f15a3ef3db33122cfdb9ab0ab18837f82d822c29350a462a90ac8caf0d8f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-REHE",
     "timestamp": "2026-12-07T07:15:27.122Z",
     "repository": "lancedb/lancedb",
@@ -7492,6 +7462,36 @@
     "contentHash": "0c70bba72a2ade81af1eff7f42a6e9afa86e8dd5c24df32e7f74e1bee1c800da",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-7MBO",
+    "timestamp": "2026-12-09T03:19:27.684Z",
+    "repository": "deepseek-ai/DeepSeek-V3.2",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "7ef4be55f665a1a921087de8f5f78042701d8d93f80725062f10724831203e27",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-7SR6",
+    "timestamp": "2026-12-09T03:19:36.018Z",
+    "repository": "kumahq/kuma",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "e5cb31093f2d196ece24918ceb74a7d6e8c3cabc78c5109572089cfaf17c2dfa",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

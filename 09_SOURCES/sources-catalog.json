@@ -3333,10 +3333,10 @@
     "repository": "kumahq/kuma",
     "platform": "github",
     "sourceUrl": "https://github.com/kumahq/kuma",
-    "sourceVersion": "38ff425a",
+    "sourceVersion": "6d104ccd",
     "license": "Apache-2.0",
-    "contentHash": "bdf59eb4a49fef161e8903cdcc326c7fd273fc81f953d13d8c9c73e492a8a4d0",
-    "lastHarvestedAt": "2026-12-08T03:33:59.121Z",
+    "contentHash": "e5cb31093f2d196ece24918ceb74a7d6e8c3cabc78c5109572089cfaf17c2dfa",
+    "lastHarvestedAt": "2026-12-09T03:19:36.022Z",
     "learningId": "learn-github-kumahq-kuma"
   },
   "cilium-cilium": {
@@ -12565,8 +12565,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3.2",
     "license": "Open-Source",
-    "contentHash": "f4affed258652ddc9b8258978115745059fcbc3e114811b18709062d5c93f1a3",
-    "lastHarvestedAt": "2026-12-04T12:48:23.930Z",
+    "contentHash": "7ef4be55f665a1a921087de8f5f78042701d8d93f80725062f10724831203e27",
+    "lastHarvestedAt": "2026-12-09T03:19:27.689Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2"
   },
   "hf-higurashi-ai-haru-4b": {

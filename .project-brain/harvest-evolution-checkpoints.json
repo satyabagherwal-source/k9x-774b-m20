@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T03:08:27.951Z",
+  "last_updated": "2026-12-09T03:19:43.272Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-09T02:33:56.120Z",
+      "processed_at": "2026-12-09T03:19:41.682Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -718,7 +718,7 @@
       "staged_for_review": 1
     },
     "kumahq-kuma-learnings.md": {
-      "processed_at": "2026-12-08T03:34:03.533Z",
+      "processed_at": "2026-12-09T03:19:40.415Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2543,8 +2543,8 @@
       "staged_for_review": 1
     },
     "hf-deepseek-ai-deepseek-v3.2-learnings.md": {
-      "processed_at": "2026-12-04T12:48:56.331Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-09T03:19:39.791Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-openai-community-gpt2-learnings.md": {
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9105,
+  "total_dossiers_evaluated": 9108,
   "total_canonical_promoted": 827,
-  "total_staged_for_review": 6839
+  "total_staged_for_review": 6841
 }

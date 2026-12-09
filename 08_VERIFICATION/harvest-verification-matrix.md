@@ -17346,3 +17346,5 @@
 | `CYCLE-20261209-T277` | `2026-12-09T03:08:08.419Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13036` | Yes (`ebda28e4...`) |
 | `CYCLE-20261209-T924` | `2026-12-09T03:08:17.308Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13037` | Yes (`87d1bb07...`) |
 | `CYCLE-20261209-T971` | `2026-12-09T03:08:17.485Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13038` | Yes (`0c70bba7...`) |
+| `CYCLE-20261209-7MBO` | `2026-12-09T03:19:27.684Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`7ef4be55...`) |
+| `CYCLE-20261209-7SR6` | `2026-12-09T03:19:36.018Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`e5cb3109...`) |
