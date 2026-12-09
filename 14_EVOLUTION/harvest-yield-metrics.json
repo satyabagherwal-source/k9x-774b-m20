@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:44:49.766Z",
-  "total_cycles_completed": 16420,
-  "total_learnings_persisted": 16420,
-  "total_rules_promoted": 14137,
+  "last_updated": "2026-12-09T04:55:41.875Z",
+  "total_cycles_completed": 16422,
+  "total_learnings_persisted": 16422,
+  "total_rules_promoted": 14138,
   "history": [
-    {
-      "timestamp": "2026-12-08T15:19:31.522Z",
-      "repository": "nolabs-ai/nono",
-      "learningId": "learn-github-nolabs-ai-nono",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:31:56.734Z",
-      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T15:32:11.884Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T04:44:49.766Z",
       "repository": "MariaDB/server",
       "learningId": "learn-github-mariadb-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:55:24.851Z",
+      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:55:41.875Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

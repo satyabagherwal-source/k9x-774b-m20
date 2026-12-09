@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:44:58.737Z",
+  "last_updated": "2026-12-09T04:55:49.483Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-09T02:12:05.659Z",
+      "processed_at": "2026-12-09T04:55:48.196Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -933,7 +933,7 @@
       "staged_for_review": 1
     },
     "vespa-engine-vespa-learnings.md": {
-      "processed_at": "2026-12-08T03:23:36.607Z",
+      "processed_at": "2026-12-09T04:55:46.612Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3278,7 +3278,7 @@
       "staged_for_review": 1
     },
     "hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md": {
-      "processed_at": "2026-12-04T15:08:54.088Z",
+      "processed_at": "2026-12-09T04:55:45.934Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4633,7 +4633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9129,
+  "total_dossiers_evaluated": 9132,
   "total_canonical_promoted": 827,
-  "total_staged_for_review": 6856
+  "total_staged_for_review": 6858
 }

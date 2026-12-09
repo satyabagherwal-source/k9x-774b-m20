@@ -17373,3 +17373,5 @@
 | `CYCLE-20261209-92ZN` | `2026-12-09T04:44:34.787Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`c5c0fd7d...`) |
 | `CYCLE-20261209-942E` | `2026-12-09T04:44:36.182Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13051` | Yes (`d8bba2ce...`) |
 | `CYCLE-20261209-9EJC` | `2026-12-09T04:44:49.752Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13052` | Yes (`3a892490...`) |
+| `CYCLE-20261209-N0KM` | `2026-12-09T04:55:24.838Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`1549350d...`) |
+| `CYCLE-20261209-NDPJ` | `2026-12-09T04:55:41.863Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13053` | Yes (`b1337d1f...`) |

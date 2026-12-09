@@ -17406,3 +17406,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-09T04:44:34.794Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `67ab2493` | Multi-dimensional audit evidence | 2026-12-09T04:44:36.189Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `5b2ca26d` | Multi-dimensional audit evidence | 2026-12-09T04:44:49.758Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-09T04:55:24.844Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `7a570336` | Multi-dimensional audit evidence | 2026-12-09T04:55:41.868Z |

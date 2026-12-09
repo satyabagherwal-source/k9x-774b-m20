@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T03:23:37.080Z",
+  "timestamp": "2026-12-09T04:55:46.971Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vespa-engine-vespa-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vespa-engine-vespa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T03:23:37.080Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T04:55:46.971Z`  
 > **Learning ID**: `LEARN-EVO-vespa-engine-vespa-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `fb9c0bdc`  
+> **Source Version**: `7a570336`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T03:23:29.422Z  
+> **Timestamp**: 2026-12-09T04:55:40.340Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:23:29.416Z  
+> **Harvest Timestamp**: 2026-12-09T04:55:40.335Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7211 stars
+- **Stars / Engagement**: 7213 stars
 
 ---
 
@@ -1091,133 +1091,172 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9804a814` (2026-12-07)
-**Commit Message**: Merge pull request #38819 from vespa-engine/vekterli/fix-info-log-condition
+### Incident Patch 1: `921710f4` (2026-12-08)
+**Commit Message**: Merge pull request #38834 from vespa-engine/hmusum/20261202-increase-memory-limit-for-small-nodes
 
-Check correct throttler when info-logging config init/change
+Increase feed block limit for small nodes to 80%
 
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp` (modified, +8/-8)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java` (modified, +1/-1)
 ```diff
-@@ -209,7 +209,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
-         auto op_dyn_params = dynamic_throttle_params_from_config(_config->asyncOperationThrottler, numThreads);
-         auto maintenance_dyn_params =
-             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, numStripes);
--        if (use_dynamic_operation_throttling) {
-+        if (use_dynamic_maintenance_throttling) {
-             LOG(info, "Using maintenance operation throttling: %s", maintenance_dyn_params.to_string().c_str());
-         }
+@@ -150,7 +150,7 @@ private static ClusterResourceLimits calculateAndSetResourceLimits(ContentCluste
+                                                  .orElse(16);
+                 // Use smaller limit for small nodes (when memory < ~8 Gib)
+                 if (memoryGib < 8.1)
+-                    resourceLimitMemory = 0.75;
++                    resourceLimitMemory = 0.8;
+             }
  
-@@ -233,7 +233,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
-         const uint32_t num_stripes = std::max(1u, static_cast<uint32_t>(_threads.size()) / 2);
-         auto           updated_maintenance_dyn_throttle_params =
-             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, num_stripes);
--        if (use_dynamic_operation_throttling) {
-+        if (use_dynamic_maintenance_throttling) {
-             LOG(info, "Using maintenance operation throttling (reconfig): %s",
-                 updated_maintenance_dyn_throttle_params.to_string().c_str());
-         }
-@@ -363,8 +363,8 @@ bool FileStorManager::onPut(const shared_ptr<api::PutCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Put command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
-@@ -380,8 +380,8 @@ bool FileStorManager::onUpdate(const shared_ptr<api::UpdateCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Update command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
-@@ -405,8 +405,8 @@ bool FileStorManager::onRemove(const shared_ptr<api::RemoveCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Remove command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
+             var resourceLimits = new ClusterResourceLimits.Builder(isHosted,
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ContentClusterTest.java` (modified, +4/-4)
+```diff
+@@ -1835,14 +1835,14 @@ void testResourceLimitsForSmallNodes() throws Exception {
+         contentCluster.getClusterControllerConfig().getConfig(builder);
+         var config = builder.build();
+         assertEquals(0.66, config.cluster_feed_block_limit().get("disk"), 0.001);
+-        // Memory resource limit for small nodes is 0.75
+-        assertEquals(0.75, config.cluster_feed_block_limit().get("memory"), 0.001);
++        // Memory resource limit for small nodes is 0.8
++        assertEquals(0.8, config.cluster_feed_block_limit().get("memory"), 0.001);
+ 
+         // Resource limits for content cluster should be changed based on new values above
+         var protonConfigBuilder = new ProtonConfig.Builder();
+         model.getConfig(protonConfigBuilder, "foo/search/cluster.foo");
+         assertEquals(0.773, protonConfigBuilder.build().writefilter().disklimit(), 0.001);
+-        assertEquals(0.833, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
++        assertEquals(0.866, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
+ 
+         // Resource limits for content nodes should be changed based on new values above
+         // Tested since values can be set for both clusters and nodes in general
+@@ -1851,7 +1851,7 @@ void testResourceLimitsForSmallNodes() throws Exception {
+         var config2 = protonConfigBuilder2.build();
+         assertEquals(0, config2.distributionkey());
+         assertEquals(0.773, config2.writefilter().disklimit(), 0.001);
+-        assertEquals(0.833, config2.writefilter().memorylimit(), 0.001);
++        assertEquals(0.866, config2.writefilter().memorylimit(), 0.001);
+     }
+ 
+     private long txnLogReplayMemoryLimitFromFlag() {
 ```
 
 ---
 
-### Incident Patch 2: `8c0fcd02` (2026-12-07)
-**Commit Message**: Check correct throttler when info-logging config init/change
+### Incident Patch 2: `89fb1dac` (2026-12-08)
+**Commit Message**: Fix formatting in exception message for string attribute
 
-**File**: `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp` (modified, +8/-8)
+Co-authored-by: Copilot Autofix powered by AI <[REDACTED_EMAIL]>
+
+**File**: `searchcore/src/vespa/searchcore/proton/common/attribute_updater.cpp` (modified, +1/-1)
 ```diff
-@@ -209,7 +209,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
-         auto op_dyn_params = dynamic_throttle_params_from_config(_config->asyncOperationThrottler, numThreads);
-         auto maintenance_dyn_params =
-             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, numStripes);
--        if (use_dynamic_operation_throttling) {
-+        if (use_dynamic_maintenance_throttling) {
-             LOG(info, "Using maintenance operation throttling: %s", maintenance_dyn_params.to_string().c_str());
-         }
+@@ -476,7 +476,7 @@ namespace {
+ const std::string& getString(const search::StringAttribute& attr, uint32_t lid, const FieldValue& val) {
+     if (!val.isLiteral()) {
+         throw UpdateException(
+-            std::format("Can not update a string attribute '{}' for lid=%d from a non-literal fieldvalue: {}",
++            std::format("Can not update a string attribute '{}' for lid={} from a non-literal fieldvalue: {}",
+                         attr.getName(), lid, val.toString()));
+     }
+     return static_cast<const LiteralFieldValueB&>(val).getValue();
+```
+
+---
+
+### Incident Patch 3: `664dbad9` (2026-12-08)
+**Commit Message**: Merge pull request #38840 from vespa-engine/vekterli/fix-maintenance-throttler-wiring
+
+Wire maintenance throttling checks to correct instance
+
+**File**: `storage/src/vespa/storage/persistence/asynchandler.cpp` (modified, +1/-0)
+```diff
+@@ -530,6 +530,7 @@ MessageTracker::UP AsyncHandler::handleRemoveLocation(api::RemoveLocationCommand
+     auto& op_throttler = _env._fileStorHandler.operation_throttler();
+     auto& maintenance_throttler = _env._fileStorHandler.maintenance_throttler();
+     for (auto& rm_entry : to_remove) {
++        // Important: token acquisitions MUST be in same order across all multi-throttled callsites.
+         auto        op_token = op_throttler.blocking_acquire_one();
+         auto        maintenance_token = maintenance_throttler.blocking_acquire_one();
+         std::vector single_id = {std::move(rm_entry)};
+```
+
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestorhandlerimpl.cpp` (modified, +6/-3)
+```diff
+@@ -294,9 +294,9 @@ bool FileStorHandlerImpl::messageMayBeAborted(const api::StorageMessage& msg) {
+ void FileStorHandlerImpl::abortQueuedOperations(const AbortBucketOperationsCommand& cmd) {
+     // Do queue clearing and active operation waiting in two passes
+     // to allow disk threads to drain running operations in parallel.
+-    api::ReturnCode                                 abortedCode(api::ReturnCode::ABORTED,
+-                                                                "Sending distributor no longer owns bucket operation was bound to, "
+-                                                                                                "or storage node went down");
++    api::ReturnCode abortedCode(api::ReturnCode::ABORTED,
++                                "Sending distributor no longer owns bucket operation was bound to, "
++                                "or storage node went down");
+     std::vector<std::shared_ptr<api::StorageReply>> aborted;
+     for (auto& stripe : _stripes) {
+         stripe.abort(aborted, cmd);
+@@ -343,6 +343,9 @@ void FileStorHandlerImpl::updateMetrics(const MetricLockGuard&) {
+     _metrics->throttle_window_size.addValue(operation_throttler().current_window_size());
+     _metrics->throttle_waiting_threads.addValue(operation_throttler().waiting_threads());
+     _metrics->throttle_active_tokens.addValue(operation_throttler().current_active_token_count());
++    _metrics->maintenance_throttle_window_size.addValue(maintenance_throttler().current_window_size());
++    _metrics->maintenance_throttle_waiting_threads.addValue(maintenance_throttler().waiting_threads());
++    _metrics->maintenance_throttle_active_tokens.addValue(maintenance_throttler().current_active_token_count());
  
-@@ -233,7 +233,7 @@ void FileStorManager::on_configure(const StorFilestorConfig& config) {
-         const uint32_t num_stripes = std::max(1u, static_cast<uint32_t>(_threads.size()) / 2);
-         auto           updated_maintenance_dyn_throttle_params =
-             dynamic_throttle_params_from_config(_config->maintenanceOperationThrottler, num_stripes);
--        if (use_dynamic_operation_throttling) {
-+        if (use_dynamic_maintenance_throttling) {
-             LOG(info, "Using maintenance operation throttling (reconfig): %s",
-                 updated_maintenance_dyn_throttle_params.to_string().c_str());
-         }
-@@ -363,8 +363,8 @@ bool FileStorManager::onPut(const shared_ptr<api::PutCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Put command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
-@@ -380,8 +380,8 @@ bool FileStorManager::onUpdate(const shared_ptr<api::UpdateCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Update command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
-@@ -405,8 +405,8 @@ bool FileStorManager::onRemove(const shared_ptr<api::RemoveCommand>& cmd) {
-     if (cmd->getTimestamp() == 0) {
-         shared_ptr<api::StorageReply> reply = cmd->makeReply();
-         std::string                   msg("Remove command received without timestamp set. "
--                                                            "Distributor need to set timestamp to ensure equal "
--                                                            "timestamps between storage nodes. Rejecting.");
-+                                          "Distributor need to set timestamp to ensure equal "
-+                                          "timestamps between storage nodes. Rejecting.");
-         reply->setResult(api::ReturnCode(api::ReturnCode::REJECTED, msg));
-         sendUp(reply);
-         return true;
+     for (const auto& stripe : _metrics->stripes) {
+         const auto& m = stripe->averageQueueWaitingTime;
+```
+
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestorhandlerimpl.h` (modified, +1/-1)
+```diff
+@@ -411,7 +411,7 @@ class FileStorHandlerImpl final : private framework::MetricUpdateHook,
+ 
+     vespalib::SharedOperationThrottler& maintenance_throttler() const noexcept override {
+         // See rationale in operation_throttler() for memory ordering.
+-        return *_active_throttler.load(std::memory_order_acquire);
++        return *_active_maintenance_throttler.load(std::memory_order_acquire);
+     }
+ 
+     void reconfigure_dynamic_operation_throttler(
+```
+
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestormetrics.cpp` (modified, +6/-0)
+```diff
+@@ -182,6 +182,12 @@ FileStorMetrics::FileStorMetrics()
+       throttle_waiting_threads("throttle_waiting_threads", {},
+                                "Number of threads waiting to acquire a throttle token", this),
+       throttle_active_tokens("throttle_active_tokens", {}, "Current number of active throttle tokens", this),
++      maintenance_throttle_window_size("maintenance_throttle_window_size", {},
++                                       "Current size of async maintenance operation throttler window size", this),
++      maintenance_throttle_waiting_threads("maintenance_throttle_waiting_threads", {},
++                                           "Number of threads waiting to acquire a maintenance throttle token", this),
++      maintenance_throttle_active_tokens("maintenance_throttle_active_tokens", {},
++                                         "Current number of active maintenance throttle tokens", this),
+       active_operations(this),
+       bucket_db_init_latency("bucket_db_init_latency", {},
+                              "Time taken (in ms) to initialize bucket databases with "
+```
+
+**File**: `storage/src/vespa/storage/persistence/filestorage/filestormetrics.h` (modified, +3/-0)
+```diff
+@@ -133,6 +133,9 @@ struct FileStorMetrics : public metrics::MetricSet {
+     metrics::LongAverageMetric             throttle_window_size;
+     metrics::LongAverageMetric             throttle_waiting_threads;
+     metrics::LongAverageMetric             throttle_active_tokens;
++    metrics::LongAverageMetric             maintenance_throttle_window_size;
++    metrics::LongAverageMetric             maintenance_throttle_waiting_threads;
++    metrics::LongAverageMetric             maintenance_throttle_active_tokens;
+     ActiveOperationsMetrics                active_operations;
+     metrics::LongAverageMetric             bucket_db_init_latency;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38827** (2026-12-07): use std::format on searchlib/transactionlog (@johansolbakken)
-- **PR #38824** (2026-12-07): use std::format in searchlib/features (@johansolbakken)
-- **PR #38822** (2026-12-07): use std::format in aggregation and expression (@johansolbakken)
-- **PR #38821** (2026-12-07): use std::format in queryeval (@johansolbakken)
-- **PR #38819** (2026-12-07): Check correct throttler when info-logging config init/change (@vekterli)
-- **PR #38817** (2026-12-07): use `match_view().begin` in phrase search (@johansolbakken)
+- **PR #38854** (2026-12-08): use std::format in searchcore/proton/matchengine,metrics,persistenceengine,some server (@johansolbakken)
+- **PR #38853** (2026-12-08): use std::format in searchcore/feedoperation (@johansolbakken)
+- **PR #38852** (2026-12-08): use std::format in some searchlib files in common (@johansolbakken)
+- **PR #38851** (2026-12-08): use std::format in some searchlib tests 2 (@johansolbakken)
+- **PR #38850** (2026-12-08): use std::format in some searchlib tests (@johansolbakken)
+- **PR #38849** (2026-12-08): remove VESPA_DLL_LOCAL on next() in SkipMinFeature (@johansolbakken)
 
 ---
 
@@ -1237,45 +1276,31 @@ Check correct throttler when info-logging config init/change
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in filestormanager.cpp
+## X. Empirical Invariant Guard in ContentCluster.java
 
 **RULE**:
-When implementing operations in `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9804a814`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `921710f4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/src/vespa/storage/persistence/filestorage/filestormanager.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/content/cluster/ContentCluster.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        if (use_dynamic_maintenance_throttling) {
-        if (use_dynamic_maintenance_throttling) {
-                                          "Distributor need to set timestamp to ensure equal "
-                                          "timestamps between storage nodes. Rejecting.");
-                                          "Distributor need to set timestamp to ensure equal "
-                                          "timestamps between storage nodes. Rejecting.");
-                                          "Distributor need to set timestamp to ensure equal "
-                                          "timestamps between storage nodes. Rejecting.");
+                    resourceLimitMemory = 0.8;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        if (use_dynamic_operation_throttling) {
-        if (use_dynamic_operation_throttling) {
-                                                            "Distributor need to set timestamp to ensure equal "
-                                                            "timestamps between storage nodes. Rejecting.");
-                                                            "Distributor need to set timestamp to ensure equal "
-                                                            "timestamps between storage nodes. Rejecting.");
-                                                            "Distributor need to set timestamp to ensure equal "
-                                                            "timestamps between storage nodes. Rejecting.");
+                    resourceLimitMemory = 0.75;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9804a814` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `921710f4` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

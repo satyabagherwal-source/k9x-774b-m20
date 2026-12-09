@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-G8PO",
-    "timestamp": "2026-12-07T11:18:42.972Z",
-    "repository": "nodejs/undici",
-    "learningId": "learn-github-nodejs-undici",
-    "contentHash": "72c60f549f633869d2babf6924037896b668389b7bedcce78dfe5e6a8bf5c15b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-GAJF",
-    "timestamp": "2026-12-07T11:18:45.339Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "e572bc8bb4f6d1694be2bc73418eda2eedcca8278e48027abcf54861476b04cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-XTKB",
     "timestamp": "2026-12-07T11:32:23.147Z",
     "repository": "axios/axios",
@@ -7490,6 +7460,36 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "3a892490aff9327ab0aed97817475afb810c2fb505ee4884aedb0116aae332a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-N0KM",
+    "timestamp": "2026-12-09T04:55:24.838Z",
+    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+    "contentHash": "1549350d71678a238559ef4c531f07338f307a634d14c78cf591cb22d686f1a7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-NDPJ",
+    "timestamp": "2026-12-09T04:55:41.863Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "b1337d1f7da31ba4cf3b20d4a75127fbe9b832f2e5ed80830f3dfbc3b3c8f674",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

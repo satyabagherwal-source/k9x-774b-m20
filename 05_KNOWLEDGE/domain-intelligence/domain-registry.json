@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T04:44:57.978Z",
+  "last_updated": "2026-12-09T04:55:48.972Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -10391,8 +10391,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "02f3cfc9b6b438db5ff2a80ca7690c4a526a3847d2fc9d94a281c5122de30f3a",
-      "created_at": "2026-12-09T02:12:06.530Z"
+      "content_hash": "b2f11a8b2ebad844fcff92106e69c177a66839d19b8fbd17aa76f9f008f045c5",
+      "created_at": "2026-12-09T04:55:48.972Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19344,8 +19344,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "aecdb2ee2810ced3ceddf5dea33980fae3258ecf96076b67efd0a17060aa3fe3",
-      "created_at": "2026-12-08T03:23:31.992Z"
+      "content_hash": "cd396ee227493e90cf42b66d21e501f8130ad3b3571140d7a1f27b4a238b35df",
+      "created_at": "2026-12-09T04:55:42.476Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -19414,8 +19414,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "ed17e984b8240395e37ab5027cc8ab6bda77f32bfd9962e747e2917188aeb01d",
-      "created_at": "2026-12-08T03:23:37.605Z"
+      "content_hash": "4181dcd22ded061f6435668c3a8b0bb3f95ee25eef1f1dd7dd2abaa5d2f3c3f3",
+      "created_at": "2026-12-09T04:55:47.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -28663,8 +28663,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "aa6782d897b84a3490d41242fc427b0f1bd372490bc454bcb14174867796119d",
-      "created_at": "2026-12-04T15:08:42.590Z"
+      "content_hash": "d174464f1aecfe88154d423d569124a6b9cc10457c232180f91bba94175f4241",
+      "created_at": "2026-12-09T04:55:25.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -28732,8 +28732,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "f454d21ee1e463e85755fef833ba5abc192a4dcff7b09c4f61f6b1a30fbb41d5",
-      "created_at": "2026-12-04T15:08:54.421Z"
+      "content_hash": "f9a0226a3de4ae19757c797369094d9c2d288f3e8ffb678df0a65c54bf9babe7",
+      "created_at": "2026-12-09T04:55:46.306Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",
