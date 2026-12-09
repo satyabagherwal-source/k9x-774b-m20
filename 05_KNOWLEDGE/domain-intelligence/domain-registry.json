@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T09:10:09.532Z",
-  "total_records": 3687,
+  "last_updated": "2026-12-09T09:37:32.278Z",
+  "total_records": 3692,
   "domains": {
     "A": {
       "total": 38,
@@ -2161,7 +2161,7 @@
       ]
     },
     "H": {
-      "total": 937,
+      "total": 939,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3099,7 +3099,9 @@
         "DOM-H-2FAF780D",
         "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-core-invariants",
         "domain_intelligence-technical-construction-intelligence-mengangs-ipadn-learnings-core-invariants",
-        "DOM-H-C65AE3D3"
+        "DOM-H-C65AE3D3",
+        "DOM-H-8A320B71",
+        "DOM-H-BCFFCA5C"
       ]
     },
     "I": {
@@ -3406,7 +3408,7 @@
       ]
     },
     "K": {
-      "total": 282,
+      "total": 284,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3689,11 +3691,13 @@
         "domain_intelligence-quality-verification-intelligence-lingyired-status-trio-core-invariants",
         "domain_intelligence-quality-verification-intelligence-radixark-daisyrose-27b-core-invariants",
         "domain_intelligence-quality-verification-intelligence-hf-radixark-daisyrose-27b-learnings-core-invar",
-        "domain_intelligence-quality-verification-intelligence-apache-shardingsphere-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-apache-shardingsphere-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-google-medgemma-2-e4b-it-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-inv"
       ]
     },
     "L": {
-      "total": 53,
+      "total": 54,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -3747,7 +3751,8 @@
         "domain_intelligence-deployment-operations-intelligence-zeromicro-go-zero-learnings-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-core-invariants",
         "domain_intelligence-deployment-operations-intelligence-hmlongco-factory-learnings-core-invariants",
-        "DOM-L-5F84C305"
+        "DOM-L-5F84C305",
+        "DOM-L-8AF77D82"
       ]
     },
     "M": {
@@ -16478,8 +16483,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "52ea1dbd1491f041311f89c9874f2191a395d0ae04375bdcd99a116c3d1343a6",
-      "created_at": "2026-12-08T21:24:58.662Z"
+      "content_hash": "37cc23c3c0ff1bd03687fa44b82c393b04b594e746e5dc7090c49b706dd0ee67",
+      "created_at": "2026-12-09T09:37:32.278Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19199,8 +19204,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "dfadd7df404efed8db6ca3b85711fdcfd5291e8671f366420adeb7f713ccaba7",
-      "created_at": "2026-12-08T10:21:05.291Z"
+      "content_hash": "4e102f7e78f5a14763605d1e3b0d62ec953ba2670f41c9697b7ff54bc336bcb4",
+      "created_at": "2026-12-09T09:34:32.596Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19268,8 +19273,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "a3acccb93d8c0383333e0020f1c1e7de21ef2c2f04fafab5563f5fa29cd72fff",
-      "created_at": "2026-12-05T08:13:58.689Z"
+      "content_hash": "48f187b6b8c93ee012df83aa44a7a6a4f93bc6757c062681c9674f9c49c6f138",
+      "created_at": "2026-12-09T09:37:21.321Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -64444,6 +64449,134 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T09:10:07.311Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-google-medgemma-2-e4b-it-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-google-medgemma-2-e4b-it-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: google/medgemma-2-E4B-it Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-google-medgemma-2-e4b-it-quality-verification-intelligence-google-medgemma-2-.md",
+      "repository": "google/medgemma-2-E4B-it",
+      "content_hash": "a0639df6b369c2473075862293872a0231d877d6c7f5cf90f16457f363948b18",
+      "created_at": "2026-12-09T09:34:37.843Z"
+    },
+    "DOM-L-8AF77D82": {
+      "record_id": "DOM-L-8AF77D82",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "FlashAttention-2 Logit Cap Discard Inducing Hallucinatory Diagnostic Spikes (BUG-MEDG2-01)",
+      "content": "Hardware-accelerated kernels must be validated against mathematical invariants using strict epsilon diff tests before production deployment in clinical domains.",
+      "content_hash": "7a2568af693709323680337619d5e33589d99338ccab7baf9c4e344e51406088",
+      "summary": "Upstream FlashAttention-2 did not natively support per-head soft-capping during its initial release. PyTorch bindings silently routed calls  -> Hardware-accelerated kernels must be validated against mathematical invariants using strict epsilon diff tests before production deployment ",
+      "provenance": {
+        "source_uri": "project://hf-google-medgemma-2-e4b-it/hf-google-medgemma-2-e4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:34:41.911Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-e4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "PR tracking Gemma-2 FlashAttention-2 support; commit diff updating `flash_attn_varlen_func` with `softcap` parameter."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T09:35:26.263Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-inv": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-inv",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-google-medgemma-2-e4b-it-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-google-medgemma-2-e4b-it-learnings-quality-verification-intelligence-hf-googl.md",
+      "repository": "hf-google-medgemma-2-e4b-it-learnings",
+      "content_hash": "d150cd23b79ce7613bd9985f9cc58502379d7eb97e1b42ee2e652b8fde10a225",
+      "created_at": "2026-12-09T09:35:28.322Z"
+    },
+    "DOM-H-8A320B71": {
+      "record_id": "DOM-H-8A320B71",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "Framework Integration Test V8 Memory Exhaustion (BUG-OOM-NODE-01)",
+      "content": "Large monolithic TypeScript integration compilation phases must explicitly scale `NODE_OPTIONS=\"--max-old-space-size=...\"` within `package.json` scripts to reflect AST size scaling.",
+      "content_hash": "5f559acf835629f655ced76813c4639f0e67d19cb0d5e1139dcd27b831d5bd84",
+      "summary": "The integration test package imports entire transient dependency graphs of every construct library in the framework simultaneously. The Type -> Large monolithic TypeScript integration compilation phases must explicitly scale `NODE_OPTIONS=\"--max-old-space-size=...\"` within `package.j",
+      "provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:35:29.101Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit SHA `974a2ba4`, PR `#40014`, `packages/@aws-cdk-testing/framework-integ/package.json`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.86,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T09:36:18.609Z"
+    },
+    "DOM-H-BCFFCA5C": {
+      "record_id": "DOM-H-BCFFCA5C",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Sovereign Cloud Partition Mapping Omission (BUG-CFN-PARTITION-02)",
+      "content": "Never treat cloud partitions as an immutable two-element enum (`aws` vs `aws-cn`). Maintain dynamic partition registries or full-spectrum unit tests asserting that every AWS partition string resolves to a non-null hosted zone.",
+      "content_hash": "c3d2f095339fe6a347072f4e4790b36fac3b9d09e3e4cc61fc44324a9b95c1fb",
+      "summary": "Static CloudFormation map generation only contained hardcoded keys for `aws` and `aws-cn`. When CloudFront launched in the European Sovereig -> Never treat cloud partitions as an immutable two-element enum (`aws` vs `aws-cn`). Maintain dynamic partition registries or full-spectrum un",
+      "provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:35:29.101Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue `#39970`, closed on 2026-12-05."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T09:37:19.293Z"
     }
   }
 }

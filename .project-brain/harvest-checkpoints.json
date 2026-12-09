@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T09:09:33.527Z",
+  "last_updated": "2026-12-09T09:34:36.908Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "7b61dd3357e4dfd31c9b177ec29aedb608fdd583039781ec5928c9c2f3f97431",
-      "verified_at": "2026-12-08T10:21:04.691Z",
+      "content_hash": "fba141efbf2f136d9839b2f0642d628c81b9db5a340512946135e05cf5ebea24",
+      "verified_at": "2026-12-09T09:34:31.034Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T10:21:04.691Z"
+      "last_updated": "2026-12-09T09:34:31.034Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -21366,14 +21366,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
-      "content_hash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
-      "verified_at": "2026-12-04T19:55:05.715Z",
+      "content_hash": "3369907e33efad7ee3694561b512f8fc9d75dc1ee9e3e8a06657190db539c364",
+      "verified_at": "2026-12-09T09:34:36.907Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T19:55:05.715Z"
+      "last_updated": "2026-12-09T09:34:36.907Z"
     },
     "orcarouter/Qwen4-35B-A3B-abliterated-GGUF": {
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",

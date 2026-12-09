@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:10:10.023Z",
+  "last_updated": "2026-12-09T09:37:33.108Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-09T02:12:07.155Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-08T21:24:57.835Z",
+      "processed_at": "2026-12-09T09:37:27.960Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1018,8 +1018,8 @@
       "staged_for_review": 1
     },
     "aws-aws-cdk-learnings.md": {
-      "processed_at": "2026-12-05T08:13:57.744Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-09T09:37:19.347Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "infracost-infracost-learnings.md": {
@@ -4378,9 +4378,9 @@
       "staged_for_review": 1
     },
     "hf-google-medgemma-2-e4b-it-learnings.md": {
-      "processed_at": "2026-12-04T19:55:52.104Z",
+      "processed_at": "2026-12-09T09:35:26.395Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md": {
       "processed_at": "2026-12-04T19:56:26.843Z",
@@ -4643,7 +4643,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 9189,
-  "total_canonical_promoted": 837,
-  "total_staged_for_review": 6899
+  "total_dossiers_evaluated": 9192,
+  "total_canonical_promoted": 840,
+  "total_staged_for_review": 6901
 }

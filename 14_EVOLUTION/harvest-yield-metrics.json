@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T09:09:33.524Z",
-  "total_cycles_completed": 16485,
-  "total_learnings_persisted": 16485,
-  "total_rules_promoted": 14204,
+  "last_updated": "2026-12-09T09:34:36.903Z",
+  "total_cycles_completed": 16487,
+  "total_learnings_persisted": 16487,
+  "total_rules_promoted": 14210,
   "history": [
-    {
-      "timestamp": "2026-12-08T20:02:00.512Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T20:12:58.877Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T20:13:01.946Z",
       "repository": "restatedev/restate",
@@ -1403,6 +1389,20 @@
       "repository": "mengangs/ipadn",
       "learningId": "learn-github-mengangs-ipadn",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:34:31.029Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T09:34:36.903Z",
+      "repository": "google/medgemma-2-E4B-it",
+      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

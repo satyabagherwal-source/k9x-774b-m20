@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "8bae1ed1",
+    "sourceVersion": "30fb68b8",
     "license": "Apache-2.0",
-    "contentHash": "7b61dd3357e4dfd31c9b177ec29aedb608fdd583039781ec5928c9c2f3f97431",
-    "lastHarvestedAt": "2026-12-08T10:21:04.683Z",
+    "contentHash": "fba141efbf2f136d9839b2f0642d628c81b9db5a340512946135e05cf5ebea24",
+    "lastHarvestedAt": "2026-12-09T09:34:31.021Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -14135,8 +14135,8 @@
     "sourceUrl": "https://huggingface.co/google/medgemma-2-E4B-it",
     "sourceVersion": "hf-google-medgemma-2-e4b-it",
     "license": "Open-Source",
-    "contentHash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
-    "lastHarvestedAt": "2026-12-04T19:55:05.708Z",
+    "contentHash": "3369907e33efad7ee3694561b512f8fc9d75dc1ee9e3e8a06657190db539c364",
+    "lastHarvestedAt": "2026-12-09T09:34:36.894Z",
     "learningId": "learn-huggingface-google-medgemma-2-e4b-it"
   },
   "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf": {

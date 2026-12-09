@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T09:10:07.349Z",
+  "updated_at": "2026-12-09T09:37:19.342Z",
   "statistics": {
-    "total_nodes": 841,
-    "total_edges": 309,
+    "total_nodes": 844,
+    "total_edges": 310,
     "domain_distribution": {
       "D": 460,
       "M": 1,
-      "H": 186,
+      "H": 188,
       "J": 27,
       "K": 69,
-      "L": 15,
+      "L": 16,
       "G": 1,
       "F": 49,
       "B": 9,
@@ -23,7 +23,7 @@
     },
     "relation_distribution": {
       "CONSTRAINED_BY_ARCHITECTURE": 301,
-      "VERIFIED_BY_TEST": 4,
+      "VERIFIED_BY_TEST": 5,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -18757,6 +18757,73 @@
       ],
       "created_at": "2026-12-09T09:10:07.349Z",
       "updated_at": "2026-12-09T09:10:07.349Z"
+    },
+    "DOM-L-8AF77D82": {
+      "id": "DOM-L-8AF77D82",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "FlashAttention-2 Logit Cap Discard Inducing Hallucinatory Diagnostic Spikes (BUG-MEDG2-01)",
+      "summary": "Upstream FlashAttention-2 did not natively support per-head soft-capping during its initial release. PyTorch bindings silently routed calls  -> Hardware-accelerated kernels must be validated against mathematical invariants using strict epsilon diff tests before production deployment ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-medgemma-2-e4b-it/hf-google-medgemma-2-e4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:34:41.911Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-e4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2026-12-09T09:35:26.326Z",
+      "updated_at": "2026-12-09T09:35:26.326Z"
+    },
+    "DOM-H-8A320B71": {
+      "id": "DOM-H-8A320B71",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Framework Integration Test V8 Memory Exhaustion (BUG-OOM-NODE-01)",
+      "summary": "The integration test package imports entire transient dependency graphs of every construct library in the framework simultaneously. The Type -> Large monolithic TypeScript integration compilation phases must explicitly scale `NODE_OPTIONS=\"--max-old-space-size=...\"` within `package.j",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:35:29.101Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "K"
+      ],
+      "created_at": "2026-12-09T09:36:18.659Z",
+      "updated_at": "2026-12-09T09:36:18.659Z"
+    },
+    "DOM-H-BCFFCA5C": {
+      "id": "DOM-H-BCFFCA5C",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Sovereign Cloud Partition Mapping Omission (BUG-CFN-PARTITION-02)",
+      "summary": "Static CloudFormation map generation only contained hardcoded keys for `aws` and `aws-cn`. When CloudFront launched in the European Sovereig -> Never treat cloud partitions as an immutable two-element enum (`aws` vs `aws-cn`). Maintain dynamic partition registries or full-spectrum un",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aws-aws-cdk/aws-aws-cdk-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T09:35:29.101Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aws-aws-cdk)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-09T09:37:19.342Z",
+      "updated_at": "2026-12-09T09:37:19.342Z"
     }
   },
   "edges": [
@@ -21849,6 +21916,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-8753F02F [F] with Domain G",
       "created_at": "2026-12-08T22:11:33.788Z"
+    },
+    {
+      "id": "EDGE-D089EA91B085",
+      "sourceId": "DOM-H-8A320B71",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8A320B71 [H] with Domain K",
+      "created_at": "2026-12-09T09:36:18.659Z"
     }
   ]
 }

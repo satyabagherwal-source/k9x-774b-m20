@@ -17481,3 +17481,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-09T09:09:11.940Z |
 | `learn-github-mengangs-ipadn` | `https://github.com/mengangs/ipadn` | `40aa8ddc` | Multi-dimensional audit evidence | 2026-12-09T09:09:33.518Z |
 | `learn-dom-h-c65ae3d3` | `project://saltstack-salt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/saltstack-salt-learnings.md` | 2026-12-09T09:10:07.353Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `30fb68b8` | Multi-dimensional audit evidence | 2026-12-09T09:34:31.021Z |
+| `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-09T09:34:36.894Z |
+| `learn-dom-l-8af77d82` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-09T09:35:26.332Z |
+| `learn-dom-h-8a320b71` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-09T09:36:18.665Z |
+| `learn-dom-h-bcffca5c` | `project://aws-aws-cdk` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md` | 2026-12-09T09:37:19.347Z |

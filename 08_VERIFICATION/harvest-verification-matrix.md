@@ -17448,3 +17448,8 @@
 | `CYCLE-20261209-PDVI` | `2026-12-09T09:09:11.934Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13113, Rule 13114, Rule 13115` | Yes (`d07e94ea...`) |
 | `CYCLE-20261209-PUIX` | `2026-12-09T09:09:33.513Z` | `mengangs/ipadn` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13116` | Yes (`1095892b...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:10:07.353Z` | `saltstack-salt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C65AE3D3` [Domain H] | Yes (`ad849efe...`) |
+| `CYCLE-20261209-LY07` | `2026-12-09T09:34:31.015Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13117, Rule 13118, Rule 13119` | Yes (`fba141ef...`) |
+| `CYCLE-20261209-M2JC` | `2026-12-09T09:34:36.888Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13120, Rule 13121, Rule 13122` | Yes (`3369907e...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:35:26.332Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-8AF77D82` [Domain L] | Yes (`7a2568af...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:36:18.665Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8A320B71` [Domain H] | Yes (`5f559acf...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T09:37:19.347Z` | `aws-aws-cdk` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-BCFFCA5C` [Domain H] | Yes (`c3d2f095...`) |
