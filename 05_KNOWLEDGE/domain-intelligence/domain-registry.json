@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T18:47:11.793Z",
-  "total_records": 3729,
+  "last_updated": "2026-12-09T18:59:59.253Z",
+  "total_records": 3732,
   "domains": {
     "A": {
       "total": 38,
@@ -2182,7 +2182,7 @@
       ]
     },
     "H": {
-      "total": 948,
+      "total": 950,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3131,7 +3131,9 @@
         "DOM-H-DB711313",
         "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-core-invariants",
         "domain_intelligence-technical-construction-intelligence-bilalgursen-liquid-glass-learnings-core-inva",
-        "DOM-H-F3FB48D1"
+        "DOM-H-F3FB48D1",
+        "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor"
       ]
     },
     "I": {
@@ -3438,7 +3440,7 @@
       ]
     },
     "K": {
-      "total": 289,
+      "total": 290,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3728,7 +3730,8 @@
         "DOM-K-060CCD83",
         "domain_intelligence-quality-verification-intelligence-expo-expo-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari"
+        "domain_intelligence-quality-verification-intelligence-neuralnomadsai-codenomad-learnings-core-invari",
+        "DOM-K-DE6E132B"
       ]
     },
     "L": {
@@ -9472,8 +9475,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "f514fa28e4d1053ca148a8030178715e57d45d667720728bdf2b0597aa057408",
-      "created_at": "2026-12-09T12:49:36.403Z"
+      "content_hash": "802862ef429e2ab9e4077b338b6d8314abea1f77f677b8b4b3008838e237879d",
+      "created_at": "2026-12-09T18:57:39.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -11191,8 +11194,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "5ce9b24238dd59e2d0817c26deb064cc922251748d0d8ba75e17ef84add61774",
-      "created_at": "2026-12-08T08:42:48.610Z"
+      "content_hash": "6c758f361cc42b5565db9084bbda5f3e1605df29642d84bad4f240060f1f917f",
+      "created_at": "2026-12-09T18:57:28.838Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -11209,8 +11212,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "a896bd6a8f37484bd3588ed66bd6c0ff4771f38ff0b85e0c6d391f5b5a3f8e11",
-      "created_at": "2026-12-08T08:42:52.533Z"
+      "content_hash": "d51a74ea28b0f3a2228f85026b9d1ab448114050cc5412b4055189f89795bae4",
+      "created_at": "2026-12-09T18:59:27.382Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -14425,8 +14428,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "5bae0e20bb3be6cf5178880a3c014f4681b6c11ab8b034e6be88cf30800bd634",
-      "created_at": "2026-11-30T07:45:27.014Z"
+      "content_hash": "73c6b4f65dd5048ed2db04d4ea3a6ae9b699bbfa1867ef6a1968c94ca071e095",
+      "created_at": "2026-12-09T18:57:32.831Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -14547,8 +14550,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "579406f87660cb1981c15028adb0084c1e8553f56ea78574cb5f19d8ad9aa21c",
-      "created_at": "2026-11-30T07:45:33.070Z"
+      "content_hash": "98cd2ed09eca577e95d5ff126cfd60584167cf28849c20307eff4a46a9481861",
+      "created_at": "2026-12-09T18:59:59.253Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -65374,6 +65377,58 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-09T18:47:07.864Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigachat4-708b-a41b-technical-construction-intelligence-ai-sage-gigac.md",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "content_hash": "f094f2e183074fdc7e242534da9bb9c320467c643c37ae2ef7cd1ed772f392b7",
+      "created_at": "2026-12-09T18:59:22.382Z"
+    },
+    "DOM-K-DE6E132B": {
+      "record_id": "DOM-K-DE6E132B",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "1M-Token YaRN RoPE Interleave Phase Corruption (BUG-GC4-01)",
+      "content": "Architectural configs with non-standard rotary encoding layouts must mandate explicit tensor permutation unit tests across context boundaries.",
+      "content_hash": "89aa4da7d1cb5b403af5d18f0fd11f4157af07be6d67f2e12abe2e71026b1ef3",
+      "summary": "Hugging Face YaRN implementation sliced the embedding as `x[..., :dim//2]` and `x[..., dim//2:]` rather than unravelling adjacent coordinate -> Architectural configs with non-standard rotary encoding layouts must mandate explicit tensor permutation unit tests across context boundarie",
+      "provenance": {
+        "source_uri": "project://hf-ai-sage-gigachat4-708b-a41b/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T18:59:27.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-sage-gigachat4-708b-a41b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`: `\"rope_interleave\": true`, `\"rope_scaling\": {\"type\": \"yarn\", \"factor\": 32.0, \"beta_fast\": 32, \"beta_slow\": 1}`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T18:59:54.761Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigachat4-708b-a41b-learnings-technical-construction-intelligence-hf-.md",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "content_hash": "67767fc4eaff1671e4193f49bd8e45cced1f1cf91e720a9c97ac49b43b118ea2",
+      "created_at": "2026-12-09T18:59:57.598Z"
     }
   }
 }

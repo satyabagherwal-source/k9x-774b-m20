@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:46:31.009Z",
-  "total_cycles_completed": 16610,
-  "total_learnings_persisted": 16610,
-  "total_rules_promoted": 14292,
+  "last_updated": "2026-12-09T18:59:21.747Z",
+  "total_cycles_completed": 16614,
+  "total_learnings_persisted": 16614,
+  "total_rules_promoted": 14298,
   "history": [
-    {
-      "timestamp": "2026-12-09T04:09:26.066Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:21:31.733Z",
-      "repository": "IFM/PAN2",
-      "learningId": "learn-huggingface-ifm-pan2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:21:34.996Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T04:21:41.750Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T04:32:03.821Z",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
@@ -1403,6 +1375,34 @@
       "repository": "mtkennerly/ludusavi",
       "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:57:28.197Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:57:32.232Z",
+      "repository": "i18next/react-i18next",
+      "learningId": "learn-github-i18next-react-i18next",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:57:38.926Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T18:59:21.747Z",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "learningId": "learn-huggingface-ai-sage-gigachat4-708b-a41b",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

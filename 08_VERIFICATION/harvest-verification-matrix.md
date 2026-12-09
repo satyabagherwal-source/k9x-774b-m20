@@ -17589,3 +17589,8 @@
 | `CYCLE-20261209-BQWS` | `2026-12-09T18:46:27.580Z` | `inclusionAI/Ming-Image-0.2-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.2-design-learnings.md` | Yes (`a4c75f78...`) |
 | `CYCLE-20261209-BTJO` | `2026-12-09T18:46:30.996Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13199` | Yes (`f5b5af02...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:47:07.909Z` | `mtkennerly-ludusavi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-C403A723` [Domain L] | Yes (`035b3643...`) |
+| `CYCLE-20261209-PWN0` | `2026-12-09T18:57:28.188Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13200` | Yes (`d3617d2c...`) |
+| `CYCLE-20261209-PZR3` | `2026-12-09T18:57:32.223Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13201` | Yes (`f2bf40e2...`) |
+| `CYCLE-20261209-Q4X1` | `2026-12-09T18:57:38.917Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13202` | Yes (`e4e5d350...`) |
+| `CYCLE-20261209-SC96` | `2026-12-09T18:59:21.738Z` | `ai-sage/GigaChat4-708B-A41B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13203, Rule 13204, Rule 13205` | Yes (`83f69919...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T18:59:55.024Z` | `hf-ai-sage-gigachat4-708b-a41b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DE6E132B` [Domain K] | Yes (`89aa4da7...`) |

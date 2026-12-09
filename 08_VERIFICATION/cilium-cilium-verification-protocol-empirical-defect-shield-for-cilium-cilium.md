@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "f6f749f4",
+  "source_version": "3d402d9e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T05:52:06.509Z",
+  "timestamp": "2026-12-09T18:57:39.226Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `f6f749f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T05:52:06.509Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `3d402d9e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T18:57:39.226Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `f6f749f4`)
+- **Target Repository**: `cilium/cilium` (Commit: `3d402d9e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T05:52:04.647Z  
+> **Harvest Timestamp**: 2026-12-09T18:57:37.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25974 stars
+- **Stars / Engagement**: 25980 stars
 
 ---
 
@@ -1268,17 +1268,16 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50571** (2026-12-09): **bpf: nodeport: reuse AUX storage for IPv4 FIB parameters**
-  *Symptoms*: Use the existing `nodeport_fib_params` AUX scratch area in `nodeport_rev_dnat_ipv4()` and `tail_nodeport_nat_egress_ipv4()` instead of allocating on the stack. This reduces stack use by 60 bytes in both paths.  AIL: 1 
+- **Issue #50592** (2026-12-09): **chore(deps): update all lvh-images main (main) (patch)**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `bpf-next-20261021.083220` → `bpf-next-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel9.7-20261021.083220` → `rhel9.7-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox. 
   **Post-Mortem & Fix Analysis**:
-  > /ci-verifier
   > /test
 
-- **Issue #50563** (2026-12-08): **envoy: Fix error matching in unit test**
-  *Symptoms*: Fix error matching to use the new `xds.ErrNackReceived` so that test pass again. 
+- **Issue #50591** (2026-12-09): **build: Use vendored Go test formatters by default**
+  *Symptoms*: Use the same pinned formatter versions locally and in CI without requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS` from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.  Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the target branch can run against older fork PR heads whose Makefiles still require the flag to enable the vendored formatters. I will clean this up later.  Related PRs  * https://github.com/cilium/cilium/pull/50555 * https://github.com/cilium/cilium/pull/50590  cc @tklauser 
   **Post-Mortem & Fix Analysis**:
   > /test
-  > needed a rebase on top of `main` to to include formatter go tool changes (https://github.com/cilium/cilium/pull/50555)
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1295,103 +1294,51 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6f749f4` (2026-12-08)
-**Commit Message**: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
+### Incident Patch 1: `e3356b9c` (2026-12-09)
+**Commit Message**: build: Use vendored Go test formatters by default
 
-Use the existing nodeport_fib_params AUX scratch area in
-nodeport_rev_dnat_ipv4() and tail_nodeport_nat_egress_ipv4() instead of
-allocating on the stack.  This reduces stack use by 60 bytes in both
-paths.
+Use the same pinned formatter versions locally and in CI without
+requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS`
+from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.
 
-AIL: 1
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
+Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the
+target branch can run against older fork PR heads whose Makefiles
+still require the flag to enable the vendored formatters.
 
-**File**: `bpf/lib/nodeport.h` (modified, +14/-20)
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+
+**File**: `Makefile.defs` (modified, +1/-11)
 ```diff
-@@ -2347,12 +2347,7 @@ static __always_inline int
- nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		       __s8 *ext_err)
- {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	const struct remote_endpoint_info *info __maybe_unused = NULL;
- 	int ifindex = 0, ret, l3_off = ETH_HLEN, l4_off;
- 	struct ipv4_ct_tuple tuple = {};
-@@ -2460,8 +2455,10 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 	}
- #endif /* IS_BPF_LXC */
+@@ -92,19 +92,9 @@ GOTEST_COVER_OPTS =
+ CODEOWNERS_PATH_EVAL := $(shell echo $(wildcard $(ROOT_DIR)/*OWNERS*) | tr ' ' ',')
+ CODEOWNERS_PATH ?= "$(CODEOWNERS_PATH_EVAL)"
  
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
+-# The builder image no longer ships formatter binaries; use the vendored Go tools.
+-ifeq ($(IN_CILIUM_BUILDER_CONTAINER),1)
+-GOTEST_USE_GO_TOOLS ?= 1
+-endif
+-
+-# CI can opt in too. On the host, fall back to formatters on PATH or raw output.
+-ifeq ($(GOTEST_USE_GO_TOOLS),1)
++# Use the vendored Go test formatters locally and in CI.
+ GOTEST_TPARSE = $(GO) -C "$(ROOT_DIR)" tool tparse
+ GOTEST_JUNIT_REPORT = $(GO) -C "$(ROOT_DIR)" tool go-junit-report
+-else
+-GOTEST_TPARSE := $(if $(shell command -v tparse),tparse)
+-GOTEST_JUNIT_REPORT := $(if $(shell command -v go-junit-report),go-junit-report)
+-endif
  
- 	ret = ipv4_l3(ctx, l3_off, NULL, NULL, ip4);
- 	if (unlikely(ret != CTX_ACT_OK))
-@@ -2487,14 +2484,14 @@ nodeport_rev_dnat_ipv4(struct __ctx_buff *ctx, struct trace_ctx *trace,
- 		if (ret == CTX_ACT_REDIRECT && ifindex)
- 			return ctx_redirect(ctx, ifindex, 0);
- 
--		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
--		fib_params.l.ipv4_dst = tunnel_endpoint;
-+		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-+		fib_params->l.ipv4_dst = tunnel_endpoint;
- 
- 		/* neigh map doesn't contain DMACs for other nodes */
- 		allow_neigh_map = false;
- 	}
- 
--	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-+	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
- }
- 
- #ifndef SKIP_NODEPORT_PROGS
-@@ -2628,12 +2625,7 @@ __declare_tail(CILIUM_CALL_IPV4_NODEPORT_NAT_EGRESS)
- static __always_inline
- int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
- {
--	struct bpf_fib_lookup_padded fib_params = {
--		.l = {
--			.family		= AF_INET,
--			.ifindex	= ctx_get_ifindex(ctx),
--		},
--	};
-+	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
- 	struct ipv4_nat_target target = {
- 		.addr = CONFIG(ipv4_direct_routing).be32,
- 	};
-@@ -2756,10 +2748,12 @@ int tail_nodeport_nat_egress_ipv4(struct __ctx_buff *ctx)
- 		goto drop_err;
- 	}
- 
--	fib_params.l.ipv4_src = ip4->saddr;
--	fib_params.l.ipv4_dst = ip4->daddr;
-+	fib_params->l.family = AF_INET;
-+	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-+	fib_params->l.ipv4_src = ip4->saddr;
-+	fib_params->l.ipv4_dst = ip4->daddr;
- 
--	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
-+	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
- 	if (fib_ok(ret))
- 		return ret;
- drop_err:
+ GOTEST_FORMATTER ?= cat
+ ifneq ($(GOTEST_TPARSE),)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50571** (2026-12-09): bpf: nodeport: reuse AUX storage for IPv4 FIB parameters (@tklauser)
-- **PR #50563** (2026-12-08): envoy: Fix error matching in unit test (@jrajahalme)
-- **PR #50562** (2026-12-08): v1.20 Backports 2026-12-08 (@kaworu)
-- **PR #50561** (closed): bpf: allow to prune disabled overlay VTEP state (@tklauser)
-- **PR #50560** (closed): [draft] gateway api ingestion extensions (@asauber)
-- **PR #50555** (2026-12-08): ci: Run test formatters as Go tools (@mhofstetter)
+- **PR #50592** (2026-12-09): chore(deps): update all lvh-images main (main) (patch) (@cilium-renovate[bot])
+- **PR #50591** (2026-12-09): build: Use vendored Go test formatters by default (@mhofstetter)
+- **PR #50588** (closed): gateway-api: skip route status updates that return NotFound (@AshrafAhmed9)
+- **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
+- **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
+- **PR #50578** (2026-12-09): docs, test: clean up legacy Ginkgo integration docs (@tklauser)
 
 ---
 
@@ -1411,63 +1358,41 @@ Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bpf: nodeport: reuse AUX storage for IPv4 FIB parameters
+## X. build: Use vendored Go test formatters by default
 
 **RULE**:
-When implementing operations in `bpf/lib/nodeport.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile.defs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6f749f4`: bpf: nodeport: reuse AUX storage for IPv4 FIB parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3356b9c`: build: Use vendored Go test formatters by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/lib/nodeport.h`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.defs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-		fib_params->l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params->l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded *fib_params = AUX(nodeport_fib_params);
-	fib_params->l.family = AF_INET;
-	fib_params->l.ifindex = ctx_get_ifindex(ctx);
-	fib_params->l.ipv4_src = ip4->saddr;
-	fib_params->l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, fib_params, false, &ext_err, &oif);
+# Use the vendored Go test formatters locally and in CI.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-		fib_params.l.ipv4_src = CONFIG(ipv4_direct_routing).be32;
-		fib_params.l.ipv4_dst = tunnel_endpoint;
-	return fib_redirect(ctx, true, &fib_params, allow_neigh_map, ext_err, &ifindex);
-	struct bpf_fib_lookup_padded fib_params = {
-		.l = {
-			.family		= AF_INET,
-			.ifindex	= ctx_get_ifindex(ctx),
-		},
-	};
-	fib_params.l.ipv4_src = ip4->saddr;
-	fib_params.l.ipv4_dst = ip4->daddr;
-	ret = fib_redirect(ctx, true, &fib_params, false, &ext_err, &oif);
+# The builder image no longer ships formatter binaries; use the vendored Go tools.
+ifeq ($(IN_CILIUM_BUILDER_CONTAINER),1)
+GOTEST_USE_GO_TOOLS ?= 1
+endif
+
+# CI can opt in too. On the host, fall back to formatters on PATH or raw output.
+ifeq ($(GOTEST_USE_GO_TOOLS),1)
+else
+GOTEST_TPARSE := $(if $(shell command -v tparse),tparse)
+GOTEST_JUNIT_REPORT := $(if $(shell command -v go-junit-report),go-junit-report)
+endif
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6f749f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3356b9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

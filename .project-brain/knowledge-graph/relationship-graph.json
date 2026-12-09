@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-09T18:47:07.905Z",
+  "updated_at": "2026-12-09T18:59:54.995Z",
   "statistics": {
-    "total_nodes": 857,
+    "total_nodes": 858,
     "total_edges": 318,
     "domain_distribution": {
       "D": 464,
       "M": 1,
       "H": 193,
       "J": 27,
-      "K": 70,
+      "K": 71,
       "L": 18,
       "G": 1,
       "F": 50,
@@ -19118,6 +19118,28 @@
       ],
       "created_at": "2026-12-09T18:47:07.905Z",
       "updated_at": "2026-12-09T18:47:07.905Z"
+    },
+    "DOM-K-DE6E132B": {
+      "id": "DOM-K-DE6E132B",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "1M-Token YaRN RoPE Interleave Phase Corruption (BUG-GC4-01)",
+      "summary": "Hugging Face YaRN implementation sliced the embedding as `x[..., :dim//2]` and `x[..., dim//2:]` rather than unravelling adjacent coordinate -> Architectural configs with non-standard rotary encoding layouts must mandate explicit tensor permutation unit tests across context boundarie",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ai-sage-gigachat4-708b-a41b/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T18:59:27.840Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-sage-gigachat4-708b-a41b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-09T18:59:54.990Z",
+      "updated_at": "2026-12-09T18:59:54.990Z"
     }
   },
   "edges": [

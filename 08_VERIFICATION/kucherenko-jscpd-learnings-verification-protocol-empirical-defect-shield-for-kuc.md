@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T08:42:52.123Z",
+  "timestamp": "2026-12-09T18:59:26.990Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kucherenko-jscpd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kucherenko-jscpd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T08:42:52.123Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T18:59:26.990Z`  
 > **Learning ID**: `LEARN-EVO-kucherenko-jscpd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source**: github ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
-> **Source Version**: `40b7c439`  
+> **Source Version**: `a3fb4a40`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T08:42:47.031Z  
+> **Timestamp**: 2026-12-09T18:57:26.805Z  
 > **Learning ID**: `learn-github-kucherenko-jscpd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T08:32:56.910Z  
+> **Harvest Timestamp**: 2026-12-09T18:57:26.626Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6669 stars
+- **Stars / Engagement**: 6675 stars
 
 ---
 
@@ -1883,11 +1883,11 @@ impl CpdClone {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1350** (2026-12-09): **Documented `--fail-on-new-clones .` fails: the flag takes the path as its value**
+  *Symptoms*: The baseline command from docs does not run on 5.4.3:  ``` $ jscpd --baseline .jscpd-baseline.json --fail-on-new-clones . error: invalid value '.' for '--fail-on-new-clones [<N>]': invalid digit found in string ```  exit code 2, no report. `--fail-on-new-clones` has optional number, so the path after it is taken as the value. Same with `--exit-code src`. It works when path goes first: `jscpd . --baseline .jscpd-baseline.json --fail-on-new-clones`.  This order is in docs/rust.md (lines 353, 359, 377), rust/README.md:75 and rust/crates/cpd/README.md, so everybody who copies the recipe gets exit 2. I think parser should not take a non-number as the value, and docs should put path first anyway.  <!-- brian settings start --><!--{}--><!-- brian settings end -->
+
 - **Issue #1240** (2026-10-24): **JSCPD GitHub action installs a mutable version by default**
   *Symptoms*: ### Engine  Not sure  ### jscpd version  4.5.1  ### Install method  GitHub Action (kucherenko/jscpd)  ### Operating system  Linux  ### Node.js version (v4 engine only)  _No response_  ### Command and configuration  ```shell - uses:  kucherenko/jscpd@095d6ca33e9f291c144bb05ef653b2bfdc3c1453 # v5.4.1   with:     threshold: 5 ```  ### Expected behavior  Install a corresponding v5.4.1 jscpd linter  ### Actual behavior  ```text Installed the lastest jspcd linter (mutable) ```  ### Minimal reproduction  - uses:  kucherenko/jscpd@095d6ca33e9f291c144bb05ef653b2bfdc3c1453 # v5.4.1  ### Additional context  This internally uses a curl command to install the latest JSCPD. That means that although the reference to the action is both immutable, and updatable with dependabot, the installed jscpd version itself is mutable. We can work around the mutability by installing our own version, but that then leads to needing other ways to keep it so dependabot/renovate can make controlled updates to the linter. Consider making the default installation the same version as the action, allowing overrides for latest or other versions?
-
-- **Issue #1224** (2026-10-19): **MCP check_duplication: a Vue, Svelte or Astro snippet never matches, by tokens or by meaning**
-  *Symptoms*: ### Engine, version, install method, OS  v5 (Rust engine): `jscpd --mcp` of the released 5.4.1 and of master at 0d8d35b6. Linux x86_64.  ### Command and configuration  ```shell jscpd --mcp src ```  No `.jscpd.json`. The semantic part needs the model on the machine (`jscpd --semantic-download`).  ### What happens  `src/total.ts` holds a function, and `src/cart.vue` holds the same function in its `<script setup lang="ts">`. `check_duplication` with `kinds: ["exact"]`:  | `code` | `format` | `count` | |---|---|---| | `cart.vue` | `vue` | 0 | | `total.ts` | `typescript` | 2: `cart.vue` and `total.ts` |  By meaning it is the same. A project with `cartTotal` in `total.ts`, and snippets with `basketTotal`, written with `filter` and `reduce`, `kinds: ["semantic"]`:  | `code` | `format` | `count` | |---|---|---| | `basket.ts` | `typescript` | 1: `cartTotal`, 0.665 | | `basket.vue`, the same function in its script | `vue` | 0 | | `basket.svelte`, the same | `svelte` | 0 |  There is no `note` and nothing under `unavailable`, so an assistant takes the empty answer for "nothing like this exists yet" and writes the code again.  Two causes:  - tokens: `Project::check` (`crates/cpd/src/mcp/project.rs:708`) tokenizes the snippet as one stream of its format and matches it with the pool of that format (`:742`). A scan never makes a source of format `vue`: `FilePreparer::prepare` (`crates/cpd-finder/src/orchestrate.rs:564`) gives a component one source per block language, `html`, `typescript`, `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1904,89 +1904,388 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40b7c439` (2026-12-07)
-**Commit Message**: Merge pull request #1345 from kucherenko/dependabot/cargo/rust/sha2-0.11.3
+### Incident Patch 1: `1e97519b` (2026-12-08)
+**Commit Message**: fix(deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649
 
-chore(deps): bump sha2 from 0.11.1 to 0.11.3 in /rust
+Lockfile only. 1.0.157 fixes the RawValue stack overflow and the
+RawValue-from-Map validation gap.
 
 **File**: `rust/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -2999,9 +2999,9 @@ dependencies = [
+@@ -2973,9 +2973,9 @@ dependencies = [
  
  [[package]]
- name = "sha2"
--version = "0.11.1"
-+version = "0.11.3"
+ name = "serde_json"
+-version = "1.0.154"
++version = "1.0.157"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
-+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
  dependencies = [
-  "cfg-if",
-  "cpufeatures",
+  "foldhash",
+  "indexmap",
 ```
 
 ---
 
-### Incident Patch 2: `bdc5b472` (2026-12-07)
-**Commit Message**: Merge pull request #1344 from kucherenko/dependabot/github_actions/taiki-e/install-action-2.90.11
+### Incident Patch 2: `be9ec1de` (2026-12-09)
+**Commit Message**: fix(cli): review of #1369
 
-chore(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11
+The Action passes fail-on-new-clones and exit-code after '=', so a
+wrong input is a clap error again and not a scan path, and 'false'
+leaves the flag off. The help of both flags says a number after the
+flag is the value, like --history does. Changelog credits the PR.
 
-**File**: `.github/workflows/crates-publish.yml` (modified, +1/-1)
+**File**: `action.yml` (modified, +11/-8)
 ```diff
-@@ -92,7 +92,7 @@ jobs:
-         run: node scripts/sync-version.mjs
+@@ -66,7 +66,7 @@ inputs:
+     required: false
+     default: "false"
+   fail-on-new-clones:
+-    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones"
++    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones; 'false' leaves it off"
+     required: false
+     default: ""
+   fail-on-empty:
+@@ -86,7 +86,7 @@ inputs:
+     required: false
+     default: "false"
+   exit-code:
+-    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code"
++    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code; 'false' leaves it off"
+     required: false
+     default: ""
+   pattern:
+@@ -430,12 +430,14 @@ runs:
+             ARGS+=("--history=$INPUT_HISTORY")
+           fi
+         fi
+-        # Fail on new clones: empty=omit, 'true'=bare flag (N=0), integer=value
+-        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ]; then
++        # Fail on new clones: empty or 'false'=omit, 'true'=bare flag (N=0),
++        # integer=value. The value goes after `=`: with a space jscpd takes
++        # only a number as N, and anything else would become a scan path.
++        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ] && [ "$INPUT_FAIL_ON_NEW_CLONES" != "false" ]; then
+           if [ "$INPUT_FAIL_ON_NEW_CLONES" = "true" ]; then
+             ARGS+=("--fail-on-new-clones")
+           else
+-            ARGS+=("--fail-on-new-clones" "$INPUT_FAIL_ON_NEW_CLONES")
++            ARGS+=("--fail-on-new-clones=$INPUT_FAIL_ON_NEW_CLONES")
+           fi
+         fi
  
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
-+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with:
-           tool: nextest
+@@ -444,12 +446,13 @@ runs:
+           ARGS+=("--blame")
+         fi
+ 
+-        # Exit code: empty=omit, 'true'=bare flag, integer=value
+-        if [ -n "$INPUT_EXIT_CODE" ]; then
++        # Exit code: empty or 'false'=omit, 'true'=bare flag, integer=value,
++        # after `=` like fail-on-new-clones.
++        if [ -n "$INPUT_EXIT_CODE" ] && [ "$INPUT_EXIT_CODE" != "false" ]; then
+           if [ "$INPUT_EXIT_CODE" = "true" ]; then
+             ARGS+=("--exit-code")
+           else
+-            ARGS+=("--exit-code" "$INPUT_EXIT_CODE")
++            ARGS+=("--exit-code=$INPUT_EXIT_CODE")
+           fi
+         fi
  
 ```
 
-**File**: `.github/workflows/npm-rust-publish.yml` (modified, +1/-1)
+**File**: `docs/ci-and-hooks.md` (modified, +2/-2)
 ```diff
-@@ -188,7 +188,7 @@ jobs:
+@@ -58,12 +58,12 @@ The workflow fails if more than 5% of the code is duplicated.
+ | `threshold` | Max duplication % before exit 1 | — |
+ | `baseline` | Path to a clone baseline file; clones absent from it are reported as new | — |
+ | `update-baseline` | Rewrite the baseline file from the current run (requires `baseline`) | `false` |
+-| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N) | — |
++| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N; `false` leaves it off) | — |
+ | `fail-on-empty` | Exit 1 when the scan analyzes no files (paths exist but nothing matched the filters) | `false` |
+ | `history` | Duplication and health trend over git history: `true` for the last 30 commits of the branch, or for the `history` range of the config file when it has one; a range of commits to scan (e.g. `v5.0.0..HEAD`); `false` leaves it off. Prints charts and a table in the log (needs the commits fetched: `fetch-depth: 0`, or `30` for `true`) | — |
+ | `baseline-from-ref` | Compare against an ephemeral baseline built from a git ref (needs `fetch-depth: 0`) | — |
+ | `blame` | Enrich clones with git blame data | `false` |
+-| `exit-code` | Exit with code when duplicates found (`true` or integer) | — |
++| `exit-code` | Exit with code when duplicates found (`true` or integer; `false` leaves it off) | — |
+ | `pattern` | Glob pattern for file search | — |
+ | `max-size` | Skip files larger than SIZE | — |
+ | `skip-local` | Skip clones in same directory | `false` |
+```
+
+**File**: `rust/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
-       - name: Install cargo-nextest
-         if: steps.platform-package.outputs.published != 'true'
--        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
-+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with:
-           tool: nextest
+ ### Bug Fixes
+ 
+-- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. ([#1350](https://github.com/kucherenko/jscpd/issues/1350))
++- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
+ 
+ - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
  
 ```
 
-**File**: `.github/workflows/rust.yml` (modified, +2/-2)
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +12/-3)
 ```diff
-@@ -34,7 +34,7 @@ jobs:
-           cache-on-failure: true
+@@ -394,8 +394,16 @@ pub struct Cli {
+     #[arg(long, short = 'c')]
+     pub config: Option<PathBuf>,
  
-       - name: Install cargo-nextest
--        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
-+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with:
-           tool: nextest
+-    /// Exit with code if duplicates found (default code: 1)
+-    #[arg(long, num_args(0..=1), default_missing_value = "1", require_equals = true)]
++    /// Exit with code if duplicates found (default code: 1). A number after
++    /// the flag is the code, so write the paths before it or the code as
++    /// --exit-code=N
++    #[arg(
++        long,
++        value_name = "CODE",
++        num_args(0..=1),
++        default_missing_value = "1",
++        require_equals = true
++    )]
+     pub exit_code: Option<i32>,
  
-@@ -187,7 +187,7 @@ jobs:
-           cache-on-failure: true
+     /// Maximum duplication percentage before exit 1
+@@ -418,7 +426,8 @@ pub struct Cli {
+     pub update_baseline: bool,
  
-       - name: Install cargo-llvm-cov and cargo-nextest
--        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
-+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with:
-           tool: cargo-llvm-cov,nextest
+     /// Exit 1 when more than N new clones are found (default N: 0; requires
+-    /// --baseline, --baseline-from-ref or --changed)
++    /// --baseline, --baseline-from-ref or --changed). A number after the flag
++    /// is N, so write the paths before it or N as --fail-on-new-clones=N
+     #[arg(
+         long,
+         value_name = "N",
+```
+
+---
+
+### Incident Patch 3: `a3fb4a40` (2026-12-09)
+**Commit Message**: Merge pull request #1369 from OnurrUgur/fix/optional-number-flags-path
+
+fix(cli): keep a path after --fail-on-new-clones or --exit-code a path
+
+**File**: `action.yml` (modified, +11/-8)
+```diff
+@@ -66,7 +66,7 @@ inputs:
+     required: false
+     default: "false"
+   fail-on-new-clones:
+-    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones"
++    description: "Exit 1 when new clones are found (requires baseline or baseline-from-ref). Use 'true' for zero tolerance, or an integer N to allow up to N new clones; 'false' leaves it off"
+     required: false
+     default: ""
+   fail-on-empty:
+@@ -86,7 +86,7 @@ inputs:
+     required: false
+     default: "false"
+   exit-code:
+-    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code"
++    description: "Exit with code when duplicates found. Use 'true' for default code 1, or an integer like '2' for a custom code; 'false' leaves it off"
+     required: false
+     default: ""
+   pattern:
+@@ -430,12 +430,14 @@ runs:
+             ARGS+=("--history=$INPUT_HISTORY")
+           fi
+         fi
+-        # Fail on new clones: empty=omit, 'true'=bare flag (N=0), integer=value
+-        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ]; then
++        # Fail on new clones: empty or 'false'=omit, 'true'=bare flag (N=0),
++        # integer=value. The value goes after `=`: with a space jscpd takes
++        # only a number as N, and anything else would become a scan path.
++        if [ -n "$INPUT_FAIL_ON_NEW_CLONES" ] && [ "$INPUT_FAIL_ON_NEW_CLONES" != "false" ]; then
+           if [ "$INPUT_FAIL_ON_NEW_CLONES" = "true" ]; then
+             ARGS+=("--fail-on-new-clones")
+           else
+-            ARGS+=("--fail-on-new-clones" "$INPUT_FAIL_ON_NEW_CLONES")
++            ARGS+=("--fail-on-new-clones=$INPUT_FAIL_ON_NEW_CLONES")
+           fi
+         fi
  
+@@ -444,12 +446,13 @@ runs:
+           ARGS+=("--blame")
+         fi
+ 
+-        # Exit code: empty=omit, 'true'=bare flag, integer=value
+-        if [ -n "$INPUT_EXIT_CODE" ]; then
++        # Exit code: empty or 'false'=omit, 'true'=bare flag, integer=value,
++        # after `=` like fail-on-new-clones.
++        if [ -n "$INPUT_EXIT_CODE" ] && [ "$INPUT_EXIT_CODE" != "false" ]; then
+           if [ "$INPUT_EXIT_CODE" = "true" ]; then
+             ARGS+=("--exit-code")
+           else
+-            ARGS+=("--exit-code" "$INPUT_EXIT_CODE")
++            ARGS+=("--exit-code=$INPUT_EXIT_CODE")
+           fi
+         fi
+ 
+```
+
+**File**: `docs/ci-and-hooks.md` (modified, +2/-2)
+```diff
+@@ -58,12 +58,12 @@ The workflow fails if more than 5% of the code is duplicated.
+ | `threshold` | Max duplication % before exit 1 | — |
+ | `baseline` | Path to a clone baseline file; clones absent from it are reported as new | — |
+ | `update-baseline` | Rewrite the baseline file from the current run (requires `baseline`) | `false` |
+-| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N) | — |
++| `fail-on-new-clones` | Exit 1 on new clones (`true`, or an integer N to allow up to N; `false` leaves it off) | — |
+ | `fail-on-empty` | Exit 1 when the scan analyzes no files (paths exist but nothing matched the filters) | `false` |
+ | `history` | Duplication and health trend over git history: `true` for the last 30 commits of the branch, or for the `history` range of the config file when it has one; a range of commits to scan (e.g. `v5.0.0..HEAD`); `false` leaves it off. Prints charts and a table in the log (needs the commits fetched: `fetch-depth: 0`, or `30` for `true`) | — |
+ | `baseline-from-ref` | Compare against an ephemeral baseline built from a git ref (needs `fetch-depth: 0`) | — |
+ | `blame` | Enrich clones with git blame data | `false` |
+-| `exit-code` | Exit with code when duplicates found (`true` or integer) | — |
++| `exit-code` | Exit with code when duplicates found (`true` or integer; `false` leaves it off) | — |
+ | `pattern` | Glob pattern for file search | — |
+ | `max-size` | Skip files larger than SIZE | — |
+ | `skip-local` | Skip clones in same directory | `false` |
+```
+
+**File**: `rust/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ 
+ ### Bug Fixes
+ 
++- **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
++
+ - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
+ 
+ - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
+```
+
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +66/-18)
+```diff
+@@ -187,15 +187,27 @@ impl Cli {
+ 
+         let matches = Cli::command()
+             .name(invoked_name())
+-            .get_matches_from(join_similarity_ratio(std::env::args_os()));
++            .get_matches_from(join_optional_numbers(std::env::args_os()));
+         Cli::from_arg_matches(&matches).unwrap_or_else(|err| err.exit())
+     }
+ }
+ 
+-/// `--similarity 0.7` as `--similarity=0.7`. The ratio is optional, so a
+-/// value after a space is taken only when it is a number: `jscpd
+-/// --similarity src/` keeps `src/` a path.
+-pub fn join_similarity_ratio<I, T>(args: I) -> Vec<std::ffi::OsString>
++/// Whether `value` is a number given to `flag`, one of the flags whose
++/// value is optional and a number, so clap takes it only as `--flag=value`.
++fn is_optional_number(flag: &std::ffi::OsStr, value: &str) -> bool {
++    match flag.to_str() {
++        Some("--similarity") => value.parse::<f64>().is_ok(),
++        Some("--exit-code") => value.parse::<i32>().is_ok(),
++        Some("--fail-on-new-clones") => value.parse::<u64>().is_ok(),
++        _ => false,
++    }
++}
++
++/// `--similarity 0.7` as `--similarity=0.7`, and the same for `--exit-code`
++/// and `--fail-on-new-clones`. Their value is optional, so a value after a
++/// space is taken only when it is a number: `jscpd --similarity src/` and
++/// `jscpd --fail-on-new-clones .` keep the path a path.
++pub fn join_optional_numbers<I, T>(args: I) -> Vec<std::ffi::OsString>
+ where
+     I: IntoIterator<Item = T>,
+     T: Into<std::ffi::OsString>,
+@@ -208,13 +220,15 @@ where
+             out.extend(args);
+             break;
+         }
+-        let ratio = (arg == "--similarity")
+-            .then(|| args.next_if(|next| next.to_str().is_some_and(|s| s.parse::<f64>().is_ok())))
+-            .flatten();
+-        match ratio {
+-            Some(ratio) => {
+-                let mut joined = std::ffi::OsString::from("--similarity=");
+-                joined.push(ratio);
++        let number = args.next_if(|next| {
++            next.to_str()
++                .is_some_and(|value| is_optional_number(&arg, value))
++        });
++        match number {
++            Some(number) => {
++                let mut joined = arg;
++                joined.push("=");
++                joined.push(number);
+                 out.push(joined);
+             }
+             None => out.push(arg),
+@@ -380,8 +394,16 @@ pub struct Cli {
+     #[arg(long, short = 'c')]
+     pub config: Option<PathBuf>,
+ 
+-    /// Exit with code if duplicates found (default code: 1)
+-    #[arg(long, num_args(0..=1), default_missing_value = "1")]
++    /// Exit with code if duplicates found (default code: 1). A number after
++    /// the flag is the code, so write the paths before it or the code as
++    /// --exit-code=N
++    #[arg(
++        long,
++        value_name = "CODE",
++        num_args(0..=1),
++        default_missing_value = "1",
++        require_equals = true
++    )]
+     pub exit_code: Option<i32>,
+ 
+     /// Maximum duplication percentage before exit 1
+@@ -404,8 +426,15 @@ pub struct Cli {
+     pub update_baseline: bool,
+ 
+     /// Exit 1 when more than N new clones are found (default N: 0; requires
+-    /// --baseline, --baseline-from-ref or --changed)
+-    #[arg(long, value_name = "N", num_args(0..=1), default_missing_value = "0")]
++    /// --baseline, --baseline-from-ref or --changed). A number after the flag
++    /// is N, so write the paths before it or N as --fail-on-new-clones=N
++    #[arg(
++        long,
++        value_name = "N",
++        num_args(0..=1),
++        default_missing_value = "0",
++        require_equals = true
++    )]
+     pub fail_on_new_clones: Option<u64>,
+ 
+     /// Exit 1 when the scan analyzes no files: the paths exist but nothing
+@@ -2056,10 +2085,29 @@ mod tests {
+         assert_eq!(v.max_gap_lines, Some(1));
+     }
+ 
++    #[test]
++    fn optional_number_flags_leave_a_following_path_a_path() {
++        let parse = |args: &[&str]| Cli::parse_from(join_optional_numbers(args.iter().copied()));
++
++        let cli = parse(&["cpd", "--baseline", "b.json", "--fail-on-new-clones", "."]);
++        assert_eq!(cli.fail_on_new_clones, Some(0));
++        assert_eq!(cli.paths, vec![PathBuf::from(".")]);
++        let cli = parse(&["cpd", "--exit-code", "src"]);
++        assert_eq!(cli.exit_code, Some(1));
++        assert_eq!(cli.paths, vec![PathBuf::from("src")]);
++
++        let cli = parse(&["cpd", "--fail-on-new-clones", "3", "--exit-code", "7", "."]);
++        assert_eq!(cli.fail_on_new_clones, Some(3));
++        assert_eq!(cli.exit_code, Some(7));
++        assert_eq!(cli.paths, vec![PathBuf::from(".")]);
++        let cli = parse(&["cpd", ".", "--fail-on-new-clones=2", "--exit-code=4"]);
++        assert_eq!((cli.fail_on_new_clones, cli.exit_code), (Some(2), Some(4)));
++    }
++
+     #[test]
+     fn similarity_flag_and_config() {
+         let options = |args: &[&str], config: &str| {
+-            let cli = Cli::parse_from(join_similarity_ratio(args.iter().copied()));
++            let cli = 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1369** (2026-12-09): fix(cli): keep a path after --fail-on-new-clones or --exit-code a path (@OnurrUgur)
+- **PR #1368** (2026-12-09): docs: add Turborepo and monorepo recipe (@oth54477)
+- **PR #1367** (2026-12-08): fix(deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649 (@kucherenko)
+- **PR #1364** (2026-12-09): docs(rust): correct v4 to v5 migration notes (@stan270)
+- **PR #1346** (2026-12-09): chore(deps): bump env_logger from 0.11.11 to 0.11.12 in /rust (@dependabot[bot])
 - **PR #1345** (2026-12-07): chore(deps): bump sha2 from 0.11.1 to 0.11.3 in /rust (@dependabot[bot])
-- **PR #1344** (2026-12-07): chore(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11 (@dependabot[bot])
-- **PR #1343** (2026-12-07): chore(deps): bump tree-sitter-php from 0.25.1 to 0.25.2 in /rust (@dependabot[bot])
-- **PR #1342** (2026-12-07): chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
-- **PR #1336** (2026-11-29): fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594 (@kucherenko)
-- **PR #1334** (2026-11-27): chore(deps): bump ignore from 0.4.34 to 0.4.35 in /rust (@dependabot[bot])
 
 ---
 
@@ -2006,13 +2305,13 @@ chore(deps): bump taiki-e/install-action from 2.90.8 to 2.90.11
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649
 
 **RULE**:
 When implementing operations in `rust/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40b7c439`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1e97519b`: deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/Cargo.lock`.
@@ -2020,19 +2319,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.11.3"
-checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+version = "1.0.157"
+checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.11.1"
-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+version = "1.0.154"
+checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40b7c439` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1e97519b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

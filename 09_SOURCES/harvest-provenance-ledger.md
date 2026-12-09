@@ -17622,3 +17622,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-ming-image-0-2-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.2-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-09T18:46:27.585Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `9917157d` | Multi-dimensional audit evidence | 2026-12-09T18:46:31.003Z |
 | `learn-dom-l-c403a723` | `project://mtkennerly-ludusavi` | `9917157d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md` | 2026-12-09T18:47:07.909Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `a3fb4a40` | Multi-dimensional audit evidence | 2026-12-09T18:57:28.191Z |
+| `learn-github-i18next-react-i18next` | `https://github.com/i18next/react-i18next` | `13de8605` | Multi-dimensional audit evidence | 2026-12-09T18:57:32.227Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3d402d9e` | Multi-dimensional audit evidence | 2026-12-09T18:57:38.921Z |
+| `learn-huggingface-ai-sage-gigachat4-708b-a41b` | `https://huggingface.co/ai-sage/GigaChat4-708B-A41B` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-12-09T18:59:21.742Z |
+| `learn-dom-k-de6e132b` | `project://hf-ai-sage-gigachat4-708b-a41b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md` | 2026-12-09T18:59:55.024Z |

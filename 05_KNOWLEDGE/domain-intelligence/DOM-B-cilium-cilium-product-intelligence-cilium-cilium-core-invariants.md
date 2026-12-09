@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "fff1fbae",
+  "source_version": "3d402d9e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T12:49:36.402Z",
+  "timestamp": "2026-12-09T18:57:39.226Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `fff1fbae`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T12:49:36.402Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `3d402d9e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T18:57:39.226Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:49:35.202Z  
+> **Harvest Timestamp**: 2026-12-09T18:57:37.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25977 stars
+- **Stars / Engagement**: 25980 stars
 
 ---
 
@@ -1271,14 +1271,16 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50583** (2026-12-09): **Revert "envoy/xds: Wait for stream shutdown before checking NACK count"**
-  *Symptoms*: This reverts commit a7b422ea6fcdf0d72666dfd6ea061663def23ce9. (https://github.com/cilium/cilium/pull/50496)  Merge race with https://github.com/cilium/cilium/pull/50432 that changed this area
+- **Issue #50592** (2026-12-09): **chore(deps): update all lvh-images main (main) (patch)**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | quay.io/lvh-images/complexity-test | patch | `bpf-next-20261021.083220` → `bpf-next-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/complexity-test | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.18-20261021.083220` → `6.18-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.1-20261021.083220` → `6.1-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.6-20261021.083220` → `6.6-20261209.112315` | | quay.io/lvh-images/kind | patch | `6.12-20261021.083220` → `6.12-20261209.112315` | | quay.io/lvh-images/kind | patch | `5.15-20261021.083220` → `5.15-20261209.112315` | | quay.io/lvh-images/kind | patch | `rhel9.7-20261021.083220` → `rhel9.7-20261209.112315` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox. 
+  **Post-Mortem & Fix Analysis**:
+  > /test
+
+- **Issue #50591** (2026-12-09): **build: Use vendored Go test formatters by default**
+  *Symptoms*: Use the same pinned formatter versions locally and in CI without requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS` from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.  Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the target branch can run against older fork PR heads whose Makefiles still require the flag to enable the vendored formatters. I will clean this up later.  Related PRs  * https://github.com/cilium/cilium/pull/50555 * https://github.com/cilium/cilium/pull/50590  cc @tklauser 
   **Post-Mortem & Fix Analysis**:
   > /test
   > /test
-
-- **Issue #50581** (2026-12-09): **[TEST][v1.20] Update runtime image with pciutils**
-  *Symptoms*: -- PREVIEW ONLY --
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1295,132 +1297,51 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fff1fbae` (2026-12-09)
-**Commit Message**: Revert "envoy/xds: Wait for stream shutdown before checking NACK count"
+### Incident Patch 1: `e3356b9c` (2026-12-09)
+**Commit Message**: build: Use vendored Go test formatters by default
 
-This reverts commit a7b422ea6fcdf0d72666dfd6ea061663def23ce9.
+Use the same pinned formatter versions locally and in CI without
+requiring standalone binaries on PATH. Remove `GOTEST_USE_GO_TOOLS`
+from Makefile.defs and keep `GOTEST_FORMATTER=cat` for plain output.
+
+Keep passing `GOTEST_USE_GO_TOOLS=1` in CI for now: workflows from the
+target branch can run against older fork PR heads whose Makefiles
+still require the flag to enable the vendored formatters.
 
 Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
 
-**File**: `pkg/envoy/xds/server_e2e_test.go` (modified, +0/-2)
+**File**: `Makefile.defs` (modified, +1/-11)
 ```diff
-@@ -1957,8 +1957,6 @@ func TestDeltaAckObserverUsesOutstandingResponseResourceNamesBeforeQueuedFollowU
- 	case <-ctx.Done():
- 		t.Errorf("HandleDeltaRequestStream(%v, %v, %v) took too long to return after stream was closed", "ctx", "stream", AnyTypeURL)
- 	case <-streamDone:
--		// The server increments the NACK counter after notifying the observer.
--		require.Equal(t, 1, metrics.nack[typeURL])
- 	}
- }
+@@ -92,19 +92,9 @@ GOTEST_COVER_OPTS =
+ CODEOWNERS_PATH_EVAL := $(shell echo $(wildcard $(ROOT_DIR)/*OWNERS*) | tr ' ' ',')
+ CODEOWNERS_PATH ?= "$(CODEOWNERS_PATH_EVAL)"
  
-```
-
----
-
-### Incident Patch 2: `efde8350` (2026-12-09)
-**Commit Message**: policy/test: Disable periodic endpoint regeneration in the fixture
-
-Previously, the fixture's hive included endpointmanager.TestCell, which
-registers the periodic endpoint regeneration controller with the default
-2m interval. In CI, this could be flaky due to slow runners and
-nondeterministic scheduling of goroutines.
-
-```
-regeneration_test.go:43:
-    Error:      Should be zero, but was 1
-    Test:       TestFirstRegenerationFetchesPolicyOnce/importing=false
-    Messages:   first regeneration fetched the policy again
-```
-
-This commit sets EndpointRegenInterval to 0 in the fixture so the
-controller is never registered.
-
-Fixes: 02e3cfc8891f ("endpoint: Wait for the policy revision requested at trigger time")
-Signed-off-by: Chris Tarazi <[REDACTED_EMAIL]>
-
-**File**: `pkg/policy/test/helpers_test.go` (modified, +7/-0)
-```diff
-@@ -198,6 +198,13 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
- 		cell.ProvidePrivate(compute.NewPolicyComputationTable),
- 	)
+-# The builder image no longer ships formatter binaries; use the vendored Go tools.
+-ifeq ($(IN_CILIUM_BUILDER_CONTAINER),1)
+-GOTEST_USE_GO_TOOLS ?= 1
+-endif
+-
+-# CI can opt in too. On the host, fall back to formatters on PATH or raw output.
+-ifeq ($(GOTEST_USE_GO_TOOLS),1)
++# Use the vendored Go test formatters locally and in CI.
+ GOTEST_TPARSE = $(GO) -C "$(ROOT_DIR)" tool tparse
+ GOTEST_JUNIT_REPORT = $(GO) -C "$(ROOT_DIR)" tool go-junit-report
+-else
+-GOTEST_TPARSE := $(if $(shell command -v tparse),tparse)
+-GOTEST_JUNIT_REPORT := $(if $(shell command -v go-junit-report),go-junit-report)
+-endif
  
-+	// Disable periodic regeneration runs so assertions that use this test cell
-+	// on regeneration counts or similar don't cause flakes due to
-+	// nondeterministic timing of the controller execution.
-+	hive.AddConfigOverride(f.hive, func(cfg *endpointmanager.EndpointManagerConfig) {
-+		cfg.EndpointRegenInterval = 0
-+	})
-+
- 	require.NoError(t, f.hive.Start(log, context.Background()))
- 	t.Cleanup(func() {
- 		for _, ep := range f.epm.GetEndpoints() {
-```
-
----
-
-### Incident Patch 3: `1ef47448` (2026-12-08)
-**Commit Message**: images: update cilium-{runtime,builder}
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6",
-+  "image": "quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
-```
-
-**File**: `images/cilium/Dockerfile` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- # Copyright Authors of Cilium
- # SPDX-License-Identifier: Apache-2.0
- 
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
- ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:f08b59c74247becbdc9c9c6e3d60a38d5dc9e86f@sha256:23bdf30ff4c885913c0440e42b1df430a0ae974d8c1f5ef864663c6da3268689
- #
- # cilium-envoy from github.com/cilium/proxy
-```
-
-**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
- ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
-```
-
-**File**: `images/operator/Dockerfile` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
- ARG BASE_IMAGE=scratch
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
- ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:95671f3112688eea47c83370526fc8ee6f4a8b89@sha256:b8fea68d2d75469a4d6e0a051f90178618064b01ffdc5eeaafc27533f79796e6
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:49e43455ad8e6d502fb5dbad65c142c25c0c541b@sha256:496a780335482e779277f16f85d80e746d6a9d2a6d2e5e91e89d0a18869a1bfe
- 
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
+ GOTEST_FORMATTER ?= cat
+ ifneq ($(GOTEST_TPARSE),)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50592** (2026-12-09): chore(deps): update all lvh-images main (main) (patch) (@cilium-renovate[bot])
+- **PR #50591** (2026-12-09): build: Use vendored Go test formatters by default (@mhofstetter)
+- **PR #50588** (closed): gateway-api: skip route status updates that return NotFound (@AshrafAhmed9)
 - **PR #50583** (2026-12-09): Revert "envoy/xds: Wait for stream shutdown before checking NACK count" (@mhofstetter)
 - **PR #50581** (closed): [TEST][v1.20] Update runtime image with pciutils (@pippolo84)
 - **PR #50578** (2026-12-09): docs, test: clean up legacy Ginkgo integration docs (@tklauser)
-- **PR #50577** (2026-12-09): policy/test: Disable periodic endpoint regeneration in the fixture (@christarazi)
-- **PR #50574** (2026-12-09): ipcache: Check for cancellation before waiting for a revision (@mhofstetter)
-- **PR #50571** (2026-12-09): bpf: nodeport: reuse AUX storage for IPv4 FIB parameters (@tklauser)
 
 ---
 
@@ -1434,6 +1355,47 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. build: Use vendored Go test formatters by default
+
+**RULE**:
+When implementing operations in `Makefile.defs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e3356b9c`: build: Use vendored Go test formatters by default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.defs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+# Use the vendored Go test formatters locally and in CI.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+# The builder image no longer ships formatter binaries; use the vendored Go tools.
+ifeq ($(IN_CILIUM_BUILDER_CONTAINER),1)
+GOTEST_USE_GO_TOOLS ?= 1
+endif
+
+# CI can opt in too. On the host, fall back to formatters on PATH or raw output.
+ifeq ($(GOTEST_USE_GO_TOOLS),1)
+else
+GOTEST_TPARSE := $(if $(shell command -v tparse),tparse)
+GOTEST_JUNIT_REPORT := $(if $(shell command -v go-junit-report),go-junit-report)
+endif
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e3356b9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

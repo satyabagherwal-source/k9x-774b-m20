@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T18:47:11.521Z",
+  "last_updated": "2026-12-09T18:59:58.910Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128257,6 +128257,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1CB4E7-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-PWWF",
+      "directive_title": "bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+      "source_repo": "kucherenko/jscpd",
+      "source_commit": "a3fb4a40",
+      "staged_file": "11_INBOX/candidate-directives/CD-PWWF-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-Q017",
+      "directive_title": "fix typo in locize example README",
+      "source_repo": "i18next/react-i18next",
+      "source_commit": "13de8605",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q017-fix-typo-in-locize-example-readme.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-Q55M",
+      "directive_title": "Use vendored Go test formatters by default",
+      "source_repo": "cilium/cilium",
+      "source_commit": "3d402d9e",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q55M-use-vendored-go-test-formatters-by-default.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-SGEN",
+      "directive_title": "deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+      "source_repo": "kucherenko-jscpd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SGEN-deps-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T33H",
+      "directive_title": "Hybrid Linear-Softmax Attention KV-Cache Decoupling",
+      "source_repo": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T33H-hybrid-linear-softmax-attention-kv-cache-decoupling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-T33I",
+      "directive_title": "Sparse Indexing Boundary Alignment with Normalized Routing Probability",
+      "source_repo": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T33I-sparse-indexing-boundary-alignment-with-normalized-routing-probability.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-T4XQ",
+      "directive_title": "docs: fix typo in locize example README",
+      "source_repo": "i18next-react-i18next-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T4XQ-docs-fix-typo-in-locize-example-readme.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "I"
     }
   ]
 }

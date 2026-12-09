@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T18:47:12.054Z",
+  "last_updated": "2026-12-09T18:59:59.522Z",
   "total_verified_learnings": 9272,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33175,
+  "total_items": 33193,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "fff1fbae",
-      "content_hash": "f514fa28e4d1053ca148a8030178715e57d45d667720728bdf2b0597aa057408",
+      "source_version": "3d402d9e",
+      "content_hash": "802862ef429e2ab9e4077b338b6d8314abea1f77f677b8b4b3008838e237879d",
       "domain_letter": "B",
-      "persisted_at": "2026-12-09T12:49:36.403Z"
+      "persisted_at": "2026-12-09T18:57:39.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "f6f749f4",
-      "content_hash": "f49868c8db41350ff2efb1b300083a958a196bab6dd714d823e84b994e861061",
+      "source_version": "3d402d9e",
+      "content_hash": "b6475c8535c502be9cf766056c624a1fc080592c70052c52c6f9b495b917d3ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T05:52:07.058Z"
+      "persisted_at": "2026-12-09T18:57:39.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -114806,10 +114806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "40b7c439",
-      "content_hash": "5ce9b24238dd59e2d0817c26deb064cc922251748d0d8ba75e17ef84add61774",
+      "source_version": "a3fb4a40",
+      "content_hash": "6c758f361cc42b5565db9084bbda5f3e1605df29642d84bad4f240060f1f917f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T08:42:48.610Z"
+      "persisted_at": "2026-12-09T18:57:28.838Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114818,10 +114818,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "40b7c439",
-      "content_hash": "0c7f607f389e117023d89f31b149451763357553b9590edd97509f0c4c6c46a4",
+      "source_version": "a3fb4a40",
+      "content_hash": "99b3934983ffdbb02cac88ca170a3f758fc5cc4178e95dfb14d826f77d741aa3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T08:42:48.846Z"
+      "persisted_at": "2026-12-09T18:57:29.078Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114867,9 +114867,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "a896bd6a8f37484bd3588ed66bd6c0ff4771f38ff0b85e0c6d391f5b5a3f8e11",
+      "content_hash": "d51a74ea28b0f3a2228f85026b9d1ab448114050cc5412b4055189f89795bae4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T08:42:52.533Z"
+      "persisted_at": "2026-12-09T18:59:27.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114879,9 +114879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ea66c8388e78d22664f3f0673bdc10afd66c8ff4cee60efa99c185d9e80415c",
+      "content_hash": "27057f35019bef8a219563badd403125ce21716146bf6fd5ac390ffb59531fde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T08:42:52.786Z"
+      "persisted_at": "2026-12-09T18:59:27.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -215013,8 +215013,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "fff1fbae",
-      "content_hash": "b17fc168015ad6b6c09101cce58d40715eaeafa7f1bde35c19d5635afe0f5c1a",
+      "source_version": "3d402d9e",
+      "content_hash": "e4e5d35022262ad85e8ed1cdce33336b86d0453ec9ff83f0062f875446262632",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215302,6 +215302,11 @@
           "number": 13062,
           "title": "nodeport: reuse AUX storage for IPv4 FIB parameters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13202,
+          "title": "Use vendored Go test formatters by default",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215309,7 +215314,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:49:35.632Z",
+      "verified_at": "2026-12-09T18:57:38.577Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226341,8 +226346,8 @@
       "slug": "i18next-react-i18next",
       "platform": "github",
       "source_url": "https://github.com/i18next/react-i18next",
-      "source_version": "46d42fc3",
-      "content_hash": "9b17dd25a377215cc6721c6731d6dd05c9e3eca511f20f22e36cbef7bc4bbd58",
+      "source_version": "13de8605",
+      "content_hash": "f2bf40e2ec6b43bb2036af71130f06459b62a7619fb898623eaeeccbf9197d42",
       "dossier_path": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/i18next-react-i18next-learnings.md",
       "promoted_rules": [
@@ -226370,6 +226375,11 @@
           "number": 11343,
           "title": "no API key in the repository",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13201,
+          "title": "fix typo in locize example README",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226377,7 +226387,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:45:25.987Z",
+      "verified_at": "2026-12-09T18:57:31.883Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226419,10 +226429,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "repository": "i18next/react-i18next",
-      "source_version": "46d42fc3",
-      "content_hash": "5bae0e20bb3be6cf5178880a3c014f4681b6c11ab8b034e6be88cf30800bd634",
+      "source_version": "13de8605",
+      "content_hash": "73c6b4f65dd5048ed2db04d4ea3a6ae9b699bbfa1867ef6a1968c94ca071e095",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T07:45:27.014Z"
+      "persisted_at": "2026-12-09T18:57:32.831Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next",
@@ -226431,10 +226441,10 @@
       "relative_path": "08_VERIFICATION/i18next-react-i18next-verification-protocol-empirical-defect-shield-for-i18next-.md",
       "title": "Verification Protocol: Empirical Defect Shield for i18next/react-i18next",
       "repository": "i18next/react-i18next",
-      "source_version": "46d42fc3",
-      "content_hash": "c6bd12acf35a67dbd8789c227ba47e70fad8ce760d638874a6fc105f65d4081b",
+      "source_version": "13de8605",
+      "content_hash": "b955f63917c195f873a2ee620d9e7f7dd91fb0be9f1dd8ca90471f8bae9b0ac5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:45:27.340Z"
+      "persisted_at": "2026-12-09T18:57:33.098Z"
     },
     "learn-github-siderolabs-talos": {
       "learning_id": "learn-github-siderolabs-talos",
@@ -227211,9 +227221,9 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "579406f87660cb1981c15028adb0084c1e8553f56ea78574cb5f19d8ad9aa21c",
+      "content_hash": "98cd2ed09eca577e95d5ff126cfd60584167cf28849c20307eff4a46a9481861",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T07:45:33.070Z"
+      "persisted_at": "2026-12-09T18:59:59.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-i18next-react-i18next-learning",
@@ -227223,9 +227233,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for i18next-react-i18next-learnings",
       "repository": "i18next-react-i18next-learnings",
       "source_version": "HEAD",
-      "content_hash": "7748bc985da77d8d287faa16b2bc22499a1a9838e272ee6ff4d9a4d8c8cc4eab",
+      "content_hash": "6ae1fef14cc0d14151d8fd0a5c4cbf7e903328da0a260ebcc95dc7c53586bec6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:45:33.393Z"
+      "persisted_at": "2026-12-09T18:59:59.522Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
@@ -319197,8 +319207,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "40b7c439",
-      "content_hash": "3d955ec7d5296da3039321b195431ed845fa3cf83869d7fe1fe46fa66ea45c64",
+      "source_version": "a3fb4a40",
+      "content_hash": "d3617d2c6523bc8bb1a7dccb7a8ba255939a7645d142dcca59a5e4ebcf6af3cf",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -319241,6 +319251,11 @@
           "number": 11361,
           "title": "bump cookie to 0.18.3 for RUSTSEC-2026-0594",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13200,
+          "title": "bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319248,7 +319263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T08:42:47.751Z",
+      "verified_at": "2026-12-09T18:57:27.832Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -377035,16 +377050,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
       "source_version": "hf-ai-sage-gigachat4-708b-a41b",
-      "content_hash": "1c05e88b9e27561dccbdb4eef891d553ab19264cb480546bb81d581824c03b51",
+      "content_hash": "83f69919ebe425b3c9d44a28b855430ec8760991a01e80a24b460aed75796cfe",
       "dossier_path": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ai-sage-gigachat4-708b-a41b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 13203,
+          "title": "Hybrid Linear-Softmax Attention KV-Cache Decoupling",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13204,
+          "title": "Logit Softcapping and SwiGLU Dynamic Range Clamping",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13205,
+          "title": "Sparse Indexing Boundary Alignment with Normalized Routing Probability",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T02:55:16.184Z",
+      "verified_at": "2026-12-09T18:59:21.388Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -462179,6 +462210,234 @@
       "content_hash": "1be0af6f64aec8b478c1de0e5a15ca82146ba1e681e8f300595bea5a86dc6bc0",
       "domain_letter": "L",
       "persisted_at": "2026-12-09T18:47:09.396Z"
+    },
+    "rule-13200": {
+      "learning_id": "rule-13200",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13200,
+      "title": "bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+      "source_url": "https://github.com/kucherenko/jscpd",
+      "source_version": "a3fb4a40",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:57:27.832Z"
+    },
+    "candidate_directive-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649": {
+      "item_id": "candidate_directive-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PWWF-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649.md",
+      "title": "bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+      "repository": "kucherenko/jscpd",
+      "source_version": "a3fb4a40",
+      "content_hash": "6b25921446ff8d0764af575dac57a4f685d9865b4ffa74012744539cafcd2d54",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:57:28.534Z"
+    },
+    "rule-13201": {
+      "learning_id": "rule-13201",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13201,
+      "title": "fix typo in locize example README",
+      "source_url": "https://github.com/i18next/react-i18next",
+      "source_version": "13de8605",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:57:31.883Z"
+    },
+    "candidate_directive-fix-typo-in-locize-example-readme": {
+      "item_id": "candidate_directive-fix-typo-in-locize-example-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q017-fix-typo-in-locize-example-readme.md",
+      "title": "fix typo in locize example README",
+      "repository": "i18next/react-i18next",
+      "source_version": "13de8605",
+      "content_hash": "415b6a68c1a26f734d766317eb2388e53d1097a9c7bcedb0097274a71e1c94b7",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T18:57:32.588Z"
+    },
+    "rule-13202": {
+      "learning_id": "rule-13202",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13202,
+      "title": "Use vendored Go test formatters by default",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "3d402d9e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:57:38.577Z"
+    },
+    "candidate_directive-use-vendored-go-test-formatters-by-default": {
+      "item_id": "candidate_directive-use-vendored-go-test-formatters-by-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q55M-use-vendored-go-test-formatters-by-default.md",
+      "title": "Use vendored Go test formatters by default",
+      "repository": "cilium/cilium",
+      "source_version": "3d402d9e",
+      "content_hash": "f384da54888b40a2ec0c7c0847f26937cee3a7a0ec03e8ead11a43e550297326",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T18:57:39.227Z"
+    },
+    "rule-13203": {
+      "learning_id": "rule-13203",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13203,
+      "title": "Hybrid Linear-Softmax Attention KV-Cache Decoupling",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "source_version": "hf-ai-sage-gigachat4-708b-a41b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:59:21.388Z"
+    },
+    "rule-13204": {
+      "learning_id": "rule-13204",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13204,
+      "title": "Logit Softcapping and SwiGLU Dynamic Range Clamping",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "source_version": "hf-ai-sage-gigachat4-708b-a41b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:59:21.388Z"
+    },
+    "rule-13205": {
+      "learning_id": "rule-13205",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13205,
+      "title": "Sparse Indexing Boundary Alignment with Normalized Routing Probability",
+      "source_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "source_version": "hf-ai-sage-gigachat4-708b-a41b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T18:59:21.388Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ai-sage-gigachat4-708b-a41b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigachat4-708b-a41b-technical-construction-intelligence-ai-sage-gigac.md",
+      "title": "Technical Construction Intelligence: ai-sage/GigaChat4-708B-A41B Core Invariants",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "source_version": "hf-ai-sage-gigachat4-708b-a41b",
+      "content_hash": "f094f2e183074fdc7e242534da9bb9c320467c643c37ae2ef7cd1ed772f392b7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:59:22.382Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ai-sage-gigachat4-708b-a41b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ai-sage-gigachat4-708b-a41b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ai-sage-gigachat4-708b-a41b-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ai-sage/GigaChat4-708B-A41B",
+      "repository": "ai-sage/GigaChat4-708B-A41B",
+      "source_version": "hf-ai-sage-gigachat4-708b-a41b",
+      "content_hash": "5327bca8bd920db3e77f316ab9d158989edbdd4a82a2668cd0c63e51558bb22f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T18:59:22.686Z"
+    },
+    "candidate_directive-deps-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649": {
+      "item_id": "candidate_directive-deps-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SGEN-deps-bump-serde_json-to-1-0-157-for-rustsec-2026-0650-and-rustsec-2026-0649.md",
+      "title": "deps): bump serde_json to 1.0.157 for RUSTSEC-2026-0650 and RUSTSEC-2026-0649",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06d8a001a6ab7dd9cb3d428ba1bd2ac90c66408d6cf6a35dda47c3038306bea4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:59:27.126Z"
+    },
+    "candidate_directive-hybrid-linear-softmax-attention-kv-cache-decoupling": {
+      "item_id": "candidate_directive-hybrid-linear-softmax-attention-kv-cache-decoupling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T33H-hybrid-linear-softmax-attention-kv-cache-decoupling.md",
+      "title": "Hybrid Linear-Softmax Attention KV-Cache Decoupling",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d8d95aed4ffb13f4fa38934781f7ec7f35fdd49dcad0d3cc81052cb30e261ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:59:56.526Z"
+    },
+    "candidate_directive-logit-softcapping-and-swiglu-dynamic-range-clamping": {
+      "item_id": "candidate_directive-logit-softcapping-and-swiglu-dynamic-range-clamping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T33I-logit-softcapping-and-swiglu-dynamic-range-clamping.md",
+      "title": "Logit Softcapping and SwiGLU Dynamic Range Clamping",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fc26e0cee12953d6f6e156ebbc0df99c1e75a2d58c865c72900576087cc7522e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:59:56.947Z"
+    },
+    "candidate_directive-sparse-indexing-boundary-alignment-with-normalized-routing-probability": {
+      "item_id": "candidate_directive-sparse-indexing-boundary-alignment-with-normalized-routing-probability",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T33I-sparse-indexing-boundary-alignment-with-normalized-routing-probability.md",
+      "title": "Sparse Indexing Boundary Alignment with Normalized Routing Probability",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2196412fcfab884e2bc8f79651bbcf272ac3967373c12af423b8431958626d6e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T18:59:57.280Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-ai-sage-gigachat4-708b-a41b-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ai-sage-gigachat4-708b-a41b-learnings-technical-construction-intelligence-hf-.md",
+      "title": "Technical Construction Intelligence: hf-ai-sage-gigachat4-708b-a41b-learnings Core Invariants",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "67767fc4eaff1671e4193f49bd8e45cced1f1cf91e720a9c97ac49b43b118ea2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T18:59:57.598Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ai-sage-gigachat4-708b-a41b": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ai-sage-gigachat4-708b-a41b",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ai-sage-gigachat4-708b-a41b-learnings-verification-protocol-empirical-defect-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "repository": "hf-ai-sage-gigachat4-708b-a41b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1738cfe57f89e9fa6e45e6a16f3768db4e007514dad477e6a1e3400b18d80410",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T18:59:57.863Z"
+    },
+    "candidate_directive-docs-fix-typo-in-locize-example-readme": {
+      "item_id": "candidate_directive-docs-fix-typo-in-locize-example-readme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T4XQ-docs-fix-typo-in-locize-example-readme.md",
+      "title": "docs: fix typo in locize example README",
+      "repository": "i18next-react-i18next-learnings",
+      "source_version": "HEAD",
+      "content_hash": "959823ec67655d6a7b0f6d6b93918f90fa935f12f54ce2b867adff0846206bb3",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-09T18:59:58.910Z"
     }
   },
   "ai-builder-brain": {

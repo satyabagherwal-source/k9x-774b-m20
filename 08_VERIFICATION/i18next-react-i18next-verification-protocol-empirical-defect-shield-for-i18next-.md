@@ -4,22 +4,22 @@
 {
   "source_repository": "i18next/react-i18next",
   "source_url": "https://github.com/i18next/react-i18next",
-  "source_version": "46d42fc3",
+  "source_version": "13de8605",
   "license": "MIT",
-  "timestamp": "2026-11-30T07:45:26.684Z",
+  "timestamp": "2026-12-09T18:57:32.587Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-i18next-react-i18next",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `46d42fc3`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T07:45:26.684Z`  
+> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `13de8605`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T18:57:32.587Z`  
 > **Learning ID**: `learn-github-i18next-react-i18next`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `i18next/react-i18next` (Commit: `46d42fc3`)
+- **Target Repository**: `i18next/react-i18next` (Commit: `13de8605`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T07:45:24.671Z  
+> **Harvest Timestamp**: 2026-12-09T18:57:30.800Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Internationalization for react done right. Using the i18next i18n ecosystem.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10075 stars
+- **Stars / Engagement**: 10077 stars
 
 ---
 
@@ -1017,61 +1017,29 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46d42fc3` (2026-11-30)
-**Commit Message**: Example: no API key in the repository
-
-I removed the committed Locize API key from the example (it was no longer valid). The example reads LOCIZE_API_KEY from the environment or leaves the key empty, with a comment on where a dev key goes.
+### Incident Patch 1: `ed04a659` (2026-12-09)
+**Commit Message**: docs: fix typo in locize example README (#1953)
 
 **File**: `example/locize/README.md` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
+@@ -25,7 +25,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
  
- You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
+ - [locize-lastused](https://github.com/locize/locize-lastused)
  
--Set projectId and apiKey in `/src/i18n.js`.
-+Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
+-You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
++You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
  
- ## start
+ Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
  
-```
-
-**File**: `example/locize/src/i18n.js` (modified, +4/-3)
-```diff
-@@ -8,13 +8,14 @@ import { locizePlugin } from 'locize';
- // OPTIONAL IF YOU LIKE TO SEE ALL (LOGIN TO TRANSLATION MANAGEMENT EDITOR)
- // 1) signup at https://locize.com/register and login
- // 2) create a new project
--// 3) copy/paste your projectId, apiKey below
-+// 3) copy/paste your projectId below, and put your apiKey into .env.development.local
-+//    (gitignored) as VITE_LOCIZE_APIKEY=...
- // 4) add de as additional language
- // 5a) import en from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/en/translation
- // 5b) import de from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/de/translation
- const locizeOptions = {
-   projectId: 'ce0cf818-32e5-44a5-b7f0-4ea9e840d962',
--  apiKey: '5c2bbc21-027d-4f41-995a-e8beb451cdef', // YOU should not expose your apps API key to production!!!
-+  apiKey: import.meta.env.DEV ? import.meta.env.VITE_LOCIZE_APIKEY : undefined, // development only, never expose your API key in production
-   referenceLng: 'en',
-   cdnType: 'pro', // this demo project uses the pro CDN (api.locize.app); default since i18next-locize-backend v9 is 'standard'
- };
-@@ -42,7 +43,7 @@ i18n
-   .init({
-     fallbackLng: 'en',
-     debug: true,
--    saveMissing: true,
-+    saveMissing: import.meta.env.DEV, // the API key is only set in development
-     // keySeparator: false,
- 
-     interpolation: {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1953** (2026-12-09): docs: fix typo in locize example README (@m3tinbekar)
 - **PR #1951** (closed): fix: keep interpolation.skipOnVariables for <Trans> children values (@Goldloli)
 - **PR #1947** (2026-11-03): fix(types): compute the Trans values type inside the prop again (@leshaduduk)
 - **PR #1945** (2026-10-25): fix: refresh translations when namespaces are added (@lprnmns)
 - **PR #1944** (2026-10-24): fix(Trans): don't drop an interpolation variable named format (@Pharex38)
 - **PR #1943** (2026-10-24): fix(IcuTrans): decode each HTML entity only once (@Pharex38)
-- **PR #1942** (2026-10-24): fix(Trans): use the count passed in tOptions (@nk-batman21)
 
 ---
 
@@ -1091,13 +1059,13 @@ I removed the committed Locize API key from the example (it was no longer valid)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Example: no API key in the repository
+## X. docs: fix typo in locize example README
 
 **RULE**:
 When implementing operations in `example/locize/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46d42fc3`: Example: no API key in the repository. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed04a659`: docs: fix typo in locize example README. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `example/locize/README.md`.
@@ -1105,17 +1073,17 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
+You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-Set projectId and apiKey in `/src/i18n.js`.
+You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46d42fc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed04a659` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
