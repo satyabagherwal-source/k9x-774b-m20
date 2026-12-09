@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T04:32:15.660Z",
+  "last_updated": "2026-12-09T04:44:49.773Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8856,14 +8856,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mariadb-server",
-      "content_hash": "25952b163955a52d328eb4e0ae7fcabae46866276590650ac1e78c6ef1b25150",
-      "verified_at": "2026-12-08T03:11:42.749Z",
+      "content_hash": "3a892490aff9327ab0aed97817475afb810c2fb505ee4884aedb0116aae332a6",
+      "verified_at": "2026-12-09T04:44:49.772Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:11:42.749Z"
+      "last_updated": "2026-12-09T04:44:49.772Z"
     },
     "NG-ZORRO/ng-zorro-antd": {
       "repository": "NG-ZORRO/ng-zorro-antd",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "9a94a023cd4486ceb4df5f2e808cbbba3dcd0d2a416e45f75d7bcad9c5a3fdaa",
-      "verified_at": "2026-12-07T15:59:58.168Z",
+      "content_hash": "d8bba2ce3592b510704627415ef4e3b8a397e1562f951f72ad3f9eb8569e72f4",
+      "verified_at": "2026-12-09T04:44:36.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:59:58.168Z"
+      "last_updated": "2026-12-09T04:44:36.200Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -19161,14 +19161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
-      "content_hash": "f7db458b82f3917e0d530b7f8ffd7924f6c2767b9eb54210e6002ac73ce90eea",
-      "verified_at": "2026-12-04T14:50:42.916Z",
+      "content_hash": "c5c0fd7daf41a34beaefe25c082d67829b80225c205e1491c8ac4e22607e492f",
+      "verified_at": "2026-12-09T04:44:34.806Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T14:50:42.916Z"
+      "last_updated": "2026-12-09T04:44:34.806Z"
     },
     "yazinsai/OpenOats": {
       "repository": "yazinsai/OpenOats",

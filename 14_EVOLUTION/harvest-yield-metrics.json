@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T04:32:15.657Z",
-  "total_cycles_completed": 16417,
-  "total_learnings_persisted": 16417,
-  "total_rules_promoted": 14135,
+  "last_updated": "2026-12-09T04:44:49.766Z",
+  "total_cycles_completed": 16420,
+  "total_learnings_persisted": 16420,
+  "total_rules_promoted": 14137,
   "history": [
-    {
-      "timestamp": "2026-12-08T15:19:18.246Z",
-      "repository": "Comfy-Org/Wan-2.2",
-      "learningId": "learn-huggingface-comfy-org-wan-2-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:19:21.026Z",
-      "repository": "Xudong-Huang/may",
-      "learningId": "learn-github-xudong-huang-may",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T15:19:29.046Z",
-      "repository": "kcl-lang/kcl",
-      "learningId": "learn-github-kcl-lang-kcl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T15:19:31.522Z",
       "repository": "nolabs-ai/nono",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T04:32:15.657Z",
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:44:34.802Z",
+      "repository": "n4ze3m/tiny-voca",
+      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:44:36.196Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T04:44:49.766Z",
+      "repository": "MariaDB/server",
+      "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

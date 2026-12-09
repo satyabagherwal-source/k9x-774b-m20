@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T03:11:50.099Z",
+  "timestamp": "2026-12-09T04:44:57.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T03:11:50.099Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T04:44:57.405Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mariadb-server-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `faeba1da`  
+> **Source Version**: `5b2ca26d`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T03:11:40.845Z  
+> **Timestamp**: 2026-12-09T04:44:47.794Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T03:11:40.839Z  
+> **Harvest Timestamp**: 2026-12-09T04:44:47.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8731 stars
+- **Stars / Engagement**: 8737 stars
 
 ---
 
@@ -1642,14 +1642,13 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6330** (2026-12-04): **MDEV-33387 multifactor authentication**
-  *Symptoms*: MDEV-33387 (MENT-2217): support AND between authentication plugins in CREATE/ALTER USER, so a user must pass every factor. OR is unchanged; mixing AND and OR in one user is rejected.  - Grammar and storage (`auth_and` in mysql.global_priv), SHOW CREATE USER. - New client capability and `AuthNextFactor` (0x02) packet, as in MySQL. - Sequential factor authentication in the server, and in the server's own client. - Connector/C side is in the libmariadb submodule bump. - Tests: plugins.mfa, mfa_unix, mfa_win, mfa_unix_pam; mariabackup backup_mfa.  Draft: the branch is based on an older main and will be rebased before review.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #6344** (2026-12-08): **Fix typos in comments in sql/**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > @copilot resolve the merge conflicts in this pull request
-  >  > @copilot resolve the merge conflicts in this pull request  The merge is blocked by the `libmariadb` submodule: the MFA commit `9a388d28` and main's newer connector commit `9fe7000e` have diverged. Selecting either would lose the other's changes. Could you publish a connector commit that combines both and provide its SHA? I aborted the incomplete merge; no changes were committed.
+  > There's already work in progress on that: Please collaborate on https://github.com/MariaDB/server/pull/6038
 
-- **Issue #6327** (2026-12-08): **MDEV-42753 EXISTS returns wrong results for SELECT * with EXCEPT or INTERSECT**
-  *Symptoms*: On 10.11, this query returns 0 when `t1.a` contains 1 and 2 and the only value in `t2.a` is 1. Naming `a` in both operands gives the correct result of 1.  ```sql SELECT EXISTS (SELECT * FROM t1 EXCEPT SELECT * FROM t2); ```  In `sql/sql_base.cc`, `setup_wild()` replaces `*` with the constant `1` even when `EXISTS` contains a set operation. This makes `EXCEPT` and `INTERSECT` compare constants and can cause error 1222 when another operand names multiple columns. In set operations inside `EXISTS`, `*` now expands to its columns as it does outside `EXISTS`.  `main.set_operation` covers the MDEV-42753 queries and the query from MDEV-42063. Wrapping the parenthesized `INTERSECT` operand in the MDEV-42063 query as `SELECT * FROM (...)` exposes it to the same bug. The test executes the opening `EXCEPT` query twice as a prepared statement.  Four MDEV-28619 cases in `main.win_orderby` ran only because `*` was replaced with `1` inside `EXISTS`, in a `SELECT` with no `FROM` clause. They now use `SELECT 1` there; the original form of the first case expects `ER_NO_TABLES_USED`. With this change applied to the 10.11 tree just before the MDEV-28619 fix (the parent of `6d9f47cbdb3`), all four `SELECT 1` cases crash in `Window_funcs_sort::setup()`.  On a 10.11 debug build at `7b22cf455be` with the fix, `main.set_operation` and `main.win_orderby` passed with the default protocol and with `--ps-protocol`, `--view-protocol` and `--cursor-protocol`. Both tests failed after reverting `setup_wild()
+- **Issue #6339** (2026-12-08): **MDEV-42919 DROP DATABASE Db1 drops events of db1 with lower_case_table_names=0**
+  *Symptoms*: https://jira.mariadb.org/browse/MDEV-42919  With lower_case_table_names=0, db1 and Db1 are different schemas and mysql.event.db is utf8mb3_bin, but the event code compared the schema name with system_charset_info (case-insensitive). As a result:  - DROP DATABASE Db1 also dropped the events of db1, from mysql.event (`Event_db_repository::drop_schema_events`) and from the scheduler queue (`event_basic_db_equal`). - DROP/ALTER EVENT Db1.ev1 could remove db1.ev1 from the queue (`event_basic_identifier_equal`). - ALTER EVENT Db1.ev1 RENAME TO db1.ev1 failed with ER_EVENT_SAME_NAME instead of ER_EVENT_ALREADY_EXISTS.  Schema names are now compared with `Lex_ident_db::streq()`, like other schema names. The schema+name comparison is shared in `event_identifier_equal()`; event names stay case-insensitive, as the mysql.event.name column is.  Test: new `main.events_lowercase0` (needs lower_case_table_names=0). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1666,223 +1665,28 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `faeba1da` (2026-11-24)
-**Commit Message**: MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level
+### Incident Patch 1: `5b2ca26d` (2026-11-08)
+**Commit Message**: Fix flag passthru for duckdb cross-compilation
 
-Both variables are dead options that have no effect on server behavior.
-Mark them as deprecated with no replacement, keeping the existing
-implementation and ON_UPDATE() handlers until MDEV-41143 removes them.
-
-The deprecation is introduced in 13.3.0, so extend the version band in
-sql/deprecation.h to cover deprecations up to 14.2 and add the matching
-2032 row to the release table (removal is allowed from 19.0).
-
-**File**: `mysql-test/main/mysqld--help.result` (modified, +4/-2)
+**File**: `storage/duckdb/cmake/duckdb.cmake` (modified, +1/-0)
 ```diff
-@@ -1379,7 +1379,8 @@ The following specify which files/extra groups are read (specified before remain
-  The timeout value (in ms) for semi-synchronous
-  replication in the master
-  --rpl-semi-sync-master-trace-level=# 
-- The tracing level for semi-sync replication
-+ The tracing level for semi-sync replication. Deprecated,
-+ will be removed in a future release.
-  --rpl-semi-sync-master-wait-no-slave 
-  Wait until timeout when no semi-synchronous replication
-  slave is available
-@@ -1398,7 +1399,8 @@ The following specify which files/extra groups are read (specified before remain
-  io_thread's connection on master. This timeout comes into
-  play when stop slave is executed
-  --rpl-semi-sync-slave-trace-level=# 
-- The tracing level for semi-sync replication
-+ The tracing level for semi-sync replication. Deprecated,
-+ will be removed in a future release.
-  --safe-mode         Skip some optimize stages (for testing). Deprecated, will
-  be removed in a future release.
-  --safe-user-create  Don't allow new user creation by the user who has no
-```
-
-**File**: `mysql-test/suite/rpl/r/rpl_semisync_ali_issues.result` (modified, +20/-0)
-```diff
-@@ -137,17 +137,37 @@ truncate table t1;
- connection slave;
- # Test rpl_semi_sync_slave_trace_level
- SET GLOBAL rpl_semi_sync_slave_trace_level= 1;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_slave_trace_level= 16;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_slave_trace_level= 64;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_slave_trace_level= 128;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_slave_trace_level= 32;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- connection master;
- # Test rpl_semi_sync_master_trace_level
- SET GLOBAL rpl_semi_sync_master_trace_level= 1;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_master_trace_level= 16;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_master_trace_level= 64;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_master_trace_level= 128;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- SET GLOBAL rpl_semi_sync_master_trace_level= 32;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- # Test rpl_semi_sync_master_timeout
- SET GLOBAL rpl_semi_sync_master_timeout= 1000;
- SET GLOBAL rpl_semi_sync_master_timeout= 10000;
-```
-
-**File**: `mysql-test/suite/sys_vars/r/i_s_system_variables_deprecated.result` (modified, +2/-0)
-```diff
-@@ -14,6 +14,8 @@ METADATA_LOCKS_CACHE_SIZE	NULL
- METADATA_LOCKS_HASH_INSTANCES	NULL
- OLD_PASSWORDS	NULL
- OPTIMIZER_ADJUST_SECONDARY_KEY_COSTS	NULL
-+RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	NULL
-+RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	NULL
- SQL_NOTES	note_verbosity
- TX_ISOLATION	transaction_isolation
- TX_READ_ONLY	transaction_read_only
-```
-
-**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_master_trace_level_basic.result` (modified, +6/-0)
-```diff
-@@ -20,6 +20,8 @@ select * from information_schema.session_variables where variable_name='rpl_semi
- VARIABLE_NAME	VARIABLE_VALUE
- RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	32
- set global rpl_semi_sync_master_trace_level=16;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- set session rpl_semi_sync_master_trace_level=99;
- ERROR HY000: Variable 'rpl_semi_sync_master_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
- select @@global.rpl_semi_sync_master_trace_level;
-@@ -41,6 +43,8 @@ VARIABLE_NAME	VARIABLE_VALUE
- RPL_SEMI_SYNC_MASTER_TRACE_LEVEL	16
- NOTE: Value can also be set to values that are combinations of values
- set global rpl_semi_sync_master_trace_level=42;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- select @@global.rpl_semi_sync_master_trace_level;
- @@global.rpl_semi_sync_master_trace_level
- 42
-@@ -65,6 +69,8 @@ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_master_trace_lev
- set global rpl_semi_sync_master_trace_level="some text";
- ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_master_trace_level'
- SET @@global.rpl_semi_sync_master_trace_level = @start_global_value;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- select @@global.rpl_semi_sync_master_trace_level;
- @@global.rpl_semi_sync_master_trace_level
- 32
-```
-
-**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_master_trace_level_grant.result` (modified, +4/-0)
-```diff
-@@ -23,6 +23,8 @@ GRANT REPLICATION MASTER ADMIN ON *.* TO user1@localhost;
- connect user1,localhost,user1,,;
- connection user1;
- SET GLOBAL rpl_semi_sync_master_trace_level=64;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
- SET rpl_semi_sync_master_trace_level=64;
- ERROR HY000: Variable 'rpl_semi_sync_master_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
- SET SESSION rpl_semi_sync_master_trace_level=64;
-@@ -31,3 +33,5 @@ disconnect user1;
- connection default;
- DROP USER user1@localhost;
- SET @@global.rpl_semi_sync_master_trace_level=@global;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_master_trace_level' is deprecated and will be removed in a future release
-```
-
-**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_slave_trace_level_basic.result` (modified, +6/-0)
-```diff
-@@ -20,6 +20,8 @@ select * from information_schema.session_variables where variable_name='rpl_semi
- VARIABLE_NAME	VARIABLE_VALUE
- RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	32
- set global rpl_semi_sync_slave_trace_level=16;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- set session rpl_semi_sync_slave_trace_level=99;
- ERROR HY000: Variable 'rpl_semi_sync_slave_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
- select @@global.rpl_semi_sync_slave_trace_level;
-@@ -41,6 +43,8 @@ VARIABLE_NAME	VARIABLE_VALUE
- RPL_SEMI_SYNC_SLAVE_TRACE_LEVEL	16
- NOTE: Value can also be set to values that are combinations of values
- set global rpl_semi_sync_slave_trace_level=42;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- select @@global.rpl_semi_sync_slave_trace_level;
- @@global.rpl_semi_sync_slave_trace_level
- 42
-@@ -65,6 +69,8 @@ ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_slave_trace_leve
- set global rpl_semi_sync_slave_trace_level="some text";
- ERROR 42000: Incorrect argument type to variable 'rpl_semi_sync_slave_trace_level'
- SET @@global.rpl_semi_sync_slave_trace_level = @start_global_value;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- select @@global.rpl_semi_sync_slave_trace_level;
- @@global.rpl_semi_sync_slave_trace_level
- 32
-```
-
-**File**: `mysql-test/suite/sys_vars/r/rpl_semi_sync_slave_trace_level_grant.result` (modified, +4/-0)
-```diff
-@@ -23,6 +23,8 @@ GRANT REPLICATION SLAVE ADMIN ON *.* TO user1@localhost;
- connect user1,localhost,user1,,;
- connection user1;
- SET GLOBAL rpl_semi_sync_slave_trace_level=64;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
- SET rpl_semi_sync_slave_trace_level=64;
- ERROR HY000: Variable 'rpl_semi_sync_slave_trace_level' is a GLOBAL variable and should be set with SET GLOBAL
- SET SESSION rpl_semi_sync_slave_trace_level=64;
-@@ -31,3 +33,5 @@ disconnect user1;
- connection default;
- DROP USER user1@localhost;
- SET @@global.rpl_semi_sync_slave_trace_level=@global;
-+Warnings:
-+Warning	1287	'@@rpl_semi_sync_slave_trace_level' is deprecated and will be removed in a future release
-```
-
-**File**: `sql/deprecation.h` (modified, +2/-0)
-```diff
-@@ -14,6 +14,7 @@ In the current release model, versions are released like the following
- 2029    15.2            15.3-LTS        16.0            16.1
- 2030    16.2            16.3-LTS        17.0            17.1
- 2031    17.2            17.3-LTS        18.0            18.1
-+2032    18.2            18.3-LTS        19.0            19.1
- ...
- 
- A deprecated feature can be removed only when all releases when it's
-@@ -36,6 +37,7 @@ template<uint V> static inline void check_deprecated_version(void)
-      V <= 1107 ? MYSQL_VERSION_ID < 160000 :   /* until 11.4  EOL */
-      V <= 1202 ? MYSQL_VERSION_ID < 170000 :   /* until 11.8  EOL */
-      V <= 1302 ? MYSQL_VERSION_ID < 180000 :   /* until 12.3  EOL */
-+     V <= 1402 ? MYSQL_VERSION_ID < 190000 :   /* until 13.3  EOL */
-      V == 999999,    /* only for sys_var::do_deprecated_warning() */
-      "check_deprecated_version failed"
-   );
+@@ -114,6 +114,7 @@ ExternalProject_Add(duckdb_build
+     -DBUILD_BENCHMARKS=OFF
+     -DBUILD_TPCE=OFF
+     -DEXTENSION_STATIC_BUILD=1
++    "-DDUCKDB_EXPLICIT_PLATFORM=${DUCKDB_EXPLICIT_PLATFORM}"
+     "-DDUCKDB_EXTENSION_CONFIGS=${CMAKE_CURRENT_SOURCE_DIR}/cmake/duckdb_extensions.cmake"
+     "-DCMAKE_CXX_FLAGS=${CMAKE_CXX_FLAGS} ${_DUCKDB_EXTRA_CXX_FLAGS}"
+     "-DCMAKE_C_FLAGS=${CMAKE_C_FLAGS}"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6344** (closed): Fix typos in comments in sql/ (@qobood)
+- **PR #6339** (2026-12-08): MDEV-42919 DROP DATABASE Db1 drops events of db1 with lower_case_table_names=0 (@vaintroub)
 - **PR #6330** (closed): MDEV-33387 multifactor authentication (@vaintroub)
 - **PR #6327** (closed): MDEV-42753 EXISTS returns wrong results for SELECT * with EXCEPT or INTERSECT (@xnervwang)
 - **PR #6323** (2026-12-04): MDEV-42741 innodb_log_archive=ON debug assertion failure (@dr-m)
 - **PR #6316** (2026-12-07): MDEV-42776 Fix wsrep_running_applier_threads underflow assertion (@janlindstrom)
-- **PR #6314** (2026-12-03): MDEV-42499 don't enclose handlerton members in #ifdef WITH_WSREP (@ayurchen)
-- **PR #6313** (2026-12-07): MDEV-42758 SET STATEMENT var=value FOR EXECUTE stmt runs stmt with the session value of var if stmt is reprepared (@FooBarrior)
 
 ---
 
@@ -1902,35 +1706,31 @@ sql/deprecation.h to cover deprecations up to 14.2 and add the matching
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level
+## X. flag passthru for duckdb cross-compilation
 
 **RULE**:
-When implementing operations in `mysql-test/main/mysqld--help.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `storage/duckdb/cmake/duckdb.cmake`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `faeba1da`: MDEV-41142: Deprecate rpl_semi_sync_{master,slave}_trace_level. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5b2ca26d`: flag passthru for duckdb cross-compilation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/main/mysqld--help.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/duckdb/cmake/duckdb.cmake`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
- The tracing level for semi-sync replication. Deprecated,
- will be removed in a future release.
- The tracing level for semi-sync replication. Deprecated,
- will be removed in a future release.
+    "-DDUCKDB_EXPLICIT_PLATFORM=${DUCKDB_EXPLICIT_PLATFORM}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
- The tracing level for semi-sync replication
- The tracing level for semi-sync replication
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `faeba1da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5b2ca26d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

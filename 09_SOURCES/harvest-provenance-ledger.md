@@ -17403,3 +17403,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-09T04:32:03.815Z |
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `20b78e2d` | Multi-dimensional audit evidence | 2026-12-09T04:32:13.335Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `3f105de9` | Multi-dimensional audit evidence | 2026-12-09T04:32:15.650Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-09T04:44:34.794Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `67ab2493` | Multi-dimensional audit evidence | 2026-12-09T04:44:36.189Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `5b2ca26d` | Multi-dimensional audit evidence | 2026-12-09T04:44:49.758Z |

@@ -17370,3 +17370,6 @@
 | `CYCLE-20261209-SZJ6` | `2026-12-09T04:32:03.810Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`0ae4f684...`) |
 | `CYCLE-20261209-T6VL` | `2026-12-09T04:32:13.329Z` | `makecindy/cindy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13049` | Yes (`0dd58474...`) |
 | `CYCLE-20261209-T8NX` | `2026-12-09T04:32:15.645Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13050` | Yes (`80e18b2a...`) |
+| `CYCLE-20261209-92ZN` | `2026-12-09T04:44:34.787Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`c5c0fd7d...`) |
+| `CYCLE-20261209-942E` | `2026-12-09T04:44:36.182Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13051` | Yes (`d8bba2ce...`) |
+| `CYCLE-20261209-9EJC` | `2026-12-09T04:44:49.752Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13052` | Yes (`3a892490...`) |

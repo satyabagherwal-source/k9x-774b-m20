@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T04:32:21.994Z",
+  "last_updated": "2026-12-09T04:44:57.978Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -25135,8 +25135,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "5f04bb48bfaeaa00e840aa535e6a064e171de0e25b92266a45e45dfad0e9de67",
-      "created_at": "2026-12-08T03:11:43.531Z"
+      "content_hash": "e4b0ab97a32955ec153e2d6ee6ae6c22e659a86226aee0d4ed4a5164471f088a",
+      "created_at": "2026-12-09T04:44:50.590Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -25153,8 +25153,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "9ae0bb502988d4563cb776af5eff0c1d4dee3176987e8d9ed7ac70e2fe37f8e0",
-      "created_at": "2026-12-08T03:11:50.699Z"
+      "content_hash": "029418f9d23a11395e05f8827dc1f1f691ea5f2ca0f10670762662c225ba10d3",
+      "created_at": "2026-12-09T04:44:57.978Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",
@@ -25829,8 +25829,8 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invari.md",
       "repository": "n4ze3m/tiny-voca",
-      "content_hash": "b02c8b3889a5ff0561a81eac6e80ca4fa715fe5c5e1513cc43a60939ea9ace73",
-      "created_at": "2026-12-04T14:50:43.179Z"
+      "content_hash": "81411aae2599ecd4e4b739212fe745c704287049175e2c4db3c66af73bef9ad2",
+      "created_at": "2026-12-09T04:44:35.206Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants",
@@ -25889,8 +25889,8 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-learnings-research-knowledge-intelligence-hf-n4ze3m-tiny-voc.md",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
-      "content_hash": "3e0f5febcd375c46c5519a62c93aad60f95c974ee62b8de4d92f4c295e78fee6",
-      "created_at": "2026-12-04T14:50:56.994Z"
+      "content_hash": "ee23cc6e2de435277d30168d345f6becd2825609a3e9bcf223f01105f62c6c61",
+      "created_at": "2026-12-09T04:44:56.362Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -41141,8 +41141,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "f2f056476e28761aa575eb43ddb9198e20e016c45e5573dc422d60db33d36b15",
-      "created_at": "2026-12-07T15:59:58.762Z"
+      "content_hash": "1f87e083168ae91cc9b88b7984bdae3f2e8274c510b7dc908d00225184934c0b",
+      "created_at": "2026-12-09T04:44:37.045Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -51372,8 +51372,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "a1a198d0d11bd95655078ea547e600f02fc5fcb17702fa63561e29d82c80d3af",
-      "created_at": "2026-12-07T16:00:18.625Z"
+      "content_hash": "d17dabca48beb6d12bad358bce77c5bb5917ad2ad74cb126a863a414a3faa740",
+      "created_at": "2026-12-09T04:44:55.183Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
