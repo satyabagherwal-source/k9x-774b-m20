@@ -23680,5 +23680,17 @@
     "qualityScore": 6601,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-08T20:41:26.220Z"
+  },
+  {
+    "name": "jesdga/Qwen4-35B-A3B-Basalt",
+    "fullName": "jesdga/Qwen4-35B-A3B-Basalt",
+    "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: jesdga/Qwen4-35B-A3B-Basalt (395 likes, 2322382 downloads)",
+    "likes": 395,
+    "downloads": 2322382,
+    "qualityScore": 5950,
+    "discoveredAt": "2026-12-09T06:46:39.923Z"
   }
 ]

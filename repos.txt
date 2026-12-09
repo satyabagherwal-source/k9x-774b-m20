@@ -5816,3 +5816,7 @@ https://github.com/googleanalytics/google-analytics-mcp
 # --- Automatically Discovered by AI Scout Engine [2026-12-08T20:41:59.693Z] ---
 # [DATABASE-STORAGE-ENGINES] rerun-io/rerun (6601 score) - The interface to robotics data.   Rerun SDK is an open-source toolkit for roboti
 https://github.com/rerun-io/rerun
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-09T06:48:47.886Z] ---
+# [HUGGINGFACE-AI-MODELS] jesdga/Qwen4-35B-A3B-Basalt (5950 score) - Verified Hugging Face Model: jesdga/Qwen4-35B-A3B-Basalt (395 likes, 2322382 dow
+https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt

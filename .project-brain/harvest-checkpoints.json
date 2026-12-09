@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T06:37:05.042Z",
+  "last_updated": "2026-12-09T06:49:09.318Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "eeafa68cf8874fe5591a47504213718871b565a58c8f1d9f18b12d91707ed978",
-      "verified_at": "2026-12-09T03:58:41.330Z",
+      "content_hash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
+      "verified_at": "2026-12-09T06:49:09.318Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:58:41.330Z"
+      "last_updated": "2026-12-09T06:49:09.318Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -19371,14 +19371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4-flash",
-      "content_hash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
-      "verified_at": "2026-12-04T17:23:06.741Z",
+      "content_hash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
+      "verified_at": "2026-12-09T06:48:57.403Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:23:06.741Z"
+      "last_updated": "2026-12-09T06:48:57.403Z"
     },
     "eclipse-theia/theia": {
       "repository": "eclipse-theia/theia",
@@ -21944,6 +21944,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-08T20:42:11.940Z"
+    },
+    "jesdga/Qwen4-35B-A3B-Basalt": {
+      "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+      "content_hash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
+      "verified_at": "2026-12-09T06:48:54.831Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T06:48:54.831Z"
     }
   },
   "repos": {

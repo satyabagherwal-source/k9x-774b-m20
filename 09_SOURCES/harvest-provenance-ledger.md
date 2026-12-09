@@ -17439,3 +17439,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-09T06:36:49.924Z |
 | `learn-github-jithin-sabu-purge-app` | `https://github.com/jithin-sabu/purge-app` | `00812470` | Multi-dimensional audit evidence | 2026-12-09T06:36:58.158Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `c8d6088d` | Multi-dimensional audit evidence | 2026-12-09T06:37:05.032Z |
+| `learn-huggingface-jesdga-qwen4-35b-a3b-basalt` | `https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2026-12-09T06:48:54.819Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-09T06:48:57.390Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `4e608a01` | Multi-dimensional audit evidence | 2026-12-09T06:49:09.306Z |
+| `learn-dom-d-6ce222e6` | `project://hf-jesdga-qwen4-35b-a3b-basalt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | 2026-12-09T06:49:53.993Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T06:26:26.132Z",
+  "updated_at": "2026-12-09T06:49:56.830Z",
   "stats": {
-    "total_discovered": 16179,
-    "approved_pending_harvest": 15376,
+    "total_discovered": 16184,
+    "approved_pending_harvest": 15381,
     "harvested_count": 0,
     "rejected_count": 803,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15387,
+      "COMMUNITY_AND_EXPERT": 15392,
       "OFFICIAL_DOCUMENTATION": 449,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
@@ -350347,6 +350347,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
         "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-CB0754A303E1": {
+      "id": "SRC-CB0754A303E1",
+      "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+      "title": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:49:54.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md",
+        "fileName": "hf-jesdga-qwen4-35b-a3b-basalt-learnings.md"
+      }
+    },
+    "SRC-1A14B8AD5987": {
+      "id": "SRC-1A14B8AD5987",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/src/sync.rs",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/src/sync.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:49:56.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-E38CDD0DBB70": {
+      "id": "SRC-E38CDD0DBB70",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/common/mod.rs",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/common/mod.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:49:56.471Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-A05F35434C02": {
+      "id": "SRC-A05F35434C02",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/recovery.rs",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/recovery.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:49:56.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-ACCCD4E948EE": {
+      "id": "SRC-ACCCD4E948EE",
+      "url": "https://github.com/aleo-labs-protocol/snarkOS/pull/4875/commits/09c7931131a068701ec21aeba6423b73b4b2ee7d",
+      "title": "https://github.com/aleo-labs-protocol/snarkOS/pull/4875/commits/09c7931131a068701ec21aeba6423b73b4b2ee7d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T06:49:56.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+        "fileName": "aleo-labs-protocol-snarkos-learnings.md"
       }
     }
   }

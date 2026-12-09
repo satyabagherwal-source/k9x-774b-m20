@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T06:03:37.212Z",
+    "lastChecked": "2026-12-09T06:49:08.679Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T06:03:37.212Z"
+    "lastVerified": "2026-12-09T06:49:08.679Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T06:37:08.660Z",
-    "lastVerified": "2026-12-09T06:37:08.660Z",
+    "lastChecked": "2026-12-09T06:49:13.344Z",
+    "lastVerified": "2026-12-09T06:49:13.344Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2363,14 +2363,14 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-09T01:29:33.493Z",
-    "lastVerified": "2026-12-09T01:29:33.493Z",
+    "lastChecked": "2026-12-09T06:49:07.947Z",
+    "lastVerified": "2026-12-09T06:49:07.947Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
+    "contentHash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4483,12 +4483,12 @@
     "lastVerified": "2026-12-06T23:23:32.794Z"
   },
   "zarf-dev-zarf": {
-    "name": "zarf-dev/zarf",
+    "name": "zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T06:51:45.078Z",
-    "lastVerified": "2026-12-08T06:51:45.078Z",
+    "lastChecked": "2026-12-09T06:49:01.231Z",
+    "lastVerified": "2026-12-09T06:49:01.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zarf-dev-zarf",
@@ -4497,7 +4497,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "34733b39"
   },
   "trailbaseio-trailbase": {
     "name": "trailbaseio/trailbase",
@@ -7547,12 +7548,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tickernelz-opencode-mem": {
-    "name": "tickernelz/opencode-mem",
+    "name": "opencode-mem",
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-08T05:12:06.338Z",
-    "lastVerified": "2026-12-08T05:12:06.338Z",
+    "lastChecked": "2026-12-09T06:49:06.110Z",
+    "lastVerified": "2026-12-09T06:49:06.110Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tickernelz-opencode-mem",
@@ -7561,7 +7562,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9679605c"
   },
   "restatedev-restate": {
     "name": "restatedev/restate",
@@ -12710,12 +12712,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "chocoford-excalidrawz": {
-    "name": "chocoford/ExcalidrawZ",
+    "name": "ExcalidrawZ",
     "officialUrl": "https://github.com/chocoford/ExcalidrawZ",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-06T05:24:22.867Z",
-    "lastVerified": "2026-12-06T05:24:22.867Z",
+    "lastChecked": "2026-12-09T06:48:58.834Z",
+    "lastVerified": "2026-12-09T06:48:58.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chocoford-excalidrawz",
@@ -12724,7 +12726,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a607301b"
   },
   "hf-autogluon-chronos-2": {
     "name": "autogluon/chronos-2",
@@ -15091,12 +15094,12 @@
     "officialUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T17:23:05.599Z",
-    "lastVerified": "2026-12-04T17:23:05.599Z",
+    "lastChecked": "2026-12-09T06:48:56.447Z",
+    "lastVerified": "2026-12-09T06:48:56.447Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy4-flash",
-    "contentHash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
+    "contentHash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -16699,6 +16702,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 13,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jesdga-qwen4-35b-a3b-basalt": {
+    "name": "jesdga/Qwen4-35B-A3B-Basalt",
+    "officialUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-09T06:48:53.758Z",
+    "lastVerified": "2026-12-09T06:48:53.758Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

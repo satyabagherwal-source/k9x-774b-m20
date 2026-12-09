@@ -17406,3 +17406,7 @@
 | `CYCLE-20261209-9FUM` | `2026-12-09T06:36:49.918Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`1b2c52e8...`) |
 | `CYCLE-20261209-9M7C` | `2026-12-09T06:36:58.152Z` | `jithin-sabu/purge-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13071` | Yes (`229fd74d...`) |
 | `CYCLE-20261209-9RIA` | `2026-12-09T06:37:05.026Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13072` | Yes (`44047685...`) |
+| `CYCLE-20261209-OZ6L` | `2026-12-09T06:48:54.813Z` | `jesdga/Qwen4-35B-A3B-Basalt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md` | Yes (`e2886326...`) |
+| `CYCLE-20261209-P160` | `2026-12-09T06:48:57.384Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`75a19457...`) |
+| `CYCLE-20261209-PAD0` | `2026-12-09T06:49:09.300Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`98991ec6...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T06:49:53.993Z` | `hf-jesdga-qwen4-35b-a3b-basalt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6CE222E6` [Domain D] | Yes (`db115348...`) |

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-I5JI",
-    "timestamp": "2026-12-07T14:08:09.870Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "d8e07554378c53f6d4614019ab9a35d7671acdb5479c9396d238d9d11f441533",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-VRQ5",
-    "timestamp": "2026-12-07T14:18:45.149Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "2da437ac9b17eee2b1fccd12e86f0e15251ab0bae3a1066f1ade2f90fac4bd20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-VTHL",
-    "timestamp": "2026-12-07T14:18:47.433Z",
-    "repository": "goose3/goose3",
-    "learningId": "learn-github-goose3-goose3",
-    "contentHash": "fb3e0e7ef298c4ea3a91c266765a57215a826b0c00bce999b0e152bcc2947c42",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-96OD",
     "timestamp": "2026-12-07T14:29:11.053Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7445,51 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "learningId": "learn-github-open-source-legal-opencontracts",
     "contentHash": "440476854555a0eb7a8131adcb9cf0881c1776f53744282038855e871c8ebcc8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-OZ6L",
+    "timestamp": "2026-12-09T06:48:54.813Z",
+    "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt",
+    "contentHash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-P160",
+    "timestamp": "2026-12-09T06:48:57.384Z",
+    "repository": "tencent/Hy4-flash",
+    "learningId": "learn-huggingface-tencent-hy4-flash",
+    "contentHash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-PAD0",
+    "timestamp": "2026-12-09T06:49:09.300Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

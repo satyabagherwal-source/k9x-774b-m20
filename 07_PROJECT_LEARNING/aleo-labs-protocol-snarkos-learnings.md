@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `702c30b0`  
+> **Source Version**: `4e608a01`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:29:33.498Z  
+> **Timestamp**: 2026-12-09T06:49:07.955Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:29:33.493Z  
+> **Harvest Timestamp**: 2026-12-09T06:49:07.947Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1801,11 +1801,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4875** (2026-12-09): **ledger-distribution: test the dry run, the order of writes and lower fetch failures**
+  *Symptoms*: ## Motivation  Closes #4874. It adds the tests that the review of #4612 asked for.  One of the new tests found a bug. After a rollback of the ledger to below height 50, a pass replaces the first chunk in place. If the pass stops between `0.50.blocks` and `0.50.blocks.sum`, the bucket holds the new chunk and the old checksum. Every later pass then fails with "The first chunk cannot be read", and an operator must repair the bucket by hand.  Commits:  - 3c2be0dd4 reads the first chunk's `.blocks` file without its checksum when the checksum is missing or does not match, for [the check against the genesis block](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/src/sync.rs#L105-L119). A file that starts with the genesis block is replaced from the ledger. A file that starts with another block, or does not decode, still fails the pass. - 09c793113 adds the tests. The test S3 server [records the writes it admits](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/common/mod.rs#L183-L199), and can refuse the writes after a given number.  The new cases in [`tests/recovery.rs`](https://github.com/aleo-labs-protocol/snarkOS/blob/09c7931131a068701ec21aeba6423b73b4b2ee7d/ledger-distribution/tests/recovery.rs#L296-L360):  - **Dry run.** A dry run writes nothing to a bucket with a stale chunk, a missing chunk, or a `latest.json` that is behind. - **Order of writes.
+  **Post-Mortem & Fix Analysis**:
+  > ### PR overview  All previously flagged issues have been addressed. No open security concerns remain on this pull request.  **Fixed/addressed:** 1 · **PR risk:** 0/10  ### Reviews  - [`09c7931`](https://github.com/aleo-labs-protocol/snarkOS/pull/4875/commits/09c7931131a068701ec21aeba6423b73b4b2ee7d) — 1 new issue
+
 - **Issue #4859** (2026-12-05): **Do not lose the first message behind the router handshake**
   *Symptoms*: ## Motivation  A node can lose the first message that a peer sends after the router handshake. If that message is the first `Ping`, the peer never learns the sender's block locators.  - The router handshake read through a `Framed` over the connection's stream. A `Framed` reads all bytes that the socket holds. - The handshake dropped the `Framed` and its buffer when it returned. The connection's reader then started with an empty buffer. - A dialing node sends its first `Ping` directly after its `ChallengeResponse`. When both arrive in one read, the `Ping` is lost. - `Ping` scheduled a peer again only when a `Pong` arrived. When a `Ping` or a `Pong` was lost, the node never pinged that peer again on that connection.  A client that only one validator dials can then stay at genesis. In Gauntlet devnets with 16 validators, both REST clients stayed at genesis in 5 of 6 stockpile replay runs on one commit. The node logs fit this cause, but no devnet run confirmed it yet.  Commits:  - `Ping a peer again even if it does not Pong`: a peer stays in the schedule until a ping to it fails to send. A new block pings the peers that answered their last ping. `MAX_PING_INTERVAL` after its last ping, a peer is pinged whether or not it answered. - `Read router handshake messages exactly`: the handshake reads the length prefix, checks the body size against the handshake limit, then reads exactly the body of the frame. - `Describe what the Pong handlers do`: the doc comments of the `pong` handlers
-
-- **Issue #4825** (2026-12-02): **Tear down a banned peer when its connection closes**
-  *Symptoms*: ## Motivation  Part of #4818.  [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/network/src/peering.rs#L593-L609) removed the peer pool entry before the connection closed. The disconnect callback then got `false` from `downgrade_peer_to_candidate`. As a result, the resolver kept the peer's entries, and each node skipped its own cleanup. Nothing removed this state later.  The effects:  - Client: block sync kept the locators of the banned peer and could keep selecting it. - Validator: the gateway kept the banned validator's Aleo address in the resolver. The [handshake](https://github.com/aleo-labs-protocol/snarkOS/blob/d44d0f6c0e3242025728b547cc76e20011f7a673/node/bft/src/gateway.rs#L2162) then rejected that validator with `AlreadyConnectedToAleoAddress` after the ban expired. The gateway also skipped the block sync removal.  ### Design  - [`ip_ban_peer`](https://github.com/aleo-labs-protocol/snarkOS/blob/4a0eb075a/node/network/src/peering.rs#L599-L622) bans the IP and disconnects the peer. It leaves the pool entry of a peer with an open connection in place. The disconnect callback resolves the peer through that entry. - [`downgrade_peer_to_candidate`](https://github.com/aleo-labs-protocol/snarkOS/blob/00d0e79cc/node/network/src/peering.rs#L197-L232) takes its normal branch in the callback. It removes the resolver entries, including the BootstrapClient exception, and returns `true`. Each node then runs its own clea
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1822,212 +1824,613 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `702c30b0` (2026-12-08)
-**Commit Message**: Merge pull request #4860 from aleo-labs-protocol/fix/cancel-bft-tasks-on-shutdown
+### Incident Patch 1: `4e608a01` (2026-12-09)
+**Commit Message**: Merge pull request #4875 from aleo-labs-protocol/test/ledger-distribution-recovery-cases
 
-End the BFT's short-lived tasks when the node shuts down
-
-**File**: `node/bft/src/helpers/mod.rs` (modified, +3/-0)
+**File**: `ledger-distribution/README.md` (modified, +1/-1)
 ```diff
-@@ -46,6 +46,9 @@ pub use storage::*;
- pub mod sync_skips;
- pub use sync_skips::*;
- 
-+pub(crate) mod tasks;
-+pub(crate) use tasks::*;
-+
- #[cfg(feature = "metrics")]
- pub mod telemetry;
- #[cfg(feature = "metrics")]
+@@ -73,7 +73,7 @@ behind, and checks that one pass repairs each.
+     - Looks down from the bucket's highest chunk file for the highest chunk that can be read and matches the ledger.
+     - If there are chunks above that one (stale after a rollback of the ledger, or broken), lowers `latest.json` to it. The upload steps below then replace those chunks in place.
+     - Uploads again any chunk below it that is missing, or missing either of its files.
+-    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
++    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or does not decode, whatever its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
+ 3. If the ledger is ahead of the chunks that match it by more than 50 blocks, reads 50 blocks at a time from the ledger.
+ 4. Uploads the 50 blocks and their checksum to the bucket.
+     - e.g. 0.50.blocks and 0.50.blocks.sum
 ```
 
-**File**: `node/bft/src/helpers/tasks.rs` (added, +32/-0)
+**File**: `ledger-distribution/src/sync.rs` (modified, +23/-20)
 ```diff
-@@ -0,0 +1,32 @@
-+// Copyright (c) 2019-2026 Provable Inc.
-+// This file is part of the snarkOS library.
-+
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at:
-+
-+// http://www.apache.org/licenses/LICENSE-2.0
-+
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+use std::future::Future;
-+use tokio::task::JoinHandle;
-+use tokio_util::sync::CancellationToken;
-+
-+/// Spawns a task that runs the given future until it completes or `token` is cancelled.
-+///
-+/// Once `token` is cancelled, the task stops at its first await that is not ready. A task spawned
-+/// after the cancel never runs.
-+pub fn spawn_until_cancelled<T: Future<Output = ()> + Send + 'static>(
-+    token: &CancellationToken,
-+    future: T,
-+) -> JoinHandle<()> {
-+    let token = token.clone();
-+    tokio::spawn(async move {
-+        token.run_until_cancelled(future).await;
-+    })
-+}
-```
-
-**File**: `node/bft/src/primary.rs` (modified, +12/-2)
-```diff
-@@ -44,6 +44,7 @@ use crate::{
-         init_worker_channels,
-         is_awaiting_ledger_sync,
-         now,
-+        spawn_until_cancelled,
-     },
-     spawn_blocking,
-     sync::SyncCallback,
-@@ -202,6 +203,9 @@ pub struct Primary<N: Network> {
- 
-     /// The handles for all background tasks spawned by this primary.
-     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
-+    /// Cancelled first on shutdown. Every task of `spawn` then stops at its first await that is not
-+    /// ready, and a task that a message handler spawns after the cancel never runs.
-+    shutdown: CancellationToken,
- 
-     /// The node configuration directory.
-     node_data_dir: NodeDataDir,
-@@ -277,6 +281,7 @@ impl<N: Network> Primary<N> {
-             resend_token: Default::default(),
-             skipped_while_syncing: Default::default(),
-             handles: Default::default(),
-+            shutdown: Default::default(),
-             proposal_task: Default::default(),
-             round_increment_notify: Default::default(),
-             proposal_notify: Default::default(),
-@@ -2333,7 +2338,7 @@ impl<N: Network> Primary<N> {
-     fn spawn<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
-         let mut handles = self.handles.lock();
-         handles.retain(|handle| !handle.is_finished());
--        handles.push(tokio::spawn(future));
-+        handles.push(spawn_until_cancelled(&self.shutdown, future));
-     }
- 
-     /// Stores the current proposal cache to disk, leaving the in-memory state unchanged.
-@@ -2381,13 +2386,18 @@ impl<N: Network> Primary<N> {
-             return;
-         }
-         info!("Shutting down the primary...");
-+        // Stop the tasks: each stops at its first await that is not ready, and one that a message
-+        // handler spawns from here on never runs. A batch signature that
-+        // `process_batch_propose_from_peer` records in the proposal cache from here on is not sent; the
-+        // record still keeps this node from signing that round again.
-+        self.shutdown.cancel();
-         // Remove the callback.
-         self.primary_callback.clear();
-         // Shut down the sync service.
-         self.sync.shut_down().await;
-         // Shut down the workers.
-         self.workers().iter().for_each(|worker| worker.shut_down());
--        // Abort the tasks.
-+        // Abort the tasks that the token has not ended yet, and drop their handles.
-         self.handles.lock().drain(..).for_each(|handle| handle.abort());
-         // Save the current proposal cache to disk, taking the snapshot under the proposal cache lock.
-         // Only a Certifying batch is persisted; a Certified batch will appear in pending_certificates.
-```
-
-**File**: `node/bft/src/worker.rs` (modified, +17/-4)
-```diff
-@@ -22,7 +22,7 @@ use crate::{
-     ProposedBatchState,
-     Transport,
-     events::{Event, TransmissionRequest, TransmissionResponse},
--    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests},
-+    helpers::{Pending, Ready, Storage, WorkerReceiver, fmt_id, max_redundant_requests, spawn_until_cancelled},
-     spawn_blocking,
- };
- use snarkos_node_bft_ledger_service::{
-@@ -50,6 +50,7 @@ use rand::seq::IteratorRandom;
- 
- use std::{future::Future, net::SocketAddr, sync::Arc};
- use tokio::{sync::oneshot, task::JoinHandle};
-+use tokio_util::sync::CancellationToken;
- 
- /// Where a transmission from a peer comes from. It decides which checks `Worker::insert_transmission_from_peer` applies.
- #[derive(Copy, Clone, Debug, PartialEq, Eq)]
-@@ -84,6 +85,8 @@ pub struct Worker<N: Network> {
-     pending: Arc<Pending<TransmissionID<N>, Transmission<N>>>,
-     /// The spawned handles.
-     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
-+    /// Cancelled on shutdown; the untracked tasks of `spawn_until_shutdown` run until it is.
-+    shutdown: CancellationToken,
+@@ -51,7 +51,7 @@ async fn write_latest_state<N: Network>(blocks_bucket: &BlocksBucket<N>, end_blo
  }
  
- impl<N: Network> Worker<N> {
-@@ -108,6 +111,7 @@ impl<N: Network> Worker<N> {
-             ready: Default::default(),
-             pending: Default::default(),
-             handles: Default::default(),
-+            shutdown: Default::default(),
-         })
+ /// Checks the blocks read from the bucket's first chunk, for a pass in which no chunk above it
+-/// matches the ledger: the chunk must have been read, and must start with `genesis`.
++/// matches the ledger: the chunk must have decoded, and must start with `genesis`.
+ fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genesis: &Block<N>) -> Result<()> {
+     let Some(blocks) = blocks else {
+         bail!("The first chunk cannot be read, and no chunk above it matches the ledger");
+@@ -69,7 +69,7 @@ fn ensure_first_chunk_starts_with<N: Network>(blocks: Option<&[Block<N>]>, genes
+ ///
+ /// A bucket that goes past the ledger is left as it is until the ledger catches up. If no chunk
+ /// above the first one matches, a first chunk whose `.blocks` file starts with another block than
+-/// `genesis`, or cannot be read, is an error, and the bucket is left as it is. With `dry_run`, the
++/// `genesis`, or does not decode, is an error, and the bucket is left as it is. With `dry_run`, the
+ /// first repair needed is reported instead of made.
+ ///
+ /// Returns the last block of the chunks that match the ledger, or `None` if none does, or `Break`
+@@ -102,27 +102,30 @@ async fn reconcile_bucket<N: Network>(
+     while end_height > 0 {
+         let start_height = end_height - NUM_BLOCKS_PER_CHUNK;
+         let files = chunks.get(&start_height).copied().unwrap_or_default();
+-        if files.is_complete() {
+-            let blocks = blocks_bucket.get_blocks_if_valid(start_height).await?;
+-            if start_height == 0 {
+-                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
+-            }
+-            if let Some(blocks) = blocks {
+-                let bucket_block = blocks.into_iter().last().unwrap();
+-                let ledger_block = ledger.get_block(bucket_block.height()).await?;
+-                if bucket_block.hash() == ledger_block.hash() {
+-                    info!("Found fork point at height {}", bucket_block.height());
+-                    end_block = Some(bucket_block);
+-                    break;
+-                }
+-                warn!("Hash mismatch at height {}.", bucket_block.height());
+-            }
++        let blocks = if files.is_complete() {
++            blocks_bucket.get_blocks_if_valid(start_height).await?
+         } else {
+             warn!("The chunk at height {start_height} is incomplete ({files:?})");
+-            if start_height == 0 && files.blocks {
+-                let blocks = blocks_bucket.get_blocks_without_checksum(start_height).await?;
+-                ensure_first_chunk_starts_with(blocks.as_deref(), genesis)?;
++            None
++        };
++        if start_height == 0 && files.blocks {
++            // A repair that stops between the chunk and its checksum leaves a checksum that does
++            // not match, so the checksum is not needed here.
++            let blocks_without_checksum = match &blocks {
++                Some(_) => None,
++                None => blocks_bucket.get_blocks_without_checksum(start_height).await?,
++            };
++            ensure_first_chunk_starts_with(blocks.as_deref().or(blocks_without_checksum.as_deref()), genesis)?;
++        }
++        if let Some(blocks) = blocks {
++            let bucket_block = blocks.into_iter().last().unwrap();
++            let ledger_block = ledger.get_block(bucket_block.height()).await?;
++            if bucket_block.hash() == ledger_block.hash() {
++                info!("Found fork point at height {}", bucket_block.height());
++                end_block = Some(bucket_block);
++                break;
+             }
++            warn!("Hash mismatch at height {}.", bucket_block.height());
+         }
+         end_height = start_height;
+     }
+```
+
+**File**: `ledger-distribution/tests/common/mod.rs` (modified, +32/-1)
+```diff
+@@ -179,6 +179,22 @@ pub struct S3Faults {
+     pub fail_get_of: Mutex<Option<String>>,
+     /// Refuses to delete a chunk's files.
+     pub fail_chunk_deletes: AtomicBool,
++    /// The writes and deletes that the server admitted, in order, such as `PUT v0/latest.json`.
++    pub writes: Mutex<Vec<String>>,
++    /// Refuses every write and delete once `writes` holds this many.
++    pub max_writes: Mutex<Option<usize>>,
++}
++
++impl S3Faults {
++    /// Records a write or delete, or refuses it if `max_writes` is reached.
++    fn admit_write(&self, write: String) -> S3Result<()> {
++        let mut writes = self.writes.lock().unwrap();
++        if self.max_writes.lock().unwrap().is_some_and(|max_writes| writes.len() >= max_writes) {
++            return Err(s3_error!(AccessDenied, "Refused by the test"));
++        }
++        writes.push(write);
++        Ok(())
++    }
+ }
+ 
+ /// Admits signed requests, and unsigned requests that only read an object, as a bucket whose
+@@ -197,6 +213,11 @@ impl S3Access for PublicRead {
+         {
+             return Err(s3_error!(AccessDenied, "Refused by the test"));
+         }
++        if let S3Path::Object { key, .. } = cx.s3_path()
++            && op == "PutObject"
++        {
++            self.faults.admit_write(format!("PUT {key}"))?;
++        }
+         if cx.credentials().is_some() || matches!(op, "GetObject" | "HeadObject") {
+             Ok(())
+         } else {
+@@ -210,7 +231,7 @@ impl S3Access for PublicRead {
+         if deletes_chunk_file && self.faults.fail_chunk_deletes.load(Ordering::Relaxed) {
+             return Err(s3_error!(AccessDenied, "Refused by the test"));
+         }
+-        Ok(())
++        req.input.delete.objects.iter().try_for_each(|object| self.faults.admit_write(format!("DELETE {}", object.key)))
+     }
+ }
+ 
+@@ -244,6 +265,16 @@ pub async fn object_paths(bucket: &Bucket) -> Vec<String> {
+     paths
+ }
+ 
++/// Returns the paths and contents of the objects in the bucket, sorted by path.
++pub async fn objects(bucket: &Bucket) -> Vec<(String, Vec<u8>)> {
++    let mut objects = Vec::new();
++    for path in object_paths(bucket).await {
++        let contents = bucket.get(&path).await.unwrap();
++        objects.push((path, contents));
++    }
++    objects
++}
++
+ /// Returns an S3 bucket named `name` on the server at `s3_url`, which stores its buckets under
+ /// `s3_root`, through `object_store` as the binary reaches it.
+ pub fn new_bucket(s3_root: &Path, s3_url: &str, name: &str) -> (Arc<AmazonS3>, Bucket) {
+```
+
+**File**: `ledger-distribution/tests/recovery.rs` (modified, +145/-15)
+```diff
+@@ -83,6 +83,86 @@ impl Fixture {
+         sync_with_ledger(blocks_bucket, &self.ledger, genesis, Arc::new(AtomicBool::new(false)), false).await
      }
  
-@@ -306,7 +310,7 @@ impl<N: Network> Worker<N> {
-         }
-         // Attempt to fetch the transmission from the peer.
-         let self_ = self.clone();
--        tokio::spawn(async move {
-+        self.spawn_until_shutdown(async move {
-             // Send a transmission request to the peer.
-             match self_.send_transmission_request(peer_ip, transmission_id).await {
-                 // If the transmission was fetched, then process it.
-@@ -444,7 +448,7 @@ impl<N: Network> Worker<N> {
-                     TransmissionSource::PeerProposal => "peer_proposal",
-                 };
-                 let self_ = self.clone();
--                tokio::spawn(async move {
-+                self.spawn_until_shutdown(async move {
-                     #[cfg(feature = "metrics")]
-                     let timer = metrics::TransactionCheckTimer::start(site, &tx);
-                     let _result = self_.ledger.check_transaction_basic(tx_id, tx).await;
-@@ -704,7 +708,7 @@ impl<N: Network> Worker<N> {
-         if let Some(transmission) = self.get_transmission(transmission_id) {
-             // Send the transmission response to the peer.
-             let self_ = self.clone();
--            tokio::spawn(async move {
-+            self.spawn_until_shutdown(async move {
-                 self_.gateway.send(peer_ip, Event::TransmissionResponse((transmission_id, transmission).into())).await;
-             });
-         }
-@@ -715,9 +719,18 @@ impl<N: Network> Worker<N> {
-         self.handles.lock().push(tokio::spawn(future));
-     }
- 
-+    /// Spawns a short-lived task with the given future. It is not tracked in `handles`, which is never
-+    /// pruned; instead, once the worker shuts down, it stops at its first await that is not ready, or
-+    /// never runs if it is spawned after that. As with a bare spawn, a panic in it is not reported.
-+    fn spawn_until_shutdown<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
-+        spawn_until_cancelled(&self.shutdown, future);
++    /// Runs a pass, and returns its result and the writes and deletes it made, in order. The
++    /// server refuses those after the first `max_writes`, if given, as an interruption of the
++    /// pass at that point would.
++    async fn sync_recording_writes(
++        &self,
++        blocks_bucket: &BlocksBucket<CurrentNetwork>,
++        dry_run: bool,
++        max_writes: Option<usize>,
++    ) -> (anyhow::Result<()>, Vec<String>) {
++        self.s3_faults.writes.lock().unwrap().clear();
++        *self.s3_faults.max_writes.lock().unwrap() = max_writes;
++        let no_shutdown = Arc::new(AtomicBool::new(false));
++        let result = sync_with_ledger(blocks_bucket, &self.ledger, &self.blocks[0], no_shutdown, dry_run).await;
++        *self.s3_faults.max_writes.lock().unwrap() = None;
++        (result, std::mem::take(&mut *self.s3_faults.writes.lock().unwrap()))
 +    }
 +
-     /// Shuts down the worker.
-     pub(crate) fn shut_down(&self) {
-         trace!("Shutting down worker {}...", self.id);
-+        // Stop the short-lived tasks.
-+        self.shutdown.cancel();
-         // Abort the tasks.
-         self.handles.lock().iter().for_each(|handle| handle.abort());
++    /// Returns a bucket of its own for the case named `name`, as a rollback of the ledger leaves
++    /// it: the ledger's blocks below height `fork_height`, then those of `fork` up to height 99.
++    async fn rolled_back_bucket(
++        &self,
++        name: &str,
++        fork: &[Block<CurrentNetwork>],
++        fork_height: usize,
++    ) -> (Bucket, BlocksBucket<CurrentNetwork>) {
++        let (bucket, blocks_bucket) = self.bucket(name);
++        insert_chunks(&blocks_bucket, &self.blocks[..fork_height]).await;
++        insert_chunks(&blocks_bucket, &fork[fork_height..100]).await;
++        blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
++        (bucket, blocks_bucket)
++    }
++
++    /// Checks that a dry run succeeds, and writes nothing to a bucket that needs a repair.
++    async fn assert_dry_run_changes_nothing(
++        &self,
++        case: &str,
++        bucket: &Bucket,
++        blocks_bucket: &BlocksBucket<CurrentNetwork>,
++    ) {
++        let before = objects(bucket).await;
++        let (result, writes) = self.sync_recording_writes(blocks_bucket, true, None).await;
++        if let Err(error) = result {
++            panic!("{case}: the dry run failed: {error}");
++        }
++        assert_eq!(writes, Vec::<String>::new(), "{case}");
++        assert_eq!(objects(bucket).await, before, "{case}");
++    }
++
++    /// Checks that a pass fails, and writes nothing, when the object with the given key cannot be
++    /// fetched.
++    async fn assert_fetch_failure_changes_nothing(
++        &self,
++        key: &str,
++        bucket: &Bucket,
++        blocks_bucket: &BlocksBucket<CurrentNetwork>,
++    ) {
++        let before = objects(bucket).await;
++        *self.s3_faults.fail_get_of.lock().unwrap() = Some(key.to_string());
++        let (result, writes) = self.sync_recording_writes(blocks_bucket, false, None).await;
++        *self.s3_faults.fail_get_of.lock().unwrap() = None;
++        assert!(result.is_err(), "{key}");
++        assert_eq!(writes, Vec::<String>::new(), "{key}");
++        assert_eq!(objects(bucket).await, before, "{key}");
++    }
++
++    /// Checks that `latest.json`, if the bucket has one, describes chunks that all read back as
++    /// the ledger's blocks.
++    async fn assert_latest_state_is_loadable(&self, case: &str, blocks_bucket: &BlocksBucket<CurrentNetwork>) {
++        if blocks_bucket.latest_state_is(None).await.unwrap() {
++            return;
++        }
++        let latest_state = blocks_bucket.get_latest_state().await.unwrap();
++        let end_height = latest_state.exclusive_height as usize;
++        assert_eq!(latest_state, LatestState::from_block(&self.blocks[end_height - 1]), "{case}");
++        for start_height in (0..end_height).step_by(50) {
++            let blocks = blocks_bucket.get_blocks(start_height as u32).await.unwrap();
++            assert_eq!(blocks, self.blocks[start_height..start_height + 50], "{case}");
++        }
++    }
++
+     /// Runs a pass that may not delete any chunk's files, and checks that the bucket then holds the
+     /// ledger's first two chunks and a `latest.json` that describes them.
+     async fn assert_sync_repairs(&self, case: &str, bucket: &Bucket, blocks_bucket: &BlocksBucket<CurrentNetwork>) {
+@@ -162,17 +242,12 @@ async fn sync_repairs_interrupted_and_stale_buckets() {
+ 
+     // Chunks of a chain the ledger has left, all the way back to the genesis block.
+     let case = "rollback to genesis";
+-    let (bucket, blocks_bucket) = fixture.bucket("rollback-to-genesis");
+-    insert_chunks(&blocks_bucket, &fork[..100]).await;
+-    blocks_bucket.update_latest_state(&fork[99]).await.unwrap();
++    let (bucket, blocks_bucket) = fixture.rolled_back_bucket("rollback-to-genesis", &fork, 0).await;
+     fixture.assert_sync_repairs(case, &bucket, &blocks_bucket).await;
+ 
+     // Chunks of a chain the ledger has left above its first chunk.
+     let case = "rollback above the first chunk";
+-    let (bucket, blocks_bucket) =
+```
+
+---
+
+### Incident Patch 2: `10c8b3f7` (2026-12-09)
+**Commit Message**: Merge pull request #4705 from aleo-labs-protocol/feat/cbor-handshake-payloads
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -5907,6 +5907,7 @@ version = "5.1.0"
+ dependencies = [
+  "anyhow",
+  "bytes",
++ "ciborium",
+  "criterion",
+  "indexmap 2.14.2",
+  "proptest",
+```
+
+**File**: `Cargo.toml` (modified, +3/-0)
+```diff
+@@ -81,6 +81,9 @@ version = "1"
+ [workspace.dependencies.cfg-if]
+ version = "1"
+ 
++[workspace.dependencies.ciborium]
++version = "0.2"
++
+ [workspace.dependencies.clap]
+ version = "4.5"
+ default-features = false
+```
+
+**File**: `node/bft/events/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -49,6 +49,9 @@ optional = true
+ [dependencies.bytes]
+ workspace = true
+ 
++[dependencies.ciborium]
++workspace = true
++
+ [dependencies.indexmap]
+ workspace = true
+ features = [ "serde", "rayon" ]
+```
+
+**File**: `node/bft/events/src/helpers/handshake.rs` (modified, +843/-35)
+```diff
+@@ -21,8 +21,10 @@
+ //! The four messages are:
+ //!
+ //! 1. `->` [`HandshakeHint`] - cleartext, so the responder can bail out before doing any work.
+-//! 2. `<-` [`ResponderInfo`] - the responder's metadata, deliberately without a signature.
+-//! 3. `->` [`InitiatorInfo`] - the initiator's metadata *and* the proof of its identity.
++//! 2. `<-` [`CborResponderInfo`] or [`ResponderInfo`] - the responder's metadata, deliberately
++//!    without a signature.
++//! 3. `->` [`CborInitiatorInfo`] or [`InitiatorInfo`] - the initiator's metadata *and* the proof of
++//!    its identity.
+ //! 4. `<-` [`ResponderProof`] - the responder's verdict, and its own proof if the initiator checked
+ //!    out. This is the first transport message, the pattern having ended with the third.
+ //!
+@@ -43,32 +45,83 @@
+ //! it earlier. What must not change is that anything the responder acts on ends up covered by one of
+ //! the two: metadata reaching it unencrypted *after* message 2 would be bound by neither.
+ //!
+-//! # Fields after the original layout
++//! # Encodings of messages 2 and 3
+ //!
+-//! Peers that predate a field ignore whatever follows the fields they know, as handshake payloads
+-//! are decoded without a check for leftover bytes. Fields added since are therefore appended to the
+-//! end of messages 2 and 3, behind a length prefix, as the [`HandshakeTrailer`]. A field must not go
+-//! into [`PeerInfo`] itself: in message 3 it is followed by the signature, which an older peer would
+-//! then misread.
++//! Messages 2 and 3 open with the sender's event version as a raw little-endian `u32`. The receiver
++//! reads it, and decodes the rest of the payload in one of two encodings accordingly; see
++//! [`decode_responder_info`] and [`decode_initiator_info`]. The sender knows which encoding the
++//! receiver reads: the responder learns the initiator's version from the hint, and the initiator
++//! learns the responder's from message 2.
+ //!
+-//! The separate reason the responder re-checks the hint against [`InitiatorInfo`] is a
+-//! self-inconsistent initiator, not tampering. Nothing stops a peer from claiming one value in the
+-//! hint, having the responder run its early checks against it, and then authenticating a different
+-//! one - so every field duplicated between the two must be compared, and the connection rejected
+-//! when they disagree.
++//! - A peer at [`HandshakeTrailer::CBOR_VERSION`] or above is sent the version followed by a single
++//!   CBOR map: [`CborResponderInfo`] or [`CborInitiatorInfo`].
++//! - An older peer is sent the original layout: [`ResponderInfo`] or [`InitiatorInfo`], whose first
++//!   field is the version. That version is still this build's, so the older peer holds the payload to
++//!   every requirement it knows for this version, all of which the trailer below meets.
++//!
++//! Messages 1 and 4 have a single encoding each. The hint must stay readable by every peer at
++//! [`Event::MINIMUM_VERSION`] or above, as the initiator sends it before it knows anything about the
++//! responder.
++//!
++//! ## The CBOR map
++//!
++//! The map only stays readable across versions under these rules:
++//!
++//! - Unknown keys are skipped, which is how a peer reads a map from a later version. The map types
++//!   must never deny unknown fields.
++//! - A field added after [`HandshakeTrailer::CBOR_VERSION`] must be optional or defaulted, as a peer
++//!   that predates it does not send it. A field that becomes mandatory from some version on is
++//!   required by the gateway's `verify_peer_info`, against the peer's version, the way it requires
++//!   the fields of the trailer.
++//! - Every key is pinned with a `rename`, so that renaming a Rust field does not change the format.
++//! - Every key is a text string. A key sent as a byte string reads as the text of the same bytes, and
++//!   a tag on a key is ignored. A key of any other type, such as an integer, fails the whole map, so a
++//!   later version cannot add one.
++//! - A key must also have a definite length of at most 4096 bytes, and the value of a key must not
++//!   hold a simple value other than `false`, `true`, `null` and `undefined`. A peer cannot skip a key
++//!   that breaks either rule, so it fails the whole map.
++//! - The map holds no enum whose variants a peer may not know, as an unknown variant fails the whole
++//!   map.
++//!
++//! The fields that every peer at [`HandshakeTrailer::CBOR_VERSION`] sends are required; a map that
++//! lacks one is malformed. So are bytes after the map.
++//!
++//! ## The original layout
++//!
++//! Peers that predate a field ignore whatever follows the fields they know, as this layout is decoded
++//! without a check for leftover bytes. Fields added since are therefore appended to the end of
++//! messages 2 and 3, behind a length prefix, as the [`HandshakeTrailer`]. A field must not go into
++//! [`PeerInfo`] itself: in message 3 it is followed by the signature, which an older peer would then
++//! misread.
++//!
++//! # Re-checking th
+```
+
+**File**: `node/bft/events/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -177,7 +177,7 @@ impl<N: Network> Event<N> {
+     /// The oldest event version that receives `BlockResponse` status replies.
+     pub const STATUS_EVENT_VERSION: u32 = 13;
+     /// The version of the event protocol this node speaks. Minor releases can change this value.
+-    pub const VERSION: u32 = 13;
++    pub const VERSION: u32 = 14;
+ 
+     /// Serializes the event's [`Data`] payload, if it holds one that is not already serialized.
+     ///
+```
+
+**File**: `node/bft/src/gateway.rs` (modified, +23/-15)
+```diff
+@@ -47,6 +47,10 @@ use snarkos_node_bft_events::{
+     TransmissionResponse,
+     ValidatorsRequest,
+     ValidatorsResponse,
++    decode_initiator_info,
++    decode_responder_info,
++    encode_initiator_info,
++    encode_responder_info,
+ };
+ use snarkos_node_bft_ledger_service::LedgerService;
+ use snarkos_node_network::{
+@@ -1874,7 +1878,8 @@ impl<N: Network> Gateway<N> {
+ 
+         /* Message 2: receive the responder's metadata, which deliberately carries no signature. */
+ 
+-        let ResponderInfo { info: peer_info, trailer: peer_trailer } = decode_payload(peer_addr, &noise.recv().await?)?;
++        let ResponderInfo { info: peer_info, trailer: peer_trailer } =
++            decode_responder_info(our_info.version, peer_addr, &noise.recv().await?)?;
+ 
+         // The handshake hash at this point already commits to both ephemeral keys, the responder's
+         // static key and every payload exchanged so far, so a signature over it is only valid for
+@@ -1902,12 +1907,10 @@ impl<N: Network> Gateway<N> {
+         let Ok(our_signature) = self.account.sign_bytes(&binding, &mut rand::rng()) else {
+             return Err(ConnectError::other(anyhow!("Failed to sign the handshake binding")));
+         };
+-        let our_message = InitiatorInfo {
+-            info: our_info,
+-            signature: Data::Object(our_signature),
+-            trailer: HandshakeTrailer { genesis_hash: Some(genesis_hash.to_vec()), ..HandshakeTrailer::of::<N>() },
+-        };
+-        noise.send(&encode_payload(&our_message)?).await?;
++        let schedule = ConsensusSchedule::of::<N>();
++        let our_message =
++            encode_initiator_info(peer_info.version, our_info, schedule, genesis_hash, Data::Object(our_signature))?;
++        noise.send(&our_message).await?;
+ 
+         // Capture the binding for the responder's proof before the hash becomes unavailable; it
+         // additionally commits to our static key and to the message we have just sent.
+@@ -1988,26 +1991,31 @@ impl<N: Network> Gateway<N> {
+ 
+         let our_info =
+             PeerInfo::new(self.local_ip().port(), self.account.address(), restrictions_id, self.snarkos_sha());
+-        noise
+-            .send(&encode_payload(&ResponderInfo {
+-                info: our_info,
+-                trailer: HandshakeTrailer { genesis_hash: Some(genesis_hash.to_vec()), ..HandshakeTrailer::of::<N>() },
+-            })?)
+-            .await?;
++        noise.send(&encode_responder_info(hint.version, our_info, ConsensusSchedule::of::<N>(), genesis_hash)?).await?;
+ 
+         // The binding the initiator is expected to have signed.
+         let peer_binding = binding_message(HANDSHAKE_DOMAIN, Role::Initiator, &noise.handshake_hash()?);
+ 
+         /* Message 3: the peer's authenticated metadata and its proof of identity. */
+ 
+-        let InitiatorInfo { info: peer_info, signature: peer_signature, trailer: peer_trailer } =
+-            decode_payload::<InitiatorInfo<N>>(peer_addr, &noise.recv().await?)?;
++        let message_3 = noise.recv().await?;
+ 
+         // Our own binding additionally commits to the peer's static key and to the message it has
+         // just sent, so it can only be captured after that message has been processed.
+         let binding = binding_message(HANDSHAKE_DOMAIN, Role::Responder, &noise.handshake_hash()?);
+         let mut noise = noise.into_transport_mode()?;
+ 
++        let InitiatorInfo { info: peer_info, signature: peer_signature, trailer: peer_trailer } =
++            match decode_initiator_info(our_info.version, peer_addr, &message_3) {
++                Ok(initiator_info) => initiator_info,
++                Err(error) => {
++                    warn!("{CONTEXT} Handshake with '{peer_addr}' failed ({error})");
++                    return Err(self
++                        .reject_noise_handshake(peer_addr, noise, DisconnectReason::ProtocolViolation)
++                        .await);
++                }
++            };
++
+         // The cleartext hint is a claim, not a fact: reject the peer if it does not match what it
+         // has now authenticated, as otherwise the hint would be a way to bypass the checks above.
+         if (hint.version, hint.listener_port, hint.address)
+```
+
+**File**: `node/bft/src/helpers/upgrade_monitor.rs` (modified, +3/-2)
+```diff
+@@ -748,12 +748,13 @@ mod tests {
+     fn a_member_with_many_activations_ahead_holds_back_only_the_first() {
+         let Fixture { committee, addresses, dir: _dir, monitor } = setup();
+         let mut heights = own_schedule().heights().to_vec();
+-        heights.extend((0..150).map(|offset| H + offset));
++        let num_ahead = u32::try_from(ConsensusSchedule::MAX_VERSIONS - heights.len()).unwrap();
++        heights.extend((0..num_ahead).map(|offset| H + offset));
+         monitor.record_schedule(addresses[0], Some(&ConsensusSchedule::new(heights).unwrap()));
+         let connected = connected(&addresses[..2]);
+ 
+         assert!(monitor.ensure_block_may_be_built(&committee, &connected, H).is_err());
+-        for height in H + 1..H + 150 {
++        for height in H + 1..H + num_ahead {
+             assert!(monitor.ensure_block_may_be_built(&committee, &connected, height).is_ok());
+         }
      }
+```
+
+**File**: `node/bft/tests/gateway_noise.rs` (modified, +201/-46)
+```diff
+@@ -46,11 +46,21 @@ use snarkos_node_bft_events::{
+     ResponderInfo,
+     ResponderProof,
+     ValidatorsRequest,
++    decode_responder_info,
++    encode_initiator_info,
+ };
+ use snarkos_node_network::{
+     Peer,
+     PeerPoolHandling,
+-    noise::{HandshakeProtocol, NoiseSession, Role, binding_message, detect_handshake_protocol, write_noise_magic},
++    noise::{
++        HandshakeProtocol,
++        NoiseSession,
++        PendingSession,
++        Role,
++        binding_message,
++        detect_handshake_protocol,
++        write_noise_magic,
++    },
+ };
+ use snarkos_node_tcp::{ConnectError, P2P, protocols::Handshake};
+ use snarkvm::{
+@@ -234,31 +244,37 @@ fn honest_signer(account: Account<CurrentNetwork>) -> impl Fn(&[u8]) -> Vec<u8>
+ }
+ 
+ /// Returns the little-endian bytes of the hash of the gateway's genesis block.
+-fn genesis_hash(gateway: &Gateway<CurrentNetwork>) -> Vec<u8> {
+-    gateway.ledger().get_block_hash(0).unwrap().to_bytes_le().unwrap()
++fn genesis_hash(gateway: &Gateway<CurrentNetwork>) -> [u8; 32] {
++    gateway.ledger().get_block_hash(0).unwrap().to_bytes_le().unwrap().try_into().unwrap()
++}
++
++/// Returns the trailer of a peer that shares the gateway's genesis block.
++fn trailer_for(gateway: &Gateway<CurrentNetwork>) -> HandshakeTrailer {
++    HandshakeTrailer::new(ConsensusSchedule::of::<CurrentNetwork>(), genesis_hash(gateway))
+ }
+ 
+ /// Drives a Noise handshake against a gateway by hand, up to and including the verdict, and hands the
+ /// stream back so that a test can carry on speaking events over it.
+ ///
+ /// The signature over the binding is produced by `sign`, so that a test can decide whether to
+ /// authenticate honestly or not. It announces the current event version, this build's schedule and
+-/// the gateway's genesis hash, and reads the gateway's metadata in the original layout, skipping its
+-/// trailer.
++/// the gateway's genesis hash.
+ async fn handshake_with_gateway(
+     gateway: &Gateway<CurrentNetwork>,
+     account: &Account<CurrentNetwork>,
+     listener_port: u16,
+     sign: impl Fn(&[u8]) -> Vec<u8>,
+ ) -> io::Result<(ResponderProof<CurrentNetwork>, TcpStream)> {
+     let version = Event::<CurrentNetwork>::VERSION;
+-    let trailer =
+-        HandshakeTrailer { genesis_hash: Some(genesis_hash(gateway)), ..HandshakeTrailer::of::<CurrentNetwork>() };
+-    handshake_with_gateway_sending(dial_addr(gateway), account, listener_port, version, trailer, sign).await
++    handshake_with_gateway_sending(dial_addr(gateway), account, listener_port, version, trailer_for(gateway), sign)
++        .await
+ }
+ 
+ /// Drives a Noise handshake like [`handshake_with_gateway`], announcing the event `version` and
+-/// sending `trailer` in the third message.
++/// sending `trailer` in the third message, in the encoding a peer at that version sends. The gateway's
++/// second message must state its own version and carry what a peer at `version` requires.
++///
++/// A peer at [`HandshakeTrailer::CBOR_VERSION`] or above must be given a trailer with every field.
+ async fn handshake_with_gateway_sending(
+     gateway_addr: SocketAddr,
+     account: &Account<CurrentNetwork>,
+@@ -276,14 +292,26 @@ async fn handshake_with_gateway_sending(
+     noise.send(&hint.to_bytes_le().unwrap()).await?;
+ 
+     // Message 2: the gateway's metadata, which tells us the restrictions ID it expects back.
+-    let peer_info = PeerInfo::<CurrentNetwork>::from_bytes_le(&noise.recv().await?).unwrap();
++    let ResponderInfo { info: peer_info, trailer: peer_trailer } =
++        decode_responder_info(version, gateway_addr, &noise.recv().await?).unwrap();
++    assert_eq!(peer_info.version, Event::<CurrentNetwork>::VERSION);
++    assert_eq!(peer_trailer.schedule, Some(ConsensusSchedule::of::<CurrentNetwork>()));
++    assert_eq!(peer_trailer.genesis_hash.map(|hash| hash.len()), Some(32));
+ 
+     // Message 3: our metadata, and whatever `sign` decides to offer as proof.
+     let binding = binding_message(HANDSHAKE_DOMAIN, Role::Initiator, &noise.handshake_hash()?);
+     let mut our_info = PeerInfo::new(listener_port, account.address(), peer_info.restrictions_id, None);
+     our_info.version = version;
+-    let our_message = InitiatorInfo { info: our_info, signature: Data::Buffer(sign(&binding).into()), trailer };
+-    noise.send(&our_message.to_bytes_le().unwrap()).await?;
++    let signature = Data::Buffer(sign(&binding).into());
++    let genesis_hash = trailer.genesis_hash.as_deref().and_then(|hash| <[u8; 32]>::try_from(hash).ok());
++    let our_message = match trailer.schedule.clone().zip(genesis_hash) {
++        Some((schedule, genesis_hash)) => {
++            encode_initiator_info(peer_info.version, our_info, schedule, genesis_hash, signature).unwrap()
++        }
++        // Only the original layout can carry a trailer that lacks a field or holds a malformed one.
++        None => InitiatorInfo { info: our_info, signature, trailer }.to_bytes_le().unwrap(),
++    };
++    noise.send(&our_message).await?;
+ 
+     // Message 4: t
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4875** (2026-12-09): ledger-distribution: test the dry run, the order of writes and lower fetch failures (@cbeck88)
 - **PR #4873** (2026-12-08): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4872** (2026-12-08): Bump snarkVM to aleo-labs-protocol/snarkVM@7624941ee (@aleo-labs-merge-bot[bot])
 - **PR #4871** (2026-12-08): Sync the missing previous certificates in the order of the batch header (@cbeck88)
 - **PR #4870** (2026-12-07): build(deps): bump http from 1.5.0 to 1.6.0 in the cargo-minor group across 1 directory (@dependabot[bot])
 - **PR #4869** (2026-12-07): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
-- **PR #4868** (2026-12-07): Bump snarkVM to aleo-labs-protocol/snarkVM@80bcdd157 (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -2047,30 +2450,28 @@ End the BFT's short-lived tasks when the node shuts down
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `node/bft/src/helpers/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ledger-distribution/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `702c30b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e608a01`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/helpers/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ledger-distribution/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) mod tasks;
-pub(crate) use tasks::*;
-
+    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or does not decode, whatever its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    - Fails, and changes nothing, if the ledger's first block is not the genesis block. The same goes when no chunk above the bucket's first chunk matches, if that chunk's `.blocks` file either starts with another block or cannot be read, with or without its checksum. A bucket without that file has nothing to check, so its chunks are replaced from the ledger. An error fetching from the bucket also fails the pass, which the next pass retries.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `702c30b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e608a01` are properly handled with clean fallback behavior.

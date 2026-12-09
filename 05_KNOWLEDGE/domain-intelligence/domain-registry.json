@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T06:37:11.675Z",
-  "total_records": 3662,
+  "last_updated": "2026-12-09T06:49:57.798Z",
+  "total_records": 3665,
   "domains": {
     "A": {
       "total": 36,
@@ -106,7 +106,7 @@
       ]
     },
     "D": {
-      "total": 1281,
+      "total": 1284,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1388,7 +1388,10 @@
         "DOM-D-58DB82EE",
         "DOM-D-C062E52C",
         "DOM-D-20DCE393",
-        "domain_intelligence-research-knowledge-intelligence-lingyired-status-trio-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-lingyired-status-trio-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-jesdga-qwen4-35b-a3b-basalt-core-invariants",
+        "DOM-D-6CE222E6",
+        "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in"
       ]
     },
     "E": {
@@ -9766,10 +9769,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "7e357095b7f2fb24aaeba6d232b93e95125c02d856584090c84e2b9bda3f371c",
-      "created_at": "2026-12-09T03:58:42.101Z"
+      "content_hash": "6c980489d05406a2a246ee30e8d647b4bd785e6a9d11c86c2475e7758a16303d",
+      "created_at": "2026-12-09T06:49:10.111Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -25184,8 +25187,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "f7fb415e1313218c7d8794d2310f793217ae849f193b388c576790a949010b7f",
-      "created_at": "2026-12-09T01:29:44.717Z"
+      "content_hash": "54faf3c259cd0d6de4b51b49c5e28545cfecafc6f1e1ba6806d46659f4705fba",
+      "created_at": "2026-12-09T06:49:57.798Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -31786,8 +31789,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-research-knowledge-intelligence-tencent-hy4-flash-core-inva.md",
       "repository": "tencent/Hy4-flash",
-      "content_hash": "aacf43470ec79e6a5996e9e3d9f34a925c80d6c1102231b1574d797cd4942647",
-      "created_at": "2026-12-04T17:23:07.096Z"
+      "content_hash": "e2c462fe436942cceae586991bc2e357da34f051d73349eaacc94215648872b4",
+      "created_at": "2026-12-09T06:48:57.811Z"
     },
     "DOM-D-C631C795": {
       "record_id": "DOM-D-C631C795",
@@ -31837,8 +31840,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-learnings-research-knowledge-intelligence-hf-tencent-hy4-fl.md",
       "repository": "hf-tencent-hy4-flash-learnings",
-      "content_hash": "607dca881f5c108b95257415c700cb43b90d5fe3691bca2fa9186b2764863c23",
-      "created_at": "2026-12-04T17:23:22.241Z"
+      "content_hash": "63dcfe2a769737eba8f2d82f7f38dfecc7e248fa0e9a9c8e452dca42d5a6d0ba",
+      "created_at": "2026-12-09T06:49:55.595Z"
     },
     "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants",
@@ -63986,6 +63989,66 @@
       "repository": "lingyired-status-trio-learnings",
       "content_hash": "aadf7b390cdc911eb8f934776dcc385a1a598b940d5221889e85f0805772be77",
       "created_at": "2026-12-09T06:26:30.336Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-jesdga-qwen4-35b-a3b-basalt-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-jesdga-qwen4-35b-a3b-basalt-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: jesdga/Qwen4-35B-A3B-Basalt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-qwen4-35b-a3b-basalt-research-knowledge-intelligence-jesdga-qwen4-35b-.md",
+      "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+      "content_hash": "8cb123bb9127d1a3f04e0dc5fba4309acb4887f935a210696547297d4071032f",
+      "created_at": "2026-12-09T06:48:55.265Z"
+    },
+    "DOM-D-6CE222E6": {
+      "record_id": "DOM-D-6CE222E6",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): jesdga/Qwen4-35B-A3B-Basalt",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt))  \n> **Source Version**: `hf-jesdga-qw`  \n> **License**: Open-Sou",
+      "content_hash": "db11534811dbca6d7303ea2cddfc916e49b770a5e6281f661fb1cb948f6bee1f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md`  \n> **Source**: huggingface ([https://h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md`  \n> **Source**: huggingface ([https://h",
+      "provenance": {
+        "source_uri": "project://hf-jesdga-qwen4-35b-a3b-basalt/hf-jesdga-qwen4-35b-a3b-basalt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T06:49:13.578Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-jesdga-qwen4-35b-a3b-basalt)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-jesdga-qwen4-35b-a3b-basalt"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T06:49:53.922Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-jesdga-qwen4-35b-a3b-basalt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jesdga-qwen4-35b-a3b-basalt-learnings-research-knowledge-intelligence-hf-jesd.md",
+      "repository": "hf-jesdga-qwen4-35b-a3b-basalt-learnings",
+      "content_hash": "32916b1edb2f19bb51732162ae5e4f7407a9717421b31f06a7c867c1c6310efe",
+      "created_at": "2026-12-09T06:49:54.650Z"
     }
   }
 }

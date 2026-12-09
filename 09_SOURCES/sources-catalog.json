@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "702c30b0",
+    "sourceVersion": "4e608a01",
     "license": "Apache-2.0",
-    "contentHash": "59ba955ecdc10aafd8a59a25b3f4e55e4d27c2b86f60288773c637fef03cdf9f",
-    "lastHarvestedAt": "2026-12-09T01:29:34.524Z",
+    "contentHash": "98991ec6e6d74f2fc672c811154434a1bc26a563adcd4bf83649fb827aa16b75",
+    "lastHarvestedAt": "2026-12-09T06:49:09.306Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -12855,8 +12855,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceVersion": "hf-tencent-hy4-flash",
     "license": "Open-Source",
-    "contentHash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
-    "lastHarvestedAt": "2026-12-04T17:23:06.729Z",
+    "contentHash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
+    "lastHarvestedAt": "2026-12-09T06:48:57.390Z",
     "learningId": "learn-huggingface-tencent-hy4-flash"
   },
   "eclipse-theia-theia": {
@@ -14498,5 +14498,15 @@
     "contentHash": "0657909daa5eb45c94784085e780b9cdd6b2e9298b9c76f384e1d3af87b9aafd",
     "lastHarvestedAt": "2026-12-08T20:42:11.929Z",
     "learningId": "learn-github-rerun-io-rerun"
+  },
+  "hf-jesdga-qwen4-35b-a3b-basalt": {
+    "repository": "jesdga/Qwen4-35B-A3B-Basalt",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt",
+    "sourceVersion": "hf-jesdga-qwen4-35b-a3b-basalt",
+    "license": "Open-Source",
+    "contentHash": "e2886326d99356d36c31f9ccaa8fa80fe0d50d26984a9b307fc1094bda5eceec",
+    "lastHarvestedAt": "2026-12-09T06:48:54.819Z",
+    "learningId": "learn-huggingface-jesdga-qwen4-35b-a3b-basalt"
   }
 }
