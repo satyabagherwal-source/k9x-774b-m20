@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T22:20:38.860Z",
-  "total_cycles_completed": 16661,
-  "total_learnings_persisted": 16661,
-  "total_rules_promoted": 14328,
+  "last_updated": "2026-12-09T22:31:33.819Z",
+  "total_cycles_completed": 16664,
+  "total_learnings_persisted": 16664,
+  "total_rules_promoted": 14329,
   "history": [
-    {
-      "timestamp": "2026-12-09T07:24:22.931Z",
-      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:24:37.593Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T07:35:06.481Z",
-      "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
-      "learningId": "learn-huggingface-akhaliq-minimax-h3-image-character-swap",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T07:35:09.846Z",
       "repository": "cachix/devenv",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-09T22:20:38.860Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:31:17.970Z",
+      "repository": "Qwen/Qwen3.8-27B",
+      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:31:20.045Z",
+      "repository": "cloudwego/volo",
+      "learningId": "learn-github-cloudwego-volo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T22:31:33.819Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cloudwego-volo-learnings.md`  
 > **Source**: github ([https://github.com/cloudwego/volo](https://github.com/cloudwego/volo))  
-> **Source Version**: `ac6adcc6`  
+> **Source Version**: `3b5c1d63`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T01:17:51.046Z  
+> **Timestamp**: 2026-12-09T22:31:19.238Z  
 > **Learning ID**: `learn-github-cloudwego-volo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cloudwego-volo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cloudwego/volo](https://github.com/cloudwego/volo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T01:17:51.041Z  
+> **Harvest Timestamp**: 2026-12-09T22:31:19.232Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rust RPC framework with high-performance and strong-extensibility for building micro-services.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2641 stars
+- **Stars / Engagement**: 2644 stars
 
 ---
 
@@ -271,10 +271,10 @@ where
         }
         // Since `Host` is one of the outermost layers, it cannot know that `Target` has been
         // modified here, so we need to manually update `Host` here.
-        if !req.headers().contains_key(header::HOST) {
-            if let Some(host) = super::header::gen_host(&self.target) {
-                req.headers_mut().insert(header::HOST, host);
-            }
+        if !req.headers().contains_key(header::HOST)
+            && let Some(host) = super::header::gen_host(&self.target)
+        {
+            req.headers_mut().insert(header::HOST, host);
         }
         self.inner.call(cx, req).await
     }
@@ -694,15 +694,14 @@ impl<S> ClientIpService<S> {
             None => return ClientIp(None),
         };
 
-        if let Some(remote_ip) = &remote_ip {
-            if !self
+        if let Some(remote_ip) = &remote_ip
+            && !self
                 .config
                 .trusted_cidrs
                 .iter()
                 .any(|cidr| cidr.contains(remote_ip))
-            {
-                return ClientIp(None);
-            }
+        {
+            return ClientIp(None);
         }
 
         for remote_ip_header in self.config.remote_ip_headers.iter() {
@@ -711,15 +710,14 @@ impl<S> ClientIpService<S> {
                 continue;
             };
             for remote_ip in remote_ips.split(',').map(str::trim) {
-                if let Ok(remote_ip_addr) = IpAddr::from_str(remote_ip) {
-                    if self
+                if let Ok(remote_ip_addr) = IpAddr::from_str(remote_ip)
+                    && self
                         .config
                         .trusted_cidrs
                         .iter()
                         .any(|cidr| cidr.contains(&remote_ip_addr))
-                    {
-                        return ClientIp(Some(remote_ip_addr));
-                    }
+                {
+                    return ClientIp(Some(remote_ip_addr));
                 }
             }
         }
@@ -805,7 +803,8 @@ mod client_ip_tests {
         let mut req = simple_req(Method::GET, "/", "");
         req.headers_mut()
             .insert("X-Real-IP", HeaderValue::from_static("11.0.0.1"));
-        let resp = service.call(&mut cx, req).await.unwra
+        let resp = service.call(&mut cx, req).await.unwrap();
+        assert_eq!("10.0.0.1", resp.into_string().a
 ```
 
 ### Core Architecture Module: `volo-http/src/server/utils/file_response.rs`
@@ -1746,11 +1745,11 @@ impl<F> WebSocketUpgrade<F> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #687** (2026-12-09): **fix(deps): address RustSec advisories and prepare volo-http 0.6.0**
+  *Symptoms*: ## Motivation  The shared Hickory 0.25 dependency exposes volo-http 0.5.7 and volo-grpc to six RustSec advisories. A complete lockfile scan also found fixable advisories in other runtime and build dependencies. Upgrade the affected dependency paths and prepare **volo-http 0.6.0**, with the migration requirements documented below.  ## Changes  - Require Hickory resolver 0.26.4 and lock resolver/proto/net at 0.26.4. Adapt both   HTTP and gRPC DNS to the new runtime provider and fallible builder API. - Add `DnsResolver::try_new` and `try_default`. Preserve system DNS address   preference and caller-supplied options; keep the existing convenience   constructors with documented panic conditions. Add DNS regression coverage. - Raise direct security version floors for anyhow, bytes, cookie, h2, rand,   rustls, serde_json, Tokio, url, webpki-roots, and zstd. Refresh affected   transitive packages, including AWS-LC, OpenSSL, libgit2/libz, crossbeam-epoch,   event-listener, memmap2, Quinn, rkyv, rustix, thin-vec, and compression crates. - Upgrade git2 **0.20.3 → 0.21.0** without build-tool source changes. Updating   hyper **1.8.1 → 1.13.1** and futures-util **0.3.31 → 0.3.34** removes pin-utils. - Require Tokio **1.53.3**: `^1.51.6` would still allow affected 1.52.x–1.53.2   versions ([RUSTSEC-2026-0386](https://rustsec.org/advisories/RUSTSEC-2026-0386.html)). - Require time **0.3.47** explicitly under the existing HTTP `cookie` feature.   Its parent crates otherwise permit the vulnera
+
 - **Issue #683** (2026-11-25): **fix(volo-build): honor the locked IDL revision on rollback**
   *Symptoms*: ## Motivation  `volo-build` reuses one checkout per IDL repository. Generating at lock A leaves a marker named after A. After switching to B in the same `OUT_DIR`, that marker still exists. Changing only the lock back to A then generates B's types again.  ## Solution  Resolve the requested commit in the cached checkout and compare it with `HEAD`. If the commit is available locally, switch to it when needed. Fetch it on a cache miss. Passing `--` to `git reset` also allows rollback in existing checkouts that contain a file named after the commit.  ## Tests  The regression test generates Thrift types from two local Git commits. It checks that changing only the lock produces `RecordA → RecordB → RecordA` in one output directory. It also switches revisions with the upstream unavailable and a legacy marker present.  - `cargo +nightly test --locked -p volo-build` passed all 19 tests. - `cargo +nightly fmt --all -- --check` passed. - `cargo +nightly clippy --locked -p volo-build --lib --test git_lock -- -D warnings` passed.  The additional `--all-targets` Clippy check reports the existing `items_after_test_module` lint in `volo-build/src/config_builder.rs` on both `main` and this branch.
-
-- **Issue #680** (2026-11-05): **feat: shmipc v5**
-  *Symptoms*: <!-- Thank you for your Pull Request. Please provide a description above and review the requirements below.  Bug fixes and new features should include tests.  Contributors guide: https://github.com/cloudwego/volo/blob/main/CONTRIBUTING.md -->  ## Motivation Upgrade shmipc to use the latest version. <!-- Explain the context and why you're making that change. What is the problem you're trying to solve? If a new feature is being added, describe the intended use case that feature fulfills. -->  ## Solution  <!-- Summarize the solution and provide any necessary context needed to understand the code change. --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1767,184 +1766,618 @@ impl<F> WebSocketUpgrade<F> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac6adcc6` (2026-11-25)
-**Commit Message**: fix(volo-build): honor the locked IDL revision on rollback (#683)
+### Incident Patch 1: `3b5c1d63` (2026-12-09)
+**Commit Message**: fix(deps): address RustSec advisories and prepare volo-http 0.6.0 (#687)
 
-**File**: `volo-build/src/util.rs` (modified, +39/-13)
+* fix(dns): upgrade hickory to 0.26.4
+
+Adapt HTTP and gRPC DNS to the fallible resolver builder. Add fallible
+constructors and preserve the system resolver's address preference.
+
+Prepare volo-http 0.5.8, declare Rust 1.88 for the affected crates, and
+document the security patch's configuration compatibility changes.
+Apply equivalent lint fixes required by the updated MSRV.
+
+* fix(deps): update RustSec-affected runtime and build dependencies
+
+* chore(volo-http): prepare 0.6.0 minor release
+
+**File**: `CHANGELOG.md` (modified, +89/-0)
 ```diff
-@@ -8,6 +8,7 @@ use std::{
- };
- 
- use anyhow::{Context, bail};
-+use itertools::Itertools;
- use mockall_double::double;
- use pilota_build::{Symbol, middle::context::Mode};
- use serde::de::Error;
-@@ -96,9 +97,7 @@ pub fn download_files_from_git(task: Task) -> anyhow::Result<()> {
- pub fn download_repo(repo: &Repo, target_dir: impl AsRef<Path>) -> anyhow::Result<PathBuf> {
-     let dir = target_dir.as_ref().join(get_git_path(repo.url.as_str())?);
- 
--    // check if the repo is already downloaded
--    let lock_path = dir.join(repo.lock.as_str());
--    if dir.exists() && lock_path.exists() {
-+    if checkout_cached_revision(&dir, &repo.lock)? {
-         return Ok(dir);
-     }
- 
-@@ -110,13 +109,39 @@ pub fn download_repo(repo: &Repo, target_dir: impl AsRef<Path>) -> anyhow::Resul
-     );
-     download_files_from_git(task).with_context(|| format!("download repo {}", repo.url))?;
- 
--    // write lock file
--    File::create(lock_path.clone())
--        .with_context(|| format!("couldn't write to lock file: {:?}", lock_path.display()))?;
--
-     Ok(dir)
- }
- 
-+fn checkout_cached_revision(dir: &Path, revision: &str) -> anyhow::Result<bool> {
-+    if !dir.join(".git").exists() {
-+        return Ok(false);
-+    }
+@@ -0,0 +1,89 @@
++# Unreleased
 +
-+    // A shared checkout can contain several locked commits. Only HEAD is checked out.
-+    let output = Command::new("git")
-+        .current_dir(dir)
-+        .args([
-+            "rev-parse",
-+            "--revs-only",
-+            "HEAD",
-+            &format!("{revision}^{{commit}}"),
-+            "--",
-+        ])
-+        .output()?;
-+    if !output.status.success() {
-+        return Ok(false);
-+    }
-+    let revisions = std::str::from_utf8(&output.stdout)?;
-+    let (head, locked) = revisions
-+        .lines()
-+        .collect_tuple()
-+        .context("expected HEAD and locked commit")?;
-+    if head != locked {
-+        git_reset(dir, locked)?;
-+    }
-+    Ok(true)
-+}
++## volo-http 0.6.0: Hickory security update
 +
- fn run_command(command: &mut Command) -> anyhow::Result<()> {
-     command.status().map_err(anyhow::Error::from).and_then(|s| {
-         if s.success() {
-@@ -147,15 +172,16 @@ pub fn git_archive(repo: &str, revision: &str, dir: &Path) -> anyhow::Result<()>
-             .current_dir(dir),
-     )?;
- 
-+    git_reset(dir, revision)
-+}
++Upgrade the shared Hickory resolver dependency to 0.26.4. This also requires a
++corresponding DNS adapter update in volo-grpc. The resolved Hickory resolver,
++protocol, and network crates must all be at least 0.26.4, addressing
++RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0505, RUSTSEC-2026-0512,
++RUSTSEC-2026-0532, and RUSTSEC-2026-0549 on this dependency path.
 +
-+fn git_reset(dir: &Path, revision: &str) -> anyhow::Result<()> {
-+    // Older caches can contain a marker file named after the revision.
-     run_command(
-         Command::new("git")
--            .arg("reset")
--            .arg("--hard")
--            .arg(revision)
-+            .args(["reset", "--hard", revision, "--"])
-             .current_dir(dir),
--    )?;
--
--    Ok(())
-+    )
- }
- 
- pub fn get_git_path(git: &str) -> anyhow::Result<PathBuf> {
++### Compatibility and migration
++
++This minor release includes breaking changes from the 0.5 series:
++
++- **Rust 1.88 or later is required by volo-http and volo-grpc**, replacing their
++  previous Rust 1.85 requirement. Other workspace crates retain their existing
++  minimum Rust version declarations.
++- Both public `DnsResolver::new` methods now accept Hickory **0.26**
++  `ResolverConfig` and `ResolverOpts`. Applications constructing these types
++  must update their direct Hickory dependency and migrate custom configuration;
++  types from Hickory 0.25 cannot be passed to the new constructors.
++- Hickory 0.26's `ResolverConfig::default()` has **no nameservers**, unlike 0.25's
++  public Google DNS configuration. Prefer `DnsResolver::try_default()` for system
++  DNS, or provide explicit nameservers with `ResolverConfig::from_name_servers`
++  and `NameServerConfig::udp_and_tcp`. Custom ports are set on the nameserver's
++  `connections`; the old `socket_addr` field is replaced by `ip`.
++- System DNS construction preserves Volo's existing address preference: IPv6
++  first when the first nameserver is IPv6, otherwise IPv4 first. Explicit
++  `ResolverOpts` passed to `new` or `try_new` are honored unchanged. Hickory 0.26's
++  own default strategy is now parallel IPv6-first, so custom configurations
++  needing the old strategy should explicitly set `LookupIpStrategy::Ipv4thenIpv6`.
++- `DnsResolver::try_new` and `DnsResolver::try_default` return initialization
++  errors, including errors from Hickory TLS features enabled elsewhere in the
++  dependency graph. Existing `new` and `Default` convenience interfaces retain
++  their signatures and panic if initialization fails; applications requiring
++  recoverable initialization should use the new fallible methods.
++
++HTTP DNS remains part of the `client` feature. No additional DNS, DNSSEC, or
++encrypted-DNS feature is enabled by this update.
++
++The `^0.5` version range does not permit volo-http 0.6.0. Downstream crates must
++explicitly change their dependency requirement to `0.6` (or `^0.6`), satisfy the
++Rust and configuration requirements above, and then update their lockfile.
++Applications receiving volo-http through another crate must first adopt a
++version of that crate which accepts volo-http 0.6; `cargo update` alone cannot
++cross the 0.5 compatibility boundary. This change prepares the HTTP release; it
++does not publish crates or tags, and does not schedule a volo-grpc release.
++
++## Workspace dependency security updates
++
++Raise the minimum versions of direct dependencies with available security fixes,
++and refresh the affected transitive dependencies in `Cargo.lock`. This includes
++anyhow, bytes, cookie, h2, rand, rustls, serde_json, Tokio, url, webpki-roots, and
++zstd, as well as the AWS-LC, OpenSSL, compression, and shared-memory dependency
++chains. Updating hyper and futures-util also removes the unmaintained pin-utils
++dependency from the workspace lockfile.
++
++- **git2 0.20 → 0.21** fixes RUSTSEC-2026-0008, RUSTSEC-2026-0183, and
++  RUSTSEC-2026-0184 in the build tools. Volo's public signatures do not expose
++  git2 types. Applications downcasting a build error from `anyhow::Error` to
++  `git2::Error` must use git2 0.21 for the concrete error type to match.
++- **time 0.3.47** fixes RUSTSEC-2026-0009. The HTTP `cookie` feature explicitly
++  requires this minimum because cookie and cookie_store otherwise permit older
++  versions, and Cargo's MSRV fallback can select a vulnerable version when
++  resolving the mixed Rust 1.85/1.88 workspace. This dependency remains optional
++  and does not enable additional time features. HTTP already requires Rust 1.88.
++- **Tokio 1.53.3** is the minimum for RUSTSEC-2026-0386: the alternative fix in
++  1.51.6 is followed by affected 1.52.x–1.53.2 versions, so a `^1.51.6` constraint
++  would still admit vulnerable releases.
++- Security fixes can change behavior: url 2.5.9 changes nested `blob:` URL origin
++  handling (RUSTSEC-2026-0592), and webpki-roots 1.0.12 includes the emSign root
++  distrust (RUSTSEC-2026-0381).
++- Correct the HTTP CLI template to request `default-server`. The obsolete
++  `default_server` feature made Cargo resolve volo-http 0.2.14 instead of the
++  current HTTP crate, retaining the old Hickory dependency in generated projects.
++  Existing generated projects need their manifest and lockfile updated separately.
++
++Downstream applications must update and audit their own lockfiles. Published
++libraries carry their direct version constraints, not this workspace's
 ```
 
-**File**: `volo-build/tests/git_lock.rs` (added, +73/-0)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,73 @@
-+use std::fs;
+@@ -7,7 +7,7 @@ For detailed per-crate documentation, see the CLAUDE.md in each sub-crate direct
+ [Volo](https://github.com/cloudwego/volo) is a high-performance Rust RPC framework by CloudWeGo (ByteDance). It supports Thrift, gRPC, and HTTP protocols with fully async design (Tokio), zero-copy optimizations, and middleware via Service/Layer abstractions (motore).
+ 
+ - Rust Edition: 2024
+-- MSRV: 1.85.0
++- MSRV: 1.85.0 by default; volo-http and volo-grpc require 1.88.0
+ - Current Version: 0.12.x
+ 
+ ## Workspace Structure
+```
+
+**File**: `Cargo.lock` (modified, +419/-215)
+```diff
+@@ -98,9 +98,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "anyhow"
+-version = "1.0.100"
++version = "1.0.105"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a23eb6b1614318a8071c9b2521f36b424b2c83db5eb3a0fead4a6c0809af6e61"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ 
+ [[package]]
+ name = "ar_archive_writer"
+@@ -131,6 +131,12 @@ dependencies = [
+  "yansi",
+ ]
+ 
++[[package]]
++name = "array-const-fn-init"
++version = "0.1.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8bcb85e548c05d407fa6faff46b750ba287714ef32afc0f5e15b4641ffd6affb"
 +
-+use git2::{Oid, Repository, Signature};
-+use tempfile::tempdir;
-+use volo_build::{ConfigBuilder, util::get_git_path};
+ [[package]]
+ name = "async-broadcast"
+ version = "0.7.2"
+@@ -151,7 +157,7 @@ checksum = "3b43422f69d8ff38f95f1b2bb76517c91589a924d1559a0e935d7c8ce0274c11"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.111",
+ ]
+ 
+ [[package]]
+@@ -173,7 +179,7 @@ checksum = "c7c24de15d275a1ecfd47a380fb4d5ec9bfe0933f309ed5e705b775596a3574d"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.111",
+ ]
+ 
+ [[package]]
+@@ -184,7 +190,7 @@ checksum = "9035ad2d096bed7955a320ee7e2230574d28fd3c3a0f186cbea1ff3c7eed5dbb"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.111",
+ ]
+ 
+ [[package]]
+@@ -201,24 +207,25 @@ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+ 
+ [[package]]
+ name = "aws-lc-rs"
+-version = "1.15.2"
++version = "1.19.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6a88aab2464f1f25453baa7a07c84c5b7684e274054ba06817f382357f77a288"
++checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
+ dependencies = [
+  "aws-lc-sys",
+  "zeroize",
+ ]
+ 
+ [[package]]
+ name = "aws-lc-sys"
+-version = "0.35.0"
++version = "0.47.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b45afffdee1e7c9126814751f88dddc747f41d91da16c9551a0f1e8a11e788a1"
++checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
+ dependencies = [
+  "cc",
+  "cmake",
+  "dunce",
+  "fs_extra",
++ "pkg-config",
+ ]
+ 
+ [[package]]
+@@ -329,9 +336,9 @@ checksum = "5dd9dc738b7a8311c7ade152424974d8115f2cdad61e8dab8dac9f2362298510"
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.11.0"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b35204fbdc0b3f4446b89fc1ac2cf84a8a68971995d0bf2e925ec7cd960f9cb3"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ dependencies = [
+  "serde",
+ ]
+@@ -360,6 +367,17 @@ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "613afe47fcd5fac7ccf1db93babcb082c5994d996f20b8b159f2ad1658eb5724"
+ 
++[[package]]
++name = "chacha20"
++version = "0.10.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
++dependencies = [
++ "cfg-if",
++ "cpufeatures 0.3.1",
++ "rand_core 0.10.1",
++]
 +
-+fn commit_idl(repo: &Repository, record: &str) -> Result<Oid, git2::Error> {
-+    let idl = format!("namespace rs example\nstruct {record} {{ 1: required string value }}\n");
-+    let mut tree = repo.treebuilder(None)?;
-+    tree.insert("record.thrift", repo.blob(idl.as_bytes())?, 0o100644)?;
-+    let tree = repo.find_tree(tree.write()?)?;
-+    let author = Signature::now("Test", "test@example.com")?;
-+    let reference = format!("refs/heads/{record}");
-+    repo.commit(Some(&reference), &author, &author, record, &tree, &[])
-+}
+ [[package]]
+ name = "chrono"
+ version = "0.4.42"
+@@ -417,7 +435,7 @@ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.111",
+ ]
+ 
+ [[package]]
+@@ -461,6 +479,16 @@ dependencies = [
+  "windows-sys 0.59.0",
+ ]
+ 
++[[package]]
++name = "combine"
++version = "4.6.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
++dependencies = [
++ "bytes",
++ "memchr",
++]
 +
-+#[test]
-+fn codegen_follows_git_lock_on_rollback() -> anyhow::Result<()> {
-+    let dir = tempdir()?;
-+    let config = dir.path().join("lust.yml");
-+    let out = dir.path().join("out");
-+    let upstream = out.join("idl/records.git");
-+    let url = upstream.to_str().unwrap();
-+    let repo = Repository::init_bare(&upstream)?;
-+    let a = commit_idl(&repo, "RecordA")?;
-+    let b = commit_idl(&repo, "RecordB")?;
-+    repo.set_head("refs/heads/RecordB")?;
-+    drop(repo);
+ [[package]]
+ name = "concolor"
+ version = "0.1.1"
+@@ -481,20 +509,11 @@ dependencies = [
+  "windows-sys 0.45.0",
+ ]
+ 
+-[[package]]
+-name = "concurrent-queue"
+-version = "2.5.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973"
+-dependencies = [
+- "crossbeam-utils",
+-]
+-
+ [[package]]
+ name = "cookie"
+-version = "0.18.1"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4ddef33a339a91ea89fb53151bd0a4689cfce27055c291dfa69945475d22c747"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
+@@ -530,6 +549,16 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "core-foundation"
++version = "0.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b2a6cd9ae233e7f62ba4e9353e81a88df7fc8a5987b8d445b4d90c879bd156f6"
++dependencies = [
++ "core-foundation-sys",
++ "libc",
++]
 +
-+    let check = |lock: Oid, expected: &str| -> anyhow::Result<()> {
-+        fs::write(
-+            &config,
-+            format!(
-+                "\
-+entries:
-+  records:
-+    filename: generated.rs
-+    protocol: thrift
-+    touch_all: true
-+    repos:
-+      records:
-+        url: {url}
-+        ref: HEAD
-+        lock: {lock}
-+    services:
-+      - idl:
-+          source: git
-+          repo: records
-+          path: record.thrift
-+"
+ [[package]]
+ name = "core-foundation-sys"
+ version = "0.8.7"
+@@ -545,6 +574,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "cpufeatures"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
++dependencies = [
++ "libc",
++]
++
+ [[package]]
+ name = "crc32fast"
+ version = "1.5.0"
+@@ -581,9 +619,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "crossbeam-epoch"
+-version = "0.9.18"
++versi
+```
+
+**File**: `Cargo.toml` (modified, +16/-15)
+```diff
+@@ -33,36 +33,36 @@ motore = "0.4.1"
+ metainfo = "0.7.14"
+ 
+ ahash = "0.8"
+-anyhow = "1"
++anyhow = "1.0.105"
+ arc-swap = "1"
+ async-broadcast = "0.7"
+ async-stream = "0.3"
+ base64 = "0.22"
+-bytes = "1"
++bytes = "1.12.2"
+ chrono = { version = "0.4", default-features = false, features = [
+   "std",
+   "clock",
+ ] }
+ clap = "4"
+ colored = "3"
+-cookie = "0.18"
++cookie = "0.18.3"
+ cookie_store = "0.22"
+ dashmap = "6"
+ dirs = "6"
+ faststr = { version = "0.2.21", features = ["serde"] }
+ futures = "0.3"
+-futures-util = "0.3"
++futures-util = "0.3.34"
+ flate2 = "1"
+-git2 = { version = "0.20", default-features = false }
++git2 = { version = "0.21", default-features = false }
+ governor = "0.10"
+-h2 = "0.4"
++h2 = "0.4.21"
+ heck = "0.5"
+ hex = "0.4"
+-hickory-resolver = "0.25"
++hickory-resolver = "0.26.4"
+ http = "1"
+ http-body = "1"
+ http-body-util = "0.1"
+-hyper = "1.6"
++hyper = "1.13.1"
+ hyper-timeout = "0.5"
+ hyper-util = "0.1.11"
+ ipnet = "2"
+@@ -92,15 +92,15 @@ pin-project = "1"
+ pretty_env_logger = "0.5"
+ proc-macro2 = "1"
+ quote = "1"
+-rand = "0.9"
++rand = "0.9.5"
+ regex = "1"
+ reqwest = "0.12"
+ run_script = "0.11"
+ rustc-hash = { version = "2", features = ["rand"] }
+ same-file = "1"
+ scopeguard = "1"
+ serde = "1"
+-serde_json = "1"
++serde_json = "1.0.157"
+ serde_urlencoded = "0.7"
+ serde_yaml = "0.9"
+ simdutf8 = "0.1"
+@@ -110,7 +110,8 @@ syn = "2"
+ sysinfo = "0.37"
+ tempfile = "3"
+ thiserror = "2"
+-tokio = "1"
++time = { version = "0.3.47", default-features = false }
++tokio = "1.53.3"
+ tokio-stream = "0.1"
+ tokio-test = "0.4"
+ tokio-util = "0.7"
+@@ -120,19 +121,19 @@ tower = "0.5"
+ tracing = "0.1"
+ tracing-subscriber = "0.3"
+ update-informer = "1"
+-url = "2"
++url = "2.5.9"
+ url_path = "0.1"
+ walkdir = "2"
+-zstd = "0.13.3"
++zstd = "0.13.6"
+ 
+ # Optional dependencies
+-rustls = { version = "0.23", default-features = false, features = [
++rustls = { version = "0.23.48", default-features = false, features = [
+   "std",
+   "tls12",
+ ] }
+ rustls-pemfile = "2"
+ rustls-pki-types = "1"
+-webpki-roots = "1"
++webpki-roots = "1.0.12"
+ 
+ tokio-rustls = "0.26"
+ native-tls = "0.2"
+```
+
+**File**: `volo-cli/src/templates/http/cargo_toml` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ edition = "2024"
+ [dependencies]
+ # we recommend to use the latest framework version for new features and bug fixes
+ volo = "*"
+-volo-http = {{ version = "*", features = ["default_server"] }}
++volo-http = {{ version = "*", features = ["default-server"] }}
+ 
+ tokio = {{ version = "1", features = ["full"] }}
+ 
+```
+
+**File**: `volo-grpc/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ homepage.workspace = true
+ repository.workspace = true
+ license.workspace = true
+ authors.workspace = true
+-rust-version.workspace = true
++rust-version = "1.88"
+ description = "gRPC framework implementation of volo."
+ documentation = "https://docs.rs/volo-grpc"
+ readme = "README.md"
+```
+
+**File**: `volo-grpc/src/client/dns.rs` (modified, +109/-17)
+```diff
+@@ -12,7 +12,7 @@ use faststr::FastStr;
+ use hickory_resolver::{
+     Resolver, TokioResolver,
+     config::{LookupIpStrategy, ResolverConfig, ResolverOpts},
+-    name_server::TokioConnectionProvider,
++    net::{NetError, runtime::TokioRuntimeProvider},
+ };
+ use volo::{
+     context::Endpoint,
+@@ -36,11 +36,52 @@ impl DnsResolver {
+     /// Build a new `DnsResolver` through `ResolverConfig` and `ResolverOpts`.
+     ///
+     /// For using system config, you can create a new instance by `DnsResolver::default()`.
++    ///
++    /// # Panics
++    ///
++    /// Panics if the resolver cannot be initialized, for example if an enabled Hickory TLS
++    /// certificate verifier fails to initialize. Use [`Self::try_new`] to handle the error.
+     pub fn new(config: ResolverConfig, options: ResolverOpts) -> Self {
+-        let mut builder = Resolver::builder_with_config(config, TokioConnectionProvider::default());
+-        builder.options_mut().clone_from(&options);
+-        let resolver = builder.build();
+-        Self { resolver }
++        Self::try_new(config, options)
++            .expect("[Volo-gRPC] DnsResolver: failed to build DNS resolver")
++    }
++
++    /// Build a resolver with explicit configuration, returning initialization errors to the caller.
++    ///
++    /// An empty nameserver list can resolve IP literals and hosts-file entries, but cannot query
++    /// DNS. Use [`Self::try_default`] to load the system nameservers.
++    pub fn try_new(config: ResolverConfig, options: ResolverOpts) -> Result<Self, NetError> {
++        let resolver = Resolver::builder_with_config(config, TokioRuntimeProvider::default())
++            .with_options(options)
++            .build()?;
++        Ok(Self { resolver })
++    }
++
++    /// Build a resolver from the system configuration.
++    ///
++    /// Returns an error if the configuration cannot be read, contains no nameservers, or the
++    /// resolver cannot be initialized.
++    pub fn try_default() -> Result<Self, NetError> {
++        let (config, options) = hickory_resolver::system_conf::read_system_conf()?;
++        Self::from_system_config(config, options)
++    }
++
++    fn from_system_config(
++        config: ResolverConfig,
++        mut options: ResolverOpts,
++    ) -> Result<Self, NetError> {
++        let name_server = config
++            .name_servers()
++            .first()
++            .ok_or("[Volo-gRPC] DnsResolver: no nameserver found")?;
++        // Preserve Volo's address preference rather than Hickory 0.26's parallel IPv6-first
++        // default. An IPv6 nameserver indicates that IPv6 addresses should be tried first.
++        options.ip_strategy = if name_server.ip.is_ipv6() {
++            LookupIpStrategy::Ipv6thenIpv4
++        } else {
++            LookupIpStrategy::Ipv4thenIpv6
++        };
++        Self::try_new(config, options)
+     }
+ 
+     /// Resolve a host to an IP address.
+@@ -50,19 +91,15 @@ impl DnsResolver {
+ }
+ 
+ impl Default for DnsResolver {
++    /// Build a resolver from the system configuration.
++    ///
++    /// # Panics
++    ///
++    /// Panics if [`Self::try_default`] returns an error. Use that method to handle initialization
++    /// failures without panicking.
+     fn default() -> Self {
+-        let (conf, mut opts) = hickory_resolver::system_conf::read_system_conf()
+-            .expect("[Volo-gRPC] DnsResolver: failed to parse dns config");
+-        if conf
+-            .name_servers()
+-            .first()
+-            .expect("[Volo-gRPC] DnsResolver: no nameserver found")
+-            .socket_addr
+-            .is_ipv6()
+-        {
+-            opts.ip_strategy = LookupIpStrategy::Ipv6thenIpv4;
+-        }
+-        Self::new(conf, opts)
++        Self::try_default()
++            .expect("[Volo-gRPC] DnsResolver: failed to build DNS resolver from system config")
+     }
+ }
+ 
+@@ -143,7 +180,62 @@ fn parse_host_and_port(service_name: &str) -> Result<(&str, u16), LoadBalanceErr
+ 
+ #[cfg(test)]
+ mod tests {
++    use hickory_resolver::config::NameServerConfig;
++
+     use super::*;
++
++    #[test]
++    fn system_config_preserves_address_preference() {
++        for (ip, expected) in [
++            (
++                IpAddr::V4(std::net::Ipv4Addr::LOCALHOST),
++                LookupIpStrategy::Ipv4thenIpv6,
 +            ),
-+        )?;
-+        ConfigBuilder::new(config.clone()).out_dir(&out).write()?;
++            (
++                IpAddr::V6(std::net::Ipv6Addr::LOCALHOST),
++                LookupIpStrategy::Ipv6thenIpv4,
++            ),
++        ] {
++            let config = ResolverConfig::from_name_servers(vec![NameServerConfig::udp_and_tcp(ip)]);
++            let resolver =
++                DnsResolver::from_system_config(config, ResolverOpts::default()).unwrap();
++            assert_eq!(resolver.resolver.options().ip_strategy, expected);
++        }
++    }
 +
-+        let generated = fs::read_to_string(out.join("generated.rs"))?;
-+        let records: Vec<_> = ["RecordA", "RecordB"]
-+            .into_iter()
-+            .filter(|name| generated.contains(name))
-+            .collect();
-+        assert_eq!(records, [expected], "lock {lock}");
-+        Ok(())
-+    };
-+
-+    check(a, "RecordA")?;
-+    check(b, "RecordB")?;
-+    check(a, "RecordA")?;
-+
-+    // An older cache can have a marker for B while A is checked out.
-+    let checkout = out.join("idl/records").join(get_git_path(url)?);
-+    fs::write(checkout.join(b.to_string()), [])?;
-+    fs::rename(&upstream, dir.path().join("offline.git"))?;
-+    check(b, "RecordB")
-+}
++    #[test]
++    fn empty_system_config_returns_error() {
++        let error = DnsResolver::from_system_config(
++            ResolverConfig::from_name_servers(Vec::new()),
++            ResolverOpts::default(),
++        )
++        .err()
++        .expect("system conf
+```
+
+**File**: `volo-grpc/src/client/layer/timeout.rs` (modified, +4/-4)
+```diff
+@@ -110,19 +110,19 @@ fn duration_to_grpc_timeout(duration: Duration) -> String {
+     let nanos = duration.subsec_nanos();
+ 
+     if nanos == 0 {
+-        if secs % 3600 == 0 {
++        if secs.is_multiple_of(3600) {
+             let hrs = secs / 3600;
+             format!("{hrs}H")
+-        } else if secs % 60 == 0 {
++        } else if secs.is_multiple_of(60) {
+             let mins = secs / 60;
+             format!("{mins}M")
+         } else {
+             format!("{secs}S")
+         }
+-    } else if secs == 0 && nanos % 1_000_000 == 0 {
++    } else if secs == 0 && nanos.is_multiple_of(1_000_000) {
+         let millis = nanos / 1_000_000;
+         format!("{millis}m")
+-    } else if secs == 0 && nanos % 1_000 == 0 {
++    } else if secs == 0 && nanos.is_multiple_of(1_000) {
+         let micros = nanos / 1_000;
+         format!("{micros}u")
+     } else if secs == 0 {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #687** (2026-12-09): fix(deps): address RustSec advisories and prepare volo-http 0.6.0 (@shenyj3)
 - **PR #683** (2026-11-25): fix(volo-build): honor the locked IDL revision on rollback (@shenyj3)
 - **PR #680** (2026-11-05): feat: shmipc v5 (@Joshuahoky)
 - **PR #678** (2026-10-29): fix(volo-build): fully qualify prelude names in generated code (@Joshuahoky)
 - **PR #677** (2026-10-27): fix(volo-thrift): count biz-error headers in TTHeader encode_size (@Joshuahoky)
 - **PR #676** (closed): fix(volo-thrift): count biz-error headers in TTHeader encode_size (@Joshuahoky)
-- **PR #675** (2026-10-16): feat(volo-http): track matched route patterns (@Joshuahoky)
 
 ---
 
@@ -1964,78 +2397,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. volo-build): honor the locked IDL revision on rollback
+## X. deps): address RustSec advisories and prepare volo-http 0.6.0
 
 **RULE**:
-When implementing operations in `volo-build/src/util.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cloudwego/volo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cloudwego/volo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac6adcc6`: volo-build): honor the locked IDL revision on rollback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b5c1d63`: deps): address RustSec advisories and prepare volo-http 0.6.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `volo-build/src/util.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use itertools::Itertools;
-    if checkout_cached_revision(&dir, &repo.lock)? {
-fn checkout_cached_revision(dir: &Path, revision: &str) -> anyhow::Result<bool> {
-    if !dir.join(".git").exists() {
-        return Ok(false);
-    }
+# Unreleased
 
-    // A shared checkout can contain several locked commits. Only HEAD is checked out.
-    let output = Command::new("git")
-        .current_dir(dir)
-        .args([
-            "rev-parse",
-            "--revs-only",
-            "HEAD",
-            &format!("{revision}^{{commit}}"),
-            "--",
-        ])
-        .output()?;
-    if !output.status.success() {
-        return Ok(false);
-    }
-    let revisions = std::str::from_utf8(&output.stdout)?;
-    let (head, locked) = revisions
-        .lines()
-        .collect_tuple()
-        .context("expected HEAD and locked commit")?;
-    if head != locked {
-        git_reset(dir, locked)?;
-    }
-    Ok(true)
-}
+## volo-http 0.6.0: Hickory security update
 
-    git_reset(dir, revision)
-}
+Upgrade the shared Hickory resolver dependency to 0.26.4. This also requires a
+corresponding DNS adapter update in volo-grpc. The resolved Hickory resolver,
+protocol, and network crates must all be at least 0.26.4, addressing
+RUSTSEC-2026-0490, RUSTSEC-2026-0491, RUSTSEC-2026-0505, RUSTSEC-2026-0512,
+RUSTSEC-2026-0532, and RUSTSEC-2026-0549 on this dependency path.
 
-fn git_reset(dir: &Path, revision: &str) -> anyhow::Result<()> {
-    // Older caches can contain a marker file named after the revision.
-            .args(["reset", "--hard", revision, "--"])
-    )
+### Compatibility and migration
+
+This minor release includes breaking changes from the 0.5 series:
+
+- **Rust 1.88 or later is required by volo-http and volo-grpc**, replacing their
+  previous Rust 1.85 requirement. Other workspace crates retain their existing
+  minimum Rust version declarations.
+- Both public `DnsResolver::new` methods now accept Hickory **0.26**
+  `ResolverConfig` and `ResolverOpts`. Applications constructing these types
+  must update their direct Hickory dependency and migrate custom configuration;
+  types from Hickory 0.25 cannot be passed to the new constructors.
+- Hickory 0.26's `ResolverConfig::default()` has **no nameservers**, unlike 0.25's
+  public Google DNS configuration. Prefer `DnsResolver::try_default()` for system
+  DNS, or provid
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // check if the repo is already downloaded
-    let lock_path = dir.join(repo.lock.as_str());
-    if dir.exists() && lock_path.exists() {
-    // write lock file
-    File::create(lock_path.clone())
-        .with_context(|| format!("couldn't write to lock file: {:?}", lock_path.display()))?;
-
-            .arg("reset")
-            .arg("--hard")
-            .arg(revision)
-    )?;
-
-    Ok(())
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac6adcc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b5c1d63` are properly handled with clean fallback behavior.

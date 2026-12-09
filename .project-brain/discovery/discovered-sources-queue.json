@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T22:20:44.774Z",
+  "updated_at": "2026-12-09T22:31:38.010Z",
   "stats": {
-    "total_discovered": 16526,
-    "approved_pending_harvest": 15708,
+    "total_discovered": 16528,
+    "approved_pending_harvest": 15710,
     "harvested_count": 0,
     "rejected_count": 818,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15679,
-      "OFFICIAL_DOCUMENTATION": 502,
+      "COMMUNITY_AND_EXPERT": 15680,
+      "OFFICIAL_DOCUMENTATION": 503,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 111,
@@ -357876,6 +357876,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-05B482A65B34": {
+      "id": "SRC-05B482A65B34",
+      "url": "https://rustsec.org/advisories/RUSTSEC-2026-0386.html",
+      "title": "https://rustsec.org/advisories/RUSTSEC-2026-0386.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T22:31:37.836Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
+        "fileName": "cloudwego-volo-learnings.md"
+      }
+    },
+    "SRC-2C7A2D1C31A3": {
+      "id": "SRC-2C7A2D1C31A3",
+      "url": "https://docs.rs/volo-grpc",
+      "title": "https://docs.rs/volo-grpc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T22:31:38.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cloudwego-volo-learnings.md",
+        "fileName": "cloudwego-volo-learnings.md"
       }
     }
   }

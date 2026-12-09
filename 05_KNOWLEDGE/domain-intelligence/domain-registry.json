@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T22:20:47.280Z",
+  "last_updated": "2026-12-09T22:31:40.413Z",
   "total_records": 3747,
   "domains": {
     "A": {
@@ -15983,8 +15983,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "1dacd2e75f9fdc6335d2c3caee01cf5aae4f31e46b936f656d6e882c7e4fae0f",
-      "created_at": "2026-12-08T21:46:39.487Z"
+      "content_hash": "3459dd2d35e2876ed93dcb37658e6318d252e348ad6c59a78d0e8134ad160a99",
+      "created_at": "2026-12-09T22:31:34.376Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -16043,8 +16043,8 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-learnings-architecture-intelligence-helixdb-helix-db-learnings-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "53ffdb209bc4f5ff891e27e1c64850e8e5c26c3da40e918e716bf07f9d388a29",
-      "created_at": "2026-12-08T21:46:44.828Z"
+      "content_hash": "9100f9c059d66e158f5b773340482fff96698df6f658bb01e83a238340a304ef",
+      "created_at": "2026-12-09T22:31:40.413Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants",
@@ -30601,8 +30601,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "0c4a0ea60b2422fbba3b1d971ed9da5abacb53b0b1271c036da44b54538b6ef5",
-      "created_at": "2026-12-05T06:08:45.823Z"
+      "content_hash": "df93eb334464d93cb1002ac4fb43b775a40c73b1e738c1d8ca74f6c4dcec1a34",
+      "created_at": "2026-12-09T22:31:18.263Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -30619,8 +30619,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "eaa36f847a33165806614a3e0373fdfafcd298ed3bd73219a4791cb7d03a3216",
-      "created_at": "2026-12-05T06:09:06.169Z"
+      "content_hash": "6e54a850c92865cb16c21ca8b6465bbc30bdd6596156d1aef97414dd4268845b",
+      "created_at": "2026-12-09T22:31:39.468Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -46485,8 +46485,8 @@
       "title": "Technical Construction Intelligence: cloudwego/volo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cloudwego-volo-technical-construction-intelligence-cloudwego-volo-core-invariant.md",
       "repository": "cloudwego/volo",
-      "content_hash": "97a644928d2e6ba57b052851c7895126b2aefccf8c6d662b89764138dd6bcaff",
-      "created_at": "2026-11-26T01:17:52.453Z"
+      "content_hash": "b84ac199b65e278aaa35c1cd4288951a7f3d7e8f9f3e6e328beeeaa705abc94a",
+      "created_at": "2026-12-09T22:31:20.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-cloudwego-volo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cloudwego-volo-learnings-core-invariants",
@@ -46494,8 +46494,8 @@
       "title": "Technical Construction Intelligence: cloudwego-volo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cloudwego-volo-learnings-technical-construction-intelligence-cloudwego-volo-lear.md",
       "repository": "cloudwego-volo-learnings",
-      "content_hash": "5ede124d058bce5b5f34fa4f8d23c678894f984a681458cfcdc1ac28317b7c74",
-      "created_at": "2026-11-26T01:18:08.532Z"
+      "content_hash": "390ddda367512ad1ba652b14ce7e60749c56d5ab011c57c890d2a405e91b9f78",
+      "created_at": "2026-12-09T22:31:38.692Z"
     },
     "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ntex-rs-ntex-core-invariants",

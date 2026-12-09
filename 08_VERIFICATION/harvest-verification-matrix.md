@@ -17644,3 +17644,6 @@
 | `CYCLE-20261209-JOUY` | `2026-12-09T22:08:35.482Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13231` | Yes (`dbbdd0b1...`) |
 | `CYCLE-20261209-YU6O` | `2026-12-09T22:20:22.224Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md` | Yes (`a445bfc6...`) |
 | `CYCLE-20261209-Z70H` | `2026-12-09T22:20:38.849Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13232` | Yes (`e33ea632...`) |
+| `CYCLE-20261209-CW5K` | `2026-12-09T22:31:17.960Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`ded8abc6...`) |
+| `CYCLE-20261209-CXP6` | `2026-12-09T22:31:19.962Z` | `cloudwego/volo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cloudwego-volo-learnings.md` | Yes (`b0676d1c...`) |
+| `CYCLE-20261209-D8DS` | `2026-12-09T22:31:33.808Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13233` | Yes (`378ac294...`) |

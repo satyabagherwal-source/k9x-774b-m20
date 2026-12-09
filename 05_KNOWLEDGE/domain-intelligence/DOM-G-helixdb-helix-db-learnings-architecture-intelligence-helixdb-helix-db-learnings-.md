@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T21:46:44.493Z",
+  "timestamp": "2026-12-09T22:31:40.015Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T21:46:44.493Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-09T22:31:40.015Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from helixdb-helix-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `6193ac34`  
+> **Source Version**: `7c9874a0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T21:46:37.638Z  
+> **Timestamp**: 2026-12-09T22:31:32.308Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:46:37.633Z  
+> **Harvest Timestamp**: 2026-12-09T22:31:32.302Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6348 stars
+- **Stars / Engagement**: 6353 stars
 
 ---
 
@@ -2056,13 +2056,11 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1361** (2026-12-09): **Planner returns internal_planner_error instead of a budget error when a large write batch exhausts the rule budget**
+  *Symptoms*: ## Summary  A large `/v2/query` write batch can exhaust the optimizer's shared rule-fire budget. When it does, the request fails with:  ``` 400 internal_planner_error: planner error: unsupported cascades plan: selected optimizer result root count did not match pending roots ```  That message reads like an internal bug. It does not tell the client that the batch is too large, or that splitting it fixes the problem. The failure is also deterministic, so a client that retries the same batch loops forever.  ## Cause  - `optimize_many` (`crates/planner/src/optimizer/driver/exploration.rs`) explores all pending roots of a request under one shared budget, `rule_fires` = 250,000 (`crates/planner/src/context/limits.rs:59`). - When `rule_budget_guardrail` fires, the loop returns `Ok(run.finish(Some(guardrail)))`. The result then holds fewer roots than were submitted. - `selected_uncached_logical_run_roots` (`crates/planner/src/planning/selected/session.rs`, around line 85) sees `result.roots().len() != pending_len` and rejects with `OptimizerRootCountMismatch`.  The real condition is "planning budget exhausted", but it surfaces as a root-count invariant failure.  ## Reproduction  The batch is a write of lookup-guarded upserts: per row, a `nodes_where` lookup on a unique `(label, key)` index, then a conditional `add_n` with about 10 literal properties (including a 1536-d `f32_array`) or conditional `set_property` / `remove_property` chains. There are also similar edge steps (`edges_wher
+
 - **Issue #944** (2026-07-08): **[Bug]: helix update installs wrong version**
   *Symptoms*: ### What happened?  ```bash PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠸ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app> helix update    Updating 'CLI'   ✓ Checked for updates (v3.0.6 -> v3.0.7)   ⠼ Downloading and installing   ✓ Downloaded and installed  Updated 'CLI' successfully ────────────────────────────────   • Note: Please restart your terminal to use the new version PS C:\web projects\my-helix-app> helix --version Helix CLI 3.0.6 PS C:\web projects\my-helix-app>  ```  ### Steps to reproduce  1. Start helix update locally in Windows... 2. Run `helix update` 3. The version installed is still 3.06, not 3.07.  ### Version  3.06 ---> trying to upgrade  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  It does look like `  ⠼ Downloading and installing` was never resolved.  _No response_
-
-- **Issue #876** (2026-03-05): **[Bug]: helix init clears .gitignore**
-  *Symptoms*: ### What happened?  After running `helix init`, .gitignore is wiped and overwritten when really this should be an additive procedure  ### Steps to reproduce  Run `helix init` in a folder with a non-empty `.gitignore`  ### Version  2.3.0  ### Environment  Self-hosted  ### Relevant log output  ```shell  ```  ### Additional context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > fixing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2079,514 +2077,1682 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1f7f5fc` (2026-12-08)
-**Commit Message**: Give text index builds and queued text publication their own batch limits (#1390)
+### Incident Patch 1: `65493546` (2026-12-09)
+**Commit Message**: neo4j-migrate: keep watching mirrored index builds across restarts
 
-* Give text index builds and queued text publication their own batch limits
+The checkpoint marked indexes as mirrored before their builds finished,
+and the build operation ids lived only in a detached watcher. A restart
+skipped both mirroring and watching, so a build blocked by source data
+was never aborted and replay failed with index_build_blocked on every
+restart. A run without --follow also exited without the watcher.
 
-Text steps and publication epochs shared the vector batch (512 entities,
-8 MiB, 32k output operations). Their cost is dominated by per-step work
-(a commit that waits for durability, a split upload), not per-document
-work, so small batches capped throughput: on S3, 200k short documents
-built in 117 s and queued publication drained ~2.5k documents/s.
+- The checkpoint (format 4) records each mirrored build: spec and
+  operation id. Every run re-attaches to them before replay: one status
+  pass aborts a blocked build at once, then a watcher polls the rest.
+- The watcher is owned by the run (aborted on early returns). A run
+  without --follow finishes (exit 0) only once every build succeeded or
+  was aborted; a stop first exits 75 and the restart watches them again.
+- A stop at cutover still exits 0 at once: it looks at the builds one
+  last time (aborting a blocked one) and logs those still running.
+  `finalize` now waits for them before making constraints unique.
+- Mirroring is rerunnable: create-if-not-exists converges on a running
+  build's operation id.
 
-`SearchIndexBackfillLimits` now carries a separate `text_batch`
-(4096 entities, 32 MiB in/out, 256k operations by default) used by the
-text lifecycle capability, Active text mutation admission and the text
-and substring publication paths. Vector limits are unchanged. Build drops
-to 54 s and drain to ~11k documents/s. Limits are runtime-only; no
-stored format changes.
+Tuning values are NonZero types, so --concurrency, --range-si
 
-* Bound text epochs in narrow publication tests with a matching text batch
-
-* Publish the conflict test's text queue one operation per batch
-
-The test passed only vector limits, so the default text input budget
-could fold the add and both rewrites into one publication. Give it the
-matching narrow text limits and ass
-
-**File**: `crates/db/src/config/search_index_backfill.rs` (modified, +173/-17)
+**File**: `tools/neo4j-migrate/README.md` (modified, +17/-8)
 ```diff
-@@ -34,6 +34,15 @@ const DEFAULT_BATCH_ENTITIES: usize = 512;
- const DEFAULT_INPUT_BYTES: u64 = 8 * 1024 * 1024;
- const DEFAULT_OUTPUT_OPERATIONS: u64 = 32_768;
- const DEFAULT_OUTPUT_BYTES: u64 = 8 * 1024 * 1024;
-+// Text steps and publication epochs are bound by per-step costs (a commit
-+// that waits for durability, a split upload) rather than per-document work,
-+// so text takes eight times the vector batch. At the vector batch, 200,000
-+// short documents built in 117 s and queued publication drained 2,500
-+// documents a second; at these limits, 55 s and 11,000 a second, on S3.
-+const DEFAULT_TEXT_BATCH_ENTITIES: usize = 4_096;
-+const DEFAULT_TEXT_INPUT_BYTES: u64 = 32 * 1024 * 1024;
-+const DEFAULT_TEXT_OUTPUT_OPERATIONS: u64 = 262_144;
-+const DEFAULT_TEXT_OUTPUT_BYTES: u64 = 32 * 1024 * 1024;
- const DEFAULT_SINGLE_VECTOR_OUTPUT_BYTES: u64 = 8 * 1024 * 1024;
- const DEFAULT_TEXT_ARTIFACT_ENTRIES: usize = 512;
- const DEFAULT_TEXT_ARTIFACT_BYTES: u64 = 4 * 1024 * 1024;
-@@ -244,6 +253,7 @@ impl TextBackfillCompactionLimits {
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
- pub struct SearchIndexBackfillLimits {
-     batch: SearchIndexBatchLimits,
-+    text_batch: SearchIndexBatchLimits,
-     edge_property_read_batch: NonZeroUsize,
-     text_artifacts: TextBuildArtifactLimits,
-     text_compaction: TextBackfillCompactionLimits,
-@@ -272,7 +282,7 @@ impl ActiveTextMutationLimits {
-     pub const fn from_backfill(limits: SearchIndexBackfillLimits) -> Self {
-         Self {
-             max_input_bytes: limits.text_compaction.max_input_bytes,
--            batch: limits.batch,
-+            batch: limits.text_batch,
-             max_split_bytes: limits.text_compaction.max_output_blob_bytes,
-             max_manifest_page_bytes: limits.text_compaction.max_manifest_bytes,
-         }
-@@ -306,6 +316,11 @@ impl ActiveTextMutationLimits {
-         self.batch.max_entities
-     }
+@@ -44,9 +44,11 @@ docker run --rm \
  
-+    /// Returns the maximum source bytes one flush epoch reads.
-+    pub const fn max_batch_input_bytes(self) -> NonZeroU64 {
-+        self.batch.max_input_bytes
-+    }
-+
-     /// Returns the maximum database writes across the preflighted request.
-     pub const fn max_output_operations(self) -> NonZeroU64 {
-         self.batch.max_output_operations
-@@ -341,6 +356,9 @@ impl SearchIndexBackfillLimits {
-     /// allowances must admit the smallest one-term document; otherwise every
-     /// text write and build would be rejected. Rejecting those configurations
-     /// here keeps workers from starting work that cannot be committed safely.
-+    ///
-+    /// Text uses `batch` too until [`Self::try_with_text_batch`] gives it its
-+    /// own limits, as the default does.
-     pub fn try_new(
-         batch: SearchIndexBatchLimits,
-         edge_property_read_batch: NonZeroUsize,
-@@ -352,6 +370,71 @@ impl SearchIndexBackfillLimits {
-                 requested_rows: edge_property_read_batch,
-             });
-         }
-+        Self {
-+            batch,
-+            text_batch: batch,
-+            edge_property_read_batch,
-+            text_artifacts,
-+            text_compaction,
-+            vector_build_cache_bytes: default_vector_build_cache_bytes(
-+                super::host_memory::memory_ceiling_bytes(),
-+            ),
-+        }
-+        .validated()
-+    }
-+
-+    /// Replaces the source-admission and transaction-staging limits of text
-+    /// builders and queued text publication, which otherwise share the
-+    /// vector limits, and validates the text constraints against them.
-+    ///
-+    /// ```
-+    /// use std::num::{NonZeroU64, NonZeroUsize};
-+    ///
-+    /// use db::config::{SearchIndexBackfillLimits, SearchIndexBatchLimits};
-+    ///
-+    /// let limits = SearchIndexBackfillLimits::default();
-+    /// assert!(limits.text_batch().max_entities() > limits.batch().max_entities());
-+    ///
-+    /// let text = SearchIndexBatchLimits::try_new(
-+    ///     NonZeroUsize::new(64).unwrap(),
-+    ///     NonZeroU64::new(1 << 20).unwrap(),
-+    ///     NonZeroU64::new(4096).unwrap(),
-+    ///     NonZeroU64::new(8 << 20).unwrap(),
-+    ///     NonZeroU64::new(1 << 20).unwrap(),
-+    /// )
-+    /// .unwrap();
-+    /// let limits = limits.try_with_text_batch(text).unwrap();
-+    /// assert_eq!(limits.text_batch(), text);
-+    /// assert_eq!(limits.batch(), SearchIndexBackfillLimits::default().batch());
-+    ///
-+    /// // A text batch too small for an artifact page is rejected.
-+    /// let tiny = SearchIndexBatchLimits::try_new(
-+    ///     NonZeroUsize::new(64).unwrap(),
-+    ///     NonZeroU64::new(1 << 20).unwrap(),
-+    ///     NonZeroU64::new(4096).unwrap(),
-+    ///     NonZeroU64::new(1 << 10).unwrap(),
-+    ///     NonZeroU64::new(1 << 10).unwrap(),
-+    /// )
-+    /// .unwrap();
-+    /// assert!(limits.try_with_text_batch(tiny).is_err());
-+    /// ```
-+    pub fn try_with_text_batch(
-+        self,
-+        text_batch: SearchIndexBatchLimits,
-+    ) -> Result<Self, SearchIndexBackfillLimitError> {
-+        Self { text_batch, .
-```
-
-**File**: `crates/db/src/index_lifecycle/queue/drain_delete_tests.rs` (modified, +4/-10)
-```diff
-@@ -19,7 +19,7 @@ use super::recovery_tests::{enqueue, ledger, queue_target, raw_db, text, vector}
- use super::storage::{QueueStore, StagedAcknowledgement};
- use super::tests::{add_doc, add_text, install_text, open, publisher_with_limits, queue, queued};
- use super::QueueTarget;
--use crate::config::{DbConfig, IndexOperationQueueTuning, QueueLayout, SearchIndexBatchLimits};
-+use crate::config::{IndexOperationQueueTuning, QueueLayout, SearchIndexBatchLimits};
- use crate::encoding::v2::keys::scope::DataScope;
- use crate::encoding::v2::values::indexes::operation_queue::{
-     QueueFamily, QueueOperand, QueuedOperation,
-@@ -162,9 +162,7 @@ async fn text_publication_deletes_only_a_drained_queue() {
-     let one_entity = publisher_with_limits(
-         &db,
-         one_entity_limits(),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(one_entity_limits()),
-     );
-     assert_eq!(one_entity.publish_once(target).await.unwrap(), published(1));
-     assert_eq!(
-@@ -211,9 +209,7 @@ async fn an_uncertain_removal_that_committed_is_not_counted_as_a_delete() {
-     let one_entity = publisher_with_limits(
-         &db,
-         one_entity_limits(),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(one_entity_limits()),
-     );
-     one_entity
-         .hooks()
-@@ -379,9 +375,7 @@ async fn a_stale_retained_read_never_deletes_an_operation_it_did_not_see() {
-     let one_entity = publisher_with_limits(
-         &db,
-         one_entity_limits(),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(one_entity_limits()),
-     );
-     let deletes = || {
-         one_entity
-```
-
-**File**: `crates/db/src/index_lifecycle/queue/overlay_tests.rs` (modified, +14/-12)
-```diff
-@@ -2170,17 +2170,21 @@ async fn a_strong_text_search_past_the_bound_waits_for_every_publication_it_need
-     let document = queue(&db, QueueFamily::Text).await.unwrap().operations()[0].retained_bytes();
-     assert!(document < BUDGET);
-     let batch = limits.batch();
-+    let narrow_batch = SearchIndexBatchLimits::try_new(
-+        batch.max_entities(),
-+        NonZeroU64::new(document).unwrap(),
-+        batch.max_output_operations(),
-+        batch.max_output_bytes(),
-+        batch.max_single_vector_output_bytes(),
-+    )
-+    .unwrap();
-     let narrow = publisher_with_limits(
-         &db,
--        SearchIndexBatchLimits::try_new(
--            batch.max_entities(),
--            NonZeroU64::new(document).unwrap(),
--            batch.max_output_operations(),
--            batch.max_output_bytes(),
--            batch.max_single_vector_output_bytes(),
--        )
--        .unwrap(),
--        limits.active_text_mutation(),
-+        narrow_batch,
-+        limits
-+            .try_with_text_batch(narrow_batch)
-+            .unwrap()
-+            .active_text_mutation(),
-     );
-     let strong = || {
-         Box::pin(db.query(text_search_request(
-@@ -2884,9 +2888,7 @@ async fn publication_releases_cached_analyses_once_the_queue_drains() {
-     let narrow = publisher_with_limits(
-         &db,
-         super::publication_tests::batch_limits(1, 32_768),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(super::publication_tests::batch_limits(1, 32_768)),
-     );
-     assert_eq!(
-         narrow.publish_once(text_target).await.unwrap(),
-```
-
-**File**: `crates/db/src/index_lifecycle/queue/publication.rs` (modified, +12/-10)
-```diff
-@@ -399,6 +399,8 @@ pub(crate) struct QueuePublisher {
-     store: Arc<QueueStore>,
-     scope_gates: Arc<IndexScopeGates>,
-     vector: VectorPublicationResources,
-+    /// Vector and discard batch limits; text and substring epochs take
-+    /// theirs from `text`.
-     limits: SearchIndexBatchLimits,
-     text: TextPublicationResources,
-     /// Schedules of targets with outstanding work, or whose last attempt
-@@ -815,7 +817,7 @@ impl QueuePublisher {
-                 PublicationOutcome::Published { .. } | PublicationOutcome::Discarded { .. }
-             );
-         let mut schedules = self.schedules.lock();
--        let default_limit = self.limits.max_entities().get();
-+        let default_limit = self.text.limits.max_entities().get();
-         if drained {
-             forget_expired_lingers(&mut schedules, Instant::now());
-             let removed = schedules.remove(&target);
-@@ -1384,7 +1386,7 @@ impl QueuePublisher {
-         self.schedules
-             .lock()
-             .entry(target)
--            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()))
-+            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()))
-             .last_vector_commit = Some(commit);
-         // Fences are taken only once nothing but the commit remains, so an
-         // early return never leaves one outstanding. The fenced commit
-@@ -1499,7 +1501,7 @@ impl QueuePublisher {
-                 .iter()
-                 .find(|(drained, _)| *drained == target)
-                 .map(|(_, commit)| *commit),
--            ..TargetSchedule::new(self.limits.max_entities().get())
-+            ..TargetSchedule::new(self.text.limits.max_entities().get())
-         })
-     }
+ On Kubernetes (or a Helix Cloud cluster), run it as a Job next to the database.
+ One migrator per `--state-key` writes at a time (see "Guarantees"); a second
+-one waits. `run` exits 0 only when the migration is finished (without
+-`--follow`: caught up; with `--follow`: stopped after cutover). Any earlier
+-stop, such as a SIGTERM from a node drain, exits 75 so the Job restarts it.
++one waits. `run` exits 0 only when the migration is finished: without
++`--follow`, caught up with every mirrored index build finished; with
++`--follow`, stopped after cutover (builds still running are left to
++`finalize`). Any earlier stop, such as a SIGTERM from a node drain, exits 75
++so the Job restarts it.
  
-@@ -1591,7 +1593,7 @@ impl QueuePublisher {
-         let mut schedules = self.schedules.lock();
-         let schedule = schedules
-             .entry(target)
--            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
-+            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
-         // A held entity is only ever selected alone, as a repair.
-         let repair = match selection {
-             [only] => schedule.held.get(&only.entity).map(|hold| (only, *hold)),
-@@ -1711,7 +1713,7 @@ impl QueuePublisher {
-         let mut schedules = self.schedules.lock();
-         let schedule = schedules
-             .entry(target)
--            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
-+            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
-         let [only] = failed else {
-             debug_assert!(failed.len() > 1, "an attempt selects at least one entity");
-             schedule.entity_limit = failed.len() / 2;
-@@ -1806,7 +1808,7 @@ impl QueuePublisher {
-         let mut schedules = self.schedules.lock();
-         let schedule = schedules
-             .entry(target)
--            .or_insert_with(|| TargetSchedule::new(self.limits.max_entities().get()));
-+            .or_insert_with(|| TargetSchedule::new(self.text.limits.max_entities().get()));
-         for selected in selection {
-             let (false, Some(acknowledged)) =
-                 (selected.superseding.is_empty(), selected.operations.last())
-@@ -1855,7 +1857,7 @@ impl QueuePublisher {
-             entity_limit.min(self.text.limits.max_entities().get()),
-             operation_limit,
-             capacity,
--            self.limits.max_input_bytes().get(),
-+            self.text.limits.max_batch_input_bytes().get(),
-         );
-         if selection.is_empty() {
-             return Ok(PublicationOutcome::Stalled);
-@@ -2000,7 +2002,7 @@ impl QueuePublisher {
-             entity_limit.min(self.text.limits.max_entities().get()),
-             operation_limit,
-             capacity,
--            self.limits.max_input_bytes().get(),
-+            self.text.limits.max_batch_input_bytes().get(),
-         );
-         if selection.is_empty() {
-             return Ok(PublicationOutcome::Stalled);
-@@ -2037,7 +2039,7 @@ impl QueuePublisher {
-         .await?;
-         let admitted = crate::index_lifecycle::text::active_batch::substring::admitted_prefix(
-             &records,
--            self.limits.max_input_bytes().get(),
-+            self.text.limits.max_batch_input_bytes().get(),
-         )
-         .get();
-         selection.truncate(admitted);
-@@ -2117,7 +2119,7 @@ impl QueuePublisher {
-         // epoch queued since, has caught up: the next one waits, so writes
-         // arriving meanwhile share its split. Otherwise the next follows at
-         // once, so a backlog drains at the publisher's full rate.
--        let entity_limit = self.limits.max_entities().get();
-+        let entity_limit = self.text.limits.max_entities().get();
-         if took_every_entity
-             && matches!(outcome, PublicationOutcome::Published { .. })
-             && self.backlog.operations(target) < u64::try_from(entity_limit).unwrap_or(u64::MAX)
+ ```yaml
+ apiVersion: batch/v1
+@@ -73,17 +75,19 @@ spec:
+    means every change has been replayed. Then stop the migrator with SIGTERM
+    or ctrl-c. It finishes the current batch, checks that the source is
+    read-only with nothing pending, releases its lease and exits 0 (else 75).
++   It logs any mirrored index build still running.
+ 4. Run `helix-neo4j-migrate verify --full`, or `--sample N` on very large
+    graphs.
+    - It checks counts per label and per type.
+    - It compares every node's and every relationship's properties and
+      endpoints exactly.
+    - It fails if any event was dead-lettered.
+    - It exits non-zero on any difference.
+-5. Run `helix-neo4j-migrate finalize`. While replay runs, mirrored uniqueness
+-   constraints are non-unique indexes, because one Neo4j transaction can move
+-   a unique value between nodes. This step makes them unique. It is safe to
+-   rerun.
++5. Run `helix-neo4j-migrate finalize`. It first waits for the mirrored index
++   builds the checkpoint lists (aborting any blocked by source data). While
++   replay runs, mirrored uniqueness constraints are non-unique indexes,
++   because one Neo4j transaction can move a unique value between nodes. This
++   step then makes them unique. It is safe to rerun.
+ 6. Point the app at Helix. Keep Neo4j read-only as the rollback.
+ 
+ At any time, `helix-neo4j-migrate status` prints the checkpoint, the lease
+@@ -140,7 +144,10 @@ If Helix refuses a CDC event outright, the event is stored as a
+ instead of wedging. An event too large for one transaction is applied in
+ chunks; if any chunk is refused, the whole event is dead-lettered. This happens when a value breaks a mirrored index, such as
+ a vector of the wrong length; the `cdc_rejected` counter counts these events.
+-A mirrored index build that blocks on such data is aborted with an error log.
++Mirrored index builds are recorded in the checkpoint, and every run (and
++`finalize`) watches the unfinished ones from its start. A build that blocks
++on such data is aborted with an error log, after a restart before replay
++resumes.
+ 
+ ## Failure modes (tested)
+ 
+@@ -184,6 +191,8 @@ scenarios plus the new simultaneous start were rerun: 8 of 8 pass
+ 
+ ## Tuning
+ 
++Every value must be at least 1; zero is refused before the run starts.
++
+ | Flag | Default | Notes |
+ |---|---|---|
+ | `--concurrency` | 16 | Parallel ranges, each with its own Neo4j session. |
 ```
 
-**File**: `crates/db/src/index_lifecycle/queue/publication_tests.rs` (modified, +26/-18)
+**File**: `tools/neo4j-migrate/src/cdc.rs` (modified, +6/-5)
 ```diff
-@@ -3369,17 +3369,21 @@ async fn a_substring_epoch_that_took_the_whole_queue_waits_before_the_next() {
-     let defaults = DbConfig::new().search_index_backfill();
-     let batch = defaults.batch();
-     // Epochs of one entity.
-+    let epochs = SearchIndexBatchLimits::try_new(
-+        NonZeroUsize::MIN,
-+        batch.max_input_bytes(),
-+        batch.max_output_operations(),
-+        batch.max_output_bytes(),
-+        batch.max_output_bytes(),
-+    )
-+    .unwrap();
-     let publisher = publisher_with_limits(
-         &db,
--        SearchIndexBatchLimits::try_new(
--            NonZeroUsize::MIN,
--            batch.max_input_bytes(),
--            batch.max_output_operations(),
--            batch.max_output_bytes(),
--            batch.max_output_bytes(),
--        )
--        .unwrap(),
--        defaults.active_text_mutation(),
-+        epochs,
-+        defaults
-+            .try_with_text_batch(epochs)
-+            .unwrap()
-+            .active_text_mutation(),
-     );
-     let ready = |now| publisher.next_target(&std::collections::HashSet::new(), now);
-     assert!(matches!(
-@@ -3465,17 +3469,21 @@ async fn a_substring_epoch_behind_its_writes_never_waits() {
-     let defaults = DbConfig::new().search_index_backfill();
-     let batch = defaults.batch();
-     // Epochs of two entities.
-+    let epochs = SearchIndexBatchLimits::try_new(
-+        NonZeroUsize::new(2).unwrap(),
-+        batch.max_input_bytes(),
-+        batch.max_output_operations(),
-+        batch.max_output_bytes(),
-+        batch.max_output_bytes(),
-+    )
-+    .unwrap();
-     let publisher = publisher_with_limits(
-         &db,
--        SearchIndexBatchLimits::try_new(
--            NonZeroUsize::new(2).unwrap(),
--            batch.max_input_bytes(),
--            batch.max_output_operations(),
--            batch.max_output_bytes(),
--            batch.max_output_bytes(),
--        )
--        .unwrap(),
--        defaults.active_text_mutation(),
-+        epochs,
-+        defaults
-+            .try_with_text_batch(epochs)
-+            .unwrap()
-+            .active_text_mutation(),
-     );
-     let ready = |now| publisher.next_target(&std::collections::HashSet::new(), now);
-     assert!(matches!(
+@@ -10,6 +10,7 @@
+ //! transaction, so a crash never applies a change twice or skips one.
+ 
+ use std::collections::{BTreeMap, BTreeSet};
++use std::num::NonZeroUsize;
+ use std::time::{Duration, Instant};
+ 
+ use anyhow::{bail, Context};
+@@ -293,9 +294,9 @@ fn targets(steps: &[Step]) -> (BTreeSet<String>, BTreeSet<String>) {
+ #[derive(Debug, Clone)]
+ pub struct ReplayConfig {
+     /// Most events per replay request.
+-    pub batch_events: usize,
++    pub batch_events: NonZeroUsize,
+     /// Approximate most bytes per replay request.
+-    pub batch_bytes: usize,
++    pub batch_bytes: NonZeroUsize,
+     /// Pause between polls once caught up.
+     pub poll_interval: Duration,
+     /// Keep tailing after catching up (until SIGTERM / ctrl-c).
+@@ -621,9 +622,9 @@ impl Replayer<'_> {
+                 cursor = id.clone();
+                 pending.push(Pending { cursor: id, steps });
+                 events += 1;
+-                if pending.len() >= self.config.batch_events
++                if pending.len() >= self.config.batch_events.get()
+                     || steps_in_batch >= MAX_STEPS
+-                    || bytes_in_batch >= self.config.batch_bytes
++                    || bytes_in_batch >= self.config.batch_bytes.get()
+                 {
+                     if batches
+                         .send(Handover::Batch(std::mem::take(&mut pending)))
+@@ -643,7 +644,7 @@ impl Replayer<'_> {
+             if !pending.is_empty() && batches.send(Handover::Batch(pending)).await.is_err() {
+                 return Ok(());
+             }
+-            let caught_up = events < self.config.batch_events;
++            let caught_up = events < self.config.batch_events.get();
+             if batches.send(Handover::PassEnd { caught_up }).await.is_err() {
+                 return Ok(());
+             }
 ```
 
-**File**: `crates/db/src/index_lifecycle/queue/stats_tests.rs` (modified, +5/-1)
+**File**: `tools/neo4j-migrate/src/crash_safety_tests.rs` (modified, +174/-9)
 ```diff
-@@ -334,14 +334,18 @@ async fn retained_queues_stay_within_the_writer_budget_across_many_targets() {
-     const DOCS: usize = 4_000;
-     const PROPERTIES: [&str; 4] = ["p0", "p1", "p2", "p3"];
-     const CEILING: u64 = 120_000 + DOCS as u64 * super::backlog::OPERATION_OVERHEAD_BYTES;
-+    // Text epochs of the vector batch's 512 entities, so each target takes
-+    // several.
-+    let limits = DbConfig::new().search_index_backfill();
-     let db = open(
-         "queue-retained-budget",
-         Arc::new(InMemory::new()),
-         queued(
-             IndexOperationQueueTuning::default()
-                 .with_max_retained_bytes(NonZeroU64::new(CEILING).unwrap())
-                 .unwrap(),
--        ),
-+        )
-+        .with_search_index_backfill_limits(limits.try_with_text_batch(limits.batch()).unwrap()),
-     )
-     .await;
-     for property in PROPERTIES {
-```
-
-**File**: `crates/db/src/index_lifecycle/queue/tests.rs` (modified, +10/-0)
-```diff
-@@ -166,6 +166,16 @@ pub(super) async fn add_doc(db: &HelixDB, embedding: Vec<f32>, body: &str) -> cr
-         .expect("created node id"))
+@@ -4,6 +4,7 @@
+ //! (snapshot) or by planned steps (replay).
+ 
+ use std::collections::BTreeMap;
++use std::num::{NonZeroU64, NonZeroUsize};
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::sync::Arc;
+ use std::time::Duration;
+@@ -20,7 +21,10 @@ use crate::model::{Endpoint, LabelPolicy, NodeRecord, Properties, RelRecord, NEO
+ use crate::requests::{self, Fence, Seen, Step};
+ use crate::sink::{Idempotence, SendError, Sink, SinkConfig};
+ use crate::snapshot::{self, Ctx, Kind, Probe, RangeSource, Rows, Tuning};
+-use crate::state::{ChangeCapture, MigrationState, Phase, RangeProgress, FORMAT};
++use crate::source::SourceIndex;
++use crate::state::{
++    ChangeCapture, IndexMirror, MigrationState, MirroredBuild, Phase, RangeProgress, FORMAT,
++};
+ use crate::stats::Stats;
+ use crate::value::VectorPolicy;
+ 
+@@ -171,11 +175,11 @@ fn state(node_ranges: u64) -> MigrationState {
+         format: FORMAT,
+         source_database_id: "db".into(),
+         capture: ChangeCapture::Cdc { start: "C0".into() },
+-        range_size: 10,
++        range_size: NonZeroU64::new(10).unwrap(),
+         phase: Phase::Nodes,
+-        nodes: RangeProgress::new(node_ranges * 10, 10),
+-        rels: RangeProgress::new(node_ranges * 10, 10),
+-        indexes_mirrored: false,
++        nodes: RangeProgress::new(node_ranges * 10, NonZeroU64::new(10).unwrap()),
++        rels: RangeProgress::new(node_ranges * 10, NonZeroU64::new(10).unwrap()),
++        indexes: IndexMirror::Pending,
+         labels: policy(),
+         vectors: VectorPolicy::new(0),
+     }
+@@ -722,9 +726,9 @@ fn ctx(sink: &Sink, fence: Fence, source: FakeSource, durable: bool) -> Arc<Ctx<
+         policy: policy(),
+         stats: Arc::new(Stats::default()),
+         tuning: Tuning {
+-            concurrency: 3,
+-            batch_bytes: 8 << 20,
+-            batch_rows: 4,
++            concurrency: NonZeroUsize::new(3).unwrap(),
++            batch_bytes: NonZeroUsize::new(8 << 20).unwrap(),
++            batch_rows: NonZeroUsize::new(4).unwrap(),
+             durable,
+             checkpoint_every: Duration::from_millis(50),
+         },
+@@ -915,7 +919,7 @@ async fn replay_target(name: &str) -> (Helix, Sink, Arc<Lease>) {
+     let spec = IndexSpec::NodeVector {
+         label: "Doc".into(),
+         property: "embedding".into(),
+-        dimension: std::num::NonZeroUsize::new(4).unwrap(),
++        dimension: NonZeroUsize::new(4).unwrap(),
+         metric: helix_ast::prelude::VectorDistanceMetric::Cosine,
+         tenant_property: None,
+     };
+@@ -1039,3 +1043,164 @@ async fn a_chunked_event_refused_in_an_early_chunk_is_dead_lettered_whole() {
+ async fn a_chunked_event_refused_in_its_last_chunk_is_dead_lettered_whole() {
+     chunked_event_is_dead_lettered("chunk-last", 1400).await;
  }
- 
-+/// The default text limits with `batch` in place of the text batch, so text
-+/// and substring epochs are bounded as narrowly as a test's vector ones.
-+pub(super) fn text_limits(batch: SearchIndexBatchLimits) -> ActiveTextMutationLimits {
-+    DbConfig::new()
-+        .search_index_backfill()
-+        .try_with_text_batch(batch)
-+        .expect("the batch fits the default text limits")
-+        .active_text_mutation()
++
++// --- mirrored index builds ---------------------------------------------------
++
++fn doc_vector_index() -> SourceIndex {
++    SourceIndex::Vector {
++        label: "Doc".into(),
++        property: "embedding".into(),
++        dimensions: 4,
++        similarity: "cosine".into(),
++    }
 +}
 +
- /// A publisher over `db`'s storage and caches with its own limits and schedule.
- ///
- /// It shares the writer publisher's planning cache, as every publisher of one
++async fn operation_status(sink: &Sink, operation_id: &str) -> String {
++    let response = sink
++        .send(&requests::index_operation(operation_id), false)
++        .await
++        .unwrap();
++    indexes::find_str(&response, "status")
++        .unwrap_or_else(|| panic!("no status in {response}"))
++        .to_string()
++}
++
++/// Poll until the operation reaches `status`.
++async fn await_status(sink: &Sink, operation_id: &str, status: &str) {
++    let deadline = std::time::Instant::now() + Duration::from_secs(60);
++    loop {
++        let current = operation_status(sink, operation_id).await;
++        if current == status {
++            return;
++        }
++        assert!(
++            std::time::Instant::now() < deadline,
++            "operation {operation_id} is {current}, never {status}"
++        );
++        tokio::time::sleep(Duration::from_millis(50)).await;
++    }
++}
++
++/// Write Doc nodes with vectors of these lengths (no vector index yet, so
++/// every length is accepted).
++async fn write_docs(sink: &Sink, lease: &Lease, dims: &[usize]) {
++    let fence = lease.fence();
++    let stats = Stats::default();
++    let applier = Applier {
++        sink,
++        fence: &fence,
++        stats: &stats,
++    };
++    let events: Vec<Pending> = dims
++        .iter()
++        .enumerate()
++        .map(|(i, &dims)| Pending {
++            cursor: format!("C{i}"),
++            steps: vec![doc_upsert(i, dims)],
++        })
++        .collect();
++    applier.flush(&events).await.unwrap();
++}
++
++/// A run mirrors a vector index that source data blocks, checkpoints the
++/// build and dies before its watcher looks. The restarted run's checkpoint
++/// still names the build: re-attaching aborts it before replay resumes, and
++/// its watch ends once the abort finishes.
++#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++async fn a_restart_reattaches_to_a_blocked_mirrored_build_and_aborts_it() {
 ```
 
-**File**: `crates/db/src/index_lifecycle/queue/text_publication_tests.rs` (modified, +9/-9)
+**File**: `tools/neo4j-migrate/src/indexes.rs` (modified, +99/-55)
 ```diff
-@@ -934,9 +934,7 @@ async fn text_publication_continues_from_its_last_commit_and_rereads_after_an_er
-     let narrow = publisher_with_limits(
-         &db,
-         batch_limits(1, 32_768),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(batch_limits(1, 32_768)),
-     );
-     let reads = || narrow.metrics().queue_reads.load(Ordering::Relaxed);
-     let retained = || db.index_queue_store().retained().retained_bytes();
-@@ -1073,9 +1071,7 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
-     let narrow = publisher_with_limits(
-         &db,
-         batch_limits(1, 32_768),
--        DbConfig::new()
--            .search_index_backfill()
--            .active_text_mutation(),
-+        super::tests::text_limits(batch_limits(1, 32_768)),
-     );
-     let reads = || narrow.metrics().queue_reads.load(Ordering::Relaxed);
-     let retained = || db.index_queue_store().retained().retained_bytes();
-@@ -1091,11 +1087,11 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
-     assert_eq!(narrow.metrics().commit_conflicts.load(Ordering::Relaxed), 1);
-     assert_eq!((reads(), retained()), (1, queued_bytes));
-     assert_eq!(queued_operations().await, 3, "nothing was acknowledged");
--    let mut published = 0;
-+    let mut published = Vec::new();
-     loop {
-         match narrow.publish_once(target).await.unwrap() {
-             PublicationOutcome::Empty => break,
--            PublicationOutcome::Published { operations, .. } => published += operations,
-+            PublicationOutcome::Published { operations, .. } => published.push(operations),
-             outcome @ (PublicationOutcome::Discarded { .. }
-             | PublicationOutcome::Deferred
-             | PublicationOutcome::Retry
-@@ -1104,7 +1100,11 @@ async fn text_publication_keeps_its_queue_after_a_conflict_and_rereads_after_an_
-             | PublicationOutcome::Stalled) => panic!("publication stalled: {outcome:?}"),
+@@ -5,10 +5,12 @@
+ //!   fail on duplicates and gives replay an index seek per node;
+ //! - `edge_equality(type, _neo4j_id)` per relationship type: replay's edge seek.
+ //!
+-//! Mirrored indexes (after the snapshot and first CDC catch-up, not waited on):
+-//! Neo4j uniqueness constraints, range, vector and full-text indexes become
+-//! their Helix counterparts. Vector and text indexes are built after the bulk
+-//! load because their asynchronous publishers would otherwise backpressure it.
++//! Mirrored indexes (after the snapshot and first CDC catch-up): Neo4j
++//! uniqueness constraints, range, vector and full-text indexes become their
++//! Helix counterparts. Vector and text indexes are built after the bulk load
++//! because their asynchronous publishers would otherwise backpressure it.
++//! Their builds are recorded in the checkpoint and [`watch`]ed by every run
++//! until they finish; replay does not wait for them.
+ 
+ use std::collections::BTreeSet;
+ use std::num::NonZeroUsize;
+@@ -22,9 +24,10 @@ use crate::model::NEO4J_ID;
+ use crate::requests::{self, HEARTBEAT_LABEL, LEASE_LABEL, STATE_KEY, STATE_LABEL};
+ use crate::sink::Sink;
+ use crate::source::SourceIndex;
++use crate::state::{IndexMirror, MirroredBuild};
+ 
+ /// Find the first string field named `key` anywhere in a JSON value.
+-fn find_str<'a>(value: &'a Value, key: &str) -> Option<&'a str> {
++pub(crate) fn find_str<'a>(value: &'a Value, key: &str) -> Option<&'a str> {
+     match value {
+         Value::Object(map) => map
+             .get(key)
+@@ -164,48 +167,66 @@ pub fn mirror_spec(index: &SourceIndex) -> Option<IndexSpec> {
+     }
+ }
+ 
+-/// Poll mirrored index builds in the background. A build that blocks (data
+-/// Neo4j accepts but the Helix index refuses, e.g. a wrong-length vector) is
+-/// aborted with an error log, so its queue cannot backpressure replay forever.
+-pub fn watch(
+-    sink: Sink,
+-    mut builds: Vec<(IndexSpec, Option<String>)>,
+-) -> tokio::task::JoinHandle<()> {
+-    tokio::spawn(async move {
+-        builds.retain(|(_, op)| op.is_some());
+-        while !builds.is_empty() {
+-            tokio::time::sleep(Duration::from_secs(10)).await;
+-            let mut pending = Vec::new();
+-            for (spec, op) in builds.drain(..) {
+-                let Some(id) = op.as_deref() else { continue };
+-                let status = match sink.send(&requests::index_operation(id), false).await {
+-                    Ok(response) => find_str(&response, "status").map(str::to_string),
+-                    Err(err) => {
+-                        tracing::warn!(%err, ?spec, "index status unavailable");
+-                        None
+-                    }
+-                };
+-                match status.as_deref() {
+-                    Some("succeeded") => tracing::info!(?spec, "mirrored index active"),
+-                    Some("aborted") => tracing::warn!(?spec, "mirrored index build aborted"),
+-                    Some("blocked") => {
+-                        tracing::error!(
+-                            ?spec,
+-                            operation = id,
+-                            "mirrored index build blocked by source data; aborting it"
+-                        );
+-                        if let Err(err) =
+-                            sink.send(&requests::abort_index_operation(id), true).await
+-                        {
+-                            tracing::error!(%err, operation = id, "aborting blocked index build failed");
+-                        }
+-                    }
+-                    _ => pending.push((spec, op)),
+-                }
++/// How often [`watch`] polls mirrored builds.
++pub const WATCH_EVERY: Duration = Duration::from_secs(10);
++
++/// One status pass over mirrored builds; returns those still running.
++///
++/// A finished build (succeeded, aborted, or no longer retained by Helix) is
++/// logged and dropped. A build blocked by source data (data Neo4j accepts but
++/// the Helix index refuses, e.g. a wrong-length vector) is aborted, so its
++/// queue cannot backpressure replay forever; it stays in the result until
++/// the abort finishes. So does a build whose status is unavailable.
++pub async fn poll(sink: &Sink, builds: Vec<MirroredBuild>) -> Vec<MirroredBuild> {
++    let mut running = Vec::with_capacity(builds.len());
++    for build in builds {
++        let (index, id) = (&build.index, build.operation_id.as_str());
++        let status = match sink.send(&requests::index_operation(id), false).await {
++            Ok(response) => find_str(&response, "status").map(str::to_string),
++            Err(err) if err.code() == Some("index_operation_not_found") => {
++                tracing::info!(
++                    ?index,
++                    operation = id,
++                    "mirrored index build no longer retained"
++                );
++                continue;
++            }
++            Err(err) => {
++                tracing::warn!(%err, ?index, "index status unavailable");
++                None
+             }
+
+```
+
+**File**: `tools/neo4j-migrate/src/main.rs` (modified, +77/-17)
+```diff
+@@ -1,16 +1,19 @@
+ //! `helix-neo4j-migrate`: live Neo4j to HelixDB migration.
+ 
++use std::num::{NonZeroU64, NonZeroUsize};
+ use std::process::ExitCode;
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+ use clap::{Args, Parser, Subcommand};
+ use helix_neo4j_migrate::cdc::ReplayConfig;
++use helix_neo4j_migrate::indexes;
+ use helix_neo4j_migrate::migrate::{self, Options, Outcome};
+ use helix_neo4j_migrate::model::LabelPolicy;
+ use helix_neo4j_migrate::sink::{Sink, SinkConfig};
+ use helix_neo4j_migrate::snapshot::Tuning;
+ use helix_neo4j_migrate::source::{Source, SourceConfig};
++use helix_neo4j_migrate::state::IndexMirror;
+ use helix_neo4j_migrate::stats::{self, Stats};
+ use helix_neo4j_migrate::value::VectorPolicy;
+ use helix_neo4j_migrate::verify;
+@@ -92,8 +95,8 @@ struct Conn {
+     /// Neo4j rows pulled per round trip. Each Bolt float costs about 56 bytes
+     /// in memory, so with embeddings, memory is about fetch-size x vector
+     /// size x 56 B x concurrency.
+-    #[arg(long, env = "NEO4J_FETCH_SIZE", default_value_t = 200, global = true)]
+-    fetch_size: usize,
++    #[arg(long, env = "NEO4J_FETCH_SIZE", default_value = "200", global = true)]
++    fetch_size: NonZeroUsize,
+     /// Emit JSON logs.
+     #[arg(long, env = "LOG_JSON", global = true)]
+     log_json: bool,
+@@ -113,25 +116,25 @@ enum Command {
+     },
+     /// Print the stored checkpoint.
+     Status,
+-    /// After cutover (source read-only, replay stopped): make mirrored
+-    /// uniqueness constraints unique in Helix.
++    /// After cutover (source read-only, replay stopped): wait for mirrored
++    /// index builds, then make mirrored uniqueness constraints unique in Helix.
+     Finalize,
+ }
+ 
+ #[derive(Args)]
+ struct RunArgs {
+     /// Parallel id ranges (and Neo4j sessions).
+-    #[arg(long, env = "CONCURRENCY", default_value_t = 16)]
+-    concurrency: usize,
++    #[arg(long, env = "CONCURRENCY", default_value = "16")]
++    concurrency: NonZeroUsize,
+     /// Internal ids per range.
+-    #[arg(long, env = "RANGE_SIZE", default_value_t = 20_000)]
+-    range_size: u64,
++    #[arg(long, env = "RANGE_SIZE", default_value = "20000")]
++    range_size: NonZeroU64,
+     /// Target request size in bytes (keep under 2 MiB for Helix Cloud).
+-    #[arg(long, env = "BATCH_BYTES", default_value_t = 8 << 20)]
+-    batch_bytes: usize,
++    #[arg(long, env = "BATCH_BYTES", default_value = "8388608")]
++    batch_bytes: NonZeroUsize,
+     /// Most rows per request.
+-    #[arg(long, env = "BATCH_ROWS", default_value_t = 2_000)]
+-    batch_rows: usize,
++    #[arg(long, env = "BATCH_ROWS", default_value = "2000")]
++    batch_rows: NonZeroUsize,
+     /// Skip waiting for WAL durability on snapshot writes (self-hosted only;
+     /// checkpoints stay correct across Helix crashes). Replay is always durable.
+     #[arg(long, env = "FAST_BULK")]
+@@ -143,8 +146,8 @@ struct RunArgs {
+     #[arg(long, env = "FOLLOW")]
+     follow: bool,
+     /// Most CDC events per replay transaction.
+-    #[arg(long, env = "CDC_BATCH_EVENTS", default_value_t = 5_000)]
+-    cdc_batch_events: usize,
++    #[arg(long, env = "CDC_BATCH_EVENTS", default_value = "5000")]
++    cdc_batch_events: NonZeroUsize,
+     /// Start a new checkpoint into a Helix database that already holds
+     /// migrated data (every range is reconciled instead of blindly written).
+     #[arg(long, env = "ALLOW_EXISTING_DATA")]
+@@ -172,7 +175,7 @@ async fn main() -> anyhow::Result<ExitCode> {
+     }
+     let conn = &cli.conn;
+     let concurrency = match &cli.command {
+-        Command::Run(args) => args.concurrency,
++        Command::Run(args) => args.concurrency.get(),
+         Command::Verify { .. } | Command::Status | Command::Finalize => 4,
+     };
+     let sink = Sink::new(SinkConfig {
+@@ -294,9 +297,17 @@ async fn main() -> anyhow::Result<ExitCode> {
+             Ok(ExitCode::SUCCESS)
+         }
+         Command::Finalize => {
++            // Mirrored builds still running at cutover finish first (one
++            // blocked by source data is aborted): a building index cannot
++            // be dropped, and the app should not meet a blocked build.
++            let mirror = migrate::load_state(&sink, &conn.state_key)
++                .await?
++                .map_or(IndexMirror::Pending, |(state, _)| state.indexes);
++            let mut builds = tokio::task::JoinSet::new();
++            indexes::reattach(&sink, &mirror, &mut builds, indexes::WATCH_EVERY).await;
++            builds.join_all().await;
+             let source = source().await?;
+-            helix_neo4j_migrate::indexes::finalize(&sink, &source.discover().await?.indexes)
+-                .await?;
++            indexes::finalize(&sink, &source.discover().await?.indexes).await?;
+             Ok(ExitCode::SUCCESS)
+         }
+         Command::Status => {
+@@ -339,3 +350,52 @@ async fn main() -> anyhow::Result<ExitCode> {
          }
      }
--    assert_eq!(published, 3);
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_cli_is_well_formed() {
++        <Cl
+```
+
+**File**: `tools/neo4j-migrate/src/migrate.rs` (modified, +64/-13)
+```diff
+@@ -1,6 +1,7 @@
+ //! The `run` command: snapshot, then CDC catch-up, index mirroring and tailing.
+ 
+ use std::collections::BTreeSet;
++use std::num::NonZeroU64;
+ use std::sync::Arc;
+ use std::time::Duration;
+ 
+@@ -14,7 +15,7 @@ use crate::requests::{self, Fence};
+ use crate::sink::Sink;
+ use crate::snapshot::{self, Ctx, Kind, Tuning};
+ use crate::source::{Source, SourceIndex};
+-use crate::state::{ChangeCapture, MigrationState, Phase, RangeProgress, FORMAT};
++use crate::state::{ChangeCapture, IndexMirror, MigrationState, Phase, RangeProgress, FORMAT};
+ use crate::stats::Stats;
+ 
+ /// Options of one `run`.
+@@ -24,7 +25,7 @@ pub struct Options {
+     /// Capture changes with Neo4j CDC (requires FULL enrichment). Without it
+     /// the source must not change while the migration runs.
+     pub cdc: bool,
+-    pub range_size: u64,
++    pub range_size: NonZeroU64,
+     pub tuning: Tuning,
+     pub replay: ReplayConfig,
+     pub mirror_indexes: bool,
+@@ -37,11 +38,14 @@ pub struct Options {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Outcome {
+     /// Everything the run was asked to do is done: a run without `--follow`
+-    /// caught up, or a stop came after cutover (the source is read-only and
+-    /// every CDC event is replayed).
++    /// caught up and every mirrored index build finished (or was aborted,
++    /// blocked by source data); or a stop came after cutover (the source is
++    /// read-only and every CDC event is replayed), which leaves builds still
++    /// running to `finalize`.
+     Finished,
+-    /// Stopped (SIGTERM / ctrl-c) before the migration finished. A restart
+-    /// resumes from the checkpoint.
++    /// Stopped (SIGTERM / ctrl-c) before the migration finished, or, without
++    /// `--follow`, while mirrored index builds still run. A restart resumes
++    /// from the checkpoint and watches those builds again.
+     Stopped,
+ }
+ 
+@@ -211,7 +215,7 @@ async fn run_leased(
+                 phase: Phase::Nodes,
+                 nodes: RangeProgress::new(node_id_end, options.range_size),
+                 rels: RangeProgress::new(node_id_end, options.range_size),
+-                indexes_mirrored: false,
++                indexes: IndexMirror::Pending,
+                 // Labels with a uniqueness constraint identify an entity type,
+                 // so they outrank incidental labels (fewer re-homes on label churn).
+                 labels: policy.then_prefer(schema.indexes.iter().filter_map(|index| {
+@@ -275,6 +279,10 @@ async fn run_leased(
+         tracing::info!("snapshot complete");
+     }
+ 
++    // Dropping the set aborts the watcher on every early return.
++    let mut watcher = tokio::task::JoinSet::new();
++    indexes::reattach(sink, &state.indexes, &mut watcher, indexes::WATCH_EVERY).await;
++
+     let catch_up = ReplayConfig {
+         follow: false,
+         ..options.replay.clone()
+@@ -303,12 +311,16 @@ async fn run_leased(
+         tracing::info!("stopped before the migration finished");
+         return Ok(Outcome::Stopped);
+     }
+-    if options.mirror_indexes && !state.indexes_mirrored {
++    if options.mirror_indexes && state.indexes == IndexMirror::Pending {
+         set_phase("mirror-indexes");
+-        let started = indexes::mirror(sink, &schema.indexes).await?;
+-        state.indexes_mirrored = true;
++        // A crash before the save reruns this; `mirror` converges on the
++        // builds it started.
++        let builds = indexes::mirror(sink, &schema.indexes).await?;
++        state.indexes = IndexMirror::Started {
++            builds: builds.clone(),
++        };
+         save(sink, fence, &state, None).await?;
+-        indexes::watch(sink.clone(), started);
++        watcher.spawn(indexes::watch(sink.clone(), builds, indexes::WATCH_EVERY));
+     }
+     let outcome = match (&state.capture, options.replay.follow) {
+         (ChangeCapture::Cdc { .. }, true) => {
+@@ -320,7 +332,25 @@ async fn run_leased(
+             // Tailing ends only on a stop request; it finishes the migration
+             // only at cutover.
+             match source.read_only().await? && source.cdc_pending(&applied, 1).await? == 0 {
+-                true => Outcome::Finished,
++                true => {
++                    // The stop asks to exit now, not after builds that can run
++                    // for hours: hand them over to `finalize`. One last look
++                    // also aborts a build blocked by source data.
++                    watcher.abort_all();
++                    let running = match &state.indexes {
++                        IndexMirror::Started { builds } => {
++                            indexes::poll(sink, builds.clone()).await
++                        }
++                        IndexMirror::Pending => Vec::new(),
++                    };
++                    if !running.is_empty() {
++                        tracing::warn!(
++                            operations = ?running.iter().map(|build| &build.operation_id).collect::<Vec<_>>(),
++                            "m
+```
+
+**File**: `tools/neo4j-migrate/src/snapshot.rs` (modified, +9/-8)
+```diff
+@@ -10,6 +10,7 @@
+ //! only the rest, so no node or edge is ever written twice.
+ 
+ use std::collections::{BTreeMap, HashMap, HashSet};
++use std::num::NonZeroUsize;
+ use std::sync::atomic::Ordering::Relaxed;
+ use std::sync::Arc;
+ use std::time::{Duration, Instant};
+@@ -61,11 +62,11 @@ impl RangeSource for Source {
+ #[derive(Debug, Clone)]
+ pub struct Tuning {
+     /// Ranges in flight.
+-    pub concurrency: usize,
++    pub concurrency: NonZeroUsize,
+     /// Target request body size.
+-    pub batch_bytes: usize,
++    pub batch_bytes: NonZeroUsize,
+     /// Most rows per request.
+-    pub batch_rows: usize,
++    pub batch_rows: NonZeroUsize,
+     /// Wait for WAL durability on every bulk write. Off (self-hosted only) is
+     /// much faster; checkpoints stay correct either way.
+     pub durable: bool,
+@@ -213,9 +214,9 @@ pub async fn run<S: RangeSource>(
+     state: &mut MigrationState,
+     mut stop: tokio::sync::watch::Receiver<bool>,
+ ) -> anyhow::Result<bool> {
+-    let range_size = state.range_size;
+-    let concurrency = ctx.tuning.concurrency;
+-    let window = (concurrency as u64 * 4).max(1);
++    let range_size = state.range_size.get();
++    let concurrency = ctx.tuning.concurrency.get();
++    let window = concurrency as u64 * 4;
+     let (total, reconcile_below, pending) = {
+         let p = progress(state, kind);
+         let pending: Vec<u64> = (0..p.total).filter(|i| !p.done.contains(*i)).collect();
+@@ -332,7 +333,7 @@ async fn node_range<S: RangeSource>(
+     while let Some(node) = stream.try_next().await? {
+         size += record_len(&node.properties);
+         batch.push(node);
+-        if batch.len() >= ctx.tuning.batch_rows || size >= ctx.tuning.batch_bytes {
++        if batch.len() >= ctx.tuning.batch_rows.get() || size >= ctx.tuning.batch_bytes.get() {
+             probes.extend(write_nodes(ctx, std::mem::take(&mut batch), reconcile, 0).await?);
+             size = 0;
+         }
+@@ -473,7 +474,7 @@ async fn rel_range<S: RangeSource>(
+     while let Some(rel) = stream.try_next().await? {
+         size += record_len(&rel.properties);
+         batch.push(rel);
+-        if batch.len() >= ctx.tuning.batch_rows || size >= ctx.tuning.batch_bytes {
++        if batch.len() >= ctx.tuning.batch_rows.get() || size >= ctx.tuning.batch_bytes.get() {
+             probes.extend(write_rels(ctx, std::mem::take(&mut batch), reconcile, 0).await?);
+             size = 0;
+         }
+```
+
+**File**: `tools/neo4j-migrate/src/source.rs` (modified, +3/-2)
+```diff
+@@ -5,6 +5,7 @@
+ //! Internal ids are only a partitioning device: identity is `elementId`.
+ 
+ use std::collections::BTreeMap;
++use std::num::NonZeroUsize;
+ 
+ use anyhow::{bail, Context};
+ use futures::Stream;
+@@ -20,7 +21,7 @@ pub struct SourceConfig {
+     pub user: String,
+     pub password: String,
+     pub database: String,
+-    pub fetch_size: usize,
++    pub fetch_size: NonZeroUsize,
+     pub max_connections: usize,
+ }
+ 
+@@ -106,7 +107,7 @@ impl Source {
+             .user(config.user.as_str())
+             .password(config.password.as_str())
+             .db(config.database.as_str())
+-            .fetch_size(config.fetch_size)
++            .fetch_size(config.fetch_size.get())
+             .max_connections(config.max_connections)
+             .build()?;
+         let graph = Graph::connect(bolt)
+```
+
+---
+
+### Incident Patch 2: `96361652` (2026-12-09)
+**Commit Message**: fix(ast): reject empty field names in ObjectFields::new (#1351)
+
+## Summary
+
+Enforce non-empty field names in typed object parameter declarations
+(`ObjectFields::new`).
+
+Top-level query parameter declarations in `crates/ast/src/query.rs`
+validate that parameter names are non-empty (`validate_parameter_name`).
+However, nested object record fields in `ObjectFields::new` previously
+only validated that the list of fields was non-empty
+(`EmptyObjectFields`) and that names were unique
+(`DuplicateObjectField`), allowing empty string names (`""`) to be
+declared as valid object fields.
+
+## Changes
+
+- **`crates/ast/src/query.rs`**:
+  - Added `QueryError::EmptyObjectFieldName` to `QueryError`.
+- In `ObjectFields::new`, reject any field where `name.is_empty()` with
+`QueryError::EmptyObjectFieldName`.
+- Added unit test asserting that `ObjectFields::new([("", ...)])` is
+rejected.
+- Updated doc comment examples and `Display` implementation for
+`QueryError`.
+
+## Verification
+
+- Formatted and verified with `rustfmt --edition 2024 --check
+crates/ast/src/query.rs`.
+- All existing parameter declarations across the workspace declare
+non-empty names and remain completely unaffected.
+
+## Checklist
+
+- [x]
+
+**File**: `crates/ast/src/query.rs` (modified, +54/-3)
+```diff
+@@ -194,7 +194,8 @@ impl<'de> Deserialize<'de> for QueryParamType {
+     }
+ }
+ 
+-/// The fields of a [`QueryParamType::Record`]: at least one, each named once.
++/// The fields of a [`QueryParamType::Record`]: at least one, each with a
++/// non-empty name given once.
+ ///
+ /// ```
+ /// use helix_ast::query::{ObjectFields, QueryError, QueryParamType};
+@@ -206,6 +207,10 @@ impl<'de> Deserialize<'de> for QueryParamType {
+ ///     Err(QueryError::EmptyObjectFields)
+ /// ));
+ /// assert!(matches!(
++///     ObjectFields::new([("", QueryParamType::String)]),
++///     Err(QueryError::EmptyObjectFieldName)
++/// ));
++/// assert!(matches!(
+ ///     ObjectFields::new([("a", QueryParamType::I64), ("a", QueryParamType::Bool)]),
+ ///     Err(QueryError::DuplicateObjectField(name)) if name == "a"
+ /// ));
+@@ -215,11 +220,13 @@ impl<'de> Deserialize<'de> for QueryParamType {
+ pub struct ObjectFields(BTreeMap<String, QueryParamType>);
+ 
+ impl ObjectFields {
+-    /// Declare fields, rejecting an empty list and a repeated name.
++    /// Declare fields, rejecting an empty list, an empty name and a repeated
++    /// name.
+     ///
+     /// # Errors
+     ///
+-    /// [`QueryError::EmptyObjectFields`] for no fields, and
++    /// [`QueryError::EmptyObjectFields`] for no fields,
++    /// [`QueryError::EmptyObjectFieldName`] for an empty field name, and
+     /// [`QueryError::DuplicateObjectField`] for a name given twice.
+     pub fn new(
+         fields: impl IntoIterator<Item = (impl Into<String>, QueryParamType)>,
+@@ -228,6 +235,9 @@ impl ObjectFields {
+             .into_iter()
+             .try_fold(BTreeMap::new(), |mut fields, (name, ty)| {
+                 let name = name.into();
++                if name.is_empty() {
++                    return Err(QueryError::EmptyObjectFieldName);
++                }
+                 match fields.contains_key(&name) {
+                     true => Err(QueryError::DuplicateObjectField(name)),
+                     false => {
+@@ -526,6 +536,8 @@ pub enum QueryError {
+     EventualWriteSearchConsistency,
+     /// An object declaration must name at least one field.
+     EmptyObjectFields,
++    /// An object parameter field name must not be empty.
++    EmptyObjectFieldName,
+     /// An object declaration names a field twice.
+     DuplicateObjectField(String),
+     /// An object's fields do not match its declared fields.
+@@ -599,6 +611,9 @@ impl std::fmt::Display for QueryError {
+             Self::EmptyObjectFields => {
+                 write!(f, "an object parameter type must declare at least one field")
+             }
++            Self::EmptyObjectFieldName => {
++                write!(f, "object parameter field name must not be empty")
++            }
+             Self::DuplicateObjectField(name) => {
+                 write!(f, "object parameter field '{name}' is declared twice")
+             }
+@@ -3174,6 +3189,19 @@ mod tests {
+         for (invalid, reason) in [
+             (r#"{"object":{}}"#, "at least one field"),
+             (r#"{"object":{"a":"i64","a":"i64"}}"#, "declared twice"),
++            (r#"{"object":{"":"i64"}}"#, "field name must not be empty"),
++            (
++                r#"{"object":{"a":"i64","":"i64"}}"#,
++                "field name must not be empty",
++            ),
++            (
++                r#"{"array":{"object":{"":"i64"}}}"#,
++                "field name must not be empty",
++            ),
++            (
++                r#"{"object":{"a":{"nullable":{"object":{"":"date_time"}}}}}"#,
++                "field name must not be empty",
++            ),
+             (r#"{"object":{"a":"i64"},"array":"i64"}"#, "exactly one key"),
+             (r#"{"array":"i64","object":{"a":"i64"}}"#, "exactly one key"),
+             (r#"{"object":"i64"}"#, "ExpectedMap"),
+@@ -3194,13 +3222,36 @@ mod tests {
+             Some(r#"{"value":{"object":{"a":"i64","a":"i64"}}}"#),
+         );
+         assert!(ArenaQueryRequest::from_json_slice(&bump, duplicate.as_bytes()).is_err());
++        let empty_name = read_wire(
++            r#"{"value":{"a":1}}"#,
++            Some(r#"{"value":{"object":{"a":"i64","":"i64"}}}"#),
++        );
++        assert!(ArenaQueryRequest::from_json_slice(&bump, empty_name.as_bytes()).is_err());
+ 
+         let error = ObjectFields::new([("a", QueryParamType::I64), ("a", QueryParamType::I64)]);
+         assert!(matches!(error, Err(QueryError::DuplicateObjectField(name)) if name == "a"));
+         assert!(matches!(
+             ObjectFields::new(Vec::<(&str, QueryParamType)>::new()),
+             Err(QueryError::EmptyObjectFields)
+         ));
++        // An empty name fails wherever it falls, even beside a duplicate.
++        for fields in [
++            vec![("", QueryParamType::I64)],
++            vec![("a", QueryParamType::I64), ("", QueryParamType::Bool)],
++            vec![("", QueryParamType::I64), ("", QueryParamType::I64)],
++        ] {
++            assert!(
++                matches!(
++                    ObjectFields::new(fields.clone()),
++          
+```
+
+**File**: `crates/db/src/query_service/datetime_param_tests.rs` (modified, +12/-0)
+```diff
+@@ -530,6 +530,18 @@ async fn foreach_rows_with_invalid_datetime_or_mismatched_fields_write_nothing()
+         .to_string();
+     assert!(error.contains("at least one field"), "{error}");
+     assert_eq!(event_count(&db).await, json!(0));
++
++    // So is a declared field with an empty name, even beside valid ones.
++    let error = db
++        .query_json(&import_json(
++            json!([valid]),
++            json!({ "array": { "object": { "name": "string", "": "date_time" } } }),
++        ))
++        .await
++        .expect_err("an empty field name is invalid")
++        .to_string();
++    assert!(error.contains("field name must not be empty"), "{error}");
++    assert_eq!(event_count(&db).await, json!(0));
+ }
+ 
+ /// Rows declared as a bare `object` keep RFC3339 text as strings: only a
+```
+
+**File**: `crates/metrics/src/query/oracle.rs` (modified, +8/-1)
+```diff
+@@ -743,7 +743,14 @@ fn param_type() -> impl Strategy<Value = QueryParamType> {
+             inner
+                 .clone()
+                 .prop_map(|inner| QueryParamType::Nullable(Box::new(inner))),
+-            prop::collection::btree_map(key(), inner, 1..3).prop_map(|fields| {
++            // Declared field names must be non-empty; object values keep
++            // generating empty keys through `key()` alone.
++            prop::collection::btree_map(
++                key().prop_filter("non-empty field name", |name| !name.is_empty()),
++                inner,
++                1..3,
++            )
++            .prop_map(|fields| {
+                 QueryParamType::Record(
+                     ObjectFields::new(fields).expect("distinct non-empty fields"),
+                 )
+```
+
+**File**: `docs/database/helix-db/query-guides/parameters.mdx` (modified, +7/-3)
+```diff
+@@ -313,8 +313,10 @@ params = define_params(
+ 
+ </CodeGroup>
+ 
+-- A declaration names at least one field, each once; `{ "object": {} }` and a repeated field
+-  name are rejected when the request is parsed.
++- A declaration names at least one field, each with a non-empty name given once;
++  `{ "object": {} }`, an empty field name such as `{ "object": { "": "string" } }`, and a
++  repeated field name are rejected when the request is parsed. The SDKs reject the same
++  declarations when you build them.
+ - A value must have the declared fields. A missing field that is not
+   [nullable](#nullable-fields), or an undeclared one (such as a misspelled `createdAt`),
+   rejects the request, naming the object's path, for example `rows[3]`. To accept free-form
+@@ -336,7 +338,9 @@ omitted in some rows is declared nullable (a datetime one `{ "nullable": "date_t
+ rows may differ by omitted keys and each is sent as given, and an empty array fits any
+ element type. Rows that no single type fits, such as a datetime in one row and text in
+ another under the same key, fail with `ParameterTypeMismatch` naming that field, for
+-example `rows[2].at`.
++example `rows[2].at`. An object holding a datetime cannot have an empty key, since its
++declaration would need a field named `""`; it fails with `EmptyObjectFieldName`. An object
++without datetimes stays untyped and may keep an empty key.
+ 
+ ### Nullable fields
+ 
+```
+
+**File**: `docs/llms-full.txt` (modified, +7/-3)
+```diff
+@@ -11993,8 +11993,10 @@ params = define_params(
+ }
+ ```
+ 
+-- A declaration names at least one field, each once; `{ "object": {} }` and a repeated field
+-  name are rejected when the request is parsed.
++- A declaration names at least one field, each with a non-empty name given once;
++  `{ "object": {} }`, an empty field name such as `{ "object": { "": "string" } }`, and a
++  repeated field name are rejected when the request is parsed. The SDKs reject the same
++  declarations when you build them.
+ - A value must have the declared fields. A missing field that is not
+   [nullable](#nullable-fields), or an undeclared one (such as a misspelled `createdAt`),
+   rejects the request, naming the object's path, for example `rows[3]`. To accept free-form
+@@ -12016,7 +12018,9 @@ omitted in some rows is declared nullable (a datetime one `{ "nullable": "date_t
+ rows may differ by omitted keys and each is sent as given, and an empty array fits any
+ element type. Rows that no single type fits, such as a datetime in one row and text in
+ another under the same key, fail with `ParameterTypeMismatch` naming that field, for
+-example `rows[2].at`.
++example `rows[2].at`. An object holding a datetime cannot have an empty key, since its
++declaration would need a field named `""`; it fails with `EmptyObjectFieldName`. An object
++without datetimes stays untyped and may keep an empty key.
+ 
+ ### Nullable fields
+ 
+```
+
+**File**: `sdks/go/dsl.go` (modified, +8/-1)
+```diff
+@@ -26,6 +26,9 @@ var (
+ 	ErrInvalidDateTimeParameter  = errors.New("helix: invalid datetime parameter")
+ 	// ErrEmptyObjectFields rejects an object parameter type declaring no fields.
+ 	ErrEmptyObjectFields = errors.New("helix: an object parameter type must declare at least one field")
++	// ErrEmptyObjectFieldName rejects an object parameter type declaring a
++	// field with an empty name.
++	ErrEmptyObjectFieldName = errors.New("helix: object parameter field name must not be empty")
+ 	// ErrObjectFieldMismatch rejects an object whose fields differ from its
+ 	// declared fields.
+ 	ErrObjectFieldMismatch = errors.New("helix: object fields do not match the declared fields")
+@@ -2630,7 +2633,8 @@ func ParamTypeArray(inner QueryParamType) QueryParamType {
+ // field is rejected, and so is a missing one unless it is ParamTypeNullable;
+ // nil satisfies only a ParamTypeValue or ParamTypeNullable field. Fields are
+ // validated in name order, so the first invalid one reported is stable.
+-// Validate rejects an empty field map with ErrEmptyObjectFields.
++// Validate rejects an empty field map with ErrEmptyObjectFields and an empty
++// field name with ErrEmptyObjectFieldName.
+ func ParamTypeObjectFields(fields map[string]QueryParamType) QueryParamType {
+ 	copied := make(map[string]QueryParamType, len(fields))
+ 	for name, field := range fields {
+@@ -2687,6 +2691,9 @@ func (q QueryParamType) Validate() error {
+ 		}
+ 		sort.Strings(names)
+ 		for _, name := range names {
++			if name == "" {
++				return ErrEmptyObjectFieldName
++			}
+ 			if err := (*q.fields)[name].Validate(); err != nil {
+ 				return &PathError{Path: name, Err: err}
+ 			}
+```
+
+**File**: `sdks/go/dsl_test.go` (modified, +23/-0)
+```diff
+@@ -768,6 +768,29 @@ func TestTypedObjectFieldsNormalizeAndDeclareEachField(t *testing.T) {
+ 	if err := NewWriteQueryRequest(Write()).InsertTypedParameter("row", ParamTypeObjectFields(nil), QueryObject(nil)); !errors.Is(err, ErrEmptyObjectFields) {
+ 		t.Fatalf("empty object fields should fail: %v", err)
+ 	}
++	for _, fields := range []map[string]QueryParamType{
++		{"": ParamTypeString()},
++		{"at": ParamTypeDateTime(), "": ParamTypeString()},
++		{"outer": ParamTypeArray(ParamTypeObjectFields(map[string]QueryParamType{"": ParamTypeDateTime()}))},
++	} {
++		candidate := NewWriteQueryRequest(Write())
++		err := candidate.InsertTypedParameter("row", ParamTypeObjectFields(fields), QueryObject(nil))
++		if !errors.Is(err, ErrEmptyObjectFieldName) {
++			t.Fatalf("empty object field name in %#v should fail: %v", fields, err)
++		}
++		if len(candidate.parameters) != 0 || len(candidate.types) != 0 {
++			t.Fatalf("empty field name in %#v partially mutated the request", fields)
++		}
++		if _, err := json.Marshal(ParamTypeObjectFields(fields)); !errors.Is(err, ErrEmptyObjectFieldName) {
++			t.Fatalf("marshaling %#v should fail: %v", fields, err)
++		}
++	}
++	for _, raw := range []string{`{"object":{"":"string"}}`, `{"array":{"object":{"a":"i64","":"i64"}}}`} {
++		var parsed QueryParamType
++		if err := json.Unmarshal([]byte(raw), &parsed); !errors.Is(err, ErrEmptyObjectFieldName) {
++			t.Fatalf("unmarshaling %s should fail: %v", raw, err)
++		}
++	}
+ 
+ 	declared := map[string]QueryParamType{"at": ParamTypeDateTime()}
+ 	fields := ParamTypeObjectFields(declared)
+```
+
+**File**: `sdks/python/src/helixdb/dsl.py` (modified, +5/-3)
+```diff
+@@ -3622,16 +3622,18 @@ def write_batch() -> WriteBatch:
+ 
+ def _declared_fields(fields: Any, field_type: type, label: str) -> "Mapping[str, Any]":
+     """Copy declared object fields in name order, rejecting an empty or
+-    malformed declaration. Values are checked in that order, as the server and
+-    every other SDK check them, so the first bad field reported is the same
+-    everywhere."""
++    malformed declaration, including an empty field name. Values are checked
++    in that order, as the server and every other SDK check them, so the first
++    bad field reported is the same everywhere."""
+     if not isinstance(fields, Mapping):
+         raise TypeError("object fields must be a mapping of field names to types")
+     if not fields:
+         raise TypeError("an object parameter type must declare at least one field")
+     for name, field in fields.items():
+         if not isinstance(name, str):
+             raise TypeError("object field names must be strings")
++        if not name:
++            raise TypeError("object parameter field name must not be empty")
+         if not isinstance(field, field_type):
+             raise TypeError(f"object field '{name}' must be a {label}")
+     return MappingProxyType(dict(sorted(fields.items())))
+```
+
+---
+
+### Incident Patch 3: `90e2ba0e` (2026-12-09)
+**Commit Message**: Merge branch 'main' into matt/search-where-fix
+
+**File**: `.github/workflows/rust-ci.yml` (modified, +1/-0)
+```diff
+@@ -207,6 +207,7 @@ jobs:
+           --bench embedded_write_latency --bench concurrent_request_throughput
+           --bench projection_materialization --bench response_encoding
+           --bench property_row_reads --bench write_path_mutations
++          --bench edge_insert_existence
+           --bench planner_scalability --bench v2_plan_quality
+           --bench graph_algorithms
+           --bench ast_memory --bench ast_parse --bench ast_rss
+```
+
+**File**: `Cargo.lock` (modified, +301/-13)
+```diff
+@@ -462,6 +462,20 @@ dependencies = [
+  "tracing",
+ ]
+ 
++[[package]]
++name = "backoff"
++version = "0.4.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b62ddb9cb1ec0a098ad4bbf9344d0713fa193ae1a80af55febcff2627b6a00c1"
++dependencies = [
++ "futures-core",
++ "getrandom 0.2.17",
++ "instant",
++ "pin-project-lite",
++ "rand 0.8.8",
++ "tokio",
++]
++
+ [[package]]
+ name = "backon"
+ version = "1.6.0"
+@@ -780,6 +794,28 @@ dependencies = [
+  "windows-link 0.2.1",
+ ]
+ 
++[[package]]
++name = "chrono-tz"
++version = "0.8.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d59ae0466b83e838b81a54256c39d5d7c20b9d7daa10510a242d9b75abd5936e"
++dependencies = [
++ "chrono",
++ "chrono-tz-build",
++ "phf",
++]
++
++[[package]]
++name = "chrono-tz-build"
++version = "0.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "433e39f13c9a060046954e0592a8d0a4bcb1040125cbf91cb8ee58964cfb350f"
++dependencies = [
++ "parse-zoneinfo",
++ "phf",
++ "phf_codegen",
++]
++
+ [[package]]
+ name = "ciborium"
+ version = "0.2.2"
+@@ -1330,6 +1366,19 @@ dependencies = [
+  "xxhash-rust",
+ ]
+ 
++[[package]]
++name = "deadpool"
++version = "0.9.5"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "421fe0f90f2ab22016f32a9881be5134fdd71c65298917084b0c7477cbc3856e"
++dependencies = [
++ "async-trait",
++ "deadpool-runtime",
++ "num_cpus",
++ "retain_mut",
++ "tokio",
++]
++
+ [[package]]
+ name = "deadpool"
+ version = "0.12.3"
+@@ -1348,6 +1397,17 @@ version = "0.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "092966b41edc516079bdf31ec78a2e0588d1d0c08f78b91d8307215928642b2b"
+ 
++[[package]]
++name = "delegate"
++version = "0.10.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0ee5df75c70b95bd3aacc8e2fd098797692fb1d54121019c4de481e42f04c8a1"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 1.0.109",
++]
++
+ [[package]]
+ name = "deranged"
+ version = "0.5.8"
+@@ -1629,6 +1689,7 @@ version = "1.1.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "843fba2746e448b37e26a819579957415c8cef339bf08564fe8b7ddbd959573c"
+ dependencies = [
++ "crc32fast",
+  "miniz_oxide",
+  "zlib-rs",
+ ]
+@@ -2284,6 +2345,29 @@ dependencies = [
+  "uuid",
+ ]
+ 
++[[package]]
++name = "helix-neo4j-migrate"
++version = "0.1.0"
++dependencies = [
++ "anyhow",
++ "chrono",
++ "clap",
++ "db",
++ "flate2",
++ "futures",
++ "helix-ast",
++ "neo4rs",
++ "proptest",
++ "reqwest 0.13.4",
++ "serde",
++ "serde_json",
++ "server",
++ "thiserror 2.0.19",
++ "tokio",
++ "tracing",
++ "tracing-subscriber",
++]
++
+ [[package]]
+ name = "helix-opencypher-tck"
+ version = "0.1.0"
+@@ -2445,11 +2529,11 @@ dependencies = [
+  "hyper",
+  "hyper-util",
+  "rustls",
+- "rustls-native-certs",
++ "rustls-native-certs 0.8.4",
+  "tokio",
+  "tokio-rustls",
+  "tower-service",
+- "webpki-roots",
++ "webpki-roots 1.0.9",
+ ]
+ 
+ [[package]]
+@@ -2684,6 +2768,15 @@ dependencies = [
+  "tempfile",
+ ]
+ 
++[[package]]
++name = "instant"
++version = "0.1.13"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e0242819d153cba4b4b05a5a8f2a7e9bbf97b6055b2a002b395c96b5ff3c0222"
++dependencies = [
++ "cfg-if",
++]
++
+ [[package]]
+ name = "inventory"
+ version = "0.3.24"
+@@ -3131,6 +3224,44 @@ version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "2195bf6aa996a481483b29d62a7663eed3fe39600c460e323f8ff41e90bdd89b"
+ 
++[[package]]
++name = "neo4rs"
++version = "0.8.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43dd99fe7dbc68f754759874d83ec2ca43a61ab7d51c10353d024094805382be"
++dependencies = [
++ "async-trait",
++ "backoff",
++ "bytes",
++ "chrono",
++ "chrono-tz",
++ "deadpool 0.9.5",
++ "delegate",
++ "futures",
++ "log",
++ "neo4rs-macros",
++ "paste",
++ "pin-project-lite",
++ "rustls-native-certs 0.7.3",
++ "rustls-pemfile",
++ "serde",
++ "thiserror 1.0.69",
++ "tokio",
++ "tokio-rustls",
++ "url",
++ "webpki-roots 0.26.11",
++]
++
++[[package]]
++name = "neo4rs-macros"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "53a0d57c55d2d1dc62a2b1d16a0a1079eb78d67c36bdf468d582ab4482ec7002"
++dependencies = [
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "nix"
+ version = "0.31.3"
+@@ -3372,6 +3503,12 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "openssl-probe"
++version = "0.1.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d05e27ee213611ffe7d6348b942e8f942b37114c00cc03cec254295a4a17852e"
++
+ [[package]]
+ name = "openssl-probe"
+ version = "0.2.1"
+@@ -3503,6 +3640,15 @@ dependencies = [
+  "zstd 0.13.3",
+ ]
+ 
++[[package]]
++name = "parse-zoneinfo"
++version = "0.3.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1f2a05b18d44e2957b88f96ba460715e295bc1d7510468a2f3d3b44535d26c24"
++dependencies = [
++ "regex",
++]
++
+ [[package]]
+ name = "paste"
+ version = "1.0.15"
+@@ -3576,6 +3722,44 @@ dependencies = [
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -16,6 +16,7 @@ members = [
+     "crates/db-testkit",
+     "crates/value-semantics",
+     "tools/opencypher-tck",
++    "tools/neo4j-migrate",
+ ]
+ exclude = ["bindings/uniffi-bindgen"]
+ resolver = "3"
+```
+
+**File**: `bindings/uniffi/src/error.rs` (modified, +24/-2)
+```diff
+@@ -236,14 +236,36 @@ mod tests {
+         for (error, code) in [
+             (
+                 HelixDbError::UniqueConstraintViolation {
++                    element: db::error::ElementKind::Node,
+                     label: "User".to_string(),
+                     property: "email".to_string(),
+                     value: "<hashed secondary value>".to_string(),
+-                    existing_node_id: 1,
+-                    attempted_node_id: 2,
++                    existing_id: 1,
++                    attempted_id: 2,
+                 },
+                 "unique_constraint_violation",
+             ),
++            (
++                HelixDbError::UniqueConstraintViolation {
++                    element: db::error::ElementKind::Edge,
++                    label: "PAID".to_string(),
++                    property: "eventId".to_string(),
++                    value: "<hashed secondary value>".to_string(),
++                    existing_id: 5,
++                    attempted_id: 7,
++                },
++                "unique_constraint_violation",
++            ),
++            (
++                HelixDbError::UnsupportedUniqueIndexValueType {
++                    element: db::error::ElementKind::Edge,
++                    label: "PAID".to_string(),
++                    property: "eventId".to_string(),
++                    entity_id: 7,
++                    value_type: "F64".to_string(),
++                },
++                "unsupported_unique_index_value_type",
++            ),
+             (HelixDbError::NodeNotFound(7), "node_not_found"),
+             (
+                 HelixDbError::IndexNotFound("documents".to_string()),
+```
+
+**File**: `crates/ast-arena-derive/src/expand.rs` (modified, +66/-23)
+```diff
+@@ -50,15 +50,18 @@ pub fn expand(item: &Item) -> syn::Result<TokenStream> {
+             struct_deserialize(owned, &mirror, fields)?,
+             struct_into_owned(owned, fields),
+         ),
+-        Shape::Enum(variants) => (
++        Shape::Enum {
++            variants,
++            deny_unknown_fields,
++        } => (
+             enum_definition(&mirror, vis, variants)?,
+-            enum_deserialize(owned, &mirror, variants)?,
++            enum_deserialize(owned, &mirror, variants, *deny_unknown_fields)?,
+             enum_into_owned(owned, &mirror, variants),
+         ),
+     };
+     let fields = match &item.shape {
+         Shape::Struct(fields) => fields.iter().collect::<Vec<_>>(),
+-        Shape::Enum(variants) => variants
++        Shape::Enum { variants, .. } => variants
+             .iter()
+             .flat_map(|variant| variant_fields(&variant.fields))
+             .collect(),
+@@ -210,12 +213,17 @@ fn read(field: &Field, ty: &TokenStream, access: Access) -> TokenStream {
+ 
+ /// The items serde_derive emits to read a struct or struct variant: its
+ /// field identifier and a visitor named `visitor` building `constructor`.
++///
++/// An undeclared key is skipped, or with `deny_unknown_fields` fails with
++/// serde_derive's errors: `unknown_field` for a name and `invalid_value` for
++/// an out-of-range index.
+ fn struct_visitor(
+     visitor: &Ident,
+     constructor: &TokenStream,
+     value: &TokenStream,
+     expecting: &str,
+     fields: &[Field],
++    deny_unknown_fields: bool,
+ ) -> syn::Result<TokenStream> {
+     let length = invalid_length_message(expecting, fields.len());
+     let types = fields
+@@ -292,13 +300,49 @@ fn struct_visitor(
+             }
+         })
+         .collect::<Vec<_>>();
++    let index_message = format!("field index 0 <= i < {}", fields.len());
++    let (ignore_slot, unknown_index, unknown_name, unknown_bytes, ignore_arm) =
++        match deny_unknown_fields {
++            false => (
++                quote!(__ignore,),
++                quote!(::core::result::Result::Ok(__Field::__ignore)),
++                quote!(::core::result::Result::Ok(__Field::__ignore)),
++                quote!(::core::result::Result::Ok(__Field::__ignore)),
++                quote! {
++                    __Field::__ignore => {
++                        ::serde::de::MapAccess::next_value::<::serde::de::IgnoredAny>(&mut map)?;
++                    }
++                },
++            ),
++            true => (
++                TokenStream::new(),
++                quote! {
++                    ::core::result::Result::Err(::serde::de::Error::invalid_value(
++                        ::serde::de::Unexpected::Unsigned(value),
++                        &#index_message,
++                    ))
++                },
++                quote! {
++                    ::core::result::Result::Err(::serde::de::Error::unknown_field(value, __FIELDS))
++                },
++                quote! {
++                    ::core::result::Result::Err(::serde::de::Error::unknown_field(
++                        &::std::string::String::from_utf8_lossy(value),
++                        __FIELDS,
++                    ))
++                },
++                TokenStream::new(),
++            ),
++        };
+     Ok(quote! {
+         #[allow(non_camel_case_types)]
+         enum __Field {
+             #(#slots,)*
+-            __ignore,
++            #ignore_slot
+         }
+ 
++        const __FIELDS: &[&str] = &[#(#names),*];
++
+         struct __FieldVisitor;
+ 
+         impl<'de> ::serde::de::Visitor<'de> for __FieldVisitor {
+@@ -309,24 +353,24 @@ fn struct_visitor(
+             }
+ 
+             fn visit_u64<__E: ::serde::de::Error>(self, value: u64) -> ::core::result::Result<__Field, __E> {
+-                ::core::result::Result::Ok(match value {
+-                    #(#indices => __Field::#slots,)*
+-                    _ => __Field::__ignore,
+-                })
++                match value {
++                    #(#indices => ::core::result::Result::Ok(__Field::#slots),)*
++                    _ => #unknown_index,
++                }
+             }
+ 
+             fn visit_str<__E: ::serde::de::Error>(self, value: &str) -> ::core::result::Result<__Field, __E> {
+-                ::core::result::Result::Ok(match value {
+-                    #(#names => __Field::#slots,)*
+-                    _ => __Field::__ignore,
+-                })
++                match value {
++                    #(#names => ::core::result::Result::Ok(__Field::#slots),)*
++                    _ => #unknown_name,
++                }
+             }
+ 
+             fn visit_bytes<__E: ::serde::de::Error>(self, value: &[u8]) -> ::core::result::Result<__Field, __E> {
+-                ::core::result::Result::Ok(match value {
+-                    #(#bytes => __Field::#slots,)*
+-                    _ => __Field::__ignore,
+-                })
++                match value {
++                    #(#bytes => ::core::result::Result::Ok(__Field::#slots),)*
++                    _ => #un
+```
+
+**File**: `crates/ast-arena-derive/src/lib.rs` (modified, +8/-7)
+```diff
+@@ -13,13 +13,14 @@
+ //!
+ //! An enum of unit variants only is its own mirror: `type ArenaX<'a> = X`.
+ //!
+-//! The derive reads serde's `rename_all` (`snake_case`, `lowercase`) and
+-//! field `default`, ignores `skip_serializing_if`, and rejects every other
+-//! serde attribute, so a mirror cannot quietly disagree with the owned type's
+-//! wire format. `#[arena(copy)]` keeps a field's named types (already `Copy`
+-//! aliases such as `NodeId`), `#[arena(owned)]` keeps a field owned and
+-//! deserialized by serde, and `#[arena(manual_deserialize)]` leaves the
+-//! `ArenaDeserialize` impl to hand-written validation.
++//! The derive reads serde's `rename_all` (`snake_case`, `lowercase`),
++//! `deny_unknown_fields` on enums and field `default`, ignores
++//! `skip_serializing_if`, and rejects every other serde attribute, so a
++//! mirror cannot quietly disagree with the owned type's wire format.
++//! `#[arena(copy)]` keeps a field's named types (already `Copy` aliases such
++//! as `NodeId`), `#[arena(owned)]` keeps a field owned and deserialized by
++//! serde, and `#[arena(manual_deserialize)]` leaves the `ArenaDeserialize`
++//! impl to hand-written validation.
+ //!
+ //! The generated code names `crate::arena` and `::serde`, so the derive is for
+ //! helix-ast's own types; `helix_ast::arena` documents and tests the result.
+```
+
+**File**: `crates/ast-arena-derive/src/model.rs` (modified, +29/-5)
+```diff
+@@ -19,7 +19,13 @@ pub enum Shape {
+     /// A struct with named fields.
+     Struct(Vec<Field>),
+     /// An externally tagged enum with at least one variant that holds data.
+-    Enum(Vec<Variant>),
++    Enum {
++        variants: Vec<Variant>,
++        /// `#[serde(deny_unknown_fields)]`: an undeclared key in any struct
++        /// variant is an error rather than ignored. No request struct denies
++        /// unknown fields, so the derive honours it on enums only.
++        deny_unknown_fields: bool,
++    },
+     /// An enum of unit variants only, which is `Copy` and mirrors itself.
+     Leaf,
+ }
+@@ -103,7 +109,7 @@ impl Item {
+                 "ArenaMirror does not support generic types",
+             ));
+         }
+-        let rename = container_rename(&input.attrs)?;
++        let (rename, deny_unknown_fields) = container_serde(&input.attrs)?;
+         let manual_deserialize = arena_flags(&input.attrs)?
+             .iter()
+             .try_fold(false, |_, flag| match flag.as_str() {
+@@ -121,6 +127,12 @@ impl Item {
+                         "ArenaMirror supports structs with named fields only",
+                     ));
+                 };
++                if deny_unknown_fields {
++                    return Err(syn::Error::new_spanned(
++                        &input.ident,
++                        "ArenaMirror supports deny_unknown_fields on enums only",
++                    ));
++                }
+                 Shape::Struct(
+                     fields
+                         .named
+@@ -139,8 +151,13 @@ impl Item {
+                     .iter()
+                     .all(|variant| matches!(variant.fields, VariantFields::Unit))
+                 {
++                    // A leaf deserializes through serde's own impl, which
++                    // honours `deny_unknown_fields` itself.
+                     true => Shape::Leaf,
+-                    false => Shape::Enum(variants),
++                    false => Shape::Enum {
++                        variants,
++                        deny_unknown_fields,
++                    },
+                 }
+             }
+             Data::Union(_) => {
+@@ -262,13 +279,20 @@ fn docs(attrs: &[Attribute]) -> Vec<Attribute> {
+         .collect()
+ }
+ 
+-fn container_rename(attrs: &[Attribute]) -> syn::Result<RenameRule> {
++/// The container's `rename_all` rule and whether it has
++/// `deny_unknown_fields`, the two serde container attributes a mirror honours.
++fn container_serde(attrs: &[Attribute]) -> syn::Result<(RenameRule, bool)> {
+     let mut rule = RenameRule::None;
++    let mut deny_unknown_fields = false;
+     attrs
+         .iter()
+         .filter(|attr| attr.path().is_ident("serde"))
+         .try_for_each(|attr| {
+             attr.parse_nested_meta(|meta| {
++                if meta.path.is_ident("deny_unknown_fields") {
++                    deny_unknown_fields = true;
++                    return Ok(());
++                }
+                 if !meta.path.is_ident("rename_all") {
+                     return Err(meta.error("ArenaMirror does not support this serde attribute"));
+                 }
+@@ -285,7 +309,7 @@ fn container_rename(attrs: &[Attribute]) -> syn::Result<RenameRule> {
+                 Ok(())
+             })
+         })?;
+-    Ok(rule)
++    Ok((rule, deny_unknown_fields))
+ }
+ 
+ fn arena_flags(attrs: &[Attribute]) -> syn::Result<Vec<String>> {
+```
+
+**File**: `crates/ast/src/arena/tests.rs` (modified, +66/-0)
+```diff
+@@ -271,6 +271,17 @@ fn hand_written_edge_cases_get_the_same_verdict_and_error() {
+         read(&query(r#"{"get_index_operation":{"operation_id":"x"}}"#), ""),
+         r#"{"request_type":"write","query":{"write":{"entries":[{"query":{"root":{"create_index":{"if_not_exists":true,"spec":{"node_vector":{"label":"D","property":"v","dimension":0,"metric":"cosine"}}}}}}]}}}"#
+             .to_owned(),
++        // Index specs deny unknown fields, in map and sequence form. JSON keys
++        // are strings, so `"0"` is an unknown name, not field index 0; see
++        // `integer_and_byte_field_keys_get_the_same_verdict_and_error`.
++        r#"{"request_type":"write","query":{"write":{"entries":[{"query":{"root":{"create_index":{"if_not_exists":true,"spec":{"edge_equality":{"label":"R","property":"k","unique":true}}}}}}]}}}"#
++            .to_owned(),
++        r#"{"request_type":"write","query":{"write":{"entries":[{"query":{"root":{"create_index":{"if_not_exists":true,"spec":{"edge_unique_equality":{"label":"R","property":"k","0":1}}}}}}]}}}"#
++            .to_owned(),
++        r#"{"request_type":"write","query":{"write":{"entries":[{"query":{"root":{"drop_index":{"spec":{"edge_unique_equality":["R","k",true]}}}}}]}}}"#
++            .to_owned(),
++        r#"{"request_type":"write","query":{"write":{"entries":[{"query":{"root":{"drop_index":{"spec":{"edge_unique_equality":["R","k"]}}}}}]}}}"#
++            .to_owned(),
+         // Escapes, unicode and a repeated object key in a property value.
+         read(&query(r#"{"has":{"input":"context","property":"é\n🦀","value":{"object":{"k":{"null":null},"k":{"i64":2}}}}}"#), ""),
+         // Not JSON, or not a request.
+@@ -290,6 +301,61 @@ fn hand_written_edge_cases_get_the_same_verdict_and_error() {
+     });
+ }
+ 
++/// A format with integer or byte keys reaches the field visitors'
++/// `visit_u64` and `visit_bytes`, which JSON never does. An index spec read
++/// that way gets the same verdict and error from both parsers, for declared
++/// and undeclared keys.
++#[test]
++fn integer_and_byte_field_keys_get_the_same_verdict_and_error() {
++    use serde::de::value::{Error, MapAccessDeserializer, MapDeserializer};
++    use serde::de::IntoDeserializer;
++    use serde::Deserialize;
++
++    use crate::index::{ArenaIndexSpec, IndexSpec};
++
++    /// Parses `{"edge_unique_equality": {fields..}}` with both parsers,
++    /// asserts they agree and returns the owned verdict.
++    fn parse<K>(fields: &[(K, &'static str)]) -> Result<IndexSpec, String>
++    where
++        K: Clone + for<'de> IntoDeserializer<'de, Error>,
++    {
++        let spec = || {
++            MapAccessDeserializer::new(MapDeserializer::<_, Error>::new(std::iter::once((
++                "edge_unique_equality",
++                MapDeserializer::<_, Error>::new(fields.iter().cloned()),
++            ))))
++        };
++        let owned = IndexSpec::deserialize(spec()).map_err(|error| error.to_string());
++        let bump = Bump::new();
++        let arena =
++            <ArenaIndexSpec<'_> as arena::ArenaDeserialize<'_>>::deserialize_in(&bump, spec())
++                .map(IntoOwned::into_owned)
++                .map_err(|error| error.to_string());
++        assert_eq!(arena, owned);
++        owned
++    }
++
++    let spec = IndexSpec::edge_unique_equality("R", "k");
++    assert_eq!(parse(&[(0_u64, "R"), (1, "k")]), Ok(spec.clone()));
 +    assert_eq!(
-+        published,
-+        [1, 1, 1],
-+        "the add and each rewrite commit separately, in queue order"
++        parse(&[(b"label".as_slice(), "R"), (b"property".as_slice(), "k")]),
++        Ok(spec)
 +    );
-     assert_eq!(
-         reads(),
-         2,
++    assert_eq!(
++        parse(&[(0_u64, "R"), (1, "k"), (2, "x")]),
++        Err("invalid value: integer `2`, expected field index 0 <= i < 2".to_owned())
++    );
++    assert_eq!(
++        parse(&[(b"label".as_slice(), "R"), (b"unique".as_slice(), "x")]),
++        Err("unknown field `unique`, expected `label` or `property`".to_owned())
++    );
++    // A key that is not UTF-8 is named lossily, as serde_derive names it.
++    assert_eq!(
++        parse(&[(b"\xff".as_slice(), "x")]),
++        Err("unknown field `\u{fffd}`, expected `label` or `property`".to_owned())
++    );
++}
++
+ #[test]
+ fn invalid_utf8_is_rejected_by_every_entry_point() {
+     let body = |bytes: &[u8]| {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1391** (2026-12-09): Release Docker v0.0.22 and CLI 3.10.0 (@xav-db)
 - **PR #1390** (2026-12-08): Give text index builds and queued text publication their own batch limits (@xav-db)
 - **PR #1389** (2026-12-08): Lease a million node and edge IDs at a time (@xav-db)
+- **PR #1388** (2026-12-09): Stop intersecting search results with index sets in filters (@matthewsanetra)
 - **PR #1387** (2026-12-08): Let a writer flush its memtable before it hands off (@xav-db)
-- **PR #1385** (2026-12-07): Stop write-transaction index memberships from depending on the whole label row (@xav-db)
-- **PR #1384** (2026-12-05): Fail native division by zero and non-finite results with arithmetic_error (@xav-db)
-- **PR #1383** (2026-12-04): Return 400 type_error and arithmetic_error for per-row evaluation failures (@xav-db)
+- **PR #1386** (2026-12-09): Borrow slot and parameter bases for Cypher property and index access (@xav-db)
 
 ---
 
@@ -2606,57 +3772,54 @@ matching narrow text limits and ass
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Give text index builds and queued text publication their own batch limits
+## X. neo4j-migrate: keep watching mirrored index builds across restarts
 
 **RULE**:
-When implementing operations in `crates/db/src/config/search_index_backfill.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/neo4j-migrate/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1f7f5fc`: Give text index builds and queued text publication their own batch limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65493546`: neo4j-migrate: keep watching mirrored index builds across restarts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/db/src/config/search_index_backfill.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/neo4j-migrate/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Text steps and publication epochs are bound by per-step costs (a commit
-// that waits for durability, a split upload) rather than per-document work,
-// so text takes eight times the vector batch. At the vector batch, 200,000
-// short documents built in 117 s and queued publication drained 2,500
-// documents a second; at these limits, 55 s and 11,000 a second, on S3.
-const DEFAULT_TEXT_BATCH_ENTITIES: usize = 4_096;
-const DEFAULT_TEXT_INPUT_BYTES: u64 = 32 * 1024 * 1024;
-const DEFAULT_TEXT_OUTPUT_OPERATIONS: u64 = 262_144;
-const DEFAULT_TEXT_OUTPUT_BYTES: u64 = 32 * 1024 * 1024;
-    text_batch: SearchIndexBatchLimits,
-            batch: limits.text_batch,
-    /// Returns the maximum source bytes one flush epoch reads.
-    pub const fn max_batch_input_bytes(self) -> NonZeroU64 {
-        self.batch.max_input_bytes
-    }
+one waits. `run` exits 0 only when the migration is finished: without
+`--follow`, caught up with every mirrored index build finished; with
+`--follow`, stopped after cutover (builds still running are left to
+`finalize`). Any earlier stop, such as a SIGTERM from a node drain, exits 75
+so the Job restarts it.
+   It logs any mirrored index build still running.
+5. Run `helix-neo4j-migrate finalize`. It first waits for the mirrored index
+   builds the checkpoint lists (aborting any blocked by source data). While
+   replay runs, mirrored uniqueness constraints are non-unique indexes,
+   because one Neo4j transaction can move a unique value between nodes. This
+   step then makes them unique. It is safe to rerun.
+Mirrored index builds are recorded in the checkpoint, and every run (and
+`finalize`) watches the unfinished ones from its start. A build that blocks
+on such data is aborted with an error log, after a restart before replay
+resumes.
+Every value must be at least 1; zero is refused before the run starts.
 
-    ///
-    /// Text uses `batch` too until [`Self::try_with_text_batch`] gives it its
-    /// own limits, as the default does.
-        Self {
-            batch,
-            text_batch: batch,
-            edge_property_read_batch,
-            text_artifacts,
-            text_compaction,
-            vector_build_cache_bytes: default_vector_build_cache_bytes(
-       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            batch: limits.batch,
+one waits. `run` exits 0 only when the migration is finished (without
+`--follow`: caught up; with `--follow`: stopped after cutover). Any earlier
+stop, such as a SIGTERM from a node drain, exits 75 so the Job restarts it.
+5. Run `helix-neo4j-migrate finalize`. While replay runs, mirrored uniqueness
+   constraints are non-unique indexes, because one Neo4j transaction can move
+   a unique value between nodes. This step makes them unique. It is safe to
+   rerun.
+A mirrored index build that blocks on such data is aborted with an error log.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1f7f5fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65493546` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

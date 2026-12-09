@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T22:20:38.864Z",
+  "last_updated": "2026-12-09T22:31:33.822Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -215,14 +215,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8-27b",
-      "content_hash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
-      "verified_at": "2026-12-05T06:08:45.547Z",
+      "content_hash": "ded8abc6ae996e1a76f79ed0867d9be939564a47b93243ccc2b3b6cabae49758",
+      "verified_at": "2026-12-09T22:31:17.973Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T06:08:45.547Z"
+      "last_updated": "2026-12-09T22:31:17.973Z"
     },
     "black-forest-labs/FLUX.1-dev": {
       "repository": "black-forest-labs/FLUX.1-dev",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
-      "verified_at": "2026-12-08T21:46:38.938Z",
+      "content_hash": "378ac294443be246e952bb99f99db00619370d735757c400d34fcec3c2b6b354",
+      "verified_at": "2026-12-09T22:31:33.822Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:46:38.938Z"
+      "last_updated": "2026-12-09T22:31:33.822Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -8886,14 +8886,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cloudwego-volo",
-      "content_hash": "c4d351d0d2aeda188349b4e0241c61def0f83c13ce5631e29d0e753d242cf749",
-      "verified_at": "2026-11-26T01:17:52.083Z",
+      "content_hash": "b0676d1c6ea3b06ffc69253211bc40d51e6d059dd13aa442ec824a34d7aca8c6",
+      "verified_at": "2026-12-09T22:31:20.048Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T01:17:52.083Z"
+      "last_updated": "2026-12-09T22:31:20.048Z"
     },
     "itinance/react-native-fs": {
       "repository": "itinance/react-native-fs",

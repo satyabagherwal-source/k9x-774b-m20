@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T22:20:46.940Z",
+  "last_updated": "2026-12-09T22:31:40.174Z",
   "directives": [
     {
       "id": "CD-001",
@@ -128961,6 +128961,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D16E5D-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-CY01",
+      "directive_title": "address RustSec advisories and prepare volo-http 0.6.0",
+      "source_repo": "cloudwego/volo",
+      "source_commit": "3b5c1d63",
+      "staged_file": "11_INBOX/candidate-directives/CD-CY01-address-rustsec-advisories-and-prepare-volo-http-0-6-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D8MF",
+      "directive_title": "keep watching mirrored index builds across restarts",
+      "source_repo": "HelixDB/helix-db",
+      "source_commit": "7c9874a0",
+      "staged_file": "11_INBOX/candidate-directives/CD-D8MF-keep-watching-mirrored-index-builds-across-restarts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DBY6",
+      "directive_title": "deps): address RustSec advisories and prepare volo-http 0.6.0",
+      "source_repo": "cloudwego-volo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DBY6-deps-address-rustsec-advisories-and-prepare-volo-http-0-6-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DDAJ",
+      "directive_title": "neo4j-migrate: keep watching mirrored index builds across restarts",
+      "source_repo": "helixdb-helix-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DDAJ-neo4j-migrate-keep-watching-mirrored-index-builds-across-restarts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
     }
   ]
 }

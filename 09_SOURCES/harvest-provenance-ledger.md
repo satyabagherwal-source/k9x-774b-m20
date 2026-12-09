@@ -17677,3 +17677,6 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `d5c17289` | Multi-dimensional audit evidence | 2026-12-09T22:08:35.487Z |
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-09T22:20:22.229Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `a4bc5c5c` | Multi-dimensional audit evidence | 2026-12-09T22:20:38.854Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-09T22:31:17.965Z |
+| `learn-github-cloudwego-volo` | `https://github.com/cloudwego/volo` | `3b5c1d63` | Multi-dimensional audit evidence | 2026-12-09T22:31:19.967Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `7c9874a0` | Multi-dimensional audit evidence | 2026-12-09T22:31:33.813Z |

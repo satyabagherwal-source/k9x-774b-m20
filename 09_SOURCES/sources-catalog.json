@@ -205,8 +205,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
     "sourceVersion": "hf-qwen-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "bae88d552f2ca59c033dddb57cb6d0aef358843cb65b94e998499df80208b819",
-    "lastHarvestedAt": "2026-12-05T06:08:45.539Z",
+    "contentHash": "ded8abc6ae996e1a76f79ed0867d9be939564a47b93243ccc2b3b6cabae49758",
+    "lastHarvestedAt": "2026-12-09T22:31:17.965Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-27b"
   },
   "hf-black-forest-labs-flux.1-dev": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "6193ac34",
+    "sourceVersion": "7c9874a0",
     "license": "Apache-2.0",
-    "contentHash": "4333fb27139915356c622f0b0a90b7bf1c424ac6544a6a2eddc72920237660ae",
-    "lastHarvestedAt": "2026-12-08T21:46:38.931Z",
+    "contentHash": "378ac294443be246e952bb99f99db00619370d735757c400d34fcec3c2b6b354",
+    "lastHarvestedAt": "2026-12-09T22:31:33.813Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -5843,10 +5843,10 @@
     "repository": "cloudwego/volo",
     "platform": "github",
     "sourceUrl": "https://github.com/cloudwego/volo",
-    "sourceVersion": "ac6adcc6",
+    "sourceVersion": "3b5c1d63",
     "license": "Apache-2.0",
-    "contentHash": "c4d351d0d2aeda188349b4e0241c61def0f83c13ce5631e29d0e753d242cf749",
-    "lastHarvestedAt": "2026-11-26T01:17:52.068Z",
+    "contentHash": "b0676d1c6ea3b06ffc69253211bc40d51e6d059dd13aa442ec824a34d7aca8c6",
+    "lastHarvestedAt": "2026-12-09T22:31:19.967Z",
     "learningId": "learn-github-cloudwego-volo"
   },
   "itinance-react-native-fs": {
