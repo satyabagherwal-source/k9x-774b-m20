@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261208-ZF6I",
-    "timestamp": "2026-12-08T06:41:22.074Z",
-    "repository": "zoontek/react-native-bootsplash",
-    "learningId": "learn-github-zoontek-react-native-bootsplash",
-    "contentHash": "0b3fd0eda08f913406b470dea701df991051dc28df36a67abd0bab71146f5fb6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261208-CL4J",
-    "timestamp": "2026-12-08T06:51:36.307Z",
-    "repository": "ornith-ai/Ornith-1.5-122B",
-    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-    "contentHash": "550d2df82dfc83132899b2349452d06e928aeb16965e50d3a84e70a8314fdb44",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261208-CT2F",
     "timestamp": "2026-12-08T06:51:46.599Z",
     "repository": "zarf-dev/zarf",
@@ -7490,6 +7460,36 @@
     "repository": "SeekStorm/SeekStorm",
     "learningId": "learn-github-seekstorm-seekstorm",
     "contentHash": "704431a5960844109ef73a56156867aedbeab01a895e9ffed855eecbc6a3c1d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-XY2S",
+    "timestamp": "2026-12-09T20:27:42.148Z",
+    "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+    "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+    "contentHash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-Y121",
+    "timestamp": "2026-12-09T20:27:46.009Z",
+    "repository": "embassy-rs/embassy",
+    "learningId": "learn-github-embassy-rs-embassy",
+    "contentHash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

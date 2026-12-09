@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:14:49.253Z",
-  "total_cycles_completed": 16635,
-  "total_learnings_persisted": 16635,
-  "total_rules_promoted": 14314,
+  "last_updated": "2026-12-09T20:27:46.023Z",
+  "total_cycles_completed": 16637,
+  "total_learnings_persisted": 16637,
+  "total_rules_promoted": 14315,
   "history": [
-    {
-      "timestamp": "2026-12-09T05:52:06.202Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T05:52:08.474Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T06:03:25.651Z",
       "repository": "sensenova/SenseNova-Loop-9B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-09T20:14:49.253Z",
       "repository": "SeekStorm/SeekStorm",
       "learningId": "learn-github-seekstorm-seekstorm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:27:42.165Z",
+      "repository": "sliderforthewin/Looped-Qwen3.8-27B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T20:27:46.023Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

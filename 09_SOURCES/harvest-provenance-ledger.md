@@ -17650,3 +17650,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-12-09T20:14:34.695Z |
 | `learn-github-seekstorm-seekstorm` | `https://github.com/SeekStorm/SeekStorm` | `65519316` | Multi-dimensional audit evidence | 2026-12-09T20:14:49.248Z |
 | `learn-dom-d-6ce4ce3c` | `project://hf-nanbeige-nanbeige4.3-3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | 2026-12-09T20:15:22.410Z |
+| `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-09T20:27:42.154Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `1a3adfd4` | Multi-dimensional audit evidence | 2026-12-09T20:27:46.015Z |

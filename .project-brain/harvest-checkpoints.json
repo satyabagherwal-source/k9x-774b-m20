@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T20:14:49.256Z",
+  "last_updated": "2026-12-09T20:27:46.028Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
-      "verified_at": "2026-12-08T12:31:44.283Z",
+      "content_hash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
+      "verified_at": "2026-12-09T20:27:46.027Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:31:44.283Z"
+      "last_updated": "2026-12-09T20:27:46.027Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -20766,14 +20766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-      "content_hash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
-      "verified_at": "2026-12-05T04:07:24.632Z",
+      "content_hash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
+      "verified_at": "2026-12-09T20:27:42.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T04:07:24.632Z"
+      "last_updated": "2026-12-09T20:27:42.170Z"
     },
     "ibm-granite/granite-docling-v2-2b": {
       "repository": "ibm-granite/granite-docling-v2-2b",

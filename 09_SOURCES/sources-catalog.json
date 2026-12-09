@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "be9c9ab6",
+    "sourceVersion": "1a3adfd4",
     "license": "Apache-2.0",
-    "contentHash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
-    "lastHarvestedAt": "2026-12-08T12:31:44.271Z",
+    "contentHash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
+    "lastHarvestedAt": "2026-12-09T20:27:46.015Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -13735,8 +13735,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
-    "lastHarvestedAt": "2026-12-05T04:07:24.621Z",
+    "contentHash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
+    "lastHarvestedAt": "2026-12-09T20:27:42.154Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b"
   },
   "hf-ibm-granite-granite-docling-v2-2b": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T20:15:25.210Z",
+  "last_updated": "2026-12-09T20:27:57.824Z",
   "total_records": 3742,
   "domains": {
     "A": {
@@ -11555,8 +11555,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "eac224c513b55e768633e567ca72fa4ab1dddc9ff1c31f837c641240b8e1f37b",
-      "created_at": "2026-12-08T12:31:45.072Z"
+      "content_hash": "34fb927b486224c10f015563b0049830f65588aee8aa989e2d3a8bc3e0fd26ab",
+      "created_at": "2026-12-09T20:27:46.837Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11600,8 +11600,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "1c0b1c2b402cc16fbe9c8b844c8f069733569321c6f337c2b66f5517c1685f22",
-      "created_at": "2026-12-08T12:32:03.399Z"
+      "content_hash": "83bce3391120f6a2d504c58cedea8a9a67bb7c28c0fdc89e63ebdbde6134ccc7",
+      "created_at": "2026-12-09T20:27:54.689Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -34872,8 +34872,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "5819df682f89bf0cd1ac9024f735f143a232cb4d7b23ced9e92943ea4cd24696",
-      "created_at": "2026-12-09T11:48:40.511Z"
+      "content_hash": "5b47f4a2024c8553c7b6e05fac33d8e87b983fba2e8c2234cbc7763473801035",
+      "created_at": "2026-12-09T20:27:57.824Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -52555,8 +52555,8 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-research-knowledge-intelligence-sliderfort.md",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-      "content_hash": "9524b886663d214942c34e9185de94d9c73dbd6e70d9fa8f8f9e76524d5acd49",
-      "created_at": "2026-12-05T04:07:24.967Z"
+      "content_hash": "ad888f7db8d57a877b36bdd7e47787e72b345a63d27831deb225d4deae5283b5",
+      "created_at": "2026-12-09T20:27:42.615Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -52615,8 +52615,8 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
-      "content_hash": "5428dfc1eae2c610784a90e03cfcb947f9320643a28bd43b6ac0524e9e46b8d5",
-      "created_at": "2026-12-05T04:07:38.717Z"
+      "content_hash": "0943eaaf3f0a725bab8ee5705bfb508359338df577b96c1defaaf6122fa3a916",
+      "created_at": "2026-12-09T20:27:55.886Z"
     },
     "DOM-D-CF919B8A": {
       "record_id": "DOM-D-CF919B8A",

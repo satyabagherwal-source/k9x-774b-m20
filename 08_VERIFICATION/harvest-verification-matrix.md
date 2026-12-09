@@ -17617,3 +17617,5 @@
 | `CYCLE-20261209-H2GZ` | `2026-12-09T20:14:34.691Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`c0211f72...`) |
 | `CYCLE-20261209-HDP8` | `2026-12-09T20:14:49.244Z` | `SeekStorm/SeekStorm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13219` | Yes (`704431a5...`) |
 | `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T20:15:22.410Z` | `hf-nanbeige-nanbeige4.3-3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6CE4CE3C` [Domain D] | Yes (`fb1a77e4...`) |
+| `CYCLE-20261209-XY2S` | `2026-12-09T20:27:42.148Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`39687eac...`) |
+| `CYCLE-20261209-Y121` | `2026-12-09T20:27:46.009Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13220` | Yes (`21866fde...`) |

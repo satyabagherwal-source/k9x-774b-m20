@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T20:15:22.474Z",
+  "updated_at": "2026-12-09T20:27:53.780Z",
   "stats": {
-    "total_discovered": 16487,
-    "approved_pending_harvest": 15672,
+    "total_discovered": 16488,
+    "approved_pending_harvest": 15673,
     "harvested_count": 0,
     "rejected_count": 815,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15642,
+      "COMMUNITY_AND_EXPERT": 15643,
       "OFFICIAL_DOCUMENTATION": 500,
       "STANDARDS_AND_SPECIFICATIONS": 208,
       "ENGINEERING_BLOGS": 8,
@@ -357039,6 +357039,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md",
         "fileName": "hf-nanbeige-nanbeige4.3-3b-learnings.md"
+      }
+    },
+    "SRC-E74A35AE6F01": {
+      "id": "SRC-E74A35AE6F01",
+      "url": "https://ci.embassy.dev/jobs/5deed6b9b73a",
+      "title": "https://ci.embassy.dev/jobs/5deed6b9b73a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T20:27:53.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
+        "fileName": "embassy-rs-embassy-learnings.md"
       }
     }
   }

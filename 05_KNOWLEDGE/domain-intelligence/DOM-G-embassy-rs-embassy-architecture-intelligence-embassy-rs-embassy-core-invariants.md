@@ -4,24 +4,24 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "be9c9ab6",
+  "source_version": "1a3adfd4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-08T12:31:44.699Z",
+  "timestamp": "2026-12-09T20:27:46.468Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `be9c9ab6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-08T12:31:44.699Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `1a3adfd4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T20:27:46.468Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs/embassy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:31:42.403Z  
+> **Harvest Timestamp**: 2026-12-09T20:27:44.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10196 stars
+- **Stars / Engagement**: 10204 stars
 
 ---
 
@@ -1461,13 +1461,11 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7787** (2026-12-08): **stm32: remove stm32-hrtim crate integration in favor of the new in-tree hrtim driver**
-  *Symptoms*: @usbalbin i'm removing the old driver in favor of the new driver you're working on.   The motivaiton is we want to do an embassy-stm32 release, and i'd like to avoid having two drivers for the same thing since it's confusing for the users. Also, it's not *that* disruptive since users can still use the `stm32-hrtim` crate directly. 
-  **Post-Mortem & Fix Analysis**:
-  > Makes sense. I'll try to make some examples soonish and ensure all things are working and reachable outside of embassy-stm32.
+- **Issue #7799** (2026-12-09): **embassy-usb: fix data byte alignment in block_device.rs test.**
+  *Symptoms*: I noticed I got [a flaky CI run](https://ci.embassy.dev/jobs/5deed6b9b73a) on an unrelated PR (#7788). CI passed and then I updated a commit to add an example and then an unrelated test failed in `embassy-usb`. After digging into it a little it looks like the test data in a test wasn't being created in with the `Aligned` function that guarantees N-block alignment. This seems to be flaky depending on where the compiler puts that array in the binary. Sometimes it's correctly 4-byte aligned, sometimes not. This should fix it in any case.
 
-- **Issue #7785** (2026-12-08): **Hrtim no ll**
-  *Symptoms*: This updates the fullbridge driver to fully use the TimingUnit API internally. The only remaining direct register accesses are for the master timer which is still todo. This also drops the low_level file and lets hrtim.rs consume its features
+- **Issue #7798** (2026-12-09): **msp: clean changelog for first release**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1484,232 +1482,1258 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b9201d9` (2026-12-07)
-**Commit Message**: fix(embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock
+### Incident Patch 1: `6a5e7873` (2026-12-08)
+**Commit Message**: crypto: add inline everywhere to workaround link failures on Windows.
 
-**File**: `embassy-nrf/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - added: nRF54L (secure): `config.grtc_reset_interrupts` clears GRTC compare interrupt enables and events at init, so compare interrupts left by the previous firmware (the GRTC survives a soft reset) cannot fire forever.
- - changed: `uarte`, `buffered_uarte`: `Config::baudrate` is a `u32` in bits per second, and the `Baudrate` enum is removed. Any baud rate up to 1 Mbaud can be used, and up to 4 Mbaud on nRF54L UARTE00. The constructors of `Uarte`, `UarteTx`, `UarteRx`, `BufferedUarte`, `BufferedUarteTx` and `BufferedUarteRx` return `Result<Self, uarte::ConfigError>`, and `set_baudrate` takes a `u32` and returns `Result<(), uarte::ConfigError>`.
- - fixed: `uarte`, `buffered_uarte`: on nRF54L, UARTE00 now runs at the configured baud rate when the CPU is at 64 or 128 MHz (#6214).
-+- fixed: `timer`: on nRF54L, TIMER00 now runs at the set frequency when the CPU is at 64 MHz. Its input frequency is read from `PLL.CURRENTFREQ` instead of being fixed at 128 MHz (#7630).
- - fixed: `buffered_uarte`: RX no longer hangs if interrupts are delayed while both halves of the RX buffer fill up (nRF52, nRF53, nRF91).
- - fixed: USB: clearing the halt of a bulk or interrupt endpoint that wasn't halted now resets its data toggle, so the next packet isn't lost.
- - fixed: USB: isochronous OUT endpoints now receive data. Before, selecting an alternate setting with one panicked, and reads never returned.
-```
+The windows linker doesn't remove unused functions by default, so an algo
+that's missing a driver fails the build, even if you never call the algo.
 
-**File**: `embassy-nrf/src/chips/nrf54l05_app.rs` (modified, +1/-1)
+`#[inline]` fixes this since the functions aren't emitted unless another
+crate calls them.
+
+**File**: `embassy-crypto/src/aes.rs` (modified, +41/-0)
 ```diff
-@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
- impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
- impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
+@@ -8,13 +8,15 @@
+ use crate::Error;
+ use crate::driver::{self, InOutBuf};
  
--impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
-+impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
- impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
- impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
- impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
-```
-
-**File**: `embassy-nrf/src/chips/nrf54l10_app.rs` (modified, +1/-1)
-```diff
-@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
- impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
- impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
- 
--impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
-+impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
- impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
- impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
- impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
-```
-
-**File**: `embassy-nrf/src/chips/nrf54l15_app.rs` (modified, +1/-1)
-```diff
-@@ -684,7 +684,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
- impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
- impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
- 
--impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
-+impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
- impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
- impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
- impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
-```
-
-**File**: `embassy-nrf/src/chips/nrf54lm20_app.rs` (modified, +1/-1)
-```diff
-@@ -763,7 +763,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
- impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
- impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
- 
--impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
-+impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
- impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
- impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
- impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
-```
-
-**File**: `embassy-nrf/src/chips/nrf54lm20b_app.rs` (modified, +1/-1)
-```diff
-@@ -763,7 +763,7 @@ impl_ppi_group!(PPI20_GROUP5, DPPIC20, 5);
- impl_ppi_group!(PPI30_GROUP0, DPPIC30, 0);
- impl_ppi_group!(PPI30_GROUP1, DPPIC30, 1);
- 
--impl_timer!(TIMER00, TIMER00, TIMER00, 6, F128MHz);
-+impl_timer!(TIMER00, TIMER00, TIMER00, 6, crate::timer::mcu_frequency());
- impl_timer!(TIMER10, TIMER10, TIMER10, 8, F32MHz);
- impl_timer!(TIMER20, TIMER20, TIMER20, 6, F16MHz);
- impl_timer!(TIMER21, TIMER21, TIMER21, 6, F16MHz);
-```
-
-**File**: `embassy-nrf/src/timer.rs` (modified, +21/-7)
-```diff
-@@ -17,7 +17,7 @@ use crate::ppi::{Event, Task};
- pub(crate) trait SealedInstance {
-     /// The number of CC registers this instance has.
-     const CCS: usize;
--    const INPUT_FREQUENCY: Frequency;
-+    fn input_frequency() -> Frequency;
-     fn regs() -> pac::timer::Timer;
++#[inline]
+ fn check_blocks(len: usize) -> Result<(), Error> {
+     if len % 16 != 0 {
+         return Err(Error::InvalidInput);
+     }
+     Ok(())
  }
  
-@@ -32,13 +32,17 @@ pub trait Instance: SealedInstance + PeripheralType + 'static + Send {
- pub trait ExtendedInstance: Instance {}
++#[inline]
+ fn inout<'i, 'o>(input: &'i [u8], output: &'o mut [u8]) -> Result<InOutBuf<'i, 'o, u8>, Error> {
+     InOutBuf::new(input, output).map_err(|_| Error::InvalidInput)
+ }
+@@ -39,44 +41,51 @@ macro_rules! impl_ecb {
+             pub const BLOCK_SIZE: usize = 16;
  
- macro_rules! impl_timer {
--    (
--        $type:ident, $pac_type:ident, $irq:ident,
--        $ccs:literal, $freq:ident
--    ) => {
-+    ($type:ident, $pac_type:ident, $irq:ident, $ccs:literal, $freq:ident) => {
-+        impl_timer!($type, $pac_type, $irq, $ccs, crate::timer::Frequency::$freq);
-+    };
-+
-+    ($type:ident, $pac_type:ident, $irq:ident, $ccs:literal, $freq:expr) => {
-         impl crate::timer::SealedInstance for peripherals::$type {
-             const CCS: usize = $ccs;
--            const INPUT_FREQUENCY: crate::timer::Frequency = crate::timer::Frequency::$freq;
-+
-+            fn input_frequency() -> crate::timer::Frequency {
-+                $freq
-+            }
+             /// Initialize with `key`.
++            #[inline]
+             pub fn new(key: &[u8; $key_size]) -> Self {
+                 Self {
+                     ctx: driver::$drv::init(key),
+                 }
+             }
  
-             fn regs() -> pac::timer::Timer {
-                 unsafe { pac::timer::Timer::from_ptr(pac::$pac_type.as_ptr()) }
-@@ -64,6 +68,16 @@ macro_rules! impl_timer {
-     };
+             /// Encrypt one block in place.
++            #[inline]
+             pub fn encrypt_block(&self, block: &mut [u8; 16]) {
+                 driver::$drv::encrypt_blocks(&self.ctx, block.as_mut_slice().into());
+             }
+ 
+             /// Decrypt one block in place.
++            #[inline]
+             pub fn decrypt_block(&self, block: &mut [u8; 16]) {
+                 driver::$drv::decrypt_blocks(&self.ctx, block.as_mut_slice().into());
+             }
+ 
+             /// Encrypt a whole number of blocks in place.
++            #[inline]
+             pub fn encrypt_blocks(&self, blocks: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(blocks.len())?;
+                 driver::$drv::encrypt_blocks(&self.ctx, blocks.into());
+                 Ok(())
+             }
+ 
+             /// Decrypt a whole number of blocks in place.
++            #[inline]
+             pub fn decrypt_blocks(&self, blocks: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(blocks.len())?;
+                 driver::$drv::decrypt_blocks(&self.ctx, blocks.into());
+                 Ok(())
+             }
+ 
+             /// Encrypt a whole number of blocks from `input` to `output`.
++            #[inline]
+             pub fn encrypt_blocks_to(&self, input: &[u8], output: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(input.len())?;
+                 driver::$drv::encrypt_blocks(&self.ctx, inout(input, output)?);
+                 Ok(())
+             }
+ 
+             /// Decrypt a whole number of blocks from `input` to `output`.
++            #[inline]
+             pub fn decrypt_blocks_to(&self, input: &[u8], output: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(input.len())?;
+                 driver::$drv::decrypt_blocks(&self.ctx, inout(input, output)?);
+@@ -85,6 +94,7 @@ macro_rules! impl_ecb {
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -109,20 +119,23 @@ macro_rules! impl_cbc {
+             pub const IV_SIZE: usize = 16;
+ 
+             /// Initialize with `key` and `iv`.
++            #[inline]
+             pub fn new(key: &[u8; $key_size], iv: &[u8; 16]) -> Self {
+                 Self {
+                     ctx: driver::$drv::encrypt_init(key, iv),
+                 }
+             }
+ 
+             /// Encrypt a whole number of blocks in place.
++            #[inline]
+             pub fn encrypt(&mut self, blocks: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(blocks.len())?;
+                 driver::$drv::encrypt_blocks(&mut self.ctx, blocks.into());
+                 Ok(())
+             }
+ 
+             /// Encrypt a whole number of blocks from `input` to `output`.
++            #[inline]
+             pub fn encrypt_to(&mut self, input: &[u8], output: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(input.len())?;
+                 driver::$drv::encrypt_blocks(&mut self.ctx, inout(input, output)?);
+@@ -131,6 +144,7 @@ macro_rules! impl_cbc {
+         }
+ 
+         impl core::fmt::Debug for $enc {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($enc)).finish_non_exhaustive()
+             }
+@@ -151,20 +165,23 @@ macro_rules! impl_cbc {
+             pub const IV_SIZE: usize = 16;
+ 
+             /// Initialize with `key` and `iv`.
++            #[inline]
+             pub fn new(key: &[u8; $key_size], iv: &[u8; 16]) -> Self {
+                 Self {
+                     ctx: driver::$drv::decrypt_init(key, iv),
+                 }
+             }
+ 
+             /// Decrypt a whole number of blocks in place.
++            #[inline]
+             pub fn decrypt(&mut self, blocks: &mut [u8]) -> Result<(), Error> {
+                 check_blocks(blocks.len())?;
+                 driver::$drv::decrypt_blocks(&mut self.ctx, blocks.into());
+                 Ok(())
+             }
+ 
+             /// Decrypt a whole number of blocks from `input` to `output`.
++            #[inline]
+             pub fn decrypt_to(&mut self, input: &[u8], 
+```
+
+**File**: `embassy-crypto/src/chacha.rs` (modified, +17/-0)
+```diff
+@@ -8,6 +8,7 @@
+ use crate::Error;
+ use crate::driver::{self, InOutBuf};
+ 
++#[inline]
+ fn inout<'i, 'o>(input: &'i [u8], output: &'o mut [u8]) -> Result<InOutBuf<'i, 'o, u8>, Error> {
+     InOutBuf::new(input, output).map_err(|_| Error::InvalidInput)
+ }
+@@ -33,30 +34,35 @@ macro_rules! impl_stream {
+             pub const NONCE_SIZE: usize = 12;
+ 
+             /// Initialize with `key` and `nonce`, starting at block counter 0.
++            #[inline]
+             pub fn new(key: &[u8; 32], nonce: &[u8; 12]) -> Self {
+                 Self::with_counter(key, nonce, 0)
+             }
+ 
+             /// Initialize with `key` and `nonce`, starting at block `counter`.
++            #[inline]
+             pub fn with_counter(key: &[u8; 32], nonce: &[u8; 12], counter: u32) -> Self {
+                 Self {
+                     ctx: driver::$drv::init(key, nonce, counter),
+                 }
+             }
+ 
+             /// XOR the keystream into `buf`.
++            #[inline]
+             pub fn apply_keystream(&mut self, buf: &mut [u8]) {
+                 driver::$drv::apply_keystream(&mut self.ctx, buf.into());
+             }
+ 
+             /// XOR the keystream with `input`, writing the result to `output`.
++            #[inline]
+             pub fn apply_keystream_to(&mut self, input: &[u8], output: &mut [u8]) -> Result<(), Error> {
+                 driver::$drv::apply_keystream(&mut self.ctx, inout(input, output)?);
+                 Ok(())
+             }
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -86,20 +92,23 @@ macro_rules! impl_aead {
+             pub const TAG_SIZE: usize = 16;
+ 
+             /// Initialize with `key`.
++            #[inline]
+             pub fn new(key: &[u8; 32]) -> Self {
+                 Self {
+                     ctx: driver::$drv::init(key),
+                 }
+             }
+ 
+             /// Encrypt `buf` in place, authenticating it and `aad`, and return the tag.
++            #[inline]
+             pub fn encrypt(&self, nonce: &[u8; 12], aad: &[u8], buf: &mut [u8]) -> Result<[u8; 16], Error> {
+                 let mut tag = [0u8; 16];
+                 driver::$drv::encrypt(&self.ctx, nonce, aad, buf.into(), &mut tag)?;
+                 Ok(tag)
+             }
+ 
+             /// Encrypt `input` to `output`, authenticating it and `aad`, and return the tag.
++            #[inline]
+             pub fn encrypt_to(
+                 &self,
+                 nonce: &[u8; 12],
+@@ -115,13 +124,15 @@ macro_rules! impl_aead {
+             /// Verify `tag` over `buf` and `aad`, then decrypt `buf` in place.
+             ///
+             /// On [`Error::InvalidSignature`] the contents of `buf` are unspecified.
++            #[inline]
+             pub fn decrypt(&self, nonce: &[u8; 12], aad: &[u8], buf: &mut [u8], tag: &[u8; 16]) -> Result<(), Error> {
+                 driver::$drv::decrypt(&self.ctx, nonce, aad, buf.into(), tag)
+             }
+ 
+             /// Verify `tag` over `input` and `aad`, then decrypt `input` to `output`.
+             ///
+             /// On [`Error::InvalidSignature`] the contents of `output` are unspecified.
++            #[inline]
+             pub fn decrypt_to(
+                 &self,
+                 nonce: &[u8; 12],
+@@ -135,6 +146,7 @@ macro_rules! impl_aead {
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -217,30 +229,35 @@ impl ChaCha20Djb {
+     pub const NONCE_SIZE: usize = 8;
+ 
+     /// Initialize with `key` and `nonce`, starting at block counter 0.
++    #[inline]
+     pub fn new(key: &[u8; 32], nonce: &[u8; 8]) -> Self {
+         Self::with_counter(key, nonce, 0)
+     }
+ 
+     /// Initialize with `key` and `nonce`, starting at block `counter`.
++    #[inline]
+     pub fn with_counter(key: &[u8; 32], nonce: &[u8; 8], counter: u64) -> Self {
+         Self {
+             ctx: driver::ChaCha20DjbImpl::init(key, nonce, counter),
+         }
+     }
+ 
+     /// XOR the keystream into `buf`.
++    #[inline]
+     pub fn apply_keystream(&mut self, buf: &mut [u8]) {
+         driver::ChaCha20DjbImpl::apply_keystream(&mut self.ctx, buf.into());
+     }
+ 
+     /// XOR the keystream with `input`, writing the result to `output`.
++    #[inline]
+     pub fn apply_keystream_to(&mut self, input: &[u8], output: &mut [u8]) -> Result<(), Error> {
+         driver::ChaCha20DjbImpl::apply_keystream(&mut self.ctx, inout(input, output)?);
+         Ok(())
+     }
  }
  
-+/// The input frequency of a timer clocked from the MCU power domain, see [`crate::util::mcu_frequency`].
-+#[cfg(feature = "_nrf54l")]
-+pub(crate) fn mcu_frequency() -> Frequency {
-+    match crate::util::mcu_frequency() {
-+        128_000_000 => Frequency::F128MHz,
-+        64_000_000 => Frequency::F64MHz,
-+        _ => unreachable!(),
-+    }
-+}
-+
- /// Timer frequency
- #[repr(u8)]
- pub enum Frequency {
-@@ -148,7 +162,7 @@ impl<'d> Timer<'d> {
-         let this = Self {
-             r: regs,
-             ccs: T::CCS,
--            input_frequency: T::INPUT_FREQUENCY as u8,
-+            input_frequency: T::input_frequency() as u8,
-             _p: PhantomData,
-         };
+ impl core::fmt::Debug for ChaCha20Djb {
++    #[inline]
+     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+         f.debug_struct("ChaCha20Djb").finish_non_exhaustive()
+     }
+```
+
+**File**: `embassy-crypto/src/ct.rs` (modified, +4/-0)
+```diff
+@@ -3,6 +3,7 @@
+ /// Constant-time equality of two equal-length slices.
+ ///
+ /// Returns `false` if the lengths differ (the lengths are not secret).
++#[inline]
+ pub(crate) fn eq(a: &[u8], b: &[u8]) -> bool {
+     if a.len() != b.len() {
+         return false;
+@@ -15,6 +16,7 @@ pub(crate) fn eq(a: &[u8], b: &[u8]) -> bool {
+ }
  
+ /// Constant-time `a < b` for big-endian integers of equal width.
++#[inline]
+ pub(crate) fn lt(a: &[u8], b: &[u8]) -> bool {
+     debug_assert_eq!(a.len(), b.len());
+     // Compute `a - b` from the least significant byte; the final borrow is the result.
+@@ -27,6 +29,7 @@ pub(crate) fn lt(a: &[u8], b: &[u8]) -> bool {
+ }
+ 
+ /// Constant-time check that all bytes are zero.
++#[inline]
+ pub(crate) fn is_zero(a: &[u8]) -> bool {
+     let mut acc = 0u8;
+     for x in a {
+@@ -36,6 +39,7 @@ pub(crate) fn is_zero(a: &[u8]) -> bool {
+ }
+ 
+ /// Overwrite `buf` with zeros in a way the compiler cannot optimize away.
++#[inline]
+ pub(crate) fn zeroize(buf: &mut [u8]) {
+     for b in buf {
+         // SAFETY: `b` is a valid, aligned `&mut u8`.
+```
+
+**File**: `embassy-crypto/src/driver.rs` (modified, +13/-0)
+```diff
+@@ -22,6 +22,7 @@ pub enum Error {
+ }
+ 
+ impl Display for Error {
++    #[inline]
+     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+         f.write_str(match self {
+             Self::Unsupported => "Unsupported",
+@@ -54,6 +55,7 @@ pub struct InOutBuf<'inp, 'out, T> {
+ }
+ 
+ impl<'a, T> From<&'a mut [T]> for InOutBuf<'a, 'a, T> {
++    #[inline]
+     fn from(buf: &'a mut [T]) -> Self {
+         let p = buf.as_mut_ptr();
+         Self {
+@@ -67,6 +69,7 @@ impl<'a, T> From<&'a mut [T]> for InOutBuf<'a, 'a, T> {
+ 
+ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     /// Create an in/out buffer from separate input and output slices of equal length.
++    #[inline]
+     pub fn new(in_buf: &'inp [T], out_buf: &'out mut [T]) -> Result<Self, NotEqualError> {
+         if in_buf.len() != out_buf.len() {
+             return Err(NotEqualError);
+@@ -87,6 +90,7 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     /// `in_ptr` must be valid for reads and `out_ptr` for writes of `len`
+     /// elements for the respective lifetimes. They may be equal; otherwise the
+     /// regions must not overlap.
++    #[inline]
+     pub unsafe fn from_raw(in_ptr: *const T, out_ptr: *mut T, len: usize) -> Self {
+         Self {
+             in_ptr,
+@@ -97,16 +101,19 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     }
+ 
+     /// The input side.
++    #[inline]
+     pub fn get_in(&self) -> &[T] {
+         unsafe { core::slice::from_raw_parts(self.in_ptr, self.len) }
+     }
+ 
+     /// The output side.
++    #[inline]
+     pub fn get_out(&mut self) -> &mut [T] {
+         unsafe { core::slice::from_raw_parts_mut(self.out_ptr, self.len) }
+     }
+ 
+     /// Whether the input and output are the same buffer.
++    #[inline]
+     pub fn is_in_place(&self) -> bool {
+         core::ptr::eq(self.in_ptr, self.out_ptr)
+     }
+@@ -120,6 +127,7 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     /// # Safety
+     ///
+     /// The caller must not use both slices when [`is_in_place`](Self::is_in_place).
++    #[inline]
+     pub unsafe fn split(self) -> (&'inp [T], &'out mut [T]) {
+         unsafe {
+             (
+@@ -132,6 +140,7 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     /// Return the output slice, after copying the input into it when they differ.
+     ///
+     /// The natural entry point for drivers that only operate in place.
++    #[inline]
+     pub fn into_out_with_copied_in(self) -> &'out mut [T]
+     where
+         T: Copy,
+@@ -143,6 +152,7 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     }
+ 
+     /// Reborrow a sub-range of the buffer.
++    #[inline]
+     pub fn reborrow_range(&mut self, start: usize, end: usize) -> InOutBuf<'_, '_, T> {
+         assert!(start <= end && end <= self.len);
+         InOutBuf {
+@@ -154,16 +164,19 @@ impl<'inp, 'out, T> InOutBuf<'inp, 'out, T> {
+     }
+ 
+     /// Consume the buffer and return the raw pointers.
++    #[inline]
+     pub fn into_raw(self) -> (*const T, *mut T) {
+         (self.in_ptr, self.out_ptr)
+     }
+ 
+     /// Length of the buffer.
++    #[inline]
+     pub fn len(&self) -> usize {
+         self.len
+     }
+ 
+     /// Whether the buffer is empty.
++    #[inline]
+     pub fn is_empty(&self) -> bool {
+         self.len == 0
+     }
+```
+
+**File**: `embassy-crypto/src/ec.rs` (modified, +85/-0)
+```diff
+@@ -34,6 +34,7 @@ macro_rules! curve_api {
+         pub const COMPRESSED_SEC1_SIZE: usize = $n + 1;
+ 
+         /// Draw a scalar uniformly from `[1, n)` by rejection sampling.
++        #[inline]
+         fn random_nonzero_scalar() -> Result<$dscalar, Error> {
+             let mut k = $dscalar([0u8; $n]);
+             loop {
+@@ -46,6 +47,7 @@ macro_rules! curve_api {
+ 
+         /// Recover the affine point from a compressed SEC1 encoding
+         /// (`0x02 || x` or `0x03 || x`), checking that it is on the curve.
++        #[inline]
+         fn decompress(bytes: &[u8; $n + 1]) -> Result<$dpoint, Error> {
+             let y_is_odd = match bytes[0] {
+                 0x02 => false,
+@@ -57,20 +59,23 @@ macro_rules! curve_api {
+             driver::$arith::point_decompress(&x, y_is_odd).ok_or(Error::InvalidKey)
+         }
+ 
++        #[inline]
+         fn compress(p: &$dpoint) -> [u8; $n + 1] {
+             let mut out = [0u8; $n + 1];
+             out[0] = 0x02 | (p.y[$n - 1] & 1);
+             out[1..].copy_from_slice(&p.x);
+             out
+         }
+ 
++        #[inline]
+         fn checked_scalar(bytes: &[u8; $n]) -> Result<$dscalar, Error> {
+             if !ct::lt(bytes, &ORDER) {
+                 return Err(Error::InvalidKey);
+             }
+             Ok($dscalar(*bytes))
+         }
+ 
++        #[inline]
+         fn checked_nonzero_scalar(bytes: &[u8; $n]) -> Result<$dscalar, Error> {
+             if ct::is_zero(bytes) {
+                 return Err(Error::InvalidKey);
+@@ -95,46 +100,55 @@ macro_rules! curve_api {
+             pub const ZERO: Self = Self($dscalar([0u8; $n]));
+ 
+             /// Parse a big-endian scalar. Fails if it is not less than `n`.
++            #[inline]
+             pub fn from_bytes(bytes: &[u8; $n]) -> Result<Self, Error> {
+                 checked_scalar(bytes).map(Self)
+             }
+ 
+             /// The scalar as big-endian bytes.
++            #[inline]
+             pub fn to_bytes(&self) -> [u8; $n] {
+                 self.0.0
+             }
+ 
+             /// The scalar as big-endian bytes.
++            #[inline]
+             pub fn as_bytes(&self) -> &[u8; $n] {
+                 &self.0.0
+             }
+ 
+             /// The driver representation.
++            #[inline]
+             pub fn as_driver(&self) -> &$dscalar {
+                 &self.0
+             }
+ 
+             /// Whether the scalar is zero, in constant time.
++            #[inline]
+             pub fn is_zero(&self) -> bool {
+                 ct::is_zero(&self.0.0)
+             }
+ 
+             /// `self + other mod n`.
++            #[inline]
+             pub fn add(&self, other: &Self) -> Self {
+                 Self(driver::$arith::scalar_add(&self.0, &other.0))
+             }
+ 
+             /// `self - other mod n`.
++            #[inline]
+             pub fn sub(&self, other: &Self) -> Self {
+                 Self(driver::$arith::scalar_sub(&self.0, &other.0))
+             }
+ 
+             /// `self * other mod n`.
++            #[inline]
+             pub fn mul(&self, other: &Self) -> Self {
+                 Self(driver::$arith::scalar_mul(&self.0, &other.0))
+             }
+ 
+             /// `self^-1 mod n`, or `None` if `self` is zero.
++            #[inline]
+             pub fn invert(&self) -> Option<Self> {
+                 if self.is_zero() {
+                     return None;
+@@ -144,6 +158,7 @@ macro_rules! curve_api {
+         }
+ 
+         impl From<Scalar> for $dscalar {
++            #[inline]
+             fn from(s: Scalar) -> Self {
+                 s.0
+             }
+@@ -161,6 +176,7 @@ macro_rules! curve_api {
+ 
+         impl Point {
+             /// The base point `G`.
++            #[inline]
+             pub fn generator() -> Self {
+                 Self(driver::$arith::point_from_affine_unchecked(&$dpoint {
+                     x: $gx,
+@@ -169,17 +185,20 @@ macro_rules! curve_api {
+             }
+ 
+             /// The point at infinity.
++            #[inline]
+             pub fn identity() -> Self {
+                 Self(driver::$arith::point_identity())
+             }
+ 
+             /// Build a point from its coordinates, checking that it is on the curve.
++            #[inline]
+             pub fn from_xy(x: &[u8; $n], y: &[u8; $n]) -> Result<Self, Error> {
+                 Self::from_affine(&$dpoint { x: *x, y: *y })
+             }
+ 
+             /// Parse an uncompressed SEC1 encoding (`0x04 || x || y`), checking
+             /// that the point is on the curve.
++            #[inline]
+             pub fn from_sec1(bytes: &[u8; 2 * $n + 1]) -> Result<Self, Error> {
+                 if bytes[0] != 0x04 {
+                     return Err(Error::InvalidKey);
+@@ -193,24 +212,28 @@ macro_rules! curve_api {
+ 
+             /// Parse a compressed SEC1 encoding (`0x02 || x` or `0x03 || x`),
+             /// checking that the point is on the curve.
++            #[inline]
+             pub fn from_sec1_compressed(bytes: &[u8; $n + 1]) -> Result<Self, Error> {
+                 decompress(bytes).map(|
+```
+
+**File**: `embassy-crypto/src/ed25519.rs` (modified, +16/-0)
+```diff
+@@ -28,23 +28,27 @@ impl SigningKey {
+     pub const KEY_SIZE: usize = 32;
+ 
+     /// Generate a random signing key from [`driver::RngImpl`].
++    #[inline]
+     pub fn generate() -> Result<Self, Error> {
+         let mut k = Ed25519SecretKey([0u8; 32]);
+         RngImpl::fill_bytes(&mut k.0);
+         Ok(Self(k))
+     }
+ 
+     /// Load a signing key. Every 32-byte string is a valid seed.
++    #[inline]
+     pub fn from_bytes(bytes: &[u8; 32]) -> Self {
+         Self(Ed25519SecretKey(*bytes))
+     }
+ 
+     /// The seed bytes.
++    #[inline]
+     pub fn to_bytes(&self) -> [u8; 32] {
+         self.0.0
+     }
+ 
+     /// The corresponding verifying key.
++    #[inline]
+     pub fn verifying_key(&self) -> Result<VerifyingKey, Error> {
+         driver::Ed25519Impl::public_key(&self.0).map(VerifyingKey)
+     }
+@@ -53,18 +57,21 @@ impl SigningKey {
+     ///
+     /// Ed25519 signatures are deterministic: signing the same message twice
+     /// gives the same signature.
++    #[inline]
+     pub fn sign(&self, msg: &[u8]) -> Result<Signature, Error> {
+         driver::Ed25519Impl::sign(&self.0, msg).map(Signature)
+     }
+ }
+ 
+ impl Drop for SigningKey {
++    #[inline]
+     fn drop(&mut self) {
+         ct::zeroize(&mut self.0.0);
+     }
+ }
+ 
+ impl core::fmt::Debug for SigningKey {
++    #[inline]
+     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+         f.write_str("SigningKey(..)")
+     }
+@@ -83,21 +90,25 @@ impl VerifyingKey {
+     pub const KEY_SIZE: usize = 32;
+ 
+     /// Load a verifying key.
++    #[inline]
+     pub fn from_bytes(bytes: &[u8; 32]) -> Self {
+         Self(Ed25519PublicKey(*bytes))
+     }
+ 
+     /// The verifying key bytes.
++    #[inline]
+     pub fn to_bytes(&self) -> [u8; 32] {
+         self.0.0
+     }
+ 
+     /// The verifying key bytes.
++    #[inline]
+     pub fn as_bytes(&self) -> &[u8; 32] {
+         &self.0.0
+     }
+ 
+     /// The driver representation.
++    #[inline]
+     pub fn as_driver(&self) -> &Ed25519PublicKey {
+         &self.0
+     }
+@@ -107,6 +118,7 @@ impl VerifyingKey {
+     /// Fails with [`Error::InvalidSignature`] if the signature does not
+     /// verify, or with [`Error::InvalidKey`] if this key does not decode to
+     /// a point on the curve.
++    #[inline]
+     pub fn verify(&self, msg: &[u8], signature: &Signature) -> Result<(), Error> {
+         driver::Ed25519Impl::verify(&self.0, msg, &signature.0)
+     }
+@@ -125,21 +137,25 @@ impl Signature {
+     ///
+     /// Not validated here: an `R` that is not a point on the curve or an `S`
+     /// out of range are rejected by [`VerifyingKey::verify`].
++    #[inline]
+     pub fn from_bytes(bytes: &[u8; 64]) -> Self {
+         Self(Ed25519Signature(*bytes))
+     }
+ 
+     /// The signature bytes, `R || S`.
++    #[inline]
+     pub fn to_bytes(&self) -> [u8; 64] {
+         self.0.0
+     }
+ 
+     /// The signature bytes, `R || S`.
++    #[inline]
+     pub fn as_bytes(&self) -> &[u8; 64] {
+         &self.0.0
+     }
+ 
+     /// The driver representation.
++    #[inline]
+     pub fn as_driver(&self) -> &Ed25519Signature {
+         &self.0
+     }
+```
+
+**File**: `embassy-crypto/src/hash.rs` (modified, +19/-0)
+```diff
+@@ -29,25 +29,29 @@ macro_rules! impl_digest {
+             pub const OUTPUT_SIZE: usize = $size;
+ 
+             /// Start a new hash computation.
++            #[inline]
+             pub fn new() -> Self {
+                 Self {
+                     ctx: driver::$drv::init(),
+                 }
+             }
+ 
+             /// Absorb `data`.
++            #[inline]
+             pub fn update(&mut self, data: &[u8]) {
+                 driver::$drv::update(&mut self.ctx, data);
+             }
+ 
+             /// Finish the computation and return the digest.
++            #[inline]
+             pub fn finalize(self) -> [u8; $size] {
+                 let mut out = [0u8; $size];
+                 driver::$drv::finalize(self.ctx, &mut out);
+                 out
+             }
+ 
+             /// Compute the digest of `data` in one call.
++            #[inline]
+             pub fn digest(data: &[u8]) -> [u8; $size] {
+                 let mut h = Self::new();
+                 h.update(data);
+@@ -56,12 +60,14 @@ macro_rules! impl_digest {
+         }
+ 
+         impl Default for $name {
++            #[inline]
+             fn default() -> Self {
+                 Self::new()
+             }
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -96,18 +102,21 @@ macro_rules! impl_hmac {
+             pub const OUTPUT_SIZE: usize = $size;
+ 
+             /// Start a new MAC computation with `key`.
++            #[inline]
+             pub fn new(key: &[u8]) -> Self {
+                 Self {
+                     ctx: driver::$drv::init(key),
+                 }
+             }
+ 
+             /// Absorb `data`.
++            #[inline]
+             pub fn update(&mut self, data: &[u8]) {
+                 driver::$drv::update(&mut self.ctx, data);
+             }
+ 
+             /// Finish the computation and return the tag.
++            #[inline]
+             pub fn finalize(self) -> [u8; $size] {
+                 let mut out = [0u8; $size];
+                 driver::$drv::finalize(self.ctx, &mut out);
+@@ -118,6 +127,7 @@ macro_rules! impl_hmac {
+             ///
+             /// A truncated `tag` (shorter than the full tag) is compared against
+             /// the corresponding prefix; an empty one never verifies.
++            #[inline]
+             pub fn verify(self, tag: &[u8]) -> Result<(), crate::Error> {
+                 let out = self.finalize();
+                 if tag.is_empty() || tag.len() > out.len() || !crate::ct::eq(&out[..tag.len()], tag) {
+@@ -127,6 +137,7 @@ macro_rules! impl_hmac {
+             }
+ 
+             /// Compute the tag of `data` under `key` in one call.
++            #[inline]
+             pub fn mac(key: &[u8], data: &[u8]) -> [u8; $size] {
+                 let mut m = Self::new(key);
+                 m.update(data);
+@@ -135,6 +146,7 @@ macro_rules! impl_hmac {
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -347,19 +359,22 @@ macro_rules! impl_xof {
+ 
+         impl $name {
+             /// Start a new hash computation.
++            #[inline]
+             pub fn new() -> Self {
+                 Self {
+                     ctx: driver::$drv::init(),
+                 }
+             }
+ 
+             /// Absorb `data`.
++            #[inline]
+             pub fn update(&mut self, data: &[u8]) {
+                 driver::$drv::update(&mut self.ctx, data);
+             }
+ 
+             /// Finish absorbing, applying the padding, and return the reader
+             /// that output is squeezed from.
++            #[inline]
+             pub fn finalize(self) -> $reader {
+                 $reader {
+                     reader: driver::$drv::finalize(self.ctx),
+@@ -368,12 +383,14 @@ macro_rules! impl_xof {
+         }
+ 
+         impl Default for $name {
++            #[inline]
+             fn default() -> Self {
+                 Self::new()
+             }
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
+@@ -390,12 +407,14 @@ macro_rules! impl_xof {
+ 
+         impl $reader {
+             /// Squeeze the next `out.len()` bytes of output.
++            #[inline]
+             pub fn squeeze(&mut self, out: &mut [u8]) {
+                 driver::$drv::squeeze(&mut self.reader, out);
+             }
+         }
+ 
+         impl core::fmt::Debug for $reader {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($reader)).finish_non_exhausti
+```
+
+**File**: `embassy-crypto/src/hkdf.rs` (modified, +5/-0)
+```diff
+@@ -35,13 +35,15 @@ macro_rules! impl_hkdf {
+             /// Extract a pseudorandom key from `ikm` with `salt`.
+             ///
+             /// An empty `salt` is equivalent to the RFC's default of `PRK_SIZE` zeros.
++            #[inline]
+             pub fn new(salt: &[u8], ikm: &[u8]) -> Self {
+                 let (mut prk, hk) = Self::extract(salt, ikm);
+                 ct::zeroize(&mut prk);
+                 hk
+             }
+ 
+             /// Like [`new`](Self::new), also returning the pseudorandom key.
++            #[inline]
+             pub fn extract(salt: &[u8], ikm: &[u8]) -> ([u8; Self::PRK_SIZE], Self) {
+                 let prk = $hmac::mac(salt, ikm);
+                 let hk = Self { mac: $hmac::new(&prk) };
+@@ -51,6 +53,7 @@ macro_rules! impl_hkdf {
+             /// Skip the extract step, using `prk` as the pseudorandom key.
+             ///
+             /// Returns [`Error::InvalidKey`] if `prk` is shorter than `PRK_SIZE`.
++            #[inline]
+             pub fn from_prk(prk: &[u8]) -> Result<Self, Error> {
+                 if prk.len() < Self::PRK_SIZE {
+                     return Err(Error::InvalidKey);
+@@ -61,6 +64,7 @@ macro_rules! impl_hkdf {
+             /// Fill `okm` with output keying material bound to `info`.
+             ///
+             /// Returns [`Error::InvalidInput`] if `okm` is longer than `MAX_OUTPUT_SIZE`.
++            #[inline]
+             pub fn expand(&self, info: &[u8], okm: &mut [u8]) -> Result<(), Error> {
+                 if okm.len() > Self::MAX_OUTPUT_SIZE {
+                     return Err(Error::InvalidInput);
+@@ -82,6 +86,7 @@ macro_rules! impl_hkdf {
+         }
+ 
+         impl core::fmt::Debug for $name {
++            #[inline]
+             fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+                 f.debug_struct(stringify!($name)).finish_non_exhaustive()
+             }
 ```
 
 ---
 
-### Incident Patch 2: `7c3c3f3b` (2026-12-07)
-**Commit Message**: stm32/hrtim: fix counting mode
+### Incident Patch 2: `1a3adfd4` (2026-12-09)
+**Commit Message**: Merge pull request #7796 from usbalbin/hrtim-more-fixes
 
-**File**: `embassy-stm32/src/hrtim/timer_unit.rs` (modified, +1/-3)
+Hrtim more fixes
+
+**File**: `embassy-stm32/src/hrtim/fullbridge.rs` (modified, +3/-3)
 ```diff
-@@ -17,7 +17,6 @@ use crate::timer::low_level::OutputPolarity;
- #[derive(Clone, Copy)]
- pub struct Config {
-     /// Counting mode
--    #[cfg(not(hrtim_v1))]
-     pub counting_mode: CountingMode,
-     /// Timer operating mode
-     pub operating_mode: OperatingMode,
-@@ -69,7 +68,6 @@ pub struct Config {
- impl Default for Config {
-     fn default() -> Self {
-         Self {
--            #[cfg(not(hrtim_v1))]
-             counting_mode: CountingMode::Up,
-             operating_mode: OperatingMode::Continuous,
-             update_source: UpdateSource::RepetitionCounter,
-@@ -88,13 +86,13 @@ impl Default for Config {
+@@ -1,9 +1,9 @@
+ //! Fixed-frequency bridge converter driver.
+ 
+ use super::{Instance, Prescaler, TimingUnit};
+-use crate::hrtim::timer_unit::{CountingMode, DeadtimeConfig, OperatingMode, UpdateSource};
++use crate::hrtim::timing_unit::{CountingMode, DeadtimeConfig, OperatingMode, UpdateSource};
+ use crate::hrtim::{
+-    CompareRegister, CrossbarTriggerSource, HrPin1, HrPin2, Output, SubTimer, TimingUnitInstance, timer_unit,
++    CompareRegister, CrossbarTriggerSource, HrPin1, HrPin2, Output, SubTimer, TimingUnitInstance, timing_unit,
+ };
+ use crate::time::Hertz;
+ use crate::timer::low_level::OutputPolarity;
+@@ -29,7 +29,7 @@ impl<'d, H: Instance> FullBridgeConverter<'d, H> {
+         frequency: Hertz,
+     ) -> Self {
+         let config = {
+-            let mut cfg = timer_unit::Config::default();
++            let mut cfg = timing_unit::Config::default();
+             cfg.counting_mode = CountingMode::Up;
+             cfg.operating_mode = OperatingMode::Continuous;
+             cfg.update_source = UpdateSource::RepetitionCounter;
+```
+
+**File**: `embassy-stm32/src/hrtim/hrtim.rs` (modified, +56/-7)
+```diff
+@@ -54,10 +54,14 @@ impl From<FaultSamplingDiv> for stm32_metapac::hrtim::vals::Samplingdiv {
+     }
  }
  
- /// Timer counting mode
--#[cfg(not(hrtim_v1))]
++/// Config for the HRTIM block
+ #[non_exhaustive]
+ pub struct Config {
++    /// Fault sampling prescaler
+     pub fault_sampling_div: FaultSamplingDiv,
++    /// Config for each fault
+     pub fault_configs: [Option<FaultConfig>; FAULT_COUNT],
++    /// Fault when the core is halted
+     pub fault_when_halted: bool,
+ }
+ 
+@@ -373,30 +377,55 @@ impl<'d, H: Instance> Hrtim<'d, H> {
+ }
+ 
+ bitflags::bitflags! {
++    /// Set of faults
++    ///
++    /// This is used for for methods like [Common::get_fault_flags]
++    /// which may indicate multiple active faults
+     #[derive(Clone, Copy, PartialEq, Eq)]
+     pub struct Faults: u16 {
++        /// Fault 1
+         const FAULT1 = 1 << 0;
++        /// Fault 2
+         const FAULT2 = 1 << 1;
++        /// Fault 3
+         const FAULT3 = 1 << 2;
++        /// Fault 4
+         const FAULT4 = 1 << 3;
++        /// Fault 5
+         const FAULT5 = 1 << 4;
++        /// Fault 6
+         #[cfg(not(hrtim_v1))]
+         const FAULT6 = 1 << 5;
++        /// Fault 7
+         #[cfg(hrtim_g5)]
+         const FAULT7 = 1 << 6;
++        /// Fault 8
+         #[cfg(hrtim_g5)]
+         const FAULT8 = 1 << 7;
+-
++        /// System fault
++        ///
++        /// Can be triggered due to a halted core etc if
++        /// [Config::fault_when_halted] has been set
+         const SYSFAULT = 1 << 15;
+     }
+ 
++    /// Set of timing units
++    ///
++    /// This is used for methods like [Common::start_timers]
++    /// to select what set of timing units to start
+     #[derive(Clone, Copy, PartialEq, Eq)]
+     pub struct TimerIds: u8 {
++        /// Timing unit A
+         const TIMA = 1 << 0;
++        /// Timing unit B
+         const TIMB = 1 << 1;
++        /// Timing unit C
+         const TIMC = 1 << 2;
++        /// Timing unit D
+         const TIMD = 1 << 3;
++        /// Timing unit E
+         const TIME = 1 << 4;
++        /// Timing unit F
+         #[cfg(not(hrtim_v1))]
+         const TIMF = 1 << 5;
+     }
+@@ -409,6 +438,13 @@ impl Faults {
+         assert!(idx < FAULT_COUNT);
+         Faults::from_bits_retain(1 << idx)
+     }
++
++    /// Iterator over FLT1, FLT2, ... etc but not SYSFLT
++    ///
++    /// Each item is a typle with a zero based index and bool for indicating if the fault is set
++    pub(crate) fn numeric_faults(&self) -> impl Iterator<Item = (usize, bool)> {
++        (0..FAULT_COUNT).map(|n| (n, self.contains(Faults::from_fault_idx(n))))
++    }
+ }
+ 
+ impl TimerIds {
+@@ -428,6 +464,7 @@ pub struct Common<'d, H: Instance> {
+ }
+ 
+ impl<'d, H: Instance> Common<'d, H> {
++    /// Get active fault flags
+     pub fn get_fault_flags(&self) -> Faults {
+         let isr = H::regs().isr().read();
+ 
+@@ -451,8 +488,7 @@ impl<'d, H: Instance> Common<'d, H> {
+     pub fn clear_fault_flags(&self, faults_to_clear: Faults) {
+         // Write only register
+         H::regs().icr().write(|w| {
+-            for n in 0..FAULT_COUNT {
+-                let should_clear = faults_to_clear.contains(Faults::from_fault_idx(n));
++            for (n, should_clear) in faults_to_clear.numeric_faults() {
+                 w.set_flt(n, should_clear);
+             }
+ 
+@@ -463,8 +499,8 @@ impl<'d, H: Instance> Common<'d, H> {
+     /// Enable fault interrupts
+     pub fn enable_fault_interrupts(&mut self, faults_to_enable: Faults) {
+         H::regs().ier().modify(|w| {
+-            for n in 0..FAULT_COUNT {
+-                if faults_to_enable.contains(Faults::from_fault_idx(n)) {
++            for (n, should_enable) in faults_to_enable.numeric_faults() {
++                if should_enable {
+                     w.set_flt(n, true);
+                 }
+             }
+@@ -478,8 +514,8 @@ impl<'d, H: Instance> Common<'d, H> {
+     /// Disable fault interrupts
+     pub fn disable_fault_interrupts(&mut self, faults_to_disable: Faults) {
+         H::regs().ier().modify(|w| {
+-            for n in 0..FAULT_COUNT {
+-                if faults_to_disable.contains(Faults::from_fault_idx(n)) {
++            for (n, should_disable) in faults_to_disable.numeric_faults() {
++                if should_disable {
+                     w.set_flt(n, false);
+                 }
+             }
+@@ -530,4 +566,17 @@ impl<'d, H: Instance> Common<'d, H> {
+             }
+         });
+     }
++
++    /// Start multiple timers at the exact same time
++    ///
++    /// NOTE: the timers prescalers can not be changed once they have been started
++    pub fn start_timers(&mut self, timers: TimerIds) {
++        H::regs().mcr().modify(|w| {
++            for n in 0..TIMER_COUNT {
++                if timers.contains(TimerIds::from_idx(n)) {
++                    w.set_tcen(n, true);
++                }
++            }
++        });
++    }
+ }
+```
+
+**File**: `embassy-stm32/src/hrtim/mod.rs` (modified, +6/-8)
+```diff
+@@ -4,18 +4,18 @@ use embassy_hal_internal::PeripheralType;
+ 
+ mod bridge_converter;
+ mod fullbridge;
+-mod hrtim;
++pub mod hrtim;
+ mod resonant_converter;
+-mod timer_unit;
++pub mod timing_unit;
+ 
+ use core::marker::PhantomData;
+ 
+ pub use bridge_converter::BridgeConverter;
+ use embassy_hal_internal::Peri;
+ pub use fullbridge::FullBridgeConverter;
+-pub use hrtim::Hrtim;
++pub use hrtim::{Config, Hrtim};
+ pub use resonant_converter::ResonantConverter;
+-pub use timer_unit::{Config, TimingUnit};
++pub use timing_unit::TimingUnit;
+ 
+ use crate::gpio::{AfType, Flex, OutputType, Speed};
+ use crate::rcc::RccPeripheral;
+@@ -426,17 +426,15 @@ impl Prescaler {
+             Prescaler::Div128,
+         ]
+         .iter()
+-        .skip_while(|psc| **psc as u32 <= val)
+-        .next()
++        .find(|psc| **psc as u32 >= val)
+         .unwrap()
+     }
+ 
+     /// Compute the minimum prescaler for low resolution
+     pub fn compute_min_low_res(val: u32) -> Self {
+         *[Prescaler::Div32, Prescaler::Div64, Prescaler::Div128]
+             .iter()
+-            .skip_while(|psc| **psc as u32 <= val)
+-            .next()
++            .find(|psc| **psc as u32 >= val)
+             .unwrap()
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/hrtim/timing_unit.rs` (renamed, +16/-11)
+```diff
+@@ -4,7 +4,7 @@ use core::marker::PhantomData;
+ 
+ use super::{Instance, Prescaler};
+ use crate::gpio::Flex;
+-use crate::hrtim::hrtim::{Common, FAULT_COUNT};
++use crate::hrtim::hrtim::{Common, Faults};
+ use crate::hrtim::{
+     CompareRegister, CounterTriggerSource, CrossbarTriggerSource, FaultPolarity, HrPin1, HrPin2, Output, SubTimer,
+     TimerId, TimingUnitInstance,
+@@ -60,7 +60,7 @@ pub struct Config {
+     /// Fault to listen to
+     ///
+     /// This corresponds to the faults configured in [super::hrtim::Config::fault_configs]
+-    pub faults_enabled: [bool; FAULT_COUNT],
++    pub faults_enabled: Faults,
+     /// Lock fault configuration for this timing unit
+     pub fault_lock: bool,
+ 
+@@ -82,7 +82,7 @@ impl Default for Config {
+             idle_polarity_out2: OutputPolarity::ActiveHigh,
+             fault_polarity_out1: FaultPolarity::NoAction,
+             fault_polarity_out2: FaultPolarity::NoAction,
+-            faults_enabled: [false; _],
++            faults_enabled: Faults::empty(),
+             fault_lock: true,
+             deadtime: None,
+         }
+@@ -174,10 +174,12 @@ pub enum OutputState {
+     Run,
+ }
+ 
++/// Deadtime configuration
  #[derive(Clone, Copy, PartialEq, Eq)]
  #[cfg_attr(feature = "defmt", derive(defmt::Format))]
- pub enum CountingMode {
-     /// Up counting mode aka left aligned
-     Up,
-     /// Up-down counting mode aka center aligned
-+    #[cfg(not(hrtim_v1))]
-     UpDown {
-         /// Roll-over mode for register update
-         ///
+ pub struct DeadtimeConfig {
+     // TODO: Do falling, rising and signs etc
++    /// Period ticks worth of deadtime
+     pub ticks: u16,
+ }
+ 
+@@ -216,8 +218,8 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+         });
+ 
+         H::regs().tim(T::INDEX as _).flt().modify(|w| {
+-            for (n, f) in config.faults_enabled.into_iter().enumerate() {
+-                w.set_flten(n, f);
++            for (n, en) in config.faults_enabled.numeric_faults() {
++                w.set_flten(n, en);
+             }
+             w.set_fltlck(config.fault_lock);
+         });
+@@ -306,7 +308,7 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+         //#[cfg(not(stm32f334))]
+         let timer_f = H::frequency().0;
+ 
+-        let psc_min = (timer_f / f) / (u16::MAX as u32 / 32);
++        let psc_min = (timer_f / f).div_ceil(u16::MAX as u32 / 32);
+         let psc = compute_min_prescaler::<H>(psc_min);
+ 
+         let timer_f = 32 * u64::from(timer_f / psc as u32);
+@@ -316,18 +318,19 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+         self.set_period(per);
+     }
+ 
+-    /// Set the dead time as a proportion of max_duty
++    /// Set the dead time in unit of timer ticks for both edges
+     pub fn set_dead_time(&mut self, dead_time: u16) {
+         let regs = H::regs();
+ 
+         let tim_psc: Prescaler = regs.tim(self.index()).cr().read().ckpsc().into();
+ 
+         // The dead-time base clock runs 4 times slower than the hrtim base clock
+         // u9::MAX = 511
+-        let psc_min = (tim_psc as u32 * dead_time as u32) / (4 * 511);
++        let psc_min = (tim_psc as u32 * dead_time as u32).div_ceil(4 * 511);
+         let psc = compute_min_prescaler::<H>(psc_min);
+ 
+-        let dt_val = (psc as u32 * dead_time as u32) / (4 * tim_psc as u32);
++        let dt_val = (tim_psc as u32 * dead_time as u32) / (4 * psc as u32);
++        let dt_val = dt_val.min(511);
+ 
+         regs.tim(self.index()).dt().modify(|w| {
+             w.set_dtprsc(psc.into());
+@@ -406,7 +409,9 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+ 
+     /// Start timer
+     ///
+-    /// NOTE: prescaler can not be changes once the timer has been started
++    /// NOTE: prescaler can not be changes once the timer has been started.
++    ///
++    /// Use [Common::start_timers] to start multiple timers
+     pub fn start(&mut self, _common: &mut Common<'d, H>) {
+         H::regs().mcr().modify(|w| w.set_tcen(self.index(), true));
+     }
+@@ -506,7 +511,7 @@ pub trait AdvancedChannelMaster<H: Instance>: SealedAdvancedChannelMaster<H> {
+         //#[cfg(not(stm32f334))]
+         let timer_f = H::frequency().0;
+ 
+-        let psc_min = (timer_f / f) / (u16::MAX as u32 / 32);
++        let psc_min = (timer_f / f).div_ceil(u16::MAX as u32 / 32);
+         let psc = compute_min_prescaler::<H>(psc_min);
+ 
+         let timer_f = 32 * u64::from(timer_f / psc as u32);
 ```
 
 ---
 
-### Incident Patch 3: `55b1ec7c` (2026-12-07)
-**Commit Message**: stm32/hrtim: fix fault reg indices again
+### Incident Patch 3: `a425d970` (2026-12-09)
+**Commit Message**: stm32/hrtim: fix prescaler math
 
-**File**: `embassy-stm32/src/hrtim/hrtim.rs` (modified, +4/-4)
+**File**: `embassy-stm32/src/hrtim/mod.rs` (modified, +2/-4)
 ```diff
-@@ -298,7 +298,7 @@ impl<'d, H: Instance> Hrtim<'d, H> {
-             }),
-             #[cfg(hrtim_g5)]
-             6..=7 => H::regs().fltinr5().modify(|w| {
--                let n = n - 8;
-+                let n = n - 6;
-                 w.set_flte(n, true);
-                 w.set_fltf(n, cfg.filter.into());
-                 w.set_fltp(n, cfg.polarity == OutputPolarity::ActiveHigh);
-@@ -310,15 +310,15 @@ impl<'d, H: Instance> Hrtim<'d, H> {
+@@ -426,17 +426,15 @@ impl Prescaler {
+             Prescaler::Div128,
+         ]
+         .iter()
+-        .skip_while(|psc| **psc as u32 <= val)
+-        .next()
++        .find(|psc| **psc as u32 >= val)
+         .unwrap()
+     }
  
-         #[cfg(not(hrtim_v1))]
-         match n {
--            0..=4 => H::regs().fltinr3().modify(|w| {
-+            0..=3 => H::regs().fltinr3().modify(|w| {
-                 w.set_fltblke(n, cfg.blanking_source.is_some());
-                 if let Some(src) = cfg.blanking_source {
-                     w.set_fltblks(n, src == FaultBlankingSource::MovingWindow);
-                 }
-                 w.set_fltrstm(n, false);
-             }),
--            5..=FAULT_COUNT => H::regs().fltinr4().modify(|w| {
--                let n = n - 5;
-+            4..FAULT_COUNT => H::regs().fltinr4().modify(|w| {
-+                let n = n - 4;
-                 w.set_fltblke(n, cfg.blanking_source.is_some());
-                 if let Some(src) = cfg.blanking_source {
-                     w.set_fltblks(n, src == FaultBlankingSource::MovingWindow);
+     /// Compute the minimum prescaler for low resolution
+     pub fn compute_min_low_res(val: u32) -> Self {
+         *[Prescaler::Div32, Prescaler::Div64, Prescaler::Div128]
+             .iter()
+-            .skip_while(|psc| **psc as u32 <= val)
+-            .next()
++            .find(|psc| **psc as u32 >= val)
+             .unwrap()
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/hrtim/timing_unit.rs` (modified, +2/-2)
+```diff
+@@ -308,7 +308,7 @@ impl<'d, H: Instance> TimingUnit<'d, H> {
+         //#[cfg(not(stm32f334))]
+         let timer_f = H::frequency().0;
+ 
+-        let psc_min = (timer_f / f) / (u16::MAX as u32 / 32);
++        let psc_min = (timer_f / f).div_ceil(u16::MAX as u32 / 32);
+         let psc = compute_min_prescaler::<H>(psc_min);
+ 
+         let timer_f = 32 * u64::from(timer_f / psc as u32);
+@@ -511,7 +511,7 @@ pub trait AdvancedChannelMaster<H: Instance>: SealedAdvancedChannelMaster<H> {
+         //#[cfg(not(stm32f334))]
+         let timer_f = H::frequency().0;
+ 
+-        let psc_min = (timer_f / f) / (u16::MAX as u32 / 32);
++        let psc_min = (timer_f / f).div_ceil(u16::MAX as u32 / 32);
+         let psc = compute_min_prescaler::<H>(psc_min);
+ 
+         let timer_f = 32 * u64::from(timer_f / psc as u32);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7787** (2026-12-08): stm32: remove stm32-hrtim crate integration in favor of the new in-tree hrtim driver (@Dirbaio)
-- **PR #7785** (2026-12-08): Hrtim no ll (@usbalbin)
-- **PR #7784** (closed): stm32/exti: Return ExtiInputFuture from wait_for_xxx_edge methods directly (@msrd0)
-- **PR #7783** (2026-12-07): Hrtim int (@usbalbin)
-- **PR #7781** (2026-12-07): stm32: fix wait fn (@xoviat)
-- **PR #7776** (2026-12-07): feat(embassy-nrf): add stop bits, odd parity and data bits to UARTE config (@joelsa)
+- **PR #7799** (2026-12-09): embassy-usb: fix data byte alignment in block_device.rs test. (@XMCesari)
+- **PR #7798** (2026-12-09): msp: clean changelog for first release (@i509VCB)
+- **PR #7797** (2026-12-09): msp: allow publishing (@i509VCB)
+- **PR #7796** (2026-12-09): Hrtim more fixes (@usbalbin)
+- **PR #7795** (2026-12-09): rename: embassy-mspm0 -> embassy-msp (@i509VCB)
+- **PR #7794** (2026-12-09): stm32: crypto fixes, simplify usb double buffer.y (@Dirbaio)
 
 ---
 
@@ -1729,21 +2753,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock
+## X. crypto: add inline everywhere to workaround link failures on Windows.
 
 **RULE**:
-When implementing operations in `embassy-nrf/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-crypto/src/aes.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b9201d9`: embassy-nrf): read nRF54L TIMER00 input frequency from MCU clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a5e7873`: crypto: add inline everywhere to workaround link failures on Windows.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-nrf/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-crypto/src/aes.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- fixed: `timer`: on nRF54L, TIMER00 now runs at the set frequency when the CPU is at 64 MHz. Its input frequency is read from `PLL.CURRENTFREQ` instead of being fixed at 128 MHz (#7630).
+#[inline]
+#[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
+            #[inline]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1753,7 +2793,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b9201d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a5e7873` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

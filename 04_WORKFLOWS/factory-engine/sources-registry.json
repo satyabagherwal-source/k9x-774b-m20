@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T20:14:52.863Z",
-    "lastVerified": "2026-12-09T20:14:52.863Z",
+    "lastChecked": "2026-12-09T20:27:53.299Z",
+    "lastVerified": "2026-12-09T20:27:53.299Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -209,9 +209,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-09T14:21:30.786Z",
+    "lastChecked": "2026-12-09T20:27:48.436Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-09T14:21:30.786Z"
+    "lastVerified": "2026-12-09T20:27:48.436Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -234,9 +234,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-09T19:35:20.861Z",
+    "lastChecked": "2026-12-09T20:27:53.284Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-09T19:35:20.861Z"
+    "lastVerified": "2026-12-09T20:27:53.284Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1081,9 +1081,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-08T21:36:13.313Z",
+    "lastChecked": "2026-12-09T20:27:45.856Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-08T21:36:13.313Z"
+    "lastVerified": "2026-12-09T20:27:45.856Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -3854,9 +3854,9 @@
   "gorhom-react-native-bottom-sheet": {
     "name": "react-native-bottom-sheet",
     "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
-    "lastChecked": "2026-12-06T20:52:51.745Z",
+    "lastChecked": "2026-12-09T20:27:43.746Z",
     "revisionIdentifier": "9bfbeb52",
-    "lastVerified": "2026-12-06T20:52:51.745Z"
+    "lastVerified": "2026-12-09T20:27:43.746Z"
   },
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
@@ -3868,9 +3868,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-08T19:51:30.601Z",
+    "lastChecked": "2026-12-09T20:27:50.842Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-08T19:51:30.601Z"
+    "lastVerified": "2026-12-09T20:27:50.842Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -4997,14 +4997,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-08T12:31:42.403Z",
-    "lastVerified": "2026-12-08T12:31:42.403Z",
+    "lastChecked": "2026-12-09T20:27:44.037Z",
+    "lastVerified": "2026-12-09T20:27:44.037Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "81cc7e603de0e5f5fc35cfbaba277cb77a06ec011fab2a15b77fb324122eb08d",
+    "contentHash": "21866fdecb896ab68a4cc4f3632c046f09ad4bc146459d8c85deea1ea7e36d77",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -16175,12 +16175,12 @@
     "officialUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-05T04:07:23.537Z",
-    "lastVerified": "2026-12-05T04:07:23.537Z",
+    "lastChecked": "2026-12-09T20:27:41.023Z",
+    "lastVerified": "2026-12-09T20:27:41.023Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-    "contentHash": "177bc010ac38d52acf857d099b6b6421377ecc00f886e75da534216d442539cf",
+    "contentHash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T20:15:24.893Z",
+  "last_updated": "2026-12-09T20:27:57.445Z",
   "directives": [
     {
       "id": "CD-001",
@@ -123950,11 +123950,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-EGQT",
+      "id": "CD-Y9VH",
       "directive_title": "benchmark): accept PDF detail with hidden workspace status",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EGQT-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y9VH-benchmark-accept-pdf-detail-with-hidden-workspace-status.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-09",
@@ -128603,6 +128603,37 @@
       "source_repo": "seekstorm-seekstorm",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-92E289-fixed-geo-search-radius-filter-for-large.md",
+      "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-Y1ES",
+      "directive_title": "add inline everywhere to workaround link failures on Windows.",
+      "source_repo": "embassy-rs/embassy",
+      "source_commit": "1a3adfd4",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y1ES-add-inline-everywhere-to-workaround-link-failures-on-windows.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Y7GZ",
+      "directive_title": "crypto: add inline everywhere to workaround link failures on Windows.",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y7GZ-crypto-add-inline-everywhere-to-workaround-link-failures-on-windows.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-3A51AA",
+      "directive_title": "benchmark): accept PDF detail with hidden workspace status",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3A51AA-benchmark-accept-pdf-detail-with-hidden-.md",
       "staged_date": "2026-12-09"
     }
   ]
