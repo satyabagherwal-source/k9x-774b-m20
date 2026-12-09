@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-MU9B",
-    "timestamp": "2026-12-07T14:39:48.143Z",
-    "repository": "miso-belica/jusText",
-    "learningId": "learn-github-miso-belica-justext",
-    "contentHash": "e7206fb3de05717a2d9edd1bacaf1e73890d170b864c03807f51d6054e30977f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-N0DF",
-    "timestamp": "2026-12-07T14:39:56.067Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "3bbb16b540ad29216daab85beb96f1272d5bde2a427473a121c7ce24f0fa9767",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-0Q31",
-    "timestamp": "2026-12-07T14:50:35.917Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "9a0b8e26d28a46251dc74e90b1d912af3f6c57231bc60ecf01a2938506eaf839",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-0ROH",
-    "timestamp": "2026-12-07T14:50:37.985Z",
-    "repository": "scrapinghub/dateparser",
-    "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "e2884d043376b22bd1e7c51b3f844234122333b7b947813e21fd817cea8687d2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-0X3X",
     "timestamp": "2026-12-07T14:50:45.021Z",
     "repository": "prometheus/prometheus",
@@ -7490,6 +7430,66 @@
     "repository": "MetrolistGroup/Metrolist",
     "learningId": "learn-github-metrolistgroup-metrolist",
     "contentHash": "0b799ab473b39247ed721128f85e4f8e37e0d361fa3c4b623222cac82a421eb3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HLBV",
+    "timestamp": "2026-12-09T07:11:09.883Z",
+    "repository": "briaai/RMBG-3.0",
+    "learningId": "learn-huggingface-briaai-rmbg-3-0",
+    "contentHash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HR49",
+    "timestamp": "2026-12-09T07:11:17.385Z",
+    "repository": "yazinsai/OpenOats",
+    "learningId": "learn-github-yazinsai-openoats",
+    "contentHash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HTB5",
+    "timestamp": "2026-12-09T07:11:20.225Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-HXDS",
+    "timestamp": "2026-12-09T07:11:25.504Z",
+    "repository": "volcengine/OpenViking",
+    "learningId": "learn-github-volcengine-openviking",
+    "contentHash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

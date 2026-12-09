@@ -17446,3 +17446,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-09T07:00:27.193Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fbfb0473` | Multi-dimensional audit evidence | 2026-12-09T07:00:30.305Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `85c3967f` | Multi-dimensional audit evidence | 2026-12-09T07:00:34.208Z |
+| `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-09T07:11:09.889Z |
+| `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `b98897d3` | Multi-dimensional audit evidence | 2026-12-09T07:11:17.390Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `e167878a` | Multi-dimensional audit evidence | 2026-12-09T07:11:20.230Z |
+| `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `f7f75f32` | Multi-dimensional audit evidence | 2026-12-09T07:11:25.509Z |

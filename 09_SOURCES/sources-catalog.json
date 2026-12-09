@@ -1603,10 +1603,10 @@
     "repository": "volcengine/OpenViking",
     "platform": "github",
     "sourceUrl": "https://github.com/volcengine/OpenViking",
-    "sourceVersion": "efaf7442",
+    "sourceVersion": "f7f75f32",
     "license": "AGPL-3.0",
-    "contentHash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
-    "lastHarvestedAt": "2026-12-08T05:33:32.483Z",
+    "contentHash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
+    "lastHarvestedAt": "2026-12-09T07:11:25.509Z",
     "learningId": "learn-github-volcengine-openviking"
   },
   "saffsanity-sill": {
@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "487f4ec5",
+    "sourceVersion": "e167878a",
     "license": "Apache-2.0",
-    "contentHash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
-    "lastHarvestedAt": "2026-12-07T04:53:50.872Z",
+    "contentHash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
+    "lastHarvestedAt": "2026-12-09T07:11:20.230Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -12723,10 +12723,10 @@
     "repository": "yazinsai/OpenOats",
     "platform": "github",
     "sourceUrl": "https://github.com/yazinsai/OpenOats",
-    "sourceVersion": "286e6a23",
+    "sourceVersion": "b98897d3",
     "license": "MIT",
-    "contentHash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
-    "lastHarvestedAt": "2026-12-06T05:47:25.775Z",
+    "contentHash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
+    "lastHarvestedAt": "2026-12-09T07:11:17.390Z",
     "learningId": "learn-github-yazinsai-openoats"
   },
   "mdiri-ai-soduwork": {
@@ -12895,8 +12895,8 @@
     "sourceUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceVersion": "hf-briaai-rmbg-3.0",
     "license": "Open-Source",
-    "contentHash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
-    "lastHarvestedAt": "2026-12-04T17:52:11.342Z",
+    "contentHash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
+    "lastHarvestedAt": "2026-12-09T07:11:09.889Z",
     "learningId": "learn-huggingface-briaai-rmbg-3-0"
   },
   "hf-huggingfacetb-smolvlm2-256m-video-instruct": {

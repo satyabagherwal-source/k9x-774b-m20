@@ -4,22 +4,22 @@
 {
   "source_repository": "yazinsai/OpenOats",
   "source_url": "https://github.com/yazinsai/OpenOats",
-  "source_version": "286e6a23",
+  "source_version": "b98897d3",
   "license": "MIT",
-  "timestamp": "2026-12-06T05:47:26.066Z",
+  "timestamp": "2026-12-09T07:11:17.697Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yazinsai-openoats",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `286e6a23`).  
-> **License**: MIT | **Timestamp**: `2026-12-06T05:47:26.066Z`  
+> **Provenance**: Harvested from [yazinsai/OpenOats](https://github.com/yazinsai/OpenOats) (Revision: `b98897d3`).  
+> **License**: MIT | **Timestamp**: `2026-12-09T07:11:17.697Z`  
 > **Learning ID**: `learn-github-yazinsai-openoats`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yazinsai/OpenOats` (Commit: `286e6a23`)
+- **Target Repository**: `yazinsai/OpenOats` (Commit: `b98897d3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:47:24.274Z  
+> **Harvest Timestamp**: 2026-12-09T07:11:15.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A beautiful, minimal meeting recorder for Mac. Press Start, and after Stop you get Notes and a transcript in one markdown file. On-device, free and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2693 stars
+- **Stars / Engagement**: 2698 stars
 
 ---
 
@@ -64,7 +64,7 @@ public struct AnthropicNotes: NotesBackend {
 
     public init(_ setup: BackendSetup<NotesBackendType>, session: URLSession = URLSession(configuration: .ephemeral)) {
         address = setup.address ?? "https://api.anthropic.com"
-        model = setup.model ?? "claude-sonnet-4-5"
+        model = setup.model ?? "claude-sonnet-4-6"
         apiKey = setup.apiKey?.isEmpty == false ? setup.apiKey : nil
         contextTokens = setup.contextTokens
         client = CloudClient(backend: "Anthropic", session: session)
@@ -609,9 +609,10 @@ public struct AudioChunk: Sendable {
 }
 
 extension TrackAudio {
-    /// Writes the track as `.m4a` chunks of at most `maxSeconds` (AAC 32 kbps ≈ 14 MB/hour) into `directory`.
+    /// Writes the track as `.m4a` chunks of at most `maxSeconds` (AAC 32 kbps ≈ 14 MB/hour) into `directory`,
+    /// or lossless `.flac` (≈ 1 MB/minute of speech) for servers that don't take m4a.
     /// Each cut lands on the quietest 10 ms in the chunk's last 5 s (or last tenth for short chunks) so words aren't split.
-    public static func compressedChunks(of url: URL, maxSeconds: TimeInterval, in directory: URL) throws -> [AudioChunk] {
+    public static func compressedChunks(of url: URL, maxSeconds: TimeInterval, in directory: URL, flac: Bool = false) throws -> [AudioChunk] {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let limit = Int(maxSeconds * sampleRate)
         let window = min(Int(5 * sampleRate), limit / 10)
@@ -623,11 +624,13 @@ extension TrackAudio {
         func write(_ count: Int) throws {
             guard count > 0 else { return }
             if file == nil {
-                let chunk = AudioChunk(url: directory.appendingPathComponent("chunk-\(chunks.count).m4a"), offset: Double(consumed) / sampleRate)
+                let chunk = AudioChunk(url: directory.appendingPathComponent("chunk-\(chunks.count).\(flac ? "flac" : "m4a")"), offset: Double(consumed) / sampleRate)
                 chunks.append(chunk)
-                file = try AVAudioFile(forWriting: chunk.url, settings: [
-                    AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: sampleRate, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 32_000,
-                ], commonFormat: .pcmFormatFloat32, interleaved: false)
+                let encoding: [String: Any] = flac
+                    ? [AVFormatIDKey: kAudioFormatFLAC, AVEncoderBitDepthHintKey: 16]
+                    : [AVFormatIDKey: kAudioFormatMPEG4AAC, AVEncoderBitRateKey: 32_000]
+                file = try AVAudioFile(forWriting: chunk.url, settings: encoding.merging([AVSampleRateKey: sampleRate, AVNumberOfChannelsKey: 1]) { a, _ in a },
+                                       commonFormat: .pcmFormatFloat32, interleaved: false)
             }
             let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(count))!
             buffer.frameLength = AVAudioFrameCount(count)
@@ -898,11 +901,11 @@ public struct GeminiTranscription: TranscriptionBackend {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #788** (2026-12-05): **Recorder appends audio as it arrives so other apps can read a call live**
-  *Symptoms*: A companion app reading \`mic.pcm\` and \`system.pcm\` during a call was up to 2 s behind, because the Recorder held samples in memory and only wrote them on the 2 s flush timer.  Now \`append(_:)\` writes each chunk to the track file as soon as it arrives (a plain append, readable by other processes at once), and the fsync stays on the 2 s timer and at finish. Power-loss safety is unchanged. Crash and force-quit safety improve, since written audio no longer sits in process memory: the kill -9 test measured 0.05 s lost. A write error during append takes the same stop path as a failed flush.  ADR 0004 gets a short section on reading a Meeting while it records: the live-file format, which file names Processing uses, and that deleting a Meeting removes its whole folder.  New test \`writesEachChunkAsItArrivesWithoutWaitingForTheFlush\` sets a 1 h flush interval and checks a delivered chunk is already in \`mic.pcm\`; it fails before the change. \`swift test --filter OatsCoreTests\`: 147 tests pass (run with \`OATS_DEFAULTS_SUITE\` set so \`oats\` doesn't hit a Keychain prompt).
+- **Issue #792** (2026-12-07): **Cohere Transcribe 2 as a transcription Preset**
+  *Symptoms*: Adds **Cohere** to the transcription Presets (`cohere-transcribe-2.0` on `https://api.cohere.com/v2`), using the existing OpenAI-style backend.  Cohere's endpoint differs from OpenAI's in four ways, all handled when the model starts with `cohere-`: - No m4a: chunks upload as FLAC, 10 min each (~1 MB/min, under the 25 MB cap). - `language` is required: sends `auto` when none is set. - `timestamp_granularities[]` must be `word`. - `segments` comes back empty: segments are built from the word timings, split at sentence ends and pauses of 1 s or more.  Other OpenAI-style servers send the same request as before.  Tested: unit tests for the request and the word grouping, plus one live run of the backend against Cohere's API (FLAC upload, auto language, sentences with timings).
 
-- **Issue #787** (2026-12-02): **Keep the Meeting list highlight on the selected row when a notification opens the window**
-  *Symptoms*: Clicking a "Meeting file ready" notification sometimes opened the right Meeting but left the sidebar highlight on a different row.  The highlight was one view shared across rows via `matchedGeometryEffect`, sliding between them. When its slide was interrupted as the window opened, it stayed on the old row's frame. Now each selected row draws its own highlight, which fades between rows (as it already did with Reduce Motion), so it can't land on another row.  Couldn't reproduce the race deterministically; verified the installed build selects and highlights correctly from notification and direct opens.
+- **Issue #791** (2026-12-07): **Meeting list shows at most one hover highlight**
+  *Symptoms*: Selecting a meeting could leave the previous row grey. That grey was a stuck hover, not a second selection: each row kept its own hover flag, and macOS skips the mouse-exit event when the list moves under a cursor that isn't moving (for example, the scroll that follows a selection). #787 fixed the selection highlight only.  - The list now keeps a single hovered row id, so only one row can show the hover highlight. Hovering any row clears the stale one. - `build_swift_app.sh` deletes the installed app before copying the new one. Copying over a release build left its extra resource files in the bundle, which broke the signature, and the app wouldn't launch (launchd error 162).  Tested on the installed build: clicked through several rows and each time only the clicked row was highlighted.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -919,127 +922,70 @@ public struct GeminiTranscription: TranscriptionBackend {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `286e6a23` (2026-12-05)
-**Commit Message**: Recorder appends audio as it arrives so other apps can read a call live (#788)
+### Incident Patch 1: `8a35d1bf` (2026-12-07)
+**Commit Message**: Meeting list shows at most one hover highlight: the list tracks the hovered row, since a row's own hover flag stayed on when the list moved under a still cursor. Build script replaces the installed app instead of copying over it, which left stale files that broke its signature (#791)
 
-* Recorder appends each chunk to mic.pcm / system.pcm as it arrives and syncs to disk every 2 s as before, so other apps can read a call live; ADR 0004 notes the live-file contract
-
-* A failed live write waits for the next flush to stop the recording, so a startup failure can't also report a stop; ADR 0004 names the bare mic/system/mixed names Processing claims
-
-**File**: `OpenOats/Sources/OatsCore/Recorder.swift` (modified, +14/-7)
+**File**: `OpenOats/Sources/OpenOats/MeetingsWindow.swift` (modified, +5/-3)
 ```diff
-@@ -47,8 +47,8 @@ public enum RecorderError: LocalizedError {
-     }
- }
+@@ -11,6 +11,8 @@ struct MeetingsWindow: View {
+     @State private var problem: String?
+     @State private var dropping = false
+     @FocusState private var listFocused: Bool
++    // One hovered row for the whole list: a row's own hover flag stays on when the list moves under a still cursor.
++    @State private var hovered: String?
  
--/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), flushed every `flushInterval` seconds,
--/// so an abrupt end loses at most that much audio (ADR 0004).
-+/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), appended as audio arrives and synced to disk every
-+/// `flushInterval` seconds, so an abrupt end loses at most that much audio (ADR 0004).
- public final class Recorder: @unchecked Sendable {
-     public static let startMinimum: Int64 = 1_000_000_000
-     public static let warnBelow: Int64 = 500_000_000
-@@ -180,13 +180,15 @@ public final class Recorder: @unchecked Sendable {
-         let squares = chunk.samples.reduce(Float(0)) { $0 + Float($1) * Float($1) }
-         let level = min(1, (squares / Float(max(1, chunk.samples.count))).squareRoot() / 32768 * 25)
-         trackLevels.withLock { $0[chunk.track] = level }
-+        // A failed write keeps its samples pending; the next flush retries it and stops the recording if it fails again.
-+        try? write()
+     private var notesFolder: URL { model.settings.load().notesFolder }
+     private var selected: MeetingEntry? { entries.first { $0.id == model.selection } }
+@@ -92,8 +94,9 @@ struct MeetingsWindow: View {
      }
  
-     private func flush() {
-         guard !finished else { return }
-         let free = freeSpace(folder.url)
-         do {
--            try write()
-+            try sync()
-             if free < Self.stopBelow {
-                 try finish()
-                 onEvent(.stopped(folder, reason: "Recording stopped: the disk is almost full."))
-@@ -200,17 +202,22 @@ public final class Recorder: @unchecked Sendable {
+     private func row(_ entry: MeetingEntry, recent: Bool) -> some View {
+-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
++        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, hover: hovered == entry.id)
+             .id(entry.id)
++            .onHover { inside in if inside { hovered = entry.id } else if hovered == entry.id { hovered = nil } }
+             .onTapGesture { select(entry) }
+             .contextMenu { actions(entry) }
+             .accessibilityAction { select(entry) }
+@@ -197,7 +200,7 @@ struct MeetingRow: View {
+     let recent: Bool
+     let selected: Bool
+     let focused: Bool
+-    @State private var hover = false
++    let hover: Bool
+ 
+     var body: some View {
+         VStack(alignment: .leading, spacing: 3) {
+@@ -226,7 +229,6 @@ struct MeetingRow: View {
+             }
          }
-     }
- 
--    /// Appends pending samples to the track files and syncs them to disk.
-+    /// Appends pending samples to the track files, where other processes can read them at once.
-     private func write() throws {
-         for (track, var writer) in writers where !writer.pending.isEmpty {
-             try writer.pending.withUnsafeBufferPointer { try writer.handle.write(contentsOf: Data(buffer: $0)) }
--            try writer.handle.synchronize()
-             writer.written += writer.pending.count
-             writer.pending.removeAll(keepingCapacity: true)
-             writers[track] = writer
-         }
-     }
- 
-+    /// Writes what's pending and syncs the track files to disk, so they survive power loss.
-+    private func sync() throws {
-+        try write()
-+        try writers.values.forEach { try $0.handle.synchronize() }
-+    }
-+
-     private func finish() throws {
-         guard !finished else { return }
-         finished = true
-@@ -219,7 +226,7 @@ public final class Recorder: @unchecked Sendable {
-             writers.values.forEach { try? $0.handle.close() }
-             lock = nil
-         }
--        try write()
-+        try sync()
-         try folder.updateStatus {
-             $0.state = .processing
-             $0.endedAt = Date()
-@@ -249,7 +256,7 @@ public struct RecoveredMeeting: Sendable, Equatable {
- }
- 
- extension MeetingStore {
--    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last flushed
-+    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last written
-     /// sample, marks them Interrupted and moves them to `processing`. Skips Meetings another process is still recording.
-     public func recoverInterruptedMeetings() -> [RecoveredMeeting] {
-         list().compactMap { folder in
+         .contentShape(Rectangle())
+-        .onHover { hover = $0 }
+         .animation(Theme.fade, value: hover)
+         .animation(Theme.gentle, value: entry.state)
+         .accessibilityElement(children: .contain)
 ```
 
-**File**: `OpenOats/Tests/OatsCoreTests/RecorderTests.swift` (modified, +9/-0)
+**File**: `scripts/build_swift_app.sh` (modified, +2/-0)
 ```diff
-@@ -176,6 +176,15 @@ final class EventLog: @unchecked Sendable {
-         try recorder.stop()
-     }
- 
-+    @Test func writesEachChunkAsItArrivesWithoutWaitingForTheFlush() async throws {
-+        let recorder = try start(flushInterval: 3600)
-+        source.send(.mic, 100, seconds: 0.1, at: 0)
-+        try await waitFor { try samples(recorder.folder.micTrackURL).count == 1_600 }
-+
-+        #expect(try samples(recorder.folder.micTrackURL) == Array(repeating: 100, count: 1_600))
-+        try recorder.stop()
-+    }
-+
-     @Test func aCaptureThatFailsToStartLeavesNoMeeting() throws {
-         struct BrokenSource: CaptureSource {
-             func start(_ deliver: @escaping @Sendable (CapturedAudio) -> Void) throws { throw FakeError() }
-```
-
-**File**: `docs/adr/0004-crash-safe-recording.md` (modified, +4/-0)
-```diff
-@@ -8,3 +8,7 @@ On launch, any Meeting still marked recording or processing is resumed automatic
- 
- - Compressed audio in one file (1.x): unreadable if not closed.
- - Compressed 10 s segments: smaller, but many files and the open segment is lost.
-+
-+## Reading a Meeting while it records
-+
-+While `meeting.json` has `state: recording`, `mic.pcm` and `system.pcm` are raw 16 kHz mono little-endian Int16, appended as audio arrives and synced to disk every 2 s, so a companion app can read the call as it happens. Processing leaves files and folders it doesn't know alone; it uses `meeting.json`, `transcript.json`, `notes.json` and anything named `mic`, `system` or `mixed` with any extension (a folder too) itself. Deleting a Meeting removes its folder with everything in it.
+@@ -197,6 +197,8 @@ fi
+ if [[ "$SKIP_INSTALL" == "1" ]]; then
+   echo "Skipping installation to /Applications"
+ else
++  # Replace, not merge: files left from an older bundle break its code signature.
++  rm -rf "/Applications/$APP_NAME.app"
+   cp -R "$APP_DIR" /Applications/
+   echo "Installed to /Applications/$APP_NAME.app"
+ fi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #792** (2026-12-07): Cohere Transcribe 2 as a transcription Preset (@yazinsai)
+- **PR #791** (2026-12-07): Meeting list shows at most one hover highlight (@yazinsai)
+- **PR #790** (2026-12-06): Default the Anthropic notes backend to claude-sonnet-4-6 (@emreyoleridev)
 - **PR #788** (2026-12-05): Recorder appends audio as it arrives so other apps can read a call live (@yazinsai)
 - **PR #787** (2026-12-02): Keep the Meeting list highlight on the selected row when a notification opens the window (@yazinsai)
 - **PR #786** (2026-11-24): Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop (@yazinsai)
-- **PR #785** (2026-11-22): Name Meetings after their calendar event (optional) (@yazinsai)
-- **PR #784** (2026-11-22): Notifications default to Persistent so the "Record this meeting?" prompt waits for a click (@yazinsai)
-- **PR #783** (closed): Rebuild the mic at once when AVFAudio rebinds it during a Bluetooth route change (@dandaka)
 
 ---
 
@@ -1059,50 +1005,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Recorder appends audio as it arrives so other apps can read a call live
+## X. Meeting list shows at most one hover highlight: the list tracks the hovered row,
 
 **RULE**:
-When implementing operations in `OpenOats/Sources/OatsCore/Recorder.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `OpenOats/Sources/OpenOats/MeetingsWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `286e6a23`: Recorder appends audio as it arrives so other apps can read a call live. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a35d1bf`: Meeting list shows at most one hover highlight: the list tracks the hovered row, since a row's own hover flag stayed on when the list moved under a still cursor. Build script replaces the installed app instead of copying over it, which left stale files that broke its signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OatsCore/Recorder.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OpenOats/MeetingsWindow.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), appended as audio arrives and synced to disk every
-/// `flushInterval` seconds, so an abrupt end loses at most that much audio (ADR 0004).
-        // A failed write keeps its samples pending; the next flush retries it and stops the recording if it fails again.
-        try? write()
-            try sync()
-    /// Appends pending samples to the track files, where other processes can read them at once.
-    /// Writes what's pending and syncs the track files to disk, so they survive power loss.
-    private func sync() throws {
-        try write()
-        try writers.values.forEach { try $0.handle.synchronize() }
-    }
-
-        try sync()
-    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last written
+    // One hovered row for the whole list: a row's own hover flag stays on when the list moves under a still cursor.
+    @State private var hovered: String?
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, hover: hovered == entry.id)
+            .onHover { inside in if inside { hovered = entry.id } else if hovered == entry.id { hovered = nil } }
+    let hover: Bool
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-/// Writes a Meeting's tracks as raw PCM (`mic.pcm`, `system.pcm`), flushed every `flushInterval` seconds,
-/// so an abrupt end loses at most that much audio (ADR 0004).
-            try write()
-    /// Appends pending samples to the track files and syncs them to disk.
-            try writer.handle.synchronize()
-        try write()
-    /// On launch, before `ProcessingQueue.resumePending()`: closes Meetings left in `recording` at their last flushed
+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
+    @State private var hover = false
+        .onHover { hover = $0 }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `286e6a23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a35d1bf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

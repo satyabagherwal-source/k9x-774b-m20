@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T07:00:43.032Z",
+  "last_updated": "2026-12-09T07:11:32.339Z",
   "total_verified_learnings": 9266,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32813,
+  "total_items": 32822,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113546,10 +113546,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "repository": "volcengine/OpenViking",
-      "source_version": "efaf7442",
-      "content_hash": "d925a8ae5784decfa3b723e1b93f81048272ceebaed10f5c57a19f80f804ea2e",
+      "source_version": "f7f75f32",
+      "content_hash": "45b143fc19fdd84d7939607fc37fa63575f5f0e1a2f7854d2804501b9014c693",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T05:33:33.230Z"
+      "persisted_at": "2026-12-09T07:11:26.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-volcengine-openviking",
@@ -113558,10 +113558,10 @@
       "relative_path": "08_VERIFICATION/volcengine-openviking-verification-protocol-empirical-defect-shield-for-volcengi.md",
       "title": "Verification Protocol: Empirical Defect Shield for volcengine/OpenViking",
       "repository": "volcengine/OpenViking",
-      "source_version": "efaf7442",
-      "content_hash": "d70b2c2e95100a8c3867b62a2d32bc9b94f8b0796215b95a42dea7f4e26c6fc2",
+      "source_version": "f7f75f32",
+      "content_hash": "0ef4cd09e73f5fa88ce292d2f4acf0ce463cc65f85c42c8704d9443b10d32d6c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T05:33:33.503Z"
+      "persisted_at": "2026-12-09T07:11:26.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-qwen-image-2-1-learnings-core-invar",
@@ -249754,8 +249754,8 @@
       "slug": "volcengine-openviking",
       "platform": "github",
       "source_url": "https://github.com/volcengine/OpenViking",
-      "source_version": "efaf7442",
-      "content_hash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
+      "source_version": "f7f75f32",
+      "content_hash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
       "dossier_path": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/volcengine-openviking-learnings.md",
       "promoted_rules": [
@@ -249843,6 +249843,11 @@
           "number": 12894,
           "title": "own scheduled tasks, allow add-resource into output dirs, and clarify",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13076,
+          "title": "consolidate sibling directories during session commits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249850,7 +249855,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:33:32.088Z",
+      "verified_at": "2026-12-09T07:11:25.182Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264513,8 +264518,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "487f4ec5",
-      "content_hash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
+      "source_version": "e167878a",
+      "content_hash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -264562,6 +264567,11 @@
           "number": 12698,
           "title": "managed etcd defrag",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13075,
+          "title": "watch the agent Deployment",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264569,7 +264579,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T04:53:50.488Z",
+      "verified_at": "2026-12-09T07:11:19.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264611,10 +264621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "487f4ec5",
-      "content_hash": "ddbf5cd5981f97eaf453157a6551739ea3d56a17dd2eaa4bebc5f6bd400346db",
+      "source_version": "e167878a",
+      "content_hash": "a9273b19c30b0239149d6e07f589b439d716bc55d068d69f9f344739b6b7a99f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T04:53:51.637Z"
+      "persisted_at": "2026-12-09T07:11:20.811Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -264623,10 +264633,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "487f4ec5",
-      "content_hash": "892cea9cb07370f8b5d903d0770c59a3936017335a46d1c6e282e2521a2ecf65",
+      "source_version": "e167878a",
+      "content_hash": "550f07a04972d271183ad6c4154a9567dd59591abe326fb13d307784c152f0a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:53:51.963Z"
+      "persisted_at": "2026-12-09T07:11:21.078Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -264648,9 +264658,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f7bbdd10e08800bb75912b0458a0dc5c836ce101bb6f95440e5419f55fbdcc7",
+      "content_hash": "a061fe9cea212664e4c28607858d1b2e660ff21a88cc1152b234f65d470e95e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T04:54:03.565Z"
+      "persisted_at": "2026-12-09T07:11:32.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -264660,9 +264670,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "a27912723b3dfc200f1fd9ec0b206b590ee1bdef8c74ccfa73bdb7d21ce597ab",
+      "content_hash": "080c50981451b24a6cbdff3fdc40dcc4f022342b673cd28543ca61da9d6c5e0d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T04:54:03.902Z"
+      "persisted_at": "2026-12-09T07:11:32.339Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -271860,8 +271870,8 @@
       "slug": "yazinsai-openoats",
       "platform": "github",
       "source_url": "https://github.com/yazinsai/OpenOats",
-      "source_version": "286e6a23",
-      "content_hash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
+      "source_version": "b98897d3",
+      "content_hash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
       "dossier_path": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "promoted_rules": [
@@ -271904,6 +271914,11 @@
           "number": 12548,
           "title": "Recorder appends audio as it arrives so other apps can read a call live",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13074,
+          "title": "Meeting list shows at most one hover highlight: the list tracks the hovered row,",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271911,7 +271926,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T05:47:25.464Z",
+      "verified_at": "2026-12-09T07:11:17.058Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271965,10 +271980,10 @@
       "relative_path": "08_VERIFICATION/yazinsai-openoats-verification-protocol-empirical-defect-shield-for-yazinsai-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai/OpenOats",
       "repository": "yazinsai/OpenOats",
-      "source_version": "286e6a23",
-      "content_hash": "40f97b2ab72cb28d0092cf3cae9f65383dd7649da437a0bd6f5861810d4e7d1f",
+      "source_version": "b98897d3",
+      "content_hash": "839ca129b468cbbdefc0106269829095d83c23a9c63c03ccde3a9f307324f2ea",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:47:26.565Z"
+      "persisted_at": "2026-12-09T07:11:18.221Z"
     },
     "rule-8765": {
       "learning_id": "rule-8765",
@@ -272028,9 +272043,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai-openoats-learnings",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "96d42adb2291d7cddf8c21fa740be6aca6e3452e4294d795bf880653c5484472",
+      "content_hash": "9c29e4105834de002b04cc3d5395ec625477e82e956f18a16a1c7807d661aecd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T05:47:36.135Z"
+      "persisted_at": "2026-12-09T07:11:31.226Z"
     },
     "rule-8766": {
       "learning_id": "rule-8766",
@@ -305286,7 +305301,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
+      "content_hash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "promoted_rules": [],
@@ -305295,7 +305310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T17:52:11.018Z",
+      "verified_at": "2026-12-09T07:11:09.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305312,9 +305327,9 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "repository": "briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "650937aae4f9807a4456469ed766bc831e4e847d344c54f7f0f95b143495c28a",
+      "content_hash": "3dacdc72f8ee3c331b29df7e8845c2b312f876b8a11c222ad5df51d434dce547",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T17:52:11.609Z"
+      "persisted_at": "2026-12-09T07:11:10.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants",
@@ -305324,9 +305339,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "repository": "hf-briaai-rmbg-3.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "d842e4853a29a09309316e365214648487824e67134412e2168ea1404fbe010e",
+      "content_hash": "d6494ad5abe3e0ceb42b7faee7107064215eae280976942b7a5a9e983faa0ea3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T17:52:32.367Z"
+      "persisted_at": "2026-12-09T07:11:29.650Z"
     },
     "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race": {
       "item_id": "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race",
@@ -456852,6 +456867,120 @@
       "content_hash": "a64c8a5b571e6781775c877837deee764c247ed9ad7be5f087b0f01033aa7d38",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T07:00:42.492Z"
+    },
+    "rule-13074": {
+      "learning_id": "rule-13074",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13074,
+      "title": "Meeting list shows at most one hover highlight: the list tracks the hovered row,",
+      "source_url": "https://github.com/yazinsai/OpenOats",
+      "source_version": "b98897d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:11:17.058Z"
+    },
+    "candidate_directive-meeting-list-shows-at-most-one-hover-highlight-the-list-tracks-the-hovered-row": {
+      "item_id": "candidate_directive-meeting-list-shows-at-most-one-hover-highlight-the-list-tracks-the-hovered-row",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1DO-meeting-list-shows-at-most-one-hover-highlight-the-list-tracks-the-hovered-row.md",
+      "title": "Meeting list shows at most one hover highlight: the list tracks the hovered row,",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e868090dadbaf594efb771bb2fa7b0ba135767215e6f1f4090fbfd1effeb940c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:11:30.685Z"
+    },
+    "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yazinsai-openoats-architecture-intelligence-yazinsai-openoats-core-invariants.md",
+      "title": "Architecture Intelligence: yazinsai/OpenOats Core Invariants",
+      "repository": "yazinsai/OpenOats",
+      "source_version": "b98897d3",
+      "content_hash": "4e11f3fdb62ce508020ace13c8c5c06c21d2ba0a83316b3553ea60963fb0152a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:11:17.965Z"
+    },
+    "rule-13075": {
+      "learning_id": "rule-13075",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13075,
+      "title": "watch the agent Deployment",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "e167878a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:11:19.900Z"
+    },
+    "candidate_directive-watch-the-agent-deployment": {
+      "item_id": "candidate_directive-watch-the-agent-deployment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HTJV-watch-the-agent-deployment.md",
+      "title": "watch the agent Deployment",
+      "repository": "clastix/kamaji",
+      "source_version": "e167878a",
+      "content_hash": "6458aea753c5e20f14c3e84e50a3068832ea829b2fd673029b435bc751e065cb",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-09T07:11:20.540Z"
+    },
+    "rule-13076": {
+      "learning_id": "rule-13076",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13076,
+      "title": "consolidate sibling directories during session commits",
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "source_version": "f7f75f32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T07:11:25.182Z"
+    },
+    "candidate_directive-consolidate-sibling-directories-during-session-commits": {
+      "item_id": "candidate_directive-consolidate-sibling-directories-during-session-commits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HXMT-consolidate-sibling-directories-during-session-commits.md",
+      "title": "consolidate sibling directories during session commits",
+      "repository": "volcengine/OpenViking",
+      "source_version": "f7f75f32",
+      "content_hash": "c537aaec04f30952ad3447ca4f4a2f07198e8fdd64d9ba03d7ced556936d8464",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T07:11:25.833Z"
+    },
+    "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yazinsai-openoats-learnings-architecture-intelligence-yazinsai-openoats-learning.md",
+      "title": "Architecture Intelligence: yazinsai-openoats-learnings Core Invariants",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ae87e1e95f08c931f08062577424749e168936cbfd08d8be14f17cf137076e6f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T07:11:30.955Z"
+    },
+    "candidate_directive-konnectivity-watch-the-agent-deployment": {
+      "item_id": "candidate_directive-konnectivity-watch-the-agent-deployment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I293-konnectivity-watch-the-agent-deployment.md",
+      "title": "konnectivity): watch the agent Deployment",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "daa94d1c116da5333921c6c1a1ffc0981e78bf61d9b51324bbbb619696d81f44",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-09T07:11:31.815Z"
     }
   },
   "ai-builder-brain": {

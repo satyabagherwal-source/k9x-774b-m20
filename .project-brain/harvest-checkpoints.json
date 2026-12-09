@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T07:00:34.218Z",
+  "last_updated": "2026-12-09T07:11:25.519Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2541,14 +2541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-volcengine-openviking",
-      "content_hash": "b13cafb9a3a5f6c70f029badc09fa488a55002cb5a60afd742ae6e7b8fe3f583",
-      "verified_at": "2026-12-08T05:33:32.492Z",
+      "content_hash": "837b44abd4d03332b0fb0668d542b8afe8ebae44cdb212053a45b00dd07dc166",
+      "verified_at": "2026-12-09T07:11:25.518Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:33:32.492Z"
+      "last_updated": "2026-12-09T07:11:25.518Z"
     },
     "Saffsanity/sill": {
       "repository": "Saffsanity/sill",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "bd5b3b77df1cdc413b37891917c8e6f968f34040ecc0b6e82feafc571b510c0d",
-      "verified_at": "2026-12-07T04:53:50.882Z",
+      "content_hash": "c9e19f38db4373e27ead0ad7c017bacbab63aaa3a7fe9d595b9aedfdc054ce49",
+      "verified_at": "2026-12-09T07:11:20.239Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T04:53:50.882Z"
+      "last_updated": "2026-12-09T07:11:20.239Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -19176,14 +19176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yazinsai-openoats",
-      "content_hash": "bb193b677862830900d845abd3dba120132b1ae2276358b8e11bb25b26d4209c",
-      "verified_at": "2026-12-06T05:47:25.784Z",
+      "content_hash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
+      "verified_at": "2026-12-09T07:11:17.400Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:47:25.784Z"
+      "last_updated": "2026-12-09T07:11:17.400Z"
     },
     "mdiri-ai/SoduWork": {
       "repository": "mdiri-ai/SoduWork",
@@ -19431,14 +19431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-rmbg-3-0",
-      "content_hash": "9eceb7c3ec719b1e33aba6c00b853632fa69237a52150fed6a137188acff1bfc",
-      "verified_at": "2026-12-04T17:52:11.351Z",
+      "content_hash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
+      "verified_at": "2026-12-09T07:11:09.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T17:52:11.351Z"
+      "last_updated": "2026-12-09T07:11:09.899Z"
     },
     "HuggingFaceTB/SmolVLM2-256M-Video-Instruct": {
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",

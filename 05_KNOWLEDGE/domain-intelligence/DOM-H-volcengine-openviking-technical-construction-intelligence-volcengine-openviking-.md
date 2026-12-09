@@ -4,24 +4,24 @@
 {
   "source_repository": "volcengine/OpenViking",
   "source_url": "https://github.com/volcengine/OpenViking",
-  "source_version": "efaf7442",
+  "source_version": "f7f75f32",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-08T05:33:32.837Z",
+  "timestamp": "2026-12-09T07:11:25.829Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-volcengine-openviking",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `efaf7442`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-08T05:33:32.837Z`  
+> **Provenance**: Harvested from [volcengine/OpenViking](https://github.com/volcengine/OpenViking) (Revision: `f7f75f32`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-09T07:11:25.829Z`  
 > **Learning ID**: `learn-github-volcengine-openviking`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from volcengine/OpenViking:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/volcengine-openviking-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/volcengine/OpenViking](https://github.com/volcengine/OpenViking))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T05:33:30.874Z  
+> **Harvest Timestamp**: 2026-12-09T07:11:23.985Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Self-evolving Context Database for AI Agents. Unify Agent Memory, Knowledge RAG and Skills.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 43347 stars
+- **Stars / Engagement**: 43403 stars
 
 ---
 
@@ -1313,967 +1313,1067 @@ async def run_cached_scenario(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `681aff6b` (2026-12-07)
-**Commit Message**: fix(compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors (#8903)
+### Incident Patch 1: `b30a5da9` (2026-12-08)
+**Commit Message**: feat(memory): consolidate sibling directories during session commits (#8521)
 
-* fix(compile): allow add-resource into compile output directories
+* feat(memory): consolidate sibling directories during session commits
 
-Remove the add-resource guard that rejected destinations overlapping compile_target=true directories. Keep compile target tagging and compile-to-compile nesting validation unchanged.
+* fix(memory): refetch existing cards before directory moves
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* fix(memory): retire generated memory directory summaries
 
-* fix(compile): protect tagged output directories from resource replacement
+* refactor(memory): enable directory maintenance for session commits
 
-Reject add-resource that would delete or replace a tagged Compile output subtree when the import targets an ancestor directory. Explicit writes at or inside the output directory remain allowed.
+* refactor(memory): declare directory merges in extraction output
 
-Preserve compile_target=true when an ordinary tag replace targets a tagged output directory; explicit compile_target=false or a clear operation still removes it.
+* feat(memory): let session extraction rename memory directories
 
-Co-authored-by: TRAE CLI <[REDACTED_EMAIL]>
+* refactor(memory): simplify directory maintenance and drop PR tests
 
-* fix(compile): tighten compile-target protection for resource writes
+* fix(memory): stage card writes before directory rename
 
-- Reject ancestor imports that add, modify, delete, or replace anything under a tagged Compile output directory, including whole-root replacements.
+* feat(memory): optionally rename a merged directory in the same commit
 
-- Require explicit compile_target=false or tag_mode=clear to remove the marker; ordinary 
+* refactor(memory): use one type for directory operations
 
-**File**: `crates/ragfs/src/global_policy/frontmatter.rs` (modified, +72/-15)
+* feat(memory): inspect entity cards across directory merge groups
+
+* refactor(memory): send directory moves through the regular card writer
+
+* refactor(memory): resolve directory moves as ordinary card operations
+
+* refactor(memory): preserve existing code around directory maintenance
+
+* refactor(memory): remove the session commit flag
+
+* refactor(memory): reuse DSL arguments for directory operations
+
+* refactor(memory): centralize directory operation eligibil
+
+**File**: `openviking/session/compressor_v3.py` (modified, +10/-2)
 ```diff
-@@ -71,27 +71,44 @@ fn parse_document(
-             "default" => set_once(&mut default_value, value, "default")?,
-             "rules" => set_once(&mut rules_value, value, "rules")?,
-             _ => {
--                return Err(GlobalPolicyError::invalid(
--                    "policy fields must be type, schema_version, default and rules",
--                ));
-+                return Err(GlobalPolicyError::invalid(format!(
-+                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
-+                    quoted(&key)
-+                )));
-             }
-         }
-     }
+@@ -3,7 +3,7 @@
+ """Session Compressor V3.
  
--    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
-+    let policy_type = match type_value.ok_or_else(missing_fields)? {
-+        StrictValue::Str(value) => value,
-+        other => {
-+            return Err(GlobalPolicyError::invalid(format!(
-+                "policy field \"type\" must be a string, got {}",
-+                yaml_type_name(&other)
-+            )));
-+        }
-+    };
-     if policy_type != POLICY_TYPE {
--        return Err(GlobalPolicyError::invalid("invalid policy type"));
-+        return Err(GlobalPolicyError::invalid(format!(
-+            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
-+            quoted(&policy_type)
-+        )));
-     }
-     let schema_version = parse_schema_version(schema_value.ok_or_else(missing_fields)?)?;
--    let default = PolicyEffect::parse(&expect_string(
--        default_value.ok_or_else(missing_fields)?,
--        "default",
--    )?)
--    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
-+    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
-+    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
-+        GlobalPolicyError::invalid(format!(
-+            "policy default must be \"allow\" or \"deny\", got {}",
-+            quoted(&default_text)
-+        ))
-+    })?;
-     let rules = match rules_value.ok_or_else(missing_fields)? {
-         StrictValue::Seq(rules) => rules,
--        _ => {
--            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
-+        other => {
-+            return Err(GlobalPolicyError::invalid(format!(
-+                "policy rules must be a list, got {}",
-+                yaml_type_name(&other)
-+            )));
-         }
-     };
- 
-@@ -170,9 +187,10 @@ fn parse_schema_version(value: StrictValue) -> Result<u32, GlobalPolicyError> {
-             let version = i128::try_from(version).unwrap_or(i128::MAX);
-             schema_version(version)
-         }
--        _ => Err(GlobalPolicyError::invalid(
--            "policy schema_version must be an integer",
--        )),
-+        other => Err(GlobalPolicyError::invalid(format!(
-+            "policy schema_version must be the integer 1, got {}",
-+            describe_value(&other)
-+        ))),
-     }
- }
- 
-@@ -215,6 +233,45 @@ fn rule_missing_fields() -> GlobalPolicyError {
-     GlobalPolicyError::invalid("policy rule fields must be effect, path and recursive")
- }
- 
-+/// Quote a user-controlled value for an error message, escaping control
-+/// characters and bounding the output so logs stay intact.
-+fn quoted(value: &str) -> String {
-+    const MAX_CHARS: usize = 256;
-+    let length = value.chars().count();
-+    if length <= MAX_CHARS {
-+        return format!("{value:?}");
-+    }
-+    let prefix: String = value.chars().take(MAX_CHARS).collect();
-+    format!("{prefix:?}... (truncated, {length} chars)")
-+}
-+
-+/// Human-readable YAML type name for one parsed value.
-+fn yaml_type_name(value: &StrictValue) -> &'static str {
-+    match value {
-+        StrictValue::Null => "null",
-+        StrictValue::Bool(_) => "boolean",
-+        StrictValue::Int(_) | StrictValue::UInt(_) => "integer",
-+        StrictValue::Float(_) => "number",
-+        StrictValue::Str(_) => "string",
-+        StrictValue::Seq(_) => "list",
-+        StrictValue::Map(_) => "mapping",
-+    }
-+}
-+
-+/// Render a parsed value with its YAML type for an error message.
-+fn describe_value(value: &StrictValue) -> String {
-+    match value {
-+        StrictValue::Str(value) => format!("{} (string)", quoted(value)),
-+        StrictValue::Bool(value) => format!("{value} (boolean)"),
-+        StrictValue::Int(value) => format!("{value} (integer)"),
-+        StrictValue::UInt(value) => format!("{value} (integer)"),
-+        StrictValue::Float(value) => format!("{value:?} (number)"),
-+        StrictValue::Null => "null".to_string(),
-+        StrictValue::Seq(_) => "a list".to_string(),
-+        StrictValue::Map(_) => "a mapping".to_string(),
-+    }
-+}
-+
- pub(super) fn hash_policy(text: &str) -> String {
-     use sha2::{Digest, Sha256};
-     use std::fmt::Write;
-```
-
-**File**: `crates/ragfs/src/global_policy/mod.rs` (modified, +4/-1)
-```diff
-@@ -64,7 +64,10 @@ impl fmt::Display for GlobalPolicyError {
-         match self {
-             Self::Invalid(message) => formatter.write_str(message),
-             Self::UnsupportedSchema { version } => {
--                write!(formatter, "unsupported policy schema_version: {version}")
-+                write!(
-+                    formatter,
-+                    "unsupported policy schema_version {version}: only schema_version 1 is supported"
-+                )
-             }
-         }
-     }
-```
-
-**File**: `crates/ragfs/tests/global_policy.rs` (modified, +38/-0)
-```diff
-@@ -132,6 +132,44 @@ fn invalid_policy_never_returns_a_partial_grant() {
-     }
- }
- 
-+#[test]
-+fn invalid_policy_messages_identify_the_field_and_value() {
-+    for (raw, expected) in [
-+        (
-+            POLICY.replace("global-access-policy", "abstract-overview"),
-+            "invalid policy type: expected \"global-access-policy\", got \"abstract-overview\"",
-+        ),
-+        (
-+            POLICY.replace("type: global-access-policy", "type: 123"),
-+            "policy field \"type\" must be a string, got integer",
-+        ),
-+        (
-+            POLICY.replace("schema_version: 1", "schema_version: \"1\""),
-+            "policy schema_version must be the integer 1, got \"1\" (string)",
-+        ),
-+        (
-+            POLICY.replace("schema_version: 1", "schema_version: 2"),
-+            "unsupported policy schema_version 2: only schema_version 1 is supported",
-+        ),
-+        (
-+            POLICY.replace("default: deny", "default: maybe"),
-+            "policy default must be \"allow\" or \"deny\", got \"maybe\"",
-+        ),
-+        (
-+            POLICY.replace("rules:", "extra: true\nrules:"),
-+            "policy field \"extra\" is not allowed; allowed fields are type, schema_version, default and rules",
-+        ),
-+        (
-+            "---\ntype: global-access-policy\nschema_version: 1\ndefault: deny\nrules: {}\n---"
-+                .to_string(),
-+            "policy rules must be a list, got mapping",
-+        ),
-+    ] {
-+        let error = GlobalPolicy::parse(&raw).expect_err("policy should be rejected");
-+        assert_eq!(error.to_string(), expected, "raw={raw:?}");
-+    }
-+}
-+
- #[test]
- fn unsupported_version_is_distinct_from_malformed_policy() {
-     for version in ["2", "-1"] {
-```
-
-**File**: `docs/en/api/23-agent-runtime.md` (modified, +4/-4)
-```diff
-@@ -27,7 +27,7 @@ POST /api/v1/compile/create
- | `to` | string | Yes | Output directory, writable by the caller and disjoint from the sources |
- | `skill` | string | Yes | Readable Skill directory or its `SKILL.md` URI |
- | `instruction` | string | No | Additional instructions; null uses the Skill's default behavior |
--| `args` | object | No | Runtime arguments and optional `owner_user_id`, `auto_update` / `update_schedule` controls |
-+| `args` | object | No | Runtime arguments. `owner_user_id` is GLOBAL-only; `auto_update` / `update_schedule` are scheduling controls |
- 
- ```bash
- curl -X POST http://localhost:1933/api/v1/compile/create \
-@@ -53,7 +53,7 @@ The response is `200 OK`:
- 
- Missing or invalid `compile_name` is rejected; the server never generates a fallback name. Duplicate names, including concurrent creation attempts by the same user within one account, return a conflict without replacing configuration or its baseline. Different users can create configurations with the same name. Configuration names cannot be changed.
- 
--`args.owner_user_id` optionally selects the owner within the current account and defaults to the authenticated user. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
-+`args.owner_user_id` selects the owner within the current account and defaults to the authenticated user. It is accepted only for GLOBAL callers; ordinary users must omit it and receive `403` otherwise. Creation, updates, named execution, and one-off execution use this parameter; for a one-off run it selects the task owner. It has no effect on file permissions or the Runtime credentials used for the run, and it is excluded from saved Runtime arguments. A delegated one-off task is visible to and cancellable by its owner, not the submitting caller. `args.owner_id` does not select a configuration owner.
- 
- Creation validates inputs and permissions and creates `to` if needed. It does not wait for the target tag to become searchable. Creating a configuration does not start Compile or create a run.
- 
-@@ -89,7 +89,7 @@ This endpoint accepts exactly one of these request shapes:
- }
- ```
- 
--Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can select the configuration owner or set `session-id` and `loop_turn` for that run.
-+Passing `compile_name` when executing Compile reuses the configuration's saved `from`, `to`, `skill`, and `instruction`. Optional `args` can set `session-id` and `loop_turn` for that run. `owner_user_id` selects the configuration owner but is accepted only for GLOBAL callers.
- 
- Submitting `from`, `to`, and a Skill URI directly is deprecated. Accepted requests include the deprecation date and migration guide in the `Deprecation` and `Link` response headers. Send the inputs and a `compile_name` to `POST /api/v1/compile/create` once, then use `compile_name` to start each run via `POST /api/v1/compile`.
- 
-@@ -118,7 +118,7 @@ Every accepted execution returns `202 Accepted` with the ordinary TaskRecord:
- }
- ```
- 
--Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A one-off run may set `args.owner_user_id` to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
-+Use `Idempotency-Key` for execution retries and `/api/v1/tasks/{task_id}` for status or cancellation. Manual execution uses the current caller's credentials. A GLOBAL caller may set `args.owner_user_id` on a one-off run to make another user the task owner; the task is then visible to and cancellable by that owner, while files and Runtime still use the caller's credentials.
- 
- If a source directory has been deleted or moved, a new execution returns HTTP `404` / `NOT_FOUND` before creating a task. The error identifies the missing Viking URI with `details.type="compile source directory"` and asks the caller to update the configuration's source directories before retrying. Permission errors remain separate. Recovering an existing submission with the same `Idempotency-Key` does not revalidate its source directories.
- 
-```
-
-**File**: `docs/zh/api/23-agent-runtime.md` (modified, +4/-4)
-```diff
-@@ -27,7 +27,7 @@ POST /api/v1/compile/create
- | `to` | string | 是 | 调用者可写、与来源不重叠的输出目录 |
- | `skill` | string | 是 | 可读的 Skill 目录或其 `SKILL.md` URI |
- | `instruction` | string | 否 | 补充指令；null 使用 Skill 默认行为 |
--| `args` | object | 否 | Runtime 参数，可附带 `owner_user_id` 和 `auto_update` / `update_schedule` 控制 |
-+| `args` | object | 否 | Runtime 参数；`owner_user_id` 仅 GLOBAL 调用者可用，`auto_update` / `update_schedule` 为调度控制 |
- 
- ```bash
- curl -X POST http://localhost:1933/api/v1/compile/create \
-@@ -53,7 +53,7 @@ curl -X POST http://localhost:1933/api/v1/compile/create \
- 
- 缺少 `compile_name` 或名称非法时直接报错，服务端不会生成备用名称。同一 account 的同一用户重名创建（包括并发创建）返回冲突，不覆盖配置或增量基线；不同用户可以创建同名配置。配置名称不支持修改。
- 
--`args.owner_user_id` 可选，用于选择当前 account 内的归属用户，省略时使用当前认证用户。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
-+`args.owner_user_id` 用于选择当前 account 内的归属用户，省略时使用当前认证用户。仅 GLOBAL 调用者可用，普通用户必须省略，否则返回 403。创建、更新、按名称执行和一次性执行都使用该参数；一次性执行时它决定任务归属用户。它不改变文件访问权限，也不改变执行时使用的 Runtime 凭据，且不进入保存的 Runtime 参数。委托的一次性任务仅对归属用户可见并可取消，提交方看不到该任务。`args.owner_id` 不再用于选择配置归属用户。
- 
- 创建接口校验输入和权限，必要时创建 `to`，无需等待目标标签可查询。创建配置不会执行 Compile，也不会产生运行记录。
- 
-@@ -88,7 +88,7 @@ POST /api/v1/compile
- }
- ```
- 
--执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 选择配置归属用户，或为本次执行设置 `session-id` 和 `loop_turn`。
-+执行 Compile 时传入 `compile_name`，会复用该配置中已保存的 `from`、`to`、`skill` 和 `instruction`。可通过 `args` 为本次执行设置 `session-id` 和 `loop_turn`。`owner_user_id` 用于选择配置归属用户，但仅 GLOBAL 调用者可用。
- 
- 直接提交 `from`、`to` 和 Skill URI 的写法已弃用。受理时，`Deprecation` 和 `Link` 响应头提供弃用日期和迁移指南。请先将这些输入连同 `compile_name` 提交到 `POST /api/v1/compile/create`，之后通过 `POST /api/v1/compile` 按名称执行。
- 
-@@ -117,7 +117,7 @@ VikingBot 的 Simple 和 Complex 模式均以首次任务 ID 创建本地会话
- }
- ```
- 
--执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。一次性执行可通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
-+执行重试可使用 `Idempotency-Key`；查询和取消使用 `/api/v1/tasks/{task_id}`。手动执行使用当前调用者的权限和连接，不借用保存的调度凭据。GLOBAL 调用者可在一次性执行中通过 `args.owner_user_id` 指定其他用户作为任务归属；该任务仅对归属用户可见并可取消，文件访问和 Runtime 调用仍使用调用方凭据。
- 
- 源目录被删除或移动后，新执行在创建任务前返回 HTTP `404` / `NOT_FOUND`。错误标明缺失的 Viking URI，`details.type="compile source directory"`，并提示修改配置中的源目录后重试；权限错误保持独立。使用相同 `Idempotency-Key` 恢复已有提交时，不重新校验源目录。
- 
-```
-
-**File**: `openviking/service/compile_service.py` (modified, +26/-4)
-```diff
-@@ -102,7 +102,13 @@ class CompileInputs(BaseModel):
-     to: str = Field(min_length=1)
-     skill: str = Field(min_length=1)
-     instruction: str | None = None
--    args: dict[str, Any] | None = None
-+    args: dict[str, Any] | None = Field(
-+        default=None,
-+        description=(
-+            "Runtime arguments. owner_user_id is accepted only for GLOBAL callers; "
-+            "ordinary users must omit it."
-+        ),
-+    )
- 
-     @property
-     def is_memory_mode(self) -> bool:
-@@ -166,8 +172,8 @@ class CompileRequest(BaseModel):
-     args: dict[str, Any] | None = Field(
-         default=None,
-         description=(
--            "Ordinary runs accept owner_user_id as the task owner and session-id to "
--            "resume a conversation. Named runs accept only these arguments and loop_turn."
-+            "Runtime arguments. session-id resumes a conversation and loop_turn caps rounds. "
-+            "owner_user_id is accepted only for GLOBAL callers; ordinary users must omit it."
-         ),
-     )
- 
-@@ -465,6 +471,14 @@ def _validate(model: type[BaseModel], body: Any) -> Any:
-             ) from exc
- 
- 
-+def _require_global_owner(args: Mapping[str, Any] | None, ctx: RequestContext) -> None:
-+    """Only GLOBAL callers may set args.owner_user_id."""
-+    if (args or {}).get("owner_user_id") is not None and ctx.role != Role.GLOBAL:
-+        raise PermissionDeniedError(
-+            "args.owner_user_id is only accepted when the user role is global"
-+        )
-+
-+
- class CompileService:
-     """Validate Compile requests and own their external task lifecycle."""
- 
-@@ -678,6 +692,7 @@ async def create_compile_task(
-         self, request: CompileCreateRequest, ctx: RequestContext
-     ) -> dict[str, str]:
-         """Save configuration and enqueue target tagging without executing Compile or snapshots."""
-+        _require_global_owner(request.args, ctx)
-         lifecycle = self._require_lifecycle()
-         compile_name = validate_compile_name(request.compile_name)
-         owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
-@@ -715,6 +730,7 @@ async def create(
-         Submission retries recover the original task and do not refresh its invocation timestamps.
-         New executions require a search-visible target tag before task creation and enqueueing.
-         """
-+        _require_global_owner(request.args, ctx)
-         if trigger not in {"manual", "scheduled"}:
-             raise InvalidArgumentError("Invalid Compile trigger")
-         if request.is_memory_mode:
-@@ -726,7 +742,12 @@ async def create(
-                 target=request.to, instruction=request.instruction, ctx=ctx
+ V3 keeps the V2 extraction interface with a patch-merge flow and no directory-level
+-memory locks. Ordinary memories can be batched; cases and execution memories retain
++memory locks for card writes. Ordinary memories can be batched; cases and execution memories retain
+ the complete task. Cases use ExtractLoop and are submitted with the commit rollout
+ to the process-global StreamingPolicyTrainer.
+ """
+@@ -351,7 +351,7 @@ async def _build_memory_diff(
+                 op.memory_type if op else MemoryUpdater.memory_type_from_uri(uri) or "unknown"
              )
-         compile_name = request.compile_name
--        owner_user_id = (request.args or {}).get("owner_user_id", ctx.user.user_id)
-+        # A locked configuration owns its runs; the executor only supplies execution credentials.
-+        owner_user_id = (
-+            locked_record["execution_context"]["owner_user_id"]
-+            if locked_record is not None
-+            else (request.args or {}).get("owner_user_id", ctx.user.user_id)
-+        )
-         if compile_name and locked_record is None:
-             lifecycle = self._require_lifecycle()
-             if (
-@@ -1065,6 +1086,7 @@ async def update_config(self, body: CompileConfigUpdate, ctx: RequestContext) ->
-         """Replace mutable settings; only the owner or the saved executor may update it."""
-         from copy import deepcopy
+             old_file = op.old_memory_file_content if op else None
+-            if old_file:
++            if old_file and (not op.directory_migration or not old_file.uri or old_file.uri == uri):
+                 updates.append(
+                     {
+                         "uri": uri,
+@@ -868,6 +868,8 @@ async def _extract_user_memories(
+                 ctx=ctx,
+                 archive_uri=archive_uri,
+             )
++            if update_result.directory_merge_results:
++                memory_diff["directory_merges"] = update_result.directory_merge_results
  
-+        _require_global_owner(body.args, ctx)
-         owner_user_id = (body.args or {}).get("owner_user_id", ctx.user.user_id)
-         configuration = await self._configuration(
-             body.compile_name,
+         contexts = _contexts_from_update_result(result)
+         canonical_cases = await _canonical_cases_from_update_result(
+@@ -2266,6 +2268,7 @@ def _merge_memory_diffs(
+     updates: list[dict[str, Any]] = []
+     deletes: list[dict[str, Any]] = []
+     skipped_operations: list[dict[str, Any]] = []
++    directory_merges: list[dict[str, Any]] = []
+     trace_id = tracer.get_trace_id() or None
+     for diff in diffs:
+         if not isinstance(diff, dict):
+@@ -2275,6 +2278,9 @@ def _merge_memory_diffs(
+         skipped_operations.extend(
+             item for item in diff.get("skipped_operations", []) if isinstance(item, dict)
+         )
++        directory_merges.extend(
++            item for item in diff.get("directory_merges", []) if isinstance(item, dict)
++        )
+         operations = diff.get("operations")
+         if not isinstance(operations, dict):
+             continue
+@@ -2289,6 +2295,8 @@ def _merge_memory_diffs(
+         skipped_operations=skipped_operations,
+     )
+     merged["trace_id"] = trace_id
++    if directory_merges:
++        merged["directory_merges"] = directory_merges
+     return merged
+ 
+ 
 ```
 
-**File**: `openviking/service/resource_service.py` (modified, +6/-54)
+**File**: `openviking/session/memory/account_templates.py` (modified, +6/-1)
 ```diff
-@@ -27,7 +27,7 @@
-     is_external_feishu_auth,
-     validate_feishu_auth_args,
+@@ -667,7 +667,12 @@ async def resolve_account_memory_registry(
+                     template,
+                     schema.memory_type,
+                     deployment_defaults=memory_template_data(schema),
+-                ).model_copy(update={"abstract_template": schema.abstract_template})
++                ).model_copy(
++                    update={
++                        "abstract_template": schema.abstract_template,
++                        "directory_maintenance": schema.directory_maintenance,
++                    }
++                )
+                 if template is not None
+                 else schema.model_copy(deep=True)
+             )
+```
+
+**File**: `openviking/session/memory/dataclass.py` (modified, +72/-1)
+```diff
+@@ -13,6 +13,7 @@
+     Any,
+     Dict,
+     List,
++    Literal,
+     Optional,
+     Protocol,
+     TypeVar,
+@@ -22,7 +23,15 @@
+     get_type_hints,
  )
--from openviking.core.namespace import classify_uri, is_content_root_uri
-+from openviking.core.namespace import is_content_root_uri
- from openviking.observability.log_safety import safe_uri_for_log
- from openviking.parse.backend import ParserBackend, normalize_parser_backend
- from openviking.parse.mode import ParseMode, normalize_parse_mode
-@@ -70,7 +70,6 @@
- from openviking.service.task_domain import TaskPatch, collect_queue_work_errors
- from openviking.storage.acl import AclAction, AclSpec
- from openviking.storage.catalog import ITEM_ATTRS_OMITTED, validate_item_declaration
--from openviking.storage.expr import And, Eq, In, Or, PathScope
- from openviking.storage.pathlock_transfer import PathLockGuard
- from openviking.storage.queuefs import QueueManager, get_queue_manager
- from openviking.storage.queuefs.add_resource_msg import AddResourcePhase
-@@ -160,7 +159,6 @@
-         "as_item",
-         "item_attrs",
-         "internal_task",
--        "target_validator",
-         "on_task_created",
-         "task_id",
-         "api_key",
-@@ -187,7 +185,6 @@
-         "parser_backend",
-         "resolved_extension",
-         "prepared_resource",
--        "target_validator",
-         "on_task_created",
-         "task_id",
-     }
-@@ -278,42 +275,6 @@ def set_dependencies(
-     def _get_watch_manager(self) -> Optional["WatchManager"]:
-         return self._watch_manager
  
--    async def _ensure_resource_target_available(
--        self, uri: str, ctx: RequestContext, *, is_parent: bool = False
--    ) -> None:
--        """Reject ingestion overlapping tagged output nodes without reading compile configuration.
--
--        Parent destinations only test ancestors; exact destinations also protect tagged
--        descendants whose content an ingestion replacement could overwrite.
--        """
--        if not uri:
--            return
--        uri = normalize_storage_target_uri(uri)
--        await self._viking_fs._ensure_access(uri, ctx, action=AclAction.WRITE)
--        store = self._viking_fs._get_vector_store()
--        if store is None:
--            return
--        namespace = classify_uri(uri)
--        boundary = (namespace.content_index or 0) + 1
--        ancestors = [
--            "viking://" + "/".join(namespace.parts[:length])
--            for length in range(boundary, len(namespace.parts) + 1)
+-from pydantic import BaseModel, Field, PrivateAttr, WithJsonSchema, model_validator
++from pydantic import (
++    BaseModel,
++    ConfigDict,
++    Field,
++    PrivateAttr,
++    StrictStr,
++    WithJsonSchema,
++    model_validator,
++)
+ 
+ from openviking.session.memory.merge_op.base import (
+     FieldType,
+@@ -187,6 +196,7 @@ class MemoryOperationSkipCode(str, Enum):
+     NO_WRITABLE_TARGET = "no_writable_target"
+     PAGE_ID_TYPE_MISMATCH = "page_id_type_mismatch"
+     INVALID_URI_TEMPLATE_VARS = "invalid_uri_template_vars"
++    DIRECTORY_REPLACEMENT_UNVERIFIED = "directory_replacement_unverified"
+ 
+ 
+ class MemoryOperationSkip(BaseModel):
+@@ -225,6 +235,13 @@ class MemoryField(BaseModel):
+     required: bool = Field(True, description="Required in complete Python SDK create/set calls")
+ 
+ 
++class DirectoryMaintenance(BaseModel):
++    """Deployment rules for a memory type's first-level directories."""
++
++    field: str = Field(min_length=1)
++    instructions: str
++
++
+ class MemoryTypeSchema(BaseModel):
+     """Memory type schema definition."""
+ 
+@@ -259,6 +276,7 @@ class MemoryTypeSchema(BaseModel):
+     abstract_template: Optional[str] = Field(
+         None, exclude=True, description="Deployment template for the first directory abstract"
+     )
++    directory_maintenance: DirectoryMaintenance | None = Field(default=None, exclude=True)
+ 
+     def requires_messages(self) -> bool:
+         """Whether rendering this type uses original conversation messages."""
+@@ -285,6 +303,23 @@ def identity_fields(self, *, include_peer_id: bool = True) -> tuple[str, ...]:
+         identity.extend(field.name for field in self.fields if field.name in referenced)
+         return tuple(dict.fromkeys(identity))
+ 
++    @property
++    def mutable_directory_field(self) -> str | None:
++        """Return the configured grouping field if the schema allows changing it."""
++        policy = self.directory_maintenance
++        if policy and any(
++            field.name == policy.field and field.merge_op != MergeOp.IMMUTABLE
++            for field in self.fields
++        ):
++            return policy.field
++        return None
++
++    def directory_identity_updates(self, directory_name: str) -> dict[str, str]:
++        """Return the grouping field to set when moving into a directory."""
++        if field_name := self.mutable_directory_field:
++            return {field_name: directory_name}
++        return {}
++
+ 
+ class MemoryData(BaseModel):
+     """Dynamic memory data."""
+@@ -375,17 +410,53 @@ class ResolvedOperation(BaseModel):
+     # operation's memories in the vector index. None means "no tags"; used by
+     # event-memory auto-tagging. Not persisted in the memory file content.
+     search_tags: Optional[List[str]] = None
++    directory_migration: bool = Field(default=False, exclude=True)
+ 
+     def is_edit(self):
+         return self.old_memory_file_content is not None
+ 
+ 
++class DirectoryOperation(BaseModel):
++    """A directory operation in an extraction result."""
++
++    model_config = ConfigDict(extra="forbid", frozen=True)
++
++    source_uri: StrictStr = Field(min_length=1)
++    target_uri: StrictStr = Field(min_length=1)
++    operation: Literal["merge", "rename"] = "merge"
++
++    # Runtime state, excluded from the model output schema.
++    _status: str = PrivateAttr(default="pending")
++    _conflicts: list[str] = PrivateAttr(default_factory=list)
++    _moved_sources: set[str] = PrivateAttr(default_factory=set)
++    _replacement_targets: dict[str, MemoryFile] = PrivateAttr(default_factory=dict)
++    _memory_type: str | None = PrivateAttr(default=None)
++
++    @property
++    def memory_type(self) -> str:
++        """Return the registered type, defaulting to the conventional directory name."""
++        parent, _, _ = self.source_uri.rpartition("/")
++        return self._memory_type or parent.rsplit("/", 1)[-1]
++
++    @property
++    def is_case_only_merge(self) -> bool:
++        source_root, _, source = self.source_uri.rpartition("/")
++        target_root, _, target = self.target_uri.rpartition("/")
++        return (
++            self.operation == "merge"
++            and source_root == target_root
++            and source != target
++            and source.casefold() == target.casefold()
++        )
++
++
+ class ResolvedOperations(BaseModel):
+     upsert_operations: List[ResolvedOperation]
+     delete_file_contents: List[MemoryFile]
+     errors: List[str]
+     resolved_links: List[StoredLink] = Field(default_factory=list)
+     delete_replacements: Dict[str, str] = Field(default_factory=dict)
++    directory_merges: list[DirectoryOperation] = Field(default_factory=list)
+ 
+     def has_errors(self) -> bool:
+         return len(self.errors) > 0
+```
+
+**File**: `openviking/session/memory/extract_loop.py` (modified, +407/-13)
+```diff
+@@ -14,13 +14,16 @@
+ 
+ from openviking.models.vlm.base import ToolCall, VLMBase
+ from openviking.observability.log_safety import safe_uri_for_log, short_hash
++from openviking.server.error_mapping import is_not_found_error
+ from openviking.server.identity import RequestContext
+ from openviking.session.memory.agent_file import is_static_agent_memory
+ from openviking.session.memory.dataclass import (
+     DeleteId,
++    DirectoryOperation,
+     MemoryFile,
+     MemoryOperationSkip,
+     MemoryOperationSkipCode,
++    MemoryTypeSchema,
+     ResolvedOperation,
+     ResolvedOperations,
+     StoredLink,
+@@ -41,9 +44,16 @@
+ )
+ from openviking.session.memory.page_id_map import ResponsePageIdAllocator
+ from openviking.session.memory.schema_model_generator import SchemaModelGenerator
+-from openviking.session.memory.tools import MEMORY_TOOLS_REGISTRY
++from openviking.session.memory.tools import (
++    MEMORY_TOOLS_REGISTRY,
++    discardable_memory_directory_file,
++    memory_directory_entries,
++    memory_search_tags,
++)
+ from openviking.session.memory.utils.json_parser import JsonUtils
+-from openviking.session.memory.utils.uri import generate_uri
++from openviking.session.memory.utils.memory_file_utils import MemoryFileUtils
++from openviking.session.memory.utils.uri import generate_uri, memory_matches_uri_ignoring_case
++from openviking.storage.acl import AclAction
+ from openviking.storage.viking_fs import VikingFS, get_viking_fs
+ from openviking.telemetry import bind_telemetry_stage, tracer
+ from openviking_cli.utils import get_logger
+@@ -213,6 +223,8 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
+         self._format_retry_count = 0
+         patch_repair_count = 0
+         resolution_repair_count = 0
++        directory_candidates: list[DirectoryOperation] | None = None
++        directory_inspection_base: Optional[Tuple[ResolvedOperations, List]] = None
+         pending_resolution_repair: Optional[Tuple[ResolvedOperations, List]] = None
+         resolution_repair_ranges_only = True
+ 
+@@ -231,14 +243,6 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
+         )
+         self.schema_model_generator.generate_all_models()
+ 
+-        # 预计算工具 schemas
+-        allowed_tools = self.context_provider.get_tools()
+-        self._tool_schemas = [
+-            tool.to_schema()
+-            for tool in MEMORY_TOOLS_REGISTRY.values()
+-            if tool.name in allowed_tools
 -        ]
--        scope = Or([Eq("uri", ancestor) for ancestor in ancestors])
--        if not is_parent:
--            scope = Or([scope, PathScope("uri", uri)])
--        records, _ = await store.scroll(
--            filter=And([scope, In("level", [0, 1]), Eq("search_tags", "compile_target=true")]),
--            limit=1,
--            output_fields=["uri"],
--            ctx=ctx,
--        )
--        if records:
--            raise ConflictError(
--                "Add-resource destination overlaps a tagged Compile output directory.",
--                resource="COMPILE_TARGET",
--            )
 -
-     async def record_watch_execution(
-         self,
-         task_id: str,
-@@ -1652,9 +1613,6 @@ async def _plan_source_job_target(
-             create_parent=create_parent,
+         # Resolve global link support before generating the operations model.
+         config = get_openviking_config()
+         self._link_enabled = config.memory.link_enabled if config.memory else False
+@@ -256,6 +260,16 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
+         self._operations_model = self.schema_model_generator.create_structured_operations_model(
+             role_scope
          )
-         if candidate_uri and defer_candidate_resolution:
--            await self._ensure_resource_target_available(
--                candidate_uri.rpartition("/")[0], ctx, is_parent=True
--            )
-             await self._resource_processor.ensure_candidate_parent_write_access(
-                 candidate_uri=candidate_uri,
-                 ctx=ctx,
-@@ -1664,11 +1622,9 @@ async def _plan_source_job_target(
-             root_uri, resource_lock = await self._resource_processor.reserve_unique_candidate(
-                 candidate_uri=candidate_uri,
-                 ctx=ctx,
--                target_validator=self._ensure_resource_target_available,
-             )
-             return root_uri, resource_lock, False, True
++        directory_operations: tuple[str, ...] = ()
++        extend_model = getattr(type(self.context_provider), "extend_operations_model", None)
++        if extend_model is not None:
++            self._operations_model = extend_model(
++                self.context_provider, self._operations_model, schemas
++            )
++            directory_operations = self.context_provider.directory_operations
++
++        allowed_tools = tuple(self.context_provider.get_tools())
++        self._set_tool_schemas(allowed_tools)
  
--        await self._ensure_resource_target_available(root_uri, ctx)
-         await self._viking_fs._ensure_access(root_uri, ctx, action=AclAction.WRITE)
-         # A tree lock may materialize an empty directory marker, so ownership
-         # must be recorded immediately before acquiring it. The zero-timeout
-@@ -2089,10 +2045,11 @@ async def _submit_resource_ingestion(
-         self._ensure_single_resource_target(to=to, parent=parent)
-         target_to = to or ""
-         target_parent = parent or ""
--        await self._ensure_resource_target_available(
--            target_to, ctx, is_parent=is_content_root_uri(target_to, kind="resource")
--        )
--        await self._ensure_resource_target_available(target_parent, ctx, is_parent=True)
-+        for target in (target_to, target_parent):
-+            if target:
-+                await self._viking_fs._ensure_access(
-+                    normalize_storage_target_uri(target), ctx, action=AclAction.WRITE
-+                )
-         target_create_parent = bool(kwargs.get("create_parent", False))
-         if acl is not N
+         output_format = getattr(config.memory, "extraction_output_format", "python")
+         self._output_protocol = create_extraction_output_protocol(output_format)
+@@ -267,8 +281,9 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
+             link_enabled=self._link_enabled,
+             consolidation=getattr(self.context_provider, "is_consolidation", False),
+             role_scope=role_scope,
+-            available_tools=tuple(allowed_tools),
++            available_tools=allowed_tools,
+             template_context={"language": output_language},
++            directory_operations=directory_operations,
+         )
+         tracer.set("memory.extraction.output_format", output_format)
+ 
+@@ -304,6 +319,21 @@ async def run(self) -> Tuple[Optional[Any], List[Dict[str, Any]]]:
+ 
+         while iteration < max_iterations:
+             iteration += 1
++            if self._output_context.supports_directory_merges:
++                tools = tuple(self.context_provider.get_tools())
++                if directory_inspection_base is not None:
++                    # Reserve the last two turns for a batch of reads and confirmation.
++                    if "ls" in tools and iteration < max_iterations - 1:
++                        tools = ("ls",)
++                    elif "read" in tools and iteration < max_iterations:
++                        tools = ("read",)
++                        max_iterations = iteration + 1
++                    else:
++                        tools = ()
++                        max_iterations = iteration
++                if tools != self._output_cont
 ```
 
-**File**: `openviking/utils/resource_processor.py` (modified, +1/-14)
+**File**: `openviking/session/memory/extraction_output_protocol/base.py` (modified, +5/-0)
 ```diff
-@@ -11,7 +11,7 @@
- import inspect
- import os
- import time
--from collections.abc import Awaitable, Callable
-+from collections.abc import Callable
- from dataclasses import replace
- from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
+@@ -36,6 +36,7 @@ class ExtractionOutputContext:
+     available_tools: tuple[str, ...] = ()
+     template_context: dict[str, Any] = field(default_factory=dict)
+     consolidation: bool = False
++    directory_operations: tuple[str, ...] = ()
  
-@@ -919,7 +919,6 @@ async def process_resource(
-         tags: Optional[List[str]] = None,
-         tag_mode: str = "replace",
-         acl: AclSpec | Dict[str, Any] | None = None,
--        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
-         target_was_reserved: bool = False,
-         as_item: bool = False,
-         item_attrs: Any = ITEM_ATTRS_OMITTED,
-@@ -934,9 +933,6 @@ async def process_resource(
-         3. Source commit moves temp content to the final path
-         4. (Optional) Build vector index
-         5. (Optional) Summarize
--
--        target_validator rejects the resolved destination before reservation or
--        source commit; its errors propagate after temporary artifact cleanup.
-         """
-         strict = bool(kwargs.get("strict", False))
-         parse_failures = []
-@@ -1178,23 +1174,18 @@ async def _set_stage(stage: str) -> None:
-                     if candidate_uri:
-                         if resource_lock is not None:
-                             root_uri = candidate_uri
--                            if target_validator is not None:
--                                await target_validator(root_uri, ctx)
-                         else:
-                             root_uri, resource_lock = await self.reserve_unique_candidate(
-                                 candidate_uri=candidate_uri,
-                                 ctx=ctx,
-                                 root_is_file=root_is_file,
--                                target_validator=target_validator,
-                             )
-                             result["root_uri"] = root_uri
-                             if root_uri != candidate_uri:
-                                 result.setdefault("warnings", []).append(
-                                     f"'{candidate_uri}' already exists. Creating '{root_uri}'. "
-                                     f"Tip: Use --to <path> to specify exact target."
-                                 )
--                    elif target_validator is not None:
--                        await target_validator(root_uri, ctx)
-                     dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
-                     if resource_lock is None:
-                         resource_lock = await self.acquire_resource_lock(
-@@ -2001,7 +1992,6 @@ async def reserve_unique_candidate(
-         ctx: RequestContext,
-         max_attempts: int = 100,
-         root_is_file: bool = False,
--        target_validator: Optional[Callable[[str, RequestContext], Awaitable[None]]] = None,
-     ) -> tuple[str, Dict[str, Any]]:
-         """Validate the first free candidate before reserving it with a type-aware lock."""
-         from openviking.storage.errors import ResourceBusyError
-@@ -2015,9 +2005,6 @@ async def reserve_unique_candidate(
-             if await viking_fs.exists(root_uri, ctx=ctx):
-                 continue
+     def validate_creates(self, payload: dict[str, Any]) -> None:
+         """Reject a candidate before tolerant parsing can drop its replacement."""
+@@ -64,6 +65,10 @@ def inspection_tools(self) -> tuple[str, ...]:
+         """Native inspection tools in canonical prompt order."""
+         return tuple(name for name in ("search", "read") if name in self.available_tools)
  
--            if target_validator is not None:
--                await target_validator(root_uri, ctx)
--
-             dst_path = viking_fs._uri_to_path(root_uri, ctx=ctx)
-             try:
-                 resource_lock = await self.acquire_resource_lock(
++    @property
++    def supports_directory_merges(self) -> bool:
++        return bool(self.directory_operations)
++
+     @property
+     def add_only(self) -> bool:
+         """Whether every selected schema only creates new memory records."""
 ```
 
----
-
-### Incident Patch 2: `7e484a96` (2026-12-07)
-**Commit Message**: security: TLS 入口后量子加固与 OIDC 签名算法白名单调整 (#8999)
-
-响应 2026-12 生态后量子迁移（Chrome/Edge 2027-03-15 停信 P-256 CA 链、
-NSA 建议 RSA-3072/P-384 起步、X25519MLKEM768 成为默认密钥交换）：
-
-- docker-compose: caddy:2 固定为 caddy:2.10，确保 TLS 入口默认启用
-  X25519MLKEM768 混合密钥交换
-- Caddyfile 域名块模板与文档示例在 tls 块内配置 key_type p384
-  （key_type 仅允许出现在 tls 子指令或全局选项块内，站点块一级
-  写法会导致 Caddy 解析失败），站点证书迁离 P-256
-- 公网访问指南（中/英）新增 TLS 算法与后量子就绪检查小节：证书链
-  自检命令、ML-KEM 探测、迁移时间线
-- OIDC JWKS 签名算法白名单增加 EdDSA、PS256/384/512（IdP 按生态
-  趋势轮换签名密钥时保持兼容）；移除 HS256/384/512——公开 JWKS
-  端点不应携带对称密钥，保留 oct key 只会扩大误配面
-- 身份映射既有测试由 HS256/oct 改为 RS256/RSA（白名单移除 HS 的
-  必要联动调整，测试意图不变）
-- dependabot 增加 cargo ecosystem，覆盖 Rust 加密依赖自动更新
-- Redis tls_insecure_skip_verify 开启时输出 INFO 日志提示中间人风险
-  （按日志规范，WARNING 仅用于安全审计）
-
-Caddyfile 模板语法已用 caddy adapt 实测验证（tls 块内 key_type
-合法，站点块一级写法报 unrecognized directive）。
-
-**File**: `.github/dependabot.yml` (modified, +13/-0)
+**File**: `openviking/session/memory/extraction_output_protocol/json_protocol.py` (modified, +11/-1)
 ```diff
-@@ -21,3 +21,16 @@ updates:
-     ignore:
-       - dependency-name: "*"
-         update-types: ["version-update:semver-major"]
-+
-+  # Rust 依赖更新（workspace 根 Cargo.toml，含 aes-gcm/hkdf/sha2 等加密依赖）
-+  - package-ecosystem: "cargo"
-+    directory: "/"
-+    schedule:
-+      interval: "weekly"
-+    labels:
-+      - "dependencies"
-+      - "rust"
-+    # 与 pip 一致：忽略主要版本更新，避免破坏性变更
-+    ignore:
-+      - dependency-name: "*"
-+        update-types: ["version-update:semver-major"]
+@@ -56,8 +56,18 @@ def render_contract(self, context: ExtractionOutputContext) -> str:
+             if unavailable
+             else ""
+         )
++        directory_rules = ""
++        if context.supports_directory_merges:
++            allowed_operations = " or ".join(
++                f"`{operation}`" for operation in context.directory_operations
++            )
++            directory_rules = (
++                "## Directory Operations\n"
++                "- Put directory operations in the `directory_merges` array. "
++                f"Use {allowed_operations} as the operation.\n"
++            )
+         return (
+-            creation_rule + "## Output Format\n"
++            creation_rule + directory_rules + "## Output Format\n"
+             "The final output of the model must strictly follow the JSON Schema format shown below:\n"
+             f"```json\n{schema}\n```"
+         )
 ```
 
-**File**: `Caddyfile` (modified, +6/-1)
+**File**: `openviking/session/memory/extraction_output_protocol/prompt_fragments.py` (modified, +36/-0)
 ```diff
-@@ -7,7 +7,12 @@
- #       reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933} {
- #           flush_interval -1
- #       }
--#       # tls {$OV_ACME_EMAIL}
-+#       # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
-+#       # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
-+#       # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
-+#       tls {
-+#           key_type p384
-+#       }
- #   }
- 
- :1934 {
-```
-
-**File**: `docker-compose.yml` (modified, +3/-1)
-```diff
-@@ -50,7 +50,9 @@ services:
-   # OPENVIKING_PUBLIC_BASE_URL in .env, uncomment the 80/443 port lines
-   # below, and add the caddy volumes at the bottom.
-   caddy:
--    image: caddy:2
-+    # Pinned minor so TLS termination keeps the X25519MLKEM768 hybrid
-+    # post-quantum key agreement (Caddy >= 2.10, on by default).
-+    image: caddy:2.10
-     container_name: openviking-caddy
-     restart: unless-stopped
-     ports:
-```
-
-**File**: `docs/en/guides/12-public-access.md` (modified, +40/-2)
-```diff
-@@ -72,8 +72,12 @@ as the issuer in OAuth metadata and `WWW-Authenticate` headers) and Caddy
- ```caddyfile
- {$OPENVIKING_PUBLIC_BASE_URL} {
-     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
--    # Pin ACME registration email (optional):
--    # tls {$OV_ACME_EMAIL}
-+    # ECDSA P-384 site key: avoids the P-256 keys being phased out of the
-+    # web PKI (Chrome/Edge stop trusting P-256 CA chains on 2027-03-15).
-+    # With an ACME email: tls {$OV_ACME_EMAIL} { key_type p384 }
-+    tls {
-+        key_type p384
-+    }
- }
- ```
- 
-@@ -169,6 +173,40 @@ ov.your-domain.com {
- 
- Configure an HTTPS origin with certificate validation, or a private origin tunnel. Keep direct origin access restricted to the proxy. Set `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`, forward the public host/protocol headers, and check that the proxy preserves streaming and allows your request duration and upload sizes.
- 
-+## TLS cryptography and post-quantum readiness
-+
-+The OpenViking server never terminates TLS itself; the cryptography of your public HTTPS entrypoint is decided entirely by the reverse proxy / CDN in front of it. The ecosystem began an accelerated post-quantum migration in December 2026 — two dates matter:
-+
-+- **Dec 2026**: Chrome 124+ already negotiates X25519MLKEM768 hybrid key agreement for TLS 1.3 and QUIC by default, and the enterprise opt-out is scheduled for removal in Chrome 146. The NSA recommends RSA-3072 or P-384 as minimum root-of-trust key sizes.
-+- **2027-03-15**: Chrome and Edge will **stop trusting certificate chains that contain an ECDSA P-256 CA key** — any link of the chain counts, even if the site certificate itself is valid. Affected sites show a full-page warning. About 27.5% of newly issued certificates chain through a P-256 CA, so do not assume you are unaffected.
-+
-+Two checks:
-+
-+```bash
-+# 1. Inspect the full served chain: any layer showing "id-ecPublicKey" with
-+#    "prime256v1" must be replaced with a chain that has no P-256 CA key
-+#    before 2027-03-15.
-+openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
-+  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
-+for c in /tmp/ov-cert*.pem; do
-+  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
-+  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
-+done
-+
-+# 2. Confirm the entrypoint enables ML-KEM hybrid key agreement (mitigates
-+#    harvest-now-decrypt-later). With the bundled Compose Caddy, pinning the
-+#    image to caddy:2.10 or newer enables it by default.
-+docker exec openviking-caddy caddy version
-+#    From a browser, https://pq.cloudflareresearch.com/ shows the negotiated result.
-+```
-+
-+Notes:
-+
-+- Prefer P-384 or RSA-3072 keys for the site (leaf) certificate — the `key_type p384` line inside the `tls` block of the Caddyfile example above (`key_type` must live inside a `tls` block or the global options block, not as a bare site-block directive) — and make sure automated renewal never falls back to a P-256 chain.
-+- X25519MLKEM768 protects transport confidentiality only; it does **not** fix certificate-chain trust. Check both.
-+- P-384 is an interim option, not post-quantum protection; post-quantum certificate schemes such as Merkle Tree Certificates are expected to become available in early 2027.
-+- The agent memories and context OpenViking stores are long-lived sensitive data — exactly what harvest-now-decrypt-later attacks target. Enabling ML-KEM hybrid key agreement at the public entrypoint materially reduces that risk.
-+
- ## Telling the server its public URL
- 
- OAuth metadata and `WWW-Authenticate` headers need the public origin. The OAuth origin helper resolves it in this order (**highest to lowest**):
-```
-
-**File**: `docs/zh/guides/12-public-access.md` (modified, +37/-2)
-```diff
-@@ -68,8 +68,11 @@ OV_ACME_EMAIL=admin@your-domain.com   # 可选；推荐用于 Let's Encrypt
- ```caddyfile
- {$OPENVIKING_PUBLIC_BASE_URL} {
-     reverse_proxy openviking:{$OPENVIKING_SERVER_PORT:1933}
--    # 绑定 ACME 注册邮箱（可选）：
--    # tls {$OV_ACME_EMAIL}
-+    # 站点证书使用 ECDSA P-384 密钥，避开正被 Web PKI 淘汰的 P-256；
-+    # 需要绑定 ACME 注册邮箱时写成单行：tls {$OV_ACME_EMAIL} { key_type p384 }
-+    tls {
-+        key_type p384
-+    }
- }
- ```
- 
-@@ -165,6 +168,38 @@ ov.your-domain.com {
- 
- 配置验证证书的 HTTPS 源站或私有源站隧道，限制源站只接受代理访问。设置 `OPENVIKING_PUBLIC_BASE_URL=https://ov.your-domain.com`，转发公网 host/protocol 请求头，并核对代理能否保留流式响应、允许所需请求时长和上传大小。
- 
-+## TLS 算法与后量子（PQC）就绪检查
-+
-+OpenViking 服务端本身不终结 TLS，公网 HTTPS 的算法选择完全取决于入口处的反代 / CDN。2026 年 12 月起生态正在加速后量子迁移，两个时间点需要注意：
-+
-+- **2026-12**：Chrome 124+ 已默认使用 X25519MLKEM768 混合密钥交换（TLS 1.3 + QUIC），企业退避策略将在 Chrome 146 移除；NSA 建议根信任密钥最低 RSA-3072 或 P-384。
-+- **2027-03-15**：Chrome 与 Edge 将**停止信任证书链中含有 ECDSA P-256 CA 密钥的站点**（链上任意一层命中即受影响，与站点证书本身是否有效无关），受影响站点会看到整页警告。约 27.5% 新签发证书的链中含 P-256 CA 密钥，不能默认自己不受影响。
-+
-+两项检查：
-+
-+```bash
-+# 1. 检查完整证书链：任何一层出现 "id-ecPublicKey" + "prime256v1" 都需要在
-+#    2027-03-15 前更换证书（换到不含 P-256 CA 密钥的链）。
-+openssl s_client -connect ov.your-domain.com:443 -showcerts </dev/null 2>/dev/null \
-+  | awk '/BEGIN CERT/{i++} /BEGIN CERT/,/END CERT/{print > ("/tmp/ov-cert" i ".pem")}'
-+for c in /tmp/ov-cert*.pem; do
-+  echo "== $c $(openssl x509 -in "$c" -noout -subject)"
-+  openssl x509 -in "$c" -noout -text | grep -A1 "Public Key Algorithm"
-+done
-+
-+# 2. 确认入口启用 ML-KEM 混合密钥交换（防先存储后解密）。
-+#    Compose 自带 Caddy 时：镜像固定为 caddy:2.10 及以上即默认开启。
-+docker exec openviking-caddy caddy version
-+#    浏览器侧可直接访问 https://pq.cloudflareresearch.com/ 查看协商结果。
-+```
-+
-+要点：
-+
-+- 站点证书（leaf）建议使用 P-384 或 RSA-3072 密钥，即上方 Caddyfile 示例中 `tls` 块内的 `key_type p384`（注意 `key_type` 必须写在 `tls` 块或全局选项块内，不能作为站点块一级指令）；自动续期不要回退到 P-256 证书链。
-+- X25519MLKEM768 只解决传输层机密性，**不能**修复证书链信任问题，两者都要检查。
-+- P-384 是过渡方案而非后量子保护；Merkle Tree Certificates 等后量子证书方案预计 2027 年初起可用。
-+- OpenViking 存储的 Agent 记忆与上下文属于长生命周期敏感数据，正是"先存储、后解密"攻击的目标，公网入口开启 ML-KEM 混合密钥交换可以显著降低该风险。
-+
- ## 告诉服务端公网 URL
- 
- OAuth 元数据和 `WWW-Authenticate` 头需要包含公网 origin。OAuth 地址辅助函数的解析顺序（**优先级从高到低**）：
-```
-
-**File**: `openviking/server/account_stores/redis_client.py` (modified, +9/-0)
-```diff
-@@ -10,8 +10,11 @@
- from urllib.parse import urlparse
- 
- from openviking_cli.exceptions import InvalidArgumentError
-+from openviking_cli.utils import get_logger
- from openviking_cli.utils.config.agfs_config import RedisCacheConfig
- 
-+logger = get_logger(__name__)
-+
- 
- def _secret(value: str, env_name: str, field_name: str) -> str | None:
-     if value and env_name:
-@@ -83,6 +86,12 @@ def create_redis_client(raw_params: dict[str, object], **options: Any) -> RedisC
-         "cache.params.sentinel_password",
-     )
-     scheme = urlparse(config.endpoints[0]).scheme
-+    if scheme == "rediss" and config.tls_insecure_skip_verify:
-+        logger.info(
-+            "redis tls certificate verification disabled by config "
-+            "(tls_insecure_skip_verify=true); rediss:// connections are exposed "
-+            "to man-in-the-middle attacks"
-+        )
-     common: dict[str, Any] = {
-         "decode_responses": True,
-         "socket_connect_timeout": config.connect_timeout_ms / 1000,
-```
-
-**File**: `openviking/server/auth/plugins/oidc.py` (modified, +10/-4)
-```diff
-@@ -53,17 +53,23 @@ def _check_jwt_available() -> bool:
-     return _check_jwt_available._cached
- 
- 
--# Keep the signing algorithms supported by the previous JWK loader.
-+# Signing algorithms accepted from the IdP's JWKS. RS*/ES* cover today's
-+# enterprise IdPs; PS* and EdDSA were added for the 2026-12 post-quantum
-+# migration (IdPs rotating signing keys off ECDSA P-256; Chrome/Edge stop
-+# trusting P-256 CA chains on 2027-03-15). Symmetric HS* was removed: a
-+# public JWKS endpoint should not carry shared secrets, and accepting oct
-+# keys there only widens the misconfiguration surface.
- _SUPPORTED_ALGORITHMS = (
-     "RS256",
-     "RS384",
-     "RS512",
-+    "PS256",
-+    "PS384",
-+    "PS512",
-     "ES256",
-     "ES384",
-     "ES512",
--    "HS256",
--    "HS384",
--    "HS512",
-+    "EdDSA",
+@@ -36,6 +36,42 @@
+     "If there are no changes, return only sdk.commit()."
  )
- 
- _DISCOVERY_PATH = "/.well-known/openid-configuration"
+ PYTHON_METHODS_HEADER = ("", "Available write methods for this extraction:")
++DIRECTORY_SELECTION_RULES = (
++    "\n- Along with your ordinary card changes, propose directory operations using only the "
++    "first-level names in Prefetched Memory Directory Inventory. Consider only sibling "
++    "directories. Build each URI from its root and directory name. Omit directory operations "
++    "if no directories qualify. For several sources, propose one merge per source.\n"
++)
++DIRECTORY_INSPECTION_RULES = (
++    "\n- Inspect only the directory operations supplied in Selected Directory Operations. "
++    "For each merge, use native `ls` on the source and existing destination, together when "
++    "possible. Both endpoints must be full URIs of existing sibling directories. An `.md` URI "
++    "identifies a card. For a rename, list only its existing source and preserve its order "
++    "after any merges into that directory. Propose candidates in your output "
++    "before inspecting them. "
++    "Use the listings to check for filename collisions. Use any complete card bodies already "
++    "in context. For directory maintenance, use `read` only for colliding cards whose complete "
++    "body is missing from context, after you have listed both directories. Request all missing "
++    "collision cards in one batch of `read` calls. "
++    "Match each read card to its full URI. Compare both complete cards before replacing a "
++    "source card. If they describe the same record and the destination already preserves all "
++    "facts and relevant fields from the source, use only a replacement delete pointing to the "
++    "existing destination card. Keep any additional facts already in the destination. Leave "
++    "same-name cards in place when their identities differ or are uncertain. Use the directory "
++    "operation alone for cards without filename collisions. "
++    "After inspection, return only confirmed directory operations and edits or replacement "
++    "deletes for their same-name card conflicts. Confirm applicable directory operations even "
++    "when no card edits are needed. Your ordinary changes are already kept. "
++    "If you revise an earlier edit to a conflicting card, include its earlier changes in "
++    "the final edit and use the stored card as the patch base. If a source will be replaced, "
++    "carry its earlier changes into the surviving card too. Omit a directory operation if "
++    "a required listing is missing, failed, or truncated."
++)
++PYTHON_DIRECTORY_MERGE_RULE = "- Use sdk.merge_dirs(source_uri='...', target_uri='...') for merges."
++PYTHON_DIRECTORY_RENAME_RULE = (
++    "- Use sdk.rename_dir(source_uri='...', target_uri='...') for renames."
++)
++PYTHON_DIRECTORY_URI_RULE = "- Use standalone calls with directory URI strings."
+ PYTHON_ADD_ONLY_PREAMBLE = (
+     *PYTHON_FORMAT_RULES,
+     PYTHON_CONTENT_RULE,
 ```
 
-**File**: `tests/server/test_identity_auth.py` (modified, +10/-8)
+**File**: `openviking/session/memory/extraction_output_protocol/python_protocol.py` (modified, +40/-3)
 ```diff
-@@ -505,13 +505,17 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-     config.identity.role.value = "root"
+@@ -129,7 +129,21 @@ def render_contract(self, context: ExtractionOutputContext) -> str:
+         link_rules = (
+             prompts.PYTHON_LINK_RULES if context.link_enabled else prompts.PYTHON_LINKS_DISABLED
+         )
+-        return "\n".join((*self._render_contract_preamble(context), *schema_rules, *link_rules))
++        directory_rules: tuple[str, ...] = ()
++        if context.supports_directory_merges:
++            method_rules = {
++                "merge": prompts.PYTHON_DIRECTORY_MERGE_RULE,
++                "rename": prompts.PYTHON_DIRECTORY_RENAME_RULE,
++            }
++            directory_rules = (
++                "",
++                "## Directory Operations",
++                *(method_rules[operation] for operation in context.directory_operations),
++                prompts.PYTHON_DIRECTORY_URI_RULE,
++            )
++        return "\n".join(
++            (*self._render_contract_preamble(context), *schema_rules, *directory_rules, *link_rules)
++        )
  
-     if mode == "oidc":
--        import base64
-         import time
+     @staticmethod
+     def _render_contract_preamble(context: ExtractionOutputContext) -> tuple[str, ...]:
+@@ -146,7 +160,7 @@ def _render_contract_preamble(context: ExtractionOutputContext) -> tuple[str, ..
  
-         jwt = pytest.importorskip("jwt", minversion="2.15.1")
-+
-+        from cryptography.hazmat.primitives.asymmetric import rsa
-+
-         assert oidc_module._check_jwt_available()
-         plugin = oidc_module.OIDCAuthPlugin()
--        secret = b"oidc-identity-mapping-test-secret"
-+        signing_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-+        public_jwk = jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key(), as_dict=True)
-+        public_jwk.update(alg="RS256", kid="test")
-         claims = {
-             "iss": config.issuer,
-             "aud": config.audience,
-@@ -528,14 +532,12 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-             config.identity.account_id.normalize = "lowercase"
-             config.identity.user_id.claim = "https://openviking.example/user_id"
-             expected = ("team", "Alice")
--        token = jwt.encode(claims, secret, algorithm="HS256", headers={"kid": "test"})
-+        token = jwt.encode(claims, signing_key, algorithm="RS256", headers={"kid": "test"})
-         headers = [(b"authorization", f"Bearer {token}".encode())]
-         server_config = SimpleNamespace(oidc=config)
-         plugin.validate_config(server_config)
-         await plugin.initialize(None, None, server_config)
--        plugin._jwks["test"] = jwt.PyJWK.from_dict(
--            {"kty": "oct", "k": base64.urlsafe_b64encode(secret).decode(), "alg": "HS256"}
--        )
-+        plugin._jwks["test"] = jwt.PyJWK.from_dict(public_jwk)
- 
-         # Validly signed tokens must not acquire another identity through
-         # implicit character replacement, including after an explicit mapping.
-@@ -550,8 +552,8 @@ async def test_builtin_external_mapping_preserves_identity_and_user_role(
-         for changes, field in invalid_claims:
-             invalid_token = jwt.encode(
-                 {**claims, **changes},
--                secret,
--                algorithm="HS256",
-+                signing_key,
-+                algorithm="RS256",
-                 headers={"kid": "test"},
+     @staticmethod
+     def _render_inspection_rules(context: ExtractionOutputContext) -> tuple[str, ...]:
+-        if not context.inspection_tools:
++        if context.supports_directory_merges or not context.inspection_tools:
+             return ()
+         return (
+             f"To inspect memories, call the available native {'/'.join(context.inspection_tools)} "
+@@ -497,8 +511,15 @@ def _render_search_comment(
+         if not uris:
+             return f"# Search{query_label} found no memory files."
+         listing = "\n".join(f"# - {uri}" for uri in uris)
+-        if "read" in context.available_tools:
++        if "read" in context.available_tools and context.supports_directory_merges:
++            guidance = (
++                "use complete existing-memory records already in context. For cards whose "
++                "needed content is missing, read them with the read tool before updating them"
++            )
++        elif "read" in context.available_tools:
+             guidance = "read them with the read tool before updating them"
++        elif context.supports_directory_merges:
++            guidance = "use the pre-fetched existing-memory context records for ordinary updates"
+         else:
+             guidance = (
+                 "any you need to edit are already provided as existing-memory context records; "
+@@ -647,6 +668,7 @@ def __init__(
+         self.objects: dict[str, _MemoryObject] = {}
+         self.values: dict[str, Any] = {}
+         self.links: list[dict[str, Any]] = []
++        self.directory_merges: list[dict[str, str]] = []
+         self._singleton_identities: set[tuple[str, tuple[tuple[str, Any], ...]]] = set()
+         self._next_new_page_id = self._find_next_new_page_id(100)
+         self._committed = False
+@@ -967,6 +989,19 @@ def _call_sdk(self, node: ast.Call, *, statement: bool) -> Any:
              )
-             request = await make_request(
+             self._next_new_page_id = self._find_next_new_page_id(self._next_new_page_id + 1)
+             return obj
++        if method in {"merge_dirs", "rename_dir"}:
++            if not self.context.supports_directory_merges:
++                self._error(node, f"sdk.{method}() is unavailable in this extraction")
++            kwargs = self._eval_keywords(node)
++            if not statement or node.args or kwargs.keys() != {"source_uri", "target_uri"}:
++                self._error(
++                    node,
++                    f"sdk.{method}() requires a standalone call with source_uri= and target_uri=",
++                )
++            self.directory_merges.append(
++                {**kwargs, "operation": "rename" if method == "rename_dir" else "merge"}
++            )
++            return None
+         if method == "commit":
+             kwargs = self._eval_keywords(node)
+             if node.args or kwargs or not statement:
+@@ -1248,6 +1283,8 @@ def _update(self, owner: _MemoryObject, changes: dict[str, Any], node: ast.AST)
+ 
+     def _build_operations(self) -> Any:
+         payload: dict[str, Any] = {name: [] for name in self.context.operations_model.model_fields}
++        if self.directory_merges:
++            payload["directory_merges"] = self.directory_merges
+         deleted_ids: set[int] = set()
+         replacement_ids: dict[int, int] = {}
+         for obj in self.objects.values():
 ```
 
 ---
 
-### Incident Patch 3: `21de2a6c` (2026-12-07)
-**Commit Message**: fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit (#8839)
+### Incident Patch 2: `09e58efc` (2026-12-08)
+**Commit Message**: fix(pathlock): abandon orphaned local handoffs (#9070)
 
-* fix(content): keep existing whitespace path segments literal on write
+* fix(pathlock): abandon orphaned local handoffs
 
-* fix(memory,content): unify whitespace URIs to underscores and auto-rename on edit
+* fix(pathlock): preserve handoffs when reclamation fails
 
-* fix(memory,content): seal ACL probe, single-lock rename, and consolidation migration
-
-* test(memory,content): prune added whitespace tests into existing contract tests
-
-* refactor(memory,content): narrow whitespace handling to underscore normalization and auto-rename on edit
-
-* refactor(memory): unify whitespace URIs to underscores without auto-rename
-
----------
-
-Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
-
-**File**: `openviking/session/memory/utils/uri.py` (modified, +3/-3)
+**File**: `crates/ragfs-python/src/binding/client/coordination.rs` (modified, +32/-0)
 ```diff
-@@ -73,9 +73,9 @@ def _split_safe_extension(segment: str) -> tuple[str, str]:
+@@ -565,6 +565,38 @@ impl RAGFSBindingClient {
+         Ok(())
+     }
  
- 
- def _portable_uri_segment(segment: str) -> str:
--    """Rewrite one non-portable segment without collapsing distinct logical names."""
-+    """Rewrite one segment so it is portable and free of whitespace."""
-     if _is_portable_uri_segment(segment):
--        return segment
-+        return re.sub(r"\s+", "_", segment)
- 
-     digest = hashlib.sha256(segment.encode("utf-8", errors="surrogatepass")).hexdigest()
-     suffix = f"{_PORTABLE_SEGMENT_MARKER}{digest[:_PORTABLE_SEGMENT_HASH_LENGTH]}"
-@@ -98,7 +98,7 @@ def _portable_uri_segment(segment: str) -> str:
- 
-     stem, extension = _split_safe_extension(cleaned)
-     stem = stem.rstrip(" .") or "_"
--    return f"{stem}{suffix}{extension}"
-+    return re.sub(r"\s+", "_", f"{stem}{suffix}{extension}")
- 
- 
- def _render_portable_uri_template(
++    /// Abandon local handoff_ref in ctx; return None for cleanup or legacy refs.
++    #[pyo3(signature = (ctx, handoff_ref))]
++    fn pathlock_abandon(
++        &self,
++        py: Python<'_>,
++        ctx: Option<HashMap<String, String>>,
++        handoff_ref: HashMap<String, Py<PyAny>>,
++    ) -> PyResult<()> {
++        if !handoff_ref.contains_key("holder_id") { return Ok(()); }
++        let mgr = self.clone_pathlock_manager();
++        let fs_ctx = build_fs_context(ctx);
++        let lease_ref: String = handoff_ref
++            .get("lease_ref")
++            .ok_or_else(|| PyValueError::new_err("handoff_ref.lease_ref required"))?
++            .extract(py)?;
++        let owner_id: String = handoff_ref
++            .get("owner_id")
++            .ok_or_else(|| PyValueError::new_err("handoff_ref.owner_id required"))?
++            .extract(py)?;
++        if handoff_ref.get("holder_id").map(|v| v.extract::<String>(py)).transpose()?
++            != Some(lease_ref.clone())
++        {
++            return Err(PyValueError::new_err("handoff holder_id must match lease_ref"));
++        }
++        self.run_scoped(py, fs_ctx, move || {
++            let mgr = mgr.clone();
++            let (lease_ref, owner_id) = (lease_ref.clone(), owner_id.clone());
++            async move { mgr.abandon(&lease_ref, &owner_id).await }
++        })
++        .map_err(pathlock_err_to_py)
++    }
++
+     /// Adopt a handoff ref, returning a new owned lease.
+     #[pyo3(signature = (ctx, handoff_ref))]
+     fn pathlock_adopt(
 ```
 
-**File**: `tests/session/memory/test_memory_utils.py` (modified, +2/-2)
+**File**: `crates/ragfs/src/lock/manager/acquire.rs` (modified, +10/-0)
 ```diff
-@@ -53,7 +53,7 @@ def test_generate_uri_preferences(self):
-             user_space="default",
+@@ -285,6 +285,12 @@ impl PathLockManager {
+                 });
+             }
+             owner_registry.invalidate_expired(Instant::now(), Self::lease_validity(&self.config));
++            if source
++                .and_then(|source| owner_registry.entries.get(source))
++                .is_some_and(|entry| entry.abandoned)
++            {
++                break Err(PathLockError::InvalidRequest("pathlock handoff was abandoned".into()));
++            }
+             if let Some((lease_ref, ownership_ref)) = owner_capability {
+                 if !owner_registry.capability_matches(lease_ref, ownership_ref) {
+                     break Err(PathLockError::InvalidRequest(format!(
+@@ -396,6 +402,10 @@ impl PathLockManager {
+                 };
+             }
+ 
++            if let Some(source) = source.filter(|s| owner_registry.entries.contains_key(*s)) {
++                self.lease_registry.unpublish(source, &owner)?;
++                owner_registry.rollback_insert(source);
++            }
+             break Ok(OwnedPathLockLease {
+                 lease,
+                 ownership_ref,
+```
+
+**File**: `crates/ragfs/src/lock/manager/handoff.rs` (modified, +41/-12)
+```diff
+@@ -41,6 +41,41 @@ impl PathLockManager {
+         Ok(())
+     }
+ 
++    /// Abandon the local parked lease identified by lease_ref and owner_id.
++    /// Return success for absent refs; retain revoked state when cleanup fails.
++    pub async fn abandon(&self, lease_ref: &str, owner_id: &str) -> PathLockResult<()> {
++        if !codec::LockTokenCodec::valid_id(lease_ref) || !codec::LockTokenCodec::valid_id(owner_id) {
++            return Err(PathLockError::InvalidRequest("invalid handoff identity".into()));
++        }
++        let Some(owner) = self.lease_registry.resolve(lease_ref) else {
++            return Ok(());
++        };
++        {
++            let mut registry = owner.registry.lock().await;
++            let Some(entry) = registry.entries.get_mut(lease_ref) else {
++                return Ok(());
++            };
++            if !entry.pending_handoff || entry.lease.owner_id != owner_id {
++                return Err(PathLockError::InvalidRequest(
++                    "handoff does not match parked lease".into(),
++                ));
++            }
++            entry.abandoned = true;
++            entry.invalidate(Instant::now(), InvalidationReason::Abandoned, &[]);
++        }
++        Self::release_lease_paths_with(
++            &self.provider,
++            &self.lease_registry,
++            owner,
++            lease_ref,
++            None,
++            None,
++            None,
++        )
++        .await?;
++        Ok(())
++    }
++
+     /// Transfer an existing live source holder. Recovery and historic coverage
+     /// reconstruction belong to the caller, followed by explicit reacquisition.
+     pub async fn adopt(&self, handoff: &PathLockHandoffRef) -> PathLockResult<OwnedPathLockLease> {
+@@ -69,6 +104,11 @@ impl PathLockManager {
+             if let Some(owner) = self.lease_registry.resolve(source) {
+                 let registry = owner.registry.lock().await;
+                 if let Some(entry) = registry.entries.get(source) {
++                    if entry.abandoned {
++                        return Err(PathLockError::InvalidRequest(
++                            "pathlock handoff was abandoned".into(),
++                        ));
++                    }
+                     if !entry.pending_handoff
+                         || entry.lease.owner_id != handoff.owner_id
+                         || entry.lease.covered_paths != handoff.covered_paths
+@@ -101,23 +141,12 @@ impl PathLockManager {
+             let owned = self
+                 .acquire_batch_for_owner(
+                     &handoff.covered_paths,
+-                    Duration::ZERO,
++                    Duration::from_secs_f64(self.config.lock_expire_secs),
+                     None,
+                     Some(&handoff.owner_id),
+                     Some(source),
+                 )
+                 .await?;
+-            if let Some(owner) = self.lease_registry.resolve(source) {
+-                let mut registry = owner.registry.lock().await;
+-                if registry
+-                    .entries
+-                    .get(source)
+-                    .is_some_and(|e| e.pending_handoff)
+-                {
+-                    self.lease_registry.unpublish(source, &owner)?;
+-                    registry.rollback_insert(source);
+-                }
+-            }
+             return Ok(owned);
+         }
+ 
+```
+
+**File**: `crates/ragfs/src/lock/manager/registry.rs` (modified, +4/-0)
+```diff
+@@ -9,6 +9,8 @@ pub(super) struct LeaseEntry {
+     /// The entry stays in the registry and keeps refreshing, but the original
+     /// ownership_ref can no longer operate it.
+     pub(super) pending_handoff: bool,
++    /// Explicit handoff revocation prevents adoption even when tokens remain live.
++    pub(super) abandoned: bool,
+     lock_kinds: HashMap<String, PathLockKind>,
+     last_active_at: Instant,
+     /// Irreversible; retain the capability and references until cleanup finishes.
+@@ -27,6 +29,7 @@ pub(super) enum InvalidationReason {
+     TokenLost,
+     ConfirmationDeadlineExceeded,
+     ReleaseFailed,
++    Abandoned,
+ }
+ 
+ impl LeaseEntry {
+@@ -110,6 +113,7 @@ impl OwnerRegistry {
+                 lease,
+                 ownership_ref,
+                 pending_handoff: false,
++                abandoned: false,
+                 lock_kinds,
+                 last_active_at: Instant::now(),
+                 invalidation: None,
+```
+
+**File**: `openviking/pyagfs/async_client.py` (modified, +13/-0)
+```diff
+@@ -635,6 +635,19 @@ async def pathlock_handoff(
+             owned_lease_ref,
          )
  
--        assert uri == "viking://user/default/memories/preferences/Python code style.md"
-+        assert uri == "viking://user/default/memories/preferences/Python_code_style.md"
- 
-     def test_generate_uri_tools(self):
-         """Test generating URI for tools memory type."""
-@@ -190,7 +190,7 @@ def test_generate_uri_keeps_colliding_windows_names_distinct(self):
-         ("name", "expected_filename"),
-         [
-             ("CON.md", "_CON~ov~ab20d2f97c036c47.md"),
--            ("bad:name.md", "bad_name~ov~a5895459cfd9b57c.md"),
-+            ("bad name:1.md", "bad_name_1~ov~f4b8074ec7c0fc80.md"),
-         ],
-     )
-     def test_generate_uri_rewrites_other_windows_invalid_names_and_keeps_extension(
++    async def pathlock_abandon(
++        self,
++        handoff_ref: Dict[str, Any],
++        *,
++        fs_ctx: Dict[str, str] | None = None,
++    ) -> None:
++        """Abandon local handoff_ref in fs_ctx; return None after native cleanup."""
++        await self.run(
++            "pathlock_abandon",
++            _fs_ctx_or_default("/", fs_ctx),
++            handoff_ref,
++        )
++
+     async def pathlock_adopt(
+         self,
+         handoff_ref: Dict[str, Any],
 ```
 
-**File**: `tests/session/memory/test_streaming_memory_updater.py` (modified, +1/-1)
+**File**: `openviking/service/task_queue_middleware.py` (modified, +4/-0)
 ```diff
-@@ -1253,7 +1253,7 @@ def test_enforce_merge_group_reapplies_portable_uri_without_changing_memory_name
-     )
+@@ -161,6 +161,10 @@ async def start() -> None:
+                     await self._persist_result(metadata, result)
+                     return result
+                 if started.code is StoreOperationCode.ALREADY_TERMINAL:
++                    if ctx.queue in ("Semantic", "ContentWrite"):
++                        result = await ctx.cancel()
++                        if result.outcome is ProcessOutcome.RETRY:
++                            return result
+                     await self._tracker.settle_work(metadata.task_id, metadata.work_id, **owner)
+                     return ProcessResult.success()
+                 if started.code is StoreOperationCode.WORK_NOT_OPEN:
+```
+
+**File**: `openviking/storage/pathlock_transfer.py` (modified, +4/-0)
+```diff
+@@ -70,6 +70,10 @@ async def settle() -> Any:
  
-     assert op.memory_fields["note_name"] == "Desktop /new"
--    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop _new.md"]
-+    assert op.uris == ["viking://user/u/peers/conv-42/memories/notes/Desktop__new.md"]
+         return await run_to_completion(settle)
  
++    async def abandon(self, handoff: Any) -> None:
++        """Revoke handoff without adopting it; return None after native cleanup."""
++        await run_to_completion(lambda: self._agfs.pathlock_abandon(handoff))
++
+     async def handoff(self) -> None:
+         """Transfer ownership when dispatch was performed by a compatibility caller."""
+         if self._lease is None:
+```
+
+**File**: `openviking/storage/queuefs/content_write_processor.py` (modified, +7/-7)
+```diff
+@@ -115,16 +115,12 @@ async def _requeue_lock_handoff(self, msg: ContentWriteMsg, exc: Exception) -> b
+         return True
  
- def test_enforce_merge_group_self_scope_removes_peer_id():
+     async def _release_orphaned_lock_handoff(self, msg: ContentWriteMsg) -> None:
++        """Abandon msg's local handoff; return None or propagate cleanup errors."""
+         if msg.lock_handoff is None:
+             return
+ 
+         lock_guard = PathLockGuard(self._viking_fs._async_agfs)
+-        try:
+-            await lock_guard.adopt(msg.lock_handoff)
+-        except Exception as exc:
+-            logger.info("Failed to release orphaned lock handoff: %s", type(exc).__name__)
+-        finally:
+-            await lock_guard.close()
++        await lock_guard.abandon(msg.lock_handoff)
+ 
+     async def on_cancelled(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
+         """Release a queued content-write lock before cancelled work is ACKed."""
+@@ -136,7 +132,11 @@ async def on_cancelled(self, data: Optional[Dict[str, Any]]) -> ProcessResult:
+         except (json.JSONDecodeError, TypeError, ValueError) as exc:
+             return ProcessResult.failed(str(exc))
+ 
+-        await self._release_orphaned_lock_handoff(msg)
++        try:
++            await self._release_orphaned_lock_handoff(msg)
++        except Exception as exc:
++            logger.warning("Cancelled content-write lock cleanup will retry: %s", exc)
++            return ProcessResult.retry()
+         unregister_telemetry(msg.telemetry_id or "")
+         return ProcessResult.cancelled()
+ 
+```
+
+---
+
+### Incident Patch 3: `bae75fde` (2026-12-08)
+**Commit Message**: fix(ragfs): keep path lock heartbeats running across stalled owners (#8422)
+
+Signed-off-by: wangshun <[REDACTED_EMAIL]>
+
+**File**: `crates/ragfs/src/lock/manager/lease.rs` (modified, +40/-0)
+```diff
+@@ -1,6 +1,46 @@
+ use super::*;
+ 
+ impl PathLockManager {
++    pub(super) async fn maintain_lease_with(
++        provider: &Arc<dyn PathLockProvider>,
++        registry: &Arc<LeaseRegistry>,
++        owner: Arc<OwnerState>,
++        lease_ref: &str,
++        validity: Duration,
++        cleanup_window: Duration,
++    ) -> PathLockResult<bool> {
++        {
++            let mut owner_registry = owner.registry.lock().await;
++            owner_registry.invalidate_expired(Instant::now(), validity);
++            let Some(entry) = owner_registry.entries.get(lease_ref) else {
++                return Ok(false);
++            };
++            if entry.invalidation.is_none() {
++                Self::refresh_entry_with(
++                    provider,
++                    &mut owner_registry,
++                    &owner.owner_id,
++                    lease_ref,
++                    validity,
++                )
++                .await;
++            }
++            if owner_registry.entries[lease_ref].invalidation.is_none() {
++                return Ok(false);
++            }
++        }
++        Self::release_lease_paths_with(
++            provider,
++            registry,
++            owner,
++            lease_ref,
++            None,
++            None,
++            Some(cleanup_window),
++        )
++        .await
++    }
++
+     pub(super) async fn refresh_entry_with(
+         provider: &Arc<dyn PathLockProvider>,
+         registry: &mut OwnerRegistry,
+```
+
+**File**: `crates/ragfs/src/lock/manager/mod.rs` (modified, +44/-49)
+```diff
+@@ -8,9 +8,10 @@ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering as AtomicOrdering};
+ use std::sync::{Arc, Mutex as StdMutex, MutexGuard, Weak};
+ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+ 
++use futures::stream::{FuturesUnordered, StreamExt};
+ use rand::Rng;
+ use tokio::sync::{Mutex as TokioMutex, RwLock};
+-use tracing::{debug, error, info, warn};
++use tracing::{debug, error, warn};
+ use uuid::Uuid;
+ 
+ use crate::core::internal_names::{EXACT_LOCK_FILE_PREFIX, PATH_LOCK_FILE};
+@@ -166,59 +167,53 @@ impl PathLockManager {
+         let refresh_metrics = metrics.clone();
+         let refresh_interval = Duration::from_secs_f64(config.lock_expire_secs / 3.0);
+         tokio::spawn(async move {
++            let validity = Self::lease_validity(&refresh_config);
++            let cleanup_window = Self::cleanup_window(&refresh_config);
++            let mut ticks = tokio::time::interval_at(
++                tokio::time::Instant::now() + refresh_interval,
++                refresh_interval,
++            );
++            ticks.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
++            let mut pending = FuturesUnordered::new();
++            let mut in_flight = HashSet::new();
++
+             loop {
+-                tokio::time::sleep(refresh_interval).await;
+-                let leases = refresh_registry.snapshot();
+-                for (lease_ref, owner) in leases {
+-                    let mut owner_registry = owner.registry.lock().await;
+-                    owner_registry
+-                        .invalidate_expired(Instant::now(), Self::lease_validity(&refresh_config));
+-                    let Some(entry) = owner_registry.entries.get(&lease_ref) else {
+-                        continue;
+-                    };
+-                    if entry.invalidation.is_none() {
+-                        Self::refresh_entry_with(
+-                            &refresh_provider,
+-                            &mut owner_registry,
+-                            &owner.owner_id,
+-                            &lease_ref,
+-                            Self::lease_validity(&refresh_config),
+-                        )
+-                        .await;
++                tokio::select! {
++                    _ = ticks.tick() => {
++                        // Keep ticking while another lease is waiting on its owner or provider.
++                        for (lease_ref, owner) in refresh_registry.snapshot() {
++                            if in_flight.insert(lease_ref.clone()) {
++                                let provider = refresh_provider.clone();
++                                let registry = refresh_registry.clone();
++                                pending.push(async move {
++                                    let result = Self::maintain_lease_with(
++                                        &provider, &registry, owner, &lease_ref, validity, cleanup_window,
++                                    ).await;
++                                    (lease_ref, result)
++                                });
++                            }
++                        }
++                        refresh_registry.prune();
+                     }
+-                }
+-                let stale_candidates = refresh_registry.snapshot();
+-                let mut removed = 0;
+-                for (lease_ref, owner) in stale_candidates {
+-                    match Self::release_lease_paths_with(
+-                        &refresh_provider,
+-                        &refresh_registry,
+-                        owner,
+-                        &lease_ref,
+-                        None,
+-                        None,
+-                        Some(Self::cleanup_window(&refresh_config)),
+-                    )
+-                    .await
+-                    {
+-                        Ok(true) => removed += 1,
+-                        Ok(false) => {}
+-                        Err(error) => {
+-                            warn!(lease_ref = %lease_ref, error = %error, "failed to release stale pathlock lease");
++                    Some((lease_ref, result)) = pending.next() => {
++                        in_flight.remove(&lease_ref);
++                        match result {
++                            Ok(true) => {
++                                refresh_metrics.write().await.stale_leases_released += 1;
++                                debug!(
++                                    %lease_ref,
++                                    active_count = refresh_registry.active_count(),
++                                    expire_secs = refresh_config.lock_expire_secs,
++                                    "released stale pathlock lease in background refresh"
++                                );
++                            }
++                            Ok(false) => {}
++                            Err(error) => {
++                                warn!(%lease_ref, %error, "failed to release stale pathlock lease");
++                            }
+                  
+```
+
+**File**: `crates/ragfs/src/lock/tests/test_lease.rs` (modified, +58/-0)
+```diff
+@@ -535,6 +535,64 @@ async fn late_refresh_success_does_not_resurrect_an_expired_lease() {
+     assert!(manager.release(&lease).await.is_err());
+ }
+ 
++#[tokio::test]
++async fn background_refresh_keeps_other_owners_alive_when_an_owner_is_busy() {
++    use crate::plugins::localfs::LocalFileSystem;
++
++    let root = tempfile::tempdir().unwrap();
++    let fs = Arc::new(LocalFileSystem::new(root.path().to_str().unwrap()).unwrap());
++    fs.mkdir("/data", 0o755).await.unwrap();
++    let config = PathLockConfig {
++        lock_expire_secs: 1.0,
++        ..PathLockConfig::default()
++    };
++    let provider = Arc::new(FilesystemPathLockProvider::new(
++        fs.clone(),
++        config.lock_expire_secs,
++    ));
++    let manager = PathLockManager::new(fs, provider, config);
++    let busy = manager
++        .acquire_exact("/data/busy.md", Duration::ZERO, None)
++        .await
++        .unwrap();
++    let owner = manager
++        .lease_registry
++        .resolve(&busy.lease.lease_ref)
++        .unwrap();
++    // Model an owner whose foreground operation is still awaiting provider I/O.
++    let busy_guard = owner.registry.lock().await;
++    let paths = ["/data/profile.md".into(), "/data/.overview.md".into()];
++    let healthy = manager
++        .acquire_exact_batch(&paths, Duration::ZERO, None)
++        .await
++        .unwrap();
++
++    let started = Instant::now();
++    tokio::time::sleep(Duration::from_millis(1600)).await;
++    let capability = (
++        healthy.lease.lease_ref.as_str(),
++        healthy.ownership_ref.as_str(),
++    );
++    let nested = manager
++        .acquire_exact_batch(&paths, Duration::from_millis(100), Some(capability))
++        .await
++        .unwrap_or_else(|error| {
++            panic!(
++                "healthy lease rejected after {:?}: {error}",
++                started.elapsed()
++            )
++        });
++    manager.release(&nested).await.unwrap();
++    for path in &paths {
++        assert!(matches!(
++            manager.acquire_exact(path, Duration::ZERO, None).await,
++            Err(PathLockError::Timeout { .. })
++        ));
++    }
++    manager.release(&healthy).await.unwrap();
++    drop(busy_guard);
++}
++
+ #[tokio::test]
+ async fn background_refresh_invalidates_and_bounds_cleanup_during_outage() {
+     for definite_loss in [true, false] {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9065** (2026-12-08): test(superagent): expect DSH among worker runtimes, as #9046 made it (@ZaynJarvis)
-- **PR #9064** (closed): test(superagent): expect DSH among the worker runtimes (@zrwangems)
-- **PR #9063** (2026-12-08): test(ovpack): 精简 #8895 --fix 单测至既有契约测试 (@qin-ptr)
-- **PR #9061** (2026-12-08): feat(superagent): start, stop, restart and upgrade an instance from the console, and read its log (@ZaynJarvis)
-- **PR #9060** (2026-12-08): refactor(logging): 统一在安全过滤器保留脱敏异常骨架并移除手工 startup_stage (@qin-ctx)
-- **PR #9059** (closed): feat(superagent): approve mail drafts, answer and stop tasks from the console (@ZaynJarvis)
+- **PR #9131** (2026-12-09): chore(superagent): release 0.5.8-final-preview (@krsish)
+- **PR #9128** (2026-12-09): test(ovpack): consolidate account backup and maintenance read tests (@qin-ptr)
+- **PR #9127** (2026-12-09): fix(watch): exempt connector targets from directory coordination (@runyunzhou)
+- **PR #9125** (closed): fix(superagent): 用成功回执确认 Worker 路由，保留决策前证据边界 (@PapriKey)
+- **PR #9124** (closed): fix(superagent): 修复 Router 合批消息遗漏输入证据和单轮轨迹的问题 (@PapriKey)
+- **PR #9123** (2026-12-09): fix(superagent): 区分 OpenViking 搜索时返回的状态码：修复OV search返回状态包装的提示词在400时不精确问题 (@PapriKey)
 
 ---
 
@@ -2293,72 +2393,41 @@ Co-authored-by: qin-ctx <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compile): own scheduled tasks, allow add-resource into output dirs, and clarify 
+## X. memory): consolidate sibling directories during session commits
 
 **RULE**:
-When implementing operations in `crates/ragfs/src/global_policy/frontmatter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `openviking/session/compressor_v3.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in volcengine/OpenViking. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `681aff6b`: compile): own scheduled tasks, allow add-resource into output dirs, and clarify global policy errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b30a5da9`: memory): consolidate sibling directories during session commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ragfs/src/global_policy/frontmatter.rs`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openviking/session/compressor_v3.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                return Err(GlobalPolicyError::invalid(format!(
-                    "policy field {} is not allowed; allowed fields are type, schema_version, default and rules",
-                    quoted(&key)
-                )));
-    let policy_type = match type_value.ok_or_else(missing_fields)? {
-        StrictValue::Str(value) => value,
-        other => {
-            return Err(GlobalPolicyError::invalid(format!(
-                "policy field \"type\" must be a string, got {}",
-                yaml_type_name(&other)
-            )));
-        }
-    };
-        return Err(GlobalPolicyError::invalid(format!(
-            "invalid policy type: expected {POLICY_TYPE:?}, got {}",
-            quoted(&policy_type)
-        )));
-    let default_text = expect_string(default_value.ok_or_else(missing_fields)?, "default")?;
-    let default = PolicyEffect::parse(&default_text).ok_or_else(|| {
-        GlobalPolicyError::invalid(format!(
-            "policy default must be \"allow\" or \"deny\", got {}",
-            quoted(&default_text)
-        ))
-    })?;
-        other => {
-            return Err(GlobalPolicyError::invalid(format!(
-                "policy rules must be a list, got {}",
-          
+memory locks for card writes. Ordinary memories can be batched; cases and execution memories retain
+            if old_file and (not op.directory_migration or not old_file.uri or old_file.uri == uri):
+            if update_result.directory_merge_results:
+                memory_diff["directory_merges"] = update_result.directory_merge_results
+    directory_merges: list[dict[str, Any]] = []
+        directory_merges.extend(
+            item for item in diff.get("directory_merges", []) if isinstance(item, dict)
+        )
+    if directory_merges:
+        merged["directory_merges"] = directory_merges
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                return Err(GlobalPolicyError::invalid(
-                    "policy fields must be type, schema_version, default and rules",
-                ));
-    let policy_type = expect_string(type_value.ok_or_else(missing_fields)?, "type")?;
-        return Err(GlobalPolicyError::invalid("invalid policy type"));
-    let default = PolicyEffect::parse(&expect_string(
-        default_value.ok_or_else(missing_fields)?,
-        "default",
-    )?)
-    .ok_or_else(|| GlobalPolicyError::invalid("policy requires an allow/deny default"))?;
-        _ => {
-            return Err(GlobalPolicyError::invalid("policy requires a rules list"));
-        _ => Err(GlobalPolicyError::invalid(
-            "policy schema_version must be an integer",
-        )),
+memory locks. Ordinary memories can be batched; cases and execution memories retain
+            if old_file:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `681aff6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b30a5da9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

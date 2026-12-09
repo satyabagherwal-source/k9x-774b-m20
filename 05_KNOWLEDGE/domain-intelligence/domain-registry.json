@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T07:00:42.760Z",
-  "total_records": 3665,
+  "last_updated": "2026-12-09T07:11:32.071Z",
+  "total_records": 3667,
   "domains": {
     "A": {
       "total": 36,
@@ -1567,7 +1567,7 @@
       ]
     },
     "G": {
-      "total": 580,
+      "total": 582,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2148,7 +2148,9 @@
         "domain_intelligence-architecture-intelligence-pku-dair-autosci-core-invariants",
         "domain_intelligence-architecture-intelligence-pku-dair-autosci-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-core-invariants",
-        "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-stikdebug-stikdebug-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants",
+        "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants"
       ]
     },
     "H": {
@@ -10242,8 +10244,8 @@
       "title": "Technical Construction Intelligence: volcengine/OpenViking Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-volcengine-openviking-technical-construction-intelligence-volcengine-openviking-.md",
       "repository": "volcengine/OpenViking",
-      "content_hash": "d925a8ae5784decfa3b723e1b93f81048272ceebaed10f5c57a19f80f804ea2e",
-      "created_at": "2026-12-08T05:33:33.230Z"
+      "content_hash": "45b143fc19fdd84d7939607fc37fa63575f5f0e1a2f7854d2804501b9014c693",
+      "created_at": "2026-12-09T07:11:26.100Z"
     },
     "DOM-D-E243BB51": {
       "record_id": "DOM-D-E243BB51",
@@ -24587,8 +24589,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "ddbf5cd5981f97eaf453157a6551739ea3d56a17dd2eaa4bebc5f6bd400346db",
-      "created_at": "2026-12-07T04:53:51.637Z"
+      "content_hash": "a9273b19c30b0239149d6e07f589b439d716bc55d068d69f9f344739b6b7a99f",
+      "created_at": "2026-12-09T07:11:20.811Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -24596,8 +24598,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "5f7bbdd10e08800bb75912b0458a0dc5c836ce101bb6f95440e5419f55fbdcc7",
-      "created_at": "2026-12-07T04:54:03.565Z"
+      "content_hash": "a061fe9cea212664e4c28607858d1b2e660ff21a88cc1152b234f65d470e95e7",
+      "created_at": "2026-12-09T07:11:32.071Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -33127,8 +33129,8 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-research-knowledge-intelligence-briaai-rmbg-3-0-core-invarian.md",
       "repository": "briaai/RMBG-3.0",
-      "content_hash": "650937aae4f9807a4456469ed766bc831e4e847d344c54f7f0f95b143495c28a",
-      "created_at": "2026-12-04T17:52:11.609Z"
+      "content_hash": "3dacdc72f8ee3c331b29df7e8845c2b312f876b8a11c222ad5df51d434dce547",
+      "created_at": "2026-12-09T07:11:10.189Z"
     },
     "DOM-D-EE4276B2": {
       "record_id": "DOM-D-EE4276B2",
@@ -33178,8 +33180,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-learnings-research-knowledge-intelligence-hf-briaai-rmbg-3-0-.md",
       "repository": "hf-briaai-rmbg-3.0-learnings",
-      "content_hash": "d842e4853a29a09309316e365214648487824e67134412e2168ea1404fbe010e",
-      "created_at": "2026-12-04T17:52:32.367Z"
+      "content_hash": "d6494ad5abe3e0ceb42b7faee7107064215eae280976942b7a5a9e983faa0ea3",
+      "created_at": "2026-12-09T07:11:29.650Z"
     },
     "DOM-L-902F756C": {
       "record_id": "DOM-L-902F756C",
@@ -64049,6 +64051,24 @@
       "repository": "hf-jesdga-qwen4-35b-a3b-basalt-learnings",
       "content_hash": "32916b1edb2f19bb51732162ae5e4f7407a9717421b31f06a7c867c1c6310efe",
       "created_at": "2026-12-09T06:49:54.650Z"
+    },
+    "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-yazinsai-openoats-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: yazinsai/OpenOats Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yazinsai-openoats-architecture-intelligence-yazinsai-openoats-core-invariants.md",
+      "repository": "yazinsai/OpenOats",
+      "content_hash": "4e11f3fdb62ce508020ace13c8c5c06c21d2ba0a83316b3553ea60963fb0152a",
+      "created_at": "2026-12-09T07:11:17.965Z"
+    },
+    "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-yazinsai-openoats-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: yazinsai-openoats-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yazinsai-openoats-learnings-architecture-intelligence-yazinsai-openoats-learning.md",
+      "repository": "yazinsai-openoats-learnings",
+      "content_hash": "ae87e1e95f08c931f08062577424749e168936cbfd08d8be14f17cf137076e6f",
+      "created_at": "2026-12-09T07:11:30.955Z"
     }
   }
 }

@@ -17413,3 +17413,7 @@
 | `CYCLE-20261209-3TF7` | `2026-12-09T07:00:27.187Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`3b1b861f...`) |
 | `CYCLE-20261209-3VTO` | `2026-12-09T07:00:30.300Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13001` | Yes (`5203b734...`) |
 | `CYCLE-20261209-3YU2` | `2026-12-09T07:00:34.202Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13073` | Yes (`0b799ab4...`) |
+| `CYCLE-20261209-HLBV` | `2026-12-09T07:11:09.883Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`c44d9e71...`) |
+| `CYCLE-20261209-HR49` | `2026-12-09T07:11:17.385Z` | `yazinsai/OpenOats` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13074` | Yes (`c1b52599...`) |
+| `CYCLE-20261209-HTB5` | `2026-12-09T07:11:20.225Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13075` | Yes (`c9e19f38...`) |
+| `CYCLE-20261209-HXDS` | `2026-12-09T07:11:25.504Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13076` | Yes (`837b44ab...`) |

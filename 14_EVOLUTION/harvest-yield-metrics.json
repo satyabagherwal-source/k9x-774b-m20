@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T07:00:34.215Z",
-  "total_cycles_completed": 16457,
-  "total_learnings_persisted": 16457,
-  "total_rules_promoted": 14161,
+  "last_updated": "2026-12-09T07:11:25.515Z",
+  "total_cycles_completed": 16461,
+  "total_learnings_persisted": 16461,
+  "total_rules_promoted": 14164,
   "history": [
-    {
-      "timestamp": "2026-12-08T18:05:05.369Z",
-      "repository": "hmlongco/Factory",
-      "learningId": "learn-github-hmlongco-factory",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T18:05:10.627Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T18:15:51.327Z",
-      "repository": "Qwen/Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T18:16:02.329Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-08T18:26:41.644Z",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T07:00:34.215Z",
       "repository": "MetrolistGroup/Metrolist",
       "learningId": "learn-github-metrolistgroup-metrolist",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:11:09.896Z",
+      "repository": "briaai/RMBG-3.0",
+      "learningId": "learn-huggingface-briaai-rmbg-3-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:11:17.397Z",
+      "repository": "yazinsai/OpenOats",
+      "learningId": "learn-github-yazinsai-openoats",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:11:20.236Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T07:11:25.515Z",
+      "repository": "volcengine/OpenViking",
+      "learningId": "learn-github-volcengine-openviking",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
