@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T12:49:46.772Z",
-  "total_records": 3708,
+  "last_updated": "2026-12-09T13:06:07.149Z",
+  "total_records": 3711,
   "domains": {
     "A": {
       "total": 38,
@@ -108,7 +108,7 @@
       ]
     },
     "D": {
-      "total": 1287,
+      "total": 1290,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1396,7 +1396,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-jesdga-qwen4-35b-a3b-basalt-learnings-core-in",
         "domain_intelligence-research-knowledge-intelligence-sergiogmn-qwen4-35b-a3b-cyber-gguf-core-invarian",
         "DOM-D-67EC7509",
-        "domain_intelligence-research-knowledge-intelligence-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings-"
+        "domain_intelligence-research-knowledge-intelligence-hf-sergiogmn-qwen4-35b-a3b-cyber-gguf-learnings-",
+        "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants",
+        "DOM-D-70744FA0",
+        "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva"
       ]
     },
     "E": {
@@ -9523,8 +9526,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "06c8baf1bd07f13aee17252a743df5d06317f8748850899d5e552760c15f00ba",
-      "created_at": "2026-12-09T02:12:08.089Z"
+      "content_hash": "235a337f48a7d8af7ee4edd6649571ef81f7384596777318a9a01d8569fe198c",
+      "created_at": "2026-12-09T13:06:07.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -12010,8 +12013,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "fbe3c75b8a7e022e9b84c3a8de11cdb414eec13bbf6590fc2faf7296c6c70800",
-      "created_at": "2026-12-06T11:45:52.924Z"
+      "content_hash": "7259ed64212db5c0ad2b2ae5c4be6d065a5a7f36aaee24cad0c294033f805840",
+      "created_at": "2026-12-09T13:05:24.927Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -17057,8 +17060,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "6ab8610643bff6aa7a375ec10780994042647f1fd96399712c71a4de9dfdcc50",
-      "created_at": "2026-12-09T06:03:37.466Z"
+      "content_hash": "09f0c9980c684706f56e11e4f35b068874b2dabb1709fecc3a9564fa1f2bbdc1",
+      "created_at": "2026-12-09T13:05:28.994Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -45252,8 +45255,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-research-knowledge-intelligence-openai-clip-vit.md",
       "repository": "openai/clip-vit-large-patch14",
-      "content_hash": "fa294e92d2d14940ca2cc378fd23d4939473c6e1d3a1c85fd4f47567d04a0999",
-      "created_at": "2026-12-04T22:22:38.163Z"
+      "content_hash": "83f8479d9ab4557876322b03d85899fecb502b34c5a56948589188e19db0e65b",
+      "created_at": "2026-12-09T13:05:15.860Z"
     },
     "DOM-D-9DE8D876": {
       "record_id": "DOM-D-9DE8D876",
@@ -45303,8 +45306,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
-      "content_hash": "d3c2ea589284617a959f1e8ced6124b6355b4e6328dc5ac77200c68a9faa22df",
-      "created_at": "2026-12-04T22:22:51.882Z"
+      "content_hash": "ecc7baefeebf4602fc242d3d20f5a2a65b9ced76376490522d6d2800523831a7",
+      "created_at": "2026-12-09T13:06:05.817Z"
     },
     "DOM-D-AC435FD0": {
       "record_id": "DOM-D-AC435FD0",
@@ -64927,6 +64930,66 @@
       "repository": "maotoumao-musicfree-learnings",
       "content_hash": "9939c69e9caa70ee9fe588a48b64a8e4dee5b3b57257b4a1b41a1369232467ff",
       "created_at": "2026-12-09T12:49:46.772Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: SyzygyResearch/Majorana-1 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-research-knowledge-intelligence-syzygyresearch-majo.md",
+      "repository": "SyzygyResearch/Majorana-1",
+      "content_hash": "3bb38847b981783bcb4d0909fb95eef3437ca538ae4bffd48321d9d2a818adb9",
+      "created_at": "2026-12-09T13:05:13.246Z"
+    },
+    "DOM-D-70744FA0": {
+      "record_id": "DOM-D-70744FA0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): SyzygyResearch/Majorana-1",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/SyzygyResearch/Majorana-1](https://huggingface.co/SyzygyResearch/Majorana-1))  \n> **Source Version**: `hf-syzygyres`  \n> **License**: Open-Source",
+      "content_hash": "ef8a7270f3bad5e55f1cdb57635855cd670dc147246c35b9c2ed852026b1e1dc",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md`  \n> **Source**: huggingface ([https://hug -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md`  \n> **Source**: huggingface ([https://hug",
+      "provenance": {
+        "source_uri": "project://hf-syzygyresearch-majorana-1/hf-syzygyresearch-majorana-1-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-09T13:05:32.175Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-syzygyresearch-majorana-1)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-syzygyresearch-majorana-1"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-09T13:06:04.561Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-syzygyresearch-majorana-1-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-learnings-research-knowledge-intelligence-hf-syzygy.md",
+      "repository": "hf-syzygyresearch-majorana-1-learnings",
+      "content_hash": "812aedde6820a9fe12d76e4263c73a6de2b4bf30b2fbfe31e2d4fd410abcd9f5",
+      "created_at": "2026-12-09T13:06:05.104Z"
     }
   }
 }

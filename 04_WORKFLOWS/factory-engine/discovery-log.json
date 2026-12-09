@@ -23719,5 +23719,17 @@
     "downloads": 249,
     "qualityScore": 1549,
     "discoveredAt": "2026-12-09T10:58:32.625Z"
+  },
+  {
+    "name": "SyzygyResearch/Majorana-1",
+    "fullName": "SyzygyResearch/Majorana-1",
+    "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: SyzygyResearch/Majorana-1 (173 likes, 901 downloads)",
+    "likes": 173,
+    "downloads": 901,
+    "qualityScore": 2631,
+    "discoveredAt": "2026-12-09T13:02:57.837Z"
   }
 ]

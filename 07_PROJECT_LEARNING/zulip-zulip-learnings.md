@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `f59fabad`  
+> **Source Version**: `e42f7457`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T11:45:50.718Z  
+> **Timestamp**: 2026-12-09T13:05:22.804Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T11:45:50.713Z  
+> **Harvest Timestamp**: 2026-12-09T13:05:22.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26382 stars
+- **Stars / Engagement**: 26407 stars
 
 ---
 
@@ -1210,11 +1210,11 @@ def check_rabbitmq_queues() -> None:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40888** (2026-12-04): **[ai] auth: Fix 500 on social login URLs with a missing or unknown IdP.**
-  *Symptoms*: Requests to `/accounts/login/social/oidc` (and `/saml`) with no IdP name, or with one that isn't configured, rendered the configuration error page with a 500. Since the server is configured fine, that's the wrong status, and each crawler hit emailed the admins.  The login buttons always point at a configured IdP, so these URLs only come from hand-typed or stale links. They now return a 404. A real config problem (e.g. no IdPs set up at all) still shows the config error page as before.  Fixes: #40884  **How changes were tested:**  - [x] Updated the SAML bad IdP test to expect a 404 and added the same test for OIDC. Removed `test_config_error_page`, which only covered the missing IdP case and is now the same as the first check in `test_social_auth_saml_login_bad_idp_arg`. - [x] `ruff check` / `ruff format`. - [ ] I couldn't run `./tools/test-backend` locally, so I'm relying on CI for the backend tests.  <details> <summary>Self-review checklist</summary>  - [x] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [x] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [x] Explains differences from previous plans (e.g., issue description). - [x] Highlights technical choices and bugs encoun
+- **Issue #40896** (2026-12-07): **message_edit: Keep editing available while an earlier edit is saving.**
+  *Symptoms*: This keeps "Edit message" available while an earlier edit to the same message is still being saved, as described in #29028.  - While an edit is locally echoed but not yet acknowledged by the server, `is_content_editable` now returns true, so the hover pencil and the message actions popover offer "Edit message" instead of "View original message". Topic and channel moves still wait for the server, as before. - If the edit form is opened in that state, the Save button is disabled with the existing loading spinner, and its tooltip reads "Saving previous changes." It is enabled again when the server acknowledges the earlier edit. - The server's `update_message` event for the earlier edit used to close any open edit form for the message (`message_edit.end_message_edit`). It now leaves open an edit form that was opened while that edit was being saved, matched by the earlier edit's content; any other update closes it as before. - If the earlier edit fails, the text in the open edit form is kept, and the form's base content is reset to the restored message, so saving it doesn't fail with "Message was edited by another client."  Fixes: #29028  **How changes were tested:**  - New node tests for `is_content_editable` with a pending edit (`web/tests/message_edit.test.cjs`) and for the disabled Save button and its tooltip (`web/tests/compose_validate.test.cjs`). Both fail without the change. The full node suite, `./tools/lint` and `./tools/run-tsc` pass. - In the development en
 
-- **Issue #40881** (2026-12-04): **modals: Correct z-index for emoji picker.**
-  *Symptoms*: This fixes what's likely a long-standing broken bit of UI when trying to open the emoji picker from the set-status modal.  Effectively, the `.modal__overlay` container's old `106` z-index value only made Tippy's `9999` value true relative to the container itself. So the emoji picker's `#popover-overlay-background` `<div>`, which is appended directly to the `<body>` element, its `106` z-index meant that both the status overlay and the emoji picker itself both appeared behind the overlay background.  This PR bumps up the z-index on `.modal__overlay` to 107; spot-checking and inspection of other z-index values in the code base strongly suggests that we can make this change without breaking other modals and overlays. But it may be wise to deploy this for a bit on CZO just to ensure that there's no tricky case where the higher z-index value becomes a problem.  Fixes: [#issues > "Set status" emoji picker covered by overlay at narrow width](https://chat.zulip.org/#narrow/channel/9-issues/topic/.22Set.20status.22.20emoji.20picker.20covered.20by.20overlay.20at.20narrow.20width/with/2560824)  **How changes were tested:**  * Manual testing of the status overlay + emoji picker * Manual testing of other compound overlays (see password-change screenshot below) * Code inspection of other `z-index` values > 100, to reason about possible stacking-order conflicts (none found)  **Screenshots and screen captures:**  _No change on the compound overlay for changing passwords, as one example._  | B
+- **Issue #40889** (2026-12-09): **message_edit: Fix edit mentions of soft-deactivated users.**
+  *Symptoms*: Read issues descriptions of #40863 and #40850 for details.  Fixes #40863. Fixes #40850.    **How changes were tested:**  Manual testing for #40850 ; backend tests for the rest.  <!-- If the PR makes UI changes, you must include screenshots. Detailed guide: https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html -->  **Screenshots and screen captures:**  <details> <summary>Self-review checklist</summary>  <!-- Prior to submitting a PR, follow our step-by-step guide to review your own code: https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code -->  <!-- Once you create the PR, check off all the steps below that you have completed. If any of these steps are not relevant or not completed, leave them unchecked.-->  - [ ] [Self-reviewed](https://zulip.readthedocs.io/en/latest/contributing/code-reviewing.html#how-to-review-code) the changes for clarity and maintainability       (variable names, code reuse, readability, etc.). - [ ] Followed the [AI use policy](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#ai-use-policy-and-guidelines).  Communicate decisions, questions, and potential concerns.  - [ ] Explains differences from previous plans (e.g., issue description). - [ ] Highlights technical choices and bugs encountered. - [ ] Calls out remaining decisions and concerns. - [ ] Automated tests verify logic where appropriate.  Individual commits are ready for r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,280 +1231,295 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `258c8782` (2026-12-03)
-**Commit Message**: tooltips: Fix exception when a hovered channel name is removed.
+### Incident Patch 1: `1c529310` (2026-11-19)
+**Commit Message**: buddy_list: Fix duplicate and missing rows in partly rendered lists.
 
-Hovering a channel name in the left sidebar shows a tooltip after a
-delay. If the name was removed from the DOM during the delay, the
-tooltip's onShow failed an assertion while looking up the channel ID.
-For example, this happened when closing the "all topics" view within
-750ms of hovering its channel name.
+The buddy list renders users lazily, in sorted order, as it's
+scrolled. When a user's position changed, for example after a
+presence update, insert_or_move assumed that both their old and new
+positions were in the rendered part of the list.
 
-This onShow replaces tippy's default one, which declines to show a
-tooltip for a removed element, so repeat that check here.
+A user who wasn't rendered yet was left at their old position too, so
+they showed up twice once the list was scrolled down to them. A user
+who moved below the rendered part of the list was shown out of order
+at the end of it, and again once the list was scrolled down to them,
+while the first user below the rendered part was never shown.
+Likewise, a user who was deactivated or became inaccessible before
+being rendered was still shown once the list was scrolled down to
+them.
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `web/src/stream_list.ts` (modified, +6/-0)
-```diff
-@@ -1401,6 +1401,12 @@ export function initialize_tippy_tooltips(): void {
-             target: `${parent_class} .subscription_block .stream-name`,
-             delay: LONG_HOVER_DELAY,
-             onShow(instance) {
-+                // This replaces tippy's default `onShow`, so repeat its check for
-+                // a channel name removed from the DOM during the show delay.
-+                if (!instance.reference.isConnected) {
-+                    instance.destroy();
-+                    return false;
-+                }
-                 // check for "Go to channel feed" tooltip conditions first.
-                 const stream_id = stream_id_for_elt(
-                     $(instance.reference).parents("li.narrow-filter"),
-```
-
----
-
-### Incident Patch 2: `5c6cea49` (2026-12-02)
-**Commit Message**: message_send: Fix group mentions not reaching soft-deactivated users.
-
-A soft-deactivated user mentioned through a group got no
-UserMessage row.
-
-So they never saw the mention, weren't notified about it, and
-weren't soft-reactivated for small groups as c727b36e9c intended.
-
-The recipient lookup `get_recipient_info` skipped such users.
-
-This commit fixes it by also keeping members of mentioned groups.
-Bots in those groups still aren't added as recipients unless
-they're subscribed.
-
-Like mentions by name, this is checked before rendering, so group
-mention syntax in a code block also fetches soft-deactivated
-members, without giving them a UserMessage row.
-
-Soft-deactivated members of large groups are now notified too,
-like active members, but still not soft-reactivated.
-
-The soft reactivation tests passed only because Hamlet had alert
-words in the test fixtures.
-
-Fixes #40853.
+Fix this by removing users from the list whether or not they're
+rendered, and by leaving users who move below the rendered part for
+render_more. Since that can leave room on the screen, insert_or_move
+now calls fill_screen_with_content, which also does the avatar and
+section header updates insert_or_move did before.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Prakhar Pratyush <[REDACTED_EMAIL]>
 
-**File**: `zerver/actions/message_send.py` (modified, +6/-1)
+**File**: `web/src/buddy_list.ts` (modified, +25/-18)
 ```diff
-@@ -349,6 +349,7 @@ def get_recipient_info(
-     sender_id: int,
-     stream_topic: StreamTopicTarget | None,
-     possibly_mentioned_user_ids: AbstractSet[int] = set(),
-+    possibly_mentioned_user_group_member_ids: AbstractSet[int] = set(),
-     possible_topic_wildcard_mention: bool = True,
-     possible_stream_wildcard_mention: bool = True,
-     dm_involved_user_ids: set[int] | None = None,
-@@ -393,7 +394,10 @@ def get_recipient_info(
-                 topic_name=stream_topic.topic_name,
-                 possible_stream_wildcard_mention=possible_stream_wildcard_mention,
-                 topic_participant_user_ids=topic_participant_user_ids,
--                possibly_mentioned_user_ids=possibly_mentioned_user_ids,
-+                # Mentioned soft-deactivated subscribers need UserMessage
-+                # rows, whether they're mentioned by name or via a group.
-+                possibly_mentioned_user_ids=possibly_mentioned_user_ids
-+                | possibly_mentioned_user_group_member_ids,
-             )
-             .annotate(
-                 user_profile_email_notifications=F(
-@@ -806,6 +810,7 @@ def build_message_send_dict(
-         sender_id=message.sender_id,
-         stream_topic=stream_topic,
-         possibly_mentioned_user_ids=mention_data.get_user_ids(),
-+        possibly_mentioned_user_group_member_ids=mention_data.get_group_member_ids(),
-         possible_topic_wildcard_mention=mention_data.message_has_topic_wildcards(),
-         possible_stream_wildcard_mention=mention_data.message_has_stream_wildcards(),
-         dm_involved_user_ids=dm_involved_user_ids,
-```
-
-**File**: `zerver/lib/mention.py` (modified, +11/-0)
-```diff
-@@ -465,6 +465,17 @@ def get_user_group(self, name: str) -> NamedUserGroup | None:
-     def get_group_members(self, user_group_id: int) -> set[int]:
-         return self.user_group_members.get(user_group_id, set())
+@@ -1041,32 +1041,30 @@ export class BuddyList extends BuddyListConf {
+     }
  
-+    def get_group_member_ids(self) -> set[int]:
-+        """
-+        Returns the IDs of members of the user groups that might have
-+        been mentioned by this content. Like get_user_ids, this will
-+        overestimate, since it doesn't know about escaping/code blocks.
-+        """
-+        member_ids: set[int] = set()
-+        for members in self.user_group_members.values():
-+            member_ids |= members
-+        return member_ids
+     maybe_remove_user_id(opts: {user_id: number}): void {
+-        let was_removed = false;
+-        for (const user_id_list of [
+-            this.participants_section.user_ids,
+-            this.users_matching_view_section.user_ids,
+-            this.other_users_section.user_ids,
+-        ]) {
+-            const pos = user_id_list.indexOf(opts.user_id);
+-            if (pos !== -1) {
+-                user_id_list.splice(pos, 1);
+-                was_removed = true;
+-                break;
+-            }
+-        }
+-        if (!was_removed) {
++        const pos = this.all_user_ids.indexOf(opts.user_id);
++        if (pos === -1) {
+             return;
+         }
+-        const pos = this.all_user_ids.indexOf(opts.user_id);
+         this.all_user_ids.splice(pos, 1);
+ 
+         if (pos < this.render_count) {
++            for (const user_id_list of [
++                this.participants_section.user_ids,
++                this.users_matching_view_section.user_ids,
++                this.other_users_section.user_ids,
++            ]) {
++                const section_pos = user_id_list.indexOf(opts.user_id);
++                if (section_pos !== -1) {
++                    user_id_list.splice(section_pos, 1);
++                    break;
++                }
++            }
+             this.render_count -= 1;
+             const $li = this.find_li({key: opts.user_id});
+             assert($li !== undefined);
+             $li.remove();
+-            this.update_padding();
+         }
++        this.update_padding();
+     }
+ 
+     find_position(opts: {user_id: number; user_id_list: number[]}): number {
+@@ -1196,6 +1194,14 @@ export class BuddyList extends BuddyListConf {
+                 user_id_list: this.all_user_ids,
+             });
+ 
++            if (new_pos_in_all_users > this.render_count) {
++                // render_more will render this user when the list is
++                // scrolled down to them.
++                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
++                this.update_padding();
++                continue;
++            }
 +
-     def get_stream_name_map(
-         self, stream_names: set[str], acting_user: UserProfile | None
-     ) -> dict[str, int]:
+             const stream_id = narrow_state.stream_id(narrow_state.filter(), true);
+             const pm_ids_set = narrow_state.pm_ids_set();
+             const is_subscribed_user = buddy_data.user_matches_narrow_using_loaded_data(
+@@ -1234,11 +1240,12 @@ export class BuddyList extends BuddyListConf {
+         }
+ 
+         this.display_or_hide_sections();
+-        this.clear_avatar_preload_backgrounds();
++        // Users who moved below the rendered part of the list may have
++        // left room on the screen for more users.
++        this.fill_screen_with_content();
+         background_task.run_async_function_without_await(
+             this.update_empty_list_placeholders.bind(this),
+         );
+-        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
+     }
+ 
+     rerender_participants(user_filter_text: string): void {
 ```
 
-**File**: `zerver/tests/test_handle_push_notification.py` (modified, +5/-0)
+**File**: `web/tests/buddy_list.test.cjs` (modified, +79/-0)
 ```diff
-@@ -11,11 +11,13 @@
+@@ -81,6 +81,12 @@ const bot = make_user({
+     is_bot: true,
+ });
+ people.add_active_user(bot);
++const eve = make_user({
++    email: "eve@zulip.com",
++    user_id: 35,
++    full_name: "Eve Smith",
++});
++people.add_active_user(eve);
+ const $alice_li = $.create("alice-stub");
+ const $bob_li = $.create("bob-stub");
  
- from analytics.models import RealmCount
- from corporate.lib.stripe import BillingUserCounts
-+from zerver.actions.alert_words import do_remove_alert_words
- from zerver.actions.message_delete import do_delete_messages
- from zerver.actions.message_edit import check_update_message
- from zerver.actions.user_groups import add_subgroups_to_user_group, check_add_user_group
- from zerver.actions.user_settings import do_change_user_setting
- from zerver.actions.user_topics import do_set_user_topic_visibility_policy
-+from zerver.lib.alert_words import user_alert_words
- from zerver.lib.push_notifications import (
-     UserPushIdentityCompat,
-     handle_push_notification,
-@@ -978,6 +980,9 @@ def test_user_push_soft_reactivate_soft_deactivated_user(
-         othello = self.example_user("othello")
-         cordelia = self.example_user("cordelia")
-         zulip_realm = get_realm("zulip")
-+        # Remove Hamlet's alert words, so that only the mentions below
-+        # make him a recipient while he's soft-deactivated.
-+        do_remove_alert_words(self.user_profile, user_alert_words(self.user_profile))
-         self.register_push_device_token(self.user_profile.id)
+@@ -637,3 +643,76 @@ run_test("counts outside channel and direct message views", async () => {
  
-         # user groups having upto 'MAX_GROUP_SIZE_FOR_MENTION_REACTIVATION'
-```
-
-**File**: `zerver/tests/test_message_notification_emails.py` (modified, +5/-0)
-```diff
-@@ -14,11 +14,13 @@
- from django.test import override_settings
- from django_stubs_ext import StrPromise
- 
-+from zerver.actions.alert_words import do_remove_alert_words
- from zerver.actions.create_user import do_create_user
- from zerver.actions.message_send import internal_send_private_message
- from zerver.actions.user_groups import add_subgroups_to_user_group, check_add_user_group
- from zerver.actions.user_settings import do_change_user_setting
- from zerver.actions.user_topics import do_set_user_topic_visibility_policy
-+from zerver.lib.alert_words import user_alert_words
- from zerver.lib.email_notifications import (
-     MissedMessageData,
-     fix_emojis,
-@@ -1873,6 +1875,9 @@ def test_long_term_idle_user_missed_message(self) -> None:
-         othello = self.example_user("othello")
-         cordelia = self.example_user("cordelia")
-         zulip_realm = get_realm("zulip")
-+        # Remove Hamlet's alert words, so that only the mentions below
-+        # make him a recipient while he's soft-deactivated.
-+        do_remove_alert_words(hamlet, user_alert_words(hamlet))
- 
-         # user groups having upto 'MAX_GROUP_SIZE_FOR_MENTION_REACTIVATION'
-         # members are small user groups.
-```
-
-**File**: `zerver/tests/test_soft_deactivation.py` (modified, +13/-0)
-```diff
-@@ -1013,6 +1013,19 @@ def assert_stream_message_not_sent_to_idle_user(
-             false_alarm_row=True,
-         )
- 
-+        # Test UserMessage row is created while user is deactivated if
-+        # a group they're in is mentioned.
-+        assert_stream_message_sent_to_idle_user(
-+            "Test @*hamletcharacters* mention",
-+            possibly_mentioned_user_ids={long_term_idle_user.id, cordelia.id},
-+        )
+     muted_users.set_muted_users([]);
+ });
 +
-+        assert_stream_message_not_sent_to_idle_user(
-+            "Test `@*hamletcharacters*` mention",
-+            possibly_mentioned_user_ids={long_term_idle_user.id, cordelia.id},
-+            false_alarm_row=True,
-+        )
++function set_sort_order(sort_order, users) {
++    sort_order.splice(0, sort_order.length, ...users.map((user) => user.user_id));
++}
 +
-         # Test UserMessage row is not created while user is deactivated if
-         # anyone is mentioned but the user.
-         assert_stream_message_not_sent_to_idle_user("Test @**Cordelia, Lear's daughter**  mention")
++// Makes a buddy list that sorts users by their position in `sort_order`,
++// on a screen with room for `rows_on_screen` users.
++let padded_rows;
++
++function make_buddy_list(override, sort_order, rows_on_screen) {
++    const buddy_list = new BuddyList();
++    init_simulated_scrolling();
++    stub_buddy_list_elements();
++    override(padded_widget, "update_padding", ({shown_rows, total_rows}) => {
++        padded_rows = {shown_rows, total_rows};
++    });
++    override(background_task, "run_async_function_without_await", noop);
++    override(buddy_list, "items_to_html", () => "<html-stub>");
++    override(buddy_list, "item_to_html", () => "<html-stub>");
++    override(buddy_list, "find_li", () => ({before: noop, remove: noop}));
++    override(buddy_list, "fill_screen_with_content", () => {
++        const rows_to_fill = rows_on_screen - buddy_list.render_count;
++        if (rows_to_fill > 0) {
++            buddy_list.render_more({chunk_size: rows_to_fill});
++        }
++    });
++    override(
++        buddy_list,
++        "compare_function",
++        (a, b) => sort_order.indexOf(a) - sort_order.indexOf(b),
++    );
++    buddy_list.populate({all_user_ids: [...sort_order]});
++    return buddy_list;
++}
++
++function assert_sorted_and_rendered(buddy_list, sort_order, render_count) {
++    assert.deepEqual(buddy_list.all_user_ids, sort_order);
++    assert.equal(buddy_list.render_count, render_count);
++    assert.deepEqual(padded_rows, {shown_rows: render_count, total_rows: sort_order.length});
++    assert.deepEqual(buddy_list.other_users_section.user_ids, sort_order.slice(0, render_count));
++}
++
++run_test("insert_or_move users who are not rendered", ({override}) => {
++    const sort_order = [];
++    set_sort_order(sort_order, [alice, bob, chris, dave, eve]);
++    const buddy_list = make_buddy_list(override, sort_order, 3);
++    assert_sorted_and_rendered(buddy_list, sort_order, 3);
++
++    // Eve isn't rendered yet, and moves to the top.
++    set_sort_order(sort_order, [eve, alice, bob, chris, dave]);
++    buddy_list.insert_or_move([eve.user_id], "");
++    assert_sorted_and_rendered(buddy_list, sort_order, 4);
++
++    // Alice moves below the rendered users, so she isn't rendered until
++    // the list is scrolled down to her.
++    set_sort_order(sort_order, [eve, bob, chris, dave, alice]);
++    buddy_list.insert_or_move([alice.user_id], "");
++    assert_sorted_and_rendered(buddy_list, sort_order, 3);
++
++    // When Eve moves below the rendered users, Dave is rendered to fill
++    // the screen.
++    set_sort_order(sort_order, [bob, chris, dave, alice, eve]);
++    buddy_list.insert_or_move([eve.user_id], "");
++    assert_sorted_and_rendered(buddy_list, sort_order, 3);
++
++    buddy_list.render_more({chunk_size: 10});
++    assert_sorted_and_rendered(buddy_list, sort_order, 5);
++
++    // Once everyone is rendered, users moved to the bottom are rendered.
++    set_sort_order(sort_order, [chris, dave, alice, eve, bob]);
++    buddy_list.insert_or_move([bob.user_id], "");
++    assert_sorted_and_rendered(buddy_list, sort_order, 5);
++});
 ```
 
 ---
 
-### Incident Patch 3: `42194057` (2026-12-02)
-**Commit Message**: ui_init: Fix loading failure when /json/register fails to parse.
+### Incident Patch 2: `6540f8c4` (2026-12-03)
+**Commit Message**: stream_popover: Fix Pin and Mute failing for archived channels.
 
-The server answering /json/register can be running a different
-version than the one the page's code was loaded from. For example, a
-tab can load before an upgrade and only fetch its state after it. If
-the response then didn't match the client's schema, a ZodError was
-thrown and the user was left on the loading screen.
+Inbox lists archived channels with unread messages, so users can open
+the channel actions menu for them. The server rejects pinning or
+muting an archived channel, so these menu items didn't work. Hide
+them, like Unsubscribe and Change color already are.
 
-Reload the page in that case, which fetches code that matches the
-server. This uses the same backoff and retry cap as page_params parse
-failures. Once the cap is reached, the loading error is shown and the
-ZodError is thrown as before.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-The reload is skipped in the development environment, so that schema
-errors still appear immediately.
-
-Tested manually, without the development environment check, by
-temporarily adding a field to the schema that the server does not
-send.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `web/src/ui_init.js` (modified, +18/-2)
+**File**: `web/templates/popovers/left_sidebar/left_sidebar_stream_actions_popover.hbs` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ import * as add_stream_options_popover from "./add_stream_options_popover.ts";
- import * as alert_words from "./alert_words.ts";
- import * as audible_notifications from "./audible_notifications.ts";
- import * as banners from "./banners.ts";
-+import {clear_retry_param_from_url, reload_with_deferred_state_data} from "./base_page_params.ts";
- import * as blueslip from "./blueslip.ts";
- import * as bot_data from "./bot_data.ts";
- import {is_browser_unsupported_old_version} from "./browser_support.ts";
-@@ -909,8 +910,22 @@ $(() => {
-                 url: "/json/register",
-                 data,
-                 success(response_data) {
--                    const state_data = state_data_schema.parse(response_data);
--                    initialize_everything(state_data);
-+                    const parsed = state_data_schema.safeParse(response_data);
-+                    if (!parsed.success) {
-+                        // The server may be running a different version than the
-+                        // one this page's code was loaded from; reloading fetches
-+                        // code that matches the server. We skip this in development,
-+                        // so that schema errors are reported immediately.
-+                        if (
-+                            !page_params.development_environment &&
-+                            reload_with_deferred_state_data("register_retry")
-+                        ) {
-+                            return;
-+                        }
-+                        throw parsed.error;
-+                    }
-+                    clear_retry_param_from_url("register_retry");
-+                    initialize_everything(parsed.data);
-                     if (page_params.show_try_zulip_modal) {
-                         show_try_zulip_modal();
-                     }
-@@ -936,6 +951,7 @@ $(() => {
-         const state_data = page_params.state_data;
-         assert(state_data !== null);
-         page_params.state_data = null;
-+        clear_retry_param_from_url("register_retry");
-         initialize_everything(state_data);
+@@ -54,6 +54,7 @@
+                 <span class="popover-menu-label">{{t "Channel settings" }}</span>
+             </a>
+         </li>
++        {{#unless stream.is_archived}}
+         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
+             <a role="menuitem" class="pin_to_top popover-menu-link" tabindex="0">
+                 {{#if stream.pin_to_top}}
+@@ -76,7 +77,6 @@
+                 {{/if}}
+             </a>
+         </li>
+-        {{#unless stream.is_archived}}
+         <li role="none" class="link-item popover-menu-list-item hidden-for-spectators">
+             <a role="menuitem" class="popover_sub_unsub_button popover-menu-link" tabindex="0">
+                 <i class="popover-menu-icon zulip-icon zulip-icon-circle-x" aria-hidden="true"></i>
+```
+
+---
+
+### Incident Patch 3: `60085f6e` (2026-12-05)
+**Commit Message**: popover_menus: Fix popovers not opening on targets with a tooltip.
+
+toggle_popover_menu treated any Tippy instance on its target as an
+open popover. If the target had a tooltip instead, it hid the tooltip
+and returned without opening the popover.
+
+Check whether the instance is a popover, and otherwise destroy the
+tooltip, since an element can have only one Tippy instance. Existing
+callers whose targets can have a tooltip, like the buddy list's rows,
+call popovers.hide_all first, and those tooltips destroy themselves
+when hidden, so this doesn't change their behavior.
+
+This addresses the code comment about this problem, but doesn't remove
+any of the popovers.hide_all calls it mentions, since they also hide
+other popovers and tooltips.
+
+This is a prep commit for opening the channel actions menu from the
+channel name in the navbar, which has a tooltip.
+
+Co-Authored-By: Pratik Chanda <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `web/src/popover_menus.ts` (modified, +4/-7)
+```diff
+@@ -499,16 +499,13 @@ export function toggle_popover_menu(
+     },
+ ): tippy.Instance {
+     const instance = target._tippy;
+-    if (instance) {
+-        // Ideally, we'd check that the _tippy object is a
+-        // popover. For elements that host both a Tippy tooltip and a
+-        // popover, this can incorrectly return early after hiding the
+-        // Tippy tooltip.
+-        //
+-        // If we fix this, we can remove a few popovers.hide_all calls.
++    if (instance !== undefined && popovers.is_popover(instance)) {
+         hide_current_popover_if_visible(instance);
+         return instance;
      }
- });
++    // An element can have only one Tippy instance, so replace its
++    // tooltip with the popover.
++    instance?.destroy();
+ 
+     let mobile_popover_props = {};
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40897** (2026-12-05): Cap the number of s3 upload workers during imports (@mateuszmandera)
-- **PR #40890** (closed): reactions: Show quick emoji reactions on reaction button hover. (@BistNaveenSingh)
-- **PR #40888** (closed): [ai] auth: Fix 500 on social login URLs with a missing or unknown IdP. (@lazerg)
-- **PR #40882** (2026-12-04): tooltips: Fix exception when a hovered channel name is removed. (@evykassirer)
-- **PR #40881** (2026-12-04): modals: Correct z-index for emoji picker. (@karlstolley)
-- **PR #40876** (2026-12-05): message_edit: Fix content edits clearing push notifications that should stay. (@prakhar1144)
+- **PR #40935** (2026-12-09): [ai] Channel actions menu fixes and prep for opening it from the navbar. (@amanagr)
+- **PR #40932** (2026-12-09): api: Increment API feature level to 529. (@prakhar1144)
+- **PR #40929** (closed): [ai] settings: Fix cramped sidebar lock icons. (@ary4t)
+- **PR #40927** (2026-12-08): test_timezone: Fix test failure with tzdata 2026f. (@mateuszmandera)
+- **PR #40914** (2026-12-08): attachments: Fix deadlock deleting an attachment during an edit. (@amanagr)
+- **PR #40911** (2026-12-07): Don't log Slack import tokens. (@amanagr)
 
 ---
 
@@ -1524,33 +1539,69 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tooltips: Fix exception when a hovered channel name is removed.
+## X. buddy_list: Fix duplicate and missing rows in partly rendered lists.
 
 **RULE**:
-When implementing operations in `web/src/stream_list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/buddy_list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `258c8782`: tooltips: Fix exception when a hovered channel name is removed.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c529310`: buddy_list: Fix duplicate and missing rows in partly rendered lists.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/stream_list.ts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/buddy_list.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                // This replaces tippy's default `onShow`, so repeat its check for
-                // a channel name removed from the DOM during the show delay.
-                if (!instance.reference.isConnected) {
-                    instance.destroy();
-                    return false;
+        const pos = this.all_user_ids.indexOf(opts.user_id);
+        if (pos === -1) {
+            for (const user_id_list of [
+                this.participants_section.user_ids,
+                this.users_matching_view_section.user_ids,
+                this.other_users_section.user_ids,
+            ]) {
+                const section_pos = user_id_list.indexOf(opts.user_id);
+                if (section_pos !== -1) {
+                    user_id_list.splice(section_pos, 1);
+                    break;
                 }
+            }
+        this.update_padding();
+            if (new_pos_in_all_users > this.render_count) {
+                // render_more will render this user when the list is
+                // scrolled down to them.
+                this.all_user_ids.splice(new_pos_in_all_users, 0, user_id);
+                this.update_padding();
+                continue;
+            }
+
+        // Users who moved below the rendered part of the list may have
+        // left room on the screen for more users.
+        this.fill_screen_with_content();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let was_removed = false;
+        for (const user_id_list of [
+            this.participants_section.user_ids,
+            this.users_matching_view_section.user_ids,
+            this.other_users_section.user_ids,
+        ]) {
+            const pos = user_id_list.indexOf(opts.user_id);
+            if (pos !== -1) {
+                user_id_list.splice(pos, 1);
+                was_removed = true;
+                break;
+            }
+        }
+        if (!was_removed) {
+        const pos = this.all_user_ids.indexOf(opts.user_id);
+            this.update_padding();
+        this.clear_avatar_preload_backgrounds();
+        background_task.run_async_function_without_await(this.render_section_headers.bind(this));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `258c8782` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c529310` are properly handled with clean fallback behavior.

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T12:49:38.832Z",
+  "last_updated": "2026-12-09T13:05:28.392Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "36ee309588c66b5d758e569e7f3356b494890391b071d8516e70765c237afb4b",
-      "verified_at": "2026-12-06T11:45:52.270Z",
+      "content_hash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
+      "verified_at": "2026-12-09T13:05:24.342Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T11:45:52.270Z"
+      "last_updated": "2026-12-09T13:05:24.342Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
-      "verified_at": "2026-12-09T06:03:36.768Z",
+      "content_hash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
+      "verified_at": "2026-12-09T13:05:28.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:03:36.768Z"
+      "last_updated": "2026-12-09T13:05:28.391Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -19791,14 +19791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-large-patch14",
-      "content_hash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
-      "verified_at": "2026-12-04T22:22:37.888Z",
+      "content_hash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
+      "verified_at": "2026-12-09T13:05:15.567Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T22:22:37.888Z"
+      "last_updated": "2026-12-09T13:05:15.567Z"
     },
     "AtomicChat/Inkling-2-Mini-Uncensored-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
@@ -21989,6 +21989,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-09T11:00:54.108Z"
+    },
+    "SyzygyResearch/Majorana-1": {
+      "repository": "SyzygyResearch/Majorana-1",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
+      "content_hash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
+      "verified_at": "2026-12-09T13:05:12.945Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-09T13:05:12.945Z"
     }
   },
   "repos": {

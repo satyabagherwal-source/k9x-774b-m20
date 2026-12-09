@@ -2613,10 +2613,10 @@
     "repository": "zulip/zulip",
     "platform": "github",
     "sourceUrl": "https://github.com/zulip/zulip",
-    "sourceVersion": "f59fabad",
+    "sourceVersion": "e42f7457",
     "license": "Apache-2.0",
-    "contentHash": "36ee309588c66b5d758e569e7f3356b494890391b071d8516e70765c237afb4b",
-    "lastHarvestedAt": "2026-12-06T11:45:52.261Z",
+    "contentHash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
+    "lastHarvestedAt": "2026-12-09T13:05:24.333Z",
     "learningId": "learn-github-zulip-zulip"
   },
   "goodrain-rainbond": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "70251677",
+    "sourceVersion": "aba4f498",
     "license": "MIT",
-    "contentHash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
-    "lastHarvestedAt": "2026-12-09T06:03:36.758Z",
+    "contentHash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
+    "lastHarvestedAt": "2026-12-09T13:05:28.382Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -13135,8 +13135,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
     "sourceVersion": "hf-openai-clip-vit-large-patch14",
     "license": "Open-Source",
-    "contentHash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
-    "lastHarvestedAt": "2026-12-04T22:22:37.879Z",
+    "contentHash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
+    "lastHarvestedAt": "2026-12-09T13:05:15.557Z",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14"
   },
   "hf-atomicchat-inkling-2-mini-uncensored-gguf": {
@@ -14528,5 +14528,15 @@
     "contentHash": "d045d1e432552e6fc32c97fbe1e002b9bbf44fdc6c3e969fe4353dc9ff109fe6",
     "lastHarvestedAt": "2026-12-09T11:00:54.098Z",
     "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf"
+  },
+  "hf-syzygyresearch-majorana-1": {
+    "repository": "SyzygyResearch/Majorana-1",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/SyzygyResearch/Majorana-1",
+    "sourceVersion": "hf-syzygyresearch-majorana-1",
+    "license": "Open-Source",
+    "contentHash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
+    "lastHarvestedAt": "2026-12-09T13:05:12.935Z",
+    "learningId": "learn-huggingface-syzygyresearch-majorana-1"
   }
 }

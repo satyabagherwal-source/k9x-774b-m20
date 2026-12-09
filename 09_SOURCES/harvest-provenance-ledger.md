@@ -17537,3 +17537,8 @@ Every entry in this ledger must capture:
 | `learn-github-maotoumao-musicfree` | `https://github.com/maotoumao/MusicFree` | `723c61bf` | Multi-dimensional audit evidence | 2026-12-09T12:49:30.316Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `fff1fbae` | Multi-dimensional audit evidence | 2026-12-09T12:49:36.020Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `fcd145bc` | Multi-dimensional audit evidence | 2026-12-09T12:49:38.821Z |
+| `learn-huggingface-syzygyresearch-majorana-1` | `https://huggingface.co/SyzygyResearch/Majorana-1` | `hf-syzygyr` | Multi-dimensional audit evidence | 2026-12-09T13:05:12.935Z |
+| `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-09T13:05:15.557Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `e42f7457` | Multi-dimensional audit evidence | 2026-12-09T13:05:24.333Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `aba4f498` | Multi-dimensional audit evidence | 2026-12-09T13:05:28.382Z |
+| `learn-dom-d-70744fa0` | `project://hf-syzygyresearch-majorana-1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | 2026-12-09T13:06:04.607Z |

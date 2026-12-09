@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:49:46.391Z",
+  "last_updated": "2026-12-09T13:06:06.839Z",
   "directives": [
     {
       "id": "CD-001",
@@ -127288,6 +127288,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-72A424--.md",
       "staged_date": "2026-12-09"
+    },
+    {
+      "id": "CD-55M0",
+      "directive_title": "Fix duplicate and missing rows in partly rendered lists.",
+      "source_repo": "zulip/zulip",
+      "source_commit": "e42f7457",
+      "staged_file": "11_INBOX/candidate-directives/CD-55M0-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-58Q9",
+      "directive_title": "Empirical Invariant Guard in healthcheck.go",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "aba4f498",
+      "staged_file": "11_INBOX/candidate-directives/CD-58Q9-empirical-invariant-guard-in-healthcheck-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-09",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-625Y",
+      "directive_title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-625Y-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-09",
+      "domain_letter": "G"
     }
   ]
 }

@@ -17504,3 +17504,8 @@
 | `CYCLE-20261209-KP8M` | `2026-12-09T12:49:30.310Z` | `maotoumao/MusicFree` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13153` | Yes (`91194982...`) |
 | `CYCLE-20261209-KTN3` | `2026-12-09T12:49:36.015Z` | `cilium/cilium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/cilium-cilium-learnings.md` | Yes (`b17fc168...`) |
 | `CYCLE-20261209-KVSW` | `2026-12-09T12:49:38.816Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13154` | Yes (`cc715df8...`) |
+| `CYCLE-20261209-4WKI` | `2026-12-09T13:05:12.930Z` | `SyzygyResearch/Majorana-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | Yes (`bc79f73b...`) |
+| `CYCLE-20261209-4YLC` | `2026-12-09T13:05:15.552Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`fcf0413f...`) |
+| `CYCLE-20261209-55D3` | `2026-12-09T13:05:24.327Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13155` | Yes (`a5c60d71...`) |
+| `CYCLE-20261209-58HK` | `2026-12-09T13:05:28.376Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13156` | Yes (`85d557cc...`) |
+| `CYCLE-2026-12-09-PROJ-EVOLVE` | `2026-12-09T13:06:04.607Z` | `hf-syzygyresearch-majorana-1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-70744FA0` [Domain D] | Yes (`ef8a7270...`) |

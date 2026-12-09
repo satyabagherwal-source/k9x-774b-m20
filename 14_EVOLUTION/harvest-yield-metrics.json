@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-09T12:49:38.828Z",
-  "total_cycles_completed": 16532,
-  "total_learnings_persisted": 16532,
-  "total_rules_promoted": 14244,
+  "last_updated": "2026-12-09T13:05:28.388Z",
+  "total_cycles_completed": 16536,
+  "total_learnings_persisted": 16536,
+  "total_rules_promoted": 14246,
   "history": [
-    {
-      "timestamp": "2026-12-08T23:42:51.286Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T23:53:56.810Z",
-      "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-08T23:54:01.146Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-09T00:04:48.062Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-09T00:04:51.224Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-09T12:49:38.828Z",
       "repository": "tursodatabase/turso",
       "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:05:12.942Z",
+      "repository": "SyzygyResearch/Majorana-1",
+      "learningId": "learn-huggingface-syzygyresearch-majorana-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:05:15.564Z",
+      "repository": "openai/clip-vit-large-patch14",
+      "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:05:24.339Z",
+      "repository": "zulip/zulip",
+      "learningId": "learn-github-zulip-zulip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-09T13:05:28.388Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

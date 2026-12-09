@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T12:49:47.076Z",
-  "total_verified_learnings": 9268,
+  "last_updated": "2026-12-09T13:06:07.711Z",
+  "total_verified_learnings": 9269,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 33037,
+  "total_items": 33047,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "06c8baf1bd07f13aee17252a743df5d06317f8748850899d5e552760c15f00ba",
+      "content_hash": "235a337f48a7d8af7ee4edd6649571ef81f7384596777318a9a01d8569fe198c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T02:12:08.089Z"
+      "persisted_at": "2026-12-09T13:06:07.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cf22aa15690e2fff678cf4c40c166866aaaf57d75407b4763515eedcd985999",
+      "content_hash": "567e693fab3ae54a3a76d3f0abf973cf6a2a814dd824ffa63eee526830dd5e21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:12:08.390Z"
+      "persisted_at": "2026-12-09T13:06:07.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -216209,8 +216209,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "f59fabad",
-      "content_hash": "36ee309588c66b5d758e569e7f3356b494890391b071d8516e70765c237afb4b",
+      "source_version": "e42f7457",
+      "content_hash": "a5c60d71de6c3259fbfeeb64f552d23ac852138866a48c94a3d14949a394da07",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -216258,6 +216258,11 @@
           "number": 12614,
           "title": "Fix exception when a hovered channel name is removed.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13155,
+          "title": "Fix duplicate and missing rows in partly rendered lists.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216265,7 +216270,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T11:45:51.938Z",
+      "verified_at": "2026-12-09T13:05:24.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216307,10 +216312,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "f59fabad",
-      "content_hash": "fbe3c75b8a7e022e9b84c3a8de11cdb414eec13bbf6590fc2faf7296c6c70800",
+      "source_version": "e42f7457",
+      "content_hash": "7259ed64212db5c0ad2b2ae5c4be6d065a5a7f36aaee24cad0c294033f805840",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T11:45:52.924Z"
+      "persisted_at": "2026-12-09T13:05:24.927Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip",
@@ -216319,10 +216324,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "f59fabad",
-      "content_hash": "0940926df2514091c2e17555bac8ae232485082a8f597bf0dbe796e1f971a878",
+      "source_version": "e42f7457",
+      "content_hash": "846e688af98090bba2dfef93cdbe6fcd1e33a218634f454b0e7d311e5abe532e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T11:45:53.207Z"
+      "persisted_at": "2026-12-09T13:05:25.413Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -236668,8 +236673,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "70251677",
-      "content_hash": "b25a268ce9d0a3e5e7e42768a513502747566898456a3180a4b3c445fabfd9e9",
+      "source_version": "aba4f498",
+      "content_hash": "85d557cccc4056f027a44de2b8b71c1ac18de979169aca34966b32793542bfc4",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -236842,6 +236847,11 @@
           "number": 13009,
           "title": "do not panic or over-allocate in net Recv for negative or huge counts",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 13156,
+          "title": "Empirical Invariant Guard in healthcheck.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236849,7 +236859,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:03:36.344Z",
+      "verified_at": "2026-12-09T13:05:28.043Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236891,10 +236901,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "70251677",
-      "content_hash": "6ab8610643bff6aa7a375ec10780994042647f1fd96399712c71a4de9dfdcc50",
+      "source_version": "aba4f498",
+      "content_hash": "09f0c9980c684706f56e11e4f35b068874b2dabb1709fecc3a9564fa1f2bbdc1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T06:03:37.466Z"
+      "persisted_at": "2026-12-09T13:05:28.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -236903,10 +236913,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "70251677",
-      "content_hash": "57bae7b9b948df52a09dc7e39fab5bbc6cf1125cba40ab31cb42d3455da0cafc",
+      "source_version": "aba4f498",
+      "content_hash": "dc3031e1e7b350fe60c0b4714bd4768e01bfe837aa11f7a34f936ab7c8533081",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T06:03:37.810Z"
+      "persisted_at": "2026-12-09T13:05:29.257Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -328083,7 +328093,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/clip-vit-large-patch14",
       "source_version": "hf-openai-clip-vit-large-patch14",
-      "content_hash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
+      "content_hash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md",
       "promoted_rules": [
@@ -328108,7 +328118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T22:22:37.544Z",
+      "verified_at": "2026-12-09T13:05:15.222Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -357963,9 +357973,9 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "repository": "openai/clip-vit-large-patch14",
       "source_version": "hf-openai-clip-vit-large-patch14",
-      "content_hash": "fa294e92d2d14940ca2cc378fd23d4939473c6e1d3a1c85fd4f47567d04a0999",
+      "content_hash": "83f8479d9ab4557876322b03d85899fecb502b34c5a56948589188e19db0e65b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T22:22:38.163Z"
+      "persisted_at": "2026-12-09T13:05:15.860Z"
     },
     "rule-10459": {
       "learning_id": "rule-10459",
@@ -358027,9 +358037,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3c2ea589284617a959f1e8ced6124b6355b4e6328dc5ac77200c68a9faa22df",
+      "content_hash": "ecc7baefeebf4602fc242d3d20f5a2a65b9ced76376490522d6d2800523831a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T22:22:51.882Z"
+      "persisted_at": "2026-12-09T13:06:05.817Z"
     },
     "rule-10461": {
       "learning_id": "rule-10461",
@@ -460141,6 +460151,145 @@
       "content_hash": "9939c69e9caa70ee9fe588a48b64a8e4dee5b3b57257b4a1b41a1369232467ff",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T12:49:46.772Z"
+    },
+    "learn-huggingface-syzygyresearch-majorana-1": {
+      "learning_id": "learn-huggingface-syzygyresearch-majorana-1",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "SyzygyResearch/Majorana-1",
+      "repository": "SyzygyResearch/Majorana-1",
+      "slug": "hf-syzygyresearch-majorana-1",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+      "source_version": "hf-syzygyresearch-majorana-1",
+      "content_hash": "bc79f73bf643ad0b9cc20325f6a3cebe937fadb652c7c4b5e45a115d06586872",
+      "dossier_path": "07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-09T13:05:12.577Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-syzygyresearch-majorana-1-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-research-knowledge-intelligence-syzygyresearch-majo.md",
+      "title": "Research & Knowledge Intelligence: SyzygyResearch/Majorana-1 Core Invariants",
+      "repository": "SyzygyResearch/Majorana-1",
+      "source_version": "hf-syzygyresearch-majorana-1",
+      "content_hash": "3bb38847b981783bcb4d0909fb95eef3437ca538ae4bffd48321d9d2a818adb9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T13:05:13.246Z"
+    },
+    "rule-13155": {
+      "learning_id": "rule-13155",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13155,
+      "title": "Fix duplicate and missing rows in partly rendered lists.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "e42f7457",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T13:05:24.017Z"
+    },
+    "candidate_directive-fix-duplicate-and-missing-rows-in-partly-rendered-lists": {
+      "item_id": "candidate_directive-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-55M0-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "title": "Fix duplicate and missing rows in partly rendered lists.",
+      "repository": "zulip/zulip",
+      "source_version": "e42f7457",
+      "content_hash": "90b468bae66959f4643e4a5b000d5c67d572c0607a25689c70c8374c0f7bd1bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T13:05:24.649Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/zulip-zulip-skill-operational-integration-playbook-for-zulip-zulip.md",
+      "title": "Skill: Operational & Integration Playbook for zulip/zulip",
+      "repository": "zulip/zulip",
+      "source_version": "e42f7457",
+      "content_hash": "03e8d492fd99cb985bda256f26f80660471e4a0ff2487766b9853fedc6e734a4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T13:05:25.186Z"
+    },
+    "rule-13156": {
+      "learning_id": "rule-13156",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13156,
+      "title": "Empirical Invariant Guard in healthcheck.go",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "aba4f498",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T13:05:28.043Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-healthcheck-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-healthcheck-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-58Q9-empirical-invariant-guard-in-healthcheck-go.md",
+      "title": "Empirical Invariant Guard in healthcheck.go",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "aba4f498",
+      "content_hash": "5c2076ff9540fb2ffbde6a47a822fa649bfb495756a8b7f66e6dd21d900221a2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T13:05:28.693Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-syzygyresearch-majorana-1-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-learnings-research-knowledge-intelligence-hf-syzygy.md",
+      "title": "Research & Knowledge Intelligence: hf-syzygyresearch-majorana-1-learnings Core Invariants",
+      "repository": "hf-syzygyresearch-majorana-1-learnings",
+      "source_version": "HEAD",
+      "content_hash": "812aedde6820a9fe12d76e4263c73a6de2b4bf30b2fbfe31e2d4fd410abcd9f5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-09T13:06:05.104Z"
+    },
+    "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists": {
+      "item_id": "candidate_directive-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-625Y-buddy_list-fix-duplicate-and-missing-rows-in-partly-rendered-lists.md",
+      "title": "buddy_list: Fix duplicate and missing rows in partly rendered lists.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdb4a8d843ce2c6967a499b42c45f008aca6d2a7342f63fe5ce587826d486145",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T13:06:06.839Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-zulip-zulip-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/zulip-zulip-learnings-skill-operational-integration-playbook-for-zulip-zulip-lea.md",
+      "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cedebadd41044cb357ed0d6789fb039830461092b9a3b4b09f7c6e0d8f8cb75",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-09T13:06:07.446Z"
     }
   },
   "ai-builder-brain": {

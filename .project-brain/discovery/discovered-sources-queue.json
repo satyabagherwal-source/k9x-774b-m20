@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-09T12:49:45.967Z",
+  "updated_at": "2026-12-09T13:06:06.283Z",
   "stats": {
-    "total_discovered": 16250,
-    "approved_pending_harvest": 15444,
+    "total_discovered": 16252,
+    "approved_pending_harvest": 15446,
     "harvested_count": 0,
     "rejected_count": 806,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 15451,
-      "OFFICIAL_DOCUMENTATION": 456,
+      "COMMUNITY_AND_EXPERT": 15452,
+      "OFFICIAL_DOCUMENTATION": 457,
       "STANDARDS_AND_SPECIFICATIONS": 206,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 111,
@@ -351888,6 +351888,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maotoumao-musicfree-learnings.md",
         "fileName": "maotoumao-musicfree-learnings.md"
+      }
+    },
+    "SRC-5DB957F3423C": {
+      "id": "SRC-5DB957F3423C",
+      "url": "https://huggingface.co/SyzygyResearch/Majorana-1",
+      "title": "https://huggingface.co/SyzygyResearch/Majorana-1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:06:04.681Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md",
+        "fileName": "hf-syzygyresearch-majorana-1-learnings.md"
+      }
+    },
+    "SRC-73FB5378C696": {
+      "id": "SRC-73FB5378C696",
+      "url": "https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html",
+      "title": "https://zulip.readthedocs.io/en/latest/contributing/presenting-visual-changes.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-09T13:06:06.283Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zulip-zulip-learnings.md",
+        "fileName": "zulip-zulip-learnings.md"
       }
     }
   }
