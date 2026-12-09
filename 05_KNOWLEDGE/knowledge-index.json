@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-09T03:30:16.105Z",
+  "last_updated": "2026-12-09T03:46:19.934Z",
   "total_verified_learnings": 9265,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 32722,
+  "total_items": 32727,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112934,10 +112934,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-quality-verification-intelligence-saffsanity-sill-core-invariant.md",
       "title": "Quality & Verification Intelligence: Saffsanity/sill Core Invariants",
       "repository": "Saffsanity/sill",
-      "source_version": "16a7d442",
-      "content_hash": "82be9b732db7ad6754f95e82af00039f9e8db73153d99e98d674c1a3c0daea0a",
+      "source_version": "1d4cbe30",
+      "content_hash": "494d07cfdf36f06e408d1a32cbc653e64ee2e1b4d3f6d1c1d864096e22b04c98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:35.378Z"
+      "persisted_at": "2026-12-09T03:46:10.765Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill",
@@ -112946,10 +112946,10 @@
       "relative_path": "08_VERIFICATION/saffsanity-sill-verification-protocol-empirical-defect-shield-for-saffsanity-sil.md",
       "title": "Verification Protocol: Empirical Defect Shield for Saffsanity/sill",
       "repository": "Saffsanity/sill",
-      "source_version": "16a7d442",
-      "content_hash": "24ba3b4dacf6732a8d01d22fc91ad1b8cc3c544364b8ae355fa75a5bdf63e37b",
+      "source_version": "1d4cbe30",
+      "content_hash": "2294d60293b2ddd046279c9f0b10eb960313c35020453f033cc7caacf779d0c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:35.634Z"
+      "persisted_at": "2026-12-09T03:46:11.115Z"
     },
     "candidate_directive-general-harden-request-error-logging-7795": {
       "item_id": "candidate_directive-general-harden-request-error-logging-7795",
@@ -113055,9 +113055,9 @@
       "title": "Quality & Verification Intelligence: saffsanity-sill-learnings Core Invariants",
       "repository": "saffsanity-sill-learnings",
       "source_version": "HEAD",
-      "content_hash": "b60fc2b3afe6511897e99d23a308471a5c86cf4b3977046da4503d73ece37afd",
+      "content_hash": "71648ac922965c279fac6290d0a6867f8815dfc7105835e14a0648a1142dba17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:45.676Z"
+      "persisted_at": "2026-12-09T03:46:19.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-saffsanity-sill-learnings",
@@ -113067,9 +113067,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for saffsanity-sill-learnings",
       "repository": "saffsanity-sill-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ea979ca83e285ed422c53df8b0b4bded9ab072788cbf3a113b19fd91d4b7d07",
+      "content_hash": "dd80818c8f701f8fd58943bcbf4700819d3e2684d410023a73a82c03e6c2f990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:29:45.930Z"
+      "persisted_at": "2026-12-09T03:46:19.934Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian",
@@ -248918,7 +248918,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
+      "content_hash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
       "dossier_path": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "promoted_rules": [],
@@ -248927,7 +248927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:21:29.575Z",
+      "verified_at": "2026-12-09T03:46:00.972Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248944,9 +248944,9 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "repository": "ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "619195a001d5a8b88bcf1f6db51349528801760fe0c443b2e679fedc6b24f324",
+      "content_hash": "56ccacbe67d3d7747793a0e1bb21dc0d91219d035cdb1cbadbe313052b6e4868",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:21:30.298Z"
+      "persisted_at": "2026-12-09T03:46:01.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conceptcountry-qwen-concept-27b-learnings-cor",
@@ -248956,9 +248956,9 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7774fdf2a7029ffaf42893614150c13d8b477b362021fc958b36af3c92f6b4d5",
+      "content_hash": "eec78ab151656cff6890a9fec9adf7ab1a66726ec944fc07c4a13796ef7315ee",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T13:21:49.478Z"
+      "persisted_at": "2026-12-09T03:46:18.207Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-jev-35b-learnings-core-invariants",
@@ -280961,8 +280961,8 @@
       "slug": "saffsanity-sill",
       "platform": "github",
       "source_url": "https://github.com/Saffsanity/sill",
-      "source_version": "22ab5a3e",
-      "content_hash": "41d1169e908e4b2ce60fc6f720ff7135cc823d369612814f88818498c05a4eec",
+      "source_version": "1d4cbe30",
+      "content_hash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
       "dossier_path": "07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/saffsanity-sill-learnings.md",
       "promoted_rules": [
@@ -280985,6 +280985,11 @@
           "number": 10673,
           "title": "Revert \"Settings: the scroll view places the rows' column by its content margins",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13041,
+          "title": "Merge main (70896467: set B, the tour pass) into privacy-darken-fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280992,7 +280997,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:20:03.942Z",
+      "verified_at": "2026-12-09T03:46:09.466Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310830,8 +310835,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "941b03a7",
-      "content_hash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
+      "source_version": "1382e0b8",
+      "content_hash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -310904,6 +310909,11 @@
           "number": 12777,
           "title": "refuse a damaged journal instead of trusting its numbers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13040,
+          "title": "catch empty zero-offset and long-comment ZIP64 end records in place",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -310911,7 +310921,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:01:53.596Z",
+      "verified_at": "2026-12-09T03:46:04.642Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -310953,10 +310963,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "941b03a7",
-      "content_hash": "c48607c02d9f53c39a2d3f8106f8cd76afd28a9e798e621234ff3e911142e938",
+      "source_version": "1382e0b8",
+      "content_hash": "04b82852221b335e77429459ea4539a17e2244b9f076da037420040db1f46581",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:01:54.650Z"
+      "persisted_at": "2026-12-09T03:46:05.956Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip",
@@ -310965,10 +310975,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "941b03a7",
-      "content_hash": "aea8ce6c3cc46a03fba142fb7ad10f18e26bcf71b2a20c1db7a20e9e0e31ecfe",
+      "source_version": "1382e0b8",
+      "content_hash": "128d97691e75d16c40020e30d20c4d026d7237538cb9a5bff151deeda0f1dee7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:01:54.937Z"
+      "persisted_at": "2026-12-09T03:46:06.311Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -311016,9 +311026,9 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "feb55fc20dc3e646d6a5f028728ef8a290792122f50a59c862d4785440520789",
+      "content_hash": "41d51a36cfd929c34c07ba7d9f7d86e8a7cc65e0d30867aa21081c7bb3de4ad3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:02:05.551Z"
+      "persisted_at": "2026-12-09T03:46:17.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xevrion-hatchzip-learnings",
@@ -311028,9 +311038,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4ed3d3450125c9e872ae3d3ff01f15a6afcc8b226de30b8246e2cc59f8e14b9",
+      "content_hash": "f5218e721e3453004ba0bcbce7c987abbbd12420f289a937d0d1f28004cabd1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:02:05.806Z"
+      "persisted_at": "2026-12-09T03:46:17.365Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -455500,6 +455510,70 @@
       "content_hash": "14183958d05aa83d339770b0060eb94bdf63a440527630c90255d8a5c6c1f0be",
       "domain_letter": "G",
       "persisted_at": "2026-12-09T03:30:15.557Z"
+    },
+    "rule-13040": {
+      "learning_id": "rule-13040",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13040,
+      "title": "catch empty zero-offset and long-comment ZIP64 end records in place",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "1382e0b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:46:04.642Z"
+    },
+    "candidate_directive-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place": {
+      "item_id": "candidate_directive-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5V9P-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place.md",
+      "title": "catch empty zero-offset and long-comment ZIP64 end records in place",
+      "repository": "xevrion/hatchzip",
+      "source_version": "1382e0b8",
+      "content_hash": "205a2ab11da75ad461001a573556e4418581b769f7176d70839c50e5e7f6491e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T03:46:05.589Z"
+    },
+    "rule-13041": {
+      "learning_id": "rule-13041",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 13041,
+      "title": "Merge main (70896467: set B, the tour pass) into privacy-darken-fixes",
+      "source_url": "https://github.com/Saffsanity/sill",
+      "source_version": "1d4cbe30",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-09T03:46:09.466Z"
+    },
+    "candidate_directive-merge-main-70896467-set-b-the-tour-pass-into-privacy-darken-fixes": {
+      "item_id": "candidate_directive-merge-main-70896467-set-b-the-tour-pass-into-privacy-darken-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-65RS-merge-main-70896467-set-b-the-tour-pass-into-privacy-darken-fixes.md",
+      "title": "Merge main (70896467: set B, the tour pass) into privacy-darken-fixes",
+      "repository": "saffsanity-sill-learnings",
+      "source_version": "HEAD",
+      "content_hash": "eb6d8d1c86ebce2b7c5193ff7e89fe4954182de5a162382b7d115f742011eba0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-09T03:46:19.200Z"
+    },
+    "candidate_directive-core-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place": {
+      "item_id": "candidate_directive-core-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-63SJ-core-catch-empty-zero-offset-and-long-comment-zip64-end-records-in-place.md",
+      "title": "core): catch empty zero-offset and long-comment ZIP64 end records in place",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87604130b6ceadd424588e407b1ed11ddf0daab40b21e07524110c5acf930a73",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-09T03:46:16.635Z"
     }
   },
   "ai-builder-brain": {

@@ -17352,3 +17352,6 @@
 | `CYCLE-20261209-L306` | `2026-12-09T03:29:55.830Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13039` | Yes (`b1921fbd...`) |
 | `CYCLE-20261209-L8P7` | `2026-12-09T03:30:03.211Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`7ad2e5b1...`) |
 | `CYCLE-20261209-LD00` | `2026-12-09T03:30:08.784Z` | `olric-data/olric` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3642` | Yes (`532d1bb5...`) |
+| `CYCLE-20261209-5S1Y` | `2026-12-09T03:46:01.414Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | Yes (`81c54a95...`) |
+| `CYCLE-20261209-5UW8` | `2026-12-09T03:46:05.096Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13040` | Yes (`92ebd003...`) |
+| `CYCLE-20261209-5YLK` | `2026-12-09T03:46:09.896Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13041` | Yes (`56a2fb55...`) |

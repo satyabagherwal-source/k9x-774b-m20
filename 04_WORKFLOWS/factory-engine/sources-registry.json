@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-09T02:55:50.419Z",
+    "lastChecked": "2026-12-09T03:46:12.861Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-09T02:55:50.419Z"
+    "lastVerified": "2026-12-09T03:46:12.861Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-09T03:30:12.436Z",
-    "lastVerified": "2026-12-09T03:30:12.436Z",
+    "lastChecked": "2026-12-09T03:46:14.028Z",
+    "lastVerified": "2026-12-09T03:46:14.028Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1084,9 +1084,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-08T22:22:10.112Z",
+    "lastChecked": "2026-12-09T03:46:07.923Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-08T22:22:10.112Z"
+    "lastVerified": "2026-12-09T03:46:07.923Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -3484,8 +3484,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-08T03:56:13.109Z",
-    "lastVerified": "2026-12-08T03:56:13.109Z",
+    "lastChecked": "2026-12-09T03:46:05.280Z",
+    "lastVerified": "2026-12-09T03:46:05.280Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -6457,9 +6457,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-08T02:12:29.458Z",
+    "lastChecked": "2026-12-09T03:46:10.410Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-08T02:12:29.458Z"
+    "lastVerified": "2026-12-09T03:46:10.410Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -9303,14 +9303,14 @@
     "officialUrl": "https://github.com/xevrion/hatchzip",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-07T15:01:52.179Z",
-    "lastVerified": "2026-12-07T15:01:52.179Z",
+    "lastChecked": "2026-12-09T03:46:03.048Z",
+    "lastVerified": "2026-12-09T03:46:03.048Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
+    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 22,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -12302,22 +12302,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "saffsanity-sill": {
-    "name": "sill",
+    "name": "Saffsanity/sill",
     "officialUrl": "https://github.com/Saffsanity/sill",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-06T02:32:26.841Z",
-    "lastVerified": "2026-12-06T02:32:26.841Z",
+    "lastChecked": "2026-12-09T03:46:07.912Z",
+    "lastVerified": "2026-12-09T03:46:07.912Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-saffsanity-sill",
-    "contentHash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
+    "contentHash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "16a7d442"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rmax-scrapy-redis": {
     "name": "rmax/scrapy-redis",
@@ -14810,12 +14809,12 @@
     "officialUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-04T13:21:29.037Z",
-    "lastVerified": "2026-12-04T13:21:29.037Z",
+    "lastChecked": "2026-12-09T03:46:00.262Z",
+    "lastVerified": "2026-12-09T03:46:00.262Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-    "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
+    "contentHash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

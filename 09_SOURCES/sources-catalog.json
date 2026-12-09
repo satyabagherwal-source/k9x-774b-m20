@@ -1613,10 +1613,10 @@
     "repository": "Saffsanity/sill",
     "platform": "github",
     "sourceUrl": "https://github.com/Saffsanity/sill",
-    "sourceVersion": "16a7d442",
+    "sourceVersion": "1d4cbe30",
     "license": "Apache-2.0",
-    "contentHash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
-    "lastHarvestedAt": "2026-12-03T12:29:34.725Z",
+    "contentHash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
+    "lastHarvestedAt": "2026-12-09T03:46:09.902Z",
     "learningId": "learn-github-saffsanity-sill"
   },
   "textbee-textbee": {
@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
-    "lastHarvestedAt": "2026-12-04T13:21:29.961Z",
+    "contentHash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
+    "lastHarvestedAt": "2026-12-09T03:46:01.420Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "941b03a7",
+    "sourceVersion": "1382e0b8",
     "license": "Apache-2.0",
-    "contentHash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
-    "lastHarvestedAt": "2026-12-07T15:01:53.930Z",
+    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
+    "lastHarvestedAt": "2026-12-09T03:46:05.102Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

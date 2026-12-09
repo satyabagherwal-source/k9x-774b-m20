@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-09T03:30:08.799Z",
+  "last_updated": "2026-12-09T03:46:09.917Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2556,14 +2556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saffsanity-sill",
-      "content_hash": "7a21c90f91ea70681ada4b71e57c801b6bcb5a6952bc419e79fd0577a01478b1",
-      "verified_at": "2026-12-03T12:29:34.735Z",
+      "content_hash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
+      "verified_at": "2026-12-09T03:46:09.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:29:34.735Z"
+      "last_updated": "2026-12-09T03:46:09.915Z"
     },
     "textbee/textbee": {
       "repository": "textbee/textbee",
@@ -18981,14 +18981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "content_hash": "ab4b8bc20fe99fc4cb35493e424ee4b43ccd5b18affb4202bdecd50e6210353a",
-      "verified_at": "2026-12-04T13:21:29.972Z",
+      "content_hash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
+      "verified_at": "2026-12-09T03:46:01.432Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:21:29.972Z"
+      "last_updated": "2026-12-09T03:46:01.432Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B-NVFP4": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "63231b34215afd66fc41bfbdd1a945dd7666d65c0378e5f9daddcfa94c63d199",
-      "verified_at": "2026-12-07T15:01:53.940Z",
+      "content_hash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
+      "verified_at": "2026-12-09T03:46:05.115Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:01:53.940Z"
+      "last_updated": "2026-12-09T03:46:05.115Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",

@@ -17385,3 +17385,6 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `eec93386` | Multi-dimensional audit evidence | 2026-12-09T03:29:55.836Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `a05fc97c` | Multi-dimensional audit evidence | 2026-12-09T03:30:03.217Z |
 | `learn-github-olric-data-olric` | `https://github.com/olric-data/olric` | `f70c1572` | Multi-dimensional audit evidence | 2026-12-09T03:30:08.790Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-09T03:46:01.420Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `1382e0b8` | Multi-dimensional audit evidence | 2026-12-09T03:46:05.102Z |
+| `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `1d4cbe30` | Multi-dimensional audit evidence | 2026-12-09T03:46:09.902Z |

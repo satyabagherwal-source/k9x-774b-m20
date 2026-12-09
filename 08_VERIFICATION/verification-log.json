@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261207-LMWF",
-    "timestamp": "2026-12-07T07:38:57.711Z",
-    "repository": "inikulin/parse5",
-    "learningId": "learn-github-inikulin-parse5",
-    "contentHash": "44d0e92e5a95ce58dfae0edf21194fe50b5def8304e6f914b656a0d332697dea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-LSEB",
-    "timestamp": "2026-12-07T07:39:04.835Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "23b5b096110714284584d39974b56729f8b23ca21e0adfc0bafea6ce7694514e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261207-0ISJ",
-    "timestamp": "2026-12-07T07:50:32.227Z",
-    "repository": "SC117/Qwen4-35B-A3B-abliterated-Strata",
-    "learningId": "learn-huggingface-sc117-qwen4-35b-a3b-abliterated-strata",
-    "contentHash": "edd6763a2353cc92c27520bfc9baaef068dbdd1356e6ea02628040299f6a70ce",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261207-0OHL",
     "timestamp": "2026-12-07T07:50:39.609Z",
     "repository": "fb55/css-select",
@@ -7490,6 +7445,51 @@
     "repository": "olric-data/olric",
     "learningId": "learn-github-olric-data-olric",
     "contentHash": "532d1bb57369605edc4335881d77fc73ca44f00130bded581454dd36abc9fc27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-5S1Y",
+    "timestamp": "2026-12-09T03:46:01.414Z",
+    "repository": "ConceptCountry/qwen-concept-27b",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-5UW8",
+    "timestamp": "2026-12-09T03:46:05.096Z",
+    "repository": "xevrion/hatchzip",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "92ebd003057c51440cfa11684a8ec0a28db4e0c6acd8fc9c8aaa0d8329bc820b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261209-5YLK",
+    "timestamp": "2026-12-09T03:46:09.896Z",
+    "repository": "Saffsanity/sill",
+    "learningId": "learn-github-saffsanity-sill",
+    "contentHash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

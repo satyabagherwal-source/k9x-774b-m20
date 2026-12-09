@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-09T03:30:15.828Z",
+  "last_updated": "2026-12-09T03:46:19.588Z",
   "total_records": 3658,
   "domains": {
     "A": {
@@ -9851,8 +9851,8 @@
       "title": "Quality & Verification Intelligence: Saffsanity/sill Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-quality-verification-intelligence-saffsanity-sill-core-invariant.md",
       "repository": "Saffsanity/sill",
-      "content_hash": "82be9b732db7ad6754f95e82af00039f9e8db73153d99e98d674c1a3c0daea0a",
-      "created_at": "2026-12-03T12:29:35.378Z"
+      "content_hash": "494d07cfdf36f06e408d1a32cbc653e64ee2e1b4d3f6d1c1d864096e22b04c98",
+      "created_at": "2026-12-09T03:46:10.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants",
@@ -9929,8 +9929,8 @@
       "title": "Quality & Verification Intelligence: saffsanity-sill-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-learnings-quality-verification-intelligence-saffsanity-sill-lear.md",
       "repository": "saffsanity-sill-learnings",
-      "content_hash": "b60fc2b3afe6511897e99d23a308471a5c86cf4b3977046da4503d73ece37afd",
-      "created_at": "2026-12-03T12:29:45.676Z"
+      "content_hash": "71648ac922965c279fac6290d0a6867f8815dfc7105835e14a0648a1142dba17",
+      "created_at": "2026-12-09T03:46:19.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian",
@@ -20104,8 +20104,8 @@
       "title": "Research & Knowledge Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-research-knowledge-intelligence-conceptcountr.md",
       "repository": "ConceptCountry/qwen-concept-27b",
-      "content_hash": "619195a001d5a8b88bcf1f6db51349528801760fe0c443b2e679fedc6b24f324",
-      "created_at": "2026-12-04T13:21:30.298Z"
+      "content_hash": "56ccacbe67d3d7747793a0e1bb21dc0d91219d035cdb1cbadbe313052b6e4868",
+      "created_at": "2026-12-09T03:46:01.865Z"
     },
     "DOM-E-5B37AC18": {
       "record_id": "DOM-E-5B37AC18",
@@ -20161,8 +20161,8 @@
       "title": "Research & Knowledge Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conceptcountry-qwen-concept-27b-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
-      "content_hash": "7774fdf2a7029ffaf42893614150c13d8b477b362021fc958b36af3c92f6b4d5",
-      "created_at": "2026-12-04T13:21:49.478Z"
+      "content_hash": "eec78ab151656cff6890a9fec9adf7ab1a66726ec944fc07c4a13796ef7315ee",
+      "created_at": "2026-12-09T03:46:18.207Z"
     },
     "DOM-D-CE38AA18": {
       "record_id": "DOM-D-CE38AA18",
@@ -34893,8 +34893,8 @@
       "title": "Technical Construction Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-technical-construction-intelligence-xevrion-hatchzip-core-invar.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "c48607c02d9f53c39a2d3f8106f8cd76afd28a9e798e621234ff3e911142e938",
-      "created_at": "2026-12-07T15:01:54.650Z"
+      "content_hash": "04b82852221b335e77429459ea4539a17e2244b9f076da037420040db1f46581",
+      "created_at": "2026-12-09T03:46:05.956Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -34902,8 +34902,8 @@
       "title": "Technical Construction Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-xevrion-hatchzip-learnings-technical-construction-intelligence-xevrion-hatchzip-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "feb55fc20dc3e646d6a5f028728ef8a290792122f50a59c862d4785440520789",
-      "created_at": "2026-12-07T15:02:05.551Z"
+      "content_hash": "41d51a36cfd929c34c07ba7d9f7d86e8a7cc65e0d30867aa21081c7bb3de4ad3",
+      "created_at": "2026-12-09T03:46:17.021Z"
     },
     "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-bahdotsh-wrkflw-core-invariants",
